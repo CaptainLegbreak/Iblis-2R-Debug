@@ -1,0 +1,37 @@
+// Source/Generated/protobuf/D2Proto/client_keybindings_updated.pb.cc
+// D2R 91923 Debug - 11 functions, 4,026 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143C08680
+// sub_0000000143C08680 - 528 bytes
+
+// 0x0000000143C088A0
+// sub_0000000143C088A0 - 745 bytes
+
+// 0x0000000143C08E10
+// sub_0000000143C08E10 - 247 bytes
+
+// 0x0000000143C08FC0
+// sub_0000000143C08FC0 - 248 bytes
+
+// 0x0000000143C09110
+// sub_0000000143C09110 - 460 bytes
+
+// 0x0000000143C09540
+// sub_0000000143C09540 - 703 bytes
+
+// 0x0000000143C09A30
+// sub_0000000143C09A30 - 108 bytes
+
+// 0x0000000143C09AB0
+// sub_0000000143C09AB0 - 159 bytes
+
+// 0x0000000143C09D80
+// sub_0000000143C09D80 - 205 bytes
+
+// 0x0000000143C09F10
+// sub_0000000143C09F10 - 248 bytes
+
+// 0x0000000143C0A060
+// sub_0000000143C0A060 - 375 bytes

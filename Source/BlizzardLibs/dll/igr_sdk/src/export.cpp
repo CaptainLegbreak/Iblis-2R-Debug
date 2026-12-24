@@ -1,0 +1,40 @@
+// Source/BlizzardLibs/dll/igr_sdk/src/export.cpp
+// D2R 91923 Debug - 12 functions, 5,622 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000145326FE0
+// sub_0000000145326FE0 - 565 bytes
+
+// 0x0000000145327220
+// sub_0000000145327220 - 223 bytes
+
+// 0x0000000145327310
+// sub_0000000145327310 - 207 bytes
+
+// 0x00000001453273F0
+// sub_00000001453273F0 - 338 bytes
+
+// 0x0000000145327F20
+// sub_0000000145327F20 - 222 bytes
+
+// 0x0000000145328AE0
+// sub_0000000145328AE0 - 254 bytes
+
+// 0x000000014532A150
+// sub_000000014532A150 - 324 bytes
+
+// 0x000000014532AF70
+// sub_000000014532AF70 - 2178 bytes
+
+// 0x000000014532BD70
+// sub_000000014532BD70 - 232 bytes
+
+// 0x000000014532C9C0
+// sub_000000014532C9C0 - 405 bytes
+
+// 0x000000014532CD80
+// sub_000000014532CD80 - 380 bytes
+
+// 0x000000014532D140
+// sub_000000014532D140 - 294 bytes

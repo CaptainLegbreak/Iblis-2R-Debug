@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140356A90",
+ "target": "sub_000000014005FB40",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 2,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x14005FB40",
+ "functions_verified": [
+  "0x0000000140356A90"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

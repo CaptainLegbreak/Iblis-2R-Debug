@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144CBE000",
+ "target": "Object_1411A5250::SerializeWithCachedSizes",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x1411A5250",
+ "functions_verified": [
+  "0x0000000143BCDAE0",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143DA8440",
+  "0x0000000143DA84E0",
+  "0x0000000144B85A80",
+  "0x0000000144B85AB0",
+  "0x0000000144B85AF0",
+  "0x0000000144CBE000",
+  "0x0000000144CC26F0",
+  "0x0000000144CC27B0",
+  "0x0000000144CC2800",
+  "0x0000000144CC2850",
+  "0x0000000144CC28F0",
+  "0x0000000144CC2940",
+  "0x0000000144CC2E30",
+  "0x00000001456E0CF0"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

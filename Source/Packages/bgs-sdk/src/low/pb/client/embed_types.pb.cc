@@ -1,0 +1,46 @@
+// Source/Packages/bgs-sdk/src/low/pb/client/embed_types.pb.cc
+// D2R 91923 Debug - 14 functions, 5,770 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000144EBF640
+// sub_0000000144EBF640 - 670 bytes
+
+// 0x0000000144EBF8F0
+// sub_0000000144EBF8F0 - 1268 bytes
+
+// 0x0000000144EC0360
+// sub_0000000144EC0360 - 248 bytes
+
+// 0x0000000144EC04B0
+// sub_0000000144EC04B0 - 411 bytes
+
+// 0x0000000144EC0850
+// sub_0000000144EC0850 - 526 bytes
+
+// 0x0000000144EC0C30
+// sub_0000000144EC0C30 - 94 bytes
+
+// 0x0000000144EC1050
+// sub_0000000144EC1050 - 248 bytes
+
+// 0x0000000144EC11A0
+// sub_0000000144EC11A0 - 311 bytes
+
+// 0x0000000144EC1AA0
+// sub_0000000144EC1AA0 - 248 bytes
+
+// 0x0000000144EC1BF0
+// sub_0000000144EC1BF0 - 411 bytes
+
+// 0x0000000144EC1DA0
+// sub_0000000144EC1DA0 - 187 bytes
+
+// 0x0000000144EC2280
+// sub_0000000144EC2280 - 225 bytes
+
+// 0x0000000144EC2830
+// sub_0000000144EC2830 - 248 bytes
+
+// 0x0000000144EC2980
+// sub_0000000144EC2980 - 675 bytes

@@ -1,0 +1,37 @@
+// Source/D2Render/popcorn_stencil.cpp
+// D2R 91923 Debug - 11 functions, 3,557 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001431DA470
+// sub_00000001431DA470 - 934 bytes
+
+// 0x00000001431DA820
+// PopcornStencilBatchKey::Prepare - 185 bytes
+
+// 0x00000001431DA8E0
+// sub_00000001431DA8E0 - 472 bytes
+
+// 0x00000001431DAAC0
+// sub_00000001431DAAC0 - 69 bytes
+
+// 0x00000001431DAB10
+// sub_00000001431DAB10 - 18 bytes
+
+// 0x00000001431DAB30
+// sub_00000001431DAB30 - 673 bytes
+
+// 0x00000001431DB780
+// sub_00000001431DB780 - 485 bytes
+
+// 0x00000001431DC310
+// sub_00000001431DC310 - 184 bytes
+
+// 0x00000001431DC400
+// sub_00000001431DC400 - 182 bytes
+
+// 0x00000001431DC8B0
+// sub_00000001431DC8B0 - 82 bytes
+
+// 0x00000001431DCA90
+// sub_00000001431DCA90 - 273 bytes

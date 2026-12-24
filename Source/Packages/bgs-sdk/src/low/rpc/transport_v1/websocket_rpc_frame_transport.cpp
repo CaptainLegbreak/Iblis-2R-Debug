@@ -1,0 +1,55 @@
+// Source/Packages/bgs-sdk/src/low/rpc/transport_v1/websocket_rpc_frame_transport.cpp
+// D2R 91923 Debug - 17 functions, 5,731 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000144B04EB0
+// sub_0000000144B04EB0 - 2310 bytes
+
+// 0x0000000144B057C0
+// sub_0000000144B057C0 - 44 bytes
+
+// 0x0000000144B05800
+// sub_0000000144B05800 - 63 bytes
+
+// 0x0000000144B05870
+// sub_0000000144B05870 - 123 bytes
+
+// 0x0000000144B05900
+// sub_0000000144B05900 - 54 bytes
+
+// 0x0000000144B05980
+// sub_0000000144B05980 - 96 bytes
+
+// 0x0000000144B059F0
+// sub_0000000144B059F0 - 54 bytes
+
+// 0x0000000144B05A30
+// sub_0000000144B05A30 - 54 bytes
+
+// 0x0000000144B05A70
+// sub_0000000144B05A70 - 54 bytes
+
+// 0x0000000144B05AB0
+// sub_0000000144B05AB0 - 54 bytes
+
+// 0x0000000144B05AF0
+// sub_0000000144B05AF0 - 72 bytes
+
+// 0x0000000144B05B40
+// sub_0000000144B05B40 - 2267 bytes
+
+// 0x0000000144B06430
+// sub_0000000144B06430 - 68 bytes
+
+// 0x0000000144B06480
+// sub_0000000144B06480 - 58 bytes
+
+// 0x0000000144B064C0
+// sub_0000000144B064C0 - 99 bytes
+
+// 0x0000000144B06D40
+// sub_0000000144B06D40 - 126 bytes
+
+// 0x0000000144B07F40
+// sub_0000000144B07F40 - 135 bytes

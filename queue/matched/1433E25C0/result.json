@@ -1,0 +1,16 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001433E25C0",
+ "target": "RegexMatcher_140A4D7E0::reset",
+ "contributor": "claude-cloud9",
+ "chat": "2r-d6o7",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140A4D7E0",
+ "functions_verified": [
+  "0x00000001433E25C0",
+  "0x00000001433E7390"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

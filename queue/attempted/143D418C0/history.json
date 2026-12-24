@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "carry-over",
+  "contributor": "claude-lane21",
+  "claimed": "",
+  "released": "2026-12-24 22:18:30Z",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "Z:\\home\\claude\\iblis-dbg\\work\\_j2\\510\\u143D418C0.cpp(55): error C2761: '=': redeclaration of member is not allowed Z:\\home\\claude\\iblis-dbg\\work\\_j2\\510\\u143D418C0.cpp(113): error C2761: '=': redeclaration of member is not allowed",
+  "best": true,
+  "reason": "carried over from Iblis-2R 0x140BD7B70: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Z:\\home\\claude\\iblis-dbg\\work\\_j2\\510\\u143D418C0.cpp(55): error C2761: '=': redeclaration of member is not allowed Z:\\home\\claude\\iblis-dbg\\work\\_j2\\510\\u143D418C0.cpp(113): error C2761: '=': redeclar"
+ }
+]

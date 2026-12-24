@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "carry-over",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 22:18:30Z",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "sub_00000001406458A0+0x33: String_14007A040::MoveFrom is marked 0x140645740 but the original uses 0x1403b6390",
+  "best": true,
+  "reason": "carried over from Iblis-2R 0x14011B700: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: sub_00000001406458A0+0x33: String_14007A040::MoveFrom is marked 0x140645740 but the original uses 0x1403b6390"
+ }
+]

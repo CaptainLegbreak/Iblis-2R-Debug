@@ -1,0 +1,40 @@
+// Starting point from Iblis-2R, Release 0x140133F80 (another build of the same source): right about what the function does, not about Debug's exact form.
+struct HWND__;
+extern HWND__* g_0000000141E07BB8;
+
+struct CursorSet_140B3BFF0;
+void sub_00000001436EDD70(void* hWnd, CursorSet_140B3BFF0* pArg1, unsigned int pArg2);   // 0x00000001436EDD70
+struct CursorArray_140B3C930;
+void sub_00000001436F0680(CursorArray_140B3C930* pObject);   // 0x00000001436F0680
+
+struct Slot_140133F80
+{
+    void* pObject;                          // 0x00
+    char unk0x08[0x18 - 0x08];
+};
+
+extern Slot_140133F80 g_00000001418FAD90[10];
+extern void* g_0000000141DEBB40[10];
+
+// Releases the window's objects: the ten slot objects and the ten loose ones, clearing each pointer.
+// 0x00000001405373D0
+void sub_00000001405373D0()
+{
+    sub_00000001436EDD70((void*)g_0000000141E07BB8, (CursorSet_140B3BFF0*)nullptr, (unsigned int)nullptr);
+    for (int n = 0; n < (long long)sizeof(g_00000001418FAD90); n += sizeof(Slot_140133F80))
+    {
+        if ((*(Slot_140133F80*)((char*)g_00000001418FAD90 + n)).pObject)
+        {
+            sub_00000001436F0680((CursorArray_140B3C930*)((*(Slot_140133F80*)((char*)g_00000001418FAD90 + n)).pObject));
+            (*(Slot_140133F80*)((char*)g_00000001418FAD90 + n)).pObject = nullptr;
+        }
+    }
+    for (int i = 0; i < 10; ++i)
+    {
+        if (g_0000000141DEBB40[i])
+        {
+            sub_00000001436F0680((CursorArray_140B3C930*)g_0000000141DEBB40[i]);
+            g_0000000141DEBB40[i] = nullptr;
+        }
+    }
+}

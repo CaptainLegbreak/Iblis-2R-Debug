@@ -1,0 +1,34 @@
+// Source/D2Render/decal_manager.cpp
+// D2R 91923 Debug - 10 functions, 3,024 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000142D508A0
+// sub_0000000142D508A0 - 68 bytes
+
+// 0x0000000142D50B60
+// sub_0000000142D50B60 - 303 bytes
+
+// 0x0000000142D50E20
+// sub_0000000142D50E20 - 651 bytes
+
+// 0x0000000142D511A0
+// sub_0000000142D511A0 - 59 bytes
+
+// 0x0000000142D512E0
+// sub_0000000142D512E0 - 59 bytes
+
+// 0x0000000142D51330
+// sub_0000000142D51330 - 392 bytes
+
+// 0x0000000142D51520
+// sub_0000000142D51520 - 152 bytes
+
+// 0x0000000142D515E0
+// sub_0000000142D515E0 - 663 bytes
+
+// 0x0000000142D51920
+// sub_0000000142D51920 - 115 bytes
+
+// 0x0000000142D519B0
+// sub_0000000142D519B0 - 562 bytes

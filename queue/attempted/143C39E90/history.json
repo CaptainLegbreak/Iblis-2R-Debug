@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "carry-over",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 22:18:30Z",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings::Clear+0xb1: google::protobuf::UnknownFieldSet::Clear is marked 0x143c39e90 but the original uses 0x143bcd5e0",
+  "best": true,
+  "reason": "carried over from Iblis-2R 0x1406E3720: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings::Clear+0xb1: google::protobuf::UnknownFieldSet::Clear is marked 0x143c39e90 but the original uses 0x143bcd5e0"
+ }
+]

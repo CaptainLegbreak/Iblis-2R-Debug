@@ -1,0 +1,34 @@
+// Source/D2Client/UI/Widgets/DurabilityWidget.cpp
+// D2R 91923 Debug - 10 functions, 3,757 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143F6FEB0
+// sub_0000000143F6FEB0 - 582 bytes
+
+// 0x0000000143F70100
+// sub_0000000143F70100 - 84 bytes
+
+// 0x0000000143F70160
+// sub_0000000143F70160 - 254 bytes
+
+// 0x0000000143F70270
+// sub_0000000143F70270 - 1081 bytes
+
+// 0x0000000143F706D0
+// sub_0000000143F706D0 - 123 bytes
+
+// 0x0000000143F70760
+// sub_0000000143F70760 - 720 bytes
+
+// 0x0000000143F70A40
+// sub_0000000143F70A40 - 480 bytes
+
+// 0x0000000143F70C30
+// sub_0000000143F70C30 - 67 bytes
+
+// 0x0000000143F716A0
+// sub_0000000143F716A0 - 308 bytes
+
+// 0x0000000143F71930
+// sub_0000000143F71930 - 58 bytes

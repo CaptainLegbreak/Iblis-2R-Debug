@@ -1,0 +1,168 @@
+// Starting point from Iblis-2R, Release 0x1403F6CB0 (another build of the same source): right about what the function does, not about Debug's exact form.
+// The helpers defined inline have no call here: the link inlined them.
+
+struct D2UnitStrc;
+struct D2DynamicPathStrc
+{
+    char unk0x00[0x2];
+    unsigned short wPosX;                   // 0x02
+    char unk0x04[0x2];
+    unsigned short wPosY;                   // 0x06
+    char unk0x08[0x68];
+    D2UnitStrc* pTargetUnit;                // 0x70
+};
+
+struct D2UnitStaticPathStrc
+{
+    char unk0x00[0x10];
+    int nX;                                 // 0x10
+    int nY;                                 // 0x14
+};
+
+struct D2UnitStrc
+{
+    unsigned int dwUnitType;                // 0x000
+    int dwClassId;                          // 0x004
+    int dwUnitId;                           // 0x008
+    int mode;                               // 0x00C
+    void* pUnitData;                              // 0x010
+    char unk0x18[0x20];
+    union
+    {
+        D2DynamicPathStrc* pDynamicPath;    // 0x038
+        D2UnitStaticPathStrc* pStaticPath;  // 0x038
+    };
+    char unk0x40[0xEC];
+    int nCastId;                            // 0x12C
+};
+struct D2GameStrc
+{
+    char unk0x00[0x106];
+    unsigned char nItemsTxtVersion;         // 0x106
+};
+
+struct Linked_140067150
+{
+    char unk0x00[0xF0];
+    unsigned char aModeBits[1];             // 0xF0
+};
+Linked_140067150* sub_00000001403A83B0(unsigned char nVersion, int nIndex);   // 0x00000001403A83B0
+struct Record_1400670E0
+{
+    char unk0x00[0x3C];
+    unsigned char nFlags3C;                 // 0x3C
+};
+Record_1400670E0* sub_00000001400670E0(unsigned char nVersion, int nId);
+struct Record14029FB60
+{
+    char unk0x00[0x37];
+    unsigned char nMonSpcWalk;              // 0x3F
+};
+Record14029FB60* sub_0000000140257E10(unsigned char nSlot, int nId);
+struct D2DrlgLevelStrc
+{
+    char unk0x00[0x1F8];
+    int nLevelId;                           // 0x1F8
+};
+struct D2DrlgRoomStrc
+{
+    char unk0x00[0x90];
+    D2DrlgLevelStrc* pLevel;                // 0x90
+};
+struct D2ActiveRoomStrc
+{
+    char unk0x00[0x18];
+    D2DrlgRoomStrc* data;              // 0x18
+};
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+
+struct D2AiTickParamStrc
+{
+    char unk0x00[0x10];
+    D2UnitStrc* pTarget;                    // 0x10
+    char unk0x18[0x8];
+    int nTargetDistance;                    // 0x20
+};
+
+struct AiTacticsTargetSearch
+{
+    D2UnitStrc* pTarget;                    // 0x00
+    char unk0x08[0x10];
+    int nDistance;                          // 0x18
+    char unk0x1C[0xC];
+    D2UnitStrc* pExcludedUnit;              // 0x28
+    char unk0x30[0x38];
+};
+
+int sub_0000000140CC1300(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam);   // 0x0000000140CC1300
+int sub_00000001403F6810(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam);
+int sub_0000000140E902B0(D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x0000000140E902B0
+void sub_00000001403BC5D0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pContext, void* pfnCallback, int nFlag);
+int sub_0000000140CC8570(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nMaxDistance);   // 0x0000000140CC8570
+
+inline int UNITS_GetClassId(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return -1;
+    return pUnit->dwClassId;
+}
+
+inline int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
+{
+    return pRoom->data->pLevel->nLevelId;
+}
+
+inline int MONSTERS_TestModeFlag2(unsigned char nVersion, int nClassId)
+{
+    Record_1400670E0* pRecord = sub_00000001400670E0(nVersion, nClassId);
+    if (!pRecord)
+        return 0;
+    return pRecord->nFlags3C & 2;
+}
+
+inline int MONSTERS_TestStatsFlag4(unsigned char nVersion, int nClassId)
+{
+    Linked_140067150* pRecord = sub_00000001403A83B0(nVersion, nClassId);
+    if (!pRecord)
+        return 0;
+    return pRecord->aModeBits[0] & 4;
+}
+
+// What a monster does before its own AI: a taunt, a special walk when its target is farther than the level's limit,
+// or another target.
+// 0x0000000140CC17A0
+int AITHINK_HandleMonsterAiPreActions(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
+{
+    if (!pAiTickParam->pTarget)
+        return 0;
+    if (sub_0000000140CC1300(pGame, pUnit, pAiTickParam))
+        return 1;
+    if (sub_00000001403F6810(pGame, pUnit, pAiTickParam))
+        return 1;
+    if (!MONSTERS_TestModeFlag2(pGame->nItemsTxtVersion, UNITS_GetClassId(pUnit)))
+        return 0;
+    if (!MONSTERS_TestStatsFlag4(pGame->nItemsTxtVersion, UNITS_GetClassId(pUnit)))
+        return 0;
+    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    if (!pRoom)
+        return 0;
+    const unsigned int nMonSpcWalk = sub_0000000140257E10(pGame->nItemsTxtVersion, DUNGEON_GetLevelIdFromRoom(pRoom))->nMonSpcWalk;
+    if (nMonSpcWalk == 0 || static_cast<unsigned int>(pAiTickParam->nTargetDistance) <= nMonSpcWalk)
+        return 0;
+    D2UnitStrc* pTarget = pAiTickParam->pTarget;
+    if (sub_0000000140E902B0(pUnit, pTarget))
+        return 0;
+    AiTacticsTargetSearch tSearch;
+    tSearch.pTarget = nullptr;
+    tSearch.nDistance = 0x7FFFFFFF;
+    tSearch.pExcludedUnit = pTarget;
+    sub_00000001403BC5D0(pGame, pUnit, &tSearch, nullptr, 9);
+    if (!tSearch.pTarget)
+    {
+        sub_0000000140CC8570((D2GameStrc*)pGame, (D2UnitStrc*)pUnit, 4);
+        return 1;
+    }
+    pAiTickParam->pTarget = tSearch.pTarget;
+    pAiTickParam->nTargetDistance = tSearch.nDistance;
+    return 0;
+}

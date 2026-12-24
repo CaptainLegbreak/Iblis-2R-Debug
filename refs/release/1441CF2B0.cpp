@@ -1,0 +1,61 @@
+// Starting point from Iblis-2R, Release 0x140D83850 (another build of the same source): right about what the function does, not about Debug's exact form.
+typedef unsigned long long size_t;
+typedef int (*ReadFn_140D83460)(void* pDest, size_t* pSize, void* pUser);
+
+// A big-endian bit reader's word buffer.
+struct BitReader_140D83460
+{
+    unsigned int* pWords;                   // 0x00
+    unsigned int nCapacity;                 // 0x08, in words
+    unsigned int nWords;                    // 0x0C, whole words held
+    unsigned int nTailBytes;                // 0x10, bytes of a partial word after them
+    unsigned int nConsumed;                 // 0x14, words already read
+    unsigned int nBitsInWord;               // 0x18, bits still to read in the current word
+    char unk1C[0x28 - 0x1C];
+    ReadFn_140D83460 pfnRead;               // 0x28
+    void* pUser;                            // 0x30
+};
+
+int sub_00000001441D02E0(BitReader_140D83460* pReader);   // 0x00000001441D02E0
+int sub_00000001441CECB0(BitReader_140D83460* pReader, unsigned int* pValue, unsigned int nBits);   // 0x00000001441CECB0
+
+// Skips bytes: byte by byte until word-aligned, then whole words at a time (refilling as needed) and the rest byte by
+// byte; 0 when the input runs out.
+// 0x00000001441CF2B0
+int sub_00000001441CF2B0(BitReader_140D83460* pReader, unsigned int nBytes)
+{
+    unsigned int nValue;
+    while (nBytes)
+    {
+        if (!pReader->nBitsInWord)
+        {
+            if (nBytes >= 4)
+            {
+                do
+                {
+                    if (pReader->nConsumed < pReader->nWords)
+                    {
+                        pReader->nConsumed++;
+                        nBytes -= 4;
+                    }
+                    else if (!sub_00000001441D02E0(pReader))
+                    {
+                        return 0;
+                    }
+                } while (nBytes >= 4);
+                if (!nBytes)
+                    return 1;
+            }
+            do
+            {
+                if (!sub_00000001441CECB0(pReader, &nValue, 8))
+                    return 0;
+            } while (--nBytes);
+            return 1;
+        }
+        if (!sub_00000001441CECB0(pReader, &nValue, 8))
+            return 0;
+        --nBytes;
+    }
+    return 1;
+}

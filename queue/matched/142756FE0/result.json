@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142756FE0",
+ "target": "sub_0000000140FF6AB0",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140FF6AB0",
+ "functions_verified": [
+  "0x0000000142756FE0"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

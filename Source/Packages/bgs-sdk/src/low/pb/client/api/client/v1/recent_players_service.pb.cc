@@ -1,0 +1,46 @@
+// Source/Packages/bgs-sdk/src/low/pb/client/api/client/v1/recent_players_service.pb.cc
+// D2R 91923 Debug - 14 functions, 4,454 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000144E0D090
+// sub_0000000144E0D090 - 938 bytes
+
+// 0x0000000144E0E4B0
+// sub_0000000144E0E4B0 - 232 bytes
+
+// 0x0000000144E0EB50
+// sub_0000000144E0EB50 - 248 bytes
+
+// 0x0000000144E0ECA0
+// sub_0000000144E0ECA0 - 333 bytes
+
+// 0x0000000144E0F520
+// sub_0000000144E0F520 - 248 bytes
+
+// 0x0000000144E0F670
+// sub_0000000144E0F670 - 232 bytes
+
+// 0x0000000144E0FCD0
+// sub_0000000144E0FCD0 - 248 bytes
+
+// 0x0000000144E0FE20
+// sub_0000000144E0FE20 - 232 bytes
+
+// 0x0000000144E104C0
+// sub_0000000144E104C0 - 248 bytes
+
+// 0x0000000144E10610
+// sub_0000000144E10610 - 333 bytes
+
+// 0x0000000144E10ED0
+// sub_0000000144E10ED0 - 248 bytes
+
+// 0x0000000144E11020
+// sub_0000000144E11020 - 333 bytes
+
+// 0x0000000144E118E0
+// sub_0000000144E118E0 - 248 bytes
+
+// 0x0000000144E11A30
+// sub_0000000144E11A30 - 333 bytes

@@ -1,0 +1,6 @@
+// Starting point from Iblis-2R, Release 0x140B57440 (another build of the same source): right about what the function does, not about Debug's exact form.
+extern unsigned g_00000001415C6300[16];
+// Blizzard seed/hash algorithm; actual table and case/path-normalization retained. No original source identity asserted.
+static inline void Step_BD20F0(unsigned value,unsigned&hash,unsigned&seed){unsigned digit=g_00000001415C6300[value>>4]-g_00000001415C6300[value&15];hash=digit^(seed+hash);unsigned carried=seed*33+value;seed=hash+3+carried;}
+// 0x00000001434F9730
+unsigned sub_00000001434F9730(const unsigned char*text,unsigned char flags){unsigned hash=0x7fed7fed,seed=0xeeeeeeee;unsigned ch=*text++;if(flags&1){for(;ch;ch=*text++){Step_BD20F0(ch,hash,seed);}return hash?hash:1;}else{for(;ch;ch=*text++){unsigned value=ch;if(value-'a'<=25)value-=32;if(value=='/')value='\\';Step_BD20F0(value,hash,seed);}}return hash?hash:1;}

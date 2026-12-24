@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014033A8A0",
+ "target": "Owner_140AAD6B0::~Owner_140AAD6B0",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140AAD6B0",
+ "functions_verified": [
+  "0x000000014033A8A0"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

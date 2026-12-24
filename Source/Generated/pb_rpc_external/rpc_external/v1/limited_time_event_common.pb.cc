@@ -1,0 +1,49 @@
+// Source/Generated/pb_rpc_external/rpc_external/v1/limited_time_event_common.pb.cc
+// D2R 91923 Debug - 15 functions, 6,652 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000145683EF0
+// sub_0000000145683EF0 - 670 bytes
+
+// 0x00000001456841A0
+// sub_00000001456841A0 - 1223 bytes
+
+// 0x0000000145684670
+// sub_0000000145684670 - 480 bytes
+
+// 0x0000000145684860
+// sub_0000000145684860 - 1532 bytes
+
+// 0x00000001456851B0
+// sub_00000001456851B0 - 248 bytes
+
+// 0x0000000145685300
+// sub_0000000145685300 - 353 bytes
+
+// 0x0000000145685E60
+// sub_0000000145685E60 - 425 bytes
+
+// 0x0000000145686010
+// sub_0000000145686010 - 79 bytes
+
+// 0x0000000145686080
+// classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifier::ByteSize - 258 bytes
+
+// 0x0000000145686190
+// sub_0000000145686190 - 520 bytes
+
+// 0x0000000145686560
+// sub_0000000145686560 - 73 bytes
+
+// 0x0000000145686670
+// sub_0000000145686670 - 129 bytes
+
+// 0x0000000145686700
+// sub_0000000145686700 - 54 bytes
+
+// 0x0000000145686A20
+// sub_0000000145686A20 - 248 bytes
+
+// 0x0000000145686B70
+// sub_0000000145686B70 - 360 bytes

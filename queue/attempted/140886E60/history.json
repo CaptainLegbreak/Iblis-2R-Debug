@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "carry-over",
+  "contributor": "claude-cloud-c1",
+  "claimed": "",
+  "released": "2026-12-24 22:18:30Z",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "std::_W::?$_Yarn::~?$_Yarn+0xf: std::_W::?$_Yarn::_Tidy is marked 0x140889a80 but the original uses 0x140889ad0",
+  "best": true,
+  "reason": "carried over from Iblis-2R 0x140751660: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: std::_W::?$_Yarn::~?$_Yarn+0xf: std::_W::?$_Yarn::_Tidy is marked 0x140889a80 but the original uses 0x140889ad0"
+ }
+]

@@ -1,0 +1,28 @@
+// Source/D2Client/UI/LootFilterParser.cpp
+// D2R 91923 Debug - 8 functions, 5,600 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001406F3B50
+// sub_00000001406F3B50 - 245 bytes
+
+// 0x00000001406F3C50
+// sub_00000001406F3C50 - 652 bytes
+
+// 0x00000001406F3EF0
+// sub_00000001406F3EF0 - 2969 bytes
+
+// 0x00000001406F4A90
+// sub_00000001406F4A90 - 440 bytes
+
+// 0x00000001406F68E0
+// sub_00000001406F68E0 - 356 bytes
+
+// 0x00000001406F7010
+// sub_00000001406F7010 - 486 bytes
+
+// 0x00000001406F79B0
+// sub_00000001406F79B0 - 222 bytes
+
+// 0x00000001406F8890
+// sub_00000001406F8890 - 230 bytes

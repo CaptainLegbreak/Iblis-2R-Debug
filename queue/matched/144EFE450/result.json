@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144EFE450",
+ "target": "sub_000000014123EF70",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
+ "attempts": 3,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x14123EF70",
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000144EFE450",
+  "0x0000000144EFF300",
+  "0x0000000144EFF3F0",
+  "0x0000000144EFF4E0",
+  "0x0000000144EFF540",
+  "0x0000000144EFF930"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

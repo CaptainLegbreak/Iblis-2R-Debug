@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014041DEA0",
+ "target": "thunk:vdtor:Object_140EC4DA0",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140EC4DA0",
+ "functions_verified": [
+  "0x000000014041DEA0"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

@@ -1,0 +1,12 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014089E450",
+ "target": "SKILLDESC_CltDoMissileScatterAtTarget",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x1401B5800",
+ "verified": "2026-12-24 22:27:26"
+}

@@ -1,0 +1,36 @@
+# The Debug build of 91923
+
+Blizzard released Diablo II: Resurrected 91923 (patch 3.1.1) in several builds of the same source on the same day, and replaced it soon after.
+
+| Build | What it is | Used for |
+|---|---|---|
+| **Debug** | `/Od`, nothing inlined, every assert, no protection | this project |
+| ReleaseAssert | `/O2`, no link-time code generation, asserts kept | the second check (`tools/optcheck.py`) |
+| Profile | optimized as Release is, with profiler records | names |
+| Release | `/O2`, link-time and profile-guided optimization | [Iblis-2R](https://github.com/CaptainLegbreak/Iblis-2R) |
+| ReleaseAntiCheat | Release, protected | not used |
+
+The program: `d2r91923-debug.exe`, 170,663,424 bytes, sha256 `1785a2d372fbfbb04aa158d50984ddf03140bcd8e7adfa1e92f3b9c76cabd50a`.
+
+## What the survey found (`tools/survey.py`)
+
+- 508,788 functions, 70 MB of code. 98,068 different pieces of code once addresses are masked, 41 MB. One of each is a target; the others are listed in `build/copies.json`.
+- The linker's jump table: 398,731 five-byte jumps at the start of `.text`, one per function. Calls and pointers go through it. The tools always give the function's own address.
+- Source files: asserts and `__FILE__` name 2,120 files, and an object's functions stay together, so a function between two of one file is that file's.
+- Third-party code, 24,000 targets, is left out: PopcornFX, Granny, FMOD, protobuf, Botan, NVIDIA NGX and the Microsoft runtime. Blizzard's own packages (bc, blz, tact, casc,
+  prism, bgs-sdk, Domino) are targets.
+- 976 functions have Blizzard's name, most with the full prototype, from the profiler's records (`names.csv`, evidence `blizzard-profiler`; the note has the prototype).
+
+## What came over from the other projects (2026-12-24)
+
+All 46,903 solved sources of Iblis-2R (Release) and Iblis-Resurrected (ReleaseAssert) were compiled with Debug's switches and looked up in the program by their code.
+
+- 12,210 give code the Debug program has. They come to 3,148 different pieces: 1,788 passed the full comparison and are verified; in the others something the function uses still
+  differs, and they are in the queue as first picks.
+- 4,681 more have a known counterpart here with another form. Their sources, with the addresses moved, are in `refs/release/`.
+- Names carried over only where the code was the same. A pairing by calls alone is a hint in the `note` column.
+
+## Limits
+
+- A Debug match says nothing about the order or register choice of the optimized builds. In a trial of 15 functions, 13 sources that matched Debug also matched ReleaseAssert byte for byte.
+- Later patches have no Debug build. Their changes have to be read from optimized code.

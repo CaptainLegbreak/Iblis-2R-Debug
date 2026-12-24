@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144F65880",
+ "target": "_pcre_xclass",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x141262370",
+ "functions_verified": [
+  "0x0000000144F65880"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

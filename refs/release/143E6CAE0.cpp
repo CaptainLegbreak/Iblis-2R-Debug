@@ -1,0 +1,66 @@
+// Starting point from Iblis-2R, Release 0x140C0B170 (another build of the same source): right about what the function does, not about Debug's exact form.
+struct _RTL_SRWLOCK { void* Ptr; };
+extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
+extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
+
+struct Manager;
+struct Registry_140B8B7B0;
+Registry_140B8B7B0* sub_000000014168C990();   // 0x000000014168C990
+
+struct Slot
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Reset();
+};
+
+void sub_0000000140BFDD10(void* pPool, Slot* pSlot);
+
+struct RingSlot_140C0B170 : Slot
+{
+    unsigned char aUnk08[0xA8 - 8];
+    unsigned int nState;                    // 0xA8
+    unsigned int nUnknown;
+};
+
+struct SlotArray_140C0B230
+{
+    RingSlot_140C0B170* pSlots;
+    unsigned long long nCount;
+};
+
+void sub_0000000140C17050(SlotArray_140C0B230* pArray, unsigned long long nCount);
+
+struct Ring_140C0B170
+{
+    void* pUnknown;
+    SlotArray_140C0B230 tSlots;
+    unsigned char aUnk18[0x700 - 0x18];
+    unsigned long long nCurrent;
+    unsigned long long nNext;
+    _RTL_SRWLOCK tLock;
+};
+
+// Return the current slot to the pool, reset it, and advance unless the ring is empty.
+// 0x0000000143E6CAE0
+void sub_0000000143E6CAE0(Ring_140C0B170* pRing)
+{
+    AcquireSRWLockExclusive(&pRing->tLock);
+    if (!pRing->tSlots.nCount)
+        sub_0000000140C17050(&pRing->tSlots, 10);
+
+    RingSlot_140C0B170* pSlot = &pRing->tSlots.pSlots[pRing->nCurrent];
+    sub_0000000140BFDD10(reinterpret_cast<char*>(((Manager*)sub_000000014168C990())) + 0x508778, pSlot);
+    pSlot->nState = 0;
+    pSlot->Reset();
+
+    if (pRing->nCurrent != pRing->nNext)
+    {
+        unsigned long long nIndex = 0;
+        if (pRing->tSlots.nCount != 1)
+            nIndex = (pRing->nCurrent + 1) % pRing->tSlots.nCount;
+        pRing->nCurrent = nIndex;
+    }
+    ReleaseSRWLockExclusive(&pRing->tLock);
+}

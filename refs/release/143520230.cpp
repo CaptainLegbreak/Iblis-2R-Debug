@@ -1,0 +1,49 @@
+// Starting point from Iblis-2R, Release 0x140AAFC00 (another build of the same source): right about what the function does, not about Debug's exact form.
+// Reads *pSize bytes from the file's current position into the buffer; on success the position moves on by the size
+// and true comes back, otherwise the error is logged with the file's name and false comes back.
+void sub_0000000140B57020(const char* szCategory, int nLevel, const char* szFunction, int nLine, const char* szFormat, ...);
+void sub_0000000143549A30(void* pState, void* pResult);   // 0x0000000143549A30
+void* sub_000000014352B490(void* pTact, const char* szName, void* pBuffer, unsigned int nOffset, unsigned int nSize, void* p6, void* p7, unsigned char nFlags, int nMode);   // 0x000000014352B490
+
+// the error names
+extern const char* g_0000000141C2D480[];
+
+struct Tracker_140B29E90
+{
+    void* p00;                              // 0x00
+    char tState[1];                         // 0x08
+};
+
+struct FileTact_140AAFC00
+{
+    void* pVtbl;                            // 0x000
+    const char* szName;                     // 0x008
+    char unk0x010[0x130 - 0x10];
+    bool bRaw;                              // 0x130
+    char unk0x131[7];
+    Tracker_140B29E90* pTracker;            // 0x138
+    char unk0x140[8];
+    unsigned long long nPosition;           // 0x148
+
+    bool Read(void* pBuffer, unsigned long long* pSize);
+};
+
+// 0x0000000143520230
+bool FileTact_140AAFC00::Read(void* pBuffer, unsigned long long* pSize)
+{
+    void* pOp = sub_000000014352B490(pTracker, szName, pBuffer, (unsigned int)nPosition, (unsigned int)*pSize, nullptr, nullptr, 3, bRaw ? 0 : 4);
+    unsigned char nError;
+    if (!pTracker)
+    {
+        sub_0000000140B57020("tact", 4, "<>", 0, "Unable to get the result of async op. Invalid tact instance.");
+        nError = 3;
+    }
+    else
+        nError = ((unsigned char (*)(void*, void*))sub_0000000143549A30)(pTracker->tState, pOp);
+    if (nError)
+    {
+        return false;
+    }
+    nPosition += *pSize;
+    return true;
+}

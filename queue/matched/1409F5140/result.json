@@ -1,0 +1,16 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409F5140",
+ "target": "UNITS_GetTimestamp",
+ "contributor": "esk",
+ "chat": "res-1sjt",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-Resurrected 0x14034B990",
+ "functions_verified": [
+  "0x00000001409F5140",
+  "0x0000000140A068F0"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

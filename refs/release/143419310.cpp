@@ -1,0 +1,26 @@
+// Starting point from Iblis-2R, Release 0x140A650E0 (another build of the same source): right about what the function does, not about Debug's exact form.
+struct Text_140A650E0
+{
+    char pad0[0x8];
+    unsigned int nFlags;    // 0x08
+    char padC[0x48 - 0xC];
+    const char* pData;      // 0x48
+    char pad50[0x78 - 0x50];
+    int nLength;            // 0x78
+    int nOffset;            // 0x7C
+};
+
+// 0x0000000143419310
+long long sub_0000000143419310(Text_140A650E0* pText)
+{
+    if (pText->nLength < 0)
+    {
+        const char* pEnd = pText->pData + pText->nOffset;
+        while (*pEnd)
+            ++pEnd;
+        int nClamped = (pEnd - pText->pData) < 0x7FFFFFFF ? (int)(pEnd - pText->pData) : 0x7FFFFFFF;
+        pText->nFlags &= ~2u;
+        pText->nLength = nClamped;
+    }
+    return pText->nLength;
+}

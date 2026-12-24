@@ -1,0 +1,46 @@
+// Source/Generated/pb_rpc_external/rpc_external/header.pb.cc
+// D2R 91923 Debug - 14 functions, 2,972 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001453C6280
+// sub_00000001453C6280 - 634 bytes
+
+// 0x00000001453C6760
+// sub_00000001453C6760 - 93 bytes
+
+// 0x00000001453C68A0
+// sub_00000001453C68A0 - 232 bytes
+
+// 0x00000001453C6990
+// sub_00000001453C6990 - 57 bytes
+
+// 0x00000001453C69E0
+// sub_00000001453C69E0 - 71 bytes
+
+// 0x00000001453C6A30
+// sub_00000001453C6A30 - 206 bytes
+
+// 0x00000001453C6B10
+// sub_00000001453C6B10 - 84 bytes
+
+// 0x00000001453C6B70
+// sub_00000001453C6B70 - 51 bytes
+
+// 0x00000001453C6BD0
+// sub_00000001453C6BD0 - 22 bytes
+
+// 0x00000001453C6BF0
+// sub_00000001453C6BF0 - 54 bytes
+
+// 0x00000001453C6EC0
+// sub_00000001453C6EC0 - 232 bytes
+
+// 0x00000001453C74E0
+// sub_00000001453C74E0 - 232 bytes
+
+// 0x00000001453C79C0
+// sub_00000001453C79C0 - 351 bytes
+
+// 0x00000001453C7C00
+// sub_00000001453C7C00 - 653 bytes

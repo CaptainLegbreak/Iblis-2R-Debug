@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014061C200",
+ "target": "MISSILE_FreeMissileUnit",
+ "contributor": "legbreak",
+ "chat": "res-vtvr",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-Resurrected 0x1401B9ED0",
+ "functions_verified": [
+  "0x000000014061C200"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

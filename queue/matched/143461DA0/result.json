@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143461DA0",
+ "target": "Owner_140A79E70::Reset",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140A79E70",
+ "functions_verified": [
+  "0x0000000143461DA0"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

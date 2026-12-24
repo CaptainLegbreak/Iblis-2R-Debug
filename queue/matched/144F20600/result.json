@@ -1,0 +1,16 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144F20600",
+ "target": "auto_possessify",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x14124A4E0",
+ "functions_verified": [
+  "0x0000000144F1D6B0",
+  "0x0000000144F20600"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

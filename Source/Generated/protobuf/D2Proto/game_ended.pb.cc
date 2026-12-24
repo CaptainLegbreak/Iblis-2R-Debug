@@ -1,0 +1,34 @@
+// Source/Generated/protobuf/D2Proto/game_ended.pb.cc
+// D2R 91923 Debug - 10 functions, 3,489 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143BE71D0
+// sub_0000000143BE71D0 - 553 bytes
+
+// 0x0000000143BE7400
+// sub_0000000143BE7400 - 745 bytes
+
+// 0x0000000143BE7AD0
+// sub_0000000143BE7AD0 - 248 bytes
+
+// 0x0000000143BE7C20
+// sub_0000000143BE7C20 - 311 bytes
+
+// 0x0000000143BE8180
+// sub_0000000143BE8180 - 88 bytes
+
+// 0x0000000143BE81E0
+// sub_0000000143BE81E0 - 83 bytes
+
+// 0x0000000143BE8240
+// sub_0000000143BE8240 - 108 bytes
+
+// 0x0000000143BE8310
+// sub_0000000143BE8310 - 335 bytes
+
+// 0x0000000143BE8520
+// sub_0000000143BE8520 - 248 bytes
+
+// 0x0000000143BE8670
+// sub_0000000143BE8670 - 770 bytes

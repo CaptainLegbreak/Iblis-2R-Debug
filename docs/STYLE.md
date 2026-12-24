@@ -1,0 +1,25 @@
+# Writing it the way Blizzard did
+
+In Debug the original's form is visible, so the rule is simple: write what is there.
+
+## Names
+
+- **An assert's text is Blizzard's source.** The names in it are real: use them for parameters, locals, members, enums and macros.
+- Otherwise the name `names.csv` gives. Its `source` column says how good it is: `blizzard` (records and symbols), `library`, `d2moo` (community), `inferred` (ours),
+  `placeholder` (`sub_<VA>`).
+- Blizzard's habits in this code: functions are `UnitGetType`, `StatListSetStat`, `InventoryPlaceItem` (subject first); file-local ones start with `s` (`sInventoryGetGrid`); handles
+  are `hUnit`, `hItem`, `hInventory`; pointers `ptUnit`, `ptGame`, `ptSkill` or `pInventory`; globals `gt...`, `sgpt...`; booleans `b...`; counts and ids `n...`, `dw...`; enums `e...` with
+  values like `UNIT_PLAYER`. A name you make up follows them and is `inferred`.
+- Classic names (`UNITS_GetRoom`, `STATLIST_...`) are the community's. Replace one when an assert or a record shows the real one.
+
+## Shape
+
+- One statement for one thing the code does. A value kept in the frame is a named local, a repeated check is an assert and an `if`.
+- Call helpers; don't write their bodies into the caller. A helper you define is compared, so it is as real as the function.
+- `UnitHandle` and `Unit*` are different in Blizzard's source: a function takes a handle, checks it, and copies it to a pointer.
+- One definition per struct, with the members and offsets of `Source/Include/D2R/Structs.h`. Name the gaps `_unk0x<offset>`.
+- No unused declarations, no casts the code doesn't need, nothing that is there only to move bytes. If a match needs something odd, the source isn't found yet: say so in a comment.
+
+## Files
+
+`D:\...\Source\D2Common\src\Inventory\Inventory.cpp` is `Source/D2Common/Inventory/Inventory.cpp`; a package's `package_cache/tact/3.5.20/src/x.cpp` is `Source/Packages/tact/src/x.cpp`.

@@ -1,0 +1,16 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014533B280",
+ "target": "handle_browse_response",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x141324430",
+ "functions_verified": [
+  "0x000000014533B280",
+  "0x000000014533D210"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

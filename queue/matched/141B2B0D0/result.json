@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141B2B0D0",
+ "target": "Object_140E89FC0::~Object_140E89FC0",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140E89FC0",
+ "functions_verified": [
+  "0x0000000141B2B0D0"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

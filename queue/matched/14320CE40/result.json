@@ -1,0 +1,16 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014320CE40",
+ "target": "sub_00000001409A1100",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 11,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x1409A1100",
+ "functions_verified": [
+  "0x00000001431FBA20",
+  "0x000000014320CE40"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

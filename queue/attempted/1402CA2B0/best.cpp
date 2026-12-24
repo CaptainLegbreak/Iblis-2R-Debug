@@ -1,0 +1,8 @@
+extern char g_0000000145F9D230[];   // 0x0000000145F9D230
+void sub_000000014159EFE0(const char* szFormat, ...);   // 0x000000014159EFE0
+
+// 0x00000001402CA2B0
+void sub_00000001402CA2B0()
+{
+    sub_000000014159EFE0("Working in: %s", g_0000000145F9D230);
+}

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "carry-over",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 22:18:30Z",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "bgs::protocol::channel::v1::ChannelId::has_host: 1 byte(s) differ, first at +0x1d: ours 02 85 c0 74 09 c7 04 24 / original 01 85 c0 74 09 c7 04 24",
+  "best": true,
+  "reason": "carried over from Iblis-2R 0x1411EC310: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::channel::v1::ChannelId::has_host: 1 byte(s) differ, first at +0x1d: ours 02 85 c0 74 09 c7 04 24 / original 01 85 c0 74 09 c7 04 24"
+ }
+]

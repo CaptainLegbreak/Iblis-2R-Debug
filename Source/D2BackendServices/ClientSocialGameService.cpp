@@ -1,0 +1,37 @@
+// Source/D2BackendServices/ClientSocialGameService.cpp
+// D2R 91923 Debug - 11 functions, 2,496 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143D0BED0
+// sub_0000000143D0BED0 - 570 bytes
+
+// 0x0000000143D0C110
+// sub_0000000143D0C110 - 166 bytes
+
+// 0x0000000143D0C1C0
+// sub_0000000143D0C1C0 - 162 bytes
+
+// 0x0000000143D0C270
+// sub_0000000143D0C270 - 18 bytes
+
+// 0x0000000143D0C290
+// sub_0000000143D0C290 - 921 bytes
+
+// 0x0000000143D0C630
+// sub_0000000143D0C630 - 196 bytes
+
+// 0x0000000143D0C700
+// sub_0000000143D0C700 - 77 bytes
+
+// 0x0000000143D0C760
+// sub_0000000143D0C760 - 18 bytes
+
+// 0x0000000143D0C780
+// sub_0000000143D0C780 - 61 bytes
+
+// 0x0000000143D0CD40
+// sub_0000000143D0CD40 - 126 bytes
+
+// 0x0000000143D0CDE0
+// sub_0000000143D0CDE0 - 181 bytes

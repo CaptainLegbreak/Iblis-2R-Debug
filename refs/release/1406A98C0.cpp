@@ -1,0 +1,68 @@
+// Starting point from Iblis-2R, Release 0x14015E490 (another build of the same source): right about what the function does, not about Debug's exact form.
+// Trade screen: reads the trade state; when either side has something to show, sets the trade-pending timer (10 s
+// from now) and flashes the two UI flags on, then off; when the read fails, resets the trade screen.
+extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
+
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlign);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+__declspec(noalias) IAllocator_415AEB00* sub_00000001436E8960();   // 0x00000001436E8960
+
+// A growable array; the top bit of the capacity is set while the memory is not its own.
+struct Array_14015E490
+{
+    void* pData;                            // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity : 63;      // 0x10
+    unsigned long long bNotOwned : 1;
+
+    Array_14015E490() : pData(nullptr), nSize(0), nCapacity(0), bNotOwned(0) {}
+    ~Array_14015E490()
+    {
+        if (!bNotOwned)
+            sub_00000001436E8960()->Free(pData);
+    }
+};
+
+struct TradeState_14015E490
+{
+    bool bMine;                             // 0x00
+    bool bOther;                            // 0x01
+    bool bChanged;                          // 0x02
+};
+
+__declspec(noalias) void sub_000000014015C610(Array_14015E490* pItems);
+__declspec(noalias) bool sub_000000014015BA30(TradeState_14015E490* pState, Array_14015E490* pItems);
+__declspec(noalias) void sub_000000014015B990();
+__declspec(noalias) void sub_00000001400DCEF0(void*, unsigned long long, bool*);
+extern void* g_0000000141E076B0;
+extern int g_0000000141DEBE34;
+
+// 0x00000001406A98C0
+void sub_00000001406A98C0()
+{
+    TradeState_14015E490 tState;
+    tState.bMine = false;
+    tState.bOther = false;
+    tState.bChanged = false;
+    Array_14015E490 tItems;
+    sub_000000014015C610(&tItems);
+    if (sub_000000014015BA30(&tState, &tItems))
+    {
+        if (tState.bMine || tState.bChanged)
+        {
+            g_0000000141DEBE34 = GetTickCount() + 10000;
+            tState.bMine = true;
+            sub_00000001400DCEF0(g_0000000141E076B0, 0x92290AB1A63553B9ull, &tState.bMine);
+            tState.bMine = false;
+            sub_00000001400DCEF0(g_0000000141E076B0, 0x69D7B777A08F2E84ull, &tState.bMine);
+        }
+    }
+    else
+        sub_000000014015B990();
+}

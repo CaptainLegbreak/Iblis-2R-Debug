@@ -1,0 +1,3 @@
+extern char g_0000000149C74490[];   // 0x0000000149C74490
+// 0x0000000143AE6A70
+char* sub_0000000143AE6A70(unsigned int x) { return g_0000000149C74490 + 0x58ull * x; }

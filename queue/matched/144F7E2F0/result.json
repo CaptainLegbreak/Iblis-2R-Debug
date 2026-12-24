@@ -1,0 +1,20 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144F7E2F0",
+ "target": "scan_prefix",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x14126DAB0",
+ "functions_verified": [
+  "0x0000000144F74CC0",
+  "0x0000000144F7A970",
+  "0x0000000144F7AC60",
+  "0x0000000144F7B750",
+  "0x0000000144F7E1F0",
+  "0x0000000144F7E2F0"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

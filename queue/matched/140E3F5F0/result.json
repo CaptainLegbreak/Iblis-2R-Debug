@@ -1,0 +1,12 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E3F5F0",
+ "target": "SKILLS_SrvDo074_DoubleThrow",
+ "contributor": "claude",
+ "chat": "res-krlc",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-Resurrected 0x140567A20",
+ "verified": "2026-12-24 22:27:26"
+}

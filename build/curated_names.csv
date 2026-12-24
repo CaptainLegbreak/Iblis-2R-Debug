@@ -1,0 +1,3 @@
+address,name,source,evidence,module,file,note
+0x0000000140335770,D2_ReportAssert,inferred,every assert calls it,,,Source/Include/D2Assert.h
+0x0000000140366150,D2_ReportAssertMessage,inferred,asserts with a message call it,,,Source/Include/D2Assert.h

@@ -1,0 +1,31 @@
+// Source/D2BackendServices/D2FriendsService.cpp
+// D2R 91923 Debug - 9 functions, 3,011 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143C538E0
+// sub_0000000143C538E0 - 153 bytes
+
+// 0x0000000143C539B0
+// sub_0000000143C539B0 - 702 bytes
+
+// 0x0000000143C53C80
+// sub_0000000143C53C80 - 614 bytes
+
+// 0x0000000143C53EF0
+// sub_0000000143C53EF0 - 699 bytes
+
+// 0x0000000143C541C0
+// sub_0000000143C541C0 - 391 bytes
+
+// 0x0000000143C54350
+// sub_0000000143C54350 - 45 bytes
+
+// 0x0000000143C54390
+// sub_0000000143C54390 - 206 bytes
+
+// 0x0000000143C54550
+// sub_0000000143C54550 - 43 bytes
+
+// 0x0000000143C54590
+// sub_0000000143C54590 - 158 bytes

@@ -1,0 +1,17 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142092E10",
+ "target": "Owner_14078EF20::sub_000000014078EF20",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x14078EF20",
+ "functions_verified": [
+  "0x00000001414C1D70",
+  "0x00000001414C4120",
+  "0x0000000142092E10"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

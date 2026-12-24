@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BB2280",
+ "target": "PLRMSGCHEATS_CheatEar",
+ "contributor": "legbreak",
+ "chat": "res-vtvr",
+ "attempts": 2,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-Resurrected 0x140411320",
+ "functions_verified": [
+  "0x0000000140BB2280"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

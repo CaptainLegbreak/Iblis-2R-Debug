@@ -1,0 +1,40 @@
+// Source/Fog/FileWatch.cpp
+// D2R 91923 Debug - 12 functions, 3,996 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001419F5300
+// UpdateFileWatch - 1544 bytes
+
+// 0x00000001419F5930
+// sub_00000001419F5930 - 129 bytes
+
+// 0x00000001419F59C0
+// sub_00000001419F59C0 - 97 bytes
+
+// 0x00000001419F6850
+// sub_00000001419F6850 - 155 bytes
+
+// 0x00000001419F6920
+// sub_00000001419F6920 - 644 bytes
+
+// 0x00000001419F6C50
+// sub_00000001419F6C50 - 342 bytes
+
+// 0x00000001419F76C0
+// sub_00000001419F76C0 - 124 bytes
+
+// 0x00000001419F7760
+// sub_00000001419F7760 - 66 bytes
+
+// 0x00000001419F77C0
+// sub_00000001419F77C0 - 124 bytes
+
+// 0x00000001419F7860
+// sub_00000001419F7860 - 66 bytes
+
+// 0x00000001419F7A20
+// sub_00000001419F7A20 - 61 bytes
+
+// 0x00000001419F7D50
+// sub_00000001419F7D50 - 644 bytes

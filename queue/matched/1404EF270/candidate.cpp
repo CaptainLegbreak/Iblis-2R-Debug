@@ -1,0 +1,12 @@
+struct Big_1404B9F90 { char data[0x40]; };
+struct Obj_1404B9F90
+{
+    Big_1404B9F90 sub_00000001404EFD40() const;   // 0x00000001404EFD40
+    Big_1404B9F90 sub_00000001404EF270() const;
+};
+
+// 0x00000001404EF270
+Big_1404B9F90 Obj_1404B9F90::sub_00000001404EF270() const
+{
+    return sub_00000001404EFD40();
+}

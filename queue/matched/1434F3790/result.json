@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001434F3790",
+ "target": "sub_0000000140AA3080",
+ "contributor": "claude-lane6",
+ "chat": "2r-zsni",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140AA3080",
+ "functions_verified": [
+  "0x00000001434F3790"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

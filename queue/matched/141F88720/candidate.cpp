@@ -1,0 +1,11 @@
+void sub_0000000141F87B80(void* pObject);   // 0x0000000141F87B80
+void sub_0000000141F87D40(void* pObject);   // 0x0000000141F87D40
+void sub_0000000141BF8270(void* pObject);   // 0x0000000141BF8270
+
+// 0x0000000141F88720
+void sub_0000000141F88720(void* pObject)
+{
+    sub_0000000141F87B80(pObject);
+    sub_0000000141F87D40(pObject);
+    sub_0000000141BF8270(pObject);
+}

@@ -1,0 +1,34 @@
+// Source/Packages/tact/src/read_queue.cpp
+// D2R 91923 Debug - 10 functions, 3,105 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014354BF10
+// sub_000000014354BF10 - 1498 bytes
+
+// 0x000000014354C4F0
+// sub_000000014354C4F0 - 63 bytes
+
+// 0x000000014354CBD0
+// sub_000000014354CBD0 - 557 bytes
+
+// 0x000000014354CE90
+// sub_000000014354CE90 - 155 bytes
+
+// 0x000000014354CF60
+// sub_000000014354CF60 - 587 bytes
+
+// 0x000000014354D430
+// sub_000000014354D430 - 39 bytes
+
+// 0x000000014354D4F0
+// sub_000000014354D4F0 - 89 bytes
+
+// 0x000000014354D710
+// sub_000000014354D710 - 33 bytes
+
+// 0x000000014354D850
+// sub_000000014354D850 - 48 bytes
+
+// 0x000000014354D9D0
+// sub_000000014354D9D0 - 36 bytes

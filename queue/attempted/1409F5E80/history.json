@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "carry-over",
+  "contributor": "esk",
+  "claimed": "",
+  "released": "2026-12-24 22:18:30Z",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "Z:\\home\\claude\\iblis-dbg\\Source\\Include\\D2R/Structs.h(35231): error C2011: 'Array_140207610': 'struct' type redefinition Z:\\home\\claude\\iblis-dbg\\Source\\Include\\D2R/Structs.h(35842): error C2011: 'Array_14005E9D0': 'struct' type redefinition",
+  "best": true,
+  "reason": "carried over from Iblis-Resurrected 0x14034D8C0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Z:\\home\\claude\\iblis-dbg\\Source\\Include\\D2R/Structs.h(35231): error C2011: 'Array_140207610': 'struct' type redefinition Z:\\home\\claude\\iblis-dbg\\Source\\Include\\D2R/Structs.h(35842): error C2011: 'Arr"
+ }
+]

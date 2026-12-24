@@ -1,0 +1,40 @@
+// Source/Packages/tact/src/container/static_container.cpp
+// D2R 91923 Debug - 12 functions, 2,829 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001435B1FE0
+// sub_00000001435B1FE0 - 387 bytes
+
+// 0x00000001435B21A0
+// sub_00000001435B21A0 - 8 bytes
+
+// 0x00000001435B21C0
+// sub_00000001435B21C0 - 140 bytes
+
+// 0x00000001435B2260
+// sub_00000001435B2260 - 62 bytes
+
+// 0x00000001435B2300
+// sub_00000001435B2300 - 215 bytes
+
+// 0x00000001435B23E0
+// sub_00000001435B23E0 - 53 bytes
+
+// 0x00000001435B2420
+// sub_00000001435B2420 - 564 bytes
+
+// 0x00000001435B2660
+// sub_00000001435B2660 - 480 bytes
+
+// 0x00000001435B2850
+// sub_00000001435B2850 - 423 bytes
+
+// 0x00000001435B2A00
+// sub_00000001435B2A00 - 54 bytes
+
+// 0x00000001435B2A40
+// sub_00000001435B2A40 - 264 bytes
+
+// 0x00000001435B2F20
+// sub_00000001435B2F20 - 179 bytes

@@ -1,0 +1,124 @@
+// Starting point from Iblis-Resurrected, ReleaseAssert 0x140575BC0 (another build of the same source): right about what the function does, not about Debug's exact form.
+// 0x0000000140E55C90  Source/D2Game/Skills/SkillDruid.cpp
+// Adapted from Iblis-Codex SKILLS_SrvDo115_Vines (1.14d, Source/D2Game/SKILLS/SkillDruid.cpp) and D2MOO (MIT):
+// summons the druid's vine for the skill's pet type, levels it by the skill's second calc and gives it the
+// skill's passive stats.
+#include "D2Assert.h"
+
+struct D2UnitStrc;
+struct D2ActiveRoomStrc;
+
+struct D2GameStrc
+{
+    char _unk0x000[0x106];
+    unsigned char nDataSet;                          // +0x106
+};
+
+struct D2SkillsTxt
+{
+    char _unk0x00[0x112];
+    signed char nPetType;                            // +0x112
+    char _unk0x113[0x1];
+    int dwPetMax;                                    // +0x114
+    char _unk0x118[0x78];
+    int dwCalc[4];                                   // +0x190
+};
+
+// The summon parameters clear themselves field by field (the leftover zero stores are per member, in this order).
+struct D2SummonArgStrc
+{
+    D2SummonArgStrc()
+    {
+        dwFlags = 0;
+        pOwner = nullptr;
+        nHcIdx = 0;
+        _unk0x12 = 0;
+        nX = 0;
+        nY = 0;
+        _unk0x2C = 0;
+        nAiSpecialState = 0;
+        nMonMode = 0;
+        nPetType = 0;
+        nPetMax = 0;
+    }
+
+    unsigned long long dwFlags;                      // +0x00
+    D2UnitStrc* pOwner;                              // +0x08
+    short nHcIdx;                                    // +0x10
+    short _unk0x12;
+    int nAiSpecialState;                             // +0x14
+    int nMonMode;                                    // +0x18
+    int nX;                                          // +0x1C
+    int nY;                                          // +0x20
+    int nPetType;                                    // +0x24
+    int nPetMax;                                     // +0x28
+    int _unk0x2C;
+};
+
+const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
+int D2GAME_GetSummonIdFromSkill(D2UnitStrc* pUnit, int bFromMonster, int nSkillId, int nSkillLevel, int* pSpawnMode, int* pX, int* pY);
+int sub_00000001402B4420(int nDataSet);
+int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+D2UnitStrc* sub_00000001404350E0(D2GameStrc* pGame, D2SummonArgStrc* pSummonArg);
+void sub_000000014055EF80(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pPet, int nSkillId, int nSkillLevel, int nArg6, int nArg7);
+
+void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bSet);   // 0x00000001409F4490
+int sub_00000001409F5FB0(D2UnitStrc* pUnit);   // 0x00000001409F5FB0
+void sub_0000000140E7F4E0(D2GameStrc* pGame, D2UnitStrc* pPet, int nArg, int nNodeIndex);   // 0x0000000140E7F4E0
+void STATES_ToggleState(D2UnitStrc* pUnit, int nState, int bSet);   // 0x00000001409D1BD0
+void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140912620
+int GetUnitCastId(D2UnitStrc* pMissile);   // 0x00000001409F65F0
+
+// 0x0000000140E55C90
+int SKILLS_SrvDo115_Vines(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+{
+    const D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(pGame->nDataSet, nSkillId);
+    if (!pSkillsTxtRecord)
+    {
+        return 0;
+    }
+
+    int nSpawnMode;
+    const int nSummonId = D2GAME_GetSummonIdFromSkill(pUnit, 0, nSkillId, nSkillLevel, &nSpawnMode, nullptr, nullptr);
+    if (nSummonId < 0)
+    {
+#line 109 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillDruid.cpp"
+        D2_ASSERT(nMonster >= 0);
+        return 0;
+    }
+
+    const int nRecordPetType = pSkillsTxtRecord->nPetType;
+    if (nRecordPetType < 0 || nRecordPetType >= sub_00000001402B4420(pGame->nDataSet))
+    {
+        return 0;
+    }
+
+    unsigned char nPetType = pSkillsTxtRecord->nPetType;
+#line 120 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillDruid.cpp"
+    D2_ASSERT(ptSkill->bPetType >= 0 && ptSkill->bPetType < DataTablesGetNumPetTypes(ptGame->gameVersion));
+    if (nPetType >= sub_00000001402B4420(pGame->nDataSet))
+    {
+        nPetType = 0;
+    }
+
+    UNITS_SetUnitFlag40(pUnit, 1);
+    D2SummonArgStrc summonArg;
+    summonArg.pOwner = pUnit;
+    summonArg.nHcIdx = static_cast<short>(nSummonId);
+    summonArg.nAiSpecialState = 0;
+    summonArg.nMonMode = 8;
+    summonArg.nPetType = nPetType;
+    summonArg.nPetMax = sub_0000000140AE7590(pGame->nDataSet, pUnit, pSkillsTxtRecord->dwPetMax, nSkillId, nSkillLevel);
+    D2UnitStrc* pPet = sub_00000001404350E0(pGame, &summonArg);
+    if (!pPet)
+    {
+        return 0;
+    }
+
+    sub_0000000140E7F4E0(pGame, pPet, 0, sub_00000001409F5FB0(pUnit));
+    STATES_ToggleState(pPet, 150, 1);
+    const int nLevel = sub_0000000140AE7590(pGame->nDataSet, pUnit, pSkillsTxtRecord->dwCalc[1], nSkillId, nSkillLevel);
+    STATLIST_SetUnitStat(pPet, 12, nLevel < 1 ? 1 : nLevel, 0);
+    sub_000000014055EF80(pGame, pUnit, pPet, nSkillId, nSkillLevel, GetUnitCastId(pUnit), 0);
+    return 1;
+}

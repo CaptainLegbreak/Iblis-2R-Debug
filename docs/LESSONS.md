@@ -1,0 +1,45 @@
+# Lessons: what the Debug compiler does with what you write
+
+Add to this file when something new explains more than one function. One lesson, one example, no history.
+
+## Reading the frame
+
+- `/Od` gives every variable its own slot and keeps it there. A slot the original has and we don't is a missing local; the other way round, an extra one.
+- Slots go by how often a variable is used, not by the order of declaration, so one missing local shifts others. Count them before moving anything.
+- A frame 0x10 smaller than the original usually means one or two missing locals, sometimes one that is stored and never read again. `const int n = 8;` is still stored.
+- `mov rax, [param]; mov [slot], rax` at the start: `Unit* ptUnit = hUnit;`. Blizzard does this right after checking a handle.
+
+## Conditions
+
+- `return a ? b : c;` stores its result in a slot; `if (a) return b; return c;` doesn't.
+- `bool b = x >= y ? true : false;` stores a byte 1 or 0 twice over; `bool b = x >= y;` goes through a 4-byte slot.
+- `cmp byte ptr [x], 0` on a value: an `enum class : unsigned char` compared with one of its members. A `bool` or a plain `unsigned char` is loaded with `movzx` and tested.
+- `xor eax, eax; test eax, eax; je`: a condition that is constant in the source (`false ? ... : ...`, a check that is compiled out, a log level).
+- A jump straight to another jump is an `else` after a `return`, or the end of a `switch` case.
+
+## Calls and types
+
+- `movzx eax, al` after a call: the function returns `bool` or an `unsigned char`. No `movzx` before `test eax, eax`: it returns `int`.
+- A file name and a line number passed to an ordinary function: a macro over `UnitGetClassIdEx(h, __FILE__, __LINE__)`. Put the `#line` in front.
+- A virtual call that stores the function's address in the frame first is C++17 (`// iblis: std:c++17`); one that ends in `call [rax + n]` is C++14.
+- An object built in the frame and passed by its address, though the callee takes it by value: the class has a copy constructor.
+- `new T()` clears the whole object first (`rep stosb`) and then runs the constructor; `new T` doesn't clear.
+- Two calls where you expect one (`operator new`, then a constructor through a slot): placement `new` in a small helper template of its own.
+
+## Helpers
+
+- **Take a helper's real body from the program.** Blizzard's accessors check for null and return something particular: `UnitGetType` returns 6 for no
+  unit, `UnitGetMode` 0. An invented `return hUnit->eType;` matches nothing, and in the optimized build it moves code in every caller.
+- The two `hItem` checks in `sGetInvData` are only in Debug, next to a log call. A body with a debug-only part is written with it here.
+
+## Asserts
+
+- `D2_ASSERT(expr)` compares file, line and text. A wrong text is a wrong expression: copy it from the brief.
+- The text is before macro expansion of its argument: `DEBUG_MAGIC_TAG` stays a name, so define the macro, not the number.
+- An assert with a message calls the second reporter (`D2_ReportAssertMessage`); the brief prints the message.
+
+## Libraries and the runtime
+
+- The program is linked with the debug runtime (`/MTd`): `std` containers check their iterators and call `_CrtDbgReport`. Include the real header and that code comes out by itself.
+- Google's protobuf keeps its `GOOGLE_DCHECK`s here. The headers in `Source/Include/google` still have parts written for the Release build; when one of
+  their helpers differs, declare it with the address the comparison names.

@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FEBF30",
+ "target": "thunk:adjustor:CD_1408DCD80::sub_00000001408CAE00",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb26",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x1408DCD80",
+ "functions_verified": [
+  "0x0000000140FEBF30"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

@@ -1,0 +1,34 @@
+// Source/Packages/casc/src/archive_file_cache.cpp
+// D2R 91923 Debug - 10 functions, 2,513 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014365B490
+// sub_000000014365B490 - 1284 bytes
+
+// 0x000000014365B9A0
+// sub_000000014365B9A0 - 48 bytes
+
+// 0x000000014365B9E0
+// sub_000000014365B9E0 - 52 bytes
+
+// 0x000000014365BA20
+// sub_000000014365BA20 - 148 bytes
+
+// 0x000000014365BDE0
+// sub_000000014365BDE0 - 315 bytes
+
+// 0x000000014365BF70
+// sub_000000014365BF70 - 343 bytes
+
+// 0x000000014365C1C0
+// sub_000000014365C1C0 - 120 bytes
+
+// 0x000000014365C560
+// sub_000000014365C560 - 81 bytes
+
+// 0x000000014365C690
+// sub_000000014365C690 - 47 bytes
+
+// 0x000000014365C6D0
+// sub_000000014365C6D0 - 75 bytes

@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001447F1370",
+ "target": "fastlz1_decompress",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x141062EA0",
+ "functions_verified": [
+  "0x00000001447F1370"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

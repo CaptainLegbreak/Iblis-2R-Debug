@@ -1,0 +1,34 @@
+// Source/Packages/tact/src/psv/psv_reader.cpp
+// D2R 91923 Debug - 10 functions, 3,351 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143534BB0
+// sub_0000000143534BB0 - 491 bytes
+
+// 0x0000000143534DB0
+// sub_0000000143534DB0 - 1624 bytes
+
+// 0x0000000143535410
+// sub_0000000143535410 - 702 bytes
+
+// 0x0000000143535A80
+// sub_0000000143535A80 - 147 bytes
+
+// 0x0000000143535B70
+// sub_0000000143535B70 - 112 bytes
+
+// 0x0000000143535C80
+// sub_0000000143535C80 - 52 bytes
+
+// 0x0000000143535CD0
+// sub_0000000143535CD0 - 61 bytes
+
+// 0x0000000143535D20
+// sub_0000000143535D20 - 61 bytes
+
+// 0x0000000143535EF0
+// sub_0000000143535EF0 - 59 bytes
+
+// 0x0000000143535F40
+// sub_0000000143535F40 - 42 bytes

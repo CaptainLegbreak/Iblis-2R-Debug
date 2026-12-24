@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140511470",
+ "target": "sub_000000014013AA80_GetPetClassId",
+ "contributor": "nugwa",
+ "chat": "res-m4o1",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-Resurrected 0x14013AA80",
+ "functions_verified": [
+  "0x0000000140511470"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

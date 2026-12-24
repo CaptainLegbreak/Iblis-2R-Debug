@@ -1,0 +1,11 @@
+void sub_000000014158EFA0_DeleteLock(bool bValue);   // 0x000000014158EFA0
+void sub_00000001415F2180(void* pObject);   // 0x00000001415F2180
+extern bool g_000000014B84D2DC;   // 0x000000014B84D2DC
+
+// 0x0000000143FF74C0
+void sub_0000000143FF74C0(void* pObject)
+{
+    g_000000014B84D2DC = false;
+    sub_000000014158EFA0_DeleteLock(true);
+    sub_00000001415F2180(pObject);
+}

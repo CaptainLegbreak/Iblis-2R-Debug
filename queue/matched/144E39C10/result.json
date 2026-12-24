@@ -1,0 +1,14 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E39C10",
+ "target": "sub_00000001412AC4F0",
+ "contributor": "claude",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x1412AC4F0",
+ "functions_verified": [
+  "0x0000000144E39C10"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

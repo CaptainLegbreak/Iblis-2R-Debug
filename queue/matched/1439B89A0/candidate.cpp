@@ -1,0 +1,11 @@
+// Runs 0x141295480, then clears the pointer global 0x1435B2098.
+
+void sub_00000001439B96F0();   // 0x00000001439B96F0
+extern void* g_000000014B0E70A8;   // 0x000000014B0E70A8
+
+// 0x00000001439B89A0
+void sub_00000001439B89A0()
+{
+    sub_00000001439B96F0();
+    g_000000014B0E70A8 = nullptr;
+}

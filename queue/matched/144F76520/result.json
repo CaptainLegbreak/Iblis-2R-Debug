@@ -1,0 +1,12 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144F76520",
+ "target": "set_private_data_ptrs",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x141268CA0",
+ "verified": "2026-12-24 22:27:26"
+}

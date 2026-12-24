@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "carry-over",
+  "contributor": "claude-lane12",
+  "claimed": "",
+  "released": "2026-12-24 22:18:30Z",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "sub_0000000143242F70: ours is 281 bytes, the original is 285 helper sub_000000014323D990: ours is 785 bytes, the original is 762",
+  "best": true,
+  "reason": "carried over from Iblis-2R 0x14097F530: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: sub_0000000143242F70: ours is 281 bytes, the original is 285 helper sub_000000014323D990: ours is 785 bytes, the original is 762"
+ }
+]

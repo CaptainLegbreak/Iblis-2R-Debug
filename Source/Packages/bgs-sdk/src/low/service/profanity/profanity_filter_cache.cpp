@@ -1,0 +1,52 @@
+// Source/Packages/bgs-sdk/src/low/service/profanity/profanity_filter_cache.cpp
+// D2R 91923 Debug - 16 functions, 8,877 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000144AF5A30
+// sub_0000000144AF5A30 - 2399 bytes
+
+// 0x0000000144AF63A0
+// sub_0000000144AF63A0 - 837 bytes
+
+// 0x0000000144AF66F0
+// sub_0000000144AF66F0 - 439 bytes
+
+// 0x0000000144AF68B0
+// sub_0000000144AF68B0 - 634 bytes
+
+// 0x0000000144AF6B30
+// sub_0000000144AF6B30 - 605 bytes
+
+// 0x0000000144AF6DA0
+// sub_0000000144AF6DA0 - 910 bytes
+
+// 0x0000000144AF7140
+// sub_0000000144AF7140 - 532 bytes
+
+// 0x0000000144AF7360
+// sub_0000000144AF7360 - 713 bytes
+
+// 0x0000000144AF7630
+// sub_0000000144AF7630 - 606 bytes
+
+// 0x0000000144AF78A0
+// sub_0000000144AF78A0 - 100 bytes
+
+// 0x0000000144AF80C0
+// sub_0000000144AF80C0 - 81 bytes
+
+// 0x0000000144AF8750
+// sub_0000000144AF8750 - 47 bytes
+
+// 0x0000000144AF8C40
+// sub_0000000144AF8C40 - 564 bytes
+
+// 0x0000000144AF93D0
+// sub_0000000144AF93D0 - 178 bytes
+
+// 0x0000000144AF9C30
+// sub_0000000144AF9C30 - 48 bytes
+
+// 0x0000000144AFA010
+// sub_0000000144AFA010 - 184 bytes

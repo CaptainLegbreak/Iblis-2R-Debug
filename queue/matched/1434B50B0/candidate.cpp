@@ -1,0 +1,8 @@
+void* sub_0000000143422300();   // 0x0000000143422300
+void sub_00000001434B50E0(void* pObject, void* pValue);   // 0x00000001434B50E0
+
+// 0x00000001434B50B0
+void sub_00000001434B50B0(void* pObject)
+{
+    sub_00000001434B50E0(pObject, sub_0000000143422300());
+}

@@ -1,0 +1,12 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409F7610",
+ "target": "sub_0000000140237840",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140237840",
+ "verified": "2026-12-24 22:27:26"
+}

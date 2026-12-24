@@ -1,0 +1,11 @@
+struct Worker_140AF5410;
+void sub_0000000142A37340(Worker_140AF5410* pWorker);   // 0x0000000142A37340
+struct Mapping_140B55870;
+unsigned long sub_0000000142A2EF10(Mapping_140B55870* pThis);   // 0x0000000142A2EF10
+
+// 0x0000000142A331D0
+void sub_0000000142A331D0(char* p)
+{
+    sub_0000000142A37340((Worker_140AF5410*)p);
+    sub_0000000142A2EF10((Mapping_140B55870*)(p + 0x18));
+}

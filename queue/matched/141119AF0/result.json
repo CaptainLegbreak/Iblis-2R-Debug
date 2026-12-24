@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141119AF0",
+ "target": "D2UnkOwner14078EEA0::sub_000000014078EEA0",
+ "contributor": "claude",
+ "chat": "2r-5hwn",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x14078EEA0",
+ "functions_verified": [
+  "0x0000000141119AF0"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

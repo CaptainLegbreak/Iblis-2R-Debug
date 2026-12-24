@@ -1,0 +1,109 @@
+{
+ "image": {
+  "version": "Diablo II Resurrected build 91923 (patch 3.1.1), Debug D2R.exe",
+  "file": "d2r91923-debug.exe",
+  "file_note": "The Debug program Blizzard published, unchanged.",
+  "sha256": "1785a2d372fbfbb04aa158d50984ddf03140bcd8e7adfa1e92f3b9c76cabd50a",
+  "architecture": "x86-64",
+  "image_base": "0x0000000140000000",
+  "size_of_image": "0x0BE42000",
+  "pe_timestamp": "0x69A774B7",
+  "size": 170663424
+ },
+ "reference": {
+  "d2moo": "https://github.com/ThePhrozenKeep/D2MOO",
+  "iblis_codex": "https://github.com/CaptainLegbreak/Iblis-Codex",
+  "release": "https://github.com/CaptainLegbreak/Iblis-2R"
+ },
+ "stats": {
+  "every_function": 507586,
+  "total_functions": 98068,
+  "code_bytes": 40899473,
+  "functions_with_source_file": 43953,
+  "source_files": 944,
+  "states": {
+   "middleware": 24000,
+   "named": 890,
+   "named_unfiled": 549,
+   "stub": 30423,
+   "unattributed": 42206
+  }
+ },
+ "toolchain": {
+  "name": "MSVC 2019 16.9 x64 (toolset v14.28)",
+  "cl_version_in_image": "19.28.29914",
+  "cl_version_used": "19.28.29924",
+  "accepted_cl_versions": [
+   "19.28.29914",
+   "19.28.29924"
+  ],
+  "note": "The Debug program was built without optimization (/Od): plain /Od /Gy /GS with cl 19.28 gives its code; /RTC1, /ZI and link-time code generation do not. Tested 2026-12-24.",
+  "standards": [
+   "c++17"
+  ],
+  "standards_note": "A unit may declare  // iblis: std:c++17  on a line of its own: Blizzard set /std per project. Most game code was built as C++17 (a virtual call loads the function before the arguments), tact and other Blizzard packages as C++14.",
+  "flags": [
+   "/nologo",
+   "/c",
+   "/TP",
+   "/Od",
+   "/MTd",
+   "/Gy",
+   "/GS",
+   "/Zl"
+  ],
+  "ltcg": false,
+  "system_headers": {
+   "msvc": "14.28.29910",
+   "windows_sdk": "10.0.19041.0",
+   "note": "Units may #include the toolset's own headers (<new>, <utility>, <intrin.h>, <cstring>, ...): tools/common.py system_includes() finds MSVC <msvc>/include next to cl.exe and the Windows SDK <windows_sdk> (ucrt, shared, um) beside the toolset or in Program Files, and compile_unit passes them as INCLUDE. Every machine compiles against these exact versions; setup.py checks they are there."
+  },
+  "languages": [
+   "c"
+  ],
+  "languages_note": "A unit may declare  // iblis: lang:c  on a line of its own: it is compiled as C (/TC) with the same flags, as Blizzard built the C libraries in the image (sljit/PCRE and the like). Write it as the library publishes it; a C unit takes no // iblis: std: line.",
+  "eh_models": [
+   "sc",
+   "s",
+   "a"
+  ],
+  "eh_models_note": "A unit declaring \"// iblis: eh:<model>\" is compiled with /EH<model>: the functions whose unwind data names __CxxFrameHandler3/4 or __GSHandlerCheck_EH/EH4 were built with exception handling on. The owner's ruling, 2026-12-20.",
+  "fp_models": [
+   "fast"
+  ],
+  "opt_levels": [],
+  "opt_levels_units": [],
+  "opt_levels_note": "No unit may change the optimization level.",
+  "tls_models": [],
+  "tls_models_note": "Not needed here: every thread-local read goes through _tls_index.",
+  "fp_models_note": "A unit declaring \"// iblis: fp:fast\" is compiled with /fp:fast."
+ },
+ "known_symbols": {
+  "__security_cookie": "0x0000000149C74418",
+  "__security_check_cookie": "0x0000000143A414A0",
+  "__GSHandlerCheck": "0x0000000143A41280",
+  "__GSHandlerCheck_SEH": "0x0000000143A42E30",
+  "__GSHandlerCheck_EH4": "0x0000000143A429C0",
+  "__CxxFrameHandler3": "0x0000000143A4B640",
+  "__CxxFrameHandler4": "0x0000000143A4B750",
+  "__C_specific_handler": "0x0000000143A44A3D",
+  "_Init_thread_header": "0x0000000143A41740",
+  "_Init_thread_footer": "0x0000000143A416C0",
+  "_Init_thread_epoch": "0x000000014BD2E70C",
+  "_tls_index": "0x000000014B0EAFB8",
+  "_CrtDbgReport": "0x0000000143A6E8E0",
+  "__report_rangecheckfailure": "0x0000000143A41F50",
+  "_purecall": "0x0000000143A45E70",
+  "strlen": "0x0000000143A6B550"
+ },
+ "verifiers": [
+  "legbreak",
+  "claude"
+ ],
+ "verifiers_note": "Only these contributors run tools/verify.py. Everyone else claims, matches and submits; a submission turns green only when a verifier recompiles it.",
+ "claim_size": 25,
+ "queue_reopen_after": "",
+ "queue_reopen_note": "UTC time (YYYY-MM-DD HH:MM:SSZ) or empty. A function whose latest attempt got no closer than an earlier one waits (tools/workqueue.py waits); attempts released before this time stop counting, so setting it opens the waiting functions again. Set it after a change to the matching tools or lessons that could move them, once tools/rejudge.py has collected what the change solved by itself.",
+ "claim_order": "bottom-up",
+ "claim_order_note": "bottom-up: callees before callers, the most-called first (build/callgraph.json, tools/callgraph.py; AGENTS.md \"Callees before callers\"). size: the old order, smallest first."
+}

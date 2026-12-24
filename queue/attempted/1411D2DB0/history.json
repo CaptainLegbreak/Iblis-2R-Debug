@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "carry-over",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 22:18:30Z",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "<lambda_138da6e0781f4ac9083f63e5f0d6159d>::operator(): ours is 129 bytes, the original is 143",
+  "best": true,
+  "reason": "carried over from Iblis-2R 0x14056F570: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: <lambda_138da6e0781f4ac9083f63e5f0d6159d>::operator(): ours is 129 bytes, the original is 143"
+ }
+]

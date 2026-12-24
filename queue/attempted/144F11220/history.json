@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "carry-over",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 22:18:30Z",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "Record_1412439B0::~Record_1412439B0+0x2b: Holder_1412439B0::~Holder_1412439B0 is marked 0x144f0abc0 but the original uses 0x144f0d350",
+  "best": true,
+  "reason": "carried over from Iblis-2R 0x1412439B0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Record_1412439B0::~Record_1412439B0+0x2b: Holder_1412439B0::~Holder_1412439B0 is marked 0x144f0abc0 but the original uses 0x144f0d350"
+ }
+]

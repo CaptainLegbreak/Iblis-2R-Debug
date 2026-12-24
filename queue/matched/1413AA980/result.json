@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413AA980",
+ "target": "sub_0000000141C5F540",
+ "contributor": "claude",
+ "chat": "res-rgol",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-Resurrected 0x141C5F540",
+ "functions_verified": [
+  "0x00000001413AA980"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

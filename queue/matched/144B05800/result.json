@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144B05800",
+ "target": "sub_00000001418067D0",
+ "contributor": "legbreak",
+ "chat": "res-vtvr",
+ "attempts": 2,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-Resurrected 0x1418067D0",
+ "functions_verified": [
+  "0x0000000144B05800"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

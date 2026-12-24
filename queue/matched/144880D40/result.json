@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144880D40",
+ "target": "D2Object14146C460Strc::Get",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x14146C460",
+ "functions_verified": [
+  "0x0000000144880D40"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

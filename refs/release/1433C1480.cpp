@@ -1,0 +1,13 @@
+// Starting point from Iblis-2R, Release 0x1409D04D0 (another build of the same source): right about what the function does, not about Debug's exact form.
+struct D2Record140A431C0Strc
+{
+    unsigned char pad0x00[0x5C];        // 0x00
+    int nField;                         // 0x5C
+};
+
+// Returns the address of a member of its record argument.
+// 0x00000001433C1480
+int* sub_00000001433C1480(void* pUnused0, D2Record140A431C0Strc* pRecord)
+{
+    return &pRecord->nField;
+}

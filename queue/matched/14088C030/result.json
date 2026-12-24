@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014088C030",
+ "target": "std::stringbuf::seekoff",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x1412CBC50",
+ "functions_verified": [
+  "0x0000000140885F00",
+  "0x000000014088AD90",
+  "0x000000014088AEC0",
+  "0x000000014088B300",
+  "0x000000014088BD90",
+  "0x000000014088C030",
+  "0x000000014088C600",
+  "0x000000014088C670"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

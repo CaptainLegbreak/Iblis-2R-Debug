@@ -1,0 +1,16 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409DF790",
+ "target": "SKILLS_UnitHasSkillsTxtRecord",
+ "contributor": "legbreak",
+ "chat": "res-vtvr",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-Resurrected 0x14033FE00",
+ "functions_verified": [
+  "0x00000001409DF790",
+  "0x00000001409E5270"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

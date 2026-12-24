@@ -1,0 +1,37 @@
+// Source/D2Common/Drlg/Outdoors.cpp
+// D2R 91923 Debug - 11 functions, 4,423 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140B63BC0
+// sub_0000000140B63BC0 - 748 bytes
+
+// 0x0000000140B63EC0
+// sub_0000000140B63EC0 - 155 bytes
+
+// 0x0000000140B63F70
+// sub_0000000140B63F70 - 474 bytes
+
+// 0x0000000140B64150
+// sub_0000000140B64150 - 225 bytes
+
+// 0x0000000140B64240
+// sub_0000000140B64240 - 243 bytes
+
+// 0x0000000140B64340
+// sub_0000000140B64340 - 363 bytes
+
+// 0x0000000140B644C0
+// sub_0000000140B644C0 - 329 bytes
+
+// 0x0000000140B64610
+// sub_0000000140B64610 - 1634 bytes
+
+// 0x0000000140B64C80
+// sub_0000000140B64C80 - 48 bytes
+
+// 0x0000000140B659F0
+// sub_0000000140B659F0 - 115 bytes
+
+// 0x0000000140B65A80
+// sub_0000000140B65A80 - 89 bytes

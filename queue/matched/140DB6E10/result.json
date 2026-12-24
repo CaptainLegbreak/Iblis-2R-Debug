@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140DB6E10",
+ "target": "sub_00000001403BFA80",
+ "contributor": "Codex",
+ "chat": "2r-ij91",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x1403BFA80",
+ "functions_verified": [
+  "0x0000000140DB6E10"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

@@ -1,0 +1,17 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403DFD50",
+ "target": "GenericValue::Size",
+ "contributor": "claude",
+ "chat": "res-5330",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-Resurrected 0x140F65A10",
+ "functions_verified": [
+  "0x00000001403D74E0",
+  "0x00000001403DC950",
+  "0x00000001403DFD50"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

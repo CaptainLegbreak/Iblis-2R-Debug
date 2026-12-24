@@ -1,0 +1,37 @@
+// Source/Fog/SaveSystem/SaveFile.cpp
+// D2R 91923 Debug - 11 functions, 1,775 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001419FA850
+// sub_00000001419FA850 - 288 bytes
+
+// 0x00000001419FA980
+// sub_00000001419FA980 - 357 bytes
+
+// 0x00000001419FAAF0
+// sub_00000001419FAAF0 - 455 bytes
+
+// 0x00000001419FACC0
+// sub_00000001419FACC0 - 144 bytes
+
+// 0x00000001419FAD60
+// sub_00000001419FAD60 - 22 bytes
+
+// 0x00000001419FAD80
+// sub_00000001419FAD80 - 25 bytes
+
+// 0x00000001419FADA0
+// sub_00000001419FADA0 - 33 bytes
+
+// 0x00000001419FADD0
+// sub_00000001419FADD0 - 209 bytes
+
+// 0x00000001419FB0B0
+// sub_00000001419FB0B0 - 67 bytes
+
+// 0x00000001419FB110
+// sub_00000001419FB110 - 98 bytes
+
+// 0x00000001419FB1D0
+// sub_00000001419FB1D0 - 77 bytes

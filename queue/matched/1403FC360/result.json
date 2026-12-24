@@ -1,0 +1,12 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403FC360",
+ "target": "Outer_1410C4220::~Outer_1410C4220",
+ "contributor": "claude",
+ "chat": "2r-t03a",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x1410C4220",
+ "verified": "2026-12-24 22:27:26"
+}

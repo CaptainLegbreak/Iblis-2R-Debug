@@ -1,0 +1,12 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405052C0",
+ "target": "Inserter_140914D00::operator=",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140914D00",
+ "verified": "2026-12-24 22:27:26"
+}

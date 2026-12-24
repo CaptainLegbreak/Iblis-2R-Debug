@@ -1,0 +1,20 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E3F2A0",
+ "target": "Message_1411EEF80::Clear",
+ "contributor": "claude",
+ "chat": "2r-c27x",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x1411EEF80",
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000144E3F2A0",
+  "0x0000000144E4EDD0",
+  "0x0000000144E4EE70",
+  "0x0000000144E4EEC0",
+  "0x0000000144E4F9F0"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

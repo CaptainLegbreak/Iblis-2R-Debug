@@ -1,0 +1,37 @@
+// Source/D2BackendServices/BGS/BGSFriendService.cpp
+// D2R 91923 Debug - 11 functions, 3,316 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143D8AEA0
+// sub_0000000143D8AEA0 - 410 bytes
+
+// 0x0000000143D8B040
+// sub_0000000143D8B040 - 68 bytes
+
+// 0x0000000143D8B090
+// sub_0000000143D8B090 - 234 bytes
+
+// 0x0000000143D8B180
+// sub_0000000143D8B180 - 113 bytes
+
+// 0x0000000143D8B200
+// sub_0000000143D8B200 - 203 bytes
+
+// 0x0000000143D8B2E0
+// sub_0000000143D8B2E0 - 712 bytes
+
+// 0x0000000143D8B5B0
+// sub_0000000143D8B5B0 - 195 bytes
+
+// 0x0000000143D8B680
+// sub_0000000143D8B680 - 121 bytes
+
+// 0x0000000143D8B700
+// sub_0000000143D8B700 - 134 bytes
+
+// 0x0000000143D8B790
+// sub_0000000143D8B790 - 75 bytes
+
+// 0x0000000143D8B7F0
+// sub_0000000143D8B7F0 - 1051 bytes

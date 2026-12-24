@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143824F00",
+ "target": "ERRORMANAGER_LoadDbgHelp",
+ "contributor": "claude",
+ "chat": "2r-cl1",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140B6EA60",
+ "functions_verified": [
+  "0x0000000143824F00"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

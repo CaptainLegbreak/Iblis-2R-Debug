@@ -1,0 +1,16 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A20170",
+ "target": "JsonValue::HasMember",
+ "contributor": "legbreak",
+ "chat": "res-vtvr",
+ "attempts": 4,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-Resurrected 0x140A0DF30",
+ "functions_verified": [
+  "0x0000000140357020",
+  "0x0000000140A20170"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

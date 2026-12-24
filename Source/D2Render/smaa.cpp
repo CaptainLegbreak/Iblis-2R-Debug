@@ -1,0 +1,25 @@
+// Source/D2Render/smaa.cpp
+// D2R 91923 Debug - 7 functions, 2,600 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001431354E0
+// sub_00000001431354E0 - 961 bytes
+
+// 0x00000001431358B0
+// sub_00000001431358B0 - 1008 bytes
+
+// 0x0000000143135CB0
+// sub_0000000143135CB0 - 262 bytes
+
+// 0x0000000143137100
+// sub_0000000143137100 - 80 bytes
+
+// 0x0000000143137170
+// sub_0000000143137170 - 150 bytes
+
+// 0x0000000143137560
+// sub_0000000143137560 - 82 bytes
+
+// 0x00000001431376D0
+// sub_00000001431376D0 - 57 bytes

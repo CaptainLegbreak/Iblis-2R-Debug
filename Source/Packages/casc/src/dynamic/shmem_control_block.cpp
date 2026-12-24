@@ -1,0 +1,34 @@
+// Source/Packages/casc/src/dynamic/shmem_control_block.cpp
+// D2R 91923 Debug - 10 functions, 3,112 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143639090
+// sub_0000000143639090 - 1126 bytes
+
+// 0x0000000143639500
+// sub_0000000143639500 - 124 bytes
+
+// 0x0000000143639590
+// sub_0000000143639590 - 60 bytes
+
+// 0x00000001436395E0
+// sub_00000001436395E0 - 337 bytes
+
+// 0x0000000143639740
+// sub_0000000143639740 - 67 bytes
+
+// 0x0000000143639790
+// sub_0000000143639790 - 302 bytes
+
+// 0x00000001436398D0
+// sub_00000001436398D0 - 337 bytes
+
+// 0x0000000143639A30
+// sub_0000000143639A30 - 451 bytes
+
+// 0x0000000143639C00
+// sub_0000000143639C00 - 262 bytes
+
+// 0x000000014363A120
+// sub_000000014363A120 - 46 bytes

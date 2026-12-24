@@ -1,0 +1,20 @@
+// iblis: std:c++17
+// EnTT: an owning group's handler, from the published header: when the entity has gained its last component, moves it into the group.
+#define ENTT_PAGE_SIZE 1024
+#include <entt/entt.hpp>
+
+// The library's own body, inlined for every pool of the group.
+
+
+struct Component_140511810 { char aData[8]; };
+struct Component_140511600 { char aData[8]; };
+struct Component_1404CD870 { char aData[8]; };
+struct Component_14051F5E0 { char aData[8]; };
+
+template<> template<> entt::storage_traits<entt::entity, Component_140511810>::storage_type* entt::basic_registry<entt::entity>::assure<Component_140511810>();   // 0x00000001411F4A70
+template<> template<> entt::storage_traits<entt::entity, Component_140511600>::storage_type* entt::basic_registry<entt::entity>::assure<Component_140511600>();   // 0x0000000141053590
+template<> template<> entt::storage_traits<entt::entity, Component_1404CD870>::storage_type* entt::basic_registry<entt::entity>::assure<Component_1404CD870>();   // 0x00000001410DB750
+template<> template<> entt::storage_traits<entt::entity, Component_14051F5E0>::storage_type* entt::basic_registry<entt::entity>::assure<Component_14051F5E0>();   // 0x00000001411F4150
+
+// 0x0000000141263CC0
+template void entt::basic_registry<entt::entity>::group_handler<entt::exclude_t<Component_14051F5E0>, entt::get_t<>, Component_140511810, Component_140511600, Component_1404CD870>::maybe_valid_if<Component_140511810>(entt::basic_registry<entt::entity>&, const entt::entity);

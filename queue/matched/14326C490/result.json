@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014326C490",
+ "target": "sub_00000001409789C0",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 2,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x1409789C0",
+ "functions_verified": [
+  "0x000000014326C490"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

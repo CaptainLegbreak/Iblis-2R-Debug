@@ -1,0 +1,34 @@
+// Source/D2Client/Unit/UnitSnd.cpp
+// D2R 91923 Debug - 10 functions, 6,074 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001404B17B0
+// sub_00000001404B17B0 - 2684 bytes
+
+// 0x00000001404B2240
+// sub_00000001404B2240 - 1551 bytes
+
+// 0x00000001404B2860
+// sub_00000001404B2860 - 357 bytes
+
+// 0x00000001404B29D0
+// sub_00000001404B29D0 - 220 bytes
+
+// 0x00000001404B2AC0
+// sub_00000001404B2AC0 - 314 bytes
+
+// 0x00000001404B2C00
+// sub_00000001404B2C00 - 399 bytes
+
+// 0x00000001404B2DA0
+// sub_00000001404B2DA0 - 125 bytes
+
+// 0x00000001404B2E30
+// sub_00000001404B2E30 - 174 bytes
+
+// 0x00000001404B2EF0
+// sub_00000001404B2EF0 - 125 bytes
+
+// 0x00000001404B2F80
+// sub_00000001404B2F80 - 125 bytes

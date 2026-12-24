@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BAC580",
+ "target": "stbi__hdr_convert",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140B83190",
+ "functions_verified": [
+  "0x0000000143BAC580"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

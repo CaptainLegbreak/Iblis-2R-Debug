@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E6A200",
+ "target": "Message_141204A60::SerializeWithCachedSizes",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x1412048B0",
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000144E6A200",
+  "0x0000000144E6DF70",
+  "0x0000000144E6DF90",
+  "0x0000000144E6DFB0",
+  "0x0000000144E6E020",
+  "0x0000000144E6E040",
+  "0x0000000144E6E200",
+  "0x0000000144E6E250",
+  "0x0000000144E6E2F0",
+  "0x0000000144E6E340",
+  "0x0000000144E6E4D0",
+  "0x0000000144E6E5C0",
+  "0x0000000144E6EBA0",
+  "0x0000000144E6F1B0",
+  "0x0000000144E6F210"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

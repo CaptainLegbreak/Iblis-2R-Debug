@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B1DD70",
+ "target": "sub_00000001403CD450",
+ "contributor": "esk",
+ "chat": "res-1sjt",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-Resurrected 0x1403CD450",
+ "functions_verified": [
+  "0x0000000140B1DD70"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

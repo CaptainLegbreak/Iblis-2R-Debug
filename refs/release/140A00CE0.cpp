@@ -1,0 +1,53 @@
+// Starting point from Iblis-2R, Release 0x14023BD00 (another build of the same source): right about what the function does, not about Debug's exact form.
+#include <cstdlib>
+struct D2ActiveRoomStrc;
+struct Point
+{
+    int x, y;
+};
+int sub_0000000140265650(D2ActiveRoomStrc* p0, const Point* p1, const Point* p2, unsigned int p3);
+// 0x0000000140A00CE0
+int sub_0000000140A00CE0(int x, int y, int size, int endX, int endY, int endSize, D2ActiveRoomStrc* room, int mask)
+{ int l_y = y;
+    int l_endY = endY;
+    int firstRadius = size < 3 ? size : 2;
+    int secondRadius = endSize < 3 ? endSize : 2;
+    int dx = abs(endX - x), dy = abs(l_endY - l_y);
+    if (dx + dy < firstRadius + secondRadius)
+        return 0;
+    if (firstRadius || secondRadius)
+    {
+        if (dy <= dx)
+        {
+            if (endX > x)
+            {
+                x += firstRadius;
+                endX -= secondRadius;
+            }
+            else
+            {
+                x -= firstRadius;
+                endX += secondRadius;
+            }
+        }
+        if (dy >= dx)
+        {
+            if (l_endY > l_y)
+            {
+                l_y += firstRadius;
+                l_endY -= secondRadius;
+            }
+            else
+            {
+                l_y -= firstRadius;
+                l_endY += secondRadius;
+            }
+        }
+    }
+    Point start, end;
+    end.x = endX;
+    start.x = x;
+    start.y = l_y;
+    end.y = l_endY;
+    return sub_0000000140265650(room, (const Point*)&start, (const Point*)&end, (unsigned int)mask);
+}

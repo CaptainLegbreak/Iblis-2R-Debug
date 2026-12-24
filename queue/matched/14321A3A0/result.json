@@ -1,0 +1,17 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014321A3A0",
+ "target": "ft_var_get_item_delta",
+ "contributor": "claude-cloud",
+ "chat": "2r-lqct",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140995DC0",
+ "functions_verified": [
+  "0x00000001431FBA20",
+  "0x00000001431FBA80",
+  "0x000000014321A3A0"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

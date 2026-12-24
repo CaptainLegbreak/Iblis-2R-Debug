@@ -1,0 +1,17 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144D708F0",
+ "target": "Message_1411B2450::Clear",
+ "contributor": "claude",
+ "chat": "2r-c10k",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x1411B2450",
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000144D708F0",
+  "0x0000000144D76030"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

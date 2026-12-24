@@ -1,0 +1,16 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409F3AA0",
+ "target": "UNITS_SetFlag",
+ "contributor": "claude",
+ "chat": "res-yn07",
+ "attempts": 2,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-Resurrected 0x14034E140",
+ "functions_verified": [
+  "0x00000001409F3AA0",
+  "0x0000000140A06370"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

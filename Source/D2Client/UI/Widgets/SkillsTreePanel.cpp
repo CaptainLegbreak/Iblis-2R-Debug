@@ -1,0 +1,37 @@
+// Source/D2Client/UI/Widgets/SkillsTreePanel.cpp
+// D2R 91923 Debug - 11 functions, 13,842 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143F45D90
+// sub_0000000143F45D90 - 5667 bytes
+
+// 0x0000000143F473C0
+// sub_0000000143F473C0 - 3623 bytes
+
+// 0x0000000143F481F0
+// sub_0000000143F481F0 - 159 bytes
+
+// 0x0000000143F482A0
+// sub_0000000143F482A0 - 613 bytes
+
+// 0x0000000143F48510
+// sub_0000000143F48510 - 293 bytes
+
+// 0x0000000143F48640
+// sub_0000000143F48640 - 849 bytes
+
+// 0x0000000143F489A0
+// sub_0000000143F489A0 - 431 bytes
+
+// 0x0000000143F48B60
+// sub_0000000143F48B60 - 307 bytes
+
+// 0x0000000143F4AA70
+// sub_0000000143F4AA70 - 1164 bytes
+
+// 0x0000000143F4B0A0
+// sub_0000000143F4B0A0 - 243 bytes
+
+// 0x0000000143F4B2E0
+// sub_0000000143F4B2E0 - 493 bytes

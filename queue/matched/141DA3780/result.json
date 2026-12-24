@@ -1,0 +1,12 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141DA3780",
+ "target": "Vector_1408E98C0::Resize",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x1408E98C0",
+ "verified": "2026-12-24 22:27:26"
+}

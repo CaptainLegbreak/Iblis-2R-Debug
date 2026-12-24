@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "carry-over",
+  "contributor": "legbreak",
+  "claimed": "",
+  "released": "2026-12-24 22:18:30Z",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "sub_00000001404D7C00+0x13: sub_0000000143E2B592_Unknown has no address marker; the original uses 0x1404e6740. Declare it with a trailing \"// 0x00000001404e6740\"",
+  "best": true,
+  "reason": "carried over from Iblis-Resurrected 0x14011C220: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: sub_00000001404D7C00+0x13: sub_0000000143E2B592_Unknown has no address marker; the original uses 0x1404e6740. Declare it with a trailing \"// 0x00000001404e6740\""
+ }
+]

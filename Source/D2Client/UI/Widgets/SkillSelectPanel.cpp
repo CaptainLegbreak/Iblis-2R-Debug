@@ -1,0 +1,37 @@
+// Source/D2Client/UI/Widgets/SkillSelectPanel.cpp
+// D2R 91923 Debug - 11 functions, 10,269 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143F64DF0
+// sub_0000000143F64DF0 - 5507 bytes
+
+// 0x0000000143F66380
+// sub_0000000143F66380 - 610 bytes
+
+// 0x0000000143F665F0
+// sub_0000000143F665F0 - 1615 bytes
+
+// 0x0000000143F66C50
+// sub_0000000143F66C50 - 464 bytes
+
+// 0x0000000143F66E30
+// sub_0000000143F66E30 - 229 bytes
+
+// 0x0000000143F66F20
+// sub_0000000143F66F20 - 396 bytes
+
+// 0x0000000143F670C0
+// sub_0000000143F670C0 - 549 bytes
+
+// 0x0000000143F689F0
+// sub_0000000143F689F0 - 98 bytes
+
+// 0x0000000143F68A70
+// sub_0000000143F68A70 - 349 bytes
+
+// 0x0000000143F68D50
+// sub_0000000143F68D50 - 62 bytes
+
+// 0x0000000143F68FF0
+// sub_0000000143F68FF0 - 390 bytes

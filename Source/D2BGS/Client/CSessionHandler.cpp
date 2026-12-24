@@ -1,0 +1,31 @@
+// Source/D2BGS/Client/CSessionHandler.cpp
+// D2R 91923 Debug - 9 functions, 3,034 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001447F4510
+// sub_00000001447F4510 - 380 bytes
+
+// 0x00000001447F46A0
+// sub_00000001447F46A0 - 368 bytes
+
+// 0x00000001447F4820
+// sub_00000001447F4820 - 139 bytes
+
+// 0x00000001447F48C0
+// sub_00000001447F48C0 - 310 bytes
+
+// 0x00000001447F4A00
+// sub_00000001447F4A00 - 37 bytes
+
+// 0x00000001447F4A30
+// sub_00000001447F4A30 - 266 bytes
+
+// 0x00000001447F4B40
+// sub_00000001447F4B40 - 261 bytes
+
+// 0x00000001447F4C50
+// sub_00000001447F4C50 - 716 bytes
+
+// 0x00000001447F4F30
+// sub_00000001447F4F30 - 557 bytes

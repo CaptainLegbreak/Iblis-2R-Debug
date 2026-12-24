@@ -1,0 +1,12 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403874D0",
+ "target": "Object_140078550::~Object_140078550",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140078550",
+ "verified": "2026-12-24 22:27:26"
+}

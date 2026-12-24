@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141EA6EB0",
+ "target": "Object_140F1CD20::~Object_140F1CD20",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140F1CD20",
+ "functions_verified": [
+  "0x0000000141EA6EB0"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

@@ -1,0 +1,50 @@
+// Starting point from Iblis-2R, Release 0x140B3BE70 (another build of the same source): right about what the function does, not about Debug's exact form.
+struct HWND__;
+struct HICON__;
+struct tagPOINT { long x; long y; };
+extern "C" __declspec(dllimport) long long GetWindowLongPtrW(HWND__* hWnd, int nIndex);
+extern "C" __declspec(dllimport) int __stdcall GetCursorPos(tagPOINT* pPoint);
+extern "C" __declspec(dllimport) long long __stdcall SendMessageW(HWND__* hWnd, unsigned int nMsg, unsigned long long wParam, long long lParam);
+extern "C" __declspec(dllimport) HICON__* __stdcall SetCursor(HICON__* hCursor);
+
+struct CursorSet_140B3BFF0
+{
+    HICON__** pCursors;                     // 0x00
+    unsigned long long nFrames;            // 0x08
+};
+extern CursorSet_140B3BFF0* g_0000000141D64510;
+
+// The window object kept in GWLP_USERDATA.
+struct Window_140B3BE70
+{
+    char pad00[0xA8];
+    CursorSet_140B3BFF0* pCursors;        // 0xA8
+    unsigned long long nCursor;             // 0xB0
+    char padB8[5];
+    bool bCustomCursor;                     // 0xBD
+};
+
+// Switches the window between its own cursor set and the default one, and applies it now when the mouse is
+// over the client area.
+// 0x00000001436EDCA0
+void sub_00000001436EDCA0(HWND__* hWnd, bool bCustomCursor)
+{
+    HWND__* hWindow = hWnd;
+    ((Window_140B3BE70*)GetWindowLongPtrW(hWindow, -21))->bCustomCursor = bCustomCursor;
+    tagPOINT tPoint;
+    if (GetCursorPos(&tPoint))
+    {
+        long long lParam = (long long)(unsigned int)((unsigned short)tPoint.x | ((unsigned int)(unsigned short)tPoint.y << 16));
+        if (SendMessageW(hWindow, 0x84, 0, lParam) == 1)
+        {
+            Window_140B3BE70* pWindow = (Window_140B3BE70*)GetWindowLongPtrW(hWindow, -21);
+            HICON__** pCursor;
+            CursorSet_140B3BFF0* pTable = pWindow->pCursors;
+            if (pWindow->bCustomCursor)
+                pCursor = &pTable->pCursors[pWindow->nCursor % pTable->nFrames];
+            else
+                pCursor = g_0000000141D64510->pCursors;
+            SetCursor(*pCursor);
+        }
+    }
+}

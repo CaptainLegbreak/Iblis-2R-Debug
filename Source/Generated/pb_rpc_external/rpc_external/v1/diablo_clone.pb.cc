@@ -1,0 +1,31 @@
+// Source/Generated/pb_rpc_external/rpc_external/v1/diablo_clone.pb.cc
+// D2R 91923 Debug - 9 functions, 2,309 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000145680AA0
+// sub_0000000145680AA0 - 487 bytes
+
+// 0x0000000145680E70
+// sub_0000000145680E70 - 195 bytes
+
+// 0x0000000145681010
+// sub_0000000145681010 - 358 bytes
+
+// 0x0000000145681180
+// sub_0000000145681180 - 115 bytes
+
+// 0x0000000145681210
+// sub_0000000145681210 - 190 bytes
+
+// 0x00000001456812E0
+// sub_00000001456812E0 - 443 bytes
+
+// 0x00000001456814B0
+// sub_00000001456814B0 - 172 bytes
+
+// 0x0000000145681570
+// sub_0000000145681570 - 75 bytes
+
+// 0x0000000145681960
+// sub_0000000145681960 - 274 bytes

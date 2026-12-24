@@ -1,0 +1,11 @@
+// Stores its argument in the globals 0x142A9C018 and 0x14238AB84.
+
+extern int g_0000000149E9303C;   // 0x0000000149E9303C
+extern int g_00000001499BFA28;   // 0x00000001499BFA28
+
+// 0x0000000140B990B0
+void sub_0000000140B990B0(int nValue)
+{
+    g_0000000149E9303C = nValue;
+    g_00000001499BFA28 = nValue;
+}

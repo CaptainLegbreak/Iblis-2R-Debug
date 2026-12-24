@@ -1,0 +1,73 @@
+// Source/D2Sound/D2SoundUtil.cpp
+// D2R 91923 Debug - 23 functions, 4,322 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000141562C60
+// sub_0000000141562C60 - 275 bytes
+
+// 0x0000000141562D80
+// sub_0000000141562D80 - 51 bytes
+
+// 0x0000000141562DD0
+// sub_0000000141562DD0 - 130 bytes
+
+// 0x0000000141562E60
+// sub_0000000141562E60 - 142 bytes
+
+// 0x0000000141562F00
+// sub_0000000141562F00 - 72 bytes
+
+// 0x0000000141562F50
+// sub_0000000141562F50 - 23 bytes
+
+// 0x0000000141562F80
+// D2Sound::FilesystemCallbacks::OpenSoundFileStream - 248 bytes
+
+// 0x0000000141563080
+// D2Sound::FilesystemCallbacks::CloseSoundFileStream - 127 bytes
+
+// 0x0000000141563110
+// D2Sound::FilesystemCallbacks::ReadSoundFileStream - 213 bytes
+
+// 0x00000001415631F0
+// D2Sound::FilesystemCallbacks::SeekSoundFileStream - 168 bytes
+
+// 0x00000001415632A0
+// D2Sound::FilesystemCallbacks::FileSizeStream - 193 bytes
+
+// 0x0000000141563370
+// D2Sound::FilesystemCallbacks::OpenSoundFileSample - 629 bytes
+
+// 0x00000001415635F0
+// D2Sound::FilesystemCallbacks::CloseSoundFileSample - 292 bytes
+
+// 0x0000000141563720
+// D2Sound::FilesystemCallbacks::ReadSoundFileSample - 510 bytes
+
+// 0x0000000141563930
+// D2Sound::FilesystemCallbacks::SeekSoundFileSample - 368 bytes
+
+// 0x0000000141563AB0
+// D2Sound::FilesystemCallbacks::FileSizeSample - 381 bytes
+
+// 0x0000000141564700
+// sub_0000000141564700 - 77 bytes
+
+// 0x0000000141564760
+// sub_0000000141564760 - 83 bytes
+
+// 0x0000000141564B40
+// sub_0000000141564B40 - 100 bytes
+
+// 0x0000000141564CD0
+// sub_0000000141564CD0 - 41 bytes
+
+// 0x0000000141564DA0
+// sub_0000000141564DA0 - 58 bytes
+
+// 0x0000000141564E30
+// sub_0000000141564E30 - 65 bytes
+
+// 0x0000000141565020
+// sub_0000000141565020 - 76 bytes

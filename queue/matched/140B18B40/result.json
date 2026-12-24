@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B18B40",
+ "target": "DATATBLS_GetMonSeqTxtRecordFromUnit",
+ "contributor": "esk",
+ "chat": "res-1sjt",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-Resurrected 0x1403CB850",
+ "functions_verified": [
+  "0x0000000140B18B40"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

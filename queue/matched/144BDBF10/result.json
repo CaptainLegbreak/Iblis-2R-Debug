@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144BDBF10",
+ "target": "Message_141133310::Clear",
+ "contributor": "claude",
+ "chat": "2r-m2c6",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x141133310",
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000144BDBF10",
+  "0x0000000144BF60B0",
+  "0x0000000144BF6240",
+  "0x0000000144BF63D0",
+  "0x0000000144BF6790",
+  "0x0000000144BF6830",
+  "0x0000000144BF6FB0",
+  "0x0000000144BF7190",
+  "0x0000000144BF8960"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

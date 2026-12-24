@@ -1,0 +1,25 @@
+// Source/D2Entity/overlay.cpp
+// D2R 91923 Debug - 7 functions, 1,539 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001417CED60
+// sub_00000001417CED60 - 133 bytes
+
+// 0x00000001417CEDF0
+// OverlayDefinition::PlaceInstance - 639 bytes
+
+// 0x00000001417CF080
+// sub_00000001417CF080 - 120 bytes
+
+// 0x00000001417CF570
+// sub_00000001417CF570 - 157 bytes
+
+// 0x00000001417CF940
+// sub_00000001417CF940 - 215 bytes
+
+// 0x00000001417CFB00
+// sub_00000001417CFB00 - 111 bytes
+
+// 0x00000001417CFBC0
+// sub_00000001417CFBC0 - 164 bytes

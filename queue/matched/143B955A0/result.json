@@ -1,0 +1,18 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143B955A0",
+ "target": "stbi__tga_test",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140B7ED60",
+ "functions_verified": [
+  "0x0000000143B93EF0",
+  "0x0000000143B941B0",
+  "0x0000000143B955A0",
+  "0x0000000143B99D20"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

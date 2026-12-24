@@ -1,0 +1,40 @@
+// Starting point from Iblis-2R, Release 0x14010DA70 (another build of the same source): right about what the function does, not about Debug's exact form.
+// Full primary Missile.cpp1898; modern nullable lookup retained. Labelled unsigned local class-id bits; fixes prior unsafe unconditional null version read.
+struct Record_1400C5F30;
+Record_1400C5F30* sub_00000001403A81B0(unsigned char nVersion, int nId);   // 0x00000001403A81B0
+
+struct Record_1400C5F30
+{
+    char unk0x00[0x4E];
+    short nIndex;                           // 0x4E, negative for none
+    char unk0x50[0x90 - 0x50];
+    int nA;                             // 0x90
+};
+
+struct Unit_14010DA70
+{
+    int dwUnitType;                         // 0x00
+    int dwClassId;                          // 0x04
+    char unk0x08[0x1BD - 0x08];
+    unsigned char nVersion;                 // 0x1BD
+};
+
+void sub_0000000140101E70(Unit_14010DA70* pUnit, int nIndex, int nA, int nMode, int nFlags);
+
+inline int GetClassId_14010DA70(Unit_14010DA70* pUnit)
+{
+    return pUnit ? pUnit->dwClassId : -1;
+}
+
+inline const int& MaxValue(const int&a,const int&b){return a<b?b:a;}
+// Looks up the unit's class record; when it names a skill (0x4E), applies it at the record's level (0x90, at least 1).
+// 0x0000000140630D20
+int sub_0000000140630D20(Unit_14010DA70* pUnit)
+{
+    unsigned char version; unsigned classId; if(!pUnit){version=0;classId=~0u;}else{version=pUnit->nVersion;classId=(unsigned)pUnit->dwClassId;}
+    Record_1400C5F30* pRecord = sub_00000001403A81B0(version,(int)classId);
+    if (!(pRecord && pRecord->nIndex >= 0)) return 1;
+    int nA = MaxValue(pRecord->nA,1);
+    sub_0000000140101E70(pUnit, pRecord->nIndex, nA, 2, 0);
+    return 1;
+}

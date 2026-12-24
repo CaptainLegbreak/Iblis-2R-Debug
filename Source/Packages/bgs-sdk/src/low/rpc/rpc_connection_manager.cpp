@@ -1,0 +1,43 @@
+// Source/Packages/bgs-sdk/src/low/rpc/rpc_connection_manager.cpp
+// D2R 91923 Debug - 13 functions, 5,943 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000144ADCCE0
+// sub_0000000144ADCCE0 - 853 bytes
+
+// 0x0000000144ADD040
+// sub_0000000144ADD040 - 156 bytes
+
+// 0x0000000144ADD0F0
+// sub_0000000144ADD0F0 - 145 bytes
+
+// 0x0000000144ADD190
+// sub_0000000144ADD190 - 139 bytes
+
+// 0x0000000144ADD230
+// sub_0000000144ADD230 - 1185 bytes
+
+// 0x0000000144ADD6E0
+// sub_0000000144ADD6E0 - 501 bytes
+
+// 0x0000000144ADD8E0
+// sub_0000000144ADD8E0 - 501 bytes
+
+// 0x0000000144ADDAE0
+// sub_0000000144ADDAE0 - 522 bytes
+
+// 0x0000000144ADDCF0
+// sub_0000000144ADDCF0 - 452 bytes
+
+// 0x0000000144ADDEC0
+// sub_0000000144ADDEC0 - 810 bytes
+
+// 0x0000000144ADE210
+// sub_0000000144ADE210 - 81 bytes
+
+// 0x0000000144ADE2D0
+// sub_0000000144ADE2D0 - 136 bytes
+
+// 0x0000000144ADE360
+// sub_0000000144ADE360 - 462 bytes

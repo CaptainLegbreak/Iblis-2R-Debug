@@ -1,0 +1,16 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144F1DCB0",
+ "target": "get_chr_property_list",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x141249260",
+ "functions_verified": [
+  "0x0000000144F1D6B0",
+  "0x0000000144F1DCB0"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

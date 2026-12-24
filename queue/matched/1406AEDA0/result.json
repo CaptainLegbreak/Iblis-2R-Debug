@@ -1,0 +1,12 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406AEDA0",
+ "target": "Object_14050EB30::~Object_14050EB30",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x14050EB30",
+ "verified": "2026-12-24 22:27:26"
+}

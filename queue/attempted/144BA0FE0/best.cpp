@@ -1,0 +1,122 @@
+// A protobuf 2.6 generated message's ByteSize
+// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
+#include "google/protobuf/io/coded_stream.h"
+#include "google/protobuf/message.h"
+#include "google/protobuf/unknown_field_set.h"
+#include "google/protobuf/wire_format_lite.h"
+#include "google/protobuf/repeated_field.h"
+#include "google/protobuf/wire_format_lite_inl.h"
+#include "google/protobuf/io/coded_stream_ltcg.h"
+#include "google/protobuf/wire_format.h"
+#include "google/protobuf/wire_format_ltcg.h"
+
+// WireFormatLite::StringSize, which our inliner would leave a call where the image has it inlined twice
+static __forceinline int StringSizeInline(const ::google::protobuf::string& value) {
+  return ::google::protobuf::io::CodedOutputStream::VarintSize32(value.size()) + value.size();
+}
+
+class Message_1411404C0 : public ::google::protobuf::Message
+{
+public:
+    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
+    __forceinline int ByteSize() const;   // 0x0000000144BFEE40
+private:
+    ::google::protobuf::UnknownFieldSet _unknown_fields_;
+    ::google::protobuf::uint32 _has_bits_[1];
+    mutable int _cached_size_;
+    union { ::google::protobuf::uint64 case2_; ::google::protobuf::string* case4_; ::google::protobuf::string* case5_; ::google::protobuf::uint64 case6_; } union_18_;   // 0x18
+    ::google::protobuf::uint32 union_18_case_;   // 0x20
+};
+
+
+
+namespace {
+
+// WireFormatLite::MessageSizeNoVirtual<Message_1411404C0>, out of line in the image; defined here so its registers are known, as LTCG knew them.
+// 0x0000000144C01DA0
+__declspec(noinline) int MessageSize_1411404C0(const Message_1411404C0& value)
+{
+    return ::google::protobuf::internal::WireFormatLite::LengthDelimitedSize(value.Message_1411404C0::ByteSize());
+}
+
+}  // namespace
+
+class Message_141128600 : public ::google::protobuf::Message
+{
+public:
+    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
+    inline const ::google::protobuf::string& field_18() const { return *field_18_; }
+    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000002u) != 0; }
+    const Message_1411404C0& field_20() const;   // 0x0000000144BB8C10
+    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
+    static Message_141128600* default_instance_;
+    __forceinline int ByteSize() const;
+private:
+    ::google::protobuf::UnknownFieldSet _unknown_fields_;
+    ::google::protobuf::uint32 _has_bits_[1];
+    mutable int _cached_size_;
+    ::google::protobuf::string* field_18_;   // 0x18
+    Message_1411404C0* field_20_;   // 0x20
+};
+
+
+
+namespace {
+
+// WireFormatLite::MessageSizeNoVirtual<Message_141128600>, out of line in the image; defined here so its registers are known, as LTCG knew them.
+// 0x0000000144BB2BB0
+__declspec(noinline) int MessageSize_141128600(const Message_141128600& value)
+{
+    return ::google::protobuf::internal::WireFormatLite::LengthDelimitedSize(value.Message_141128600::ByteSize());
+}
+
+}  // namespace
+
+class Message_1406A88E0 : public ::google::protobuf::Message
+{
+public:
+    inline bool has_bit0() const { return (_has_bits_[0] & 0x00000001u) != 0; }
+    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
+    __forceinline int ByteSize() const;
+private:
+    ::google::protobuf::UnknownFieldSet _unknown_fields_;
+    ::google::protobuf::uint32 _has_bits_[1];
+    mutable int _cached_size_;
+};
+
+
+
+namespace {
+
+// WireFormatLite::MessageSizeNoVirtual<Message_1406A88E0>, out of line in the image; defined here so its registers are known, as LTCG knew them.
+// 0x0000000144B7EBA0
+__declspec(noinline) int MessageSize_1406A88E0(const Message_1406A88E0& value)
+{
+    return ::google::protobuf::internal::WireFormatLite::LengthDelimitedSize(value.Message_1406A88E0::ByteSize());
+}
+
+}  // namespace
+
+class Message_1411206C0 : public ::google::protobuf::Message
+{
+public:
+    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
+    inline const ::google::protobuf::string& field_18() const { return *field_18_; }
+    inline bool has_bit1() const { return (_has_bits_[0] & 0x00000002u) != 0; }
+    inline int field_20_size() const { return field_20_.size(); }
+    const Message_141128600& field_20(int index) const;   // 0x0000000144BB8C10
+    inline int field_38_size() const { return field_38_.size(); }
+    const Message_1406A88E0& field_38(int index) const;   // 0x0000000144BB8A90
+    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
+    int ByteSize() const;
+private:
+    ::google::protobuf::UnknownFieldSet _unknown_fields_;
+    ::google::protobuf::uint32 _has_bits_[1];
+    mutable int _cached_size_;
+    ::google::protobuf::string* field_18_;   // 0x18
+    ::google::protobuf::RepeatedPtrField< Message_141128600 > field_20_;   // 0x20
+    ::google::protobuf::RepeatedPtrField< Message_1406A88E0 > field_38_;   // 0x38
+};
+
+// 0x0000000144BA0FE0
+

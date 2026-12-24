@@ -1,0 +1,16 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C0F440",
+ "target": "ITEMS_ResetToSuperiorQuality",
+ "contributor": "claude",
+ "chat": "res-g1cw",
+ "attempts": 2,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-Resurrected 0x140442680",
+ "functions_verified": [
+  "0x0000000140C0F310",
+  "0x0000000140C0F440"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

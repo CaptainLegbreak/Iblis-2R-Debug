@@ -1,0 +1,55 @@
+// Source/Packages/bgs-sdk/src/low/pb/client/invitation_types.pb.cc
+// D2R 91923 Debug - 17 functions, 7,573 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000144EB8500
+// sub_0000000144EB8500 - 528 bytes
+
+// 0x0000000144EB8720
+// sub_0000000144EB8720 - 787 bytes
+
+// 0x0000000144EB8B60
+// sub_0000000144EB8B60 - 80 bytes
+
+// 0x0000000144EB8DD0
+// sub_0000000144EB8DD0 - 387 bytes
+
+// 0x0000000144EB9160
+// sub_0000000144EB9160 - 744 bytes
+
+// 0x0000000144EB9450
+// sub_0000000144EB9450 - 403 bytes
+
+// 0x0000000144EB95F0
+// sub_0000000144EB95F0 - 195 bytes
+
+// 0x0000000144EB96C0
+// bgs::protocol::Invitation::ByteSize - 510 bytes
+
+// 0x0000000144EB98D0
+// sub_0000000144EB98D0 - 1456 bytes
+
+// 0x0000000144EB9E90
+// sub_0000000144EB9E90 - 467 bytes
+
+// 0x0000000144EBA070
+// sub_0000000144EBA070 - 522 bytes
+
+// 0x0000000144EBA280
+// sub_0000000144EBA280 - 163 bytes
+
+// 0x0000000144EBA330
+// sub_0000000144EBA330 - 408 bytes
+
+// 0x0000000144EBA550
+// sub_0000000144EBA550 - 42 bytes
+
+// 0x0000000144EBA710
+// sub_0000000144EBA710 - 231 bytes
+
+// 0x0000000144EBA8B0
+// sub_0000000144EBA8B0 - 248 bytes
+
+// 0x0000000144EBAA00
+// sub_0000000144EBAA00 - 402 bytes

@@ -1,0 +1,21 @@
+// Starting point from Iblis-2R, Release 0x14111A4D0 (another build of the same source): right about what the function does, not about Debug's exact form.
+// bgs::protocol::channel::v2::AttributeAssignment::MergeFrom, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
+
+// 0x0000000144B985F0
+#line 1895 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v2\\channel_types.pb.cc"
+void bgs::protocol::channel::v2::AttributeAssignment::MergeFrom(const ::google::protobuf::Message& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  const AttributeAssignment* source =
+    ::google::protobuf::internal::dynamic_cast_if_available<const AttributeAssignment*>(
+      &from);
+  if (source == NULL) {
+    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
+  } else {
+    MergeFrom(*source);
+  }
+}

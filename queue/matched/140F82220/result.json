@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F82220",
+ "target": "sub_000000014113A160",
+ "contributor": "claude",
+ "chat": "res-zbe8",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-Resurrected 0x14113A160",
+ "functions_verified": [
+  "0x0000000140F82220"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

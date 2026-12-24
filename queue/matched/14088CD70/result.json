@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014088CD70",
+ "target": "std::streambuf::xsputn",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x1412CC0D0",
+ "functions_verified": [
+  "0x0000000140889820",
+  "0x000000014088A9E0",
+  "0x000000014088AEB0",
+  "0x000000014088AF40",
+  "0x000000014088BD10",
+  "0x000000014088BD90",
+  "0x000000014088C920",
+  "0x000000014088CD70"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

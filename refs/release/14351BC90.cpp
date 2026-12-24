@@ -1,0 +1,84 @@
+// Starting point from Iblis-2R, Release 0x140AAEEF0 (another build of the same source): right about what the function does, not about Debug's exact form.
+// iblis: eh:sc
+// Scalar deleting destructor: frees its memory, then closes the file mapping at 0x18.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_000000014169B820[];
+extern DefaultAllocator g_DefaultAllocator;
+extern IAllocator* g_pAllocator;
+
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        _ReadWriteBarrier();   // non-original: keeps the two stores in this order
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
+extern const char g_0000000141689960[];
+extern void* g_0000000141689928[];
+extern const char g_0000000141689998[];
+extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject) noexcept(false);
+extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* pMemory, unsigned long long nSize, unsigned long nType) noexcept(false);
+struct Table_140AAEEF0
+{
+    void* aSlots[5];
+    void (*pfnUnmap)(void* pThis, void* pView);
+};
+struct Mapping_140AAEEF0
+{
+    const void* pVtbl;                      // 0x00
+    char unk0x08[0x10];
+    void* hMapping;                         // 0x18
+    char unk0x20[8];
+    void* pView;                            // 0x28
+
+    void Destroy() noexcept
+    {
+        pVtbl = (const char*)g_0000000141689928;
+        CloseHandle(hMapping);
+        pVtbl = g_0000000141689998;
+    }
+};
+
+struct Object_140AAEEF0
+{
+    const void* pVtbl;                      // 0x00
+    char unk0x08[0x10];
+    Mapping_140AAEEF0 tMapping;           // 0x18
+    void* pMemory;                          // 0x48
+
+    void Destroy() noexcept
+    {
+        pVtbl = g_0000000141689960;
+        VirtualFree(pMemory, 0, 0x8000);
+        (*(Table_140AAEEF0**)&tMapping)->pfnUnmap(&tMapping, tMapping.pView);
+        tMapping.Destroy();
+        pVtbl = g_0000000141689998;
+    }
+};
+
+// 0x000000014351BC90
+Object_140AAEEF0* sub_000000014351BC90(Object_140AAEEF0* pObject, unsigned int nFlags) noexcept
+{
+    pObject->Destroy();
+    if (nFlags & 1)
+        GetAllocator()->Free(pObject);
+    return pObject;
+}

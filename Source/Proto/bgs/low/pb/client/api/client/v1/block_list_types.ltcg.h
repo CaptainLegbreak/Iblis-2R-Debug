@@ -1,0 +1,15 @@
+#pragma once
+namespace google {
+namespace protobuf {
+namespace internal {
+
+template <>
+int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::block_list::v1::client::BlockedPlayer>(const ::bgs::protocol::block_list::v1::client::BlockedPlayer& value);   // 0x0000000144CC2010
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::block_list::v1::client::BlockedPlayer>(io::CodedInputStream* input_arg, ::bgs::protocol::block_list::v1::client::BlockedPlayer* value);
+template <>
+uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::bgs::protocol::block_list::v1::client::BlockedPlayer>(int field_number_arg, const ::bgs::protocol::block_list::v1::client::BlockedPlayer& value, uint8* target);
+
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google

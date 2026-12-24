@@ -1,0 +1,12 @@
+// Runs 0x1409FC780 and 0x14137C440, then reports success.
+
+void sub_0000000143B1DAE0();   // 0x0000000143B1DAE0
+void sub_0000000143A4C4D0();   // 0x0000000143A4C4D0
+
+// 0x0000000143A40D50
+bool sub_0000000143A40D50()
+{
+    sub_0000000143B1DAE0();
+    sub_0000000143A4C4D0();
+    return true;
+}

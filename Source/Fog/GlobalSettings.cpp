@@ -1,0 +1,31 @@
+// Source/Fog/GlobalSettings.cpp
+// D2R 91923 Debug - 9 functions, 4,565 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001419C5A60
+// sub_00000001419C5A60 - 847 bytes
+
+// 0x00000001419C5DC0
+// sub_00000001419C5DC0 - 273 bytes
+
+// 0x00000001419C5EE0
+// sub_00000001419C5EE0 - 529 bytes
+
+// 0x00000001419C6100
+// sub_00000001419C6100 - 834 bytes
+
+// 0x00000001419C6450
+// sub_00000001419C6450 - 634 bytes
+
+// 0x00000001419C66D0
+// sub_00000001419C66D0 - 246 bytes
+
+// 0x00000001419C67D0
+// sub_00000001419C67D0 - 473 bytes
+
+// 0x00000001419C69B0
+// sub_00000001419C69B0 - 246 bytes
+
+// 0x00000001419C6AB0
+// sub_00000001419C6AB0 - 483 bytes

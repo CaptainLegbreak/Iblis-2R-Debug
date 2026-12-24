@@ -1,0 +1,67 @@
+// Source/Generated/pb_rpc_external/rpc_external/v1/terror_zones.pb.cc
+// D2R 91923 Debug - 21 functions, 5,397 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001453DB9D0
+// sub_00000001453DB9D0 - 639 bytes
+
+// 0x00000001453DBEC0
+// sub_00000001453DBEC0 - 195 bytes
+
+// 0x00000001453DC060
+// sub_00000001453DC060 - 360 bytes
+
+// 0x00000001453DC1D0
+// sub_00000001453DC1D0 - 114 bytes
+
+// 0x00000001453DC260
+// classic::protocol::external::v1::terror_zones::TerrorZonesEnabled::ByteSize - 154 bytes
+
+// 0x00000001453DC300
+// sub_00000001453DC300 - 443 bytes
+
+// 0x00000001453DC4D0
+// sub_00000001453DC4D0 - 174 bytes
+
+// 0x00000001453DC590
+// sub_00000001453DC590 - 69 bytes
+
+// 0x00000001453DC970
+// sub_00000001453DC970 - 479 bytes
+
+// 0x00000001453DCB60
+// sub_00000001453DCB60 - 215 bytes
+
+// 0x00000001453DD050
+// sub_00000001453DD050 - 90 bytes
+
+// 0x00000001453DD0B0
+// sub_00000001453DD0B0 - 248 bytes
+
+// 0x00000001453DD210
+// sub_00000001453DD210 - 56 bytes
+
+// 0x00000001453DD530
+// sub_00000001453DD530 - 408 bytes
+
+// 0x00000001453DD6D0
+// sub_00000001453DD6D0 - 168 bytes
+
+// 0x00000001453DD860
+// sub_00000001453DD860 - 413 bytes
+
+// 0x00000001453DDAD0
+// sub_00000001453DDAD0 - 77 bytes
+
+// 0x00000001453DDB30
+// sub_00000001453DDB30 - 168 bytes
+
+// 0x00000001453DDC40
+// sub_00000001453DDC40 - 42 bytes
+
+// 0x00000001453DDE10
+// sub_00000001453DDE10 - 319 bytes
+
+// 0x00000001453DE030
+// sub_00000001453DE030 - 566 bytes

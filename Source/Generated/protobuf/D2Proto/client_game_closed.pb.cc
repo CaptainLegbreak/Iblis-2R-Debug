@@ -1,0 +1,67 @@
+// Source/Generated/protobuf/D2Proto/client_game_closed.pb.cc
+// D2R 91923 Debug - 21 functions, 5,904 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143BC73D0
+// sub_0000000143BC73D0 - 583 bytes
+
+// 0x0000000143BC7620
+// sub_0000000143BC7620 - 745 bytes
+
+// 0x0000000143BC7910
+// sub_0000000143BC7910 - 279 bytes
+
+// 0x0000000143BC7A30
+// sub_0000000143BC7A30 - 71 bytes
+
+// 0x0000000143BC7AD0
+// sub_0000000143BC7AD0 - 91 bytes
+
+// 0x0000000143BC7B40
+// sub_0000000143BC7B40 - 21 bytes
+
+// 0x0000000143BC7B60
+// sub_0000000143BC7B60 - 31 bytes
+
+// 0x0000000143BC7B90
+// sub_0000000143BC7B90 - 221 bytes
+
+// 0x0000000143BC7CD0
+// sub_0000000143BC7CD0 - 80 bytes
+
+// 0x0000000143BC7D30
+// sub_0000000143BC7D30 - 248 bytes
+
+// 0x0000000143BC7E30
+// sub_0000000143BC7E30 - 64 bytes
+
+// 0x0000000143BC7E80
+// sub_0000000143BC7E80 - 413 bytes
+
+// 0x0000000143BC8030
+// Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::Clear - 187 bytes
+
+// 0x0000000143BC8220
+// sub_0000000143BC8220 - 528 bytes
+
+// 0x0000000143BC8600
+// sub_0000000143BC8600 - 96 bytes
+
+// 0x0000000143BC8670
+// sub_0000000143BC8670 - 90 bytes
+
+// 0x0000000143BC86D0
+// sub_0000000143BC86D0 - 22 bytes
+
+// 0x0000000143BC88C0
+// sub_0000000143BC88C0 - 481 bytes
+
+// 0x0000000143BC8AB0
+// Blizzard::Telemetry::Fenway::Client::GameClientClosed::New - 68 bytes
+
+// 0x0000000143BC8B60
+// sub_0000000143BC8B60 - 248 bytes
+
+// 0x0000000143BC8CB0
+// sub_0000000143BC8CB0 - 1337 bytes

@@ -1,0 +1,51 @@
+// Starting point from Iblis-2R, Release 0x140622030 (another build of the same source): right about what the function does, not about Debug's exact form.
+struct Widget {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    unsigned char pad[72];
+    bool active;
+    bool visible;
+    Widget** begin;
+    unsigned long long count;
+    virtual void update();
+};
+struct TimedPanel : Widget {
+    char gap[256];
+    unsigned __int64 timestamp;
+    float delay, duration;
+    char space[64];
+    int mode;
+};
+struct UI;
+extern UI* g_0000000141E076A8;
+Widget* sub_0000000140620140(UI*, const char*);
+typedef __int64 (*FrequencyGetter)();
+extern FrequencyGetter g_0000000149AEEF38; // 0x0000000149AEEF38
+extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64*);
+
+// 0x0000000141630830
+void sub_0000000141630830(TimedPanel* panel)
+{
+    __int64 counter;
+    QueryPerformanceCounter(&counter);
+    unsigned __int64 ticks = counter;
+    unsigned __int64 frequency = g_0000000149AEEF38();
+    unsigned __int64 now = (ticks / frequency) * 1000000000 + (ticks % frequency) * 1000000000 / frequency;
+    __int64 elapsed = static_cast<__int64>(now - panel->timestamp) / 1000000;
+    if (elapsed >= panel->delay * 1000.0f) {
+        if (panel->mode == 2 && g_0000000141E076A8) {
+            Widget* other = sub_0000000140620140(g_0000000141E076A8, "ConfirmationModal");
+            if (other && other->visible)
+                return;
+        }
+        if (panel->visible) {
+            Widget** it = panel->begin;
+            Widget** end = it + panel->count;
+            for (; it != end; ++it) {
+                if ((*it)->visible)
+                    (*it)->update();
+            }
+        }
+    }
+}

@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143851720",
+ "target": "__acrt_update_thread_multibyte_data",
+ "contributor": "claude",
+ "chat": "2r-twin2",
+ "attempts": 4,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x14150D8A4",
+ "functions_verified": [
+  "0x0000000143851720"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

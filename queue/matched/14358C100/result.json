@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014358C100",
+ "target": "Entry_140ACF580::Entry_140ACF580",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140ACF580",
+ "functions_verified": [
+  "0x000000014358C100"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

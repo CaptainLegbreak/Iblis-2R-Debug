@@ -1,0 +1,12 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001434CF360",
+ "target": "sub_0000000140A9F340",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140A9F340",
+ "verified": "2026-12-24 22:27:26"
+}

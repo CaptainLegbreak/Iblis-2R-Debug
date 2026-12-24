@@ -1,0 +1,40 @@
+// Source/Packages/telemetry-sdk-cpp/src/http/curl/handle_wrapper.curl.cpp
+// D2R 91923 Debug - 12 functions, 2,127 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014580D430
+// sub_000000014580D430 - 157 bytes
+
+// 0x000000014580D4E0
+// sub_000000014580D4E0 - 107 bytes
+
+// 0x000000014580D560
+// sub_000000014580D560 - 423 bytes
+
+// 0x000000014580D730
+// sub_000000014580D730 - 100 bytes
+
+// 0x000000014580D7A0
+// sub_000000014580D7A0 - 53 bytes
+
+// 0x000000014580D7E0
+// sub_000000014580D7E0 - 46 bytes
+
+// 0x000000014580D820
+// sub_000000014580D820 - 53 bytes
+
+// 0x000000014580D8A0
+// sub_000000014580D8A0 - 18 bytes
+
+// 0x000000014580D8C0
+// sub_000000014580D8C0 - 458 bytes
+
+// 0x000000014580DA90
+// sub_000000014580DA90 - 101 bytes
+
+// 0x000000014580DB00
+// sub_000000014580DB00 - 381 bytes
+
+// 0x000000014580DC90
+// sub_000000014580DC90 - 230 bytes

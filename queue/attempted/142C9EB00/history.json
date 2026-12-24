@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "carry-over",
+  "contributor": "claude-lane12",
+  "claimed": "",
+  "released": "2026-12-24 22:18:30Z",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "Map_1407E4300::~Map_1407E4300+0xf: sub_000000014011F900 has no address marker; the original uses 0x142c9c3d0. Declare it with a trailing \"// 0x0000000142c9c3d0\"",
+  "best": true,
+  "reason": "carried over from Iblis-2R 0x1407E4300: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Map_1407E4300::~Map_1407E4300+0xf: sub_000000014011F900 has no address marker; the original uses 0x142c9c3d0. Declare it with a trailing \"// 0x0000000142c9c3d0\""
+ }
+]

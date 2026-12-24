@@ -1,0 +1,16 @@
+// Starting point from Iblis-2R, Release 0x1401405B0 (another build of the same source): right about what the function does, not about Debug's exact form.
+struct Obj1401405B0
+{
+    char pad0[0x10];
+    bool b10;
+    char pad11[7];
+    void* p18;
+};
+
+// 0x00000001405572E0
+Obj1401405B0* sub_00000001405572E0(Obj1401405B0* pThis)
+{
+    pThis->b10 = false;
+    pThis->p18 = nullptr;
+    return pThis;
+}

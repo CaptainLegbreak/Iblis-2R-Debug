@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142DE4050",
+ "target": "sub_00000001408CB060",
+ "contributor": "claude-lane6",
+ "chat": "2r-zsni",
+ "attempts": 3,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x1408CB060",
+ "functions_verified": [
+  "0x0000000142DE4050"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

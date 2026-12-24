@@ -1,0 +1,12 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E51A70",
+ "target": "SKILLS_AuraCallback_MindBlast",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140404AD0",
+ "verified": "2026-12-24 22:27:26"
+}

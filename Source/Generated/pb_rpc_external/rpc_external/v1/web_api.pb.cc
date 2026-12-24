@@ -1,0 +1,52 @@
+// Source/Generated/pb_rpc_external/rpc_external/v1/web_api.pb.cc
+// D2R 91923 Debug - 16 functions, 4,264 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001455359A0
+// sub_00000001455359A0 - 555 bytes
+
+// 0x0000000145535FA0
+// sub_0000000145535FA0 - 360 bytes
+
+// 0x00000001455361D0
+// sub_00000001455361D0 - 38 bytes
+
+// 0x00000001455366C0
+// sub_00000001455366C0 - 105 bytes
+
+// 0x0000000145536730
+// sub_0000000145536730 - 100 bytes
+
+// 0x00000001455367A0
+// sub_00000001455367A0 - 125 bytes
+
+// 0x0000000145536860
+// sub_0000000145536860 - 267 bytes
+
+// 0x0000000145536A50
+// sub_0000000145536A50 - 444 bytes
+
+// 0x0000000145536C20
+// sub_0000000145536C20 - 210 bytes
+
+// 0x0000000145536D00
+// sub_0000000145536D00 - 104 bytes
+
+// 0x0000000145536D70
+// classic::protocol::v1::webapi::WebApiRequest::ByteSize - 380 bytes
+
+// 0x0000000145536F00
+// sub_0000000145536F00 - 666 bytes
+
+// 0x00000001455371A0
+// sub_00000001455371A0 - 314 bytes
+
+// 0x00000001455372E0
+// sub_00000001455372E0 - 84 bytes
+
+// 0x0000000145537340
+// sub_0000000145537340 - 159 bytes
+
+// 0x0000000145537780
+// sub_0000000145537780 - 353 bytes

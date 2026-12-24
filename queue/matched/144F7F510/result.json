@@ -1,0 +1,12 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144F7F510",
+ "target": "fast_forward_first_char2_sse2",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x14126E410",
+ "verified": "2026-12-24 22:27:26"
+}

@@ -1,0 +1,34 @@
+// Source/D2Launch/Widgets/CreateGamePanel.cpp
+// D2R 91923 Debug - 10 functions, 6,420 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000144018C60
+// sub_0000000144018C60 - 2953 bytes
+
+// 0x00000001440197F0
+// sub_00000001440197F0 - 129 bytes
+
+// 0x0000000144019A30
+// sub_0000000144019A30 - 414 bytes
+
+// 0x0000000144019BE0
+// sub_0000000144019BE0 - 324 bytes
+
+// 0x0000000144019D30
+// sub_0000000144019D30 - 903 bytes
+
+// 0x000000014401A0C0
+// sub_000000014401A0C0 - 439 bytes
+
+// 0x000000014401A280
+// sub_000000014401A280 - 204 bytes
+
+// 0x000000014401BAE0
+// sub_000000014401BAE0 - 84 bytes
+
+// 0x000000014401BF00
+// sub_000000014401BF00 - 312 bytes
+
+// 0x000000014401C400
+// sub_000000014401C400 - 658 bytes

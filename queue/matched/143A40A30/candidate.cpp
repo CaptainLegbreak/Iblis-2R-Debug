@@ -1,0 +1,7 @@
+extern int sub_0000000143A437A0(); // 0x0000000143A437A0
+extern int sub_0000000143B1B960(int); // 0x0000000143B1B960
+// 0x0000000143A40A30
+int fegetround()
+{
+    return sub_0000000143B1B960(sub_0000000143A437A0());
+}

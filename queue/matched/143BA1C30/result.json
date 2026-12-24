@@ -1,0 +1,12 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BA1C30",
+ "target": "stbi__free_jpeg_components",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 2,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140B78600",
+ "verified": "2026-12-24 22:27:26"
+}

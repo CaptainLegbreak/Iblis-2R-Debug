@@ -1,0 +1,49 @@
+// Source/Packages/bgs-sdk/src/low/pb/client/api/client/v2/friends_listener.pb.cc
+// D2R 91923 Debug - 15 functions, 6,957 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000144DE9120
+// sub_0000000144DE9120 - 938 bytes
+
+// 0x0000000144DE94D0
+// sub_0000000144DE94D0 - 2060 bytes
+
+// 0x0000000144DEA5E0
+// sub_0000000144DEA5E0 - 353 bytes
+
+// 0x0000000144DEAFF0
+// sub_0000000144DEAFF0 - 248 bytes
+
+// 0x0000000144DEB140
+// sub_0000000144DEB140 - 353 bytes
+
+// 0x0000000144DEBB50
+// sub_0000000144DEBB50 - 248 bytes
+
+// 0x0000000144DEBCA0
+// sub_0000000144DEBCA0 - 353 bytes
+
+// 0x0000000144DEC6B0
+// sub_0000000144DEC6B0 - 248 bytes
+
+// 0x0000000144DEC800
+// sub_0000000144DEC800 - 353 bytes
+
+// 0x0000000144DED210
+// sub_0000000144DED210 - 248 bytes
+
+// 0x0000000144DED360
+// sub_0000000144DED360 - 353 bytes
+
+// 0x0000000144DEDD70
+// sub_0000000144DEDD70 - 248 bytes
+
+// 0x0000000144DEDEC0
+// sub_0000000144DEDEC0 - 353 bytes
+
+// 0x0000000144DEE8D0
+// sub_0000000144DEE8D0 - 248 bytes
+
+// 0x0000000144DEEA20
+// sub_0000000144DEEA20 - 353 bytes

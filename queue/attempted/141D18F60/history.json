@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "carry-over",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 22:18:30Z",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "sub_0000000141D18F60+0x24: Settings::Settings is marked 0x141af23b0 but the original uses 0x141af2470 helper sub_0000000141D18ED0: ours is 334 bytes, the original is 128",
+  "best": true,
+  "reason": "carried over from Iblis-2R 0x14077DBB0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: sub_0000000141D18F60+0x24: Settings::Settings is marked 0x141af23b0 but the original uses 0x141af2470 helper sub_0000000141D18ED0: ours is 334 bytes, the original is 128"
+ }
+]

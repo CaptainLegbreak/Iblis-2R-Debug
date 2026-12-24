@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143EAA510",
+ "target": "D2Win_10157",
+ "contributor": "legbreak",
+ "chat": "res-vtvr",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-Resurrected 0x14145E050",
+ "functions_verified": [
+  "0x0000000143EAA510"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

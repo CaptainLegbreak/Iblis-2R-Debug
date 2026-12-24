@@ -1,0 +1,19 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144BFCA20",
+ "target": "sub_0000000141141B90",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x141141B90",
+ "functions_verified": [
+  "0x0000000144BFCA20",
+  "0x0000000144BFD900",
+  "0x0000000144BFD960",
+  "0x0000000144BFD9C0",
+  "0x0000000144BFDA10"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

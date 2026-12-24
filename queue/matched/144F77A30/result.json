@@ -1,0 +1,17 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144F77A30",
+ "target": "get_private_data_copy_length",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x141269910",
+ "functions_verified": [
+  "0x0000000144F74DC0",
+  "0x0000000144F75F10",
+  "0x0000000144F77A30"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

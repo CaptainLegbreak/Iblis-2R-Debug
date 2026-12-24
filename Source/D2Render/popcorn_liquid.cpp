@@ -1,0 +1,49 @@
+// Source/D2Render/popcorn_liquid.cpp
+// D2R 91923 Debug - 15 functions, 6,245 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001431A64D0
+// sub_00000001431A64D0 - 2779 bytes
+
+// 0x00000001431A6FC0
+// PopcornLiquidBatchKey::Prepare - 185 bytes
+
+// 0x00000001431A7080
+// sub_00000001431A7080 - 1052 bytes
+
+// 0x00000001431A7500
+// sub_00000001431A7500 - 99 bytes
+
+// 0x00000001431A7570
+// sub_00000001431A7570 - 93 bytes
+
+// 0x00000001431A75E0
+// sub_00000001431A75E0 - 881 bytes
+
+// 0x00000001431A90C0
+// sub_00000001431A90C0 - 146 bytes
+
+// 0x00000001431A9A20
+// sub_00000001431A9A20 - 82 bytes
+
+// 0x00000001431A9D10
+// sub_00000001431A9D10 - 342 bytes
+
+// 0x00000001431AA1E0
+// sub_00000001431AA1E0 - 156 bytes
+
+// 0x00000001431AA2B0
+// sub_00000001431AA2B0 - 157 bytes
+
+// 0x00000001431AA9B0
+// sub_00000001431AA9B0 - 78 bytes
+
+// 0x00000001431AAEC0
+// sub_00000001431AAEC0 - 76 bytes
+
+// 0x00000001431AB1B0
+// sub_00000001431AB1B0 - 91 bytes
+
+// 0x00000001431AB230
+// sub_00000001431AB230 - 28 bytes

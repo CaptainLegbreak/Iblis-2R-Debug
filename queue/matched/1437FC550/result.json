@@ -1,0 +1,17 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001437FC550",
+ "target": "inflateReset",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140B5D3C0",
+ "functions_verified": [
+  "0x00000001437FC550",
+  "0x00000001437FCBF0",
+  "0x00000001437FE0B0"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

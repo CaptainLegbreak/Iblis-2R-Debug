@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "carry-over",
+  "contributor": "esk",
+  "claimed": "",
+  "released": "2026-12-24 22:18:30Z",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "sub_0000000142542520+0x45: Valid_1047DD0 is marked 0x14254e190 but the original uses 0x14254e260",
+  "best": true,
+  "reason": "carried over from Iblis-2R 0x140FC3B00: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: sub_0000000142542520+0x45: Valid_1047DD0 is marked 0x14254e190 but the original uses 0x14254e260"
+ }
+]

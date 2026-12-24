@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144BD3000",
+ "target": "Object_14112FE40::SerializeWithCachedSizes",
+ "contributor": "claude-cloud",
+ "attempts": 3,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x14112FE40",
+ "functions_verified": [
+  "0x0000000143BCDAE0",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BE7040",
+  "0x0000000143CDE110",
+  "0x0000000144B85A80",
+  "0x0000000144B85AB0",
+  "0x0000000144B85AF0",
+  "0x0000000144BD3000",
+  "0x0000000144BD6F20",
+  "0x0000000144BD70F0",
+  "0x0000000144BD7DE0",
+  "0x0000000144BD85A0",
+  "0x00000001456E0CF0"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

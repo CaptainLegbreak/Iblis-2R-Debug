@@ -1,0 +1,40 @@
+// Source/BlizzardLibs/lib/Platform/src/Time.cpp
+// D2R 91923 Debug - 12 functions, 2,750 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000145039C50
+// sub_0000000145039C50 - 70 bytes
+
+// 0x0000000145039CA0
+// sub_0000000145039CA0 - 70 bytes
+
+// 0x0000000145039CF0
+// sub_0000000145039CF0 - 119 bytes
+
+// 0x0000000145039D70
+// sub_0000000145039D70 - 119 bytes
+
+// 0x0000000145039DF0
+// sub_0000000145039DF0 - 318 bytes
+
+// 0x0000000145039F40
+// sub_0000000145039F40 - 318 bytes
+
+// 0x000000014503A090
+// sub_000000014503A090 - 80 bytes
+
+// 0x000000014503A0F0
+// sub_000000014503A0F0 - 51 bytes
+
+// 0x000000014503A130
+// sub_000000014503A130 - 150 bytes
+
+// 0x000000014503A1D0
+// sub_000000014503A1D0 - 83 bytes
+
+// 0x000000014503A230
+// sub_000000014503A230 - 766 bytes
+
+// 0x000000014503A540
+// sub_000000014503A540 - 606 bytes

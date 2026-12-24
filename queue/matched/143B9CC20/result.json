@@ -1,0 +1,16 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143B9CC20",
+ "target": "stbi__idct_block",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140B76000",
+ "functions_verified": [
+  "0x0000000143B9CBE0",
+  "0x0000000143B9CC20"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

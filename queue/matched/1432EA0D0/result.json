@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001432EA0D0",
+ "target": "thunk:vcall:C_1409E9B44",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb25",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x1409E9B44",
+ "functions_verified": [
+  "0x00000001432EA0D0"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

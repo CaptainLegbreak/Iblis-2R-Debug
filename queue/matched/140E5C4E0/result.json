@@ -1,0 +1,12 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E5C4E0",
+ "target": "FireHit",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140429FF0",
+ "verified": "2026-12-24 22:27:26"
+}

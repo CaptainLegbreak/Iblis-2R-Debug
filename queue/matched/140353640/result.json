@@ -1,0 +1,12 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140353640",
+ "target": "Value_140C054F0::Value_140C054F0",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140C054F0",
+ "verified": "2026-12-24 22:27:26"
+}

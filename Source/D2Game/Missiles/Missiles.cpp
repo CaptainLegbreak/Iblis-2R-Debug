@@ -1,0 +1,28 @@
+// Source/D2Game/Missiles/Missiles.cpp
+// D2R 91923 Debug - 8 functions, 6,527 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140DDB8E0
+// sub_0000000140DDB8E0 - 3754 bytes
+
+// 0x0000000140DDC790
+// sub_0000000140DDC790 - 152 bytes
+
+// 0x0000000140DDC830
+// sub_0000000140DDC830 - 160 bytes
+
+// 0x0000000140DDC8E0
+// sub_0000000140DDC8E0 - 1123 bytes
+
+// 0x0000000140DDCD50
+// sub_0000000140DDCD50 - 191 bytes
+
+// 0x0000000140DDCE20
+// sub_0000000140DDCE20 - 181 bytes
+
+// 0x0000000140DDCFA0
+// sub_0000000140DDCFA0 - 202 bytes
+
+// 0x0000000140DDD070
+// sub_0000000140DDD070 - 764 bytes

@@ -1,0 +1,111 @@
+// Starting point from Iblis-2R, Release 0x140B95CD0 (another build of the same source): right about what the function does, not about Debug's exact form.
+// iblis: std:c++17
+// Formats the localized text for ignoring a user (done, or not possible) with the user's name and, when it is not empty, posts it to the manager's chat as a type 10 message.
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_00000001436E8960();   // 0x00000001436E8960
+
+struct StringView_1401A9400
+{
+    const char* pData;
+    unsigned long long nSize;
+};
+// LTCG saw that this only writes through its arguments
+__declspec(noalias) void* sub_0000000140F44630(const StringView_1401A9400* pName);   // 0x0000000140F44630
+inline const char* Localize_140B95CD0(const StringView_1401A9400& tName)
+{
+    return (const char*)sub_0000000140F44630(&tName);
+}
+void* sub_00000001404109E0(void* pThis, const char* szFormat, ...);   // 0x00000001404109E0
+
+// A string with a 256-byte local buffer: the top bit of the capacity marks the local buffer.
+struct LocalString_140B95CD0
+{
+    char* pData;                        // 0x00
+    unsigned long long nSize;           // 0x08
+    unsigned long long nCapacity;       // 0x10
+    char aBuffer[0x100];                // 0x18
+
+    LocalString_140B95CD0()
+    {
+        pData = aBuffer;
+        nCapacity = 0x80000000000000FF;
+        nSize = 0;
+        aBuffer[0] = 0;
+    }
+    ~LocalString_140B95CD0()
+    {
+        if (!(nCapacity & 0x8000000000000000))
+        {
+            void* pMemory = pData;
+            sub_00000001436E8960()->Free(pMemory);
+        }
+    }
+};
+
+struct String_000000014005D040
+{
+    char* pData;                        // 0x00
+    unsigned long long nSize;           // 0x08
+    long long nCapacity;                // 0x10  negative: the local buffer
+    char aBuffer[16];                   // 0x18
+
+    String_000000014005D040()
+    {
+        nSize = 0;
+        pData = aBuffer;
+        nCapacity = (long long)0x800000000000000F;
+        pData[0] = 0;
+    }
+    ~String_000000014005D040()
+    {
+        if (nCapacity >= 0)
+        {
+            void* pMemory = pData;
+            sub_00000001436E8960()->Free(pMemory);
+        }
+    }
+};
+
+struct ChatMessage_140B95CD0
+{
+    int nType;                          // 0x00
+    String_000000014005D040 sSender;    // 0x08
+};
+
+struct Chat_140B97840
+{
+    void Queue(const ChatMessage_140B95CD0& tMessage, const LocalString_140B95CD0& tText);   // 0x00000001403FBB10
+};
+
+struct Registry_140B8B7B0
+{
+    char _unk0x0[0x50B810];
+    Chat_140B97840 tChat;               // 0x50BAC0
+};
+Registry_140B8B7B0* sub_000000014168C990();   // 0x000000014168C990
+
+// 0x0000000143C9BF70
+void sub_0000000143C9BF70(void* pUnused, const int& nResult, const char* const& szUser)
+{
+    const char* szName = szUser;
+    LocalString_140B95CD0 sText;
+    const char* szFormat;
+    if (nResult == 0)
+        szFormat = Localize_140B95CD0({ "strUserHasBeenIgnored", 0x15 });
+    else
+        szFormat = Localize_140B95CD0({ "strUnableToIgnoreUser", 0x15 });
+    sub_00000001404109E0(&sText, szFormat, szName);
+    if (sText.nSize > 0)
+    {
+        ChatMessage_140B95CD0 tMessage;
+        tMessage.nType = 10;
+        sub_000000014168C990()->tChat.Queue(tMessage, sText);
+    }
+}

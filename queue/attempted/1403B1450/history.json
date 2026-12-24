@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "carry-over",
+  "contributor": "claude-lane21",
+  "claimed": "",
+  "released": "2026-12-24 22:18:30Z",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "Z:\\home\\claude\\iblis-dbg\\work\\_j2\\0\\u1403B1450.cpp(29): error C2059: syntax error: '{' Z:\\home\\claude\\iblis-dbg\\work\\_j2\\0\\u1403B1450.cpp(29): error C2334: unexpected token(s) preceding '{'; skipping apparent function body",
+  "best": true,
+  "reason": "carried over from Iblis-2R 0x14007FB10: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Z:\\home\\claude\\iblis-dbg\\work\\_j2\\0\\u1403B1450.cpp(29): error C2059: syntax error: '{' Z:\\home\\claude\\iblis-dbg\\work\\_j2\\0\\u1403B1450.cpp(29): error C2334: unexpected token(s) preceding '{'; skipping "
+ }
+]

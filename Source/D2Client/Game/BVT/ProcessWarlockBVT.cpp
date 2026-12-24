@@ -1,0 +1,34 @@
+// Source/D2Client/Game/BVT/ProcessWarlockBVT.cpp
+// D2R 91923 Debug - 10 functions, 1,223 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014081FB20
+// sub_000000014081FB20 - 93 bytes
+
+// 0x000000014081FBD0
+// sub_000000014081FBD0 - 44 bytes
+
+// 0x000000014081FCD0
+// sub_000000014081FCD0 - 102 bytes
+
+// 0x000000014081FD50
+// sub_000000014081FD50 - 149 bytes
+
+// 0x00000001408200B0
+// sub_00000001408200B0 - 152 bytes
+
+// 0x00000001408202D0
+// sub_00000001408202D0 - 271 bytes
+
+// 0x0000000140820490
+// sub_0000000140820490 - 24 bytes
+
+// 0x00000001408205C0
+// sub_00000001408205C0 - 147 bytes
+
+// 0x00000001408207A0
+// sub_00000001408207A0 - 92 bytes
+
+// 0x0000000140820B40
+// sub_0000000140820B40 - 149 bytes

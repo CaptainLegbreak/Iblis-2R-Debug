@@ -1,0 +1,15 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143B11CF0",
+ "target": "___mb_cur_max_func",
+ "contributor": "claude",
+ "chat": "2r-twin2",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x1414FE69C",
+ "functions_verified": [
+  "0x0000000143B11CF0"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

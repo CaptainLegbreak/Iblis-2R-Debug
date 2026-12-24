@@ -1,0 +1,17 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BAB010",
+ "target": "stbi__gif_parse_colortable",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x140B81900",
+ "functions_verified": [
+  "0x0000000143B93EF0",
+  "0x0000000143B99D20",
+  "0x0000000143BAB010"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

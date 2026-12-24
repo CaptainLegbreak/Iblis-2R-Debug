@@ -1,0 +1,43 @@
+// Starting point from Iblis-2R, Release 0x140CD61E0 (another build of the same source): right about what the function does, not about Debug's exact form.
+struct Item_140CD61E0
+{
+    char aPad00[0x80];
+    int nValue;                             // 0x80
+};
+
+struct Slot_140CD61E0
+{
+    Item_140CD61E0* pItem;                  // 0x00
+    void* p08;                              // 0x08
+};
+
+struct Table_140CD61E0
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual bool IsReady();
+    char aPad08[0x158 - 8];
+    Slot_140CD61E0* pSlots;                 // 0x158
+    unsigned long long nSlots;              // 0x160
+
+    bool GetValue(unsigned int nIndex, int* pValue);
+};
+
+// Reads the value of the item in slot nIndex; false when the table isn't ready, the index is out of range, the slot
+// is empty or there is nowhere to write.
+// 0x0000000144034490
+bool Table_140CD61E0::GetValue(unsigned int nIndex, int* pValue)
+{
+    if (!IsReady())
+        return false;
+    if (nIndex >= nSlots)
+        return false;
+    Item_140CD61E0* pItem = pSlots[nIndex].pItem;
+    if (!pItem || !pValue)
+        return false;
+    *pValue = pItem->nValue;
+    return true;
+}

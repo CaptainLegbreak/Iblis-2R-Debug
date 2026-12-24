@@ -1,0 +1,43 @@
+// Source/Packages/bgs-sdk/src/low/core/connection_handler.cpp
+// D2R 91923 Debug - 13 functions, 5,372 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000144A60C70
+// sub_0000000144A60C70 - 1254 bytes
+
+// 0x0000000144A61160
+// sub_0000000144A61160 - 194 bytes
+
+// 0x0000000144A61230
+// sub_0000000144A61230 - 27 bytes
+
+// 0x0000000144A61290
+// sub_0000000144A61290 - 30 bytes
+
+// 0x0000000144A612C0
+// sub_0000000144A612C0 - 46 bytes
+
+// 0x0000000144A61300
+// sub_0000000144A61300 - 43 bytes
+
+// 0x0000000144A61380
+// sub_0000000144A61380 - 43 bytes
+
+// 0x0000000144A613C0
+// sub_0000000144A613C0 - 43 bytes
+
+// 0x0000000144A61420
+// sub_0000000144A61420 - 397 bytes
+
+// 0x0000000144A615C0
+// sub_0000000144A615C0 - 548 bytes
+
+// 0x0000000144A617F0
+// sub_0000000144A617F0 - 649 bytes
+
+// 0x0000000144A61A80
+// sub_0000000144A61A80 - 1594 bytes
+
+// 0x0000000144A620C0
+// sub_0000000144A620C0 - 504 bytes

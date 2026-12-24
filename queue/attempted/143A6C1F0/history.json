@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "carry-over",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 22:18:30Z",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "sub_0000000143A6C1F0+0x18: _invoke_watson is marked 0x143a6c270 but the original uses 0x143a6c0b0",
+  "best": true,
+  "reason": "carried over from Iblis-2R 0x140751510: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: sub_0000000143A6C1F0+0x18: _invoke_watson is marked 0x143a6c270 but the original uses 0x143a6c0b0"
+ }
+]

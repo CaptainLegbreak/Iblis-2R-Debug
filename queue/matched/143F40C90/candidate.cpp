@@ -1,0 +1,18 @@
+struct Setting_0000000140093760;
+Setting_0000000140093760* sub_000000014042C290();   // 0x000000014042C290
+int sub_0000000142A47E70(void* p); // 0x0000000142A47E70
+struct sub_0000000140C7B880_Owner;
+void sub_0000000143F3F9B0(sub_0000000140C7B880_Owner*);   // 0x0000000143F3F9B0
+
+struct Unk140C8ACE0
+{
+    char unk0x00[0x1E0];
+    int n1E8;                               // 0x1E8
+};
+
+// 0x0000000143F40C90
+void sub_0000000143F40C90(Unk140C8ACE0* pThis)
+{
+    pThis->n1E8 = sub_0000000142A47E70(((void*)sub_000000014042C290()));
+    sub_0000000143F3F9B0((sub_0000000140C7B880_Owner*)pThis);
+}

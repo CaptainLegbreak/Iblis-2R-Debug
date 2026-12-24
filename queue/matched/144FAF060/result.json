@@ -1,0 +1,19 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144FAF060",
+ "target": "Message_1407A8A40::Clear",
+ "contributor": "claude",
+ "chat": "2r-c24z",
+ "attempts": 1,
+ "verifier": "claude",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x1407A8A40",
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000144FAF060",
+  "0x0000000144FB3FF0",
+  "0x0000000144FB4040",
+  "0x0000000144FB4B90"
+ ],
+ "verified": "2026-12-24 22:27:26"
+}

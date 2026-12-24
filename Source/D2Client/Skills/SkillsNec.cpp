@@ -1,0 +1,31 @@
+// Source/D2Client/Skills/SkillsNec.cpp
+// D2R 91923 Debug - 9 functions, 4,418 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014089A690
+// sub_000000014089A690 - 201 bytes
+
+// 0x000000014089A760
+// sub_000000014089A760 - 136 bytes
+
+// 0x000000014089A7F0
+// sub_000000014089A7F0 - 1724 bytes
+
+// 0x000000014089AF50
+// sub_000000014089AF50 - 230 bytes
+
+// 0x000000014089B040
+// sub_000000014089B040 - 232 bytes
+
+// 0x000000014089B130
+// sub_000000014089B130 - 483 bytes
+
+// 0x000000014089B320
+// sub_000000014089B320 - 522 bytes
+
+// 0x000000014089B530
+// sub_000000014089B530 - 708 bytes
+
+// 0x000000014089B800
+// sub_000000014089B800 - 182 bytes
