@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403B96E0",
+ "target": "sub_00000001403B96E0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403B96E0"
+ ],
+ "imports": {},
+ "source_sha256": "29cf5b947c1dd20ac4446d0de2b365cd37741ed7679bfd705073e9c06e8818e7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 15:45:59",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "sub_00000001403B96E0+0x19: isspace has no address marker; the original uses 0x143ab13a0. Declare it with a trailing \"// 0x0000000143ab13a0\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x140C005C0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: sub_00000001403B96E0+0x19: isspace has no address marker; the original uses 0x143ab13a0. Declare it with a trailing \"// 0x0000000143ab13a0\""
+  }
+ ]
+}

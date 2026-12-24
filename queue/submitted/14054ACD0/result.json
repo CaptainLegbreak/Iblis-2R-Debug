@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014054ACD0",
+ "target": "sub_000000014054ACD0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014054ACD0"
+ ],
+ "imports": {},
+ "source_sha256": "37401c360c1a8bf4c4a667c020e543d927bb8f0ce66e6b05e5d1f7651153d1fe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 15:45:52",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "entt::W4entity::?$basic_registry::remove_all: ours is 252 bytes, the original is 354",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1404C5100: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: entt::W4entity::?$basic_registry::remove_all: ours is 252 bytes, the original is 354"
+  }
+ ]
+}

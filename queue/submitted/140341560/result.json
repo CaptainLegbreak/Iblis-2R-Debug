@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140341560",
+ "target": "sub_0000000140341560",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140341560"
+ ],
+ "imports": {},
+ "source_sha256": "06bd76db80076b717c6be71b3c38de4f1f93ea7db376aaec58d2963e8ff64dd5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 15:45:58",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "sub_00000001434DAE60_Exception::sub_00000001434DAE60_Exception: ours ends after 88 bytes, but the original continues (next byte 38)",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x140A9F270: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: sub_00000001434DAE60_Exception::sub_00000001434DAE60_Exception: ours ends after 88 bytes, but the original continues (next byte 38)"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144CFF710",
+ "target": "sub_0000000144CFF710",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144CFF710"
+ ],
+ "imports": {},
+ "source_sha256": "6cf4624538e1f4250e49da485e0cd6bba05ad4f55a62896855c960bd69b9b809",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 15:46:02",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "data ??_7GetSignedAccountStateResponse@v1@account@protocol@bgs@@6B@+0x18: bgs::protocol::account::v1::GetSignedAccountStateResponse::Clear is marked 0x143bcd5e0 but the original uses 0x144cffc10",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14118D740: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: data ??_7GetSignedAccountStateResponse@v1@account@protocol@bgs@@6B@+0x18: bgs::protocol::account::v1::GetSignedAccountStateResponse::Clear is marked 0x143bcd5e0 but the original uses 0x144cffc10"
+  }
+ ]
+}
