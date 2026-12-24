@@ -1,30 +1,29 @@
 // iblis: std:c++17
-#include <intrin.h>
 #include <cstdint>
 #include <tuple>
 
 namespace entt { enum class entity : std::uint32_t; }
-struct First_140527BC0
+struct TransformComponent
 {
-    int a00[0x18];
+    int _unk0x00[0x34];
 };
-struct Second_140527BC0
+struct TrackReleasePointComponent
 {
-    int a00[0x4];
+    int _unk0x00[0x10];
 };
-struct Without0_140527BC0 {};
 
+// The function that is called for each entity.
 struct Visit_140527BC0
 {
     void* p00;                                 // 0x00
     void* p08;                                 // 0x08
 
-    void operator()(const entt::entity nEntity, First_140527BC0& tFirst, Second_140527BC0& tSecond) const;
+    void operator()(const entt::entity nEntity, TransformComponent& tFirst, TrackReleasePointComponent& tSecond) const;   // 0x00000001411A5630
 };
 
 #define ENTT_PAGE_SIZE 1024
 #include "entt/entt.hpp"
 
-// Calls the visitor for every entity that has all the components.
+// Calls the visitor for every entity that has both components.
 // 0x000000014122DDD0
-template void entt::basic_view<entt::entity, entt::exclude_t<Without0_140527BC0>, First_140527BC0, Second_140527BC0>::each(Visit_140527BC0) const;
+template void entt::basic_view<entt::entity, entt::exclude_t<>, TransformComponent, TrackReleasePointComponent>::each(Visit_140527BC0) const;
