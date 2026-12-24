@@ -273,7 +273,7 @@ class ConnectRequest : public ::google::protobuf::Message {
   inline void clear_client_sdk_info();
   static const int kClientSdkInfoFieldNumber = 5;
   inline const ::bgs::protocol::connection::v1::ClientSdkVersionInfo& client_sdk_info() const;
-  inline ::bgs::protocol::connection::v1::ClientSdkVersionInfo* mutable_client_sdk_info();
+  ::bgs::protocol::connection::v1::ClientSdkVersionInfo* mutable_client_sdk_info();   // 0x0000000144A38E40
   inline ::bgs::protocol::connection::v1::ClientSdkVersionInfo* release_client_sdk_info();
   inline void set_allocated_client_sdk_info(::bgs::protocol::connection::v1::ClientSdkVersionInfo* client_sdk_info);
 
@@ -1661,12 +1661,14 @@ inline const ::bgs::protocol::connection::v1::ClientSdkVersionInfo& ConnectReque
   // @@protoc_insertion_point(field_get:bgs.protocol.connection.v1.ConnectRequest.client_sdk_info)
   return client_sdk_info_ != NULL ? *client_sdk_info_ : *default_instance_->client_sdk_info_;
 }
+#ifndef IBLIS_KEPT_ConnectRequest_client_sdk_info
 inline ::bgs::protocol::connection::v1::ClientSdkVersionInfo* ConnectRequest::mutable_client_sdk_info() {
   set_has_client_sdk_info();
   if (client_sdk_info_ == NULL) client_sdk_info_ = new ::bgs::protocol::connection::v1::ClientSdkVersionInfo;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.connection.v1.ConnectRequest.client_sdk_info)
   return client_sdk_info_;
 }
+#endif
 inline ::bgs::protocol::connection::v1::ClientSdkVersionInfo* ConnectRequest::release_client_sdk_info() {
   clear_has_client_sdk_info();
   ::bgs::protocol::connection::v1::ClientSdkVersionInfo* temp = client_sdk_info_;
