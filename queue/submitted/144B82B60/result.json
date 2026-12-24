@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144B82B60",
+ "target": "thunk:vdtor:bgs::protocol::account::v1::AccountFieldTags",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD4E0",
+  "0x0000000143BCD530",
+  "0x0000000143BCD9F0",
+  "0x0000000144B50800",
+  "0x0000000144B51A50",
+  "0x0000000144B7D3F0",
+  "0x0000000144B7D470",
+  "0x0000000144B81940",
+  "0x0000000144B81950",
+  "0x0000000144B82A30",
+  "0x0000000144B82A50",
+  "0x0000000144B82B60",
+  "0x0000000144B841B0",
+  "0x0000000144B84220",
+  "0x0000000144B84730",
+  "0x0000000145690FC0",
+  "0x00000001456D60F0"
+ ],
+ "imports": {},
+ "source_sha256": "3073db2e1bd08d37d5df2b96a2cf3a7a36b8216d1c22e5d9aab33780842e1f9b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 23:57:51",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud5",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "data ??_7AccountFieldTags@v1@account@protocol@bgs@@6B@+0x20: bgs::protocol::account::v1::AccountFieldTags::IsInitialized is marked 0x144eb2bd0 but the original uses 0x144b51020",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1410F4260: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: data ??_7AccountFieldTags@v1@account@protocol@bgs@@6B@+0x20: bgs::protocol::account::v1::AccountFieldTags::IsInitialized is marked 0x144eb2bd0 but the original uses 0x144b51020"
+  }
+ ]
+}

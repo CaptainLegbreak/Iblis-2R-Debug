@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143C44290",
+ "target": "Blizzard::Telemetry::Fenway::Client::SkillState::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::size, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::io::?A0xed72a01b::ReadVarint32FromArray, google::protobuf::?A0xed72a01b::UnknownFieldSet_field_count, google::protobuf::io::?A0xed72a01b::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0xed72a01b::WireFormat_ComputeUnknownFieldsSize, google::protobuf::io::?A0xed72a01b::CodedOutputStream_WriteVarint32FallbackToArray, google::protobuf::io::?A0xed72a01b::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0xed72a01b::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0xed72a01b::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0xed72a01b::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0xed72a01b::Inline_WriteFixed64ToArray, google::protobuf::internal::?A0xed72a01b::Inline_WriteDoubleToArray, google::protobuf::internal::?A0xed72a01b::Inline_WriteBoolToArray, google::protobuf::internal::?A0xed72a01b::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0xed72a01b::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0xed72a01b::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0xed72a01b::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0xed72a01b::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0xed72a01b::WireFormatLite_WriteFixed64ToArray, google::protobuf::internal::?A0xed72a01b::WireFormatLite_WriteDoubleToArray"
+ ],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000143C44290",
+  "0x0000000143C452E0",
+  "0x0000000143C45880",
+  "0x0000000143C459F0",
+  "0x0000000143C45A20",
+  "0x0000000143C45E50"
+ ],
+ "imports": {},
+ "source_sha256": "d09c09db6b303b612fddbe4a1dc3c6ea08cc5da6dfb17d69f7526cf467bb3794",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 23:57:39",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Blizzard::Telemetry::Fenway::Client::VSkill::?$RepeatedPtrField::Clear+0xf: Clear is marked 0x143c44290 but the original uses 0x143c452e0",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1406EA440: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Blizzard::Telemetry::Fenway::Client::VSkill::?$RepeatedPtrField::Clear+0xf: Clear is marked 0x143c44290 but the original uses 0x143c452e0"
+  }
+ ]
+}

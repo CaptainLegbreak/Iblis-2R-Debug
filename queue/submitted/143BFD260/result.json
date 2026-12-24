@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BFD260",
+ "target": "sub_0000000143BFD260",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD580",
+  "0x0000000143BCDDE0",
+  "0x0000000143BFD260",
+  "0x0000000143BFD840"
+ ],
+ "imports": {},
+ "source_sha256": "43df1845fd01cd75c96c3365d4e361222639a34db1acece89dfba387f06c269d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 23:57:53",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "google::protobuf::io::?A0xf7b9bfda::ReadVarint32FromArray: ours is 472 bytes, the original is 520",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1406C6580: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: google::protobuf::io::?A0xf7b9bfda::ReadVarint32FromArray: ours is 472 bytes, the original is 520"
+  }
+ ]
+}

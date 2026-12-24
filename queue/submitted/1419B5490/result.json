@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001419B5490",
+ "target": "sub_00000001419B5490",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001419B5490"
+ ],
+ "imports": {},
+ "source_sha256": "f72cb5aa9311a771639e87887841d73feea90875e26520dbd15059eda255c992",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 23:57:48",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Z:\\home\\claude\\iblis-dbg\\work\\_j2\\210\\u1419B5490.cpp(26): error C2761: 'Array_00000001404CA9E0 &Array_00000001404CA9E0::operator =(const Array_00000001404CA9E0 &)': redeclaration of member is not allowed",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1404CA9E0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Z:\\home\\claude\\iblis-dbg\\work\\_j2\\210\\u1419B5490.cpp(26): error C2761: 'Array_00000001404CA9E0 &Array_00000001404CA9E0::operator =(const Array_00000001404CA9E0 &)': redeclaration of member is not allo"
+  }
+ ]
+}
