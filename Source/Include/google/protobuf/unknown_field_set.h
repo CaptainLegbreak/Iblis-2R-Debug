@@ -78,7 +78,7 @@ class LIBPROTOBUF_EXPORT UnknownFieldSet {
   ~UnknownFieldSet();   // 0x00000001456DAEA0
 
   // Remove all fields.
-  inline void Clear();
+  inline void Clear();   // 0x0000000143BCD5E0
 
   // Remove all fields and deallocate internal data objects
   void ClearAndFreeMemory();
