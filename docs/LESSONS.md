@@ -42,6 +42,8 @@ Add to this file when something new explains more than one function. One lesson,
 
 - `D2_ASSERT(expr)` compares file, line and text. A wrong text is a wrong expression: copy it from the brief.
 - The text is before macro expansion of its argument: `DEBUG_MAGIC_TAG` stays a name, so define the macro, not the number.
+- `BC_VERIFY: hTile` in the brief is another macro, not an assert's text: its record has the title "Verification Failed" and the last byte 2 where an assert has 1
+  (0x143EAE510 has the macro to copy). Several hundred functions use it.
 - An assert with a message calls the second reporter (`D2_ReportAssertMessage`); the brief prints the message.
 
 ## Libraries and the runtime
