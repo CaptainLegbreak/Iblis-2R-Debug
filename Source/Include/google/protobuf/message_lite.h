@@ -32,7 +32,7 @@ public:
     virtual bool MergePartialFromCodedStream(io::CodedInputStream* input) = 0;
     virtual int ByteSize() const = 0;
     virtual void SerializeWithCachedSizes(io::CodedOutputStream* output) const = 0;
-    virtual uint8* SerializeWithCachedSizesToArray(uint8* target) const;                  // 0x0000000144C6B400
+    virtual uint8* SerializeWithCachedSizesToArray(uint8* target) const;                  // 0x0000000145691D80
     virtual int GetCachedSize() const = 0;
 };
 

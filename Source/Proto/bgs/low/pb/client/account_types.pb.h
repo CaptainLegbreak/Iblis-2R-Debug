@@ -845,7 +845,7 @@ class AccountFieldTags : public ::google::protobuf::Message {
   void CopyFrom(const AccountFieldTags& from);
   void MergeFrom(const AccountFieldTags& from);
   void Clear();   // 0x0000000144B50F30
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000144B51020
 
   int ByteSize() const;   // 0x0000000144B51030
   bool MergePartialFromCodedStream(

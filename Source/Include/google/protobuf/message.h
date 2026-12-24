@@ -181,14 +181,14 @@ class LIBPROTOBUF_EXPORT Message : public MessageLite {
   // Make this message into a copy of the given message.  The given message
   // must have the same descriptor, but need not necessarily be the same class.
   // By default this is just implemented as "Clear(); MergeFrom(from);".
-  virtual void CopyFrom(const Message& from);
+  virtual void CopyFrom(const Message& from);   // 0x00000001456D6120
 
   // Merge the fields from the given message into this message.  Singular
   // fields will be overwritten, if specified in from, except for embedded
   // messages which will be merged.  Repeated fields will be concatenated.
   // The given message must be of the same type as this message (i.e. the
   // exact same class).
-  virtual void MergeFrom(const Message& from);
+  virtual void MergeFrom(const Message& from);   // 0x00000001456D6290
 
   // Verifies that IsInitialized() returns true.  GOOGLE_CHECK-fails otherwise, with
   // a nice error message.
@@ -202,7 +202,7 @@ class LIBPROTOBUF_EXPORT Message : public MessageLite {
 
   // Like FindInitializationErrors, but joins all the strings, delimited by
   // commas, and returns them.
-  string InitializationErrorString() const;
+  string InitializationErrorString() const;   // 0x00000001456D6610
 
   // Clears all unknown fields from this message and all embedded messages.
   // Normally, if unknown tag numbers are encountered when parsing a message,
@@ -214,7 +214,7 @@ class LIBPROTOBUF_EXPORT Message : public MessageLite {
   // method after parsing.
   //
   // See Reflection::GetUnknownFields() for more on unknown fields.
-  virtual void DiscardUnknownFields();
+  virtual void DiscardUnknownFields();   // 0x00000001456D6670
 
   // Computes (an estimate of) the total number of bytes currently used for
   // storing the message in memory.  The default implementation calls the
@@ -267,12 +267,12 @@ class LIBPROTOBUF_EXPORT Message : public MessageLite {
   // reflection-based default implementations.
 
   virtual string GetTypeName() const;   // 0x00000001456D6B20
-  virtual void Clear();
-  virtual bool IsInitialized() const;
-  virtual void CheckTypeAndMergeFrom(const MessageLite& other);
-  virtual bool MergePartialFromCodedStream(io::CodedInputStream* input);
-  virtual int ByteSize() const;
-  virtual void SerializeWithCachedSizes(io::CodedOutputStream* output) const;
+  virtual void Clear();   // 0x00000001456D6B60
+  virtual bool IsInitialized() const;   // 0x00000001456D6B80
+  virtual void CheckTypeAndMergeFrom(const MessageLite& other);   // 0x00000001456D6BA0
+  virtual bool MergePartialFromCodedStream(io::CodedInputStream* input);   // 0x00000001456D6BF0
+  virtual int ByteSize() const;   // 0x00000001456D6C20
+  virtual void SerializeWithCachedSizes(io::CodedOutputStream* output) const;   // 0x00000001456D6C70
 
  private:
   // This is called only by the default implementation of ByteSize(), to
@@ -282,7 +282,7 @@ class LIBPROTOBUF_EXPORT Message : public MessageLite {
   //
   // The method is private because subclasses should never call it; only
   // override it.  Yes, C++ lets you do that.  Crazy, huh?
-  virtual void SetCachedSize(int size) const;
+  virtual void SetCachedSize(int size) const;   // 0x00000001456D6CB0
 
  public:
 
