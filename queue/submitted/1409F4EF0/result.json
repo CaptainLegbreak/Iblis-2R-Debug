@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409F4EF0",
+ "target": "sub_00000001409F4EF0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409F4EF0",
+  "0x0000000140A05E70",
+  "0x0000000140A06D30"
+ ],
+ "imports": {},
+ "source_sha256": "6c40ec98df709e3d43f244ab54ff7bfda934fc0da3349a5f09f509864952e2c0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 15:06:55",
+ "contributor": "claude",
+ "chat": "2d-t3st",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp(929): error C2039: 'eType': is not a member of 'D2UnitStrc_140236B10' D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp(929): error C2065: 'UNIT_OBJECT': undeclared identifier",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x140236B10: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp(929): error C2039: 'eType': is not a member of 'D2UnitStrc_140236B10' D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\sr"
+  }
+ ]
+}

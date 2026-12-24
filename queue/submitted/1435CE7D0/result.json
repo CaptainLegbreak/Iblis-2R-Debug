@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001435CE7D0",
+ "target": "sub_00000001435CE7D0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001435CE7D0"
+ ],
+ "imports": {},
+ "source_sha256": "847e78270b1e4ecffde07686b10c576d747d87fbd4cb29d0406d3b6063cda94d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 15:06:58",
+ "contributor": "claude",
+ "chat": "2d-t3st",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "sub_00000001435CE7D0+0x13: import CloseHandle, but the original uses kernel32.dll!FreeLibrary",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14077F840: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: sub_00000001435CE7D0+0x13: import CloseHandle, but the original uses kernel32.dll!FreeLibrary"
+  }
+ ]
+}

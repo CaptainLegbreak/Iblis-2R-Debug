@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140388900",
+ "target": "sub_0000000140388900_UniquePtr::operator->",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140388900",
+  "0x000000014038A3A0"
+ ],
+ "imports": {},
+ "source_sha256": "ca5783382af5b4925e3f760854db04d57839b859d5d6f909c04a5ff52c2be1e6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 15:06:44",
+ "contributor": "claude",
+ "chat": "2d-t3st",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\mem_unique_ptr.h(226): error C2065: 'm_pointer': undeclared identifier",
+   "best": true,
+   "reason": "carried over from Iblis-Resurrected 0x14140FC90: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\mem_unique_ptr.h(226): error C2065: 'm_pointer': undeclared identifier"
+  }
+ ]
+}

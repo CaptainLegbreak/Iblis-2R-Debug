@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409F55C0",
+ "target": "UNITS_GetCurrentSequenceFrame",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409F55C0",
+  "0x0000000140A07EB0"
+ ],
+ "imports": {},
+ "source_sha256": "03d25fcc765d6cffa6ced6bbf31e1b4fdc1ab507e94ed8487aaf44264c9f956e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 15:06:50",
+ "contributor": "claude",
+ "chat": "2d-t3st",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Z:\\home\\claude\\iblis-dbg\\Source\\Include\\D2R/Structs.h(35231): error C2011: 'Array_140207610': 'struct' type redefinition Z:\\home\\claude\\iblis-dbg\\Source\\Include\\D2R/Structs.h(35842): error C2011: 'Array_14005E9D0': 'struct' type redefinition",
+   "best": true,
+   "reason": "carried over from Iblis-Resurrected 0x140349560: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Z:\\home\\claude\\iblis-dbg\\Source\\Include\\D2R/Structs.h(35231): error C2011: 'Array_140207610': 'struct' type redefinition Z:\\home\\claude\\iblis-dbg\\Source\\Include\\D2R/Structs.h(35842): error C2011: 'Arr"
+  }
+ ]
+}
