@@ -1,0 +1,11 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+void sub_000000014059D170();   // 0x000000014059D170
+void sub_000000014059D190(unsigned char);   // 0x000000014059D190
+
+// 0x00000001403893D0
+void sub_00000001403893D0(void* pArg1)
+{
+    sub_000000014059D170();
+    sub_000000014059D190(0);
+}

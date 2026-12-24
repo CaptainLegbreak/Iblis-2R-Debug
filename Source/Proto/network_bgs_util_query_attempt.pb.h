@@ -68,10 +68,10 @@ inline bool BGSUtilError_Parse(
 
 class BGSUtilQueryAttempt : public ::google::protobuf::Message {
  public:
-  BGSUtilQueryAttempt();
-  virtual ~BGSUtilQueryAttempt();
+  BGSUtilQueryAttempt();   // 0x0000000143BDCB80
+  virtual ~BGSUtilQueryAttempt();   // 0x0000000143BDCBD0
 
-  BGSUtilQueryAttempt(const BGSUtilQueryAttempt& from);
+  BGSUtilQueryAttempt(const BGSUtilQueryAttempt& from);   // 0x0000000143BDCC20
 
   inline BGSUtilQueryAttempt& operator=(const BGSUtilQueryAttempt& from) {
     CopyFrom(from);
@@ -94,12 +94,12 @@ class BGSUtilQueryAttempt : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   BGSUtilQueryAttempt* New() const;   // 0x0000000143BDCE00
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BDCE50
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BDCEB0
   void CopyFrom(const BGSUtilQueryAttempt& from);
   void MergeFrom(const BGSUtilQueryAttempt& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000143BDD220
+  bool IsInitialized() const;   // 0x0000000143BDD2E0
 
   int ByteSize() const;   // 0x0000000143BDD2F0
   bool MergePartialFromCodedStream(
@@ -107,11 +107,11 @@ class BGSUtilQueryAttempt : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143BDD740
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143BDD870
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BDE1E0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143BDD9C0
+  void SharedDtor();   // 0x0000000143BDDA40
+  void SetCachedSize(int size) const;   // 0x0000000143BDDAB0
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143BDDAD0
 

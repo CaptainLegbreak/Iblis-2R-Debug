@@ -128,10 +128,10 @@ inline bool Item_EquippedSlot_Parse(
 
 class Item : public ::google::protobuf::Message {
  public:
-  Item();
-  virtual ~Item();
+  Item();   // 0x0000000143C46B30
+  virtual ~Item();   // 0x0000000143C46B80
 
-  Item(const Item& from);
+  Item(const Item& from);   // 0x0000000143C46BD0
 
   inline Item& operator=(const Item& from) {
     CopyFrom(from);
@@ -153,13 +153,13 @@ class Item : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  Item* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  Item* New() const;   // 0x0000000143C46DB0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C46E00
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C46E60
   void CopyFrom(const Item& from);
   void MergeFrom(const Item& from);
   void Clear();   // 0x0000000143C471C0
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000143C47290
 
   int ByteSize() const;   // 0x0000000143C472A0
   bool MergePartialFromCodedStream(
@@ -167,13 +167,13 @@ class Item : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C47820
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C47950
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143C49DA0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C47AA0
+  void SharedDtor();   // 0x0000000143C47B20
+  void SetCachedSize(int size) const;   // 0x0000000143C47B80
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C47BA0
 
   // nested types ----------------------------------------------------
 
@@ -344,16 +344,16 @@ class Item : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_common_5finventory_5fstate_2eproto();
 
   void InitAsDefaultInstance();
-  static Item* default_instance_;
+  static Item* default_instance_;   // 0x000000014B12B1C8
 };
 // -------------------------------------------------------------------
 
 class InventoryState : public ::google::protobuf::Message {
  public:
   InventoryState();   // 0x0000000143C47C10
-  virtual ~InventoryState();
+  virtual ~InventoryState();   // 0x0000000143C47C70
 
-  InventoryState(const InventoryState& from);
+  InventoryState(const InventoryState& from);   // 0x0000000143C47CD0
 
   inline InventoryState& operator=(const InventoryState& from) {
     CopyFrom(from);
@@ -375,13 +375,13 @@ class InventoryState : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  InventoryState* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  InventoryState* New() const;   // 0x0000000143C47EB0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C47F00
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C47F60
   void CopyFrom(const InventoryState& from);
   void MergeFrom(const InventoryState& from);
   void Clear();   // 0x0000000143C48280
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000143C48310
 
   int ByteSize() const;   // 0x0000000143C48320
   bool MergePartialFromCodedStream(
@@ -389,13 +389,13 @@ class InventoryState : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C486E0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C48800
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BE6570
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C48940
+  void SharedDtor();   // 0x0000000143C489A0
+  void SetCachedSize(int size) const;   // 0x0000000143C489C0
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C489E0
 
   // nested types ----------------------------------------------------
 
@@ -456,7 +456,7 @@ class InventoryState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_common_5finventory_5fstate_2eproto();
 
   void InitAsDefaultInstance();
-  static InventoryState* default_instance_;
+  static InventoryState* default_instance_;   // 0x000000014B12B1D0
 };
 // ===================================================================
 

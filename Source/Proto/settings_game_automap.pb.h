@@ -43,10 +43,10 @@ class AutoMapSettings;
 
 class AutoMapSettings : public ::google::protobuf::Message {
  public:
-  AutoMapSettings();
-  virtual ~AutoMapSettings();
+  AutoMapSettings();   // 0x0000000143C2E820
+  virtual ~AutoMapSettings();   // 0x0000000143C2E870
 
-  AutoMapSettings(const AutoMapSettings& from);
+  AutoMapSettings(const AutoMapSettings& from);   // 0x0000000143C2E8C0
 
   inline AutoMapSettings& operator=(const AutoMapSettings& from) {
     CopyFrom(from);
@@ -68,13 +68,13 @@ class AutoMapSettings : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  AutoMapSettings* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  AutoMapSettings* New() const;   // 0x0000000143C2EAD0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C2EB20
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C2EB80
   void CopyFrom(const AutoMapSettings& from);
   void MergeFrom(const AutoMapSettings& from);
   void Clear();   // 0x0000000143C2EF40
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000143C2EFE0
 
   int ByteSize() const;   // 0x0000000143C2EFF0
   bool MergePartialFromCodedStream(
@@ -82,13 +82,13 @@ class AutoMapSettings : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C2F510
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C2F690
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD840
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C2F840
+  void SharedDtor();   // 0x0000000143C2F8D0
+  void SetCachedSize(int size) const;   // 0x0000000143C2F8F0
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C2F910
 
   // nested types ----------------------------------------------------
 
@@ -176,7 +176,7 @@ class AutoMapSettings : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_settings_5fgame_5fautomap_2eproto();
 
   void InitAsDefaultInstance();
-  static AutoMapSettings* default_instance_;
+  static AutoMapSettings* default_instance_;   // 0x000000014B12AED8
 };
 // ===================================================================
 

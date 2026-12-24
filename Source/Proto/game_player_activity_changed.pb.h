@@ -51,10 +51,10 @@ class PlayerActivityChanged_SegmentDetails;
 
 class PlayerActivityChanged_SegmentDetails : public ::google::protobuf::Message {
  public:
-  PlayerActivityChanged_SegmentDetails();
-  virtual ~PlayerActivityChanged_SegmentDetails();
+  PlayerActivityChanged_SegmentDetails();   // 0x000000014582E5F0
+  virtual ~PlayerActivityChanged_SegmentDetails();   // 0x000000014582E640
 
-  PlayerActivityChanged_SegmentDetails(const PlayerActivityChanged_SegmentDetails& from);
+  PlayerActivityChanged_SegmentDetails(const PlayerActivityChanged_SegmentDetails& from);   // 0x000000014582E690
 
   inline PlayerActivityChanged_SegmentDetails& operator=(const PlayerActivityChanged_SegmentDetails& from) {
     CopyFrom(from);
@@ -76,27 +76,27 @@ class PlayerActivityChanged_SegmentDetails : public ::google::protobuf::Message 
 
   // implements Message ----------------------------------------------
 
-  PlayerActivityChanged_SegmentDetails* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  PlayerActivityChanged_SegmentDetails* New() const;   // 0x000000014582E820
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x000000014582E870
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014582E8D0
   void CopyFrom(const PlayerActivityChanged_SegmentDetails& from);
   void MergeFrom(const PlayerActivityChanged_SegmentDetails& from);
-  void Clear();   // 0x0000000144B6FDF0
-  bool IsInitialized() const;
+  void Clear();   // 0x000000014582EB90
+  bool IsInitialized() const;   // 0x000000014582EC10
 
-  int ByteSize() const;   // 0x0000000143BE2D50
+  int ByteSize() const;   // 0x000000014582EC20
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000143BE2E20
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014582ECF0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143BE2F80
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143BE3030
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014582EE50
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014582EF00
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001458313C0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x000000014582EFC0
+  void SharedDtor();   // 0x000000014582F010
+  void SetCachedSize(int size) const;   // 0x000000014582F030
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014582F050
 
   // nested types ----------------------------------------------------
 
@@ -134,16 +134,16 @@ class PlayerActivityChanged_SegmentDetails : public ::google::protobuf::Message 
   friend void protobuf_ShutdownFile_game_5fplayer_5factivity_5fchanged_2eproto();
 
   void InitAsDefaultInstance();
-  static PlayerActivityChanged_SegmentDetails* default_instance_;
+  static PlayerActivityChanged_SegmentDetails* default_instance_;   // 0x000000014B89EE08
 };
 // -------------------------------------------------------------------
 
 class PlayerActivityChanged : public ::google::protobuf::Message {
  public:
-  PlayerActivityChanged();
+  PlayerActivityChanged();   // 0x000000014582F0C0
   virtual ~PlayerActivityChanged();   // 0x000000014582F120
 
-  PlayerActivityChanged(const PlayerActivityChanged& from);
+  PlayerActivityChanged(const PlayerActivityChanged& from);   // 0x000000014582F180
 
   inline PlayerActivityChanged& operator=(const PlayerActivityChanged& from) {
     CopyFrom(from);
@@ -166,12 +166,12 @@ class PlayerActivityChanged : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   PlayerActivityChanged* New() const;   // 0x000000014582F3B0
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x000000014582F400
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014582F460
   void CopyFrom(const PlayerActivityChanged& from);
   void MergeFrom(const PlayerActivityChanged& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x000000014582F8C0
+  bool IsInitialized() const;   // 0x000000014582FA30
 
   int ByteSize() const;   // 0x000000014582FA40
   bool MergePartialFromCodedStream(
@@ -179,11 +179,11 @@ class PlayerActivityChanged : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014582FFA0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000145830140
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001458313A0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000145830310
+  void SharedDtor();   // 0x00000001458303A0
+  void SetCachedSize(int size) const;   // 0x00000001458305A0
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001458305C0
 
@@ -290,7 +290,7 @@ class PlayerActivityChanged : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fplayer_5factivity_5fchanged_2eproto();
 
   void InitAsDefaultInstance();
-  static PlayerActivityChanged* default_instance_;
+  static PlayerActivityChanged* default_instance_;   // 0x000000014B89EE10
 };
 // ===================================================================
 

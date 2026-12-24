@@ -321,7 +321,7 @@ class LIBPROTOBUF_EXPORT CodedInputStream {
 
   // Pops the last limit pushed by PushLimit().  The input must be the value
   // returned by that call to PushLimit().
-  void PopLimit(Limit limit);
+  void PopLimit(Limit limit);   // 0x00000001456DD610
 
   // Returns the number of bytes left until the nearest limit on the
   // stack is hit, or -1 if no limits are in place.
@@ -533,7 +533,7 @@ class LIBPROTOBUF_EXPORT CodedInputStream {
 
   // Recomputes the value of buffer_size_after_limit_.  Must be called after
   // current_limit_ or total_bytes_limit_ changes.
-  void RecomputeBufferLimits();
+  void RecomputeBufferLimits();   // 0x00000001456DFF00
 
   // Writes an error message saying that we hit total_bytes_limit_.
   void PrintTotalBytesLimitError();
@@ -549,7 +549,7 @@ class LIBPROTOBUF_EXPORT CodedInputStream {
   // not large enough. Making the slow path out-of-line speeds up the common
   // case by 10-15%. The slow path is fairly uncommon: it only triggers when a
   // message crosses multiple buffers.
-  bool ReadVarint32Fallback(uint32* value);
+  bool ReadVarint32Fallback(uint32* value);   // 0x00000001456DDC70
   bool ReadVarint64Fallback(uint64* value);
   bool ReadVarint32Slow(uint32* value);
   bool ReadVarint64Slow(uint64* value);

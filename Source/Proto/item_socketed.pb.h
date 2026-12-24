@@ -47,10 +47,10 @@ class ItemSocketed;
 
 class ItemSocketed : public ::google::protobuf::Message {
  public:
-  ItemSocketed();
-  virtual ~ItemSocketed();
+  ItemSocketed();   // 0x0000000145824640
+  virtual ~ItemSocketed();   // 0x0000000145824690
 
-  ItemSocketed(const ItemSocketed& from);
+  ItemSocketed(const ItemSocketed& from);   // 0x00000001458246E0
 
   inline ItemSocketed& operator=(const ItemSocketed& from) {
     CopyFrom(from);
@@ -72,27 +72,27 @@ class ItemSocketed : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ItemSocketed* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  ItemSocketed* New() const;   // 0x0000000145824890
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001458248E0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145824940
   void CopyFrom(const ItemSocketed& from);
   void MergeFrom(const ItemSocketed& from);
-  void Clear();
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000145824C80
+  bool IsInitialized() const;   // 0x0000000145824D60
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000145824D70
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000145824E80
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000145825040
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000145825110
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000145825990
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000145825200
+  void SharedDtor();   // 0x0000000145825260
+  void SetCachedSize(int size) const;   // 0x0000000145825360
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000145825380
 
   // nested types ----------------------------------------------------
 
@@ -146,7 +146,7 @@ class ItemSocketed : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_item_5fsocketed_2eproto();
 
   void InitAsDefaultInstance();
-  static ItemSocketed* default_instance_;
+  static ItemSocketed* default_instance_;   // 0x000000014B89ECC8
 };
 // ===================================================================
 

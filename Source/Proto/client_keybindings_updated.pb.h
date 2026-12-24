@@ -46,10 +46,10 @@ class KeybindingsUpdated_KeybindingCommand;
 
 class KeybindingsUpdated_KeybindingCommand : public ::google::protobuf::Message {
  public:
-  KeybindingsUpdated_KeybindingCommand();
-  virtual ~KeybindingsUpdated_KeybindingCommand();
+  KeybindingsUpdated_KeybindingCommand();   // 0x0000000143C08CB0
+  virtual ~KeybindingsUpdated_KeybindingCommand();   // 0x0000000143C08D00
 
-  KeybindingsUpdated_KeybindingCommand(const KeybindingsUpdated_KeybindingCommand& from);
+  KeybindingsUpdated_KeybindingCommand(const KeybindingsUpdated_KeybindingCommand& from);   // 0x0000000143C08D50
 
   inline KeybindingsUpdated_KeybindingCommand& operator=(const KeybindingsUpdated_KeybindingCommand& from) {
     CopyFrom(from);
@@ -71,27 +71,27 @@ class KeybindingsUpdated_KeybindingCommand : public ::google::protobuf::Message 
 
   // implements Message ----------------------------------------------
 
-  KeybindingsUpdated_KeybindingCommand* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  KeybindingsUpdated_KeybindingCommand* New() const;   // 0x0000000143C08F10
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C08F60
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C08FC0
   void CopyFrom(const KeybindingsUpdated_KeybindingCommand& from);
   void MergeFrom(const KeybindingsUpdated_KeybindingCommand& from);
-  void Clear();   // 0x0000000144BCF0D0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000143C092F0
+  bool IsInitialized() const;   // 0x0000000143C093F0
 
-  int ByteSize() const;   // 0x0000000144BCF1E0
+  int ByteSize() const;   // 0x0000000143C09400
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144BCF320
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000143C09540
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144BCF5F0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144BCF6F0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C09810
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C09910
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143C0B8B0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C09A30
+  void SharedDtor();   // 0x0000000143C09AB0
+  void SetCachedSize(int size) const;   // 0x0000000143C09B60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C09B80
 
   // nested types ----------------------------------------------------
 
@@ -159,16 +159,16 @@ class KeybindingsUpdated_KeybindingCommand : public ::google::protobuf::Message 
   friend void protobuf_ShutdownFile_client_5fkeybindings_5fupdated_2eproto();
 
   void InitAsDefaultInstance();
-  static KeybindingsUpdated_KeybindingCommand* default_instance_;
+  static KeybindingsUpdated_KeybindingCommand* default_instance_;   // 0x000000014B12AAA8
 };
 // -------------------------------------------------------------------
 
 class KeybindingsUpdated : public ::google::protobuf::Message {
  public:
-  KeybindingsUpdated();
-  virtual ~KeybindingsUpdated();
+  KeybindingsUpdated();   // 0x0000000143C09BF0
+  virtual ~KeybindingsUpdated();   // 0x0000000143C09C50
 
-  KeybindingsUpdated(const KeybindingsUpdated& from);
+  KeybindingsUpdated(const KeybindingsUpdated& from);   // 0x0000000143C09CB0
 
   inline KeybindingsUpdated& operator=(const KeybindingsUpdated& from) {
     CopyFrom(from);
@@ -190,27 +190,27 @@ class KeybindingsUpdated : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  KeybindingsUpdated* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  KeybindingsUpdated* New() const;   // 0x0000000143C09E60
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C09EB0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C09F10
   void CopyFrom(const KeybindingsUpdated& from);
   void MergeFrom(const KeybindingsUpdated& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000143C0A1E0
+  bool IsInitialized() const;   // 0x0000000143C0A260
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000143C0A270
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000143C0A380
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C0A4F0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C0A5B0
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143C0B890
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C0A680
+  void SharedDtor();   // 0x0000000143C0A6D0
+  void SetCachedSize(int size) const;   // 0x0000000143C0A740
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C0A760
 
   // nested types ----------------------------------------------------
 
@@ -255,7 +255,7 @@ class KeybindingsUpdated : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_client_5fkeybindings_5fupdated_2eproto();
 
   void InitAsDefaultInstance();
-  static KeybindingsUpdated* default_instance_;
+  static KeybindingsUpdated* default_instance_;   // 0x000000014B12AAB0
 };
 // ===================================================================
 

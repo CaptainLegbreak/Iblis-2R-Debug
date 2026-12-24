@@ -43,10 +43,10 @@ class OnlineGameCreationSettings;
 
 class OnlineGameCreationSettings : public ::google::protobuf::Message {
  public:
-  OnlineGameCreationSettings();
-  virtual ~OnlineGameCreationSettings();
+  OnlineGameCreationSettings();   // 0x0000000143C397B0
+  virtual ~OnlineGameCreationSettings();   // 0x0000000143C39800
 
-  OnlineGameCreationSettings(const OnlineGameCreationSettings& from);
+  OnlineGameCreationSettings(const OnlineGameCreationSettings& from);   // 0x0000000143C39850
 
   inline OnlineGameCreationSettings& operator=(const OnlineGameCreationSettings& from) {
     CopyFrom(from);
@@ -68,13 +68,13 @@ class OnlineGameCreationSettings : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  OnlineGameCreationSettings* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  OnlineGameCreationSettings* New() const;   // 0x0000000143C39A50
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C39AA0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C39B00
   void CopyFrom(const OnlineGameCreationSettings& from);
   void MergeFrom(const OnlineGameCreationSettings& from);
   void Clear();   // 0x0000000143C39E90
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000143C39F50
 
   int ByteSize() const;   // 0x0000000143C39F60
   bool MergePartialFromCodedStream(
@@ -82,13 +82,13 @@ class OnlineGameCreationSettings : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C3A440
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C3A5A0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD960
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C3A720
+  void SharedDtor();   // 0x0000000143C3A7A0
+  void SetCachedSize(int size) const;   // 0x0000000143C3A800
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C3A820
 
   // nested types ----------------------------------------------------
 
@@ -171,7 +171,7 @@ class OnlineGameCreationSettings : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_settings_5fgame_5fonline_5fcreation_2eproto();
 
   void InitAsDefaultInstance();
-  static OnlineGameCreationSettings* default_instance_;
+  static OnlineGameCreationSettings* default_instance_;   // 0x000000014B12AFF8
 };
 // ===================================================================
 

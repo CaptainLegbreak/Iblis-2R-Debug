@@ -47,10 +47,10 @@ class GetTitleIconsResponse;
 
 class ContentHandleRequest : public ::google::protobuf::Message {
  public:
-  ContentHandleRequest();
-  virtual ~ContentHandleRequest();
+  ContentHandleRequest();   // 0x0000000144CB8A50
+  virtual ~ContentHandleRequest();   // 0x0000000144CB8AA0
 
-  ContentHandleRequest(const ContentHandleRequest& from);
+  ContentHandleRequest(const ContentHandleRequest& from);   // 0x0000000144CB8AF0
 
   inline ContentHandleRequest& operator=(const ContentHandleRequest& from) {
     CopyFrom(from);
@@ -73,12 +73,12 @@ class ContentHandleRequest : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   ContentHandleRequest* New() const;   // 0x0000000144CB8CA0
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CB8CF0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CB8D50
   void CopyFrom(const ContentHandleRequest& from);
   void MergeFrom(const ContentHandleRequest& from);
   void Clear();   // 0x0000000144CB9040
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000144CB90E0
 
   int ByteSize() const;   // 0x0000000144CB9110
   bool MergePartialFromCodedStream(
@@ -86,11 +86,11 @@ class ContentHandleRequest : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144CB93C0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144CB9490
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144CBC3D0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144CB9580
+  void SharedDtor();   // 0x0000000144CB95E0
+  void SetCachedSize(int size) const;   // 0x0000000144CB9600
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144CB9620
 
@@ -140,16 +140,16 @@ class ContentHandleRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fresource_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static ContentHandleRequest* default_instance_;
+  static ContentHandleRequest* default_instance_;   // 0x000000014B898C50
 };
 // -------------------------------------------------------------------
 
 class GetTitleIconsRequest : public ::google::protobuf::Message {
  public:
-  GetTitleIconsRequest();
+  GetTitleIconsRequest();   // 0x0000000144CB9690
   virtual ~GetTitleIconsRequest();   // 0x0000000144CB96F0
 
-  GetTitleIconsRequest(const GetTitleIconsRequest& from);
+  GetTitleIconsRequest(const GetTitleIconsRequest& from);   // 0x0000000144CB9750
 
   inline GetTitleIconsRequest& operator=(const GetTitleIconsRequest& from) {
     CopyFrom(from);
@@ -172,12 +172,12 @@ class GetTitleIconsRequest : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   GetTitleIconsRequest* New() const;   // 0x0000000144CB9910
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CB9960
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CB99C0
   void CopyFrom(const GetTitleIconsRequest& from);
   void MergeFrom(const GetTitleIconsRequest& from);
   void Clear();   // 0x0000000144CB9CB0
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000144CB9D40
 
   int ByteSize() const;   // 0x0000000144CB9D50
   bool MergePartialFromCodedStream(
@@ -185,11 +185,11 @@ class GetTitleIconsRequest : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144CBA0D0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144CBA1F0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144CBC3F0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144CBA330
+  void SharedDtor();   // 0x0000000144CBA390
+  void SetCachedSize(int size) const;   // 0x0000000144CBA3B0
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144CBA3D0
 
@@ -243,16 +243,16 @@ class GetTitleIconsRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fresource_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetTitleIconsRequest* default_instance_;
+  static GetTitleIconsRequest* default_instance_;   // 0x000000014B898C58
 };
 // -------------------------------------------------------------------
 
 class GetTitleIconsResponse : public ::google::protobuf::Message {
  public:
-  GetTitleIconsResponse();
-  virtual ~GetTitleIconsResponse();
+  GetTitleIconsResponse();   // 0x0000000144CBA440
+  virtual ~GetTitleIconsResponse();   // 0x0000000144CBA4A0
 
-  GetTitleIconsResponse(const GetTitleIconsResponse& from);
+  GetTitleIconsResponse(const GetTitleIconsResponse& from);   // 0x0000000144CBA500
 
   inline GetTitleIconsResponse& operator=(const GetTitleIconsResponse& from) {
     CopyFrom(from);
@@ -274,27 +274,27 @@ class GetTitleIconsResponse : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  GetTitleIconsResponse* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  GetTitleIconsResponse* New() const;   // 0x0000000144CBA690
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CBA6E0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CBA740
   void CopyFrom(const GetTitleIconsResponse& from);
   void MergeFrom(const GetTitleIconsResponse& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144CBA9B0
+  bool IsInitialized() const;   // 0x0000000144CBAA00
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000144CBAA40
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144CBAB10
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144CBAC20
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144CBACB0
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144CBC410
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144CBAD50
+  void SharedDtor();   // 0x0000000144CBAD90
+  void SetCachedSize(int size) const;   // 0x0000000144CBADB0
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144CBADD0
 
   // nested types ----------------------------------------------------
 
@@ -325,7 +325,7 @@ class GetTitleIconsResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fresource_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetTitleIconsResponse* default_instance_;
+  static GetTitleIconsResponse* default_instance_;   // 0x000000014B898C60
 };
 // ===================================================================
 

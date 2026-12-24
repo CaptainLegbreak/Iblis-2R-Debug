@@ -44,10 +44,10 @@ class SkillState;
 
 class Skill : public ::google::protobuf::Message {
  public:
-  Skill();
-  virtual ~Skill();
+  Skill();   // 0x0000000143C42F70
+  virtual ~Skill();   // 0x0000000143C42FC0
 
-  Skill(const Skill& from);
+  Skill(const Skill& from);   // 0x0000000143C43010
 
   inline Skill& operator=(const Skill& from) {
     CopyFrom(from);
@@ -69,27 +69,27 @@ class Skill : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  Skill* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  Skill* New() const;   // 0x0000000143C431C0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C43210
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C43270
   void CopyFrom(const Skill& from);
   void MergeFrom(const Skill& from);
   void Clear();   // 0x0000000143C43570
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000143C43610
 
   int ByteSize() const;   // 0x0000000143C43620
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000143C43730
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C43950
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C43A20
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143C45AE0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C43B10
+  void SharedDtor();   // 0x0000000143C43B80
+  void SetCachedSize(int size) const;   // 0x0000000143C43BE0
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C43C00
 
   // nested types ----------------------------------------------------
 
@@ -142,16 +142,16 @@ class Skill : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_common_5fskill_5fstate_2eproto();
 
   void InitAsDefaultInstance();
-  static Skill* default_instance_;
+  static Skill* default_instance_;   // 0x000000014B12B160
 };
 // -------------------------------------------------------------------
 
 class SkillState : public ::google::protobuf::Message {
  public:
   SkillState();   // 0x0000000143C43C70
-  virtual ~SkillState();
+  virtual ~SkillState();   // 0x0000000143C43CD0
 
-  SkillState(const SkillState& from);
+  SkillState(const SkillState& from);   // 0x0000000143C43D30
 
   inline SkillState& operator=(const SkillState& from) {
     CopyFrom(from);
@@ -174,12 +174,12 @@ class SkillState : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   SkillState* New() const;   // 0x0000000143C43EF0
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C43F40
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C43FA0
   void CopyFrom(const SkillState& from);
   void MergeFrom(const SkillState& from);
   void Clear();   // 0x0000000143C44290
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000143C44320
 
   int ByteSize() const;   // 0x0000000143C44330
   bool MergePartialFromCodedStream(
@@ -187,11 +187,11 @@ class SkillState : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C44650
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C44740
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BE6590
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C44850
+  void SharedDtor();   // 0x0000000143C448B0
+  void SetCachedSize(int size) const;   // 0x0000000143C448D0
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C448F0
 
@@ -244,7 +244,7 @@ class SkillState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_common_5fskill_5fstate_2eproto();
 
   void InitAsDefaultInstance();
-  static SkillState* default_instance_;
+  static SkillState* default_instance_;   // 0x000000014B12B168
 };
 // ===================================================================
 

@@ -47,10 +47,10 @@ class CharacterCreated;
 
 class CharacterCreated : public ::google::protobuf::Message {
  public:
-  CharacterCreated();
-  virtual ~CharacterCreated();
+  CharacterCreated();   // 0x0000000145816C30
+  virtual ~CharacterCreated();   // 0x0000000145816C80
 
-  CharacterCreated(const CharacterCreated& from);
+  CharacterCreated(const CharacterCreated& from);   // 0x0000000145816CD0
 
   inline CharacterCreated& operator=(const CharacterCreated& from) {
     CopyFrom(from);
@@ -72,27 +72,27 @@ class CharacterCreated : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  CharacterCreated* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  CharacterCreated* New() const;   // 0x0000000145816EB0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000145816F00
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145816F60
   void CopyFrom(const CharacterCreated& from);
   void MergeFrom(const CharacterCreated& from);
-  void Clear();
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000145817300
+  bool IsInitialized() const;   // 0x0000000145817420
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000145817430
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001458175A0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000145817840
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000145817970
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000145818330
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000145817AC0
+  void SharedDtor();   // 0x0000000145817B40
+  void SetCachedSize(int size) const;   // 0x0000000145817C40
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000145817C60
 
   // nested types ----------------------------------------------------
 
@@ -166,7 +166,7 @@ class CharacterCreated : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_frontend_5fcharacter_5fcreated_2eproto();
 
   void InitAsDefaultInstance();
-  static CharacterCreated* default_instance_;
+  static CharacterCreated* default_instance_;   // 0x000000014B89EA88
 };
 // ===================================================================
 

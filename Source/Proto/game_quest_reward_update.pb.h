@@ -51,10 +51,10 @@ class QuestRewardUpdate_QuestRewardDetails;
 
 class QuestRewardUpdate_QuestRewardDetails : public ::google::protobuf::Message {
  public:
-  QuestRewardUpdate_QuestRewardDetails();
-  virtual ~QuestRewardUpdate_QuestRewardDetails();
+  QuestRewardUpdate_QuestRewardDetails();   // 0x0000000145832240
+  virtual ~QuestRewardUpdate_QuestRewardDetails();   // 0x0000000145832290
 
-  QuestRewardUpdate_QuestRewardDetails(const QuestRewardUpdate_QuestRewardDetails& from);
+  QuestRewardUpdate_QuestRewardDetails(const QuestRewardUpdate_QuestRewardDetails& from);   // 0x00000001458322E0
 
   inline QuestRewardUpdate_QuestRewardDetails& operator=(const QuestRewardUpdate_QuestRewardDetails& from) {
     CopyFrom(from);
@@ -76,27 +76,27 @@ class QuestRewardUpdate_QuestRewardDetails : public ::google::protobuf::Message 
 
   // implements Message ----------------------------------------------
 
-  QuestRewardUpdate_QuestRewardDetails* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  QuestRewardUpdate_QuestRewardDetails* New() const;   // 0x00000001458324C0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000145832510
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145832570
   void CopyFrom(const QuestRewardUpdate_QuestRewardDetails& from);
   void MergeFrom(const QuestRewardUpdate_QuestRewardDetails& from);
   void Clear();   // 0x00000001458328D0
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x00000001458329D0
 
   int ByteSize() const;   // 0x00000001458329E0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000145832B40
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000145832E80
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000145832FB0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000145835730
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000145833100
+  void SharedDtor();   // 0x0000000145833180
+  void SetCachedSize(int size) const;   // 0x0000000145833230
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000145833250
 
   // nested types ----------------------------------------------------
 
@@ -174,16 +174,16 @@ class QuestRewardUpdate_QuestRewardDetails : public ::google::protobuf::Message 
   friend void protobuf_ShutdownFile_game_5fquest_5freward_5fupdate_2eproto();
 
   void InitAsDefaultInstance();
-  static QuestRewardUpdate_QuestRewardDetails* default_instance_;
+  static QuestRewardUpdate_QuestRewardDetails* default_instance_;   // 0x000000014B89EE70
 };
 // -------------------------------------------------------------------
 
 class QuestRewardUpdate : public ::google::protobuf::Message {
  public:
-  QuestRewardUpdate();
+  QuestRewardUpdate();   // 0x00000001458332C0
   virtual ~QuestRewardUpdate();   // 0x0000000145833320
 
-  QuestRewardUpdate(const QuestRewardUpdate& from);
+  QuestRewardUpdate(const QuestRewardUpdate& from);   // 0x0000000145833380
 
   inline QuestRewardUpdate& operator=(const QuestRewardUpdate& from) {
     CopyFrom(from);
@@ -206,12 +206,12 @@ class QuestRewardUpdate : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   QuestRewardUpdate* New() const;   // 0x00000001458335B0
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000145833600
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145833660
   void CopyFrom(const QuestRewardUpdate& from);
   void MergeFrom(const QuestRewardUpdate& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000145833AC0
+  bool IsInitialized() const;   // 0x0000000145833C30
 
   int ByteSize() const;   // 0x0000000145833C40
   bool MergePartialFromCodedStream(
@@ -219,11 +219,11 @@ class QuestRewardUpdate : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001458341A0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000145834340
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000145835710
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000145834510
+  void SharedDtor();   // 0x00000001458345A0
+  void SetCachedSize(int size) const;   // 0x00000001458347A0
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001458347C0
 
@@ -330,7 +330,7 @@ class QuestRewardUpdate : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fquest_5freward_5fupdate_2eproto();
 
   void InitAsDefaultInstance();
-  static QuestRewardUpdate* default_instance_;
+  static QuestRewardUpdate* default_instance_;   // 0x000000014B89EE78
 };
 // ===================================================================
 

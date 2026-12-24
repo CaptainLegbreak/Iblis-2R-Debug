@@ -44,9 +44,9 @@ class CharacterDetails;
 class CharacterDetails : public ::google::protobuf::Message {
  public:
   CharacterDetails();   // 0x0000000143C125E0
-  virtual ~CharacterDetails();
+  virtual ~CharacterDetails();   // 0x0000000143C12630
 
-  CharacterDetails(const CharacterDetails& from);
+  CharacterDetails(const CharacterDetails& from);   // 0x0000000143C12680
 
   inline CharacterDetails& operator=(const CharacterDetails& from) {
     CopyFrom(from);
@@ -68,13 +68,13 @@ class CharacterDetails : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  CharacterDetails* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  CharacterDetails* New() const;   // 0x0000000143C12860
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C128B0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C12910
   void CopyFrom(const CharacterDetails& from);
   void MergeFrom(const CharacterDetails& from);
   void Clear();   // 0x0000000143C12C70
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000143C12DA0
 
   int ByteSize() const;   // 0x0000000143C12DB0
   bool MergePartialFromCodedStream(
@@ -82,13 +82,13 @@ class CharacterDetails : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C13280
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C133B0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BE6530
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C13500
+  void SharedDtor();   // 0x0000000143C13580
+  void SetCachedSize(int size) const;   // 0x0000000143C13670
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C13690
 
   // nested types ----------------------------------------------------
 
@@ -171,7 +171,7 @@ class CharacterDetails : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_common_5fcharacter_5fdetails_2eproto();
 
   void InitAsDefaultInstance();
-  static CharacterDetails* default_instance_;
+  static CharacterDetails* default_instance_;   // 0x000000014B12ABC0
 };
 // ===================================================================
 

@@ -43,10 +43,10 @@ class UISettings;
 
 class UISettings : public ::google::protobuf::Message {
  public:
-  UISettings();
-  virtual ~UISettings();
+  UISettings();   // 0x0000000143C3BA40
+  virtual ~UISettings();   // 0x0000000143C3BA90
 
-  UISettings(const UISettings& from);
+  UISettings(const UISettings& from);   // 0x0000000143C3BAE0
 
   inline UISettings& operator=(const UISettings& from) {
     CopyFrom(from);
@@ -68,13 +68,13 @@ class UISettings : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  UISettings* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  UISettings* New() const;   // 0x0000000143C3BCA0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C3BCF0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C3BD50
   void CopyFrom(const UISettings& from);
   void MergeFrom(const UISettings& from);
-  void Clear();   // 0x0000000144B4CBA0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000143C3C080
+  bool IsInitialized() const;   // 0x0000000143C3C100
 
   int ByteSize() const;   // 0x0000000143C3C110
   bool MergePartialFromCodedStream(
@@ -82,13 +82,13 @@ class UISettings : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C3C470
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C3C570
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD980
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C3C690
+  void SharedDtor();   // 0x0000000143C3C700
+  void SetCachedSize(int size) const;   // 0x0000000143C3C720
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C3C740
 
   // nested types ----------------------------------------------------
 
@@ -146,7 +146,7 @@ class UISettings : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_settings_5fgame_5fui_2eproto();
 
   void InitAsDefaultInstance();
-  static UISettings* default_instance_;
+  static UISettings* default_instance_;   // 0x000000014B12B040
 };
 // ===================================================================
 

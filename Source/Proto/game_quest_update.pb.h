@@ -51,10 +51,10 @@ class QuestUpdate_QuestProgressDetails;
 
 class QuestUpdate_QuestProgressDetails : public ::google::protobuf::Message {
  public:
-  QuestUpdate_QuestProgressDetails();
-  virtual ~QuestUpdate_QuestProgressDetails();
+  QuestUpdate_QuestProgressDetails();   // 0x0000000143BEDE00
+  virtual ~QuestUpdate_QuestProgressDetails();   // 0x0000000143BEDE50
 
-  QuestUpdate_QuestProgressDetails(const QuestUpdate_QuestProgressDetails& from);
+  QuestUpdate_QuestProgressDetails(const QuestUpdate_QuestProgressDetails& from);   // 0x0000000143BEDEA0
 
   inline QuestUpdate_QuestProgressDetails& operator=(const QuestUpdate_QuestProgressDetails& from) {
     CopyFrom(from);
@@ -76,13 +76,13 @@ class QuestUpdate_QuestProgressDetails : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  QuestUpdate_QuestProgressDetails* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  QuestUpdate_QuestProgressDetails* New() const;   // 0x0000000143BEE0A0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BEE0F0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BEE150
   void CopyFrom(const QuestUpdate_QuestProgressDetails& from);
   void MergeFrom(const QuestUpdate_QuestProgressDetails& from);
   void Clear();   // 0x0000000143BEE4E0
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000143BEE580
 
   int ByteSize() const;   // 0x0000000143BEE590
   bool MergePartialFromCodedStream(
@@ -90,13 +90,13 @@ class QuestUpdate_QuestProgressDetails : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143BEEA40
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143BEEBA0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BF12B0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143BEED20
+  void SharedDtor();   // 0x0000000143BEEDA0
+  void SetCachedSize(int size) const;   // 0x0000000143BEEDC0
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143BEEDE0
 
   // nested types ----------------------------------------------------
 
@@ -174,16 +174,16 @@ class QuestUpdate_QuestProgressDetails : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fquest_5fupdate_2eproto();
 
   void InitAsDefaultInstance();
-  static QuestUpdate_QuestProgressDetails* default_instance_;
+  static QuestUpdate_QuestProgressDetails* default_instance_;   // 0x000000014B12A820
 };
 // -------------------------------------------------------------------
 
 class QuestUpdate : public ::google::protobuf::Message {
  public:
-  QuestUpdate();
+  QuestUpdate();   // 0x0000000143BEEE50
   virtual ~QuestUpdate();   // 0x0000000143BEEEB0
 
-  QuestUpdate(const QuestUpdate& from);
+  QuestUpdate(const QuestUpdate& from);   // 0x0000000143BEEF10
 
   inline QuestUpdate& operator=(const QuestUpdate& from) {
     CopyFrom(from);
@@ -206,12 +206,12 @@ class QuestUpdate : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   QuestUpdate* New() const;   // 0x0000000143BEF140
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BEF190
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BEF1F0
   void CopyFrom(const QuestUpdate& from);
   void MergeFrom(const QuestUpdate& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000143BEF650
+  bool IsInitialized() const;   // 0x0000000143BEF7C0
 
   int ByteSize() const;   // 0x0000000143BEF7D0
   bool MergePartialFromCodedStream(
@@ -219,11 +219,11 @@ class QuestUpdate : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143BEFD30
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143BEFED0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BF1290
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143BF00A0
+  void SharedDtor();   // 0x0000000143BF0130
+  void SetCachedSize(int size) const;   // 0x0000000143BF0330
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143BF0350
 

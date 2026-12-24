@@ -97,10 +97,10 @@ inline bool AttackerState_ChampionBonus_Parse(
 
 class UniqueBonusState : public ::google::protobuf::Message {
  public:
-  UniqueBonusState();
-  virtual ~UniqueBonusState();
+  UniqueBonusState();   // 0x0000000143C4CB80
+  virtual ~UniqueBonusState();   // 0x0000000143C4CBD0
 
-  UniqueBonusState(const UniqueBonusState& from);
+  UniqueBonusState(const UniqueBonusState& from);   // 0x0000000143C4CC20
 
   inline UniqueBonusState& operator=(const UniqueBonusState& from) {
     CopyFrom(from);
@@ -122,13 +122,13 @@ class UniqueBonusState : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  UniqueBonusState* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  UniqueBonusState* New() const;   // 0x0000000143C4CED0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C4CF20
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C4CF80
   void CopyFrom(const UniqueBonusState& from);
   void MergeFrom(const UniqueBonusState& from);
   void Clear();   // 0x0000000143C4D480
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000143C4D570
 
   int ByteSize() const;   // 0x0000000143C4D580
   bool MergePartialFromCodedStream(
@@ -136,13 +136,13 @@ class UniqueBonusState : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C4DD80
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C4E020
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143C50CB0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C4E300
+  void SharedDtor();   // 0x0000000143C4E3B0
+  void SetCachedSize(int size) const;   // 0x0000000143C4E3D0
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C4E3F0
 
   // nested types ----------------------------------------------------
 
@@ -290,16 +290,16 @@ class UniqueBonusState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_common_5fattacker_5fstate_2eproto();
 
   void InitAsDefaultInstance();
-  static UniqueBonusState* default_instance_;
+  static UniqueBonusState* default_instance_;   // 0x000000014B12B290
 };
 // -------------------------------------------------------------------
 
 class AttackerState : public ::google::protobuf::Message {
  public:
   AttackerState();   // 0x0000000143C4E460
-  virtual ~AttackerState();
+  virtual ~AttackerState();   // 0x0000000143C4E4C0
 
-  AttackerState(const AttackerState& from);
+  AttackerState(const AttackerState& from);   // 0x0000000143C4E520
 
   inline AttackerState& operator=(const AttackerState& from) {
     CopyFrom(from);
@@ -321,27 +321,27 @@ class AttackerState : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  AttackerState* New() const;   // 0x0000000143BF5880
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BF5930
+  AttackerState* New() const;   // 0x0000000143C4E760
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C4E7B0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C4E810
   void CopyFrom(const AttackerState& from);
   void MergeFrom(const AttackerState& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000143C4EC40
+  bool IsInitialized() const;   // 0x0000000143C4EDB0
 
   int ByteSize() const;   // 0x0000000143C4EDC0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000143BF61C0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000143C4EFF0
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C4F500
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C4F6D0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BF7D80
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C4F8D0
+  void SharedDtor();   // 0x0000000143C4F970
+  void SetCachedSize(int size) const;   // 0x0000000143C4FAC0
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143BF6C70
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C4FAE0
 
   // nested types ----------------------------------------------------
 
@@ -512,7 +512,7 @@ class AttackerState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_common_5fattacker_5fstate_2eproto();
 
   void InitAsDefaultInstance();
-  static AttackerState* default_instance_;
+  static AttackerState* default_instance_;   // 0x000000014B12B298
 };
 // ===================================================================
 

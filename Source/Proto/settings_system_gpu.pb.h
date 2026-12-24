@@ -43,10 +43,10 @@ class GpuDetails;
 
 class GpuDetails : public ::google::protobuf::Message {
  public:
-  GpuDetails();
-  virtual ~GpuDetails();
+  GpuDetails();   // 0x0000000143C3F7E0
+  virtual ~GpuDetails();   // 0x0000000143C3F830
 
-  GpuDetails(const GpuDetails& from);
+  GpuDetails(const GpuDetails& from);   // 0x0000000143C3F880
 
   inline GpuDetails& operator=(const GpuDetails& from) {
     CopyFrom(from);
@@ -68,13 +68,13 @@ class GpuDetails : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  GpuDetails* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  GpuDetails* New() const;   // 0x0000000143C3FA60
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C3FAB0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C3FB10
   void CopyFrom(const GpuDetails& from);
   void MergeFrom(const GpuDetails& from);
   void Clear();   // 0x0000000143C3FE70
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000143C3FF70
 
   int ByteSize() const;   // 0x0000000143C3FF80
   bool MergePartialFromCodedStream(
@@ -82,13 +82,13 @@ class GpuDetails : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C403D0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C40500
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD900
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C40650
+  void SharedDtor();   // 0x0000000143C406D0
+  void SetCachedSize(int size) const;   // 0x0000000143C40730
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C40750
 
   // nested types ----------------------------------------------------
 
@@ -161,7 +161,7 @@ class GpuDetails : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_settings_5fsystem_5fgpu_2eproto();
 
   void InitAsDefaultInstance();
-  static GpuDetails* default_instance_;
+  static GpuDetails* default_instance_;   // 0x000000014B12B0D0
 };
 // ===================================================================
 

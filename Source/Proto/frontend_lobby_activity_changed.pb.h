@@ -45,10 +45,10 @@ class LobbyActivityChanged;
 
 class LobbyActivityChanged : public ::google::protobuf::Message {
  public:
-  LobbyActivityChanged();
-  virtual ~LobbyActivityChanged();
+  LobbyActivityChanged();   // 0x0000000145818B20
+  virtual ~LobbyActivityChanged();   // 0x0000000145818B70
 
-  LobbyActivityChanged(const LobbyActivityChanged& from);
+  LobbyActivityChanged(const LobbyActivityChanged& from);   // 0x0000000145818BC0
 
   inline LobbyActivityChanged& operator=(const LobbyActivityChanged& from) {
     CopyFrom(from);
@@ -70,27 +70,27 @@ class LobbyActivityChanged : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  LobbyActivityChanged* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  LobbyActivityChanged* New() const;   // 0x0000000145818D50
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000145818DA0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145818E00
   void CopyFrom(const LobbyActivityChanged& from);
   void MergeFrom(const LobbyActivityChanged& from);
-  void Clear();
-  bool IsInitialized() const;
+  void Clear();   // 0x00000001458190E0
+  bool IsInitialized() const;   // 0x0000000145819170
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000145819180
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000145819260
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001458193C0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000145819470
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000145819B90
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000145819530
+  void SharedDtor();   // 0x0000000145819590
+  void SetCachedSize(int size) const;   // 0x0000000145819600
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000145819620
 
   // nested types ----------------------------------------------------
 
@@ -130,7 +130,7 @@ class LobbyActivityChanged : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_frontend_5flobby_5factivity_5fchanged_2eproto();
 
   void InitAsDefaultInstance();
-  static LobbyActivityChanged* default_instance_;
+  static LobbyActivityChanged* default_instance_;   // 0x000000014B89EAD0
 };
 // ===================================================================
 

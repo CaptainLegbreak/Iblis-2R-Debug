@@ -49,10 +49,10 @@ class PerformanceDecreaseUpdate;
 
 class PerformanceDecreaseUpdate : public ::google::protobuf::Message {
  public:
-  PerformanceDecreaseUpdate();
+  PerformanceDecreaseUpdate();   // 0x000000014583EB00
   virtual ~PerformanceDecreaseUpdate();   // 0x000000014583EB50
 
-  PerformanceDecreaseUpdate(const PerformanceDecreaseUpdate& from);
+  PerformanceDecreaseUpdate(const PerformanceDecreaseUpdate& from);   // 0x000000014583EBA0
 
   inline PerformanceDecreaseUpdate& operator=(const PerformanceDecreaseUpdate& from) {
     CopyFrom(from);
@@ -75,12 +75,12 @@ class PerformanceDecreaseUpdate : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   PerformanceDecreaseUpdate* New() const;   // 0x000000014583EFC0
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x000000014583F010
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014583F070
   void CopyFrom(const PerformanceDecreaseUpdate& from);
   void MergeFrom(const PerformanceDecreaseUpdate& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x000000014583F8B0
+  bool IsInitialized() const;   // 0x000000014583FB10
 
   int ByteSize() const;   // 0x000000014583FB20
   bool MergePartialFromCodedStream(
@@ -88,11 +88,11 @@ class PerformanceDecreaseUpdate : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000145840B40
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000145841020
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000145842760
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000145841590
+  void SharedDtor();   // 0x0000000145841720
+  void SetCachedSize(int size) const;   // 0x00000001458418D0
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001458418F0
 
@@ -105,7 +105,7 @@ class PerformanceDecreaseUpdate : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000143BF3F60
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000143E7F400
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -382,7 +382,7 @@ class PerformanceDecreaseUpdate : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_performance_5fdecrease_5fupdate_2eproto();
 
   void InitAsDefaultInstance();
-  static PerformanceDecreaseUpdate* default_instance_;
+  static PerformanceDecreaseUpdate* default_instance_;   // 0x000000014B89EF88
 };
 // ===================================================================
 

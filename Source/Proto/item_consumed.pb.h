@@ -47,10 +47,10 @@ class ItemConsumed;
 
 class ItemConsumed : public ::google::protobuf::Message {
  public:
-  ItemConsumed();
-  virtual ~ItemConsumed();
+  ItemConsumed();   // 0x000000014581A240
+  virtual ~ItemConsumed();   // 0x000000014581A290
 
-  ItemConsumed(const ItemConsumed& from);
+  ItemConsumed(const ItemConsumed& from);   // 0x000000014581A2E0
 
   inline ItemConsumed& operator=(const ItemConsumed& from) {
     CopyFrom(from);
@@ -72,27 +72,27 @@ class ItemConsumed : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ItemConsumed* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  ItemConsumed* New() const;   // 0x000000014581A490
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x000000014581A4E0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014581A540
   void CopyFrom(const ItemConsumed& from);
   void MergeFrom(const ItemConsumed& from);
-  void Clear();
-  bool IsInitialized() const;
+  void Clear();   // 0x000000014581A880
+  bool IsInitialized() const;   // 0x000000014581A960
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x000000014581A970
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014581AA80
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014581AC40
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014581AD10
+  int GetCachedSize() const { return _cached_size_; }   // 0x000000014581B610
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x000000014581AE00
+  void SharedDtor();   // 0x000000014581AE60
+  void SetCachedSize(int size) const;   // 0x000000014581AF60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014581AF80
 
   // nested types ----------------------------------------------------
 
@@ -146,7 +146,7 @@ class ItemConsumed : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_item_5fconsumed_2eproto();
 
   void InitAsDefaultInstance();
-  static ItemConsumed* default_instance_;
+  static ItemConsumed* default_instance_;   // 0x000000014B89EB18
 };
 // ===================================================================
 

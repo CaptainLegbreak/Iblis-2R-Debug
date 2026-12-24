@@ -43,10 +43,10 @@ class StatEntry;
 
 class StatEntry : public ::google::protobuf::Message {
  public:
-  StatEntry();
-  virtual ~StatEntry();
+  StatEntry();   // 0x0000000143C4AD90
+  virtual ~StatEntry();   // 0x0000000143C4ADE0
 
-  StatEntry(const StatEntry& from);
+  StatEntry(const StatEntry& from);   // 0x0000000143C4AE30
 
   inline StatEntry& operator=(const StatEntry& from) {
     CopyFrom(from);
@@ -68,27 +68,27 @@ class StatEntry : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  StatEntry* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  StatEntry* New() const;   // 0x0000000143C4AFE0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C4B030
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C4B090
   void CopyFrom(const StatEntry& from);
   void MergeFrom(const StatEntry& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000143C4B390
+  bool IsInitialized() const;   // 0x0000000143C4B460
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000143C4B470
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000143C4B580
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C4B790
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C4B860
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BE65B0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C4B950
+  void SharedDtor();   // 0x0000000143C4B9C0
+  void SetCachedSize(int size) const;   // 0x0000000143C4BA20
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C4BA40
 
   // nested types ----------------------------------------------------
 
@@ -141,7 +141,7 @@ class StatEntry : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_common_5fstat_5fentry_2eproto();
 
   void InitAsDefaultInstance();
-  static StatEntry* default_instance_;
+  static StatEntry* default_instance_;   // 0x000000014B12B248
 };
 // ===================================================================
 

@@ -51,10 +51,10 @@ class SkillPointUsed_SkillUpdateDetails;
 
 class SkillPointUsed_SkillUpdateDetails : public ::google::protobuf::Message {
  public:
-  SkillPointUsed_SkillUpdateDetails();
-  virtual ~SkillPointUsed_SkillUpdateDetails();
+  SkillPointUsed_SkillUpdateDetails();   // 0x0000000145836930
+  virtual ~SkillPointUsed_SkillUpdateDetails();   // 0x0000000145836980
 
-  SkillPointUsed_SkillUpdateDetails(const SkillPointUsed_SkillUpdateDetails& from);
+  SkillPointUsed_SkillUpdateDetails(const SkillPointUsed_SkillUpdateDetails& from);   // 0x00000001458369D0
 
   inline SkillPointUsed_SkillUpdateDetails& operator=(const SkillPointUsed_SkillUpdateDetails& from) {
     CopyFrom(from);
@@ -76,27 +76,27 @@ class SkillPointUsed_SkillUpdateDetails : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  SkillPointUsed_SkillUpdateDetails* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  SkillPointUsed_SkillUpdateDetails* New() const;   // 0x0000000145836B40
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000145836B90
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145836BF0
   void CopyFrom(const SkillPointUsed_SkillUpdateDetails& from);
   void MergeFrom(const SkillPointUsed_SkillUpdateDetails& from);
   void Clear();   // 0x0000000145836EA0
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000145836F10
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000145836F20
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000145836FD0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001458370C0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000145837140
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000145839690
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x00000001458371D0
+  void SharedDtor();   // 0x0000000145837220
+  void SetCachedSize(int size) const;   // 0x0000000145837290
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001458372B0
 
   // nested types ----------------------------------------------------
 
@@ -126,16 +126,16 @@ class SkillPointUsed_SkillUpdateDetails : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fskill_5fpoint_5fused_2eproto();
 
   void InitAsDefaultInstance();
-  static SkillPointUsed_SkillUpdateDetails* default_instance_;
+  static SkillPointUsed_SkillUpdateDetails* default_instance_;   // 0x000000014B89EED8
 };
 // -------------------------------------------------------------------
 
 class SkillPointUsed : public ::google::protobuf::Message {
  public:
-  SkillPointUsed();
+  SkillPointUsed();   // 0x0000000145837340
   virtual ~SkillPointUsed();   // 0x00000001458373A0
 
-  SkillPointUsed(const SkillPointUsed& from);
+  SkillPointUsed(const SkillPointUsed& from);   // 0x0000000145837400
 
   inline SkillPointUsed& operator=(const SkillPointUsed& from) {
     CopyFrom(from);
@@ -158,12 +158,12 @@ class SkillPointUsed : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   SkillPointUsed* New() const;   // 0x0000000145837630
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000145837680
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001458376E0
   void CopyFrom(const SkillPointUsed& from);
   void MergeFrom(const SkillPointUsed& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000145837B40
+  bool IsInitialized() const;   // 0x0000000145837CB0
 
   int ByteSize() const;   // 0x0000000145837CC0
   bool MergePartialFromCodedStream(
@@ -171,11 +171,11 @@ class SkillPointUsed : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000145838220
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001458383C0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000145839670
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000145838590
+  void SharedDtor();   // 0x0000000145838620
+  void SetCachedSize(int size) const;   // 0x0000000145838820
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000145838840
 
@@ -282,7 +282,7 @@ class SkillPointUsed : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fskill_5fpoint_5fused_2eproto();
 
   void InitAsDefaultInstance();
-  static SkillPointUsed* default_instance_;
+  static SkillPointUsed* default_instance_;   // 0x000000014B89EEE0
 };
 // ===================================================================
 

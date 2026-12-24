@@ -42,10 +42,10 @@ class BGSMessageOptions;
 
 class BGSMessageOptions : public ::google::protobuf::Message {
  public:
-  BGSMessageOptions();
-  virtual ~BGSMessageOptions();
+  BGSMessageOptions();   // 0x0000000144E98BE0
+  virtual ~BGSMessageOptions();   // 0x0000000144E98C30
 
-  BGSMessageOptions(const BGSMessageOptions& from);
+  BGSMessageOptions(const BGSMessageOptions& from);   // 0x0000000144E98C80
 
   inline BGSMessageOptions& operator=(const BGSMessageOptions& from) {
     CopyFrom(from);
@@ -67,27 +67,27 @@ class BGSMessageOptions : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  BGSMessageOptions* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  BGSMessageOptions* New() const;   // 0x0000000144E98E10
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E98E60
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E98EC0
   void CopyFrom(const BGSMessageOptions& from);
   void MergeFrom(const BGSMessageOptions& from);
-  void Clear();   // 0x0000000144BA5B70
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144E99180
+  bool IsInitialized() const;   // 0x0000000144E99200
 
-  int ByteSize() const;   // 0x0000000144EAD200
+  int ByteSize() const;   // 0x0000000144E99210
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144EAD2C0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144E992D0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144EAD420
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144EAD4D0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144E99430
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144E994E0
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144E99BB0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144E995A0
+  void SharedDtor();   // 0x0000000144E995F0
+  void SetCachedSize(int size) const;   // 0x0000000144E99610
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144E99630
 
   // nested types ----------------------------------------------------
 
@@ -125,7 +125,7 @@ class BGSMessageOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2fmessage_5foptions_2eproto();
 
   void InitAsDefaultInstance();
-  static BGSMessageOptions* default_instance_;
+  static BGSMessageOptions* default_instance_;   // 0x000000014B89AB78
 };
 // ===================================================================
 

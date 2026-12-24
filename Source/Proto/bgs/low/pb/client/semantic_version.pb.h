@@ -41,10 +41,10 @@ class SemanticVersion;
 
 class SemanticVersion : public ::google::protobuf::Message {
  public:
-  SemanticVersion();
-  virtual ~SemanticVersion();
+  SemanticVersion();   // 0x0000000144D4CA70
+  virtual ~SemanticVersion();   // 0x0000000144D4CAC0
 
-  SemanticVersion(const SemanticVersion& from);
+  SemanticVersion(const SemanticVersion& from);   // 0x0000000144D4CB10
 
   inline SemanticVersion& operator=(const SemanticVersion& from) {
     CopyFrom(from);
@@ -66,27 +66,27 @@ class SemanticVersion : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  SemanticVersion* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  SemanticVersion* New() const;   // 0x0000000144D4CCD0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D4CD20
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D4CD80
   void CopyFrom(const SemanticVersion& from);
   void MergeFrom(const SemanticVersion& from);
   void Clear();   // 0x0000000144D4D0B0
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000144D4D180
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000144D4D190
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144D4D2D0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144D4D560
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144D4D660
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144D4DE70
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144D4D780
+  void SharedDtor();   // 0x0000000144D4D7F0
+  void SetCachedSize(int size) const;   // 0x0000000144D4D850
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144D4D870
 
   // nested types ----------------------------------------------------
 
@@ -149,7 +149,7 @@ class SemanticVersion : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fsemantic_5fversion_2eproto();
 
   void InitAsDefaultInstance();
-  static SemanticVersion* default_instance_;
+  static SemanticVersion* default_instance_;   // 0x000000014B899440
 };
 // ===================================================================
 

@@ -47,10 +47,10 @@ class ItemSold;
 
 class ItemSold : public ::google::protobuf::Message {
  public:
-  ItemSold();
-  virtual ~ItemSold();
+  ItemSold();   // 0x0000000143C04EA0
+  virtual ~ItemSold();   // 0x0000000143C04EF0
 
-  ItemSold(const ItemSold& from);
+  ItemSold(const ItemSold& from);   // 0x0000000143C04F40
 
   inline ItemSold& operator=(const ItemSold& from) {
     CopyFrom(from);
@@ -72,27 +72,27 @@ class ItemSold : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ItemSold* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  ItemSold* New() const;   // 0x0000000143C05100
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C05150
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C051B0
   void CopyFrom(const ItemSold& from);
   void MergeFrom(const ItemSold& from);
-  void Clear();
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000143C05520
+  bool IsInitialized() const;   // 0x0000000143C05610
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000143C05620
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000143C05760
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C05980
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C05A80
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143C063A0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C05BA0
+  void SharedDtor();   // 0x0000000143C05C10
+  void SetCachedSize(int size) const;   // 0x0000000143C05D10
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C05D30
 
   // nested types ----------------------------------------------------
 
@@ -156,7 +156,7 @@ class ItemSold : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_item_5fsold_2eproto();
 
   void InitAsDefaultInstance();
-  static ItemSold* default_instance_;
+  static ItemSold* default_instance_;   // 0x000000014B12AA18
 };
 // ===================================================================
 

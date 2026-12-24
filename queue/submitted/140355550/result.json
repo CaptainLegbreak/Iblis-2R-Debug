@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140355550",
+ "target": "sub_0000000140355550",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140355550"
+ ],
+ "imports": {},
+ "source_sha256": "84cc067f439c2d0c33f385e88a91e741bd152a54ede052b7119713d8ffa2ac22",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 15:51:43",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "_Adl_verify_range would sit at 0x1883d795b, outside the image: the code that refers to it differs before this point, usually an earlier difference in block order",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1403C6900: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: _Adl_verify_range would sit at 0x1883d795b, outside the image: the code that refers to it differs before this point, usually an earlier difference in block order"
+  }
+ ]
+}

@@ -57,10 +57,10 @@ class GetRanksByClubIdResponse;
 
 class GetRanksRequest : public ::google::protobuf::Message {
  public:
-  GetRanksRequest();
-  virtual ~GetRanksRequest();
+  GetRanksRequest();   // 0x0000000144BCA170
+  virtual ~GetRanksRequest();   // 0x0000000144BCA1C0
 
-  GetRanksRequest(const GetRanksRequest& from);
+  GetRanksRequest(const GetRanksRequest& from);   // 0x0000000144BCA210
 
   inline GetRanksRequest& operator=(const GetRanksRequest& from) {
     CopyFrom(from);
@@ -82,27 +82,27 @@ class GetRanksRequest : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  GetRanksRequest* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  GetRanksRequest* New() const;   // 0x0000000144BCA3C0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCA410
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCA470
   void CopyFrom(const GetRanksRequest& from);
   void MergeFrom(const GetRanksRequest& from);
   void Clear();   // 0x0000000144BCA770
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000144BCA810
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000144BCA820
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144BCA930
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144BCAB50
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144BCAC20
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144BD6C50
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144BCAD10
+  void SharedDtor();   // 0x0000000144BCAD80
+  void SetCachedSize(int size) const;   // 0x0000000144BCADE0
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144BCAE00
 
   // nested types ----------------------------------------------------
 
@@ -155,16 +155,16 @@ class GetRanksRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksRequest* default_instance_;
+  static GetRanksRequest* default_instance_;   // 0x000000014B897A58
 };
 // -------------------------------------------------------------------
 
 class GetRanksResponse : public ::google::protobuf::Message {
  public:
-  GetRanksResponse();
-  virtual ~GetRanksResponse();
+  GetRanksResponse();   // 0x0000000144BCAE70
+  virtual ~GetRanksResponse();   // 0x0000000144BCAED0
 
-  GetRanksResponse(const GetRanksResponse& from);
+  GetRanksResponse(const GetRanksResponse& from);   // 0x0000000144BCAF30
 
   inline GetRanksResponse& operator=(const GetRanksResponse& from) {
     CopyFrom(from);
@@ -186,27 +186,27 @@ class GetRanksResponse : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  GetRanksResponse* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  GetRanksResponse* New() const;   // 0x0000000144BCB0F0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCB140
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCB1A0
   void CopyFrom(const GetRanksResponse& from);
   void MergeFrom(const GetRanksResponse& from);
-  void Clear();
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144BCB490
+  bool IsInitialized() const;   // 0x0000000144BCB520
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000144BCB530
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144BCB670
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C44650
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144BCB850
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144BCB940
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144BD6C70
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144BCBA50
+  void SharedDtor();   // 0x0000000144BCBAB0
+  void SetCachedSize(int size) const;   // 0x0000000144BCBAD0
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144BCBAF0
 
   // nested types ----------------------------------------------------
 
@@ -257,16 +257,16 @@ class GetRanksResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksResponse* default_instance_;
+  static GetRanksResponse* default_instance_;   // 0x000000014B897A60
 };
 // -------------------------------------------------------------------
 
 class GetRanksByPositionRequest : public ::google::protobuf::Message {
  public:
-  GetRanksByPositionRequest();
-  virtual ~GetRanksByPositionRequest();
+  GetRanksByPositionRequest();   // 0x0000000144BCBB60
+  virtual ~GetRanksByPositionRequest();   // 0x0000000144BCBBC0
 
-  GetRanksByPositionRequest(const GetRanksByPositionRequest& from);
+  GetRanksByPositionRequest(const GetRanksByPositionRequest& from);   // 0x0000000144BCBC20
 
   inline GetRanksByPositionRequest& operator=(const GetRanksByPositionRequest& from) {
     CopyFrom(from);
@@ -288,27 +288,27 @@ class GetRanksByPositionRequest : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  GetRanksByPositionRequest* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  GetRanksByPositionRequest* New() const;   // 0x0000000144BCBDD0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCBE20
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCBE80
   void CopyFrom(const GetRanksByPositionRequest& from);
   void MergeFrom(const GetRanksByPositionRequest& from);
-  void Clear();   // 0x0000000144B6A710
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144BCC140
+  bool IsInitialized() const;   // 0x0000000144BCC1C0
 
   int ByteSize() const;   // 0x0000000144BCC1D0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144BCC310
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144BCC4F0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144BCC5E0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144BD6C10
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144BCC6F0
+  void SharedDtor();   // 0x0000000144BCC740
+  void SetCachedSize(int size) const;   // 0x0000000144BCC7A0
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144BCC7C0
 
   // nested types ----------------------------------------------------
 
@@ -355,16 +355,16 @@ class GetRanksByPositionRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksByPositionRequest* default_instance_;
+  static GetRanksByPositionRequest* default_instance_;   // 0x000000014B897A68
 };
 // -------------------------------------------------------------------
 
 class GetRanksByPositionResponse : public ::google::protobuf::Message {
  public:
-  GetRanksByPositionResponse();
-  virtual ~GetRanksByPositionResponse();
+  GetRanksByPositionResponse();   // 0x0000000144BCC830
+  virtual ~GetRanksByPositionResponse();   // 0x0000000144BCC890
 
-  GetRanksByPositionResponse(const GetRanksByPositionResponse& from);
+  GetRanksByPositionResponse(const GetRanksByPositionResponse& from);   // 0x0000000144BCC8F0
 
   inline GetRanksByPositionResponse& operator=(const GetRanksByPositionResponse& from) {
     CopyFrom(from);
@@ -387,24 +387,24 @@ class GetRanksByPositionResponse : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   GetRanksByPositionResponse* New() const;   // 0x0000000144BCCA80
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCCAD0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCCB30
   void CopyFrom(const GetRanksByPositionResponse& from);
   void MergeFrom(const GetRanksByPositionResponse& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144BCCDA0
+  bool IsInitialized() const;   // 0x0000000144BCCDF0
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000144BCCE00
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144BCCED0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144BCCFE0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144BCD070
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144BD6C30
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144BCD110
+  void SharedDtor();   // 0x0000000144BCD150
+  void SetCachedSize(int size) const;   // 0x0000000144BCD170
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144BCD190
 
@@ -437,16 +437,16 @@ class GetRanksByPositionResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksByPositionResponse* default_instance_;
+  static GetRanksByPositionResponse* default_instance_;   // 0x000000014B897A70
 };
 // -------------------------------------------------------------------
 
 class GetRanksByPositionRangeRequest : public ::google::protobuf::Message {
  public:
-  GetRanksByPositionRangeRequest();
+  GetRanksByPositionRangeRequest();   // 0x0000000144BCD200
   virtual ~GetRanksByPositionRangeRequest();   // 0x0000000144BCD250
 
-  GetRanksByPositionRangeRequest(const GetRanksByPositionRangeRequest& from);
+  GetRanksByPositionRangeRequest(const GetRanksByPositionRangeRequest& from);   // 0x0000000144BCD2A0
 
   inline GetRanksByPositionRangeRequest& operator=(const GetRanksByPositionRangeRequest& from) {
     CopyFrom(from);
@@ -469,24 +469,24 @@ class GetRanksByPositionRangeRequest : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   GetRanksByPositionRangeRequest* New() const;   // 0x0000000144BCD450
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCD4A0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCD500
   void CopyFrom(const GetRanksByPositionRangeRequest& from);
   void MergeFrom(const GetRanksByPositionRangeRequest& from);
-  void Clear();   // 0x0000000144BD1FF0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144BCD800
+  bool IsInitialized() const;   // 0x0000000144BCD8D0
 
-  int ByteSize() const;   // 0x0000000144BD20D0
+  int ByteSize() const;   // 0x0000000144BCD8E0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144BD21E0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144BCD9F0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144BD2400
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144BD24D0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144BCDC10
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144BCDCE0
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144BD6BD0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144BCDDD0
+  void SharedDtor();   // 0x0000000144BCDE40
+  void SetCachedSize(int size) const;   // 0x0000000144BCDEA0
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144BCDEC0
 
@@ -541,16 +541,16 @@ class GetRanksByPositionRangeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksByPositionRangeRequest* default_instance_;
+  static GetRanksByPositionRangeRequest* default_instance_;   // 0x000000014B897A78
 };
 // -------------------------------------------------------------------
 
 class GetRanksByPositionRangeResponse : public ::google::protobuf::Message {
  public:
-  GetRanksByPositionRangeResponse();
-  virtual ~GetRanksByPositionRangeResponse();
+  GetRanksByPositionRangeResponse();   // 0x0000000144BCDF30
+  virtual ~GetRanksByPositionRangeResponse();   // 0x0000000144BCDF90
 
-  GetRanksByPositionRangeResponse(const GetRanksByPositionRangeResponse& from);
+  GetRanksByPositionRangeResponse(const GetRanksByPositionRangeResponse& from);   // 0x0000000144BCDFF0
 
   inline GetRanksByPositionRangeResponse& operator=(const GetRanksByPositionRangeResponse& from) {
     CopyFrom(from);
@@ -573,24 +573,24 @@ class GetRanksByPositionRangeResponse : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   GetRanksByPositionRangeResponse* New() const;   // 0x0000000144BCE1A0
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCE1F0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCE250
   void CopyFrom(const GetRanksByPositionRangeResponse& from);
   void MergeFrom(const GetRanksByPositionRangeResponse& from);
-  void Clear();
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144BCE510
+  bool IsInitialized() const;   // 0x0000000144BCE570
 
   int ByteSize() const;   // 0x0000000144BCE580
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144BCE690
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144BCE800
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144BCE8C0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144BD6BF0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144BCE990
+  void SharedDtor();   // 0x0000000144BCE9E0
+  void SetCachedSize(int size) const;   // 0x0000000144BCEA00
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144BCEA20
 
@@ -633,16 +633,16 @@ class GetRanksByPositionRangeResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksByPositionRangeResponse* default_instance_;
+  static GetRanksByPositionRangeResponse* default_instance_;   // 0x000000014B897A80
 };
 // -------------------------------------------------------------------
 
 class GetRanksByEntityRangeRequest : public ::google::protobuf::Message {
  public:
-  GetRanksByEntityRangeRequest();
+  GetRanksByEntityRangeRequest();   // 0x0000000144BCEA90
   virtual ~GetRanksByEntityRangeRequest();   // 0x0000000144BCEAE0
 
-  GetRanksByEntityRangeRequest(const GetRanksByEntityRangeRequest& from);
+  GetRanksByEntityRangeRequest(const GetRanksByEntityRangeRequest& from);   // 0x0000000144BCEB30
 
   inline GetRanksByEntityRangeRequest& operator=(const GetRanksByEntityRangeRequest& from) {
     CopyFrom(from);
@@ -665,12 +665,12 @@ class GetRanksByEntityRangeRequest : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   GetRanksByEntityRangeRequest* New() const;   // 0x0000000144BCECF0
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCED40
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCEDA0
   void CopyFrom(const GetRanksByEntityRangeRequest& from);
   void MergeFrom(const GetRanksByEntityRangeRequest& from);
   void Clear();   // 0x0000000144BCF0D0
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000144BCF1D0
 
   int ByteSize() const;   // 0x0000000144BCF1E0
   bool MergePartialFromCodedStream(
@@ -678,11 +678,11 @@ class GetRanksByEntityRangeRequest : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144BCF5F0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144BCF6F0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144BD6B90
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144BCF810
+  void SharedDtor();   // 0x0000000144BCF890
+  void SetCachedSize(int size) const;   // 0x0000000144BCF940
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144BCF960
 
@@ -752,16 +752,16 @@ class GetRanksByEntityRangeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksByEntityRangeRequest* default_instance_;
+  static GetRanksByEntityRangeRequest* default_instance_;   // 0x000000014B897A88
 };
 // -------------------------------------------------------------------
 
 class GetRanksByEntityRangeResponse : public ::google::protobuf::Message {
  public:
-  GetRanksByEntityRangeResponse();
-  virtual ~GetRanksByEntityRangeResponse();
+  GetRanksByEntityRangeResponse();   // 0x0000000144BCF9D0
+  virtual ~GetRanksByEntityRangeResponse();   // 0x0000000144BCFA30
 
-  GetRanksByEntityRangeResponse(const GetRanksByEntityRangeResponse& from);
+  GetRanksByEntityRangeResponse(const GetRanksByEntityRangeResponse& from);   // 0x0000000144BCFA90
 
   inline GetRanksByEntityRangeResponse& operator=(const GetRanksByEntityRangeResponse& from) {
     CopyFrom(from);
@@ -784,24 +784,24 @@ class GetRanksByEntityRangeResponse : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   GetRanksByEntityRangeResponse* New() const;   // 0x0000000144BCFC20
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCFC70
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCFCD0
   void CopyFrom(const GetRanksByEntityRangeResponse& from);
   void MergeFrom(const GetRanksByEntityRangeResponse& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144BCFF40
+  bool IsInitialized() const;   // 0x0000000144BCFF90
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000144BCFFA0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144BD0070
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144BD0180
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144BD0210
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144BD6BB0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144BD02B0
+  void SharedDtor();   // 0x0000000144BD02F0
+  void SetCachedSize(int size) const;   // 0x0000000144BD0310
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144BD0330
 
@@ -834,16 +834,16 @@ class GetRanksByEntityRangeResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksByEntityRangeResponse* default_instance_;
+  static GetRanksByEntityRangeResponse* default_instance_;   // 0x000000014B897A90
 };
 // -------------------------------------------------------------------
 
 class GetRanksByEntityIdsRequest : public ::google::protobuf::Message {
  public:
-  GetRanksByEntityIdsRequest();
+  GetRanksByEntityIdsRequest();   // 0x0000000144BD03A0
   virtual ~GetRanksByEntityIdsRequest();   // 0x0000000144BD0400
 
-  GetRanksByEntityIdsRequest(const GetRanksByEntityIdsRequest& from);
+  GetRanksByEntityIdsRequest(const GetRanksByEntityIdsRequest& from);   // 0x0000000144BD0460
 
   inline GetRanksByEntityIdsRequest& operator=(const GetRanksByEntityIdsRequest& from) {
     CopyFrom(from);
@@ -866,12 +866,12 @@ class GetRanksByEntityIdsRequest : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   GetRanksByEntityIdsRequest* New() const;   // 0x0000000144BD0610
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BD0660
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BD06C0
   void CopyFrom(const GetRanksByEntityIdsRequest& from);
   void MergeFrom(const GetRanksByEntityIdsRequest& from);
   void Clear();   // 0x0000000144BD0980
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000144BD0A00
 
   int ByteSize() const;   // 0x0000000144BD0A10
   bool MergePartialFromCodedStream(
@@ -879,11 +879,11 @@ class GetRanksByEntityIdsRequest : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144BD0D50
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144BD0E10
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144BD6B50
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144BD0EE0
+  void SharedDtor();   // 0x0000000144BD0F30
+  void SetCachedSize(int size) const;   // 0x0000000144BD0F90
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144BD0FB0
 
@@ -935,16 +935,16 @@ class GetRanksByEntityIdsRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksByEntityIdsRequest* default_instance_;
+  static GetRanksByEntityIdsRequest* default_instance_;   // 0x000000014B897A98
 };
 // -------------------------------------------------------------------
 
 class GetRanksByEntityIdsResponse : public ::google::protobuf::Message {
  public:
-  GetRanksByEntityIdsResponse();
-  virtual ~GetRanksByEntityIdsResponse();
+  GetRanksByEntityIdsResponse();   // 0x0000000144BD1020
+  virtual ~GetRanksByEntityIdsResponse();   // 0x0000000144BD1080
 
-  GetRanksByEntityIdsResponse(const GetRanksByEntityIdsResponse& from);
+  GetRanksByEntityIdsResponse(const GetRanksByEntityIdsResponse& from);   // 0x0000000144BD10E0
 
   inline GetRanksByEntityIdsResponse& operator=(const GetRanksByEntityIdsResponse& from) {
     CopyFrom(from);
@@ -967,24 +967,24 @@ class GetRanksByEntityIdsResponse : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   GetRanksByEntityIdsResponse* New() const;   // 0x0000000144BD1270
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BD12C0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BD1320
   void CopyFrom(const GetRanksByEntityIdsResponse& from);
   void MergeFrom(const GetRanksByEntityIdsResponse& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144BD1590
+  bool IsInitialized() const;   // 0x0000000144BD15E0
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000144BD15F0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144BD16C0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144BD17D0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144BD1860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144BD6B70
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144BD1900
+  void SharedDtor();   // 0x0000000144BD1940
+  void SetCachedSize(int size) const;   // 0x0000000144BD1960
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144BD1980
 
@@ -1017,16 +1017,16 @@ class GetRanksByEntityIdsResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksByEntityIdsResponse* default_instance_;
+  static GetRanksByEntityIdsResponse* default_instance_;   // 0x000000014B897AA0
 };
 // -------------------------------------------------------------------
 
 class GetRanksByClubIdRequest : public ::google::protobuf::Message {
  public:
-  GetRanksByClubIdRequest();
-  virtual ~GetRanksByClubIdRequest();
+  GetRanksByClubIdRequest();   // 0x0000000144BD19F0
+  virtual ~GetRanksByClubIdRequest();   // 0x0000000144BD1A40
 
-  GetRanksByClubIdRequest(const GetRanksByClubIdRequest& from);
+  GetRanksByClubIdRequest(const GetRanksByClubIdRequest& from);   // 0x0000000144BD1A90
 
   inline GetRanksByClubIdRequest& operator=(const GetRanksByClubIdRequest& from) {
     CopyFrom(from);
@@ -1049,12 +1049,12 @@ class GetRanksByClubIdRequest : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   GetRanksByClubIdRequest* New() const;   // 0x0000000144BD1C40
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BD1C90
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BD1CF0
   void CopyFrom(const GetRanksByClubIdRequest& from);
   void MergeFrom(const GetRanksByClubIdRequest& from);
   void Clear();   // 0x0000000144BD1FF0
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000144BD20C0
 
   int ByteSize() const;   // 0x0000000144BD20D0
   bool MergePartialFromCodedStream(
@@ -1062,11 +1062,11 @@ class GetRanksByClubIdRequest : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144BD2400
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144BD24D0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144BD6B10
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144BD25C0
+  void SharedDtor();   // 0x0000000144BD2630
+  void SetCachedSize(int size) const;   // 0x0000000144BD2690
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144BD26B0
 
@@ -1121,16 +1121,16 @@ class GetRanksByClubIdRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksByClubIdRequest* default_instance_;
+  static GetRanksByClubIdRequest* default_instance_;   // 0x000000014B897AA8
 };
 // -------------------------------------------------------------------
 
 class GetRanksByClubIdResponse : public ::google::protobuf::Message {
  public:
-  GetRanksByClubIdResponse();
-  virtual ~GetRanksByClubIdResponse();
+  GetRanksByClubIdResponse();   // 0x0000000144BD2720
+  virtual ~GetRanksByClubIdResponse();   // 0x0000000144BD2780
 
-  GetRanksByClubIdResponse(const GetRanksByClubIdResponse& from);
+  GetRanksByClubIdResponse(const GetRanksByClubIdResponse& from);   // 0x0000000144BD27E0
 
   inline GetRanksByClubIdResponse& operator=(const GetRanksByClubIdResponse& from) {
     CopyFrom(from);
@@ -1153,24 +1153,24 @@ class GetRanksByClubIdResponse : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   GetRanksByClubIdResponse* New() const;   // 0x0000000144BD2990
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BD29E0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BD2A40
   void CopyFrom(const GetRanksByClubIdResponse& from);
   void MergeFrom(const GetRanksByClubIdResponse& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144BD2D00
+  bool IsInitialized() const;   // 0x0000000144BD2D60
 
   int ByteSize() const;   // 0x0000000144BD2D70
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144BD2E80
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144BD3000
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144BD30C0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144BD6B30
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144BD3190
+  void SharedDtor();   // 0x0000000144BD31E0
+  void SetCachedSize(int size) const;   // 0x0000000144BD3200
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144BD3220
 
@@ -1213,7 +1213,7 @@ class GetRanksByClubIdResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksByClubIdResponse* default_instance_;
+  static GetRanksByClubIdResponse* default_instance_;   // 0x000000014B897AB0
 };
 // ===================================================================
 

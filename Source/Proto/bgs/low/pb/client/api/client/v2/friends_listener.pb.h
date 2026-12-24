@@ -52,10 +52,10 @@ class UpdateFriendStateNotification;
 
 class FriendAddedNotification : public ::google::protobuf::Message {
  public:
-  FriendAddedNotification();
-  virtual ~FriendAddedNotification();
+  FriendAddedNotification();   // 0x0000000144DEA170
+  virtual ~FriendAddedNotification();   // 0x0000000144DEA1D0
 
-  FriendAddedNotification(const FriendAddedNotification& from);
+  FriendAddedNotification(const FriendAddedNotification& from);   // 0x0000000144DEA230
 
   inline FriendAddedNotification& operator=(const FriendAddedNotification& from) {
     CopyFrom(from);
@@ -77,27 +77,27 @@ class FriendAddedNotification : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  FriendAddedNotification* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  FriendAddedNotification* New() const;   // 0x0000000144DEA3E0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DEA430
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DEA490
   void CopyFrom(const FriendAddedNotification& from);
   void MergeFrom(const FriendAddedNotification& from);
-  void Clear();
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144DEA750
+  bool IsInitialized() const;   // 0x0000000144DEA7B0
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000144DEA7C0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144DEA8D0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144DEAA40
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144DEAB00
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144DF2580
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144DEABD0
+  void SharedDtor();   // 0x0000000144DEAC20
+  void SetCachedSize(int size) const;   // 0x0000000144DEAC40
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144DEAC60
 
   // nested types ----------------------------------------------------
 
@@ -138,16 +138,16 @@ class FriendAddedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static FriendAddedNotification* default_instance_;
+  static FriendAddedNotification* default_instance_;   // 0x000000014B899DD8
 };
 // -------------------------------------------------------------------
 
 class FriendRemovedNotification : public ::google::protobuf::Message {
  public:
-  FriendRemovedNotification();
-  virtual ~FriendRemovedNotification();
+  FriendRemovedNotification();   // 0x0000000144DEACD0
+  virtual ~FriendRemovedNotification();   // 0x0000000144DEAD30
 
-  FriendRemovedNotification(const FriendRemovedNotification& from);
+  FriendRemovedNotification(const FriendRemovedNotification& from);   // 0x0000000144DEAD90
 
   inline FriendRemovedNotification& operator=(const FriendRemovedNotification& from) {
     CopyFrom(from);
@@ -169,27 +169,27 @@ class FriendRemovedNotification : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  FriendRemovedNotification* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  FriendRemovedNotification* New() const;   // 0x0000000144DEAF40
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DEAF90
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DEAFF0
   void CopyFrom(const FriendRemovedNotification& from);
   void MergeFrom(const FriendRemovedNotification& from);
-  void Clear();   // 0x0000000144ECAFE0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144DEB2B0
+  bool IsInitialized() const;   // 0x0000000144DEB310
 
-  int ByteSize() const;   // 0x0000000144ECB050
+  int ByteSize() const;   // 0x0000000144DEB320
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144DEB430
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144ECB390
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144DEB5A0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144DEB660
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144DF25A0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144DEB730
+  void SharedDtor();   // 0x0000000144DEB780
+  void SetCachedSize(int size) const;   // 0x0000000144DEB7A0
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144DEB7C0
 
   // nested types ----------------------------------------------------
 
@@ -230,16 +230,16 @@ class FriendRemovedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static FriendRemovedNotification* default_instance_;
+  static FriendRemovedNotification* default_instance_;   // 0x000000014B899DE0
 };
 // -------------------------------------------------------------------
 
 class ReceivedInvitationAddedNotification : public ::google::protobuf::Message {
  public:
-  ReceivedInvitationAddedNotification();
-  virtual ~ReceivedInvitationAddedNotification();
+  ReceivedInvitationAddedNotification();   // 0x0000000144DEB830
+  virtual ~ReceivedInvitationAddedNotification();   // 0x0000000144DEB890
 
-  ReceivedInvitationAddedNotification(const ReceivedInvitationAddedNotification& from);
+  ReceivedInvitationAddedNotification(const ReceivedInvitationAddedNotification& from);   // 0x0000000144DEB8F0
 
   inline ReceivedInvitationAddedNotification& operator=(const ReceivedInvitationAddedNotification& from) {
     CopyFrom(from);
@@ -261,27 +261,27 @@ class ReceivedInvitationAddedNotification : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ReceivedInvitationAddedNotification* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  ReceivedInvitationAddedNotification* New() const;   // 0x0000000144DEBAA0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DEBAF0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DEBB50
   void CopyFrom(const ReceivedInvitationAddedNotification& from);
   void MergeFrom(const ReceivedInvitationAddedNotification& from);
-  void Clear();
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144DEBE10
+  bool IsInitialized() const;   // 0x0000000144DEBE70
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000144DEBE80
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144DEBF90
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144DEC100
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144DEC1C0
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144DF25C0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144DEC290
+  void SharedDtor();   // 0x0000000144DEC2E0
+  void SetCachedSize(int size) const;   // 0x0000000144DEC300
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144DEC320
 
   // nested types ----------------------------------------------------
 
@@ -322,16 +322,16 @@ class ReceivedInvitationAddedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static ReceivedInvitationAddedNotification* default_instance_;
+  static ReceivedInvitationAddedNotification* default_instance_;   // 0x000000014B899DE8
 };
 // -------------------------------------------------------------------
 
 class ReceivedInvitationRemovedNotification : public ::google::protobuf::Message {
  public:
-  ReceivedInvitationRemovedNotification();
-  virtual ~ReceivedInvitationRemovedNotification();
+  ReceivedInvitationRemovedNotification();   // 0x0000000144DEC390
+  virtual ~ReceivedInvitationRemovedNotification();   // 0x0000000144DEC3F0
 
-  ReceivedInvitationRemovedNotification(const ReceivedInvitationRemovedNotification& from);
+  ReceivedInvitationRemovedNotification(const ReceivedInvitationRemovedNotification& from);   // 0x0000000144DEC450
 
   inline ReceivedInvitationRemovedNotification& operator=(const ReceivedInvitationRemovedNotification& from) {
     CopyFrom(from);
@@ -354,24 +354,24 @@ class ReceivedInvitationRemovedNotification : public ::google::protobuf::Message
   // implements Message ----------------------------------------------
 
   ReceivedInvitationRemovedNotification* New() const;   // 0x0000000144DEC600
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DEC650
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DEC6B0
   void CopyFrom(const ReceivedInvitationRemovedNotification& from);
   void MergeFrom(const ReceivedInvitationRemovedNotification& from);
-  void Clear();
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144DEC970
+  bool IsInitialized() const;   // 0x0000000144DEC9D0
 
-  int ByteSize() const;   // 0x0000000144DEE0A0
+  int ByteSize() const;   // 0x0000000144DEC9E0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144DEE1B0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144DECAF0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144DEE3E0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144DECC60
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144DECD20
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144DF25E0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144DECDF0
+  void SharedDtor();   // 0x0000000144DECE40
+  void SetCachedSize(int size) const;   // 0x0000000144DECE60
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144DECE80
 
@@ -414,16 +414,16 @@ class ReceivedInvitationRemovedNotification : public ::google::protobuf::Message
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static ReceivedInvitationRemovedNotification* default_instance_;
+  static ReceivedInvitationRemovedNotification* default_instance_;   // 0x000000014B899DF0
 };
 // -------------------------------------------------------------------
 
 class SentInvitationAddedNotification : public ::google::protobuf::Message {
  public:
-  SentInvitationAddedNotification();
-  virtual ~SentInvitationAddedNotification();
+  SentInvitationAddedNotification();   // 0x0000000144DECEF0
+  virtual ~SentInvitationAddedNotification();   // 0x0000000144DECF50
 
-  SentInvitationAddedNotification(const SentInvitationAddedNotification& from);
+  SentInvitationAddedNotification(const SentInvitationAddedNotification& from);   // 0x0000000144DECFB0
 
   inline SentInvitationAddedNotification& operator=(const SentInvitationAddedNotification& from) {
     CopyFrom(from);
@@ -445,27 +445,27 @@ class SentInvitationAddedNotification : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  SentInvitationAddedNotification* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  SentInvitationAddedNotification* New() const;   // 0x0000000144DED160
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DED1B0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DED210
   void CopyFrom(const SentInvitationAddedNotification& from);
   void MergeFrom(const SentInvitationAddedNotification& from);
-  void Clear();
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144DED4D0
+  bool IsInitialized() const;   // 0x0000000144DED530
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000144DED540
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144DED650
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144DED7C0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144DED880
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144DF2600
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144DED950
+  void SharedDtor();   // 0x0000000144DED9A0
+  void SetCachedSize(int size) const;   // 0x0000000144DED9C0
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144DED9E0
 
   // nested types ----------------------------------------------------
 
@@ -506,16 +506,16 @@ class SentInvitationAddedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static SentInvitationAddedNotification* default_instance_;
+  static SentInvitationAddedNotification* default_instance_;   // 0x000000014B899DF8
 };
 // -------------------------------------------------------------------
 
 class SentInvitationRemovedNotification : public ::google::protobuf::Message {
  public:
-  SentInvitationRemovedNotification();
-  virtual ~SentInvitationRemovedNotification();
+  SentInvitationRemovedNotification();   // 0x0000000144DEDA50
+  virtual ~SentInvitationRemovedNotification();   // 0x0000000144DEDAB0
 
-  SentInvitationRemovedNotification(const SentInvitationRemovedNotification& from);
+  SentInvitationRemovedNotification(const SentInvitationRemovedNotification& from);   // 0x0000000144DEDB10
 
   inline SentInvitationRemovedNotification& operator=(const SentInvitationRemovedNotification& from) {
     CopyFrom(from);
@@ -538,24 +538,24 @@ class SentInvitationRemovedNotification : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   SentInvitationRemovedNotification* New() const;   // 0x0000000144DEDCC0
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DEDD10
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DEDD70
   void CopyFrom(const SentInvitationRemovedNotification& from);
   void MergeFrom(const SentInvitationRemovedNotification& from);
-  void Clear();
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144DEE030
+  bool IsInitialized() const;   // 0x0000000144DEE090
 
   int ByteSize() const;   // 0x0000000144DEE0A0
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144DEE1B0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144DEE320
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144DEE3E0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144DF2620
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144DEE4B0
+  void SharedDtor();   // 0x0000000144DEE500
+  void SetCachedSize(int size) const;   // 0x0000000144DEE520
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144DEE540
 
@@ -598,16 +598,16 @@ class SentInvitationRemovedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static SentInvitationRemovedNotification* default_instance_;
+  static SentInvitationRemovedNotification* default_instance_;   // 0x000000014B899E00
 };
 // -------------------------------------------------------------------
 
 class UpdateFriendStateNotification : public ::google::protobuf::Message {
  public:
-  UpdateFriendStateNotification();
-  virtual ~UpdateFriendStateNotification();
+  UpdateFriendStateNotification();   // 0x0000000144DEE5B0
+  virtual ~UpdateFriendStateNotification();   // 0x0000000144DEE610
 
-  UpdateFriendStateNotification(const UpdateFriendStateNotification& from);
+  UpdateFriendStateNotification(const UpdateFriendStateNotification& from);   // 0x0000000144DEE670
 
   inline UpdateFriendStateNotification& operator=(const UpdateFriendStateNotification& from) {
     CopyFrom(from);
@@ -630,24 +630,24 @@ class UpdateFriendStateNotification : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   UpdateFriendStateNotification* New() const;   // 0x0000000144DEE820
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DEE870
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DEE8D0
   void CopyFrom(const UpdateFriendStateNotification& from);
   void MergeFrom(const UpdateFriendStateNotification& from);
-  void Clear();   // 0x0000000144ECAFE0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144DEEB90
+  bool IsInitialized() const;   // 0x0000000144DEEBF0
 
   int ByteSize() const;   // 0x0000000144DEEC00
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144DEED10
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144DEEE80
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144DEEF40
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144DF2640
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144DEF010
+  void SharedDtor();   // 0x0000000144DEF060
+  void SetCachedSize(int size) const;   // 0x0000000144DEF080
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144DEF0A0
 
@@ -690,7 +690,7 @@ class UpdateFriendStateNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static UpdateFriendStateNotification* default_instance_;
+  static UpdateFriendStateNotification* default_instance_;   // 0x000000014B899E08
 };
 // ===================================================================
 

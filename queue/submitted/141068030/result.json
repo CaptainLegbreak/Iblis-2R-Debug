@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141068030",
+ "target": "Object_141068030::~Object_141068030",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141068030"
+ ],
+ "imports": {},
+ "source_sha256": "1fb793dc73e196337cf2a6b982cb3bd86236acfbef7a9b4a7ca23132a0fcf54f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 15:56:45",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud-l2",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Object_1412F2250::~Object_1412F2250+0x27: SharedRef_1412F2250::~SharedRef_1412F2250 is marked 0x141066c60 but the original uses 0x140679190",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1412F2250: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Object_1412F2250::~Object_1412F2250+0x27: SharedRef_1412F2250::~SharedRef_1412F2250 is marked 0x141066c60 but the original uses 0x140679190"
+  }
+ ]
+}

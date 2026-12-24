@@ -51,10 +51,10 @@ class BossKilled_BossDetails;
 
 class BossKilled_BossDetails : public ::google::protobuf::Message {
  public:
-  BossKilled_BossDetails();
-  virtual ~BossKilled_BossDetails();
+  BossKilled_BossDetails();   // 0x0000000143C0E550
+  virtual ~BossKilled_BossDetails();   // 0x0000000143C0E5A0
 
-  BossKilled_BossDetails(const BossKilled_BossDetails& from);
+  BossKilled_BossDetails(const BossKilled_BossDetails& from);   // 0x0000000143C0E5F0
 
   inline BossKilled_BossDetails& operator=(const BossKilled_BossDetails& from) {
     CopyFrom(from);
@@ -77,12 +77,12 @@ class BossKilled_BossDetails : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   BossKilled_BossDetails* New() const;   // 0x0000000143C0E780
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C0E7D0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C0E830
   void CopyFrom(const BossKilled_BossDetails& from);
   void MergeFrom(const BossKilled_BossDetails& from);
   void Clear();   // 0x0000000143C0EAF0
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000143C0EB90
 
   int ByteSize() const;   // 0x0000000143C0EBA0
   bool MergePartialFromCodedStream(
@@ -90,11 +90,11 @@ class BossKilled_BossDetails : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C0EE30
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C0EEE0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143C11420
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C0EFA0
+  void SharedDtor();   // 0x0000000143C0F000
+  void SetCachedSize(int size) const;   // 0x0000000143C0F060
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C0F080
 
@@ -139,16 +139,16 @@ class BossKilled_BossDetails : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fboss_5fkilled_2eproto();
 
   void InitAsDefaultInstance();
-  static BossKilled_BossDetails* default_instance_;
+  static BossKilled_BossDetails* default_instance_;   // 0x000000014B12AB58
 };
 // -------------------------------------------------------------------
 
 class BossKilled : public ::google::protobuf::Message {
  public:
-  BossKilled();
+  BossKilled();   // 0x0000000143C0F0F0
   virtual ~BossKilled();   // 0x0000000143C0F150
 
-  BossKilled(const BossKilled& from);
+  BossKilled(const BossKilled& from);   // 0x0000000143C0F1B0
 
   inline BossKilled& operator=(const BossKilled& from) {
     CopyFrom(from);
@@ -171,12 +171,12 @@ class BossKilled : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   BossKilled* New() const;   // 0x0000000143C0F3E0
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C0F430
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C0F490
   void CopyFrom(const BossKilled& from);
   void MergeFrom(const BossKilled& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000143C0F8F0
+  bool IsInitialized() const;   // 0x0000000143C0FA60
 
   int ByteSize() const;   // 0x0000000143C0FA70
   bool MergePartialFromCodedStream(
@@ -184,11 +184,11 @@ class BossKilled : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C0FFD0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C10170
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143C11400
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C10340
+  void SharedDtor();   // 0x0000000143C103D0
+  void SetCachedSize(int size) const;   // 0x0000000143C105D0
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C105F0
 

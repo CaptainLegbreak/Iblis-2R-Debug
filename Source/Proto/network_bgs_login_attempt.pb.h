@@ -45,10 +45,10 @@ class BGSLoginAttempt;
 
 class BGSLoginAttempt : public ::google::protobuf::Message {
  public:
-  BGSLoginAttempt();
-  virtual ~BGSLoginAttempt();
+  BGSLoginAttempt();   // 0x0000000143BDADE0
+  virtual ~BGSLoginAttempt();   // 0x0000000143BDAE30
 
-  BGSLoginAttempt(const BGSLoginAttempt& from);
+  BGSLoginAttempt(const BGSLoginAttempt& from);   // 0x0000000143BDAE80
 
   inline BGSLoginAttempt& operator=(const BGSLoginAttempt& from) {
     CopyFrom(from);
@@ -70,27 +70,27 @@ class BGSLoginAttempt : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  BGSLoginAttempt* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  BGSLoginAttempt* New() const;   // 0x0000000143BDB040
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BDB090
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BDB0F0
   void CopyFrom(const BGSLoginAttempt& from);
   void MergeFrom(const BGSLoginAttempt& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000143BDB430
+  bool IsInitialized() const;   // 0x0000000143BDB4F0
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000143BDB500
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000143BDB640
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143BDB880
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143BDB980
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BDC1C0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143BDBAA0
+  void SharedDtor();   // 0x0000000143BDBB10
+  void SetCachedSize(int size) const;   // 0x0000000143BDBB80
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143BDBBA0
 
   // nested types ----------------------------------------------------
 
@@ -150,7 +150,7 @@ class BGSLoginAttempt : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_network_5fbgs_5flogin_5fattempt_2eproto();
 
   void InitAsDefaultInstance();
-  static BGSLoginAttempt* default_instance_;
+  static BGSLoginAttempt* default_instance_;   // 0x000000014B12A5E0
 };
 // ===================================================================
 

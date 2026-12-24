@@ -47,10 +47,10 @@ class ChangedInputMethod_InputMethodUsage;
 
 class ChangedInputMethod_InputMethodUsage : public ::google::protobuf::Message {
  public:
-  ChangedInputMethod_InputMethodUsage();
-  virtual ~ChangedInputMethod_InputMethodUsage();
+  ChangedInputMethod_InputMethodUsage();   // 0x0000000143C1FD20
+  virtual ~ChangedInputMethod_InputMethodUsage();   // 0x0000000143C1FD80
 
-  ChangedInputMethod_InputMethodUsage(const ChangedInputMethod_InputMethodUsage& from);
+  ChangedInputMethod_InputMethodUsage(const ChangedInputMethod_InputMethodUsage& from);   // 0x0000000143C1FDE0
 
   inline ChangedInputMethod_InputMethodUsage& operator=(const ChangedInputMethod_InputMethodUsage& from) {
     CopyFrom(from);
@@ -73,12 +73,12 @@ class ChangedInputMethod_InputMethodUsage : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   ChangedInputMethod_InputMethodUsage* New() const;   // 0x0000000143C1FFC0
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C20010
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C20070
   void CopyFrom(const ChangedInputMethod_InputMethodUsage& from);
   void MergeFrom(const ChangedInputMethod_InputMethodUsage& from);
   void Clear();   // 0x0000000143C20390
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000143C20470
 
   int ByteSize() const;   // 0x0000000143C20480
   bool MergePartialFromCodedStream(
@@ -86,11 +86,11 @@ class ChangedInputMethod_InputMethodUsage : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C20940
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C20A60
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143C22BF0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C20BA0
+  void SharedDtor();   // 0x0000000143C20C10
+  void SetCachedSize(int size) const;   // 0x0000000143C20CC0
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C20CE0
 
@@ -167,16 +167,16 @@ class ChangedInputMethod_InputMethodUsage : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_client_5fchanged_5finput_5fmethod_2eproto();
 
   void InitAsDefaultInstance();
-  static ChangedInputMethod_InputMethodUsage* default_instance_;
+  static ChangedInputMethod_InputMethodUsage* default_instance_;   // 0x000000014B12AD50
 };
 // -------------------------------------------------------------------
 
 class ChangedInputMethod : public ::google::protobuf::Message {
  public:
-  ChangedInputMethod();
-  virtual ~ChangedInputMethod();
+  ChangedInputMethod();   // 0x0000000143C20D50
+  virtual ~ChangedInputMethod();   // 0x0000000143C20DA0
 
-  ChangedInputMethod(const ChangedInputMethod& from);
+  ChangedInputMethod(const ChangedInputMethod& from);   // 0x0000000143C20DF0
 
   inline ChangedInputMethod& operator=(const ChangedInputMethod& from) {
     CopyFrom(from);
@@ -198,27 +198,27 @@ class ChangedInputMethod : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ChangedInputMethod* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  ChangedInputMethod* New() const;   // 0x0000000143C20FA0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C20FF0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C21050
   void CopyFrom(const ChangedInputMethod& from);
   void MergeFrom(const ChangedInputMethod& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000143C21390
+  bool IsInitialized() const;   // 0x0000000143C21470
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000143C21480
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000143C21590
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C21750
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C21820
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143C22BD0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C21910
+  void SharedDtor();   // 0x0000000143C21970
+  void SetCachedSize(int size) const;   // 0x0000000143C21A70
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C21A90
 
   // nested types ----------------------------------------------------
 
@@ -274,7 +274,7 @@ class ChangedInputMethod : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_client_5fchanged_5finput_5fmethod_2eproto();
 
   void InitAsDefaultInstance();
-  static ChangedInputMethod* default_instance_;
+  static ChangedInputMethod* default_instance_;   // 0x000000014B12AD58
 };
 // ===================================================================
 
