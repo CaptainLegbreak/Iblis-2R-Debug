@@ -9,5 +9,15 @@
   "last_problem": "data ??_7BindRequest@v1@connection@protocol@bgs@@6B@+0x28: google::protobuf::Message::InitializationErrorString is marked 0x145690fe0 but the original uses 0x1456d6610",
   "best": true,
   "reason": "carried over from Iblis-2R 0x1411F20F0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: data ??_7BindRequest@v1@connection@protocol@bgs@@6B@+0x28: google::protobuf::Message::InitializationErrorString is marked 0x145690fe0 but the original uses 0x1456d6610"
+ },
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-24 23:48:58Z",
+  "released": "2026-12-24 23:57:20Z",
+  "reason": "the vtable is right as far as Message::GetReflection, whose body in google/protobuf/message.h is still the Release build's: ours is 42 bytes, the original 52. BindRequest's own addresses are in Source/Proto now; CheckTypeAndMergeFrom and InitializationErrorString are on branch cx7a-protobuf-addresses. Fix GetReflection there and this one follows",
+  "compiles": 12,
+  "distance": 1010,
+  "last_problem": "google::protobuf::Message::GetReflection: ours is 42 bytes, the original is 52"
  }
 ]
