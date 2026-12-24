@@ -1,0 +1,8 @@
+extern char g_000000014AAE268C[];   // 0x000000014AAE268C
+void sub_000000014159EFE0(void* pTrace, const wchar_t* pszName);   // 0x000000014159EFE0
+
+// 0x00000001402CA2B0
+void sub_00000001402CA2B0()
+{
+    sub_000000014159EFE0(g_000000014AAE268C, L"atlTraceCOM");
+}
