@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001435D8210",
  "target": "FileStreamer::StartRead",
  "problems": [],
@@ -29,5 +29,7 @@
    "best": true,
    "reason": "written from the Debug code; every instruction is equal. What is left: an address marker, an assert's #line, or a helper's own body (run match.py)."
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 14:37:56"
 }

@@ -264,6 +264,8 @@ struct IntArray_141441D30;
 struct IntArray_141444510;
 struct IntArray_141444E70;
 struct IntSettings;
+struct InvGrid;
+struct Inventory;
 struct ItemRef_14047D860;
 struct Iterator_141450CE0;
 struct Iterator_1620A0;
@@ -435,6 +437,7 @@ struct Tree_140AA18E0;
 struct Triple_140DDC130;
 struct UNIT;
 struct UcdRecord_1415EDA00;
+struct Unit;
 struct UnitEvent;
 struct UnitEvent_140112F10;
 struct UnitEvent_140112FC0;
@@ -751,6 +754,7 @@ typedef void (*PFN140ACC980)(void* pContext, void* pArg);
 typedef void (*RegisterReply_1413245F0)(Service_1413245F0* pService, unsigned int nFlags, int nError, const char* szName, const char* szType, const char* szDomain, void* pContext);
 typedef long TArea;
 typedef int TCoord;
+typedef Unit* UnitHandle;
 typedef void* (*alloc_func)(void* opaque, unsigned int items, unsigned int size);
 typedef void (*free_func)(void* opaque, void* address);
 typedef int pcre_int32;
@@ -2568,6 +2572,16 @@ struct IntArray_141444E70
 struct IntSettings
 {
     char _unk0x00[0x88];                           // size only, from 0x0000000141AF9240
+};
+
+struct InvGrid
+{
+    UnitHandle hFirst;                               // +0x00  0x0000000140A6D7E0
+};
+
+struct Inventory
+{
+    unsigned int dwDebugMagicTag;                    // +0x00  0x0000000140A6D7E0
 };
 
 struct ItemRef_14047D860

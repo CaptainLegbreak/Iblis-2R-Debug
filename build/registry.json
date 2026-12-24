@@ -318,6 +318,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "extern char g_0000000149947AED;"
 },
+"0x00000001499A4C20": {
+"name": "gtDefaultGrid",
+"proto": "GridInfo GridInfo",
+"source": "declarations in 1 unit(s)",
+"text": "struct GridInfo; extern GridInfo gtDefaultGrid;"
+},
 "0x00000001499BFA28": {
 "name": "g_00000001499BFA28",
 "proto": "int",
@@ -4617,9 +4623,9 @@
 "text": "D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc* pUnit, int nState);"
 },
 "0x0000000140912380": {
-"name": "sub_0000000140912380",
+"name": "StatsGetCurrentStat",
 "proto": "void(UNIT*,int,int)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "void sub_0000000140912380(UNIT* pUnit, int nState, int nOn);"
 },
 "0x0000000140912620": {
@@ -5027,7 +5033,7 @@
 "0x00000001409F3CD0": {
 "name": "UnitGetType",
 "proto": "int(UNIT*)",
-"source": "declarations in 9 unit(s)",
+"source": "declarations in 10 unit(s)",
 "text": "int UnitGetType(UNIT* pUnit);"
 },
 "0x00000001409F3E10": {
@@ -5101,6 +5107,12 @@
 "proto": "void(UNIT*,int)",
 "source": "declarations in 5 unit(s)",
 "text": "void sub_00000001409F47E0(UNIT* pUnit, int bSet);"
+},
+"0x00000001409F4C50": {
+"name": "UnitGetItemData",
+"proto": "ItemData*(UNIT*)",
+"source": "declarations in 1 unit(s)",
+"text": "ItemData* UnitGetItemData(UnitHandle hUnit);"
 },
 "0x00000001409F4D40": {
 "name": "UNITS_GetSeed",
@@ -5534,11 +5546,23 @@
 "source": "declarations in 1 unit(s)",
 "text": "int ITEMS_GetMissileType(UNIT* pItem);"
 },
+"0x0000000140A46920": {
+"name": "ItemsGetMaxStack",
+"proto": "int(UNIT*)",
+"source": "declarations in 1 unit(s)",
+"text": "int ItemsGetMaxStack(UnitHandle hItem);"
+},
 "0x0000000140A47CB0": {
 "name": "sub_0000000140A47CB0",
 "proto": "void(UNIT*,int)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000140A47CB0(UNIT*, int);"
+},
+"0x0000000140A49F20": {
+"name": "ItemsCanStack",
+"proto": "int(UNIT*,UNIT*)",
+"source": "declarations in 1 unit(s)",
+"text": "int ItemsCanStack(UnitHandle hItem, UnitHandle hOther);"
 },
 "0x0000000140A65140": {
 "name": "PATH_GetDirectionBetweenPoints",
@@ -5575,6 +5599,24 @@
 "proto": "unsigned char(sub_0000000140A6AC50_Record const*)",
 "source": "definition in 0x0000000140A6AC50",
 "text": "unsigned char sub_0000000140A6AC50(const sub_0000000140A6AC50_Record* pRecord);"
+},
+"0x0000000140A6D7E0": {
+"name": "InventoryFindStackable",
+"proto": "UNIT*(InventoryHandle,UNIT*,UNIT*)",
+"source": "definition in 0x0000000140A6D7E0",
+"text": "UnitHandle InventoryFindStackable(InventoryHandle hInventory, UnitHandle hItem, UnitHandle hStart);"
+},
+"0x0000000140A73050": {
+"name": "ItemGetInvDataEx",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
+"0x0000000140A74310": {
+"name": "sInventoryGetGrid",
+"proto": "InvGrid*(Inventory*,int,GridInfo const*)",
+"source": "declarations in 1 unit(s)",
+"text": "InvGrid* sInventoryGetGrid(Inventory* pInventory, int nGrid, const GridInfo* ptInfo);"
 },
 "0x0000000140A80530": {
 "name": "COLLISION_GetRoomBySubTileCoordinates",
@@ -9139,6 +9181,12 @@
 "proto": "void*(char*)",
 "source": "definition in 0x00000001419025C0",
 "text": "void* sub_00000001419025C0(char* pThis);"
+},
+"0x0000000141962F20": {
+"name": "DebugTrace",
+"proto": "void(char const*,...)",
+"source": "declarations in 1 unit(s)",
+"text": "void DebugTrace(const char* szFormat, ...);"
 },
 "0x0000000141962FC0": {
 "name": "LOGMANAGER_LogWritePrefixedLine",
@@ -13964,6 +14012,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "void* sub_000000014354EA80(void* pArena, unsigned int nSize);"
 },
+"0x000000014355F500": {
+"name": "size",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x000000014358BCD0": {
 "name": "PointerArray_140AC14F0",
 "proto": null,
@@ -14018,17 +14072,47 @@
 "source": "definition in 0x00000001435C7D50",
 "text": "void sub_00000001435C7D50(sub_00000001435C7D50_Object* pObject);"
 },
+"0x00000001435D8210": {
+"name": "FileStreamer::StartRead",
+"proto": "void(ReadCtx*)",
+"source": "definition in 0x00000001435D8210",
+"text": "void FileStreamer::StartRead(ReadCtx* ctx);"
+},
+"0x00000001435D83E0": {
+"name": "OnReadDone",
+"proto": "void(ReadCtx*)",
+"source": "declarations in 1 unit(s)",
+"text": "void OnReadDone(ReadCtx* ctx);"
+},
+"0x00000001435D8690": {
+"name": "CheckFinished",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x00000001435D8A30": {
 "name": "sub_00000001435D8A30",
 "proto": "Entry_140ADBFF0*(Owner_140ADBFF0*,int,unsigned int,void*,void const*)",
 "source": "definition in 0x00000001435D8A30",
 "text": "Entry_140ADBFF0* sub_00000001435D8A30(Owner_140ADBFF0* pOwner, int nType, unsigned int nSize, void* pContext, const void* pSrc);"
 },
+"0x00000001435D8B00": {
+"name": "AddPending",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x00000001435D9880": {
 "name": "sub_00000001435D9880",
 "proto": "void*(Pool_140B4D860*)",
 "source": "declarations in 1 unit(s)",
 "text": "void* sub_00000001435D9880(Pool_140B4D860* pPool);"
+},
+"0x00000001435DA2F0": {
+"name": "data",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x00000001435EFC60": {
 "name": "sub_00000001435EFC60",

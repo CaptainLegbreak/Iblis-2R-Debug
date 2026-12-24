@@ -3629,6 +3629,22 @@
 "0x00000001459FACE0"
 ]
 },
+"InvGrid": {
+"hFirst": [
+0,
+8,
+"UnitHandle hFirst;",
+"0x0000000140A6D7E0"
+]
+},
+"Inventory": {
+"dwDebugMagicTag": [
+0,
+4,
+"unsigned int dwDebugMagicTag;",
+"0x0000000140A6D7E0"
+]
+},
 "ItemRef_14047D860": {
 "nIndex": [
 8,
