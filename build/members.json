@@ -2221,6 +2221,20 @@
 "0x0000000143F60100"
 ]
 },
+"D2UnitStrc_140236B10": {
+"eType": [
+0,
+4,
+"D2C_UnitTypes eType;",
+"0x00000001409F4EF0"
+],
+"pData": [
+16,
+8,
+"Data_140236B10* pData;",
+"0x00000001409F4EF0"
+]
+},
 "D2UnknownStrc": {
 "b690": [
 1680,
@@ -2283,6 +2297,14 @@
 8,
 "void* AppContext;",
 "0x000000014533B280"
+]
+},
+"Data_140236B10": {
+"nValue": [
+8,
+1,
+"unsigned char nValue;",
+"0x00000001409F4EF0"
 ]
 },
 "DefaultAllocator": {
@@ -6230,6 +6252,12 @@
 "unsigned int dwFlags;",
 "0x00000001409F3980"
 ],
+"dwFrameCountPrecise": [
+100,
+4,
+"int dwFrameCountPrecise;",
+"0x00000001409F5E30"
+],
 "dwSeqSpeed": [
 84,
 4,
@@ -6253,6 +6281,12 @@
 1,
 "unsigned char nAct;",
 "0x00000001409F3FF0"
+],
+"nSeqCurrentFramePrecise": [
+92,
+4,
+"int nSeqCurrentFramePrecise;",
+"0x00000001409F55C0"
 ],
 "nTimestamp": [
 312,

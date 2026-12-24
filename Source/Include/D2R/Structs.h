@@ -72,6 +72,7 @@ struct D2AnimSeqRecordStrc;
 struct D2AnimSeqTxt;
 struct D2AssertArgsStrc;
 struct D2AuraCallbackStrc;
+struct D2C_UnitTypes;
 struct D2Callback140AB61E0Strc;
 struct D2ClientEntryStrc;
 struct D2ClientGlobalsStrc;
@@ -177,8 +178,10 @@ struct D2UIPointStrc;
 struct D2UIRectStrc;
 struct D2UIRectStrc_1405F8000;
 struct D2UIWidgetStrc;
+struct D2UnitStrc_140236B10;
 struct D2UnknownStrc;
 struct DNSServiceOp;
+struct Data_140236B10;
 struct Data_1405B0740;
 struct DefaultAllocator;
 struct DeflateState_140B5EFB0;
@@ -1282,6 +1285,11 @@ struct D2AuraCallbackStrc
     void* pArgs;                                     // +0x18  0x0000000140C458D0
 };
 
+struct D2C_UnitTypes
+{
+    char _unk0x00[0x4];                           // size only, from 0x00000001409F4EF0
+};
+
 struct D2Callback140AB61E0Strc
 {
     char _unk0x00[0x10];
@@ -1936,6 +1944,13 @@ struct D2UIWidgetStrc
     D2UIRectStrc_1405F8000 tRect;                    // +0x70  0x0000000143F60100
 };
 
+struct D2UnitStrc_140236B10
+{
+    D2C_UnitTypes eType;                             // +0x00  0x00000001409F4EF0
+    char _unk0x04[0xC];
+    Data_140236B10* pData;                           // +0x10  0x00000001409F4EF0
+};
+
 struct D2UnknownStrc
 {
     int n0;                                          // +0x00  0x00000001404E2940
@@ -1956,6 +1971,12 @@ struct DNSServiceOp
     char _unk0x00[0x48];
     void* AppCallback;                               // +0x48  0x000000014533B280
     void* AppContext;                                // +0x50  0x000000014533B280
+};
+
+struct Data_140236B10
+{
+    char _unk0x00[0x8];
+    unsigned char nValue;                            // +0x08  0x00000001409F4EF0
 };
 
 struct Data_1405B0740
@@ -3769,7 +3790,11 @@ struct UNIT
     D2DrlgActStrc* pDrlgAct;                         // +0x20  0x00000001409F3FF0
     char _unk0x28[0x2C];
     unsigned int dwSeqSpeed;                         // +0x54  0x00000001409F5560
-    char _unk0x58[0x30];
+    char _unk0x58[0x4];
+    int nSeqCurrentFramePrecise;                     // +0x5C  0x00000001409F55C0
+    char _unk0x60[0x4];
+    int dwFrameCountPrecise;                         // +0x64  0x00000001409F5E30
+    char _unk0x68[0x20];
     D2StatListExStrc* pStatListEx;                   // +0x88  0x00000001409F4E40
     char _unk0x90[0x68];
     D2HoverTextStrc* pHoverText;                     // +0xF8  0x00000001409F3BB0

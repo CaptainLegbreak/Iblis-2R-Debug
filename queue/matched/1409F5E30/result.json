@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001409F5E30",
  "target": "UNITS_GetFrameCount",
  "problems": [],
@@ -28,5 +28,7 @@
    "best": true,
    "reason": "carried over from Iblis-Resurrected 0x1403494C0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Z:\\home\\claude\\iblis-dbg\\Source\\Include\\D2R/Structs.h(35231): error C2011: 'Array_140207610': 'struct' type redefinition Z:\\home\\claude\\iblis-dbg\\Source\\Include\\D2R/Structs.h(35842): error C2011: 'Arr"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 15:07:18"
 }

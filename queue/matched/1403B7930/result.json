@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001403B7930",
  "target": "sub_00000001403B7930",
  "problems": [],
@@ -28,5 +28,7 @@
    "best": true,
    "reason": "carried over from Iblis-Resurrected 0x1403352B0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\include\\SStr.inl(286): error C2065: 'string': undeclared identifier"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 15:07:18"
 }

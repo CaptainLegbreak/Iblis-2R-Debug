@@ -360,6 +360,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "extern ImGuiMemFreeFunc g_0000000149A4C8A0;"
 },
+"0x0000000149AD3970": {
+"name": "g_0000000149AD3970",
+"proto": "char const*[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const char* const g_0000000149AD3970[0x18];"
+},
 "0x0000000149ADA078": {
 "name": "gpfn_00000001418A86E8",
 "proto": "void(*)(void*)",
@@ -1248,6 +1254,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "extern pcre_stack_guard_t *pcre_stack_guard;"
 },
+"0x000000014B89BA40": {
+"name": "g_000000014B89BA40",
+"proto": "void*",
+"source": "declarations in 1 unit(s)",
+"text": "extern void* g_000000014B89BA40;"
+},
 "0x000000014B89D0D0": {
 "name": "g_000000014B89D0D0",
 "proto": "sub_0000000145692D70_Object*",
@@ -2012,6 +2024,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "void sub_00000001403681C0(int nValue);"
 },
+"0x00000001403681F0": {
+"name": "common_end_thread",
+"proto": "[[noreturn]void(unsigned int)",
+"source": "declarations in 1 unit(s)",
+"text": "[[noreturn]] void __cdecl common_end_thread(unsigned int nReturnCode);"
+},
 "0x00000001403682B0": {
 "name": "sub_00000001403682B0",
 "proto": "int()",
@@ -2228,6 +2246,12 @@
 "source": "definition in 0x0000000140388860",
 "text": "int sub_0000000140388860(D2Record141450780Strc* pRecord);"
 },
+"0x0000000140388900": {
+"name": "sub_0000000140388900_UniquePtr::operator->",
+"proto": "sub_0000000140388900_Object*() const",
+"source": "definition in 0x0000000140388900",
+"text": "sub_0000000140388900_Object* sub_0000000140388900_UniquePtr::operator->() const;"
+},
 "0x000000014038A840": {
 "name": "sub_000000014038A840",
 "proto": "int(void*,unsigned char)",
@@ -2419,6 +2443,12 @@
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
+},
+"0x00000001403B7930": {
+"name": "sub_00000001403B7930",
+"proto": "unsigned long long(char const*)",
+"source": "definition in 0x00000001403B7930",
+"text": "size_t sub_00000001403B7930(const char* string);"
 },
 "0x00000001403BB7C0": {
 "name": "sub_00000001403BB7C0",
@@ -3295,6 +3325,12 @@
 "proto": "void()",
 "source": "definition in 0x00000001404D7E10",
 "text": "void sub_00000001404D7E10();"
+},
+"0x00000001404D7EC0": {
+"name": "sub_00000001404D7EC0",
+"proto": "void()",
+"source": "definition in 0x00000001404D7EC0",
+"text": "void sub_00000001404D7EC0();"
 },
 "0x00000001404D7F90": {
 "name": "sub_00000001404D7F90",
@@ -5126,6 +5162,12 @@
 "source": "definition in 0x00000001409F4E40",
 "text": "D2StatListExStrc* UNITS_GetStatListEx(UNIT* hUnit);"
 },
+"0x00000001409F4EF0": {
+"name": "sub_00000001409F4EF0",
+"proto": "unsigned char(Unit*)",
+"source": "definition in 0x00000001409F4EF0",
+"text": "unsigned char sub_00000001409F4EF0(Unit* pArg1);"
+},
 "0x00000001409F5140": {
 "name": "UNITS_GetTimestamp",
 "proto": "unsigned long long(UNIT const*)",
@@ -5150,6 +5192,12 @@
 "source": "definition in 0x00000001409F5560",
 "text": "void UNITS_SetSequenceSpeed(UNIT* hUnit, int nSpeed);"
 },
+"0x00000001409F55C0": {
+"name": "UNITS_GetCurrentSequenceFrame",
+"proto": "int(UNIT const*)",
+"source": "definition in 0x00000001409F55C0",
+"text": "int UNITS_GetCurrentSequenceFrame(const UNIT* hUnit);"
+},
 "0x00000001409F5C70": {
 "name": "UNITS_ClearActionFrame",
 "proto": "void(UNIT*)",
@@ -5167,6 +5215,18 @@
 "proto": "void(UNIT*)",
 "source": "definition in 0x00000001409F5D60",
 "text": "void UNITS_ClearSkillList(UNIT* hUnit);"
+},
+"0x00000001409F5E30": {
+"name": "UNITS_GetFrameCount",
+"proto": "int(UNIT const*)",
+"source": "definition in 0x00000001409F5E30",
+"text": "int UNITS_GetFrameCount(const UNIT* hUnit);"
+},
+"0x00000001409F5E80": {
+"name": "UNITS_SetFrameCount",
+"proto": "void(UNIT*,int)",
+"source": "definition in 0x00000001409F5E80",
+"text": "void UNITS_SetFrameCount(UNIT* hUnit, int nFrames);"
 },
 "0x00000001409F63C0": {
 "name": "UNITS_GetStartSkill",
@@ -6643,6 +6703,12 @@
 "proto": "void*(void*,unsigned int)",
 "source": "definition in 0x0000000140C5FB60",
 "text": "void* sub_0000000140C5FB60(void* pObject, unsigned int nFlags);"
+},
+"0x0000000140C61090": {
+"name": "sub_0000000140C61090_StringView::back",
+"proto": "char const&() const",
+"source": "definition in 0x0000000140C61090",
+"text": "const char& sub_0000000140C61090_StringView::back() const;"
 },
 "0x0000000140C646C0": {
 "name": "sub_0000000140C646C0",
@@ -14072,6 +14138,12 @@
 "source": "definition in 0x00000001435C7D50",
 "text": "void sub_00000001435C7D50(sub_00000001435C7D50_Object* pObject);"
 },
+"0x00000001435CE7D0": {
+"name": "sub_00000001435CE7D0",
+"proto": "void(void**)",
+"source": "definition in 0x00000001435CE7D0",
+"text": "void sub_00000001435CE7D0(void** phModule);"
+},
 "0x00000001435D8210": {
 "name": "FileStreamer::StartRead",
 "proto": "void(ReadCtx*)",
@@ -14119,6 +14191,12 @@
 "proto": "void(sub_00000001435EFC60_Binding*)",
 "source": "definition in 0x00000001435EFC60",
 "text": "void sub_00000001435EFC60(sub_00000001435EFC60_Binding* pBinding);"
+},
+"0x00000001435F0750": {
+"name": "sub_00000001435F0750",
+"proto": "char const*(casResult)",
+"source": "definition in 0x00000001435F0750",
+"text": "const char* sub_00000001435F0750(casResult code);"
 },
 "0x0000000143603B40": {
 "name": "sub_0000000143603B40",
@@ -18601,6 +18679,12 @@
 "proto": "int(Compiler_141263C50*,int,long long,long long)",
 "source": "declarations in 1 unit(s)",
 "text": "int sub_0000000144F6DEB0(Compiler_141263C50* compiler, sljit_s32 dst, sljit_sw dstw, sljit_sw offset);"
+},
+"0x0000000144F6E440": {
+"name": "sub_0000000144F6E440",
+"proto": "void()",
+"source": "definition in 0x0000000144F6E440",
+"text": "void sub_0000000144F6E440();"
 },
 "0x0000000144F6E650": {
 "name": "sub_0000000144F6E650",

@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001409F4EF0",
  "target": "sub_00000001409F4EF0",
  "problems": [],
@@ -29,5 +29,7 @@
    "best": true,
    "reason": "carried over from Iblis-2R 0x140236B10: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp(929): error C2039: 'eType': is not a member of 'D2UnitStrc_140236B10' D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\sr"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 15:07:18"
 }

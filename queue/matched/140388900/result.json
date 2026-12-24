@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140388900",
  "target": "sub_0000000140388900_UniquePtr::operator->",
  "problems": [],
@@ -28,5 +28,7 @@
    "best": true,
    "reason": "carried over from Iblis-Resurrected 0x14140FC90: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\mem_unique_ptr.h(226): error C2065: 'm_pointer': undeclared identifier"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 15:07:18"
 }
