@@ -9,6 +9,7 @@
 #include <cstddef>
 #include <type_traits>
 #include "../config/config.h"
+#include "../config/allocator.h"
 #include "../core/algorithm.hpp"
 #include "entity.hpp"
 #include "fwd.hpp"
@@ -45,12 +46,12 @@ class basic_sparse_set {
     static constexpr auto entt_per_page = ENTT_PAGE_SIZE / sizeof(Entity);
 
     using traits_type = entt_traits<Entity>;
-    using page_type = std::unique_ptr<Entity[]>;
+    using page_type = std::unique_ptr<Entity[], EnttUniquePtrDeleter<Entity[]>>;
 
     class sparse_set_iterator final {
         friend class basic_sparse_set<Entity>;
 
-        using packed_type = std::vector<Entity>;
+        using packed_type = std::vector<Entity, EnttAllocator<Entity>>;
         using index_type = typename traits_type::difference_type;
 
         sparse_set_iterator(const packed_type &ref, const index_type idx) ENTT_NOEXCEPT
@@ -583,8 +584,8 @@ public:
     }
 
 private:
-    std::vector<page_type> sparse;
-    std::vector<entity_type> packed;
+    std::vector<page_type, EnttAllocator<page_type>> sparse;
+    std::vector<entity_type, EnttAllocator<entity_type>> packed;
 };
 
 

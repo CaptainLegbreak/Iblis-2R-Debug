@@ -1642,10 +1642,10 @@ public:
     }
 
 private:
-    std::vector<pool_data> pools{};
-    std::vector<group_data> groups{};
-    std::vector<entity_type> entities{};
-    std::vector<variable_data> vars{};
+    std::vector<pool_data, EnttAllocator<pool_data>> pools{};
+    std::vector<group_data, EnttAllocator<group_data>> groups{};
+    std::vector<entity_type, EnttAllocator<entity_type>> entities{};
+    std::vector<variable_data, EnttAllocator<variable_data>> vars{};
     entity_type available{null};
 };
 
