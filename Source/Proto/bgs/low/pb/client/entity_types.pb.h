@@ -44,7 +44,7 @@ class Identity;
 
 class EntityId : public ::google::protobuf::Message {
  public:
-  EntityId();
+  EntityId();   // 0x0000000144BFB8B0
   virtual ~EntityId();
 
   EntityId(const EntityId& from);

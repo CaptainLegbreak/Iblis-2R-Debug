@@ -359,7 +359,7 @@ class RoleAssignment : public ::google::protobuf::Message {
 
 class AttributeAssignment : public ::google::protobuf::Message {
  public:
-  AttributeAssignment();
+  AttributeAssignment();   // 0x0000000144B982D0
   virtual ~AttributeAssignment();
 
   AttributeAssignment(const AttributeAssignment& from);
@@ -1941,7 +1941,7 @@ class ChannelMembershipState : public ::google::protobuf::Message {
 
 class ChannelSlot : public ::google::protobuf::Message {
  public:
-  ChannelSlot();
+  ChannelSlot();   // 0x0000000144BA55D0
   virtual ~ChannelSlot();
 
   ChannelSlot(const ChannelSlot& from);

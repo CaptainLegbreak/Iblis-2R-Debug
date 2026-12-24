@@ -62,7 +62,7 @@ inline bool EventOrder_Parse(
 
 class GetEventOptions : public ::google::protobuf::Message {
  public:
-  GetEventOptions();
+  GetEventOptions();   // 0x0000000144DB2290
   virtual ~GetEventOptions();
 
   GetEventOptions(const GetEventOptions& from);

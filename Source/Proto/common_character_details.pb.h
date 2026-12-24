@@ -43,7 +43,7 @@ class CharacterDetails;
 
 class CharacterDetails : public ::google::protobuf::Message {
  public:
-  CharacterDetails();
+  CharacterDetails();   // 0x0000000143C125E0
   virtual ~CharacterDetails();
 
   CharacterDetails(const CharacterDetails& from);

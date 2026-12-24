@@ -350,7 +350,7 @@ class Item : public ::google::protobuf::Message {
 
 class InventoryState : public ::google::protobuf::Message {
  public:
-  InventoryState();
+  InventoryState();   // 0x0000000143C47C10
   virtual ~InventoryState();
 
   InventoryState(const InventoryState& from);

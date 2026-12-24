@@ -148,7 +148,7 @@ class Skill : public ::google::protobuf::Message {
 
 class SkillState : public ::google::protobuf::Message {
  public:
-  SkillState();
+  SkillState();   // 0x0000000143C43C70
   virtual ~SkillState();
 
   SkillState(const SkillState& from);

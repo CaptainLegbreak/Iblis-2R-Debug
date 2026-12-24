@@ -543,7 +543,7 @@ class AccountReference : public ::google::protobuf::Message {
 
 class Identity : public ::google::protobuf::Message {
  public:
-  Identity();
+  Identity();   // 0x0000000144B4E570
   virtual ~Identity();
 
   Identity(const Identity& from);
