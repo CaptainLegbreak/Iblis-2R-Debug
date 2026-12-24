@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144AA4520",
+ "target": "bgs::protocol::Variant::mutable_entity_id_value",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::size, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::io::?A0x12725d2d::ReadVarint32FromArray, google::protobuf::?A0x12725d2d::UnknownFieldSet_field_count, google::protobuf::io::?A0x12725d2d::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0x12725d2d::WireFormat_ComputeUnknownFieldsSize, google::protobuf::io::?A0x12725d2d::CodedOutputStream_WriteVarint32FallbackToArray, google::protobuf::io::?A0x12725d2d::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0x12725d2d::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0x12725d2d::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0x12725d2d::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0x12725d2d::Inline_WriteFixed64ToArray, google::protobuf::internal::?A0x12725d2d::Inline_WriteDoubleToArray, google::protobuf::internal::?A0x12725d2d::Inline_WriteBoolToArray, google::protobuf::internal::?A0x12725d2d::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0x12725d2d::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0x12725d2d::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0x12725d2d::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0x12725d2d::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0x12725d2d::WireFormatLite_WriteFixed64ToArray, google::protobuf::internal::?A0x12725d2d::WireFormatLite_WriteDoubleToArray"
+ ],
+ "functions_verified": [
+  "0x0000000144AA4520",
+  "0x0000000144AA4A10"
+ ],
+ "imports": {},
+ "source_sha256": "acaea0f84069bfa27f1d49621d3dacbbae1d99f3e64c00c68e335907bf5ee98f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 15:38:47",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "data ??_7MessageLite@protobuf@google@@6B@+0x50: google::protobuf::MessageLite::SerializeWithCachedSizesToArray is marked 0x144c6b400 but the original uses 0x145691d80",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1410C0B40: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: data ??_7MessageLite@protobuf@google@@6B@+0x50: google::protobuf::MessageLite::SerializeWithCachedSizesToArray is marked 0x144c6b400 but the original uses 0x145691d80"
+  }
+ ]
+}
