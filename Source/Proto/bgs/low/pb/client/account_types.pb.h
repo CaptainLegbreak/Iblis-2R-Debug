@@ -962,7 +962,7 @@ class AccountFieldTags : public ::google::protobuf::Message {
 
 class GameAccountFieldTags : public ::google::protobuf::Message {
  public:
-  GameAccountFieldTags();
+  GameAccountFieldTags();   // 0x0000000144B51B00
   virtual ~GameAccountFieldTags();
 
   GameAccountFieldTags(const GameAccountFieldTags& from);
@@ -2777,7 +2777,7 @@ class GameStatus : public ::google::protobuf::Message {
 
 class RAFInfo : public ::google::protobuf::Message {
  public:
-  RAFInfo();
+  RAFInfo();   // 0x0000000144B60270
   virtual ~RAFInfo();
 
   RAFInfo(const RAFInfo& from);

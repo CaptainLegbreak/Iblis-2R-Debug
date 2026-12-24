@@ -51,7 +51,7 @@ class RecentPlayersState;
 
 class AddRecentPlayersOptions : public ::google::protobuf::Message {
  public:
-  AddRecentPlayersOptions();
+  AddRecentPlayersOptions();   // 0x0000000144C86220
   virtual ~AddRecentPlayersOptions();
 
   AddRecentPlayersOptions(const AddRecentPlayersOptions& from);

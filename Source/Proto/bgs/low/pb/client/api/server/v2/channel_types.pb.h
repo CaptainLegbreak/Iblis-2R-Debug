@@ -292,7 +292,7 @@ class ChannelStateOptions : public ::google::protobuf::Message {
 
 class ChannelStateAssignment : public ::google::protobuf::Message {
  public:
-  ChannelStateAssignment();
+  ChannelStateAssignment();   // 0x0000000144EE84A0
   virtual ~ChannelStateAssignment();
 
   ChannelStateAssignment(const ChannelStateAssignment& from);

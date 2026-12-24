@@ -43,7 +43,7 @@ class UserData;
 
 class UserData : public ::google::protobuf::Message {
  public:
-  UserData();
+  UserData();   // 0x0000000143C25B30
   virtual ~UserData();
 
   UserData(const UserData& from);

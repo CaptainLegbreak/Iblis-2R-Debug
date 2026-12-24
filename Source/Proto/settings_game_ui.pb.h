@@ -43,7 +43,7 @@ class UISettings;
 
 class UISettings : public ::google::protobuf::Message {
  public:
-  UISettings();
+  UISettings();   // 0x0000000143C3BA40
   virtual ~UISettings();
 
   UISettings(const UISettings& from);
