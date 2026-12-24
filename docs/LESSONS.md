@@ -52,3 +52,9 @@ Add to this file when something new explains more than one function. One lesson,
 - The program is linked with the debug runtime (`/MTd`): `std` containers check their iterators and call `_CrtDbgReport`. Include the real header and that code comes out by itself.
 - Google's protobuf keeps its `GOOGLE_DCHECK`s here. The headers in `Source/Include/google` still have parts written for the Release build; when one of
   their helpers differs, declare it with the address the comparison names.
+- **A generated accessor (`mutable_x`)** needs only itself: `set_has_x();`, the `new`, the return. Take the Release bodies of the member's constructor and destructor out and put
+  the constructor's address on its declaration in `Source/Proto` (0x144BB8250).
+- **Which message an accessor belongs to**: several messages have the same accessor code, and Debug keeps one each. The message's parser calls its own, so look at who calls the
+  function: the address on `MergePartialFromCodedStream` names the message. The carried-over names are sometimes a sibling's (0x143C11B80 is BossKilled's, not AttackerState's).
+- **EnTT's component types have names in the program**: the checked `std::vector` carries its full type as wide text, `std::vector<struct ModelDefinitionComponent,struct
+  EnttAllocator<...> >::operator []`. Its `imul` is the component's size. Look into the functions a view or a registry function calls (0x14174C0C0).
