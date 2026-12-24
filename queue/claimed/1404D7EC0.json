@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001404D7EC0",
+ "chat": "2d-t3st",
+ "contributor": "claude",
+ "claimed": "2026-12-24 23:03:19Z",
+ "batch": "2d-t3st-20261224150319",
+ "size": 16,
+ "name": "sub_00000001404D7EC0",
+ "file": "Source/D2Client/UI/CmdTbl.cpp",
+ "via": "filter"
+}
