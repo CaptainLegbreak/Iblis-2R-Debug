@@ -9,5 +9,16 @@
   "last_problem": "traverse: ours is 529 bytes, the original is 467",
   "best": true,
   "reason": "carried over from Iblis-2R 0x140527BC0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: traverse: ours is 529 bytes, the original is 467"
+ },
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-24 23:32:39Z",
+  "released": "2026-12-24 23:48:36Z",
+  "reason": "EQUAL with the shared headers of branch cx7a-protobuf-addresses (Blizzard's EnttAllocator in EnTT's containers). Components by the program's own type names: TransformComponent, 0xD0 bytes, and TrackReleasePointComponent, 0x40; no excluded type. Submit this source as it is once that is on main",
+  "compiles": 10,
+  "distance": 0,
+  "last_problem": "EQUAL",
+  "best": true
  }
 ]

@@ -74,7 +74,7 @@ class Level : public ::google::protobuf::Message {
   void MergeFrom(const ::google::protobuf::Message& from);
   void CopyFrom(const Level& from);
   void MergeFrom(const Level& from);
-  void Clear();   // 0x0000000144B96FD0
+  void Clear();   // 0x0000000143C15030
   bool IsInitialized() const;
 
   int ByteSize() const;   // 0x0000000144E48330
