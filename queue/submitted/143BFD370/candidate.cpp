@@ -1,8 +1,8 @@
-// WireFormatLite::ReadPrimitive<int32, TYPE_INT32> as protobuf 2.6.1 publishes it (wire_format_lite_inl.h), out of
-// line here; CodedInputStream::ReadVarint32 and the fallback LTCG inlined from coded_stream.cc
-// (coded_stream_ltcg.h).
 #include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
+
+#if 0
+bool google::protobuf::io::CodedInputStream::ReadVarint32Fallback(google::protobuf::uint32* value);   // 0x00000001456DDC70
+#endif
 
 // 0x0000000143BFD370
 bool sub_0000000143BFD370(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::int32* value)
