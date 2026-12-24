@@ -38,7 +38,7 @@ struct MonsterData_140467610
     AiParam_140467610* pAiParam;            // 0x38
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char unk0x04[0x10 - 0x04];
@@ -61,7 +61,7 @@ struct AiTick_140467610
     int nRoll;                              // 0x4C
 };
 
-D2UnitStrc* sub_0000000140C99C80(D2GameStrc* game, int type, int id);   // 0x0000000140C99C80
+UNIT* sub_0000000140C99C80(D2GameStrc* game, int type, int id);   // 0x0000000140C99C80
 
 inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 {
@@ -71,7 +71,7 @@ inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
     return static_cast<unsigned int>(nSeed);
 }
 
-inline int UNITS_GetX(D2UnitStrc* pUnit)
+inline int UNITS_GetX(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -86,7 +86,7 @@ inline int UNITS_GetX(D2UnitStrc* pUnit)
     }
 }
 
-inline int UNITS_GetY(D2UnitStrc* pUnit)
+inline int UNITS_GetY(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -101,7 +101,7 @@ inline int UNITS_GetY(D2UnitStrc* pUnit)
     }
 }
 
-inline D2UnitStrc* GetOwner_140467610(D2UnitStrc* pUnit)
+inline UNIT* GetOwner_140467610(UNIT* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 1 || !pUnit->pMonsterData)
         return nullptr;
@@ -113,9 +113,9 @@ inline D2UnitStrc* GetOwner_140467610(D2UnitStrc* pUnit)
 
 // Records where the monster stands relative to its owner; when it is its own owner, also rolls 0-99.
 // 0x0000000140EDCA10
-void sub_0000000140EDCA10(D2GameStrc* pGame, D2UnitStrc* pUnit, AiTick_140467610** ppTick)
+void sub_0000000140EDCA10(D2GameStrc* pGame, UNIT* pUnit, AiTick_140467610** ppTick)
 {
-    D2UnitStrc* pOwner = GetOwner_140467610(pUnit);
+    UNIT* pOwner = GetOwner_140467610(pUnit);
 #line 3806 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp"
     D2_ASSERT(0);
 

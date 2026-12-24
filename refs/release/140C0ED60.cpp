@@ -6,7 +6,7 @@
 // first quality whose roll comes up zero is the item's. Failing all of them gives low quality or normal.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2SeedStrc
 {
     unsigned int nLowSeed;                           // +0x00
@@ -59,14 +59,14 @@ struct D2ItemsTxt
 
 extern const int gnQualityOrder[6];
 
-unsigned short ITEMS_GetItemFormat(D2UnitStrc* pItem);   // 0x0000000140A4A770
-D2GameStrc* SUNIT_GetGameFromUnit(D2UnitStrc* pUnit);   // 0x0000000140C9CF50
-unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit);   // 0x00000001409F3830
-int UNITS_GetUnitClassId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
+unsigned short ITEMS_GetItemFormat(UNIT* pItem);   // 0x0000000140A4A770
+D2GameStrc* SUNIT_GetGameFromUnit(UNIT* pUnit);   // 0x0000000140C9CF50
+unsigned char UNITS_GetDataSet(const UNIT* pUnit);   // 0x00000001409F3830
+int UNITS_GetUnitClassId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
 const D2ItemRatioTxt* DATATBLS_GetItemRatioTxtRecord(unsigned char nDataSet, int nItemId, unsigned char nDifficulty, unsigned short nVersion);
 D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char nDataFlag, int nItemId);   // 0x000000014095E020
-int ITEMS_CheckItemTypeId(D2UnitStrc* pUnit, int nTargetType);   // 0x0000000140A411A0
-D2SeedStrc* ITEMS_GetItemSeed(D2UnitStrc* pItem);   // 0x0000000140A3F4C0
+int ITEMS_CheckItemTypeId(UNIT* pUnit, int nTargetType);   // 0x0000000140A411A0
+D2SeedStrc* ITEMS_GetItemSeed(UNIT* pItem);   // 0x0000000140A3F4C0
 
 inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 {
@@ -94,7 +94,7 @@ inline unsigned int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
 }
 
 // 0x0000000140C0ED60
-int ITEMS_RollItemQuality(D2UnitStrc* pItem, D2ItemDropStrc* pDrop)
+int ITEMS_RollItemQuality(UNIT* pItem, D2ItemDropStrc* pDrop)
 {
     if (ITEMS_GetItemFormat(pItem) >= 1 && pDrop->nQuality)
     {

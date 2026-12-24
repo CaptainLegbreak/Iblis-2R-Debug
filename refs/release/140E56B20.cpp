@@ -13,7 +13,7 @@ struct Game;
 struct D2SkillListStrc;
 struct D2SkillStrc;
 struct D2SkillsTxt;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2DamageStrc;
 struct IAllocator_415AEB00;
@@ -140,7 +140,7 @@ struct D2SkillListStrc
     D2SkillStrc* pUsedSkill;                // 0x18
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     unsigned int dwUnitType;                // 0x00
     char unk0x04[0x34];
@@ -152,28 +152,28 @@ struct D2UnitStrc
 struct D2DynamicPathStrc
 {
     char unk0x00[0x70];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 
 const D2SkillsTxt* sub_000000014038E5C0(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
-void sub_0000000140C9B350(Game* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
-unsigned short SUNITDMG_GetResultFlags(Game* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);
-int SKILLS_GetToHitFactor(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x00000001409D68B0
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-void sub_0000000140350A70(Game* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage, unsigned char nSrcDam);
+void sub_0000000140C9B350(Game* pGame, UNIT* pUnit);   // 0x0000000140C9B350
+unsigned short SUNITDMG_GetResultFlags(Game* pGame, UNIT* pAttacker, UNIT* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);
+int SKILLS_GetToHitFactor(UNIT* pUnit, int nSkillId, int nSkillLevel);   // 0x00000001409D68B0
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+void sub_0000000140350A70(Game* pGame, UNIT* pAttacker, UNIT* pDefender, D2DamageStrc* pDamage, unsigned char nSrcDam);
 
 inline D2SkillStrc* SKILLS_GetUsedSkillFromSkillList(D2SkillListStrc* pList)
 {
     return pList ? pList->pUsedSkill : nullptr;
 }
 
-inline D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc* pUnit)
+inline D2SkillStrc* UNITS_GetUsedSkill(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     return SKILLS_GetUsedSkillFromSkillList(pUnit->pHolder);
 }
 
-inline D2UnitStrc* SUNIT_GetTargetUnit(Game* pGame, D2UnitStrc* pUnit)
+inline UNIT* SUNIT_GetTargetUnit(Game* pGame, UNIT* pUnit)
 {
     sub_0000000140C9B350(pGame, pUnit);
     D2_ASSERT(pUnit);
@@ -181,12 +181,12 @@ inline D2UnitStrc* SUNIT_GetTargetUnit(Game* pGame, D2UnitStrc* pUnit)
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
     if (!pPath)
         return nullptr;
-    D2UnitStrc* pTarget = pPath->pTargetUnit;
+    UNIT* pTarget = pPath->pTargetUnit;
     return pTarget != pUnit ? pTarget : nullptr;
 }
 
 // 0x0000000140E56B20
-int SKILLS_SrvSt56_FeralRage_Maul(Game* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvSt56_FeralRage_Maul(Game* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = sub_000000014038E5C0(pGame->nDataSet, nSkillId);
     if (!pSkillsTxtRecord)
@@ -200,7 +200,7 @@ int SKILLS_SrvSt56_FeralRage_Maul(Game* pGame, D2UnitStrc* pUnit, int nSkillId, 
         return 0;
     }
 
-    D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
     if (!pTarget)
     {
         pSkill->nParam1 = 0;

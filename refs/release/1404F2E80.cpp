@@ -1,5 +1,5 @@
 // Starting point from Iblis-2R, Release 0x1400DE800 (another build of the same source): right about what the function does, not about Debug's exact form.
-struct D2UnitStrc;
+struct UNIT;
 
 struct Unit;
 // the client's units: one hash table of 128 lists for each unit type
@@ -13,7 +13,7 @@ inline Unit* CLIENT_FindUnit(int nUnitId, int nUnitType)
 {
     return sub_000000014049C1C0(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
 }
-void sub_000000014006B040(D2UnitStrc* pUnit);
+void sub_000000014006B040(UNIT* pUnit);
 
 #pragma pack(push, 1)
 struct Unk1400DE800Packet
@@ -27,7 +27,7 @@ struct Unk1400DE800Packet
 // 0x00000001404F2E80
 void sub_00000001404F2E80(const Unk1400DE800Packet* pPacket)
 {
-    D2UnitStrc* pUnit = ((D2UnitStrc*)CLIENT_FindUnit(pPacket->dwUnitId, pPacket->nUnitType));
+    UNIT* pUnit = ((UNIT*)CLIENT_FindUnit(pPacket->dwUnitId, pPacket->nUnitType));
     if (pUnit)
         sub_000000014006B040(pUnit);
 }

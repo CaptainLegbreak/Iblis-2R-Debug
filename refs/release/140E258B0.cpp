@@ -6,7 +6,7 @@
 // Iblis-Codex; D2R adds the assert and the "amazon fends" debug message.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2GameStrc
 {
@@ -32,19 +32,19 @@ struct D2SkillStrc
 extern int g_0000000142AA6A38;
 
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
-D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc* pUnit);   // 0x00000001409F64E0
+D2SkillStrc* UNITS_GetUsedSkill(UNIT* pUnit);   // 0x00000001409F64E0
 int sub_0000000140367BA0(char* szDest, const char* szFormat, ...);   // 0x0000000140367BA0
 void sub_0000000140CCBAE0(D2GameStrc* pGame, const char* szMessage, int nArg);   // 0x0000000140CCBAE0
-int sub_00000001402153E0(D2UnitStrc* pUnit);
-D2UnitStrc* SKILLS_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
-D2UnitStrc* sub_00000001404331D0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nMonsterId, void* pCallback);
-int sub_0000000140433300(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags);
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(D2UnitStrc* pUnit, const char*, int);   // 0x00000001409F3D30
+int sub_00000001402153E0(UNIT* pUnit);
+UNIT* SKILLS_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
+UNIT* sub_00000001404331D0(D2GameStrc* pGame, UNIT* pUnit, int nX, int nY, int nRange, int nFlags, int nMonsterId, void* pCallback);
+int sub_0000000140433300(D2GameStrc* pGame, UNIT* pUnit, int nX, int nY, int nRange, int nFlags);
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
+int UNITS_GetUnitId(UNIT* pUnit, const char*, int);   // 0x00000001409F3D30
 
 // 0x0000000140E258B0
-int SKILLS_SrvSt09_Fend(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvSt09_Fend(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxt = SKILLS_GetSkillsTxtRecord(pGame->nDataSet, nSkillId);
     if (!pSkillsTxt)
@@ -67,7 +67,7 @@ int SKILLS_SrvSt09_Fend(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int 
     }
 
     int nRange = sub_00000001402153E0(pUnit);
-    D2UnitStrc* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
     int nTargets = 0;
     if (!pTarget)
     {
@@ -84,7 +84,7 @@ int SKILLS_SrvSt09_Fend(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int 
     int nMaxTargets = sub_0000000140AE7590(pGame->nDataSet, pUnit, pSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
     nTargets = nTargets < nMaxTargets ? nTargets : nMaxTargets;
     hSkill->nParam1 = nTargets;
-    hSkill->nParam3 = UNITS_GetUnitType(pTarget);
+    hSkill->nParam3 = UnitGetType(pTarget);
     hSkill->nParam4 = UNITS_GetUnitId(pTarget, __FILE__, __LINE__);
     return 1;
 }

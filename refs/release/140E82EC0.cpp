@@ -5,7 +5,7 @@ struct Timer_140339BE0
     unsigned int nFrame;                    // 0x04
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     char _unk0x00[0xF8];
     Timer_140339BE0* pTimer;                // 0xF8
@@ -32,11 +32,11 @@ struct HeapInit_14075F1C0;
 HeapInit_14075F1C0* sub_000000014075F1C0();
 struct IAllocator_415AEB00;
 extern IAllocator_415AEB00 allocator;
-void sub_0000000140A81DE0(D2UnitStrc* pUnit);   // 0x0000000140A81DE0
-void sub_00000001402EC000(D2GameStrc*, D2UnitStrc*, int, unsigned int, void*, int, int, int);
+void sub_0000000140A81DE0(UNIT* pUnit);   // 0x0000000140A81DE0
+void sub_00000001402EC000(D2GameStrc*, UNIT*, int, unsigned int, void*, int, int, int);
 
 // 0x0000000140E82EC0
-void sub_0000000140E82EC0(D2GameStrc* pGame, D2UnitStrc* pUnit)
+void sub_0000000140E82EC0(D2GameStrc* pGame, UNIT* pUnit)
 {
     if (!pUnit)
         return;

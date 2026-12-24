@@ -5,13 +5,13 @@
 
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE };
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2DynamicPathStrc;
 struct D2StaticPathStrc
 {
-    D2ActiveRoomStrc* pRoom;                    // +0x00
+    ROOM* pRoom;                    // +0x00
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                             // +0x00
     char pad0x04[0x34];
@@ -22,10 +22,10 @@ struct D2UnitStrc
     };
 };
 
-D2ActiveRoomStrc* PATH_GetRoom(D2DynamicPathStrc* pDynamicPath);
+ROOM* PATH_GetRoom(D2DynamicPathStrc* pDynamicPath);
 
 // 0x00000001409F7870
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* ptUnit)
+ROOM* UNITS_GetRoom(UNIT* ptUnit)
 {
 #line 2179 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(ptUnit);

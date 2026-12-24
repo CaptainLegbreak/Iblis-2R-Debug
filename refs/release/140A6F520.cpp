@@ -1,14 +1,14 @@
 // Starting point from Iblis-Resurrected, ReleaseAssert 0x140388C10 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
-struct D2UnitStrc;
+struct UNIT;
 struct D2InventoryStrc
 {
     int dwSignature;
     unsigned char pad0004[0x10-4];
-    D2UnitStrc* pFirstItem;
+    UNIT* pFirstItem;
 };
 // 0x0000000140A6F520
-D2UnitStrc* INVENTORY_GetFirstItem(const D2InventoryStrc* pInventory)
+UNIT* INVENTORY_GetFirstItem(const D2InventoryStrc* pInventory)
 {
 
     if (pInventory)

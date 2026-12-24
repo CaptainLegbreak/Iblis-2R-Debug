@@ -7,7 +7,7 @@
 
 struct D2GameStrc;
 struct D2DynamicPathStrc;
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2SkillsTxt;
 
 struct D2StaticPathStrc
@@ -17,7 +17,7 @@ struct D2StaticPathStrc
     int nY;                                          // +0x14
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     unsigned int dwUnitType;                         // +0x00
     char _unk0x04[0x34];
@@ -37,31 +37,31 @@ struct D2SkillStrc
     int nParam4;                                     // +0x30
 };
 
-D2SkillStrc* sub_00000001409DDB30_GetSkill(D2UnitStrc* hSkill, int nSkillId, int nFlags);   // 0x00000001409DDB30
-D2UnitStrc* SKILLS_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* hSkill);   // 0x0000000140C9B350
-int sub_000000014033CC50(D2UnitStrc* hSkill, D2UnitStrc* pTarget, int* pX, int* pY, bool bArg5);
-int sub_000000014034A7D0(D2UnitStrc* hSkill, D2UnitStrc* pTarget);
-int sub_00000001409FDE50(D2UnitStrc*, D2UnitStrc*, int, int);   // 0x00000001409FDE50
-int SKILLS_StartBasicAttack(D2GameStrc* pGame, D2UnitStrc* hSkill, D2UnitStrc* hTarget);   // 0x0000000140BF72E0
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* hSkill);   // 0x00000001409F7870
-D2DynamicPathStrc* sub_00000001409F41F0(D2UnitStrc* hSkill);   // 0x00000001409F41F0
-int PATH_GetUnitCollisionPattern(D2UnitStrc* hSkill);
-D2ActiveRoomStrc* PATH_GetRoom(D2DynamicPathStrc* pDynamicPath);
-int sub_0000000140364700(D2ActiveRoomStrc* pRoom, unsigned short nX, unsigned short nY, unsigned short* pTargetX, unsigned short* pTargetY, int nCollisionPattern, int nArg7);
-void COLLISION_SetMaskWithPattern(D2ActiveRoomStrc* pRoom, int nX, int nY, int nCollisionPattern, int nCollisionMask);   // 0x0000000140A364D0
-void SUNIT_SetUninterruptable(D2UnitStrc* hSkill, int bSetUninterruptable);
-int UNITS_GetUnitType(D2UnitStrc* hSkill);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(D2UnitStrc* hSkill, const char*, int);   // 0x00000001409F3D30
+D2SkillStrc* sub_00000001409DDB30_GetSkill(UNIT* hSkill, int nSkillId, int nFlags);   // 0x00000001409DDB30
+UNIT* SKILLS_GetTargetUnit(D2GameStrc* pGame, UNIT* hSkill);   // 0x0000000140C9B350
+int sub_000000014033CC50(UNIT* hSkill, UNIT* pTarget, int* pX, int* pY, bool bArg5);
+int sub_000000014034A7D0(UNIT* hSkill, UNIT* pTarget);
+int sub_00000001409FDE50(UNIT*, UNIT*, int, int);   // 0x00000001409FDE50
+int SKILLS_StartBasicAttack(D2GameStrc* pGame, UNIT* hSkill, UNIT* hTarget);   // 0x0000000140BF72E0
+ROOM* UNITS_GetRoom(UNIT* hSkill);   // 0x00000001409F7870
+D2DynamicPathStrc* sub_00000001409F41F0(UNIT* hSkill);   // 0x00000001409F41F0
+int PATH_GetUnitCollisionPattern(UNIT* hSkill);
+ROOM* PATH_GetRoom(D2DynamicPathStrc* pDynamicPath);
+int sub_0000000140364700(ROOM* pRoom, unsigned short nX, unsigned short nY, unsigned short* pTargetX, unsigned short* pTargetY, int nCollisionPattern, int nArg7);
+void COLLISION_SetMaskWithPattern(ROOM* pRoom, int nX, int nY, int nCollisionPattern, int nCollisionMask);   // 0x0000000140A364D0
+void SUNIT_SetUninterruptable(UNIT* hSkill, int bSetUninterruptable);
+int UnitGetType(UNIT* hSkill);   // 0x00000001409F3CD0
+int UNITS_GetUnitId(UNIT* hSkill, const char*, int);   // 0x00000001409F3D30
 void SKILLS_SetFlags(D2SkillStrc* ptSkill, int nValue);
 void PATH_SetTargetPoint(D2DynamicPathStrc* pPath, int nTargetX, int nTargetY);
-int SKILLS_SetVelocityForLeap(D2GameStrc* pGame, D2UnitStrc* hSkill, D2SkillStrc* pSkill);
-void STATES_ToggleState(D2UnitStrc* hSkill, int nState, int bSet);   // 0x00000001409D1BD0
-int STATES_CheckState(D2UnitStrc* hSkill, int nState);   // 0x00000001409D1C80
-void SKILLS_StunMonster(D2GameStrc* pGame, D2UnitStrc* pUnused, D2UnitStrc* hSkill, int nDelay);
+int SKILLS_SetVelocityForLeap(D2GameStrc* pGame, UNIT* hSkill, D2SkillStrc* pSkill);
+void STATES_ToggleState(UNIT* hSkill, int nState, int bSet);   // 0x00000001409D1BD0
+int STATES_CheckState(UNIT* hSkill, int nState);   // 0x00000001409D1C80
+void SKILLS_StunMonster(D2GameStrc* pGame, UNIT* pUnused, UNIT* hSkill, int nDelay);
 int PATH_GetXPosition(D2DynamicPathStrc* pPath);
 int PATH_GetYPosition(D2DynamicPathStrc* pPath);
 
-inline int UNITS_GetClientX(const D2UnitStrc* hSkill)
+inline int UNITS_GetClientX(const UNIT* hSkill)
 {
 #line 2239 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillBar.cpp"
     D2_ASSERT(hSkill);
@@ -76,7 +76,7 @@ inline int UNITS_GetClientX(const D2UnitStrc* hSkill)
     }
 }
 
-inline int UNITS_GetClientY(const D2UnitStrc* hSkill)
+inline int UNITS_GetClientY(const UNIT* hSkill)
 {
     D2_ASSERT(hSkill);
     switch (static_cast<int>(hSkill->dwUnitType))
@@ -90,14 +90,14 @@ inline int UNITS_GetClientY(const D2UnitStrc* hSkill)
     }
 }
 
-static __forceinline void UNITS_SetTargetPoint(D2UnitStrc* hSkill, int nX, int nY)
+static __forceinline void UNITS_SetTargetPoint(UNIT* hSkill, int nX, int nY)
 {
     D2DynamicPathStrc* pPath = sub_00000001409F41F0(hSkill);
     PATH_SetTargetPoint(pPath, nX, nY);
 }
 
 // 0x0000000140E42030
-int SKILLS_SrvSt41_LeapAttack(D2GameStrc* pGame, D2UnitStrc* hSkill, int nSkillId, int nSkillLevel)
+int SKILLS_SrvSt41_LeapAttack(D2GameStrc* pGame, UNIT* hSkill, int nSkillId, int nSkillLevel)
 {
     D2SkillStrc* pSkill = sub_00000001409DDB30_GetSkill(hSkill, nSkillId, 0);
     D2_ASSERT(pSkill);
@@ -106,7 +106,7 @@ int SKILLS_SrvSt41_LeapAttack(D2GameStrc* pGame, D2UnitStrc* hSkill, int nSkillI
         return 0;
     }
 
-    D2UnitStrc* pTarget = SKILLS_GetTargetUnit(pGame, hSkill);
+    UNIT* pTarget = SKILLS_GetTargetUnit(pGame, hSkill);
     int nX;
     int nY;
     if (!sub_000000014033CC50(hSkill, pTarget, &nX, &nY, false))
@@ -121,7 +121,7 @@ int SKILLS_SrvSt41_LeapAttack(D2GameStrc* pGame, D2UnitStrc* hSkill, int nSkillI
         return 0;
     }
 
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(hSkill);
+    ROOM* pRoom = UNITS_GetRoom(hSkill);
     if (!pRoom)
     {
         return 0;
@@ -133,7 +133,7 @@ int SKILLS_SrvSt41_LeapAttack(D2GameStrc* pGame, D2UnitStrc* hSkill, int nSkillI
     const int nPattern = PATH_GetUnitCollisionPattern(hSkill);
     const int nUnitY = UNITS_GetClientY(hSkill);
     const int nUnitX = UNITS_GetClientX(hSkill);
-    D2ActiveRoomStrc* pPathRoom = PATH_GetRoom(pPath);
+    ROOM* pPathRoom = PATH_GetRoom(pPath);
     if (!sub_0000000140364700(pPathRoom, nUnitX, nUnitY, &nTargetX, &nTargetY, nPattern, 0))
     {
         return 0;
@@ -145,7 +145,7 @@ int SKILLS_SrvSt41_LeapAttack(D2GameStrc* pGame, D2UnitStrc* hSkill, int nSkillI
     pSkill->nParam2 = nY;
     if (pTarget)
     {
-        pSkill->nParam3 = UNITS_GetUnitType(pTarget);
+        pSkill->nParam3 = UnitGetType(pTarget);
         pSkill->nParam4 = UNITS_GetUnitId(pTarget, "D2Game\\src\\Skills\\SkillBar.cpp", 2297);
     }
     else

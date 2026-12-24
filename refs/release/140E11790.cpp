@@ -5,7 +5,7 @@
 // opens her portal next to her.
 #include "D2Assert.h"
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2DynamicPathStrc;
 struct D2QuestDataStrc;
 
@@ -16,7 +16,7 @@ struct D2StaticPathStrc
     int nY;                                          // +0x14
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     unsigned int dwUnitType;                         // +0x00
     char _unk0x04[0x34];
@@ -72,18 +72,18 @@ struct D2QuestDataStrc
 
 int PATH_GetXPosition(D2DynamicPathStrc* pPath);
 int PATH_GetYPosition(D2DynamicPathStrc* pPath);
-int UNITS_GetUnitId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
-void UNITS_GetCoords(D2UnitStrc* pUnit, D2CoordStrc* pCoord);   // 0x00000001409F7650
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140A80530
+int UNITS_GetUnitId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
+void UNITS_GetCoords(UNIT* pUnit, D2CoordStrc* pCoord);   // 0x00000001409F7650
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM* pRoom, int nX, int nY);   // 0x0000000140A80530
 void DRLGPRESET_ChangeMapAI(D2MapAIStrc** ppPresetMapAI, D2MapAIStrc** ppMapAI);
-D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID);   // 0x0000000140C99C80
-D2UnitStrc* sub_0000000140C98E50(int nUnitType, int nClassId, int nX, int nY, D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, unsigned short nFlags, int nKind, int nArg8, void* pArg9);   // 0x0000000140C98E50
-D2MapAIStrc** AIGENERAL_GetMapAiFromUnit(D2UnitStrc* pUnit);   // 0x0000000140CC5370
-D2UnitStrc* sub_0000000140518A60(D2GameStrc* pGame, int nX, int nY, D2ActiveRoomStrc* pRoom, int bQuestFlags, short nMonsterId);
+UNIT* SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID);   // 0x0000000140C99C80
+UNIT* sub_0000000140C98E50(int nUnitType, int nClassId, int nX, int nY, D2GameStrc* pGame, ROOM* pRoom, unsigned short nFlags, int nKind, int nArg8, void* pArg9);   // 0x0000000140C98E50
+D2MapAIStrc** AIGENERAL_GetMapAiFromUnit(UNIT* pUnit);   // 0x0000000140CC5370
+UNIT* sub_0000000140518A60(D2GameStrc* pGame, int nX, int nY, ROOM* pRoom, int bQuestFlags, short nMonsterId);
 void sub_000000014054AB60(D2QuestDataStrc* pQuestData);
 
-inline int UNITS_GetClientX(const D2UnitStrc* pUnit)
+inline int UNITS_GetClientX(const UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     switch (static_cast<int>(pUnit->dwUnitType))
@@ -97,7 +97,7 @@ inline int UNITS_GetClientX(const D2UnitStrc* pUnit)
     }
 }
 
-inline int UNITS_GetClientY(const D2UnitStrc* pUnit)
+inline int UNITS_GetClientY(const UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     switch (static_cast<int>(pUnit->dwUnitType))
@@ -119,13 +119,13 @@ void ACT5Q3_SpawnDrehyaInTown(D2QuestDataStrc* pQuestData, D2Act5Quest3Strc* pQu
         return;
     }
 
-    D2UnitStrc* pDrehyaInTown = SUNIT_GetServerUnit(pQuestData->pGame, 2, pQuestDataEx->nDrehyaObjectInTownGUID);
+    UNIT* pDrehyaInTown = SUNIT_GetServerUnit(pQuestData->pGame, 2, pQuestDataEx->nDrehyaObjectInTownGUID);
     if (!pDrehyaInTown)
     {
         return;
     }
 
-    D2ActiveRoomStrc* pTownRoom = UNITS_GetRoom(pDrehyaInTown);
+    ROOM* pTownRoom = UNITS_GetRoom(pDrehyaInTown);
     const int nX = UNITS_GetClientX(pDrehyaInTown);
     const int nY = UNITS_GetClientY(pDrehyaInTown);
     if (pQuestDataEx->bDrehyaMonsterInTownSpawned)
@@ -133,7 +133,7 @@ void ACT5Q3_SpawnDrehyaInTown(D2QuestDataStrc* pQuestData, D2Act5Quest3Strc* pQu
         return;
     }
 
-    D2UnitStrc* pDrehya = sub_0000000140518A60(pQuestData->pGame, nX, nY, pTownRoom, 1, 512);
+    UNIT* pDrehya = sub_0000000140518A60(pQuestData->pGame, nX, nY, pTownRoom, 1, 512);
     if (!pDrehya)
     {
         return;
@@ -150,10 +150,10 @@ void ACT5Q3_SpawnDrehyaInTown(D2QuestDataStrc* pQuestData, D2Act5Quest3Strc* pQu
 
     D2CoordStrc tCoord;
     UNITS_GetCoords(pDrehya, &tCoord);
-    D2ActiveRoomStrc* pRoom = COLLISION_GetRoomBySubTileCoordinates(UNITS_GetRoom(pDrehya), tCoord.nX, tCoord.nY);
+    ROOM* pRoom = COLLISION_GetRoomBySubTileCoordinates(UNITS_GetRoom(pDrehya), tCoord.nX, tCoord.nY);
     if (pRoom)
     {
-        D2UnitStrc* pDrehyaPortal = sub_0000000140C98E50(2, 189, tCoord.nX, tCoord.nY, pQuestData->pGame, pRoom, 1, 1, 0, nullptr);
+        UNIT* pDrehyaPortal = sub_0000000140C98E50(2, 189, tCoord.nX, tCoord.nY, pQuestData->pGame, pRoom, 1, 1, 0, nullptr);
         if (pDrehyaPortal)
         {
             pQuestDataEx->bDrehyaPortalInTownSpawned = 1;

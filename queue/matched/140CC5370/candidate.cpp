@@ -17,7 +17,7 @@ struct D2MonsterDataStrc
     D2AiControlStrc* pUnk30;                         // +0x30
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                                  // +0x00
     int dwClassId;                                   // +0x04
@@ -25,12 +25,12 @@ struct D2UnitStrc
     D2MonsterDataStrc* pMonsterData;                 // +0x10
 };
 
-int UNITS_GetUnitType(D2UnitStrc* pUnit); // 0x00000001409F3CD0
+int UnitGetType(UNIT* pUnit); // 0x00000001409F3CD0
 
-inline D2MonsterDataStrc* CMNACCESS_GetMonsterData(D2UnitStrc* pUnit)
+inline D2MonsterDataStrc* CMNACCESS_GetMonsterData(UNIT* pUnit)
 {
-    D2_ASSERT(pUnit && UNITS_GetUnitType(pUnit) == 1);
-    if (pUnit && UNITS_GetUnitType(pUnit) == 1)
+    D2_ASSERT(pUnit && UnitGetType(pUnit) == 1);
+    if (pUnit && UnitGetType(pUnit) == 1)
     {
         D2_ASSERT(pUnit->pMonsterData);
         return pUnit->pMonsterData;
@@ -39,10 +39,10 @@ inline D2MonsterDataStrc* CMNACCESS_GetMonsterData(D2UnitStrc* pUnit)
     return nullptr;
 }
 
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(D2UnitStrc* pUnit);   // 0x0000000140B95BA0
+D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT* pUnit);   // 0x0000000140B95BA0
 
 // 0x0000000140CC5370
-D2MapAIStrc** AIGENERAL_GetMapAiFromUnit(D2UnitStrc* pUnit)
+D2MapAIStrc** AIGENERAL_GetMapAiFromUnit(UNIT* pUnit)
 {
     D2AiControlStrc* pAiControl = CMNACCESS_GetMonsterUnk30(pUnit);
     return &pAiControl->pMapAi;

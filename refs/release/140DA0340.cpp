@@ -14,13 +14,13 @@ struct D2FlagDataStrc
     uint32_t aFlags[8];                     // 0xB30
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char _unk0x004[0x88 - 0x04];
     D2FlagDataStrc* stats;              // 0x88
     char _unk0x090[0x158 - 0x90];
-    D2UnitStrc* pListNext;                  // 0x158
+    UNIT* pListNext;                  // 0x158
     char _unk0x160[0x1BD - 0x160];
     uint8_t tableIndex;                     // 0x1BD
 };
@@ -28,11 +28,11 @@ struct D2UnitStrc
 struct D2GameStrc
 {
     char _unk0x00[0x2230];
-    D2UnitStrc* pPlayerList[128];           // 0x2230
-    D2UnitStrc* pMonsterList[128];          // 0x2630
-    D2UnitStrc* pObjectList[128];           // 0x2A30
-    D2UnitStrc* pItemList[128];             // 0x2E30
-    D2UnitStrc* pMissileList[128];          // 0x3230
+    UNIT* pPlayerList[128];           // 0x2230
+    UNIT* pMonsterList[128];          // 0x2630
+    UNIT* pObjectList[128];           // 0x2A30
+    UNIT* pItemList[128];             // 0x2E30
+    UNIT* pMissileList[128];          // 0x3230
 };
 
 struct D2DataTablesStrc
@@ -49,9 +49,9 @@ struct D2DataTablesSlotStrc
 
 extern D2DataTablesSlotStrc g_aDataTables[];
 
-typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
+typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, UNIT* pUnit, void* pArg);
 
-inline bool UnitHasFlag_14032D5F0(D2UnitStrc* pUnit, int nFlag)
+inline bool UnitHasFlag_14032D5F0(UNIT* pUnit, int nFlag)
 {
     switch (pUnit->dwUnitType)
     {
@@ -75,11 +75,11 @@ inline bool UnitHasFlag_14032D5F0(D2UnitStrc* pUnit, int nFlag)
 }
 
 // 0x0000000140DA0340
-D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_14032D5F0 pfnCallback)
+UNIT* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_14032D5F0 pfnCallback)
 {
     D2_ASSERT(pGame);
     D2_ASSERT(pfnCallback);
-    D2UnitStrc** ppList;
+    UNIT** ppList;
     if (nUnitType == 0)
         ppList = pGame->pPlayerList;
     else if (nUnitType == 1)
@@ -90,10 +90,10 @@ D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pAr
         return nullptr;
     for (int i = 0; i < 128; ++ppList, ++i)
     {
-        D2UnitStrc* pUnit = *ppList;
+        UNIT* pUnit = *ppList;
         while (pUnit)
         {
-            D2UnitStrc* pNext = pUnit->pListNext;
+            UNIT* pNext = pUnit->pListNext;
             if (!UnitHasFlag_14032D5F0(pUnit, 7) && !UnitHasFlag_14032D5F0(pUnit, 186)
                 && pfnCallback(pGame, pUnit, pArg) == 1)
                 return pUnit;

@@ -7,7 +7,7 @@ struct StaticPath {
     unsigned char reserved[16];
     int x, y;
 };
-struct D2UnitStrc {
+struct UNIT {
     int dwUnitType;
     unsigned char reserved[52];
     union {
@@ -19,11 +19,11 @@ struct AiCommand {
     unsigned char reserved[20];
     int x, y;
 };
-AiCommand* sub_00000001402EF0E0(D2GameStrc*, D2UnitStrc*, int);
-void sub_00000001403D47E0(D2GameStrc*, D2UnitStrc*, int);
+AiCommand* sub_00000001402EF0E0(D2GameStrc*, UNIT*, int);
+void sub_00000001403D47E0(D2GameStrc*, UNIT*, int);
 
 // 0x0000000140EE2000
-bool sub_0000000140EE2000(D2GameStrc* game, D2UnitStrc* unit)
+bool sub_0000000140EE2000(D2GameStrc* game, UNIT* unit)
 {
     AiCommand* command = sub_00000001402EF0E0(game, unit, 7);
     if (!command || command->x || command->y)

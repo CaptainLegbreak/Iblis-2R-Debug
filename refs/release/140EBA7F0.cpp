@@ -23,7 +23,7 @@ struct D2PathStrc
     unsigned short nYOffset;                // 0x04
     unsigned short nYPos;                   // 0x06
     char unk0x08[0x70 - 0x08];
-    struct D2UnitStrc* pTargetUnit;         // 0x70
+    struct UNIT* pTargetUnit;         // 0x70
 };
 struct D2SkillListStrc
 {
@@ -31,7 +31,7 @@ struct D2SkillListStrc
     void* pLeftSkill;                       // 0x08
     void* pRightSkill;                      // 0x10
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
@@ -73,7 +73,7 @@ struct D2AiTickParamStrc
 {
     D2AiControlStrc* pAiControl;            // 0x00
     char unk0x08[0x10 - 0x08];
-    D2UnitStrc* pTarget;                    // 0x10
+    UNIT* pTarget;                    // 0x10
     char unk0x18[0x20 - 0x18];
     int nTargetDistance;                    // 0x20
     int bCombat;                            // 0x24
@@ -84,8 +84,8 @@ struct D2AiTickParamStrc
 struct ModeChange
 {
     int mode;                               // 0x00
-    D2UnitStrc* unit;                       // 0x08
-    D2UnitStrc* target;                     // 0x10
+    UNIT* unit;                       // 0x08
+    UNIT* target;                     // 0x10
     int x, y;                               // 0x18
     unsigned char direction, event;         // 0x20
     unsigned short pad22;
@@ -94,17 +94,17 @@ struct ModeChange
     unsigned short pad2A;
 };
 struct SlotState_14038CB80;
-void sub_00000001409F6540(D2UnitStrc* pUnit, int nSlot, SlotState_14038CB80* pState);   // 0x00000001409F6540
+void sub_00000001409F6540(UNIT* pUnit, int nSlot, SlotState_14038CB80* pState);   // 0x00000001409F6540
 void sub_000000014038C4A0(D2GameStrc* pGame, ModeChange* pChange, int nFlag);
-__forceinline void AITACTICS_ChangeModeAndTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode, D2UnitStrc* pTargetUnit)
+__forceinline void AITACTICS_ChangeModeAndTargetUnit(D2GameStrc* pGame, UNIT* pUnit, int nMode, UNIT* pTargetUnit)
 {
     ModeChange tModeChange;
     sub_00000001409F6540(pUnit, nMode, (SlotState_14038CB80*)&tModeChange);
     tModeChange.target = pTargetUnit;
     sub_000000014038C4A0(pGame, &tModeChange, 1);
 }
-int sub_00000001403D4A30(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nMode, int nX, int nY, unsigned char bStep, unsigned short nFlags);
-inline void AITACTICS_WalkToTargetUnitWithFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned short nFlags)
+int sub_00000001403D4A30(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, int nMode, int nX, int nY, unsigned char bStep, unsigned short nFlags);
+inline void AITACTICS_WalkToTargetUnitWithFlags(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, unsigned short nFlags)
 {
     sub_00000001403D4A30(pGame, pUnit, pTarget, 2, 0, 0, 1, nFlags);
 }
@@ -132,7 +132,7 @@ inline int PATH_GetYPosition(D2PathStrc* pPath)
     D2_ASSERT(pPath);
     return pPath->nYPos;
 }
-inline int CLIENTS_GetUnitX(D2UnitStrc* pUnit)
+inline int CLIENTS_GetUnitX(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -146,7 +146,7 @@ inline int CLIENTS_GetUnitX(D2UnitStrc* pUnit)
         return 0;
     }
 }
-inline int CLIENTS_GetUnitY(D2UnitStrc* pUnit)
+inline int CLIENTS_GetUnitY(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -161,8 +161,8 @@ inline int CLIENTS_GetUnitY(D2UnitStrc* pUnit)
     }
 }
 int sub_00000001403D4E40(void* pGame, void* pUnit, int nX, int nY, unsigned char nDistance, int nZero, short nFlags);
-int AITACTICS_WalkCloseToUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nMaxDistance);   // 0x0000000140CC8570
-inline D2PathInfoStrc* MONSTERS_GetPathInfo(D2UnitStrc* pUnit)
+int AITACTICS_WalkCloseToUnit(D2GameStrc* pGame, UNIT* pUnit, unsigned char nMaxDistance);   // 0x0000000140CC8570
+inline D2PathInfoStrc* MONSTERS_GetPathInfo(UNIT* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 1)
         return nullptr;
@@ -184,11 +184,11 @@ inline void MONSTERMODE_SetVelocityParams(D2PathInfoStrc* pPathInfo, int nPathTy
         pPathInfo->nMaxDistance = nMaxDistance;
     }
 }
-inline void AITACTICS_SetAiParam(D2UnitStrc* pUnit, int nParam, int nValue, unsigned char nArg)
+inline void AITACTICS_SetAiParam(UNIT* pUnit, int nParam, int nValue, unsigned char nArg)
 {
     MONSTERMODE_SetVelocityParams(MONSTERS_GetPathInfo(pUnit), nParam, nValue, nArg);
 }
-inline unsigned int AI_RollUnitSeed(D2UnitStrc* pUnit)
+inline unsigned int AI_RollUnitSeed(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     unsigned long long nSeed = pUnit->pSeed.nHighSeed + 0x6AC690C5ull * pUnit->pSeed.nLowSeed;
@@ -196,12 +196,12 @@ inline unsigned int AI_RollUnitSeed(D2UnitStrc* pUnit)
     pUnit->pSeed.nLowSeed = (unsigned int)nSeed;
     return (unsigned int)nSeed;
 }
-inline int AI_RollPercentage(D2UnitStrc* pUnit)
+inline int AI_RollPercentage(UNIT* pUnit)
 {
     return AI_RollUnitSeed(pUnit) % 100;
 }
 // Walks away from the target, at most so many steps.
-__forceinline int AITACTICS_WalkAwayFromTarget(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned char nMaxDistance, int bDeleteEvent)
+__forceinline int AITACTICS_WalkAwayFromTarget(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, unsigned char nMaxDistance, int bDeleteEvent)
 {
     if (!pUnit || !pTarget)
         return 0;
@@ -215,11 +215,11 @@ __forceinline int AITACTICS_WalkAwayFromTarget(D2GameStrc* pGame, D2UnitStrc* pU
 
 // AITHINK_Fn005_BloodHawk: swoops at its target, attacks and flies off again.
 // 0x0000000140EBA7F0
-void sub_0000000140EBA7F0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
+void sub_0000000140EBA7F0(D2GameStrc* pGame, UNIT* pUnit, D2AiTickParamStrc* pAiTickParam)
 {
     const int nDistance = pAiTickParam->nTargetDistance;
     const int bCombat = pAiTickParam->bCombat;
-    D2UnitStrc* pTarget = pAiTickParam->pTarget;
+    UNIT* pTarget = pAiTickParam->pTarget;
     D2_ASSERT(pUnit);
     D2MonStatsTxt* pMonStatsTxt = pAiTickParam->pMonstatsTxt;
     unsigned char nDifficulty = pAiTickParam->nDifficulty;

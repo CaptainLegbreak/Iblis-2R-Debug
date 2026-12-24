@@ -40,6 +40,7 @@ Add to this file when something new explains more than one function. One lesson,
 
 ## Libraries and the runtime
 
+- A string passed as an argument without pooling is `$SG...` in our object; only its text is compared.
 - The program is linked with the debug runtime (`/MTd`): `std` containers check their iterators and call `_CrtDbgReport`. Include the real header and that code comes out by itself.
 - Google's protobuf keeps its `GOOGLE_DCHECK`s here. The headers in `Source/Include/google` still have parts written for the Release build; when one of
   their helpers differs, declare it with the address the comparison names.

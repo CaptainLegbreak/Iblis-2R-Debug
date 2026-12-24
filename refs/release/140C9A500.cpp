@@ -4,18 +4,18 @@
 // iblis: std:c++17
 #include "D2Assert.h"
 
-struct D2UnitStrc
+struct UNIT
 {
     char _unk0x00[0xB2];
     unsigned short nUpdateType;                      // +0xB2
     char _unk0xB4[0x4];
-    D2UnitStrc* pUpdateUnit;                         // +0xB8
+    UNIT* pUpdateUnit;                         // +0xB8
 };
 
-void sub_000000014034EB30(D2UnitStrc* ptUnit, int bSet);
+void sub_000000014034EB30(UNIT* ptUnit, int bSet);
 
 // 0x0000000140C9A500
-void SUNIT_AttachSound(D2UnitStrc* ptUnit, unsigned short nSoundId, D2UnitStrc* pTarget)
+void SUNIT_AttachSound(UNIT* ptUnit, unsigned short nSoundId, UNIT* pTarget)
 {
 #line 1257 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     D2_ASSERT(ptUnit);

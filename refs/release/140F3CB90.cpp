@@ -9,7 +9,7 @@ struct D2GameStrc
     char unk0x00[0x106];
     unsigned char nItemsTxtVersion;         // 0x106
 };
-struct D2UnitStrc;
+struct UNIT;
 struct Level
 {
     char unk0x00[0x1F8];
@@ -20,20 +20,20 @@ struct RoomData
     char unk0x00[0x90];
     Level* level;                           // 0x90
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
     char unk0x00[0x18];
     RoomData* data;                         // 0x18
 };
-D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140BC9360
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, UNIT* pPlayer);   // 0x0000000140BC9360
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
 unsigned char DATATBLS_GetActFromLevel(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001409A5C40
 struct D2QuestEventStrc
 {
     unsigned char unk0x00;                  // 0x00
     unsigned char unk0x01;                  // 0x01
 };
-void sub_000000014031BC90(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int dwCode, D2QuestEventStrc* pEvent);
+void sub_000000014031BC90(D2GameStrc* pGame, UNIT* pUnit, unsigned int dwCode, D2QuestEventStrc* pEvent);
 
 static const int gnQuestStateMasks[8] = { 1, 2, 4, 8, 16, 32, 64, 128 };
 
@@ -49,7 +49,7 @@ inline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, 
     pQuestFlags->pBuffer[nBit >> 3] |= gnQuestStateMasks[nBit & 7];
 }
 
-__forceinline void QUESTS_RemoveItems(D2GameStrc* pGame, D2UnitStrc* pPlayer)
+__forceinline void QUESTS_RemoveItems(D2GameStrc* pGame, UNIT* pPlayer)
 {
     D2QuestEventStrc tEvent;
     tEvent.unk0x01 = 0;
@@ -68,7 +68,7 @@ __forceinline void QUESTS_RemoveItems(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 // in a level of act value 2 loses them too, and gets states 0 and 13, and state 0 of
 // quest 21 when its state 4 is set.
 // 0x0000000140F3CB90
-void sub_0000000140F3CB90(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg)
+void sub_0000000140F3CB90(D2GameStrc* pGame, UNIT* pPlayer, void* pArg)
 {
     D2BitBufferStrc* pQuestFlags = sub_0000000140BC9360(pGame, pPlayer);
     D2_ASSERT(pQuestFlags);
@@ -77,7 +77,7 @@ void sub_0000000140F3CB90(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg)
         QUESTS_RemoveItems(pGame, pPlayer);
         return;
     }
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pPlayer);
+    ROOM* pRoom = UNITS_GetRoom(pPlayer);
     if (pRoom && DATATBLS_GetActFromLevel(pGame->nItemsTxtVersion, pRoom->data->level->id) == 2)
     {
         QUESTS_RemoveItems(pGame, pPlayer);

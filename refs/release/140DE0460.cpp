@@ -3,7 +3,7 @@
 
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2DynamicPathStrc
 {
     char unk0x00[0x2];
@@ -11,7 +11,7 @@ struct D2DynamicPathStrc
     char unk0x04[0x2];
     unsigned short wPosY;                   // 0x06
     char unk0x08[0x68];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 
 struct D2UnitStaticPathStrc
@@ -34,7 +34,7 @@ struct D2MissileDataStrc
     D2MissileWaveArgs tWave;                // 0x3C
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -88,9 +88,9 @@ inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
 struct D2MissileStrc
 {
     unsigned int dwFlags;                   // 0x00
-    D2UnitStrc* pOwner;                     // 0x08
-    D2UnitStrc* pOrigin;                    // 0x10
-    D2UnitStrc* pTarget;                    // 0x18
+    UNIT* pOwner;                     // 0x08
+    UNIT* pOrigin;                    // 0x10
+    UNIT* pTarget;                    // 0x18
     int nMissile;                           // 0x20
     int nX;                                 // 0x24
     int nY;                                 // 0x28
@@ -107,16 +107,16 @@ struct D2MissileStrc
     int nInitArg;                           // 0x74
     char unk0x78[0x20];
 };
-D2UnitStrc* Create(D2GameStrc* pGame, D2MissileStrc* pMissileParams);   // 0x0000000140DDB8E0
+UNIT* Create(D2GameStrc* pGame, D2MissileStrc* pMissileParams);   // 0x0000000140DDB8E0
 struct Record_1401B7560;
 struct Object_1401B5340;
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nSkill);   // 0x000000014038E5C0
 int sub_0000000140AE7590(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-int sub_0000000140E47DC0(D2UnitStrc* pUnit, int nSkillId);   // 0x0000000140E47DC0
+int sub_0000000140E47DC0(UNIT* pUnit, int nSkillId);   // 0x0000000140E47DC0
 // noalias (non-original): the link had the bodies of the callees marked so and knew what they leave alone.
-__declspec(noalias) int sub_0000000140368A20(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
+__declspec(noalias) int sub_0000000140368A20(D2GameStrc* pGame, UNIT* pUnit, int* pX, int* pY);
 
-inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+inline int UNITS_GetXPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -131,7 +131,7 @@ inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
     }
 }
 
-inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+inline int UNITS_GetYPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -146,13 +146,13 @@ inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
     }
 }
 
-inline void UNITS_SetUnitFlag40(D2UnitStrc* pUnit)
+inline void UNITS_SetUnitFlag40(UNIT* pUnit)
 {
     if (pUnit)
         pUnit->dwFlagEx |= 0x40;
 }
 
-inline void MISSILE_SetWaveArgs(D2UnitStrc* pMissile, const D2MissileWaveArgs& tWave)
+inline void MISSILE_SetWaveArgs(UNIT* pMissile, const D2MissileWaveArgs& tWave)
 {
     if (pMissile->dwUnitType == 3 && pMissile->pMissileData)
         pMissile->pMissileData->tWave = tWave;
@@ -161,7 +161,7 @@ inline void MISSILE_SetWaveArgs(D2UnitStrc* pMissile, const D2MissileWaveArgs& t
 // Warlock: fires the skill's missile at the target point. The first calculation is how often it may go on (up to 15),
 // the second how often it splits; a missile that splits starts at speed 1.
 // 0x0000000140DE0460
-int sub_0000000140DE0460(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140DE0460(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     UNITS_SetUnitFlag40(pUnit);
     const D2SkillsTxt* pSkillsTxt = reinterpret_cast<const D2SkillsTxt*>(sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId));
@@ -194,7 +194,7 @@ int sub_0000000140DE0460(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
         tParams.nVelocity = 1;
         tParams.dwFlags |= 4;
     }
-    D2UnitStrc* pMissile = Create(pGame, &tParams);
+    UNIT* pMissile = Create(pGame, &tParams);
     if (pMissile)
     {
         D2MissileWaveArgs& tWave = reinterpret_cast<D2MissileWaveArgs&>(nTargetX);

@@ -6,7 +6,7 @@
 #include "D2Assert.h"
 
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2InventoryStrc;
 struct D2BitBufferStrc;
 
@@ -16,20 +16,20 @@ struct D2StatStrc
     int nValue;                                      // +0x04
 };
 
-typedef void(*ITEMREPAIRCALLBACK)(D2GameStrc* pGame, D2UnitStrc* pItem, D2UnitStrc* hPlayer);
+typedef void(*ITEMREPAIRCALLBACK)(D2GameStrc* pGame, UNIT* pItem, UNIT* hPlayer);
 
-D2InventoryStrc* UNITS_GetInventory(D2UnitStrc* hPlayer, const char* szFile, int nLine);   // 0x00000001409F4B40
-D2UnitStrc* INVENTORY_GetItemFromBodyLoc(D2InventoryStrc* pInventory, int nBodyLoc);   // 0x0000000140A6C8B0
-int sub_000000014036AB40(D2UnitStrc* pItem);
-int sub_0000000140373540(D2UnitStrc* pItem);
-int sub_0000000140916170(D2UnitStrc* pItem);   // 0x0000000140916170
-int STATLIST_UnitGetStatValue(D2UnitStrc* hPlayer, int nStatId, unsigned short nLayer);   // 0x0000000140912380
-int sub_00000001403807B0(D2UnitStrc* pItem);
-int sub_00000001403719E0(D2UnitStrc* pItem);
-int sub_0000000140916770(D2UnitStrc* hPlayer, int nStatId, D2StatStrc* pStats, int nMaxStats);   // 0x0000000140916770
-int sub_000000014036F0C0(D2UnitStrc* hPlayer, D2UnitStrc* pItem, int nDifficulty, D2BitBufferStrc* pQuestFlags, int nNpcId, int nTransactionType);
+D2InventoryStrc* UNITS_GetInventory(UNIT* hPlayer, const char* szFile, int nLine);   // 0x00000001409F4B40
+UNIT* INVENTORY_GetItemFromBodyLoc(D2InventoryStrc* pInventory, int nBodyLoc);   // 0x0000000140A6C8B0
+int sub_000000014036AB40(UNIT* pItem);
+int sub_0000000140373540(UNIT* pItem);
+int sub_0000000140916170(UNIT* pItem);   // 0x0000000140916170
+int STATLIST_UnitGetStatValue(UNIT* hPlayer, int nStatId, unsigned short nLayer);   // 0x0000000140912380
+int sub_00000001403807B0(UNIT* pItem);
+int sub_00000001403719E0(UNIT* pItem);
+int sub_0000000140916770(UNIT* hPlayer, int nStatId, D2StatStrc* pStats, int nMaxStats);   // 0x0000000140916770
+int sub_000000014036F0C0(UNIT* hPlayer, UNIT* pItem, int nDifficulty, D2BitBufferStrc* pQuestFlags, int nNpcId, int nTransactionType);
 
-static inline int ITEMS_HasUsedCharges(D2UnitStrc* pItem)
+static inline int ITEMS_HasUsedCharges(UNIT* pItem)
 {
     D2StatStrc pStat[64];
     const int nStats = sub_0000000140916770(pItem, 204, pStat, 64);
@@ -51,7 +51,7 @@ static inline int ITEMS_HasUsedCharges(D2UnitStrc* pItem)
 }
 
 // 0x0000000140A4A900
-int sub_0000000140A4A900(D2GameStrc* pGame, D2UnitStrc* hPlayer, int nNpcId, int nDifficulty, D2BitBufferStrc* pQuestFlags, ITEMREPAIRCALLBACK pfCallback)
+int sub_0000000140A4A900(D2GameStrc* pGame, UNIT* hPlayer, int nNpcId, int nDifficulty, D2BitBufferStrc* pQuestFlags, ITEMREPAIRCALLBACK pfCallback)
 {
 #line 5561 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     D2_ASSERT(hPlayer);
@@ -69,7 +69,7 @@ int sub_0000000140A4A900(D2GameStrc* pGame, D2UnitStrc* hPlayer, int nNpcId, int
 
     for (int i = 0; i < 13; ++i)
     {
-        D2UnitStrc* pItem = INVENTORY_GetItemFromBodyLoc(pInventory, i);
+        UNIT* pItem = INVENTORY_GetItemFromBodyLoc(pInventory, i);
         if (!pItem)
         {
             continue;

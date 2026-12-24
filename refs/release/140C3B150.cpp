@@ -4,14 +4,14 @@
 #include <math.h>
 
 struct StatList;
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2DynamicPathStrc
 {
     unsigned short wOffsetX, wX, wOffsetY, wY;
     char pad08[8];
     unsigned short nAimX, nAimY;
     char pad14[0xC];
-    D2ActiveRoomStrc* pRoom;
+    ROOM* pRoom;
     char pad28[0x20];
     unsigned dwFlags;
     char pad4C[0xC];
@@ -19,7 +19,7 @@ struct D2DynamicPathStrc
     char pad5C[0xC];
     unsigned short nCollided;
     char pad6A[6];
-    struct D2UnitStrc* pTargetUnit;
+    struct UNIT* pTargetUnit;
     char pad78[0x28];
     int bCollisionValid;
 };
@@ -37,7 +37,7 @@ struct D2MissileDataStrc
     int nTargetX, nTargetY;
 };
 struct D2SeedStrc { unsigned int nLowSeed, nHighSeed; };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType, dwClassId;
     unsigned dwUnitId;
@@ -56,7 +56,7 @@ struct D2UnitStrc
     unsigned secondaryFlags;
     int dwOwnerGUID;
     char pad130[0x28];
-    D2UnitStrc* pListNext;
+    UNIT* pListNext;
     char pad160[0x5D];
     unsigned char nVersion;
 };
@@ -67,11 +67,11 @@ struct D2GameStrc
     char pad107[0x69];
     int dwGameFrame;
     char pad174[0x20BC];
-    D2UnitStrc* pPlayerList[128];
-    D2UnitStrc* pMonsterList[128];
-    D2UnitStrc* pObjectList[128];
-    D2UnitStrc* pItemList[128];
-    D2UnitStrc* pMissileList[128];
+    UNIT* pPlayerList[128];
+    UNIT* pMonsterList[128];
+    UNIT* pObjectList[128];
+    UNIT* pItemList[128];
+    UNIT* pMissileList[128];
 };
 struct Record_1400C5F30
 {
@@ -91,20 +91,20 @@ struct Record_1400C5F30
 
 extern "C" float __cdecl ceilf(float _X);
 Record_1400C5F30* sub_00000001403A81B0(unsigned char nVersion, int nId);   // 0x00000001403A81B0
-D2UnitStrc* sub_0000000140C99C80(D2GameStrc* pGame, int nType, int nGUID);   // 0x0000000140C99C80
+UNIT* sub_0000000140C99C80(D2GameStrc* pGame, int nType, int nGUID);   // 0x0000000140C99C80
 
-unsigned short sub_0000000140264600(D2ActiveRoomStrc* pRoom, int nX, int nY, int nPattern, int nMask);
-D2UnitStrc* sub_00000001403625B0(D2GameStrc* pGame, D2UnitStrc* pOwner, int nX, int nY, int nRange, int nFilter, int nSkillId, void* pCallback);
-void sub_00000001403A0BE0(D2GameStrc* pGame, D2UnitStrc* pMissile, D2UnitStrc* pTarget);
+unsigned short sub_0000000140264600(ROOM* pRoom, int nX, int nY, int nPattern, int nMask);
+UNIT* sub_00000001403625B0(D2GameStrc* pGame, UNIT* pOwner, int nX, int nY, int nRange, int nFilter, int nSkillId, void* pCallback);
+void sub_00000001403A0BE0(D2GameStrc* pGame, UNIT* pMissile, UNIT* pTarget);
 
-inline unsigned MISSILE_GetClassId(D2UnitStrc* pUnit)
+inline unsigned MISSILE_GetClassId(UNIT* pUnit)
 {
     if (!pUnit)
         return 0xFFFFFFFF;
     return pUnit->dwClassId;
 }
 
-inline int* MISSILE_GetTargetXPointer(D2UnitStrc* pUnit)
+inline int* MISSILE_GetTargetXPointer(UNIT* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 3)
         return nullptr;
@@ -114,7 +114,7 @@ inline int* MISSILE_GetTargetXPointer(D2UnitStrc* pUnit)
     return &pData->nTargetX;
 }
 
-inline int MISSILE_GetTargetX(D2UnitStrc* pUnit)
+inline int MISSILE_GetTargetX(UNIT* pUnit)
 {
     int* pTargetX = MISSILE_GetTargetXPointer(pUnit);
     if (!pTargetX)
@@ -122,7 +122,7 @@ inline int MISSILE_GetTargetX(D2UnitStrc* pUnit)
     return *pTargetX;
 }
 
-inline int MISSILE_GetCurrentFrame(D2UnitStrc* pUnit)
+inline int MISSILE_GetCurrentFrame(UNIT* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 3)
         return 0;
@@ -132,7 +132,7 @@ inline int MISSILE_GetCurrentFrame(D2UnitStrc* pUnit)
     return (int)ceilf(pData->flCurrentFrame / 40.0f);
 }
 
-inline D2UnitStrc* SUNIT_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* SUNIT_GetOwner(D2GameStrc* pGame, UNIT* pUnit)
 {
     if (!pUnit)
         return nullptr;
@@ -141,14 +141,14 @@ inline D2UnitStrc* SUNIT_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit)
     return sub_0000000140C99C80(pGame, pUnit->nOwnerType, pUnit->nOwnerId);
 }
 
-inline D2DynamicPathStrc* UNITS_GetDynamicPath(D2UnitStrc* pUnit)
+inline D2DynamicPathStrc* UNITS_GetDynamicPath(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     D2_ASSERT(pUnit->dwUnitType != 5);
     return pUnit->pDynamicPath;
 }
 
-inline int CLIENTS_GetUnitX(D2UnitStrc* pUnit)
+inline int CLIENTS_GetUnitX(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -163,7 +163,7 @@ inline int CLIENTS_GetUnitX(D2UnitStrc* pUnit)
     }
 }
 
-inline int CLIENTS_GetUnitY(D2UnitStrc* pUnit)
+inline int CLIENTS_GetUnitY(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -180,12 +180,12 @@ inline int CLIENTS_GetUnitY(D2UnitStrc* pUnit)
 
 struct D2LevelRecordStrc { char pad00[0x1F8]; int nLevelId; };
 struct D2DrlgRoomStrc { char pad00[0x90]; D2LevelRecordStrc* pLevel; };
-struct D2ActiveRoomStrc { char pad00[0x18]; D2DrlgRoomStrc* pDrlgRoom; };
+struct ROOM { char pad00[0x18]; D2DrlgRoomStrc* pDrlgRoom; };
 
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-void sub_0000000140C9B350(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+void sub_0000000140C9B350(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
 
-inline bool DUNGEON_IsRoomInTown(D2ActiveRoomStrc* pRoom)
+inline bool DUNGEON_IsRoomInTown(ROOM* pRoom)
 {
     if (!pRoom)
         return false;
@@ -202,17 +202,17 @@ inline bool DUNGEON_IsRoomInTown(D2ActiveRoomStrc* pRoom)
     }
 }
 
-inline D2UnitStrc* PATH_GetTargetUnit(D2DynamicPathStrc* pPath)
+inline UNIT* PATH_GetTargetUnit(D2DynamicPathStrc* pPath)
 {
     if (!pPath)
         return nullptr;
     return pPath->pTargetUnit;
 }
 
-inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* SUNIT_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit)
 {
     sub_0000000140C9B350(pGame, pUnit);
-    D2UnitStrc* pTarget = PATH_GetTargetUnit(UNITS_GetDynamicPath(pUnit));
+    UNIT* pTarget = PATH_GetTargetUnit(UNITS_GetDynamicPath(pUnit));
     return pTarget != pUnit ? pTarget : nullptr;
 }
 
@@ -223,7 +223,7 @@ inline unsigned short PATH_GetCollidedMask(D2DynamicPathStrc* pPath)
     return pPath->nCollided;
 }
 
-inline int MISSMODE_FindGuidedTarget(D2GameStrc* pGame, D2UnitStrc* pMissile)
+inline int MISSMODE_FindGuidedTarget(D2GameStrc* pGame, UNIT* pMissile)
 {
     Record_1400C5F30* pMissilesTxtRecord = sub_00000001403A81B0(pGame->nVersion, MISSILE_GetClassId(pMissile));
     if (!pMissilesTxtRecord)
@@ -232,7 +232,7 @@ inline int MISSMODE_FindGuidedTarget(D2GameStrc* pGame, D2UnitStrc* pMissile)
     if (MISSILE_GetTargetX(pMissile) & 4)
         return 1;
 
-    D2UnitStrc* pOwner = SUNIT_GetOwner(pGame, pMissile);
+    UNIT* pOwner = SUNIT_GetOwner(pGame, pMissile);
     if (!pOwner)
         return 1;
 
@@ -241,7 +241,7 @@ inline int MISSMODE_FindGuidedTarget(D2GameStrc* pGame, D2UnitStrc* pMissile)
 }
 
 // 0x0000000140C3B150
-int MISSMODE_SrvHit10_GuidedArrow_BoneSpirit(D2GameStrc* pGame, D2UnitStrc* pMissile, D2UnitStrc* pUnit)
+int MISSMODE_SrvHit10_GuidedArrow_BoneSpirit(D2GameStrc* pGame, UNIT* pMissile, UNIT* pUnit)
 {
     if (DUNGEON_IsRoomInTown(UNITS_GetRoom(pMissile)))
         return 1;

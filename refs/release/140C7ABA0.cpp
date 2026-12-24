@@ -5,7 +5,7 @@
 // iblis: std:c++17
 
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 #pragma pack(push, 1)
 struct D2GSPacketSrv8E
@@ -17,8 +17,8 @@ struct D2GSPacketSrv8E
 };
 #pragma pack(pop)
 
-void sub_0000000140490D00(D2GameStrc* pGame, void (*pfIterate)(D2GameStrc*, D2UnitStrc*, void*), void* pArg);
-void sub_0000000140C7E5B0(D2GameStrc* pGame, D2UnitStrc* pUnit, const void* pPacket);   // 0x0000000140C7E5B0
+void sub_0000000140490D00(D2GameStrc* pGame, void (*pfIterate)(D2GameStrc*, UNIT*, void*), void* pArg);
+void sub_0000000140C7E5B0(D2GameStrc* pGame, UNIT* pUnit, const void* pPacket);   // 0x0000000140C7E5B0
 
 // 0x0000000140C7ABA0
 void sub_0000000140C7ABA0(D2GameStrc* pGame, int nIndex, int nPlayerGUID, int nArg)
@@ -31,5 +31,5 @@ void sub_0000000140C7ABA0(D2GameStrc* pGame, int nIndex, int nPlayerGUID, int nA
     packet8E.dwCorpseGUID = nPlayerGUID;
 
     // non-original cast: the iterator's verified prototype takes a non-const argument, the sender's a const one
-    sub_0000000140490D00(pGame, reinterpret_cast<void (*)(D2GameStrc*, D2UnitStrc*, void*)>(sub_0000000140C7E5B0), &packet8E);
+    sub_0000000140490D00(pGame, reinterpret_cast<void (*)(D2GameStrc*, UNIT*, void*)>(sub_0000000140C7E5B0), &packet8E);
 }

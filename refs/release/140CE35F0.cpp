@@ -4,21 +4,21 @@
 #include "D2Assert.h"
 
 struct D2GameStrc;
-struct D2UnitStrc
+struct UNIT
 {
     unsigned int dwUnitType;                // 0x00
     int dwClassId;                          // 0x04
     int dwUnitId;                           // 0x08
     char unk0x0C[0x160 - 0x0C];
-    D2UnitStrc* pRoomNext;                  // 0x160
+    UNIT* pRoomNext;                  // 0x160
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
-    D2ActiveRoomStrc** ppRoomList;          // 0x00
+    ROOM** ppRoomList;          // 0x00
     char unk0x08[0x38];
     unsigned int nNumRooms;                 // 0x40
     char unk0x44[0x64];
-    D2UnitStrc* pUnitFirst;                 // 0xA8
+    UNIT* pUnitFirst;                 // 0xA8
 };
 #pragma pack(push, 1)
 struct D2GSPacketCltUseObject
@@ -30,34 +30,34 @@ struct D2GSPacketCltUseObject
 };
 #pragma pack(pop)
 
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-int sub_00000001409A2640(D2UnitStrc* pFirst, D2UnitStrc* pSecond);   // 0x00000001409A2640
-bool sub_0000000140D9AFE0(D2GameStrc* pGame, D2UnitStrc* pObject, D2UnitStrc* pPlayer, int nStringId);   // 0x0000000140D9AFE0
-void sub_000000014031C790(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nNpcGUID, unsigned short nMessage);
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+int sub_00000001409A2640(UNIT* pFirst, UNIT* pSecond);   // 0x00000001409A2640
+bool sub_0000000140D9AFE0(D2GameStrc* pGame, UNIT* pObject, UNIT* pPlayer, int nStringId);   // 0x0000000140D9AFE0
+void sub_000000014031C790(D2GameStrc* pGame, UNIT* pPlayer, int nNpcGUID, unsigned short nMessage);
 
-inline int UNITS_GetUnitId(D2UnitStrc* pUnit)
+inline int UNITS_GetUnitId(UNIT* pUnit)
 {
     if (!pUnit)
         return -1;
     return pUnit->dwUnitId;
 }
 
-inline D2UnitStrc* UNITS_GetRoomNext(D2UnitStrc* pUnit)
+inline UNIT* UNITS_GetRoomNext(UNIT* pUnit)
 {
     return pUnit->pRoomNext;
 }
 
-inline D2UnitStrc* FindUnit(D2UnitStrc* pUnit, unsigned int nUnitType, const int& nUnitId)
+inline UNIT* FindUnit(UNIT* pUnit, unsigned int nUnitType, const int& nUnitId)
 {
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    ROOM* pRoom = UNITS_GetRoom(pUnit);
     D2_ASSERT(pRoom);
     unsigned int nRooms = pRoom->nNumRooms;
-    D2ActiveRoomStrc** ppRoomList = pRoom->ppRoomList;
-    D2UnitStrc* pFound = nullptr;
+    ROOM** ppRoomList = pRoom->ppRoomList;
+    UNIT* pFound = nullptr;
     for (unsigned int i = 0; i < nRooms && !pFound; ++i)
     {
         D2_ASSERT(ppRoomList[i]);
-        for (D2UnitStrc* p = ppRoomList[i]->pUnitFirst; p && !pFound; p = UNITS_GetRoomNext(p))
+        for (UNIT* p = ppRoomList[i]->pUnitFirst; p && !pFound; p = UNITS_GetRoomNext(p))
         {
             D2_ASSERT(p);
             if (p->dwUnitType == nUnitType && UNITS_GetUnitId(p) == nUnitId)
@@ -68,11 +68,11 @@ inline D2UnitStrc* FindUnit(D2UnitStrc* pUnit, unsigned int nUnitType, const int
 }
 
 // 0x0000000140CE35F0
-int sub_0000000140CE35F0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2GSPacketCltUseObject* pPacket)
+int sub_0000000140CE35F0(D2GameStrc* pGame, UNIT* pPlayer, D2GSPacketCltUseObject* pPacket)
 {
     if (pPacket->nUnitType != 2)
         return 1;
-    D2UnitStrc* pObject = FindUnit(pPlayer, 2, pPacket->nUnitId);
+    UNIT* pObject = FindUnit(pPlayer, 2, pPacket->nUnitId);
     if (!pObject)
         return 1;
     const unsigned int nDistance = sub_00000001409A2640(pObject, pPlayer);

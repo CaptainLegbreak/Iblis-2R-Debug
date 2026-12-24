@@ -1,5 +1,5 @@
 // Starting point from Iblis-Resurrected, ReleaseAssert 0x14033CAA0 (another build of the same source): right about what the function does, not about Debug's exact form.
-struct D2UnitStrc;
+struct UNIT;
 struct D2SkillsTxt { short nSkillId; };
 struct D2SkillStrc
 {
@@ -12,7 +12,7 @@ struct D2SkillStrc
     int nCharges;
 };
 struct D2SkillListStrc { const D2SkillStrc* pFirstSkill; };
-D2SkillListStrc* UNITS_GetSkillList(D2UnitStrc* pUnit);   // 0x00000001409F5D10
+D2SkillListStrc* UNITS_GetSkillList(UNIT* pUnit);   // 0x00000001409F5D10
 void __debugbreak();
 #pragma intrinsic(__debugbreak)
 bool AssertSkill(const bool* pCheck, ...);

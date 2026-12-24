@@ -4,7 +4,7 @@
 // D2Common_GetStateFromStatListEx, which D2R inlines.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2StatListStrc
 {
     unsigned char unk0x00[0x20];
@@ -21,7 +21,7 @@ struct D2StatListExStrc
     D2StatListStrc* pMyStats;
 };
 
-D2StatListExStrc* UNITS_GetStatListEx(D2UnitStrc* pUnit);   // 0x00000001409F4E40
+D2StatListExStrc* UNITS_GetStatListEx(UNIT* pUnit);   // 0x00000001409F4E40
 
 inline D2StatListStrc* D2Common_GetStateFromStatListEx(D2StatListExStrc* pStatListEx, int hUnit)
 {
@@ -52,7 +52,7 @@ inline D2StatListStrc* D2Common_GetStateFromStatListEx(D2StatListExStrc* pStatLi
 }
 
 // 0x0000000140911C30
-D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc* pUnit, int nState)
+D2StatListStrc* STATLIST_GetStatListFromUnitAndState(UNIT* pUnit, int nState)
 {
 #line 2403 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
     D2_ASSERT(((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG))));

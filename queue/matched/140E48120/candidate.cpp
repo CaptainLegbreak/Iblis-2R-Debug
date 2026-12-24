@@ -1,7 +1,7 @@
 // 0x0000000140E48120  D2Game\src\Skills\SkillAss.cpp  (D2R)
 // A skill start function that clears the used skill's first parameter (+0x24) and succeeds; no skill, no start.
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2SkillStrc
 {
@@ -9,10 +9,10 @@ struct D2SkillStrc
     int nParam1;                                     // +0x24
 };
 
-D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc* pUnit);   // 0x00000001409F64E0
+D2SkillStrc* UNITS_GetUsedSkill(UNIT* pUnit);   // 0x00000001409F64E0
 
 // 0x0000000140E48120
-int sub_0000000140E48120(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140E48120(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     D2SkillStrc* pSkill = UNITS_GetUsedSkill(pUnit);
     if (!pSkill)

@@ -4,7 +4,7 @@ typedef unsigned char uint8_t;
 typedef unsigned short uint16_t;
 typedef unsigned int uint32_t;
 struct D2GameStrc;
-struct D2UnitStrc
+struct UNIT
 {
     int nUnitType;                          // 0x00
     uint32_t dwClassId;                     // 0x04
@@ -22,12 +22,12 @@ struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                      // 0x00
     char unk0x08[0x10 - 0x08];
-    D2UnitStrc* pTarget;                    // 0x10
-    D2UnitStrc* pPlayer;                    // 0x18
+    UNIT* pTarget;                    // 0x10
+    UNIT* pPlayer;                    // 0x18
     char unk0x20[0x28 - 0x20];
     unsigned long long nMessage;            // 0x28 (read here as a full 8-byte value, not the 16-bit message id)
 };
-D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140BC9360
+D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, UNIT* pPlayer);   // 0x0000000140BC9360
 struct D2TextHeaderStrc;
 void QUESTS_InitScrollTextChain(D2QuestDataStrc* quest, D2TextHeaderStrc* text, unsigned short npcId, int startIndex);   // 0x0000000140D9F560
 

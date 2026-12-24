@@ -8,7 +8,7 @@ struct D2AllocatorStrc
     virtual void Free(void* pMemory);
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     char _unk0x00[0x38];
     void* p38;                                       // +0x38
@@ -18,7 +18,7 @@ void sub_0000000140A20BB0();
 D2AllocatorStrc* sub_0000000140A20C80();
 
 // 0x00000001409FF360
-void sub_00000001409FF360(D2UnitStrc* pUnit)
+void sub_00000001409FF360(UNIT* pUnit)
 {
     void* pMemory = pUnit->p38;
     if (pMemory)

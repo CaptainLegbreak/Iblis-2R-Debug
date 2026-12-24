@@ -1,18 +1,18 @@
 // Starting point from Iblis-2R, Release 0x1401B8E40 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
-struct D2UnitStrc{char unknown0[0x1BD];unsigned char version;};
+struct UNIT{char unknown0[0x1BD];unsigned char version;};
 struct Record_1401B7560{char unknown0[0x164];short prgSound;};
 Record_1401B7560*sub_000000014038E5C0(unsigned char,int); // 0x000000014038E5C0
-int sub_000000014089F2E0(D2UnitStrc*,int); // 0x000000014089F2E0
+int sub_000000014089F2E0(UNIT*,int); // 0x000000014089F2E0
 void sub_0000000140601530(int,void*,void*,void*,bool); // 0x0000000140601530
 // Exact existing API declarations from matched2008B0/173040; GetCltMissileId and sound stayopaque.
 struct Tables{char unknown0[0x1128];int missileCount;};struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4];
-inline unsigned char Version(D2UnitStrc*u){if(!u)return 0;return u->version;}
+inline unsigned char Version(UNIT*u){if(!u)return 0;return u->version;}
 #line 221 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsEMon.cpp"
 inline int Count(unsigned char v){D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));return g_aDataTables[v].tables->missileCount;}
 // Full primary SkillDesc_004E1FF0.cpp1326 callback identity independently anchored by validated Start46.
 // Current retail version returns after sound; its complete own-target flow has no legacy tail CreateMissileToTarget call.
 // This is an explicit current-version behavior delta, not a claim of empty callee/LTCG elision; no callee body inspected/stubbed.
 // 0x00000001408A8390
-int sub_00000001408A8390(D2UnitStrc*u,int skill,int level){auto version=Version(u);auto record=sub_000000014038E5C0(version,skill);if(!record)return 0;int missile=sub_000000014089F2E0(u,skill);if(missile<0||missile>=Count(version))return 0;const short sound=record->prgSound;if(sound>0)sub_0000000140601530(sound,nullptr,nullptr,nullptr,false);return 1;}
+int sub_00000001408A8390(UNIT*u,int skill,int level){auto version=Version(u);auto record=sub_000000014038E5C0(version,skill);if(!record)return 0;int missile=sub_000000014089F2E0(u,skill);if(missile<0||missile>=Count(version))return 0;const short sound=record->prgSound;if(sound>0)sub_0000000140601530(sound,nullptr,nullptr,nullptr,false);return 1;}

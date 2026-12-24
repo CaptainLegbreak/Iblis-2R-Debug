@@ -3,7 +3,7 @@
 // Adapted from D2MOO (MIT) body-slot lookup; object fields follow the x64 layout.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2InventoryGridInfoStrc;
 
 struct D2InventoryStrc
@@ -14,14 +14,14 @@ struct D2InventoryStrc
 struct D2InventoryGridStrc
 {
     unsigned char pad0000[0x18];
-    D2UnitStrc** ppItems;
+    UNIT** ppItems;
 };
 
 D2InventoryGridStrc* INVENTORY_GetGrid(D2InventoryStrc* hInventory, int nGrid, const D2InventoryGridInfoStrc* pInfo);
 extern D2InventoryGridInfoStrc gBodyLocInventoryGridInfo;
 
 // 0x0000000140A6C8B0
-D2UnitStrc* INVENTORY_GetItemFromBodyLoc(D2InventoryStrc* hInventory, int nBodyLoc)
+UNIT* INVENTORY_GetItemFromBodyLoc(D2InventoryStrc* hInventory, int nBodyLoc)
 {
     if (!hInventory)
     {
@@ -42,7 +42,7 @@ D2UnitStrc* INVENTORY_GetItemFromBodyLoc(D2InventoryStrc* hInventory, int nBodyL
 
     if (D2InventoryGridStrc* pGrid = INVENTORY_GetGrid(hInventory, 0, &gBodyLocInventoryGridInfo))
     {
-        if (D2UnitStrc* pItem = pGrid->ppItems[nBodyLoc])
+        if (UNIT* pItem = pGrid->ppItems[nBodyLoc])
             return pItem;
     }
     return nullptr;

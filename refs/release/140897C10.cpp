@@ -38,7 +38,7 @@ struct D2SkillListStrc
     D2SkillStrc* pUsedSkill;                // 0x18
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
@@ -84,21 +84,21 @@ struct PointI_140244D00
 int sub_0000000140180D60(void* pObject);
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nId);   // 0x000000014038E5C0
 int sub_0000000140AE7590(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nSkillLevel);   // 0x0000000140AE7590
-D2UnitStrc* sub_00000001409F3E10(D2UnitStrc* pUnit);   // 0x00000001409F3E10
+UNIT* sub_00000001409F3E10(UNIT* pUnit);   // 0x00000001409F3E10
 void sub_0000000140181660(void* pRoot, int nX, int nY, int nRange, int nFlags, int (*pfnVisit)(void*, void*), void* pArgs, int nMode);
 int sub_00000001401819F0(Object_00000001401819F0* pObject, Item_00000001401819F0* pItem);
 int sub_00000001401819E0(void* pObject, void* pArgs);
 void sub_0000000140A66210(PointU_140244D00 tFrom, PointU_140244D00 tTo, PointI_140244D00* pStep, unsigned int* pDirection);   // 0x0000000140A66210
 void sub_0000000140225230(Mover_140225230* pThis, float fValue);
 
-inline unsigned char UNITS_GetVersion(D2UnitStrc* pUnit)
+inline unsigned char UNITS_GetVersion(UNIT* pUnit)
 {
     if (!pUnit)
         return 0;
     return pUnit->nDataSet;
 }
 
-inline D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc* pUnit)
+inline D2SkillStrc* UNITS_GetUsedSkill(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     if (!pUnit->pSkills)
@@ -106,12 +106,12 @@ inline D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc* pUnit)
     return pUnit->pSkills->pUsedSkill;
 }
 
-inline int SKILLS_EvaluateSkillFormula(unsigned char nVersion, D2UnitStrc* pUnit, int nCalc, int nSkillId, int nSkillLevel)
+inline int SKILLS_EvaluateSkillFormula(unsigned char nVersion, UNIT* pUnit, int nCalc, int nSkillId, int nSkillLevel)
 {
     return sub_0000000140AE7590(nVersion, reinterpret_cast<Object_1401B5340*>(pUnit), nCalc, nSkillId, nSkillLevel);
 }
 
-inline D2UnitStrc* SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nRange, int* pCount)
+inline UNIT* SKILLS_ScanFindUnit(UNIT* pUnit, int nRange, int* pCount)
 {
     Search_140193010 tSearch;
     tSearch.pFound = nullptr;
@@ -123,17 +123,17 @@ inline D2UnitStrc* SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nRange, int* pCoun
     sub_0000000140181660(pUnit, 0, 0, nRange, 0xA283, (int (*)(void*, void*))sub_00000001401819F0, &tSearch, 0);
     tSearch.pFound = !tSearch.pFound ? tSearch.pFallback : tSearch.pFound;
     *pCount = tSearch.nCount;
-    return static_cast<D2UnitStrc*>(tSearch.pFound);
+    return static_cast<UNIT*>(tSearch.pFound);
 }
 
-inline int SKILLS_ScanCount(D2UnitStrc* pUnit, int nRange)
+inline int SKILLS_ScanCount(UNIT* pUnit, int nRange)
 {
     int nCount = 0;
     sub_0000000140181660(pUnit, 0, 0, nRange, 0xA783, sub_00000001401819E0, &nCount, 0);
     return nCount;
 }
 
-__forceinline int UNITS_GetX(D2UnitStrc* pUnit)
+__forceinline int UNITS_GetX(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -148,7 +148,7 @@ __forceinline int UNITS_GetX(D2UnitStrc* pUnit)
     }
 }
 
-__forceinline int UNITS_GetY(D2UnitStrc* pUnit)
+__forceinline int UNITS_GetY(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -174,7 +174,7 @@ __forceinline void PATH_SetDirectionToPoint(D2PathStrc* pPath, int nX, int nY)
     sub_0000000140225230(reinterpret_cast<Mover_140225230*>(pPath), static_cast<float>(static_cast<unsigned char>(nDirection)));
 }
 
-__forceinline void UNITS_SetDirectionToPoint(D2UnitStrc* pUnit, int nX, int nY)
+__forceinline void UNITS_SetDirectionToPoint(UNIT* pUnit, int nX, int nY)
 {
     D2_ASSERT(pUnit->dwUnitType != 5);
     if (pUnit->pPath)
@@ -182,7 +182,7 @@ __forceinline void UNITS_SetDirectionToPoint(D2UnitStrc* pUnit, int nX, int nY)
 }
 
 // 0x0000000140897C10
-int SKILLS_StartMultiTarget(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_StartMultiTarget(UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const unsigned char nVersion = UNITS_GetVersion(pUnit);
     if (!sub_0000000140180D60(pUnit))
@@ -197,7 +197,7 @@ int SKILLS_StartMultiTarget(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
         return 0;
 
     const int nRange = SKILLS_EvaluateSkillFormula(nVersion, pUnit, pSkillsTxtRecord->auraRange, nSkillId, nSkillLevel);
-    D2UnitStrc* pTarget = sub_00000001409F3E10(pUnit);
+    UNIT* pTarget = sub_00000001409F3E10(pUnit);
     int nCount = 0;
     if (!pTarget)
         pTarget = SKILLS_ScanFindUnit(pUnit, nRange, &nCount);

@@ -23,7 +23,7 @@ struct D2PathStrc
     unsigned short nYOffset;                // 0x04
     unsigned short nYPos;                   // 0x06
     char unk0x08[0x70 - 0x08];
-    struct D2UnitStrc* pTargetUnit;         // 0x70
+    struct UNIT* pTargetUnit;         // 0x70
 };
 struct D2SkillListStrc
 {
@@ -31,7 +31,7 @@ struct D2SkillListStrc
     void* pLeftSkill;                       // 0x08
     void* pRightSkill;                      // 0x10
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
@@ -68,7 +68,7 @@ struct D2AiTickParamStrc
 {
     D2AiControlStrc* pAiControl;            // 0x00
     char unk0x08[0x10 - 0x08];
-    D2UnitStrc* pTarget;                    // 0x10
+    UNIT* pTarget;                    // 0x10
     char unk0x18[0x20 - 0x18];
     int nTargetDistance;                    // 0x20
     int bCombat;                            // 0x24
@@ -79,8 +79,8 @@ struct D2AiTickParamStrc
 struct ModeChange
 {
     int mode;                               // 0x00
-    D2UnitStrc* unit;                       // 0x08
-    D2UnitStrc* target;                     // 0x10
+    UNIT* unit;                       // 0x08
+    UNIT* target;                     // 0x10
     int x, y;                               // 0x18
     unsigned char direction, event;         // 0x20
     unsigned short pad22;
@@ -89,26 +89,26 @@ struct ModeChange
     unsigned short pad2A;
 };
 struct SlotState_14038CB80;
-void sub_00000001409F6540(D2UnitStrc* pUnit, int nSlot, SlotState_14038CB80* pState);   // 0x00000001409F6540
+void sub_00000001409F6540(UNIT* pUnit, int nSlot, SlotState_14038CB80* pState);   // 0x00000001409F6540
 void sub_000000014038C4A0(D2GameStrc* pGame, ModeChange* pChange, int nFlag);
-__forceinline void AITACTICS_ChangeModeAndTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode, D2UnitStrc* pTargetUnit)
+__forceinline void AITACTICS_ChangeModeAndTargetUnit(D2GameStrc* pGame, UNIT* pUnit, int nMode, UNIT* pTargetUnit)
 {
     ModeChange tModeChange;
     sub_00000001409F6540(pUnit, nMode, (SlotState_14038CB80*)&tModeChange);
     tModeChange.target = pTargetUnit;
     sub_000000014038C4A0(pGame, &tModeChange, 1);
 }
-int AITACTICS_WalkCloseToUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nMaxDistance);   // 0x0000000140CC8570
-inline int AIUTIL_IsGettingHit(D2UnitStrc* pUnit)
+int AITACTICS_WalkCloseToUnit(D2GameStrc* pGame, UNIT* pUnit, unsigned char nMaxDistance);   // 0x0000000140CC8570
+inline int AIUTIL_IsGettingHit(UNIT* pUnit)
 {
     if (pUnit->dwUnitType != 1 || !pUnit->pMonsterData)
         return 0;
     const int nAiState = pUnit->pMonsterData->nState;
     return nAiState == 3 || nAiState == 19;
 }
-D2UnitStrc* sub_0000000140C99C80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x0000000140C99C80
+UNIT* sub_0000000140C99C80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x0000000140C99C80
 // Argument 0 of 0x1402EEED0 is never read, so the link dropped it, and what the original passed is not known: the nullptr stands for it.
-void sub_00000001402EEED0(void* pGame, D2UnitStrc* pUnit);
+void sub_00000001402EEED0(void* pGame, UNIT* pUnit);
 struct AiCommand
 {
     AiCommand* pNext;                       // 0x00
@@ -128,16 +128,16 @@ inline unsigned int AI_RollSeed(D2SeedStrc* pSeed)
     pSeed->nLowSeed = (unsigned int)nSeed;
     return (unsigned int)nSeed;
 }
-inline unsigned int AI_RollUnitSeed(D2UnitStrc* pUnit)
+inline unsigned int AI_RollUnitSeed(UNIT* pUnit)
 {
     return AI_RollSeed(&pUnit->pSeed);
 }
-inline int AI_RollPercentage(D2UnitStrc* pUnit)
+inline int AI_RollPercentage(UNIT* pUnit)
 {
     return AI_RollSeed(&pUnit->pSeed) % 100;
 }
-int sub_00000001403D4F30(void* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned char nMaxDistance, int bDeleteEvent);
-inline AiCommand* AIGENERAL_GetCurrentAiCommandFromUnit(D2UnitStrc* pUnit)
+int sub_00000001403D4F30(void* pGame, UNIT* pUnit, UNIT* pTarget, unsigned char nMaxDistance, int bDeleteEvent);
+inline AiCommand* AIGENERAL_GetCurrentAiCommandFromUnit(UNIT* pUnit)
 {
     if (pUnit->dwUnitType != 1 || !pUnit->pMonsterData || !pUnit->pMonsterData->pAiControl)
         return nullptr;
@@ -146,11 +146,11 @@ inline AiCommand* AIGENERAL_GetCurrentAiCommandFromUnit(D2UnitStrc* pUnit)
 
 // AITHINK_Fn014_QuillRat: shoots when a neighbour calls or something hits it, bites in combat, and keeps its distance.
 // 0x0000000140EBC170
-void sub_0000000140EBC170(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
+void sub_0000000140EBC170(D2GameStrc* pGame, UNIT* pUnit, D2AiTickParamStrc* pAiTickParam)
 {
     const int nDistance = pAiTickParam->nTargetDistance;
     const int bCombat = pAiTickParam->bCombat;
-    D2UnitStrc* pTarget = pAiTickParam->pTarget;
+    UNIT* pTarget = pAiTickParam->pTarget;
 #line 1071 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink2.cpp"
     D2_ASSERT(ptCmd->eCmd == CMD_ATTACK);
     D2MonStatsTxt* pMonStatsTxt = pAiTickParam->pMonstatsTxt;

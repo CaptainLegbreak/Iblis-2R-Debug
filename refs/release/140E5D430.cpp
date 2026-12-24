@@ -7,7 +7,7 @@
 #include "D2Assert.h"
 
 struct D2DynamicPathStrc;
-struct D2ActiveRoomStrc;
+struct ROOM;
 
 struct D2GameStrc
 {
@@ -22,7 +22,7 @@ struct JumpStaticPathView
     int nY;                                          // +0x14
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     unsigned int dwUnitType;                         // +0x00
     unsigned int classId;int id;unsigned char pad000C[0x2c];
@@ -164,30 +164,30 @@ static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 
 
 
-struct D2DynamicPathStrc{char gap[2];unsigned short x;char gap4[2];unsigned short y;char gap8[8];unsigned short firstX,firstY;char gap14[0x5c];D2UnitStrc*target;};
+struct D2DynamicPathStrc{char gap[2];unsigned short x;char gap4[2];unsigned short y;char gap8[8];unsigned short firstX,firstY;char gap14[0x5c];UNIT*target;};
 struct SkillList{char gap[0x18];D2SkillStrc*used;};
 struct Stats{char gap[0x1c];int flags;};
 struct Tables{char gap[0x298];int count;};struct D2DataTablesSlotStrc{Tables*t;void*other;};
 extern D2DataTablesSlotStrc g_aDataTables[];
-void Validate(D2GameStrc*,D2UnitStrc*); // 0x0000000140C9B350
-__forceinline unsigned char DataSet(D2UnitStrc*u){D2_ASSERT(u);if(u)return u->version;return 0;}
+void Validate(D2GameStrc*,UNIT*); // 0x0000000140C9B350
+__forceinline unsigned char DataSet(UNIT*u){D2_ASSERT(u);if(u)return u->version;return 0;}
 __forceinline int Count(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].t->count;}
 
 void* SKILLS_GetSkillsTxtRecord(unsigned char nItemsTxtVersion, int nSkill);   // 0x000000014038E5C0
-__forceinline int UNITS_GetUnitType(D2UnitStrc*u){if(!u)return 6;return u->dwUnitType;}
-__forceinline D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc*u){D2_ASSERT(u);return u->skills?u->skills->used:nullptr;}
-__forceinline D2DynamicPathStrc* sub_000000014034AE80(D2UnitStrc*u){D2_ASSERT(u);D2_ASSERT(UNITS_GetUnitType(u)!=5);return u->pDynamicPath;}
+__forceinline int UnitGetType(UNIT*u){if(!u)return 6;return u->dwUnitType;}
+__forceinline D2SkillStrc* UNITS_GetUsedSkill(UNIT*u){D2_ASSERT(u);return u->skills?u->skills->used:nullptr;}
+__forceinline D2DynamicPathStrc* sub_000000014034AE80(UNIT*u){D2_ASSERT(u);D2_ASSERT(UnitGetType(u)!=5);return u->pDynamicPath;}
 // non-original: internal predicate view of actual StateCheck mask consumed only in a condition; no public callee contract changed.
-__forceinline bool STATES_CheckState(D2UnitStrc*u,int state){switch(UNITS_GetUnitType(u)){case 0:case 1:case 3:if(state>=0&&state<Count(DataSet(u))){auto s=u->stats;return s&&s->flags<0&&(reinterpret_cast<unsigned*>(reinterpret_cast<unsigned char*>(s)+0xAF0)[state>>5]&(1u<<(state&31)))!=0;}}return 0;}
-__forceinline D2UnitStrc* SKILLS_GetTargetUnit(D2GameStrc*g,D2UnitStrc*u){Validate(g,u);D2_ASSERT(u);D2_ASSERT(u->dwUnitType!=5);auto p=u->pDynamicPath;if(!p)return nullptr;/* non-original Win64 identity representation, no extra reads/tagged assumptions. */ auto word=reinterpret_cast<unsigned long long>(p->target);return reinterpret_cast<D2UnitStrc*>(word!=reinterpret_cast<unsigned long long>(u)?word:0);}
-int UNITS_GetPathTargetX(D2UnitStrc* pUnit);   // 0x0000000140391D20
-int UNITS_GetPathTargetY(D2UnitStrc* pUnit);
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140A80530
-int SKILLS_GetToHitFactor(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x00000001409D68B0
+__forceinline bool STATES_CheckState(UNIT*u,int state){switch(UnitGetType(u)){case 0:case 1:case 3:if(state>=0&&state<Count(DataSet(u))){auto s=u->stats;return s&&s->flags<0&&(reinterpret_cast<unsigned*>(reinterpret_cast<unsigned char*>(s)+0xAF0)[state>>5]&(1u<<(state&31)))!=0;}}return 0;}
+__forceinline UNIT* SKILLS_GetTargetUnit(D2GameStrc*g,UNIT*u){Validate(g,u);D2_ASSERT(u);D2_ASSERT(u->dwUnitType!=5);auto p=u->pDynamicPath;if(!p)return nullptr;/* non-original Win64 identity representation, no extra reads/tagged assumptions. */ auto word=reinterpret_cast<unsigned long long>(p->target);return reinterpret_cast<UNIT*>(word!=reinterpret_cast<unsigned long long>(u)?word:0);}
+int UNITS_GetPathTargetX(UNIT* pUnit);   // 0x0000000140391D20
+int UNITS_GetPathTargetY(UNIT* pUnit);
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM* pRoom, int nX, int nY);   // 0x0000000140A80530
+int SKILLS_GetToHitFactor(UNIT* pUnit, int nSkillId, int nSkillLevel);   // 0x00000001409D68B0
 struct GamePrefix;
-unsigned short SUNITDMG_GetResultFlags(GamePrefix* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);
-int sub_0000000140AE7590(unsigned char nItemsTxtVersion, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+unsigned short SUNITDMG_GetResultFlags(GamePrefix* pGame, UNIT* pAttacker, UNIT* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);
+int sub_0000000140AE7590(unsigned char nItemsTxtVersion, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
 struct Unit;
 struct Damage_140369EF0;
 int sub_0000000140369EF0(Unit* pUnit, Damage_140369EF0* pDamage, int nSkill, int nLevel);
@@ -195,15 +195,15 @@ struct Game;
 struct Damage;
 void SUNITDMG_AllocCombat(Game* game,Unit* attacker,Unit* target,Damage* damage,unsigned char flag);
 
-__forceinline int UNITS_GetUnitId(D2UnitStrc*u,const char*,int){D2_ASSERT(u);return u->id;}
-int PATH_GetUnitCollisionPattern(D2UnitStrc* pUnit);
-void COLLISION_SetMaskWithPattern(D2ActiveRoomStrc* pRoom, int nX, int nY, int nCollisionPattern, int nCollisionMask);
-void SUNIT_SetUninterruptable(D2UnitStrc* pUnit, int bSetUninterruptable);   // 0x0000000140C9DDD0
+__forceinline int UNITS_GetUnitId(UNIT*u,const char*,int){D2_ASSERT(u);return u->id;}
+int PATH_GetUnitCollisionPattern(UNIT* pUnit);
+void COLLISION_SetMaskWithPattern(ROOM* pRoom, int nX, int nY, int nCollisionPattern, int nCollisionMask);
+void SUNIT_SetUninterruptable(UNIT* pUnit, int bSetUninterruptable);   // 0x0000000140C9DDD0
 __forceinline void SKILLS_SetFlags(D2SkillStrc*s,int value){D2_ASSERT(s);s->flags=value;}
 __forceinline int PATH_GetXPosition(D2DynamicPathStrc*p){D2_ASSERT(p);return p->x;}
 __forceinline int PATH_GetYPosition(D2DynamicPathStrc*p){D2_ASSERT(p);return p->y;}
 
-inline int UNITS_GetClientX(const D2UnitStrc* pUnit)
+inline int UNITS_GetClientX(const UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     switch (static_cast<int>(pUnit->dwUnitType))
@@ -217,7 +217,7 @@ inline int UNITS_GetClientX(const D2UnitStrc* pUnit)
     }
 }
 
-inline int UNITS_GetClientY(const D2UnitStrc* pUnit)
+inline int UNITS_GetClientY(const UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     switch (static_cast<int>(pUnit->dwUnitType))
@@ -232,7 +232,7 @@ inline int UNITS_GetClientY(const D2UnitStrc* pUnit)
 }
 
 // 0x0000000140E5D430
-int SKILLS_SrvSt47_Jump(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvSt47_Jump(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = (const D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pGame->nItemsTxtVersion, nSkillId);
     if (!pSkillsTxtRecord)
@@ -256,7 +256,7 @@ int SKILLS_SrvSt47_Jump(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int 
         return 0;
     }
 
-    D2UnitStrc* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
     int nX;
     int nY;
     if (!pTarget)
@@ -273,7 +273,7 @@ int SKILLS_SrvSt47_Jump(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int 
         nY = 2 * nTargetY - UNITS_GetClientY(pUnit);
     }
 
-    D2ActiveRoomStrc* pRoom = COLLISION_GetRoomBySubTileCoordinates(UNITS_GetRoom(pUnit), nX, nY);
+    ROOM* pRoom = COLLISION_GetRoomBySubTileCoordinates(UNITS_GetRoom(pUnit), nX, nY);
     if (!pRoom)
     {
         return 0;
@@ -297,7 +297,7 @@ int SKILLS_SrvSt47_Jump(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int 
         }
 
         SUNITDMG_AllocCombat((Game*)pGame, (Unit*)pUnit, (Unit*)pTarget, (Damage*)&damage, 0x80);
-        pSkill->nTargetType = UNITS_GetUnitType(pTarget);
+        pSkill->nTargetType = UnitGetType(pTarget);
         pSkill->nTargetGUID = UNITS_GetUnitId(pTarget, __FILE__, __LINE__);
     }
     else

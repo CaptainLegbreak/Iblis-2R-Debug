@@ -8,7 +8,7 @@ enum D2UnitType
     UNIT_PLAYER = 0
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;
     unsigned char padding[0x10 - sizeof(int)];
@@ -16,7 +16,7 @@ struct D2UnitStrc
 };
 
 // 0x00000001409F37A0
-D2PlayerDataStrc* UNITS_GetPlayerData(D2UnitStrc* ptUnit)
+D2PlayerDataStrc* UNITS_GetPlayerData(UNIT* ptUnit)
 {
 #line 4664 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(ptUnit);

@@ -5,8 +5,8 @@
 // fire wall missiles perpendicular to the caster's line to the target, with the wall's duration from dwCalc[0].
 #include "D2Assert.h"
 
-struct D2UnitStrc;struct MissileData{char gap[0x30];int step;};struct D2DynamicPathStrc{unsigned short unused,x,unused4,y;char gap8[0x68];D2UnitStrc*target;};
-struct D2ActiveRoomStrc;
+struct UNIT;struct MissileData{char gap[0x30];int step;};struct D2DynamicPathStrc{unsigned short unused,x,unused4,y;char gap8[0x68];UNIT*target;};
+struct ROOM;
 
 struct StaticPath32Prefix
 {
@@ -15,7 +15,7 @@ struct StaticPath32Prefix
     int nY;                                          // +0x14
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // +0x00
     char gap4[0xC];MissileData*data;char gap18[0x20];
@@ -50,9 +50,9 @@ struct D2DataTables
 struct D2MissileStrc
 {
     unsigned int dwFlags;                            // +0x00
-    D2UnitStrc* pOwner;                              // +0x08
-    D2UnitStrc* pOrigin;                             // +0x10
-    D2UnitStrc* pTarget;                             // +0x18
+    UNIT* pOwner;                              // +0x08
+    UNIT* pOrigin;                             // +0x10
+    UNIT* pTarget;                             // +0x18
     int nMissile;                                    // +0x20
     int nX;                                          // +0x24
     int nY;                                          // +0x28
@@ -76,12 +76,12 @@ Record_1401B7560* SKILLS_GetSkillsTxtRecord(unsigned char version, int nSkill); 
 
 struct Object_1401B5340;
 int sub_0000000140AE7590(unsigned char version, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-D2UnitStrc* Create(D2GameStrc*, D2MissileStrc*);   // 0x0000000140DDB8E0
+UNIT* Create(D2GameStrc*, D2MissileStrc*);   // 0x0000000140DDB8E0
 
 struct Tables{char gap[0x1128];int count;};struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4];
 __forceinline int Count(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].tables->count;}
-__forceinline int CLIENTS_GetUnitX(const D2UnitStrc* pUnit)
+__forceinline int CLIENTS_GetUnitX(const UNIT* pUnit)
 {
     switch (static_cast<int>(pUnit->dwUnitType))
     {
@@ -94,7 +94,7 @@ __forceinline int CLIENTS_GetUnitX(const D2UnitStrc* pUnit)
     }
 }
 
-__forceinline int CLIENTS_GetUnitY(const D2UnitStrc* pUnit)
+__forceinline int CLIENTS_GetUnitY(const UNIT* pUnit)
 {
     switch (static_cast<int>(pUnit->dwUnitType))
     {
@@ -107,24 +107,24 @@ __forceinline int CLIENTS_GetUnitY(const D2UnitStrc* pUnit)
     }
 }
 
-typedef int (*QUESTUNITITERATE)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
+typedef int (*QUESTUNITITERATE)(D2GameStrc* pGame, UNIT* pUnit, void* pData);
 inline int sub_00000001401B89A0_GetMissilesTxtCount(unsigned char v){return Count(v);}
-struct Level{char gap[0x1F8];int id;};struct Drlg{char gap[0x90];Level*level;};struct D2ActiveRoomStrc{char gap[0x18];Drlg*drlg;};
-inline int sub_00000001402F0750(D2ActiveRoomStrc*r){if(!r)return 0;switch(r->drlg->level->id){case 1:case 40:case 75:case 103:case 109:return 1;default:return 0;}}
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-int UNITS_GetPathTargetX(D2UnitStrc* pUnit);   // 0x0000000140391D20
-int UNITS_GetPathTargetY(D2UnitStrc* pUnit);
-D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140A80530
-__forceinline void sub_00000001403BD8A0(D2UnitStrc*u,int n){if(u&&u->dwUnitType==3){auto d=u->data;if(d){auto p=reinterpret_cast<int*>(reinterpret_cast<unsigned long long>(d)+0x30);if(p)*p=n;}}}
-int sub_0000000140BF76F0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMissileId);   // 0x0000000140BF76F0
-void Validate(D2GameStrc*,D2UnitStrc*); // 0x0000000140C9B350
+struct Level{char gap[0x1F8];int id;};struct Drlg{char gap[0x90];Level*level;};struct ROOM{char gap[0x18];Drlg*drlg;};
+inline int sub_00000001402F0750(ROOM*r){if(!r)return 0;switch(r->drlg->level->id){case 1:case 40:case 75:case 103:case 109:return 1;default:return 0;}}
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+int UNITS_GetPathTargetX(UNIT* pUnit);   // 0x0000000140391D20
+int UNITS_GetPathTargetY(UNIT* pUnit);
+ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM* pRoom, int nX, int nY);   // 0x0000000140A80530
+__forceinline void sub_00000001403BD8A0(UNIT*u,int n){if(u&&u->dwUnitType==3){auto d=u->data;if(d){auto p=reinterpret_cast<int*>(reinterpret_cast<unsigned long long>(d)+0x30);if(p)*p=n;}}}
+int sub_0000000140BF76F0(D2GameStrc* pGame, UNIT* pUnit, int nMissileId);   // 0x0000000140BF76F0
+void Validate(D2GameStrc*,UNIT*); // 0x0000000140C9B350
 // Non-original Win64 uintptr identity equality, no tags/extra accesses, same source pointer predicate.
-__forceinline D2UnitStrc* SKILLS_GetTargetUnit(D2GameStrc*g,D2UnitStrc*u){Validate(g,u);D2_ASSERT(u);D2_ASSERT(u->dwUnitType!=5);auto p=u->pDynamicPath;if(!p)return nullptr;auto word=reinterpret_cast<unsigned long long>(p->target);return reinterpret_cast<D2UnitStrc*>(word!=reinterpret_cast<unsigned long long>(u)?word:0);}
-D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nType, void* pArg, QUESTUNITITERATE pfIterate);   // 0x0000000140DA0340
-int sub_0000000140E22F10(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x0000000140E22F10
+__forceinline UNIT* SKILLS_GetTargetUnit(D2GameStrc*g,UNIT*u){Validate(g,u);D2_ASSERT(u);D2_ASSERT(u->dwUnitType!=5);auto p=u->pDynamicPath;if(!p)return nullptr;auto word=reinterpret_cast<unsigned long long>(p->target);return reinterpret_cast<UNIT*>(word!=reinterpret_cast<unsigned long long>(u)?word:0);}
+UNIT* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nType, void* pArg, QUESTUNITITERATE pfIterate);   // 0x0000000140DA0340
+int sub_0000000140E22F10(D2GameStrc* pGame, UNIT* pUnit, void* pData);   // 0x0000000140E22F10
 
 // 0x0000000140E1FA20
-int SKILLS_SrvDo024_FireWall(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo024_FireWall(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     unsigned char const tArg1 = pGame->nItemsTxtVersion;
     const D2SkillsTxt* pSkillsTxtRecord = (const D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(tArg1, nSkillId);
@@ -139,7 +139,7 @@ int SKILLS_SrvDo024_FireWall(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId,
         return 0;
     }
 
-    D2UnitStrc* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
     int nX = 0;
     int nY = 0;
     if (pTarget)
@@ -158,7 +158,7 @@ int SKILLS_SrvDo024_FireWall(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId,
         return 0;
     }
 
-    D2ActiveRoomStrc* const pRoom = UNITS_GetRoom(pUnit);
+    ROOM* const pRoom = UNITS_GetRoom(pUnit);
     if (sub_00000001402F0750(COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY)))
     {
         return 0;
@@ -184,7 +184,7 @@ int SKILLS_SrvDo024_FireWall(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId,
 
     missileParams.nTargetX = nX - nDiffY;
     missileParams.nTargetY = nY + nDiffX;
-    D2UnitStrc* pMissile = Create(pGame, &missileParams);
+    UNIT* pMissile = Create(pGame, &missileParams);
     if (pMissile)
     {
         sub_00000001403BD8A0(pMissile, nFrames);

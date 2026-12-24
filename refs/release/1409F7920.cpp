@@ -3,15 +3,15 @@
 // From D2MOO's UNITS_ResetRoom (1.14d 0x00620B50); D2R also clears a byte of players and monsters.
 #include "D2Assert.h"
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2DynamicPathStrc;
 
 struct D2StaticPathStrc
 {
-    D2ActiveRoomStrc* pRoom;
+    ROOM* pRoom;
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;
     char _unk0x04[0x34];
@@ -26,10 +26,10 @@ struct D2UnitStrc
     unsigned int dwFlags;
 };
 
-void PATH_SetRoom(D2DynamicPathStrc* pDynamicPath, D2ActiveRoomStrc* pRoom);
+void PATH_SetRoom(D2DynamicPathStrc* pDynamicPath, ROOM* pRoom);
 
 // 0x00000001409F7920
-void UNITS_ResetRoom(D2UnitStrc* hUnit)
+void UNITS_ResetRoom(UNIT* hUnit)
 {
 #line 2143 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(hUnit);

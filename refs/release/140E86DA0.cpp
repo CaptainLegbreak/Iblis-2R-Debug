@@ -4,7 +4,7 @@
 // schedules its end (event 1 after the opening animation, objects.txt FrameCnt1 >> 8), then asserts it left mode 0.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2GameStrc
 {
@@ -23,16 +23,16 @@ struct D2ObjectsTxt
 struct D2ObjOperateFnStrc
 {
     D2GameStrc* pGame;                               // +0x00
-    D2UnitStrc* hObject;                             // +0x08
-    D2UnitStrc* hPlayer;                             // +0x10
+    UNIT* hObject;                             // +0x08
+    UNIT* hPlayer;                             // +0x10
     void* pSeed;                                     // +0x18
     int nObjectIdx;                                  // +0x20
 };
 
-unsigned int UNITS_GetUnitMode(const D2UnitStrc* pUnit);   // 0x00000001409F3EF0
-void UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode);   // 0x00000001409F82D0
+unsigned int UNITS_GetUnitMode(const UNIT* pUnit);   // 0x00000001409F3EF0
+void UNITS_ChangeAnimMode(UNIT* pUnit, int nMode);   // 0x00000001409F82D0
 const D2ObjectsTxt* DATATBLS_GetObjectsTxtRecord(unsigned char nDataFlag, int nObjectId);
-void EVENT_SetEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, int nExpireFrame, int nCustomId, int nCustomParam, int nUnk);   // 0x0000000140C945D0
+void EVENT_SetEvent(D2GameStrc* pGame, UNIT* pUnit, int nEventType, int nExpireFrame, int nCustomId, int nCustomParam, int nUnk);   // 0x0000000140C945D0
 
 // 0x0000000140E86DA0
 int sub_0000000140E86DA0(D2ObjOperateFnStrc* pOp, int nOperate)

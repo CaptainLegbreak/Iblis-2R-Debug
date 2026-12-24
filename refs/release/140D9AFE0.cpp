@@ -4,10 +4,10 @@
 struct D2ItemDataStrc;
 struct D2MonsterDataStrc;
 struct RefCount_140236970;
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2DrlgActStrc;
 struct D2QuestDataStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2TextHeaderStrc;
 struct D2ClientStrc;
 
@@ -24,12 +24,12 @@ struct D2DynamicPathStrc
     char p004[0x2];
     unsigned short wPosY;                   // 0x006
     char p008[0x18];
-    D2ActiveRoomStrc* pRoom;                // 0x020
+    ROOM* pRoom;                // 0x020
 };
 
 struct D2StaticPathStrc
 {
-    D2ActiveRoomStrc* pRoom;                // 0x000
+    ROOM* pRoom;                // 0x000
     char p008[0x8];
     D2CoordStrc tCoord;                     // 0x010
 };
@@ -74,11 +74,11 @@ struct D2GameStrc
     char p198[0x2040];
     D2QuestInfoStrc* pQuestControl;         // 0x21D8
     char p21E0[0x50];
-    D2UnitStrc* pPlayerList[128];           // 0x2230
-    D2UnitStrc* pMonsterList[128];          // 0x2630
-    D2UnitStrc* pObjectList[128];           // 0x2A30
-    D2UnitStrc* pItemList[128];             // 0x2E30
-    D2UnitStrc* pMissileList[128];          // 0x3230
+    UNIT* pPlayerList[128];           // 0x2230
+    UNIT* pMonsterList[128];          // 0x2630
+    UNIT* pObjectList[128];           // 0x2A30
+    UNIT* pItemList[128];             // 0x2E30
+    UNIT* pMissileList[128];          // 0x3230
 };
 
 struct D2PlayerDataStrc
@@ -89,7 +89,7 @@ struct D2PlayerDataStrc
     D2ClientStrc* pClient;                  // 0x0F0
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -116,7 +116,7 @@ struct D2UnitStrc
     char p0A8[0xA];
     unsigned short nSoundId;                // 0x0B2
     char p0B4[0x4];
-    D2UnitStrc* pSoundSync;                 // 0x0B8
+    UNIT* pSoundSync;                 // 0x0B8
     char p0C0[0x18];
     D2GameStrc* pUnkD8;                     // 0x0D8
     char p0E0[0x38];
@@ -125,16 +125,16 @@ struct D2UnitStrc
     unsigned int dwFlagEx;                  // 0x124
     unsigned int dwFlags128;                // 0x128
     char p12C[0x2C];
-    D2UnitStrc* pListNext;                  // 0x158
-    D2UnitStrc* pRoomNext;                  // 0x160
+    UNIT* pListNext;                  // 0x158
+    UNIT* pRoomNext;                  // 0x160
 };
 
 struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                      // 0x000
     char p008[0x8];
-    D2UnitStrc* pTarget;                    // 0x010
-    D2UnitStrc* pPlayer;                    // 0x018
+    UNIT* pTarget;                    // 0x010
+    UNIT* pPlayer;                    // 0x018
     char p020[0x8];
     union
     {
@@ -175,9 +175,9 @@ struct D2QuestDataStrc
     D2QuestDataStrc* next;                  // 0x310
 };
 
-D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140BC9360
-Inventory* sub_0000000140236970(D2UnitStrc* pUnit);
-D2UnitStrc* ITEMS_FindQuestItemInInventory(Inventory* pInventory, unsigned int dwCode, unsigned char nDifficulty);   // 0x0000000140C087C0
+D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, UNIT* pPlayer);   // 0x0000000140BC9360
+Inventory* sub_0000000140236970(UNIT* pUnit);
+UNIT* ITEMS_FindQuestItemInInventory(Inventory* pInventory, unsigned int dwCode, unsigned char nDifficulty);   // 0x0000000140C087C0
 
 
 const unsigned int g_dwBitMasks[32] =
@@ -201,14 +201,14 @@ inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, i
     return (pQuestFlags->pBuffer[nBit >> 3] & g_dwBitMasks[nBit & 7]) != 0;
 }
 
-inline unsigned int UNITS_GetClassId(D2UnitStrc* pUnit)
+inline unsigned int UNITS_GetClassId(UNIT* pUnit)
 {
     if (!pUnit)
         return -1;
     return pUnit->dwClassId;
 }
 
-inline D2UnitStrc* ITEMS_FindQuestItem(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned int dwCode)
+inline UNIT* ITEMS_FindQuestItem(D2GameStrc* pGame, UNIT* pPlayer, unsigned int dwCode)
 {
     const unsigned char nDifficulty = pGame->nSlot;
     Inventory* pInventory = sub_0000000140236970(pPlayer);
@@ -253,14 +253,14 @@ struct D2Act5Quest5Strc
 
 D2ObjectsTxt* sub_0000000140A82780(unsigned char nVersion, unsigned int nId);   // 0x0000000140A82780
 
-inline unsigned int UNITS_GetAnimMode(D2UnitStrc* pUnit)
+inline unsigned int UNITS_GetAnimMode(UNIT* pUnit)
 {
     return pUnit ? pUnit->mode : 0;
 }
 
 // Tells whether a quest object may answer a player with the text of the given string.
 // 0x0000000140D9AFE0
-bool sub_0000000140D9AFE0(D2GameStrc* pGame, D2UnitStrc* pObject, D2UnitStrc* pPlayer, int nStringId)
+bool sub_0000000140D9AFE0(D2GameStrc* pGame, UNIT* pObject, UNIT* pPlayer, int nStringId)
 {
     D2ObjectsTxt* pRecord = sub_0000000140A82780(pGame->nItemsTxtVersion, UNITS_GetClassId(pObject));
     switch (nStringId)

@@ -1,17 +1,17 @@
 // Starting point from Iblis-Resurrected, ReleaseAssert 0x1403D5230 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2StatListStrc;
 
-D2StatListStrc* sub_0000000140912D10(D2UnitStrc* pUnit, int nState, unsigned int nFlags); // 0x0000000140912D10
-void STATLIST_MergeStatLists(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bType); // 0x0000000140911120
+D2StatListStrc* sub_0000000140912D10(UNIT* pUnit, int nState, unsigned int nFlags); // 0x0000000140912D10
+void STATLIST_MergeStatLists(UNIT* pUnit, D2StatListStrc* pStatList, int bType); // 0x0000000140911120
 void STATLIST_SetState(D2StatListStrc* list, int state);
 D2StatListStrc* STATLIST_AllocStatList(unsigned int nFlags, unsigned int dwTimeout, int nUnitType, int nUnitGUID);
-int UNITS_GetUnitId(D2UnitStrc* pUnit, const char*, int); // 0x00000001409F3D30
+int UNITS_GetUnitId(UNIT* pUnit, const char*, int); // 0x00000001409F3D30
 
 // 0x0000000140B1D160
-D2StatListStrc* ITEMMODS_GetOrCreateStatList(D2UnitStrc* pOwner, D2UnitStrc* hItem, int nState, unsigned int nFlags)
+D2StatListStrc* ITEMMODS_GetOrCreateStatList(UNIT* pOwner, UNIT* hItem, int nState, unsigned int nFlags)
 {
     D2StatListStrc* hStatsList;
     if (pOwner)

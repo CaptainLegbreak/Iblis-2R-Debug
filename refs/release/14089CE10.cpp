@@ -34,7 +34,7 @@ struct D2StaticPathStrc
     D2CoordStrc tGameCoords;                // 0x10
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char _unk0x04[0x38 - 0x04];
@@ -52,9 +52,9 @@ struct D2UnitStrc
 struct D2MissileStrc
 {
     unsigned int dwFlags;                   // 0x00
-    D2UnitStrc* pOwner;                     // 0x08
-    D2UnitStrc* pOrigin;                    // 0x10
-    D2UnitStrc* pTarget;                    // 0x18
+    UNIT* pOwner;                     // 0x08
+    UNIT* pOrigin;                    // 0x10
+    UNIT* pTarget;                    // 0x18
     int nMissile;                           // 0x20
     int nX;                                 // 0x24
     int nY;                                 // 0x28
@@ -75,15 +75,15 @@ struct D2MissileStrc
 
 struct Registry_140244490;
 
-int sub_0000000140704960(D2UnitStrc* pUnit, int* pX, int* pY);   // 0x0000000140704960
-D2UnitStrc* sub_0000000140704FD0(D2UnitStrc* pUnit, int nMissile, int nSkill, int nLevel, int nCastId);   // 0x0000000140704FD0
-D2UnitStrc* sub_000000014061AB90(D2MissileStrc* pMissile, int nValue);   // 0x000000014061AB90
+int sub_0000000140704960(UNIT* pUnit, int* pX, int* pY);   // 0x0000000140704960
+UNIT* sub_0000000140704FD0(UNIT* pUnit, int nMissile, int nSkill, int nLevel, int nCastId);   // 0x0000000140704FD0
+UNIT* sub_000000014061AB90(D2MissileStrc* pMissile, int nValue);   // 0x000000014061AB90
 Registry_140244490* sub_0000000140A2E750();   // 0x0000000140A2E750
 void sub_00000001403A02E0(char* pTarget, const void* pEvent);   // 0x00000001403A02E0
 
 struct UnitEvent_1401BEE50
 {
-    D2UnitStrc* pUnit;                      // 0x00
+    UNIT* pUnit;                      // 0x00
 };
 
 // The helpers defined inline have no call here: the link inlined them (bodies after Iblis-Codex).
@@ -99,7 +99,7 @@ inline int PATH_GetYPosition(D2DynamicPathStrc* pPath)
     return pPath->wPosY;
 }
 
-inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+inline int UNITS_GetXPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -116,7 +116,7 @@ inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
     }
 }
 
-inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+inline int UNITS_GetYPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -133,7 +133,7 @@ inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
     }
 }
 
-__forceinline D2DynamicPathStrc* UNITS_GetDynamicPath(D2UnitStrc* pUnit)
+__forceinline D2DynamicPathStrc* UNITS_GetDynamicPath(UNIT* pUnit)
 {
     D2_ASSERT(pUnit->dwUnitType != UNIT_TILE);
     return pUnit->pDynamicPath;
@@ -154,7 +154,7 @@ inline void PATH_SetRotateFlag(D2DynamicPathStrc* pPath, int bReset)
     }
 }
 
-__forceinline void UNITS_SetAnimationSpeed(D2UnitStrc* pUnit, int nSpeed)
+__forceinline void UNITS_SetAnimationSpeed(UNIT* pUnit, int nSpeed)
 {
     const int nPositive = nSpeed > 0 ? nSpeed : 0;
     const int nMax = 0x7FFF;
@@ -169,7 +169,7 @@ __forceinline void UNITS_SetAnimationSpeed(D2UnitStrc* pUnit, int nSpeed)
     sub_00000001403A02E0(reinterpret_cast<char*>(pRegistry) + 0x168, &tEvent);
 }
 
-inline int UNITS_GetCastId(D2UnitStrc* pUnit)
+inline int UNITS_GetCastId(UNIT* pUnit)
 {
     if (!pUnit)
     {
@@ -181,7 +181,7 @@ inline int UNITS_GetCastId(D2UnitStrc* pUnit)
 // Throws nCount missiles from a unit at its target, the first one straight at it when bFirst is set.
 // After Iblis-Codex's SKILLDESC_CreateMissileVolley.
 // 0x000000014089CE10
-int SKILLDESC_CreateMissileVolley(D2UnitStrc* pUnit, int nCount, int nMissile, int nSkill, int nLevel, int nSpeed, int bFirst, int bClearPathFlag)
+int SKILLDESC_CreateMissileVolley(UNIT* pUnit, int nCount, int nMissile, int nSkill, int nLevel, int nSpeed, int bFirst, int bClearPathFlag)
 {
     int nTargetX;
     int nTargetY;
@@ -193,7 +193,7 @@ int SKILLDESC_CreateMissileVolley(D2UnitStrc* pUnit, int nCount, int nMissile, i
     if (bFirst)
     {
         --nCount;
-        D2UnitStrc* pMissile = sub_0000000140704FD0(pUnit, nMissile, nSkill, nLevel, UNITS_GetCastId(pUnit));
+        UNIT* pMissile = sub_0000000140704FD0(pUnit, nMissile, nSkill, nLevel, UNITS_GetCastId(pUnit));
         if (pMissile)
         {
             if (bClearPathFlag)
@@ -224,7 +224,7 @@ int SKILLDESC_CreateMissileVolley(D2UnitStrc* pUnit, int nCount, int nMissile, i
     for (int i = 0; i < nCount; ++i)
     {
         tRequest.nInitArg = i;
-        D2UnitStrc* pMissile = sub_000000014061AB90(&tRequest, 0);
+        UNIT* pMissile = sub_000000014061AB90(&tRequest, 0);
         if (pMissile)
         {
             if (bClearPathFlag)

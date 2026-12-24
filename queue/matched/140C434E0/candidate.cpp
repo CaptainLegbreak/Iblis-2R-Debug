@@ -42,7 +42,7 @@ struct D2TimerArgStrc;
 struct D2UnitEventStrc;
 struct D2UnitGfxDataStrc;
 struct D2UnitPacketListStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 union D2SeedStrc
 {
@@ -100,8 +100,8 @@ struct D2GameStrc
     D2ObjectControlStrc* pObjectControl;
     D2QuestInfoStrc* pQuestControl;
     D2TargetNodeStrc* pTargetNodes[10];
-    D2UnitStrc* pUnitList[5][128];
-    D2UnitStrc* pTileList;
+    UNIT* pUnitList[5][128];
+    UNIT* pTileList;
     unsigned int dwUniqueFlags[128];
     D2NpcControlStrc* pNpcControl;
     D2ArenaStrc* pArenaCtrl;
@@ -130,7 +130,7 @@ struct D2GameStrc
 
     void OBJRGN_BroadcastServerText(const char* szText);
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;
     int dwClassId;
@@ -183,7 +183,7 @@ struct D2UnitStrc
             unsigned char nInteract;
             unsigned char pad0x6D;
             unsigned short nUpdateType;
-            D2UnitStrc* pUpdateUnit;
+            UNIT* pUpdateUnit;
             D2QuestChainStrc* pQuestEventList;
             unsigned char bSparkChest;
             D2TimerArgStrc* pTimerArg;
@@ -230,20 +230,20 @@ struct D2UnitStrc
         D2PacketListStrc* pPacketList;
     };
     D2EventTimerStrc* pTimer;
-    D2UnitStrc* pChangeNextUnit;
-    D2UnitStrc* pListNext;
-    D2UnitStrc* ptRoomNext;
+    UNIT* pChangeNextUnit;
+    UNIT* pListNext;
+    UNIT* ptRoomNext;
     D2UnitPacketListStrc* pMsgFirst;
     D2UnitPacketListStrc* pMsgLast;
 };
 
 
-unsigned char sub_0000000140AF1FE0(D2UnitStrc* pMissile);   // 0x0000000140AF1FE0
-void MISSMODE_BaalFxOpenPortal(D2GameStrc* pGame, D2UnitStrc* pMissile);   // 0x0000000140C43410
+unsigned char sub_0000000140AF1FE0(UNIT* pMissile);   // 0x0000000140AF1FE0
+void MISSMODE_BaalFxOpenPortal(D2GameStrc* pGame, UNIT* pMissile);   // 0x0000000140C43410
 
 
 // 0x0000000140C434E0
-int MISSMODE_SrvHit57_BaalFxControl(D2GameStrc* pGame, D2UnitStrc* pMissile, D2UnitStrc* pUnit)
+int MISSMODE_SrvHit57_BaalFxControl(D2GameStrc* pGame, UNIT* pMissile, UNIT* pUnit)
 {
     if (!pUnit && !sub_0000000140AF1FE0(pMissile))
     {

@@ -1,11 +1,11 @@
-struct D2UnitStrc;
+struct UNIT;
 
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
+int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
 
 // 0x00000001405F41B0
-int sub_00000001405F41B0(D2UnitStrc* pUnit)
+int sub_00000001405F41B0(UNIT* pUnit)
 {
-    switch (UNITS_GetUnitType(pUnit))
+    switch (UnitGetType(pUnit))
     {
     case 0:
     case 1:

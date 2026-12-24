@@ -30,7 +30,7 @@ struct StatList
     unsigned int nFlagsB34;                 // 0xB34
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char _unk0x04[0x84];
@@ -39,12 +39,12 @@ struct D2UnitStrc
     unsigned char tableIndex;               // 0x1BD
 };
 
-unsigned int GetFlag_1403F5E10(D2UnitStrc* pUnit);   // 0x000000014088BF30
+unsigned int GetFlag_1403F5E10(UNIT* pUnit);   // 0x000000014088BF30
 
 // True unless a player, monster or missile in a data version whose 0x2D0 value is over 54 has a negative +0x1C in its
 // +0x88 data with flag 0x400000 set there.
 // 0x000000014088B2C0
-bool sub_000000014088B2C0(D2UnitStrc* pUnit)
+bool sub_000000014088B2C0(UNIT* pUnit)
 {
     return GetFlag_1403F5E10(pUnit) == 0;
 }

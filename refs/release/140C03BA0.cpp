@@ -3,15 +3,15 @@
 
 struct D2GameStrc { char p0[0x106]; unsigned char dataset; };
 struct UnitEvent { unsigned char type; char p1[0x17]; int id; char p1C[0x1C]; UnitEvent* next; };
-struct D2UnitStrc { char p0[0x148]; UnitEvent* events; char p150[0x6D]; unsigned char tableIndex; };
+struct UNIT { char p0[0x148]; UnitEvent* events; char p150[0x6D]; unsigned char tableIndex; };
 struct List;
 struct Skill { char p0[0x29]; unsigned char flags; char p2A[0x76]; short state; };
-struct Context { D2GameStrc* game; D2UnitStrc* unit; };
+struct Context { D2GameStrc* game; UNIT* unit; };
 struct D2Tables { char gap[0x298]; int stateCount; };
 struct D2DataTablesSlotStrc { D2Tables* tables; void* other; };
 extern D2DataTablesSlotStrc g_aDataTables[];
 
-void sub_0000000140912380(D2UnitStrc* pUnit, int nState, int nOn);   // 0x0000000140912380
+void sub_0000000140912380(UNIT* pUnit, int nState, int nOn);   // 0x0000000140912380
 struct Unit_14020EC20;
 struct Entry_14020EC20 { char p0[0x1C]; int flags; };
 Entry_14020EC20* sub_0000000140911C30(Unit_14020EC20*, int);           // 0x0000000140911C30
@@ -21,7 +21,7 @@ void sub_00000001402EB5B0(D2GameStrc*, UnitEvent*);
 
 __forceinline D2Tables* GetTables(unsigned char n) { D2_ASSERT(n >= 1 && n <= 3); return g_aDataTables[n].tables; }
 
-inline unsigned char TableIndex(D2UnitStrc* u) { if (!u) return 0; return u->tableIndex; }
+inline unsigned char TableIndex(UNIT* u) { if (!u) return 0; return u->tableIndex; }
 
 // Removes the state a skill applied, then drops the unit's pending events of type 8 (all, or those with the given id).
 // 0x0000000140C03BA0
@@ -31,7 +31,7 @@ void sub_0000000140C03BA0(Context* ctx, int id, Skill* pSkill)
     {
         if (pSkill->state < GetTables(ctx->game->dataset)->stateCount)
         {
-            sub_0000000140912380((D2UnitStrc*)ctx->unit, pSkill->state, 0);
+            sub_0000000140912380((UNIT*)ctx->unit, pSkill->state, 0);
             Entry_14020EC20* list = sub_0000000140911C30((Unit_14020EC20*)ctx->unit, pSkill->state);
             if (list)
             {
@@ -41,7 +41,7 @@ void sub_0000000140C03BA0(Context* ctx, int id, Skill* pSkill)
             }
         }
     }
-    D2UnitStrc* unit = ctx->unit;
+    UNIT* unit = ctx->unit;
     D2GameStrc* game = ctx->game;
     if (unit)
     {

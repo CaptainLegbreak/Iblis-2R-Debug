@@ -2,8 +2,8 @@
 // argument 4 of sub_000000014036AB50 (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 #include "D2Assert.h"
 
-struct D2ActiveRoomStrc;
-struct D2UnitStrc;
+struct ROOM;
+struct UNIT;
 struct D2GameStrc
 {
     char p000[0x106];
@@ -16,7 +16,7 @@ struct D2DynamicPathStrc
     unsigned short nOffsetY;                // 0x04
     unsigned short nY;                      // 0x06
     char p08[0x68];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 struct StaticPath_14042A880
 {
@@ -24,7 +24,7 @@ struct StaticPath_14042A880
     int nX;                                 // 0x10
     int nY;                                 // 0x14
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     char p004[0x34];
@@ -41,7 +41,7 @@ struct D2UnitStrc
 struct SpawnArgs_1403E4640
 {
     D2GameStrc* pGame;                      // 0x00
-    D2ActiveRoomStrc* pRoom;                // 0x08
+    ROOM* pRoom;                // 0x08
     void* p10;                              // 0x10
     int n18;                                // 0x18
     int n1C;                                // 0x1C
@@ -56,17 +56,17 @@ struct SpawnArgs_1403E4640
 };
 struct Record_1401B7560;
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nId);   // 0x000000014038E5C0
-int sub_000000014036AB50(D2UnitStrc* pUnit, int nArg2, int nArg3, void* pArg4, int* pArg5, int* pArg6, int* pArg7);
-void sub_0000000140C9B350(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
-unsigned char sub_000000014023A290(D2UnitStrc* pUnit, int nX, int nY);
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+int sub_000000014036AB50(UNIT* pUnit, int nArg2, int nArg3, void* pArg4, int* pArg5, int* pArg6, int* pArg7);
+void sub_0000000140C9B350(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
+unsigned char sub_000000014023A290(UNIT* pUnit, int nX, int nY);
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
 void* Spawn(SpawnArgs_1403E4640* pArgs);   // 0x0000000140CA6820
 extern const unsigned char g_000000014163C870[];
 extern const unsigned char g_0000000141647618[8];
 extern const signed char g_000000014163C850[];
 extern const signed char g_000000014163C8F0[];
 
-inline D2UnitStrc* GetTarget(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* GetTarget(D2GameStrc* pGame, UNIT* pUnit)
 {
     sub_0000000140C9B350(pGame, pUnit);
 #line 308 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
@@ -75,11 +75,11 @@ inline D2UnitStrc* GetTarget(D2GameStrc* pGame, D2UnitStrc* pUnit)
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
     if (!pPath)
         return nullptr;
-    D2UnitStrc* pTarget = pPath->pTargetUnit;
+    UNIT* pTarget = pPath->pTargetUnit;
     return pTarget != pUnit ? pTarget : nullptr;
 }
 
-inline int GetX(D2UnitStrc* pUnit)
+inline int GetX(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -94,7 +94,7 @@ inline int GetX(D2UnitStrc* pUnit)
     }
 }
 
-inline int GetY(D2UnitStrc* pUnit)
+inline int GetY(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -116,7 +116,7 @@ inline unsigned char GetLayDirection(unsigned char nDirection)
 
 // Lays an egg: makes the skill's monster on the field behind the unit, seen from its target.
 // 0x0000000140E5CDF0
-int sub_0000000140E5CDF0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill)
+int sub_0000000140E5CDF0(D2GameStrc* pGame, UNIT* pUnit, int nSkill)
 {
     if (!sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkill))
         return 0;
@@ -125,7 +125,7 @@ int sub_0000000140E5CDF0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill)
     const int nMonster = sub_000000014036AB50(pUnit, 1, nSkill, nullptr, &nMode, nullptr, nullptr);
     if (nMonster < 0)
         return 0;
-    D2UnitStrc* pTarget = GetTarget(pGame, pUnit);
+    UNIT* pTarget = GetTarget(pGame, pUnit);
     if (!pTarget)
         return 0;
     const int nDirection = GetLayDirection(sub_000000014023A290(pUnit, GetX(pTarget), GetY(pTarget)));
@@ -146,7 +146,7 @@ int sub_0000000140E5CDF0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill)
     tArgs.n30 = 0;
     tArgs.nX = nX;
     tArgs.nY = nY;
-    D2UnitStrc* pMonster = static_cast<D2UnitStrc*>(Spawn(&tArgs));
+    UNIT* pMonster = static_cast<UNIT*>(Spawn(&tArgs));
     if (!pMonster)
         return 0;
     pMonster->dwFlagEx |= 0x4000000;

@@ -5,7 +5,7 @@
 // leap's velocity.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2GameStrc
 {
@@ -134,18 +134,18 @@ struct D2DamageStrc
 static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
-D2SkillStrc* sub_00000001409DDB30_GetSkill(D2UnitStrc* pUnit, int nSkillId, int nFlags);   // 0x00000001409DDB30
-void EVENT_DeleteEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, int nArg);   // 0x0000000140C94A50
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
+D2SkillStrc* sub_00000001409DDB30_GetSkill(UNIT* pUnit, int nSkillId, int nFlags);   // 0x00000001409DDB30
+void EVENT_DeleteEvent(D2GameStrc* pGame, UNIT* pUnit, int nEventType, int nArg);   // 0x0000000140C94A50
+int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
 int SKILLS_GetFlags(D2SkillStrc* hSkill);   // 0x00000001409D5F80
-int SKILLS_Leap(D2GameStrc* pGame, D2UnitStrc* pUnit, D2SkillStrc* hSkill);   // 0x0000000140E44450
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-void sub_0000000140437820(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nDamage, D2DamageStrc* pDamage, int nArg7, const D2OptionalAreaStrc& tArea);
-int SKILLS_SetVelocityForLeap(D2GameStrc* pGame, D2UnitStrc* pUnit, D2SkillStrc* hSkill);
+int SKILLS_Leap(D2GameStrc* pGame, UNIT* pUnit, D2SkillStrc* hSkill);   // 0x0000000140E44450
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+void sub_0000000140437820(D2GameStrc* pGame, UNIT* pUnit, int nX, int nY, int nDamage, D2DamageStrc* pDamage, int nArg7, const D2OptionalAreaStrc& tArea);
+int SKILLS_SetVelocityForLeap(D2GameStrc* pGame, UNIT* pUnit, D2SkillStrc* hSkill);
 void SKILLS_SetFlags(D2SkillStrc* ptSkill, int nValue);
 
 // 0x0000000140E41D80
-int SKILLS_SrvDo077_Leap(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo077_Leap(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(pGame->nDataSet, nSkillId);
     if (!pSkillsTxtRecord)
@@ -162,7 +162,7 @@ int SKILLS_SrvDo077_Leap(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     }
 
     EVENT_DeleteEvent(pGame, pUnit, 1, 0);
-    const int bMonster = UNITS_GetUnitType(pUnit) == 1;
+    const int bMonster = UnitGetType(pUnit) == 1;
     const int nSkillFlags = SKILLS_GetFlags(hSkill);
     if (nSkillFlags & 0x100)
     {

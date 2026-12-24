@@ -33,17 +33,17 @@ struct Event {
 };
 void UNITS_ChangeAnimMode(Unit*, int); // 0x00000001409F82D0
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2GameStrc;
-struct D2UnitStrc;
-typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
+struct UNIT;
+typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, UNIT* pUnit, void* pArg);
 struct D2GameStrc;
-struct D2UnitStrc;
-typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
+struct UNIT;
+typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, UNIT* pUnit, void* pArg);
 struct D2GameStrc;
-struct D2UnitStrc;
-typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
-D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_14032D5F0 pfnCallback);   // 0x0000000140DA0340
+struct UNIT;
+typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, UNIT* pUnit, void* pArg);
+UNIT* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_14032D5F0 pfnCallback);   // 0x0000000140DA0340
 void sub_00000001403E8F40();
 
 // 0x0000000140F27070
@@ -67,6 +67,6 @@ found:
     if (quest->lastState != 13 && quest->lastState != 2 && quest->lastState != 3) {
         quest->flags = 0;
         quest->lastState = 2;
-        SUNIT_IterateUnitsOfType(quest->game, 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*,D2UnitStrc*,void*)>(sub_00000001403E8F40));
+        SUNIT_IterateUnitsOfType(quest->game, 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*,UNIT*,void*)>(sub_00000001403E8F40));
     }
 }

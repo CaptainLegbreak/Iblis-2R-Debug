@@ -6,8 +6,8 @@
 // "quest mod" 15 and puts it in target list 9.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
-struct D2ActiveRoomStrc;
+struct UNIT;
+struct ROOM;
 
 struct D2GameStrc
 {
@@ -42,7 +42,7 @@ struct D2SummonArgStrc
     }
 
     unsigned long long dwFlags;                      // +0x00
-    D2UnitStrc* pOwner;                              // +0x08
+    UNIT* pOwner;                              // +0x08
     short nHcIdx;                                    // +0x10
     short nSpecialAiState;                           // +0x12
     int _unk0x14;
@@ -55,24 +55,24 @@ struct D2SummonArgStrc
 };
 
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
-int D2GAME_GetSummonIdFromSkill(D2UnitStrc* pUnit, int bFromMonster, int nSkillId, int nSkillLevel, int* pSpawnMode, int* pX, int* pY);
+int D2GAME_GetSummonIdFromSkill(UNIT* pUnit, int bFromMonster, int nSkillId, int nSkillLevel, int* pSpawnMode, int* pX, int* pY);
 int sub_00000001402B4420(int nDataSet);
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140A80530
-int sub_00000001402F0750(D2ActiveRoomStrc* pRoom);
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-D2UnitStrc* sub_00000001404350E0(D2GameStrc* pGame, D2SummonArgStrc* pSummonArg);
-void sub_000000014055EF80(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pPet, int nSkillId, int nSkillLevel, int nArg6, int nArg7);
-void sub_0000000140CA9D20(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMod, int nArg);   // 0x0000000140CA9D20
-void sub_0000000140E7F720(D2GameStrc* pGame, D2UnitStrc* pUnit, int nArg, int nList);   // 0x0000000140E7F720
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM* pRoom, int nX, int nY);   // 0x0000000140A80530
+int sub_00000001402F0750(ROOM* pRoom);
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+UNIT* sub_00000001404350E0(D2GameStrc* pGame, D2SummonArgStrc* pSummonArg);
+void sub_000000014055EF80(D2GameStrc* pGame, UNIT* pOwner, UNIT* pPet, int nSkillId, int nSkillLevel, int nArg6, int nArg7);
+void sub_0000000140CA9D20(D2GameStrc* pGame, UNIT* pUnit, int nMod, int nArg);   // 0x0000000140CA9D20
+void sub_0000000140E7F720(D2GameStrc* pGame, UNIT* pUnit, int nArg, int nList);   // 0x0000000140E7F720
 
-static __forceinline D2ActiveRoomStrc* DUNGEON_FindRoomNearUnit(D2UnitStrc* pUnit, int nX, int nY)
+static __forceinline ROOM* DUNGEON_FindRoomNearUnit(UNIT* pUnit, int nX, int nY)
 {
     return COLLISION_GetRoomBySubTileCoordinates(UNITS_GetRoom(pUnit), nX, nY);
 }
 
 // 0x0000000140E32800
-D2UnitStrc* SKILLS_SpawnBonePrisonPet(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nSkillId, int nSkillLevel, int nPassiveArg)
+UNIT* SKILLS_SpawnBonePrisonPet(D2GameStrc* pGame, UNIT* pUnit, int nX, int nY, int nSkillId, int nSkillLevel, int nPassiveArg)
 {
     const D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(pGame->nDataSet, nSkillId);
     if (!nSkillId)
@@ -111,7 +111,7 @@ D2UnitStrc* SKILLS_SpawnBonePrisonPet(D2GameStrc* pGame, D2UnitStrc* pUnit, int 
     summonArg.nX = nX;
     summonArg.nY = nY;
     summonArg.nPetMax = sub_0000000140AE7590(pGame->nDataSet, pUnit, pSkillsTxtRecord->dwPetMax, nSkillId, nSkillLevel);
-    D2UnitStrc* pPet = sub_00000001404350E0(pGame, &summonArg);
+    UNIT* pPet = sub_00000001404350E0(pGame, &summonArg);
     if (!pPet)
     {
         return nullptr;

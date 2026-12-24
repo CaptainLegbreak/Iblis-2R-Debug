@@ -5,7 +5,7 @@
 #include "D2Assert.h"
 
 struct D2BitBufferStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2GameStrc
 {
     unsigned char unk0x00[0x104];
@@ -28,8 +28,8 @@ struct D2OptionalBoolStrc
     bool bHasValue;
 };
 
-D2PlayerDataStrc* UNITS_GetPlayerData(D2UnitStrc* pUnit);   // 0x00000001409F37A0
-void sub_0000000140D9FA30(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int nTag, const D2OptionalBoolStrc& tFlag);   // 0x0000000140D9FA30
+D2PlayerDataStrc* UNITS_GetPlayerData(UNIT* pUnit);   // 0x00000001409F37A0
+void sub_0000000140D9FA30(D2GameStrc* pGame, UNIT* pUnit, unsigned int nTag, const D2OptionalBoolStrc& tFlag);   // 0x0000000140D9FA30
 void QUESTRECORD_SetQuestState(D2BitBufferStrc* hQuestRecord, int nQuest, int nState);   // 0x00000001409A5220
 void QUESTRECORD_ClearQuestState(D2BitBufferStrc* hQuestRecord, int nQuest, int nState);   // 0x00000001409A52B0
 int QUESTRECORD_GetQuestState(D2BitBufferStrc* hQuestRecord, int nQuest, int nState);   // 0x00000001409A5180
@@ -37,7 +37,7 @@ D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuest);   // 0x0000
 void QUESTS_DebugOutput(D2GameStrc* pGame, const char* szMessage, const char* szFile, int nLine);
 
 // 0x0000000140F121E0
-void ACT1Q3_SetRewardGranted(D2GameStrc* pGame, D2UnitStrc* pUnit)
+void ACT1Q3_SetRewardGranted(D2GameStrc* pGame, UNIT* pUnit)
 {
     D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 

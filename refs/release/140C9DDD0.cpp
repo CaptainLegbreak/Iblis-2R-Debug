@@ -130,7 +130,7 @@ struct UnitEvent
     UnitEvent* next;                        // 0x38
 };
 struct D2GameStrc;
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x0
     int dwClassId;                          // 0x4
@@ -166,7 +166,7 @@ inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
     return g_aDataTables[nVersion].pDataTables;
 }
-inline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
+inline int STATES_CheckState(UNIT* pUnit, int nState)
 {
     if (pUnit)
     {
@@ -187,13 +187,13 @@ inline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
     return 0;
 }
 
-void sub_0000000140912380(D2UnitStrc* pUnit, int nState, int nOn);   // 0x0000000140912380
+void sub_0000000140912380(UNIT* pUnit, int nState, int nOn);   // 0x0000000140912380
 void sub_00000001402EB5B0(D2GameStrc* pGame, UnitEvent* pEvent);
-D2UnitStrc* sub_0000000140C99C80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x0000000140C99C80
-void SUNITDMG_KillMonster(D2GameStrc* pGame, D2UnitStrc* pDefender, D2UnitStrc* pAttacker, int bPetKill);
-void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage);   // 0x0000000140C1F9A0
+UNIT* sub_0000000140C99C80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x0000000140C99C80
+void SUNITDMG_KillMonster(D2GameStrc* pGame, UNIT* pDefender, UNIT* pAttacker, int bPetKill);
+void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, D2DamageStrc* pDamage);   // 0x0000000140C1F9A0
 
-inline void EVENT_DeleteEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType)
+inline void EVENT_DeleteEvent(D2GameStrc* pGame, UNIT* pUnit, int nType)
 {
     UnitEvent* pNext;
     for (UnitEvent* pEvent = pUnit->pLinkedUnits; pEvent; pEvent = pNext)
@@ -203,7 +203,7 @@ inline void EVENT_DeleteEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType)
             sub_00000001402EB5B0(pGame, pEvent);
     }
 }
-inline D2UnitStrc* SUNIT_GetLastAttacker(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* SUNIT_GetLastAttacker(D2GameStrc* pGame, UNIT* pUnit)
 {
     if (!(pUnit->secondaryFlags & 0x20000))
         return nullptr;
@@ -220,7 +220,7 @@ struct Switch
 
 // Marks a unit as uninterruptable or takes the mark away; a death held back until then happens now.
 // 0x0000000140C9DDD0
-void SUNIT_SetUninterruptable(D2UnitStrc* pUnit, Switch tSet)
+void SUNIT_SetUninterruptable(UNIT* pUnit, Switch tSet)
 {
     sub_0000000140912380(pUnit, 54, tSet.bOn);
     D2_ASSERT(pUnit);
@@ -230,7 +230,7 @@ void SUNIT_SetUninterruptable(D2UnitStrc* pUnit, Switch tSet)
     if (!tSet.bOn && STATES_CheckState(pUnit, 92))
     {
         sub_0000000140912380(pUnit, 92, 0);
-        if (D2UnitStrc* pAttacker = SUNIT_GetLastAttacker(pGame, pUnit))
+        if (UNIT* pAttacker = SUNIT_GetLastAttacker(pGame, pUnit))
         {
             D2DamageStrc tDamage;
             tDamage.wResultFlags |= 2;

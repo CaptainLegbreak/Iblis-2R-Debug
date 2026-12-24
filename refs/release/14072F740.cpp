@@ -47,7 +47,7 @@ struct Gfx_14018F500
     Motion_14018F500* pMotion;                  // 0x448
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                                   // 0x000
     int dwClassId;                                // 0x004
@@ -87,7 +87,7 @@ extern D2DataTablesSlotStrc g_aDataTables[4];
 
 struct LeapEvent_14018F500
 {
-    D2UnitStrc* pUnit;                                // 0x00
+    UNIT* pUnit;                                // 0x00
     int nSkillId;                               // 0x08
     int nPhase;                                 // 0x0C
     int unk0x10 = -1;                           // 0x10
@@ -95,15 +95,15 @@ struct LeapEvent_14018F500
 };
 
 int sub_000000014018E4A0(Unit_14018E4A0* pUnit, Skill* pSkill);
-void sub_000000014018E520(D2UnitStrc* pUnit, Skill* pSkill);
-void SKILLSBAR_EndLeapPath(D2UnitStrc* pUnit, int nX, int nY);
-int SKILLSBAR_UpdateLeap(D2UnitStrc* pUnit, Skill* pSkill);
+void sub_000000014018E520(UNIT* pUnit, Skill* pSkill);
+void SKILLSBAR_EndLeapPath(UNIT* pUnit, int nX, int nY);
+int SKILLSBAR_UpdateLeap(UNIT* pUnit, Skill* pSkill);
 Record_1400670E0* sub_00000001400670E0(unsigned char nVersion, int nClassId);
 Registry_140244490* sub_0000000140A2E750();   // 0x0000000140A2E750
 void sub_00000001403A02E0(char* pEvent, const void* pArgs);   // 0x00000001403A02E0
 
 // The unit's best skill of this id: one of its own first, then the highest level.
-__forceinline Skill* GetHighestLevelSkill(D2UnitStrc* pUnit, int nSkillId)
+__forceinline Skill* GetHighestLevelSkill(UNIT* pUnit, int nSkillId)
 {
     D2_ASSERT(pUnit);
     if (!pUnit->pHolder)
@@ -139,7 +139,7 @@ __forceinline int GetMonStatsTxtRecordCount(unsigned char nVersion)
     return 0;
 }
 
-__forceinline void NotifyLeap(D2UnitStrc* pUnit, Skill* pSkill, int nPhase)
+__forceinline void NotifyLeap(UNIT* pUnit, Skill* pSkill, int nPhase)
 {
     LeapEvent_14018F500 tEvent;
     tEvent.pUnit = pUnit;
@@ -148,7 +148,7 @@ __forceinline void NotifyLeap(D2UnitStrc* pUnit, Skill* pSkill, int nPhase)
     sub_00000001403A02E0(reinterpret_cast<char*>(sub_0000000140A2E750()) + 0x288, &tEvent);
 }
 
-__forceinline void StopLeap(D2UnitStrc* pUnit)
+__forceinline void StopLeap(UNIT* pUnit)
 {
     pUnit->dwSeqSpeed = 0x100;
     Gfx_14018F500* p78Holder = pUnit->p78Holder;
@@ -163,7 +163,7 @@ __forceinline void StopLeap(D2UnitStrc* pUnit)
 
 // The client's leap: moves the unit along while flag 0x100 is on, lands it when flag 2 is on, starts the jump on flag 0x80.
 // 0x000000014072F740
-int sub_000000014072F740(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_000000014072F740(UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     Skill* pSkill = GetHighestLevelSkill(pUnit, nSkillId);
     if (!pSkill)

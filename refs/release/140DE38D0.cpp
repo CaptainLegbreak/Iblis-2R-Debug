@@ -12,7 +12,7 @@ struct D2FP32_16;
 struct D2GameStrc;
 struct D2MissileStrc;
 struct D2SkillsTxt;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2GameStrc
 {
@@ -24,9 +24,9 @@ struct D2MissileStrc
 {
     unsigned int dwFlags;                   // 0x00
     char unk0x04[0x4];
-    D2UnitStrc* pOwner;                     // 0x08
-    D2UnitStrc* pOrigin;                    // 0x10
-    D2UnitStrc* pTarget;                    // 0x18
+    UNIT* pOwner;                     // 0x08
+    UNIT* pOrigin;                    // 0x10
+    UNIT* pTarget;                    // 0x18
     int nMissile;                           // 0x20
     int nX;                                 // 0x24
     int nY;                                 // 0x28
@@ -39,7 +39,7 @@ struct D2MissileStrc
     char unk0x44[0x54];
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                // 0x00
     char unk0x04[0x34];
@@ -89,11 +89,11 @@ struct D2UnitStaticPathStrc
 };
 
 const D2SkillsTxt* sub_000000014038E5C0(unsigned char nItemsTxtVersion, int nSkillId);   // 0x000000014038E5C0
-int sub_0000000140E47DC0(D2UnitStrc* pUnit, int nSkillId);   // 0x0000000140E47DC0
-int sub_0000000140368A20(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
-D2UnitStrc* Create(D2GameStrc* pGame, D2MissileStrc* pParams);   // 0x0000000140DDB8E0
+int sub_0000000140E47DC0(UNIT* pUnit, int nSkillId);   // 0x0000000140E47DC0
+int sub_0000000140368A20(D2GameStrc* pGame, UNIT* pUnit, int* pX, int* pY);
+UNIT* Create(D2GameStrc* pGame, D2MissileStrc* pParams);   // 0x0000000140DDB8E0
 
-inline void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bSet)
+inline void UNITS_SetUnitFlag40(UNIT* pUnit, int bSet)
 {
     if (pUnit)
     {
@@ -115,7 +115,7 @@ inline int PATH_GetYPosition(D2DynamicPathStrc* hPath)
     return hPath->nCurrent.wPosY;
 }
 
-inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+inline int UNITS_GetXPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -130,7 +130,7 @@ inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
     }
 }
 
-inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+inline int UNITS_GetYPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -144,7 +144,7 @@ inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
 }
 
 // 0x0000000140DE38D0
-int sub_0000000140DE38D0_CreateSkillMissile(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140DE38D0_CreateSkillMissile(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     if (!sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId))
         return 0;

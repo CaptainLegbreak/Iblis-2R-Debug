@@ -4,7 +4,7 @@
 
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2GameStrc
 {
@@ -18,14 +18,14 @@ struct D2SeedStrc
     unsigned int nHighSeed;
 };
 
-int UNITS_GetBlockRate(D2UnitStrc* pUnit, int bExpansion);
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
-int UNITS_IsInMovingMode(D2UnitStrc* pUnit);   // 0x00000001409F68C0
-unsigned int UNITS_GetUnitMode(const D2UnitStrc* pUnit);   // 0x00000001409F3EF0
-D2SeedStrc* sub_00000001409F4D40(D2UnitStrc* pUnit);   // 0x00000001409F4D40
-D2GameStrc* SUNIT_GetGameFromUnit(D2UnitStrc* pUnit);   // 0x0000000140C9CF50
-void DEBUG_Stub6(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nChance, int nRand, const char* szText);
-int SUNITDMG_ApplyDodge(D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int bAvoid);
+int UNITS_GetBlockRate(UNIT* pUnit, int bExpansion);
+int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
+int UNITS_IsInMovingMode(UNIT* pUnit);   // 0x00000001409F68C0
+unsigned int UNITS_GetUnitMode(const UNIT* pUnit);   // 0x00000001409F3EF0
+D2SeedStrc* sub_00000001409F4D40(UNIT* pUnit);   // 0x00000001409F4D40
+D2GameStrc* SUNIT_GetGameFromUnit(UNIT* pUnit);   // 0x0000000140C9CF50
+void DEBUG_Stub6(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, int nChance, int nRand, const char* szText);
+int SUNITDMG_ApplyDodge(UNIT* pAttacker, UNIT* pDefender, int bAvoid);
 
 static __forceinline unsigned int SEED_RollPercentage(D2SeedStrc* pSeed)
 {
@@ -36,7 +36,7 @@ static __forceinline unsigned int SEED_RollPercentage(D2SeedStrc* pSeed)
 }
 
 // 0x0000000140C23060
-int SUNITDMG_ApplyBlockOrDodge(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int bAvoid, int bBlock)
+int SUNITDMG_ApplyBlockOrDodge(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, int bAvoid, int bBlock)
 {
     if (!bBlock)
     {
@@ -49,7 +49,7 @@ int SUNITDMG_ApplyBlockOrDodge(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitS
         return SUNITDMG_ApplyDodge(pAttacker, pDefender, bAvoid);
     }
 
-    if (UNITS_GetUnitType(pDefender) == 0 && UNITS_IsInMovingMode(pDefender) && UNITS_GetUnitMode(pDefender) != 2)
+    if (UnitGetType(pDefender) == 0 && UNITS_IsInMovingMode(pDefender) && UNITS_GetUnitMode(pDefender) != 2)
     {
         nBlockChance /= 3;
     }

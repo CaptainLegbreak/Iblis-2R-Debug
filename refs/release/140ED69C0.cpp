@@ -9,7 +9,7 @@ struct UnitEvent {
     unsigned char reserved[48];
     UnitEvent* next;
 };
-struct D2UnitStrc {
+struct UNIT {
     int type, classId, id, mode;
     unsigned char reserved[312];
     UnitEvent* events;
@@ -18,12 +18,12 @@ struct D2UnitStrc {
 struct ModeChange {
     void* reserved0;
     void* reserved1;
-    D2UnitStrc* unit;
+    UNIT* unit;
     int x, y;
     void* extra1;
     void* extra2;
 };
-void sub_00000001409F6540(D2UnitStrc*, int, ModeChange*); // 0x00000001409F6540
+void sub_00000001409F6540(UNIT*, int, ModeChange*); // 0x00000001409F6540
 void sub_000000014038C4A0(D2GameStrc*, ModeChange*, int);
 
 struct AiState {
@@ -33,10 +33,10 @@ struct AiState {
 struct AiContext {
     AiState* state;
 };
-void sub_00000001403D47E0(D2GameStrc*, D2UnitStrc*, int);
+void sub_00000001403D47E0(D2GameStrc*, UNIT*, int);
 
 // 0x0000000140ED69C0
-void sub_0000000140ED69C0(D2GameStrc* game, D2UnitStrc* unit, AiContext* context)
+void sub_0000000140ED69C0(D2GameStrc* game, UNIT* unit, AiContext* context)
 {
     if (context->state->deadline < game->frame) {
         ModeChange change;

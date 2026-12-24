@@ -6,7 +6,7 @@
 // Adapted from Iblis-Codex SKILLS_SrvDo007_Jab (1.14d, Source/D2Game/SKILLS/SkillAma.cpp) and D2MOO (MIT): one thrust
 // of Jab, a rolled hit with dwCalc[0] percent more damage, an optional converted share and the skill's elemental
 // damage, then the wear on the weapon.
-struct D2UnitStrc;struct Path{char gap[0x70];D2UnitStrc*target;};struct D2UnitStrc{int type;char gap4[0x34];Path*path;};
+struct UNIT;struct Path{char gap[0x70];UNIT*target;};struct UNIT{int type;char gap4[0x34];Path*path;};
 
 struct GamePrefix
 {
@@ -115,12 +115,12 @@ static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 
 
 void* SKILLS_GetSkillsTxtRecord(unsigned char version, int nSkill);   // 0x000000014038E5C0
-void Validate(GamePrefix*,D2UnitStrc*); // 0x0000000140C9B350
-inline D2UnitStrc* SKILLS_GetTargetUnit(GamePrefix*g,D2UnitStrc*u){Validate(g,u);D2_ASSERT(u);D2_ASSERT(u->type!=5);auto p=u->path;if(!p)return nullptr;auto word=reinterpret_cast<unsigned long long>(p->target);return reinterpret_cast<D2UnitStrc*>(word!=reinterpret_cast<unsigned long long>(u)?word:0);}
-int SKILLS_GetToHitFactor(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x00000001409D68B0
-unsigned short SUNITDMG_GetResultFlags(GamePrefix* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);
-int sub_0000000140AE7590(unsigned char version, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-void SUNITDMG_AllocCombat(GamePrefix* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage, unsigned char nSrcDam);
+void Validate(GamePrefix*,UNIT*); // 0x0000000140C9B350
+inline UNIT* SKILLS_GetTargetUnit(GamePrefix*g,UNIT*u){Validate(g,u);D2_ASSERT(u);D2_ASSERT(u->type!=5);auto p=u->path;if(!p)return nullptr;auto word=reinterpret_cast<unsigned long long>(p->target);return reinterpret_cast<UNIT*>(word!=reinterpret_cast<unsigned long long>(u)?word:0);}
+int SKILLS_GetToHitFactor(UNIT* pUnit, int nSkillId, int nSkillLevel);   // 0x00000001409D68B0
+unsigned short SUNITDMG_GetResultFlags(GamePrefix* pGame, UNIT* pAttacker, UNIT* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);
+int sub_0000000140AE7590(unsigned char version, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+void SUNITDMG_AllocCombat(GamePrefix* pGame, UNIT* pAttacker, UNIT* pDefender, D2DamageStrc* pDamage, unsigned char nSrcDam);
 
 struct Unit;
 struct Damage_140369EF0;
@@ -146,12 +146,12 @@ static __forceinline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nD
 }
 
 
-int MinDamage(unsigned char,D2UnitStrc*,int,int,int);
-int MaxDamage(unsigned char,D2UnitStrc*,int,int,int);
-int DamageBonus(D2UnitStrc*,int,D2UnitStrc*,int,int,int,int,unsigned char);
+int MinDamage(unsigned char,UNIT*,int,int,int);
+int MaxDamage(unsigned char,UNIT*,int,int,int);
+int DamageBonus(UNIT*,int,UNIT*,int,int,int,int,unsigned char);
 // Complete source Skills.cpp4118 + SUnitDmg.cpp3324; modern caller supplies dataset from Game for the expanded roller.
-__forceinline void Result(GamePrefix*g,D2UnitStrc*u,D2UnitStrc*t,const D2SkillsTxt*r,int skill,int level,D2DamageStrc*d){if(!(r->result&1)){d->wResultFlags=SUNITDMG_GetResultFlags(g,u,t,SKILLS_GetToHitFactor(u,skill,level),(r->nFlags29&1)!=0,0);if(d->wResultFlags&1)d->wResultFlags|=r->result;}else d->wResultFlags=r->result;}
-__forceinline void Roll(GamePrefix*g,D2UnitStrc*u,D2UnitStrc*t,int skill,int level,D2DamageStrc*d){if(SKILLS_GetSkillsTxtRecord(g->version,skill)){int lo=MinDamage(g->version,u,skill,level,0);int hi=MaxDamage(g->version,u,skill,level,0);d->nTickCount=DamageBonus(u,0,nullptr,lo,hi,0,0,128);sub_0000000140369EF0((Unit*)u, (Damage_140369EF0*)d, skill, level);}}
+__forceinline void Result(GamePrefix*g,UNIT*u,UNIT*t,const D2SkillsTxt*r,int skill,int level,D2DamageStrc*d){if(!(r->result&1)){d->wResultFlags=SUNITDMG_GetResultFlags(g,u,t,SKILLS_GetToHitFactor(u,skill,level),(r->nFlags29&1)!=0,0);if(d->wResultFlags&1)d->wResultFlags|=r->result;}else d->wResultFlags=r->result;}
+__forceinline void Roll(GamePrefix*g,UNIT*u,UNIT*t,int skill,int level,D2DamageStrc*d){if(SKILLS_GetSkillsTxtRecord(g->version,skill)){int lo=MinDamage(g->version,u,skill,level,0);int hi=MaxDamage(g->version,u,skill,level,0);d->nTickCount=DamageBonus(u,0,nullptr,lo,hi,0,0,128);sub_0000000140369EF0((Unit*)u, (Damage_140369EF0*)d, skill, level);}}
 // 0x0000000140E71C60
-int SKILLS_SrvSt60_SuckBlood(GamePrefix*g,D2UnitStrc*u,int skill,int level){auto r=(const D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(g->version,skill);if(!r)return 0;auto t=SKILLS_GetTargetUnit(g,u);if(!t)return 0;D2DamageStrc damage{};Result(g,u,t,r,skill,level,&damage);if(damage.wResultFlags&1){damage.dwHitFlags|=2;damage.dwHitFlags|=r->hitFlags;if(r->hitClass)damage.nEffectParam=r->hitClass;Roll(g,u,t,skill,level,&damage);int percent=sub_0000000140AE7590(g->version,u,r->dwCalc[0],skill,level);damage.nTickCount+=DATATBLS_ApplyRatio(damage.nTickCount,percent,100);int life=sub_0000000140AE7590(g->version,u,r->dwCalc[1],skill,level);int mana=sub_0000000140AE7590(g->version,u,r->dwCalc[2],skill,level);damage.life+=life;damage.mana+=mana;SUNITDMG_AllocCombat(g,u,t,&damage,128);}return 1;}
+int SKILLS_SrvSt60_SuckBlood(GamePrefix*g,UNIT*u,int skill,int level){auto r=(const D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(g->version,skill);if(!r)return 0;auto t=SKILLS_GetTargetUnit(g,u);if(!t)return 0;D2DamageStrc damage{};Result(g,u,t,r,skill,level,&damage);if(damage.wResultFlags&1){damage.dwHitFlags|=2;damage.dwHitFlags|=r->hitFlags;if(r->hitClass)damage.nEffectParam=r->hitClass;Roll(g,u,t,skill,level,&damage);int percent=sub_0000000140AE7590(g->version,u,r->dwCalc[0],skill,level);damage.nTickCount+=DATATBLS_ApplyRatio(damage.nTickCount,percent,100);int life=sub_0000000140AE7590(g->version,u,r->dwCalc[1],skill,level);int mana=sub_0000000140AE7590(g->version,u,r->dwCalc[2],skill,level);damage.life+=life;damage.mana+=mana;SUNITDMG_AllocCombat(g,u,t,&damage,128);}return 1;}
 

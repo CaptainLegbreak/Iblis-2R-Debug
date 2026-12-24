@@ -6,7 +6,7 @@ struct D2SeedStrc
     unsigned int nLowSeed;                  // 0x00
     unsigned int nHighSeed;                 // 0x04
 };
-struct D2UnitStrc
+struct UNIT
 {
     char unk0x00[0x28];
     D2SeedStrc pSeed;                       // 0x28
@@ -23,11 +23,11 @@ struct AiTick_140463B30
     char unk0x30[0x8];
     unsigned char nDifficulty;              // 0x3C
 };
-struct ModeChange {int mode;D2UnitStrc*unit,*target;int x,y;unsigned char direction,event;unsigned short pad22;int velocity;unsigned char distance,pad29;unsigned short pad2A;};
+struct ModeChange {int mode;UNIT*unit,*target;int x,y;unsigned char direction,event;unsigned short pad22;int velocity;unsigned char distance,pad29;unsigned short pad2A;};
 struct SlotState_14038CB80;
-void sub_00000001409F6540(D2UnitStrc*,int,SlotState_14038CB80*); // 0x00000001409F6540
+void sub_00000001409F6540(UNIT*,int,SlotState_14038CB80*); // 0x00000001409F6540
 int sub_000000014038C4A0(D2GameStrc*,ModeChange*,int);
-void sub_00000001403D47E0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nFrames);
+void sub_00000001403D47E0(D2GameStrc* pGame, UNIT* pUnit, int nFrames);
 
 inline unsigned long long ITEMS_RollRandomNumber(D2SeedStrc* pSeed)
 {
@@ -40,7 +40,7 @@ inline unsigned long long ITEMS_RollRandomNumber(D2SeedStrc* pSeed)
 // Monster AI step: with the monster's per-difficulty chance it goes into mode 4 (no target); otherwise it idles for
 // 15 frames.
 // 0x0000000140EDBA00
-void sub_0000000140EDBA00(D2GameStrc* pGame, D2UnitStrc* pUnit, AiTick_140463B30* pAiTick)
+void sub_0000000140EDBA00(D2GameStrc* pGame, UNIT* pUnit, AiTick_140463B30* pAiTick)
 {
     MonStats_140463B30* pMonStats = pAiTick->pMonStats;
     const unsigned char nDifficulty = pAiTick->nDifficulty;

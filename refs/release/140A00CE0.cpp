@@ -1,13 +1,13 @@
 // Starting point from Iblis-2R, Release 0x14023BD00 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include <cstdlib>
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct Point
 {
     int x, y;
 };
-int sub_0000000140265650(D2ActiveRoomStrc* p0, const Point* p1, const Point* p2, unsigned int p3);
+int sub_0000000140265650(ROOM* p0, const Point* p1, const Point* p2, unsigned int p3);
 // 0x0000000140A00CE0
-int sub_0000000140A00CE0(int x, int y, int size, int endX, int endY, int endSize, D2ActiveRoomStrc* room, int mask)
+int sub_0000000140A00CE0(int x, int y, int size, int endX, int endY, int endSize, ROOM* room, int mask)
 { int l_y = y;
     int l_endY = endY;
     int firstRadius = size < 3 ? size : 2;

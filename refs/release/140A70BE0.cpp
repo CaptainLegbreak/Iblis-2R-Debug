@@ -1,6 +1,6 @@
 // Starting point from Iblis-Resurrected, ReleaseAssert 0x1403892D0 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
-struct D2UnitStrc;
+struct UNIT;
 struct D2InventoryStrc
 {
     int dwSignature;

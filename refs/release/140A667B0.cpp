@@ -3,7 +3,7 @@
 // collision map one step of its path on, and says whether nothing stands in the way.
 #include "D2Assert.h"
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 
 struct D2PathPointStrc
 {
@@ -11,7 +11,7 @@ struct D2PathPointStrc
     unsigned short Y;                       // 0x02
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
 };
@@ -19,9 +19,9 @@ struct D2UnitStrc
 struct D2DynamicPathStrc
 {
     char _unk0x00[0x20];
-    D2ActiveRoomStrc* pRoom;                // 0x20
+    ROOM* pRoom;                // 0x20
     char _unk0x28[0x40 - 0x28];
-    D2UnitStrc* pUnit;                      // 0x40
+    UNIT* pUnit;                      // 0x40
     unsigned int dwFlags;                   // 0x48
     char _unk0x4C[0x58 - 0x4C];
     int nMissilePattern;                         // 0x58
@@ -31,17 +31,17 @@ struct D2DynamicPathStrc
     unsigned short nCollided;       // 0x68
 };
 
-void COLLISION_ResetMaskWithPattern(D2ActiveRoomStrc* pRoom, int nX, int nY, int nPattern, int nMask);
-void COLLISION_SetMaskWithPattern(D2ActiveRoomStrc* pRoom, int nX, int nY, int nPattern, int nMask);
-void sub_0000000140264910(D2ActiveRoomStrc* pRoom, int nX, int nY, int nPattern, int nMask);
-unsigned short sub_0000000140264600(D2ActiveRoomStrc* pRoom, int nX, int nY, int nKind, int nMask);
-void sub_0000000140264680(D2ActiveRoomStrc* pRoom, int nX, int nY, int nMode, unsigned int nMask);
-unsigned short sub_00000001402640B0(D2ActiveRoomStrc* pRoom, int nX, int nY, int nSize, int nMask);
+void COLLISION_ResetMaskWithPattern(ROOM* pRoom, int nX, int nY, int nPattern, int nMask);
+void COLLISION_SetMaskWithPattern(ROOM* pRoom, int nX, int nY, int nPattern, int nMask);
+void sub_0000000140264910(ROOM* pRoom, int nX, int nY, int nPattern, int nMask);
+unsigned short sub_0000000140264600(ROOM* pRoom, int nX, int nY, int nKind, int nMask);
+void sub_0000000140264680(ROOM* pRoom, int nX, int nY, int nMode, unsigned int nMask);
+unsigned short sub_00000001402640B0(ROOM* pRoom, int nX, int nY, int nSize, int nMask);
 
 // The helpers defined inline have no call here: the link inlined them (bodies after Iblis-Codex).
-inline int GAME_GetUnitTypeOrInvalid(const D2UnitStrc* pUnit) { return pUnit ? pUnit->dwUnitType : 6; }
+inline int GAME_GetUnitTypeOrInvalid(const UNIT* pUnit) { return pUnit ? pUnit->dwUnitType : 6; }
 
-inline void COLLISION_SetUnitCollisionMask(D2ActiveRoomStrc* pRoom, int nX1, int nY1, int nX2, int nY2, int nPattern, int nMask)
+inline void COLLISION_SetUnitCollisionMask(ROOM* pRoom, int nX1, int nY1, int nX2, int nY2, int nPattern, int nMask)
 {
     if (!pRoom)
         return;
@@ -49,7 +49,7 @@ inline void COLLISION_SetUnitCollisionMask(D2ActiveRoomStrc* pRoom, int nX1, int
     COLLISION_SetMaskWithPattern(pRoom, nX2, nY2, nPattern, nMask);
 }
 
-inline unsigned short COLLISION_TryMoveUnitCollisionMask(D2ActiveRoomStrc* pRoom, int nX1, int nY1, int nX2, int nY2, int nSize, int nFootprint, int nMoveMask)
+inline unsigned short COLLISION_TryMoveUnitCollisionMask(ROOM* pRoom, int nX1, int nY1, int nX2, int nY2, int nSize, int nFootprint, int nMoveMask)
 {
     sub_0000000140264910(pRoom, nX1, nY1, nSize, nFootprint);
     const unsigned short nMask = sub_0000000140264600(pRoom, nX2, nY2, nSize, nMoveMask);
@@ -60,7 +60,7 @@ inline unsigned short COLLISION_TryMoveUnitCollisionMask(D2ActiveRoomStrc* pRoom
     return nMask;
 }
 
-inline unsigned short COLLISION_TryTeleportUnitCollisionMask(D2ActiveRoomStrc* pRoom, int nX1, int nY1, int nX2, int nY2, int nPattern, int nFootprint, int nMoveMask)
+inline unsigned short COLLISION_TryTeleportUnitCollisionMask(ROOM* pRoom, int nX1, int nY1, int nX2, int nY2, int nPattern, int nFootprint, int nMoveMask)
 {
     COLLISION_ResetMaskWithPattern(pRoom, nX1, nY1, nPattern, nFootprint);
     const unsigned short nMask = sub_00000001402640B0(pRoom, nX2, nY2, nPattern, nMoveMask);

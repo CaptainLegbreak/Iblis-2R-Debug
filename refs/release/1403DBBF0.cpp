@@ -3,12 +3,12 @@
 
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2BitBufferStrc
 {
     unsigned char* pBuffer;                 // 0x00
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -31,8 +31,8 @@ struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                      // 0x00
     void* unk0x08;
-    D2UnitStrc* pTarget;                    // 0x10
-    D2UnitStrc* pPlayer;                    // 0x18
+    UNIT* pTarget;                    // 0x10
+    UNIT* pPlayer;                    // 0x18
     void* unk0x20;
     unsigned short nNPCNo;                  // 0x28
     char unk0x2A[0x6];
@@ -61,7 +61,7 @@ struct D2QuestDataStrc
     char unk0x2F4[0x14];
     void (*pfSeqFilter)(D2QuestDataStrc* pQuestData);   // 0x308
 };
-D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140BC9360
+D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, UNIT* pPlayer);   // 0x0000000140BC9360
 struct QuestGame_14031BB80;
 void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);
 void FormatText_140093210(char* szBuffer, const char* szFormat, ...);
@@ -85,7 +85,7 @@ void IteratePlayers(D2QuestDataStrc* pQuestData, int nState, int nUnused, void (
 void VisitPlayer();
 void sub_00000001403B4150();
 void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, void (*pfCallback)());   // 0x0000000140DA0340
-void sub_0000000140320230(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pTarget);
+void sub_0000000140320230(D2GameStrc* pGame, UNIT* pPlayer, UNIT* pTarget);
 
 const unsigned int g_dwBitMasks[32] =
 {
@@ -132,7 +132,7 @@ inline void QUESTS_SetGlobalState(D2GameStrc* pGame, int nQuest, int nState)
     QUESTRECORD_SetQuestState(pGame->pQuestControl->pQuestFlags, nQuest, nState);
 }
 
-inline unsigned int UNITS_GetUnitId(D2UnitStrc* pUnit)
+inline unsigned int UNITS_GetUnitId(UNIT* pUnit)
 {
     unsigned int nId = -1;
     if (pUnit)

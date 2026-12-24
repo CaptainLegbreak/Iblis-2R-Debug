@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x14040A380 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct UnitEvent;
 struct D2SeedStrc
 {
@@ -22,7 +22,7 @@ struct D2DynamicPathStrc
     unsigned short wOffsetY;                // 0x04
     unsigned short wPosY;                   // 0x06
     char unk0x08[0x68];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 struct D2StaticPathStrc
 {
@@ -69,7 +69,7 @@ struct D2MonsterDataStrc
     D2AiControlStrc* pAiControl;            // 0x38
     D2PathInfoStrc* pPathInfo;              // 0x40
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -115,22 +115,22 @@ __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
     return g_aDataTables[nVersion].pDataTables;
 }
 
-inline unsigned char UNITS_GetItemsTxtVersion(const D2UnitStrc* pUnit)
+inline unsigned char UNITS_GetItemsTxtVersion(const UNIT* pUnit)
 {
     if (!pUnit)
         return 0;
     return pUnit->nItemsTxtVersion;
 }
 
-void sub_0000000140C9B350(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
+void sub_0000000140C9B350(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
 
-inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* SUNIT_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit)
 {
     sub_0000000140C9B350(pGame, pUnit);
     D2_ASSERT(pUnit);
     D2_ASSERT(pUnit->dwUnitType != 5);
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
-    D2UnitStrc* pTarget = pPath ? pPath->pTargetUnit : nullptr;
+    UNIT* pTarget = pPath ? pPath->pTargetUnit : nullptr;
     return pTarget != pUnit ? pTarget : nullptr;
 }
 
@@ -140,7 +140,7 @@ struct Record_140180910
     unsigned char nStateFlags;              // 0x12
 };
 Record_140180910* sub_0000000140180910(unsigned char nVersion, int nIndex);
-void sub_0000000140A81DE0(D2UnitStrc* pUnit);   // 0x0000000140A81DE0
+void sub_0000000140A81DE0(UNIT* pUnit);   // 0x0000000140A81DE0
 
 __forceinline unsigned int* STATLIST_GetStateBits(D2StatListStrc* pStatList)
 {
@@ -148,7 +148,7 @@ __forceinline unsigned int* STATLIST_GetStateBits(D2StatListStrc* pStatList)
 }
 
 // The body of 0x00000001402554A0 for a state that is turned on.
-__forceinline void STATES_ToggleStateOn(D2UnitStrc* pUnit, int nState)
+__forceinline void STATES_ToggleStateOn(UNIT* pUnit, int nState)
 {
     if (nState >= DATATBLS_GetDataTables(UNITS_GetItemsTxtVersion(pUnit))->nStatesTxtRecordCount)
         return;
@@ -187,8 +187,8 @@ struct Record_1401B7560
 };
 struct StateListParams
 {
-    D2UnitStrc* pCaster;                    // 0x00
-    D2UnitStrc* pTarget;                    // 0x08
+    UNIT* pCaster;                    // 0x00
+    UNIT* pTarget;                    // 0x08
     int nSkillId;                           // 0x10
     int nSkillLevel;                        // 0x14
     int nDuration;                            // 0x18
@@ -199,7 +199,7 @@ struct StateListParams
 };
 struct WarlockRestoreContext
 {
-    D2UnitStrc* pSource;                    // 0x00
+    UNIT* pSource;                    // 0x00
     const Record_1401B7560* pSkillsTxt;          // 0x08
     int nHealPercent;                       // 0x10
     int nOverlayId;                         // 0x14
@@ -210,16 +210,16 @@ struct Object_1401B5340;
 struct Game;
 struct Unit;
 int sub_0000000140AE7590(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-void sub_000000014040A050_HealAndApplyState(D2GameStrc* pGame, D2UnitStrc* pCaster, D2UnitStrc* pTarget, WarlockRestoreContext* pContext);
+void sub_000000014040A050_HealAndApplyState(D2GameStrc* pGame, UNIT* pCaster, UNIT* pTarget, WarlockRestoreContext* pContext);
 void sub_0000000140D77FF0(Game* pGame, Unit* pUnit, void* pfCallback, void* pContext);   // 0x0000000140D77FF0
 void sub_0000000140319F80(Game* pGame, Unit* pUnit, void* pfCallback, void* pContext, int nPetType);
 
 // Heals the caster's pets of the skill's kind, or all of them, by the target's worth and gives them the skill's state, then marks the
 // target with state 104.
 // 0x0000000140DE1700
-int sub_0000000140DE1700(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140DE1700(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
-    D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
     if (!pTarget)
         return 0;
     const Record_1401B7560* pSkillsTxt = sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId);

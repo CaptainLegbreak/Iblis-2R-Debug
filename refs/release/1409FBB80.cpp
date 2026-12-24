@@ -16,8 +16,8 @@ inline StatList* FindState(StatListEx* ex,int state){
 inline StatList* UnitState(Unit* p,int state){if(p->pStatList&&p->pStatList->nFlags<0)return FindState(p->pStatList,state);return nullptr;}
 inline int GetUnitType(Unit* p){if(!p)return 6;return p->nType;}
 void sub_0000000140239F90(Unit*,int,unsigned);
-struct D2UnitStrc;
-void sub_0000000140912380(D2UnitStrc* pUnit, int nState, int nOn);   // 0x0000000140912380
+struct UNIT;
+void sub_0000000140912380(UNIT* pUnit, int nState, int nOn);   // 0x0000000140912380
 void sub_00000001409160B0(unsigned char,void*); // 0x00000001409160B0
 struct List;
 void STATLIST_FreeStatList(unsigned char v,List*self);
@@ -27,5 +27,5 @@ struct Owner {int type;int pad04;unsigned id;};
 // 0x00000001409FBB80
 void sub_00000001409FBB80(Unit* p,Owner* owner){
  if(owner){sub_0000000140239F90(p,owner->type,owner->id);return;}
- if(p){ClearOwner(p);if(p->pStatList){sub_0000000140912380((D2UnitStrc*)p, 98, 0);auto list=UnitState(p,98);if(list){sub_00000001409160B0(p->nVersion,list);if(list->nFlags>=0)STATLIST_FreeStatList(p->nVersion, reinterpret_cast<List*>(list));}}p->flags&=~0x400;}
+ if(p){ClearOwner(p);if(p->pStatList){sub_0000000140912380((UNIT*)p, 98, 0);auto list=UnitState(p,98);if(list){sub_00000001409160B0(p->nVersion,list);if(list->nFlags>=0)STATLIST_FreeStatList(p->nVersion, reinterpret_cast<List*>(list));}}p->flags&=~0x400;}
 }

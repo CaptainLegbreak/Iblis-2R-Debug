@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x14059AA90 (another build of the same source): right about what the function does, not about Debug's exact form.
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
-struct D2UnitStrc
+struct UNIT
 {
     unsigned int dwUnitType;                // 0x00
     unsigned int dwClassId;                 // 0x04
@@ -18,15 +18,15 @@ struct RoomData
     char unk0x00[0x90];
     Level* level;                           // 0x90
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
     char unk0x00[0x18];
     RoomData* data;                         // 0x18
 };
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-D2UnitStrc* sub_000000014006B290(int nId);
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+UNIT* sub_000000014006B290(int nId);
 extern int g_PlayerIndex;
-int sub_000000014006D0B0(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nValue);
+int sub_000000014006D0B0(UNIT* pUnit, UNIT* pTarget, int nValue);
 struct sub_0000000142A47E70_Pipe;
 struct Setting_0000000140093760;
 Setting_0000000140093760* sub_0000000140451A50();   // 0x0000000140451A50
@@ -57,15 +57,15 @@ D2GlobalStateStrc* sub_0000000142B78350();   // 0x0000000142B78350
 
 // the hostile check, by the game's mode and the unit's type.
 // 0x0000000141481520
-bool sub_0000000141481520(D2UnitStrc* pUnit, D2UnitStrc* pTarget, bool bFlag)
+bool sub_0000000141481520(UNIT* pUnit, UNIT* pTarget, bool bFlag)
 {
-    D2UnitStrc* pPlayer = sub_000000014006B290(g_PlayerIndex);
+    UNIT* pPlayer = sub_000000014006B290(g_PlayerIndex);
     bool bSelf = pUnit == pPlayer;
     if (!pTarget || !(pTarget->dwFlagEx & 4))
         return false;
     if (!sub_000000014006D0B0(pPlayer, pTarget, -1))
         return false;
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pPlayer);
+    ROOM* pRoom = UNITS_GetRoom(pPlayer);
     if (pRoom && IsTown_14059AA90(pRoom->data->level->id))
         return false;
     if (!bFlag)

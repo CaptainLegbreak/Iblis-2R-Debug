@@ -1,6 +1,6 @@
 // From Iblis-Codex's PLRSKILLS_StateAuraEffect (1.14d 0x004D87E0, Source/D2Client/UNIT/PlrSkills.cpp). D2R passes
 // the unit's data-table set to the stat, skill record and formula getters.
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2StatListStrc;
 struct D2UnitStrc;
 
@@ -10,13 +10,13 @@ struct D2SkillsTxt
     int dwAuraLenCalc;                               // +0x80
 };
 
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+ROOM* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc* pUnit, int nState);   // 0x0000000140911C30
 unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit);   // 0x00000001409F3830
 int STATLIST_GetStatValue(unsigned char nDataSet, D2StatListStrc* pStatList, int nStatId, unsigned short nLayer);   // 0x00000001409162E0
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkillId);   // 0x000000014038E5C0
 int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, int nCalc, int nSkillId, int nSkillLevel);   // 0x0000000140AE7590
-int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom);   // 0x000000014090C630
+int DUNGEON_GetLevelIdFromRoom(ROOM* pRoom);   // 0x000000014090C630
 void VIEW_StartTimedBox(int nType, int nX, int nY, int nLevelId, int a5);   // 0x000000014057C130
 
 // 0x000000014070DBC0
@@ -26,7 +26,7 @@ void PLRSKILLS_StateAuraEffect(D2UnitStrc* pUnit, int nState)
     D2StatListStrc* pStatList;
     int nSkillId;
 
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    ROOM* pRoom = UNITS_GetRoom(pUnit);
     if (!pRoom)
     {
         return;

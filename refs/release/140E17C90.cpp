@@ -17,7 +17,7 @@ struct D2PlayerDataStrc
     char unk0x00[0xF0];
     D2ClientStrc* pClient;                  // 0xF0
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char unk0x04[0x10 - 0x04];
@@ -33,18 +33,18 @@ struct RoomData
     char unk0x00[0x90];
     Level* level;                           // 0x90
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
     char unk0x00[0x18];
     RoomData* data;                         // 0x18
 };
-D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140BC9360
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, UNIT* pPlayer);   // 0x0000000140BC9360
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
 unsigned char DATATBLS_GetActFromLevel(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001409A5C40
 void sub_0000000140C833A0(D2ClientStrc* pClient, int nValue, int nSlot);   // 0x0000000140C833A0
 
 // Returns the client of a player unit, or null for anything else.
-inline D2ClientStrc* GetPlayerClient(D2UnitStrc* pUnit)
+inline D2ClientStrc* GetPlayerClient(UNIT* pUnit)
 {
     if (pUnit && pUnit->dwUnitType == 0)
         return pUnit->pPlayerData->pClient;
@@ -69,13 +69,13 @@ inline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, 
 // Quest 40: for a player in a level of act value 4 whose quest has neither its first nor second state set,
 // sets states 0 and 13 and calls 0x1402E9FE0 for the player's client with 5.
 // 0x0000000140E17C90
-void sub_0000000140E17C90(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg)
+void sub_0000000140E17C90(D2GameStrc* pGame, UNIT* pPlayer, void* pArg)
 {
     D2BitBufferStrc* pQuestFlags = sub_0000000140BC9360(pGame, pPlayer);
     D2_ASSERT(pQuestFlags);
     if (QUESTRECORD_GetQuestState(pQuestFlags, 40, 0) || QUESTRECORD_GetQuestState(pQuestFlags, 40, 1))
         return;
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pPlayer);
+    ROOM* pRoom = UNITS_GetRoom(pPlayer);
     if (!pRoom)
         return;
     int nLevelId = pRoom->data->level->id;

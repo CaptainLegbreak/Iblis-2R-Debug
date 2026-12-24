@@ -5,7 +5,7 @@
 // skill's length (divided by the difficulty's curse divisor).
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2StatListStrc;
 
 struct D2GameStrc
@@ -44,7 +44,7 @@ struct D2UnitLevelSettingsStrc
 struct D2AttractArgStrc
 {
     D2GameStrc* pGame;                               // +0x00
-    D2UnitStrc* pUnit;                               // +0x08
+    UNIT* pUnit;                               // +0x08
     int nSkillId;                                    // +0x10
     int nSkillLevel;                                 // +0x14
     unsigned char nUnitType;                         // +0x18
@@ -54,8 +54,8 @@ struct D2AttractArgStrc
 
 struct StateListParams
 {
-    D2UnitStrc* pCaster;
-    D2UnitStrc* pTarget;
+    UNIT* pCaster;
+    UNIT* pTarget;
     int nSkillId;
     int nSkillLevel;
     int nDuration;
@@ -65,29 +65,29 @@ struct StateListParams
     void* pCallback;
 };
 
-typedef int (*CURSECALLBACK)(D2UnitStrc* pUnit, void* pArg);
+typedef int (*CURSECALLBACK)(UNIT* pUnit, void* pArg);
 
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
-D2UnitStrc* SKILLS_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
-int sub_0000000140559E40(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget);
+UNIT* SKILLS_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
+int sub_0000000140559E40(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget);
 int sub_00000001402141E0(unsigned char nDataSet);
 int sub_00000001402141A0(unsigned char nDataSet);
-D2UnitLevelSettingsStrc sub_0000000140C99B60(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C99B60
-void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bSet);   // 0x00000001409F4490
-void SUNIT_SetAlignment(D2UnitStrc* pUnit, unsigned char nAlignment, int a3);   // 0x0000000140C9E540
-void sub_0000000140E7F720(D2GameStrc* pGame, D2UnitStrc* pUnit, int nArg, int nList);   // 0x0000000140E7F720
-void sub_00000001404371E0(D2UnitStrc*);
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+D2UnitLevelSettingsStrc sub_0000000140C99B60(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C99B60
+void UNITS_SetUnitFlag40(UNIT* pUnit, int bSet);   // 0x00000001409F4490
+void SUNIT_SetAlignment(UNIT* pUnit, unsigned char nAlignment, int a3);   // 0x0000000140C9E540
+void sub_0000000140E7F720(D2GameStrc* pGame, UNIT* pUnit, int nArg, int nList);   // 0x0000000140E7F720
+void sub_00000001404371E0(UNIT*);
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
 const D2DifficultyLevelsTxt* sub_0000000140300830(unsigned char nDataSet, int nDifficulty);
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(D2UnitStrc* pUnit, const char*, int);   // 0x00000001409F3D30
-int sub_0000000140BF6D90(D2GameStrc* pGame, int nTargetType, D2UnitStrc* pUnit, int nRange, CURSECALLBACK pfCallback, void* pArg);   // 0x0000000140BF6D90
-int sub_000000014055ABB0(D2UnitStrc* pUnit, void* pArg);
+int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
+int UNITS_GetUnitId(UNIT* pUnit, const char*, int);   // 0x00000001409F3D30
+int sub_0000000140BF6D90(D2GameStrc* pGame, int nTargetType, UNIT* pUnit, int nRange, CURSECALLBACK pfCallback, void* pArg);   // 0x0000000140BF6D90
+int sub_000000014055ABB0(UNIT* pUnit, void* pArg);
 void sub_000000014055F810();
 D2StatListStrc* sub_0000000140433D20(StateListParams* pParams);
 
 // 0x0000000140E2E210
-int SKILLS_SrvDo059_Attract(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo059_Attract(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(pGame->nDataSet, nSkillId);
     if (!pSkillsTxtRecord)
@@ -95,7 +95,7 @@ int SKILLS_SrvDo059_Attract(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, 
         return 0;
     }
 
-    D2UnitStrc* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
     if (!sub_0000000140559E40(pGame, pUnit, pTarget))
     {
         return 0;
@@ -134,7 +134,7 @@ int SKILLS_SrvDo059_Attract(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, 
     arg.nSkillId = nSkillId;
     arg.nSkillLevel = nSkillLevel;
     arg.nLength = nLength;
-    arg.nUnitType = static_cast<unsigned char>(UNITS_GetUnitType(pTarget));
+    arg.nUnitType = static_cast<unsigned char>(UnitGetType(pTarget));
     arg.nUnitGUID = UNITS_GetUnitId(pTarget, "D2Game\\src\\Skills\\SkillNec.cpp", 849);
     sub_0000000140BF6D90(pGame, pSkillsTxtRecord->dwAuraFilter, pUnit, nRange, sub_000000014055ABB0, &arg);
 

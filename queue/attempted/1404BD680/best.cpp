@@ -4,7 +4,7 @@
 // iblis: std:c++17
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2DetailedAssertSite
 {
@@ -33,11 +33,11 @@ struct D2NpcMenuTable
     Size size() const { return nCount; }
 };
 
-int UNITS_GetUnitClassId(D2UnitStrc* pUnit, const char*, int);   // 0x00000001409F3E10
+int UNITS_GetUnitClassId(UNIT* pUnit, const char*, int);   // 0x00000001409F3E10
 extern D2NpcMenuTable g_0000000149D5F768;   // 0x0000000149D5F768
 
 // 0x00000001404BD680
-int sub_00000001404BD680(D2UnitStrc* pNpc)
+int sub_00000001404BD680(UNIT* pNpc)
 {
     if (!pNpc)
     {

@@ -2,7 +2,7 @@
 // Adapted from D2MOO's INVENTORY_GetItemFromBeltSlot (MIT) and the x64 inventory layout.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2InventoryGridInfo;
 
 struct D2InventoryStrc
@@ -13,7 +13,7 @@ struct D2InventoryStrc
 struct D2InventoryGridStrc
 {
     char pad0[0x18];
-    D2UnitStrc** ppItems;
+    UNIT** ppItems;
 };
 
 constexpr unsigned int INVENTORY_SIGNATURE = 0x01020304;
@@ -24,7 +24,7 @@ extern const D2InventoryGridInfo gBeltInventoryGridInfo;
 D2InventoryGridStrc* INVENTORY_GetGrid(D2InventoryStrc*, int, const D2InventoryGridInfo*);
 
 // 0x0000000140A6E210
-D2UnitStrc* INVENTORY_GetItemFromBeltSlot(D2InventoryStrc* hInventory, int nSlotId)
+UNIT* INVENTORY_GetItemFromBeltSlot(D2InventoryStrc* hInventory, int nSlotId)
 {
     if (!hInventory)
     {

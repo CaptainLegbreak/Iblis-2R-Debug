@@ -1,11 +1,11 @@
 // Starting point from Iblis-Resurrected, ReleaseAssert 0x14034AF60 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 
 struct D2StaticPathStrc
 {
-    D2ActiveRoomStrc* pRoom;
+    ROOM* pRoom;
     int nClientX;
     int nClientY;
     int nGameX;
@@ -14,7 +14,7 @@ struct D2StaticPathStrc
     unsigned char nDirection;
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;
     unsigned char pad0004[0x34];
@@ -28,7 +28,7 @@ struct D2UnitStrc
 int PATH_GetClientCoordX(const struct D2DynamicPathStrc* pPath);
 
 // 0x00000001409F6E70
-int UNITS_GetClientCoordX(const D2UnitStrc* ptUnit)
+int UNITS_GetClientCoordX(const UNIT* ptUnit)
 {
 #line 1859 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(ptUnit);

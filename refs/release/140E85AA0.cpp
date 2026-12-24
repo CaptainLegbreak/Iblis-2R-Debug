@@ -5,8 +5,8 @@
 #include "D2Assert.h"
 
 struct D2GameStrc;
-struct D2UnitStrc;
-struct D2ActiveRoomStrc;
+struct UNIT;
+struct ROOM;
 struct D2ItemDropStrc;
 
 struct D2CoordStrc
@@ -18,14 +18,14 @@ struct D2CoordStrc
 struct D2ObjOperateFnStrc
 {
     D2GameStrc* pGame;                               // +0x00
-    D2UnitStrc* hObject;                             // +0x08
+    UNIT* hObject;                             // +0x08
 };
 
-unsigned int UNITS_GetUnitMode(const D2UnitStrc* pUnit);   // 0x00000001409F3EF0
-void UNITS_GetCoords(D2UnitStrc* pUnit, D2CoordStrc* pCoord);   // 0x00000001409F7650
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-void sub_000000014043F4F0(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoord, int nItemLevel, int nArg, D2ItemDropStrc* pItemDrop);
-void UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode);   // 0x00000001409F82D0
+unsigned int UNITS_GetUnitMode(const UNIT* pUnit);   // 0x00000001409F3EF0
+void UNITS_GetCoords(UNIT* pUnit, D2CoordStrc* pCoord);   // 0x00000001409F7650
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+void sub_000000014043F4F0(D2GameStrc* pGame, ROOM* pRoom, D2CoordStrc* pCoord, int nItemLevel, int nArg, D2ItemDropStrc* pItemDrop);
+void UNITS_ChangeAnimMode(UNIT* pUnit, int nMode);   // 0x00000001409F82D0
 
 // 0x0000000140E85AA0
 int sub_0000000140E85AA0(D2ObjOperateFnStrc* pOp)
@@ -37,7 +37,7 @@ int sub_0000000140E85AA0(D2ObjOperateFnStrc* pOp)
 
     D2CoordStrc tCoord;
     UNITS_GetCoords(pOp->hObject, &tCoord);
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pOp->hObject);
+    ROOM* pRoom = UNITS_GetRoom(pOp->hObject);
     sub_000000014043F4F0(pOp->pGame, pRoom, &tCoord, -1, 0, nullptr);
     UNITS_ChangeAnimMode(pOp->hObject, 2);
 #line 2687 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"

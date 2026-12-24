@@ -18,7 +18,7 @@ struct Holder_14006E060
     Snapshot_14006E060* pSnapshot;          // 0x448
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     char pad004[0x48];
@@ -51,12 +51,12 @@ struct D2UnitStrc
     unsigned int nSavedSecondaryFlags;                         // 0x1B0
 };
 
-void sub_00000001402253E0(D2UnitStrc* unit);
+void sub_00000001402253E0(UNIT* unit);
 
 // Restores what 14006DFA0 saved: the unit's own state and flags, its path state, and the block its holder keeps
 // (not for type 5, and only when that block has a snapshot).
 // 0x00000001403A11C0
-void sub_00000001403A11C0(D2UnitStrc* pUnit)
+void sub_00000001403A11C0(UNIT* pUnit)
 {
     if (!pUnit->bSaved)
         return;

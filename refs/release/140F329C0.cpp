@@ -2,7 +2,7 @@
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 struct Arg;
 struct D2BitBufferStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Event;
 struct Quest;
 struct QuestEvent;
@@ -57,7 +57,7 @@ void sub_0000000140F35850(Quest* quest, Event* event);   // 0x0000000140F35850
 void sub_00000001403EC6A0(Quest* quest);
 void sub_0000000140F35900(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);   // 0x0000000140F35900
 void sub_00000001403EC820(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);
-bool ACT3Q1_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc* pPlayer, D2BitBufferStrc* pGlobalFlags, D2BitBufferStrc* pFlags, unsigned char* pStatus);
+bool ACT3Q1_StatusFilterCallback(D2QuestDataStrc* pQuest, UNIT* pPlayer, D2BitBufferStrc* pGlobalFlags, D2BitBufferStrc* pFlags, unsigned char* pStatus);
 extern QuestDialogChain g_0000000141908950;
 
 // Quest init (quest 17): clears the event callbacks and sets the ones it uses, then the dialog chains, the filters and

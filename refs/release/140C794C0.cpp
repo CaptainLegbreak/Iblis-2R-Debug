@@ -4,7 +4,7 @@
 #include "D2Assert.h"
 
 struct D2ClientStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2SkillStrc;
 struct D2SkillListStrc;
 struct D2AllocatorStrc;
@@ -40,18 +40,18 @@ struct D2GSPacketSrv94
 extern "C" void* memset(void* pDest, int nValue, size_t nSize);
 #pragma intrinsic(memset)
 
-int sub_000000014033D1E0_GetSkillLevel(D2UnitStrc* pUnit, D2SkillStrc* pSkill, unsigned char nValue, int nUnused);
+int sub_000000014033D1E0_GetSkillLevel(UNIT* pUnit, D2SkillStrc* pSkill, unsigned char nValue, int nUnused);
 D2SkillStrc* SKILLS_GetFirstSkillFromSkillList(D2SkillListStrc* pSkillList);   // 0x00000001409D48C0
 D2SkillStrc* SKILLS_GetNextSkill(D2SkillStrc* pData);   // 0x00000001409D4850
 int sub_000000014033E080(D2SkillStrc* pSkill, const char* szFile, int nLine);
-int UNITS_GetUnitId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
-D2SkillListStrc* UNITS_GetSkillList(D2UnitStrc* pUnit);   // 0x00000001409F5D10
+int UNITS_GetUnitId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
+D2SkillListStrc* UNITS_GetSkillList(UNIT* pUnit);   // 0x00000001409F5D10
 void D2GAME_PACKETS_SendPacket(D2ClientStrc* pClient, const void* pPacket, size_t nPacketSize);   // 0x0000000140C7DA80
 void sub_0000000140A20BB0();
 D2AllocatorStrc* sub_0000000140A20C80();
 
 // 0x0000000140C794C0
-void SCMD_SendSkillList(D2ClientStrc* pClient, D2UnitStrc* hUnit)
+void SCMD_SendSkillList(D2ClientStrc* pClient, UNIT* hUnit)
 {
 #line 1490 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
     D2_ASSERT(hUnit);

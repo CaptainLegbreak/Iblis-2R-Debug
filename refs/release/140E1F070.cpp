@@ -87,7 +87,7 @@ struct D2DamageStrc
     DamageCallbackStorage callback;         // 0x158
 };
 
-struct D2UnitStrc;
+struct UNIT;
 struct UnitEvent;
 struct D2SeedStrc
 {
@@ -108,7 +108,7 @@ struct D2DynamicPathStrc
     unsigned short wOffsetY;                // 0x04
     unsigned short wPosY;                   // 0x06
     char unk0x08[0x68];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 struct D2StaticPathStrc
 {
@@ -155,7 +155,7 @@ struct D2MonsterDataStrc
     D2AiControlStrc* pAiControl;            // 0x38
     D2PathInfoStrc* pPathInfo;              // 0x40
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -175,7 +175,7 @@ struct D2UnitStrc
     char unk0x90[0x22];
     short nSoundId;                         // 0x0B2
     char unk0xB4[0x4];
-    D2UnitStrc* pSoundSync;                   // 0x0B8
+    UNIT* pSoundSync;                   // 0x0B8
     char unk0xC0[0x64];
     unsigned int dwFlagEx;                  // 0x124
     unsigned int secondaryFlags;            // 0x128
@@ -186,7 +186,7 @@ struct D2UnitStrc
     unsigned char nItemsTxtVersion;         // 0x1BD
 };
 
-inline D2SeedStrc* UNITS_GetSeed(D2UnitStrc* pUnit)
+inline D2SeedStrc* UNITS_GetSeed(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     return &pUnit->pSeed;
@@ -200,15 +200,15 @@ inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
     return static_cast<unsigned int>(lSeed);
 }
 
-void sub_0000000140C9B350(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
+void sub_0000000140C9B350(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
 
-inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* SUNIT_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit)
 {
     sub_0000000140C9B350(pGame, pUnit);
     D2_ASSERT(pUnit);
     D2_ASSERT(pUnit->dwUnitType != 5);
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
-    D2UnitStrc* pTarget = pPath ? pPath->pTargetUnit : nullptr;
+    UNIT* pTarget = pPath ? pPath->pTargetUnit : nullptr;
     return pTarget != pUnit ? pTarget : nullptr;
 }
 
@@ -222,12 +222,12 @@ struct D2DrlgRoomStrc
     char unk0x00[0x90];
     D2LevelStrc* pLevel;                    // 0x90
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
     char unk0x00[0x18];
     D2DrlgRoomStrc* data;                   // 0x18
 };
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
 
 inline bool DUNGEON_IsTownLevel(int nLevelId)
 {
@@ -244,9 +244,9 @@ inline bool DUNGEON_IsTownLevel(int nLevelId)
     }
 }
 
-__forceinline bool UNITS_IsInTown(D2UnitStrc* pUnit)
+__forceinline bool UNITS_IsInTown(UNIT* pUnit)
 {
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    ROOM* pRoom = UNITS_GetRoom(pUnit);
     int bInTown = 0;
     if (pRoom)
         bInTown = DUNGEON_IsTownLevel(pRoom->data->pLevel->nLevelId);
@@ -267,15 +267,15 @@ struct Unit;
 struct Damage_140369EF0;
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nSkill);   // 0x000000014038E5C0
 bool sub_000000014024ED50(Unit_14024ED50* pItem);
-void sub_0000000140A81DE0(D2UnitStrc* pUnit);   // 0x0000000140A81DE0
+void sub_0000000140A81DE0(UNIT* pUnit);   // 0x0000000140A81DE0
 int sub_0000000140AE7590(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-int sub_00000001402D0EA0(D2UnitStrc* pUnit, unsigned int nItemId, bool bArg3, int nArg4, bool bArg5, bool bArg6);
-int sub_000000014032E420(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, bool bCheckHostile);
-void SUNITDMG_ExecuteEvents(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int bMissile, D2DamageStrc* pDamage);   // 0x0000000140C1EED0
-void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage);   // 0x0000000140C1F9A0
+int sub_00000001402D0EA0(UNIT* pUnit, unsigned int nItemId, bool bArg3, int nArg4, bool bArg5, bool bArg6);
+int sub_000000014032E420(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, bool bCheckHostile);
+void SUNITDMG_ExecuteEvents(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, int bMissile, D2DamageStrc* pDamage);   // 0x0000000140C1EED0
+void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, D2DamageStrc* pDamage);   // 0x0000000140C1F9A0
 int sub_0000000140369EF0(Unit* pUnit, Damage_140369EF0* pDamage, int nSkillId, int nSkillLevel);
-void sub_000000014036A060(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);
-int sub_0000000140394010(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int nObjectId, int nArg4, bool bArg5);
+void sub_000000014036A060(UNIT* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);
+int sub_0000000140394010(D2GameStrc* pGame, UNIT* pUnit, unsigned int nObjectId, int nArg4, bool bArg5);
 
 inline int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
 {
@@ -287,7 +287,7 @@ inline int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
     return nRoll & (nMax - 1);
 }
 
-inline int SEED_RollPercentage(D2UnitStrc* pUnit)
+inline int SEED_RollPercentage(UNIT* pUnit)
 {
     return SEED_RollLimitedRandomNumber(UNITS_GetSeed(pUnit), 100);
 }
@@ -295,14 +295,14 @@ inline int SEED_RollPercentage(D2UnitStrc* pUnit)
 // A player's reach for a target from a distance: hits a player or monster, uses an object, or picks an item up, at once when it can be taken
 // that way (0x000000014024ED50) and otherwise by marking the player.
 // 0x0000000140E1F070
-int sub_0000000140E1F070(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140E1F070(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const Record_1401B7560* pSkillsTxt = sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId);
     if (!pSkillsTxt)
         return 0;
     if (!pUnit || pUnit->dwUnitType != 0)
         return 0;
-    D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
     if (!pTarget)
         return 0;
     pUnit->dwFlagEx |= 0x40;

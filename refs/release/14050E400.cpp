@@ -4,12 +4,12 @@
 
 #include <cstring>
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2RosterUnitStrc
 {
     char szName[0x40];                               // +0x00
-    D2UnitStrc* pUnit;                               // +0x40
+    UNIT* pUnit;                               // +0x40
     int nUnitId;                                     // +0x48
     char _unk0x4C[0x8];
     int nClassId;                                    // +0x54
@@ -56,7 +56,7 @@ int sub_0000000140367BA0(char* szDest, const char* szFormat, ...);   // 0x000000
 void sub_00000001400D0690(D2RosterUnitStrc* pEntry);
 
 // 0x000000014050E400
-void ROSTER_FillRosterUnit(D2RosterUnitStrc* pRec, D2UnitStrc* pUnit, int nUnitId, int nClassId, const char* szName, unsigned short wLevel, unsigned short wPartyId, int nUnused, int nPartyFlags, unsigned short wGuildFlags, const char* szGuildTag, const char* szGuildName, unsigned long long nArg13)
+void ROSTER_FillRosterUnit(D2RosterUnitStrc* pRec, UNIT* pUnit, int nUnitId, int nClassId, const char* szName, unsigned short wLevel, unsigned short wPartyId, int nUnused, int nPartyFlags, unsigned short wGuildFlags, const char* szGuildTag, const char* szGuildName, unsigned long long nArg13)
 {
     CopyString(pRec->szName, sizeof(pRec->szName) - 3, szName);
     pRec->wLevel = wLevel;

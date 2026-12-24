@@ -3,7 +3,7 @@
 
 struct StatList;
 struct Record_1400DD5D0;
-struct D2UnitStrc {
+struct UNIT {
     unsigned char reserved[0x88];
     StatList* stats;
     unsigned char padding[301];
@@ -24,4 +24,4 @@ inline int STATLIST_GetTotalStatValue(unsigned char version,StatList*stats,int s
 // Actual StatsEx.cpp781 UnitGetItemStatOrSkillStatValue plus retail nonnull contract.
 // 0x0000000140912590
 #line 2168 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc*unit,int stat,unsigned short layer){D2_ASSERT(hUnit);}
+int STATLIST_UnitGetItemStatOrSkillStatValue(UNIT*unit,int stat,unsigned short layer){D2_ASSERT(hUnit);}

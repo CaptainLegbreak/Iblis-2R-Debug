@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x140419240 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2SkillStrc
 {
     char unk0x00[0x24];
@@ -15,7 +15,7 @@ struct D2SkillListStrc
     char unk0x00[0x18];
     D2SkillStrc* pUsedSkill;                // 0x18
 };
-struct D2UnitStrc
+struct UNIT
 {
     char unk0x00[0x100];
     D2SkillListStrc* pSkills;               // 0x100
@@ -53,7 +53,7 @@ inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
 struct SpawnArgs
 {
     D2GameStrc* pGame;                      // 0x00
-    D2ActiveRoomStrc* pRoom;                // 0x08
+    ROOM* pRoom;                // 0x08
     void* pField10;                         // 0x10
     int nTargetType;                           // 0x18
     int nTargetGUID;                              // 0x1C
@@ -67,22 +67,22 @@ struct SpawnArgs
 
 struct Record_1401B7560;
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nSkill);   // 0x000000014038E5C0
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nParam1, int nParam2);   // 0x0000000140A80530
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM* pRoom, int nParam1, int nParam2);   // 0x0000000140A80530
 struct SpawnArgs_1403E4640;
 void* Spawn(SpawnArgs_1403E4640* pArgs);   // 0x0000000140CA6820
 struct Unit;
 struct Owner;
 void sub_00000001409FBB80(Unit* pUnit, Owner* pOwner);   // 0x00000001409FBB80
-void UNITS_SetOverlay(D2UnitStrc* pUnit, int nOverlay);
+void UNITS_SetOverlay(UNIT* pUnit, int nOverlay);
 
-inline D2SkillStrc* SKILLS_GetUsedSkill(D2UnitStrc* pUnit)
+inline D2SkillStrc* SKILLS_GetUsedSkill(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     return pUnit->pSkills ? pUnit->pSkills->pUsedSkill : nullptr;
 }
 
-__forceinline D2UnitStrc* MONSTER_Spawn(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nParam1, int nParam2, int nTargetType, int nTargetGUID, int nRadius, unsigned short wFlags)
+__forceinline UNIT* MONSTER_Spawn(D2GameStrc* pGame, ROOM* pRoom, int nParam1, int nParam2, int nTargetType, int nTargetGUID, int nRadius, unsigned short wFlags)
 {
     SpawnArgs tArgs;
     tArgs.pField38 = nullptr;
@@ -96,7 +96,7 @@ __forceinline D2UnitStrc* MONSTER_Spawn(D2GameStrc* pGame, D2ActiveRoomStrc* pRo
     tArgs.wField30 = wFlags;
     tArgs.nParam1 = nParam1;
     tArgs.nParam2 = nParam2;
-    return static_cast<D2UnitStrc*>(Spawn(reinterpret_cast<SpawnArgs_1403E4640*>(&tArgs)));
+    return static_cast<UNIT*>(Spawn(reinterpret_cast<SpawnArgs_1403E4640*>(&tArgs)));
 }
 
 inline int DATATBLS_IsOverlay(D2GameStrc* pGame, short nOverlay)
@@ -106,7 +106,7 @@ inline int DATATBLS_IsOverlay(D2GameStrc* pGame, short nOverlay)
 
 // Puts the monster that the skill holds at the skill's position, close by when that place is taken, and owns it.
 // 0x0000000140E73000
-int sub_0000000140E73000(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140E73000(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     D2SkillsTxt* pSkillsTxt = reinterpret_cast<D2SkillsTxt*>(sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId));
     if (!pSkillsTxt)
@@ -118,10 +118,10 @@ int sub_0000000140E73000(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     const int nTargetGUID = pSkill->nTargetGUID;
     const int nParam1 = pSkill->nParam1;
     const int nParam2 = pSkill->nParam2;
-    D2ActiveRoomStrc* pRoom = COLLISION_GetRoomBySubTileCoordinates(UNITS_GetRoom(pUnit), nParam1, nParam2);
+    ROOM* pRoom = COLLISION_GetRoomBySubTileCoordinates(UNITS_GetRoom(pUnit), nParam1, nParam2);
     if (!pRoom)
         return 0;
-    D2UnitStrc* pMonster = MONSTER_Spawn(pGame, pRoom, nParam1, nParam2, nTargetType, nTargetGUID, -1, 0);
+    UNIT* pMonster = MONSTER_Spawn(pGame, pRoom, nParam1, nParam2, nTargetType, nTargetGUID, -1, 0);
     if (!pMonster)
         pMonster = MONSTER_Spawn(pGame, pRoom, nParam1, nParam2, nTargetType, nTargetGUID, 4, 0);
     if (!pMonster)

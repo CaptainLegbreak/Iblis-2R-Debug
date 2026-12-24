@@ -13,7 +13,7 @@ struct D2DrlgRoomStrc
     char unk00[0x90];
     D2DrlgLevelStrc* pLevel;                // 0x90
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
     char unk00[0x18];
     D2DrlgRoomStrc* data;              // 0x18
@@ -35,7 +35,7 @@ struct D2StaticPathStrc
     char unk00[0x10];
     D2CoordStrc tGameCoords;                // 0x10
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -61,15 +61,15 @@ struct D2UnitFindArgStrc
 {
     unsigned int nFlags;                    // 0x00
     char unk04[0x0C];
-    D2UnitStrc* pUnit;                      // 0x10
-    D2UnitStrc* pExcluded;                  // 0x18
+    UNIT* pUnit;                      // 0x10
+    UNIT* pExcluded;                  // 0x18
     int nX;                                 // 0x20
     int nY;                                 // 0x24
     int nSize;                              // 0x28
     int nMaxArrayEntries;                   // 0x2C
     int nIndex;                             // 0x30
     Origin* ptRoom;                         // 0x38
-    int (*pfnUnitTest)(D2UnitStrc* pUnit, D2UnitFindArgStrc* pArgs);   // 0x40
+    int (*pfnUnitTest)(UNIT* pUnit, D2UnitFindArgStrc* pArgs);   // 0x40
 };
 struct D2MissilesTxt
 {
@@ -83,7 +83,7 @@ struct D2MonStatsTxt
 };
 D2MissilesTxt* sub_00000001403A81B0(unsigned char nVersion, int nId);   // 0x00000001403A81B0
 D2MonStatsTxt* sub_00000001400670E0(unsigned char nVersion, int nId);
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
 unsigned short sub_0000000140263330(Room_140263330* pRoom, int nX, int nY, int nMask);
 extern int g_yOffset;
 extern int g_xOffset;
@@ -91,7 +91,7 @@ extern unsigned char* g_map;
 extern const int g_stepY[];
 extern const int g_stepX[];
 
-inline int UNITS_GetX(D2UnitStrc* pUnit)
+inline int UNITS_GetX(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -105,7 +105,7 @@ inline int UNITS_GetX(D2UnitStrc* pUnit)
         return 0;
     }
 }
-inline int UNITS_GetY(D2UnitStrc* pUnit)
+inline int UNITS_GetY(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -119,11 +119,11 @@ inline int UNITS_GetY(D2UnitStrc* pUnit)
         return 0;
     }
 }
-inline int UNITS_TestFlag(D2UnitStrc* pUnit, unsigned int nFlag)
+inline int UNITS_TestFlag(UNIT* pUnit, unsigned int nFlag)
 {
     return pUnit->dwFlags & nFlag;
 }
-inline int MONSTERS_IsUndead(D2UnitStrc* pUnit)
+inline int MONSTERS_IsUndead(UNIT* pUnit)
 {
     D2MonStatsTxt* pRecord = sub_00000001400670E0(pUnit->nVersion, pUnit->dwClassId);
     if (!pRecord)
@@ -132,7 +132,7 @@ inline int MONSTERS_IsUndead(D2UnitStrc* pUnit)
         return 1;
     return (pRecord->nMonStatsFlags & 0x10) != 0;
 }
-inline int DUNGEON_IsRoomInTown(D2ActiveRoomStrc* pRoom)
+inline int DUNGEON_IsRoomInTown(ROOM* pRoom)
 {
     if (!pRoom)
         return 0;
@@ -163,7 +163,7 @@ inline int DATATBLS_StepFieldPath(Origin* ptRoom, int* pX, int* pY)
 }
 
 // 0x0000000140B7F950
-int UNITFINDS_TestUnit(D2UnitStrc* pUnit, D2UnitFindArgStrc* pArgs)
+int UNITFINDS_TestUnit(UNIT* pUnit, D2UnitFindArgStrc* pArgs)
 {
     if (!pArgs)
         return 0;
@@ -240,7 +240,7 @@ int UNITFINDS_TestUnit(D2UnitStrc* pUnit, D2UnitFindArgStrc* pArgs)
         return 0;
     if (pArgs->nFlags & 0x200)
     {
-        D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+        ROOM* pRoom = UNITS_GetRoom(pUnit);
         if (pRoom)
         {
             while (DATATBLS_StepFieldPath(pArgs->ptRoom, &nX, &nY))
@@ -252,7 +252,7 @@ int UNITFINDS_TestUnit(D2UnitStrc* pUnit, D2UnitFindArgStrc* pArgs)
     }
     if (pArgs->nFlags & 0x800)
     {
-        int (*pfnUnitTest)(D2UnitStrc* pUnit, D2UnitFindArgStrc* pArgs) = pArgs->pfnUnitTest;
+        int (*pfnUnitTest)(UNIT* pUnit, D2UnitFindArgStrc* pArgs) = pArgs->pfnUnitTest;
         if (pfnUnitTest(pUnit, pArgs))
             return 0;
     }

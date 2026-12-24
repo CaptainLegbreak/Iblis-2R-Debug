@@ -24,17 +24,17 @@ struct Quest {
 #pragma pack(pop)
 void VisitPlayer();
 void UpdatePlayer(); // 0x0000000140F15D60
-struct D2UnitStrc;
+struct UNIT;
 struct D2GameStrc;
-struct D2UnitStrc;
-typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
+struct UNIT;
+typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, UNIT* pUnit, void* pArg);
 struct D2GameStrc;
-struct D2UnitStrc;
-typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
+struct UNIT;
+typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, UNIT* pUnit, void* pArg);
 struct D2GameStrc;
-struct D2UnitStrc;
-typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
-D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_14032D5F0 pfnCallback);   // 0x0000000140DA0340
+struct UNIT;
+typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, UNIT* pUnit, void* pArg);
+UNIT* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_14032D5F0 pfnCallback);   // 0x0000000140DA0340
 
 // 0x0000000140F15E60
 void sub_0000000140F15E60(Quest* quest, Event* event)
@@ -45,10 +45,10 @@ void sub_0000000140F15E60(Quest* quest, Event* event)
     if (quest->pending == 1) {
         quest->flags = 0;
         quest->lastState = 1;
-        SUNIT_IterateUnitsOfType(quest->game, 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*,D2UnitStrc*,void*)>(VisitPlayer));
+        SUNIT_IterateUnitsOfType(quest->game, 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*,UNIT*,void*)>(VisitPlayer));
         volatile Quest* current = quest;
         current->pending = 0;
         quest->handler = nullptr;
-        SUNIT_IterateUnitsOfType(current->game, 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*,D2UnitStrc*,void*)>(UpdatePlayer));
+        SUNIT_IterateUnitsOfType(current->game, 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*,UNIT*,void*)>(UpdatePlayer));
     }
 }

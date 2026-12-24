@@ -4,7 +4,7 @@
 // Struct layouts are Codex's made x64 (memory pool removed): a prediction an EQUAL match proves.
 #include "D2Assert.h"
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2AnimDataRecordStrc;
 struct D2AnimSeqTxt;
 struct D2CltUnitEventStrc;
@@ -34,7 +34,7 @@ struct D2TimerArgStrc;
 struct D2UnitEventStrc;
 struct D2UnitGfxDataStrc;
 struct D2UnitPacketListStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 enum D2C_UnitTypes
 {
@@ -95,12 +95,12 @@ struct D2DynamicPathStrc
     D2PathPointStrc tTargetCoord;
     D2PathPointStrc tPrevTargetCoord;
     D2PathPointStrc tFinalTargetCoord;
-    D2ActiveRoomStrc* pRoom;
-    D2ActiveRoomStrc* pPreviousRoom;
+    ROOM* pRoom;
+    ROOM* pPreviousRoom;
     int dwCurrentPointIdx;
     int dwPathPoints;
     void* unk0x2C;
-    D2UnitStrc* ptUnit;
+    UNIT* ptUnit;
     unsigned int dwFlags;
     unsigned int unk0x38;
     unsigned int eType;
@@ -111,7 +111,7 @@ struct D2DynamicPathStrc
     unsigned int nMoveTestCollisionMask;
     unsigned short nCollidedWithMask;
     unsigned short unk0x56;
-    D2UnitStrc* hTarget;
+    UNIT* hTarget;
     unsigned int dwTargetType;
     unsigned int dwTargetId;
     unsigned char nDirection;
@@ -141,7 +141,7 @@ struct D2DynamicPathStrc
 };
 struct D2StaticPathStrc
 {
-    D2ActiveRoomStrc* pRoom;
+    ROOM* pRoom;
     int nTargetX;
     int nTargetY;
     union
@@ -167,7 +167,7 @@ union D2SeedStrc
     };
     unsigned __int64 lSeed;
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;
     int dwClassId;
@@ -220,7 +220,7 @@ struct D2UnitStrc
             unsigned char nInteract;
             unsigned char unk0x6D;
             unsigned short nUpdateType;
-            D2UnitStrc* pUpdateUnit;
+            UNIT* pUpdateUnit;
             D2QuestChainStrc* pQuestEventList;
             unsigned char bSparkChest;
             D2TimerArgStrc* pTimerArg;
@@ -267,20 +267,20 @@ struct D2UnitStrc
         D2PacketListStrc* pPacketList;
     };
     D2EventTimerStrc* pTimer;
-    D2UnitStrc* pChangeNextUnit;
-    D2UnitStrc* pListNext;
-    D2UnitStrc* ptRoomNext;
+    UNIT* pChangeNextUnit;
+    UNIT* pListNext;
+    UNIT* ptRoomNext;
     D2UnitPacketListStrc* pMsgFirst;
     D2UnitPacketListStrc* pMsgLast;
 };
 
 
-void UNITROOM_RemoveUnitFromRoom(D2UnitStrc* hUnit);   // 0x0000000140A81840
+void UNITROOM_RemoveUnitFromRoom(UNIT* hUnit);   // 0x0000000140A81840
 void PATH_ResetDynamicPathRoom(D2DynamicPathStrc* pDynamicPath);
 
 
 // 0x0000000140A81CA0
-void UNITROOM_UpdatePath(D2UnitStrc* ptUnit)
+void UNITROOM_UpdatePath(UNIT* ptUnit)
 {
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
     D2_ASSERT(ptUnit);

@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x14041BC80 (another build of the same source): right about what the function does, not about Debug's exact form.
 // The helpers defined inline have no call here: the link inlined them.
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2DynamicPathStrc
 {
     char unk0x00[0x2];
@@ -9,7 +9,7 @@ struct D2DynamicPathStrc
     char unk0x04[0x2];
     unsigned short wPosY;                   // 0x06
     char unk0x08[0x68];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 
 struct D2UnitStaticPathStrc
@@ -19,7 +19,7 @@ struct D2UnitStaticPathStrc
     int nY;                                 // 0x14
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -40,9 +40,9 @@ struct D2GameStrc;
 struct D2MissileStrc
 {
     unsigned int dwFlags;                   // 0x00
-    D2UnitStrc* pOwner;                     // 0x08
-    D2UnitStrc* pOrigin;                    // 0x10
-    D2UnitStrc* pTarget;                    // 0x18
+    UNIT* pOwner;                     // 0x08
+    UNIT* pOrigin;                    // 0x10
+    UNIT* pTarget;                    // 0x18
     int nMissile;                           // 0x20
     int nX;                                 // 0x24
     int nY;                                 // 0x28
@@ -57,11 +57,11 @@ struct D2MissileStrc
     int nInitArg;                           // 0x74
     char unk0x78[0x20];
 };
-D2UnitStrc* Create(D2GameStrc* pGame, D2MissileStrc* pMissileParams);   // 0x0000000140DDB8E0
-D2UnitStrc* sub_0000000140BF0E50(D2GameStrc* pGame, int nMissileId, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nCastId, int nX, int nY, int nTargetX, int nTargetY, int nFlags);   // 0x0000000140BF0E50
-int sub_0000000140368A20(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
+UNIT* Create(D2GameStrc* pGame, D2MissileStrc* pMissileParams);   // 0x0000000140DDB8E0
+UNIT* sub_0000000140BF0E50(D2GameStrc* pGame, int nMissileId, UNIT* pUnit, int nSkillId, int nSkillLevel, int nCastId, int nX, int nY, int nTargetX, int nTargetY, int nFlags);   // 0x0000000140BF0E50
+int sub_0000000140368A20(D2GameStrc* pGame, UNIT* pUnit, int* pX, int* pY);
 
-inline int UNITS_GetOwnerGUID(D2UnitStrc* pUnit)
+inline int UNITS_GetOwnerGUID(UNIT* pUnit)
 {
     unsigned int nId = -1;
     if (pUnit)
@@ -69,7 +69,7 @@ inline int UNITS_GetOwnerGUID(D2UnitStrc* pUnit)
     return nId;
 }
 
-inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+inline int UNITS_GetXPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -84,7 +84,7 @@ inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
     }
 }
 
-inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+inline int UNITS_GetYPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -100,7 +100,7 @@ inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
 // Fires nMissiles missiles from the unit at its target, each with its index as the init argument. With bFirst set, the
 // first one goes out on its own.
 // 0x0000000140E59890
-int SKILLS_CreateIndexedMissiles(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMissiles, int nMissileId, int nSkillId, int nSkillLevel, int bFirst)
+int SKILLS_CreateIndexedMissiles(D2GameStrc* pGame, UNIT* pUnit, int nMissiles, int nMissileId, int nSkillId, int nSkillLevel, int bFirst)
 {
     if (bFirst)
     {

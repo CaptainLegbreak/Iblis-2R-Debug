@@ -18,7 +18,7 @@ struct D2MonsterDataStrc
     char unk0x1B[0xF];
     short nBaseClassId;                     // 0x2A
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -44,9 +44,9 @@ Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nSkill);   //
 char sub_0000000140DE3C20(int* pUnit, void* pTarget, void* pSkillsTxt);   // 0x0000000140DE3C20
 MonStatsRecord_140273F80* sub_0000000140273F80(unsigned char nVersion, short nClassId);
 MonStatsRecord_140273F80* sub_0000000140274000(unsigned char nVersion, int nId);
-int sub_000000014028DAE0(unsigned char version, D2UnitStrc* pUnit, D2UnitStrc* pOther, unsigned int calc);
+int sub_000000014028DAE0(unsigned char version, UNIT* pUnit, UNIT* pOther, unsigned int calc);
 
-inline int UNITS_IsDead(D2UnitStrc* pUnit)
+inline int UNITS_IsDead(UNIT* pUnit)
 {
     if (!pUnit || pUnit->dwFlags & 0x10000)
         return 1;
@@ -63,7 +63,7 @@ inline int UNITS_IsDead(D2UnitStrc* pUnit)
     }
 }
 
-inline MonStatsRecord_140273F80* MONSTERS_GetRecord(D2UnitStrc* pUnit)
+inline MonStatsRecord_140273F80* MONSTERS_GetRecord(UNIT* pUnit)
 {
     if (pUnit->dwUnitType != 1)
         return nullptr;
@@ -80,7 +80,7 @@ inline unsigned int ITEMS_RollRandomNumber(D2SeedStrc* pSeed)
     return (unsigned int)lSeed;
 }
 
-inline D2SeedStrc* UNITS_GetSeed(D2UnitStrc* pUnit)
+inline D2SeedStrc* UNITS_GetSeed(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     return &pUnit->pSeed;
@@ -89,7 +89,7 @@ inline D2SeedStrc* UNITS_GetSeed(D2UnitStrc* pUnit)
 // Whether a skill may take effect on a monster: it passes the skill's filter, and the unit rolls under the chance the
 // monster's record gives.
 // 0x0000000140DE3D30
-bool sub_0000000140DE3D30(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nSkillId)
+bool sub_0000000140DE3D30(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, int nSkillId)
 {
     if (UNITS_IsDead(pTarget))
         return false;

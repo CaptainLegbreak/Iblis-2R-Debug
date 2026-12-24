@@ -2,12 +2,12 @@
 // test player's stat 14 (gold) is below 9000.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
-int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
-int sub_0000000140916170(D2UnitStrc* pItem);   // 0x0000000140916170
-extern D2UnitStrc* g_0000000149E8DDE0;   // 0x0000000149E8DDE0
-extern D2UnitStrc* g_0000000149E8DDE8;   // 0x0000000149E8DDE8
+int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
+int sub_0000000140916170(UNIT* pItem);   // 0x0000000140916170
+extern UNIT* g_0000000149E8DDE0;   // 0x0000000149E8DDE0
+extern UNIT* g_0000000149E8DDE8;   // 0x0000000149E8DDE8
 
 // 0x00000001407B30E0
 void sub_00000001407B30E0(void* pTest)

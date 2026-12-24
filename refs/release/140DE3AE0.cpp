@@ -6,7 +6,7 @@ struct D2GameStrc
     char unk0x00[0x106];
     unsigned char nItemsTxtVersion;         // 0x106
 };
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2StatListStrc
 {
     char unk0x00[0x1C];
@@ -19,7 +19,7 @@ struct D2StatListStrc
     D2StatListStrc* first;             // 0xD0
     D2StatListStrc* second;            // 0xD8
 };
-struct D2UnitStrc
+struct UNIT
 {
     char unk0x00[0x88];
     D2StatListStrc* stats;            // 0x088
@@ -42,10 +42,10 @@ struct D2TeleportArgsStrc
     D2SkillsTxt* pSkillsTxt;                // 0x18
 };
 
-int Teleport(D2GameStrc* pGame, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY, int nArg6, int nArg7);   // 0x0000000140C9DF60
-void UNITS_SetOverlay(D2UnitStrc* pUnit, int nOverlay);
-int sub_0000000140E08080(D2UnitStrc* pUnit, int nIndex, int nValue);   // 0x0000000140E08080
-void sub_00000001403D47E0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nDelay);
+int Teleport(D2GameStrc* pGame, UNIT* pUnit, ROOM* pRoom, int nX, int nY, int nArg6, int nArg7);   // 0x0000000140C9DF60
+void UNITS_SetOverlay(UNIT* pUnit, int nOverlay);
+int sub_0000000140E08080(UNIT* pUnit, int nIndex, int nValue);   // 0x0000000140E08080
+void sub_00000001403D47E0(D2GameStrc* pGame, UNIT* pUnit, int nDelay);
 void sub_00000001409160B0(unsigned char nVersion, void* pStatList);   // 0x00000001409160B0
 struct List;
 void STATLIST_FreeStatList(unsigned char nVersion, List* pStatList);
@@ -60,7 +60,7 @@ inline D2StatListStrc* STATLIST_FindInList(D2StatListStrc* pList, int nState)
     return nullptr;
 }
 
-inline D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc* pUnit, int nState)
+inline D2StatListStrc* STATLIST_GetStatListFromUnitAndState(UNIT* pUnit, int nState)
 {
     D2StatListStrc* stats = pUnit->stats;
     if (!stats)
@@ -80,7 +80,7 @@ inline D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc* pUnit, i
     return nullptr;
 }
 
-__forceinline void STATES_RemoveState(D2GameStrc* pGame, D2UnitStrc* pUnit, int nState)
+__forceinline void STATES_RemoveState(D2GameStrc* pGame, UNIT* pUnit, int nState)
 {
     D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, nState);
     if (!pStatList)
@@ -92,7 +92,7 @@ __forceinline void STATES_RemoveState(D2GameStrc* pGame, D2UnitStrc* pUnit, int 
 
 // Moves a unit to the next place of a teleporting skill, with its overlay, and takes three states from it when asked.
 // 0x0000000140DE3AE0
-void sub_0000000140DE3AE0(D2GameStrc* pGame, void* pUnused, D2UnitStrc* pUnit, D2TeleportArgsStrc* pArgs)
+void sub_0000000140DE3AE0(D2GameStrc* pGame, void* pUnused, UNIT* pUnit, D2TeleportArgsStrc* pArgs)
 {
     if (!pUnit)
         return;

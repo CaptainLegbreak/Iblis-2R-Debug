@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x140425500 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2StatListStrc;
 struct UnitEvent;
 struct D2SeedStrc
@@ -64,7 +64,7 @@ struct D2MonsterDataStrc
     D2PathInfoStrc* pPathInfo;              // 0x40
 }
 ;
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -137,7 +137,7 @@ Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nSkill);   //
 StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nId);
 int BaseStat(StatList* pStatList, int nKey, StatRecord* pRecord);
 D2StatListStrc* FOG_AllocPool(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x0000000140914660
-void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x0000000140914A40
+void Merge(UNIT* pUnit, D2StatListStrc* pList, int nReset);   // 0x0000000140914A40
 int STATLIST_SetStatValue(unsigned char nVersion, StatList* pStatList, int nStat, int nValue, unsigned short nLayer);
 struct Unit_14020EC20;
 struct Entry_14020EC20;
@@ -152,15 +152,15 @@ inline void STATLIST_SetRemoveCallback(List* pList, Callback pfnRemove)
 {
     reinterpret_cast<StatListCallback_140255AD0*>(pList)->pfnOnRemove = reinterpret_cast<void*>(pfnRemove);
 }
-void sub_0000000140912380(D2UnitStrc* pUnit, int nState, int bSet);   // 0x0000000140912380
+void sub_0000000140912380(UNIT* pUnit, int nState, int bSet);   // 0x0000000140912380
 struct Unit14020F2F0;
 void sub_00000001409D1D40(Unit14020F2F0* pUnit, int nState);   // 0x00000001409D1D40
 int sub_0000000140AE7590(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-void EVENT_ScheduleTimer(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);
+void EVENT_ScheduleTimer(D2GameStrc* pGame, UNIT* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);
 struct Game_140424070;
 void RefreshEvents(Game_140424070* pGame, Object_1401B5340* pUnit, int nArg3, int nArg4);   // 0x0000000140C9C9D0
-void SKILLS_RemoveStateAndRefreshPassives(unsigned char nVersion, D2UnitStrc* pUnit, int nState, StatList* pStatList);   // 0x0000000140BF1460
-void sub_0000000140BF4AA0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nOwnerGuid, int nUnused5, int nState, D2UnitStrc* pOwner, const short* pEvents, const short* pFunctions, int nUnused10);   // 0x0000000140BF4AA0
+void SKILLS_RemoveStateAndRefreshPassives(unsigned char nVersion, UNIT* pUnit, int nState, StatList* pStatList);   // 0x0000000140BF1460
+void sub_0000000140BF4AA0(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel, int nOwnerGuid, int nUnused5, int nState, UNIT* pOwner, const short* pEvents, const short* pFunctions, int nUnused10);   // 0x0000000140BF4AA0
 struct Unit;
 struct Record;
 void sub_0000000140E55470(Unit* pUnit, StatList* pList, Record* pSkillsTxtRecord, int nSkillId, int nSkillLevel);   // 0x0000000140E55470
@@ -173,7 +173,7 @@ inline int STATLIST_GetBaseStatValue(unsigned char nVersion, D2StatListStrc* pSt
     return BaseStat(reinterpret_cast<StatList*>(pStatList), nStat << 16 | nLayer, pRecord);
 }
 
-inline unsigned int UNITS_GetOwnerGUID(D2UnitStrc* pUnit)
+inline unsigned int UNITS_GetOwnerGUID(UNIT* pUnit)
 {
     return pUnit ? pUnit->dwOwnerGUID : 0xFFFFFFFF;
 }
@@ -185,7 +185,7 @@ inline int min(int a, int b)
 
 // Puts a skill's aura state on its user, or renews it one level higher, up to the level the skill is used at.
 // 0x0000000140E42EE0
-int sub_0000000140E42EE0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, SkillEventArg_140425500* pEventArg)
+int sub_0000000140E42EE0(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel, SkillEventArg_140425500* pEventArg)
 {
     Record_1401B7560* pSkillsTxt = sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId);
     if (!pSkillsTxt)
@@ -200,7 +200,7 @@ int sub_0000000140E42EE0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
         if (!pStatList)
             return 0;
         pStatList->nState = pSkillsTxt->nState;
-        STATLIST_SetRemoveCallback(pStatList, reinterpret_cast<void(*)(D2UnitStrc*,int,D2StatListStrc*)>(reinterpret_cast<void(*)(unsigned char, D2UnitStrc*, int, D2StatListStrc*)>(SKILLS_RemoveStateAndRefreshPassives)));
+        STATLIST_SetRemoveCallback(pStatList, reinterpret_cast<void(*)(UNIT*,int,D2StatListStrc*)>(reinterpret_cast<void(*)(unsigned char, UNIT*, int, D2StatListStrc*)>(SKILLS_RemoveStateAndRefreshPassives)));
         STATLIST_SetStatValue(pGame->nItemsTxtVersion, reinterpret_cast<StatList*>(pStatList), 169, 0, 0);
         Merge(pUnit, pStatList, 1);
         sub_0000000140912380(pUnit, pSkillsTxt->nState, 1);

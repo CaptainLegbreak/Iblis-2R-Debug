@@ -3,15 +3,15 @@
 // argument, read as a number, names. Handler signature as the cheat table's other entries use it: (game, player,
 // arguments).
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2ClientStrc;
 
 int sub_0000000143A6B4B0(const char* szString);   // 0x0000000143A6B4B0
-D2ClientStrc* SUNIT_GetClientFromPlayer(D2UnitStrc* pPlayer);   // 0x0000000140C99910
+D2ClientStrc* SUNIT_GetClientFromPlayer(UNIT* pPlayer);   // 0x0000000140C99910
 void sub_0000000140BE2A30(D2ClientStrc* pClient, unsigned char nAction, int nId);   // 0x0000000140BE2A30
 
 // 0x0000000140BB6780
-int PLRMSGCHEATS_CheatChronicleRemoveSet(D2GameStrc* pGame, D2UnitStrc* pPlayer, const char* szArgs)
+int PLRMSGCHEATS_CheatChronicleRemoveSet(D2GameStrc* pGame, UNIT* pPlayer, const char* szArgs)
 {
     const int nId = sub_0000000143A6B4B0(szArgs);
     sub_0000000140BE2A30(SUNIT_GetClientFromPlayer(pPlayer), 1, nId);

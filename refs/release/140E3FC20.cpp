@@ -14,7 +14,7 @@ struct D2DynamicPathStrc;
 struct D2GameStrc;
 struct D2SkillListStrc;
 struct D2SkillStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2SkillStrc
 {
@@ -23,7 +23,7 @@ struct D2SkillStrc
     int nParam2;                            // 0x28
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     unsigned int dwUnitType;                // 0x00
     char unk0x04[0x4];
@@ -50,26 +50,26 @@ struct D2SkillListStrc
 struct D2DynamicPathStrc
 {
     char unk0x00[0x70];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 
-int sub_000000014024EE60(const D2UnitStrc* pUnit, int nFrame);
-void sub_0000000140C9B350(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
-int sub_000000014023BB60(D2UnitStrc* pUnit);
-D2UnitStrc* sub_00000001403625B0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nMonsterId, void* pCallback);
-void Drain(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nArg28, bool bArg20);   // 0x0000000140C1E780
-void sub_00000001403383A0(D2GameStrc*, D2UnitStrc*);
-void PLRMODE_BreakDepletedWeapons(D2GameStrc*, D2UnitStrc*);
+int sub_000000014024EE60(const UNIT* pUnit, int nFrame);
+void sub_0000000140C9B350(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
+int sub_000000014023BB60(UNIT* pUnit);
+UNIT* sub_00000001403625B0(D2GameStrc* pGame, UNIT* pUnit, int nX, int nY, int nRange, int nFlags, int nMonsterId, void* pCallback);
+void Drain(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, int nArg28, bool bArg20);   // 0x0000000140C1E780
+void sub_00000001403383A0(D2GameStrc*, UNIT*);
+void PLRMODE_BreakDepletedWeapons(D2GameStrc*, UNIT*);
 struct GamePrefix;
-int sub_0000000140425270(GamePrefix* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nSkillId, int nSkillLevel);
-void sub_0000000140E42EE0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, D2SkillStrc* pSkill);   // 0x0000000140E42EE0
+int sub_0000000140425270(GamePrefix* pGame, UNIT* pUnit, UNIT* pTarget, int nSkillId, int nSkillLevel);
+void sub_0000000140E42EE0(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel, D2SkillStrc* pSkill);   // 0x0000000140E42EE0
 
 inline D2SkillStrc* SKILLS_GetUsedSkillFromSkillList(D2SkillListStrc* pList)
 {
     return pList ? pList->pUsedSkill : nullptr;
 }
 
-inline D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc* pUnit)
+inline D2SkillStrc* UNITS_GetUsedSkill(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     return SKILLS_GetUsedSkillFromSkillList(pUnit->pHolder);
@@ -81,7 +81,7 @@ inline void SKILLS_AdvanceFrameCounter(int nFrame, int nSpeed, int* pCounter)
         *pCounter += nSpeed;
 }
 
-inline void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bSet)
+inline void UNITS_SetUnitFlag40(UNIT* pUnit, int bSet)
 {
     D2_ASSERT(pUnit);
     if (pUnit)
@@ -94,17 +94,17 @@ inline void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bSet)
     }
 }
 
-inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* SUNIT_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit)
 {
     sub_0000000140C9B350(pGame, pUnit);
     D2_ASSERT(pUnit);
     D2_ASSERT(pUnit->dwUnitType != 5);
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
-    D2UnitStrc* pTarget = pPath ? pPath->pTargetUnit : nullptr;
+    UNIT* pTarget = pPath ? pPath->pTargetUnit : nullptr;
     return pTarget != pUnit ? pTarget : nullptr;
 }
 
-inline unsigned int UNITS_GetUnitId(D2UnitStrc* pUnit, const char*, int)
+inline unsigned int UNITS_GetUnitId(UNIT* pUnit, const char*, int)
 {
     D2_ASSERT(pUnit);
     if (pUnit)
@@ -113,7 +113,7 @@ inline unsigned int UNITS_GetUnitId(D2UnitStrc* pUnit, const char*, int)
 }
 
 // 0x0000000140E3FC20
-int sub_0000000140E3FC20(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140E3FC20(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     D2SkillStrc* pSkill = UNITS_GetUsedSkill(pUnit);
     if (!pSkill)
@@ -130,7 +130,7 @@ int sub_0000000140E3FC20(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
         UNITS_SetUnitFlag40(pUnit, 1);
     }
 
-    D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
     if (pSkill->nParam2 != 1 || !pTarget)
     {
         const int nAuraRange = sub_000000014023BB60(pUnit) + 4;

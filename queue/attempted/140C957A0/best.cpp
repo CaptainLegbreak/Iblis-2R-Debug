@@ -5,7 +5,7 @@
 // the queue (255) and the slab (237).
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2EventTimerStrc;
 
 struct D2EventTimerSlabListStrc
@@ -33,7 +33,7 @@ struct D2EventTimerStrc
     unsigned char nUnk01;                              // +0x01
     unsigned short nFlags;                             // +0x02
     int nUnitType;                                     // +0x04
-    D2UnitStrc* pUnit;                                 // +0x08
+    UNIT* pUnit;                                 // +0x08
     char _unk0x10[0x14 - 0x10];
     int nExpireFrame;                                  // +0x14
     char _unk0x18[0x28 - 0x18];
@@ -45,7 +45,7 @@ struct D2EventTimerStrc
 
 D2EventTimerStrc** sub_0000000140C95290(D2GameStrc* ptGameEventList, int nExpireFrame, int nUnitType);   // 0x0000000140C95290
 D2EventTimerStrc** sub_0000000140C95390(D2GameStrc* ptGameEventList, int nExpireFrame, int nUnitType);   // 0x0000000140C95390
-void sub_0000000140C9B7A0(D2UnitStrc* pUnit, D2EventTimerStrc* pTimer);   // 0x0000000140C9B7A0
+void sub_0000000140C9B7A0(UNIT* pUnit, D2EventTimerStrc* pTimer);   // 0x0000000140C9B7A0
 
 static __forceinline D2EventTimerQueueStrc* EVENT_GetTimerQueue(D2GameStrc* ptGameEventList)
 {

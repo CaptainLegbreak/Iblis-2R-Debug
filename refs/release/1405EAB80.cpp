@@ -4,7 +4,7 @@
 // (a blz::vector of ints at +0x1760) equal to the skill's Skills.txt class (+0x2C), the score 0x14018B350 gives;
 // the first one that is not -1 wins, else the last tried (-1 when none matched).
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2SkillsTxt
 {
@@ -25,12 +25,12 @@ struct TargetingController
     IntVector tClassIds;                             // +0x1760
 };
 
-unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit);   // 0x00000001409F3830
+unsigned char UNITS_GetDataSet(const UNIT* pUnit);   // 0x00000001409F3830
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkillId);   // 0x000000014038E5C0
-float sub_00000001405E6020(TargetingController* pController, D2UnitStrc* pUnit, void* pData, int nClassId);   // 0x00000001405E6020
+float sub_00000001405E6020(TargetingController* pController, UNIT* pUnit, void* pData, int nClassId);   // 0x00000001405E6020
 
 // 0x00000001405EAB80
-float sub_00000001405EAB80(TargetingController* pController, D2UnitStrc* pUnit, void* pData, int nSkillId)
+float sub_00000001405EAB80(TargetingController* pController, UNIT* pUnit, void* pData, int nSkillId)
 {
     float fScore = -1.0f;
     const int nClass = SKILLS_GetSkillsTxtRecord(UNITS_GetDataSet(pUnit), nSkillId)->nValue0x2C;

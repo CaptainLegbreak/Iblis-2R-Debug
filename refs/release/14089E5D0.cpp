@@ -1,5 +1,5 @@
 // Starting point from Iblis-2R, Release 0x1401B5960 (another build of the same source): right about what the function does, not about Debug's exact form.
-struct D2UnitStrc
+struct UNIT
 {
     char unk0x000[0x12C];
     int dwOwnerGUID;                        // 0x12C
@@ -9,21 +9,21 @@ struct D2UnitStrc
 
 struct Record_1401B7560;
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nId);   // 0x000000014038E5C0
-int sub_000000014089F2E0(D2UnitStrc* pUnit, int nSkill);   // 0x000000014089F2E0
+int sub_000000014089F2E0(UNIT* pUnit, int nSkill);   // 0x000000014089F2E0
 struct Unit_14006C8A0;
 struct Room_14006C8A0;
 Room_14006C8A0* sub_00000001409F3E10(Unit_14006C8A0* pUnit);   // 0x00000001409F3E10
 int sub_0000000140B01F60(unsigned char nVersion, int nMissile, int nLevel);   // 0x0000000140B01F60
-void sub_0000000140184560(D2UnitStrc* pOwner, D2UnitStrc* pUnit, int nMissile, int nUnused, int nSkill, int nLevel, int nOwner, int nVelocity);
+void sub_0000000140184560(UNIT* pOwner, UNIT* pUnit, int nMissile, int nUnused, int nSkill, int nLevel, int nOwner, int nVelocity);
 
-inline unsigned char UNITS_GetVersion(D2UnitStrc* pUnit)
+inline unsigned char UNITS_GetVersion(UNIT* pUnit)
 {
     if (!pUnit)
         return 0;
     return pUnit->tableIndex;
 }
 
-inline int UNITS_GetOwnerGUID(D2UnitStrc* pUnit)
+inline int UNITS_GetOwnerGUID(UNIT* pUnit)
 {
     if (!pUnit)
         return -1;
@@ -32,7 +32,7 @@ inline int UNITS_GetOwnerGUID(D2UnitStrc* pUnit)
 
 // Fires the skill's missile at the unit's target, with the missile's velocity for the level.
 // 0x000000014089E5D0
-int sub_000000014089E5D0(D2UnitStrc* pUnit, int nSkill, int nLevel)
+int sub_000000014089E5D0(UNIT* pUnit, int nSkill, int nLevel)
 {
     unsigned char nVersion = UNITS_GetVersion(pUnit);
     if (!sub_000000014038E5C0(nVersion, nSkill))
@@ -40,7 +40,7 @@ int sub_000000014089E5D0(D2UnitStrc* pUnit, int nSkill, int nLevel)
     const int nMissile = sub_000000014089F2E0(pUnit, nSkill);
     if (nMissile < 0)
         return 0;
-    D2UnitStrc* pTarget = reinterpret_cast<D2UnitStrc*>(sub_00000001409F3E10(reinterpret_cast<Unit_14006C8A0*>(pUnit)));
+    UNIT* pTarget = reinterpret_cast<UNIT*>(sub_00000001409F3E10(reinterpret_cast<Unit_14006C8A0*>(pUnit)));
     if (!pTarget)
         return 0;
     const int nVelocity = sub_0000000140B01F60(nVersion, nMissile, nLevel);

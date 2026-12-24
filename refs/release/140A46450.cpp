@@ -5,7 +5,7 @@
 // function); the shape is the classic Items.cpp accessor with D2R's asserts.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2ItemTypeEntryStrc
 {
     unsigned char unk0x00[0x20];
@@ -17,19 +17,19 @@ struct D2ItemTypesTxt
     D2ItemTypeEntryStrc pEntries[1];
 };
 
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
-int ITEMS_GetPrimaryType(D2UnitStrc* pItem);   // 0x0000000140A42620
-unsigned char UNITS_GetDataSet(D2UnitStrc* pUnit);   // 0x00000001409F3830
+int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
+int ITEMS_GetPrimaryType(UNIT* pItem);   // 0x0000000140A42620
+unsigned char UNITS_GetDataSet(UNIT* pUnit);   // 0x00000001409F3830
 D2ItemTypesTxt* DATATBLS_GetItemTypesTxtRecord(unsigned char nDataFlag, int nItemType);   // 0x0000000140680160
 
 extern "C" D2ItemTypeEntryStrc* g_0000000142379798;
 
 // 0x0000000140A46450
-D2ItemTypeEntryStrc* sub_0000000140A46450_GetItemTypeEntry(D2UnitStrc* pItem, int nIndex)
+D2ItemTypeEntryStrc* sub_0000000140A46450_GetItemTypeEntry(UNIT* pItem, int nIndex)
 {
 #line 1645 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     D2_ASSERT(hItem && UnitGetType(hItem) == UNIT_ITEM);
-    if (pItem && UNITS_GetUnitType(pItem) == 4)
+    if (pItem && UnitGetType(pItem) == 4)
     {
         const int nItemType = ITEMS_GetPrimaryType(pItem);
         const unsigned char nDataFlag = UNITS_GetDataSet(pItem);

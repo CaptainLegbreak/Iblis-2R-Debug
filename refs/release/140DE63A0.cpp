@@ -32,7 +32,7 @@ struct D2UnitStaticPathStrc
     D2CoordStrc tCoord;                     // 0x10
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     char unk0x04[0x34];
@@ -59,18 +59,18 @@ struct ArcAttack
 struct D2AuraCallbackStrc
 {
     D2GameStrc* pGame;                      // 0x00
-    D2UnitStrc* pOwner;                      // 0x08
+    UNIT* pOwner;                      // 0x08
     char unk0x10[0x8];
     ArcAttack* pArgs;                       // 0x18
 };
 
 void sub_0000000140A66210(PointU_140244D00 from, PointU_140244D00 to, PointI_140244D00* step, unsigned* direction);   // 0x0000000140A66210
 struct GamePrefix;
-int GenericAttack(GamePrefix* pGame, D2UnitStrc* pOwner, D2UnitStrc* pTarget, D2SkillsTxt const* pSkillsTxt, int nSkillId, int nSkillLevel, int nDamagePct, unsigned char nArg8, bool bArg9);   // 0x0000000140E3E250
+int GenericAttack(GamePrefix* pGame, UNIT* pOwner, UNIT* pTarget, D2SkillsTxt const* pSkillsTxt, int nSkillId, int nSkillLevel, int nDamagePct, unsigned char nArg8, bool bArg9);   // 0x0000000140E3E250
 struct GamePrefix;
-bool Drain(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nFlags, bool bKnockback);   // 0x0000000140C1E780
+bool Drain(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, int nFlags, bool bKnockback);   // 0x0000000140C1E780
 
-inline void UNITS_GetCoords(D2UnitStrc* pOwner, int* pX, int* pY)
+inline void UNITS_GetCoords(UNIT* pOwner, int* pX, int* pY)
 {
     D2_ASSERT(pOwner);
     switch (pOwner->dwUnitType)
@@ -108,7 +108,7 @@ inline bool IsInArc(int nDir, int nMin, int nMax)
 
 // Attacks a target that lies in the arc between two directions; the arc may pass over direction 0.
 // 0x0000000140DE63A0
-int sub_0000000140DE63A0(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pTarget)
+int sub_0000000140DE63A0(D2AuraCallbackStrc* pAuraCallback, UNIT* pTarget)
 {
     ArcAttack* pArgs = pAuraCallback->pArgs;
     int nX;

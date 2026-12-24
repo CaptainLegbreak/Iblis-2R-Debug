@@ -9,7 +9,7 @@ struct MissileData
     char a[0xC];
     short skill, level;
 };
-struct D2UnitStrc
+struct UNIT
 {
     int type, dwClassId;
     char a8[8];
@@ -29,18 +29,18 @@ struct Record_1400C5F30
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int); // 0x00000001403A81B0
 int sub_00000001400F5E10(Seed_00000001400F5E10*, int, int);
 // Complete primary SubmitOwnerRequest role; modern dwOwnerGUID plus two zero slots retained. Opaque ordinary client missile API, no body/clobber claim.
-D2UnitStrc* sub_000000014061BDA0(D2UnitStrc* p0, int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8);   // 0x000000014061BDA0
-inline unsigned char Version(D2UnitStrc* u)
+UNIT* sub_000000014061BDA0(UNIT* p0, int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8);   // 0x000000014061BDA0
+inline unsigned char Version(UNIT* u)
 {
     { if (!(u)) return 0; return u->tableIndex; }
 }
-inline int ClassId(D2UnitStrc* u)
+inline int ClassId(UNIT* u)
 {
     if (u)
         return u->dwClassId;
     return -1;
 }
-inline int Skill(D2UnitStrc* u)
+inline int Skill(UNIT* u)
 {
     if (u && u->type == 3)
     {
@@ -51,7 +51,7 @@ inline int Skill(D2UnitStrc* u)
     }
     return 0;
 }
-inline int Level(D2UnitStrc* u)
+inline int Level(UNIT* u)
 {
     if (u && u->type == 3)
     {
@@ -62,13 +62,13 @@ inline int Level(D2UnitStrc* u)
     }
     return 0;
 }
-inline int Extra(D2UnitStrc* u)
+inline int Extra(UNIT* u)
 {
     if (u)
         return u->dwOwnerGUID;
     return -1;
 }
-inline Record_1400C5F30* Record(D2UnitStrc* u)
+inline Record_1400C5F30* Record(UNIT* u)
 {
     if (!u)
         return sub_00000001403A81B0(0, -1);
@@ -81,9 +81,9 @@ Unit* sub_000000014039A770(Unit_140067500*); // 0x000000014039A770
 struct D2MissileStrc
 {
     unsigned flags;
-    D2UnitStrc* pOwner;
-    D2UnitStrc* pOrigin;
-    D2UnitStrc* target;
+    UNIT* pOwner;
+    UNIT* pOrigin;
+    UNIT* target;
     int missile, x, y, targetX, targetY, gfx, velocity, skill, level, loops;
     char payload48[0x20];
     int castId;
@@ -94,13 +94,13 @@ struct D2MissileStrc
 void* sub_000000014061AB90(D2MissileStrc*, int); // 0x000000014061AB90
 // Full primary Missile.cpp3889, actual signed-short sub-missiles, full modern152B descriptor and real dwOwnerGUID field.
 // 0x000000014062AB50
-int sub_000000014062AB50(D2UnitStrc* u, D2UnitStrc* hit)
+int sub_000000014062AB50(UNIT* u, UNIT* hit)
 {
     auto tableIndex = Version(u);
     auto row = sub_00000001403A81B0(tableIndex, ClassId(u));
     if (!row)
         return 1;
-    auto pOwner = reinterpret_cast<D2UnitStrc*>(sub_000000014039A770(reinterpret_cast<Unit_140067500*>(u)));
+    auto pOwner = reinterpret_cast<UNIT*>(sub_000000014039A770(reinterpret_cast<Unit_140067500*>(u)));
     if (!pOwner)
         return 1;
     D2MissileStrc p;

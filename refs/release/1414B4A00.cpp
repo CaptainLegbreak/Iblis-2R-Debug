@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 
 struct D2QuestDataStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2TextHeaderStrc;
 struct D2ClientStrc;
 
@@ -45,7 +45,7 @@ struct D2PlayerDataStrc
     D2ClientStrc* pClient;                  // 0x0F0
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -62,8 +62,8 @@ struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                      // 0x000
     char p008[0x8];
-    D2UnitStrc* pTarget;                    // 0x010
-    D2UnitStrc* pPlayer;                    // 0x018
+    UNIT* pTarget;                    // 0x010
+    UNIT* pPlayer;                    // 0x018
     char p020[0x8];
     union
     {
@@ -103,8 +103,8 @@ struct D2QuestDataStrc
     D2QuestDataStrc* next;                  // 0x310
 };
 
-Inventory* sub_0000000140236970(D2UnitStrc* pUnit);
-D2UnitStrc* ITEMS_FindQuestItemInInventory(Inventory* pInventory, unsigned int dwCode, unsigned char nDifficulty);   // 0x0000000140C087C0
+Inventory* sub_0000000140236970(UNIT* pUnit);
+UNIT* ITEMS_FindQuestItemInInventory(Inventory* pInventory, unsigned int dwCode, unsigned char nDifficulty);   // 0x0000000140C087C0
 
 
 const unsigned int g_dwBitMasks[32] =
@@ -128,14 +128,14 @@ inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, i
     return (pQuestFlags->pBuffer[nBit >> 3] & g_dwBitMasks[nBit & 7]) != 0;
 }
 
-inline D2UnitStrc* ITEMS_FindQuestItem(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned int dwCode)
+inline UNIT* ITEMS_FindQuestItem(D2GameStrc* pGame, UNIT* pPlayer, unsigned int dwCode)
 {
     const unsigned char nDifficulty = pGame->nSlot;
     Inventory* pInventory = sub_0000000140236970(pPlayer);
     return ITEMS_FindQuestItemInInventory(pInventory, dwCode, nDifficulty);
 }
 
-unsigned short sub_00000001403330E0(void* pGame, D2UnitStrc* pPlayer);
+unsigned short sub_00000001403330E0(void* pGame, UNIT* pPlayer);
 
 struct D2Act5Quest3Strc
 {
@@ -145,17 +145,17 @@ struct D2Act5Quest3Strc
     bool bDefrostPotionAcquired;            // 0x0E2
 };
 
-void IterateParty(D2GameStrc* pGame, unsigned short nPartyId, int (*pfnCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit), void* pArg);   // 0x0000000140D86FF0
-void sub_000000014033FBE0(D2GameStrc* pGame, D2UnitStrc* pUnit);
+void IterateParty(D2GameStrc* pGame, unsigned short nPartyId, int (*pfnCallback)(D2GameStrc* pGame, UNIT* pUnit), void* pArg);   // 0x0000000140D86FF0
+void sub_000000014033FBE0(D2GameStrc* pGame, UNIT* pUnit);
 
-inline unsigned short SUNIT_GetPartyId(D2UnitStrc* pUnit)
+inline unsigned short SUNIT_GetPartyId(UNIT* pUnit)
 {
     if (pUnit && pUnit->pUnkD8 && pUnit->dwUnitType == 0)
         return sub_00000001403330E0(pUnit->pUnkD8, pUnit);
     return 0xFFFF;
 }
 
-inline bool ACT5Q3_HasDefrostPotion(D2QuestDataStrc* pQuest, D2UnitStrc* pPlayer)
+inline bool ACT5Q3_HasDefrostPotion(D2QuestDataStrc* pQuest, UNIT* pPlayer)
 {
     if (ITEMS_FindQuestItem(pQuest->pGame, pPlayer, 0x20656369))
         return true;
@@ -166,13 +166,13 @@ inline bool ACT5Q3_HasDefrostPotion(D2QuestDataStrc* pQuest, D2UnitStrc* pPlayer
         return false;
 
     pQuestDataEx->bDefrostPotionAcquired = false;
-    IterateParty(pQuest->pGame, nPartyId, reinterpret_cast<int (*)(D2GameStrc*, D2UnitStrc*)>(sub_000000014033FBE0), nullptr);
+    IterateParty(pQuest->pGame, nPartyId, reinterpret_cast<int (*)(D2GameStrc*, UNIT*)>(sub_000000014033FBE0), nullptr);
     return pQuestDataEx->bDefrostPotionAcquired;
 }
 
 // ACT5Q3_StatusFilterCallback (1.14d, body from Iblis-Codex): the state the quest log shows for Anya's rescue.
 // 0x00000001414B4A00
-bool ACT5Q3_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc* pPlayer, D2BitBufferStrc* pGlobalFlags, D2BitBufferStrc* pFlags, unsigned char* pStatus)
+bool ACT5Q3_StatusFilterCallback(D2QuestDataStrc* pQuest, UNIT* pPlayer, D2BitBufferStrc* pGlobalFlags, D2BitBufferStrc* pFlags, unsigned char* pStatus)
 {
     *pStatus = 0;
     if (QUESTRECORD_GetQuestState(pFlags, 37, 0))

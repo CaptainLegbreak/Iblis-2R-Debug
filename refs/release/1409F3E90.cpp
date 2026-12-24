@@ -3,7 +3,7 @@
 #include "D2R/Structs.h"
 
 // 0x00000001409F3E90
-void UNITS_SetUnitClassId(D2UnitStrc* hUnit, int nClassId)
+void UNITS_SetUnitClassId(UNIT* hUnit, int nClassId)
 {
 #line 317 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(hUnit);

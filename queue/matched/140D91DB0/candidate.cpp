@@ -7,15 +7,15 @@ struct D2GameStrc
     int dwGameFrame;                                 // +0x170
 };
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2ObjOperateFnStrc
 {
     D2GameStrc* pGame;                               // +0x00
-    D2UnitStrc* hObject;                             // +0x08
+    UNIT* hObject;                             // +0x08
 };
 
-void EVENT_SetEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, int nExpireFrame, int nCustomId, int nCustomParam, int nUnk);   // 0x0000000140C945D0
+void EVENT_SetEvent(D2GameStrc* pGame, UNIT* pUnit, int nEventType, int nExpireFrame, int nCustomId, int nCustomParam, int nUnk);   // 0x0000000140C945D0
 
 // 0x0000000140D91DB0
 void sub_0000000140D91DB0(D2ObjOperateFnStrc* pOp)

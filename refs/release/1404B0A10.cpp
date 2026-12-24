@@ -13,7 +13,7 @@ struct D2DrlgRoomStrc
     char pad00[0x90];
     D2DrlgLevelStrc* pLevel;                // 0x90
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
     char pad00[0x18];
     D2DrlgRoomStrc* data;                   // 0x18
@@ -147,7 +147,7 @@ int sub_000000014016E620(int nMax);
 D2UnitStrc* sub_000000014006B290(int nId);
 int UNITS_GetDistanceToOtherUnit(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2);
 Record_1400670E0* sub_00000001400670E0(unsigned char nVersion, int nId);
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+ROOM* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
 
 __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
 {
@@ -288,7 +288,7 @@ inline unsigned int UNITSND_GetNeutralSound(D2UnitStrc* pUnit)
         return 0;
     return pRecord->nNeutral;
 }
-inline int DUNGEON_IsRoomInTown(D2ActiveRoomStrc* pRoom)
+inline int DUNGEON_IsRoomInTown(ROOM* pRoom)
 {
     if (pRoom)
     {
@@ -403,7 +403,7 @@ void UNITSND_UpdateModeSound(D2UnitStrc* pUnit)
     if (nTick - UNITSND_ReadAsyncSoundTick(pUnit) < nNeuTime)
         return;
 
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    ROOM* pRoom = UNITS_GetRoom(pUnit);
     if (DUNGEON_IsRoomInTown(pRoom))
         return;
     if (!SOUNDINST_IsNearPlayer(pUnit))

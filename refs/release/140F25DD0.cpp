@@ -5,7 +5,7 @@
 // changed when it starts the Diablo timer.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2SeedStrc;
 
 struct D2GameStrc
@@ -25,8 +25,8 @@ struct D2ObjectsTxt
 struct D2ObjOperateFnStrc
 {
     D2GameStrc* pGame;                               // +0x00
-    D2UnitStrc* hObject;                             // +0x08
-    D2UnitStrc* hPlayer;                             // +0x10
+    UNIT* hObject;                             // +0x08
+    UNIT* hPlayer;                             // +0x10
     D2SeedStrc* pSeed;                               // +0x18
     int nObjectIdx;                                  // +0x20
 };
@@ -57,12 +57,12 @@ struct D2QuestDataStrc
 
 typedef int (*QUESTTIMER)(D2GameStrc* pGame, D2QuestDataStrc* pQuestData);
 
-unsigned int UNITS_GetUnitMode(const D2UnitStrc* pUnit);   // 0x00000001409F3EF0
-void UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode);   // 0x00000001409F82D0
+unsigned int UNITS_GetUnitMode(const UNIT* pUnit);   // 0x00000001409F3EF0
+void UNITS_ChangeAnimMode(UNIT* pUnit, int nMode);   // 0x00000001409F82D0
 const D2ObjectsTxt* DATATBLS_GetObjectsTxtRecord(unsigned char nDataFlag, int nObjectId);
-void EVENT_SetEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, int nExpireFrame, int nCustomId, int nCustomParam, int nUnk);   // 0x0000000140C945D0
+void EVENT_SetEvent(D2GameStrc* pGame, UNIT* pUnit, int nEventType, int nExpireFrame, int nCustomId, int nCustomParam, int nUnk);   // 0x0000000140C945D0
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuestId);   // 0x0000000140D9F660
-int UNITS_GetUnitClassId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
+int UNITS_GetUnitClassId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
 void sub_00000001405E5990(D2GameStrc* pGame, D2Act4Quest2Strc* pQuestDataEx);
 int sub_00000001405E60F0(D2GameStrc* pGame, D2QuestDataStrc* pQuestData);
 void QUESTS_CreateTimer(D2QuestDataStrc* pQuestData, QUESTTIMER pfTimer, int nTicks);   // 0x0000000140D9F7B0

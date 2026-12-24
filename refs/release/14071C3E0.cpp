@@ -22,7 +22,7 @@ struct SkillList
     char a[0x18];
     Skill* used;
 };
-struct D2UnitStrc
+struct UNIT
 {
     int type, cls, id, mode;
     void* data;
@@ -55,7 +55,7 @@ struct Record_1401B7560
 Record_1401B7560* sub_000000014038E5C0(unsigned char, int); // 0x000000014038E5C0
 struct Object_1401B5340;
 int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int); // 0x0000000140AE7590
-int sub_0000000140704960(D2UnitStrc*, int*, int*);                         // 0x0000000140704960
+int sub_0000000140704960(UNIT*, int*, int*);                         // 0x0000000140704960
 struct Tables
 {
     char a[0x1128];
@@ -73,19 +73,19 @@ __forceinline Tables* GetTables(unsigned char v)
     D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));
     return g_aDataTables[v].pDataTables;
 }
-inline unsigned char Version(D2UnitStrc* u)
+inline unsigned char Version(UNIT* u)
 {
     if (!u)
         return 0;
     return u->tableIndex;
 }
-inline unsigned int Owner(D2UnitStrc* u)
+inline unsigned int Owner(UNIT* u)
 {
     if (!u)
         return -1;
     return u->dwOwnerGUID;
 }
-inline Skill* Used(D2UnitStrc* u)
+inline Skill* Used(UNIT* u)
 {
     D2_ASSERT(u);
     auto s = u->pHolder;
@@ -93,11 +93,11 @@ inline Skill* Used(D2UnitStrc* u)
         return nullptr;
     return s->used;
 }
-int MISSILE_CreateBurstAt(D2UnitStrc* p0, int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9);
+int MISSILE_CreateBurstAt(UNIT* p0, int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9);
 // Complete ordinary primary Missile.cpp6687 role; current ten-slot ABI adds actual ownerGUID as slot8, then original PerStep/Mult9/10. All actual inputs retained, opaque body.
 // Complete primary Unknown004E1320.cpp25, current dataset/dwOwnerGUID projection only.
 // 0x000000014071C3E0
-int SKILLS_CastMissileBurst(D2UnitStrc* u, int id, int level)
+int SKILLS_CastMissileBurst(UNIT* u, int id, int level)
 {
     auto v = Version(u);
     auto row = sub_000000014038E5C0(v, id);

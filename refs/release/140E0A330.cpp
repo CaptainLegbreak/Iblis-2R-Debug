@@ -1,6 +1,6 @@
 // Starting point from Iblis-2R, Release 0x14033FF80 (another build of the same source): right about what the function does, not about Debug's exact form.
 // argument 5 of sub_0000000140DA1420 (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct MapAi
 {
     int nNodes;                             // 0x00
@@ -16,7 +16,7 @@ struct D2MonsterDataStrc
     char p00[0x30];
     AiControl* pAiControl;                  // 0x38
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -38,14 +38,14 @@ struct D2GameStrc
 struct QuestArg_14033FF80
 {
     D2GameStrc* pGame;                      // 0x00
-    D2UnitStrc* pPlayer;                    // 0x08
-    D2ActiveRoomStrc* pRoom;                // 0x10
+    UNIT* pPlayer;                    // 0x08
+    ROOM* pRoom;                // 0x10
     char p18[0x10];
     int nX;                                 // 0x28
     int nY;                                 // 0x2C
 };
-D2UnitStrc* sub_0000000140DA1420(D2GameStrc* pGame, int nX, int nY, D2ActiveRoomStrc* pRoom, int bQuest, short nMonster);   // 0x0000000140DA1420
-void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, void* pCallback, int nArg1, int nArg2, int nArg3);
+UNIT* sub_0000000140DA1420(D2GameStrc* pGame, int nX, int nY, ROOM* pRoom, int bQuest, short nMonster);   // 0x0000000140DA1420
+void Event(D2GameStrc* pGame, UNIT* pUnit, int nEvent, unsigned int nFrame, void* pCallback, int nArg1, int nArg2, int nArg3);
 struct State_14033DD50;
 bool sub_0000000140E11700(State_14033DD50* pState);   // 0x0000000140E11700
 
@@ -80,7 +80,7 @@ struct Quest_14033FF80
     Quest_14033FF80* pNext;                           // 0x310
 };
 
-inline AiControl* GetAiControl(D2UnitStrc* pUnit)
+inline AiControl* GetAiControl(UNIT* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 1)
         return nullptr;
@@ -90,7 +90,7 @@ inline AiControl* GetAiControl(D2UnitStrc* pUnit)
     return pMonsterData->pAiControl;
 }
 
-inline MapAi** GetMapAi(D2UnitStrc* pUnit)
+inline MapAi** GetMapAi(UNIT* pUnit)
 {
     return &GetAiControl(pUnit)->pMapAi;
 }
@@ -111,7 +111,7 @@ inline Quest_14033FF80* GetQuest(D2GameStrc* pGame, int nQuestId)
     return nullptr;
 }
 
-inline int GetUnitId(D2UnitStrc* pUnit)
+inline int GetUnitId(UNIT* pUnit)
 {
     if (!pUnit)
         return -1;
@@ -135,7 +135,7 @@ void sub_0000000140E0A330(QuestArg_14033FF80* pArg)
             sub_0000000140E11700(reinterpret_cast<State_14033DD50*>(pQuest));
             if (!pQuest->bSpawned)
             {
-                D2UnitStrc* pMonster = sub_0000000140DA1420(pArg->pGame, pArg->nX, pArg->nY, pArg->pRoom, 0, 0x200);
+                UNIT* pMonster = sub_0000000140DA1420(pArg->pGame, pArg->nX, pArg->nY, pArg->pRoom, 0, 0x200);
                 if (pMonster)
                 {
                     pQuest->nMonsterId = pMonster->id;

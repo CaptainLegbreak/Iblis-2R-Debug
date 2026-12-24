@@ -2,7 +2,7 @@
 // Stats.cpp: sets flag 0x100 on the unit's extended stat list (+0x1C), asserting the unit.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2StatListExStrc
 {
@@ -10,10 +10,10 @@ struct D2StatListExStrc
     unsigned int dwFlags;                            // +0x1C
 };
 
-D2StatListExStrc* UNITS_GetStatListEx(D2UnitStrc* hUnit);   // 0x00000001409F4E40
+D2StatListExStrc* UNITS_GetStatListEx(UNIT* hUnit);   // 0x00000001409F4E40
 
 // 0x0000000140913780
-void sub_0000000140913780(D2UnitStrc* hUnit)
+void sub_0000000140913780(UNIT* hUnit)
 {
 #line 2946 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
     D2_ASSERT(hUnit);

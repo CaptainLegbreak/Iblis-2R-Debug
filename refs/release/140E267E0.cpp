@@ -14,7 +14,7 @@ struct StaticPath32Prefix
     int nY;                                          // +0x14
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // +0x00
     int classId;char gap8[0x30];
@@ -46,9 +46,9 @@ struct D2SkillsTxt
 struct D2MissileStrc
 {
     unsigned int dwFlags;                            // +0x00
-    D2UnitStrc* pOwner;                              // +0x08
-    D2UnitStrc* pOrigin;                             // +0x10
-    D2UnitStrc* pTarget;                             // +0x18
+    UNIT* pOwner;                              // +0x08
+    UNIT* pOrigin;                             // +0x10
+    UNIT* pTarget;                             // +0x18
     int nMissile;                                    // +0x20
     int nX;                                          // +0x24
     int nY;                                          // +0x28
@@ -80,15 +80,15 @@ __forceinline void sub_00000001403376D0(int*x,int*y){int d=*x**x+*y**y;if(d<4){*
 __forceinline void sub_0000000140337750(int*x,int*y){int a=*y,b=-*x;while(a*a+b*b>3){a/=2;b/=2;}*x=a;*y=b;}
 void* Weapon(void*); // 0x00000001409FD420
 unsigned short WeaponClass(unsigned char,unsigned);
-inline int UNITS_GetWeaponClass(D2UnitStrc*u){auto item=(D2UnitStrc*)Weapon(u);if(item)return WeaponClass(item->version,item->classId);return 0;}
+inline int UNITS_GetWeaponClass(UNIT*u){auto item=(UNIT*)Weapon(u);if(item)return WeaponClass(item->version,item->classId);return 0;}
 // Complete primaryUnits2998+current matched273EC0 record-class wrapper, no invented typeguard.
-inline void UNITS_SetUnitFlag40(D2UnitStrc*u,int set){if(u){if(set)u->flags|=0x40;else u->flags&=~0x40u;}}
-int sub_0000000140AE7590(unsigned char version, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+inline void UNITS_SetUnitFlag40(UNIT*u,int set){if(u){if(set)u->flags|=0x40;else u->flags&=~0x40u;}}
+int sub_0000000140AE7590(unsigned char version, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
 // non-original: noalias, link-time code generation knew what this callee does with the memory it is given
-__declspec(noalias) int D2GAME_GetXAndYFromTargetUnit(GamePrefix* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
-D2UnitStrc* Create(GamePrefix*, D2MissileStrc*);   // 0x0000000140DDB8E0
+__declspec(noalias) int D2GAME_GetXAndYFromTargetUnit(GamePrefix* pGame, UNIT* pUnit, int* pX, int* pY);
+UNIT* Create(GamePrefix*, D2MissileStrc*);   // 0x0000000140DDB8E0
 
-__forceinline int CLIENTS_GetUnitX(const D2UnitStrc* pUnit)
+__forceinline int CLIENTS_GetUnitX(const UNIT* pUnit)
 {
     switch (static_cast<int>(pUnit->dwUnitType))
     {
@@ -101,7 +101,7 @@ __forceinline int CLIENTS_GetUnitX(const D2UnitStrc* pUnit)
     }
 }
 
-__forceinline int CLIENTS_GetUnitY(const D2UnitStrc* pUnit)
+__forceinline int CLIENTS_GetUnitY(const UNIT* pUnit)
 {
     switch (static_cast<int>(pUnit->dwUnitType))
     {
@@ -115,7 +115,7 @@ __forceinline int CLIENTS_GetUnitY(const D2UnitStrc* pUnit)
 }
 
 // 0x0000000140E267E0
-int SKILLS_SrvDo008_MultipleShot_Teeth_ShockWave(GamePrefix* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo008_MultipleShot_Teeth_ShockWave(GamePrefix* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     UNITS_SetUnitFlag40(pUnit, 1);
     const D2SkillsTxt* pSkillsTxtRecord = (const D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pGame->version, nSkillId);

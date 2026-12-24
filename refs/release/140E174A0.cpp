@@ -24,7 +24,7 @@ struct D2GameStrc
     char unk0x107[0x21D8 - 0x107];
     D2QuestInfoStrc* pQuestControl;         // 0x21D8
 };
-struct D2UnitStrc;
+struct UNIT;
 struct Level
 {
     char unk0x00[0x1F8];
@@ -35,13 +35,13 @@ struct RoomData
     char unk0x00[0x90];
     Level* level;                           // 0x90
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
     char unk0x00[0x18];
     RoomData* data;                         // 0x18
 };
-D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140BC9360
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, UNIT* pPlayer);   // 0x0000000140BC9360
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
 unsigned char DATATBLS_GetActFromLevel(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001409A5C40
 
 // QUESTRECORD_GetQuestState and QUESTRECORD_SetQuestState, inlined across files by LTCG.
@@ -74,13 +74,13 @@ inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuest)
 // Quest 40: with neither of the first two states set and the player in a level of type 4, sets state 2 when the
 // game's quest 36 is at init step 2, or state 3 at init step 3.
 // 0x0000000140E174A0
-int sub_0000000140E174A0(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg)
+int sub_0000000140E174A0(D2GameStrc* pGame, UNIT* pPlayer, void* pArg)
 {
     D2BitBufferStrc* pQuestFlags = sub_0000000140BC9360(pGame, pPlayer);
     D2_ASSERT(pQuestFlags);
     if (QUESTRECORD_GetQuestState(pQuestFlags, 40, 0) || QUESTRECORD_GetQuestState(pQuestFlags, 40, 1))
         return 0;
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pPlayer);
+    ROOM* pRoom = UNITS_GetRoom(pPlayer);
     if (!pRoom)
         return 0;
     const int nLevelId = pRoom->data->level->id;

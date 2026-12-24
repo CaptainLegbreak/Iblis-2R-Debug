@@ -5,15 +5,15 @@
 #include "D2Assert.h"
 
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 
-void sub_00000001404A6D00_ResetPath(D2UnitStrc* pUnit);
-void sub_0000000140CC9B00_SetVelocity(D2UnitStrc* pUnit, int nPathType, int nVelocityBonus, unsigned char nDistance);   // 0x0000000140CC9B00
-int sub_00000001404A7650_WanderAroundPoint(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, unsigned char bRun, int nRange, short nSteps);
-void sub_00000001405D74B0_OnWander(D2GameStrc* pGame, D2UnitStrc* pUnit);
+void sub_00000001404A6D00_ResetPath(UNIT* pUnit);
+void sub_0000000140CC9B00_SetVelocity(UNIT* pUnit, int nPathType, int nVelocityBonus, unsigned char nDistance);   // 0x0000000140CC9B00
+int sub_00000001404A7650_WanderAroundPoint(D2GameStrc* pGame, UNIT* pUnit, int nX, int nY, unsigned char bRun, int nRange, short nSteps);
+void sub_00000001405D74B0_OnWander(D2GameStrc* pGame, UNIT* pUnit);
 
 // 0x0000000140EFFFD0
-bool sub_0000000140EFFFD0_WanderAroundPoint(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nRange, unsigned char bRun,
+bool sub_0000000140EFFFD0_WanderAroundPoint(D2GameStrc* pGame, UNIT* pUnit, int nX, int nY, int nRange, unsigned char bRun,
                                             int nVelocityBonus, unsigned char nDistance, int nPathType)
 {
 #line 516 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiPet.cpp"

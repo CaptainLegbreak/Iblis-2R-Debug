@@ -3,7 +3,7 @@
 
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2DynamicPathStrc
 {
     char unk0x00[0x2];
@@ -11,7 +11,7 @@ struct D2DynamicPathStrc
     char unk0x04[0x2];
     unsigned short wPosY;                   // 0x06
     char unk0x08[0x68];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 
 struct D2UnitStaticPathStrc
@@ -33,19 +33,19 @@ struct D2DrlgRoomStrc
     char unk0x54[0x3C];
     D2DrlgLevelStrc* pLevel;                // 0x90
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
     char unk0x00[0x18];
     D2DrlgRoomStrc* data;                   // 0x18
 };
-struct D2UnitStrc;
+struct UNIT;
 struct D2MissileDataStrc
 {
     char unk0x00[0x30];
     int nTargetGUID;                        // 0x30
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -71,9 +71,9 @@ struct D2GameStrc
 struct D2MissileStrc
 {
     unsigned int dwFlags;                   // 0x00
-    D2UnitStrc* pOwner;                     // 0x08
-    D2UnitStrc* pOrigin;                    // 0x10
-    D2UnitStrc* pTarget;                    // 0x18
+    UNIT* pOwner;                     // 0x08
+    UNIT* pOrigin;                    // 0x10
+    UNIT* pTarget;                    // 0x18
     int nMissile;                           // 0x20
     int nX;                                 // 0x24
     int nY;                                 // 0x28
@@ -90,19 +90,19 @@ struct D2MissileStrc
     int nInitArg;                           // 0x74
     char unk0x78[0x20];
 };
-D2UnitStrc* Create(D2GameStrc* pGame, D2MissileStrc* pMissileParams);   // 0x0000000140DDB8E0
+UNIT* Create(D2GameStrc* pGame, D2MissileStrc* pMissileParams);   // 0x0000000140DDB8E0
 struct D2TxtRecord_0000000140254330
 {
     char unk0x00[0x98];
     int dwFrameCnt[8];                      // 0x98
 };
 D2TxtRecord_0000000140254330* sub_0000000140A82780(unsigned char nVersion, unsigned int nClassId);   // 0x0000000140A82780
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-void UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode);   // 0x00000001409F82D0
-void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);
-D2UnitStrc* sub_0000000140295C90(D2ActiveRoomStrc* pRoom, int nUnitType, int nClassId);
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+void UNITS_ChangeAnimMode(UNIT* pUnit, int nMode);   // 0x00000001409F82D0
+void Event(D2GameStrc* pGame, UNIT* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);
+UNIT* sub_0000000140295C90(ROOM* pRoom, int nUnitType, int nClassId);
 
-inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+inline int UNITS_GetXPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -117,7 +117,7 @@ inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
     }
 }
 
-inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+inline int UNITS_GetYPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -132,20 +132,20 @@ inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
     }
 }
 
-inline int* MISSILE_GetTargetGUID(D2UnitStrc* pMissile)
+inline int* MISSILE_GetTargetGUID(UNIT* pMissile)
 {
     if (pMissile->dwUnitType == 3 && pMissile->pMissileData)
         return &pMissile->pMissileData->nTargetGUID;
     return nullptr;
 }
 
-inline void MISSILE_SetTargetGUID(D2UnitStrc* pMissile, int nTargetGUID)
+inline void MISSILE_SetTargetGUID(UNIT* pMissile, int nTargetGUID)
 {
     if (int* pTargetGUID = MISSILE_GetTargetGUID(pMissile))
         *pTargetGUID = nTargetGUID;
 }
 
-inline void DUNGEON_SetHasPortalFlag(D2ActiveRoomStrc* pRoom)
+inline void DUNGEON_SetHasPortalFlag(ROOM* pRoom)
 {
     if (pRoom)
         pRoom->data->dwFlags |= 0x400000;
@@ -154,9 +154,9 @@ inline void DUNGEON_SetHasPortalFlag(D2ActiveRoomStrc* pRoom)
 // Sends the orb mist from the unit to the Compelling Orb's stairs; when the missile cannot be made, the stairs open
 // at once.
 // 0x0000000140EB32D0
-void QUESTSFX_SpawnCompellingOrbMissile(D2GameStrc* pGame, D2UnitStrc* pUnit)
+void QUESTSFX_SpawnCompellingOrbMissile(D2GameStrc* pGame, UNIT* pUnit)
 {
-    D2UnitStrc* hStairs = sub_0000000140295C90(UNITS_GetRoom(pUnit), 2, 386);
+    UNIT* hStairs = sub_0000000140295C90(UNITS_GetRoom(pUnit), 2, 386);
 #line 143 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\QuestsFX.cpp"
     D2_ASSERT(hStairs);
     D2MissileStrc tParams = {};
@@ -168,7 +168,7 @@ void QUESTSFX_SpawnCompellingOrbMissile(D2GameStrc* pGame, D2UnitStrc* pUnit)
     tParams.nTargetY = UNITS_GetYPosition(hStairs);
     tParams.nSkillLevel = 1;
     tParams.castId = -1;
-    D2UnitStrc* pMissile = Create(pGame, &tParams);
+    UNIT* pMissile = Create(pGame, &tParams);
     if (pMissile)
     {
         MISSILE_SetTargetGUID(pMissile, hStairs->id);

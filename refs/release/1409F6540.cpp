@@ -19,7 +19,7 @@ struct Holder_14038CB80
     void* pCurrent;                         // 0x18
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -42,7 +42,7 @@ struct ModeChange
 {
     int nSlot;                              // 0x00
     int nValue;                             // 0x04
-    D2UnitStrc* pUnit;                      // 0x08
+    UNIT* pUnit;                      // 0x08
     char unk0x10[0x21 - 0x10];
     uint8_t nState;                         // 0x21
     char unk0x22[0x29 - 0x22];
@@ -56,7 +56,7 @@ extern int g_dwBitMasks[];
 Record_1400670E0* sub_00000001400670E0(uint8_t nVersion, int nId);
 Linked_140067150* sub_00000001403A83B0(uint8_t nVersion, int nIndex);   // 0x00000001403A83B0
 
-inline int HasClassFlag_14038CB80(D2UnitStrc* pUnit, int nFlag)
+inline int HasClassFlag_14038CB80(UNIT* pUnit, int nFlag)
 {
     Linked_140067150* pLinked = sub_00000001403A83B0(pUnit->tableIndex, pUnit->dwClassId);
     if (!pLinked)
@@ -67,7 +67,7 @@ inline int HasClassFlag_14038CB80(D2UnitStrc* pUnit, int nFlag)
 // Starts the state of one of a unit's 16 slots: clears it, then marks it 101 when the slot's rule says it is
 // always on, or when the rule goes by the unit's class flags and the class has that slot's flag set; else 100.
 // 0x00000001409F6540
-void sub_00000001409F6540(D2UnitStrc* pUnit, int nSlot, ModeChange* pState)
+void sub_00000001409F6540(UNIT* pUnit, int nSlot, ModeChange* pState)
 {
 #line 1512 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(hUnit);

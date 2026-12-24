@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x14040B920 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct UnitEvent;
 struct D2SeedStrc
 {
@@ -22,7 +22,7 @@ struct D2DynamicPathStrc
     unsigned short wOffsetY;                // 0x04
     unsigned short wPosY;                   // 0x06
     char unk0x08[0x68];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 struct D2StaticPathStrc
 {
@@ -69,7 +69,7 @@ struct D2MonsterDataStrc
     D2AiControlStrc* pAiControl;            // 0x38
     D2PathInfoStrc* pPathInfo;              // 0x40
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -113,14 +113,14 @@ __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
     return g_aDataTables[nVersion].pDataTables;
 }
 
-inline unsigned char UNITS_GetItemsTxtVersion(const D2UnitStrc* pUnit)
+inline unsigned char UNITS_GetItemsTxtVersion(const UNIT* pUnit)
 {
     if (!pUnit)
         return 0;
     return pUnit->nItemsTxtVersion;
 }
 
-__forceinline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+__forceinline int UNITS_GetXPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -135,7 +135,7 @@ __forceinline int UNITS_GetXPosition(D2UnitStrc* pUnit)
     }
 }
 
-__forceinline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+__forceinline int UNITS_GetYPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -150,7 +150,7 @@ __forceinline int UNITS_GetYPosition(D2UnitStrc* pUnit)
     }
 }
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct Record_1401B7560
 {
     char unk0x00[0x70];
@@ -181,7 +181,7 @@ struct D2DamageStrc
 };
 struct SharedDamageArgs
 {
-    D2UnitStrc* pAttacker;                  // 0x00
+    UNIT* pAttacker;                  // 0x00
     D2DamageStrc* pDamage;                  // 0x08
     int nState;                             // 0x10
     int nCastId;                            // 0x14
@@ -189,12 +189,12 @@ struct SharedDamageArgs
 };
 struct D2AuraPositionStrc
 {
-    D2ActiveRoomStrc* pRoom;                // 0x00
+    ROOM* pRoom;                // 0x00
     int nX;                                 // 0x08
     int nY;                                 // 0x0C
 };
 struct D2AuraCallbackStrc;
-typedef int (*AuraCallback)(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);
+typedef int (*AuraCallback)(D2AuraCallbackStrc* pAuraCallback, UNIT* pUnit);
 struct Object_1401B5340;
 struct StatList;
 struct StatRecord;
@@ -202,20 +202,20 @@ struct Unit_14020EC20;
 struct Entry_14020EC20;
 struct List;
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nSkill);   // 0x000000014038E5C0
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
 StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nId);
 int BaseStat(StatList* pStatList, int nKey, StatRecord* pRecord);
 Entry_14020EC20* sub_0000000140911C30(Unit_14020EC20* pUnit, int nState);   // 0x0000000140911C30
 unsigned short sub_0000000140DE5AF0(unsigned char nVersion, StatList* pStatList, int nFrame, int nCastId);   // 0x0000000140DE5AF0
-D2UnitStrc* sub_0000000140C99C80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x0000000140C99C80
+UNIT* sub_0000000140C99C80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x0000000140C99C80
 void sub_00000001409160B0(unsigned char nVersion, void* pStatList);   // 0x00000001409160B0
 void STATLIST_FreeStatList(unsigned char nVersion, List* pList);
 int sub_0000000140AE7590(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
 struct Game;
 struct Skill;
 bool sub_0000000140BF4C70(Game* pGame, Object_1401B5340* pUnit, Skill* pSkillsTxt, int nSkillId, int nSkillLevel);   // 0x0000000140BF4C70
-void SKILLS_IterateAuraTargets(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AuraPositionStrc tPosition, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags, const char* pUnused9, int nUnused10);
-int sub_0000000140DE5BF0(D2AuraCallbackStrc const* pAuraCallback, D2UnitStrc* pTarget);   // 0x0000000140DE5BF0
+void SKILLS_IterateAuraTargets(D2GameStrc* pGame, UNIT* pUnit, D2AuraPositionStrc tPosition, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags, const char* pUnused9, int nUnused10);
+int sub_0000000140DE5BF0(D2AuraCallbackStrc const* pAuraCallback, UNIT* pTarget);   // 0x0000000140DE5BF0
 
 inline int STATLIST_GetBaseStatValue(unsigned char nVersion, D2StatListStrc* pStatList, int nStat, unsigned short nLayer)
 {
@@ -233,7 +233,7 @@ inline bool SUNITDMG_HasDamage(const D2DamageStrc* pDamage)
         || pDamage->nMagicDamage > 0 || pDamage->dwColdDamage > 0 || pDamage->dwPoisDamage > 0;
 }
 
-inline void SKILLS_FindTargetsAtPosition(D2GameStrc* pGame, D2UnitStrc* pUnit, const int& nX, const int& nY, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags)
+inline void SKILLS_FindTargetsAtPosition(D2GameStrc* pGame, UNIT* pUnit, const int& nX, const int& nY, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags)
 {
     if (!pUnit)
         return;
@@ -248,7 +248,7 @@ inline void SKILLS_FindTargetsAtPosition(D2GameStrc* pGame, D2UnitStrc* pUnit, c
 // Shares a hit on a unit that carries the skill's state with the others around it, for the one who cast the state. A state whose
 // caster is gone comes off.
 // 0x0000000140DE2410
-int sub_0000000140DE2410(D2GameStrc* pGame, int nEvent, D2UnitStrc* pUnit, D2UnitStrc* pAttacker, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel)
+int sub_0000000140DE2410(D2GameStrc* pGame, int nEvent, UNIT* pUnit, UNIT* pAttacker, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel)
 {
     if (!pAttacker || !pDamage)
         return 0;
@@ -268,7 +268,7 @@ int sub_0000000140DE2410(D2GameStrc* pGame, int nEvent, D2UnitStrc* pUnit, D2Uni
         return 0;
     const int nCasterType = STATLIST_GetBaseStatValue(pGame->nItemsTxtVersion, pStatList, 353, 0);
     const int nCasterId = STATLIST_GetBaseStatValue(pGame->nItemsTxtVersion, pStatList, 354, 0);
-    D2UnitStrc* pCaster = sub_0000000140C99C80(pGame, nCasterType, nCasterId);
+    UNIT* pCaster = sub_0000000140C99C80(pGame, nCasterType, nCasterId);
     if (!pCaster)
     {
         sub_00000001409160B0(UNITS_GetItemsTxtVersion(pUnit), pStatList);
@@ -286,7 +286,7 @@ int sub_0000000140DE2410(D2GameStrc* pGame, int nEvent, D2UnitStrc* pUnit, D2Uni
     if (!sub_0000000140BF4C70(reinterpret_cast<Game*>(pGame), reinterpret_cast<Object_1401B5340*>(pAttacker), reinterpret_cast<Skill*>(pSkillsTxt), nSkillId, nSkillLevel))
     {
         const unsigned int dwFilter = pSkillsTxt->dwAuraFilter;
-        SKILLS_FindTargetsAtPosition(pGame, pCaster, UNITS_GetXPosition(pUnit), UNITS_GetYPosition(pUnit), nRange, dwFilter, reinterpret_cast<int(*)(D2AuraCallbackStrc*, D2UnitStrc*)>(sub_0000000140DE5BF0), &tArgs, 0);
+        SKILLS_FindTargetsAtPosition(pGame, pCaster, UNITS_GetXPosition(pUnit), UNITS_GetYPosition(pUnit), nRange, dwFilter, reinterpret_cast<int(*)(D2AuraCallbackStrc*, UNIT*)>(sub_0000000140DE5BF0), &tArgs, 0);
     }
     return 1;
 }

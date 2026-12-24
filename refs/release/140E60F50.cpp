@@ -4,9 +4,9 @@
 // reads the target object's type and id through path accessors.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2DynamicPathStrc;
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2SkillsTxt;
 
 struct D2GameStrc
@@ -16,18 +16,18 @@ struct D2GameStrc
 };
 
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
-int D2GAME_GetSummonIdFromSkill(D2UnitStrc* pUnit, int bFromMonster, int nSkillId, int nSkillLevel, int* pSpawnMode, int* pX, int* pY);
-D2UnitStrc* SKILLS_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
-D2DynamicPathStrc* sub_00000001409F41F0(D2UnitStrc* pUnit);   // 0x00000001409F41F0
+int D2GAME_GetSummonIdFromSkill(UNIT* pUnit, int bFromMonster, int nSkillId, int nSkillLevel, int* pSpawnMode, int* pX, int* pY);
+UNIT* SKILLS_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
+D2DynamicPathStrc* sub_00000001409F41F0(UNIT* pUnit);   // 0x00000001409F41F0
 int PATH_GetTargetX(const D2DynamicPathStrc* pPath);
 int PATH_GetTargetY(const D2DynamicPathStrc* pPath);
-D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID);   // 0x0000000140C99C80
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-int sub_00000001402F0750(D2ActiveRoomStrc* pRoom);
-void sub_0000000140493760(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, D2UnitStrc* pTarget, int nMonsterId, short nFlags);
+UNIT* SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID);   // 0x0000000140C99C80
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+int sub_00000001402F0750(ROOM* pRoom);
+void sub_0000000140493760(D2GameStrc* pGame, ROOM* pRoom, int nX, int nY, UNIT* pTarget, int nMonsterId, short nFlags);
 
 // 0x0000000140E60F50
-int sub_0000000140E60F50(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140E60F50(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     if (!SKILLS_GetSkillsTxtRecord(pGame->nDataSet, nSkillId))
     {
@@ -43,7 +43,7 @@ int sub_0000000140E60F50(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
         return 0;
     }
 
-    D2UnitStrc* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
     if (!pTarget)
     {
         D2DynamicPathStrc* pPath = sub_00000001409F41F0(pUnit);
@@ -59,7 +59,7 @@ int sub_0000000140E60F50(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
         }
     }
 
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pTarget);
+    ROOM* pRoom = UNITS_GetRoom(pTarget);
     if (!pRoom || sub_00000001402F0750(pRoom))
     {
         return 0;

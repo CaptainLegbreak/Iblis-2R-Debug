@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 typedef unsigned char uint8_t;
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2BitBufferStrc
 {
     uint8_t* pBuffer;                       // 0x00
@@ -11,7 +11,7 @@ struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                      // 0x00
     char unk0x08[0x18 - 0x08];
-    D2UnitStrc* pPlayer;                    // 0x18
+    UNIT* pPlayer;                    // 0x18
     char unk0x20[0x28 - 0x20];
     int nMessage;                           // 0x28
     char unk0x2C[0x30 - 0x2C];
@@ -31,8 +31,8 @@ struct D2QuestDataStrc
     char unk0x1D[0x2F0 - 0x1D];
     int nQuest;                             // 0x2F0
 };
-typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
-D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140BC9360
+typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, UNIT* pUnit, void* pData);
+D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, UNIT* pPlayer);   // 0x0000000140BC9360
 struct QuestGame_14031BB80;
 void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);
 void FormatText_140093210(char* szBuffer, const char* szFormat, ...);
@@ -53,10 +53,10 @@ __forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
     QUESTS_StateDebug(pQuestData->pGame, szMessage);
 }
 void sub_000000014031FB10(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);
-void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x0000000140DA0340
-void ProcessUnit(D2GameStrc* pGame, D2UnitStrc* pPlayer);
-int VisitPlayer(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
-int UpdatePlayer(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x0000000140E174A0
+void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, UNIT* pUnit, SUNIT_IterateCallback pfCallback);   // 0x0000000140DA0340
+void ProcessUnit(D2GameStrc* pGame, UNIT* pPlayer);
+int VisitPlayer(D2GameStrc* pGame, UNIT* pUnit, void* pData);
+int UpdatePlayer(D2GameStrc* pGame, UNIT* pUnit, void* pData);   // 0x0000000140E174A0
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {

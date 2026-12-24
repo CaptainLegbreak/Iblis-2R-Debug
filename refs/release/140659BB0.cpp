@@ -33,9 +33,9 @@ struct Settings_1400CFB50
     char aUnk00[0xEA];
     unsigned char nFlag;                    // 0xEA
 };
-struct D2UnitStrc;
+struct UNIT;
 struct sub_000000014065A090_Object;
-int sub_000000014006C1A0(D2UnitStrc* pUnit, int bIdle);
+int sub_000000014006C1A0(UNIT* pUnit, int bIdle);
 void sub_000000014053CA60(sub_000000014065A090_Object* pObject);     // 0x000000014053CA60
 struct Timer_1400CFB50
 {
@@ -59,7 +59,7 @@ bool sub_0000000140659BB0(Timer_1400CFB50* pThis)
         {
             pThis->nNextTick = nNow + 3000;
             pThis->nFlag = (*pThis->ppSettings)->nFlag;
-            sub_000000014006C1A0(reinterpret_cast<D2UnitStrc*>(pThis), 1);
+            sub_000000014006C1A0(reinterpret_cast<UNIT*>(pThis), 1);
             sub_000000014053CA60(reinterpret_cast<sub_000000014065A090_Object*>(pThis));
         }
     }
@@ -68,7 +68,7 @@ bool sub_0000000140659BB0(Timer_1400CFB50* pThis)
         if (pThis->nNextTick < nNow)
         {
             pThis->nNextTick = nNow + SEED_RollRangedRandomNumber(&pThis->tSeed, 2500, 7499);
-            sub_000000014006C1A0(reinterpret_cast<D2UnitStrc*>(pThis), 0);
+            sub_000000014006C1A0(reinterpret_cast<UNIT*>(pThis), 0);
             sub_000000014053CA60(reinterpret_cast<sub_000000014065A090_Object*>(pThis));
         }
     }

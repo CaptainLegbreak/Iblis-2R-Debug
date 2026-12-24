@@ -1,13 +1,13 @@
 // Starting point from Iblis-2R, Release 0x1403EB8F0 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2BitBufferStrc
 {
     unsigned char* pBuffer;
 };
-D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140BC9360
-void sub_000000014031C300(D2GameStrc* pGame, D2UnitStrc* pPlayer, char nValue);
+D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, UNIT* pPlayer);   // 0x0000000140BC9360
+void sub_000000014031C300(D2GameStrc* pGame, UNIT* pPlayer, char nValue);
 
 // QUESTRECORD_GetQuestState, inlined across files by LTCG.
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
@@ -19,7 +19,7 @@ inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, i
 
 // Quest 17: calls 0x14031C300 with 0xF unless its first or last state flag is set and neither state 13 nor 14 is.
 // 0x0000000140F34AD0
-int sub_0000000140F34AD0(D2GameStrc* pGame, D2UnitStrc* pPlayer)
+int sub_0000000140F34AD0(D2GameStrc* pGame, UNIT* pPlayer)
 {
     D2BitBufferStrc* pQuestFlags = sub_0000000140BC9360(pGame, pPlayer);
     D2_ASSERT(pQuestFlags);

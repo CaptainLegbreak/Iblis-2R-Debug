@@ -9,8 +9,8 @@ Record14025BCE0*sub_0000000140214DE0(unsigned char,int);
 struct Unit_14006C8A0;struct Room_14006C8A0;
 Room_14006C8A0*sub_00000001409F3E10(Unit_14006C8A0*); // 0x00000001409F3E10
 // Actual Unit result prefix independently corroborated matched1B7730; no body changes.
-struct D2ActiveRoomStrc;
-D2ActiveRoomStrc*UNITS_GetRoom(Unit*); // 0x00000001409F7870
+struct ROOM;
+ROOM*UNITS_GetRoom(Unit*); // 0x00000001409F7870
 inline unsigned char Version(Unit*u){if(!u)return 0;return u->version;}
 inline unsigned Metal(unsigned char version,int id){auto record=sub_0000000140214DE0(version,id);D2_ASSERT(record);return record->flags&2;}
 inline unsigned ItemFlag(Unit*u,unsigned flag,int unusedLine,const char*unusedFile){if(u&&u->type==4&&u->item)return u->item->flags&flag;return 0;}

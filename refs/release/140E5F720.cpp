@@ -8,7 +8,7 @@
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2SkillStrc;
 
 struct D2GameStrc
@@ -24,12 +24,12 @@ struct D2SkillsTxt
 };
 
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
-void sub_00000001409F4490(D2UnitStrc* pUnit, int bOn);   // 0x00000001409F4490
-D2SkillStrc* sub_00000001409DDB30_GetSkill(D2UnitStrc* pUnit, int nSkillId, int nUnused);   // 0x00000001409DDB30
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, int nCalc, int nSkillId, int nSkillLevel); // 0x0000000140AE7590
-int sub_00000001409160E0(D2UnitStrc* pUnit); // 0x00000001409160E0
-int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer); // 0x0000000140912380
-void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer); // 0x0000000140912620
+void sub_00000001409F4490(UNIT* pUnit, int bOn);   // 0x00000001409F4490
+D2SkillStrc* sub_00000001409DDB30_GetSkill(UNIT* pUnit, int nSkillId, int nUnused);   // 0x00000001409DDB30
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, int nCalc, int nSkillId, int nSkillLevel); // 0x0000000140AE7590
+int sub_00000001409160E0(UNIT* pUnit); // 0x00000001409160E0
+int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer); // 0x0000000140912380
+void STATLIST_SetUnitStat(UNIT* pUnit, int nStatId, int nValue, unsigned short nLayer); // 0x0000000140912620
 
 static __forceinline int ApplyDamageRatio(int nValue, int nMultiplier, int nDivisor)
 {
@@ -51,7 +51,7 @@ static __forceinline int ApplyDamageRatio(int nValue, int nMultiplier, int nDivi
 }
 
 // 0x0000000140E5F720
-int sub_0000000140E5F720(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140E5F720(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(pGame->nDataSet, nSkillId);
     if (!pSkillsTxtRecord)

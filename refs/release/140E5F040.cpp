@@ -14,7 +14,7 @@ struct D2StaticPathStrc
     int nY;                                          // +0x14
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     unsigned int dwUnitType;                         // +0x00
     char _unk0x04[0x34];
@@ -57,9 +57,9 @@ struct D2SkillStrc
 struct D2MissileStrc
 {
     unsigned int dwFlags;                            // +0x00
-    D2UnitStrc* pOwner;                              // +0x08
-    D2UnitStrc* pOrigin;                             // +0x10
-    D2UnitStrc* pTarget;                             // +0x18
+    UNIT* pOwner;                              // +0x08
+    UNIT* pOrigin;                             // +0x10
+    UNIT* pTarget;                             // +0x18
     int nMissile;                                    // +0x20
     int nX;                                          // +0x24
     int nY;                                          // +0x28
@@ -78,20 +78,20 @@ struct D2MissileStrc
 int PATH_GetXPosition(D2DynamicPathStrc* pPath);
 int PATH_GetYPosition(D2DynamicPathStrc* pPath);
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
-D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc* pUnit);   // 0x00000001409F64E0
+D2SkillStrc* UNITS_GetUsedSkill(UNIT* pUnit);   // 0x00000001409F64E0
 int sub_0000000140639C30_GetMissilesTxtCount(unsigned char nDataSet);   // 0x0000000140639C30
 const D2MissilesTxt* DATATBLS_GetMissilesTxtRecord(unsigned int nDataSet, int nId);
-int D2GAME_GetXAndYFromTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
-D2UnitStrc* sub_0000000140DDB8E0(D2GameStrc*, D2MissileStrc*);   // 0x0000000140DDB8E0
-void sub_0000000140578B00(D2GameStrc* pGame, D2UnitStrc* pUnit);
-void sub_0000000140578980(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pMissile, int nSkillId, int nSkillLevel);
-void sub_000000014057D9F0(const D2SkillsTxt* pSkillsTxtRecord, D2UnitStrc* pUnit);
-int STATES_CheckState(D2UnitStrc* pUnit, int nState);   // 0x00000001409D1C80
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-void EVENT_DeleteEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, int nArg);   // 0x0000000140C94A50
-void EVENT_SetEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, int nExpireFrame, int nCustomId, int nCustomParam, int nUnk);   // 0x0000000140C945D0
+int D2GAME_GetXAndYFromTargetUnit(D2GameStrc* pGame, UNIT* pUnit, int* pX, int* pY);
+UNIT* sub_0000000140DDB8E0(D2GameStrc*, D2MissileStrc*);   // 0x0000000140DDB8E0
+void sub_0000000140578B00(D2GameStrc* pGame, UNIT* pUnit);
+void sub_0000000140578980(D2GameStrc* pGame, UNIT* pUnit, UNIT* pMissile, int nSkillId, int nSkillLevel);
+void sub_000000014057D9F0(const D2SkillsTxt* pSkillsTxtRecord, UNIT* pUnit);
+int STATES_CheckState(UNIT* pUnit, int nState);   // 0x00000001409D1C80
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+void EVENT_DeleteEvent(D2GameStrc* pGame, UNIT* pUnit, int nEventType, int nArg);   // 0x0000000140C94A50
+void EVENT_SetEvent(D2GameStrc* pGame, UNIT* pUnit, int nEventType, int nExpireFrame, int nCustomId, int nCustomParam, int nUnk);   // 0x0000000140C945D0
 
-inline int UNITS_GetClientX(const D2UnitStrc* pUnit)
+inline int UNITS_GetClientX(const UNIT* pUnit)
 {
 #line 1298 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
     D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion));
@@ -106,7 +106,7 @@ inline int UNITS_GetClientX(const D2UnitStrc* pUnit)
     }
 }
 
-inline int UNITS_GetClientY(const D2UnitStrc* pUnit)
+inline int UNITS_GetClientY(const UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     switch (static_cast<int>(pUnit->dwUnitType))
@@ -121,7 +121,7 @@ inline int UNITS_GetClientY(const D2UnitStrc* pUnit)
 }
 
 // 0x0000000140E5F040
-int SKILLS_SrvDo152_DiabLight(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo152_DiabLight(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(pGame->nDataSet, nSkillId);
     if (!pSkillsTxtRecord)
@@ -157,7 +157,7 @@ int SKILLS_SrvDo152_DiabLight(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId
         return 0;
     }
 
-    D2UnitStrc* pMissile = sub_0000000140DDB8E0(pGame, &missileParams);
+    UNIT* pMissile = sub_0000000140DDB8E0(pGame, &missileParams);
     if (!pMissile)
     {
         sub_0000000140578B00(pGame, pUnit);

@@ -5,7 +5,7 @@ typedef unsigned char uint8_t;
 typedef unsigned short uint16_t;
 
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2QuestDataStrc;
 
 struct D2BitBufferStrc
@@ -17,7 +17,7 @@ struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                      // 0x00
     char unk0x08[0x18 - 0x08];
-    D2UnitStrc* pPlayer;                    // 0x18
+    UNIT* pPlayer;                    // 0x18
     char unk0x20[0x28 - 0x20];
     uint16_t nMessage;                      // 0x28
     char unk0x2A[0x30 - 0x2A];

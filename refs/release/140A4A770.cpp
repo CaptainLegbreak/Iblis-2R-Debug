@@ -1,12 +1,12 @@
 // Starting point from Iblis-Resurrected, ReleaseAssert 0x1403730D0 (another build of the same source): right about what the function does, not about Debug's exact form.
-struct D2UnitStrc;
+struct UNIT;
 struct D2ItemDataStrc
 {
     unsigned char pad0000[0x40];
     unsigned short wItemFormat;
 };
-int UNITS_GetUnitType(D2UnitStrc* pUnit); // 0x00000001409F3CD0
-D2ItemDataStrc* ITEMS_GetItemData(D2UnitStrc* pItem);   // 0x00000001409D4970
+int UnitGetType(UNIT* pUnit); // 0x00000001409F3CD0
+D2ItemDataStrc* ITEMS_GetItemData(UNIT* pItem);   // 0x00000001409D4970
 bool AssertNonNullItem(const bool* pCheck, ...);
 bool AssertItemUnit(const bool* pCheck, ...);
 bool AssertItemData(const bool* pCheck, ...);
@@ -14,7 +14,7 @@ void __debugbreak();
 #pragma intrinsic(__debugbreak)
 
 // 0x0000000140A4A770
-unsigned short ITEMS_GetItemFormat(D2UnitStrc* pItem)
+unsigned short ITEMS_GetItemFormat(UNIT* pItem)
 {
     if (!pItem)
     {
@@ -22,7 +22,7 @@ unsigned short ITEMS_GetItemFormat(D2UnitStrc* pItem)
         if (AssertNonNullItem(&bValid))
             __debugbreak();
     }
-    if (UNITS_GetUnitType(pItem) != 4)
+    if (UnitGetType(pItem) != 4)
     {
         const bool bValid = false;
         if (AssertItemUnit(&bValid))

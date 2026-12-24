@@ -3,7 +3,7 @@
 typedef unsigned char uint8_t;
 typedef unsigned short uint16_t;
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2BitBufferStrc
 {
     uint8_t* pBuffer;                       // 0x00
@@ -12,7 +12,7 @@ struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                      // 0x00
     char unk0x08[0x18 - 0x08];
-    D2UnitStrc* pPlayer;                    // 0x18
+    UNIT* pPlayer;                    // 0x18
     char unk0x20[0x28 - 0x20];
     uint16_t nEvent;                        // 0x28
     char unk0x2A[0x30 - 0x2A];
@@ -33,8 +33,8 @@ struct D2QuestDataStrc
     bool bA7;                               // 0xA7
     bool bA8;                               // 0xA8
 };
-typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
-D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140BC9360
+typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, UNIT* pUnit, void* pData);
+D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, UNIT* pPlayer);   // 0x0000000140BC9360
 void IteratePlayers(D2QuestDataStrc* pQuestData, int nState, int nUnused, SUNIT_IterateCallback pfCallback, bool bFlag);
 struct QuestGame_14031BB80;
 void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);
@@ -55,9 +55,9 @@ __forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
     FormatText_140093210(szMessage, "changing state to %d\n", nState);
     QUESTS_StateDebug(pQuestData->pGame, szMessage);
 }
-void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x0000000140DA0340
-int sub_0000000140340B10(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
-int sub_0000000140340DF0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
+void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, UNIT* pUnit, SUNIT_IterateCallback pfCallback);   // 0x0000000140DA0340
+int sub_0000000140340B10(D2GameStrc* pGame, UNIT* pUnit, void* pData);
+int sub_0000000140340DF0(D2GameStrc* pGame, UNIT* pUnit, void* pData);
 struct State_140340EA0;
 bool sub_0000000140E140E0(State_140340EA0* pState);   // 0x0000000140E140E0
 

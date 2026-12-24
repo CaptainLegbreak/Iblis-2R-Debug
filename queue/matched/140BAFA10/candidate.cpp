@@ -6,8 +6,8 @@
 #include "D2Assert.h"
 
 struct D2GameStrc;
-struct D2UnitStrc;
-struct D2ActiveRoomStrc;
+struct UNIT;
+struct ROOM;
 
 struct D2CoordStrc
 {
@@ -17,13 +17,13 @@ struct D2CoordStrc
 
 extern bool g_00000001499C1FD0;   // 0x00000001499C1FD0
 
-void UNITS_GetCoords(D2UnitStrc* pUnit, D2CoordStrc* pCoords); // 0x00000001409F7650
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-D2UnitStrc* sub_0000000140C07610(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoords, int nArg, int nKind);   // 0x0000000140C07610
-void sub_00000001409F3AA0(D2UnitStrc* hItem, int nFlag, int bSet);   // 0x00000001409F3AA0
+void UNITS_GetCoords(UNIT* pUnit, D2CoordStrc* pCoords); // 0x00000001409F7650
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+UNIT* sub_0000000140C07610(D2GameStrc* pGame, ROOM* pRoom, D2CoordStrc* pCoords, int nArg, int nKind);   // 0x0000000140C07610
+void sub_00000001409F3AA0(UNIT* hItem, int nFlag, int bSet);   // 0x00000001409F3AA0
 
 // 0x0000000140BAFA10
-int PLRMSGCHEATS_CheatFreeze(D2GameStrc* pGame, D2UnitStrc* pPlayer, const char* szArgs)
+int PLRMSGCHEATS_CheatFreeze(D2GameStrc* pGame, UNIT* pPlayer, const char* szArgs)
 {
     int nKind = 0;
     switch (szArgs[0])
@@ -68,7 +68,7 @@ int PLRMSGCHEATS_CheatFreeze(D2GameStrc* pGame, D2UnitStrc* pPlayer, const char*
 
     D2CoordStrc tCoords;
     UNITS_GetCoords(pPlayer, &tCoords);
-    D2UnitStrc* hItem = sub_0000000140C07610(pGame, UNITS_GetRoom(pPlayer), &tCoords, 0, nKind);
+    UNIT* hItem = sub_0000000140C07610(pGame, UNITS_GetRoom(pPlayer), &tCoords, 0, nKind);
 #line 3767 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
     D2_ASSERT(hItem);
     if (!g_00000001499C1FD0)

@@ -1,9 +1,9 @@
 // Starting point from Iblis-2R, Release 0x1400ED880 (another build of the same source): right about what the function does, not about Debug's exact form.
 // While the state's mode is 0x83 or 0x84, triggers event 0x27F on the player once (when enabled); any other mode
 // re-arms it.
-struct D2UnitStrc;
-D2UnitStrc* sub_000000014006B290(int);
-D2UnitStrc*sub_0000000140704FD0(D2UnitStrc*u,int missile,int skill,int level,int castId);   // 0x0000000140704FD0
+struct UNIT;
+UNIT* sub_000000014006B290(int);
+UNIT*sub_0000000140704FD0(UNIT*u,int missile,int skill,int level,int castId);   // 0x0000000140704FD0
 
 extern int g_0000000141E792B4;
 extern int g_0000000141DE56B4;
@@ -43,7 +43,7 @@ void sub_000000014057C200(Object_1400ED880* pObject)
     }
     if (!g_0000000141E792B4 && g_0000000141DE56B4)
     {
-        D2UnitStrc* pPlayer = sub_000000014006B290(g_PlayerIndex);
+        UNIT* pPlayer = sub_000000014006B290(g_PlayerIndex);
         if (pPlayer)
         {
             sub_0000000140704FD0(pPlayer, 0x27F, 0, 1, -1);

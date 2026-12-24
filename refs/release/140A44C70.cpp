@@ -2,7 +2,7 @@
 // Items.cpp: the pointer at +0xD0 of the item's data, asserting the item.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2ItemDataStrc
 {
@@ -10,10 +10,10 @@ struct D2ItemDataStrc
     void* pD0;                                       // +0xD0
 };
 
-D2ItemDataStrc* ITEMS_GetItemData(D2UnitStrc* hUnit);   // 0x00000001409D4970
+D2ItemDataStrc* ITEMS_GetItemData(UNIT* hUnit);   // 0x00000001409D4970
 
 // 0x0000000140A44C70
-void* sub_0000000140A44C70(D2UnitStrc* hUnit)
+void* sub_0000000140A44C70(UNIT* hUnit)
 {
 #line 303 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     D2_ASSERT(hUnit);

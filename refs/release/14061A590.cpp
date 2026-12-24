@@ -25,7 +25,7 @@ struct D2StaticPathStrc
     D2CoordStrc tGameCoords;                           // +0x10
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                                    // +0x00
     unsigned char pad0004[0x38 - 0x04];
@@ -39,7 +39,7 @@ struct D2UnitStrc
 inline int PATH_GetXPosition(D2DynamicPathStrc* hPath) {return hPath->wPosX;}
 inline int PATH_GetYPosition(D2DynamicPathStrc* hPath) {return hPath->wPosY;}
 
-static __forceinline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+static __forceinline int UNITS_GetXPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -54,7 +54,7 @@ static __forceinline int UNITS_GetXPosition(D2UnitStrc* pUnit)
     }
 }
 
-static __forceinline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+static __forceinline int UNITS_GetYPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -69,11 +69,11 @@ static __forceinline int UNITS_GetYPosition(D2UnitStrc* pUnit)
     }
 }
 
-int MISSILE_CreateBurstAt(D2UnitStrc* pUnit, int nX, int nY, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7);
+int MISSILE_CreateBurstAt(UNIT* pUnit, int nX, int nY, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7);
 
 // Passes the unit's position along with the other arguments.
 // 0x000000014061A590
-int sub_000000014061A590(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7)
+int sub_000000014061A590(UNIT* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7)
 {
     return MISSILE_CreateBurstAt(pUnit, UNITS_GetXPosition(pUnit), UNITS_GetYPosition(pUnit), nArg1, nArg2, nArg3, nArg4,
                                 nArg5, nArg6, nArg7);

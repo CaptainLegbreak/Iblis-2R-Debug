@@ -21,7 +21,7 @@ inline unsigned long long SEED_Roll(D2SeedStrc* pSeed)
     pSeed->nHighSeed = static_cast<unsigned int>(lSeed >> 32);
     return lSeed;
 }
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x0
     int dwClassId;                          // 0x4
@@ -50,7 +50,7 @@ void sub_000000014024CFD0(Unit2D69D0*, int*, int*, int*);
 void sub_000000014028EE00(Unit*, unsigned int, unsigned int, int, void*, int*, unsigned char);
 int sub_0000000140350B90(Unit* pUnit);
 
-__forceinline int STATLIST_UnitGetStatValue(const D2UnitStrc* pUnit, int nStat, unsigned short nLayer)
+__forceinline int STATLIST_UnitGetStatValue(const UNIT* pUnit, int nStat, unsigned short nLayer)
 {
     if (!pUnit)
         return 0;
@@ -62,12 +62,12 @@ __forceinline int STATLIST_UnitGetStatValue(const D2UnitStrc* pUnit, int nStat, 
         return 0;
     return GetTotal(stats, (nStat << 16) + nLayer, pRecord);
 }
-inline D2SeedStrc* UNITS_GetSeed(D2UnitStrc* pUnit)
+inline D2SeedStrc* UNITS_GetSeed(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     return &pUnit->tSeed;
 }
-__forceinline void COMPOSIT_GetWeaponClassId(D2UnitStrc* pUnit, void* pInventory, int* pWeaponClassId)
+__forceinline void COMPOSIT_GetWeaponClassId(UNIT* pUnit, void* pInventory, int* pWeaponClassId)
 {
     if (!pUnit)
         return;
@@ -82,14 +82,14 @@ __forceinline void COMPOSIT_GetWeaponClassId(D2UnitStrc* pUnit, void* pInventory
         sub_000000014024CFD0(reinterpret_cast<Unit2D69D0*>(pUnit), reinterpret_cast<int*>(&nUnitType), reinterpret_cast<int*>(&nClassId), &nMode);
     sub_000000014028EE00(reinterpret_cast<Unit*>(pUnit), nUnitType, nClassId, nMode, pInventory, pWeaponClassId, pUnit->nItemsTxtVersion);
 }
-__forceinline int SUNITDMG_RollChance(D2UnitStrc* pUnit, int nChance)
+__forceinline int SUNITDMG_RollChance(UNIT* pUnit, int nChance)
 {
     return static_cast<int>(static_cast<unsigned int>(SEED_Roll(UNITS_GetSeed(pUnit))) % 100) < nChance;
 }
 
 // Whether the defender gets out of the way of a hit: 8 evades while moving, 16 blocks with claws, 4 dodges, 2 avoids.
 // 0x0000000140C28960
-int SUNITDMG_ApplyDodge(D2GameStrc* pGame, D2UnitStrc* pDefender, int bAvoid)
+int SUNITDMG_ApplyDodge(D2GameStrc* pGame, UNIT* pDefender, int bAvoid)
 {
     void* pUnused = pGame;   // read nowhere: the original still stores it
     (void)pUnused;

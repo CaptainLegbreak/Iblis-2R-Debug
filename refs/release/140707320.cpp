@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 
 struct Object_1401B5340;
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2SkillsTxt
 {
     short nSkillId;                         // 0x00
@@ -20,7 +20,7 @@ struct D2SkillListStrc
 {
     D2SkillStrc* pFirstSkill;               // 0x00
 };
-struct D2UnitStrc
+struct UNIT
 {
     char pad00[0x100];
     D2SkillListStrc* pSkills;               // 0x100
@@ -62,10 +62,10 @@ struct Room_140186360
 extern Settings_077F30* g_0000000141D22448;
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nId);   // 0x000000014038E5C0
 int sub_0000000140AE7590(unsigned char nVersion, Object_1401B5340* pUnit, int nOffset, int nId, int nLevel);   // 0x0000000140AE7590
-int SKILLS_DoClientSkill(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nArg3, bool bArg4);   // 0x00000001407034E0
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+int SKILLS_DoClientSkill(UNIT* pUnit, int nSkillId, int nSkillLevel, int nArg3, bool bArg4);   // 0x00000001407034E0
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
 
-inline unsigned char Version(D2UnitStrc* pUnit)
+inline unsigned char Version(UNIT* pUnit)
 {
     if (!pUnit)
         return 0;
@@ -73,7 +73,7 @@ inline unsigned char Version(D2UnitStrc* pUnit)
 }
 
 // 0x0000000140707320
-int sub_0000000140707320(D2UnitStrc* pUnit, int nSkillId, int nLevel)
+int sub_0000000140707320(UNIT* pUnit, int nSkillId, int nLevel)
 {
     unsigned char nVersion = Version(pUnit);
     Record_1401B7560* pRecord = sub_000000014038E5C0(nVersion, nSkillId);

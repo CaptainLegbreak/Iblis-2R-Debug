@@ -2,7 +2,7 @@
 // Iblis-Codex: MONSTERREGION_SpawnMonsterGroup (Source/D2Game/Unknown_0054DAC0.cpp).
 #include "D2Assert.h"
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2SeedStrc
 {
     unsigned int nLowSeed;                      // 0x00
@@ -23,7 +23,7 @@ struct Path
     int staticX;                           // 0x10
     int staticY;                           // 0x14
 };
-struct D2UnitStrc
+struct UNIT
 {
     int nType;                              // 0x000
     char aPad004[0x24];
@@ -50,7 +50,7 @@ extern D2DataTablesSlotStrc g_aDataTables[4];
 struct SpawnArgs_1403E4640
 {
     D2GameStrc* pGame;                      // 0x00
-    D2ActiveRoomStrc* pRoom;                // 0x08
+    ROOM* pRoom;                // 0x08
     void* p10;                              // 0x10
     int n18;                                // 0x18
     int n1C;                                // 0x1C
@@ -63,11 +63,11 @@ struct SpawnArgs_1403E4640
     unsigned int dwUnknown;                 // 0x34
     void* p38;                              // 0x38
 };
-int sub_0000000140314850(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, void* pTile, int nMonsterId, int* pX, int* pY, int nFlags);
+int sub_0000000140314850(D2GameStrc* pGame, ROOM* pRoom, void* pTile, int nMonsterId, int* pX, int* pY, int nFlags);
 void* Spawn(SpawnArgs_1403E4640* pArgs);   // 0x0000000140CA6820
 Linked_140067150* sub_00000001403A83B0(unsigned char nVersion, int nIndex);   // 0x00000001403A83B0
 void* sub_0000000140C98E50(int nType, int nClassId, int nX, int nY, void* pGame, void* pRoom, short nAllocFlags, int nMode, int nArg9, void* pArg10);   // 0x0000000140C98E50
-void* sub_0000000140CA3F90(void* pGame, void* pCoordList, D2UnitStrc* pUnit, int nId, int nUnused, int nValue, unsigned short wFlags);   // 0x0000000140CA3F90
+void* sub_0000000140CA3F90(void* pGame, void* pCoordList, UNIT* pUnit, int nId, int nUnused, int nValue, unsigned short wFlags);   // 0x0000000140CA3F90
 
 inline D2DataTablesStrc* GetDataTables(unsigned char nVersion)
 {
@@ -88,7 +88,7 @@ inline int MONSTERS_CheckFlag(unsigned char nVersion, int nId, int nFlag)
     const int nFlags = pRecord->nFlags06;
     return nFlags & nFlag;
 }
-inline int CLIENTS_GetUnitX(D2UnitStrc* pUnit)
+inline int CLIENTS_GetUnitX(UNIT* pUnit)
 {
     switch (pUnit->nType)
     {
@@ -102,7 +102,7 @@ inline int CLIENTS_GetUnitX(D2UnitStrc* pUnit)
         return 0;
     }
 }
-inline int CLIENTS_GetUnitY(D2UnitStrc* pUnit)
+inline int CLIENTS_GetUnitY(UNIT* pUnit)
 {
     switch (pUnit->nType)
     {
@@ -134,7 +134,7 @@ inline unsigned int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
 
 // Spawns a monster in the room and nMin to nMax monsters in all around it.
 // 0x0000000140D8D1B0
-D2UnitStrc* sub_0000000140D8D1B0(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, void* pCoordList, int nMonsterId, unsigned char nMin, unsigned char nMax)
+UNIT* sub_0000000140D8D1B0(D2GameStrc* pGame, ROOM* pRoom, void* pCoordList, int nMonsterId, unsigned char nMin, unsigned char nMax)
 {
     if (!nMin || !nMax || nMax < nMin)
         return nullptr;
@@ -156,7 +156,7 @@ D2UnitStrc* sub_0000000140D8D1B0(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, voi
     tArgs.n2C = -1;
     tArgs.pGame = pGame;
     tArgs.p10 = pCoordList;
-    D2UnitStrc* const pMonster = static_cast<D2UnitStrc*>(Spawn(&tArgs));
+    UNIT* const pMonster = static_cast<UNIT*>(Spawn(&tArgs));
     if (!pMonster)
         return nullptr;
 

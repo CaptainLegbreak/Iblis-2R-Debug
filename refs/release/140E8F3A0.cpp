@@ -1,13 +1,13 @@
 // Starting point from Iblis-2R, Release 0x1403BCF90 (another build of the same source): right about what the function does, not about Debug's exact form.
-struct D2GameStrc;struct D2UnitStrc;
+struct D2GameStrc;struct UNIT;
 // non-original: retain observed16-byte alignment of the initialized pointer pair; the record is 0x70 bytes, its last 0x50 are not read here.
 // noalias (non-original) on the callees: the link had their bodies and knew what they change.
-struct alignas(16) SearchArgs{D2UnitStrc* first;D2UnitStrc* second;char unknown[8];int distance,alternative;char rest[80];};
-__declspec(noalias) int sub_00000001403BB480(D2GameStrc*,D2UnitStrc*,int,int,D2UnitStrc**,int*);
+struct alignas(16) SearchArgs{UNIT* first;UNIT* second;char unknown[8];int distance,alternative;char rest[80];};
+__declspec(noalias) int sub_00000001403BB480(D2GameStrc*,UNIT*,int,int,UNIT**,int*);
 struct Game;struct Unit;
 void sub_00000001403BC5D0(Game*,Unit*,void*,void*,int);
-int sub_00000001403BB2A0(D2GameStrc*,D2UnitStrc*,D2UnitStrc**,int*,D2UnitStrc*,int);
-int sub_00000001409FDE50(D2UnitStrc*,D2UnitStrc*,int,int*); // 0x00000001409FDE50
+int sub_00000001403BB2A0(D2GameStrc*,UNIT*,UNIT**,int*,UNIT*,int);
+int sub_00000001409FDE50(UNIT*,UNIT*,int,int*); // 0x00000001409FDE50
 // Adapted from D2MOO AIUTIL_SelectAiTargetWithCollisionCheck005DDC30; D2R search callback5, leading Game argument in alternative chooser and fourth melee argument are observed ABI changes.
 // 0x0000000140E8F3A0
-D2UnitStrc* sub_0000000140E8F3A0(D2GameStrc* game,D2UnitStrc* unit,int* distance,int* melee){D2UnitStrc* target;int value;if(!sub_00000001403BB480(game,unit,0,1,&target,&value)){SearchArgs arg;arg.first=nullptr;arg.second=nullptr;arg.distance=0x7fffffff;arg.alternative=0x7fffffff;sub_00000001403BC5D0(reinterpret_cast<Game*>(game),reinterpret_cast<Unit*>(unit),&arg,nullptr,5);if(sub_00000001403BB2A0(game,unit,&arg.first,&arg.distance,arg.second,arg.alternative)){target=arg.second;value=arg.alternative;}else{target=arg.first;value=arg.distance;}}if(!target){if(melee)*melee=0;if(distance)*distance=0x7fffffff;return nullptr;}if(melee)*melee=sub_00000001409FDE50(unit,target,0,nullptr);if(distance)*distance=value;return target;}
+UNIT* sub_0000000140E8F3A0(D2GameStrc* game,UNIT* unit,int* distance,int* melee){UNIT* target;int value;if(!sub_00000001403BB480(game,unit,0,1,&target,&value)){SearchArgs arg;arg.first=nullptr;arg.second=nullptr;arg.distance=0x7fffffff;arg.alternative=0x7fffffff;sub_00000001403BC5D0(reinterpret_cast<Game*>(game),reinterpret_cast<Unit*>(unit),&arg,nullptr,5);if(sub_00000001403BB2A0(game,unit,&arg.first,&arg.distance,arg.second,arg.alternative)){target=arg.second;value=arg.alternative;}else{target=arg.first;value=arg.distance;}}if(!target){if(melee)*melee=0;if(distance)*distance=0x7fffffff;return nullptr;}if(melee)*melee=sub_00000001409FDE50(unit,target,0,nullptr);if(distance)*distance=value;return target;}

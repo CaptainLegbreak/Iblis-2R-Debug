@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 
 // The current shared layout has not named the mirror slot at 0x60.
-struct D2UnitStrc
+struct UNIT
 {
     unsigned char pad0[0x5C];
     int nSeqCurrentFramePrecise;
@@ -10,7 +10,7 @@ struct D2UnitStrc
 };
 
 // 0x00000001409F5610
-void UNITS_SetCurrentSequenceFrame(D2UnitStrc* hUnit, int nFrame)
+void UNITS_SetCurrentSequenceFrame(UNIT* hUnit, int nFrame)
 {
 #line 1099 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(hUnit);

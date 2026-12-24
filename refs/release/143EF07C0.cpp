@@ -202,13 +202,13 @@ struct PlayerData
     char unk0x000[0x220];
     char aRewards[1];                       // 0x220
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char unk0x04[0xC];
     PlayerData* pPlayerData;                // 0x10
 };
-D2UnitStrc* sub_000000014006B290(int nId);
+UNIT* sub_000000014006B290(int nId);
 extern int g_PlayerIndex;
 void sub_0000000143EDC4C0(void* pPanel);   // 0x0000000143EDC4C0
 struct RewardList
@@ -240,7 +240,7 @@ inline Widget* UI_CastWidget(Widget* pWidget, WidgetType* (*pfnType)())
     }
     return nullptr;
 }
-inline void* GetRewards(D2UnitStrc* pUnit)
+inline void* GetRewards(UNIT* pUnit)
 {
 #line 25 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleRewardsPanel.cpp"
     D2_ASSERT(BC_VERIFY: playerUnit);
@@ -270,7 +270,7 @@ void sub_0000000143EF07C0(RewardsPanel* pThis)
     pThis->pRunewords = FindList(pRoot, "RunewordsRewards");
     if (!pThis->pUniques || !pThis->pSets || !pThis->pRunewords)
         return;
-    D2UnitStrc* pPlayer = sub_000000014006B290(g_PlayerIndex);
+    UNIT* pPlayer = sub_000000014006B290(g_PlayerIndex);
     if (!pPlayer)
         return;
     pThis->pRewards = GetRewards(pPlayer);

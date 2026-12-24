@@ -4,7 +4,7 @@
 
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2InventoryGridInfo;
 
 struct D2InventoryStrc
@@ -17,15 +17,15 @@ struct D2InventoryStrc
 struct D2InventoryGridStrc
 {
     char _unk0x00[0x18];
-    D2UnitStrc** ppItems;                            // +0x18
+    UNIT** ppItems;                            // +0x18
 };
 
 extern D2InventoryGridInfo gBodyLocInventoryGridInfo;
 D2InventoryGridStrc* INVENTORY_GetGrid(D2InventoryStrc* pInventory, int nGrid, const D2InventoryGridInfo* pInfo);
-int UNITS_GetUnitId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
-int ITEMS_CheckItemTypeId(D2UnitStrc* pUnit, int nTargetType);   // 0x0000000140A411A0
+int UNITS_GetUnitId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
+int ITEMS_CheckItemTypeId(UNIT* pUnit, int nTargetType);   // 0x0000000140A411A0
 
-static __forceinline D2UnitStrc* INVENTORY_GetItemFromBodyLoc(D2InventoryStrc* pInventory, int nBodyLoc)
+static __forceinline UNIT* INVENTORY_GetItemFromBodyLoc(D2InventoryStrc* pInventory, int nBodyLoc)
 {
 #line 2228 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
     D2_ASSERT(hInventory);
@@ -44,7 +44,7 @@ static __forceinline D2UnitStrc* INVENTORY_GetItemFromBodyLoc(D2InventoryStrc* p
 }
 
 // 0x0000000140A6CA10
-D2UnitStrc* INVENTORY_GetLeftHandWeapon(D2InventoryStrc* pInventory)
+UNIT* INVENTORY_GetLeftHandWeapon(D2InventoryStrc* pInventory)
 {
 #line 2238 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
     D2_ASSERT(pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG);
@@ -59,7 +59,7 @@ D2UnitStrc* INVENTORY_GetLeftHandWeapon(D2InventoryStrc* pInventory)
         return nullptr;
     }
 
-    D2UnitStrc* pItem = nullptr;
+    UNIT* pItem = nullptr;
     D2InventoryGridStrc* pInventoryGrid = INVENTORY_GetGrid(pInventory, 0, &gBodyLocInventoryGridInfo);
     if (pInventoryGrid)
     {

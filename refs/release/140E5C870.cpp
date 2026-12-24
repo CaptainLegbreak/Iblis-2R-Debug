@@ -8,8 +8,8 @@ struct Tables{char p0[0xF58];MonRecord*monsters;unsigned long long monsterCount;
 struct D2DataTablesSlotStrc{Tables*pDataTables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[];
 void* sub_000000014038E5C0(unsigned char,int); // 0x000000014038E5C0
-struct D2UnitStrc;
-D2UnitStrc* sub_0000000140BF0E50(D2GameStrc*,int,D2UnitStrc*,int,int,int,int,int,int,int,int); // 0x0000000140BF0E50
+struct UNIT;
+UNIT* sub_0000000140BF0E50(D2GameStrc*,int,UNIT*,int,int,int,int,int,int,int,int); // 0x0000000140BF0E50
 // Actual eleven-formal offset creator ABI also established by submitted445980; includes retail castcontext after skilllevel.
 // Non-original inlining request for the real dataset accessor; native contains its ordinary version assertion and table lookup at both sites.
 #line 178 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
@@ -18,4 +18,4 @@ inline unsigned ClassId(Unit*u){if(!u)return~0u;return u->classId;}
 inline int Chain(unsigned char v,int id){auto t=Data(v);if(id>=0&&(unsigned long long)id<t->monsterCount)return t->monsters[id].chain;return 0;}
 inline unsigned Context(Unit*u){if(!u)return~0u;return u->context;}
 // 0x0000000140E5C870
-int UnholyBolt(D2GameStrc*g,Unit*u,int skill,int level){auto r=reinterpret_cast<SkillRecord*>(sub_000000014038E5C0(g->version,skill));if(!r)return 0;int id=r->missile;if(id<0||id>=Data(g->version)->missileCount)return 0;if(u)u->flags|=0x40;id+=Chain(g->version,(int)ClassId(u));if(id<0||id>=Data(g->version)->missileCount)return 0;auto created=sub_0000000140BF0E50(g,id,reinterpret_cast<D2UnitStrc*>(u),skill,level,Context(u),0,0,0,0,0);if(created&&id!=81)reinterpret_cast<unsigned char*>(created)[0x1B4]=1;return 1;}
+int UnholyBolt(D2GameStrc*g,Unit*u,int skill,int level){auto r=reinterpret_cast<SkillRecord*>(sub_000000014038E5C0(g->version,skill));if(!r)return 0;int id=r->missile;if(id<0||id>=Data(g->version)->missileCount)return 0;if(u)u->flags|=0x40;id+=Chain(g->version,(int)ClassId(u));if(id<0||id>=Data(g->version)->missileCount)return 0;auto created=sub_0000000140BF0E50(g,id,reinterpret_cast<UNIT*>(u),skill,level,Context(u),0,0,0,0,0);if(created&&id!=81)reinterpret_cast<unsigned char*>(created)[0x1B4]=1;return 1;}

@@ -5,7 +5,7 @@
 typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -36,10 +36,10 @@ struct D2ItemModeArgStrc
 
 int IsA(void* hUnit, int nItemType);   // 0x0000000140A411A0
 Record_140214DE0* sub_0000000140214DE0(uint8_t nVersion, uint32_t nIndex);
-int sub_0000000140A42290(D2UnitStrc* hUnit);   // 0x0000000140A42290
-int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc* pUnit, int nStat, unsigned short nLayer);   // 0x0000000140912590
+int sub_0000000140A42290(UNIT* hUnit);   // 0x0000000140A42290
+int STATLIST_UnitGetItemStatOrSkillStatValue(UNIT* pUnit, int nStat, unsigned short nLayer);   // 0x0000000140912590
 
-inline int ITEMS_CheckWeaponIfTwoHanded(D2UnitStrc* hUnit)
+inline int ITEMS_CheckWeaponIfTwoHanded(UNIT* hUnit)
 {
     if (hUnit->dwUnitType != 4)
         return 0;
@@ -51,7 +51,7 @@ inline int ITEMS_CheckWeaponIfTwoHanded(D2UnitStrc* hUnit)
 
 // ITEMMODE_BuildEquipmentTraits (Iblis-Codex): what an item is, and whether the unit can hold a weapon in each hand.
 // 0x0000000140A58570
-void sub_0000000140A58570(D2UnitStrc* pUnit, D2UnitStrc* hUnit, D2ItemModeArgStrc* pArg)
+void sub_0000000140A58570(UNIT* pUnit, UNIT* hUnit, D2ItemModeArgStrc* pArg)
 {
 #line 8661 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     D2_ASSERT(hUnit);

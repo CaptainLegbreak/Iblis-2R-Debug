@@ -13,7 +13,7 @@ struct D2GameStrc
     unsigned char nDataSet;                          // +0x106
 };
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2MissilesTxt
 {
@@ -143,21 +143,21 @@ struct D2DamageStrc
 
 static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 
-int UNITS_GetUnitClassId(D2UnitStrc* pUnit, const char*, int);   // 0x00000001409F3E10
+int UNITS_GetUnitClassId(UNIT* pUnit, const char*, int);   // 0x00000001409F3E10
 const D2MissilesTxt* DATATBLS_GetMissilesTxtRecord(unsigned int nDataSet, int nMissileId);
-D2UnitStrc* SUNIT_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C99D50
-int sub_0000000140AF0260(D2UnitStrc* pMissile);   // 0x0000000140AF0260
+UNIT* SUNIT_GetOwner(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C99D50
+int sub_0000000140AF0260(UNIT* pMissile);   // 0x0000000140AF0260
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
-int MISSILE_GetFramesElapsed(const D2UnitStrc* pMissile);
-void sub_0000000140465420(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pMissile, D2UnitStrc* pUnit, D2DamageStrc* pDamage);
-int MISSILE_GetHitClass(D2UnitStrc* pItem);
-int GetUnitCastId(D2UnitStrc* pMissile);   // 0x00000001409F65F0
-void sub_0000000143E2B652_Unknown(D2UnitStrc* pUnit, int nCastId);
-void sub_0000000140437820(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nRange, D2DamageStrc* pDamage, int nArg7, const D2OptionalAreaStrc& tArea);
-int sub_0000000140C30D70(D2GameStrc* pGame, D2UnitStrc* pMissile);   // 0x0000000140C30D70
+int MISSILE_GetFramesElapsed(const UNIT* pMissile);
+void sub_0000000140465420(D2GameStrc* pGame, UNIT* pOwner, UNIT* pMissile, UNIT* pUnit, D2DamageStrc* pDamage);
+int MISSILE_GetHitClass(UNIT* pItem);
+int GetUnitCastId(UNIT* pMissile);   // 0x00000001409F65F0
+void sub_0000000143E2B652_Unknown(UNIT* pUnit, int nCastId);
+void sub_0000000140437820(D2GameStrc* pGame, UNIT* pUnit, int nX, int nY, int nRange, D2DamageStrc* pDamage, int nArg7, const D2OptionalAreaStrc& tArea);
+int sub_0000000140C30D70(D2GameStrc* pGame, UNIT* pMissile);   // 0x0000000140C30D70
 
 // 0x0000000140C37150
-int sub_0000000140C37150(D2GameStrc* pGame, D2UnitStrc* pMissile, int nInterval, int nRange)
+int sub_0000000140C37150(D2GameStrc* pGame, UNIT* pMissile, int nInterval, int nRange)
 {
     if (nInterval <= 0)
     {
@@ -185,7 +185,7 @@ int sub_0000000140C37150(D2GameStrc* pGame, D2UnitStrc* pMissile, int nInterval,
         return 2;
     }
 
-    D2UnitStrc* pOwner = SUNIT_GetOwner(pGame, pMissile);
+    UNIT* pOwner = SUNIT_GetOwner(pGame, pMissile);
     if (!(MISSILE_GetFramesElapsed(pMissile) % nInterval))
     {
         D2DamageStrc damage;

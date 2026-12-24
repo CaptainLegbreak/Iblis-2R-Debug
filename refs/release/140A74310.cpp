@@ -1,5 +1,5 @@
 // Starting point from Iblis-2R, Release 0x14023F390 (another build of the same source): right about what the function does, not about Debug's exact form.
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2InventoryGridStrc
 {
@@ -7,7 +7,7 @@ struct D2InventoryGridStrc
     unsigned char nGridWidth;           // 0x10
     unsigned char nGridHeight;          // 0x11
     unsigned char _unk0x12[0x06];
-    D2UnitStrc** ppItems;               // 0x18
+    UNIT** ppItems;               // 0x18
 };
 
 int sub_000000014023DA60(D2InventoryGridStrc* pInventoryGrid, int nX, int nY, unsigned char nItemWidth, unsigned char nItemHeight);
@@ -27,7 +27,7 @@ int sub_0000000140A74310(D2InventoryGridStrc* pInventoryGrid, int* pFreeX, int* 
         int nY = 0;
         if (nGridHeight > 0)
         {
-            D2UnitStrc** ppItems = pInventoryGrid->ppItems;
+            UNIT** ppItems = pInventoryGrid->ppItems;
             for (; nY < nGridHeight; ++nY)
             {
                 if (!ppItems[nX + nY * nGridWidth] && nX + nItemWidth <= nGridWidth && nY + nItemHeight <= nGridHeight && sub_000000014023DA60(pInventoryGrid, nX, nY, nItemWidth, nItemHeight))

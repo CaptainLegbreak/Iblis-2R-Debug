@@ -5,8 +5,8 @@
 
 typedef unsigned long long Size;
 
-struct D2UnitStrc;
-struct D2ActiveRoomStrc;
+struct UNIT;
+struct ROOM;
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2ItemDataStrc
@@ -61,7 +61,7 @@ struct D2GameStrc
     D2ActVector tActs;                               // +0x190
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                                  // +0x00
     int dwClassId;                                   // +0x04
@@ -69,37 +69,37 @@ struct D2UnitStrc
     int dwAnimMode;                                  // +0x0C
 };
 
-int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom);   // 0x000000014090C630
-void sub_00000001409EA510(D2UnitStrc* hUnit, int nUnused);   // 0x00000001409EA510
+int DUNGEON_GetLevelIdFromRoom(ROOM* pRoom);   // 0x000000014090C630
+void sub_00000001409EA510(UNIT* hUnit, int nUnused);   // 0x00000001409EA510
 void PATH_SetFootprintCollisionMask(D2DynamicPathStrc* pPath, int nMask);   // 0x00000001409E92C0
-void PATH_SetUnitCollisionPattern(D2UnitStrc* hUnit, int nCollisionPattern);
+void PATH_SetUnitCollisionPattern(UNIT* hUnit, int nCollisionPattern);
 void sub_00000001409E89B0(D2DynamicPathStrc* pPath);   // 0x00000001409E89B0
-void sub_0000000140342C30(D2ActiveRoomStrc* pRoom, int nX, int nY, D2UnitStrc* hUnit, int nFlags);
-void UNITS_BlockCollisionPath(D2UnitStrc* hUnit, D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x00000001409F85B0
-D2ItemDataStrc* ITEMS_GetItemData(D2UnitStrc* pItem); // 0x00000001409D4970
-unsigned int UNITS_GetUnitMode(const D2UnitStrc* hUnit);   // 0x00000001409F3EF0
-D2DynamicPathStrc* sub_00000001409F41F0(D2UnitStrc* hUnit);   // 0x00000001409F41F0
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* hUnit);   // 0x00000001409F7870
-void UNITS_InitializeStaticPath(D2UnitStrc* hUnit, D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x00000001409F84E0
-void UNITS_SetDrlgAct(D2UnitStrc* hUnit, unsigned char nAct, D2DrlgActStrc* pAct);   // 0x00000001409F3FF0
-void UNITS_SetRoomNeedsUpdate(D2UnitStrc* hUnit, int bSet);   // 0x00000001409F87A0
-void UNITS_SetFlag(D2UnitStrc* hUnit, int nFlag, int bSet);   // 0x00000001409F3AA0
-void UNITS_SetDynamicPath(D2UnitStrc* hUnit, D2DynamicPathStrc* pPath);   // 0x00000001409F4280
-void UNITROOM_AddUnitToRoom(D2UnitStrc* hUnit, D2ActiveRoomStrc* pRoom);
-void UNITROOM_RefreshUnit(D2UnitStrc* hUnit);   // 0x0000000140A81DE0
+void sub_0000000140342C30(ROOM* pRoom, int nX, int nY, UNIT* hUnit, int nFlags);
+void UNITS_BlockCollisionPath(UNIT* hUnit, ROOM* pRoom, int nX, int nY);   // 0x00000001409F85B0
+D2ItemDataStrc* ITEMS_GetItemData(UNIT* pItem); // 0x00000001409D4970
+unsigned int UNITS_GetUnitMode(const UNIT* hUnit);   // 0x00000001409F3EF0
+D2DynamicPathStrc* sub_00000001409F41F0(UNIT* hUnit);   // 0x00000001409F41F0
+ROOM* UNITS_GetRoom(UNIT* hUnit);   // 0x00000001409F7870
+void UNITS_InitializeStaticPath(UNIT* hUnit, ROOM* pRoom, int nX, int nY);   // 0x00000001409F84E0
+void UNITS_SetDrlgAct(UNIT* hUnit, unsigned char nAct, D2DrlgActStrc* pAct);   // 0x00000001409F3FF0
+void UNITS_SetRoomNeedsUpdate(UNIT* hUnit, int bSet);   // 0x00000001409F87A0
+void UNITS_SetFlag(UNIT* hUnit, int nFlag, int bSet);   // 0x00000001409F3AA0
+void UNITS_SetDynamicPath(UNIT* hUnit, D2DynamicPathStrc* pPath);   // 0x00000001409F4280
+void UNITROOM_AddUnitToRoom(UNIT* hUnit, ROOM* pRoom);
+void UNITROOM_RefreshUnit(UNIT* hUnit);   // 0x0000000140A81DE0
 const D2ObjectsTxt* DATATBLS_GetObjectsTxtRecord(unsigned char nDataFlag, int nObjectId);
-int MONSTERS_IsDead(D2UnitStrc* pMonster);   // 0x0000000140ADBFD0
-void sub_0000000140424730(D2GameStrc* ptGame, D2UnitStrc* pPlayer, int nX, int nY);
-int ITEMS_GetGroundRemovalTime(D2GameStrc* ptGame, D2UnitStrc* pItem);
-void sub_0000000140C99E80(D2GameStrc* ptGame, D2UnitStrc* hUnit);   // 0x0000000140C99E80
-int sub_0000000140492940(D2GameStrc* ptGame, D2UnitStrc* hUnit);
-void sub_0000000140542440(D2GameStrc* ptGame, D2UnitStrc* hUnit, bool bArg);
-void MONSTER_SetVelocityAndPosition(D2GameStrc* ptGame, D2UnitStrc* pMonster, int nX, int nY, int bUnusedSkipRoomUpdate);
+int MONSTERS_IsDead(UNIT* pMonster);   // 0x0000000140ADBFD0
+void sub_0000000140424730(D2GameStrc* ptGame, UNIT* pPlayer, int nX, int nY);
+int ITEMS_GetGroundRemovalTime(D2GameStrc* ptGame, UNIT* pItem);
+void sub_0000000140C99E80(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140C99E80
+int sub_0000000140492940(D2GameStrc* ptGame, UNIT* hUnit);
+void sub_0000000140542440(D2GameStrc* ptGame, UNIT* hUnit, bool bArg);
+void MONSTER_SetVelocityAndPosition(D2GameStrc* ptGame, UNIT* pMonster, int nX, int nY, int bUnusedSkipRoomUpdate);
 [[noreturn]] void sub_00000001412E5278_exit(int nCode);
 unsigned char DRLG_GetActNoFromLevelId(unsigned char nDataSet, int nLevelId);
 
 // 0x0000000140C9D2A0
-void SUNIT_Restore(D2GameStrc* ptGame, D2UnitStrc* hUnit, D2ActiveRoomStrc* pRoom, int nX, int nY)
+void SUNIT_Restore(D2GameStrc* ptGame, UNIT* hUnit, ROOM* pRoom, int nX, int nY)
 {
 #line 1044 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     D2_ASSERT(ptGame);

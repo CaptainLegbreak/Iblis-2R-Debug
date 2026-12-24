@@ -14,7 +14,7 @@ struct D2GameStrc;
 struct Record_1400DD5D0;
 struct D2SkillsTxt;
 struct StatList;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2DamageStrc;
 struct IAllocator_415AEB00;
@@ -124,7 +124,7 @@ struct D2SkillsTxt
     int nEffectParam;                       // 0x18C
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     unsigned int dwUnitType;                // 0x00
     char unk0x04[0x34];
@@ -140,7 +140,7 @@ struct D2UnitStrc
 struct D2DynamicPathStrc
 {
     char unk0x00[0x70];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 
 struct D2DataTables
@@ -156,19 +156,19 @@ struct D2DataTablesSlotStrc
 };
 
 const D2SkillsTxt* sub_000000014038E5C0(unsigned char nItemsTxtVersion, int nSkill);   // 0x000000014038E5C0
-void sub_0000000140C9B350(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
-int sub_000000014024CAB0(unsigned char nItemsTxtVersion, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);
+void sub_0000000140C9B350(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
+int sub_000000014024CAB0(unsigned char nItemsTxtVersion, UNIT* pUnit, int nSkillId, int nSkillLevel);
 struct Unit;
 struct Damage_140369EF0;
 int RollElements(Unit* pUnit, Damage_140369EF0* pDamage, int nSkill, int nLevel);
-void SUNITDMG_ExecuteEvents(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int bMissile, D2DamageStrc* pDamage);   // 0x0000000140C1EED0
+void SUNITDMG_ExecuteEvents(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, int bMissile, D2DamageStrc* pDamage);   // 0x0000000140C1EED0
 Record_1400DD5D0* sub_00000001400DD5D0(unsigned char nDataFlag, int nStatId);
 int GetTotal(StatList* pStatList, int nLayer_StatId, Record_1400DD5D0* pItemStatCostTxtRecord);
-void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage);   // 0x0000000140C1F9A0
+void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, D2DamageStrc* pDamage);   // 0x0000000140C1F9A0
 extern D2DataTablesSlotStrc g_aDataTables[4];
-void UNITS_SetOverlay(D2UnitStrc* pUnit, int nOverlay);
+void UNITS_SetOverlay(UNIT* pUnit, int nOverlay);
 
-inline void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bSet)
+inline void UNITS_SetUnitFlag40(UNIT* pUnit, int bSet)
 {
     if (pUnit)
     {
@@ -180,7 +180,7 @@ inline void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bSet)
     }
 }
 
-inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* SUNIT_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit)
 {
     sub_0000000140C9B350(pGame, pUnit);
     D2_ASSERT(pUnit);
@@ -188,11 +188,11 @@ inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
     if (!pPath)
         return nullptr;
-    D2UnitStrc* pTarget = pPath->pTargetUnit;
+    UNIT* pTarget = pPath->pTargetUnit;
     return pTarget != pUnit ? pTarget : nullptr;
 }
 
-inline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer)
+inline int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer)
 {
     if (!pUnit)
         return 0;
@@ -212,7 +212,7 @@ inline int DATATBLS_GetOverlayTxtCount(unsigned char nVersion)
 }
 
 // 0x0000000140E600D0
-int SKILLS_SrvDo100_DiabCold(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo100_DiabCold(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId);
     if (!pSkillsTxtRecord)
@@ -221,7 +221,7 @@ int SKILLS_SrvDo100_DiabCold(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId,
     }
 
     UNITS_SetUnitFlag40(pUnit, 1);
-    D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
     if (!pTarget)
     {
         return 1;

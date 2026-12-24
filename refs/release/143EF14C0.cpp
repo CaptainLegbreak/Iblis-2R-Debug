@@ -8,7 +8,7 @@
 // State switch and log as in the verified sibling 0x141484670; the string as in 0x14020DC50 and 0x14086DD50.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2ChronicleDataStrc;
 struct D2ButtonWidgetStrc;
 
@@ -87,8 +87,8 @@ struct ChronicleRewardsPanelEntry
 };
 
 int sub_0000000140367E00_GetLocalPlayerId();   // 0x0000000140367E00
-D2UnitStrc* sub_000000014039CEC0_GetPlayer(int nUnitId);   // 0x000000014039CEC0
-int STATES_CheckState(D2UnitStrc* pUnit, int nState);   // 0x00000001409D1C80
+UNIT* sub_000000014039CEC0_GetPlayer(int nUnitId);   // 0x000000014039CEC0
+int STATES_CheckState(UNIT* pUnit, int nState);   // 0x00000001409D1C80
 void sub_00000001437D6450_Log(const char* szChannel, int nLevel, const char* szFile, int nLine, const char* szFormat, ...);   // 0x00000001437D6450
 float sub_00000001403D8870(D2ChronicleDataStrc* pChronicle, unsigned char nReward);
 void sub_000000014085A190(D2ProgressBarWidgetStrc* pBar, float fValue);

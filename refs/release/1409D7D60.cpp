@@ -2,12 +2,12 @@
 // 0x00000001409D7D60  Source/D2Common/Skills/Skills.cpp
 // Boolean wrapper over the corpse-selection check at 0x14033FBE0.
 
-struct D2UnitStrc;
+struct UNIT;
 
-int sub_000000014033FBE0(D2UnitStrc* pUnit, int nValue);
+int sub_000000014033FBE0(UNIT* pUnit, int nValue);
 
 // 0x00000001409D7D60
-int sub_00000001409D7D60_IsCorpseSelectable(D2UnitStrc* pUnit, unsigned char nValue)
+int sub_00000001409D7D60_IsCorpseSelectable(UNIT* pUnit, unsigned char nValue)
 {
     return sub_000000014033FBE0(pUnit, nValue) != 0;
 }

@@ -7,12 +7,12 @@ struct ItemsTxt_140214DE0
     unsigned char bCompact;          // 0x153
 };
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct ItemLinks_1402359F0
 {
     unsigned char aUnk00[0x10];
-    D2UnitStrc* pNextItem;           // 0x10
+    UNIT* pNextItem;           // 0x10
 };
 
 struct D2ItemDataStrc
@@ -23,7 +23,7 @@ struct D2ItemDataStrc
     ItemLinks_1402359F0 tExtraData;      // 0xA0
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                  // 0x00
     int dwClassId;                   // 0x04
@@ -38,7 +38,7 @@ struct D2InventoryStrc
 {
     unsigned int dwSignature;        // 0x00
     unsigned char aUnk04[0x10 - 0x04];
-    D2UnitStrc* pFirstItem;          // 0x10
+    UNIT* pFirstItem;          // 0x10
 };
 
 struct BitWriter_1402E55D0
@@ -53,19 +53,19 @@ struct BitWriter_1402E55D0
 struct Callback_1402E55D0;
 
 ItemsTxt_140214DE0* sub_0000000140214DE0(unsigned char nVersion, unsigned int nItemId);
-void* sub_0000000140236970(D2UnitStrc* pUnit);
+void* sub_0000000140236970(UNIT* pUnit);
 void sub_00000001419F3BD0(BitWriter_1402E55D0* pWriter, unsigned int nValue, int nBits);   // 0x00000001419F3BD0
-void sub_0000000140233040(D2UnitStrc* pItem, BitWriter_1402E55D0* pWriter, int bSave, Callback_1402E55D0* pCallback);
-void sub_0000000140233600(D2UnitStrc* pItem, BitWriter_1402E55D0* pWriter, int bSave, int nC, Callback_1402E55D0* pCallback);
+void sub_0000000140233040(UNIT* pItem, BitWriter_1402E55D0* pWriter, int bSave, Callback_1402E55D0* pCallback);
+void sub_0000000140233600(UNIT* pItem, BitWriter_1402E55D0* pWriter, int bSave, int nC, Callback_1402E55D0* pCallback);
 
-inline bool IsItem(const D2UnitStrc* pItem)
+inline bool IsItem(const UNIT* pItem)
 {
     if (!pItem)
         return false;
     return pItem->dwUnitType == 4;
 }
 
-inline unsigned int GetItemFlags(const D2UnitStrc* pItem)
+inline unsigned int GetItemFlags(const UNIT* pItem)
 {
     if (!pItem || pItem->dwUnitType != 4)
         return 0;
@@ -74,12 +74,12 @@ inline unsigned int GetItemFlags(const D2UnitStrc* pItem)
     return pItem->pItemData->dwItemFlags;
 }
 
-inline ItemsTxt_140214DE0* GetItemsTxt(const D2UnitStrc* pItem)
+inline ItemsTxt_140214DE0* GetItemsTxt(const UNIT* pItem)
 {
     return sub_0000000140214DE0(!pItem ? (unsigned char)0 : pItem->nItemsTxtVersion, !pItem ? 0xFFFFFFFF : pItem->dwClassId);
 }
 
-inline D2UnitStrc* GetFirstItem(D2UnitStrc* pUnit)
+inline UNIT* GetFirstItem(UNIT* pUnit)
 {
     D2InventoryStrc* pInventory = (D2InventoryStrc*)sub_0000000140236970(pUnit);
     if (pInventory && pInventory->dwSignature == 0x1020304)
@@ -87,7 +87,7 @@ inline D2UnitStrc* GetFirstItem(D2UnitStrc* pUnit)
     return nullptr;
 }
 
-inline D2UnitStrc* GetNextItem(const D2UnitStrc* pItem)
+inline UNIT* GetNextItem(const UNIT* pItem)
 {
     if (pItem && pItem->dwUnitType == 4 && pItem->pItemData)
     {
@@ -98,7 +98,7 @@ inline D2UnitStrc* GetNextItem(const D2UnitStrc* pItem)
     return nullptr;
 }
 
-inline D2UnitStrc* AsItem(D2UnitStrc* pItem)
+inline UNIT* AsItem(UNIT* pItem)
 {
     return pItem->dwUnitType != 4 ? nullptr : pItem;
 }
@@ -127,7 +127,7 @@ inline int GetBytesUsed(const BitWriter_1402E55D0* pWriter)
 
 // Writes an item, and the items in its sockets, in packed form. Returns the number of bytes used so far.
 // 0x0000000140A4B2F0
-int sub_0000000140A4B2F0(D2UnitStrc* pItem, BitWriter_1402E55D0* pWriter, int bSave, int bSockets, int bGamble,
+int sub_0000000140A4B2F0(UNIT* pItem, BitWriter_1402E55D0* pWriter, int bSave, int bSockets, int bGamble,
                          Callback_1402E55D0* pCallback)
 {
     unsigned int dwFlags = GetItemFlags(pItem) & ~0x80000;
@@ -151,9 +151,9 @@ int sub_0000000140A4B2F0(D2UnitStrc* pItem, BitWriter_1402E55D0* pWriter, int bS
         sub_0000000140233600(pItem, pWriter, bSave, bGamble, pCallback);
     if (!bGamble && bSockets)
     {
-        for (D2UnitStrc* pSocketed = GetFirstItem(pItem); pSocketed; pSocketed = GetNextItem(pSocketed))
+        for (UNIT* pSocketed = GetFirstItem(pItem); pSocketed; pSocketed = GetNextItem(pSocketed))
         {
-            D2UnitStrc* pChild = AsItem(pSocketed);
+            UNIT* pChild = AsItem(pSocketed);
             AlignToByte(pWriter);
             sub_0000000140A4B2F0(pChild, pWriter, bSave, bSockets, 0, pCallback);
         }

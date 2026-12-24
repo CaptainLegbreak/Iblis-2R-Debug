@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 typedef unsigned char uint8_t;
 struct D2GameStrc;
-struct D2UnitStrc{int type,classId,id;};
+struct UNIT{int type,classId,id;};
 struct PlayerList{int playerIds[32];unsigned short playerCount;};
 struct D2BitBufferStrc
 {
@@ -12,7 +12,7 @@ struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                      // 0x00
     char unk0x08[0x18 - 0x08];
-    D2UnitStrc* pPlayer;                    // 0x18
+    UNIT* pPlayer;                    // 0x18
     char unk0x20[0x28 - 0x20];
     int nOldLevel;                           // 0x28
     char unk0x2C[0x30 - 0x2C];
@@ -38,8 +38,8 @@ struct D2QuestDataStrc
     char unk288[0x2F0-0x288];
     int nQuest;                             // 0x2F0
 };
-typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
-D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140BC9360
+typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, UNIT* pUnit, void* pData);
+D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, UNIT* pPlayer);   // 0x0000000140BC9360
 struct QuestGame_14031BB80;
 void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);
 void FormatText_140093210(char* szBuffer, const char* szFormat, ...);
@@ -82,7 +82,7 @@ found:
     --list->playerCount;
 }
 
-void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x0000000140DA0340
+void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, UNIT* pUnit, SUNIT_IterateCallback pfCallback);   // 0x0000000140DA0340
 __forceinline int BITMANIP_GetBitState(unsigned char* p, long long bit)
 {
     static const int gnMasks[8] = { 1, 2, 4, 8, 16, 32, 64, 128 };
@@ -96,8 +96,8 @@ inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, i
 }
 
 
-int sub_000000014033BD60(D2GameStrc*,D2UnitStrc*);
-int sub_000000014033BE50(D2GameStrc*, D2UnitStrc*);
+int sub_000000014033BD60(D2GameStrc*,UNIT*);
+int sub_000000014033BE50(D2GameStrc*, UNIT*);
 inline void UnitIterate(D2QuestDataStrc*q,unsigned char state){q->nStatusFlags=0;q->nState=state;SUNIT_IterateUnitsOfType(q->pGame,0,nullptr,reinterpret_cast<SUNIT_IterateCallback>(sub_000000014033BD60));}
 // Complete primary Codex a5q2.cpp ACT5Q2_Callback03_ChangedLevel, D2R embedded extension fields.
 // 0x0000000140E10AE0
@@ -109,7 +109,7 @@ void sub_0000000140E10AE0(D2QuestDataStrc*q,D2QuestArgStrc*e){
  if(q->nInitNo==1||q->nInitNo==2){QUESTS_StateDebug_Inline(q,3);started=true;}
  if(!q->nState){UnitIterate(q,1);q->pfCallback=nullptr;}
  else if(!started)return;
- SUNIT_IterateUnitsOfType(q->pGame,0,nullptr,reinterpret_cast<int(*)(D2GameStrc*, D2UnitStrc*, void*)>(sub_000000014033BE50));return;
+ SUNIT_IterateUnitsOfType(q->pGame,0,nullptr,reinterpret_cast<int(*)(D2GameStrc*, UNIT*, void*)>(sub_000000014033BE50));return;
  }}
  if(old==109){
  sub_000000014031FB10(q,e);
@@ -119,7 +119,7 @@ void sub_0000000140E10AE0(D2QuestDataStrc*q,D2QuestArgStrc*e){
  D2_ASSERT(f);
  if(QUESTRECORD_GetQuestState(f,quest,0)==1||QUESTRECORD_GetQuestState(f,quest,1)==1)return;
  QUESTS_StateDebug_Inline(q,3);
- SUNIT_IterateUnitsOfType(q->pGame,0,nullptr,reinterpret_cast<int(*)(D2GameStrc*, D2UnitStrc*, void*)>(sub_000000014033BE50));
+ SUNIT_IterateUnitsOfType(q->pGame,0,nullptr,reinterpret_cast<int(*)(D2GameStrc*, UNIT*, void*)>(sub_000000014033BE50));
  if(q->nState || !q->bNotIntro || q->nKilledWussies>=5)return;
  UnitIterate(q,1);q->pfCallback=nullptr;
  }

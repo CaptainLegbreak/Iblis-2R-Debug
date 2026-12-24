@@ -10,6 +10,7 @@ In Debug the original's form is visible, so the rule is simple: write what is th
 - Blizzard's habits in this code: functions are `UnitGetType`, `StatListSetStat`, `InventoryPlaceItem` (subject first); file-local ones start with `s` (`sInventoryGetGrid`); handles
   are `hUnit`, `hItem`, `hInventory`; pointers `ptUnit`, `ptGame`, `ptSkill` or `pInventory`; globals `gt...`, `sgpt...`; booleans `b...`; counts and ids `n...`, `dw...`; enums `e...` with
   values like `UNIT_PLAYER`. A name you make up follows them and is `inferred`.
+- Types: [docs/TYPES.md](TYPES.md) lists every struct, enum and class name the program itself gives (`UNIT`, `ROOM`, `TVIEWDATA`, `SKILL_TYPE`, ...).
 - Classic names (`UNITS_GetRoom`, `STATLIST_...`) are the community's. Replace one when an assert or a record shows the real one.
 
 ## Shape

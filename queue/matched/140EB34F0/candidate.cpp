@@ -1,10 +1,10 @@
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 
-void sub_0000000140EB38F0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4);   // 0x0000000140EB38F0
+void sub_0000000140EB38F0(D2GameStrc* pGame, UNIT* pUnit, int nArg1, int nArg2, int nArg3, int nArg4);   // 0x0000000140EB38F0
 
 // 0x0000000140EB34F0
-void sub_0000000140EB34F0(D2GameStrc* pGame, D2UnitStrc* pUnit)
+void sub_0000000140EB34F0(D2GameStrc* pGame, UNIT* pUnit)
 {
     sub_0000000140EB38F0(pGame, pUnit, 0x23, 1, 0x33, 0);
 }

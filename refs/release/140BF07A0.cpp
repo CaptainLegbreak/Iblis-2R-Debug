@@ -4,7 +4,7 @@
 // SKILLS_ApplyStateEffect (1.14d 0x0056E970 in Source/D2Game/SKILLS/Skills.cpp, body from Iblis-Codex), D2R form:
 // the data-table set comes from the curse's source unit, the record getters take it first.
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2GameStrc
 {
     char p000[0x170];
@@ -25,7 +25,7 @@ struct D2StatListStrc
     char p0D8[0xA58];
     unsigned int aStates[8];                // 0xAF0
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -52,12 +52,12 @@ struct D2DataTablesSlotStrc
 extern D2DataTablesSlotStrc g_aDataTables[];
 extern int g_dwBitMasks[];
 
-typedef void (*StateRemoveFunc)(unsigned char, D2UnitStrc*, int, D2StatListStrc*);
+typedef void (*StateRemoveFunc)(unsigned char, UNIT*, int, D2StatListStrc*);
 
 struct D2CurseStrc
 {
-    D2UnitStrc* pUnit;                      // 0x00
-    D2UnitStrc* pTarget;                    // 0x08
+    UNIT* pUnit;                      // 0x00
+    UNIT* pTarget;                    // 0x08
     int nSkill;                             // 0x10
     int nSkillLevel;                        // 0x14
     int nDuration;                          // 0x18
@@ -90,15 +90,15 @@ MonsterStats* sub_00000001403A83B0(unsigned char nVersion, int nIndex);   // 0x0
 unsigned int sub_0000000140255AB0(unsigned char nVersion, int nIndex);
 StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nId);
 int sub_000000014020BB70(D2StatListStrc* pStatList, int nKey, StatRecord* pRecord);
-void EVENT_SetEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, int nParam, int nExtra, int nFlags);   // 0x0000000140C945D0
-D2StatListStrc* sub_0000000140911C30(D2UnitStrc* pUnit, int nState);   // 0x0000000140911C30
+void EVENT_SetEvent(D2GameStrc* pGame, UNIT* pUnit, int nType, unsigned int nFrame, int nParam, int nExtra, int nFlags);   // 0x0000000140C945D0
+D2StatListStrc* sub_0000000140911C30(UNIT* pUnit, int nState);   // 0x0000000140911C30
 void sub_00000001409160B0(unsigned char nVersion, void* pStatList);   // 0x00000001409160B0
 void STATLIST_FreeStatList(unsigned char nVersion, D2StatListStrc* pStatList);
-void sub_0000000140A81DE0(D2UnitStrc* pUnit);   // 0x0000000140A81DE0
-void sub_0000000140912380(D2UnitStrc* pUnit, int nState, int nOn);   // 0x0000000140912380
+void sub_0000000140A81DE0(UNIT* pUnit);   // 0x0000000140A81DE0
+void sub_0000000140912380(UNIT* pUnit, int nState, int nOn);   // 0x0000000140912380
 D2StatListStrc* FOG_AllocPool(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x0000000140914660
 int STATLIST_SetStatValue(unsigned char nVersion, D2StatListStrc* pStatList, int nStat, int nValue, unsigned short nLayer);
-void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x0000000140914A40
+void Merge(UNIT* pUnit, D2StatListStrc* pList, int nReset);   // 0x0000000140914A40
 struct StatListCallback_140255AD0
 {
     char unk0x00[0x80];
@@ -109,7 +109,7 @@ inline void STATLIST_SetRemoveCallback(List* pList, Callback pfnRemove)
 {
     reinterpret_cast<StatListCallback_140255AD0*>(pList)->pfnOnRemove = reinterpret_cast<void*>(pfnRemove);
 }
-void SKILLS_RemoveStateAndRefreshPassives(unsigned char nVersion, D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList);   // 0x0000000140BF1460
+void SKILLS_RemoveStateAndRefreshPassives(unsigned char nVersion, UNIT* pUnit, int nState, D2StatListStrc* pStatList);   // 0x0000000140BF1460
 
 __forceinline D2DataTablesStrc* GetTables(unsigned char nVersion)
 {
@@ -117,28 +117,28 @@ __forceinline D2DataTablesStrc* GetTables(unsigned char nVersion)
     return g_aDataTables[nVersion].pTables;
 }
 
-inline unsigned char GetVersion(const D2UnitStrc* pUnit)
+inline unsigned char GetVersion(const UNIT* pUnit)
 {
     if (!pUnit)
         return 0;
     return pUnit->tableIndex;
 }
 
-inline int GetType(const D2UnitStrc* pUnit)
+inline int GetType(const UNIT* pUnit)
 {
     if (!pUnit)
         return 6;
     return pUnit->dwUnitType;
 }
 
-inline unsigned int GetId(const D2UnitStrc* pUnit)
+inline unsigned int GetId(const UNIT* pUnit)
 {
     if (!pUnit)
         return -1;
     return pUnit->id;
 }
 
-inline D2StatListStrc* GetExtended(D2UnitStrc* pUnit)
+inline D2StatListStrc* GetExtended(UNIT* pUnit)
 {
     D2StatListStrc* pStatList = pUnit->stats;
     if (!pStatList)
@@ -170,7 +170,7 @@ inline int ApplyRatio(int nValue, int nMultiplier, int nDivisor)
     return nValue * nMultiplier / nDivisor;
 }
 
-inline int UnitGetStatValue(D2UnitStrc* pUnit, int nStat, unsigned short nLayer)
+inline int UnitGetStatValue(UNIT* pUnit, int nStat, unsigned short nLayer)
 {
     D2StatListStrc* pStatList = pUnit->stats;
     if (!pStatList)
@@ -181,7 +181,7 @@ inline int UnitGetStatValue(D2UnitStrc* pUnit, int nStat, unsigned short nLayer)
     return sub_000000014020BB70(pStatList, (nStat << 16) | nLayer, pRecord);
 }
 
-inline int CheckState(D2UnitStrc* pUnit, int nState)
+inline int CheckState(UNIT* pUnit, int nState)
 {
     switch (GetType(pUnit))
     {
@@ -212,7 +212,7 @@ inline D2StatListStrc* FindStatListByFlag(D2StatListStrc* pStatList, int nFlag)
     return nullptr;
 }
 
-inline D2StatListStrc* GetStatListFromUnitAndFlag(D2UnitStrc* pUnit, int nFlag)
+inline D2StatListStrc* GetStatListFromUnitAndFlag(UNIT* pUnit, int nFlag)
 {
     D2StatListStrc* pStatList = GetExtended(pUnit);
     if (!pStatList)
@@ -244,7 +244,7 @@ inline int CheckStateMaskExp(unsigned char nVersion, int nState)
 // 0x0000000140BF07A0
 D2StatListStrc* sub_0000000140BF07A0(D2CurseStrc* pCurse)
 {
-    D2UnitStrc* pTarget = pCurse->pTarget;
+    UNIT* pTarget = pCurse->pTarget;
     D2_ASSERT(pTarget);
     D2GameStrc* pGame = pTarget->pUnkD8;
     const int nState = pCurse->nState;

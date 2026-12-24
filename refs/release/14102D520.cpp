@@ -4,29 +4,29 @@ struct MonsterData_1404AE190
     char unk0x00[0x1A];
     unsigned char nTypeFlag;                // 0x1A
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
     char unk0x08[0x10 - 0x08];
     MonsterData_1404AE190* pMonsterData;    // 0x10
 };
-struct D2ActiveRoomStrc;
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-int sub_0000000140A426B0(D2UnitStrc* unit);   // 0x0000000140A426B0
+struct ROOM;
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+int sub_0000000140A426B0(UNIT* unit);   // 0x0000000140A426B0
 
 struct Tile_1404AE190
 {
     char unk0x00[0x28];
     int nId;                                // 0x28
 };
-Tile_1404AE190* sub_00000001401F73B0(D2ActiveRoomStrc* pRoom, D2UnitStrc* pUnit);
+Tile_1404AE190* sub_00000001401F73B0(ROOM* pRoom, UNIT* pUnit);
 
 struct Tokens_1404AE190;
 const char* sub_00000001404ADFB0(Tokens_1404AE190* pTokens, int nUnitType, int nClassId);
-const char* sub_00000001404AE2C0(Tokens_1404AE190* pTokens, D2UnitStrc* pUnit);
+const char* sub_00000001404AE2C0(Tokens_1404AE190* pTokens, UNIT* pUnit);
 
-inline bool MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag)
+inline bool MONSTERUNIQUE_CheckMonTypeFlag(UNIT* pUnit, int nFlag)
 {
     return pUnit && pUnit->dwUnitType == 1 && pUnit->pMonsterData && (pUnit->pMonsterData->nTypeFlag & nFlag);
 }
@@ -34,7 +34,7 @@ inline bool MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag)
 // Returns the graphics token for a unit: gold piles by size, items by their own token, tiles by their id, and two
 // monsters that use another monster's look unless they are champions.
 // 0x000000014102D520
-const char* sub_000000014102D520(Tokens_1404AE190* pTokens, D2UnitStrc* pUnit, int nUnitType, int nClassId)
+const char* sub_000000014102D520(Tokens_1404AE190* pTokens, UNIT* pUnit, int nUnitType, int nClassId)
 {
     if (nUnitType == 4)
     {
@@ -55,7 +55,7 @@ const char* sub_000000014102D520(Tokens_1404AE190* pTokens, D2UnitStrc* pUnit, i
     }
     else if (nUnitType == 5)
     {
-        D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+        ROOM* pRoom = UNITS_GetRoom(pUnit);
         Tile_1404AE190* pTile = sub_00000001401F73B0(pRoom, pUnit);
         return sub_00000001404ADFB0(pTokens, nUnitType, pTile->nId);
     }

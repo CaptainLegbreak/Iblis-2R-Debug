@@ -2,7 +2,7 @@
 // Adapted from Iblis-Codex SKILLS_AuraCallback_MindBlast (1.14d 0x005D7680, Source/D2Game/SKILLS/SkillAss.cpp).
 // D2R copies the damage through its out-of-line copy (0x1404494B0) and destroys the copy's list and callback.
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2DamageStrc;
 struct DamageCallbackStorage;
 struct DamageAllocator;
@@ -13,9 +13,9 @@ void sub_000000014005EF70(Tagged14005F1C0* pTagged);
 void Damage_14034DCB0(D2DamageStrc* pDestination, const D2DamageStrc* pSource); // 0x0000000140C2DC50
 struct IAllocator_415AEB00;
 IAllocator_415AEB00* sub_00000001436E8960(); // 0x00000001436E8960
-int SKILLS_ApplyMindBlastConversion(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pUnit, D2SrvDo51Strc* pArgs); // 0x0000000140E51530
-void SUNITDMG_ExecuteEvents(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int bMissile, D2DamageStrc* pDamage); // 0x0000000140C1EED0
-void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage); // 0x0000000140C1F9A0
+int SKILLS_ApplyMindBlastConversion(D2GameStrc* pGame, UNIT* pOwner, UNIT* pUnit, D2SrvDo51Strc* pArgs); // 0x0000000140E51530
+void SUNITDMG_ExecuteEvents(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, int bMissile, D2DamageStrc* pDamage); // 0x0000000140C1EED0
+void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, D2DamageStrc* pDamage); // 0x0000000140C1F9A0
 
 struct DamageCallbackObject
 {
@@ -73,13 +73,13 @@ struct D2SrvDo51Strc
 struct D2AuraCallbackStrc
 {
     D2GameStrc* pGame;                               // +0x00
-    D2UnitStrc* pOwner;                              // +0x08
+    UNIT* pOwner;                              // +0x08
     void* pReserved;                                 // +0x10
     void* pArgs;                                     // +0x18
 };
 
 // 0x0000000140E51A70
-int SKILLS_AuraCallback_MindBlast(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit)
+int SKILLS_AuraCallback_MindBlast(D2AuraCallbackStrc* pAuraCallback, UNIT* pUnit)
 {
     D2SrvDo51Strc* pArgs = (D2SrvDo51Strc*)pAuraCallback->pArgs;
 

@@ -42,7 +42,7 @@ struct D2TimerArgStrc;
 struct D2UnitEventStrc;
 struct D2UnitGfxDataStrc;
 struct D2UnitPacketListStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 union D2SeedStrc
 {
@@ -100,8 +100,8 @@ struct D2GameStrc
     D2ObjectControlStrc* pObjectControl;
     D2QuestInfoStrc* pQuestControl;
     D2TargetNodeStrc* pTargetNodes[10];
-    D2UnitStrc* pUnitList[5][128];
-    D2UnitStrc* pTileList;
+    UNIT* pUnitList[5][128];
+    UNIT* pTileList;
     unsigned int dwUniqueFlags[128];
     D2NpcControlStrc* pNpcControl;
     D2ArenaStrc* pArenaCtrl;
@@ -130,7 +130,7 @@ struct D2GameStrc
 
     void OBJRGN_BroadcastServerText(const char* szText);
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;
     int dwClassId;
@@ -183,7 +183,7 @@ struct D2UnitStrc
             unsigned char nInteract;
             unsigned char pad0x6D;
             unsigned short nUpdateType;
-            D2UnitStrc* pUpdateUnit;
+            UNIT* pUpdateUnit;
             D2QuestChainStrc* pQuestEventList;
             unsigned char bSparkChest;
             D2TimerArgStrc* pTimerArg;
@@ -230,22 +230,22 @@ struct D2UnitStrc
         D2PacketListStrc* pPacketList;
     };
     D2EventTimerStrc* pTimer;
-    D2UnitStrc* pChangeNextUnit;
-    D2UnitStrc* pListNext;
-    D2UnitStrc* ptRoomNext;
+    UNIT* pChangeNextUnit;
+    UNIT* pListNext;
+    UNIT* ptRoomNext;
     D2UnitPacketListStrc* pMsgFirst;
     D2UnitPacketListStrc* pMsgLast;
 };
 
 
-D2UnitStrc* SKILLS_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
-int sub_00000001409D7CF0(D2UnitStrc* pCorpse);   // 0x00000001409D7CF0
+UNIT* SKILLS_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
+int sub_00000001409D7CF0(UNIT* pCorpse);   // 0x00000001409D7CF0
 
 
 // 0x0000000140E3F2D0
-int SKILLS_SrvSt34_FindItem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvSt34_FindItem(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
-    D2UnitStrc* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
     if (!pTarget)
     {
         return 0;

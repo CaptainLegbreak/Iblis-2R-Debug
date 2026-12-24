@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x1404444D0 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct UnitEvent;
 struct D2SeedStrc
 {
@@ -22,7 +22,7 @@ struct D2DynamicPathStrc
     unsigned short wOffsetY;                // 0x04
     unsigned short wPosY;                   // 0x06
     char unk0x08[0x68];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 struct D2StaticPathStrc
 {
@@ -69,7 +69,7 @@ struct D2MonsterDataStrc
     D2AiControlStrc* pAiControl;            // 0x38
     D2PathInfoStrc* pPathInfo;              // 0x40
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -112,14 +112,14 @@ struct D2AiTickParamStrc
 {
     D2AiControlStrc* pAiControl;            // 0x00
     char unk0x08[0x8];
-    D2UnitStrc* pTarget;                    // 0x10
+    UNIT* pTarget;                    // 0x10
     char unk0x18[0x10];
     D2MonStatsTxt* pMonstatsTxt;            // 0x28
     char unk0x30[0x8];
     unsigned char nDifficulty;              // 0x3C
 };
 
-inline D2SeedStrc* UNITS_GetSeed(D2UnitStrc* pUnit)
+inline D2SeedStrc* UNITS_GetSeed(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     return &pUnit->pSeed;
@@ -133,7 +133,7 @@ inline unsigned long long SEED_RollRandomNumber(D2SeedStrc* pSeed)
     return lSeed;
 }
 
-__forceinline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+__forceinline int UNITS_GetXPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -148,7 +148,7 @@ __forceinline int UNITS_GetXPosition(D2UnitStrc* pUnit)
     }
 }
 
-__forceinline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+__forceinline int UNITS_GetYPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -177,15 +177,15 @@ struct Coord
     int x;                                  // 0x00
     int y;                                  // 0x04
 };
-struct D2ActiveRoomStrc;
+struct ROOM;
 extern const int g_0000000141647650[5];
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-D2ActiveRoomStrc* FreeCoordinatesImpl(D2ActiveRoomStrc* pRoom, Coord* pCoord, Coord* pOut, int nSize, unsigned int nMask, unsigned int nMask2, int nAdjacent, int nTries, int nArg9);
-int UseSkill(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nMode, int nSkill, D2UnitStrc* pTarget, int nX, int nY, unsigned char bFlag);   // 0x0000000140CC7D20
-void sub_00000001403D47E0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nFrames);
-int sub_0000000140444380(D2GameStrc* pGame, D2UnitStrc* pUnit);
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+ROOM* FreeCoordinatesImpl(ROOM* pRoom, Coord* pCoord, Coord* pOut, int nSize, unsigned int nMask, unsigned int nMask2, int nAdjacent, int nTries, int nArg9);
+int UseSkill(D2GameStrc* pGame, UNIT* pUnit, unsigned char nMode, int nSkill, UNIT* pTarget, int nX, int nY, unsigned char bFlag);   // 0x0000000140CC7D20
+void sub_00000001403D47E0(D2GameStrc* pGame, UNIT* pUnit, int nFrames);
+int sub_0000000140444380(D2GameStrc* pGame, UNIT* pUnit);
 
-inline D2ActiveRoomStrc* DUNGEON_FindFreeCoords(D2ActiveRoomStrc* pRoom, Coord* pCoord, int nSize, unsigned int nMask, int nArg9)
+inline ROOM* DUNGEON_FindFreeCoords(ROOM* pRoom, Coord* pCoord, int nSize, unsigned int nMask, int nArg9)
 {
     return FreeCoordinatesImpl(pRoom, pCoord, nullptr, nSize, nMask, nMask, 0, 50, nArg9);
 }
@@ -193,17 +193,17 @@ inline D2ActiveRoomStrc* DUNGEON_FindFreeCoords(D2ActiveRoomStrc* pRoom, Coord* 
 struct ModeChange
 {
     int nMode;                              // 0x00
-    D2UnitStrc* pUnit;                      // 0x08
-    D2UnitStrc* target;                     // 0x10
+    UNIT* pUnit;                      // 0x08
+    UNIT* target;                     // 0x10
     int nX;                                 // 0x18
     int nY;                                 // 0x1C
     void* pReserved20;                      // 0x20
     void* pReserved28;                      // 0x28
 };
-void sub_00000001409F6540(D2UnitStrc* pUnit, int nMode, ModeChange* pModeChange);   // 0x00000001409F6540
+void sub_00000001409F6540(UNIT* pUnit, int nMode, ModeChange* pModeChange);   // 0x00000001409F6540
 void sub_000000014038C4A0(D2GameStrc* pGame, ModeChange* pModeChange, int bSet);
 
-__forceinline void AITACTICS_ChangeModeAndTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode, D2UnitStrc* pTarget)
+__forceinline void AITACTICS_ChangeModeAndTargetUnit(D2GameStrc* pGame, UNIT* pUnit, int nMode, UNIT* pTarget)
 {
     ModeChange tModeChange;
     sub_00000001409F6540(pUnit, nMode, &tModeChange);
@@ -214,9 +214,9 @@ __forceinline void AITACTICS_ChangeModeAndTargetUnit(D2GameStrc* pGame, D2UnitSt
 // Now and then, or while there is none yet, calls helpers in (0x0000000140444380); otherwise casts one of five skills, each a few times in a row, at a free
 // point near the target and waits between two casts.
 // 0x0000000140EF0DD0
-void sub_0000000140EF0DD0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
+void sub_0000000140EF0DD0(D2GameStrc* pGame, UNIT* pUnit, D2AiTickParamStrc* pAiTickParam)
 {
-    D2UnitStrc* pTarget = pAiTickParam->pTarget;
+    UNIT* pTarget = pAiTickParam->pTarget;
     D2MonStatsTxt* pMonStatsTxt = pAiTickParam->pMonstatsTxt;
     const unsigned char nDifficulty = pAiTickParam->nDifficulty;
     D2SeedStrc* pSeed = UNITS_GetSeed(pUnit);

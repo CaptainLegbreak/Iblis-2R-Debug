@@ -1,12 +1,12 @@
 // D2R-only (BankPanel.cpp): refreshes the panel, then updates it for the local player. Written from the disassembly.
 
-struct D2UnitStrc;
+struct UNIT;
 struct BankPanel;
 
 void sub_00000001407481A0(BankPanel* pPanel);   // 0x00000001407481A0
 int sub_0000000140367E00();   // 0x0000000140367E00
-D2UnitStrc* sub_000000014039CEC0(int nPlayerId);   // 0x000000014039CEC0
-void sub_0000000143E2B2F2_Unknown(BankPanel* pPanel, D2UnitStrc* pPlayer);
+UNIT* sub_000000014039CEC0(int nPlayerId);   // 0x000000014039CEC0
+void sub_0000000143E2B2F2_Unknown(BankPanel* pPanel, UNIT* pPlayer);
 
 // 0x0000000140748A30
 void sub_0000000140748A30(BankPanel* pPanel)

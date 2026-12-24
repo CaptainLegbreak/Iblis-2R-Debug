@@ -4,7 +4,7 @@
 // first dropped from the skills manager's list at +0x328 and loses its light) and then its graphics data. D2R takes
 // nodes and data from two locked pools (0x142A88860 / 0x142A88900, locks 0x142A888F8 / 0x142A88998) and frees the
 // data's heap block at +0x28 when its capacity (+0x38) says it owns one.
-struct D2UnitStrc;
+struct UNIT;
 struct DamageAllocator;
 
 struct DamageAllocatorVTable
@@ -38,7 +38,7 @@ struct D2UnitGfxDataStrc
 
 struct D2GfxNodeRemoveArgs
 {
-    D2UnitStrc* pUnit;
+    UNIT* pUnit;
     D2GfxListNodeStrc* pNode;
 };
 
@@ -51,7 +51,7 @@ extern D2PoolLock g_0000000142A88998;
 extern D2Pool g_0000000142A88900;
 
 DamageAllocator* FOG_GetAllocator();   // 0x00000001436E8960
-D2UnitGfxDataStrc* sub_000000014009A600(D2UnitStrc* pUnit);
+D2UnitGfxDataStrc* sub_000000014009A600(UNIT* pUnit);
 struct D2SkillsManager
 {
     char _unk0x000[0x328];
@@ -66,7 +66,7 @@ void sub_0000000141230490(D2Pool* pPool, void* pMemory);
 void sub_000000014033FE80(D2PoolLock* pLock);   // 0x000000014033FE80
 
 // 0x000000014053A070
-void GFX_FreeGfxData(D2UnitStrc* pUnit)
+void GFX_FreeGfxData(UNIT* pUnit)
 {
     D2UnitGfxDataStrc* pGfxData = sub_000000014009A600(pUnit);
     D2GfxListNodeStrc* pNode = pGfxData->pList;

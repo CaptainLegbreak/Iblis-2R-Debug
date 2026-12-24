@@ -11,7 +11,7 @@
 // 0x0000000140F2BD30  Source/D2Game/Quests/a4q3.cpp
 // Adapted from Iblis-Codex ACT4Q3_Callback11_ScrollMessage (1.14d, Source/D2Game/Quests/a4q3.cpp) and D2MOO (MIT):
 // Hell's Forge messages from Cain (246): 678 activates, 679 hands out the soulstone, 680 completes.
-struct D2UnitStrc;
+struct UNIT;
 struct D2BitBufferStrc;
 struct D2QuestDataStrc;
 
@@ -30,8 +30,8 @@ struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                               // +0x00
     void* _unk0x08;
-    D2UnitStrc* pTarget;                             // +0x10
-    D2UnitStrc* pPlayer;                             // +0x18
+    UNIT* pTarget;                             // +0x10
+    UNIT* pPlayer;                             // +0x18
     void* _unk0x20;
     unsigned short nNPCNo;                           // +0x28
     char _unk0x2A[0x6];
@@ -78,7 +78,7 @@ struct D2QuestDataStrc
     QUESTSEQFILTER pfnCallback;                      // +0x308
 };
 
-typedef int(*QUESTUNITITERATE)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
+typedef int(*QUESTUNITITERATE)(D2GameStrc* pGame, UNIT* pUnit, void* pData);
 
 struct D2BitBufferStrc{unsigned char* pBuffer;};
 struct Owner_1402C4E80;struct Unit_1402C4E80;
@@ -91,8 +91,8 @@ __forceinline void BITMANIP_SetBitState(unsigned char* p, int n) { p[n >> 3] |= 
 __forceinline void QUESTRECORD_SetQuestState(D2BitBufferStrc* p, int quest, int state) { D2_ASSERT(p); int nBase = 16 * quest; BITMANIP_SetBitState(p->pBuffer, (long long)nBase + state); }
 __forceinline void BITMANIP_MaskBitState(unsigned char* p, int n) { p[n >> 3] &= g_dwInvBitMasks[n & 7]; }
 __forceinline void QUESTRECORD_ClearQuestState(D2BitBufferStrc* p, int quest, int state) { D2_ASSERT(p); int nBase = 16 * quest; BITMANIP_MaskBitState(p->pBuffer, (long long)nBase + state); }
-struct D2UnitStrc{int type;int cls;int id;};
-inline int UNITS_GetUnitId(D2UnitStrc* unit,const char*,int) { int nId = -1; if (unit) nId = unit->id; return nId; }
+struct UNIT{int type;int cls;int id;};
+inline int UNITS_GetUnitId(UNIT* unit,const char*,int) { int nId = -1; if (unit) nId = unit->id; return nId; }
 struct Quest;
 struct QuestGame_14031BB80;
 void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);
@@ -114,11 +114,11 @@ __forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
     QUESTS_StateDebug(pQuestData->pGame, szMessage);
 }
 struct Owner_14031C510;
-void IteratePlayers(Owner_14031C510*, int, void*, int(*)(D2GameStrc*,D2UnitStrc*,void*), char);
-void sub_0000000140320230(D2GameStrc*,D2UnitStrc*,D2UnitStrc*);
+void IteratePlayers(Owner_14031C510*, int, void*, int(*)(D2GameStrc*,UNIT*,void*), char);
+void sub_0000000140320230(D2GameStrc*,UNIT*,UNIT*);
 inline void QUESTS_AddPlayerGUID(D2QuestGUIDStrc* list, int id) { if(list->count>=32)return;for(int i=0;i<list->count;++i){if(list->nPlayerGUIDs[i]==id)return;}list->nPlayerGUIDs[list->count]=id;++list->count; }
-int Callback(D2GameStrc*, D2UnitStrc*);
-D2UnitStrc* sub_0000000140D9FF00(D2GameStrc*,D2UnitStrc*,unsigned,int,int,int); // 0x0000000140D9FF00
+int Callback(D2GameStrc*, UNIT*);
+UNIT* sub_0000000140D9FF00(D2GameStrc*,UNIT*,unsigned,int,int,int); // 0x0000000140D9FF00
 struct D2OptionalBoolStrc
 {
     D2OptionalBoolStrc() : bHasValue(false) {}
@@ -126,14 +126,14 @@ struct D2OptionalBoolStrc
     bool bHasValue;
 };
 
-void QUESTS_DeleteItemEx(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int nTag, const D2OptionalBoolStrc& tFlag);
+void QUESTS_DeleteItemEx(D2GameStrc* pGame, UNIT* pUnit, unsigned int nTag, const D2OptionalBoolStrc& tFlag);
 
 // 0x0000000140F2BD30
 void ACT4Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
     const unsigned short nNPCNo = pQuestArg->nNPCNo;
     const unsigned short nMessageIndex = pQuestArg->nMessageIndex;
-    D2UnitStrc* pPlayer = pQuestArg->pPlayer;
+    UNIT* pPlayer = pQuestArg->pPlayer;
     D2GameStrc* pGame = pQuestArg->pGame;
     D2BitBufferStrc* pQuestFlags = (D2BitBufferStrc*)sub_0000000140BC9360((Owner_1402C4E80*)pGame,(Unit_1402C4E80*)pPlayer);
     D2Act4Quest3Strc* pQuestDataEx = &pQuestData->tQuestDataEx;
@@ -166,7 +166,7 @@ void ACT4Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
                 if (QUESTRECORD_GetQuestState(pQuestFlags, pQuestData->nQuest, 13) && pQuestData->nInitNo != 5)
                 {
                     pQuestData->nStatusFlags = 0;
-                    IteratePlayers(reinterpret_cast<Owner_14031C510*>(pQuestData), 13, 0, reinterpret_cast<int(*)(D2GameStrc*, D2UnitStrc*, void*)>(Callback), false);
+                    IteratePlayers(reinterpret_cast<Owner_14031C510*>(pQuestData), 13, 0, reinterpret_cast<int(*)(D2GameStrc*, UNIT*, void*)>(Callback), false);
                     QUESTS_StateDebug_Inline((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 5);
                     pQuestData->pfnCallback(pQuestData);
                 }

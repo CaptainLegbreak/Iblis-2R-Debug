@@ -31,7 +31,7 @@ struct D2TimerArgStrc;
 struct D2UnitEventStrc;
 struct D2UnitGfxDataStrc;
 struct D2UnitPacketListStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2SkillStrc
 {
@@ -208,7 +208,7 @@ union D2SeedStrc
     };
     unsigned __int64 lSeed;
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;
     int dwClassId;
@@ -261,7 +261,7 @@ struct D2UnitStrc
             unsigned char nInteract;
             unsigned char unk0x6D;
             unsigned short nUpdateType;
-            D2UnitStrc* pUpdateUnit;
+            UNIT* pUpdateUnit;
             D2QuestChainStrc* pQuestEventList;
             unsigned char bSparkChest;
             D2TimerArgStrc* pTimerArg;
@@ -308,19 +308,19 @@ struct D2UnitStrc
         D2PacketListStrc* pPacketList;
     };
     D2EventTimerStrc* pTimer;
-    D2UnitStrc* pChangeNextUnit;
-    D2UnitStrc* pListNext;
-    D2UnitStrc* ptRoomNext;
+    UNIT* pChangeNextUnit;
+    UNIT* pListNext;
+    UNIT* ptRoomNext;
     D2UnitPacketListStrc* pMsgFirst;
     D2UnitPacketListStrc* pMsgLast;
 };
 
 
-D2SkillStrc* UNITS_GetStartSkill(D2UnitStrc* pUnit);   // 0x00000001409F63C0
+D2SkillStrc* UNITS_GetStartSkill(UNIT* pUnit);   // 0x00000001409F63C0
 
 
 // 0x00000001409DF790
-int SKILLS_UnitHasSkillsTxtRecord(D2UnitStrc* pUnit, D2SkillsTxt* pSkillsTxtRecord)
+int SKILLS_UnitHasSkillsTxtRecord(UNIT* pUnit, D2SkillsTxt* pSkillsTxtRecord)
 {
     D2SkillStrc* ptSkills = UNITS_GetStartSkill(pUnit);
 #line 2812 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp"

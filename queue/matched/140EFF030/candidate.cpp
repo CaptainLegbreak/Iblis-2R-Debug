@@ -3,14 +3,14 @@
 // and gives its id.
 
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 
-int sub_0000000140E08110_GetOwnerKind(D2UnitStrc* pUnit);   // 0x0000000140E08110
-int sub_0000000140E08170_GetOwnerId(D2UnitStrc* pUnit);   // 0x0000000140E08170
-D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* pGame, int nUnitType, int nUnitGUID);   // 0x0000000140C99C80
+int sub_0000000140E08110_GetOwnerKind(UNIT* pUnit);   // 0x0000000140E08110
+int sub_0000000140E08170_GetOwnerId(UNIT* pUnit);   // 0x0000000140E08170
+UNIT* SUNIT_GetServerUnit(D2GameStrc* pGame, int nUnitType, int nUnitGUID);   // 0x0000000140C99C80
 
 // 0x0000000140EFF030
-D2UnitStrc* sub_0000000140EFF030_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit)
+UNIT* sub_0000000140EFF030_GetOwner(D2GameStrc* pGame, UNIT* pUnit)
 {
     const int nKind = sub_0000000140E08110_GetOwnerKind(pUnit);
     if (!nKind)
@@ -18,7 +18,7 @@ D2UnitStrc* sub_0000000140EFF030_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit)
         return nullptr;
     }
 
-    D2UnitStrc* pOwner = nullptr;
+    UNIT* pOwner = nullptr;
     switch (nKind)
     {
     case 1:

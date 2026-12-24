@@ -15,7 +15,7 @@ struct D2StaticPathStrc
     int nY;                                          // +0x14
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     unsigned int dwUnitType;                         // +0x00
     char _unk0x04[0x34];
@@ -58,28 +58,28 @@ struct D2ItemDropStrc
 
 int PATH_GetXPosition(D2DynamicPathStrc* pPath);
 int PATH_GetYPosition(D2DynamicPathStrc* pPath);
-unsigned short ITEMS_GetItemFormat(D2UnitStrc* pItem);   // 0x0000000140A4A770
-int sub_0000000140A407B0(D2UnitStrc* pItem);   // 0x0000000140A407B0
-int UNITS_GetUnitClassId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
-unsigned int UNITS_GetUnitMode(const D2UnitStrc* pUnit);   // 0x00000001409F3EF0
-int ITEMS_GetItemQuality(D2UnitStrc* pItem);   // 0x0000000140A3F7E0
-int ITEMS_GetPrimaryType(D2UnitStrc* pUnit);   // 0x0000000140A42620
-int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
-unsigned int ITEMS_CheckIfStackable(D2UnitStrc* pUnit);   // 0x0000000140A45060
-D2SeedStrc* UNITS_GetSeed(D2UnitStrc* pUnit);   // 0x00000001409F4D40
-unsigned int sub_00000001409F4D90(D2UnitStrc* pUnit);   // 0x00000001409F4D90
-int sub_0000000140A3F650(D2UnitStrc* pItem);   // 0x0000000140A3F650
-int sub_0000000140A40920(D2UnitStrc* pItem);   // 0x0000000140A40920
-unsigned int sub_0000000140A40370(D2UnitStrc* pItem);   // 0x0000000140A40370
-int STATLIST_GetUnitBaseStat(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912920
-const char* sub_0000000140A441D0(D2UnitStrc* pItem);   // 0x0000000140A441D0
+unsigned short ITEMS_GetItemFormat(UNIT* pItem);   // 0x0000000140A4A770
+int sub_0000000140A407B0(UNIT* pItem);   // 0x0000000140A407B0
+int UNITS_GetUnitClassId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
+unsigned int UNITS_GetUnitMode(const UNIT* pUnit);   // 0x00000001409F3EF0
+int ITEMS_GetItemQuality(UNIT* pItem);   // 0x0000000140A3F7E0
+int ITEMS_GetPrimaryType(UNIT* pUnit);   // 0x0000000140A42620
+int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
+unsigned int ITEMS_CheckIfStackable(UNIT* pUnit);   // 0x0000000140A45060
+D2SeedStrc* UNITS_GetSeed(UNIT* pUnit);   // 0x00000001409F4D40
+unsigned int sub_00000001409F4D90(UNIT* pUnit);   // 0x00000001409F4D90
+int sub_0000000140A3F650(UNIT* pItem);   // 0x0000000140A3F650
+int sub_0000000140A40920(UNIT* pItem);   // 0x0000000140A40920
+unsigned int sub_0000000140A40370(UNIT* pItem);   // 0x0000000140A40370
+int STATLIST_GetUnitBaseStat(UNIT* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912920
+const char* sub_0000000140A441D0(UNIT* pItem);   // 0x0000000140A441D0
 void sub_0000000143776A30(char* szDest, unsigned long long nCount, const char* szSource);   // 0x0000000143776A30
-unsigned char sub_0000000140A44360(D2UnitStrc* pItem);   // 0x0000000140A44360
-int ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile);   // 0x0000000140A40170
+unsigned char sub_0000000140A44360(UNIT* pItem);   // 0x0000000140A44360
+int ITEMS_CheckItemFlag(UNIT* pItem, unsigned int dwFlag, int nLine, const char* szFile);   // 0x0000000140A40170
 
-int UNITS_GetClientX(const D2UnitStrc* pUnit);   // 0x0000000140391D20
+int UNITS_GetClientX(const UNIT* pUnit);   // 0x0000000140391D20
 
-int UNITS_GetClientY(const D2UnitStrc* pUnit);   // 0x0000000140391DF0
+int UNITS_GetClientY(const UNIT* pUnit);   // 0x0000000140391DF0
 
 template <size_t N>
 __forceinline void D2_StrCopy(char (&szDest)[N], const char* szSource)
@@ -88,7 +88,7 @@ __forceinline void D2_StrCopy(char (&szDest)[N], const char* szSource)
 }
 
 // 0x0000000140C06DB0
-void ITEMS_FillItemDrop(D2GameStrc* pGame, D2ItemDropStrc* pItemDrop, D2UnitStrc* pItem)
+void ITEMS_FillItemDrop(D2GameStrc* pGame, D2ItemDropStrc* pItemDrop, UNIT* pItem)
 {
     memset(pItemDrop, 0, sizeof(D2ItemDropStrc));
     pItemDrop->pGame = pGame;

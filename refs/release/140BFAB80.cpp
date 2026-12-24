@@ -3,8 +3,8 @@
 struct Unit;struct Path{char gap[0x70];Unit*target;};struct Ai{char gap[0x60];void*game;int id,type;};struct Monster{char gap[0x30];Ai*ai;};struct Used{char gap[0x30];int target;};struct List{char gap[0x18];Used*used;};struct Unit{int type,classId,id;char gapc[4];Monster*g_aDataTables;char gap18[0x20];Path*path;char gap40[0xc0];List*skills;};struct Game{char gap[0x106];unsigned char version;};struct Pet{char gap[4];unsigned char flags;char rest[0xc3];};struct Tables{char gap[0x12D8];Pet*rows;unsigned long long count;};struct D2DataTablesSlotStrc{Tables*t;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4];
 void Validate(Game*,Unit*); // 0x0000000140C9B350
-struct D2UnitStrc;struct D2GameStrc;
-D2UnitStrc* Lookup(D2GameStrc*,int,int); // 0x0000000140C99C80
+struct UNIT;struct D2GameStrc;
+UNIT* Lookup(D2GameStrc*,int,int); // 0x0000000140C99C80
 int PetType(Unit*,int);
 static __forceinline int Call_PetType(Unit* a0, int a1) { return PetType(a0, a1); }
 inline Unit* Target(Game*g,Unit*u){Validate(g,u);D2_ASSERT(u);D2_ASSERT(u->type!=5);auto p=u->path;auto t=p?p->target:nullptr;return t!=u?t:nullptr;}

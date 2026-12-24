@@ -2,39 +2,39 @@
 #include "D2Assert.h"
 // Complete SKILLS_StartSkill, supplied Skills.cpp3589..3654, with complete observed local wrappers.
 struct D2GameStrc{char gap[0x170];unsigned frame;};
-struct D2UnitStrc;struct Record_1401B7560;
+struct UNIT;struct Record_1401B7560;
 struct Skill{Record_1401B7560*record;};struct SkillList{char gap[0x18];Skill*used;};
 struct EventNode{unsigned char type;char gap01[0x17];int param;char gap1C[0x1C];EventNode*next;};
-struct D2UnitStrc{int type,cls,id,mode;char gap10[0xF0];SkillList*skills;char gap108[0x24];int castId;char gap130[0x18];EventNode*events;};
+struct UNIT{int type,cls,id,mode;char gap10[0xF0];SkillList*skills;char gap108[0x24];int castId;char gap130[0x18];EventNode*events;};
 struct Record_1401B7560{char gap[0x24];unsigned char flags[5];char gap29[0x23];short start;char gap4E[0x1E3];unsigned char sight;};
-struct Level{char gap[0x1F8];int id;};struct RoomEx{char gap[0x90];Level*level;};struct D2ActiveRoomStrc{char gap[0x18];RoomEx*roomEx;};
+struct Level{char gap[0x1F8];int id;};struct RoomEx{char gap[0x90];Level*level;};struct ROOM{char gap[0x18];RoomEx*roomEx;};
 Record_1401B7560*sub_000000014038E5C0(unsigned char,int); // 0x000000014038E5C0
-void STATLIST_SetUnitStat(D2UnitStrc*,int,int,unsigned short);
-D2ActiveRoomStrc*UNITS_GetRoom(D2UnitStrc*); // 0x00000001409F7870
-int SKILLS_TestLineToUnit(int,int,D2UnitStrc*,unsigned int);
+void STATLIST_SetUnitStat(UNIT*,int,int,unsigned short);
+ROOM*UNITS_GetRoom(UNIT*); // 0x00000001409F7870
+int SKILLS_TestLineToUnit(int,int,UNIT*,unsigned int);
 struct Game_1402EB5B0;struct Unit_1402EB5B0;
 void sub_00000001402EB5B0(Game_1402EB5B0*,Unit_1402EB5B0*);
-int sub_0000000140BE7DA0(D2GameStrc*,D2UnitStrc*,int,int,int); // 0x0000000140BE7DA0
-void sub_0000000140334610(D2GameStrc*,D2UnitStrc*,int,int,int);
+int sub_0000000140BE7DA0(D2GameStrc*,UNIT*,int,int,int); // 0x0000000140BE7DA0
+void sub_0000000140334610(D2GameStrc*,UNIT*,int,int,int);
 struct Arg2_140362AE0;
 int SKILLS_ConsumeSkillMana(void*,Arg2_140362AE0*,int,int); // 0x0000000140BF63B0
-int SKILLS_HasManaOrChargesForUsedSkill(D2UnitStrc*);
-int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*,D2UnitStrc*,int*,int*);
-using SkillStartFunc=int(*)(D2GameStrc*,D2UnitStrc*,int,int);
+int SKILLS_HasManaOrChargesForUsedSkill(UNIT*);
+int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*,UNIT*,int*,int*);
+using SkillStartFunc=int(*)(D2GameStrc*,UNIT*,int,int);
 extern SkillStartFunc gpfnSkillSrvStartFunctions[91];
 // Known source dispatch object/4-input interface; no callback bodies or initializer contents reconstructed.
 __forceinline unsigned char GameVersion(D2GameStrc*g){return *(reinterpret_cast<unsigned char*>(g)+0x106);}
-__forceinline int DUNGEON_IsRoomInTown(D2ActiveRoomStrc*r){if(!r)return 0;switch(r->roomEx->level->id){case 1:case 40:case 75:case 103:case 109:return 1;default:return 0;}}
-__forceinline void UNITS_SetUsedSkill(D2UnitStrc*u){D2_ASSERT(u);if(u->skills)u->skills->used=nullptr;u->castId=-1;}
+__forceinline int DUNGEON_IsRoomInTown(ROOM*r){if(!r)return 0;switch(r->roomEx->level->id){case 1:case 40:case 75:case 103:case 109:return 1;default:return 0;}}
+__forceinline void UNITS_SetUsedSkill(UNIT*u){D2_ASSERT(u);if(u->skills)u->skills->used=nullptr;u->castId=-1;}
 // Full source-role modern ChangeMode wrapper corroborated independently by exact30E7E0.
-__forceinline void Neutral(D2GameStrc*g,D2UnitStrc*u){D2_ASSERT(g);if(!sub_0000000140BE7DA0(g,u,5,0,1)){
+__forceinline void Neutral(D2GameStrc*g,UNIT*u){D2_ASSERT(g);if(!sub_0000000140BE7DA0(g,u,5,0,1)){
  switch(u->mode){case 13:if(!u->skills||!u->skills->used||!u->skills->used->record||!(u->skills->used->record->flags[0]&0x10))break;
  case 4:case 9:case 19:STATLIST_SetUnitStat(u,183,g->frame,0);break;}
  sub_0000000140334610(g,u,5,0,0);
 }}
-__forceinline void DeletePeriodic(D2GameStrc*g,D2UnitStrc*u,int id){for(auto event=u->events;event;){auto next=event->next;if(event->type==8&&(!id||event->param==id))sub_00000001402EB5B0(reinterpret_cast<Game_1402EB5B0*>(g),reinterpret_cast<Unit_1402EB5B0*>(event));event=next;}}
+__forceinline void DeletePeriodic(D2GameStrc*g,UNIT*u,int id){for(auto event=u->events;event;){auto next=event->next;if(event->type==8&&(!id||event->param==id))sub_00000001402EB5B0(reinterpret_cast<Game_1402EB5B0*>(g),reinterpret_cast<Unit_1402EB5B0*>(event));event=next;}}
 // 0x0000000140BF5540
-int SKILLS_StartSkill(D2GameStrc*g,D2UnitStrc*u,int id,int level,int skipMana){
+int SKILLS_StartSkill(D2GameStrc*g,UNIT*u,int id,int level,int skipMana){
  if(!g||!u||!UNITS_GetRoom(u))return 0;
  auto record=sub_000000014038E5C0(GameVersion(g),id);if(!record)return 0;
  if(!skipMana&&!SKILLS_HasManaOrChargesForUsedSkill(u))return 0;

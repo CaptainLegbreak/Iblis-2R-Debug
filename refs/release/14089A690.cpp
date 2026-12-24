@@ -5,8 +5,8 @@ struct Unit_14006C8A0;struct Room_14006C8A0;
 Room_14006C8A0*sub_00000001409F3E10(Unit_14006C8A0*); // 0x00000001409F3E10
 // Canonical opaque names retained. Actual Path+70 returnedpointer is consumed
 // as Unit by this source-validated callback, not an original Room identityclaim.
-struct D2UnitStrc;
-int sub_00000001409D7D60(D2UnitStrc*,int); // 0x00000001409D7D60
+struct UNIT;
+int sub_00000001409D7D60(UNIT*,int); // 0x00000001409D7D60
 struct Record_1400670E0{char gap0[0x68];short corpseSelectable;};
 Record_1400670E0*sub_00000001400670E0(unsigned char,int);
 __forceinline Skill*Used(Unit*u){D2_ASSERT(u);if(u->skills)return u->skills->used;return nullptr;}
@@ -19,5 +19,5 @@ extern int g_PlayerIndex;
 // Actual modern local-player selector passed to that opaque API, no schema claim.
 // Source-validated classicClientStart21, complete SkillDesc_004E1FF0.cpp1706.
 // 0x000000014089A690
-int sub_000000014089A690(Unit*u,int skillId,int skillLevel){auto skill=Used(u);if(!skill)return 0;auto target=reinterpret_cast<Unit*>(sub_00000001409F3E10(reinterpret_cast<Unit_14006C8A0*>(u)));if(!target)return 0;if(u==sub_000000014006B290(g_PlayerIndex)&&!sub_00000001409D7D60(reinterpret_cast<D2UnitStrc*>(target),0))return 0;skill->targetX=X(target);skill->targetY=Y(target);skill->targetClass=target?target->cls:-1;return 1;}
+int sub_000000014089A690(Unit*u,int skillId,int skillLevel){auto skill=Used(u);if(!skill)return 0;auto target=reinterpret_cast<Unit*>(sub_00000001409F3E10(reinterpret_cast<Unit_14006C8A0*>(u)));if(!target)return 0;if(u==sub_000000014006B290(g_PlayerIndex)&&!sub_00000001409D7D60(reinterpret_cast<UNIT*>(target),0))return 0;skill->targetX=X(target);skill->targetY=Y(target);skill->targetClass=target?target->cls:-1;return 1;}
 

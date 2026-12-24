@@ -18,7 +18,7 @@ struct D2ObjectDataStrc
 {
     D2ObjectsTxt* pObjectTxt;
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;
     unsigned char unk0x04[0xC];
@@ -37,7 +37,7 @@ enum
 int PATH_GetFootprintCollisionMask(D2DynamicPathStrc* pPath);
 
 // 0x00000001409F74C0
-int UNITS_GetCollisionMask(D2UnitStrc* ptUnit)
+int UNITS_GetCollisionMask(UNIT* ptUnit)
 {
 #line 2034 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(ptUnit);

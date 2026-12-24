@@ -1,6 +1,6 @@
-struct D2UnitStrc;
+struct UNIT;
 
-D2UnitStrc* sub_000000014039CEC0(int nPlayerId);   // 0x000000014039CEC0
+UNIT* sub_000000014039CEC0(int nPlayerId);   // 0x000000014039CEC0
 void sub_0000000140489F30(unsigned int nPlayerId);   // 0x0000000140489F30
 
 // 0x0000000140488AE0

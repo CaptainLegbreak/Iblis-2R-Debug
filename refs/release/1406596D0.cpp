@@ -35,9 +35,9 @@ struct Settings_1400CF7E0
     char aUnkEA[0xEE - 0xEA];
     unsigned char nFlag;                    // 0xEE
 };
-struct D2UnitStrc;
+struct UNIT;
 struct sub_000000014065A090_Object;
-int sub_000000014006C1A0(D2UnitStrc* pUnit, int nUnused);
+int sub_000000014006C1A0(UNIT* pUnit, int nUnused);
 void sub_000000014053CA60(sub_000000014065A090_Object* pObject);     // 0x000000014053CA60
 struct Timer_1400CF7E0;
 void sub_00000001404B0A10(Timer_1400CF7E0* pThis);                    // 0x00000001404B0A10
@@ -64,7 +64,7 @@ bool sub_00000001406596D0(Timer_1400CF7E0* pThis)
     {
         pThis->nNextTick = nNow + SEED_RollRangedRandomNumber(&pThis->tSeed, 7000, 11999);
         pThis->nFlag = (*pThis->ppSettings)->nFlag;
-        sub_000000014006C1A0(reinterpret_cast<D2UnitStrc*>(pThis), 3);
+        sub_000000014006C1A0(reinterpret_cast<UNIT*>(pThis), 3);
         sub_000000014053CA60(reinterpret_cast<sub_000000014065A090_Object*>(pThis));
     }
     if (pThis->nState == 3)
@@ -73,7 +73,7 @@ bool sub_00000001406596D0(Timer_1400CF7E0* pThis)
         if (pThis->nFlag >= pSettings->nLimit - 0x100)
         {
             pThis->nFlag = pSettings->nResetFlag;
-            sub_000000014006C1A0(reinterpret_cast<D2UnitStrc*>(pThis), 0);
+            sub_000000014006C1A0(reinterpret_cast<UNIT*>(pThis), 0);
             sub_000000014053CA60(reinterpret_cast<sub_000000014065A090_Object*>(pThis));
         }
     }

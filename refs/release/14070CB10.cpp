@@ -6,7 +6,7 @@
 // for state 1, and either resets the transform or refreshes the animation rate.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2StatListStrc;
 struct D2SeedStrc;
 struct D2SkillsManager;
@@ -27,28 +27,28 @@ struct D2StatesTxt
 
 extern const unsigned int gdwBitMasks[32];
 
-unsigned char UNITS_GetDataSet(const D2UnitStrc* hUnit);   // 0x00000001409F3830
+unsigned char UNITS_GetDataSet(const UNIT* hUnit);   // 0x00000001409F3830
 const D2StatesTxt* sub_000000014021B0C0(unsigned char, int);
-int STATES_CheckState(D2UnitStrc* hUnit, int nState);   // 0x00000001409D1C80
-D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc* hUnit, int nState);   // 0x0000000140911C30
+int STATES_CheckState(UNIT* hUnit, int nState);   // 0x00000001409D1C80
+D2StatListStrc* STATLIST_GetStatListFromUnitAndState(UNIT* hUnit, int nState);   // 0x0000000140911C30
 int sub_00000001402F6E40(D2StatListStrc* pStatList);
-int sub_00000001409160B0_Forward(D2UnitStrc* hUnit, void* pArg);   // 0x00000001409160B0
+int sub_00000001409160B0_Forward(UNIT* hUnit, void* pArg);   // 0x00000001409160B0
 void sub_00000001402F4180(unsigned char nDataFlag, D2StatListStrc* pStatList);
-void sub_00000001401A0780(int nValue, D2UnitStrc* hUnit, int a3, int a4, bool a5);
-void STATES_ToggleState(D2UnitStrc* hUnit, int nState, int bSet);   // 0x00000001409D1BD0
-void sub_000000014021B470(D2UnitStrc* hUnit);
+void sub_00000001401A0780(int nValue, UNIT* hUnit, int a3, int a4, bool a5);
+void STATES_ToggleState(UNIT* hUnit, int nState, int bSet);   // 0x00000001409D1BD0
+void sub_000000014021B470(UNIT* hUnit);
 int sub_00000001403D7340(unsigned char nDataSet, int nOverlay);
-D2SeedStrc* UNITS_GetSeed(D2UnitStrc* hUnit);   // 0x00000001409F4D40
+D2SeedStrc* UNITS_GetSeed(UNIT* hUnit);   // 0x00000001409F4D40
 int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax);
-void sub_0000000140150280(D2UnitStrc* hUnit, int nOverlay, int nParam1, int nParam2, int nParam3, int nParam4, int nParam5);
-void sub_000000014021B400(D2UnitStrc* hUnit, int nOverlay);
+void sub_0000000140150280(UNIT* hUnit, int nOverlay, int nParam1, int nParam2, int nParam3, int nParam4, int nParam5);
+void sub_000000014021B400(UNIT* hUnit, int nOverlay);
 D2SkillsManager* sub_0000000140362360();
-void sub_00000001400980E0(void* pContainer, D2UnitStrc* const& hUnit);
-void sub_000000014021B850(D2UnitStrc* hUnit);
-void sub_0000000140350B40(D2UnitStrc* hUnit, const char* szFile, int nLine);
+void sub_00000001400980E0(void* pContainer, UNIT* const& hUnit);
+void sub_000000014021B850(UNIT* hUnit);
+void sub_0000000140350B40(UNIT* hUnit, const char* szFile, int nLine);
 
 // 0x000000014070CB10
-void PLRSKILLS_EndState(D2UnitStrc* hUnit, int nState)
+void PLRSKILLS_EndState(UNIT* hUnit, int nState)
 {
 #line 1458 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"
     D2_ASSERT(hUnit);
@@ -111,7 +111,7 @@ void PLRSKILLS_EndState(D2UnitStrc* hUnit, int nState)
     if (nState == 1)
     {
         D2SkillsManager* pSkillsManager = sub_0000000140362360();
-        D2UnitStrc* pEntry = hUnit;
+        UNIT* pEntry = hUnit;
         sub_00000001400980E0(reinterpret_cast<char*>(pSkillsManager) + 0x228, pEntry);
     }
 

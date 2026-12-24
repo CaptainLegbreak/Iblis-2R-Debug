@@ -12,7 +12,7 @@ struct D2StaticPathStrc
     int nY;
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     unsigned int dwUnitType;
     unsigned char pad0004[0x34];
@@ -51,19 +51,19 @@ int sub_0000000140214160(unsigned char nDataSet);
 int sub_00000001402141A0(unsigned char nDataSet);
 int sub_00000001402141E0(unsigned char nDataSet);
 void sub_00000001402F4180(unsigned char nDataSet, D2StatListStrc* pList);
-D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc* pUnit, int nState); // 0x0000000140911C30
+D2StatListStrc* STATLIST_GetStatListFromUnitAndState(UNIT* pUnit, int nState); // 0x0000000140911C30
 int STATLIST_GetStatValue(unsigned char nDataSet, D2StatListStrc* pList, int nStatId, unsigned short nLayer); // 0x00000001409162E0
-int sub_00000001409160B0_Forward(D2UnitStrc* pUnit, void* pList); // 0x00000001409160B0
+int sub_00000001409160B0_Forward(UNIT* pUnit, void* pList); // 0x00000001409160B0
 void STATLIST_SetStatIfListIsValid(unsigned char nDataSet, D2StatListStrc* pList, int nStatId, int nValue, unsigned short nLayer);
-void STATES_ToggleState(D2UnitStrc* pUnit, int nState, int bOn); // 0x00000001409D1BD0
+void STATES_ToggleState(UNIT* pUnit, int nState, int bOn); // 0x00000001409D1BD0
 int PATH_GetXPosition(D2DynamicPathStrc* pPath);
 int PATH_GetYPosition(D2DynamicPathStrc* pPath);
-void UNITS_SetOverlay(D2UnitStrc* pUnit, int nOverlay, int nLayer);
-int UNITS_GetDirectionToPoint(const D2UnitStrc* pUnit, int nX, int nY);
+void UNITS_SetOverlay(UNIT* pUnit, int nOverlay, int nLayer);
+int UNITS_GetDirectionToPoint(const UNIT* pUnit, int nX, int nY);
 unsigned char sub_00000001403AEB30(unsigned char nDirection);
 
 // 0x0000000140DDFAB0
-int sub_0000000140DDFAB0_AbsorbDamage(D2GameStrc* pGame, D2UnitStrc*, D2UnitStrc* hUnit, D2UnitStrc* pOther,
+int sub_0000000140DDFAB0_AbsorbDamage(D2GameStrc* pGame, UNIT*, UNIT* hUnit, UNIT* pOther,
     D2DamageStrc* pDamage, int nSkillId)
 {
 #line 1086 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"

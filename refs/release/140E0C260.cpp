@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 typedef unsigned char uint8_t;
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2BitBufferStrc
 {
     uint8_t* pBuffer;                       // 0x00
@@ -16,9 +16,9 @@ struct D2QuestCallbackArgStrc
 {
     D2GameStrc* pGame;                      // 0x00
     D2QuestTargetStrc* pTarget;             // 0x08
-    D2UnitStrc* pPlayer;                    // 0x10
+    UNIT* pPlayer;                    // 0x10
 };
-D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140BC9360
+D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, UNIT* pPlayer);   // 0x0000000140BC9360
 struct Unit;
 void sub_0000000140DA10B0(void* unused,Unit* player,Unit* unit,unsigned short message);   // 0x0000000140DA10B0
 

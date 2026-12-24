@@ -1,14 +1,14 @@
 // Starting point from Iblis-2R, Release 0x1403650A0 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
-struct Path{char gap[0x70];D2UnitStrc* target;};
+struct UNIT;
+struct Path{char gap[0x70];UNIT* target;};
 struct Combat;
 struct StatList;
 struct StatRecord;
 struct Record_1401B7560 { char _unk0x00[0x29]; unsigned char nFlags29; };
 struct GamePrefix;
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
@@ -137,40 +137,40 @@ struct Filter_1403FDBD0 { int nUnk00; unsigned char nFlags; };
 struct Owner_1403FDD50 { char unk[0x106]; unsigned char nTableIndex; };
 struct Filter_1403FDD50 { int nUnk00; unsigned char nFlags; };
 
-D2UnitStrc* Weapon(D2UnitStrc* pUnit); // 0x00000001409FD420
-int sub_0000000140227820(D2UnitStrc* pItem);
-int sub_00000001409D4660(D2UnitStrc* pUnit); // 0x00000001409D4660
+UNIT* Weapon(UNIT* pUnit); // 0x00000001409FD420
+int sub_0000000140227820(UNIT* pItem);
+int sub_00000001409D4660(UNIT* pUnit); // 0x00000001409D4660
 unsigned short sub_000000014022D2B0(unsigned char nVersion, unsigned int nIndex);
 void* sub_00000001400DD5D0(unsigned char nVersion, int nId);
 int sub_000000014020BB70(void* pStatList, int nKey, void* pRecord);
-int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc* pUnit, int nStat, unsigned short nLayer); // 0x0000000140912590
-D2UnitStrc* sub_0000000140BF0E50(D2GameStrc* pGame, int nMissileId, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int a6, int a7, int a8, int a9, int a10, int a11); // 0x0000000140BF0E50
-void sub_0000000140C9B350(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x0000000140C9B350
+int STATLIST_UnitGetItemStatOrSkillStatValue(UNIT* pUnit, int nStat, unsigned short nLayer); // 0x0000000140912590
+UNIT* sub_0000000140BF0E50(D2GameStrc* pGame, int nMissileId, UNIT* pUnit, int nSkillId, int nSkillLevel, int a6, int a7, int a8, int a9, int a10, int a11); // 0x0000000140BF0E50
+void sub_0000000140C9B350(D2GameStrc* pGame, UNIT* pUnit); // 0x0000000140C9B350
 void* sub_000000014038E5C0(unsigned char nVersion, int nSkillId); // 0x000000014038E5C0
-unsigned short SUNITDMG_GetResultFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nStatValue, bool bAlwaysHit, int nRangeOffset);
-void sub_00000001403FDBD0(Owner_1403FDBD0* pOwner, D2UnitStrc* pUnit, Filter_1403FDBD0* pFilter);
-void sub_0000000140349FC0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2DamageStrc* pDamage, int nUnused, unsigned char nSrcDam);
-void sub_00000001403FDD50(Owner_1403FDD50* pOwner, D2UnitStrc* pUnit, Filter_1403FDD50* pFilter);
-void sub_0000000140350A70(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2DamageStrc* pDamage, unsigned char nSrcDam);
-int sub_0000000140255A00(D2UnitStrc* pUnit, void* pStateTable);
-int sub_0000000140362FD0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUnused, bool* pResult);
+unsigned short SUNITDMG_GetResultFlags(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, int nStatValue, bool bAlwaysHit, int nRangeOffset);
+void sub_00000001403FDBD0(Owner_1403FDBD0* pOwner, UNIT* pUnit, Filter_1403FDBD0* pFilter);
+void sub_0000000140349FC0(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, D2DamageStrc* pDamage, int nUnused, unsigned char nSrcDam);
+void sub_00000001403FDD50(Owner_1403FDD50* pOwner, UNIT* pUnit, Filter_1403FDD50* pFilter);
+void sub_0000000140350A70(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, D2DamageStrc* pDamage, unsigned char nSrcDam);
+int sub_0000000140255A00(UNIT* pUnit, void* pStateTable);
+int sub_0000000140362FD0(D2GameStrc* pGame, UNIT* pUnit, int nUnused, bool* pResult);
 struct Combat { void* unknown; int aType, aId, dType, dId; D2DamageStrc damage; Combat* next; };
-void Release(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, D2DamageStrc* pDamage);
-bool sub_0000000140C1E780(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nArg28, bool bArg20); // 0x0000000140C1E780
-void PLRMODE_BreakDepletedWeapons(D2GameStrc* pGame, D2UnitStrc* pUnit);
+void Release(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, D2DamageStrc* pDamage);
+bool sub_0000000140C1E780(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, int nArg28, bool bArg20); // 0x0000000140C1E780
+void PLRMODE_BreakDepletedWeapons(D2GameStrc* pGame, UNIT* pUnit);
 
-inline D2UnitStrc* SKILLS_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* SKILLS_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit)
 {
     sub_0000000140C9B350(pGame, pUnit);
     D2_ASSERT(pUnit);
     D2_ASSERT(pUnit->dwUnitType != 5);
     if (!pUnit->pDynamicPath)
         return nullptr;
-    D2UnitStrc* pTarget = pUnit->pDynamicPath->target;
+    UNIT* pTarget = pUnit->pDynamicPath->target;
     return pTarget != pUnit ? pTarget : nullptr;
 }
 
-inline int STATLIST_GetStatValue(D2UnitStrc* pUnit, int nStatId)
+inline int STATLIST_GetStatValue(UNIT* pUnit, int nStatId)
 {
     void* pStats = pUnit->stats;
     if (!pStats)
@@ -181,7 +181,7 @@ inline int STATLIST_GetStatValue(D2UnitStrc* pUnit, int nStatId)
     return sub_000000014020BB70(pStats, nStatId << 16, pRecord);
 }
 
-inline D2DamageStrc* SUNITDMG_GetDamageFromUnits(D2UnitStrc* pAttacker, D2UnitStrc* pDefender)
+inline D2DamageStrc* SUNITDMG_GetDamageFromUnits(UNIT* pAttacker, UNIT* pDefender)
 {
     for (Combat* pCombat = pAttacker->pCombat; pCombat; pCombat = pCombat->next)
     {
@@ -192,7 +192,7 @@ inline D2DamageStrc* SUNITDMG_GetDamageFromUnits(D2UnitStrc* pAttacker, D2UnitSt
     return nullptr;
 }
 
-inline int Total(D2UnitStrc* u, int stat)
+inline int Total(UNIT* u, int stat)
 {
     void* stats = u->stats;
     if (!stats)
@@ -203,7 +203,7 @@ inline int Total(D2UnitStrc* u, int stat)
     return sub_000000014020BB70(stats, stat << 16, r);
 }
 
-inline int CheckWeapon(D2UnitStrc* u, int* level)
+inline int CheckWeapon(UNIT* u, int* level)
 {
     if (!u)
         return 0;
@@ -224,7 +224,7 @@ inline int CheckWeapon(D2UnitStrc* u, int* level)
         }
         return 0;
     }
-    D2UnitStrc* weapon = Weapon(u);
+    UNIT* weapon = Weapon(u);
     if (!weapon)
         return -1;
     int cls = sub_000000014022D2B0(weapon->tableIndex, weapon->dwClassId);
@@ -264,12 +264,12 @@ inline int CheckWeapon(D2UnitStrc* u, int* level)
 }
 
 // 0x0000000140BFACE0
-int SKILLS_SrvDo001_Attack_LeftHandSwing(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo001_Attack_LeftHandSwing(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     if (pUnit)
         pUnit->dwFlags |= 0x40;
 
-    D2UnitStrc* pWeapon = Weapon(pUnit);
+    UNIT* pWeapon = Weapon(pUnit);
     if (pWeapon && sub_0000000140227820(pWeapon) == 0x26)
         return 0;
 
@@ -280,7 +280,7 @@ int SKILLS_SrvDo001_Attack_LeftHandSwing(D2GameStrc* pGame, D2UnitStrc* pUnit, i
         return 1;
     }
 
-    D2UnitStrc* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
     if (!pTarget)
         return 0;
 

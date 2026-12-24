@@ -20,10 +20,10 @@ struct D2DataTablesStrc{char p0[0x298];int states;};
 struct D2DataTablesSlotStrc{D2DataTablesStrc*pDataTables;void*pUnused;};
 extern D2DataTablesSlotStrc g_aDataTables[4];
 inline int StateCount(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].pDataTables->states;}
-struct D2UnitStrc;
-void sub_0000000140360FF0(D2UnitStrc*,void*,int);
+struct UNIT;
+void sub_0000000140360FF0(UNIT*,void*,int);
 // non-original explicit physical return view: this caller/complete primary consumes the aura-check EAX result; existing verified wrapper declared it void because its other caller ignored that result. Canonical declaration retained.
-inline int AuraCheck(Unit*u,Unit*t,unsigned filter){using Fn=int(*)(D2UnitStrc*,void*,int);return reinterpret_cast<Fn>(sub_0000000140360FF0)(reinterpret_cast<D2UnitStrc*>(u),t,(int)filter);}
+inline int AuraCheck(Unit*u,Unit*t,unsigned filter){using Fn=int(*)(UNIT*,void*,int);return reinterpret_cast<Fn>(sub_0000000140360FF0)(reinterpret_cast<UNIT*>(u),t,(int)filter);}
 struct Event_140392720;
 void ApplyState(Event_140392720*); // 0x0000000140BF07A0
 struct StateList;

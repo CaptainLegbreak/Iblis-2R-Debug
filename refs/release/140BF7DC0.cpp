@@ -2,7 +2,7 @@
 // Ends every state of a unit that is in the same group as the given one (that one itself only when asked), with its stat
 // list. Returns whether there was any.
 #include "D2Assert.h"
-struct D2UnitStrc
+struct UNIT
 {
     char unk0x000[0x1BD];
     unsigned char tableIndex;                // 0x1BD
@@ -36,10 +36,10 @@ Record_140180910* sub_0000000140180910(unsigned char nVersion, int nIndex);
 void sub_00000001409160B0(unsigned char nVersion, void* pList);   // 0x00000001409160B0
 void STATLIST_FreeStatList(unsigned char nVersion, List* pList);
 Entry_14020EC20* sub_0000000140911C30(Unit_14020EC20* pUnit, int nState);   // 0x0000000140911C30
-void sub_0000000140912380(D2UnitStrc* pUnit, int nState, int nOn);   // 0x0000000140912380
-unsigned int sub_0000000140913CA0(D2UnitStrc* pUnit, int nState);   // 0x0000000140913CA0
+void sub_0000000140912380(UNIT* pUnit, int nState, int nOn);   // 0x0000000140912380
+unsigned int sub_0000000140913CA0(UNIT* pUnit, int nState);   // 0x0000000140913CA0
 
-inline unsigned char GetVersion(D2UnitStrc* pUnit)
+inline unsigned char GetVersion(UNIT* pUnit)
 {
     if (!pUnit)
         return 0;
@@ -52,7 +52,7 @@ inline D2DataTablesStrc* GetDataTables(unsigned char nVersion)
 }
 
 // 0x0000000140BF7DC0
-int sub_0000000140BF7DC0(D2UnitStrc* pUnit, int nState, int bSelf)
+int sub_0000000140BF7DC0(UNIT* pUnit, int nState, int bSelf)
 {
     const unsigned char nVersion = GetVersion(pUnit);
     Record_140180910* pRecord = sub_0000000140180910(nVersion, nState);
@@ -72,7 +72,7 @@ int sub_0000000140BF7DC0(D2UnitStrc* pUnit, int nState, int bSelf)
         if (!sub_0000000140913CA0(pUnit, i))
             continue;
         bResult = 1;
-        sub_0000000140912380((D2UnitStrc*)pUnit, i, 0);
+        sub_0000000140912380((UNIT*)pUnit, i, 0);
         Entry_14020EC20* pList = sub_0000000140911C30((Unit_14020EC20*)pUnit, i);
         if (pList)
         {

@@ -2,10 +2,10 @@
 #include "D2Assert.h"
 #include "D2R/Structs.h"
 
-void PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTarget);
+void PATH_SetTargetUnit(D2DynamicPathStrc* pPath, UNIT* pTarget);
 
 // 0x00000001409F7A00
-void UNITS_SetTargetUnit(D2UnitStrc* pUnit, D2UnitStrc* pTarget)
+void UNITS_SetTargetUnit(UNIT* pUnit, UNIT* pTarget)
 {
 #line 2203 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(ptUnit);

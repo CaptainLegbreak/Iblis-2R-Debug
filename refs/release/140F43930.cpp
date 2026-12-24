@@ -1,15 +1,15 @@
 // Starting point from Iblis-2R, Release 0x1403F5A00 (another build of the same source): right about what the function does, not about Debug's exact form.
 // Finds the player with the event's GUID in its game and, when present, posts the 'rin ' event to it with the event's two values.
 #include "D2Assert.h"
-struct D2UnitStrc;
+struct UNIT;
 struct D2GameStrc
 {
     char _unk0x00[0x2230];
-    D2UnitStrc* pPlayerList[128];       // 0x2230
-    D2UnitStrc* pMonsterList[128];      // 0x2630
-    D2UnitStrc* pObjectList[128];       // 0x2A30
-    D2UnitStrc* pItemList[128];         // 0x2E30
-    D2UnitStrc* pMissileList[128];      // 0x3230
+    UNIT* pPlayerList[128];       // 0x2230
+    UNIT* pMonsterList[128];      // 0x2630
+    UNIT* pObjectList[128];       // 0x2A30
+    UNIT* pItemList[128];         // 0x2E30
+    UNIT* pMissileList[128];      // 0x3230
 };
 
 
@@ -37,7 +37,7 @@ namespace
 // The verified unit-list lookup, kept in this unit so the compiler knows which registers it leaves alone, as LTCG
 // did.
 
-__declspec(noinline) D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
+__declspec(noinline) UNIT** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
 {
     switch (nUnitType)
     {
@@ -63,7 +63,7 @@ void sub_0000000140F43930(Event_00000001403F5A00* pEvent)
     D2GameStrc* pGame = pEvent->pGame;
     unsigned int dwUnitId = pEvent->dwUnitId;
     D2_ASSERT(pGame);
-    D2UnitStrc** ppList = sub_000000014032BC10(0, pGame, dwUnitId);
+    UNIT** ppList = sub_000000014032BC10(0, pGame, dwUnitId);
     if (!ppList)
         return;
     for (Unit_00000001403D4060* pUnit = (Unit_00000001403D4060*)*ppList; pUnit; pUnit = pUnit->pListNext)

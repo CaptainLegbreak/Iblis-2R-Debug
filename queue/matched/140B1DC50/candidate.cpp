@@ -1,10 +1,10 @@
 #include "D2Assert.h"
-struct D2UnitStrc;
+struct UNIT;
 struct D2PropertyStrc { int nCode; int nLayer; };
-void sub_0000000140A40250(D2UnitStrc*, int, int); // 0x0000000140A40250
-void sub_0000000140A47CB0(D2UnitStrc*, int); // 0x0000000140A47CB0
+void sub_0000000140A40250(UNIT*, int, int); // 0x0000000140A40250
+void sub_0000000140A47CB0(UNIT*, int); // 0x0000000140A47CB0
 // 0x0000000140B1DC50
-int ITEMMODS_ApplySocketCount(unsigned char, int, D2UnitStrc*, D2UnitStrc* pItem, const D2PropertyStrc* ptProperty)
+int ITEMMODS_ApplySocketCount(unsigned char, int, UNIT*, UNIT* pItem, const D2PropertyStrc* ptProperty)
 {
 #line 763 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
     D2_ASSERT(ptProperty);

@@ -4,7 +4,7 @@
 // (+0xA0), clamped to 1..3, for skills with the flag at 0x141D996D8; the first otherwise. -1 without a record.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
 // d2match: context Max
 template <typename T> __forceinline const T& Max(const T& a, const T& b) { return (a < b) ? b : a; }
@@ -25,15 +25,15 @@ struct D2SkillsTxt
 };
 
 extern const unsigned int gInTownMask;
-unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit);   // 0x00000001409F3830
+unsigned char UNITS_GetDataSet(const UNIT* pUnit);   // 0x00000001409F3830
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkillId);   // 0x000000014038E5C0
 int sub_00000001402141A0(unsigned char nDataSet);
 int sub_00000001402141E0(unsigned char nDataSet);
-D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc* pUnit, int nState);   // 0x0000000140911C30
+D2StatListStrc* STATLIST_GetStatListFromUnitAndState(UNIT* pUnit, int nState);   // 0x0000000140911C30
 int STATLIST_GetStatValue(unsigned char nDataFlag, D2StatListStrc* pStatList, int nStatId, unsigned short nLayer);   // 0x00000001409162E0
 
 // 0x0000000140E47DC0
-int sub_0000000140E47DC0(D2UnitStrc* pUnit, int nSkillId)
+int sub_0000000140E47DC0(UNIT* pUnit, int nSkillId)
 {
     const unsigned char nDataSet = UNITS_GetDataSet(pUnit);
     const D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(nDataSet, nSkillId);

@@ -5,7 +5,7 @@
 // (Release 140433D20) (StateListParams as in the verified 0x14051DE30), with the skill, level and cast id stats.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2StatListStrc;
 struct D2SkillStrc;
 
@@ -25,8 +25,8 @@ struct D2SkillsTxt
 
 struct StateListParams
 {
-    D2UnitStrc* pCaster;
-    D2UnitStrc* pTarget;
+    UNIT* pCaster;
+    UNIT* pTarget;
     int nSkillId;
     int nSkillLevel;
     int nDuration;
@@ -37,20 +37,20 @@ struct StateListParams
 };
 
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkillId);   // 0x000000014038E5C0
-D2SkillStrc* sub_00000001409DDB30(D2UnitStrc*, int, int);   // 0x00000001409DDB30
-int sub_0000000140E47DC0(D2UnitStrc* pUnit, int nSkillId);   // 0x0000000140E47DC0
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, int nCalc, int nSkillId, int nSkillLevel);   // 0x0000000140AE7590
+D2SkillStrc* sub_00000001409DDB30(UNIT*, int, int);   // 0x00000001409DDB30
+int sub_0000000140E47DC0(UNIT* pUnit, int nSkillId);   // 0x0000000140E47DC0
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, int nCalc, int nSkillId, int nSkillLevel);   // 0x0000000140AE7590
 int sub_00000001402141A0(unsigned char nDataSet);
-void sub_00000001404370B0(D2UnitStrc* pUnit, int nState, int nParam);
+void sub_00000001404370B0(UNIT* pUnit, int nState, int nParam);
 D2StatListStrc* sub_0000000140433D20(StateListParams*);
-void sub_0000000140574480(D2UnitStrc*, D2StatListStrc*, const D2SkillsTxt*, int, int);
+void sub_0000000140574480(UNIT*, D2StatListStrc*, const D2SkillsTxt*, int, int);
 void STATLIST_SetStatIfListIsValid(unsigned char, D2StatListStrc*, int, int, unsigned short);
-int GetUnitCastId(D2UnitStrc* pUnit);   // 0x00000001409F65F0
+int GetUnitCastId(UNIT* pUnit);   // 0x00000001409F65F0
 int sub_0000000140BF4DB0(unsigned char, D2StatListStrc*, int);   // 0x0000000140BF4DB0
-void sub_00000001403355A0(D2UnitStrc* pUnit, int nState, int bSet);
+void sub_00000001403355A0(UNIT* pUnit, int nState, int bSet);
 
 // 0x0000000140E4C320
-int sub_0000000140E4C320(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140E4C320(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(pGame->nDataSet, nSkillId);
     if (!pSkillsTxtRecord || !sub_00000001409DDB30(pUnit, nSkillId, 0) || sub_0000000140E47DC0(pUnit, nSkillId) <= 0)

@@ -4,7 +4,7 @@
 
 struct D2GameStrc;
 struct D2CombatStrc;
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int unk0x04;                            // 0x004
@@ -129,17 +129,17 @@ struct D2CombatStrc
     D2CombatStrc* pNext;                    // 0x198
 };
 
-int sub_00000001409FDE50(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x00000001409FDE50
-int sub_00000001409FE640(D2UnitStrc* pUnit);   // 0x00000001409FE640
-void UNITS_SetOverlay(D2UnitStrc* pUnit, int nOverlay);
-void SUNITDMG_ExecuteEvents(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int bMissile, D2DamageStrc* pDamage);   // 0x0000000140C1EED0
-void sub_000000014034FA40(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender);
-void Trigger(D2GameStrc* pGame, int nEvent, D2UnitStrc* pUnit, D2UnitStrc* pTarget, void* pDamage, DamageCallbackStorage* pCallback);
-void sub_000000014036AC60(D2GameStrc* pGame, D2UnitStrc* pTarget, D2UnitStrc* pAttacker, const D2DamageStrc* pDamage, int nStat);
-void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage);   // 0x0000000140C1F9A0
-void FreeCombat(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender);   // 0x0000000140C22DB0
+int sub_00000001409FDE50(UNIT* pUnit, UNIT* pTarget, int nFlags, int* pExtra);   // 0x00000001409FDE50
+int sub_00000001409FE640(UNIT* pUnit);   // 0x00000001409FE640
+void UNITS_SetOverlay(UNIT* pUnit, int nOverlay);
+void SUNITDMG_ExecuteEvents(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, int bMissile, D2DamageStrc* pDamage);   // 0x0000000140C1EED0
+void sub_000000014034FA40(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender);
+void Trigger(D2GameStrc* pGame, int nEvent, UNIT* pUnit, UNIT* pTarget, void* pDamage, DamageCallbackStorage* pCallback);
+void sub_000000014036AC60(D2GameStrc* pGame, UNIT* pTarget, UNIT* pAttacker, const D2DamageStrc* pDamage, int nStat);
+void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, D2DamageStrc* pDamage);   // 0x0000000140C1F9A0
+void FreeCombat(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender);   // 0x0000000140C22DB0
 
-inline bool UNITS_IsDying(const D2UnitStrc* pUnit)
+inline bool UNITS_IsDying(const UNIT* pUnit)
 {
     if (pUnit->dwUnitType == 2)
         return false;
@@ -154,7 +154,7 @@ inline bool UNITS_IsDying(const D2UnitStrc* pUnit)
 
 // Lands the hit the attacker has waiting for this defender: tells whether it hit.
 // 0x0000000140C1E780
-bool sub_0000000140C1E780(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nFlags, bool bKnockback)
+bool sub_0000000140C1E780(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, int nFlags, bool bKnockback)
 {
     bool bHit = false;
     if (!pAttacker || !pDefender)

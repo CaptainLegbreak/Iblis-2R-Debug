@@ -1,6 +1,6 @@
 // Sets the byte at +0x34 (quantity) of the unit's used skill, when it has one.
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2SkillStrc
 {
@@ -8,10 +8,10 @@ struct D2SkillStrc
     unsigned char quantity;                          // +0x34
 };
 
-D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc* pUnit);   // 0x00000001409F64E0
+D2SkillStrc* UNITS_GetUsedSkill(UNIT* pUnit);   // 0x00000001409F64E0
 
 // 0x000000014072E5F0
-void sub_000000014072E5F0(D2UnitStrc* pUnit)
+void sub_000000014072E5F0(UNIT* pUnit)
 {
     if (D2SkillStrc* pSkill = UNITS_GetUsedSkill(pUnit))
     {

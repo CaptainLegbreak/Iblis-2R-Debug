@@ -1,11 +1,11 @@
 // AiBaal.cpp: unit callback; counts the other units whose mode is neither 0 (death) nor 12 (dead).
 
-struct D2UnitStrc;
+struct UNIT;
 
-unsigned int UNITS_GetUnitMode(const D2UnitStrc* pUnit);   // 0x00000001409F3EF0
+unsigned int UNITS_GetUnitMode(const UNIT* pUnit);   // 0x00000001409F3EF0
 
 // 0x0000000140EB6EC0
-void sub_0000000140EB6EC0(D2UnitStrc* pUnit, D2UnitStrc* pSelf, int* pCount)
+void sub_0000000140EB6EC0(UNIT* pUnit, UNIT* pSelf, int* pCount)
 {
     if (pUnit != pSelf)
     {

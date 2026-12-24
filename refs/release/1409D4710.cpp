@@ -6,7 +6,7 @@
 
 typedef unsigned long long size_t;
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2SkillsTxt
 {
@@ -38,16 +38,16 @@ struct D2DataTablesStrc
     size_t nSkillRecords;                    // +0x11B8
 };
 
-D2SkillListStrc* UNITS_GetSkillList(D2UnitStrc* pUnit);   // 0x00000001409F5D10
-unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit);   // 0x00000001409F3830
-int UNITS_GetUnitClassId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
+D2SkillListStrc* UNITS_GetSkillList(UNIT* pUnit);   // 0x00000001409F5D10
+unsigned char UNITS_GetDataSet(const UNIT* pUnit);   // 0x00000001409F3830
+int UNITS_GetUnitClassId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
 const D2CharStatsTxt* DATATBLS_GetCharStatsTxtRecord(unsigned char nDataSet, int nClassId);
-void SKILLS_AddSkill(D2UnitStrc* pUnit, int nSkillId);
+void SKILLS_AddSkill(UNIT* pUnit, int nSkillId);
 const D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nDataSet);   // 0x0000000143C68780
-D2SkillStrc* UNITS_GetLeftSkill(D2UnitStrc* hUnit);   // 0x00000001409F6420
-D2SkillStrc* UNITS_GetRightSkill(D2UnitStrc* hUnit);   // 0x00000001409F6480
-void SKILLS_SetLeftActiveSkill(D2UnitStrc* pUnit, int nSkillId, unsigned int nOwnerGUID);   // 0x00000001409D52D0
-void SKILLS_SetRightActiveSkill(D2UnitStrc* pUnit, int nSkillId, unsigned int nOwnerGUID);   // 0x00000001409D53C0
+D2SkillStrc* UNITS_GetLeftSkill(UNIT* hUnit);   // 0x00000001409F6420
+D2SkillStrc* UNITS_GetRightSkill(UNIT* hUnit);   // 0x00000001409F6480
+void SKILLS_SetLeftActiveSkill(UNIT* pUnit, int nSkillId, unsigned int nOwnerGUID);   // 0x00000001409D52D0
+void SKILLS_SetRightActiveSkill(UNIT* pUnit, int nSkillId, unsigned int nOwnerGUID);   // 0x00000001409D53C0
 
 template <class T, class U>
 static __forceinline T NarrowCount(U nValue)
@@ -58,7 +58,7 @@ static __forceinline T NarrowCount(U nValue)
 }
 
 
-D2SkillStrc* SKILLS_GetSkillById(D2UnitStrc* pUnit, int nSkillId, int nOwnerGUID)
+D2SkillStrc* SKILLS_GetSkillById(UNIT* pUnit, int nSkillId, int nOwnerGUID)
 {
     D2SkillListStrc* pSkillList = UNITS_GetSkillList(pUnit);
     D2_ASSERT(pSkillList);
@@ -73,7 +73,7 @@ D2SkillStrc* SKILLS_GetSkillById(D2UnitStrc* pUnit, int nSkillId, int nOwnerGUID
 }
 
 // 0x00000001409D4710
-void SKILLS_InitSkillList(D2UnitStrc* pUnit)
+void SKILLS_InitSkillList(UNIT* pUnit)
 {
     if (!SKILLS_GetSkillById(pUnit, 0, -1))
     {

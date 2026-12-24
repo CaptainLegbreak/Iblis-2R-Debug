@@ -15,7 +15,7 @@ struct D2StaticPathStrc
     int nY;                                            // +0x14
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     unsigned int dwUnitType;                           // +0x00
     unsigned char pad0004[0x34];
@@ -45,9 +45,9 @@ struct D2MissilesTxt
 struct D2MissileStrc
 {
     unsigned int dwFlags;
-    D2UnitStrc* pOwner;
-    D2UnitStrc* pOrigin;
-    D2UnitStrc* pTarget;
+    UNIT* pOwner;
+    UNIT* pOrigin;
+    UNIT* pTarget;
     int nMissile;
     int nX;
     int nY;
@@ -66,17 +66,17 @@ struct D2MissileStrc
     int nUnk90;                                    // +0x90
 };
 
-int UNITS_GetUnitClassId(D2UnitStrc* hPath, const char*, int);   // 0x00000001409F3E10
+int UNITS_GetUnitClassId(UNIT* hPath, const char*, int);   // 0x00000001409F3E10
 const D2MissilesTxt* DATATBLS_GetMissilesTxtRecord(unsigned int nDataSet, int nId);
-D2UnitStrc* SUNIT_GetOwner(D2GameStrc* pGame, D2UnitStrc* hPath);   // 0x0000000140C99D50
-int sub_0000000140AF0260(D2UnitStrc* pMissile);   // 0x0000000140AF0260
-int sub_0000000140AF0030(D2UnitStrc* pMissile);   // 0x0000000140AF0030
-int GetUnitCastId(D2UnitStrc* pMissile);   // 0x00000001409F65F0
-D2UnitStrc* sub_0000000140DDB8E0(D2GameStrc*, D2MissileStrc*); // 0x0000000140DDB8E0
+UNIT* SUNIT_GetOwner(D2GameStrc* pGame, UNIT* hPath);   // 0x0000000140C99D50
+int sub_0000000140AF0260(UNIT* pMissile);   // 0x0000000140AF0260
+int sub_0000000140AF0030(UNIT* pMissile);   // 0x0000000140AF0030
+int GetUnitCastId(UNIT* pMissile);   // 0x00000001409F65F0
+UNIT* sub_0000000140DDB8E0(D2GameStrc*, D2MissileStrc*); // 0x0000000140DDB8E0
 int PATH_GetXPosition(D2DynamicPathStrc* pPath);
 int PATH_GetYPosition(D2DynamicPathStrc* pPath);
 
-inline int UNITS_GetClientX(const D2UnitStrc* hPath)
+inline int UNITS_GetClientX(const UNIT* hPath)
 {
 #line 1540 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
     D2_ASSERT(hPath);
@@ -91,7 +91,7 @@ inline int UNITS_GetClientX(const D2UnitStrc* hPath)
     }
 }
 
-inline int UNITS_GetClientY(const D2UnitStrc* hPath)
+inline int UNITS_GetClientY(const UNIT* hPath)
 {
     D2_ASSERT(hPath);
     switch (static_cast<int>(hPath->dwUnitType))
@@ -105,16 +105,16 @@ inline int UNITS_GetClientY(const D2UnitStrc* hPath)
     }
 }
 
-D2DynamicPathStrc* sub_00000001409F41F0(D2UnitStrc* hPath);   // 0x00000001409F41F0
+D2DynamicPathStrc* sub_00000001409F41F0(UNIT* hPath);   // 0x00000001409F41F0
 int sub_0000000140381810(D2DynamicPathStrc* pPath);
-int sub_0000000140AF1F60(D2UnitStrc* pMissile);   // 0x0000000140AF1F60
-void sub_00000001403BD8A0(D2UnitStrc* pMissile, int nStep);
-int sub_0000000140C30D70(D2GameStrc* pGame, D2UnitStrc* pMissile);   // 0x0000000140C30D70
+int sub_0000000140AF1F60(UNIT* pMissile);   // 0x0000000140AF1F60
+void sub_00000001403BD8A0(UNIT* pMissile, int nStep);
+int sub_0000000140C30D70(D2GameStrc* pGame, UNIT* pMissile);   // 0x0000000140C30D70
 
 // 0x0000000140C34180
-int MISSMODE_SrvDo06_MoltenBoulder_FireWallMaker(D2GameStrc* pGame, D2UnitStrc* pMissile)
+int MISSMODE_SrvDo06_MoltenBoulder_FireWallMaker(D2GameStrc* pGame, UNIT* pMissile)
 {
-    D2UnitStrc* pOwner = SUNIT_GetOwner(pGame, pMissile);
+    UNIT* pOwner = SUNIT_GetOwner(pGame, pMissile);
     if (!pOwner)
     {
         return 2;
@@ -149,7 +149,7 @@ int MISSMODE_SrvDo06_MoltenBoulder_FireWallMaker(D2GameStrc* pGame, D2UnitStrc* 
         missileParams.nMissile = pMissilesTxtRecord->wSubMissile[0];
         missileParams.nTargetX = nX;
         missileParams.nTargetY = nY;
-        D2UnitStrc* pSubMissile = sub_0000000140DDB8E0(pGame, &missileParams);
+        UNIT* pSubMissile = sub_0000000140DDB8E0(pGame, &missileParams);
         if (pSubMissile)
         {
             sub_00000001403BD8A0(pSubMissile, sub_0000000140AF1F60(pMissile));

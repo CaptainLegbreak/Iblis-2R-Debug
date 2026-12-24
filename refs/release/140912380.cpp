@@ -37,7 +37,7 @@ struct D2TimerArgStrc;
 struct D2UnitEventStrc;
 struct D2UnitGfxDataStrc;
 struct D2UnitPacketListStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2OpStatDataStrc
 {
@@ -97,7 +97,7 @@ struct D2ItemStatCostTxt
     unsigned char pad0x13E[2];
     int nStuff;
 };
-typedef void (* StatListRemoveFunc)(D2UnitStrc* hUnit, int nState, D2StatListStrc* pStatList);
+typedef void (* StatListRemoveFunc)(UNIT* hUnit, int nState, D2StatListStrc* pStatList);
 struct D2StatsArrayStrc
 {
     D2StatStrc* pStat;
@@ -106,7 +106,7 @@ struct D2StatsArrayStrc
 };
 struct D2StatListStrc
 {
-    D2UnitStrc* hUnit;
+    UNIT* hUnit;
     int dwOwnerType;
     int dwOwnerId;
     unsigned int dwFlags;
@@ -130,12 +130,12 @@ struct D2ModStatsArrayStrc
     short nStatCount;
     short nCapacity;
 };
-typedef void (* StatListValueChangeFunc)(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* hUnit, int nLayer_StatId, int nPreviousValue, int nNewValue);
+typedef void (* StatListValueChangeFunc)(D2GameStrc* pGame, UNIT* pOwner, UNIT* hUnit, int nLayer_StatId, int nPreviousValue, int nNewValue);
 struct D2StatListExStrc : public D2StatListStrc
 {
     D2StatListStrc* pMyLastList;
     D2StatListStrc* pMyStats;
-    D2UnitStrc* pOwner;
+    UNIT* pOwner;
     D2StatsArrayStrc FullStats;
     D2ModStatsArrayStrc ModStats;
     unsigned int* StatFlags;
@@ -151,7 +151,7 @@ union D2SeedStrc
     };
     unsigned __int64 lSeed;
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;
     int dwClassId;
@@ -204,7 +204,7 @@ struct D2UnitStrc
             unsigned char nInteract;
             unsigned char unk0x6D;
             unsigned short nUpdateType;
-            D2UnitStrc* pUpdateUnit;
+            UNIT* pUpdateUnit;
             D2QuestChainStrc* pQuestEventList;
             unsigned char bSparkChest;
             D2TimerArgStrc* pTimerArg;
@@ -251,9 +251,9 @@ struct D2UnitStrc
         D2PacketListStrc* pPacketList;
     };
     D2EventTimerStrc* pTimer;
-    D2UnitStrc* pChangeNextUnit;
-    D2UnitStrc* pListNext;
-    D2UnitStrc* ptRoomNext;
+    UNIT* pChangeNextUnit;
+    UNIT* pListNext;
+    UNIT* ptRoomNext;
     D2UnitPacketListStrc* pMsgFirst;
     D2UnitPacketListStrc* pMsgLast;
 };
@@ -261,14 +261,14 @@ struct D2UnitStrc
 #define STAT_MAKE(nStatId, nLayer) (((nStatId) << STAT_SHIFT) + (nLayer))
 #define STAT_SHIFT 16
 
-unsigned char UNITS_GetDataSet(const D2UnitStrc* hUnit);   // 0x00000001409F3830
-D2StatListExStrc* UNITS_GetStatListEx(D2UnitStrc* hUnit);   // 0x00000001409F4E40
+unsigned char UNITS_GetDataSet(const UNIT* hUnit);   // 0x00000001409F3830
+D2StatListExStrc* UNITS_GetStatListEx(UNIT* hUnit);   // 0x00000001409F4E40
 D2ItemStatCostTxt* ITEMS_GetItemStatCostTxtRecord(unsigned char nDataFlag, int nStatId);
 int STATLIST_GetTotalStat(D2StatListStrc* pStatList, int nLayer_StatId, D2ItemStatCostTxt* ptData);
 
 
 // 0x0000000140912380
-int STATLIST_UnitGetStatValue(D2UnitStrc* hUnit, int nStatId, unsigned short nLayer)
+int STATLIST_UnitGetStatValue(UNIT* hUnit, int nStatId, unsigned short nLayer)
 {
 #line 2088 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
     D2_ASSERT(hUnit);

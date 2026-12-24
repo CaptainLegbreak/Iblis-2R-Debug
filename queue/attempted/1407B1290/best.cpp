@@ -2,11 +2,11 @@
 // 0x0000000140A6B450 accepts it for the object at 0x142A98C98.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
-D2UnitStrc* sub_000000014039C750_FindUnit(int nUnitId, int nUnitType);   // 0x000000014039C750
-int sub_0000000140A6B450(void* pObject, D2UnitStrc* pItem);   // 0x0000000140A6B450
-extern D2UnitStrc* g_0000000149E8DDE8;   // 0x0000000149E8DDE8
+UNIT* sub_000000014039C750_FindUnit(int nUnitId, int nUnitType);   // 0x000000014039C750
+int sub_0000000140A6B450(void* pObject, UNIT* pItem);   // 0x0000000140A6B450
+extern UNIT* g_0000000149E8DDE8;   // 0x0000000149E8DDE8
 extern int g_0000000149E8DDF8;   // 0x0000000149E8DDF8
 extern void* g_0000000149E8DE08;   // 0x0000000149E8DE08
 

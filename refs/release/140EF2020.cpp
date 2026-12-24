@@ -29,7 +29,7 @@ struct D2PathStrc
     unsigned short nYOffset;                // 0x04
     unsigned short nYPos;                   // 0x06
     char unk0x08[0x70 - 0x8];
-    struct D2UnitStrc* pTargetUnit;         // 0x70
+    struct UNIT* pTargetUnit;         // 0x70
 };
 struct D2SkillListStrc
 {
@@ -37,7 +37,7 @@ struct D2SkillListStrc
     void* pLeftSkill;                       // 0x08
     void* pRightSkill;                      // 0x10
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
@@ -79,7 +79,7 @@ struct D2AiTickParamStrc
 {
     D2AiControlStrc* pAiControl;            // 0x00
     char unk0x08[0x10 - 0x8];
-    D2UnitStrc* pTarget;                    // 0x10
+    UNIT* pTarget;                    // 0x10
     char unk0x18[0x20 - 0x18];
     int nTargetDistance;                    // 0x20
     int bCombat;                            // 0x24
@@ -87,11 +87,11 @@ struct D2AiTickParamStrc
     char unk0x30[0x3C - 0x30];
     unsigned char nDifficulty;              // 0x3C
 };
-void sub_00000001403D47E0(D2GameStrc* game, D2UnitStrc* unit, int delay);
+void sub_00000001403D47E0(D2GameStrc* game, UNIT* unit, int delay);
 struct Game;
 struct Unit;
 int AITACTICS_UseSkill(Game* pGame, Unit* pUnit, unsigned char nMode, int nSkill, Unit* pTarget, int nX, int nY, unsigned char bFlag);   // 0x0000000140CC7D20
-inline void AITACTICS_UseSkill_Inline(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nMode, int nSkillId, D2UnitStrc* pTarget, int nX, int nY)
+inline void AITACTICS_UseSkill_Inline(D2GameStrc* pGame, UNIT* pUnit, unsigned char nMode, int nSkillId, UNIT* pTarget, int nX, int nY)
 {
     AITACTICS_UseSkill((Game*)pGame, (Unit*)pUnit, nMode, nSkillId, (Unit*)pTarget, nX, nY, 0);
 }
@@ -112,7 +112,7 @@ inline int PATH_GetYPosition(D2PathStrc* pPath)
     D2_ASSERT(pPath);
     return pPath->nYPos;
 }
-inline int CLIENTS_GetUnitX(D2UnitStrc* pUnit)
+inline int CLIENTS_GetUnitX(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -126,7 +126,7 @@ inline int CLIENTS_GetUnitX(D2UnitStrc* pUnit)
         return 0;
     }
 }
-inline int CLIENTS_GetUnitY(D2UnitStrc* pUnit)
+inline int CLIENTS_GetUnitY(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -159,12 +159,12 @@ struct D2DrlgRoomStrc
     char unk0x00[0x50];
     unsigned int dwFlags;                   // 0x50
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
     char unk0x00[0x18];
     D2DrlgRoomStrc* data;                   // 0x18
 };
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
 struct D2StatListStrc
 {
     char unk0x00[0x1C];
@@ -199,7 +199,7 @@ __forceinline unsigned int* StateBits(D2StatListStrc* pStats)
 {
     return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xAF0);
 }
-__forceinline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
+__forceinline int STATES_CheckState(UNIT* pUnit, int nState)
 {
     if (!pUnit)
         return 0;
@@ -240,7 +240,7 @@ inline int QUESTS_IsReady(D2GameStrc* pGame)
         return 0;
     return QUESTS_GetQuestData(pGame, 35)->nMonsterId == 0;
 }
-inline void DUNGEON_SetRoomFlag(D2ActiveRoomStrc* pRoom)
+inline void DUNGEON_SetRoomFlag(ROOM* pRoom)
 {
     if (pRoom)
         pRoom->data->dwFlags |= 0x400000;
@@ -248,7 +248,7 @@ inline void DUNGEON_SetRoomFlag(D2ActiveRoomStrc* pRoom)
 
 // Uses skill 302 where it stands and marks its room, once quest 35 allows it and the unit lacks state 146; otherwise stalls.
 // 0x0000000140EF2020
-void sub_0000000140EF2020(D2GameStrc* pGame, D2UnitStrc* pUnit)
+void sub_0000000140EF2020(D2GameStrc* pGame, UNIT* pUnit)
 {
     if (!QUESTS_IsReady(pGame) || STATES_CheckState(pUnit, 146))
     {

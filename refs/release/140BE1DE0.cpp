@@ -6,7 +6,7 @@ struct D2PlayerDataStrc
     char unk0x00[0xA0];
     int nValueA0;                           // 0xA0
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char unk0x04[0x10 - 0x04];
@@ -15,7 +15,7 @@ struct D2UnitStrc
 
 // Returns the value at +0xA0 of a player unit's player data, halting when the unit is missing, not a player or has no player data.
 // 0x0000000140BE1DE0
-int sub_0000000140BE1DE0(D2UnitStrc* hPlayer)
+int sub_0000000140BE1DE0(UNIT* hPlayer)
 {
 #line 645 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
     D2_ASSERT(hPlayer);

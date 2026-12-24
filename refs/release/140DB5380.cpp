@@ -10,7 +10,7 @@ struct D2PlayerDataStrc
     char unk0x00[0xF0];
     D2ClientStrc* pClient;                  // 0xF0
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char unk0x04[0x0C];
@@ -25,7 +25,7 @@ struct Context_1403BE860
 {
     char unk0x00[0x08];
     Object_1403BE860* pObject;              // 0x08
-    D2UnitStrc* pPlayer;                    // 0x10
+    UNIT* pPlayer;                    // 0x10
 };
 struct Packet_1403BE860
 {
@@ -49,7 +49,7 @@ struct IEventSink_140313930
 extern char g_0000000141915830[];
 void sub_0000000140C7C650(D2ClientStrc* pClient);   // 0x0000000140C7C650
 
-inline void SendToClient(D2UnitStrc* pUnit, const char* pData, int nSize)
+inline void SendToClient(UNIT* pUnit, const char* pData, int nSize)
 {
     if (!pUnit || pUnit->dwUnitType != 0)
         return;
@@ -67,7 +67,7 @@ int sub_0000000140DB5380(Context_1403BE860* pContext)
 {
     if (pContext->pObject && pContext->pObject->nState)
         return 0;
-    D2UnitStrc* pPlayer = pContext->pPlayer;
+    UNIT* pPlayer = pContext->pPlayer;
     if (pPlayer && pPlayer->dwUnitType == 0)
     {
         Packet_1403BE860 tPacket;

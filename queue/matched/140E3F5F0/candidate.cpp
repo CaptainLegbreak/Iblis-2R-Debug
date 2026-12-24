@@ -1,7 +1,7 @@
 // 0x0000000140E3F5F0  Source/D2Game/Skills/SkillBar.cpp
 // Server skill do function 74 (Iblis-Codex SKILLS_SrvDo074_DoubleThrow): throws the weapon's missile and gives it
 // the skill's damage percentage and to-hit bonus. Adapted from Iblis-Codex; D2R passes the cast id.
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2GameStrc
 {
@@ -16,19 +16,19 @@ struct D2SkillsTxt
 };
 
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
-D2UnitStrc* sub_0000000140BE2AC0(D2UnitStrc* pUnit);   // 0x0000000140BE2AC0
-int ITEMS_GetMissileType(D2UnitStrc* pItem);   // 0x0000000140A43BA0
+UNIT* sub_0000000140BE2AC0(UNIT* pUnit);   // 0x0000000140BE2AC0
+int ITEMS_GetMissileType(UNIT* pItem);   // 0x0000000140A43BA0
 int sub_0000000140639C30_GetMissilesTxtCount(unsigned char nDataSet);   // 0x0000000140639C30
-int ITEMS_CheckItemTypeId(D2UnitStrc* pUnit, int nTargetType);   // 0x0000000140A411A0
-int GetUnitCastId(D2UnitStrc* pMissile);   // 0x00000001409F65F0
-D2UnitStrc* sub_0000000140BF1240(D2GameStrc* pGame, int nMissileId, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nCastId, int nArg7, int nArg8, int nArg9, int nArg10, int nArg11);   // 0x0000000140BF1240
-D2UnitStrc* sub_0000000140BF0E50(D2GameStrc* pGame, int nMissileId, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nCastId, int nArg7, int nArg8, int nArg9, int nArg10, int nArg11);   // 0x0000000140BF0E50
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nSkillLevel);   // 0x0000000140AE7590
-int sub_00000001409D8060(D2UnitStrc* pUnit, D2UnitStrc* pItem, int nArg3, int nArg4, void* pArg5);   // 0x00000001409D8060
-void sub_0000000140912830(D2UnitStrc* pUnit, int nStatId, int nValue, int nLayer);   // 0x0000000140912830
+int ITEMS_CheckItemTypeId(UNIT* pUnit, int nTargetType);   // 0x0000000140A411A0
+int GetUnitCastId(UNIT* pMissile);   // 0x00000001409F65F0
+UNIT* sub_0000000140BF1240(D2GameStrc* pGame, int nMissileId, UNIT* pUnit, int nSkillId, int nSkillLevel, int nCastId, int nArg7, int nArg8, int nArg9, int nArg10, int nArg11);   // 0x0000000140BF1240
+UNIT* sub_0000000140BF0E50(D2GameStrc* pGame, int nMissileId, UNIT* pUnit, int nSkillId, int nSkillLevel, int nCastId, int nArg7, int nArg8, int nArg9, int nArg10, int nArg11);   // 0x0000000140BF0E50
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nSkillLevel);   // 0x0000000140AE7590
+int sub_00000001409D8060(UNIT* pUnit, UNIT* pItem, int nArg3, int nArg4, void* pArg5);   // 0x00000001409D8060
+void sub_0000000140912830(UNIT* pUnit, int nStatId, int nValue, int nLayer);   // 0x0000000140912830
 
 // 0x0000000140E3F5F0
-int SKILLS_SrvDo074_DoubleThrow(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo074_DoubleThrow(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(pGame->nDataSet, nSkillId);
     if (!pSkillsTxtRecord)
@@ -36,7 +36,7 @@ int SKILLS_SrvDo074_DoubleThrow(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill
         return 0;
     }
 
-    D2UnitStrc* pItem = sub_0000000140BE2AC0(pUnit);
+    UNIT* pItem = sub_0000000140BE2AC0(pUnit);
     if (!pItem)
     {
         return 0;
@@ -48,7 +48,7 @@ int SKILLS_SrvDo074_DoubleThrow(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill
         return 0;
     }
 
-    D2UnitStrc* pMissile;
+    UNIT* pMissile;
     if (ITEMS_CheckItemTypeId(pItem, 38))
     {
         pMissile = sub_0000000140BF1240(pGame, nMissileId, pUnit, nSkillId, nSkillLevel, GetUnitCastId(pUnit), 0, 0, 0, 0, 1);

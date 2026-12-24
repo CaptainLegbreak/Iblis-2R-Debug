@@ -21,7 +21,7 @@ using Size = unsigned long long;
 bool D2_ReportDetailedAssert(D2DetailedAssertSite* pSite);   // 0x0000000140335770
 bool D2_ReportSizeComparison(D2DetailedAssertSite* pSite, const Size* pValue, const Size* pSize);
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2GameStrc
 {
@@ -88,8 +88,8 @@ struct D2MonStatsTxt
 struct D2ModeChangeStrc
 {
     int nMode;                                       // +0x00
-    D2UnitStrc* pUnit;                               // +0x08
-    D2UnitStrc* pTargetUnit;                         // +0x10
+    UNIT* pUnit;                               // +0x08
+    UNIT* pTargetUnit;                         // +0x10
     int nX;                                          // +0x18
     int nY;                                          // +0x1C
     long long nUnk20;                                // +0x20
@@ -97,38 +97,38 @@ struct D2ModeChangeStrc
 };
 
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
-D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc* pUnit);   // 0x00000001409F64E0
-D2DynamicPathStrc* sub_00000001409F41F0(D2UnitStrc* pUnit);   // 0x00000001409F41F0
-D2UnitStrc* SKILLS_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
-int sub_000000014034A7D0(D2UnitStrc* pUnit, D2UnitStrc* pTarget);
-int sub_00000001409FDE50(D2UnitStrc*, D2UnitStrc*, int, int);   // 0x00000001409FDE50
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
-int SKILLS_StartBasicAttack(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* hTarget);   // 0x0000000140BF72E0
-void SUNIT_SetCombatMode(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode);
+D2SkillStrc* UNITS_GetUsedSkill(UNIT* pUnit);   // 0x00000001409F64E0
+D2DynamicPathStrc* sub_00000001409F41F0(UNIT* pUnit);   // 0x00000001409F41F0
+UNIT* SKILLS_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
+int sub_000000014034A7D0(UNIT* pUnit, UNIT* pTarget);
+int sub_00000001409FDE50(UNIT*, UNIT*, int, int);   // 0x00000001409FDE50
+int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
+int SKILLS_StartBasicAttack(D2GameStrc* pGame, UNIT* pUnit, UNIT* hTarget);   // 0x0000000140BF72E0
+void SUNIT_SetCombatMode(D2GameStrc* pGame, UNIT* pUnit, int nMode);
 struct D2UnitGUIDStrc
 {
     int nValue;
 };
 
-void sub_00000001409F6540(D2UnitStrc* pUnit, D2SkillStrc* hSkill, D2UnitGUIDStrc tOwnerGUID);   // 0x00000001409F6540
-int sub_00000001403A8EA0(D2UnitStrc* pUnit);   // 0x00000001403A8EA0
+void sub_00000001409F6540(UNIT* pUnit, D2SkillStrc* hSkill, D2UnitGUIDStrc tOwnerGUID);   // 0x00000001409F6540
+int sub_00000001403A8EA0(UNIT* pUnit);   // 0x00000001403A8EA0
 short sub_0000000140105470(unsigned char nDataSet, int nMonsterId);
-void sub_0000000140C16DB0_InitModeEvent(D2UnitStrc* pUnit, int nMode, D2ModeChangeStrc* pEvent);   // 0x0000000140C16DB0
+void sub_0000000140C16DB0_InitModeEvent(UNIT* pUnit, int nMode, D2ModeChangeStrc* pEvent);   // 0x0000000140C16DB0
 int sub_0000000140C16F40(D2GameStrc* pGame, D2ModeChangeStrc* pModeChange, int bClearUsedSkill);   // 0x0000000140C16F40
-int STATES_CheckState(D2UnitStrc* pUnit, int nState);   // 0x00000001409D1C80
-int UNITS_GetUnitId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
-int UNITS_GetUnitClassId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
+int STATES_CheckState(UNIT* pUnit, int nState);   // 0x00000001409D1C80
+int UNITS_GetUnitId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
+int UNITS_GetUnitClassId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
 D2DataTables* DATATBLS_GetDataTables(unsigned char nDataFlag);   // 0x0000000143C68780
 const D2MonStatsTxt* DATATBLS_GetMonStatsTxtRecord(unsigned char nDataSet, int nClassId);   // 0x00000001403A85A0
 void sub_0000000140341830(D2DynamicPathStrc* pPath);
 void sub_0000000140342860(D2DynamicPathStrc* pPath, unsigned char nDistance);
-int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
 void PATH_SetVelocity(D2DynamicPathStrc* pPath, int nVelocity, const char* szFile, int nLine);
 void sub_0000000140342A70(D2DynamicPathStrc* pPath, int nType);
-void sub_0000000140340E70(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, int nParam1, int nParam2);
+void sub_0000000140340E70(D2DynamicPathStrc* pPath, UNIT* pUnit, int nParam1, int nParam2);
 void SKILLS_SetFlags(D2SkillStrc* ptSkill, int nValue);
-void STATES_ToggleState(D2UnitStrc* pUnit, int nState, int bSet);   // 0x00000001409D1BD0
+void STATES_ToggleState(UNIT* pUnit, int nState, int bSet);   // 0x00000001409D1BD0
 
 __forceinline const D2CharStatsTxt* DATATBLS_GetCharStatsTxtRecord(unsigned char nDataFlag, int nClass)
 {
@@ -169,7 +169,7 @@ static __forceinline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nD
 }
 
 // 0x0000000140E37610
-int SKILLS_SrvSt31_Charge(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvSt31_Charge(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(pGame->nDataSet, nSkillId);
     if (!pSkillsTxtRecord)
@@ -191,13 +191,13 @@ int SKILLS_SrvSt31_Charge(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, in
         return 0;
     }
 
-    D2UnitStrc* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
     const int nReach = sub_000000014034A7D0(pUnit, pTarget);
     if (pTarget)
     {
         if (sub_00000001409FDE50(pUnit, pTarget, nReach, 0))
         {
-            if (UNITS_GetUnitType(pUnit) == 0)
+            if (UnitGetType(pUnit) == 0)
             {
                 return SKILLS_StartBasicAttack(pGame, pUnit, pTarget);
             }
@@ -216,7 +216,7 @@ int SKILLS_SrvSt31_Charge(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, in
 
     if (pTarget && !STATES_CheckState(pTarget, 54))
     {
-        hSkill->nTargetType = UNITS_GetUnitType(pTarget);
+        hSkill->nTargetType = UnitGetType(pTarget);
         hSkill->nTargetGUID = UNITS_GetUnitId(pTarget, __FILE__, __LINE__);
     }
     else
@@ -227,7 +227,7 @@ int SKILLS_SrvSt31_Charge(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, in
 
     hSkill->nParam2 = 7;
     int nVelocity = 256;
-    if (UNITS_GetUnitType(pUnit) == 0)
+    if (UnitGetType(pUnit) == 0)
     {
         const D2CharStatsTxt* pRecord = DATATBLS_GetCharStatsTxtRecord(pGame->nDataSet, UNITS_GetUnitClassId(pUnit, __FILE__, __LINE__));
         if (pRecord)

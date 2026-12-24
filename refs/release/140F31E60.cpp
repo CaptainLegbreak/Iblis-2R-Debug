@@ -1,20 +1,20 @@
 // Starting point from Iblis-2R, Release 0x1403EB4C0 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2QuestInfoStrc;
 struct D2GameStrc
 {
     char p00[0x21D8];
     D2QuestInfoStrc* pQuestControl;         // 0x21D8
     char p21E0[0x50];
-    D2UnitStrc* pPlayerList[128];          // 0x2230
-    D2UnitStrc* pMonsterList[128];         // 0x2630
-    D2UnitStrc* pObjectList[128];          // 0x2A30
-    D2UnitStrc* pItemList[128];            // 0x2E30
-    D2UnitStrc* pMissileList[128];         // 0x3230
+    UNIT* pPlayerList[128];          // 0x2230
+    UNIT* pMonsterList[128];         // 0x2630
+    UNIT* pObjectList[128];          // 0x2A30
+    UNIT* pItemList[128];            // 0x2E30
+    UNIT* pMissileList[128];         // 0x3230
 };
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2BitBufferStrc { unsigned char* pData; };
 struct D2QuestDataStrc
 {
@@ -37,7 +37,7 @@ struct SpawnPoint
 {
     D2GameStrc* pGame;                      // 0x00
     void* pUnk08;                           // 0x08
-    D2ActiveRoomStrc* pRoom;                // 0x10
+    ROOM* pRoom;                // 0x10
     char p18[0x10];
     int nX;                                 // 0x28
     int nY;                                 // 0x2C
@@ -45,7 +45,7 @@ struct SpawnPoint
 struct SpawnArgs_1403E4640
 {
     D2GameStrc* pGame;                      // 0x00
-    D2ActiveRoomStrc* pRoom;                // 0x08
+    ROOM* pRoom;                // 0x08
     void* p10;                              // 0x10
     int n18;                                // 0x18
     int n1C;                                // 0x1C
@@ -56,22 +56,22 @@ struct SpawnArgs_1403E4640
     unsigned short n30;                     // 0x30
     void* p38;                              // 0x38
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
     unsigned int id;                        // 0x008
     char p0C[0x14C];
-    D2UnitStrc* pListNext;                  // 0x158
+    UNIT* pListNext;                  // 0x158
 };
 int sub_0000000140B3BAC0(D2BitBufferStrc* pBits, int nRow, int nColumn);   // 0x0000000140B3BAC0
 void* Spawn(SpawnArgs_1403E4640* pArgs);   // 0x0000000140CA6820
-static __declspec(noinline) D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
+static __declspec(noinline) UNIT** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
 
 // The verified bucket lookup, kept here so the compiler sees which registers it leaves alone, as the original's
 // whole-program build did.
 
-static D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
+static UNIT** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
 {
     switch (nUnitType)
     {
@@ -89,13 +89,13 @@ static D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsig
     return nullptr;
 }
 
-inline D2UnitStrc* FindUnit(D2GameStrc* pGame, int nUnitType, unsigned int nUnitId)
+inline UNIT* FindUnit(D2GameStrc* pGame, int nUnitType, unsigned int nUnitId)
 {
     D2_ASSERT(pGame);
-    D2UnitStrc** ppList = sub_000000014032BC10(nUnitType, pGame, nUnitId);
+    UNIT** ppList = sub_000000014032BC10(nUnitType, pGame, nUnitId);
     if (!ppList)
         return nullptr;
-    for (D2UnitStrc* pUnit = *ppList; pUnit; pUnit = pUnit->pListNext)
+    for (UNIT* pUnit = *ppList; pUnit; pUnit = pUnit->pListNext)
         if (pUnit->id == nUnitId)
             return pUnit;
     return nullptr;
@@ -117,7 +117,7 @@ inline int GetGlobalState(D2GameStrc* pGame, int nQuest, int nState)
     return sub_0000000140B3BAC0(pGame->pQuestControl->pQuestFlags, nQuest, nState);
 }
 
-inline D2UnitStrc* SpawnMonster(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, int nClassId, int nMode, int n2C, unsigned int nUnitId, unsigned short nFlags)
+inline UNIT* SpawnMonster(D2GameStrc* pGame, ROOM* pRoom, int nX, int nY, int nClassId, int nMode, int n2C, unsigned int nUnitId, unsigned short nFlags)
 {
     SpawnArgs_1403E4640 t;
     t.p38 = nullptr;
@@ -131,7 +131,7 @@ inline D2UnitStrc* SpawnMonster(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int 
     t.n30 = nFlags;
     t.nX = nX;
     t.nY = nY;
-    return static_cast<D2UnitStrc*>(Spawn(&t));
+    return static_cast<UNIT*>(Spawn(&t));
 }
 
 // Spawns the quest's monster at a point, or brings the one it already spawned back, unless the quest is over for the
@@ -144,7 +144,7 @@ void sub_0000000140F31E60(SpawnPoint* pPoint)
         return;
     if (GetGlobalState(pPoint->pGame, 16, 13))
         return;
-    D2UnitStrc* pMonster;
+    UNIT* pMonster;
     if (pQuest->bSpawned)
     {
         if (FindUnit(pPoint->pGame, 1, pQuest->nMonsterId))

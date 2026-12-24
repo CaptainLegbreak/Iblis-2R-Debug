@@ -31,7 +31,7 @@ struct D2GameStrc
     char unk0x107[0x21D8 - 0x107];
     D2QuestInfoStrc* pQuestControl;         // 0x21D8
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
@@ -41,8 +41,8 @@ struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                      // 0x00
     char unk0x08[0x10 - 0x08];
-    D2UnitStrc* pTarget;                    // 0x10
-    D2UnitStrc* pPlayer;                    // 0x18
+    UNIT* pTarget;                    // 0x10
+    UNIT* pPlayer;                    // 0x18
     char unk0x20[0x28 - 0x20];
     D2TextHeaderStrc* pTextControl;         // 0x28
 };
@@ -56,13 +56,13 @@ struct RoomData
     char unk0x00[0x90];
     Level* level;                           // 0x90
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
     char unk0x00[0x18];
     RoomData* data;                         // 0x18
 };
-D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140BC9360
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, UNIT* pPlayer);   // 0x0000000140BC9360
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
 void QUESTS_InitScrollTextChain(D2QuestDataStrc* pQuestData, D2TextHeaderStrc* pTextControl, unsigned short nNpcId, int nStartIndex);   // 0x0000000140D9F560
 
 // QUESTRECORD_GetQuestState and QUESTRECORD_SetQuestState, inlined across files by LTCG.
@@ -92,7 +92,7 @@ inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuest)
     return nullptr;
 }
 
-inline int UNITS_GetClassId(D2UnitStrc* pUnit)
+inline int UNITS_GetClassId(UNIT* pUnit)
 {
     return !pUnit ? -1 : pUnit->dwClassId;
 }

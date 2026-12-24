@@ -4,7 +4,7 @@
 // drops the level lookup, the targetable flag and the collision release, and asserts the mode changed.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2SeedStrc;
 
 struct D2GameStrc
@@ -24,19 +24,19 @@ struct D2ObjectsTxt
 struct D2ObjOperateFnStrc
 {
     D2GameStrc* pGame;                               // +0x00
-    D2UnitStrc* hObject;                             // +0x08
-    D2UnitStrc* hPlayer;                             // +0x10
+    UNIT* hObject;                             // +0x08
+    UNIT* hPlayer;                             // +0x10
     D2SeedStrc* pSeed;                               // +0x18
     int nObjectIdx;                                  // +0x20
 };
 
-unsigned int UNITS_GetUnitMode(const D2UnitStrc* pUnit);   // 0x00000001409F3EF0
+unsigned int UNITS_GetUnitMode(const UNIT* pUnit);   // 0x00000001409F3EF0
 const D2ObjectsTxt* DATATBLS_GetObjectsTxtRecord(unsigned char nDataFlag, int nObjectId);
-char sub_00000001409F4EF0(D2UnitStrc* pUnit);   // 0x00000001409F4EF0
-void UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode);   // 0x00000001409F82D0
-void EVENT_SetEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, int nExpireFrame, int nCustomId, int nCustomParam, int nUnk);   // 0x0000000140C945D0
+char sub_00000001409F4EF0(UNIT* pUnit);   // 0x00000001409F4EF0
+void UNITS_ChangeAnimMode(UNIT* pUnit, int nMode);   // 0x00000001409F82D0
+void EVENT_SetEvent(D2GameStrc* pGame, UNIT* pUnit, int nEventType, int nExpireFrame, int nCustomId, int nCustomParam, int nUnk);   // 0x0000000140C945D0
 int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax);
-D2UnitStrc* sub_0000000140E81E00(D2ObjOperateFnStrc* pOp, int nQuality);   // 0x0000000140E81E00
+UNIT* sub_0000000140E81E00(D2ObjOperateFnStrc* pOp, int nQuality);   // 0x0000000140E81E00
 unsigned short sub_0000000140512BF0(D2ObjOperateFnStrc* pOp);
 void sub_0000000140594460(D2ObjOperateFnStrc* pOp, int nMonsterId, int nCount);
 void sub_0000000140594630(D2ObjOperateFnStrc* pOp, unsigned char nTrap);

@@ -4,7 +4,7 @@
 #include "D2Assert.h"
 
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2DamageStrc
 {
@@ -12,25 +12,25 @@ struct D2DamageStrc
     unsigned short wResultFlags;                     // +0x04
 };
 
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
-D2UnitStrc* sub_0000000140C99D50_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C99D50
-int SUNITDMG_ApplyBlockOrDodge(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int bAvoid, int bBlock);   // 0x0000000140C23060
-int STATES_CheckState(D2UnitStrc* pUnit, int nState);   // 0x00000001409D1C80
-void D2GAME_MONSTER_ApplyCriticalDamage(D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage);   // 0x0000000140E770C0
-void SUNITDMG_ExecuteEvents(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int bMissile, D2DamageStrc* pDamage);   // 0x0000000140C1EED0
-void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage);   // 0x0000000140C1F9A0
+int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
+UNIT* sub_0000000140C99D50_GetOwner(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C99D50
+int SUNITDMG_ApplyBlockOrDodge(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, int bAvoid, int bBlock);   // 0x0000000140C23060
+int STATES_CheckState(UNIT* pUnit, int nState);   // 0x00000001409D1C80
+void D2GAME_MONSTER_ApplyCriticalDamage(UNIT* pAttacker, UNIT* pDefender, D2DamageStrc* pDamage);   // 0x0000000140E770C0
+void SUNITDMG_ExecuteEvents(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, int bMissile, D2DamageStrc* pDamage);   // 0x0000000140C1EED0
+void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, D2DamageStrc* pDamage);   // 0x0000000140C1F9A0
 
 // 0x0000000140BF8340
-void SKILLS_ApplyDamageToTarget(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage, int nFlags)
+void SKILLS_ApplyDamageToTarget(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, D2DamageStrc* pDamage, int nFlags)
 {
     if (!pAttacker || !pDefender)
     {
         return;
     }
 
-    if (UNITS_GetUnitType(pAttacker) == 3)
+    if (UnitGetType(pAttacker) == 3)
     {
-        D2UnitStrc* pOwner = sub_0000000140C99D50_GetOwner(pGame, pAttacker);
+        UNIT* pOwner = sub_0000000140C99D50_GetOwner(pGame, pAttacker);
         if (pOwner)
         {
             pAttacker = pOwner;

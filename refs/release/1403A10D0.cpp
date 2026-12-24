@@ -18,7 +18,7 @@ struct Holder_14006DFA0
     Snapshot_14006DFA0* pSnapshot;          // 0x448
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     char pad004[0x48];
@@ -51,11 +51,11 @@ struct D2UnitStrc
     unsigned int nSavedSecondaryFlags;                         // 0x1B0
 };
 
-void sub_00000001402252E0(D2UnitStrc* unit);
+void sub_00000001402252E0(UNIT* unit);
 
 // Snapshots the unit's own state, its path state, and the state of the block its holder keeps (not for type 5).
 // 0x00000001403A10D0
-void sub_00000001403A10D0(D2UnitStrc* pUnit)
+void sub_00000001403A10D0(UNIT* pUnit)
 {
     pUnit->nSaved4C = pUnit->n4C;
     pUnit->nSaved50 = pUnit->n50;

@@ -2,14 +2,14 @@
 // Adapted from Iblis-Codex SKILLS_SrvDo025_Enchant (1.14d, Source/D2Game/SKILLS/SkillSor.cpp).
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2DynamicPathStrc
 {
     char gap00[0x70];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
@@ -50,11 +50,11 @@ struct D2DataTablesSlotStrc
 };
 extern D2DataTablesSlotStrc g_aDataTables[4];
 
-typedef void (*StatListRemoveFunc)(D2UnitStrc* pUnit, int nState, void* pStatList);
+typedef void (*StatListRemoveFunc)(UNIT* pUnit, int nState, void* pStatList);
 struct D2CurseStrc
 {
-    D2UnitStrc* pUnit;                      // 0x00
-    D2UnitStrc* pTarget;                    // 0x08
+    UNIT* pUnit;                      // 0x00
+    UNIT* pTarget;                    // 0x08
     int nSkill;                             // 0x10
     int nSkillLevel;                        // 0x14
     int nDuration;                          // 0x18
@@ -80,13 +80,13 @@ struct Record_1401B7560;
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nSkillId);   // 0x000000014038E5C0
 void Validate(Game* pGame, Unit* pUnit);                                       // 0x0000000140C9B350
 // Argument 0 of 0x14032E720 is never read, so the link dropped it, and what the original passed is not known: the nullptr stands for it.
-int sub_0000000140C9DCD0(void* pUnused, D2UnitStrc* pUnit, D2UnitStrc* pTarget); // 0x0000000140C9DCD0
+int sub_0000000140C9DCD0(void* pUnused, UNIT* pUnit, UNIT* pTarget); // 0x0000000140C9DCD0
 int SKILLS_EvaluateSkillFormula(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nSkillLevel); // 0x0000000140AE7590
 void* ApplyState(D2CurseStrc* pCurse);                                        // 0x0000000140BF07A0
 int STATLIST_SetStatValue(unsigned char nVersion, StatList* pStatList, int nStat, int nValue, unsigned short nLayer);
 void sub_00000001409D1D40(Unit14020F2F0* pUnit, int nState);                  // 0x00000001409D1D40
 
-inline D2UnitStrc* SKILLS_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* SKILLS_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit)
 {
     Validate(reinterpret_cast<Game*>(pGame), reinterpret_cast<Unit*>(pUnit));
 #line 990 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillSor.cpp"
@@ -96,11 +96,11 @@ inline D2UnitStrc* SKILLS_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
     if (!pPath)
         return nullptr;
     auto word = reinterpret_cast<unsigned long long>(pPath->pTargetUnit);
-    return reinterpret_cast<D2UnitStrc*>(word != reinterpret_cast<unsigned long long>(pUnit) ? word : 0);
+    return reinterpret_cast<UNIT*>(word != reinterpret_cast<unsigned long long>(pUnit) ? word : 0);
 }
 
 // 0x0000000140E1FE50
-int SKILLS_SrvDo025_Enchant(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo025_Enchant(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     D2SkillsTxt* pSkillsTxtRecord = reinterpret_cast<D2SkillsTxt*>(sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId));
     if (!pSkillsTxtRecord)
@@ -113,7 +113,7 @@ int SKILLS_SrvDo025_Enchant(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, 
         || pSkillsTxtRecord->wAuraState < 0 || pSkillsTxtRecord->wAuraState >= pDataTables->nStatesTxtRecordCount)
         return 0;
 
-    D2UnitStrc* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
     if (pTarget && !sub_0000000140C9DCD0(nullptr, pUnit, pTarget))
         pTarget = pUnit;
     if (!pTarget)

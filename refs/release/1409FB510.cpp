@@ -15,7 +15,7 @@ struct D2ObjectDataStrc
     D2ObjectsTxt* pObjectTxt;           // +0x00
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                     // +0x00
     unsigned char pad0x04[0x08];
@@ -28,7 +28,7 @@ struct D2UnitStrc
 };
 
 // 0x00000001409FB510
-void UNITS_GetShiftedFrameMetrics(D2UnitStrc* ptUnit, int* pFrameNo, int* pFrameCount)
+void UNITS_GetShiftedFrameMetrics(UNIT* ptUnit, int* pFrameNo, int* pFrameCount)
 {
 #line 4062 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(ptUnit);

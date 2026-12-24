@@ -3,14 +3,14 @@
 // named the inlined helper's neighbour D2Common_11097; the body here is 11099's.
 #include "D2Assert.h"
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2FieldStrc
 {
     int nX;
     int nY;
 };
 
-unsigned short COLLISION_CheckMask(D2ActiveRoomStrc* pRoom, int nX, int nY, int nMask);   // 0x0000000140A35560
+unsigned short COLLISION_CheckMask(ROOM* pRoom, int nX, int nY, int nMask);   // 0x0000000140A35560
 
 extern "C" unsigned char* gpFieldData;
 extern "C" int gnFieldCenterX;
@@ -24,7 +24,7 @@ extern "C" const int gnFieldYOffsets[9];
 int D2Common_11098(D2FieldStrc* pField, int* pX, int* pY);   // 0x0000000140B52940
 
 // 0x0000000140B52A90
-int D2Common_11099(D2FieldStrc* pField, D2ActiveRoomStrc* pRoom, int nX, int nY, int fMask)
+int D2Common_11099(D2FieldStrc* pField, ROOM* pRoom, int nX, int nY, int fMask)
 {
     if (!pRoom)
     {

@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x14017A5A0 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc
+struct UNIT
 {
     char unk0x000[0x124];
     unsigned int dwFlagEx;                  // 0x124
@@ -17,11 +17,11 @@ struct Record_1401B7560
     int clientCalc;                      // 0x16C
 };
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nId);   // 0x000000014038E5C0
-int sub_000000014089F2E0(D2UnitStrc* pUnit, int nSkill);   // 0x000000014089F2E0
+int sub_000000014089F2E0(UNIT* pUnit, int nSkill);   // 0x000000014089F2E0
 int sub_0000000140B01F60(unsigned char nVersion, int nMissile, int nLevel);   // 0x0000000140B01F60
 struct Object_1401B5340;
 int sub_0000000140AE7590(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkill, int nLevel);   // 0x0000000140AE7590
-void sub_0000000140184560(D2UnitStrc* pOwner, D2UnitStrc* pUnit, int nMissile, int nUnused, int nSkill, int nLevel, int nOwner, int nVelocity);
+void sub_0000000140184560(UNIT* pOwner, UNIT* pUnit, int nMissile, int nUnused, int nSkill, int nLevel, int nOwner, int nVelocity);
 
 struct Tables
 {
@@ -35,14 +35,14 @@ struct D2DataTablesSlotStrc
 };
 extern D2DataTablesSlotStrc g_aDataTables[];
 
-inline unsigned char UNITS_GetVersion(D2UnitStrc* pUnit)
+inline unsigned char UNITS_GetVersion(UNIT* pUnit)
 {
     if (!pUnit)
         return 0;
     return pUnit->tableIndex;
 }
 
-inline int UNITS_GetOwnerGUID(D2UnitStrc* pUnit)
+inline int UNITS_GetOwnerGUID(UNIT* pUnit)
 {
     if (!pUnit)
         return -1;
@@ -66,7 +66,7 @@ __forceinline int IsZero(const void* p)
 
 // Fires the skill's missile from the unit, with the missile's velocity for the level plus the skill's own bonus.
 // 0x0000000140718A80
-int sub_0000000140718A80(D2UnitStrc* pUnit, int nSkill, int nLevel)
+int sub_0000000140718A80(UNIT* pUnit, int nSkill, int nLevel)
 {
     unsigned char nVersion = UNITS_GetVersion(pUnit);
     Record_1401B7560* pRecord = sub_000000014038E5C0(nVersion, nSkill);

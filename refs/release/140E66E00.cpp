@@ -3,11 +3,11 @@
 #include "D2Assert.h"
 struct D2GameStrc{char gap[0x16c];unsigned contextCounter;};struct StatList;struct StatRecord;struct Record_1400DD5D0;
 struct Seed{unsigned low,high;};
-struct D2UnitStrc{int type;char gap4[0x24];Seed seed;char gap30[0x58];StatList*stats;char gap90[0x94];unsigned flags,flagsEx,context;char gap130[0x8d];unsigned char version;};
-int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc*,int,unsigned short); // 0x0000000140912590
+struct UNIT{int type;char gap4[0x24];Seed seed;char gap30[0x58];StatList*stats;char gap90[0x94];unsigned flags,flagsEx,context;char gap130[0x8d];unsigned char version;};
+int STATLIST_UnitGetItemStatOrSkillStatValue(UNIT*,int,unsigned short); // 0x0000000140912590
 Record_1400DD5D0* sub_00000001400DD5D0(unsigned char,int);
 int sub_000000014020BB70(StatList*,int,StatRecord*);
-inline int Stat(D2UnitStrc*u,int id,unsigned short layer){if(!u)return 0;auto list=u->stats;if(!list)return 0;auto record=sub_00000001400DD5D0(u->version,id);if(!record)return 0;return sub_000000014020BB70(list,(id<<16)+layer,reinterpret_cast<StatRecord*>(record));}
+inline int Stat(UNIT*u,int id,unsigned short layer){if(!u)return 0;auto list=u->stats;if(!list)return 0;auto record=sub_00000001400DD5D0(u->version,id);if(!record)return 0;return sub_000000014020BB70(list,(id<<16)+layer,reinterpret_cast<StatRecord*>(record));}
 #define D2_MIN(a,b) ((a)<(b)?(a):(b))
 #define D2_MAX(a,b) ((a)>(b)?(a):(b))
 struct DamageCallbackStorage;
@@ -136,14 +136,14 @@ static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 
 
 
-void SUNITDMG_ExecuteEvents(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int,D2DamageStrc*); // 0x0000000140C1EED0
-void SUNITDMG_ExecuteMissileDamage(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,D2DamageStrc*); // 0x0000000140C1F9A0
+void SUNITDMG_ExecuteEvents(D2GameStrc*,UNIT*,UNIT*,int,D2DamageStrc*); // 0x0000000140C1EED0
+void SUNITDMG_ExecuteMissileDamage(D2GameStrc*,UNIT*,UNIT*,D2DamageStrc*); // 0x0000000140C1F9A0
 // Non-original class identity for the proved ordinary per-hit context publication/restoration.
 // Unsigned physical context IDs preserve full DWORD wrap and UINT_MAX null-game sentinel.
 inline unsigned NextContext(D2GameStrc*game){if(!game)return~0u;unsigned old=game->contextCounter;unsigned next=old==0x7ffffffeu?1:old+1;game->contextCounter=next;return next;}
-struct HitContextScope{D2UnitStrc*unit;unsigned old;HitContextScope(D2GameStrc*g,D2UnitStrc*u):unit(u),old(u->context){u->context=NextContext(g);}~HitContextScope(){unit->context=old;}};
+struct HitContextScope{UNIT*unit;unsigned old;HitContextScope(D2GameStrc*g,UNIT*u):unit(u),old(u->context){u->context=NextContext(g);}~HitContextScope(){unit->context=old;}};
 // 0x0000000140E66E00
-int sub_0000000140E66E00(D2GameStrc*game,int event,D2UnitStrc*attacker,D2UnitStrc*target,D2DamageStrc*input,int skillId,int level){
+int sub_0000000140E66E00(D2GameStrc*game,int event,UNIT*attacker,UNIT*target,D2DamageStrc*input,int skillId,int level){
  int canBeAttacked=0;if(attacker&&target)canBeAttacked=(target->flags>>2)&1;if(!canBeAttacked)return 0;
  const int amount=STATLIST_UnitGetItemStatOrSkillStatValue(attacker,static_cast<unsigned>(skillId)>>16,static_cast<unsigned short>(skillId));if(amount<=0)return 0;
  const int defenderLevel=Stat(target,12,0);const int attackerLevel=Stat(attacker,12,0);int length=25;if(attackerLevel>defenderLevel){const int difference=attackerLevel-defenderLevel;length+=10*difference;}

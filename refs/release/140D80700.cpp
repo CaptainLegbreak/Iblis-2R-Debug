@@ -3,7 +3,7 @@
 
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct UnitEvent;
 struct D2StatListExStrc
 {
@@ -24,12 +24,12 @@ struct D2DrlgRoomStrc
     char unk0x54[0x3C];
     D2DrlgLevelStrc* pLevel;                // 0x90
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
     char unk0x00[0x18];
     D2DrlgRoomStrc* data;              // 0x18
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -80,7 +80,7 @@ struct UnitEvent
 };
 void sub_00000001402EB5B0(D2GameStrc* pGame, UnitEvent* pEvent);
 
-inline void EVENT_DeleteEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType)
+inline void EVENT_DeleteEvent(D2GameStrc* pGame, UNIT* pUnit, int nType)
 {
     if (pUnit)
     {
@@ -107,20 +107,20 @@ struct D2TxtRecord_0000000140254330
 };
 Record1402A06A0* sub_0000000140258950(unsigned char tableIndex, int nLevelId);
 D2TxtRecord_0000000140254330* sub_0000000140A82780(unsigned char tableIndex, unsigned int nClassId);   // 0x0000000140A82780
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-void sub_0000000140D82C70(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140D82C70
-void sub_000000014032FEC0(D2GameStrc* pGame, D2UnitStrc* pUnit);
-void Remove(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C98F80
-void sub_00000001402625E0(D2UnitStrc* pUnit);
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+void sub_0000000140D82C70(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140D82C70
+void sub_000000014032FEC0(D2GameStrc* pGame, UNIT* pUnit);
+void Remove(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C98F80
+void sub_00000001402625E0(UNIT* pUnit);
 
-inline int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
+inline int DUNGEON_GetLevelIdFromRoom(ROOM* pRoom)
 {
     if (!pRoom)
         return 0;
     return pRoom->data->pLevel->nLevelId;
 }
 
-inline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
+inline int STATES_CheckState(UNIT* pUnit, int nState)
 {
     if (pUnit)
     {
@@ -143,9 +143,9 @@ inline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
 
 // Puts a unit away while nobody is near: monsters have their own way, the rest is kept or thrown out by its type.
 // 0x0000000140D80700
-void SUNITINACTIVE_CompressUnitIfNeeded(D2GameStrc* pGame, D2UnitStrc* pUnit)
+void SUNITINACTIVE_CompressUnitIfNeeded(D2GameStrc* pGame, UNIT* pUnit)
 {
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    ROOM* pRoom = UNITS_GetRoom(pUnit);
     const int nUnitType = pUnit->dwUnitType;
     const int nClassId = pUnit->dwClassId;
     int bCompress = 0;

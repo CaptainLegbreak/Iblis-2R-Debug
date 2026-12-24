@@ -3,7 +3,7 @@
 // returns 0 when the player has no pet list. The count goes through Fog's NarrowCast (as in the verified 0x140520F80).
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2DataTables
 {
@@ -29,8 +29,8 @@ struct D2PlayerDataStrc
     D2PlayerPetListStrc* pPetList;                     // +0x98
 };
 
-D2PlayerDataStrc* UNITS_GetPlayerData(D2UnitStrc* pUnit);   // 0x00000001409F37A0
-unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit);   // 0x00000001409F3830
+D2PlayerDataStrc* UNITS_GetPlayerData(UNIT* pUnit);   // 0x00000001409F37A0
+unsigned char UNITS_GetDataSet(const UNIT* pUnit);   // 0x00000001409F3830
 D2DataTables* DATATBLS_GetDataTables(unsigned char nDataSet);   // 0x0000000143C68780
 
 template <typename T>
@@ -44,7 +44,7 @@ inline T NarrowCast(unsigned long long nValue)
 int DATATBLS_GetPetTypeCount(unsigned char nDataSet);   // 0x000000014069E2F0
 
 // 0x0000000140D78350
-int sub_0000000140D78350_GetPetTotal(D2UnitStrc* pPlayer)
+int sub_0000000140D78350_GetPetTotal(UNIT* pPlayer)
 {
     D2PlayerDataStrc* pPlayerData = UNITS_GetPlayerData(pPlayer);
     int nTotal = 0;

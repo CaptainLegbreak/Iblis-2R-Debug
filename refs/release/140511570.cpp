@@ -4,7 +4,7 @@
 // player; a unit without a roster entry needs nothing.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct RosterPetEntry
 {
@@ -12,14 +12,14 @@ struct RosterPetEntry
     int nRosterId;                                     // +0x0C
 };
 
-int UNITS_GetUnitId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
+int UNITS_GetUnitId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
 RosterPetEntry* sub_0000000140511F60_FindEntry(int nUnitId);   // 0x0000000140511F60
 int sub_0000000140367E00_GetLocalPlayerId();   // 0x0000000140367E00
-D2UnitStrc* sub_000000014039CEC0_GetPlayer(int nUnitId);   // 0x000000014039CEC0
+UNIT* sub_000000014039CEC0_GetPlayer(int nUnitId);   // 0x000000014039CEC0
 int sub_00000001401BD970_Request(int nRosterId, int nPlayerId, int nRequest);
 
 // 0x0000000140511570
-int sub_0000000140511570_RequestRefresh(D2UnitStrc* pUnit)
+int sub_0000000140511570_RequestRefresh(UNIT* pUnit)
 {
     RosterPetEntry* pEntry = sub_0000000140511F60_FindEntry(UNITS_GetUnitId(pUnit, __FILE__, __LINE__));
     const int nRosterId = pEntry ? pEntry->nRosterId : -1;

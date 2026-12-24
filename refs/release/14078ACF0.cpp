@@ -2,7 +2,7 @@
 // ProcessGameLoadBVT.cpp: asserts that the dismissable modal is shown and that there is no local player unit yet.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2WidgetStrc
 {
@@ -12,7 +12,7 @@ struct D2WidgetStrc
 
 D2WidgetStrc* sub_0000000140846170(const char* szName);
 int sub_0000000140367E00();   // 0x0000000140367E00
-D2UnitStrc* sub_000000014039CEC0(int nPlayerId);   // 0x000000014039CEC0
+UNIT* sub_000000014039CEC0(int nPlayerId);   // 0x000000014039CEC0
 
 // 0x000000014078ACF0
 void sub_000000014078ACF0(void* pTest)

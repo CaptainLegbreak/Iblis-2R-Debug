@@ -5,7 +5,7 @@
 // weapon). D2R asserts the inventory signature.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2InventoryGridInfo;
 
 struct D2InventoryStrc
@@ -16,18 +16,18 @@ struct D2InventoryStrc
 struct D2InventoryGridStrc
 {
     char _unk0x00[0x18];
-    D2UnitStrc** ppItems;                            // +0x18
+    UNIT** ppItems;                            // +0x18
 };
 
 extern D2InventoryGridInfo gBodyLocInventoryGridInfo;
 
 D2InventoryGridStrc* INVENTORY_GetGrid(D2InventoryStrc* hInventory, int nGrid, const D2InventoryGridInfo* pInfo);
-D2UnitStrc* sub_0000000140A6CA10(D2InventoryStrc* hInventory);   // 0x0000000140A6CA10
-unsigned short ITEMS_GetTypeFromCode(D2UnitStrc* pItem);
-unsigned char ITEMS_GetComponent(D2UnitStrc* pItem);   // 0x0000000140A41F50
+UNIT* sub_0000000140A6CA10(D2InventoryStrc* hInventory);   // 0x0000000140A6CA10
+unsigned short ITEMS_GetTypeFromCode(UNIT* pItem);
+unsigned char ITEMS_GetComponent(UNIT* pItem);   // 0x0000000140A41F50
 
 // 0x0000000140A6CD30
-D2UnitStrc* INVENTORY_GetCompositItem(D2InventoryStrc* hInventory, unsigned char nComponent)
+UNIT* INVENTORY_GetCompositItem(D2InventoryStrc* hInventory, unsigned char nComponent)
 {
 #line 2327 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
     D2_ASSERT(hInventory);
@@ -49,10 +49,10 @@ D2UnitStrc* INVENTORY_GetCompositItem(D2InventoryStrc* hInventory, unsigned char
         return nullptr;
     }
 
-    D2UnitStrc* pLeftHandItem = sub_0000000140A6CA10(hInventory);
+    UNIT* pLeftHandItem = sub_0000000140A6CA10(hInventory);
     for (int i = 0; i < 11; ++i)
     {
-        D2UnitStrc* pItem = pInventoryGrid->ppItems[i];
+        UNIT* pItem = pInventoryGrid->ppItems[i];
         if (pItem)
         {
             const int nWeaponClass = ITEMS_GetTypeFromCode(pItem);

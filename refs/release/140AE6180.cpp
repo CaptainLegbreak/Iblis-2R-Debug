@@ -8,7 +8,7 @@ extern "C" void* memset(void* pDst, int nValue, unsigned __int64 nSize);
 #pragma intrinsic(memcpy)
 #pragma intrinsic(memset)
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2UnitFindArgStrc;
 
 struct D2DrlgLevelStrc
@@ -35,9 +35,9 @@ struct D2DrlgCoordsStrc
     int nTileHeight;
 };
 
-struct D2ActiveRoomStrc
+struct ROOM
 {
-    D2ActiveRoomStrc** ppRoomList;          // 0x00
+    ROOM** ppRoomList;          // 0x00
     char unk0x08[0x18 - 0x08];
     D2DrlgRoomStrc* data;                   // 0x18
     char unk0x20[0x40 - 0x20];
@@ -45,13 +45,13 @@ struct D2ActiveRoomStrc
     char unk0x44[0x80 - 0x44];
     D2DrlgCoordsStrc tCoords;               // 0x80
     char unk0xA0[0xA8 - 0xA0];
-    D2UnitStrc* pUnitFirst;                 // 0xA8
+    UNIT* pUnitFirst;                 // 0xA8
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     char unk0x000[0x160];
-    D2UnitStrc* pRoomNext;                  // 0x160
+    UNIT* pRoomNext;                  // 0x160
 };
 
 struct Array_1400850D0;
@@ -59,12 +59,12 @@ void sub_00000001400850D0(Array_1400850D0* pThis, unsigned long long nRequired);
 
 struct Array_1400850D0
 {
-    D2UnitStrc** pData;                     // 0x00
+    UNIT** pData;                     // 0x00
     unsigned long long nCount;              // 0x08
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bNotOwned : 1;
 
-    void Append(D2UnitStrc* const& pUnit)
+    void Append(UNIT* const& pUnit)
     {
         const unsigned long long nIndex = &pUnit - pData;
         if (nCount == nCapacity)
@@ -77,12 +77,12 @@ struct Array_1400850D0
     }
 };
 
-typedef int (*UNITFINDS_UnitTestFn)(unsigned char bFlag, D2UnitStrc* pUnit, D2UnitFindArgStrc* pArg);
+typedef int (*UNITFINDS_UnitTestFn)(unsigned char bFlag, UNIT* pUnit, D2UnitFindArgStrc* pArg);
 
 struct D2UnitFindDataStrc
 {
     Array_1400850D0 tUnits;                 // 0x00
-    D2ActiveRoomStrc* ufData;                // 0x18
+    ROOM* ufData;                // 0x18
     UNITFINDS_UnitTestFn pfnUnitTest;       // 0x20
     D2UnitFindArgStrc* pUnitFindArg;        // 0x28
     int nFlags;                             // 0x30
@@ -91,9 +91,9 @@ struct D2UnitFindDataStrc
     int nSize;                              // 0x3C
 };
 
-int UNITFINDS_TestUnit(D2UnitStrc* pUnit, D2UnitFindArgStrc* pArg);   // 0x0000000140B7F950
+int UNITFINDS_TestUnit(UNIT* pUnit, D2UnitFindArgStrc* pArg);   // 0x0000000140B7F950
 
-inline void DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* ufData, D2ActiveRoomStrc*** pppRoomList, unsigned int* pNumRooms)
+inline void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM* ufData, ROOM*** pppRoomList, unsigned int* pNumRooms)
 {
 #line 181 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitFinds.cpp"
     D2_ASSERT(ufData);
@@ -116,14 +116,14 @@ inline int DRLG_IsTownLevel(int nLevelId)
     }
 }
 
-inline int DUNGEON_IsRoomInTown(D2ActiveRoomStrc* ufData)
+inline int DUNGEON_IsRoomInTown(ROOM* ufData)
 {
     if (!ufData)
         return 0;
     return DRLG_IsTownLevel(ufData->data->pLevel->nLevelId);
 }
 
-inline void DUNGEON_GetRoomCoordinates(D2ActiveRoomStrc* ufData, D2DrlgCoordsStrc* pCoords)
+inline void DUNGEON_GetRoomCoordinates(ROOM* ufData, D2DrlgCoordsStrc* pCoords)
 {
 #line 187 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitFinds.cpp"
     D2_ASSERT(ufData);
@@ -135,7 +135,7 @@ inline void DUNGEON_GetRoomCoordinates(D2ActiveRoomStrc* ufData, D2DrlgCoordsStr
     memcpy(pCoords, &ufData->tCoords, sizeof(D2DrlgCoordsStrc));
 }
 
-inline int UNITFINDS_IsAreaNearRoomEdge(D2ActiveRoomStrc* ufData, int nX, int nY, int nSize)
+inline int UNITFINDS_IsAreaNearRoomEdge(ROOM* ufData, int nX, int nY, int nSize)
 {
     D2DrlgCoordsStrc tCoords;
     DUNGEON_GetRoomCoordinates(ufData, &tCoords);
@@ -147,7 +147,7 @@ inline int UNITFINDS_IsAreaNearRoomEdge(D2ActiveRoomStrc* ufData, int nX, int nY
     return 0;
 }
 
-inline int UNITFINDS_IsInRoomRange(D2ActiveRoomStrc* ufData, int nX, int nY, int nRange)
+inline int UNITFINDS_IsInRoomRange(ROOM* ufData, int nX, int nY, int nRange)
 {
     D2DrlgCoordsStrc tCoords;
     DUNGEON_GetRoomCoordinates(ufData, &tCoords);
@@ -165,7 +165,7 @@ inline int UNITFINDS_IsInRoomRange(D2ActiveRoomStrc* ufData, int nX, int nY, int
     return 0;
 }
 
-inline D2UnitStrc* DUNGEON_GetFirstUnitInRoom(D2ActiveRoomStrc* ufData)
+inline UNIT* DUNGEON_GetFirstUnitInRoom(ROOM* ufData)
 {
     D2_ASSERT(ufData);
     return ufData->pUnitFirst;
@@ -180,7 +180,7 @@ int UNITFINDS_FindAllMatchingUnitsInNeighboredRooms(unsigned char bFlag, D2UnitF
     if (!pUnitFindData->ufData)
         return 0;
 
-    D2ActiveRoomStrc** ppRoomList;
+    ROOM** ppRoomList;
     unsigned int nNumRooms;
     if (!UNITFINDS_IsAreaNearRoomEdge(pUnitFindData->ufData, pUnitFindData->nX, pUnitFindData->nY, pUnitFindData->nSize))
     {
@@ -200,8 +200,8 @@ int UNITFINDS_FindAllMatchingUnitsInNeighboredRooms(unsigned char bFlag, D2UnitF
         if (!UNITFINDS_IsInRoomRange(ppRoomList[i], pUnitFindData->nX, pUnitFindData->nY, pUnitFindData->nSize))
             continue;
 
-        D2UnitStrc* pUnit = DUNGEON_GetFirstUnitInRoom(ppRoomList[i]);
-        D2UnitStrc* pNext = pUnit;
+        UNIT* pUnit = DUNGEON_GetFirstUnitInRoom(ppRoomList[i]);
+        UNIT* pNext = pUnit;
         while (pUnit)
         {
             pNext = pNext->pRoomNext;

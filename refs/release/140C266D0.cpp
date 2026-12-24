@@ -13,7 +13,7 @@ struct D2StatListExStrc
     char unk0x20[0xAD0];
     unsigned int aStateBits[8];             // 0xAF0
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x0
     int dwClassId;                          // 0x4
@@ -40,7 +40,7 @@ inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
     return g_aDataTables[nVersion].pDataTables;
 }
-inline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
+inline int STATES_CheckState(UNIT* pUnit, int nState)
 {
     if (pUnit)
     {
@@ -79,8 +79,8 @@ struct D2DamageInfoStrc
 {
     D2GameStrc* pGame;                      // 0x00
     D2DifficultyLevelsTxt* pDifficulty;     // 0x08
-    D2UnitStrc* pAttacker;                  // 0x10
-    D2UnitStrc* pDefender;                  // 0x18
+    UNIT* pAttacker;                  // 0x10
+    UNIT* pDefender;                  // 0x18
     char unk0x20[0x4];
     int bDefenderIsMonster;                 // 0x24
 };
@@ -96,7 +96,7 @@ int sub_000000014020E750(Unit* unit, int stat, unsigned short layer);
 int sub_000000014034AFA0(D2DamageInfoStrc* pDamageInfo, D2DamageStatTableStrc* pRecord, int nResist);
 int sub_000000014034B1B0(D2DamageInfoStrc* pDamageInfo, D2DamageStatTableStrc* pRecord, int nResist);
 
-inline int STATLIST_GetStat(D2UnitStrc* pUnit, int nStat)
+inline int STATLIST_GetStat(UNIT* pUnit, int nStat)
 {
     return sub_000000014020E750(reinterpret_cast<Unit*>(pUnit), nStat, 0);
 }
@@ -105,7 +105,7 @@ inline unsigned int MONSTERS_CheckFlag(const Record_1400670E0* pMonStats, unsign
 {
     return pMonStats->nFlags3D & nMask;
 }
-inline bool MONSTERS_IsUndead(const D2UnitStrc* pUnit)
+inline bool MONSTERS_IsUndead(const UNIT* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 1)
         return 0;

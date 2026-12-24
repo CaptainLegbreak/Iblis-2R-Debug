@@ -6,7 +6,7 @@
 #include "D2Assert.h"
 
 struct D2StatListStrc;
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2MonsterRegionStrc;
 
 struct D2GameStrc
@@ -25,7 +25,7 @@ int UNITS_GetUnitClassId(D2UnitStrc* pUnit, const char* szFile, int nLine);   //
 int UNITS_TestUnitFlags(const D2UnitStrc* pUnit, unsigned int nMask);
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc* pUnit, int nState);   // 0x0000000140911C30
 int UNITS_GetUnitId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
+int UnitGetType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
 D2StatListStrc* STATLIST_AllocStatList(unsigned int nFlags, unsigned int dwTimeout, int nUnitType, int nUnitGUID);
 void STATLIST_SetState(D2StatListStrc* list, int state);
 void STATLIST_MergeStatLists(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bType);   // 0x0000000140911120
@@ -35,15 +35,15 @@ int STATLIST_GetStatValue(unsigned char nDataFlag, D2StatListStrc* pStatList, in
 void STATLIST_SetStatIfListIsValid(unsigned char, D2StatListStrc*, int, int, unsigned short);
 void sub_00000001403355A0(D2UnitStrc*, int, int);
 void sub_0000000140508EB0(D2MonsterRegionStrc* pMonReg, D2UnitStrc* pUnit, int nOldAlignment, int nNewAlignment);
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-void sub_00000001402F0380(D2ActiveRoomStrc* pRoom);
-void DUNGEON_DecreaseAlliedCountOfRoom(D2ActiveRoomStrc* pRoom);
+ROOM* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+void sub_00000001402F0380(ROOM* pRoom);
+void DUNGEON_DecreaseAlliedCountOfRoom(ROOM* pRoom);
 int MONSTERS_IsDead(D2UnitStrc* pUnit);   // 0x0000000140ADBFD0
 void sub_00000001403429B0(D2UnitStrc* pUnit);
 
 static __forceinline void SUNIT_UpdateAlignmentRegion(D2UnitStrc* pUnit, int nOldAlignment, int nNewAlignment, int bUpdate)
 {
-    if (UNITS_GetUnitType(pUnit) != 1 || !pUnit->pGame)
+    if (UnitGetType(pUnit) != 1 || !pUnit->pGame)
     {
         return;
     }
@@ -58,7 +58,7 @@ static __forceinline void SUNIT_UpdateAlignmentRegion(D2UnitStrc* pUnit, int nOl
         return;
     }
 
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    ROOM* pRoom = UNITS_GetRoom(pUnit);
     if (pRoom)
     {
         if (nNewAlignment == 2)
@@ -98,7 +98,7 @@ void SUNIT_SetAlignment(D2UnitStrc* pUnit, unsigned char nAlignNew, int bUpdate)
     if (!hList)
     {
         const int nUnitGUID = UNITS_GetUnitId(pUnit, __FILE__, __LINE__);
-        const int nUnitType = UNITS_GetUnitType(pUnit);
+        const int nUnitType = UnitGetType(pUnit);
         hList = STATLIST_AllocStatList(0, 0, nUnitType, nUnitGUID);
         if (!hList)
         {

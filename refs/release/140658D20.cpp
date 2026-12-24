@@ -35,7 +35,7 @@ struct D2StaticPathStrc
     D2CoordStrc tGameCoords;                // 0x10
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char _unk0x04[0x38 - 0x04];
@@ -53,9 +53,9 @@ struct D2UnitStrc
 struct D2MissileStrc
 {
     unsigned int dwFlags;                   // 0x00
-    D2UnitStrc* pOwner;                     // 0x08
-    D2UnitStrc* pOrigin;                    // 0x10
-    D2UnitStrc* pTarget;                    // 0x18
+    UNIT* pOwner;                     // 0x08
+    UNIT* pOrigin;                    // 0x10
+    UNIT* pTarget;                    // 0x18
     int nMissile;                           // 0x20
     int nX;                                 // 0x24
     int nY;                                 // 0x28
@@ -98,7 +98,7 @@ __forceinline int PATH_GetYPosition(D2DynamicPathStrc* pPath)
     return pPath->wPosY;
 }
 
-__forceinline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+__forceinline int UNITS_GetXPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -115,7 +115,7 @@ __forceinline int UNITS_GetXPosition(D2UnitStrc* pUnit)
     }
 }
 
-__forceinline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+__forceinline int UNITS_GetYPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -132,7 +132,7 @@ __forceinline int UNITS_GetYPosition(D2UnitStrc* pUnit)
     }
 }
 
-inline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer)
+inline int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer)
 {
     if (!pUnit)
     {
@@ -171,7 +171,7 @@ inline unsigned int CLIENT_GetNextCastId()
 // Throws six explosive potions in a square around an object, stronger with the owner's level.
 // After Iblis-Codex's OBJECT_SpawnExplosivePotions.
 // 0x0000000140658D20
-void OBJECT_SpawnExplosivePotions(D2UnitStrc* pUnit, D2UnitStrc* pOwner)
+void OBJECT_SpawnExplosivePotions(UNIT* pUnit, UNIT* pOwner)
 {
     int aOffsetX[6] = { -6, -6, 0, 0, 6, 6 };
     int aOffsetY[6] = { 6, -6, 6, -6, 6, -6 };

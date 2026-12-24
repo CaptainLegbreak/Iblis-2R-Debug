@@ -5,7 +5,7 @@
 
 #include "D2Assert.h"
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2DrlgRoomStrc;
 struct D2DrlgLevelStrc
 {
@@ -19,7 +19,7 @@ struct D2DrlgRoomStrc
     D2DrlgLevelStrc* pLevel;                // 0x90
 };
 
-struct D2ActiveRoomStrc
+struct ROOM
 {
     char unk0x00[0x18];
     D2DrlgRoomStrc* data;              // 0x18
@@ -58,7 +58,7 @@ struct D2GameStrc
     D2MonsterRegionStrc* pMonsterRegions[1]; // 0x1D0
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     char unk0x00[0xC];
     unsigned int mode;                      // 0x0C
@@ -81,27 +81,27 @@ struct D2MonStats2Txt
 struct D2ObjOperateFnStrc
 {
     D2GameStrc* pGame;                      // 0x00
-    D2UnitStrc* hObject;                    // 0x08
-    D2UnitStrc* hPlayer;                    // 0x10
+    UNIT* hObject;                    // 0x08
+    UNIT* hPlayer;                    // 0x10
     D2SeedStrc* pSeed;                      // 0x18
     int nObjectIdx;                         // 0x20
 };
 
 void* sub_00000001403966E0(D2ObjOperateFnStrc* pOp, int nQuality);
-void UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode);   // 0x00000001409F82D0
+void UNITS_ChangeAnimMode(UNIT* pUnit, int nMode);   // 0x00000001409F82D0
 struct D2TxtRecord_0000000140254330;
 D2TxtRecord_0000000140254330* sub_0000000140A82780(unsigned char nVersion, unsigned int nObjectId);   // 0x0000000140A82780
-void EVENT_ScheduleTimer(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pfCallback, int nArg5, int nArg6, int nArg7);
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+void EVENT_ScheduleTimer(D2GameStrc* pGame, UNIT* pUnit, int nType, unsigned int nFrame, void* pfCallback, int nArg5, int nArg6, int nArg7);
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
 struct Linked_140067150;
 Linked_140067150* sub_00000001403A83B0(unsigned char nVersion, int nMonsterId);   // 0x00000001403A83B0
-void* sub_00000001403DF370(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, void* pCoords, int nMonsterId, int nArg5, int nArg6, int nArg7, int nArg8, short nArg9);
+void* sub_00000001403DF370(D2GameStrc* pGame, ROOM* pRoom, void* pCoords, int nMonsterId, int nArg5, int nArg6, int nArg7, int nArg8, short nArg9);
 struct D2UnitStrc_140236B10;
 unsigned char sub_00000001409F4EF0(D2UnitStrc_140236B10* pUnit);   // 0x00000001409F4EF0
 struct Context;
 void sub_000000014038EF70(Context* pOp, unsigned char nTrap);
 
-inline int UNITS_GetUnitMode(D2UnitStrc* pUnit)
+inline int UNITS_GetUnitMode(UNIT* pUnit)
 {
     return pUnit ? pUnit->mode : 0;
 }
@@ -114,7 +114,7 @@ inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
     return static_cast<unsigned int>(nSeed);
 }
 
-inline int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
+inline int DUNGEON_GetLevelIdFromRoom(ROOM* pRoom)
 {
     if (!pRoom)
         return 0;
@@ -152,7 +152,7 @@ int OBJECTS_OperateFunction68_EvilUrn(D2ObjOperateFnStrc* pOp)
                 if (MONSTERS_TestModeFlag2(pOp->pGame->nItemsTxtVersion, pData->nMonHcIdx))
                 {
                     const int nMonsterId = pData->nMonHcIdx;
-                    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pOp->hObject);
+                    ROOM* pRoom = UNITS_GetRoom(pOp->hObject);
                     sub_00000001403DF370(pOp->pGame, pRoom, nullptr, nMonsterId, 1, 0, 0, 0, 0);
                     break;
                 }

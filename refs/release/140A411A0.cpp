@@ -41,18 +41,18 @@ static __forceinline int GetTypesCount(unsigned char nDataSet)
     return nNarrowed;
 }
 
-struct D2UnitStrc;
-int UNITS_GetUnitType(D2UnitStrc* pUnit); // 0x00000001409F3CD0
-unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit); // 0x00000001409F3830
-int UNITS_GetUnitClassId(D2UnitStrc* pUnit, const char* szFile, int nLine); // 0x00000001409F3E10
+struct UNIT;
+int UnitGetType(UNIT* pUnit); // 0x00000001409F3CD0
+unsigned char UNITS_GetDataSet(const UNIT* pUnit); // 0x00000001409F3830
+int UNITS_GetUnitClassId(UNIT* pUnit, const char* szFile, int nLine); // 0x00000001409F3E10
 bool AssertItemUnitType(const bool* pResult, ...);
 
 // 0x0000000140A411A0
-int ITEMS_CheckItemTypeId(D2UnitStrc* pUnit, int nTargetType)
+int ITEMS_CheckItemTypeId(UNIT* pUnit, int nTargetType)
 {
     if (!pUnit)
         return 0;
-    if (UNITS_GetUnitType(pUnit) != 4)
+    if (UnitGetType(pUnit) != 4)
     {
         const bool bValid = false;
         if (AssertItemUnitType(&bValid))

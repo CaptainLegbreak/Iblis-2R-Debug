@@ -13,7 +13,7 @@ struct D2MonsterDataStrc
     D2AiParamStrc* pAiParam;                         // +0x38
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                                  // +0x00
     int dwClassId;                                   // +0x04
@@ -21,13 +21,13 @@ struct D2UnitStrc
     D2MonsterDataStrc* pMonsterData;                 // +0x10
 };
 
-int UNITS_GetUnitType(D2UnitStrc* pUnit); // 0x00000001409F3CD0
+int UnitGetType(UNIT* pUnit); // 0x00000001409F3CD0
 void sub_0000000140C17420(D2AiParamStrc* pAiParam, int nMode, int nArg, unsigned char nFlag);   // 0x0000000140C17420
 
-D2AiParamStrc* MONSTER_GetAiParam(D2UnitStrc* pUnit);   // 0x0000000140C1DED0
+D2AiParamStrc* MONSTER_GetAiParam(UNIT* pUnit);   // 0x0000000140C1DED0
 
 // 0x0000000140CC9B00
-void sub_0000000140CC9B00(D2UnitStrc* pUnit, int nMode, int nArg, unsigned char nFlag)
+void sub_0000000140CC9B00(UNIT* pUnit, int nMode, int nArg, unsigned char nFlag)
 {
     if (nMode == 1)
     {

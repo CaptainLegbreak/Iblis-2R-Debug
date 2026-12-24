@@ -1,15 +1,15 @@
 // Starting point from Iblis-2R, Release 0x1403D0F00 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
-struct D2UnitStrc{int type,classId,id;unsigned mode;};struct Room;struct Quest;
+struct UNIT{int type,classId,id;unsigned mode;};struct Room;struct Quest;
 struct Control{Quest*first;};
 struct D2GameStrc{char pad[0x106];unsigned char version;char pad107[0x69];unsigned frame;char pad174[0x2064];Control*control;};
-struct Op{D2GameStrc*game;D2UnitStrc*object;D2UnitStrc*player;char pad18[8];unsigned objectIndex;};
+struct Op{D2GameStrc*game;UNIT*object;UNIT*player;char pad18[8];unsigned objectIndex;};
 struct Quest{int id,pad4;D2GameStrc*game;unsigned char act,notIntro,active,last,state;char gap15[0x126];unsigned char activated;char gap13C[0x1d4];Quest*next;};
 struct D2TxtRecord_0000000140254330{char pad[0x98];unsigned frames[8];char padB8[0xB0];};
 D2TxtRecord_0000000140254330* sub_0000000140A82780(unsigned char,unsigned); // 0x0000000140A82780
-void UNITS_ChangeAnimMode(D2UnitStrc*,int); // 0x00000001409F82D0
-void Event(D2GameStrc*,D2UnitStrc*,int,unsigned,void*,int,int,int);
-void sub_0000000140DA10B0(void*,D2UnitStrc*,D2UnitStrc*,unsigned short); // 0x0000000140DA10B0
+void UNITS_ChangeAnimMode(UNIT*,int); // 0x00000001409F82D0
+void Event(D2GameStrc*,UNIT*,int,unsigned,void*,int,int,int);
+void sub_0000000140DA10B0(void*,UNIT*,UNIT*,unsigned short); // 0x0000000140DA10B0
 struct QuestGame_14031BB80;
 void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);
 void FormatText_140093210(char* szBuffer, const char* szFormat, ...);
@@ -30,7 +30,7 @@ __forceinline void QUESTS_StateDebug_Inline(Quest* pQuest, int nState)
     QUESTS_StateDebug(pQuestData->pGame, szMessage);
 }
 
-inline unsigned Mode(D2UnitStrc*u){return u?u->mode:0;}
+inline unsigned Mode(UNIT*u){return u?u->mode:0;}
 inline Quest* GetQuest(D2GameStrc*g,int id){if(!g->control)return nullptr;for(auto*q=g->control->first;q;q=q->next)if(q->id==id)return q;return nullptr;}
 // Whole supported5DC570 +primarya1q5.cpp547; same modern quest lookup/return contract as verified object42.
 // 0x0000000140F110C0

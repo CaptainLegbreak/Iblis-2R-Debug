@@ -1,7 +1,7 @@
 // Starting point from Iblis-Resurrected, ReleaseAssert 0x140560D90 (another build of the same source): right about what the function does, not about Debug's exact form.
 // Redemption: consumes a corpse for life and mana. From Iblis-Codex's SKILLS_ApplyRedemptionEffect (SkillPal.cpp);
 // D2R evaluates the skill calcs through 0x1403B5160 (data set first) and clears the corpse flags through setters.
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2GameStrc
 {
@@ -22,16 +22,16 @@ struct D2SeedStrc
 };
 
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkillId);   // 0x000000014038E5C0
-int sub_00000001409D7CF0(D2UnitStrc* pCorpse);   // 0x00000001409D7CF0
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, int nCalc, int nSkillId, int nSkillLevel);   // 0x0000000140AE7590
-D2SeedStrc* sub_00000001409F4D40(D2UnitStrc* pUnit);   // 0x00000001409F4D40
-int sub_00000001409160E0(D2UnitStrc* pUnit);   // 0x00000001409160E0
-int sub_0000000140916110(D2UnitStrc* pUnit);   // 0x0000000140916110
-int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
-void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140912620
-void STATES_ToggleState(D2UnitStrc* pUnit, int nState, int bSet);   // 0x00000001409D1BD0
-void sub_00000001409F4780(D2UnitStrc* pUnit, int bSet);   // 0x00000001409F4780
-void sub_00000001409F4720(D2UnitStrc* pUnit, int bSet);   // 0x00000001409F4720
+int sub_00000001409D7CF0(UNIT* pCorpse);   // 0x00000001409D7CF0
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, int nCalc, int nSkillId, int nSkillLevel);   // 0x0000000140AE7590
+D2SeedStrc* sub_00000001409F4D40(UNIT* pUnit);   // 0x00000001409F4D40
+int sub_00000001409160E0(UNIT* pUnit);   // 0x00000001409160E0
+int sub_0000000140916110(UNIT* pUnit);   // 0x0000000140916110
+int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
+void STATLIST_SetUnitStat(UNIT* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140912620
+void STATES_ToggleState(UNIT* pUnit, int nState, int bSet);   // 0x00000001409D1BD0
+void sub_00000001409F4780(UNIT* pUnit, int bSet);   // 0x00000001409F4780
+void sub_00000001409F4720(UNIT* pUnit, int bSet);   // 0x00000001409F4720
 
 static __forceinline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 {
@@ -51,7 +51,7 @@ static __forceinline int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMa
 }
 
 // 0x0000000140E358C0
-int SKILLS_ApplyRedemptionEffect(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pCorpse, int nSkillId, int nSkillLevel, int bSkipChanceRoll)
+int SKILLS_ApplyRedemptionEffect(D2GameStrc* pGame, UNIT* pUnit, UNIT* pCorpse, int nSkillId, int nSkillLevel, int bSkipChanceRoll)
 {
     const D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(pGame->nDataSet, nSkillId);
     if (!pSkillsTxtRecord || !pCorpse || !sub_00000001409D7CF0(pCorpse))

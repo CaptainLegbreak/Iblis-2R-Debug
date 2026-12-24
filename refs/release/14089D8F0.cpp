@@ -25,13 +25,13 @@ struct D2DrlgRoomStrc
     D2DrlgLevelStrc* pLevel;
 };
 
-struct D2ActiveRoomStrc
+struct ROOM
 {
     unsigned char _unk00[0x18];
     D2DrlgRoomStrc* data;
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;
 };
@@ -39,8 +39,8 @@ struct D2UnitStrc
 struct Room_14006C8A0;
 struct Unit_14006C8A0;
 Room_14006C8A0* sub_00000001409F3E10(Unit_14006C8A0* p0);   // 0x00000001409F3E10
-int sub_000000014006D0B0(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nValue);
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);                           // 0x00000001409F7870
+int sub_000000014006D0B0(UNIT* pUnit, UNIT* pTarget, int nValue);
+ROOM* UNITS_GetRoom(UNIT* pUnit);                           // 0x00000001409F7870
 
 // Inlined from DrlgDrlg.cpp by LTCG.
 inline int DRLG_GetLevelId(D2DrlgLevelStrc* pLevel)
@@ -55,7 +55,7 @@ inline int DRLGROOM_GetLevelId(D2DrlgRoomStrc* data)
 }
 
 // Inlined from Dungeon.cpp by LTCG.
-inline int DUNGEON_IsRoomInTown(D2ActiveRoomStrc* pRoom)
+inline int DUNGEON_IsRoomInTown(ROOM* pRoom)
 {
     if (pRoom)
     {
@@ -72,15 +72,15 @@ inline int DUNGEON_IsRoomInTown(D2ActiveRoomStrc* pRoom)
     return 0;
 }
 
-static __forceinline int UNITS_IsInTown(D2UnitStrc* const& pUnit)
+static __forceinline int UNITS_IsInTown(UNIT* const& pUnit)
 {
     return DUNGEON_IsRoomInTown(UNITS_GetRoom(pUnit));
 }
 
 // 0x000000014089D8F0
-int sub_000000014089D8F0(D2UnitStrc* pUnit)
+int sub_000000014089D8F0(UNIT* pUnit)
 {
-    D2UnitStrc* pTarget = ((D2UnitStrc*)sub_00000001409F3E10((Unit_14006C8A0*)pUnit));
+    UNIT* pTarget = ((UNIT*)sub_00000001409F3E10((Unit_14006C8A0*)pUnit));
     if (pTarget && !UNITS_IsInTown(pUnit) && !UNITS_IsInTown(pTarget))
     {
         switch (pTarget->dwUnitType)

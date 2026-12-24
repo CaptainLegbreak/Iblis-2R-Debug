@@ -4,7 +4,7 @@
 // flag at 0x141D996D8 is clear, the calc is missing or the entry is negative. -1 for no list or no record.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2SkillsTxt
 {
@@ -16,10 +16,10 @@ struct D2SkillsTxt
 
 extern const unsigned int gInTownMask;
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkillId);   // 0x000000014038E5C0
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nSkillLevel);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nSkillLevel);   // 0x0000000140AE7590
 
 // 0x00000001409DCF00
-int sub_00000001409DCF00(unsigned char nDataSet, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, const short* pList, int nCount)
+int sub_00000001409DCF00(unsigned char nDataSet, UNIT* pUnit, int nSkillId, int nSkillLevel, const short* pList, int nCount)
 {
     if (!pList || nCount <= 0)
     {

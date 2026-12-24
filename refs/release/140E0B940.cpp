@@ -1,6 +1,6 @@
 // Starting point from Iblis-2R, Release 0x140343CA0 (another build of the same source): right about what the function does, not about Debug's exact form.
 struct D2GameStrc;
-struct D2UnitStrc {
+struct UNIT {
     int dwUnitType;
     int classId;
     int id;
@@ -14,7 +14,7 @@ struct RoomData {
     unsigned char reserved[144];
     Level* level;
 };
-struct D2ActiveRoomStrc {
+struct ROOM {
     unsigned char reserved[24];
     RoomData* data;
 };
@@ -34,12 +34,12 @@ struct D2GameStrc {
     unsigned char reserved[8664];
     QuestList* quests;
 };
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit); // 0x00000001409F7870
+ROOM* UNITS_GetRoom(UNIT* pUnit); // 0x00000001409F7870
 
 // 0x0000000140E0B940
-void sub_0000000140E0B940(D2GameStrc* game, D2UnitStrc* unit)
+void sub_0000000140E0B940(D2GameStrc* game, UNIT* unit)
 {
-    D2ActiveRoomStrc* room = UNITS_GetRoom(unit);
+    ROOM* room = UNITS_GetRoom(unit);
     if (!room || room->data->level->id != 120)
         return;
     Quest* quest;

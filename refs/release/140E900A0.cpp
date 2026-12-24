@@ -8,13 +8,13 @@ static __forceinline int AbsDiff(int n)
 {
     return n < 0 ? -n : n;
 }
-struct D2UnitStrc;
-const D2DynamicPathStrc* UNITS_GetDynamicPath(D2UnitStrc* pUnit); // 0x00000001409F41F0
+struct UNIT;
+const D2DynamicPathStrc* UNITS_GetDynamicPath(UNIT* pUnit); // 0x00000001409F41F0
 bool AssertUnit(const bool* pCheck, ...);
 bool AssertPath(const bool* pCheck, ...);
 
 // 0x0000000140E900A0
-unsigned int AIUTIL_GetDistanceToCoordinates(D2UnitStrc* pUnit, int nX, int nY)
+unsigned int AIUTIL_GetDistanceToCoordinates(UNIT* pUnit, int nX, int nY)
 {
     if (!pUnit)
     {

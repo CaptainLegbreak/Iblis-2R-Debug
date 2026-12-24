@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 
 struct D2DynamicPathStrc;
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;
     unsigned char pad[0x34];
@@ -10,7 +10,7 @@ struct D2UnitStrc
 };
 
 // 0x00000001409F41F0
-D2DynamicPathStrc* sub_00000001409F41F0(D2UnitStrc* ptUnit)
+D2DynamicPathStrc* sub_00000001409F41F0(UNIT* ptUnit)
 {
 #line 374 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(ptUnit);

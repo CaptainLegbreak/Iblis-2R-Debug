@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x14041A050 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct UnitEvent;
 struct D2SeedStrc
 {
@@ -22,7 +22,7 @@ struct D2DynamicPathStrc
     unsigned short wOffsetY;                // 0x04
     unsigned short wPosY;                   // 0x06
     char unk0x08[0x68];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 struct D2StaticPathStrc
 {
@@ -69,7 +69,7 @@ struct D2MonsterDataStrc
     D2AiControlStrc* pAiControl;            // 0x30
     D2PathInfoStrc* pPathInfo;              // 0x38
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -115,22 +115,22 @@ __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
     return g_aDataTables[nVersion].pDataTables;
 }
 
-inline unsigned char UNITS_GetItemsTxtVersion(const D2UnitStrc* pUnit)
+inline unsigned char UNITS_GetItemsTxtVersion(const UNIT* pUnit)
 {
     if (!pUnit)
         return 0;
     return pUnit->nItemsTxtVersion;
 }
 
-void sub_0000000140C9B350(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
+void sub_0000000140C9B350(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
 
-inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* SUNIT_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit)
 {
     sub_0000000140C9B350(pGame, pUnit);
     D2_ASSERT(pUnit);
     D2_ASSERT(pUnit->dwUnitType != 5);
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
-    D2UnitStrc* pTarget = pPath ? pPath->pTargetUnit : nullptr;
+    UNIT* pTarget = pPath ? pPath->pTargetUnit : nullptr;
     return pTarget != pUnit ? pTarget : nullptr;
 }
 
@@ -140,7 +140,7 @@ struct Record_140180910
     unsigned char nStateFlags;              // 0x12
 };
 Record_140180910* sub_0000000140180910(unsigned char nVersion, int nIndex);
-void sub_0000000140A81DE0(D2UnitStrc* pUnit);   // 0x0000000140A81DE0
+void sub_0000000140A81DE0(UNIT* pUnit);   // 0x0000000140A81DE0
 
 __forceinline unsigned int* STATLIST_GetStateBits(D2StatListStrc* pStatList)
 {
@@ -148,7 +148,7 @@ __forceinline unsigned int* STATLIST_GetStateBits(D2StatListStrc* pStatList)
 }
 
 // The body of 0x00000001402554A0 for a state that is turned on.
-__forceinline void STATES_ToggleStateOn(D2UnitStrc* pUnit, int nState)
+__forceinline void STATES_ToggleStateOn(UNIT* pUnit, int nState)
 {
     if (nState >= DATATBLS_GetDataTables(UNITS_GetItemsTxtVersion(pUnit))->nStatesTxtRecordCount)
         return;
@@ -180,9 +180,9 @@ struct Record_1401B7560
 struct D2MissileStrc
 {
     unsigned int dwFlags;                   // 0x00
-    D2UnitStrc* pOwner;                     // 0x08
-    D2UnitStrc* pOrigin;                    // 0x10
-    D2UnitStrc* pTarget;                    // 0x18
+    UNIT* pOwner;                     // 0x08
+    UNIT* pOrigin;                    // 0x10
+    UNIT* pTarget;                    // 0x18
     int nMissile;                           // 0x20
     int nX;                                 // 0x24
     int nY;                                 // 0x28
@@ -203,11 +203,11 @@ struct D2MissileStrc
     char unk0x78[0x20];
 };
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nSkill);   // 0x000000014038E5C0
-D2UnitStrc* sub_0000000140C99C80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x0000000140C99C80
-void sub_0000000140DEEBB0(D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned short nSkill, unsigned short nLevel, int nArg5, int nArg6, unsigned char nArg7);   // 0x0000000140DEEBB0
-D2UnitStrc* Create(D2GameStrc* pGame, D2MissileStrc* pParams);   // 0x0000000140DDB8E0
+UNIT* sub_0000000140C99C80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x0000000140C99C80
+void sub_0000000140DEEBB0(UNIT* pUnit, UNIT* pTarget, unsigned short nSkill, unsigned short nLevel, int nArg5, int nArg6, unsigned char nArg7);   // 0x0000000140DEEBB0
+UNIT* Create(D2GameStrc* pGame, D2MissileStrc* pParams);   // 0x0000000140DDB8E0
 
-inline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
+inline int STATES_CheckState(UNIT* pUnit, int nState)
 {
     if (!pUnit)
         return false;
@@ -231,7 +231,7 @@ inline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
     return (nBits & (1u << (nState & 31))) != 0;
 }
 
-inline D2UnitStrc* AIGENERAL_GetMinionOwner(D2UnitStrc* pUnit)
+inline UNIT* AIGENERAL_GetMinionOwner(UNIT* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 1 || !pUnit->pMonsterData)
         return nullptr;
@@ -243,7 +243,7 @@ inline D2UnitStrc* AIGENERAL_GetMinionOwner(D2UnitStrc* pUnit)
 
 // A minion's skill: marks the target with state 118, once, and puts a missile of the minion's owner on it.
 // 0x0000000140E73B50
-int sub_0000000140E73B50(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140E73B50(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     if (!pUnit || pUnit->dwUnitType != 1)
         return 0;
@@ -253,10 +253,10 @@ int sub_0000000140E73B50(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     const int nMissile = pSkillsTxt->wSrvMissile;
     if (nMissile <= 0 || nMissile >= DATATBLS_GetDataTables(pGame->nItemsTxtVersion)->nMissilesTxtRecordCount)
         return 0;
-    D2UnitStrc* pOwner = AIGENERAL_GetMinionOwner(pUnit);
+    UNIT* pOwner = AIGENERAL_GetMinionOwner(pUnit);
     if (!pOwner)
         return 0;
-    D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
     if (!pTarget || STATES_CheckState(pTarget, 118))
         return 0;
     STATES_ToggleStateOn(pTarget, 118);

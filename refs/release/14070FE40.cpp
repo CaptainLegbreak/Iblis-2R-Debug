@@ -32,7 +32,7 @@ struct Light_000000014018BCA0
     unsigned char nGreen;                   // 0x26
     unsigned char nBlue;                    // 0x27
 };
-struct D2UnitStrc
+struct UNIT
 {
     char aUnk000[0xA8];
     Light_000000014018BCA0* pLight;         // 0xA8
@@ -44,7 +44,7 @@ struct D2UnitStrc
 struct Unit;
 extern int g_PlayerIndex;
 Unit* sub_000000014006B290(int);
-unsigned int sub_0000000140913CA0(D2UnitStrc* pUnit, int nState);   // 0x0000000140913CA0
+unsigned int sub_0000000140913CA0(UNIT* pUnit, int nState);   // 0x0000000140913CA0
 
 __forceinline StatesTable_000000014018BCA0* GetStatesTable_000000014018BCA0(unsigned char nVersion)
 {
@@ -63,7 +63,7 @@ __forceinline StatesTxt_000000014018BCA0* GetStatesTxt_000000014018BCA0(unsigned
 // Picks the active state with the highest colour priority and applies its colour shift to the unit; for the local
 // player it also sets the light colour from that state (white when no state wins).
 // 0x000000014070FE40
-void sub_000000014070FE40(D2UnitStrc* pUnit)
+void sub_000000014070FE40(UNIT* pUnit)
 {
     const unsigned char nVersion = pUnit ? pUnit->tableIndex : 0;
     int nState = 0;
@@ -86,7 +86,7 @@ void sub_000000014070FE40(D2UnitStrc* pUnit)
             return;
         const int nPlayerIndex = g_PlayerIndex;
         pUnit->nColorShift = pTxt->nColorShift;
-        if (pUnit == (D2UnitStrc*)sub_000000014006B290(nPlayerIndex))
+        if (pUnit == (UNIT*)sub_000000014006B290(nPlayerIndex))
         {
             Light_000000014018BCA0* pLight = pUnit->pLight;
             if (pLight)
@@ -104,7 +104,7 @@ void sub_000000014070FE40(D2UnitStrc* pUnit)
     {
         const int nPlayerIndex = g_PlayerIndex;
         pUnit->nColorShift = 0;
-        if (pUnit == (D2UnitStrc*)sub_000000014006B290(nPlayerIndex))
+        if (pUnit == (UNIT*)sub_000000014006B290(nPlayerIndex))
         {
             Light_000000014018BCA0* pLight = pUnit->pLight;
             if (pLight)

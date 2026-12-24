@@ -11226,7 +11226,7 @@ address,name,source,evidence,module,file,note
 0x00000001409F3BB0,sub_00000001409F3BB0,placeholder,,D2Common,,
 0x00000001409F3C10,sub_00000001409F3C10,placeholder,,D2Common,,
 0x00000001409F3C70,sub_00000001409F3C70,placeholder,,D2Common,,
-0x00000001409F3CD0,sub_00000001409F3CD0,placeholder,,D2Common,,probably UNITS_GetUnitType (paired with the Release build by calls)
+0x00000001409F3CD0,UnitGetType,blizzard,assert text,D2Common,,asserts say UnitGetType(hItem) == UNIT_ITEM
 0x00000001409F3D30,sub_00000001409F3D30,placeholder,,D2Common,,probably UNITS_GetUnitId (paired with the Release build by calls)
 0x00000001409F3DB0,sub_00000001409F3DB0,placeholder,,D2Common,,
 0x00000001409F3E10,sub_00000001409F3E10,placeholder,,D2Common,,probably UNITS_GetUnitClassId (paired with the Release build by calls)
@@ -11356,7 +11356,7 @@ address,name,source,evidence,module,file,note
 0x00000001409F7610,sub_00000001409F7610,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,
 0x00000001409F7650,sub_00000001409F7650,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,probably UNITS_GetCoords (paired with the Release build by calls)
 0x00000001409F7770,sub_00000001409F7770,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,probably UNITS_GetClientCoords (paired with the Release build by calls)
-0x00000001409F7870,sub_00000001409F7870,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,probably UNITS_GetRoom (paired with the Release build by calls)
+0x00000001409F7870,UnitGetRoom,blizzard,assert text,D2Common,Source/D2Common/Units/Units.cpp,
 0x00000001409F7920,sub_00000001409F7920,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,probably UNITS_ResetRoom (paired with the Release build by calls)
 0x00000001409F7A00,sub_00000001409F7A00,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,probably UNITS_SetTargetUnit (paired with the Release build by calls)
 0x00000001409F7AC0,sub_00000001409F7AC0,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,
@@ -12278,7 +12278,7 @@ address,name,source,evidence,module,file,note
 0x0000000140A72A20,sub_0000000140A72A20,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,probably GFXUTIL_SetItemCelName (paired with the Release build by calls)
 0x0000000140A72B50,sub_0000000140A72B50,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A72C10,sub_0000000140A72C10,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
-0x0000000140A73050,sub_0000000140A73050,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
+0x0000000140A73050,ItemGetInvDataEx,blizzard,its own message,D2Common,Source/D2Common/Inventory/Inventory.cpp,ItemGetInvDataEx() passed nullptr item
 0x0000000140A73160,sub_0000000140A73160,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A73650,sub_0000000140A73650,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A73880,sub_0000000140A73880,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,

@@ -1,14 +1,14 @@
 // Starting point from Iblis-2R, Release 0x1400DE8E0 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct EventArgs_1400B5960
 {
     int nEnable;        // 0x00
     int nUnused04;      // 0x04
     int nValue;         // 0x08
 };
-int sub_0000000140A26260(int nEvent, D2UnitStrc* pUnit, EventArgs_1400B5960* pArgs, int nValue, int nAltValue);   // 0x0000000140A26260
+int sub_0000000140A26260(int nEvent, UNIT* pUnit, EventArgs_1400B5960* pArgs, int nValue, int nAltValue);   // 0x0000000140A26260
 
 struct Node_00000001400E7DA0 { int nId; Node_00000001400E7DA0* pNext; };
 struct Unit_00000001400E7DA0
@@ -65,7 +65,7 @@ static Unit_00000001400E7DA0* FindUnit(int nId)
 // Hands the event to the unit event dispatcher, then, unless told not to, stores the event's value at +0x4C of the
 // unit with the event's id.
 // 0x00000001404F2FD0
-void sub_00000001404F2FD0(D2UnitStrc* pUnit, const Event_1400DE8E0* pEvent)
+void sub_00000001404F2FD0(UNIT* pUnit, const Event_1400DE8E0* pEvent)
 {
     int nUnitId = pEvent->nUnitId;
     D2_ASSERT(pUnit);

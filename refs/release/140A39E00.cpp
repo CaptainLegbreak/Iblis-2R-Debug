@@ -1,7 +1,7 @@
 // Starting point from Iblis-Resurrected, ReleaseAssert 0x140366250 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2CollisionGridStrc
 {
     int nSubtileX;
@@ -11,14 +11,14 @@ struct D2CollisionGridStrc
     unsigned short* pCollisionMask;
 };
 
-D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x0000000140A80530
-D2CollisionGridStrc* sub_00000001402EFB30(D2ActiveRoomStrc* pRoom);
+ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM* pRoom, int nX, int nY); // 0x0000000140A80530
+D2CollisionGridStrc* sub_00000001402EFB30(ROOM* pRoom);
 
 // 0x0000000140A39E00
-unsigned short COLLISION_GetNearbyMaskedCell(D2ActiveRoomStrc* pRoom, int nX, int nY, int nMask)
+unsigned short COLLISION_GetNearbyMaskedCell(ROOM* pRoom, int nX, int nY, int nMask)
 {
     unsigned short nCellMask = 0x27;
-    D2ActiveRoomStrc* pAtRoom = COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY);
+    ROOM* pAtRoom = COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY);
     if (pAtRoom)
     {
         D2CollisionGridStrc* pGrid = sub_00000001402EFB30(pAtRoom);

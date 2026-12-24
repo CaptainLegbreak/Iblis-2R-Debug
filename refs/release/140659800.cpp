@@ -42,9 +42,9 @@ struct Settings_1400CF8B0
     char aUnkEA[4];
     unsigned char nValue; // 0xEE
 };
-struct D2UnitStrc;
+struct UNIT;
 struct sub_000000014065A090_Object;
-int sub_000000014006C1A0(D2UnitStrc* pUnit, int bIdle);
+int sub_000000014006C1A0(UNIT* pUnit, int bIdle);
 void sub_000000014053CA60(sub_000000014065A090_Object* pObject); // 0x000000014053CA60
 struct Timer_1400CF7E0;
 void sub_00000001404B0A10(Timer_1400CF7E0* pThis);   // 0x00000001404B0A10
@@ -68,7 +68,7 @@ bool sub_0000000140659800(Timer_1400CF8B0* pThis)
     {
         pThis->nNextTick = nNow + SEED_RollRangedRandomNumber(&pThis->tSeed, 23000, 32999);
         pThis->nFlag = (*pThis->ppSettings)->nValue;
-        sub_000000014006C1A0(reinterpret_cast<D2UnitStrc*>(pThis), SEED_RollLimitedRandomNumber(&pThis->tSeed, 2) ? 3 : 4);
+        sub_000000014006C1A0(reinterpret_cast<UNIT*>(pThis), SEED_RollLimitedRandomNumber(&pThis->tSeed, 2) ? 3 : 4);
         sub_000000014053CA60(reinterpret_cast<sub_000000014065A090_Object*>(pThis));
     }
     if (pThis->nState == 3 || pThis->nState == 4)
@@ -77,7 +77,7 @@ bool sub_0000000140659800(Timer_1400CF8B0* pThis)
         if (pThis->nFlag >= pSettings->aThresholds[pThis->nState] - 256)
         {
             pThis->nFlag = pSettings->nReset;
-            sub_000000014006C1A0(reinterpret_cast<D2UnitStrc*>(pThis), 0);
+            sub_000000014006C1A0(reinterpret_cast<UNIT*>(pThis), 0);
             sub_000000014053CA60(reinterpret_cast<sub_000000014065A090_Object*>(pThis));
         }
     }

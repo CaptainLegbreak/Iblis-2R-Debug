@@ -5,21 +5,21 @@
 // unit's data set.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2SkillStrc;
 struct D2SkillListStrc;
 
-D2SkillListStrc* UNITS_GetSkillList(D2UnitStrc* pUnit);   // 0x00000001409F5D10
+D2SkillListStrc* UNITS_GetSkillList(UNIT* pUnit);   // 0x00000001409F5D10
 D2SkillStrc* SKILLS_GetFirstSkillFromSkillList(D2SkillListStrc* pData); // 0x00000001409D48C0
 D2SkillStrc* SKILLS_GetNextSkill(D2SkillStrc* pData);   // 0x00000001409D4850
 int sub_000000014033E080(D2SkillStrc* pSkill, const char* szFile, int nLine);
-unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit);                                        // 0x00000001409F3830
+unsigned char UNITS_GetDataSet(const UNIT* pUnit);                                        // 0x00000001409F3830
 int sub_0000000140337720(unsigned char nDataSet, int nSkillId);
-void STATES_ToggleState(D2UnitStrc* pUnit, int nState, int bSet);   // 0x00000001409D1BD0
-void sub_0000000140337890(D2UnitStrc* pUnit, int nSkillId, int nArg);
+void STATES_ToggleState(UNIT* pUnit, int nState, int bSet);   // 0x00000001409D1BD0
+void sub_0000000140337890(UNIT* pUnit, int nSkillId, int nArg);
 
 // 0x0000000140BF32A0
-void D2GAME_RefreshPassiveSkills(D2UnitStrc* pUnit)
+void D2GAME_RefreshPassiveSkills(UNIT* pUnit)
 {
     D2SkillListStrc* hSkillInfo = UNITS_GetSkillList(pUnit);
 #line 5005 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp"

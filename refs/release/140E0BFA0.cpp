@@ -1,29 +1,29 @@
 // Starting point from Iblis-2R, Release 0x140344190 (another build of the same source): right about what the function does, not about Debug's exact form.
 // Source-anchored Ancients quest doors: complete modern546FE0/549CF0 +primarya5q5.cpp1306/1424.
 #include "D2Assert.h"
-struct Game;struct D2UnitStrc;struct D2ActiveRoomStrc;
-struct D2UnitStrc{int type;unsigned cls;int id;unsigned mode;char u10[0xA2];unsigned short sound;char uB4[4];D2UnitStrc* soundUnit;char uC0[0x64];unsigned flags;};
+struct Game;struct UNIT;struct ROOM;
+struct UNIT{int type;unsigned cls;int id;unsigned mode;char u10[0xA2];unsigned short sound;char uB4[4];UNIT* soundUnit;char uC0[0x64];unsigned flags;};
 struct Quest{int id;char u4[0xD];unsigned char notIntro;char u12[0xE];unsigned char defeated;char u21[0x47];unsigned char activated;char u69[0x17];int doorMode;char u84[0x26C];int filter;char u2F4[0x1C];Quest* prev;};
 struct Control{Quest* last;};
 struct Game{char u0[0x106];unsigned char version;char u107[0x69];unsigned frame;char u174[0x2064];Control* control;};
 struct DrlgRoom{char u0[0x50];unsigned flags;};
-struct D2ActiveRoomStrc{char u0[0x18];DrlgRoom* drlg;};
-struct ObjectOperation{Game* game;D2UnitStrc* unit;D2UnitStrc* player;void* seed;int id;};
+struct ROOM{char u0[0x18];DrlgRoom* drlg;};
+struct ObjectOperation{Game* game;UNIT* unit;UNIT* player;void* seed;int id;};
 struct D2TxtRecord_0000000140254330{char u0[0x98];unsigned frames[8];char uB8[0xB0];};
 struct BitBuffer{unsigned char* data;};
 // Actual immutable Fog BitManip.cpp bitmask initializer, same source-known table.
 const int g_dwBitMasks[32]={static_cast<int>(0x00000001u),static_cast<int>(0x00000002u),static_cast<int>(0x00000004u),static_cast<int>(0x00000008u),static_cast<int>(0x00000010u),static_cast<int>(0x00000020u),static_cast<int>(0x00000040u),static_cast<int>(0x00000080u),static_cast<int>(0x00000100u),static_cast<int>(0x00000200u),static_cast<int>(0x00000400u),static_cast<int>(0x00000800u),static_cast<int>(0x00001000u),static_cast<int>(0x00002000u),static_cast<int>(0x00004000u),static_cast<int>(0x00008000u),static_cast<int>(0x00010000u),static_cast<int>(0x00020000u),static_cast<int>(0x00040000u),static_cast<int>(0x00080000u),static_cast<int>(0x00100000u),static_cast<int>(0x00200000u),static_cast<int>(0x00400000u),static_cast<int>(0x00800000u),static_cast<int>(0x01000000u),static_cast<int>(0x02000000u),static_cast<int>(0x04000000u),static_cast<int>(0x08000000u),static_cast<int>(0x10000000u),static_cast<int>(0x20000000u),static_cast<int>(0x40000000u),static_cast<int>(0x80000000u)};
-BitBuffer* sub_0000000140BC9360(Game*,D2UnitStrc*); // 0x0000000140BC9360
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc*); // 0x00000001409F7870
-void sub_00000001409F82D0(D2UnitStrc*,int); // 0x00000001409F82D0
+BitBuffer* sub_0000000140BC9360(Game*,UNIT*); // 0x0000000140BC9360
+ROOM* UNITS_GetRoom(UNIT*); // 0x00000001409F7870
+void sub_00000001409F82D0(UNIT*,int); // 0x00000001409F82D0
 D2TxtRecord_0000000140254330* sub_0000000140A82780(unsigned char,unsigned); // 0x0000000140A82780
-void sub_00000001402EC000(Game*,D2UnitStrc*,int,unsigned,void*,int,int,int);
-void sub_0000000140A81DE0(D2UnitStrc*); // 0x0000000140A81DE0
+void sub_00000001402EC000(Game*,UNIT*,int,unsigned,void*,int,int,int);
+void sub_0000000140A81DE0(UNIT*); // 0x0000000140A81DE0
 void OBJECTS_VisitRoomTiles(ObjectOperation*);
-inline unsigned Mode(D2UnitStrc*u){if(!u)return 0;return u->mode;}
+inline unsigned Mode(UNIT*u){if(!u)return 0;return u->mode;}
 inline Quest* FindQuest(Game*g,int id){auto c=g->control;if(c)for(auto q=c->last;q;q=q->prev)if(q->id==id)return q;return nullptr;}
-inline void Sound(D2UnitStrc*u,unsigned short id,D2UnitStrc*target){D2_ASSERT(u);u->sound=id;u->soundUnit=target;sub_0000000140A81DE0(u);u->flags|=0x400;}
-inline void PortalFlag(D2ActiveRoomStrc*r,int reset){if(r){if(reset)r->drlg->flags&=~0x400000u;else r->drlg->flags|=0x400000;}}
+inline void Sound(UNIT*u,unsigned short id,UNIT*target){D2_ASSERT(u);u->sound=id;u->soundUnit=target;sub_0000000140A81DE0(u);u->flags|=0x400;}
+inline void PortalFlag(ROOM*r,int reset){if(r){if(reset)r->drlg->flags&=~0x400000u;else r->drlg->flags|=0x400000;}}
 inline int GetBit(unsigned char*bits,long long pos){const long long& posRef = pos;
 return g_dwBitMasks[posRef&7]&bits[posRef>>3];}
 inline int State(BitBuffer*b,int quest,int flag){D2_ASSERT(b);return GetBit(b->data,(long long)(quest<<4)+flag)!=0;}

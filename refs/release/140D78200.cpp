@@ -10,7 +10,7 @@ struct D2DataTables
     unsigned long long nPetTypeTxtRecordCount;         // +0x12E0
 };
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2GameStrc
 {
@@ -46,8 +46,8 @@ struct D2PlayerDataStrc
     D2PlayerPetListStrc* pPetList;                     // +0x98
 };
 
-D2PlayerDataStrc* UNITS_GetPlayerData(D2UnitStrc* pUnit);   // 0x00000001409F37A0
-D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x0000000140C99C80
+D2PlayerDataStrc* UNITS_GetPlayerData(UNIT* pUnit);   // 0x00000001409F37A0
+UNIT* SUNIT_GetServerUnit(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x0000000140C99C80
 D2DataTables* DATATBLS_GetDataTables(unsigned char nDataSet);   // 0x0000000143C68780
 
 template <typename T>
@@ -65,7 +65,7 @@ inline int DATATBLS_GetPetTypeCount(unsigned char nDataSet)
 }
 
 // 0x0000000140D78200
-D2UnitStrc* sub_0000000140D78200_GetFirstPet(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nPetType, int bAny)
+UNIT* sub_0000000140D78200_GetFirstPet(D2GameStrc* pGame, UNIT* pPlayer, int nPetType, int bAny)
 {
     D2PlayerDataStrc* pPlayerData = UNITS_GetPlayerData(pPlayer);
     if (!pPlayerData)

@@ -1,7 +1,7 @@
 // 0x0000000140C40BD0  D2Game\src\Missiles\MissMode.cpp
 // Adapted from Iblis-Codex MISSMODE_SrvHit53_RabiesContagion (1.14d 0x005ACA50). D2R passes the data set to the
 // elemental-length helper (0x140337DA0) and the missile's cast id to the contagion helper (0x140574780).
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2GameStrc
 {
@@ -11,18 +11,18 @@ struct D2GameStrc
     int dwGameFrame;                                 // +0x170
 };
 
-D2UnitStrc* SUNIT_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C99D50
-int sub_0000000140AF0260(D2UnitStrc* pMissile);   // 0x0000000140AF0260
-int sub_0000000140AF0030(D2UnitStrc* pMissile);   // 0x0000000140AF0030
-int sub_0000000140AF1F60(D2UnitStrc* pMissile);   // 0x0000000140AF1F60
-int sub_00000001409D7240(unsigned char nDataSet, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bUnk);   // 0x00000001409D7240
-int GetUnitCastId(D2UnitStrc* pMissile);   // 0x00000001409F65F0
-void sub_0000000140E55790(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pTarget, int nFrame, int nSkillId, int nSkillLevel, int nCastId);   // 0x0000000140E55790
+UNIT* SUNIT_GetOwner(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C99D50
+int sub_0000000140AF0260(UNIT* pMissile);   // 0x0000000140AF0260
+int sub_0000000140AF0030(UNIT* pMissile);   // 0x0000000140AF0030
+int sub_0000000140AF1F60(UNIT* pMissile);   // 0x0000000140AF1F60
+int sub_00000001409D7240(unsigned char nDataSet, UNIT* pUnit, int nSkillId, int nSkillLevel, int bUnk);   // 0x00000001409D7240
+int GetUnitCastId(UNIT* pMissile);   // 0x00000001409F65F0
+void sub_0000000140E55790(D2GameStrc* pGame, UNIT* pOwner, UNIT* pTarget, int nFrame, int nSkillId, int nSkillLevel, int nCastId);   // 0x0000000140E55790
 
 // 0x0000000140C40BD0
-int sub_0000000140C40BD0(D2GameStrc* pGame, D2UnitStrc* pMissile, D2UnitStrc* pUnit)
+int sub_0000000140C40BD0(D2GameStrc* pGame, UNIT* pMissile, UNIT* pUnit)
 {
-    D2UnitStrc* pOwner = SUNIT_GetOwner(pGame, pMissile);
+    UNIT* pOwner = SUNIT_GetOwner(pGame, pMissile);
     if (!pOwner || !pUnit)
     {
         return 1;

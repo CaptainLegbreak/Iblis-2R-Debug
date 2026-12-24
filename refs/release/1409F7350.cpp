@@ -11,7 +11,7 @@ struct ObjectData_14038D2A0
     char _unk0x08[0x10];
     int n18;
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;
     unsigned int dwClassId;
@@ -32,7 +32,7 @@ Linked_140067150* sub_00000001403A83B0(unsigned char nVersion, int nIndex); // 0
 Record_1400C5F30* sub_00000001403A81B0(unsigned char nVersion, int nId);    // 0x00000001403A81B0
 // D2MOO Units.cpp UNITS_GetUnitSizeY, with version-aware table lookups.
 // 0x00000001409F7350
-int sub_00000001409F7350(D2UnitStrc* ptUnit)
+int sub_00000001409F7350(UNIT* ptUnit)
 {
 #line 1814 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(ptUnit);

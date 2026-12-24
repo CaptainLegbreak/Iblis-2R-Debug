@@ -10,7 +10,7 @@ struct BitReader_1400E1060
     int nCacheBits;                         // 0x20
 };
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2GameStrc
 {
@@ -43,7 +43,7 @@ struct D2DataTablesSlotStrc
 
 extern D2DataTablesSlotStrc g_aDataTables[4];
 unsigned int sub_00000001419F3AF0(BitReader_1400E1060* pReader, unsigned long long nBits);   // 0x00000001419F3AF0
-void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);
+void STATLIST_SetUnitStat(UNIT* pUnit, int nStatId, int nValue, unsigned short nLayer);
 
 // The helpers defined inline have no call here: the link inlined them (bodies after Iblis-Codex).
 __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
@@ -90,7 +90,7 @@ inline unsigned int BITMANIP_ReadSigned(BitReader_1400E1060* pBuffer, int nBits)
 // Reads a saved player's stats: a stat id of 9 bits, its layer and its value, up to the id 511.
 // After Iblis-Codex's PLRSAVE2_ReadStatsEx.
 // 0x0000000140DCE690
-int PLRSAVE2_ReadStatsEx(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char** ppSection, unsigned char* pEnd)
+int PLRSAVE2_ReadStatsEx(D2GameStrc* pGame, UNIT* pUnit, unsigned char** ppSection, unsigned char* pEnd)
 {
     unsigned char* pData = *ppSection;
     if (&pData[2] > pEnd)

@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 struct Game;
 struct Unit;
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
@@ -61,7 +61,7 @@ inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
     return g_aDataTables[nVersion].pDataTables;
 }
 
-inline unsigned int UNITS_GetClassId(D2UnitStrc* pUnit)
+inline unsigned int UNITS_GetClassId(UNIT* pUnit)
 {
     if (!pUnit)
         return -1;
@@ -69,7 +69,7 @@ inline unsigned int UNITS_GetClassId(D2UnitStrc* pUnit)
 }
 // Uses the monster's first skill on the next spot of its list, one spot a call; starts over once 700 frames have passed since the last.
 // 0x0000000140EE1C90
-int sub_0000000140EE1C90(D2GameStrc* pGame, D2UnitStrc* pUnit, Args_14046A180* pArgs)
+int sub_0000000140EE1C90(D2GameStrc* pGame, UNIT* pUnit, Args_14046A180* pArgs)
 {
     Data_14046A180* pData = pArgs->pData;
     if (pData->pEventList && pData->nNextEvent < pData->pEventList->nCount)

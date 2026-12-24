@@ -2,7 +2,7 @@
 // Adapted from Iblis-Codex OBJECTS_OperateFunction05_Barrel (1.14d, Source/D2Game/Objects/ObjMode.cpp) and D2MOO (MIT).
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2SkillStrc;
 struct D2SeedStrc;
 
@@ -17,8 +17,8 @@ struct D2GameStrc
 struct D2ObjOperateFnStrc
 {
     D2GameStrc* pGame;                               // +0x00
-    D2UnitStrc* hObject;                             // +0x08
-    D2UnitStrc* hPlayer;                             // +0x10
+    UNIT* hObject;                             // +0x08
+    UNIT* hPlayer;                             // +0x10
     D2SeedStrc* pSeed;                               // +0x18
     int nObjectIdx;                                  // +0x20
 };
@@ -32,19 +32,19 @@ struct D2ObjectsTxt
 struct D2SkillsTxt {short nSkillId;};
 struct D2SkillStrc {D2SkillsTxt* txt;D2SkillStrc* next;int mode;char gap[0x4C-0x14];unsigned owner;};
 struct D2SkillListStrc {D2SkillStrc* pFirstSkill;};
-struct D2UnitStrc {int type;unsigned classId;int id;unsigned mode;char gap[0x100-0x10];D2SkillListStrc* skills;};
+struct UNIT {int type;unsigned classId;int id;unsigned mode;char gap[0x100-0x10];D2SkillListStrc* skills;};
 struct D2SeedStrc {unsigned low,high;};
 // Actual Codex/verified93847 accessors adapted to observed retail members; BC diagnostics absent in retail.
-inline unsigned UNITS_GetUnitMode(const D2UnitStrc* u){return u?u->mode:0;}
-inline int UNITS_GetUnitType(D2UnitStrc* u){if(!u)return 6;return u->type;}
-inline unsigned int UNITS_GetUnitId(D2UnitStrc* u,const char*,int) { unsigned int nId = -1; if (u) nId = u->id; return nId; }
-inline D2SkillStrc* SKILLS_GetSkillById(D2UnitStrc* u,int id,int owner){if(!u||!u->skills)return nullptr;for(auto* p=u->skills->pFirstSkill;p;p=p->next){if(p->txt->nSkillId==id&&p->owner==owner)return p;}return nullptr;}
+inline unsigned UNITS_GetUnitMode(const UNIT* u){return u?u->mode:0;}
+inline int UnitGetType(UNIT* u){if(!u)return 6;return u->type;}
+inline unsigned int UNITS_GetUnitId(UNIT* u,const char*,int) { unsigned int nId = -1; if (u) nId = u->id; return nId; }
+inline D2SkillStrc* SKILLS_GetSkillById(UNIT* u,int id,int owner){if(!u||!u->skills)return nullptr;for(auto* p=u->skills->pFirstSkill;p;p=p->next){if(p->txt->nSkillId==id&&p->owner==owner)return p;}return nullptr;}
 inline int SKILLS_GetSkillMode(D2SkillStrc* s){return s?s->mode:0;}
 inline unsigned SEED_RollLimitedRandomNumber(D2SeedStrc* s,unsigned n){unsigned long long seed=(unsigned long long)s->low*0x6AC690C5u+s->high;s->low=(unsigned)seed;s->high=(unsigned)(seed>>32);return (unsigned)seed%n;}
-void UNITS_ChangeAnimMode(D2UnitStrc*,int); // 0x00000001409F82D0
+void UNITS_ChangeAnimMode(UNIT*,int); // 0x00000001409F82D0
 struct D2TxtRecord_0000000140254330;
 D2TxtRecord_0000000140254330* sub_0000000140A82780(unsigned char, unsigned int); // 0x0000000140A82780
-void StartModeID(D2GameStrc*,D2UnitStrc*,D2SkillStrc*,int,int,int,int,int); // 0x0000000140BE5800
+void StartModeID(D2GameStrc*,UNIT*,D2SkillStrc*,int,int,int,int,int); // 0x0000000140BE5800
 struct Game;
 struct Unit;
 void Event(Game*, Unit*, int, unsigned int, void*, int, int, int);

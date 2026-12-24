@@ -7,7 +7,7 @@ struct Game
     char p[0x106];
     unsigned char tableIndex;
 };
-struct D2UnitStrc
+struct UNIT
 {
     int type, classId;
     char p8[0x124 - 8];
@@ -22,18 +22,18 @@ struct SkillRecord
 };
 struct Search
 {
-    D2UnitStrc** data;
+    UNIT** data;
     unsigned long long count;
     long long capacity;
 };
 struct Record_1401B7560;
 Record_1401B7560* sub_000000014038E5C0(unsigned char p0, int p1);   // 0x000000014038E5C0
-int TargetXY(Game*, D2UnitStrc*, int*, int*);
+int TargetXY(Game*, UNIT*, int*, int*);
 struct Event_140362E60;
 struct Game_140362E60;
-Event_140362E60* AllocSearch(Game_140362E60* pGame, D2UnitStrc* pUnit, int nThird, int nFirst, int nSecond);   // 0x0000000140BEEDA0
-int Hostile(Game* p0, D2UnitStrc* p1, D2UnitStrc* p2, bool p3);
-int CanApply(Game*, D2UnitStrc*, D2UnitStrc*);
+Event_140362E60* AllocSearch(Game_140362E60* pGame, UNIT* pUnit, int nThird, int nFirst, int nSecond);   // 0x0000000140BEEDA0
+int Hostile(Game* p0, UNIT* p1, UNIT* p2, bool p3);
+int CanApply(Game*, UNIT*, UNIT*);
 struct Event_140392720;
 void ApplyState(Event_140392720*); // 0x0000000140BF07A0
 struct HeapInit_14075F1C0;
@@ -52,19 +52,19 @@ extern IAllocator_415AEB00 allocator;
 // Non-original ordinary constructor boundary initializes every real48B field; no extra storage or uses.
 struct Curse
 {
-    D2UnitStrc* caster;
-    D2UnitStrc* target;
+    UNIT* caster;
+    UNIT* target;
     int skill, level, duration, stat, value, state;
     void* remove;
 };
-inline unsigned char Version(D2UnitStrc* u)
+inline unsigned char Version(UNIT* u)
 {
     if (!u)
         return 0;
     return u->tableIndex;
 }
 // Non-original explicit publication phase uses only the actual initialized48B fields, preserving the source parameter expressions.
-inline void ApplyParams(D2UnitStrc* u, D2UnitStrc* target, int skill, int level)
+inline void ApplyParams(UNIT* u, UNIT* target, int skill, int level)
 {
     auto r = reinterpret_cast<SkillRecord*>(((void*)sub_000000014038E5C0(Version(u), skill)));
     Curse c;
@@ -94,7 +94,7 @@ inline void FreeSearch(Search* p)
     reinterpret_cast<Allocator*>((char*)&allocator)->Free(p);
 }
 // 0x0000000140E62940
-int FetishAura(Game* g, D2UnitStrc* u, int skill, int level)
+int FetishAura(Game* g, UNIT* u, int skill, int level)
 {
     int x, y;
     if (!TargetXY(g, u, &x, &y))

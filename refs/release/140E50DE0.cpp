@@ -7,8 +7,8 @@ Record_1400DD5D0* sub_00000001400DD5D0(unsigned char,int);
 struct StatList;
 struct StatRecord;
 int BaseStat(StatList*,int,StatRecord*);
-struct D2UnitStrc;
-void sub_0000000140912380(D2UnitStrc* pUnit, int nState, int nOn);   // 0x0000000140912380
+struct UNIT;
+void sub_0000000140912380(UNIT* pUnit, int nState, int nOn);   // 0x0000000140912380
 
 struct Skill_1403F75D0
 {
@@ -40,7 +40,7 @@ inline int GetStat_1403F75D0(StatList* pStatList, unsigned char nVersion)
 // 0x0000000140E50DE0
 void sub_0000000140E50DE0(unsigned char nVersion, Unit_1403F75D0* pUnit, int nState, StatList* pStatList)
 {
-    sub_0000000140912380((D2UnitStrc*)pUnit, nState, 0);
+    sub_0000000140912380((UNIT*)pUnit, nState, 0);
     int nValue = GetStat_1403F75D0(pStatList, nVersion);
     D2_ASSERT(pUnit);
     SkillList_1403F75D0* pSkills = pUnit->pSkills;

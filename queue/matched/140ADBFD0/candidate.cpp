@@ -1,7 +1,7 @@
-struct D2UnitStrc;
+struct UNIT;
 
-int UNITS_GetUnitType(D2UnitStrc* pUnit); // 0x00000001409F3CD0
-unsigned int UNITS_GetUnitMode(const D2UnitStrc* pUnit); // 0x00000001409F3EF0
+int UnitGetType(UNIT* pUnit); // 0x00000001409F3CD0
+unsigned int UNITS_GetUnitMode(const UNIT* pUnit); // 0x00000001409F3EF0
 
 enum
 {
@@ -11,9 +11,9 @@ enum
 };
 
 // 0x0000000140ADBFD0
-int MONSTERS_IsDead(D2UnitStrc* pUnit)
+int MONSTERS_IsDead(UNIT* pUnit)
 {
-    if (UNITS_GetUnitType(pUnit) != UNIT_MONSTER)
+    if (UnitGetType(pUnit) != UNIT_MONSTER)
         return 0;
 
     switch (UNITS_GetUnitMode(pUnit))

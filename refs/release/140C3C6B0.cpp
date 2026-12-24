@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 
 struct D2MissileDataStrc { char pad00[0xC]; short nSkill, nLevel; };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType, dwClassId;
     unsigned dwUnitId;
@@ -37,7 +37,7 @@ struct Record;
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nSkill);   // 0x000000014038E5C0
 Entry_14020EC20* sub_0000000140911C30(Unit_14020EC20* pUnit, int nState);   // 0x0000000140911C30
 D2StatListStrc* FOG_AllocPool(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x0000000140914660
-void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x0000000140914A40
+void Merge(UNIT* pUnit, D2StatListStrc* pList, int nReset);   // 0x0000000140914A40
 struct StatListCallback_140255AD0
 {
     char unk0x00[0x80];
@@ -48,12 +48,12 @@ inline void STATLIST_SetRemoveCallback(List* pList, Callback pfnRemove)
 {
     reinterpret_cast<StatListCallback_140255AD0*>(pList)->pfnOnRemove = reinterpret_cast<void*>(pfnRemove);
 }
-void sub_0000000140912380(D2UnitStrc* pUnit, int nState, int bSet);   // 0x0000000140912380
+void sub_0000000140912380(UNIT* pUnit, int nState, int bSet);   // 0x0000000140912380
 void sub_00000001409D1D40(Unit14020F2F0* pUnit, int nState);   // 0x00000001409D1D40
 int sub_0000000140AE7590(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nSkillLevel);   // 0x0000000140AE7590
-void EVENT_ScheduleTimer(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);
-D2UnitStrc* sub_0000000140C99C80(D2GameStrc* pGame, int nType, int nGUID);   // 0x0000000140C99C80
-void SKILLS_RemoveStateAndRefreshPassives(unsigned char nVersion, D2UnitStrc* pUnit, int nState, StatList* pStatList);   // 0x0000000140BF1460
+void EVENT_ScheduleTimer(D2GameStrc* pGame, UNIT* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);
+UNIT* sub_0000000140C99C80(D2GameStrc* pGame, int nType, int nGUID);   // 0x0000000140C99C80
+void SKILLS_RemoveStateAndRefreshPassives(unsigned char nVersion, UNIT* pUnit, int nState, StatList* pStatList);   // 0x0000000140BF1460
 void sub_0000000140E55470(Unit* pUnit, StatList* pList, Record* pSkillsTxt, int nSkillId, int nSkillLevel);   // 0x0000000140E55470
 
 inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
@@ -67,7 +67,7 @@ inline bool DATATBLS_IsState(D2GameStrc* pGame, short nState)
     return nState >= 0 && nState < DATATBLS_GetDataTables(pGame->nVersion)->nStatesTxtRecordCount;
 }
 
-inline int MISSILE_GetSkill(D2UnitStrc* pUnit)
+inline int MISSILE_GetSkill(UNIT* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 3)
         return 0;
@@ -77,7 +77,7 @@ inline int MISSILE_GetSkill(D2UnitStrc* pUnit)
     return pData->nSkill;
 }
 
-inline int MISSILE_GetLevel(D2UnitStrc* pUnit)
+inline int MISSILE_GetLevel(UNIT* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 3)
         return 0;
@@ -87,7 +87,7 @@ inline int MISSILE_GetLevel(D2UnitStrc* pUnit)
     return pData->nLevel;
 }
 
-inline D2UnitStrc* SUNIT_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* SUNIT_GetOwner(D2GameStrc* pGame, UNIT* pUnit)
 {
     if (!pUnit)
         return nullptr;
@@ -96,14 +96,14 @@ inline D2UnitStrc* SUNIT_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit)
     return sub_0000000140C99C80(pGame, pUnit->nOwnerType, pUnit->nOwnerId);
 }
 
-inline int UNITS_GetUnitType(const D2UnitStrc* pUnit)
+inline int UnitGetType(const UNIT* pUnit)
 {
     if (!pUnit)
         return 6;
     return pUnit->dwUnitType;
 }
 
-inline unsigned int UNITS_GetUnitId(const D2UnitStrc* pUnit)
+inline unsigned int UNITS_GetUnitId(const UNIT* pUnit)
 {
     if (!pUnit)
         return -1;
@@ -115,12 +115,12 @@ inline int D2_Max(int a, int b)
     return a < b ? b : a;
 }
 
-inline int SKILLS_EvalCalc(D2GameStrc* pGame, D2UnitStrc* pUnit, int nCalc, int nSkillId, int nSkillLevel)
+inline int SKILLS_EvalCalc(D2GameStrc* pGame, UNIT* pUnit, int nCalc, int nSkillId, int nSkillLevel)
 {
     return sub_0000000140AE7590(pGame->nVersion, reinterpret_cast<Object_1401B5340*>(pUnit), nCalc, nSkillId, nSkillLevel);
 }
 
-inline D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc* pUnit, int nState)
+inline D2StatListStrc* STATLIST_GetStatListFromUnitAndState(UNIT* pUnit, int nState)
 {
     return reinterpret_cast<D2StatListStrc*>(sub_0000000140911C30(reinterpret_cast<Unit_14020EC20*>(pUnit), nState));
 }
@@ -140,7 +140,7 @@ inline void STATLIST_SetExpireFrame(D2StatListStrc* pStatList, int nExpireFrame)
 }
 
 // 0x0000000140C3C6B0
-int MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither(D2GameStrc* pGame, D2UnitStrc* pMissile, D2UnitStrc* pUnit)
+int MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither(D2GameStrc* pGame, UNIT* pMissile, UNIT* pUnit)
 {
     const int nSkillId = MISSILE_GetSkill(pMissile);
     const int nLevel = MISSILE_GetLevel(pMissile);
@@ -148,7 +148,7 @@ int MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither(D2GameStrc* pGame, D2Unit
     if (!pSkillsTxtRecord)
         return 1;
 
-    D2UnitStrc* pOwner = SUNIT_GetOwner(pGame, pMissile);
+    UNIT* pOwner = SUNIT_GetOwner(pGame, pMissile);
     if (!pOwner)
         return 1;
     if (!pUnit)
@@ -160,11 +160,11 @@ int MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither(D2GameStrc* pGame, D2Unit
     D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, pSkillsTxtRecord->nAuraState);
     if (!pStatList)
     {
-        D2StatListStrc* pNewStatList = FOG_AllocPool(2, nLength + pGame->dwGameFrame, UNITS_GetUnitType(pOwner), UNITS_GetUnitId(pOwner));
+        D2StatListStrc* pNewStatList = FOG_AllocPool(2, nLength + pGame->dwGameFrame, UnitGetType(pOwner), UNITS_GetUnitId(pOwner));
         if (!pNewStatList)
             return 1;
         STATLIST_SetState(pNewStatList, pSkillsTxtRecord->nAuraState);
-        STATLIST_SetRemoveCallback(pNewStatList, reinterpret_cast<void(*)(D2UnitStrc*, int, D2StatListStrc*)>(SKILLS_RemoveStateAndRefreshPassives));
+        STATLIST_SetRemoveCallback(pNewStatList, reinterpret_cast<void(*)(UNIT*, int, D2StatListStrc*)>(SKILLS_RemoveStateAndRefreshPassives));
         Merge(pUnit, pNewStatList, 1);
         sub_0000000140912380(pUnit, pSkillsTxtRecord->nAuraState, 1);
     }

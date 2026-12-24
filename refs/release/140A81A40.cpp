@@ -4,7 +4,7 @@
 // D2R clears the unlinked unit's next pointer once, after the if/else.
 #include "D2Assert.h"
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2AnimDataRecordStrc;
 struct D2AnimSeqTxt;
 struct D2ClientStrc;
@@ -36,7 +36,7 @@ struct D2TimerArgStrc;
 struct D2UnitEventStrc;
 struct D2UnitGfxDataStrc;
 struct D2UnitPacketListStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2DrlgCoordsStrc
 {
@@ -58,16 +58,16 @@ union D2SeedStrc
     };
     unsigned __int64 lSeed;
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
-    D2ActiveRoomStrc** ppRoomList;
+    ROOM** ppRoomList;
     unsigned int nMaxClients;
     D2DrlgRoomTilesStrc* pRoomTiles;
     int nTileCount;
     D2DrlgRoomStrc* pDrlgRoom;
     int nCurrentDeathIndex;
     D2DrlgDeleteStrc* pDrlgDelete;
-    D2UnitStrc* pUnitUpdate;
+    UNIT* pUnitUpdate;
     void* pCollisionGrid;
     int nNumRooms;
     int nAllies;
@@ -78,11 +78,11 @@ struct D2ActiveRoomStrc
     D2ClientStrc** ppClients;
     D2DrlgCoordsStrc tCoords;
     D2SeedStrc pSeed;
-    D2UnitStrc* pUnitFirst;
+    UNIT* pUnitFirst;
     unsigned int nNumClients;
-    D2ActiveRoomStrc* pRoomNext;
+    ROOM* pRoomNext;
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;
     int dwClassId;
@@ -135,7 +135,7 @@ struct D2UnitStrc
             unsigned char nInteract;
             unsigned char pad0x6D;
             unsigned short nUpdateType;
-            D2UnitStrc* pUpdateUnit;
+            UNIT* pUpdateUnit;
             D2QuestChainStrc* pQuestEventList;
             unsigned char bSparkChest;
             D2TimerArgStrc* pTimerArg;
@@ -183,27 +183,27 @@ struct D2UnitStrc
     };
     D2EventTimerStrc* pTimer;
     char _pad_pChangeNextUnit[0x8];
-    D2UnitStrc* pChangeNextUnit;
-    D2UnitStrc* pListNext;
-    D2UnitStrc* ptRoomNext;
+    UNIT* pChangeNextUnit;
+    UNIT* pListNext;
+    UNIT* ptRoomNext;
     D2UnitPacketListStrc* pMsgFirst;
     D2UnitPacketListStrc* pMsgLast;
 };
 
 
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* ptUnit);   // 0x00000001409F7870
-D2UnitStrc** DUNGEON_GetUnitUpdateListFromRoom(D2ActiveRoomStrc* pRoom, int bUpdate);
+ROOM* UNITS_GetRoom(UNIT* ptUnit);   // 0x00000001409F7870
+UNIT** DUNGEON_GetUnitUpdateListFromRoom(ROOM* pRoom, int bUpdate);
 
 
 // 0x0000000140A81A40
-void UNITROOM_RemoveUnitFromUpdateQueue(D2UnitStrc* hUnit)
+void UNITROOM_RemoveUnitFromUpdateQueue(UNIT* hUnit)
 {
 #line 312 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
     D2_ASSERT(hUnit);
 #line 315 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
     D2_ASSERT(ptUnit);
 
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(hUnit);
+    ROOM* pRoom = UNITS_GetRoom(hUnit);
     if (!pRoom)
     {
 #line 324 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
@@ -211,9 +211,9 @@ void UNITROOM_RemoveUnitFromUpdateQueue(D2UnitStrc* hUnit)
         return;
     }
 
-    D2UnitStrc** ppChangeUnit = DUNGEON_GetUnitUpdateListFromRoom(pRoom, 0);
-    D2UnitStrc* pChangeUnit = *ppChangeUnit;
-    D2UnitStrc* pPreviousChangeUnit = 0;
+    UNIT** ppChangeUnit = DUNGEON_GetUnitUpdateListFromRoom(pRoom, 0);
+    UNIT* pChangeUnit = *ppChangeUnit;
+    UNIT* pPreviousChangeUnit = 0;
     for (; pChangeUnit; pChangeUnit = pChangeUnit->pChangeNextUnit)
     {
         if (pChangeUnit == hUnit)

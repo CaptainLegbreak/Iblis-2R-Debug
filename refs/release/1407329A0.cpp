@@ -5,11 +5,11 @@ struct Settings_077F30 {
 };
 extern Settings_077F30* g_0000000141D22448;
 extern unsigned int g_0000000141E7D704;
-struct D2UnitStrc;
-void sub_000000014060FFE0(D2UnitStrc*, int, int); // 0x000000014060FFE0
+struct UNIT;
+void sub_000000014060FFE0(UNIT*, int, int); // 0x000000014060FFE0
 
 // 0x00000001407329A0
-int sub_00000001407329A0(D2UnitStrc* unit)
+int sub_00000001407329A0(UNIT* unit)
 {
     unsigned int now = g_0000000141D22448->ticks;
     if (now > g_0000000141E7D704)

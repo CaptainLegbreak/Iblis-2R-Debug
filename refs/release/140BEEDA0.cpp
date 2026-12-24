@@ -13,16 +13,16 @@ extern IAllocator_415AEB00 allocator;
 struct HeapInit_14075F1C0;
 HeapInit_14075F1C0* sub_000000014075F1C0();
 
-struct D2UnitStrc;
-struct D2ActiveRoomStrc;
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit); // 0x00000001409F7870
+struct UNIT;
+struct ROOM;
+ROOM* UNITS_GetRoom(UNIT* pUnit); // 0x00000001409F7870
 
 struct Params_140362E60
 {
     int nType;                      // 0x00
     int n04;                        // 0x04
     long long n08;                  // 0x08
-    D2UnitStrc* pUnit;              // 0x10
+    UNIT* pUnit;              // 0x10
     long long n18;                  // 0x18
     int nFirst;                     // 0x20
     int nSecond;                    // 0x24
@@ -36,7 +36,7 @@ struct Event_140362E60
     void* p00;                      // 0x00
     void* p08;                      // 0x08
     void* p10;                      // 0x10
-    D2ActiveRoomStrc* pRoom;        // 0x18
+    ROOM* pRoom;        // 0x18
     void* p20;                      // 0x20
     Params_140362E60* pParams;      // 0x28
     int n30;                        // 0x30
@@ -53,7 +53,7 @@ struct Game_140362E60
 void sub_0000000140AE6180(unsigned char nQueue, Event_140362E60* pEvent); // 0x0000000140AE6180
 
 // 0x0000000140BEEDA0
-Event_140362E60* sub_0000000140BEEDA0(Game_140362E60* pGame, D2UnitStrc* pUnit, int nThird, int nFirst, int nSecond)
+Event_140362E60* sub_0000000140BEEDA0(Game_140362E60* pGame, UNIT* pUnit, int nThird, int nFirst, int nSecond)
 {
     Params_140362E60 tParams{};
     tParams.nType = 0x583;

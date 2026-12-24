@@ -4,7 +4,7 @@
 // the caller's two pointers and flag through. The PetType.txt count goes through Fog's NarrowCast.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2GameStrc
 {
@@ -43,10 +43,10 @@ struct D2PlayerDataStrc
     D2PlayerPetListStrc* pPetList;                     // +0x98
 };
 
-D2PlayerDataStrc* UNITS_GetPlayerData(D2UnitStrc* pUnit);   // 0x00000001409F37A0
+D2PlayerDataStrc* UNITS_GetPlayerData(UNIT* pUnit);   // 0x00000001409F37A0
 const D2DataTablesStrc* DATATBLS_GetDataTables(unsigned int nDataSet);   // 0x0000000143C68780
 D2PlayerPetEntryStrc* sub_00000001405013F0_GetEntry(unsigned char nDataSet, D2PlayerPetListStrc* pPetList, int nPetType);
-void sub_00000001405014C0(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg1, void* pArg2, D2PlayerPetEntryStrc* pEntry, bool bFlag);
+void sub_00000001405014C0(D2GameStrc* pGame, UNIT* pPlayer, void* pArg1, void* pArg2, D2PlayerPetEntryStrc* pEntry, bool bFlag);
 
 template <typename T>
 inline T NarrowCast(unsigned long long nValue)
@@ -57,7 +57,7 @@ inline T NarrowCast(unsigned long long nValue)
 }
 
 // 0x0000000140D77FF0
-void sub_0000000140D77FF0_ForEachPetType(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg1, void* pArg2, bool bFlag)
+void sub_0000000140D77FF0_ForEachPetType(D2GameStrc* pGame, UNIT* pPlayer, void* pArg1, void* pArg2, bool bFlag)
 {
     D2PlayerPetListStrc* pPetList = UNITS_GetPlayerData(pPlayer)->pPetList;
     if (!pPetList)

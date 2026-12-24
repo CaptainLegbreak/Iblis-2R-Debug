@@ -4,7 +4,7 @@ struct Unit
     unsigned char reserved[0x1BD];
     unsigned char tableIndex;               // 0x1BD
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
 };
@@ -18,9 +18,9 @@ struct RoomData
     char unk0x00[0x90];
     Level* level;                           // 0x90
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
-    D2ActiveRoomStrc** ppRoomList;          // 0x00
+    ROOM** ppRoomList;          // 0x00
     char unk0x08[0x18 - 0x08];
     RoomData* data;                         // 0x18
 };
@@ -28,7 +28,7 @@ struct D2ActiveRoomStrc
 Unit* sub_000000014006B290(int nId);
 extern int g_PlayerIndex;
 extern unsigned char g_0000000141C78ABF;
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
 unsigned char DATATBLS_GetActFromLevel(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001409A5C40
 void sub_00000001400CBD10(unsigned char nVersion, unsigned char nResult);
 
@@ -49,7 +49,7 @@ void sub_00000001404FA660()
     {
         nVersion = g_0000000141C78ABF;
     }
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom((D2UnitStrc*)sub_000000014006B290(g_PlayerIndex));
+    ROOM* pRoom = UNITS_GetRoom((UNIT*)sub_000000014006B290(g_PlayerIndex));
     int nLevelId;
     if (!pRoom)
         nLevelId = 0;

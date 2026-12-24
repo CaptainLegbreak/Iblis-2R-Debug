@@ -5,7 +5,7 @@
 // D2R reads the rows through CmnAccess.h's checked getters (as verified 0x1414D8DF0).
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2SkillStrc;
 struct D2SkillListStrc;
 
@@ -125,18 +125,18 @@ __forceinline const D2SkillDescTxt* DATATBLS_GetSkillDescTxtRecord(unsigned char
 }
 
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
-void sub_000000014033A700(D2UnitStrc* hUnit, int nSkillId, int nBonus);
+void sub_000000014033A700(UNIT* hUnit, int nSkillId, int nBonus);
 unsigned int sub_000000014033A840(unsigned char nDataSet, int nSkillId);
 int SKILLS_GetOwnerGUID(const D2SkillStrc* pSkill);
-int sub_000000014033D1E0_GetSkillLevel(D2UnitStrc* hUnit, D2SkillStrc* pSkill, int nValue, int nUnused);
+int sub_000000014033D1E0_GetSkillLevel(UNIT* hUnit, D2SkillStrc* pSkill, int nValue, int nUnused);
 D2SkillStrc* SKILLS_GetFirstSkillFromSkillList(D2SkillListStrc* hSkillInfo);   // 0x00000001409D48C0
 D2SkillStrc* SKILLS_GetNextSkill(D2SkillStrc* pData);   // 0x00000001409D4850
-D2SkillStrc* SKILLS_GetSkillById(D2UnitStrc* hUnit, int nSkillId, int nOwnerGUID);
+D2SkillStrc* SKILLS_GetSkillById(UNIT* hUnit, int nSkillId, int nOwnerGUID);
 int sub_000000014033E080(D2SkillStrc* pSkill, const char* szFile, int nLine);
-void sub_00000001409D4AC0_Forward(D2UnitStrc* hUnit, int nSkillId, void* szFile, int nLine);   // 0x00000001409D4AC0
-void sub_000000014033F830(D2UnitStrc* hUnit, unsigned char bRefresh);
-unsigned char UNITS_GetDataSet(const D2UnitStrc* hUnit);   // 0x00000001409F3830
-D2SkillListStrc* UNITS_GetSkillList(D2UnitStrc* hUnit);   // 0x00000001409F5D10
+void sub_00000001409D4AC0_Forward(UNIT* hUnit, int nSkillId, void* szFile, int nLine);   // 0x00000001409D4AC0
+void sub_000000014033F830(UNIT* hUnit, unsigned char bRefresh);
+unsigned char UNITS_GetDataSet(const UNIT* hUnit);   // 0x00000001409F3830
+D2SkillListStrc* UNITS_GetSkillList(UNIT* hUnit);   // 0x00000001409F5D10
 
 __forceinline const D2SkillDescTxt* CLIENT_GetSkillDescTxtRecord(unsigned char nDataSet, int nSkillId)
 {
@@ -148,7 +148,7 @@ __forceinline const D2SkillDescTxt* CLIENT_GetSkillDescTxtRecord(unsigned char n
 }
 
 // 0x00000001407054E0
-void SKILLS_ApplySkillLevelBonus(D2UnitStrc* hUnit, int nA, int nB, unsigned char nC)
+void SKILLS_ApplySkillLevelBonus(UNIT* hUnit, int nA, int nB, unsigned char nC)
 {
 #line 2838 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp"
     D2_ASSERT(hUnit);

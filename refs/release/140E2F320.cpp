@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x140414830 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2GameStrc;
 
 struct D2MinionListStrc
@@ -45,7 +45,7 @@ struct D2StaticPathStrc
     int nYPos;                              // 0x14
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
@@ -86,9 +86,9 @@ extern IAllocator_415AEB00 allocator;
 extern const int g_0000000141647520[12];
 extern const int g_0000000141647550[12];
 HeapInit_14075F1C0* sub_000000014075F1C0();
-int sub_0000000140368A20(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
-D2UnitStrc* sub_0000000140C352D0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nSkill, int nLevel, int nArg7);   // 0x0000000140C352D0
-void sub_00000001409FBB80(D2UnitStrc* pUnit, D2UnitStrc* pOwner);   // 0x00000001409FBB80
+int sub_0000000140368A20(D2GameStrc* pGame, UNIT* pUnit, int* pX, int* pY);
+UNIT* sub_0000000140C352D0(D2GameStrc* pGame, UNIT* pUnit, int nX, int nY, int nSkill, int nLevel, int nArg7);   // 0x0000000140C352D0
+void sub_00000001409FBB80(UNIT* pUnit, UNIT* pOwner);   // 0x00000001409FBB80
 void sub_0000000140A66210(D2FixedPointStrc tStart, D2FixedPointStrc tTarget, D2FixedPointStrc* pOutput, unsigned int* pDirection);   // 0x0000000140A66210
 
 // The helpers defined inline have no call here: the link inlined them (bodies after Iblis-Codex).
@@ -98,7 +98,7 @@ inline IHeap_140311080* GetHeap()
     return reinterpret_cast<IHeap_140311080*>(reinterpret_cast<char*>(&allocator));
 }
 
-inline D2AiControlStrc* AIGENERAL_GetAiControlFromUnit(D2UnitStrc* pUnit)
+inline D2AiControlStrc* AIGENERAL_GetAiControlFromUnit(UNIT* pUnit)
 {
     if (!pUnit->pMonsterData)
     {
@@ -107,7 +107,7 @@ inline D2AiControlStrc* AIGENERAL_GetAiControlFromUnit(D2UnitStrc* pUnit)
     return pUnit->pMonsterData->pAiControl;
 }
 
-inline void AIGENERAL_SetOwnerData(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int nOwnerId, int nOwnerType, int bFlag1, int bFlag2)
+inline void AIGENERAL_SetOwnerData(D2GameStrc* pGame, UNIT* pUnit, unsigned int nOwnerId, int nOwnerType, int bFlag1, int bFlag2)
 {
     if (pUnit->dwUnitType == 1)
     {
@@ -138,7 +138,7 @@ inline void AIGENERAL_SetOwnerData(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigne
     }
 }
 
-inline void AIGENERAL_AllocMinionList(D2UnitStrc* pOwner, D2UnitStrc* pMinion)
+inline void AIGENERAL_AllocMinionList(UNIT* pOwner, UNIT* pMinion)
 {
     if (pOwner->dwUnitType == 1)
     {
@@ -154,7 +154,7 @@ inline void AIGENERAL_AllocMinionList(D2UnitStrc* pOwner, D2UnitStrc* pMinion)
     }
 }
 
-__forceinline int UNITS_GetUnitXPosition(D2UnitStrc* pUnit)
+__forceinline int UNITS_GetUnitXPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -171,7 +171,7 @@ __forceinline int UNITS_GetUnitXPosition(D2UnitStrc* pUnit)
     }
 }
 
-__forceinline int UNITS_GetUnitYPosition(D2UnitStrc* pUnit)
+__forceinline int UNITS_GetUnitYPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -212,13 +212,13 @@ inline void PATH_SetDirection(D2DynamicPathStrc* pDynamicPath, unsigned char nDi
     }
 }
 
-inline void UNITS_SetDirection(D2UnitStrc* pUnit, unsigned char nDirection)
+inline void UNITS_SetDirection(UNIT* pUnit, unsigned char nDirection)
 {
     D2_ASSERT(pUnit->dwUnitType != 5);
     PATH_SetDirection(pUnit->pDynamicPath, nDirection);
 }
 
-__forceinline int UNITS_GetOwnerGUID(D2UnitStrc* pUnit)
+__forceinline int UNITS_GetOwnerGUID(UNIT* pUnit)
 {
     int nOwnerGUID = -1;
     if (pUnit)
@@ -231,7 +231,7 @@ __forceinline int UNITS_GetOwnerGUID(D2UnitStrc* pUnit)
 // Bone prison: twelve bone walls in a ring around the target, the first of them the owner of the others.
 // After Iblis-Codex's SKILLS_SrvDo062_BonePrison.
 // 0x0000000140E2F320
-int SKILLS_SrvDo062_BonePrison(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo062_BonePrison(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     int nTargetX;
     int nTargetY;
@@ -251,10 +251,10 @@ int SKILLS_SrvDo062_BonePrison(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillI
         pUnit->dwFlags |= 0x40;
     }
 
-    D2UnitStrc* pOwner = nullptr;
+    UNIT* pOwner = nullptr;
     for (int i = 0; i < 12; ++i)
     {
-        D2UnitStrc* pPet = sub_0000000140C352D0(pGame, pUnit, nTargetX + g_0000000141647550[i], nTargetY + g_0000000141647520[i], nSkillId, nSkillLevel, UNITS_GetOwnerGUID(pUnit));
+        UNIT* pPet = sub_0000000140C352D0(pGame, pUnit, nTargetX + g_0000000141647550[i], nTargetY + g_0000000141647520[i], nSkillId, nSkillLevel, UNITS_GetOwnerGUID(pUnit));
         if (pPet)
         {
             if (!pOwner)

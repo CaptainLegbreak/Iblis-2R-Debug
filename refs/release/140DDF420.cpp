@@ -52,7 +52,7 @@ struct D2DataTablesSlotStrc
     D2DataTables* pDataTables;              // 0x00
     void* pUnused;                          // 0x08
 };
-struct D2UnitStrc;
+struct UNIT;
 struct UnitEvent
 {
     unsigned char type;                     // 0x00
@@ -80,7 +80,7 @@ struct MonsterData_14040FEA0
     int nValue;                             // 0x48
     int nKind;                              // 0x4C
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -105,10 +105,10 @@ struct D2UnitStrc
 };
 extern D2DataTablesSlotStrc g_aDataTables[4];
 const D2SkillsTxt* sub_000000014038E5C0(unsigned char nVersion, int nSkill);   // 0x000000014038E5C0
-void sub_000000014032E850(D2UnitStrc* pUnit, int nAlignment, int bSet);
-void sub_00000001403EABE0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nType);
-D2UnitStrc* sub_0000000140C99C80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x0000000140C99C80
-int sub_0000000140AE7590(unsigned char nVersion, D2UnitStrc* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+void sub_000000014032E850(UNIT* pUnit, int nAlignment, int bSet);
+void sub_00000001403EABE0(D2GameStrc* pGame, UNIT* pUnit, void* pUnused, int nType);
+UNIT* sub_0000000140C99C80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x0000000140C99C80
+int sub_0000000140AE7590(unsigned char nVersion, UNIT* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
 
 __forceinline D2DataTables* DATATBLS_GetDataTables(unsigned char nVersion)
 {
@@ -118,7 +118,7 @@ __forceinline D2DataTables* DATATBLS_GetDataTables(unsigned char nVersion)
 struct D2CurseArgStrc
 {
     D2GameStrc* pGame;                      // 0x00
-    D2UnitStrc* pUnit;                      // 0x08
+    UNIT* pUnit;                      // 0x08
     int bResetAi;                           // 0x10
     int bUpdateAnimRate;                    // 0x14
     int nSkillId;                           // 0x18
@@ -141,20 +141,20 @@ D2ItemStatCostTxt* sub_00000001400DD5D0(unsigned char nVersion, int nStat);
 
 struct D2CurseStrc
 {
-    D2UnitStrc* pUnit;                      // 0x00
-    D2UnitStrc* pTarget;                    // 0x08
+    UNIT* pUnit;                      // 0x00
+    UNIT* pTarget;                    // 0x08
     int nSkill;                             // 0x10
     int nSkillLevel;                        // 0x14
     int nDuration;                          // 0x18
     int nStat;                              // 0x1C
     int nStatValue;                         // 0x20
     int nState;                             // 0x24
-    void (*pStateRemoveCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, int nState);   // 0x28
+    void (*pStateRemoveCallback)(D2GameStrc* pGame, UNIT* pUnit, int nState);   // 0x28
 };
 StatList* ApplyState(D2CurseStrc* pCurse);   // 0x0000000140BF07A0
 int STATLIST_SetStatValue(unsigned char nVersion, StatList* pStatList, int nStat, int nValue, unsigned short nLayer);
 int sub_000000014020BB00(StatList* pStatList, int nKey, D2ItemStatCostTxt* pRecord);
-void sub_0000000140BF4AA0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nOwnerGuid, int nUnused5, int nState, D2UnitStrc* pOwner, const short* pEvents, const short* pFunctions, int nUnused10);   // 0x0000000140BF4AA0
+void sub_0000000140BF4AA0(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel, int nOwnerGuid, int nUnused5, int nState, UNIT* pOwner, const short* pEvents, const short* pFunctions, int nUnused10);   // 0x0000000140BF4AA0
 
 inline int GetStatOr(unsigned char nVersion, StatList* pStatList, int nStat, int nDefault)
 {
@@ -163,7 +163,7 @@ inline int GetStatOr(unsigned char nVersion, StatList* pStatList, int nStat, int
             return nValue;
     return nDefault;
 }
-inline D2UnitStrc* GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* GetOwner(D2GameStrc* pGame, UNIT* pUnit)
 {
     if (!pUnit)
         return nullptr;
@@ -171,14 +171,14 @@ inline D2UnitStrc* GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit)
         return nullptr;
     return sub_0000000140C99C80(pGame, pUnit->nOwnerType, pUnit->nOwnerId);
 }
-inline D2UnitStrc* GetCaster(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* GetCaster(D2GameStrc* pGame, UNIT* pUnit)
 {
     if (pUnit && pUnit->dwUnitType == 3)
         return GetOwner(pGame, pUnit);
     return pUnit;
 }
 
-inline D2UnitStrc* GetOwner2(D2CurseArgStrc* pArgs, D2UnitStrc* pUnit)
+inline UNIT* GetOwner2(D2CurseArgStrc* pArgs, UNIT* pUnit)
 {
     if (!pUnit)
         return nullptr;
@@ -186,17 +186,17 @@ inline D2UnitStrc* GetOwner2(D2CurseArgStrc* pArgs, D2UnitStrc* pUnit)
         return nullptr;
     return sub_0000000140C99C80(pArgs->pGame, pUnit->nOwnerType, pUnit->nOwnerId);
 }
-inline D2UnitStrc* GetCaster(D2CurseArgStrc* pArgs)
+inline UNIT* GetCaster(D2CurseArgStrc* pArgs)
 {
-    D2UnitStrc* pUnit = pArgs->pUnit;
+    UNIT* pUnit = pArgs->pUnit;
     if (pUnit && pUnit->dwUnitType == 3)
         return GetOwner2(pArgs, pUnit);
     return pUnit;
 }
-int sub_0000000140BF7DC0(D2UnitStrc* pUnit, int nState, int bSelf);   // 0x0000000140BF7DC0
-void sub_00000001403EABE0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nType);
+int sub_0000000140BF7DC0(UNIT* pUnit, int nState, int bSelf);   // 0x0000000140BF7DC0
+void sub_00000001403EABE0(D2GameStrc* pGame, UNIT* pUnit, void* pUnused, int nType);
 
-__forceinline int IsDead(D2UnitStrc* pUnit)
+__forceinline int IsDead(UNIT* pUnit)
 {
     if (pUnit->dwFlagEx & 0x10000)
         return 1;
@@ -213,12 +213,12 @@ __forceinline int IsDead(D2UnitStrc* pUnit)
     }
 }
 
-typedef int (*CURSECALLBACK)(D2UnitStrc* pUnit, void* pArg);
+typedef int (*CURSECALLBACK)(UNIT* pUnit, void* pArg);
 struct D2DamageStrc;
-void sub_0000000140E55470(D2UnitStrc* pUnit, StatList* pStatList, const D2SkillsTxt* pSkillsTxtRecord, int nSkillId, int nSkillLevel);   // 0x0000000140E55470
+void sub_0000000140E55470(UNIT* pUnit, StatList* pStatList, const D2SkillsTxt* pSkillsTxtRecord, int nSkillId, int nSkillLevel);   // 0x0000000140E55470
 
-inline bool IsMonster(D2UnitStrc* pUnit) { return pUnit && pUnit->dwUnitType == 1; }
-inline bool IsPlayer(D2UnitStrc* pUnit) { return pUnit && pUnit->dwUnitType == 0; }
+inline bool IsMonster(UNIT* pUnit) { return pUnit && pUnit->dwUnitType == 1; }
+inline bool IsPlayer(UNIT* pUnit) { return pUnit && pUnit->dwUnitType == 0; }
 
 // Unit event: puts the skill's target state on the unit that was hit for as long as the skill's first calc says. The state
 // 217 brings its own three events.
@@ -233,7 +233,7 @@ struct ParamHold
 };
 
 // 0x0000000140DDF420
-int sub_0000000140DDF420(D2GameStrc* pGame, int nEvent, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel, int nOwnerGuid)
+int sub_0000000140DDF420(D2GameStrc* pGame, int nEvent, UNIT* pUnit, UNIT* pTarget, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel, int nOwnerGuid)
 {
     ParamHold<int> t_nSkillId(nSkillId);
     if (!pUnit)

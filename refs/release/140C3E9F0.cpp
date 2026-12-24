@@ -7,24 +7,24 @@ struct D2GameStrc{char gap[0x106];unsigned char version;};
 struct MissileData{char gap[0xc];short skill,level,totalFrames;char gap12[2];float currentFrame;};
 struct DynamicPath{unsigned short unused,x,unused4,y;char gap08[8];unsigned short targetX,targetY;char gap14[0x5c];void* targetUnit;};
 struct StaticPath{char gap[0x10];int x,y;};
-struct D2UnitStrc{int type,classId,id,mode;MissileData* missileData;char gap18[0x20];union{DynamicPath* path;StaticPath* staticPath;};char gap40[0x48];StatList* stats;char gap90[0x58];int ownerType,ownerId;char gapF0[0x38];unsigned flagsEx,context;char gap130[0x8d];unsigned char version;};
+struct UNIT{int type,classId,id,mode;MissileData* missileData;char gap18[0x20];union{DynamicPath* path;StaticPath* staticPath;};char gap40[0x48];StatList* stats;char gap90[0x58];int ownerType,ownerId;char gapF0[0x38];unsigned flagsEx,context;char gap130[0x8d];unsigned char version;};
 struct Record_1400C5F30{char gap0[0x30];short srvDmg;char gap32[0x14];short hitSub[4];char gap4e[0x22];int hitParam[3];char gap7c[0x54];unsigned hitFlags;unsigned short resultFlags;char gapd6[0xd8];unsigned char collideKill,gap1af,trigger,triggerType;};
 Record_1400C5F30* sub_00000001403A81B0(unsigned char,int); // 0x00000001403A81B0
-D2UnitStrc* sub_0000000140C99C80(D2GameStrc*,int,int); // 0x0000000140C99C80
-int sub_0000000140399200(D2GameStrc*,D2UnitStrc*);
-inline unsigned ClassId(D2UnitStrc*u){if(!u)return (unsigned)-1;return u->classId;}
-inline D2UnitStrc* SUNIT_GetOwner(D2GameStrc*g,D2UnitStrc*u){if(!u)return nullptr;if(!(u->flagsEx&0x400))return nullptr;return sub_0000000140C99C80(g,u->ownerType,u->ownerId);}
-inline int MISSILE_GetSkill(D2UnitStrc*u){if(u&&u->type==3){auto data=u->missileData;if(!data)return 0;return data->skill;}return 0;}
-inline int MISSILE_GetLevel(D2UnitStrc*u){auto data=(u&&u->type==3)?u->missileData:nullptr;if(!data)return 0;return data->level;}
-inline int Remaining(D2UnitStrc*u){auto data=(u&&u->type==3)?u->missileData:nullptr;if(!data)return 0;return data->totalFrames-(int)ceilf(data->currentFrame/40.0f);}
+UNIT* sub_0000000140C99C80(D2GameStrc*,int,int); // 0x0000000140C99C80
+int sub_0000000140399200(D2GameStrc*,UNIT*);
+inline unsigned ClassId(UNIT*u){if(!u)return (unsigned)-1;return u->classId;}
+inline UNIT* SUNIT_GetOwner(D2GameStrc*g,UNIT*u){if(!u)return nullptr;if(!(u->flagsEx&0x400))return nullptr;return sub_0000000140C99C80(g,u->ownerType,u->ownerId);}
+inline int MISSILE_GetSkill(UNIT*u){if(u&&u->type==3){auto data=u->missileData;if(!data)return 0;return data->skill;}return 0;}
+inline int MISSILE_GetLevel(UNIT*u){auto data=(u&&u->type==3)?u->missileData:nullptr;if(!data)return 0;return data->level;}
+inline int Remaining(UNIT*u){auto data=(u&&u->type==3)?u->missileData:nullptr;if(!data)return 0;return data->totalFrames-(int)ceilf(data->currentFrame/40.0f);}
 // non-original: physical nullable member-view of actual optional missile target coordinates30/34; unsigned-address arithmetic retains native nullablefield test.
-inline int* TargetField(D2UnitStrc*u,unsigned offset){if(!u||u->type!=3)return nullptr;auto data=u->missileData;if(!data)return nullptr;return reinterpret_cast<int*>(reinterpret_cast<unsigned long long>(data)+offset);}
-inline int TargetX(D2UnitStrc*u){auto p=TargetField(u,0x30);if(!p)return 0;return *p;}
-inline int TargetY(D2UnitStrc*u){auto p=TargetField(u,0x34);if(!p)return 0;return *p;}
-inline void SetTargetX(D2UnitStrc*u,int x){auto p=TargetField(u,0x30);if(p)*p=x;}
-inline void SetTargetY(D2UnitStrc*u,int y){auto p=TargetField(u,0x34);if(p)*p=y;}
-inline int GetX(D2UnitStrc*u){switch(u->type){case 2:case 4:case 5:return u->staticPath->x;default:if(u->path)return u->path->x;return 0;}}
-inline int GetY(D2UnitStrc*u){switch(u->type){case 2:case 4:case 5:return u->staticPath->y;default:if(u->path)return u->path->y;return 0;}}
+inline int* TargetField(UNIT*u,unsigned offset){if(!u||u->type!=3)return nullptr;auto data=u->missileData;if(!data)return nullptr;return reinterpret_cast<int*>(reinterpret_cast<unsigned long long>(data)+offset);}
+inline int TargetX(UNIT*u){auto p=TargetField(u,0x30);if(!p)return 0;return *p;}
+inline int TargetY(UNIT*u){auto p=TargetField(u,0x34);if(!p)return 0;return *p;}
+inline void SetTargetX(UNIT*u,int x){auto p=TargetField(u,0x30);if(p)*p=x;}
+inline void SetTargetY(UNIT*u,int y){auto p=TargetField(u,0x34);if(p)*p=y;}
+inline int GetX(UNIT*u){switch(u->type){case 2:case 4:case 5:return u->staticPath->x;default:if(u->path)return u->path->x;return 0;}}
+inline int GetY(UNIT*u){switch(u->type){case 2:case 4:case 5:return u->staticPath->y;default:if(u->path)return u->path->y;return 0;}}
 struct DamageCallbackStorage;
 struct IAllocator_415AEB00;
 struct IAllocator_415AEB00VTable
@@ -155,10 +155,10 @@ static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 struct Record_1400DD5D0;struct StatRecord;
 Record_1400DD5D0* sub_00000001400DD5D0(unsigned char,int);
 int GetTotal(StatList*,int,StatRecord*);
-int STATLIST_GetMaxLifeFromUnit(D2UnitStrc*);
-void SetStat(D2UnitStrc*,int,int,unsigned short);
-int DamageValue(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,D2DamageStrc*);
+int STATLIST_GetMaxLifeFromUnit(UNIT*);
+void SetStat(UNIT*,int,int,unsigned short);
+int DamageValue(D2GameStrc*,UNIT*,UNIT*,D2DamageStrc*);
 // Fullprimary knownordinaryGetDamageValue4argrole, opaque completecallerflow nohelperbodyguess.
-inline int Stat(D2UnitStrc*u,int id,unsigned short layer){if(!u)return 0;auto list=u->stats;if(!list)return 0;auto record=sub_00000001400DD5D0(u->version,id);if(!record)return 0;return GetTotal(list,(id<<16)+layer,reinterpret_cast<StatRecord*>(record));}
+inline int Stat(UNIT*u,int id,unsigned short layer){if(!u)return 0;auto list=u->stats;if(!list)return 0;auto record=sub_00000001400DD5D0(u->version,id);if(!record)return 0;return GetTotal(list,(id<<16)+layer,reinterpret_cast<StatRecord*>(record));}
 // 0x0000000140C3E9F0
-int sub_0000000140C3E9F0(D2GameStrc*g,D2UnitStrc*u,D2UnitStrc*target){auto rec=sub_00000001403A81B0(g->version,ClassId(u));if(!rec)return 1;auto owner=SUNIT_GetOwner(g,u);if(!owner||!target)return 1;D2DamageStrc damage={};int amount=DamageValue(g,u,target,&damage);int heal=amount<0?0:amount;int maximum=STATLIST_GetMaxLifeFromUnit(owner);int hp=heal+Stat(owner,6,0);int updated=hp<maximum?hp:maximum;SetStat(owner,6,updated,0);if(rec->collideKill)return 3;return 2;}
+int sub_0000000140C3E9F0(D2GameStrc*g,UNIT*u,UNIT*target){auto rec=sub_00000001403A81B0(g->version,ClassId(u));if(!rec)return 1;auto owner=SUNIT_GetOwner(g,u);if(!owner||!target)return 1;D2DamageStrc damage={};int amount=DamageValue(g,u,target,&damage);int heal=amount<0?0:amount;int maximum=STATLIST_GetMaxLifeFromUnit(owner);int hp=heal+Stat(owner,6,0);int updated=hp<maximum?hp:maximum;SetStat(owner,6,updated,0);if(rec->collideKill)return 3;return 2;}

@@ -24,7 +24,7 @@ struct D2StaticPathStrc
     D2CoordStrc tGameCoords;                           // +0x10
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                                    // +0x00
     unsigned char pad0004[0x38 - 0x04];
@@ -38,9 +38,9 @@ struct D2UnitStrc
 inline int PATH_GetXPosition(D2DynamicPathStrc* hPath) {return hPath->wPosX;}
 inline int PATH_GetYPosition(D2DynamicPathStrc* hPath) {return hPath->wPosY;}
 
-int UNITS_GetXPosition(D2UnitStrc* pUnit);   // 0x0000000140391D20
+int UNITS_GetXPosition(UNIT* pUnit);   // 0x0000000140391D20
 
-int UNITS_GetYPosition(D2UnitStrc* pUnit);   // 0x0000000140391DF0
+int UNITS_GetYPosition(UNIT* pUnit);   // 0x0000000140391DF0
 
 struct UnitEvent_140112F10
 {
@@ -50,11 +50,11 @@ struct UnitEvent_140112F10
     char aRest[0x2C];       // 0x0C
 };
 
-void sub_0000000140611CB0(int nEvent, D2UnitStrc* pUnit, void* pArg, int nValue);   // 0x0000000140611CB0
+void sub_0000000140611CB0(int nEvent, UNIT* pUnit, void* pArg, int nValue);   // 0x0000000140611CB0
 
 // Raises unit event 8 at the unit's position.
 // 0x00000001404AE680
-void sub_00000001404AE680(D2UnitStrc* pUnit)
+void sub_00000001404AE680(UNIT* pUnit)
 {
     UnitEvent_140112F10 tEvent = {};
     tEvent.nX = UNITS_GetXPosition(pUnit);

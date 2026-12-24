@@ -4,7 +4,7 @@
 // 0x4000.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2SeedStrc
 {
@@ -30,10 +30,10 @@ struct D2DamageStrc
     unsigned short wResultFlags;                     // +0x04
 };
 
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
+int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
+int UNITS_GetUnitClassId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
 const D2MissilesTxt* DATATBLS_GetMissilesTxtRecord(unsigned int nDataSet, int nId);
-D2SeedStrc* UNITS_GetSeed(D2UnitStrc* pUnit);   // 0x00000001409F4D40
+D2SeedStrc* UNITS_GetSeed(UNIT* pUnit);   // 0x00000001409F4D40
 
 static __forceinline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 {
@@ -44,7 +44,7 @@ static __forceinline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 }
 
 // 0x0000000140C41E50
-void sub_0000000140C41E50(D2GameStrc* pGame, D2UnitStrc* pMissile, D2UnitStrc* pUnit, D2DamageStrc* pDamage)
+void sub_0000000140C41E50(D2GameStrc* pGame, UNIT* pMissile, UNIT* pUnit, D2DamageStrc* pDamage)
 {
 #line 6068 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
     D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);

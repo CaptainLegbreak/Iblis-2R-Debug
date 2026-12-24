@@ -2,7 +2,7 @@
 // Based on Iblis-Codex ACT5Q3_OnDrehyaRescued (1.14d 0x0058A980, Source/D2Game/Quests/a5q3.cpp). In D2R the quest's
 // extra data sits inside the quest object at +0x20 instead of behind a pointer.
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2Act5Quest3Strc
 {
@@ -22,7 +22,7 @@ D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nId);   // 0x0000000
 void ACT5Q3_SpawnDrehyaInTown(D2QuestDataStrc* pQuestData, D2Act5Quest3Strc* pQuestDataEx);   // 0x0000000140E11790
 
 // 0x0000000140E0B630
-void ACT5Q3_OnDrehyaRescued(D2GameStrc* pGame, D2UnitStrc* pUnit)
+void ACT5Q3_OnDrehyaRescued(D2GameStrc* pGame, UNIT* pUnit)
 {
     D2QuestDataStrc* pQuestData = QUESTS_GetQuestData(pGame, 0x21);
     if (!pQuestData)

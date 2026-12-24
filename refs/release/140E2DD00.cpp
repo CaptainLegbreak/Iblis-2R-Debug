@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 #include <cstring>
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2GameStrc
 {
     char p000[0x101];
@@ -17,7 +17,7 @@ struct D2GameStrc
 struct D2DynamicPathStrc
 {
     char p000[0x70];
-    D2UnitStrc* pTargetUnit;                // 0x070
+    UNIT* pTargetUnit;                // 0x070
 };
 struct D2StaticPathStrc
 {
@@ -39,7 +39,7 @@ struct D2SeedStrc
     unsigned int nLowSeed;                  // 0x00
     unsigned int nHighSeed;                 // 0x04
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -85,30 +85,30 @@ struct D2MonStatsInitStrc
 };
 
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nSkill);  // 0x000000014038E5C0
-void sub_0000000140C9B350(D2GameStrc* pGame, D2UnitStrc* pUnit);       // 0x0000000140C9B350
-int sub_000000014040EF50(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget);
-void sub_000000014040E500(D2GameStrc* pGame, D2UnitStrc* pUnit);
-void SKILLS_RelocateRevivedTarget(D2GameStrc* pGame, unsigned long long tCoords, D2UnitStrc* pTarget, int nSkillId);   // 0x0000000140E32390
+void sub_0000000140C9B350(D2GameStrc* pGame, UNIT* pUnit);       // 0x0000000140C9B350
+int sub_000000014040EF50(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget);
+void sub_000000014040E500(D2GameStrc* pGame, UNIT* pUnit);
+void SKILLS_RelocateRevivedTarget(D2GameStrc* pGame, unsigned long long tCoords, UNIT* pTarget, int nSkillId);   // 0x0000000140E32390
 void sub_0000000140269640(unsigned char nVersion, int nClassId, int bExpansion, int nDifficulty,
                           int nLevel, int nOne, D2MonStatsInitStrc* pInit, int nZero);
 struct Record_1400DD5D0;
 Record_1400DD5D0* sub_00000001400DD5D0(unsigned char nVersion, int nStat);
 int sub_000000014020BB70(D2StatListStrc* stats, int nLayerStat, Record_1400DD5D0* pRecord);
-void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);
+void STATLIST_SetUnitStat(UNIT* pUnit, int nStat, int nValue, unsigned short nLayer);
 int sub_00000001400F5E80(int nValue, int nMultiplier, int nDivisor);
-void sub_0000000140E2A610(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget,
+void sub_0000000140E2A610(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget,
                           int nSkill, int nLevel, int nOwnerGUID, int nZero); // 0x0000000140E2A610
-void SKILLS_InitializeRevivedMonster(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nSkill, int nLevel);
-int sub_0000000140AE7590(unsigned char nVersion, D2UnitStrc* pUnit, int nCalc, int nSkill, int nLevel); // 0x0000000140AE7590
+void SKILLS_InitializeRevivedMonster(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, int nSkill, int nLevel);
+int sub_0000000140AE7590(unsigned char nVersion, UNIT* pUnit, int nCalc, int nSkill, int nLevel); // 0x0000000140AE7590
 struct AttachExtra
 {
     void* p00;                              // 0x00
     int n08;                                // 0x08
 };
-void sub_0000000140318680(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget,
+void sub_0000000140318680(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget,
                           int nPetType, int nPetMax, AttachExtra* pExtra);
-void sub_00000001409F5FB0(D2GameStrc* pGame, D2UnitStrc* pTarget, void* pUnused, int nState); // 0x00000001409F5FB0
-void sub_0000000140224BB0(D2UnitStrc* pTarget);
+void sub_00000001409F5FB0(D2GameStrc* pGame, UNIT* pTarget, void* pUnused, int nState); // 0x00000001409F5FB0
+void sub_0000000140224BB0(UNIT* pTarget);
 
 __forceinline D2DataTablesStrc* GetTables(unsigned char nVersion)
 {
@@ -117,7 +117,7 @@ __forceinline D2DataTablesStrc* GetTables(unsigned char nVersion)
     return g_aDataTables[nVersion].pTables;
 }
 
-inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* SUNIT_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit)
 {
     sub_0000000140C9B350(pGame, pUnit);
     D2_ASSERT(pUnit);
@@ -125,11 +125,11 @@ inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
     if (!pPath)
         return nullptr;
-    D2UnitStrc* pTarget = pPath->pTargetUnit;
+    UNIT* pTarget = pPath->pTargetUnit;
     return pTarget != pUnit ? pTarget : nullptr;
 }
 
-__forceinline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStat)
+__forceinline int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStat)
 {
     D2StatListStrc* pStatList = pUnit->stats;
     if (!pStatList)
@@ -166,7 +166,7 @@ inline int IsExpansion(D2GameStrc* pGame)
 
 // Revives a dead monster as the caster's pet (Iblis-Codex SKILLS_SrvDo058_Revive).
 // 0x0000000140E2DD00
-int SKILLS_SrvDo058_Revive(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo058_Revive(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     Record_1401B7560* pSkillsTxtRecord = sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId);
     const D2SkillUse tUse(nSkillId, nSkillLevel);
@@ -177,7 +177,7 @@ int SKILLS_SrvDo058_Revive(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, i
     if (nPetType < 0 || nPetType >= GetTables(pGame->nItemsTxtVersion)->nPetTypeTxtRecordCount)
         nPetType = 0;
 
-    D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
     if (!pTarget)
         return 0;
     if (!sub_000000014040EF50(pGame, nullptr, pTarget))

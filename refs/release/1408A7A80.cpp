@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x1401B8420 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 // Ordinary source-known skill callbacks; table14164C9F0, complete Codex SkillDruid/SkillAss bodies.
-struct D2GameStrc{char p[0x106];unsigned char version;};struct Unit;struct D2UnitStrc;
+struct D2GameStrc{char p[0x106];unsigned char version;};struct Unit;struct UNIT;
 struct Path{unsigned short pad,x,pad4,y;char p8[0x70-8];Unit*target;};struct StaticPath{char p[0x10];int x,y;};
 struct Stats{char p[0x1C];int flags;char p20[0xB30-0x20];unsigned states[1];};
 struct Unit{int type,classId,id,mode;void*data;char p18[0x28-0x18];unsigned low,high;char p30[8];union{Path*path;StaticPath*staticPath;};char p40[0x4C-0x40];int anim,sequence,speed;char p58[4];int frame,previous,frameCount;char p68[0x88-0x68];Stats*stats;char p90[0xE8-0x90];int ownerType,ownerId;char pF0[0x124-0xF0];unsigned flags,flagsEx,context;char p130[0x1BD-0x130];unsigned char version;};
@@ -14,7 +14,7 @@ void* sub_000000014038E5C0(unsigned char,int); // 0x000000014038E5C0
 inline Tables* Data(unsigned char v){D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));return g_aDataTables[v].pDataTables;}
 inline int X(Unit*u){switch(u->type){case 2:case 4:case 5:return u->staticPath->x;default:if(u->path)return u->path->x;return 0;}}
 inline int Y(Unit*u){switch(u->type){case 2:case 4:case 5:return u->staticPath->y;default:if(u->path)return u->path->y;return 0;}}
-struct D2MissileStrc{unsigned flags;D2UnitStrc*owner;D2UnitStrc*origin;D2UnitStrc*target;int missile,x,y,targetX,targetY,gfx,velocity,skill,level,loops;char p48[0x4];int range;char p60[0x68-0x60];int castId;char p6C[4];int initializer,initArg;char p78[0xA8-0x78];};
+struct D2MissileStrc{unsigned flags;UNIT*owner;UNIT*origin;UNIT*target;int missile,x,y,targetX,targetY,gfx,velocity,skill,level,loops;char p48[0x4];int range;char p60[0x68-0x60];int castId;char p6C[4];int initializer,initArg;char p78[0xA8-0x78];};
 void* sub_000000014061AB90(D2MissileStrc*,int); // 0x000000014061AB90
 int sub_0000000140704960(Unit*u,int*outX,int*outY); // 0x0000000140704960
 int sub_000000014089F2E0(Unit*u,int id); // 0x000000014089F2E0
@@ -36,8 +36,8 @@ int sub_00000001408A7A80(Unit*u,int skill,int level)
     D2MissileStrc p={};
     p.flags=2;
     p.missile=id;
-    p.owner=reinterpret_cast<D2UnitStrc*>(u);
-    p.origin=reinterpret_cast<D2UnitStrc*>(u);
+    p.owner=reinterpret_cast<UNIT*>(u);
+    p.origin=reinterpret_cast<UNIT*>(u);
     p.skill=skill;
     p.level=level;
     p.targetX=x-X(u);

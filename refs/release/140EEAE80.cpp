@@ -13,7 +13,7 @@ struct D2StaticPathStrc
     int nTargetY;                           // 0x0C
     D2CoordStrc tGameCoords;                // 0x10
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                            // 0x000
     char unk0x004[0x38 - 0x4];
@@ -30,8 +30,8 @@ struct ModeChange
 {
     int mode;                               // 0x00
     int value;                              // 0x04
-    D2UnitStrc* unit;                       // 0x08
-    D2UnitStrc* target;                     // 0x10
+    UNIT* unit;                       // 0x08
+    UNIT* target;                     // 0x10
     int x;                                  // 0x18
     int y;                                  // 0x1C
     unsigned char state;                    // 0x20
@@ -41,10 +41,10 @@ struct ModeChange
     unsigned long long field28;             // 0x28
 };
 
-void sub_00000001409F6540(D2UnitStrc* pUnit, int nSlot, ModeChange* pState);   // 0x00000001409F6540
+void sub_00000001409F6540(UNIT* pUnit, int nSlot, ModeChange* pState);   // 0x00000001409F6540
 void sub_000000014038C4A0(D2GameStrc* pGame, ModeChange* pState, int nFlag);
 
-static __forceinline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+static __forceinline int UNITS_GetXPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -59,7 +59,7 @@ static __forceinline int UNITS_GetXPosition(D2UnitStrc* pUnit)
     }
 }
 
-static __forceinline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+static __forceinline int UNITS_GetYPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -83,7 +83,7 @@ struct Data_14043CCD0
 // Switches the unit's mode once: the first time it moves it ten tiles back along x (mode 4) and marks the data done;
 // later calls flag the unit and reset it to mode 0 in place.
 // 0x0000000140EEAE80
-void sub_0000000140EEAE80(D2GameStrc* pGame, D2UnitStrc* pUnit, Data_14043CCD0** ppData)
+void sub_0000000140EEAE80(D2GameStrc* pGame, UNIT* pUnit, Data_14043CCD0** ppData)
 {
     Data_14043CCD0* pData = *ppData;
     ModeChange tChange;

@@ -16,7 +16,7 @@ struct D2SkillListStrc
     char p00[0x18];
     D2UsedSkillStrc* pUsedSkill;            // 0x18
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char p04[0x84];
@@ -58,7 +58,7 @@ struct D2DataTablesSlotStrc
 extern D2DataTablesSlotStrc g_aDataTables[4];
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nId);   // 0x000000014038E5C0
 Record_140180910* sub_0000000140180910(unsigned char nVersion, int nIndex);
-void sub_0000000140A81DE0(D2UnitStrc* pUnit);   // 0x0000000140A81DE0
+void sub_0000000140A81DE0(UNIT* pUnit);   // 0x0000000140A81DE0
 struct Object_1401B5340;
 int sub_0000000140AE7590(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nSkillLevel);   // 0x0000000140AE7590
 
@@ -68,7 +68,7 @@ __forceinline Tables_14042C9A0* GetTables(unsigned char nVersion)
     return g_aDataTables[nVersion].pDataTables;
 }
 
-inline unsigned char GetVersion(D2UnitStrc* pUnit)
+inline unsigned char GetVersion(UNIT* pUnit)
 {
     if (!pUnit)
         return 0;
@@ -80,7 +80,7 @@ __forceinline unsigned int* StateBits(D2StatListStrc* pStats)
     return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xAF0);
 }
 
-inline int CheckState(D2UnitStrc* pUnit, int nState)
+inline int CheckState(UNIT* pUnit, int nState)
 {
     if (!pUnit)
         return 0;
@@ -104,7 +104,7 @@ inline int CheckState(D2UnitStrc* pUnit, int nState)
     }
 }
 
-__forceinline void EnableState(D2UnitStrc* pUnit, int nState)
+__forceinline void EnableState(UNIT* pUnit, int nState)
 {
     if (nState < 0)
         return;
@@ -132,7 +132,7 @@ __forceinline void EnableState(D2UnitStrc* pUnit, int nState)
     }
 }
 
-inline D2UsedSkillStrc* GetUsedSkill(D2UnitStrc* pUnit)
+inline D2UsedSkillStrc* GetUsedSkill(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     if (!pUnit->pHolder)
@@ -142,7 +142,7 @@ inline D2UsedSkillStrc* GetUsedSkill(D2UnitStrc* pUnit)
 
 // Starts a skill that lasts: keeps the frame it ends at in the used skill and puts the unit in state 12.
 // 0x0000000140E5EB10
-int sub_0000000140E5EB10(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140E5EB10(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     Record_1401B7560* pRecord = sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId);
     if (!pRecord)

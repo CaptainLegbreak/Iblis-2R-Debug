@@ -3,7 +3,7 @@
 #include "D2R/Structs.h"
 
 // 0x00000001409F6C50
-void UNITS_SetStaticPathX(D2UnitStrc* ptUnit, int nX)
+void UNITS_SetStaticPathX(UNIT* ptUnit, int nX)
 {
 #line 1676 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(ptUnit);

@@ -5,7 +5,7 @@
 // the aura length calc, and the summon AI. D2R asserts the summon id and pet type.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2GameStrc
 {
@@ -33,7 +33,7 @@ struct D2SkillsTxt
 struct D2SummonArgStrc
 {
     unsigned long long dwFlags;                      // +0x00
-    D2UnitStrc* pOwner;                              // +0x08
+    UNIT* pOwner;                              // +0x08
     short nHcIdx;                                    // +0x10
     short nUnk12;                                    // +0x12
     int nAiSpecialState;                             // +0x14
@@ -45,25 +45,25 @@ struct D2SummonArgStrc
     int nUnk2C;                                      // +0x2C
 };
 
-void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bSet);   // 0x00000001409F4490
+void UNITS_SetUnitFlag40(UNIT* pUnit, int bSet);   // 0x00000001409F4490
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
-int D2GAME_GetSummonIdFromSkill(D2UnitStrc* pUnit, int bFromMonster, int nSkillId, int nSkillLevel, int* pSpawnMode, int* pX, int* pY);
+int D2GAME_GetSummonIdFromSkill(UNIT* pUnit, int bFromMonster, int nSkillId, int nSkillLevel, int* pSpawnMode, int* pX, int* pY);
 int sub_00000001402B4420(int nDataSet);
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-D2UnitStrc* sub_00000001404350E0(D2GameStrc* pGame, D2SummonArgStrc* pArgs);
-int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
-void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140912620
-void sub_000000014056D770(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pPet, const D2SkillsTxt* pSkillsTxtRecord, int nSkillId, int nSkillLevel);
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+UNIT* sub_00000001404350E0(D2GameStrc* pGame, D2SummonArgStrc* pArgs);
+int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
+void STATLIST_SetUnitStat(UNIT* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140912620
+void sub_000000014056D770(D2GameStrc* pGame, UNIT* pUnit, UNIT* pPet, const D2SkillsTxt* pSkillsTxtRecord, int nSkillId, int nSkillLevel);
 int sub_0000000140300C70(unsigned char nDataSet, int nClassId);
-void sub_000000014056D1A0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pPet, int nSkillId, int nSkillLevel, int nLevel, int nArg);
-void EVENT_DeleteEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, int nArg);   // 0x0000000140C94A50
-void EVENT_SetEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, int nFrame, int nArg5, int nArg6, int nArg7);   // 0x0000000140C945D0
+void sub_000000014056D1A0(D2GameStrc* pGame, UNIT* pUnit, UNIT* pPet, int nSkillId, int nSkillLevel, int nLevel, int nArg);
+void EVENT_DeleteEvent(D2GameStrc* pGame, UNIT* pUnit, int nEventType, int nArg);   // 0x0000000140C94A50
+void EVENT_SetEvent(D2GameStrc* pGame, UNIT* pUnit, int nEventType, int nFrame, int nArg5, int nArg6, int nArg7);   // 0x0000000140C945D0
 int sub_00000001402141A0(unsigned char nDataSet);
-void STATES_ToggleState(D2UnitStrc* pUnit, int nState, int bSet);   // 0x00000001409D1BD0
-void sub_00000001409FBB80(D2UnitStrc* pUnit, D2UnitStrc* pOwner);   // 0x00000001409FBB80
-void sub_0000000140CA9D20(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUMod, int bUnique);   // 0x0000000140CA9D20
-int sub_00000001409F5FB0(D2UnitStrc* pUnit);   // 0x00000001409F5FB0
-void sub_0000000140E7F4E0(D2GameStrc* pGame, D2UnitStrc* pPet, int nArg, int nNodeIndex);   // 0x0000000140E7F4E0
+void STATES_ToggleState(UNIT* pUnit, int nState, int bSet);   // 0x00000001409D1BD0
+void sub_00000001409FBB80(UNIT* pUnit, UNIT* pOwner);   // 0x00000001409FBB80
+void sub_0000000140CA9D20(D2GameStrc* pGame, UNIT* pUnit, int nUMod, int bUnique);   // 0x0000000140CA9D20
+int sub_00000001409F5FB0(UNIT* pUnit);   // 0x00000001409F5FB0
+void sub_0000000140E7F4E0(D2GameStrc* pGame, UNIT* pPet, int nArg, int nNodeIndex);   // 0x0000000140E7F4E0
 
 static inline int SKILLDESC_GetSummonLevel(D2GameStrc* pGame, int nSkillId, int nSkillLevel)
 {
@@ -82,7 +82,7 @@ static inline int SKILLDESC_GetSummonLevel(D2GameStrc* pGame, int nSkillId, int 
 }
 
 // 0x0000000140E4B040
-int SKILLS_SrvDo049_ShadowWarrior_Master(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo049_ShadowWarrior_Master(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     UNITS_SetUnitFlag40(pUnit, 1);
 
@@ -117,7 +117,7 @@ int SKILLS_SrvDo049_ShadowWarrior_Master(D2GameStrc* pGame, D2UnitStrc* pUnit, i
     summonArg.nPetType = nPetType;
     summonArg.nPetMax = sub_0000000140AE7590(pGame->nDataSet, pUnit, pSkillsTxtRecord->dwPetMax, nSkillId, nSkillLevel);
 
-    D2UnitStrc* pPet = sub_00000001404350E0(pGame, &summonArg);
+    UNIT* pPet = sub_00000001404350E0(pGame, &summonArg);
     if (!pPet)
     {
         return 0;

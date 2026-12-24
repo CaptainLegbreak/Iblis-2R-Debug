@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x140405EF0 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct UnitEvent;
 struct D2SeedStrc
 {
@@ -22,7 +22,7 @@ struct D2DynamicPathStrc
     unsigned short wOffsetY;                // 0x04
     unsigned short wPosY;                   // 0x06
     char unk0x08[0x68];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 struct D2StaticPathStrc
 {
@@ -74,7 +74,7 @@ struct D2MissileDataStrc
     char unk0x00[0x14];
     float flCurrentFrame;                           // 0x14
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -135,9 +135,9 @@ struct Record_1401B7560
 struct MissileParams
 {
     unsigned int dwFlags;                   // 0x00
-    D2UnitStrc* pOwner;                     // 0x08
-    D2UnitStrc* pOrigin;                    // 0x10
-    D2UnitStrc* pTarget;                    // 0x18
+    UNIT* pOwner;                     // 0x08
+    UNIT* pOrigin;                    // 0x10
+    UNIT* pTarget;                    // 0x18
     int nMissile;                           // 0x20
     int nX;                                 // 0x24
     int nY;                                 // 0x28
@@ -162,13 +162,13 @@ int sub_000000014024F140(unsigned char nVersion, Object_1401B5340* pUnit, int nS
 int sub_0000000140AE7590(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
 struct Unit_140281A90;
 int sub_00000001409A27E0(Unit_140281A90* pUnit, int nX, int nY);   // 0x00000001409A27E0
-void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);
+void Event(D2GameStrc* pGame, UNIT* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);
 struct StatList;
-void sub_00000001403630A0(unsigned char nVersion, D2UnitStrc* pUnit, int nState, StatList* pStatList);
-int sub_0000000140368A20(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
-int sub_0000000140BF76F0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMissileId);   // 0x0000000140BF76F0
+void sub_00000001403630A0(unsigned char nVersion, UNIT* pUnit, int nState, StatList* pStatList);
+int sub_0000000140368A20(D2GameStrc* pGame, UNIT* pUnit, int* pX, int* pY);
+int sub_0000000140BF76F0(D2GameStrc* pGame, UNIT* pUnit, int nMissileId);   // 0x0000000140BF76F0
 struct D2MissileStrc;
-D2UnitStrc* Create(D2GameStrc* pGame, D2MissileStrc* pParams);   // 0x0000000140DDB8E0
+UNIT* Create(D2GameStrc* pGame, D2MissileStrc* pParams);   // 0x0000000140DDB8E0
 
 // The callable that 0x14024F200 takes: here a lambda that holds a reference to the game (its copy is 0x14040E450).
 extern void* const g_00000001416474F0[];
@@ -184,22 +184,22 @@ struct GameFunction
         pVTable = g_00000001416474F0;
     }
 };
-typedef void (*StateRemoveCallback)(unsigned char nVersion, D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList);
-bool sub_00000001409DD0B0(D2UnitStrc* pUnit, D2UnitStrc* pMissile, int nValue, int nState, int nFrame, int nExpireFrame, StateRemoveCallback pfRemove, GameFunction* pFunction);   // 0x00000001409DD0B0
+typedef void (*StateRemoveCallback)(unsigned char nVersion, UNIT* pUnit, int nState, D2StatListStrc* pStatList);
+bool sub_00000001409DD0B0(UNIT* pUnit, UNIT* pMissile, int nValue, int nState, int nFrame, int nExpireFrame, StateRemoveCallback pfRemove, GameFunction* pFunction);   // 0x00000001409DD0B0
 
-inline void SUNIT_SetFlagEx(D2UnitStrc* pUnit, unsigned int nFlag)
+inline void SUNIT_SetFlagEx(UNIT* pUnit, unsigned int nFlag)
 {
     if (pUnit)
         pUnit->dwFlagEx |= nFlag;
 }
 
-inline int SKILLS_GetSrvMissile(unsigned char nVersion, D2UnitStrc* pUnit, Record_1401B7560* pSkillsTxt, int nSkillId, int nSkillLevel)
+inline int SKILLS_GetSrvMissile(unsigned char nVersion, UNIT* pUnit, Record_1401B7560* pSkillsTxt, int nSkillId, int nSkillLevel)
 {
     return sub_000000014024F140(nVersion, reinterpret_cast<Object_1401B5340*>(pUnit), nSkillId, nSkillLevel, pSkillsTxt->wSrvMissile, 3);
 }
 
 // The body of 0x0000000140363CE0, which the link inlined here.
-inline D2UnitStrc* D2GAME_CreateMissile(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nCastId, int nMissileId, int nX, int nY)
+inline UNIT* D2GAME_CreateMissile(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel, int nCastId, int nMissileId, int nX, int nY)
 {
     if (!pUnit)
         return nullptr;
@@ -225,7 +225,7 @@ inline D2UnitStrc* D2GAME_CreateMissile(D2GameStrc* pGame, D2UnitStrc* pUnit, in
     return Create(pGame, reinterpret_cast<D2MissileStrc*>(&tParams));
 }
 
-inline int MISSILES_GetFrames(D2UnitStrc* pMissile)
+inline int MISSILES_GetFrames(UNIT* pMissile)
 {
     if (pMissile->dwUnitType != 3 || !pMissile->pMissileData)
         return 0;
@@ -235,7 +235,7 @@ inline int MISSILES_GetFrames(D2UnitStrc* pMissile)
 // Puts the skill's missile on the target place, within 100 of the user, and gives the user the skill's state for as long as the
 // missile lasts.
 // 0x0000000140DDDF10
-int sub_0000000140DDDF10(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140DDDF10(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     Record_1401B7560* pSkillsTxt = sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId);
     if (!pSkillsTxt)
@@ -249,14 +249,14 @@ int sub_0000000140DDDF10(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     if (!pUnit)
         return 0;
     const int nCastId = pUnit->dwOwnerGUID;
-    D2UnitStrc* pMissile = D2GAME_CreateMissile(pGame, pUnit, nSkillId, nSkillLevel, nCastId, nMissileId, 0, 0);
+    UNIT* pMissile = D2GAME_CreateMissile(pGame, pUnit, nSkillId, nSkillLevel, nCastId, nMissileId, 0, 0);
     if (!pMissile)
         return 0;
     const int nValue = sub_0000000140AE7590(pGame->nItemsTxtVersion, reinterpret_cast<Object_1401B5340*>(pUnit), pSkillsTxt->nCalc0x198, nSkillId, nSkillLevel);
     const int nFrames = MISSILES_GetFrames(pMissile);
     const int nFrame = pGame->dwGameFrame;
     const int nExpireFrame = nFrame + nFrames;
-    if (sub_00000001409DD0B0(pUnit, pMissile, nValue, pSkillsTxt->nState, nFrame, nExpireFrame, reinterpret_cast<void(*)(unsigned char, D2UnitStrc*, int, D2StatListStrc*)>(sub_00000001403630A0), &GameFunction(pGame)))
+    if (sub_00000001409DD0B0(pUnit, pMissile, nValue, pSkillsTxt->nState, nFrame, nExpireFrame, reinterpret_cast<void(*)(unsigned char, UNIT*, int, D2StatListStrc*)>(sub_00000001403630A0), &GameFunction(pGame)))
         Event(pGame, pUnit, 12, nExpireFrame, nullptr, 0, 0, 0);
     return 1;
 }

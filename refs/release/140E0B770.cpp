@@ -4,7 +4,7 @@
 // player's quest record of the game's difficulty.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2BitBufferStrc;
 struct D2QuestDataStrc;
 
@@ -20,14 +20,14 @@ struct D2PlayerDataStrc
     D2BitBufferStrc* pQuestData[3];                  // +0x40
 };
 
-D2PlayerDataStrc* UNITS_GetPlayerData(D2UnitStrc* pUnit);   // 0x00000001409F37A0
+D2PlayerDataStrc* UNITS_GetPlayerData(UNIT* pUnit);   // 0x00000001409F37A0
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nId);   // 0x0000000140D9F660
 int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestRecord, int nQuest, int nState);   // 0x00000001409A5180
 void QUESTRECORD_ClearQuestState(D2BitBufferStrc* pQuestRecord, int nQuest, int nState);   // 0x00000001409A52B0
 void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestRecord, int nQuest, int nState);   // 0x00000001409A5220
 
 // 0x0000000140E0B770
-void ACT5Q1_SetRewardGranted(D2GameStrc* pGame, D2UnitStrc* pUnit)
+void ACT5Q1_SetRewardGranted(D2GameStrc* pGame, UNIT* pUnit)
 {
     D2BitBufferStrc* pQuestInfo = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 

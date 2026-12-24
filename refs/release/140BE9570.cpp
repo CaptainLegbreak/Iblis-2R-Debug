@@ -30,7 +30,7 @@ struct D2PathStrc
     unsigned short nYOffset;                // 0x04
     unsigned short nYPos;                   // 0x06
     char unk0x08[0x70 - 0x8];
-    struct D2UnitStrc* pTargetUnit;         // 0x70
+    struct UNIT* pTargetUnit;         // 0x70
 };
 struct D2SkillListStrc
 {
@@ -38,7 +38,7 @@ struct D2SkillListStrc
     void* pLeftSkill;                       // 0x08
     void* pRightSkill;                      // 0x10
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
@@ -80,7 +80,7 @@ struct D2AiTickParamStrc
 {
     D2AiControlStrc* pAiControl;            // 0x00
     char unk0x08[0x10 - 0x8];
-    D2UnitStrc* pTarget;                    // 0x10
+    UNIT* pTarget;                    // 0x10
     char unk0x18[0x20 - 0x18];
     int nTargetDistance;                    // 0x20
     int bCombat;                            // 0x24
@@ -123,14 +123,14 @@ struct Record_140180910
     unsigned char nStateFlags;              // 0x12
 };
 Record_140180910* sub_0000000140180910(unsigned char nVersion, int nIndex);
-void sub_0000000140A81DE0(D2UnitStrc* pUnit);   // 0x0000000140A81DE0
-inline unsigned char GetVersion(D2UnitStrc* pUnit)
+void sub_0000000140A81DE0(UNIT* pUnit);   // 0x0000000140A81DE0
+inline unsigned char GetVersion(UNIT* pUnit)
 {
     if (!pUnit)
         return 0;
     return pUnit->nVersion;
 }
-__forceinline void EnableState(D2UnitStrc* pUnit, int nState)
+__forceinline void EnableState(UNIT* pUnit, int nState)
 {
     if (nState < 0)
         return;
@@ -164,22 +164,22 @@ inline unsigned int AI_RollSeed(D2SeedStrc* pSeed)
     pSeed->nLowSeed = (unsigned int)nSeed;
     return (unsigned int)nSeed;
 }
-inline unsigned int AI_RollUnitSeed(D2UnitStrc* pUnit)
+inline unsigned int AI_RollUnitSeed(UNIT* pUnit)
 {
     return AI_RollSeed(&pUnit->pSeed);
 }
-void* sub_0000000140CA3EF0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMonster, int nMode, int nRings, short nFlags);   // 0x0000000140CA3EF0
+void* sub_0000000140CA3EF0(D2GameStrc* pGame, UNIT* pUnit, int nMonster, int nMode, int nRings, short nFlags);   // 0x0000000140CA3EF0
 
 // Calls one of the guards of a prime evil and marks it as its own.
 // 0x0000000140BE9570
-void sub_0000000140BE9570(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pSource)
+void sub_0000000140BE9570(D2GameStrc* pGame, UNIT* pUnit, UNIT* pSource)
 {
     const short nMonsters[8] = {725, 725, 726, 726, 727, 728, 729, 730};
     const int nModes[8] = {8, 8, 8, 8, 8, 8, 8, 8};
-    D2UnitStrc* const& pOwner = pUnit;
+    UNIT* const& pOwner = pUnit;
     const unsigned int nRoll = AI_RollUnitSeed(pOwner) & 7;
     const unsigned int& nIndex = nRoll;
-    D2UnitStrc* pGuard = (D2UnitStrc*)sub_0000000140CA3EF0(pGame, pSource ? pSource : pOwner, nMonsters[nIndex], nModes[nIndex], 4, 0);
+    UNIT* pGuard = (UNIT*)sub_0000000140CA3EF0(pGame, pSource ? pSource : pOwner, nMonsters[nIndex], nModes[nIndex], 4, 0);
     if (pGuard)
     {
         pGuard->dwFlags |= 0x4000000;

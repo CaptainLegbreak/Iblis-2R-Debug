@@ -5,7 +5,7 @@
 // the items record getter; DATATBLS_ApplyRatio is inlined (form of queue/matched/14042E350).
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2InventoryStrc;
 
 struct D2ItemsTxt
@@ -15,22 +15,22 @@ struct D2ItemsTxt
     unsigned char nMaxDam;                           // +0x110
 };
 
-int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc* hUnit, int nStatId, unsigned short nLayer);
-int STATLIST_UnitGetStatValue(D2UnitStrc* hUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
-D2InventoryStrc* UNITS_GetInventory(D2UnitStrc* hUnit, const char* szFile, int nLine);   // 0x00000001409F4B40
-D2UnitStrc* INVENTORY_GetLeftHandWeapon(D2InventoryStrc* pInventory);   // 0x0000000140A6CA10
-unsigned char sub_0000000140A3F330(D2UnitStrc* pItem);   // 0x0000000140A3F330
-D2UnitStrc* INVENTORY_GetItemFromBodyLoc(D2InventoryStrc* pInventory, int nBodyLoc);   // 0x0000000140A6C8B0
-int ITEMS_CheckItemTypeId(D2UnitStrc* hUnit, int nTargetType);   // 0x0000000140A411A0
-int ITEMS_CanBeEquipped(D2UnitStrc* pItem);
-D2UnitStrc* sub_0000000140913120(D2UnitStrc* pItem, int nArg);   // 0x0000000140913120
-void sub_0000000140912FC0(D2UnitStrc* hUnit, D2UnitStrc* pItem, int bType);   // 0x0000000140912FC0
-int UNITS_GetUnitType(D2UnitStrc* hUnit);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(D2UnitStrc* hUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
-unsigned char UNITS_GetDataSet(const D2UnitStrc* hUnit);   // 0x00000001409F3830
+int STATLIST_UnitGetItemStatOrSkillStatValue(UNIT* hUnit, int nStatId, unsigned short nLayer);
+int STATLIST_UnitGetStatValue(UNIT* hUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
+D2InventoryStrc* UNITS_GetInventory(UNIT* hUnit, const char* szFile, int nLine);   // 0x00000001409F4B40
+UNIT* INVENTORY_GetLeftHandWeapon(D2InventoryStrc* pInventory);   // 0x0000000140A6CA10
+unsigned char sub_0000000140A3F330(UNIT* pItem);   // 0x0000000140A3F330
+UNIT* INVENTORY_GetItemFromBodyLoc(D2InventoryStrc* pInventory, int nBodyLoc);   // 0x0000000140A6C8B0
+int ITEMS_CheckItemTypeId(UNIT* hUnit, int nTargetType);   // 0x0000000140A411A0
+int ITEMS_CanBeEquipped(UNIT* pItem);
+UNIT* sub_0000000140913120(UNIT* pItem, int nArg);   // 0x0000000140913120
+void sub_0000000140912FC0(UNIT* hUnit, UNIT* pItem, int bType);   // 0x0000000140912FC0
+int UnitGetType(UNIT* hUnit);   // 0x00000001409F3CD0
+int UNITS_GetUnitClassId(UNIT* hUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
+unsigned char UNITS_GetDataSet(const UNIT* hUnit);   // 0x00000001409F3830
 D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char nDataFlag, int nItemId);   // 0x000000014095E020
-unsigned short sub_00000001403736E0_GetItemsTxtValue(D2UnitStrc* pItem);
-unsigned short sub_0000000140373490_GetItemsTxtValue(D2UnitStrc* pItem);
+unsigned short sub_00000001403736E0_GetItemsTxtValue(UNIT* pItem);
+unsigned short sub_0000000140373490_GetItemsTxtValue(UNIT* pItem);
 
 static __forceinline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
 {
@@ -52,7 +52,7 @@ static __forceinline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nD
 }
 
 // 0x00000001409DC410
-void SKILLS_CalculateKickDamage(D2UnitStrc* hUnit, int* pMinDamage, int* pMaxDamage, int* pDamagePercent)
+void SKILLS_CalculateKickDamage(UNIT* hUnit, int* pMinDamage, int* pMaxDamage, int* pDamagePercent)
 {
 #line 4866 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp"
     D2_ASSERT(hUnit);
@@ -72,8 +72,8 @@ void SKILLS_CalculateKickDamage(D2UnitStrc* hUnit, int* pMinDamage, int* pMaxDam
     }
 
     int nValue;
-    D2UnitStrc* pLeftHand = INVENTORY_GetLeftHandWeapon(pInventory);
-    D2UnitStrc* pOtherHand = nullptr;
+    UNIT* pLeftHand = INVENTORY_GetLeftHandWeapon(pInventory);
+    UNIT* pOtherHand = nullptr;
     if (pLeftHand)
     {
         nValue = sub_0000000140A3F330(pLeftHand);
@@ -94,8 +94,8 @@ void SKILLS_CalculateKickDamage(D2UnitStrc* hUnit, int* pMinDamage, int* pMaxDam
         sub_0000000140912FC0(hUnit, pOtherHand, 0);
     }
 
-    D2UnitStrc* pBoots = INVENTORY_GetItemFromBodyLoc(pInventory, 9);
-    if (pBoots && UNITS_GetUnitType(pBoots) == 4)
+    UNIT* pBoots = INVENTORY_GetItemFromBodyLoc(pInventory, 9);
+    if (pBoots && UnitGetType(pBoots) == 4)
     {
         const int nClassId = UNITS_GetUnitClassId(pBoots, __FILE__, __LINE__);
         const unsigned char nDataSet = UNITS_GetDataSet(pBoots);

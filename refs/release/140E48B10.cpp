@@ -14,15 +14,15 @@ int Velocity(unsigned char,int,int); // 0x0000000140B01F60
 int Evaluate(unsigned char,Unit*,unsigned,int,int); // 0x0000000140AE7590
 struct D2GameStrc;
 struct Path{unsigned short unknown0,x,unknown4,y;};struct StaticPath{char gap[0x10];int x,y;};
-struct D2UnitStrc{int dwUnitType;char gap4[0x34];union{Path*path;StaticPath*staticPath;};};
-struct D2MissileStrc{unsigned flags;D2UnitStrc*owner,*origin,*target;int missileId,x,y,targetX,targetY,gfx,velocity,skillId,skillLevel,loops;char gap48[0x20];int castId;char gap6C[4];unsigned initMode,initArg;char gap78[0x20];};
+struct UNIT{int dwUnitType;char gap4[0x34];union{Path*path;StaticPath*staticPath;};};
+struct D2MissileStrc{unsigned flags;UNIT*owner,*origin,*target;int missileId,x,y,targetX,targetY,gfx,velocity,skillId,skillLevel,loops;char gap48[0x20];int castId;char gap6C[4];unsigned initMode,initArg;char gap78[0x20];};
 static_assert(sizeof(D2MissileStrc)==152,"actual source-provedparameterextent");
-D2UnitStrc*Create(D2GameStrc*,D2MissileStrc*); // 0x0000000140DDB8E0
-inline int CLIENTS_GetUnitXInline(D2UnitStrc*u){switch(u->dwUnitType){case 2:case 4:case 5:return u->staticPath->x;default:if(u->path)return u->path->x;return 0;}}
-inline int CLIENTS_GetUnitYInline(D2UnitStrc*u){switch(u->dwUnitType){case 2:case 4:case 5:return u->staticPath->y;default:if(u->path)return u->path->y;return 0;}}
+UNIT*Create(D2GameStrc*,D2MissileStrc*); // 0x0000000140DDB8E0
+inline int CLIENTS_GetUnitXInline(UNIT*u){switch(u->dwUnitType){case 2:case 4:case 5:return u->staticPath->x;default:if(u->path)return u->path->x;return 0;}}
+inline int CLIENTS_GetUnitYInline(UNIT*u){switch(u->dwUnitType){case 2:case 4:case 5:return u->staticPath->y;default:if(u->path)return u->path->y;return 0;}}
 // FullprimarySkills3027 SKILLS_CreateMissileRing64actualoffsets. ExactUMODCold3D8DC0 provescurrenteightsemanticinputs; moderncontextDWORD68 retained betweenlevel/velocity. Known ordinary servermissilefactory remainsopaque, no downstreamimplementation.
 // 0x0000000140BF3390
-static __declspec(noinline) void sub_0000000140BF3390(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pOrigin, int nMissileId, int nSkillId, int nSkillLevel, int context, int nVelocity)
+static __declspec(noinline) void sub_0000000140BF3390(D2GameStrc* pGame, UNIT* pOwner, UNIT* pOrigin, int nMissileId, int nSkillId, int nSkillLevel, int context, int nVelocity)
 {
     static const int xOffsets[64] =
     {
@@ -63,6 +63,6 @@ static __declspec(noinline) void sub_0000000140BF3390(D2GameStrc* pGame, D2UnitS
 }
 
 // Complete supported56DF80 andexact siblingsourceSkill22: actualfull8 ring slots inclmoderncastcontext thenvelocity.
-inline void Ring(Game*g,Unit*u,Unit*t,int missile,int skill,int level,int context,int velocity){sub_0000000140BF3390((D2GameStrc*)g,(D2UnitStrc*)u,(D2UnitStrc*)t,missile,skill,level,context,velocity);}
+inline void Ring(Game*g,Unit*u,Unit*t,int missile,int skill,int level,int context,int velocity){sub_0000000140BF3390((D2GameStrc*)g,(UNIT*)u,(UNIT*)t,missile,skill,level,context,velocity);}
 // 0x0000000140E48B10
 int SKILLS_SrvDo036_ClawsOfThunder_ProgressiveFn2(Game*g,Unit*u,int skill,int level){auto target=Target(g,u);if(!target)return 0;if(level<=0)return 0;auto row=(const Skill*)GetSkill(g->version,skill);if(!row)return 0;const int missile=Progressive(u,skill);if(missile<=0)return 0;int velocity=Velocity(g->version,missile,level);velocity+=Evaluate(g->version,u,row->calc[0],skill,level);Ring(g,u,target,missile,skill,level,u?u->context:-1,velocity);return 1;}

@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x140419700 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct UnitEvent;
 struct D2SeedStrc
 {
@@ -17,7 +17,7 @@ struct D2DynamicPathStrc
 {
     unsigned short wPosY;                   // 0x06
     char unk0x08[0x68];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 struct D2StaticPathStrc
 {
@@ -52,7 +52,7 @@ struct D2MonsterDataStrc
     void* pMonStatsTxt;                     // 0x00
     char unk0x08[0x30];
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -95,22 +95,22 @@ __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
     return g_aDataTables[nVersion].pDataTables;
 }
 
-inline unsigned char UNITS_GetItemsTxtVersion(const D2UnitStrc* pUnit)
+inline unsigned char UNITS_GetItemsTxtVersion(const UNIT* pUnit)
 {
     if (!pUnit)
         return 0;
     return pUnit->nItemsTxtVersion;
 }
 
-void sub_0000000140C9B350(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
+void sub_0000000140C9B350(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
 
-inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* SUNIT_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit)
 {
     sub_0000000140C9B350(pGame, pUnit);
     D2_ASSERT(pUnit);
     D2_ASSERT(pUnit->dwUnitType != 5);
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
-    D2UnitStrc* pTarget = pPath ? pPath->pTargetUnit : nullptr;
+    UNIT* pTarget = pPath ? pPath->pTargetUnit : nullptr;
     return pTarget != pUnit ? pTarget : nullptr;
 }
 
@@ -120,7 +120,7 @@ struct Record_140180910
     unsigned char nStateFlags;              // 0x12
 };
 Record_140180910* sub_0000000140180910(unsigned char nVersion, int nIndex);
-void sub_0000000140A81DE0(D2UnitStrc* pUnit);   // 0x0000000140A81DE0
+void sub_0000000140A81DE0(UNIT* pUnit);   // 0x0000000140A81DE0
 
 __forceinline unsigned int* STATLIST_GetStateBits(D2StatListStrc* pStatList)
 {
@@ -128,7 +128,7 @@ __forceinline unsigned int* STATLIST_GetStateBits(D2StatListStrc* pStatList)
 }
 
 // The body of 0x00000001402554A0 for a state that is turned on.
-__forceinline void STATES_ToggleStateOn(D2UnitStrc* pUnit, int nState)
+__forceinline void STATES_ToggleStateOn(UNIT* pUnit, int nState)
 {
     if (nState >= DATATBLS_GetDataTables(UNITS_GetItemsTxtVersion(pUnit))->nStatesTxtRecordCount)
         return;
@@ -171,7 +171,7 @@ struct Object_1401B5340;
 Linked_140067150* sub_00000001403A83B0(unsigned char nVersion, int nIndex);   // 0x00000001403A83B0
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nSkill);   // 0x000000014038E5C0
 D2StatListStrc* FOG_AllocPool(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x0000000140914660
-void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x0000000140914A40
+void Merge(UNIT* pUnit, D2StatListStrc* pList, int nReset);   // 0x0000000140914A40
 struct StatListCallback_140255AD0
 {
     char unk0x00[0x80];
@@ -182,25 +182,25 @@ inline void STATLIST_SetRemoveCallback(List* pList, Callback pfnRemove)
 {
     reinterpret_cast<StatListCallback_140255AD0*>(pList)->pfnOnRemove = reinterpret_cast<void*>(pfnRemove);
 }
-int sub_00000001409D7D60(D2UnitStrc* pUnit, int bIncludeDead);   // 0x00000001409D7D60
-void sub_0000000140912380(D2UnitStrc* pUnit, int nState, int bSet);   // 0x0000000140912380
+int sub_00000001409D7D60(UNIT* pUnit, int bIncludeDead);   // 0x00000001409D7D60
+void sub_0000000140912380(UNIT* pUnit, int nState, int bSet);   // 0x0000000140912380
 int sub_0000000140AE7590(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-void EVENT_ScheduleTimer(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);
+void EVENT_ScheduleTimer(D2GameStrc* pGame, UNIT* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);
 struct StatList;
-void SKILLS_RemoveStateAndRefreshPassives(unsigned char nVersion, D2UnitStrc* pUnit, int nState, StatList* pStatList);   // 0x0000000140BF1460
-void sub_0000000140BF4AA0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nOwnerGuid, int nUnused5, int nState, D2UnitStrc* pOwner, const short* pEvents, const short* pFunctions, int nUnused10);   // 0x0000000140BF4AA0
+void SKILLS_RemoveStateAndRefreshPassives(unsigned char nVersion, UNIT* pUnit, int nState, StatList* pStatList);   // 0x0000000140BF1460
+void sub_0000000140BF4AA0(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel, int nOwnerGuid, int nUnused5, int nState, UNIT* pOwner, const short* pEvents, const short* pFunctions, int nUnused10);   // 0x0000000140BF4AA0
 struct Unit;
 struct StatList;
 struct Record;
 void sub_0000000140E55470(Unit* pUnit, StatList* pList, Record* pSkillsTxt, int nSkillId, int nSkillLevel);   // 0x0000000140E55470
 
-inline void UNITS_SetUnitFlagEx40(D2UnitStrc* pUnit)
+inline void UNITS_SetUnitFlagEx40(UNIT* pUnit)
 {
     if (pUnit)
         pUnit->dwFlagEx |= 0x40;
 }
 
-inline void SKILLS_SetStateForLength(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nState)
+inline void SKILLS_SetStateForLength(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel, int nState)
 {
     Record_1401B7560* pSkillsTxt = sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId);
     if (!pSkillsTxt)
@@ -210,14 +210,14 @@ inline void SKILLS_SetStateForLength(D2GameStrc* pGame, D2UnitStrc* pUnit, int n
     if (!pStatList)
         return;
     pStatList->nState = nState;
-    STATLIST_SetRemoveCallback(pStatList, reinterpret_cast<void(*)(unsigned char, D2UnitStrc*, int, D2StatListStrc*)>(SKILLS_RemoveStateAndRefreshPassives));
+    STATLIST_SetRemoveCallback(pStatList, reinterpret_cast<void(*)(unsigned char, UNIT*, int, D2StatListStrc*)>(SKILLS_RemoveStateAndRefreshPassives));
     Merge(pUnit, pStatList, 1);
     sub_0000000140912380(pUnit, nState, 1);
     EVENT_ScheduleTimer(pGame, pUnit, 12, pGame->dwGameFrame + nLength, nullptr, 0, 0, 0);
     sub_0000000140E55470(reinterpret_cast<Unit*>(pUnit), reinterpret_cast<StatList*>(pStatList), reinterpret_cast<Record*>(pSkillsTxt), nSkillId, nSkillLevel);
 }
 
-inline int MONSTERS_HasFlag5_10(D2UnitStrc* pUnit)
+inline int MONSTERS_HasFlag5_10(UNIT* pUnit)
 {
     if (pUnit->dwUnitType != 1)
         return 0;
@@ -227,14 +227,14 @@ inline int MONSTERS_HasFlag5_10(D2UnitStrc* pUnit)
     return pMonStatsTxt->nFlags & 0x10;
 }
 
-inline int UNITS_GetOwnerGUID(D2UnitStrc* pUnit)
+inline int UNITS_GetOwnerGUID(UNIT* pUnit)
 {
     return pUnit ? pUnit->dwOwnerGUID : -1;
 }
 
 // Marks a living monster of the right kind with state 104 and gives the skill's user the skill's state for the skill's length, with its events.
 // 0x0000000140E73440
-int sub_0000000140E73440(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140E73440(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     Record_1401B7560* pSkillsTxt = sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId);
     if (!pSkillsTxt)
@@ -242,7 +242,7 @@ int sub_0000000140E73440(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     if (pSkillsTxt->nState < 0 || pSkillsTxt->nState >= DATATBLS_GetDataTables(pGame->nItemsTxtVersion)->nStatesTxtRecordCount)
         return 0;
     UNITS_SetUnitFlagEx40(pUnit);
-    D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
     if (!pTarget || !sub_00000001409D7D60(pTarget, 0) || !MONSTERS_HasFlag5_10(pTarget))
         return 0;
     STATES_ToggleStateOn(pTarget, 104);

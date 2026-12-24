@@ -3,8 +3,8 @@
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
 
-struct D2ActiveRoomStrc;
-struct D2UnitStrc;
+struct ROOM;
+struct UNIT;
 struct Inventory;
 
 struct ItemData_1402E24B0
@@ -32,7 +32,7 @@ struct Obj_14023DF70
 {
     unsigned int dwMagic;            // 0x00
     char unk0x04[4];
-    D2UnitStrc* pOwner;              // 0x08
+    UNIT* pOwner;              // 0x08
     char unk0x10[0x18];
     void* p28;                       // 0x28
     void* p30;                       // 0x30
@@ -73,7 +73,7 @@ struct InventoryRef_14032F660
     }
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                  // 0x00
     int dwClassId;                   // 0x04
@@ -119,13 +119,13 @@ struct InactiveItem_14032F660
 struct Unit_140236970;
 int sub_00000001402328B0(unsigned char nTableVersion, const void* pData, unsigned long long nSize, int bSave,
                          ItemPlace_1402E24B0* pPlace, int nVersion);
-D2UnitStrc* sub_0000000140C05090(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, const void* pData, int nSize, int nError,
+UNIT* sub_0000000140C05090(D2GameStrc* pGame, ROOM* pRoom, const void* pData, int nSize, int nError,
                                  const ItemPlace_1402E24B0* pPlace, int* pBytesUsed, int nVersion);   // 0x0000000140C05090
 void* sub_0000000140236970(Unit_140236970* pUnit);
-void sub_000000014023ED00(Obj_14023DF70* pInventory, D2UnitStrc* pItem);
-void sub_00000001402CF510(unsigned char nVersion, D2UnitStrc* pItem, D2UnitStrc* pUnit, int nUnused);
+void sub_000000014023ED00(Obj_14023DF70* pInventory, UNIT* pItem);
+void sub_00000001402CF510(unsigned char nVersion, UNIT* pItem, UNIT* pUnit, int nUnused);
 
-inline Obj_14023DF70* CreateInventory(D2UnitStrc* pUnit)
+inline Obj_14023DF70* CreateInventory(UNIT* pUnit)
 {
     pUnit->tInventoryRef.Reset();
     pUnit->tInventory.Reset(sub_0000000140A6A6A0());
@@ -134,18 +134,18 @@ inline Obj_14023DF70* CreateInventory(D2UnitStrc* pUnit)
     pInventory->nId = pUnit->id;
     return pInventory;
 }
-inline void SetExpireFrame(D2UnitStrc* pItem, int nFrame) { pItem->pItemData->nExpireFrame = nFrame; }
+inline void SetExpireFrame(UNIT* pItem, int nFrame) { pItem->pItemData->nExpireFrame = nFrame; }
 
 // Makes an item, and those in its sockets, again from its packed form when its room wakes up.
 // 0x0000000140D833C0
-D2UnitStrc* sub_0000000140D833C0(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, const InactiveItem_14032F660* pInactive)
+UNIT* sub_0000000140D833C0(D2GameStrc* pGame, ROOM* pRoom, const InactiveItem_14032F660* pInactive)
 {
     const unsigned char* pData = pInactive->aData;
     int nSize = pInactive->nBytes;
     ItemPlace_1402E24B0 tPlace;
     int nBytes;
     sub_00000001402328B0(pGame->nItemsTxtVersion, pData, nSize, 1, &tPlace, 0x69);
-    D2UnitStrc* pItem = sub_0000000140C05090(pGame, pRoom, pData, nSize, 0, &tPlace, &nBytes, 0x69);
+    UNIT* pItem = sub_0000000140C05090(pGame, pRoom, pData, nSize, 0, &tPlace, &nBytes, 0x69);
     if (!pItem)
         return nullptr;
     pData += nBytes;
@@ -164,7 +164,7 @@ D2UnitStrc* sub_0000000140D833C0(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, con
         for (int i = 0; i < nSocketed; ++i)
         {
             sub_00000001402328B0(pGame->nItemsTxtVersion, pData, nSize, 1, &tPlace, 0x69);
-            D2UnitStrc* pSocketed = sub_0000000140C05090(pGame, nullptr, pData, nSize, 0, &tPlace, &nBytes, 0x69);
+            UNIT* pSocketed = sub_0000000140C05090(pGame, nullptr, pData, nSize, 0, &tPlace, &nBytes, 0x69);
             D2_ASSERT(pSocketed);
             pData += nBytes;
             nSize -= nBytes;

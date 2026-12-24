@@ -12,7 +12,7 @@ struct D2ObjectDataStrc;
 struct D2ObjectsTxt;
 struct D2SkillsTxt;
 struct StatList;
-struct D2UnitStrc;
+struct UNIT;
 
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE };
 
@@ -28,7 +28,7 @@ struct D2SkillsTxt
     int dwCalc1;                            // 0x190
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char unk0x04[0x8];
@@ -60,11 +60,11 @@ struct D2ObjectDataStrc
 };
 
 const D2SkillsTxt* sub_000000014038E5C0(unsigned char nItemsTxtVersion, int nSkillId);   // 0x000000014038E5C0
-int sub_0000000140AE7590(unsigned char nItemsTxtVersion, D2UnitStrc* pUnit, int nCalc, int nSkillId, int nSkillLevel);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char nItemsTxtVersion, UNIT* pUnit, int nCalc, int nSkillId, int nSkillLevel);   // 0x0000000140AE7590
 Record_1400DD5D0* sub_00000001400DD5D0(unsigned char nDataFlag, int nStatId);
 int GetTotal(StatList* pStatList, int nLayer_StatId, Record_1400DD5D0* pItemStatCostTxtRecord);
-int STATLIST_GetMaxLifeFromUnit(D2UnitStrc* pUnit);
-void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);
+int STATLIST_GetMaxLifeFromUnit(UNIT* pUnit);
+void STATLIST_SetUnitStat(UNIT* pUnit, int nStatId, int nValue, unsigned short nLayer);
 
 inline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
 {
@@ -85,7 +85,7 @@ inline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
     return static_cast<int>(static_cast<unsigned int>(nMultiplier) * static_cast<unsigned int>(nValue)) / nDivisor;
 }
 
-inline void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bSet)
+inline void UNITS_SetUnitFlag40(UNIT* pUnit, int bSet)
 {
 
     D2_ASSERT(pUnit);
@@ -99,7 +99,7 @@ inline void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bSet)
     }
 }
 
-inline void UNITS_GetShiftedFrameMetrics(D2UnitStrc* ptUnit, int* pFrameNo, int* pFrameCount)
+inline void UNITS_GetShiftedFrameMetrics(UNIT* ptUnit, int* pFrameNo, int* pFrameCount)
 {
 
     D2_ASSERT(ptUnit);
@@ -116,14 +116,14 @@ inline void UNITS_GetShiftedFrameMetrics(D2UnitStrc* ptUnit, int* pFrameNo, int*
     }
 }
 
-inline void UNITS_SetSequenceSpeed(D2UnitStrc* pUnit, int nSpeed)
+inline void UNITS_SetSequenceSpeed(UNIT* pUnit, int nSpeed)
 {
 
     D2_ASSERT(pUnit);
     pUnit->dwSeqSpeed = static_cast<unsigned int>(nSpeed) << 8;
 }
 
-inline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer)
+inline int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer)
 {
     if (!pUnit)
         return 0;
@@ -137,7 +137,7 @@ inline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned sh
 }
 
 // 0x0000000140E5CC80
-int SKILLS_SrvDo086_MaggotDown(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo086_MaggotDown(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId);
     if (!pSkillsTxtRecord)

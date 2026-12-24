@@ -3,7 +3,7 @@
 
 struct D2AnimSeqTxt;
 
-struct D2UnitStrc
+struct UNIT
 {
     unsigned char pad0000[0x40];
     const D2AnimSeqTxt* pAnimSeq;
@@ -22,13 +22,13 @@ enum : unsigned int
     UNITFLAG_SQGFXCHANGE = 0x4000
 };
 
-const D2AnimSeqTxt* DATATBLS_GetMonSeqTxtRecordFromUnit(const D2UnitStrc* hUnit); // 0x0000000140B18B40
-unsigned int DATATBLS_GetSeqFramePointsCount(const D2UnitStrc* hUnit); // 0x0000000140B18B80
-unsigned int DATATBLS_GetSeqFrameCount(const D2UnitStrc* hUnit);
-int UNITS_UpdateSequenceFrame(D2UnitStrc* hUnit, int nOldFrame);
+const D2AnimSeqTxt* DATATBLS_GetMonSeqTxtRecordFromUnit(const UNIT* hUnit); // 0x0000000140B18B40
+unsigned int DATATBLS_GetSeqFramePointsCount(const UNIT* hUnit); // 0x0000000140B18B80
+unsigned int DATATBLS_GetSeqFrameCount(const UNIT* hUnit);
+int UNITS_UpdateSequenceFrame(UNIT* hUnit, int nOldFrame);
 
 // 0x00000001409F9040
-void UNITS_InitializeSequence(D2UnitStrc* hUnit)
+void UNITS_InitializeSequence(UNIT* hUnit)
 {
 #line 2827 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(hUnit);

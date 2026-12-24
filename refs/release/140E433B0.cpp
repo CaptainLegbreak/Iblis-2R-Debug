@@ -4,7 +4,7 @@
 struct StatList;
 struct StatRecord;
 struct D2InventoryStrc;
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -29,36 +29,36 @@ struct D2AnimDataRecordStrc
 };
 
 Record_140214DE0* sub_0000000140214DE0(unsigned char nVersion, unsigned int nIndex);
-void* sub_0000000140236970(D2UnitStrc* pUnit);
-int sub_0000000140AED840(D2UnitStrc* pUnit, int nClassId, int nMode, int nUnitType, void* pInventory, void* pPath, long long nPathSize, void* pWeaponClass, int nTransformationState, int bNoWeapon, unsigned char nVersion);   // 0x0000000140AED840
+void* sub_0000000140236970(UNIT* pUnit);
+int sub_0000000140AED840(UNIT* pUnit, int nClassId, int nMode, int nUnitType, void* pInventory, void* pPath, long long nPathSize, void* pWeaponClass, int nTransformationState, int bNoWeapon, unsigned char nVersion);   // 0x0000000140AED840
 D2AnimDataRecordStrc* sub_00000001402A4E40(unsigned char nVersion, const char* szPath);
 StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nId);
 int sub_000000014020BB70(StatList* pStatList, int nKey, StatRecord* pRecord);
-int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc* pUnit, int nStat, unsigned short nLayer);   // 0x0000000140912590
-int sub_0000000140255BE0(D2UnitStrc* pUnit, unsigned int nItemType);
+int STATLIST_UnitGetItemStatOrSkillStatValue(UNIT* pUnit, int nStat, unsigned short nLayer);   // 0x0000000140912590
+int sub_0000000140255BE0(UNIT* pUnit, unsigned int nItemType);
 
-inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
+inline int UnitGetType(UNIT* pUnit)
 {
     if (!pUnit)
         return 6;
     return pUnit->dwUnitType;
 }
 
-inline unsigned int UNITS_GetClassId(D2UnitStrc* pUnit)
+inline unsigned int UNITS_GetClassId(UNIT* pUnit)
 {
     if (!pUnit)
         return -1;
     return pUnit->dwClassId;
 }
 
-inline unsigned char UNITS_GetItemsTxtVersion(D2UnitStrc* pUnit)
+inline unsigned char UNITS_GetItemsTxtVersion(UNIT* pUnit)
 {
     if (!pUnit)
         return 0;
     return pUnit->nItemsTxtVersion;
 }
 
-inline int ITEMS_GetWeaponClassCode(D2UnitStrc* pItem)
+inline int ITEMS_GetWeaponClassCode(UNIT* pItem)
 {
     if (!pItem || pItem->dwUnitType != 4)
         return 0;
@@ -68,7 +68,7 @@ inline int ITEMS_GetWeaponClassCode(D2UnitStrc* pItem)
     return pItemsTxt->nType;
 }
 
-inline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStat, unsigned short nLayer)
+inline int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStat, unsigned short nLayer)
 {
     int nValue = 0;
     if (pUnit && pUnit->stats)
@@ -88,25 +88,25 @@ inline int DATATBLS_ApplyDiminishingReturns(int nValue)
     return 120 * nValue / (nValue + 120);
 }
 
-inline bool UNITS_IsTwoHanding(D2UnitStrc* pUnit)
+inline bool UNITS_IsTwoHanding(UNIT* pUnit)
 {
     return pUnit && pUnit->dwUnitType == 0 && sub_0000000140255BE0(pUnit, 39) && (pUnit->secondaryFlags & 8);
 }
 
-inline void* UNITS_GetInventory(D2UnitStrc* pUnit)
+inline void* UNITS_GetInventory(UNIT* pUnit)
 {
     return sub_0000000140236970(pUnit);
 }
 
 // How many frames pass until a unit's attack with a weapon lands, by the animation and the unit's attack speed.
 // 0x0000000140E433B0
-int sub_0000000140E433B0(D2UnitStrc* pUnit, D2UnitStrc* pItem)
+int sub_0000000140E433B0(UNIT* pUnit, UNIT* pItem)
 {
     int nActionFrame = 10;
     char szPath[8];
     int dwWeaponClass = ITEMS_GetWeaponClassCode(pItem);
     const int bNoWeapon = pItem == nullptr;
-    sub_0000000140AED840(pUnit, UNITS_GetClassId(pUnit), 7, UNITS_GetUnitType(pUnit), UNITS_GetInventory(pUnit), szPath, 8, &dwWeaponClass, 0, bNoWeapon, !pUnit ? (unsigned char)0 : pUnit->nItemsTxtVersion);
+    sub_0000000140AED840(pUnit, UNITS_GetClassId(pUnit), 7, UnitGetType(pUnit), UNITS_GetInventory(pUnit), szPath, 8, &dwWeaponClass, 0, bNoWeapon, !pUnit ? (unsigned char)0 : pUnit->nItemsTxtVersion);
     const unsigned char nVersion = UNITS_GetItemsTxtVersion(pUnit);
     D2AnimDataRecordStrc* pRecord = sub_00000001402A4E40(nVersion, szPath);
     if (pRecord)

@@ -9,7 +9,7 @@
 struct D2GameStrc;
 struct D2InventoryStrc;
 
-struct D2UnitStrc
+struct UNIT
 {
     unsigned int dwUnitType;                         // +0x00
     unsigned int dwClassId;                          // +0x04
@@ -31,33 +31,33 @@ struct alignas(8) D2OptionalIntStrc
     int& Value() { return *reinterpret_cast<int*>(aStorage); }
 };
 
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
-int STATES_CheckState(D2UnitStrc* pUnit, int nState);   // 0x00000001409D1C80
-int sub_00000001409F3980_TestFlag(D2UnitStrc* pUnit, int nFlag);   // 0x00000001409F3980
-int sub_000000014048B230_GetEventFrame(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, int nArg);
-D2ItemDataStrc* ITEMS_GetItemData(D2UnitStrc* pItem);   // 0x00000001409D4970
-void sub_0000000140C94700(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, const D2OptionalIntStrc* pKey, const D2OptionalIntStrc* pArg, D2OptionalIntStrc* pResult);   // 0x0000000140C94700
-void sub_0000000143E2B652_Unknown(D2UnitStrc* pUnit, int nValue);
-void EVENT_DeleteEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, int nArg);   // 0x0000000140C94A50
-D2UnitStrc* sub_0000000140913120(D2UnitStrc* pItem, int nArg);   // 0x0000000140913120
-int ITEMS_GetItemQuality(D2UnitStrc* pItem);   // 0x0000000140A3F7E0
-void sub_0000000140B2A730(D2UnitStrc* pUnit, D2UnitStrc* pItem, int nArg1, int nArg2);   // 0x0000000140B2A730
-D2InventoryStrc* UNITS_GetInventory(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F4B40
-D2InventoryStrc* sub_00000001403AECF0(D2UnitStrc* pMonster);
-D2UnitStrc* INVENTORY_GetLeftHandWeapon(D2InventoryStrc* pInventory);   // 0x0000000140A6CA10
-int ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile);   // 0x0000000140A40170
-void STATLIST_ExpireUnitStatlist(D2UnitStrc* pUnit, D2UnitStrc* pItem);   // 0x0000000140916380
-int sub_0000000140348510(D2UnitStrc* pUnit);
-int ITEMS_CheckItemTypeId(D2UnitStrc* pUnit, int nTargetType);   // 0x0000000140A411A0
-void sub_0000000140912FC0(D2UnitStrc* pUnit, D2UnitStrc* pItem, int bType);   // 0x0000000140912FC0
-unsigned int UNITS_GetUnitMode(const D2UnitStrc* pUnit);   // 0x00000001409F3EF0
-unsigned char ITEMS_GetInvPage(D2UnitStrc* pItem);
-unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit);   // 0x00000001409F3830
-void sub_0000000140475E00(unsigned char nDataSet, D2UnitStrc* pUnit, D2UnitStrc* pItem, int nArg);
-void sub_00000001409143F0(D2UnitStrc* pUnit);   // 0x00000001409143F0
+int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
+int STATES_CheckState(UNIT* pUnit, int nState);   // 0x00000001409D1C80
+int sub_00000001409F3980_TestFlag(UNIT* pUnit, int nFlag);   // 0x00000001409F3980
+int sub_000000014048B230_GetEventFrame(D2GameStrc* pGame, UNIT* pUnit, int nEvent, int nArg);
+D2ItemDataStrc* ITEMS_GetItemData(UNIT* pItem);   // 0x00000001409D4970
+void sub_0000000140C94700(D2GameStrc* pGame, UNIT* pUnit, int nEvent, const D2OptionalIntStrc* pKey, const D2OptionalIntStrc* pArg, D2OptionalIntStrc* pResult);   // 0x0000000140C94700
+void sub_0000000143E2B652_Unknown(UNIT* pUnit, int nValue);
+void EVENT_DeleteEvent(D2GameStrc* pGame, UNIT* pUnit, int nEventType, int nArg);   // 0x0000000140C94A50
+UNIT* sub_0000000140913120(UNIT* pItem, int nArg);   // 0x0000000140913120
+int ITEMS_GetItemQuality(UNIT* pItem);   // 0x0000000140A3F7E0
+void sub_0000000140B2A730(UNIT* pUnit, UNIT* pItem, int nArg1, int nArg2);   // 0x0000000140B2A730
+D2InventoryStrc* UNITS_GetInventory(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F4B40
+D2InventoryStrc* sub_00000001403AECF0(UNIT* pMonster);
+UNIT* INVENTORY_GetLeftHandWeapon(D2InventoryStrc* pInventory);   // 0x0000000140A6CA10
+int ITEMS_CheckItemFlag(UNIT* pItem, unsigned int dwFlag, int nLine, const char* szFile);   // 0x0000000140A40170
+void STATLIST_ExpireUnitStatlist(UNIT* pUnit, UNIT* pItem);   // 0x0000000140916380
+int sub_0000000140348510(UNIT* pUnit);
+int ITEMS_CheckItemTypeId(UNIT* pUnit, int nTargetType);   // 0x0000000140A411A0
+void sub_0000000140912FC0(UNIT* pUnit, UNIT* pItem, int bType);   // 0x0000000140912FC0
+unsigned int UNITS_GetUnitMode(const UNIT* pUnit);   // 0x00000001409F3EF0
+unsigned char ITEMS_GetInvPage(UNIT* pItem);
+unsigned char UNITS_GetDataSet(const UNIT* pUnit);   // 0x00000001409F3830
+void sub_0000000140475E00(unsigned char nDataSet, UNIT* pUnit, UNIT* pItem, int nArg);
+void sub_00000001409143F0(UNIT* pUnit);   // 0x00000001409143F0
 
 // 0x0000000140C62BB0
-void D2GAME_ITEMS_UpdateTransferredProperties(D2GameStrc* pGame, D2UnitStrc* pItem, D2UnitStrc* hUnit, int bUpdateStatList, int bUpdateVitals)
+void D2GAME_ITEMS_UpdateTransferredProperties(D2GameStrc* pGame, UNIT* pItem, UNIT* hUnit, int bUpdateStatList, int bUpdateVitals)
 {
 #line 949 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
     D2_ASSERT(hUnit);
@@ -68,12 +68,12 @@ void D2GAME_ITEMS_UpdateTransferredProperties(D2GameStrc* pGame, D2UnitStrc* pIt
 
 #line 954 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
     D2_ASSERT(hItem && UnitGetType(hItem) == UNIT_ITEM);
-    if (!pItem || UNITS_GetUnitType(pItem) != 4)
+    if (!pItem || UnitGetType(pItem) != 4)
     {
         return;
     }
 
-    if (UNITS_GetUnitType(hUnit) == 0 && STATES_CheckState(hUnit, 7))
+    if (UnitGetType(hUnit) == 0 && STATES_CheckState(hUnit, 7))
     {
         return;
     }
@@ -109,8 +109,8 @@ void D2GAME_ITEMS_UpdateTransferredProperties(D2GameStrc* pGame, D2UnitStrc* pIt
     }
 
     D2InventoryStrc* pInventory = nullptr;
-    const int nUnitType = UNITS_GetUnitType(hUnit);
-    D2UnitStrc* pLeftWeapon = nullptr;
+    const int nUnitType = UnitGetType(hUnit);
+    UNIT* pLeftWeapon = nullptr;
     if (nUnitType == 0)
     {
         pInventory = UNITS_GetInventory(hUnit, "D2Game\\src\\Items\\ItemMode.cpp", 1010);
@@ -143,7 +143,7 @@ void D2GAME_ITEMS_UpdateTransferredProperties(D2GameStrc* pGame, D2UnitStrc* pIt
 
     if (UNITS_GetUnitMode(pItem) == 2 || (UNITS_GetUnitMode(pItem) == 0 && !ITEMS_GetInvPage(pItem)))
     {
-        if (UNITS_GetUnitType(hUnit) == 0)
+        if (UnitGetType(hUnit) == 0)
         {
             sub_0000000140475E00(UNITS_GetDataSet(hUnit), hUnit, pItem, 0);
         }

@@ -1,3 +1,6 @@
 address,name,source,evidence,module,file,note
 0x0000000140335770,D2_ReportAssert,inferred,every assert calls it,,,Source/Include/D2Assert.h
 0x0000000140366150,D2_ReportAssertMessage,inferred,asserts with a message call it,,,Source/Include/D2Assert.h
+0x00000001409F3CD0,UnitGetType,blizzard,assert text,,,"asserts say UnitGetType(hItem) == UNIT_ITEM"
+0x0000000140A73050,ItemGetInvDataEx,blizzard,its own message,,,"ItemGetInvDataEx() passed nullptr item"
+0x00000001409F7870,UnitGetRoom,blizzard,assert text,,,

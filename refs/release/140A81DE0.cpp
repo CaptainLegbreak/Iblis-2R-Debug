@@ -4,7 +4,7 @@
 // Struct layouts are Codex's made x64 (memory pool removed): a prediction an EQUAL match proves.
 #include "D2Assert.h"
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2AnimDataRecordStrc;
 struct D2AnimSeqTxt;
 struct D2ClientStrc;
@@ -36,7 +36,7 @@ struct D2TimerArgStrc;
 struct D2UnitEventStrc;
 struct D2UnitGfxDataStrc;
 struct D2UnitPacketListStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 union D2SeedStrc
 {
@@ -58,16 +58,16 @@ struct D2DrlgCoordsStrc
     int nTileWidth;
     int nTileHeight;
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
-    D2ActiveRoomStrc** ppRoomList;
+    ROOM** ppRoomList;
     unsigned int nMaxClients;
     D2DrlgRoomTilesStrc* pRoomTiles;
     int nTileCount;
     D2DrlgRoomStrc* pDrlgRoom;
     int nCurrentDeathIndex;
     D2DrlgDeleteStrc* pDrlgDelete;
-    D2UnitStrc* pUnitUpdate;
+    UNIT* pUnitUpdate;
     void* pCollisionGrid;
     int nNumRooms;
     int nAllies;
@@ -78,11 +78,11 @@ struct D2ActiveRoomStrc
     D2ClientStrc** ppClients;
     D2DrlgCoordsStrc tCoords;
     D2SeedStrc pSeed;
-    D2UnitStrc* pUnitFirst;
+    UNIT* pUnitFirst;
     unsigned int nNumClients;
-    D2ActiveRoomStrc* pRoomNext;
+    ROOM* pRoomNext;
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;
     int dwClassId;
@@ -135,7 +135,7 @@ struct D2UnitStrc
             unsigned char nInteract;
             unsigned char unk0x6D;
             unsigned short nUpdateType;
-            D2UnitStrc* pUpdateUnit;
+            UNIT* pUpdateUnit;
             D2QuestChainStrc* pQuestEventList;
             unsigned char bSparkChest;
             D2TimerArgStrc* pTimerArg;
@@ -183,31 +183,31 @@ struct D2UnitStrc
         D2PacketListStrc* pPacketList;
     };
     D2EventTimerStrc* pTimer;
-    D2UnitStrc* pChangeNextUnit;
-    D2UnitStrc* pListNext;
-    D2UnitStrc* ptRoomNext;
+    UNIT* pChangeNextUnit;
+    UNIT* pListNext;
+    UNIT* ptRoomNext;
     D2UnitPacketListStrc* pMsgFirst;
     D2UnitPacketListStrc* pMsgLast;
 };
 
 
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* ptUnit);   // 0x00000001409F7870
-int D2Common_10084(D2ActiveRoomStrc* pRoom);
-D2UnitStrc** DUNGEON_GetUnitUpdateListFromRoom(D2ActiveRoomStrc* pRoom, int bUpdate);
+ROOM* UNITS_GetRoom(UNIT* ptUnit);   // 0x00000001409F7870
+int D2Common_10084(ROOM* pRoom);
+UNIT** DUNGEON_GetUnitUpdateListFromRoom(ROOM* pRoom, int bUpdate);
 
 
 // 0x0000000140A81DE0
-void UNITROOM_RefreshUnit(D2UnitStrc* hUnit)
+void UNITROOM_RefreshUnit(UNIT* hUnit)
 {
 #line 125 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
     D2_ASSERT(hUnit);
 
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(hUnit);
+    ROOM* pRoom = UNITS_GetRoom(hUnit);
     if (pRoom && !D2Common_10084(pRoom) && !(hUnit->dwFlags & 0x2000))
     {
         hUnit->dwFlags |= 0x2000;
 
-        D2UnitStrc** pptUnitFirst = DUNGEON_GetUnitUpdateListFromRoom(pRoom, 1);
+        UNIT** pptUnitFirst = DUNGEON_GetUnitUpdateListFromRoom(pRoom, 1);
 #line 144 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
         D2_ASSERT(pptUnitFirst);
 

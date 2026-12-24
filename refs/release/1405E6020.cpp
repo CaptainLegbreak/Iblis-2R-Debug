@@ -16,7 +16,7 @@ struct D2StaticPathStrc
     unsigned int nY;                                 // +0x14
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                                  // +0x00
     char _unk0x04[0x34];
@@ -37,10 +37,10 @@ int PATH_GetPrecisionX(const D2DynamicPathStrc* pPath); // 0x0000000140A3EBF0
 int PATH_GetPrecisionY(const D2DynamicPathStrc* pPath);
 int PATH_GetXPosition(D2DynamicPathStrc* pPath);
 int PATH_GetYPosition(D2DynamicPathStrc* pPath);
-int sub_00000001405E9E40(TargetingController* pController, D2UnitStrc* pPlayer, D2UnitStrc* pTarget);   // 0x00000001405E9E40
-float sub_000000014018AF30(TargetingController* pController, D2UnitStrc* pPlayer, D2Vec2f* pPosition, int nRelation, int nClassId);
+int sub_00000001405E9E40(TargetingController* pController, UNIT* pPlayer, UNIT* pTarget);   // 0x00000001405E9E40
+float sub_000000014018AF30(TargetingController* pController, UNIT* pPlayer, D2Vec2f* pPosition, int nRelation, int nClassId);
 
-inline unsigned int UNITS_GetX(const D2UnitStrc* pUnit)
+inline unsigned int UNITS_GetX(const UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -53,7 +53,7 @@ inline unsigned int UNITS_GetX(const D2UnitStrc* pUnit)
     }
 }
 
-inline unsigned int UNITS_GetY(const D2UnitStrc* pUnit)
+inline unsigned int UNITS_GetY(const UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -66,7 +66,7 @@ inline unsigned int UNITS_GetY(const D2UnitStrc* pUnit)
     }
 }
 
-inline void UNITS_GetFloatPosition(const D2UnitStrc* pUnit, D2Vec2f* pPosition)
+inline void UNITS_GetFloatPosition(const UNIT* pUnit, D2Vec2f* pPosition)
 {
     D2_ASSERT(pUnit);
     switch (pUnit->dwUnitType)
@@ -88,7 +88,7 @@ inline void UNITS_GetFloatPosition(const D2UnitStrc* pUnit, D2Vec2f* pPosition)
 }
 
 // 0x00000001405E6020
-float sub_00000001405E6020(TargetingController* pController, D2UnitStrc* pPlayer, D2UnitStrc* pTarget, int nClassId)
+float sub_00000001405E6020(TargetingController* pController, UNIT* pPlayer, UNIT* pTarget, int nClassId)
 {
     D2Vec2f tPosition;
     UNITS_GetFloatPosition(pTarget, &tPosition);

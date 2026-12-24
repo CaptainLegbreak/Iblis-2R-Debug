@@ -18,12 +18,12 @@ struct Unit
     char pad08[0x20];
     Seed_1404388C0 pSeed;                   // 0x28
 };
-struct D2UnitStrc;
+struct UNIT;
 struct SlotState_14038CB80;
 struct ModeChange
 {
     int mode;                               // 0x00
-    D2UnitStrc* unit;                       // 0x08
+    UNIT* unit;                       // 0x08
     Unit* target;                           // 0x10
     int x;                                  // 0x18
     int y;                                  // 0x1C
@@ -37,11 +37,11 @@ struct Record_1400670E0 { char pad00[0x3D]; unsigned char nFlags; };
 struct Linked_140067150 { char pad00[0xF0]; unsigned char nFlags; };
 Record_1400670E0* sub_00000001400670E0(unsigned char nVersion, int nId);
 Linked_140067150* sub_00000001403A83B0(unsigned char nVersion, int nIndex);   // 0x00000001403A83B0
-void sub_00000001409F6540(D2UnitStrc* pUnit, int nSlot, SlotState_14038CB80* pState);   // 0x00000001409F6540
+void sub_00000001409F6540(UNIT* pUnit, int nSlot, SlotState_14038CB80* pState);   // 0x00000001409F6540
 struct D2GameStrc;
 void sub_000000014038C4A0(D2GameStrc*, ModeChange*, int);
 void sub_00000001403D47E0(Game* game, Unit* unit, int delay);
-int sub_0000000140CC8570(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nMaxDistance);   // 0x0000000140CC8570
+int sub_0000000140CC8570(D2GameStrc* pGame, UNIT* pUnit, unsigned char nMaxDistance);   // 0x0000000140CC8570
 
 struct AiTick_1404388C0
 {
@@ -82,13 +82,13 @@ void sub_0000000140CC9800(Game* game, Unit* unit, AiTick_1404388C0* pTick)
     D2_ASSERT(unit);
     if (bAlert && !RecordFlag_1404388C0(game, unit, 2) && LinkedFlag_1404388C0(game, unit, 0x10)) {
         ModeChange change;
-        sub_00000001409F6540((D2UnitStrc*)unit, 4, (SlotState_14038CB80*)&change);
+        sub_00000001409F6540((UNIT*)unit, 4, (SlotState_14038CB80*)&change);
         change.target = pTarget;
         sub_000000014038C4A0((D2GameStrc*)game, &change, 1);
         return;
     }
     if ((int)(Roll_1404388C0(unit) % 100) < 20)
-        sub_0000000140CC8570((D2GameStrc*)game, (D2UnitStrc*)unit, 3);
+        sub_0000000140CC8570((D2GameStrc*)game, (UNIT*)unit, 3);
     else
         sub_00000001403D47E0(game, unit, 10);
 }

@@ -1,7 +1,7 @@
 #include "D2Assert.h"
 
 struct D2DrlgActStrc;
-struct D2UnitStrc
+struct UNIT
 {
     unsigned char pad0[0x18];
     unsigned char nAct;
@@ -9,7 +9,7 @@ struct D2UnitStrc
 };
 
 // 0x00000001409F3FF0
-void UNITS_SetDrlgAct(D2UnitStrc* hUnit, unsigned char nAct, D2DrlgActStrc* pAct)
+void UNITS_SetDrlgAct(UNIT* hUnit, unsigned char nAct, D2DrlgActStrc* pAct)
 {
 #line 361 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(hUnit);

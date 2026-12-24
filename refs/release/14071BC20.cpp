@@ -11,7 +11,7 @@ struct Skills_14017C840
     char unk0x00[0x18];
     Skill_14017C840* pUsedSkill;            // 0x18
 };
-struct D2UnitStrc
+struct UNIT
 {
     char unk0x00[0x4C];
     int n4C;                      // 0x4C
@@ -31,18 +31,18 @@ struct Object_1401B5340;
 void* sub_000000014038E5C0(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
 
-inline unsigned char UNITS_GetVersion(const D2UnitStrc* pUnit)
+inline unsigned char UNITS_GetVersion(const UNIT* pUnit)
 {
     if (!pUnit)
         return 0;
     return pUnit->tableIndex;
 }
-inline Skill_14017C840* UNITS_GetUsedSkill(D2UnitStrc* pUnit)
+inline Skill_14017C840* UNITS_GetUsedSkill(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     return pUnit->pHolder ? pUnit->pHolder->pUsedSkill : nullptr;
 }
-inline void UNITS_SetFrame(D2UnitStrc* pUnit, int nFrame)
+inline void UNITS_SetFrame(UNIT* pUnit, int nFrame)
 {
     pUnit->n4C = (nFrame << 8) + (unsigned char)pUnit->n4C;
     pUnit->n50 = pUnit->n4C;
@@ -51,7 +51,7 @@ inline void UNITS_SetFrame(D2UnitStrc* pUnit, int nFrame)
 // Sets the animation frame of a unit that uses the skill to the record's first formula, or to the second one (once) when
 // the used skill's flag 2 is set.
 // 0x000000014071BC20
-int sub_000000014071BC20(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_000000014071BC20(UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const unsigned char nVersion = UNITS_GetVersion(pUnit);
     SkillsTxt_14017C840* pRecord = (SkillsTxt_14017C840*)sub_000000014038E5C0(nVersion, nSkillId);

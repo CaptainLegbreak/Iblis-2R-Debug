@@ -1,5 +1,5 @@
 // Starting point from Iblis-2R, Release 0x1403460A0 (another build of the same source): right about what the function does, not about Debug's exact form.
-struct D2UnitStrc {
+struct UNIT {
     int type;
     int classId;
     int id;
@@ -13,7 +13,7 @@ struct Room {
     unsigned char reserved[144];
     Level* level;
 };
-struct D2ActiveRoomStrc {
+struct ROOM {
     unsigned char reserved[24];
     Room* data;
 };
@@ -33,11 +33,11 @@ struct Game {
 };
 struct ObjectOperation {
     Game* game;
-    D2UnitStrc* unit;
-    D2UnitStrc* player;
+    UNIT* unit;
+    UNIT* player;
 };
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc*); // 0x00000001409F7870
-void sub_00000001402EDC10(Game*, D2UnitStrc*, int, int);
+ROOM* UNITS_GetRoom(UNIT*); // 0x00000001409F7870
+void sub_00000001402EDC10(Game*, UNIT*, int, int);
 
 // 0x0000000140E09860
 int sub_0000000140E09860(ObjectOperation* event)
@@ -54,7 +54,7 @@ int sub_0000000140E09860(ObjectOperation* event)
     }
     quest = nullptr;
 found:
-    D2ActiveRoomStrc* room = UNITS_GetRoom(event->player);
+    ROOM* room = UNITS_GetRoom(event->player);
     if (!room || room->data->level->id != 131 || !quest->warpEnabled)
         return 0;
     sub_00000001402EDC10(event->game, event->player, 132, 11);

@@ -27,7 +27,7 @@ struct D2StatListStrc
     int dwFlags;                            // 0x1C
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     char _unk0x00[0x88];
     D2StatListStrc* stats;            // 0x88
@@ -60,9 +60,9 @@ struct D2DataTablesSlotStrc
 };
 
 extern D2DataTablesSlotStrc g_aDataTables[4];
-int sub_0000000140A42290(D2UnitStrc* pItem);   // 0x0000000140A42290
+int sub_0000000140A42290(UNIT* pItem);   // 0x0000000140A42290
 int sub_000000014020FC60(D2StatListStrc* pStatList, int nStatId, D2StatStrc* pBuffer, int nBufferSize);
-int IsA(D2UnitStrc* pItem, int nItemType);   // 0x0000000140A411A0
+int IsA(UNIT* pItem, int nItemType);   // 0x0000000140A411A0
 
 // The helpers defined inline have no call here: the link inlined them (bodies after Iblis-Codex).
 __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
@@ -75,7 +75,7 @@ __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
     return g_aDataTables[nVersion].pDataTables;
 }
 
-inline unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit)
+inline unsigned char UNITS_GetDataSet(const UNIT* pUnit)
 {
     if (!pUnit)
     {
@@ -103,7 +103,7 @@ __forceinline int ITEMS_CheckType(unsigned char nDataSet, int nItemType1, int nI
     return 0;
 }
 
-__forceinline int STATLIST_CopyStats(D2UnitStrc* pUnit, int nStatId, D2StatStrc* pBuffer, int nBufferSize)
+__forceinline int STATLIST_CopyStats(UNIT* pUnit, int nStatId, D2StatStrc* pBuffer, int nBufferSize)
 {
     D2_ASSERT(pUnit);
     D2StatListStrc* pStatList = pUnit->stats;
@@ -118,7 +118,7 @@ __forceinline int STATLIST_CopyStats(D2UnitStrc* pUnit, int nStatId, D2StatStrc*
     return sub_000000014020FC60(pStatList, nStatId, pBuffer, nBufferSize);
 }
 
-inline D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc* pUnit)
+inline D2SkillStrc* UNITS_GetUsedSkill(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     if (!pUnit->pSkills)
@@ -131,7 +131,7 @@ inline D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc* pUnit)
 // The best throwing mastery bonus of a skill for an item; tells the caller through pHasThrowBonus whether there is one.
 // After Iblis-Codex's D2Common_11024.
 // 0x00000001409D8060
-int D2Common_11024(D2UnitStrc* pUnit, D2UnitStrc* pItem, D2SkillStrc* pSkill, int nType, int* pHasThrowBonus)
+int D2Common_11024(UNIT* pUnit, UNIT* pItem, D2SkillStrc* pSkill, int nType, int* pHasThrowBonus)
 {
     if (pHasThrowBonus)
     {

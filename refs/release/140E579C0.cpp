@@ -10,7 +10,7 @@
 struct D2DynamicPathStrc;
 struct GamePrefix;
 struct D2SkillsTxt;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2DamageStrc;
 struct IAllocator_415AEB00;
@@ -124,7 +124,7 @@ struct D2SkillsTxt
     unsigned char nHitClass;                // 0x24D
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     unsigned int dwUnitType;                // 0x00
     char unk0x04[0x34];
@@ -136,20 +136,20 @@ struct D2UnitStrc
 struct D2DynamicPathStrc
 {
     char unk0x00[0x70];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 
 const D2SkillsTxt* sub_000000014038E5C0(unsigned char version, int nSkillId);   // 0x000000014038E5C0
-void sub_0000000140C9B350(GamePrefix* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
-int SKILLS_GetToHitFactor(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x00000001409D68B0
-unsigned short SUNITDMG_GetResultFlags(GamePrefix* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);
-void sub_0000000140349FC0(GamePrefix* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage, int nArg5, unsigned char nSrcDam);
+void sub_0000000140C9B350(GamePrefix* pGame, UNIT* pUnit);   // 0x0000000140C9B350
+int SKILLS_GetToHitFactor(UNIT* pUnit, int nSkillId, int nSkillLevel);   // 0x00000001409D68B0
+unsigned short SUNITDMG_GetResultFlags(GamePrefix* pGame, UNIT* pAttacker, UNIT* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);
+void sub_0000000140349FC0(GamePrefix* pGame, UNIT* pAttacker, UNIT* pDefender, D2DamageStrc* pDamage, int nArg5, unsigned char nSrcDam);
 struct Unit;
 struct Damage_140369EF0;
 int RollElements(Unit* pUnit, Damage_140369EF0* pDamage, int nSkill, int nLevel);
-int sub_0000000140AE7590(unsigned char version, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-void sub_0000000140350A70(GamePrefix* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2DamageStrc* pDamage, unsigned char nFlags);
-void Drain(GamePrefix* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nArg28, bool bArg20);   // 0x0000000140C1E780
+int sub_0000000140AE7590(unsigned char version, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+void sub_0000000140350A70(GamePrefix* pGame, UNIT* pUnit, UNIT* pTarget, D2DamageStrc* pDamage, unsigned char nFlags);
+void Drain(GamePrefix* pGame, UNIT* pUnit, UNIT* pTarget, int nArg28, bool bArg20);   // 0x0000000140C1E780
 
 inline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
 {
@@ -170,7 +170,7 @@ inline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
     return static_cast<int>(static_cast<unsigned int>(nMultiplier) * static_cast<unsigned int>(nValue)) / nDivisor;
 }
 
-inline D2UnitStrc* SUNIT_GetTargetUnit(GamePrefix* pGame, D2UnitStrc* pUnit)
+inline UNIT* SUNIT_GetTargetUnit(GamePrefix* pGame, UNIT* pUnit)
 {
     sub_0000000140C9B350(pGame, pUnit);
     D2_ASSERT(pUnit);
@@ -178,11 +178,11 @@ inline D2UnitStrc* SUNIT_GetTargetUnit(GamePrefix* pGame, D2UnitStrc* pUnit)
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
     if (!pPath)
         return nullptr;
-    D2UnitStrc* pTarget = pPath->pTargetUnit;
+    UNIT* pTarget = pPath->pTargetUnit;
     return pTarget != pUnit ? pTarget : nullptr;
 }
 
-inline void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bSet)
+inline void UNITS_SetUnitFlag40(UNIT* pUnit, int bSet)
 {
     D2_ASSERT(pUnit);
     if (pUnit)
@@ -196,7 +196,7 @@ inline void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bSet)
 }
 
 // 0x0000000140E579C0
-int SKILLS_SrvDo122_Hunger(GamePrefix* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo122_Hunger(GamePrefix* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = sub_000000014038E5C0(pGame->version, nSkillId);
     if (!pSkillsTxtRecord)
@@ -204,7 +204,7 @@ int SKILLS_SrvDo122_Hunger(GamePrefix* pGame, D2UnitStrc* pUnit, int nSkillId, i
         return 0;
     }
 
-    D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
     if (!pTarget)
     {
         return 1;

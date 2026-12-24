@@ -1,7 +1,7 @@
 // Starting point from Iblis-Resurrected, ReleaseAssert 0x1403D1180 (another build of the same source): right about what the function does, not about Debug's exact form.
 // Skill-tab property (+N to a class's skill tab). From Iblis-Codex's ITEMMODS_PropertyFunc10 (ItemMods.cpp); D2R
 // checks the tab against eight classes (DataTablesGetNumPlayerClass(ver) * NUM_SKILLTABS = 24) before it packs it.
-struct D2UnitStrc;
+struct UNIT;
 struct D2PropertyStrc { int nCode; int nLayer; int nMin; int nMax; };
 
 struct D2DetailedAssertSite
@@ -20,11 +20,11 @@ bool D2_ReportDetailedAssert(D2DetailedAssertSite* pSite);   // 0x00000001403357
         static D2DetailedAssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", details }; \
         return D2_ReportDetailedAssert(&site); }()) __debugbreak(); } } while (0)
 
-int ITEMMODS_RollPropertyValue(D2UnitStrc*, int, int);
-int sub_0000000140B207F0(unsigned char, int, D2UnitStrc*, D2UnitStrc*, const D2PropertyStrc*, int, short, unsigned short, int, int, int, void*); // 0x0000000140B207F0
+int ITEMMODS_RollPropertyValue(UNIT*, int, int);
+int sub_0000000140B207F0(unsigned char, int, UNIT*, UNIT*, const D2PropertyStrc*, int, short, unsigned short, int, int, int, void*); // 0x0000000140B207F0
 
 // 0x0000000140B22070
-int sub_0000000140B22070(unsigned char nDataSet, int nOp, D2UnitStrc* pOwner, D2UnitStrc* pItem, const D2PropertyStrc* ptProperty, int bSet, short nStat, const D2PropertyStrc*, int nValue, int nState, int nFlags, void* pContext)
+int sub_0000000140B22070(unsigned char nDataSet, int nOp, UNIT* pOwner, UNIT* pItem, const D2PropertyStrc* ptProperty, int bSet, short nStat, const D2PropertyStrc*, int nValue, int nState, int nFlags, void* pContext)
 {
     if (!ptProperty)
     {

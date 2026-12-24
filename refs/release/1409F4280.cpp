@@ -3,7 +3,7 @@
 #include "D2R/Structs.h"
 
 // 0x00000001409F4280
-void UNITS_SetDynamicPath(D2UnitStrc* ptUnit, D2DynamicPathStrc* pPath)
+void UNITS_SetDynamicPath(UNIT* ptUnit, D2DynamicPathStrc* pPath)
 {
 #line 387 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(ptUnit);

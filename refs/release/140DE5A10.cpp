@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x14040B210 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include <cstdint>
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
 };
@@ -30,14 +30,14 @@ struct Context_14040B210
     Charges_14040B210* pCharges;            // 0x18
 };
 
-uint32_t sub_0000000140913CA0(D2UnitStrc* pUnit, int nIndex);   // 0x0000000140913CA0
+uint32_t sub_0000000140913CA0(UNIT* pUnit, int nIndex);   // 0x0000000140913CA0
 int sub_0000000140DE19B0(void* pGame, void* p08, int n04, int n08);   // 0x0000000140DE19B0
-void sub_000000014040AF10(void* pGame, void* p08, D2UnitStrc* pUnit, Charges_14040B210* pCharges);
+void sub_000000014040AF10(void* pGame, void* p08, UNIT* pUnit, Charges_14040B210* pCharges);
 
 // Applies one charge to a monster: needs a charge left, the monster not already matching the record's id
 // (0x140255660) and 0x14040A980's check to pass; then applies it (0x14040AF10) and uses up a charge. True if applied.
 // 0x0000000140DE5A10
-int sub_0000000140DE5A10(Context_14040B210* pContext, D2UnitStrc* pUnit)
+int sub_0000000140DE5A10(Context_14040B210* pContext, UNIT* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 1)
         return 0;

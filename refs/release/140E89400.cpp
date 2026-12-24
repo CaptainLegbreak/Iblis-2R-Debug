@@ -15,7 +15,7 @@ struct D2StaticPathStrc
     int nYPos;                              // 0x14
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char pad0x04[0x34];
@@ -28,7 +28,7 @@ struct D2UnitStrc
 
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE };
 
-inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+inline int UNITS_GetXPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -43,7 +43,7 @@ inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
     }
 }
 
-inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+inline int UNITS_GetYPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -62,16 +62,16 @@ struct Context_140391400
 {
     void* p00;                              // 0x00
     char pad08[8];
-    D2UnitStrc* pUnit;                      // 0x10
+    UNIT* pUnit;                      // 0x10
 };
 
-void* sub_0000000140295D60(unsigned char nFlag, D2UnitStrc* pUnit, int nX, int nY, int nFifth, int nSixth);
+void* sub_0000000140295D60(unsigned char nFlag, UNIT* pUnit, int nX, int nY, int nFifth, int nSixth);
 void sub_00000001403E0A90(void* pTarget, void* pResult);
 
 // 0x0000000140E89400
 void sub_0000000140E89400(unsigned char nFlag, Context_140391400* pContext)
 {
-    D2UnitStrc* pUnit = pContext->pUnit;
+    UNIT* pUnit = pContext->pUnit;
     void* pResult = sub_0000000140295D60(nFlag, pUnit, UNITS_GetXPosition(pUnit), UNITS_GetYPosition(pUnit), 0, 0);
     if (pResult)
         sub_00000001403E0A90(pContext->p00, pResult);

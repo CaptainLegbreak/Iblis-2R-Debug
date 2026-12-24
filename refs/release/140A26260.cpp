@@ -2,7 +2,7 @@
 // 0x0000000140A26260
 #include "D2Assert.h"
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char _unk0x04[0x124 - 0x04];
@@ -16,14 +16,14 @@ struct EventArgs_1400B5960
     int nValue;         // 0x08
 };
 
-int sub_00000001400D8320(int nEvent, D2UnitStrc* pUnit, void* pArg, int nValue);
-void sub_0000000140611CB0(int nEvent, D2UnitStrc* pUnit, void* pArg, int nValue);   // 0x0000000140611CB0
-void sub_00000001400CF410(int nEvent, D2UnitStrc* pUnit, void* pArg, int nValue);
-int sub_000000014006C1A0(D2UnitStrc* pUnit, int nUnused);
+int sub_00000001400D8320(int nEvent, UNIT* pUnit, void* pArg, int nValue);
+void sub_0000000140611CB0(int nEvent, UNIT* pUnit, void* pArg, int nValue);   // 0x0000000140611CB0
+void sub_00000001400CF410(int nEvent, UNIT* pUnit, void* pArg, int nValue);
+int sub_000000014006C1A0(UNIT* pUnit, int nUnused);
 
 // Hands a unit event to the handler for the unit's type; for type 4 event 2 also sets or clears extended flag 2.
 // 0x0000000140A26260
-int sub_0000000140A26260(int nEvent, D2UnitStrc* pUnit, EventArgs_1400B5960* pArgs, int nValue, int nAltValue)
+int sub_0000000140A26260(int nEvent, UNIT* pUnit, EventArgs_1400B5960* pArgs, int nValue, int nAltValue)
 {
     D2_ASSERT(pUnit);
 

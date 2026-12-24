@@ -7,7 +7,7 @@
 // data-table set first, asserts the property, the skill id and the record, and returns 1.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2SeedStrc;
 struct D2StatListStrc;
 struct D2SkillsTxt;
@@ -33,10 +33,10 @@ D2DataTables* DATATBLS_GetDataTables(unsigned char nDataSet);   // 0x0000000143C
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkillId);   // 0x000000014038E5C0
 int SKILLS_GetLevelRequirementForCharges(unsigned char nDataSet, int nSkillId);   // 0x00000001409D63C0
 int sub_0000000140214220(unsigned char nDataSet, int nSkillId);
-int sub_0000000140A407B0(D2UnitStrc* pItem);   // 0x0000000140A407B0
-D2SeedStrc* ITEMS_GetItemSeed(D2UnitStrc* pItem);   // 0x0000000140A3F4C0
+int sub_0000000140A407B0(UNIT* pItem);   // 0x0000000140A407B0
+D2SeedStrc* ITEMS_GetItemSeed(UNIT* pItem);   // 0x0000000140A3F4C0
 int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax);
-D2StatListStrc* ITEMMODS_GetOrCreateStatList(D2UnitStrc* pOwner, D2UnitStrc* hItem, int nState, unsigned int nFlags);   // 0x0000000140B1D160
+D2StatListStrc* ITEMMODS_GetOrCreateStatList(UNIT* pOwner, UNIT* hItem, int nState, unsigned int nFlags);   // 0x0000000140B1D160
 void STATLIST_SetStatIfListIsValid(unsigned char nDataSet, D2StatListStrc* pStatList, int nStatId, int nValue, unsigned short nLayer);
 
 template <typename T>
@@ -52,7 +52,7 @@ inline T NarrowCast(unsigned long long nValue)
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 
 // 0x0000000140B1F0E0
-int sub_0000000140B1F0E0(unsigned char nDataSet, int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, const D2PropertyStrc* pProperty, int nStatId, int nApplyType, int nState, unsigned int fStatList)
+int sub_0000000140B1F0E0(unsigned char nDataSet, int nType, UNIT* pUnit, UNIT* pItem, const D2PropertyStrc* pProperty, int nStatId, int nApplyType, int nState, unsigned int fStatList)
 {
 #line 986 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
     D2_ASSERT(nSkill >= 0 && nSkill < DataTablesGetNumSkills(ver));

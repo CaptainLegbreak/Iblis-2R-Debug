@@ -3,11 +3,11 @@
 #include "D2Assert.h"
 struct D2GameStrc;struct StatList;struct StatRecord;struct Record_1400DD5D0;
 struct Seed{unsigned low,high;};
-struct D2UnitStrc{int type;char gap4[0x24];Seed seed;char gap30[0x58];StatList*stats;char gap90[0x12d];unsigned char version;};
-int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc*,int,unsigned short); // 0x0000000140912590
+struct UNIT{int type;char gap4[0x24];Seed seed;char gap30[0x58];StatList*stats;char gap90[0x12d];unsigned char version;};
+int STATLIST_UnitGetItemStatOrSkillStatValue(UNIT*,int,unsigned short); // 0x0000000140912590
 Record_1400DD5D0* sub_00000001400DD5D0(unsigned char,int);
 int sub_000000014020BB70(StatList*,int,StatRecord*);
-inline int Stat(D2UnitStrc*u,int id,unsigned short layer){if(!u)return 0;auto list=u->stats;if(!list)return 0;auto record=sub_00000001400DD5D0(u->version,id);if(!record)return 0;return sub_000000014020BB70(list,(id<<16)+layer,reinterpret_cast<StatRecord*>(record));}
+inline int Stat(UNIT*u,int id,unsigned short layer){if(!u)return 0;auto list=u->stats;if(!list)return 0;auto record=sub_00000001400DD5D0(u->version,id);if(!record)return 0;return sub_000000014020BB70(list,(id<<16)+layer,reinterpret_cast<StatRecord*>(record));}
 #define D2_MIN(a,b) ((a)<(b)?(a):(b))
 #define D2_MAX(a,b) ((a)>(b)?(a):(b))
 struct DamageCallbackStorage;
@@ -132,9 +132,9 @@ struct D2DamageStrc
 static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 
 
-void SUNITDMG_ExecuteEvents(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int,D2DamageStrc*); // 0x0000000140C1EED0
+void SUNITDMG_ExecuteEvents(D2GameStrc*,UNIT*,UNIT*,int,D2DamageStrc*); // 0x0000000140C1EED0
 // 0x0000000140E67720
-int sub_0000000140E67720(D2GameStrc*game,int event,D2UnitStrc*attacker,D2UnitStrc*target,D2DamageStrc*input,int skillId,int skillLevel){
+int sub_0000000140E67720(D2GameStrc*game,int event,UNIT*attacker,UNIT*target,D2DamageStrc*input,int skillId,int skillLevel){
  if(!attacker||!target)return 0;
  int value=STATLIST_UnitGetItemStatOrSkillStatValue(attacker,static_cast<unsigned>(skillId)>>16,static_cast<unsigned short>(skillId));if(value<=0)return 0;
  int attackerLevel=Stat(attacker,12,0);int targetLevel=Stat(target,12,0);

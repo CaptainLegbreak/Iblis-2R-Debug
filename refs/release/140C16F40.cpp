@@ -22,7 +22,7 @@ struct D2MonsterDataStrc
     D2AiParamStrc* pAiParam;                         // +0x38
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                                  // +0x00
     int dwClassId;                                   // +0x04
@@ -34,8 +34,8 @@ struct D2UnitStrc
 struct D2ModeChangeStrc
 {
     int nMode;                                       // +0x00
-    D2UnitStrc* pUnit;                               // +0x08
-    D2UnitStrc* pTargetUnit;                         // +0x10
+    UNIT* pUnit;                               // +0x08
+    UNIT* pTargetUnit;                         // +0x10
     int nX;                                          // +0x18
     int nY;                                          // +0x1C
     unsigned char nDirection;                        // +0x20
@@ -51,53 +51,53 @@ struct D2MonModeCallbackTableStrc
     int bScheduleEvents;                             // +0x18
 };
 
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
-D2DynamicPathStrc* sub_00000001409F41F0(D2UnitStrc* pUnit);   // 0x00000001409F41F0
-int STATES_CheckState(D2UnitStrc* pUnit, int nState);   // 0x00000001409D1C80
-void SUNIT_SetUninterruptable(D2UnitStrc* pUnit, int bSetUninterruptable);
-int sub_00000001409F67C0(D2UnitStrc* pUnit);   // 0x00000001409F67C0
-void sub_00000001403412F0(D2UnitStrc* pUnit);
-unsigned int UNITS_GetUnitMode(const D2UnitStrc* pUnit);   // 0x00000001409F3EF0
-int sub_00000001405437B0(D2UnitStrc* pUnit);
-void sub_0000000140543900(D2UnitStrc* pUnit, int nAiState);
-void PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit);
+int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
+D2DynamicPathStrc* sub_00000001409F41F0(UNIT* pUnit);   // 0x00000001409F41F0
+int STATES_CheckState(UNIT* pUnit, int nState);   // 0x00000001409D1C80
+void SUNIT_SetUninterruptable(UNIT* pUnit, int bSetUninterruptable);
+int sub_00000001409F67C0(UNIT* pUnit);   // 0x00000001409F67C0
+void sub_00000001403412F0(UNIT* pUnit);
+unsigned int UNITS_GetUnitMode(const UNIT* pUnit);   // 0x00000001409F3EF0
+int sub_00000001405437B0(UNIT* pUnit);
+void sub_0000000140543900(UNIT* pUnit, int nAiState);
+void PATH_SetTargetUnit(D2DynamicPathStrc* pPath, UNIT* pUnit);
 void PATH_SetTargetPoint(D2DynamicPathStrc* pPath, int nTargetX, int nTargetY);
 void sub_0000000140342990(D2DynamicPathStrc* pPath, int nDistance);
-void sub_0000000140448690(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiParamStrc* pAiParam, unsigned char nEventFlag, int nVelocityPercent, unsigned char nNewDist);
-void MONSTERMODE_UpdateModeAttackStats(D2UnitStrc* pUnit, int nMode);
-void sub_0000000140499020(D2GameStrc* pGame, D2UnitStrc* pUnit);
-const D2MonModeCallbackTableStrc* sub_0000000140C1B820(D2UnitStrc* pUnit, int nMode);   // 0x0000000140C1B820
-void sub_0000000140448860(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode);
+void sub_0000000140448690(D2GameStrc* pGame, UNIT* pUnit, D2AiParamStrc* pAiParam, unsigned char nEventFlag, int nVelocityPercent, unsigned char nNewDist);
+void MONSTERMODE_UpdateModeAttackStats(UNIT* pUnit, int nMode);
+void sub_0000000140499020(D2GameStrc* pGame, UNIT* pUnit);
+const D2MonModeCallbackTableStrc* sub_0000000140C1B820(UNIT* pUnit, int nMode);   // 0x0000000140C1B820
+void sub_0000000140448860(D2GameStrc* pGame, UNIT* pUnit, int nMode);
 struct D2UnitGUIDStrc
 {
     int nValue;
 };
 
 struct D2SkillStrc;
-void sub_00000001409F6540(D2UnitStrc* pUnit, D2SkillStrc* pSkill, D2UnitGUIDStrc tOwnerGUID);   // 0x00000001409F6540
+void sub_00000001409F6540(UNIT* pUnit, D2SkillStrc* pSkill, D2UnitGUIDStrc tOwnerGUID);   // 0x00000001409F6540
 void sub_0000000140445A80(D2GameStrc* pGame, D2ModeChangeStrc* pModeChange);
-void sub_000000014034E7E0(D2UnitStrc* pUnit, int bSet);
-void SUNIT_InitializeAnimation(D2UnitStrc* ptUnit);   // 0x0000000140C9A960
-D2StatListStrc* sub_0000000140912C50(D2UnitStrc* pUnit, int nFlag);   // 0x0000000140912C50
-int UNITS_GetUnitId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
+void sub_000000014034E7E0(UNIT* pUnit, int bSet);
+void SUNIT_InitializeAnimation(UNIT* ptUnit);   // 0x0000000140C9A960
+D2StatListStrc* sub_0000000140912C50(UNIT* pUnit, int nFlag);   // 0x0000000140912C50
+int UNITS_GetUnitId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
 D2StatListStrc* STATLIST_AllocStatList(unsigned int nFlags, unsigned int dwTimeout, int nUnitType, int nUnitGUID);
-void STATLIST_MergeStatLists(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bType);   // 0x0000000140911120
-unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit);   // 0x00000001409F3830
+void STATLIST_MergeStatLists(UNIT* pUnit, D2StatListStrc* pStatList, int bType);   // 0x0000000140911120
+unsigned char UNITS_GetDataSet(const UNIT* pUnit);   // 0x00000001409F3830
 int STATLIST_SetStatValue(unsigned char nDataFlag, D2StatListStrc* pStatList, int nStatId, int nValue, unsigned short nLayer);
-void sub_0000000140350B40(D2UnitStrc* pUnit, const char* szFile, int nLine);
-void sub_0000000140498F80(D2GameStrc* pGame, D2UnitStrc* pUnit);
-void D2GAME_DeletePlayerPerFrameEvents(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9BBE0
-int sub_0000000140448950(D2UnitStrc* pUnit, int nMode);
-void sub_0000000140491490(D2GameStrc* pGame, D2UnitStrc* pUnit);
-void sub_0000000140C9BC30(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9BC30
+void sub_0000000140350B40(UNIT* pUnit, const char* szFile, int nLine);
+void sub_0000000140498F80(D2GameStrc* pGame, UNIT* pUnit);
+void D2GAME_DeletePlayerPerFrameEvents(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9BBE0
+int sub_0000000140448950(UNIT* pUnit, int nMode);
+void sub_0000000140491490(D2GameStrc* pGame, UNIT* pUnit);
+void sub_0000000140C9BC30(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9BC30
 void sub_0000000140342A70(D2DynamicPathStrc* pPath, int nType);
 void sub_0000000140342860(D2DynamicPathStrc* pPath, unsigned char nDistance);
 
-inline D2AiParamStrc* MONSTER_GetAiParam(D2UnitStrc* pUnit)
+inline D2AiParamStrc* MONSTER_GetAiParam(UNIT* pUnit)
 {
 #line 2063 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     D2_ASSERT(UnitGetType(hMonster) == UNIT_MONSTER);
-    if (pUnit && UNITS_GetUnitType(pUnit) == 1)
+    if (pUnit && UnitGetType(pUnit) == 1)
     {
 #line 2109 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
         D2_ASSERT(cptModeEntry);
@@ -112,7 +112,7 @@ inline D2AiParamStrc* MONSTER_GetAiParam(D2UnitStrc* pUnit)
     return nullptr;
 }
 
-static void MONSTERMODE_SetAiStateForMode(int nMode, D2UnitStrc* pMonster)
+static void MONSTERMODE_SetAiStateForMode(int nMode, UNIT* pMonster)
 {
     const int nAiState = sub_00000001405437B0(pMonster);
     if (nAiState >= 16)
@@ -127,7 +127,7 @@ static void MONSTERMODE_SetAiStateForMode(int nMode, D2UnitStrc* pMonster)
     sub_0000000140543900(pMonster, nMode);
 }
 
-static void MONSTERMODE_SetVelocityPercent(D2UnitStrc* pUnit, D2AiParamStrc* pParam)
+static void MONSTERMODE_SetVelocityPercent(UNIT* pUnit, D2AiParamStrc* pParam)
 {
     const int nVelocityPercent = pParam->nVelocityPercent;
     if (!nVelocityPercent)
@@ -154,10 +154,10 @@ static void MONSTERMODE_SetVelocityPercent(D2UnitStrc* pUnit, D2AiParamStrc* pPa
 // 0x0000000140C16F40
 int sub_0000000140C16F40(D2GameStrc* pGame, D2ModeChangeStrc* pModeChange, int bClearUsedSkill)
 {
-    D2UnitStrc* pUnit = pModeChange->pUnit;
+    UNIT* pUnit = pModeChange->pUnit;
 #line 2115 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     D2_ASSERT(cptModeEntry->pfnStart);
-    if (UNITS_GetUnitType(pUnit) != 1)
+    if (UnitGetType(pUnit) != 1)
     {
         return 0;
     }

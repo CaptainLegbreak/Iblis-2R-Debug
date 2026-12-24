@@ -250,6 +250,10 @@ class Comparer:
         if not sec['data'] or sec['ch'] & 0x80:   # uninitialised (.bss): nothing to compare
             self.notes.append('  data %s -> %#x (uninitialised)' % (undecorate_base(sym['name']), S))
             return
+        if sym['name'].startswith('$SG'):
+            # a string literal: what follows its end, up to the next one, is alignment and not part of it
+            while end - start > 1 and sec['data'][end - 1] == 0 and sec['data'][end - 2] == 0:
+                end -= 1
         if sym['name'].startswith('??_C@') and self.toolset_path(sec['data'][start:end], S):
             return
         self.region(sec, start, end, S, 'data ' + undecorate_base(sym['name']))

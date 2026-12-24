@@ -1,11 +1,11 @@
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2DamageStrc;
 struct DamageCallbackStorage;
 struct DamageAllocator;
 
 void sub_000000014007F5F0(DamageCallbackStorage* pStorage);
-void sub_0000000140BF8340(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage, int nFlags); // 0x0000000140BF8340
+void sub_0000000140BF8340(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, D2DamageStrc* pDamage, int nFlags); // 0x0000000140BF8340
 void sub_0000000140C2DC50(D2DamageStrc* pDestination, const D2DamageStrc* pSource); // 0x0000000140C2DC50
 DamageAllocator* FOG_GetAllocator(); // 0x00000001436E8960
 
@@ -60,13 +60,13 @@ struct D2DamageStrc
 struct WarlockDamageContext
 {
     D2GameStrc* pGame;
-    D2UnitStrc* pAttacker;
+    UNIT* pAttacker;
     void* pReserved;
     const D2DamageStrc* pDamage;
 };
 
 // 0x0000000140DE72D0
-int sub_0000000140DE72D0_ApplyCopiedDamage(const WarlockDamageContext* pContext, D2UnitStrc* pTarget)
+int sub_0000000140DE72D0_ApplyCopiedDamage(const WarlockDamageContext* pContext, UNIT* pTarget)
 {
     if (!pTarget)
         return 0;

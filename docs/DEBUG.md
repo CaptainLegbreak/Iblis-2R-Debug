@@ -25,7 +25,7 @@ The program: `d2r91923-debug.exe`, 170,663,424 bytes, sha256 `1785a2d372fbfbb04a
 
 All 46,903 solved sources of Iblis-2R (Release) and Iblis-Resurrected (ReleaseAssert) were compiled with Debug's switches and looked up in the program by their code.
 
-- 12,210 give code the Debug program has. They come to 3,148 different pieces: 1,788 passed the full comparison and are verified; in the others something the function uses still
+- 12,210 give code the Debug program has. They come to 3,148 different pieces: 1,900 passed the full comparison and are verified; in the others something the function uses still
   differs, and they are in the queue as first picks.
 - 4,681 more have a known counterpart here with another form. Their sources, with the addresses moved, are in `refs/release/`.
 - Names carried over only where the code was the same. A pairing by calls alone is a hint in the `note` column.

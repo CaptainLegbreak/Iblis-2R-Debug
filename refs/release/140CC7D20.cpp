@@ -6,7 +6,7 @@
 // changes mode; when that fails the unit idles 10 frames.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2SkillStrc;
 struct D2DynamicPathStrc;
 
@@ -19,8 +19,8 @@ struct D2GameStrc
 struct D2MonsterModeEvent
 {
     int nMode;                                         // +0x00
-    D2UnitStrc* pUnit;                                 // +0x08
-    D2UnitStrc* pOwner;                                // +0x10
+    UNIT* pUnit;                                 // +0x08
+    UNIT* pOwner;                                // +0x10
     int nX;                                            // +0x18
     int nY;                                            // +0x1C
     long long nUnk20;                                  // +0x20
@@ -40,18 +40,18 @@ struct D2DetailedAssertSite
 };
 
 bool D2_ReportDetailedAssert(D2DetailedAssertSite* pSite);   // 0x0000000140335770
-void sub_00000001409F4490(D2UnitStrc* pUnit, int bOn);   // 0x00000001409F4490
-void AITACTICS_Idle(D2GameStrc* pGame, D2UnitStrc* pUnit, int nFrames);
-void sub_0000000140C16DB0_InitModeEvent(D2UnitStrc* pUnit, int nMode, D2MonsterModeEvent* pEvent); // 0x0000000140C16DB0
+void sub_00000001409F4490(UNIT* pUnit, int bOn);   // 0x00000001409F4490
+void AITACTICS_Idle(D2GameStrc* pGame, UNIT* pUnit, int nFrames);
+void sub_0000000140C16DB0_InitModeEvent(UNIT* pUnit, int nMode, D2MonsterModeEvent* pEvent); // 0x0000000140C16DB0
 int sub_0000000140CC7D20_Unknown(D2GameStrc* pGame);
-D2SkillStrc* SKILLS_GetSkillById(D2UnitStrc* pUnit, int nSkillId, int nOwnerGUID);
-void sub_00000001409F6540(D2UnitStrc* pUnit, D2SkillStrc* pSkill, int nValue);   // 0x00000001409F6540
-D2DynamicPathStrc* sub_00000001409F41F0(D2UnitStrc* pUnit); // 0x00000001409F41F0
+D2SkillStrc* SKILLS_GetSkillById(UNIT* pUnit, int nSkillId, int nOwnerGUID);
+void sub_00000001409F6540(UNIT* pUnit, D2SkillStrc* pSkill, int nValue);   // 0x00000001409F6540
+D2DynamicPathStrc* sub_00000001409F41F0(UNIT* pUnit); // 0x00000001409F41F0
 void sub_00000001409E9DD0(D2DynamicPathStrc* pPath, bool bSet); // 0x00000001409E9DD0
 int sub_0000000140C16F40_SetMode(D2GameStrc* pGame, D2MonsterModeEvent* pEvent, int nValue); // 0x0000000140C16F40
 
 // 0x0000000140CC7D20
-int sub_0000000140CC7D20(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char bMode, int nSkillId, D2UnitStrc* pTarget, int nX, int nY, unsigned char nFlag)
+int sub_0000000140CC7D20(D2GameStrc* pGame, UNIT* pUnit, unsigned char bMode, int nSkillId, UNIT* pTarget, int nX, int nY, unsigned char nFlag)
 {
     if (bMode >= 16)
     {

@@ -4,12 +4,12 @@
 struct D2GameStrc { char reserved[0x106]; unsigned char version; };
 struct Skill { char reserved[0x14]; int flags; };
 struct Skills { char reserved[0x18]; Skill* used; };
-struct D2UnitStrc { char reserved[0x4C]; int frame, sequence; char gap54[0x100-0x54]; Skills* skills; };
+struct UNIT { char reserved[0x4C]; int frame, sequence; char gap54[0x100-0x54]; Skills* skills; };
 struct SkillRecord { char reserved[0x190]; int calc0, calc1; };
 struct Object_1401B5340;
 void* sub_000000014038E5C0(unsigned char,int); // 0x000000014038E5C0
 int sub_0000000140AE7590(unsigned char,Object_1401B5340*,int,int,int); // 0x0000000140AE7590
-inline Skill* Used(D2UnitStrc* unit) {
+inline Skill* Used(UNIT* unit) {
     D2_ASSERT(unit);
     auto skills=unit->skills;
     if (!skills) return nullptr;
@@ -17,15 +17,15 @@ inline Skill* Used(D2UnitStrc* unit) {
 }
 inline int Flags(Skill* skill) { if (!skill) return 0; return skill->flags; }
 inline void SetFlags(Skill* skill,int value) { if (skill) skill->flags=value; }
-inline int Evaluate(D2GameStrc* game,D2UnitStrc* unit,int formula,int id,int level) {
+inline int Evaluate(D2GameStrc* game,UNIT* unit,int formula,int id,int level) {
     return sub_0000000140AE7590(game->version,reinterpret_cast<Object_1401B5340*>(unit),formula,id,level);
 }
 // Non-original result boundary joins the real animation-frame publication and the actual success return.
-inline int Frame(D2UnitStrc* unit,int frame) {
+inline int Frame(UNIT* unit,int frame) {
     unit->frame=(frame<<8)+(unsigned char)unit->frame;
     unit->sequence=unit->frame;
     return 1;
 }
 // Full primary SkillMonst.cpp911 and actual versioned Evaluate helper ABI.
 // 0x0000000140E5DD10
-int SwarmMove(D2GameStrc*g,D2UnitStrc*u,int id,int level){auto rec=reinterpret_cast<SkillRecord*>(sub_000000014038E5C0(g->version,id));if(!rec)return 0;auto skill=Used(u);if(!skill)return 0;if(Flags(skill)&2){SetFlags(skill,0);return Frame(u,Evaluate(g,u,rec->calc1,id,level));}return Frame(u,Evaluate(g,u,rec->calc0,id,level));}
+int SwarmMove(D2GameStrc*g,UNIT*u,int id,int level){auto rec=reinterpret_cast<SkillRecord*>(sub_000000014038E5C0(g->version,id));if(!rec)return 0;auto skill=Used(u);if(!skill)return 0;if(Flags(skill)&2){SetFlags(skill,0);return Frame(u,Evaluate(g,u,rec->calc1,id,level));}return Frame(u,Evaluate(g,u,rec->calc0,id,level));}

@@ -2,7 +2,7 @@
 // SUnit.cpp (D2MOO SUNIT_GetClientFromPlayer): the player's client (player data +0xF0); null for no unit or a
 // non-player.
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2ClientStrc;
 
 struct D2PlayerDataStrc
@@ -11,13 +11,13 @@ struct D2PlayerDataStrc
     D2ClientStrc* pClient;                           // +0xF0
 };
 
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
-D2PlayerDataStrc* UNITS_GetPlayerData(D2UnitStrc* pUnit);   // 0x00000001409F37A0
+int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
+D2PlayerDataStrc* UNITS_GetPlayerData(UNIT* pUnit);   // 0x00000001409F37A0
 
 // 0x0000000140C99910
-D2ClientStrc* SUNIT_GetClientFromPlayer(D2UnitStrc* pPlayer)
+D2ClientStrc* SUNIT_GetClientFromPlayer(UNIT* pPlayer)
 {
-    if (pPlayer && UNITS_GetUnitType(pPlayer) == 0)
+    if (pPlayer && UnitGetType(pPlayer) == 0)
         return UNITS_GetPlayerData(pPlayer)->pClient;
     return nullptr;
 }

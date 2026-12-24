@@ -15,7 +15,7 @@ struct D2PlayerDataStrc
     char unk0x00[0xF0];
     D2ClientStrc* pClient;                  // 0xF0
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
@@ -27,8 +27,8 @@ struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                      // 0x00
     char unk0x08[0x10 - 0x08];
-    D2UnitStrc* pTarget;                    // 0x10
-    D2UnitStrc* pPlayer;                    // 0x18
+    UNIT* pTarget;                    // 0x10
+    UNIT* pPlayer;                    // 0x18
 };
 struct D2QuestDataStrc
 {
@@ -42,11 +42,11 @@ struct D2QuestDataStrc
     char unk0xB9[0x2F0 - 0xB9];
     int nQuest;                             // 0x2F0
 };
-D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140BC9360
+D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, UNIT* pPlayer);   // 0x0000000140BC9360
 void sub_0000000140C833A0(D2ClientStrc* pClient, int nValue, int nSlot);   // 0x0000000140C833A0
 
 // Returns the client of a player unit, or null for anything else.
-inline D2ClientStrc* GetPlayerClient(D2UnitStrc* pUnit)
+inline D2ClientStrc* GetPlayerClient(UNIT* pUnit)
 {
     if (pUnit && pUnit->dwUnitType == 0)
         return pUnit->pPlayerData->pClient;

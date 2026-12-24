@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x14013D030 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include <cstdint>
 
-struct Unit;struct D2UnitStrc;struct Widget;
+struct Unit;struct UNIT;struct Widget;
 extern bool g_0000000141DDF000[];
 inline bool IsFeatureEnabled(int nId) { return g_0000000141DDF000[nId]; }
 Widget* sub_00000001401A98F0();

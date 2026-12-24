@@ -3,7 +3,7 @@
 
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2SkillsTxt
 {
@@ -32,7 +32,7 @@ struct D2SkillListStrc
     D2SkillStrc* pFirstSkill;               // 0x00
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -65,11 +65,11 @@ inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
     return g_aDataTables[nVersion].pDataTables;
 }
 
-int sub_0000000140AE7590(unsigned char nVersion, D2UnitStrc* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-int sub_0000000140429AA0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);
-int sub_0000000140426A30(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);
+int sub_0000000140AE7590(unsigned char nVersion, UNIT* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+int sub_0000000140429AA0(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel);
+int sub_0000000140426A30(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel);
 
-inline D2SkillStrc* SKILLS_GetHighestLevelSkillFromUnitAndId(D2UnitStrc* pUnit, int nSkillId, int nVariant)
+inline D2SkillStrc* SKILLS_GetHighestLevelSkillFromUnitAndId(UNIT* pUnit, int nSkillId, int nVariant)
 {
     D2_ASSERT(pUnit);
     D2SkillStrc* pBest = nullptr;
@@ -93,7 +93,7 @@ inline D2SkillStrc* SKILLS_GetHighestLevelSkillFromUnitAndId(D2UnitStrc* pUnit, 
 
 // Leap Attack of the Colossal Ancients: the base skill, then the follow-up skill its calculations name.
 // 0x0000000140E42410
-int sub_0000000140E42410(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140E42410(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const int nResult = sub_0000000140429AA0(pGame, pUnit, nSkillId, nSkillLevel);
     D2SkillStrc* pSkill = SKILLS_GetHighestLevelSkillFromUnitAndId(pUnit, nSkillId, 0);

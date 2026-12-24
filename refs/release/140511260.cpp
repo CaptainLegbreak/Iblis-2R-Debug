@@ -2,7 +2,7 @@
 // 0x0000000140511260  D2Client\src\Game\RosterPets.cpp
 // D2R-only (pets). Whether the unit is in the client's pet roster.
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct RosterPet
 {
@@ -14,10 +14,10 @@ struct RosterPet
 
 extern RosterPet* gpRosterPets;
 
-int UNITS_GetUnitId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
+int UNITS_GetUnitId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
 
 // 0x0000000140511260
-int sub_0000000140511260_IsInRoster(D2UnitStrc* pUnit)
+int sub_0000000140511260_IsInRoster(UNIT* pUnit)
 {
     RosterPet* pPet = gpRosterPets;
     const int nUnitId = UNITS_GetUnitId(pUnit, __FILE__, __LINE__);

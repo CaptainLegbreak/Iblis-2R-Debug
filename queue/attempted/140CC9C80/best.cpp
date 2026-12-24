@@ -19,7 +19,7 @@ struct D2StaticPathStrc
     int nY;                                            // +0x14
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     unsigned int dwUnitType;                           // +0x00
     char _unk0x04[0x34];
@@ -39,8 +39,8 @@ struct D2GameStrc
 struct D2MonsterModeEvent
 {
     int nMode;                                         // +0x00
-    D2UnitStrc* pUnit;                                 // +0x08
-    D2UnitStrc* pOwner;                                // +0x10
+    UNIT* pUnit;                                 // +0x08
+    UNIT* pOwner;                                // +0x10
     int nX;                                            // +0x18
     int nY;                                            // +0x1C
     long long nUnk20;                                  // +0x20
@@ -60,20 +60,20 @@ struct D2DetailedAssertSite
 };
 
 bool D2_ReportDetailedAssert(D2DetailedAssertSite* pSite);   // 0x0000000140335770
-void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bOn);   // 0x00000001409F4490
-void AITACTICS_Idle(D2GameStrc* pGame, D2UnitStrc* pUnit, int nFrames);
-void sub_0000000140C16DB0_InitModeEvent(D2UnitStrc* pUnit, int nMode, D2MonsterModeEvent* pEvent); // 0x0000000140C16DB0
+void UNITS_SetUnitFlag40(UNIT* pUnit, int bOn);   // 0x00000001409F4490
+void AITACTICS_Idle(D2GameStrc* pGame, UNIT* pUnit, int nFrames);
+void sub_0000000140C16DB0_InitModeEvent(UNIT* pUnit, int nMode, D2MonsterModeEvent* pEvent); // 0x0000000140C16DB0
 int sub_0000000140CC7D20_Unknown(D2GameStrc* pGame);
-D2SkillStrc* SKILLS_GetSkillById(D2UnitStrc* pUnit, int nSkillId, int nOwnerGUID);
-void sub_00000001409F6540(D2UnitStrc* pUnit, D2SkillStrc* pSkill, int nValue);   // 0x00000001409F6540
-D2DynamicPathStrc* sub_00000001409F41F0(D2UnitStrc* pUnit); // 0x00000001409F41F0
+D2SkillStrc* SKILLS_GetSkillById(UNIT* pUnit, int nSkillId, int nOwnerGUID);
+void sub_00000001409F6540(UNIT* pUnit, D2SkillStrc* pSkill, int nValue);   // 0x00000001409F6540
+D2DynamicPathStrc* sub_00000001409F41F0(UNIT* pUnit); // 0x00000001409F41F0
 void sub_00000001409E9DD0(D2DynamicPathStrc* pPath, bool bSet); // 0x00000001409E9DD0
 int sub_0000000140C16F40_SetMode(D2GameStrc* pGame, D2MonsterModeEvent* pEvent, int nValue); // 0x0000000140C16F40
 
-D2SeedStrc* UNITS_GetSeed(D2UnitStrc* pUnit);   // 0x00000001409F4D40
+D2SeedStrc* UNITS_GetSeed(UNIT* pUnit);   // 0x00000001409F4D40
 int PATH_GetXPosition(D2DynamicPathStrc* pPath);
 int PATH_GetYPosition(D2DynamicPathStrc* pPath);
-D2GameStrc* SUNIT_GetGameFromUnit(D2UnitStrc* pUnit);   // 0x0000000140C9CF50
+D2GameStrc* SUNIT_GetGameFromUnit(UNIT* pUnit);   // 0x0000000140C9CF50
 
 static inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 {
@@ -85,12 +85,12 @@ static inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 
 unsigned int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax);   // 0x0000000140491090
 
-int UNITS_GetXPosition(D2UnitStrc* pUnit);   // 0x0000000140391D20
+int UNITS_GetXPosition(UNIT* pUnit);   // 0x0000000140391D20
 
-int UNITS_GetYPosition(D2UnitStrc* pUnit);   // 0x0000000140391DF0
+int UNITS_GetYPosition(UNIT* pUnit);   // 0x0000000140391DF0
 
 // 0x0000000140CC7D20
-int sub_0000000140CC7D20(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char bMode, int nSkillId, D2UnitStrc* pTarget, int nX, int nY, unsigned char nFlag)
+int sub_0000000140CC7D20(D2GameStrc* pGame, UNIT* pUnit, unsigned char bMode, int nSkillId, UNIT* pTarget, int nX, int nY, unsigned char nFlag)
 {
     if (bMode >= 16)
     {
@@ -124,7 +124,7 @@ int sub_0000000140CC7D20(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char bMo
 }
 
 // 0x0000000140CC9C80
-void sub_0000000140CC9C80(D2UnitStrc* pUnit, int nRange, int nSkillId, int nMode)
+void sub_0000000140CC9C80(UNIT* pUnit, int nRange, int nSkillId, int nMode)
 {
     D2SeedStrc* pSeed = UNITS_GetSeed(pUnit);
     const int nX = UNITS_GetXPosition(pUnit) + static_cast<int>(SEED_RollLimitedRandomNumber(pSeed, 2 * nRange)) - nRange;

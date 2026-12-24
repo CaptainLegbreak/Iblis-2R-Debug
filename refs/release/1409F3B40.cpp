@@ -13,14 +13,14 @@ struct D2DetailedAssertSite
 
 bool D2_ReportDetailedAssert(D2DetailedAssertSite* pSite);   // 0x0000000140335770
 
-struct D2UnitStrc
+struct UNIT
 {
     char _unk0x000[0xF8];
     void* pHoverText;                                        // +0xF8
 };
 
 // 0x00000001409F3B40
-void sub_00000001409F3B40(D2UnitStrc* hUnit, void* pValue)
+void sub_00000001409F3B40(UNIT* hUnit, void* pValue)
 {
     if (!hUnit)
     {

@@ -89,7 +89,7 @@ struct D2DamageStrc
     DamageCallbackStorage callback;         // 0x158
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     char unk0x00[0x124];
     unsigned int dwFlagEx;                  // 0x124
@@ -111,10 +111,10 @@ struct D2SkillsTxt
     int nEffectParam;                       // 0x18C
 };
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2RoomPositionStrc
 {
-    D2ActiveRoomStrc* pRoom;                // 0x00
+    ROOM* pRoom;                // 0x00
     int nX;                                 // 0x08
     int nY;                                 // 0x0C
 };
@@ -136,26 +136,26 @@ struct D2AreaDamageStrc
     D2OptionalAreaStrc tArea;               // 0x08
 };
 struct D2AuraCallbackStrc;
-typedef int (*AuraCallback)(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);
+typedef int (*AuraCallback)(D2AuraCallbackStrc* pAuraCallback, UNIT* pUnit);
 
 const D2SkillsTxt* sub_000000014038E5C0(unsigned char nVersion, int nSkill);   // 0x000000014038E5C0
 struct Object_1401B5340;
 int sub_0000000140AE7590(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-void sub_000000014036A060(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+void sub_000000014036A060(UNIT* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);
 struct Unit;
 struct Damage_140369EF0;
 int sub_0000000140369EF0(Unit* pUnit, Damage_140369EF0* pDamage, int nSkillId, int nSkillLevel);
-int sub_0000000140361830(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);
-void sub_00000001403612D0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2RoomPositionStrc tPosition, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags, int nUnused9, int nUnused10);
+int sub_0000000140361830(D2AuraCallbackStrc* pAuraCallback, UNIT* pUnit);
+void sub_00000001403612D0(D2GameStrc* pGame, UNIT* pUnit, D2RoomPositionStrc tPosition, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags, int nUnused9, int nUnused10);
 
-inline void UNITS_SetUnitFlag40(D2UnitStrc* pUnit)
+inline void UNITS_SetUnitFlag40(UNIT* pUnit)
 {
     if (pUnit)
         pUnit->dwFlagEx |= 0x40;
 }
 
-inline void SKILLS_FindTargetsAtPosition(D2GameStrc* pGame, D2UnitStrc* pUnit, const D2CoordStrc& tCoord, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags)
+inline void SKILLS_FindTargetsAtPosition(D2GameStrc* pGame, UNIT* pUnit, const D2CoordStrc& tCoord, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags)
 {
     D2RoomPositionStrc tPosition;
     tPosition.pRoom = UNITS_GetRoom(pUnit);
@@ -166,7 +166,7 @@ inline void SKILLS_FindTargetsAtPosition(D2GameStrc* pGame, D2UnitStrc* pUnit, c
     sub_00000001403612D0(pGame, pUnit, tPosition, nRange, dwFilter, pfCallback, pArgs, nFlags, 0, 0);
 }
 
-inline void SKILLS_DamageArea(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nRange, D2DamageStrc* pDamage, int nFlags, const D2OptionalAreaStrc& tArea)
+inline void SKILLS_DamageArea(D2GameStrc* pGame, UNIT* pUnit, int nX, int nY, int nRange, D2DamageStrc* pDamage, int nFlags, const D2OptionalAreaStrc& tArea)
 {
     if (!pUnit)
         return;
@@ -180,7 +180,7 @@ inline void SKILLS_DamageArea(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int 
 
 // Siege beast stomp: damages everything around the unit.
 // 0x0000000140E72CF0
-int SKILLS_SrvDo134_SiegeBeastStomp(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo134_SiegeBeastStomp(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId);
     if (!pSkillsTxtRecord)

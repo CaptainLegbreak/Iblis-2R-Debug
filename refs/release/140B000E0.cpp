@@ -44,7 +44,7 @@ struct D2HirelingInitStrc
 };
 struct StatList;
 struct StatRecord;
-struct D2UnitStrc
+struct UNIT
 {
     char unk0x000[0x88];
     StatList* stats;                        // 0x88
@@ -61,7 +61,7 @@ Record_14026DD20* DATATBLS_GetNextHirelingTxtRecordFromActAndDifficulty(unsigned
 StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nStat);
 int GetTotal(StatList* pStatList, int nKey, StatRecord* pRecord);
 
-inline unsigned char GetVersion(D2UnitStrc* pUnit)
+inline unsigned char GetVersion(UNIT* pUnit)
 {
     if (!pUnit)
         return 0;
@@ -92,7 +92,7 @@ inline unsigned int ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
         return SEED_RollRandomNumber(pSeed) % static_cast<unsigned int>(nMax);
     return SEED_RollRandomNumber(pSeed) & (nMax - 1);
 }
-inline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStat, unsigned short nLayer)
+inline int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStat, unsigned short nLayer)
 {
     if (!pUnit)
         return 0;
@@ -107,7 +107,7 @@ inline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStat, unsigned shor
 
 // Rolls a new hireling for an act and difficulty from the hiring monster's seed, with stats for its level.
 // 0x0000000140B000E0
-int MONSTERS_HirelingInit(int bExpansion, D2UnitStrc* pMonster, int nLowSeed, int nAct, int nDifficulty, D2HirelingInitStrc* pHirelingInit)
+int MONSTERS_HirelingInit(int bExpansion, UNIT* pMonster, int nLowSeed, int nAct, int nDifficulty, D2HirelingInitStrc* pHirelingInit)
 {
     Record_14026DD20* pRecords[16];
     D2SeedStrc tSeed;

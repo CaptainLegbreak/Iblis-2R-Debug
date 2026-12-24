@@ -13,10 +13,10 @@ struct Unit {
     unsigned char reserved[12];
     int mode;
 };
-struct D2ActiveRoomStrc;
-struct D2UnitStrc;
+struct ROOM;
+struct UNIT;
 void UNITS_ChangeAnimMode(Unit*, int); // 0x00000001409F82D0
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc*); // 0x00000001409F7870
+ROOM* UNITS_GetRoom(UNIT*); // 0x00000001409F7870
 void sub_000000014038D3D0(Game*, Unit*);
 void Event(Game*, Unit*, int, unsigned int, void*, int, int, int);
 
@@ -25,7 +25,7 @@ void sub_0000000140E83090(Game* game, Unit* unit)
 {
     if (unit && unit->mode == 1)
         UNITS_ChangeAnimMode(unit, 2);
-    UNITS_GetRoom(reinterpret_cast<D2UnitStrc*>(unit));
+    UNITS_GetRoom(reinterpret_cast<UNIT*>(unit));
     Seed* seed = game->seed;
     sub_000000014038D3D0(game, unit);
     unsigned long long next = 1791398085ULL * seed->low + seed->high;

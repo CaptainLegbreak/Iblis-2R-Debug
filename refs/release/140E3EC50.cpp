@@ -11,7 +11,7 @@
 struct D2DynamicPathStrc;
 struct D2GameStrc;
 struct D2SkillsTxt;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2GameStrc
 {
@@ -25,7 +25,7 @@ struct D2SkillsTxt
     unsigned char nHitClass;                // 0x24D
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     unsigned int dwUnitType;                // 0x00
     char unk0x04[0x4];
@@ -41,34 +41,34 @@ struct D2UnitStrc
 struct D2DynamicPathStrc
 {
     char unk0x00[0x70];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 
 const D2SkillsTxt* sub_000000014038E5C0(unsigned char nItemsTxtVersion, int nSkill);   // 0x000000014038E5C0
-void sub_0000000140C9B350(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
-int sub_000000014023BB60(D2UnitStrc* pUnit);
-D2UnitStrc* sub_00000001403625B0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nMonsterId, void* pCallback);
-void sub_0000000140237D10(D2UnitStrc* pUnit, D2UnitStrc* pTarget);
-void GenericAttack(D2GameStrc*, D2UnitStrc*, D2UnitStrc*, void*, int, int, int, unsigned char, bool);   // 0x0000000140E3E250
-void Drain(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nArg28, bool bArg20);   // 0x0000000140C1E780
+void sub_0000000140C9B350(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
+int sub_000000014023BB60(UNIT* pUnit);
+UNIT* sub_00000001403625B0(D2GameStrc* pGame, UNIT* pUnit, int nX, int nY, int nRange, int nFlags, int nMonsterId, void* pCallback);
+void sub_0000000140237D10(UNIT* pUnit, UNIT* pTarget);
+void GenericAttack(D2GameStrc*, UNIT*, UNIT*, void*, int, int, int, unsigned char, bool);   // 0x0000000140E3E250
+void Drain(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, int nArg28, bool bArg20);   // 0x0000000140C1E780
 
-inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* SUNIT_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit)
 {
     sub_0000000140C9B350(pGame, pUnit);
     D2_ASSERT(pUnit);
     D2_ASSERT(pUnit->dwUnitType != 5);
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
-    D2UnitStrc* pTarget = pPath ? pPath->pTargetUnit : nullptr;
+    UNIT* pTarget = pPath ? pPath->pTargetUnit : nullptr;
     return pTarget != pUnit ? pTarget : nullptr;
 }
 
-inline int UNITS_GetSequenceFrame(D2UnitStrc* pUnit)
+inline int UNITS_GetSequenceFrame(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     return pUnit->n4C >> 8;
 }
 
-inline void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bSet)
+inline void UNITS_SetUnitFlag40(UNIT* pUnit, int bSet)
 {
     D2_ASSERT(pUnit);
     if (pUnit)
@@ -81,18 +81,18 @@ inline void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bSet)
     }
 }
 
-inline int UNITS_GetAttackRange(D2UnitStrc* pUnit)
+inline int UNITS_GetAttackRange(UNIT* pUnit)
 {
     return sub_000000014023BB60(pUnit) + 4;
 }
 
-inline unsigned int UNITS_GetUnitId(const D2UnitStrc* pUnit, const char* szFile, int nLine)
+inline unsigned int UNITS_GetUnitId(const UNIT* pUnit, const char* szFile, int nLine)
 {
     return pUnit ? pUnit->id : 0xFFFFFFFFu;
 }
 
 // 0x0000000140E3EC50
-int sub_0000000140E3EC50(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140E3EC50(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId);
     if (!pSkillsTxtRecord)
@@ -100,7 +100,7 @@ int sub_0000000140E3EC50(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
         return 0;
     }
 
-    D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
     if (UNITS_GetSequenceFrame(pUnit) & 1)
     {
         UNITS_SetUnitFlag40(pUnit, 1);

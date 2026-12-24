@@ -19,7 +19,7 @@ struct D2StaticPathStrc
     int nY;                                 // 0x14
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -36,9 +36,9 @@ struct D2UnitStrc
 struct D2MissileStrc
 {
     unsigned int dwFlags;
-    D2UnitStrc* pOwner;
-    D2UnitStrc* pOrigin;
-    D2UnitStrc* pTarget;
+    UNIT* pOwner;
+    UNIT* pOrigin;
+    UNIT* pTarget;
     int nMissile;
     int nX;
     int nY;
@@ -85,7 +85,7 @@ struct D2DataTablesSlotStrc
 
 extern D2DataTablesSlotStrc g_aDataTables[4];
 Unit* sub_000000014039A770(Unit_140067500* pUnit);   // 0x000000014039A770
-int sub_000000014006D0B0(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags);
+int sub_000000014006D0B0(UNIT* pUnit, UNIT* pTarget, int nFlags);
 Record_1400C5F30* sub_00000001403A81B0(unsigned char nVersion, int nId);   // 0x00000001403A81B0
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nId);   // 0x000000014038E5C0
 void* sub_000000014061AB90(D2MissileStrc* pMissile, int nValue);   // 0x000000014061AB90
@@ -97,7 +97,7 @@ __forceinline D2DataTablesSlotStrc* DATATBLS_GetSlot(unsigned char nVersion)
     return &g_aDataTables[nVersion];
 }
 
-static __forceinline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+static __forceinline int UNITS_GetXPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -112,7 +112,7 @@ static __forceinline int UNITS_GetXPosition(D2UnitStrc* pUnit)
     }
 }
 
-static __forceinline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+static __forceinline int UNITS_GetYPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -139,7 +139,7 @@ struct ParamHold
 };
 
 // 0x000000014072E790
-int sub_000000014072E790(int nMode, D2UnitStrc* pUnit, D2UnitStrc* pHit, int nUnused, int nSkill, int nLevel, int nCastId)
+int sub_000000014072E790(int nMode, UNIT* pUnit, UNIT* pHit, int nUnused, int nSkill, int nLevel, int nCastId)
 {
     ParamHold<int> tSkill(nSkill);
     if (nMode || !pUnit || !pHit)
@@ -147,7 +147,7 @@ int sub_000000014072E790(int nMode, D2UnitStrc* pUnit, D2UnitStrc* pHit, int nUn
         return 0;
     }
 
-    D2UnitStrc* pOwner = reinterpret_cast<D2UnitStrc*>(sub_000000014039A770(reinterpret_cast<Unit_140067500*>(pHit)));
+    UNIT* pOwner = reinterpret_cast<UNIT*>(sub_000000014039A770(reinterpret_cast<Unit_140067500*>(pHit)));
     if (!pOwner || !sub_000000014006D0B0(pUnit, pOwner, -1))
     {
         return 0;

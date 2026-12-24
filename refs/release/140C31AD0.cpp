@@ -4,7 +4,7 @@
 #include "D2Assert.h"
 
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2MissileFindArgStrc
 {
@@ -14,12 +14,12 @@ struct D2MissileFindArgStrc
     void* p18;                                       // +0x18
 };
 
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
-int sub_0000000140467AA0(void* p00, void* p08, void* p10, D2UnitStrc* pUnit, void* p18);
+int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
+int sub_0000000140467AA0(void* p00, void* p08, void* p10, UNIT* pUnit, void* p18);
 
-inline int IsPlayerOrMonster(D2UnitStrc* pUnit)
+inline int IsPlayerOrMonster(UNIT* pUnit)
 {
-    switch (UNITS_GetUnitType(pUnit))
+    switch (UnitGetType(pUnit))
     {
     case 0:
     case 1:
@@ -30,7 +30,7 @@ inline int IsPlayerOrMonster(D2UnitStrc* pUnit)
 }
 
 // 0x0000000140C31AD0
-int sub_0000000140C31AD0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2MissileFindArgStrc* pArgs)
+int sub_0000000140C31AD0(D2GameStrc* pGame, UNIT* pUnit, D2MissileFindArgStrc* pArgs)
 {
 #line 332 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
     D2_ASSERT(ptData && ptData->ptStats);

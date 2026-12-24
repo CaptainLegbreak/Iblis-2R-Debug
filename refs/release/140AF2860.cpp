@@ -9,7 +9,7 @@ struct D2MissileDataStrc
     int dwHomeGUID;
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     unsigned char pad0000[0x10];
     D2MissileDataStrc* ptMissileData;
@@ -17,15 +17,15 @@ struct D2UnitStrc
 
 enum { UNIT_MISSILE = 3, D2UnitInvalidGUID = -1 };
 
-int UNITS_GetUnitType(D2UnitStrc* pUnit); // 0x00000001409F3CD0
-int UNITS_GetUnitId(D2UnitStrc* pUnit, const char* szFile, int nLine); // 0x00000001409F3D30
+int UnitGetType(UNIT* pUnit); // 0x00000001409F3CD0
+int UNITS_GetUnitId(UNIT* pUnit, const char* szFile, int nLine); // 0x00000001409F3D30
 
 // 0x0000000140AF2860
-void MISSILE_SetHomeType(D2UnitStrc* pMissile, D2UnitStrc* pTarget)
+void MISSILE_SetHomeType(UNIT* pMissile, UNIT* pTarget)
 {
 #line 1721 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp"
     D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
-    if (!pMissile || UNITS_GetUnitType(pMissile) != UNIT_MISSILE)
+    if (!pMissile || UnitGetType(pMissile) != UNIT_MISSILE)
         return;
 
     D2MissileDataStrc* ptMissileData = pMissile->ptMissileData;
@@ -36,7 +36,7 @@ void MISSILE_SetHomeType(D2UnitStrc* pMissile, D2UnitStrc* pTarget)
 
     if (pTarget)
     {
-        ptMissileData->nHomeType = UNITS_GetUnitType(pTarget);
+        ptMissileData->nHomeType = UnitGetType(pTarget);
         ptMissileData->dwHomeGUID = UNITS_GetUnitId(pTarget, __FILE__, __LINE__);
     }
     else

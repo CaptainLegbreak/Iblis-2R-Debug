@@ -8,11 +8,11 @@ struct Quest{int id,pad4;Game*game;unsigned char act,notIntro,active,last,state;
 using Iterate=int(*)(Game*,Unit*,void*);
 void SUNIT_IterateUnitsOfType(Game*,int,Unit*,Iterate); // 0x0000000140DA0340
 struct D2GameStrc;
-struct D2UnitStrc;
-int Status(D2GameStrc*, D2UnitStrc*);
+struct UNIT;
+int Status(D2GameStrc*, UNIT*);
 struct D2GameStrc;
-struct D2UnitStrc;
-int Update(D2GameStrc*, D2UnitStrc*, long long);
+struct UNIT;
+int Update(D2GameStrc*, UNIT*, long long);
 int sub_0000000140B3BAC0(Bits_140281330*,int,int); // 0x0000000140B3BAC0
 struct QuestGame_14031BB80;
 void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);

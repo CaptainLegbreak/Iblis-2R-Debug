@@ -4,7 +4,7 @@
 // (Release 1404FFD30) for it first; then whether the pet is still listed under that type.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2GameStrc
 {
@@ -37,14 +37,14 @@ struct D2PlayerDataStrc
     D2PlayerPetListStrc* pPetList;                     // +0x98
 };
 
-D2PlayerDataStrc* UNITS_GetPlayerData(D2UnitStrc* pUnit);   // 0x00000001409F37A0
-int UNITS_GetUnitId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
-int sub_00000001404FF3B0_FindPetType(D2UnitStrc* pPlayer, int nPetId);
-void sub_00000001404FFD30(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nPetId, int nValue);
+D2PlayerDataStrc* UNITS_GetPlayerData(UNIT* pUnit);   // 0x00000001409F37A0
+int UNITS_GetUnitId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
+int sub_00000001404FF3B0_FindPetType(UNIT* pPlayer, int nPetId);
+void sub_00000001404FFD30(D2GameStrc* pGame, UNIT* pPlayer, int nPetId, int nValue);
 D2PlayerPetEntryStrc* sub_00000001405013F0_GetEntry(unsigned char nDataSet, D2PlayerPetListStrc* pPetList, int nPetType);
 
 // 0x0000000140D76F80
-int sub_0000000140D76F80_CheckPet(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pPet)
+int sub_0000000140D76F80_CheckPet(D2GameStrc* pGame, UNIT* pPlayer, UNIT* pPet)
 {
     D2PlayerDataStrc* ptInfo = UNITS_GetPlayerData(pPlayer);
 #line 728 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"

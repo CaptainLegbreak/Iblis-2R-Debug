@@ -3,7 +3,7 @@
 // Adapted from the D2MOO (MIT) right-active-skill traversal; layouts are x64.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2SkillsTxt;
 
 struct D2SkillStrc
@@ -21,13 +21,13 @@ struct D2SkillListStrc
     D2SkillStrc* pRightSkill;
 };
 
-unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit);   // 0x00000001409F3830
+unsigned char UNITS_GetDataSet(const UNIT* pUnit);   // 0x00000001409F3830
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nTableSet, int nSkillId); // 0x000000014038E5C0
-D2SkillStrc* UNITS_GetStartSkill(D2UnitStrc* pUnit); // 0x00000001409F63C0
-D2SkillListStrc* UNITS_GetSkillList(D2UnitStrc* pUnit); // 0x00000001409F5D10
+D2SkillStrc* UNITS_GetStartSkill(UNIT* pUnit); // 0x00000001409F63C0
+D2SkillListStrc* UNITS_GetSkillList(UNIT* pUnit); // 0x00000001409F5D10
 
 // 0x00000001409D53C0
-void SKILLS_SetRightActiveSkill(D2UnitStrc* pUnit, int nSkillId, int nOwnerGUID)
+void SKILLS_SetRightActiveSkill(UNIT* pUnit, int nSkillId, int nOwnerGUID)
 {
     const D2SkillsTxt* ptTable = SKILLS_GetSkillsTxtRecord(UNITS_GetDataSet(pUnit), nSkillId);
 #line 1426 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp"

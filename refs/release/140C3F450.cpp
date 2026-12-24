@@ -7,7 +7,7 @@ struct D2CoordStrc { int nX, nY; };
 struct D2DynamicPathStrc { unsigned short wPad0, wX, wPad4, wY; };
 struct D2StaticPathStrc { char pad00[0x10]; D2CoordStrc tCoord; };
 struct D2MissileDataStrc { char pad00[0xC]; short nSkill, nSkillLevel; };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType, dwClassId;
     unsigned dwUnitId;
@@ -27,9 +27,9 @@ struct Record_1401B7560 { char pad00[0x19C]; unsigned dwCalc4; };
 struct D2MissileStrc
 {
     unsigned dwFlags;
-    D2UnitStrc* pOwner;
-    D2UnitStrc* pOrigin;
-    D2UnitStrc* pTarget;
+    UNIT* pOwner;
+    UNIT* pOrigin;
+    UNIT* pTarget;
     int nMissile, nX, nY, nTargetX, nTargetY, nGfxArg, nVelocity, nSkill, nSkillLevel;
     char pad44[0x24];
     int castId;
@@ -40,18 +40,18 @@ struct D2MissileStrc
 
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nId);   // 0x000000014038E5C0
 Record_1400C5F30* sub_00000001403A81B0(unsigned char nVersion, int nId);   // 0x00000001403A81B0
-int sub_0000000140AE7590(unsigned char nVersion, D2UnitStrc* pUnit, int nOffset, int nSkillId, int nSkillLevel);   // 0x0000000140AE7590
-D2UnitStrc* sub_0000000140C99C80(D2GameStrc* pGame, int nType, int nGUID);   // 0x0000000140C99C80
+int sub_0000000140AE7590(unsigned char nVersion, UNIT* pUnit, int nOffset, int nSkillId, int nSkillLevel);   // 0x0000000140AE7590
+UNIT* sub_0000000140C99C80(D2GameStrc* pGame, int nType, int nGUID);   // 0x0000000140C99C80
 void sub_0000000140368C90(D2GameStrc* pGame, int nCount, D2MissileStrc* pParams);
 
-inline unsigned MISSILE_GetClassId(D2UnitStrc* pUnit)
+inline unsigned MISSILE_GetClassId(UNIT* pUnit)
 {
     if (!pUnit)
         return 0xFFFFFFFF;
     return pUnit->dwClassId;
 }
 
-__forceinline int MISSILE_GetSkill(D2UnitStrc* pUnit)
+__forceinline int MISSILE_GetSkill(UNIT* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 3)
         return 0;
@@ -61,7 +61,7 @@ __forceinline int MISSILE_GetSkill(D2UnitStrc* pUnit)
     return pData->nSkill;
 }
 
-__forceinline int MISSILE_GetLevel(D2UnitStrc* pUnit)
+__forceinline int MISSILE_GetLevel(UNIT* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 3)
         return 0;
@@ -71,7 +71,7 @@ __forceinline int MISSILE_GetLevel(D2UnitStrc* pUnit)
     return pData->nSkillLevel;
 }
 
-inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+inline int UNITS_GetXPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -86,7 +86,7 @@ inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
     }
 }
 
-inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+inline int UNITS_GetYPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -103,13 +103,13 @@ inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
 
 // Spawns the hit sub-missile in a spreading pattern; the count comes from HitPar1/HitPar2 by level, or the skill's calc.
 // 0x0000000140C3F450
-int sub_0000000140C3F450(D2GameStrc* pGame, D2UnitStrc* pMissile)
+int sub_0000000140C3F450(D2GameStrc* pGame, UNIT* pMissile)
 {
     Record_1400C5F30* pRecord = sub_00000001403A81B0(pGame->nVersion, MISSILE_GetClassId(pMissile));
     if (!pRecord || pRecord->nHitSubMissile < 0 || !pMissile || !(pMissile->secondaryFlags & 0x400))
         return 1;
 
-    D2UnitStrc* pOwner = sub_0000000140C99C80(pGame, pMissile->nOwnerType, pMissile->nOwnerId);
+    UNIT* pOwner = sub_0000000140C99C80(pGame, pMissile->nOwnerType, pMissile->nOwnerId);
     if (!pOwner)
         return 1;
 

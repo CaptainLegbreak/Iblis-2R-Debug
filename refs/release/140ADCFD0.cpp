@@ -1,5 +1,5 @@
 // Starting point from Iblis-Resurrected, ReleaseAssert 0x1403AF240 (another build of the same source): right about what the function does, not about Debug's exact form.
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2HirelingTxt
 {
@@ -8,14 +8,14 @@ struct D2HirelingTxt
 };
 
 const D2HirelingTxt* DATATBLS_GetHirelingTxtByClass(unsigned char nDataSet, int bExpansion, int nClassId);
-int UNITS_GetUnitClassId(D2UnitStrc* pUnit, const char* szFile, int nLine); // 0x00000001409F3E10
-unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit); // 0x00000001409F3830
-int UNITS_GetUnitType(D2UnitStrc* pUnit); // 0x00000001409F3CD0
+int UNITS_GetUnitClassId(UNIT* pUnit, const char* szFile, int nLine); // 0x00000001409F3E10
+unsigned char UNITS_GetDataSet(const UNIT* pUnit); // 0x00000001409F3830
+int UnitGetType(UNIT* pUnit); // 0x00000001409F3CD0
 
 // 0x0000000140ADCFD0
-unsigned int MONSTERS_GetHirelingAct(D2UnitStrc* pUnit)
+unsigned int MONSTERS_GetHirelingAct(UNIT* pUnit)
 {
-    if (UNITS_GetUnitType(pUnit) != 1)
+    if (UnitGetType(pUnit) != 1)
         return 0;
 
     const int nClassId = UNITS_GetUnitClassId(pUnit, __FILE__, __LINE__);

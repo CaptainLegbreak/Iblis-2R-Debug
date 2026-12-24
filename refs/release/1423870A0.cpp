@@ -4,7 +4,7 @@
 typedef unsigned char uint8_t;
 
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2BitBufferStrc
 {
@@ -15,7 +15,7 @@ struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                      // 0x00
     char unk0x08[0x18 - 0x08];
-    D2UnitStrc* pPlayer;                    // 0x18
+    UNIT* pPlayer;                    // 0x18
 };
 
 struct D2QuestDataStrc
@@ -27,7 +27,7 @@ struct D2QuestDataStrc
     int nQuest;                             // 0x2F0
 };
 
-D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140BC9360
+D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, UNIT* pPlayer);   // 0x0000000140BC9360
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {

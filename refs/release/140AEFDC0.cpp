@@ -4,15 +4,15 @@
 extern "C" void* memcpy(void*, const void*, decltype(sizeof(0)));
 #pragma intrinsic(memcpy)
 
-int UNITS_GetUnitType(D2UnitStrc* pUnit); // 0x00000001409F3CD0
+int UnitGetType(UNIT* pUnit); // 0x00000001409F3CD0
 enum { UNIT_MISSILE = 3 };
 
 // 0x0000000140AEFDC0
-int MISSILE_GetDataField1C(D2UnitStrc* pMissile)
+int MISSILE_GetDataField1C(UNIT* pMissile)
 {
 #line 84 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp"
     D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
-    if (pMissile && UNITS_GetUnitType(pMissile) == UNIT_MISSILE)
+    if (pMissile && UnitGetType(pMissile) == UNIT_MISSILE)
     {
         const D2MissileDataStrc* ptMissileData = pMissile->pMissileData;
 #line 92 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp"

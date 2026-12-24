@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x140437EC0 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct UnitEvent;
 struct D2SeedStrc
 {
@@ -22,7 +22,7 @@ struct D2DynamicPathStrc
     unsigned short wOffsetY;                // 0x04
     unsigned short wPosY;                   // 0x06
     char unk0x08[0x68];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 struct D2StaticPathStrc
 {
@@ -69,7 +69,7 @@ struct D2MonsterDataStrc
     D2AiControlStrc* pAiControl;            // 0x38
     D2PathInfoStrc* pPathInfo;              // 0x40
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -114,7 +114,7 @@ __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
     return g_aDataTables[nVersion].pDataTables;
 }
 
-inline unsigned char UNITS_GetItemsTxtVersion(const D2UnitStrc* pUnit)
+inline unsigned char UNITS_GetItemsTxtVersion(const UNIT* pUnit)
 {
     if (!pUnit)
         return 0;
@@ -131,12 +131,12 @@ struct D2DrlgRoomStrc
     char unk0x00[0x90];
     D2LevelStrc* pLevel;                    // 0x90
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
     char unk0x00[0x18];
     D2DrlgRoomStrc* data;                   // 0x18
 };
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
 
 inline bool DUNGEON_IsTownLevel(int nLevelId)
 {
@@ -153,9 +153,9 @@ inline bool DUNGEON_IsTownLevel(int nLevelId)
     }
 }
 
-inline bool UNITS_IsInTown(D2UnitStrc* pUnit)
+inline bool UNITS_IsInTown(UNIT* pUnit)
 {
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    ROOM* pRoom = UNITS_GetRoom(pUnit);
     int bInTown = 0;
     if (pRoom)
         bInTown = DUNGEON_IsTownLevel(pRoom->data->pLevel->nLevelId);
@@ -164,15 +164,15 @@ inline bool UNITS_IsInTown(D2UnitStrc* pUnit)
 
 struct D2AuraPositionStrc
 {
-    D2ActiveRoomStrc* pRoom;                // 0x00
+    ROOM* pRoom;                // 0x00
     int nX;                                 // 0x08
     int nY;                                 // 0x0C
 };
 struct D2AuraCallbackStrc;
-typedef int (*AuraCallback)(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);
-void SKILLS_IterateAuraTargets(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AuraPositionStrc tPosition, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags, const char* pUnused9, int nUnused10);
+typedef int (*AuraCallback)(D2AuraCallbackStrc* pAuraCallback, UNIT* pUnit);
+void SKILLS_IterateAuraTargets(D2GameStrc* pGame, UNIT* pUnit, D2AuraPositionStrc tPosition, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags, const char* pUnused9, int nUnused10);
 
-inline void SKILLS_FindTargetsAtUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags)
+inline void SKILLS_FindTargetsAtUnit(D2GameStrc* pGame, UNIT* pUnit, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags)
 {
     if (!pUnit)
         return;
@@ -189,7 +189,7 @@ struct StatRecord;
 StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nId);
 int GetTotal(StatList* pStatList, int nKey, StatRecord* pRecord);
 
-inline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStat, unsigned short nLayer)
+inline int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStat, unsigned short nLayer)
 {
     if (!pUnit)
         return 0;
@@ -205,7 +205,7 @@ inline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStat, unsigned shor
 struct Object_1401B5340;
 int sub_0000000140AE7590(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
 
-inline int SKILLS_Calc(D2GameStrc* pGame, D2UnitStrc* pUnit, int nCalc, int nSkillId, int nSkillLevel)
+inline int SKILLS_Calc(D2GameStrc* pGame, UNIT* pUnit, int nCalc, int nSkillId, int nSkillLevel)
 {
     return sub_0000000140AE7590(pGame->nItemsTxtVersion, reinterpret_cast<Object_1401B5340*>(pUnit), nCalc, nSkillId, nSkillLevel);
 }
@@ -219,7 +219,7 @@ struct Record_140180910
     unsigned char nStateFlags;              // 0x12
 };
 Record_140180910* sub_0000000140180910(unsigned char nVersion, int nIndex);
-void sub_0000000140A81DE0(D2UnitStrc* pUnit);   // 0x0000000140A81DE0
+void sub_0000000140A81DE0(UNIT* pUnit);   // 0x0000000140A81DE0
 
 __forceinline unsigned int* STATLIST_GetStateBits(D2StatListStrc* pStatList)
 {
@@ -227,7 +227,7 @@ __forceinline unsigned int* STATLIST_GetStateBits(D2StatListStrc* pStatList)
 }
 
 // The body of 0x00000001402554A0 for a state that is turned on.
-__forceinline void STATES_ToggleStateOn(D2UnitStrc* pUnit, int nState)
+__forceinline void STATES_ToggleStateOn(UNIT* pUnit, int nState)
 {
     if (nState >= DATATBLS_GetDataTables(UNITS_GetItemsTxtVersion(pUnit))->nStatesTxtRecordCount)
         return;
@@ -288,7 +288,7 @@ struct D2StateArgsStrc
 struct D2AuraCallbackStrc
 {
     D2GameStrc* pGame;                      // 0x00
-    D2UnitStrc* pOwner;                     // 0x08
+    UNIT* pOwner;                     // 0x08
     int nTargets;                          // 0x10
     void* pArgs;                            // 0x18
 };
@@ -301,14 +301,14 @@ struct D2EffectArgsStrc
 };
 struct EffectContext;
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nSkill);   // 0x000000014038E5C0
-int SKILLS_AuraCallback_BasicAura(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);
+int SKILLS_AuraCallback_BasicAura(D2AuraCallbackStrc* pAuraCallback, UNIT* pUnit);
 void sub_0000000140437E80(EffectContext* pContext, Unit* pTarget);
 bool sub_0000000140BF4C70(Game* pGame, Object_1401B5340* pUnit, Skill* pSkillsTxt, int nSkillId, int nSkillLevel);   // 0x0000000140BF4C70
 struct Arg2_140362AE0;
 int sub_0000000140362B90(Arg2_140362AE0* pUnit, int nValue);
-void sub_0000000140912380(D2UnitStrc* pUnit, int nState, int nOn);   // 0x0000000140912380
+void sub_0000000140912380(UNIT* pUnit, int nState, int nOn);   // 0x0000000140912380
 
-inline int UNITS_GetOwnerGUID(const D2UnitStrc* pUnit)
+inline int UNITS_GetOwnerGUID(const UNIT* pUnit)
 {
     int nOwnerGUID = -1;
     if (pUnit)
@@ -324,7 +324,7 @@ inline int SKILLS_GetManaCost(unsigned char nVersion, int nSkillId, int nSkillLe
     return (pSkillsTxt->nMana + pSkillsTxt->nManaPerLevel * (nSkillLevel - 1)) << pSkillsTxt->nManaShift;
 }
 
-inline void SKILLS_ApplyAuraState(D2GameStrc* pGame, D2UnitStrc* pUnit, D2StateArgsStrc* pArgs)
+inline void SKILLS_ApplyAuraState(D2GameStrc* pGame, UNIT* pUnit, D2StateArgsStrc* pArgs)
 {
     D2AuraCallbackStrc tCallback;
     tCallback.pGame = pGame;
@@ -341,7 +341,7 @@ inline int D2_Max(int a, int b)
 
 // Gives the unit the skill's aura for the time up to its next turn, and at the end of it takes the mana when the skill hit something around the unit.
 // 0x0000000140E39F00
-int sub_0000000140E39F00(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140E39F00(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     Record_1401B7560* pSkillsTxt = sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId);
     if (!pSkillsTxt)

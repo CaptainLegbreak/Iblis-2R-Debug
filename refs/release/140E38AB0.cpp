@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 #include <string.h>
 
-struct D2UnitStrc;
+struct UNIT;
 struct UnitEvent;
 struct D2SeedStrc
 {
@@ -78,7 +78,7 @@ struct D2MonsterDataStrc
     D2AiControlStrc* pAiControl;            // 0x38
     D2PathInfoStrc* pPathInfo;              // 0x40
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -107,9 +107,9 @@ struct D2UnitStrc
 struct MissileParams
 {
     unsigned int dwFlags;                   // 0x00
-    D2UnitStrc* pOwner;                     // 0x08
-    D2UnitStrc* pOrigin;                    // 0x10
-    D2UnitStrc* pTarget;                    // 0x18
+    UNIT* pOwner;                     // 0x08
+    UNIT* pOrigin;                    // 0x10
+    UNIT* pTarget;                    // 0x18
     int nMissile;                           // 0x20
     int nX;                                 // 0x24
     int nY;                                 // 0x28
@@ -140,14 +140,14 @@ Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nSkill);   //
 StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nId);
 int BaseStat(StatList* pStatList, int nKey, StatRecord* pRecord);
 void STATLIST_SetUnitStat(Unit* pUnit, int nStat, int nValue, unsigned short nLayer);
-void sub_00000001409E7B60(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, int nArg3, int nArg4);   // 0x00000001409E7B60
+void sub_00000001409E7B60(D2DynamicPathStrc* pPath, UNIT* pUnit, int nArg3, int nArg4);   // 0x00000001409E7B60
 int sub_000000014024E680(Unit* pUnit, int nSkillId, int nSkillLevel);
-int sub_0000000140368A20(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
+int sub_0000000140368A20(D2GameStrc* pGame, UNIT* pUnit, int* pX, int* pY);
 struct D2MissileStrc;
-D2UnitStrc* Create(D2GameStrc* pGame, D2MissileStrc* pParams);   // 0x0000000140DDB8E0
-int sub_0000000140E47DC0(D2UnitStrc* pUnit, int nSkillId);   // 0x0000000140E47DC0
+UNIT* Create(D2GameStrc* pGame, D2MissileStrc* pParams);   // 0x0000000140DDB8E0
+int sub_0000000140E47DC0(UNIT* pUnit, int nSkillId);   // 0x0000000140E47DC0
 
-__forceinline int STATLIST_UnitGetBaseStat(D2UnitStrc* pUnit, int nStat, unsigned short nLayer)
+__forceinline int STATLIST_UnitGetBaseStat(UNIT* pUnit, int nStat, unsigned short nLayer)
 {
     StatRecord* pRecord = sub_00000001400DD5D0(pUnit->nItemsTxtVersion, nStat);
     if (!pRecord)
@@ -172,13 +172,13 @@ inline void PATH_SetType(D2DynamicPathStrc* pPath, int nType, unsigned int nFlag
     D2_ASSERT(pPath->nPreviousType != 8);
 }
 
-inline D2DynamicPathStrc* UNITS_GetPath(D2UnitStrc* pUnit)
+inline D2DynamicPathStrc* UNITS_GetPath(UNIT* pUnit)
 {
     D2_ASSERT(pUnit->dwUnitType != 5);
     return pUnit->pDynamicPath;
 }
 
-inline void UNITS_SetFlagEx(D2UnitStrc* pUnit, unsigned int dwFlag)
+inline void UNITS_SetFlagEx(UNIT* pUnit, unsigned int dwFlag)
 {
     if (pUnit)
         pUnit->dwFlagEx |= dwFlag;
@@ -205,7 +205,7 @@ __forceinline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
 
 // Launches the skill's missile at the unit's target with path type 14, and raises its damage by the skill's percentage.
 // 0x0000000140E38AB0
-int sub_0000000140E38AB0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140E38AB0(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     if (!sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId))
         return 0;
@@ -227,7 +227,7 @@ int sub_0000000140E38AB0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     tParams.nSkill = nSkillId;
     tParams.nSkillLevel = nSkillLevel;
     tParams.nMissile = nMissile;
-    D2UnitStrc* pMissile = Create(pGame, reinterpret_cast<D2MissileStrc*>(&tParams));
+    UNIT* pMissile = Create(pGame, reinterpret_cast<D2MissileStrc*>(&tParams));
     if (!pMissile)
         return 0;
     D2DynamicPathStrc* pPath = UNITS_GetPath(pMissile);

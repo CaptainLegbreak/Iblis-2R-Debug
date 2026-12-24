@@ -6,7 +6,7 @@
 // D2R declares it with pOp only (no nOperate), which frees rdx's home slot for the optional-bool temporaries.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2BitBufferStrc;
 struct D2InventoryStrc;
 struct D2SeedStrc;
@@ -31,8 +31,8 @@ struct D2PlayerDataStrc
 struct D2ObjOperateFnStrc
 {
     D2GameStrc* pGame;                               // +0x00
-    D2UnitStrc* hObject;                             // +0x08
-    D2UnitStrc* hPlayer;                             // +0x10
+    UNIT* hObject;                             // +0x08
+    UNIT* hPlayer;                             // +0x10
     D2SeedStrc* pSeed;                               // +0x18
     int nObjectIdx;                                  // +0x20
 };
@@ -86,33 +86,33 @@ struct D2OptionalBoolStrc
     bool bHasValue;
 };
 
-typedef void(*PartyCallbackFunction)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArgs);
+typedef void(*PartyCallbackFunction)(D2GameStrc* pGame, UNIT* pUnit, void* pArgs);
 
-unsigned int UNITS_GetUnitMode(const D2UnitStrc* pUnit);   // 0x00000001409F3EF0
-D2UnitStrc* ITEMS_FindQuestItem(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int dwItemCode);
-int UNITS_GetUnitClassId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
+unsigned int UNITS_GetUnitMode(const UNIT* pUnit);   // 0x00000001409F3EF0
+UNIT* ITEMS_FindQuestItem(D2GameStrc* pGame, UNIT* pUnit, unsigned int dwItemCode);
+int UNITS_GetUnitClassId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
 D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char nDataFlag, int nItemId);   // 0x000000014095E020
-int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
-D2InventoryStrc* UNITS_GetInventory(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F4B40
-D2UnitStrc* INVENTORY_GetLeftHandWeapon(D2InventoryStrc* pInventory);   // 0x0000000140A6CA10
-D2PlayerDataStrc* UNITS_GetPlayerData(D2UnitStrc* pUnit);   // 0x00000001409F37A0
+int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
+D2InventoryStrc* UNITS_GetInventory(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F4B40
+UNIT* INVENTORY_GetLeftHandWeapon(D2InventoryStrc* pInventory);   // 0x0000000140A6CA10
+D2PlayerDataStrc* UNITS_GetPlayerData(UNIT* pUnit);   // 0x00000001409F37A0
 int QUESTRECORD_GetQuestState(D2BitBufferStrc* hQuestRecord, int nQuest, int nState);   // 0x00000001409A5180
 void QUESTRECORD_SetQuestState(D2BitBufferStrc* hQuestRecord, int nQuest, int nState);   // 0x00000001409A5220
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nId);   // 0x0000000140D9F660
-void sub_0000000140D9FA30(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int nTag, const D2OptionalBoolStrc& tFlag);   // 0x0000000140D9FA30
-D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID);   // 0x0000000140C99C80
-void sub_0000000140CC97A0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode, int nX, int nY);   // 0x0000000140CC97A0
-void QUESTSFX_SpawnCompellingOrbMissile(D2GameStrc* pGame, D2UnitStrc* pUnit);
-void UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode);   // 0x00000001409F82D0
+void sub_0000000140D9FA30(D2GameStrc* pGame, UNIT* pUnit, unsigned int nTag, const D2OptionalBoolStrc& tFlag);   // 0x0000000140D9FA30
+UNIT* SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID);   // 0x0000000140C99C80
+void sub_0000000140CC97A0(D2GameStrc* pGame, UNIT* pUnit, int nMode, int nX, int nY);   // 0x0000000140CC97A0
+void QUESTSFX_SpawnCompellingOrbMissile(D2GameStrc* pGame, UNIT* pUnit);
+void UNITS_ChangeAnimMode(UNIT* pUnit, int nMode);   // 0x00000001409F82D0
 const D2ObjectsTxt* DATATBLS_GetObjectsTxtRecord(unsigned char nDataFlag, int nObjectId);
-void EVENT_SetEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, int nExpireFrame, int nCustomId, int nCustomParam, int nUnk);   // 0x0000000140C945D0
+void EVENT_SetEvent(D2GameStrc* pGame, UNIT* pUnit, int nEventType, int nExpireFrame, int nCustomId, int nCustomParam, int nUnk);   // 0x0000000140C945D0
 void QUESTS_TriggerFX(D2GameStrc* pGame, unsigned char nFX);
-unsigned short SUNIT_GetPartyId(D2UnitStrc* pPlayer);
+unsigned short SUNIT_GetPartyId(UNIT* pPlayer);
 void PARTY_IteratePartyMembers(D2GameStrc* pGame, unsigned short nPartyId, PartyCallbackFunction pCallback, void* pArgs);
-void sub_00000001405EC590(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArgs);
-void SUNIT_AttachSound(D2UnitStrc* pUnit, unsigned short nSoundId, D2UnitStrc* pTarget);   // 0x0000000140C9A500
+void sub_00000001405EC590(D2GameStrc* pGame, UNIT* pUnit, void* pArgs);
+void SUNIT_AttachSound(UNIT* pUnit, unsigned short nSoundId, UNIT* pTarget);   // 0x0000000140C9A500
 
-inline D2BitBufferStrc* PLAYER_GetQuestFlags(D2GameStrc* pGame, D2UnitStrc* pPlayer)
+inline D2BitBufferStrc* PLAYER_GetQuestFlags(D2GameStrc* pGame, UNIT* pPlayer)
 {
     return UNITS_GetPlayerData(pPlayer)->pQuestData[pGame->nDifficulty];
 }
@@ -150,7 +150,7 @@ int OBJECTS_OperateFunction53_CompellingOrb(D2ObjOperateFnStrc* pOp)
 
     auto tRefusal = D2_MakeScopeExit([&]() { SUNIT_AttachSound(pOp->hPlayer, 20, pOp->hPlayer); });
 
-    D2UnitStrc* pItem = ITEMS_FindQuestItem(pOp->pGame, pOp->hPlayer, ' 2fq');
+    UNIT* pItem = ITEMS_FindQuestItem(pOp->pGame, pOp->hPlayer, ' 2fq');
     if (!pItem)
     {
         return 0;
@@ -198,7 +198,7 @@ int OBJECTS_OperateFunction53_CompellingOrb(D2ObjOperateFnStrc* pOp)
         QUESTRECORD_SetQuestState(PLAYER_GetQuestFlags(pOp->pGame, pOp->hPlayer), 21, 0);
     }
 
-    D2UnitStrc* pCompellingOrb = SUNIT_GetServerUnit(pOp->pGame, 1, pQuestDataEx->nCompellingOrbGUID);
+    UNIT* pCompellingOrb = SUNIT_GetServerUnit(pOp->pGame, 1, pQuestDataEx->nCompellingOrbGUID);
     if (pCompellingOrb)
     {
         sub_0000000140CC97A0(pOp->pGame, pCompellingOrb, 0, 0, 0);

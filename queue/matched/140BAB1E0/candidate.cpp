@@ -2,12 +2,12 @@
 // A cheat handler (D2R-only): switches 0x14043ED50 on with "1" or off with "0"; anything else is refused.
 // Handler signature as the cheat table's other entries use it: (game, player, arguments).
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 void sub_0000000140C092B0(int bOn);   // 0x0000000140C092B0
 
 // 0x0000000140BAB1E0
-int sub_0000000140BAB1E0(D2GameStrc* pGame, D2UnitStrc* pPlayer, const char* szArgs)
+int sub_0000000140BAB1E0(D2GameStrc* pGame, UNIT* pPlayer, const char* szArgs)
 {
     if (szArgs[0] == '1')
     {

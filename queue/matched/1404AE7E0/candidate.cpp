@@ -25,7 +25,7 @@ struct D2StaticPathStrc
     int nYPos; // 0x14
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType; // 0x00
     char pad0x04[0x34];
@@ -46,13 +46,13 @@ enum D2C_UnitTypes
     UNIT_TILE
 };
 
-int UNITS_GetXPosition(D2UnitStrc* pUnit);   // 0x0000000140391D20
+int UNITS_GetXPosition(UNIT* pUnit);   // 0x0000000140391D20
 
-int UNITS_GetYPosition(D2UnitStrc* pUnit);   // 0x0000000140391DF0
+int UNITS_GetYPosition(UNIT* pUnit);   // 0x0000000140391DF0
 
 // Whether two units stand on the same tile.
 // 0x00000001404AE7E0
-int sub_00000001404AE7E0(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2)
+int sub_00000001404AE7E0(UNIT* pUnit1, UNIT* pUnit2)
 {
     int nX1 = UNITS_GetXPosition(pUnit1);
     int nY1 = UNITS_GetYPosition(pUnit1);

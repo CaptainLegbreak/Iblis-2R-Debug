@@ -1,13 +1,13 @@
 // Starting point from Iblis-2R, Release 0x1401BB7B0 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
-struct D2UnitStrc;struct Object_1401B5340;
+struct UNIT;struct Object_1401B5340;
 struct Path{unsigned short r0,x,r4,y;char gap8[8];int staticX,staticY;};
 struct MissileData{unsigned short r0,r2,streamId,streamRange;char gap8[0x28];int targetX,targetY;};
 struct Unit{int type,cls,id,mode;MissileData*data;char gap18[0x20];Path*path;char gap40[0xE4];unsigned flags;char gap128[4];int castId;char gap130[0x8D];unsigned char version;};
 struct Record_1401B7560{char prefix[0x84];int rangeCalc;char gap88[0xB8];short missileA,missileB;char gap144[0x4C];int calc0,calc1;char gap198[0x20];int params[8];};
 Record_1401B7560*sub_000000014038E5C0(unsigned char,int); // 0x000000014038E5C0
 int sub_0000000140AE7590(unsigned char,Object_1401B5340*,int,int,int); // 0x0000000140AE7590
-struct D2MissileStrc{unsigned flags;D2UnitStrc*owner,*origin,*target;int missile,x,y,targetX,targetY,gfx,velocity,skill,level,loops;unsigned unused48,unused4C;int frame,activate,attack,range,light;char gap64[4];int castId;char gap6C[4];int initializer,initArg;char payload78[0x20];};
+struct D2MissileStrc{unsigned flags;UNIT*owner,*origin,*target;int missile,x,y,targetX,targetY,gfx,velocity,skill,level,loops;unsigned unused48,unused4C;int frame,activate,attack,range,light;char gap64[4];int castId;char gap6C[4];int initializer,initArg;char payload78[0x20];};
 static_assert(sizeof(D2MissileStrc)==0x98,"actual standard spawn descriptor");
 void sub_00000001401846C0(int nCount, D2MissileStrc* pMissile);
 inline unsigned char Version(Unit*u){if(!u)return 0;return u->version;}
@@ -34,7 +34,7 @@ int sub_00000001408AA9E0(Unit* u, int id, int level)
     int count = Evaluate(v, u, row->calc0, id, level);
     D2MissileStrc p = {};
     p.flags = 3;
-    p.owner = reinterpret_cast<D2UnitStrc*>(u);
+    p.owner = reinterpret_cast<UNIT*>(u);
     p.x = X(u);
     p.y = Y(u);
     p.skill = id;

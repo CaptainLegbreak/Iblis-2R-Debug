@@ -2,12 +2,12 @@
 // Unit callback: counts the units that are present and not dead.
 
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 
-int sub_00000001409F67C0(D2UnitStrc* pUnit);   // 0x00000001409F67C0
+int sub_00000001409F67C0(UNIT* pUnit);   // 0x00000001409F67C0
 
 // 0x0000000140D87B40
-void sub_0000000140D87B40(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pCount)
+void sub_0000000140D87B40(D2GameStrc* pGame, UNIT* pUnit, int* pCount)
 {
     if (pUnit && !sub_00000001409F67C0(pUnit))
     {

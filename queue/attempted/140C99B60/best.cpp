@@ -3,7 +3,7 @@
 // fields at +0x108 and +0x101. A monster flagged 4 (0x1405439C0) can override them through 0x140542EA0, which
 // fills a larger record whose first twelve bytes are these settings.
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2GameStrc
 {
@@ -37,12 +37,12 @@ struct D2MonsterLevelOverrideStrc
     int anField20[6] = {};                           // +0x20
 };
 
-int UNITS_GetUnitType(D2UnitStrc* pUnit); // 0x00000001409F3CD0
-int sub_0000000140E03C40(D2UnitStrc* pUnit, unsigned short nMask);   // 0x0000000140E03C40
-bool sub_0000000140E04800(D2UnitStrc* pUnit, D2MonsterLevelOverrideStrc* pOverride);   // 0x0000000140E04800
+int UnitGetType(UNIT* pUnit); // 0x00000001409F3CD0
+int sub_0000000140E03C40(UNIT* pUnit, unsigned short nMask);   // 0x0000000140E03C40
+bool sub_0000000140E04800(UNIT* pUnit, D2MonsterLevelOverrideStrc* pOverride);   // 0x0000000140E04800
 
 // 0x0000000140C99B60
-D2UnitLevelSettingsStrc sub_0000000140C99B60(D2GameStrc* pGame, D2UnitStrc* pUnit)
+D2UnitLevelSettingsStrc sub_0000000140C99B60(D2GameStrc* pGame, UNIT* pUnit)
 {
     D2UnitLevelSettingsStrc tSettings;
     tSettings.nDifficulty = pGame->nDifficulty;
@@ -50,7 +50,7 @@ D2UnitLevelSettingsStrc sub_0000000140C99B60(D2GameStrc* pGame, D2UnitStrc* pUni
     tSettings.nDataSet = pGame->nDataSet;
     tSettings.nField04 = pGame->nField108;
 
-    if (UNITS_GetUnitType(pUnit) == 1 && sub_0000000140E03C40(pUnit, 4))
+    if (UnitGetType(pUnit) == 1 && sub_0000000140E03C40(pUnit, 4))
     {
         D2MonsterLevelOverrideStrc tOverride;
         if (sub_0000000140E04800(pUnit, &tOverride))

@@ -6,8 +6,8 @@
 // back from the path for the second call. The position is read once into unsigned shorts (int locals swap the
 // registers and lose the second zero-extension).
 
-struct D2UnitStrc;
-struct D2ActiveRoomStrc;
+struct UNIT;
+struct ROOM;
 
 struct D2DynamicPathStrc
 {
@@ -16,9 +16,9 @@ struct D2DynamicPathStrc
     unsigned short _unk0x04;
     unsigned short wPosY;                            // +0x06
     char _unk0x08[0x18];
-    D2ActiveRoomStrc* pRoom;                         // +0x20
+    ROOM* pRoom;                         // +0x20
     char _unk0x28[0x18];
-    D2UnitStrc* pUnit;                               // +0x40
+    UNIT* pUnit;                               // +0x40
     char _unk0x48[0x10];
     int dwUnitSize;                                  // +0x58
     int dwCollisionPattern;                          // +0x5C
@@ -30,11 +30,11 @@ enum D2C_UnitTypes
     UNIT_MISSILE = 3,
 };
 
-int UNITS_GetUnitType(D2UnitStrc* pUnit); // 0x00000001409F3CD0
-void sub_0000000140A36170(D2ActiveRoomStrc* pRoom, int nX, int nY, int nCollisionPattern, int nCollisionMask);   // 0x0000000140A36170
-void sub_0000000140A35FE0(D2ActiveRoomStrc* pRoom, int nX, int nY, int nUnitSize, int nCollisionMask);   // 0x0000000140A35FE0
-void sub_0000000140A364D0(D2ActiveRoomStrc* pRoom, int nX, int nY, int nCollisionPattern, int nCollisionMask);   // 0x0000000140A364D0
-void sub_0000000140A36360(D2ActiveRoomStrc* pRoom, int nX, int nY, int nUnitSize, int nCollisionMask);   // 0x0000000140A36360
+int UnitGetType(UNIT* pUnit); // 0x00000001409F3CD0
+void sub_0000000140A36170(ROOM* pRoom, int nX, int nY, int nCollisionPattern, int nCollisionMask);   // 0x0000000140A36170
+void sub_0000000140A35FE0(ROOM* pRoom, int nX, int nY, int nUnitSize, int nCollisionMask);   // 0x0000000140A35FE0
+void sub_0000000140A364D0(ROOM* pRoom, int nX, int nY, int nCollisionPattern, int nCollisionMask);   // 0x0000000140A364D0
+void sub_0000000140A36360(ROOM* pRoom, int nX, int nY, int nUnitSize, int nCollisionMask);   // 0x0000000140A36360
 
 // 0x00000001409E92C0
 void PATH_SetFootprintCollisionMask(D2DynamicPathStrc* pDynamicPath, int nCollisionMask)
@@ -44,7 +44,7 @@ void PATH_SetFootprintCollisionMask(D2DynamicPathStrc* pDynamicPath, int nCollis
 
     if (pDynamicPath->pRoom)
     {
-        if (UNITS_GetUnitType(pDynamicPath->pUnit) == UNIT_MISSILE)
+        if (UnitGetType(pDynamicPath->pUnit) == UNIT_MISSILE)
         {
             sub_0000000140A35FE0(pDynamicPath->pRoom, nX, nY, pDynamicPath->dwUnitSize, pDynamicPath->nFootprintCollisionMask);
         }
@@ -58,7 +58,7 @@ void PATH_SetFootprintCollisionMask(D2DynamicPathStrc* pDynamicPath, int nCollis
 
     if (pDynamicPath->pRoom)
     {
-        if (UNITS_GetUnitType(pDynamicPath->pUnit) == UNIT_MISSILE)
+        if (UnitGetType(pDynamicPath->pUnit) == UNIT_MISSILE)
         {
             sub_0000000140A36360(pDynamicPath->pRoom, nX, nY, pDynamicPath->dwUnitSize, pDynamicPath->nFootprintCollisionMask);
         }

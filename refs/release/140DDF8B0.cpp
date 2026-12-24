@@ -8,7 +8,7 @@
 
 struct D2GameStrc;
 struct D2SkillsTxt;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2DamageStrc;
 struct IAllocator_415AEB00;
@@ -112,7 +112,7 @@ struct D2SkillsTxt
     int dwCalc;                             // 0x190
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     char unk0x00[0x124];
     unsigned int dwFlagEx;                // 0x124
@@ -121,11 +121,11 @@ struct D2UnitStrc
 };
 
 const D2SkillsTxt* sub_000000014038E5C0(unsigned char nItemsTxtVersion, int nSkillId);   // 0x000000014038E5C0
-int sub_0000000140AE7590(unsigned char, D2UnitStrc*, int, int, int);   // 0x0000000140AE7590
-void SUNITDMG_ExecuteEvents(D2GameStrc*, D2UnitStrc*, D2UnitStrc*, int, D2DamageStrc*);   // 0x0000000140C1EED0
-void SUNITDMG_ExecuteMissileDamage(D2GameStrc*, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*);   // 0x0000000140C1F9A0
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+void SUNITDMG_ExecuteEvents(D2GameStrc*, UNIT*, UNIT*, int, D2DamageStrc*);   // 0x0000000140C1EED0
+void SUNITDMG_ExecuteMissileDamage(D2GameStrc*, UNIT*, UNIT*, D2DamageStrc*);   // 0x0000000140C1F9A0
 
-inline unsigned int Helper_34F5A0(D2UnitStrc* pObject)
+inline unsigned int Helper_34F5A0(UNIT* pObject)
 {
     D2_ASSERT(pObject);
     if (!pObject)
@@ -133,21 +133,21 @@ inline unsigned int Helper_34F5A0(D2UnitStrc* pObject)
     return (pObject->dwFlagEx >> 2) & 1;
 }
 
-inline int GetUnitCastId(D2UnitStrc* pUnit)
+inline int GetUnitCastId(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     return pUnit->dwOwnerGUID;
 }
 
-inline void SetUnitCastId(D2UnitStrc* pUnit, int dwOwnerGUID)
+inline void SetUnitCastId(UNIT* pUnit, int dwOwnerGUID)
 {
     D2_ASSERT(pUnit);
     pUnit->dwOwnerGUID = dwOwnerGUID;
 }
 
 // 0x0000000140DDF8B0
-int sub_0000000140DDF8B0(D2GameStrc* pGame, D2UnitStrc*, D2UnitStrc* pAttacker,
-    D2UnitStrc* pDefender, int, int nSkillId, int nSkillLevel, int dwOwnerGUID)
+int sub_0000000140DDF8B0(D2GameStrc* pGame, UNIT*, UNIT* pAttacker,
+    UNIT* pDefender, int, int nSkillId, int nSkillLevel, int dwOwnerGUID)
 {
     if (!pAttacker || !pDefender || !Helper_34F5A0(pDefender))
         return 0;

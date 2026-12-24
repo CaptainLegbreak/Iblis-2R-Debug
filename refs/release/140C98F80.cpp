@@ -1,11 +1,11 @@
 // Starting point from Iblis-2R, Release 0x14032A3A0 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2GameStrc
 {
     char unk0x0000[0x3630];
-    D2UnitStrc* pSpecialList;               // 0x3630
+    UNIT* pSpecialList;               // 0x3630
 };
 struct D2MemoryNodeStrc
 {
@@ -28,7 +28,7 @@ struct InventoryPtr_14032F660
 {
     Obj_14023DF70* pObject;                 // 0x00
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -48,7 +48,7 @@ struct D2UnitStrc
     char unk0xE8[0x10];
     void* pTimer;                           // 0x0F8
     char unk0x100[0x58];
-    D2UnitStrc* pListNext;                  // 0x158
+    UNIT* pListNext;                  // 0x158
     char unk0x160[0x5D];
     unsigned char nItemsTxtVersion;         // 0x1BD
 };
@@ -83,12 +83,12 @@ struct Object_1402249F0;
 struct D2Object14028F940Strc;
 struct Obj_14036F980;
 void sub_00000001402258C0(Object_00000001402258C0* pObject);
-void sub_0000000140262690(D2UnitStrc* pUnit);
-D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* ptUnit, unsigned int nUnitGUID);
-void sub_00000001403EACA0(Game* ptUnit, D2UnitStrc* pUnit);
-void sub_00000001402C6DA0(D2GameStrc*, D2UnitStrc*);
-void sub_0000000140332860(D2GameStrc* ptUnit, D2UnitStrc* pUnit);
-void sub_00000001402C5320(D2GameStrc* ptUnit, D2UnitStrc* pUnit);
+void sub_0000000140262690(UNIT* pUnit);
+UNIT** sub_000000014032BC10(int nUnitType, D2GameStrc* ptUnit, unsigned int nUnitGUID);
+void sub_00000001403EACA0(Game* ptUnit, UNIT* pUnit);
+void sub_00000001402C6DA0(D2GameStrc*, UNIT*);
+void sub_0000000140332860(D2GameStrc* ptUnit, UNIT* pUnit);
+void sub_00000001402C5320(D2GameStrc* ptUnit, UNIT* pUnit);
 void sub_00000001402249F0(Object_1402249F0* pThis);
 void sub_00000001403EAD50(D2GameStrc* ptUnit, Unit_14040FD30* pUnit);
 void sub_000000014035EEC0(Game*, Unit*);
@@ -104,19 +104,19 @@ void sub_000000014036F980(Obj_14036F980* pThis);
 struct Object_140227350;
 void sub_0000000140237350(Object_140227350* pObject);
 
-inline Unit* AsUnit(D2UnitStrc* pUnit) { return reinterpret_cast<Unit*>(pUnit); }
+inline Unit* AsUnit(UNIT* pUnit) { return reinterpret_cast<Unit*>(pUnit); }
 inline void D2_FREE(void* pMemory)
 {
     sub_000000014075F1C0();
     allocator.pVtbl->Free(&allocator, pMemory);
 }
-inline void UNITS_SetDynamicPath(D2UnitStrc* pUnit, void* pPath)
+inline void UNITS_SetDynamicPath(UNIT* pUnit, void* pPath)
 {
 #line 77 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     D2_ASSERT(ptGame != 0);
     pUnit->path = pPath;
 }
-__forceinline void UNITS_FreeDynamicPath(D2UnitStrc* pUnit)
+__forceinline void UNITS_FreeDynamicPath(UNIT* pUnit)
 {
     if (pUnit->path)
     {
@@ -124,20 +124,20 @@ __forceinline void UNITS_FreeDynamicPath(D2UnitStrc* pUnit)
         UNITS_SetDynamicPath(pUnit, nullptr);
     }
 }
-__forceinline void UNITS_FreeStaticPath(D2UnitStrc* pUnit)
+__forceinline void UNITS_FreeStaticPath(UNIT* pUnit)
 {
     if (pUnit->path)
         D2_FREE(pUnit->path);
 }
-inline void SUNIT_RemoveFromUnitList(D2GameStrc* ptUnit, D2UnitStrc* pUnit)
+inline void SUNIT_RemoveFromUnitList(D2GameStrc* ptUnit, UNIT* pUnit)
 {
-    D2UnitStrc** ppList;
+    UNIT** ppList;
     if (pUnit->dwUnitType == 5)
         ppList = &ptUnit->pSpecialList;
     else
         ppList = sub_000000014032BC10(pUnit->dwUnitType, ptUnit, pUnit->id);
-    D2UnitStrc* pPrevious = nullptr;
-    D2UnitStrc* i = *ppList;
+    UNIT* pPrevious = nullptr;
+    UNIT* i = *ppList;
     while (i && i != pUnit)
     {
         pPrevious = i;
@@ -151,7 +151,7 @@ inline void SUNIT_RemoveFromUnitList(D2GameStrc* ptUnit, D2UnitStrc* pUnit)
             pPrevious->pListNext = i->pListNext;
     }
 }
-inline void SUNIT_DetachUnit(D2GameStrc* ptUnit, D2UnitStrc* pUnit)
+inline void SUNIT_DetachUnit(D2GameStrc* ptUnit, UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -174,18 +174,18 @@ inline void QUESTS_FreeChain(D2MemoryNodeStrc* pNode)
         pNode = pNext;
     }
 }
-inline void OBJECTS_FreeHoverMessage(D2UnitStrc* pUnit)
+inline void OBJECTS_FreeHoverMessage(UNIT* pUnit)
 {
     if (pUnit->pTimer)
         D2_FREE(pUnit->pTimer);
 }
-inline void OBJECTS_FreeTimerList(D2UnitStrc* pUnit)
+inline void OBJECTS_FreeTimerList(UNIT* pUnit)
 {
     D2MemoryListStrc* pList = pUnit->pTimerList;
     QUESTS_FreeChain(pList->pFirst);
     D2_FREE(pList);
 }
-inline void ITEMS_FreeSocketInventory(D2GameStrc* ptUnit, D2UnitStrc* pUnit)
+inline void ITEMS_FreeSocketInventory(D2GameStrc* ptUnit, UNIT* pUnit)
 {
     Record_140214DE0* pItemsTxt = sub_0000000140214DE0(pUnit->nItemsTxtVersion, pUnit->dwClassId);
     if (pItemsTxt && pItemsTxt->hasInventory)
@@ -199,7 +199,7 @@ inline void ITEMS_FreeSocketInventory(D2GameStrc* ptUnit, D2UnitStrc* pUnit)
             sub_000000014023DFE0(reinterpret_cast<Inventory*>(pOld));
     }
 }
-inline void SUNITEVENT_FreeEvents(D2GameStrc* ptUnit, D2UnitStrc* pUnit)
+inline void SUNITEVENT_FreeEvents(D2GameStrc* ptUnit, UNIT* pUnit)
 {
     sub_00000001402EB880(reinterpret_cast<Game_1402EB5B0*>(ptUnit), reinterpret_cast<Room_1402EB5B0*>(pUnit));
 }
@@ -209,7 +209,7 @@ inline void D2_DELETE(void* const& pMemory)
     if (pMemory)
         allocator.pVtbl->Free(&allocator, pMemory);
 }
-inline void SUNITMSG_FreeUnitMessages(D2UnitStrc* pUnit)
+inline void SUNITMSG_FreeUnitMessages(UNIT* pUnit)
 {
     D2MessageNodeStrc* pNode = pUnit->pMessages;
     while (pNode)
@@ -223,7 +223,7 @@ inline void SUNITMSG_FreeUnitMessages(D2UnitStrc* pUnit)
 
 // Takes a unit out of the game: out of its room and list, then everything it owns, then the unit itself.
 // 0x0000000140C98F80
-void Remove(D2GameStrc* ptUnit, D2UnitStrc* pUnit)
+void Remove(D2GameStrc* ptUnit, UNIT* pUnit)
 {
 #line 80 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     D2_ASSERT(ptUnit);

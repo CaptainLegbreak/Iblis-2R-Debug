@@ -12,7 +12,7 @@ struct Game;
 struct D2SkillListStrc;
 struct D2SkillStrc;
 struct D2SkillsTxt;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2DamageStrc;
 struct IAllocator_415AEB00;
@@ -139,7 +139,7 @@ struct D2SkillListStrc
     char unk0x00[0x18];
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char unk0x04[0x4];
@@ -152,16 +152,16 @@ struct D2UnitStrc
 struct D2DynamicPathStrc
 {
     char unk0x00[0x70];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 
 const D2SkillsTxt* sub_000000014038E5C0(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
-void sub_0000000140C9B350(Game* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
-unsigned short SUNITDMG_GetResultFlags(Game* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);
-int SKILLS_GetToHitFactor(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x00000001409D68B0
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-void sub_0000000140369EF0(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);
-void sub_0000000140350A70(Game* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage, unsigned char nSrcDam);
+void sub_0000000140C9B350(Game* pGame, UNIT* pUnit);   // 0x0000000140C9B350
+unsigned short SUNITDMG_GetResultFlags(Game* pGame, UNIT* pAttacker, UNIT* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);
+int SKILLS_GetToHitFactor(UNIT* pUnit, int nSkillId, int nSkillLevel);   // 0x00000001409D68B0
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+void sub_0000000140369EF0(UNIT* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);
+void sub_0000000140350A70(Game* pGame, UNIT* pAttacker, UNIT* pDefender, D2DamageStrc* pDamage, unsigned char nSrcDam);
 
 struct D2StatListStrc
 {
@@ -181,7 +181,7 @@ struct D2DataTablesSlotStrc
     void* pUnused;                          // 0x08
 };
 extern D2DataTablesSlotStrc g_aDataTables[4];
-D2StatListStrc* sub_0000000140911C30(D2UnitStrc* pUnit, int nState);   // 0x0000000140911C30
+D2StatListStrc* sub_0000000140911C30(UNIT* pUnit, int nState);   // 0x0000000140911C30
 D2StatListStrc* FOG_AllocPool(unsigned int dwFlags, unsigned int nExpireFrame, int nUnitType, unsigned int nUnitId);   // 0x0000000140914660
 struct StatListCallback_140255AD0
 {
@@ -193,11 +193,11 @@ inline void STATLIST_SetRemoveCallback(List* pList, Callback pfnRemove)
 {
     reinterpret_cast<StatListCallback_140255AD0*>(pList)->pfnOnRemove = reinterpret_cast<void*>(pfnRemove);
 }
-void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x0000000140914A40
-void sub_0000000140912380(D2UnitStrc* pUnit, int nState, int bSet);   // 0x0000000140912380
-void EVENT_ScheduleTimer(Game* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pfCallback, int nArg5, int nArg6, int nArg7);
-void sub_0000000140E55470(D2UnitStrc* pUnit, D2StatListStrc* pList, const D2SkillsTxt* pSkillsTxtRecord, int nSkillId, int nSkillLevel);   // 0x0000000140E55470
-void SKILLS_RemoveStateAndRefreshPassives(unsigned char nDataSet, D2UnitStrc* pUnit, int nState, D2StatListStrc* pList);   // 0x0000000140BF1460
+void Merge(UNIT* pUnit, D2StatListStrc* pList, int nReset);   // 0x0000000140914A40
+void sub_0000000140912380(UNIT* pUnit, int nState, int bSet);   // 0x0000000140912380
+void EVENT_ScheduleTimer(Game* pGame, UNIT* pUnit, int nType, unsigned int nFrame, void* pfCallback, int nArg5, int nArg6, int nArg7);
+void sub_0000000140E55470(UNIT* pUnit, D2StatListStrc* pList, const D2SkillsTxt* pSkillsTxtRecord, int nSkillId, int nSkillLevel);   // 0x0000000140E55470
+void SKILLS_RemoveStateAndRefreshPassives(unsigned char nDataSet, UNIT* pUnit, int nState, D2StatListStrc* pList);   // 0x0000000140BF1460
 
 inline int DATATBLS_GetStatesTxtCount(unsigned char nVersion)
 {
@@ -213,7 +213,7 @@ inline void STATLIST_SetExpireFrame(D2StatListStrc* pList, int nExpireFrame)
     pList->fDelay = static_cast<float>(nExpireFrame);
 }
 
-inline D2UnitStrc* SUNIT_GetTargetUnit(Game* pGame, D2UnitStrc* pUnit)
+inline UNIT* SUNIT_GetTargetUnit(Game* pGame, UNIT* pUnit)
 {
     sub_0000000140C9B350(pGame, pUnit);
 #line 1640 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillBar.cpp"
@@ -222,12 +222,12 @@ inline D2UnitStrc* SUNIT_GetTargetUnit(Game* pGame, D2UnitStrc* pUnit)
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
     if (!pPath)
         return nullptr;
-    D2UnitStrc* pTarget = pPath->pTargetUnit;
+    UNIT* pTarget = pPath->pTargetUnit;
     return pTarget != pUnit ? pTarget : nullptr;
 }
 
 // 0x0000000140E410D0
-int sub_0000000140E410D0_HitAndSetState(Game* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140E410D0_HitAndSetState(Game* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = sub_000000014038E5C0(pGame->nDataSet, nSkillId);
     if (!pSkillsTxtRecord)
@@ -235,7 +235,7 @@ int sub_0000000140E410D0_HitAndSetState(Game* pGame, D2UnitStrc* pUnit, int nSki
         return 0;
     }
 
-    D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
     if (pTarget)
     {
         D2DamageStrc damage = {};

@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x140438770 (another build of the same source): right about what the function does, not about Debug's exact form.
 // argument 1 of sub_00000001402EEF70 (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct AiCommand
 {
     int unk0x00;
@@ -26,7 +26,7 @@ struct D2MonsterDataStrc
     char unk0x40[0x30];
     int nState;                           // 0x70
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char unk0x04[0xC];
@@ -48,7 +48,7 @@ struct BoundArgs
     bool* pbFound;
     Placeholder tUnit;
 };
-typedef void (*MinionCallback)(D2UnitStrc* pUnit, bool* pbFound);
+typedef void (*MinionCallback)(UNIT* pUnit, bool* pbFound);
 extern void* const g_0000000141646970[];
 
 struct MinionBind
@@ -72,28 +72,28 @@ struct MinionFunction
 
 struct D2UnknownStrc;
 void sub_00000001404675F0(D2UnknownStrc* pUnit, bool* pbFound);
-void sub_0000000140CC47F0(D2UnitStrc* pUnit, MinionFunction* pFunction);   // 0x0000000140CC47F0
-void sub_00000001402EEF70(D2GameStrc* pGame, D2UnitStrc* pUnit, AiCommand* pCommand);
-void sub_0000000140CC44A0(D2UnitStrc* pUnit);   // 0x0000000140CC44A0
-void sub_0000000140CC00A0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc* pAiControl, int nAiState);   // 0x0000000140CC00A0
-void sub_00000001403D47E0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nDelay);
+void sub_0000000140CC47F0(UNIT* pUnit, MinionFunction* pFunction);   // 0x0000000140CC47F0
+void sub_00000001402EEF70(D2GameStrc* pGame, UNIT* pUnit, AiCommand* pCommand);
+void sub_0000000140CC44A0(UNIT* pUnit);   // 0x0000000140CC44A0
+void sub_0000000140CC00A0(D2GameStrc* pGame, UNIT* pUnit, D2AiControlStrc* pAiControl, int nAiState);   // 0x0000000140CC00A0
+void sub_00000001403D47E0(D2GameStrc* pGame, UNIT* pUnit, int nDelay);
 
-inline int UNITS_GetUnitType(const D2UnitStrc* pUnit)
+inline int UnitGetType(const UNIT* pUnit)
 {
     int nUnitType = 6;
     if (pUnit)
         nUnitType = pUnit->dwUnitType;
     return nUnitType;
 }
-inline D2AiControlStrc* AIGENERAL_GetAiControlFromUnit(D2UnitStrc* pUnit)
+inline D2AiControlStrc* AIGENERAL_GetAiControlFromUnit(UNIT* pUnit)
 {
     if (!pUnit->pMonsterData)
         return nullptr;
     return pUnit->pMonsterData->pAiControl;
 }
-inline AiCommand* AIGENERAL_GetCurrentAiCommand(D2UnitStrc* pUnit)
+inline AiCommand* AIGENERAL_GetCurrentAiCommand(UNIT* pUnit)
 {
-    if (UNITS_GetUnitType(pUnit) == 1)
+    if (UnitGetType(pUnit) == 1)
     {
         D2AiControlStrc* pAiControl = AIGENERAL_GetAiControlFromUnit(pUnit);
         if (pAiControl)
@@ -102,13 +102,13 @@ inline AiCommand* AIGENERAL_GetCurrentAiCommand(D2UnitStrc* pUnit)
     return nullptr;
 }
 
-inline D2MonsterDataStrc* UNITS_GetMonsterData(D2UnitStrc* pUnit)
+inline D2MonsterDataStrc* UNITS_GetMonsterData(UNIT* pUnit)
 {
     if (pUnit && pUnit->dwUnitType == 1)
         return pUnit->pMonsterData;
     return nullptr;
 }
-inline bool MONSTERS_IsKind(D2UnitStrc* pUnit)
+inline bool MONSTERS_IsKind(UNIT* pUnit)
 {
     D2MonsterDataStrc* pMonsterData = UNITS_GetMonsterData(pUnit);
     if (!pMonsterData)
@@ -116,15 +116,15 @@ inline bool MONSTERS_IsKind(D2UnitStrc* pUnit)
     const int nKind = pMonsterData->nState;
     return nKind == 3 || nKind == 19;
 }
-inline void AIGENERAL_FindMinion(D2UnitStrc* pUnit, bool& bFound)
+inline void AIGENERAL_FindMinion(UNIT* pUnit, bool& bFound)
 {
     MinionBind tBind;
-    tBind.pfFunction = reinterpret_cast<void(*)(D2UnitStrc*, bool*)>(sub_00000001404675F0);
+    tBind.pfFunction = reinterpret_cast<void(*)(UNIT*, bool*)>(sub_00000001404675F0);
     tBind.tArgs.pbFound = &bFound;
     MinionFunction tFunction(tBind);
     sub_0000000140CC47F0(pUnit, &tFunction);
 }
-inline void AIGENERAL_SetCommand6(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline void AIGENERAL_SetCommand6(D2GameStrc* pGame, UNIT* pUnit)
 {
     AiCommand tCommand;
     tCommand.nCommand = 6;
@@ -132,7 +132,7 @@ inline void AIGENERAL_SetCommand6(D2GameStrc* pGame, D2UnitStrc* pUnit)
 }
 
 // 0x0000000140EE7E40
-void sub_0000000140EE7E40(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
+void sub_0000000140EE7E40(D2GameStrc* pGame, UNIT* pUnit, D2AiTickParamStrc* pAiTickParam)
 {
     const int nTargetDistance = pAiTickParam->nTargetDistance;
     AiCommand* pCommands = AIGENERAL_GetCurrentAiCommand(pUnit);

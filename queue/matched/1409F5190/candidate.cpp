@@ -3,14 +3,14 @@
 // 0x0000000143701610 and does nothing inside the window). Shape as Iblis-Codex's assert-then-store setters in Units.cpp.
 #include "D2Assert.h"
 
-struct D2UnitStrc
+struct UNIT
 {
     char _unk0x00[0x138];
     unsigned __int64 nTimestamp;    // +0x138
 };
 
 // 0x00000001409F5190
-void sub_00000001409F5190_SetTimestamp(D2UnitStrc* hUnit, unsigned __int64 nTimestamp)
+void sub_00000001409F5190_SetTimestamp(UNIT* hUnit, unsigned __int64 nTimestamp)
 {
 #line 983 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(hUnit);

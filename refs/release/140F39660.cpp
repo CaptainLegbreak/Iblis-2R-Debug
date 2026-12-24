@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 struct D2GameStrc;
 struct D2MonsterDataStrc { char unk0x00[0x1A]; unsigned char nTypeFlag; };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
@@ -34,18 +34,18 @@ struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                      // 0x00
     char unk0x08[0x10 - 0x08];
-    D2UnitStrc* pTarget;                    // 0x10
+    UNIT* pTarget;                    // 0x10
 };
 struct Record_1400670E0 { char unk0x00[0x3C]; unsigned char nFlags; };
 Record_1400670E0* sub_00000001400670E0(unsigned char, int);
-D2UnitStrc* sub_00000001402E3B40(D2GameStrc* pGame, D2UnitStrc* pUnit, int nQuality, int* pItemLevel, void* pItemDrop, int nUnused, int nFlags);
-typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
+UNIT* sub_00000001402E3B40(D2GameStrc* pGame, UNIT* pUnit, int nQuality, int* pItemLevel, void* pItemDrop, int nUnused, int nFlags);
+typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, UNIT* pUnit, void* pData);
 void QUESTS_StateDebug(D2GameStrc* pGame, const char* szMessage);
 
-D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pUnit, SUNIT_IterateCallback pfCallback);   // 0x0000000140DA0340
-int sub_00000001403EEE00(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
+UNIT* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pUnit, SUNIT_IterateCallback pfCallback);   // 0x0000000140DA0340
+int sub_00000001403EEE00(D2GameStrc* pGame, UNIT* pUnit, void* pData);
 
-inline bool IsSpecialMonster(D2UnitStrc* pUnit)
+inline bool IsSpecialMonster(UNIT* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 1)
         return false;
@@ -57,7 +57,7 @@ inline bool IsSpecialMonster(D2UnitStrc* pUnit)
     return false;
 }
 
-inline int IsBossMonster(D2UnitStrc* pUnit)
+inline int IsBossMonster(UNIT* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 1)
         return 0;

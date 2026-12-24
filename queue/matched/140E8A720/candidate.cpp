@@ -3,15 +3,15 @@
 // Runs 0x140436240 with the same arguments, then refills the unit's stamina (stat 10) to its maximum. Written from
 // the disassembly.
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2StatListStrc;
 
-void SKILLS_RemoveStateAndRefreshPassives(unsigned char nDataSet, D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList);   // 0x0000000140BF1460
-int STATLIST_GetMaxStaminaFromUnit(D2UnitStrc* pUnit);   // 0x0000000140916140
-void SetStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140912620
+void SKILLS_RemoveStateAndRefreshPassives(unsigned char nDataSet, UNIT* pUnit, int nState, D2StatListStrc* pStatList);   // 0x0000000140BF1460
+int STATLIST_GetMaxStaminaFromUnit(UNIT* pUnit);   // 0x0000000140916140
+void SetStat(UNIT* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140912620
 
 // 0x0000000140E8A720
-void sub_0000000140E8A720(unsigned char nDataSet, D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList)
+void sub_0000000140E8A720(unsigned char nDataSet, UNIT* pUnit, int nState, D2StatListStrc* pStatList)
 {
     SKILLS_RemoveStateAndRefreshPassives(nDataSet, pUnit, nState, pStatList);
     const int nMaxStamina = STATLIST_GetMaxStaminaFromUnit(pUnit);

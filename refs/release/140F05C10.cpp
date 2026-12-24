@@ -7,7 +7,7 @@
 // totals and one is rolled from the unit's seed; the first forced (+0x25) or zero-cost (+0x14) action is the
 // fallback when nothing else ran.
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2GameStrc;
 
 struct D2SeedStrc
@@ -35,10 +35,10 @@ struct AiPetActionList
     AiPetAction* end() { return pData + nCount; }
 };
 
-struct D2UnitStrc {char prefix[0x28];D2SeedStrc seed;};
+struct UNIT {char prefix[0x28];D2SeedStrc seed;};
 // Actual seed prefix independently proved by submitted4BFBA0.
-inline D2SeedStrc* SeedFor(D2UnitStrc* unit){D2_ASSERT(unit);return &unit->seed;}
-bool RunAction(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg1, void* pArg2, AiPetAction* pAction);   // 0x0000000140F05760
+inline D2SeedStrc* SeedFor(UNIT* unit){D2_ASSERT(unit);return &unit->seed;}
+bool RunAction(D2GameStrc* pGame, UNIT* pUnit, void* pArg1, void* pArg2, AiPetAction* pAction);   // 0x0000000140F05760
 
 inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 {
@@ -60,7 +60,7 @@ inline unsigned int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
 // Inferred ordinary query boundary; selection is pure and execution remains in caller.
 inline AiPetAction* FindWeighted(AiPetActionList* actions,int roll){for(auto p=actions->begin();p!=actions->end();++p){int weight=p->nWeight;if(weight!=(-2147483647-1)&&weight!=2147483647&&roll<=weight)return p;}return nullptr;}
 // 0x0000000140F05C10
-bool sub_0000000140F05C10_PickAction(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg1, void* pArg2, AiPetActionList* pActions)
+bool sub_0000000140F05C10_PickAction(D2GameStrc* pGame, UNIT* pUnit, void* pArg1, void* pArg2, AiPetActionList* pActions)
 {
     AiPetAction* pFallback = nullptr;
     int nTotal = 0;

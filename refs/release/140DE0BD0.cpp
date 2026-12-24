@@ -6,7 +6,7 @@ struct D2GameStrc
     char unk0x00[0x106];
     unsigned char nItemsTxtVersion;         // 0x106
 };
-struct D2UnitStrc;
+struct UNIT;
 struct D2PlayerPetStrc
 {
     char unk0x00[0x4];
@@ -35,9 +35,9 @@ struct D2PlayerDataStrc
 struct D2DynamicPathStrc
 {
     char unk0x00[0x70];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     char unk0x04[0x4];
@@ -74,17 +74,17 @@ inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
 
 struct Record_1401B7560;
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nSkill);   // 0x000000014038E5C0
-void sub_0000000140C9B350(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
+void sub_0000000140C9B350(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
 Record_140316D60* sub_0000000140316D60(unsigned char nVersion, Record_140316D60** ppRecords, int nIndex);
-int sub_00000001403188F0(D2UnitStrc* pPlayer, int nUnitGUID);
+int sub_00000001403188F0(UNIT* pPlayer, int nUnitGUID);
 
-inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* SUNIT_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit)
 {
     sub_0000000140C9B350(pGame, pUnit);
     D2_ASSERT(pUnit);
     D2_ASSERT(pUnit->dwUnitType != 5);
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
-    D2UnitStrc* pTarget = pPath ? pPath->pTargetUnit : nullptr;
+    UNIT* pTarget = pPath ? pPath->pTargetUnit : nullptr;
     return pTarget != pUnit ? pTarget : nullptr;
 }
 
@@ -98,7 +98,7 @@ __forceinline bool DATATBLS_IsPetType(D2GameStrc* pGame, signed char nPetType)
     return nPetType > 0 && nPetType < DATATBLS_GetDataTables(pGame->nItemsTxtVersion)->nPetTypeCount;
 }
 
-inline Record_140316D60* PLAYERPETS_GetPets(D2UnitStrc* pPlayer, int nPetType)
+inline Record_140316D60* PLAYERPETS_GetPets(UNIT* pPlayer, int nPetType)
 {
     D2_ASSERT(pPlayer->dwUnitType == 0);
     if (!pPlayer->pPlayerData)
@@ -118,7 +118,7 @@ inline D2PlayerPetStrc* PLAYERPETS_FindPet(Record_140316D60* pPets, int nUnitGUI
     return nullptr;
 }
 
-inline int PLAYERPETS_HasPet(D2UnitStrc* pPlayer, int nUnitGUID, int nPetType)
+inline int PLAYERPETS_HasPet(UNIT* pPlayer, int nUnitGUID, int nPetType)
 {
     Record_140316D60* pPets = PLAYERPETS_GetPets(pPlayer, nPetType);
     if (!pPets)
@@ -137,12 +137,12 @@ inline int PLAYERPETS_HasPet(D2UnitStrc* pPlayer, int nUnitGUID, int nPetType)
 
 // Whether the unit that a player points at is a pet of theirs, of the skill's pet type when it names one.
 // 0x0000000140DE0BD0
-int sub_0000000140DE0BD0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140DE0BD0(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     D2SkillsTxt* pSkillsTxt = reinterpret_cast<D2SkillsTxt*>(sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId));
     if (!pSkillsTxt)
         return 0;
-    D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
     if (!pTarget)
         return 0;
     if (DATATBLS_IsPetType(pGame, pSkillsTxt->nPetType))

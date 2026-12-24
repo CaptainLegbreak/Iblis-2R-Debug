@@ -9,7 +9,7 @@ struct D2GameStrc
     char unk0x00[0x106];
     unsigned char nItemsTxtVersion;         // 0x106
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char unk0x04[0xD8 - 0x04];
@@ -25,17 +25,17 @@ struct RoomData
     char unk0x00[0x90];
     Level* level;                           // 0x90
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
     char unk0x00[0x18];
     RoomData* data;                         // 0x18
 };
-D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140BC9360
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-typedef void(*PartyCallback_00000001403B5FD0)(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg);
-unsigned short PartyId(void* pUnkD8, D2UnitStrc* pUnit);
+D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, UNIT* pPlayer);   // 0x0000000140BC9360
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+typedef void(*PartyCallback_00000001403B5FD0)(D2GameStrc* pGame, UNIT* pPlayer, void* pArg);
+unsigned short PartyId(void* pUnkD8, UNIT* pUnit);
 void sub_0000000140D86FF0(D2GameStrc* pGame, unsigned short nPartyId, PartyCallback_00000001403B5FD0 pfCallback, void* pArg);   // 0x0000000140D86FF0
-void sub_00000001403B5F00(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg);
+void sub_00000001403B5F00(D2GameStrc* pGame, UNIT* pPlayer, void* pArg);
 
 // QUESTRECORD_GetQuestState and QUESTRECORD_SetQuestState, inlined across files by LTCG.
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
@@ -56,13 +56,13 @@ void sub_0000000140281390(D2BitBufferStrc* pQuestFlags, int nQuest);
 // Quest 12: for a player in level 74 with neither of the first two states set, sets states 13, 1 and 0, updates
 // the quest, sets states 8 and 7, then runs 0x1403B5F00 for every member of the player's party.
 // 0x0000000140EA9E90
-int sub_0000000140EA9E90(D2GameStrc* pGame, D2UnitStrc* pPlayer)
+int sub_0000000140EA9E90(D2GameStrc* pGame, UNIT* pPlayer)
 {
     D2BitBufferStrc* pQuestFlags = sub_0000000140BC9360(pGame, pPlayer);
     D2_ASSERT(pQuestFlags);
     if (QUESTRECORD_GetQuestState(pQuestFlags, 12, 0) || QUESTRECORD_GetQuestState(pQuestFlags, 12, 1))
         return 0;
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pPlayer);
+    ROOM* pRoom = UNITS_GetRoom(pPlayer);
     if (!pRoom || pRoom->data->level->id != 74)
         return 0;
     QUESTRECORD_SetQuestState(pQuestFlags, 12, 13);

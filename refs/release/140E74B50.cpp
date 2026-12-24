@@ -6,7 +6,7 @@
 typedef unsigned char uint8_t;
 
 struct D2GameStrc;
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
@@ -43,9 +43,9 @@ struct D2DataTablesSlotStrc
 };
 extern D2DataTablesSlotStrc g_aDataTables[4];
 
-void sub_0000000140912380(D2UnitStrc* pUnit, int nState, int nOn);   // 0x0000000140912380
+void sub_0000000140912380(UNIT* pUnit, int nState, int nOn);   // 0x0000000140912380
 Record_1401B7560* sub_000000014038E5C0(uint8_t nVersion, int nId);   // 0x000000014038E5C0
-void* sub_00000001403E47F0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nId, int nFlag, int nValue);
+void* sub_00000001403E47F0(D2GameStrc* pGame, UNIT* pUnit, int nId, int nFlag, int nValue);
 
 inline D2DataTablesStrc* Tables_140418C00(uint8_t nVersion)
 {
@@ -53,7 +53,7 @@ inline D2DataTablesStrc* Tables_140418C00(uint8_t nVersion)
     return g_aDataTables[nVersion].pDataTables;
 }
 
-inline bool UNITS_IsDead(D2UnitStrc* pUnit)
+inline bool UNITS_IsDead(UNIT* pUnit)
 {
     if (!pUnit || (pUnit->dwFlagEx & 0x10000))
         return true;
@@ -69,16 +69,16 @@ inline bool UNITS_IsDead(D2UnitStrc* pUnit)
         return false;
     }
 }
-inline D2GameStrc* UNITS_GetGame(D2UnitStrc* pUnit)
+inline D2GameStrc* UNITS_GetGame(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     return pUnit->pUnkD8;
 }
 
 // 0x0000000140E74B50
-void sub_0000000140E74B50(uint8_t nVersion, D2UnitStrc* pUnit, int nState, D2StatListStrc* pSource)
+void sub_0000000140E74B50(uint8_t nVersion, UNIT* pUnit, int nState, D2StatListStrc* pSource)
 {
-    sub_0000000140912380((D2UnitStrc*)pUnit, nState, 0);
+    sub_0000000140912380((UNIT*)pUnit, nState, 0);
     int nFlag = 1;
     int nOverlay = 0x227;
     if (pSource)

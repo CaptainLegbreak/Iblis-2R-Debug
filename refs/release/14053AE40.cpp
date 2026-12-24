@@ -9,7 +9,7 @@ struct D2ItemDataStrc
     unsigned int dwItemFlags;               // 0x18
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char unk0x04[0x10 - 0x04];
@@ -50,10 +50,10 @@ struct Request_1400F55C0
 extern int g_000000014189D3E0;
 extern int g_000000014189D3E4;
 
-void sub_00000001400C7080(D2UnitStrc* pUnit, unsigned int nLayer, int nFlags, int nX, int nY, int nUnused);
+void sub_00000001400C7080(UNIT* pUnit, unsigned int nLayer, int nFlags, int nX, int nY, int nUnused);
 int sub_00000001405F5A40(void* p0, Request_1400F55C0* pRequest, void* pResult, int nIndex);   // 0x00000001405F5A40
-int sub_0000000140A426B0(D2UnitStrc* unit);   // 0x0000000140A426B0
-void* sub_0000000140A49020(D2UnitStrc* pPlayer, D2UnitStrc* pItem, unsigned char* pColor, int nTransType);   // 0x0000000140A49020
+int sub_0000000140A426B0(UNIT* unit);   // 0x0000000140A426B0
+void* sub_0000000140A49020(UNIT* pPlayer, UNIT* pItem, unsigned char* pColor, int nTransType);   // 0x0000000140A49020
 void sub_00000001404B84B0(Request_1400F55C0* pRequest, int nX, int nY, unsigned int nUnused, int nDrawMode, void* pPalette);
 int sub_0000000140C222E0(Request_1400F55C0* pRequest, void* p1, int n2);
 
@@ -81,7 +81,7 @@ inline int GFXUTIL_IsCelOnScreen(D2CelStrc* pCel, int nX, int nY, int bFlag)
     return nBottom + nHeight >= 0;
 }
 
-inline unsigned int ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag)
+inline unsigned int ITEMS_CheckItemFlag(UNIT* pItem, unsigned int dwFlag)
 {
     if (pItem->dwUnitType == 4 && pItem->pItemData)
         return pItem->pItemData->dwItemFlags & dwFlag;
@@ -89,7 +89,7 @@ inline unsigned int ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag)
 }
 
 // 0x000000014053AE40
-bool GFX_DrawItemCel(D2UnitStrc* pItem, int nX, int nY, bool bCentered)
+bool GFX_DrawItemCel(UNIT* pItem, int nX, int nY, bool bCentered)
 {
     if (!pItem || pItem->dwUnitType != 4)
         return false;

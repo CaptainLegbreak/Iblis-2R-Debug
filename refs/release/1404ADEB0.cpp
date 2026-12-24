@@ -1,5 +1,5 @@
 // Starting point from Iblis-2R, Release 0x140112950 (another build of the same source): right about what the function does, not about Debug's exact form.
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -11,11 +11,11 @@ struct D2UnitStrc
 };
 
 struct Unit;
-int UNITS_GetDistanceToOtherUnit(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2);
+int UNITS_GetDistanceToOtherUnit(UNIT* pUnit1, UNIT* pUnit2);
 
 // Unit-search callback: keeps the closest live target (by the distance helper) that is not the searcher.
 // 0x00000001404ADEB0
-int sub_00000001404ADEB0(D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2UnitStrc** ppBest, int* pnBest)
+int sub_00000001404ADEB0(UNIT* pUnit, UNIT* pTarget, UNIT** ppBest, int* pnBest)
 {
     if (pUnit == pTarget || !pTarget)
         return 0;
@@ -45,7 +45,7 @@ int sub_00000001404ADEB0(D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2UnitStrc** pp
     }
     if (bDead)
         return 0;
-    int nDistance = UNITS_GetDistanceToOtherUnit((D2UnitStrc*)((Unit*)pUnit), (D2UnitStrc*)pTarget);
+    int nDistance = UNITS_GetDistanceToOtherUnit((UNIT*)((Unit*)pUnit), (UNIT*)pTarget);
     if (nDistance < *pnBest)
     {
         *ppBest = pTarget;

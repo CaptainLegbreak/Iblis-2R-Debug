@@ -6,7 +6,7 @@
 // accessors.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2DetailedAssertSite
 {
@@ -25,22 +25,22 @@ struct D2SkillStrc
     int nParam1;                                     // +0x24
 };
 
-D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc* pUnit);   // 0x00000001409F64E0
-int UNITS_GetClientCoordX(const D2UnitStrc* pUnit);   // 0x00000001409F6E70
-int UNITS_GetClientCoordY(const D2UnitStrc* pUnit);   // 0x00000001409F6F10
-void sub_0000000140343300(D2UnitStrc* pUnit, int* pVelocityX, int* pVelocityY);
+D2SkillStrc* UNITS_GetUsedSkill(UNIT* pUnit);   // 0x00000001409F64E0
+int UNITS_GetClientCoordX(const UNIT* pUnit);   // 0x00000001409F6E70
+int UNITS_GetClientCoordY(const UNIT* pUnit);   // 0x00000001409F6F10
+void sub_0000000140343300(UNIT* pUnit, int* pVelocityX, int* pVelocityY);
 int sub_0000000140901D90();
-int UNITS_GetCurrentSequenceFrame(const D2UnitStrc* pUnit);   // 0x00000001409F55C0
-void UNITS_SetCurrentSequenceFrame(D2UnitStrc* pUnit, int nFrame);   // 0x00000001409F5610
-int UNITS_GetPrecisionX(const D2UnitStrc* pUnit);   // 0x00000001409F6BB0
-int UNITS_GetPrecisionY(const D2UnitStrc* pUnit);   // 0x00000001409F6D10
+int UNITS_GetCurrentSequenceFrame(const UNIT* pUnit);   // 0x00000001409F55C0
+void UNITS_SetCurrentSequenceFrame(UNIT* pUnit, int nFrame);   // 0x00000001409F5610
+int UNITS_GetPrecisionX(const UNIT* pUnit);   // 0x00000001409F6BB0
+int UNITS_GetPrecisionY(const UNIT* pUnit);   // 0x00000001409F6D10
 void sub_00000001406BBD30(int nX, int nY, int nUnused, int* pX, int* pY, int nFlags);
 int PLAYER_GetScreenOffsetX();
 int PLAYER_GetScreenOffsetY();
-void sub_0000000140150950(D2UnitStrc* pUnit, int nArg, int nX, int nY, int nArg5, int nArg6);
+void sub_0000000140150950(UNIT* pUnit, int nArg, int nX, int nY, int nArg5, int nArg6);
 
 // 0x000000014072C430
-void SKILLSPAL_DrawMotionTrail(D2UnitStrc* pUnit, int nArg, int bReverse)
+void SKILLSPAL_DrawMotionTrail(UNIT* pUnit, int nArg, int bReverse)
 {
     D2SkillStrc* hSkill = UNITS_GetUsedSkill(pUnit);
     if (!hSkill)

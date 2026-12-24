@@ -8,7 +8,7 @@ typedef unsigned int uint32_t;
 
 struct D2GameStrc;
 
-struct D2UnitStrc
+struct UNIT
 {
     int nUnitType;                          // 0x00
     uint32_t dwClassId;                     // 0x04
@@ -35,13 +35,13 @@ struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                      // 0x00
     char unk0x08[0x10 - 0x08];
-    D2UnitStrc* pTarget;                    // 0x10
+    UNIT* pTarget;                    // 0x10
 };
 
-typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
+typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, UNIT* pUnit, void* pData);
 
-D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, SUNIT_IterateCallback pfCallback);   // 0x0000000140DA0340
-int sub_00000001403F09D0(D2GameStrc* pGame, D2UnitStrc* pPlayer);
+UNIT* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, SUNIT_IterateCallback pfCallback);   // 0x0000000140DA0340
+int sub_00000001403F09D0(D2GameStrc* pGame, UNIT* pPlayer);
 
 // The player visitor sub_00000001403F09D0 is passed to the unit iterator, which calls it with a third argument it
 // does not read.

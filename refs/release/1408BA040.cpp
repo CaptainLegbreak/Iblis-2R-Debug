@@ -21,7 +21,7 @@ struct D2StaticPathStrc
     int nYPos;                              // 0x14
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char pad0x04[0x34];
@@ -40,7 +40,7 @@ struct D2CoordStrc
 
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE };
 
-inline int UNITS_GetXPosition_1401DD1C0(D2UnitStrc* pUnit)
+inline int UNITS_GetXPosition_1401DD1C0(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -56,7 +56,7 @@ inline int UNITS_GetXPosition_1401DD1C0(D2UnitStrc* pUnit)
     }
 }
 
-inline int UNITS_GetYPosition_1401DD1C0(D2UnitStrc* pUnit)
+inline int UNITS_GetYPosition_1401DD1C0(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -71,12 +71,12 @@ inline int UNITS_GetYPosition_1401DD1C0(D2UnitStrc* pUnit)
 
 struct Owner_1401DD1C0
 {
-    D2CoordStrc sub_00000001408BA040(D2UnitStrc* pUnit);
+    D2CoordStrc sub_00000001408BA040(UNIT* pUnit);
 };
 
 // Returns the unit's coordinates (static path for objects, items and tiles; the dynamic path otherwise). `this` is unused.
 // 0x00000001408BA040
-D2CoordStrc Owner_1401DD1C0::sub_00000001408BA040(D2UnitStrc* pUnit)
+D2CoordStrc Owner_1401DD1C0::sub_00000001408BA040(UNIT* pUnit)
 {
     D2CoordStrc tCoords;
     tCoords.nX = UNITS_GetXPosition_1401DD1C0(pUnit);

@@ -13,9 +13,9 @@ struct D2DataTablesSlotStrc;
 struct D2GameStrc;
 struct D2SeedStrc;
 struct D2SkillsTxt;
-struct D2UnitStrc;
+struct UNIT;
 
-typedef int (*CURSECALLBACK)(D2UnitStrc* pUnit, void* pArg);
+typedef int (*CURSECALLBACK)(UNIT* pUnit, void* pArg);
 struct D2GameStrc
 {
     char unk0x00[0x106];
@@ -42,7 +42,7 @@ struct D2DataTables
 struct D2CurseArgStrc
 {
     D2GameStrc* pGame;                      // 0x00
-    D2UnitStrc* pUnit;                      // 0x08
+    UNIT* pUnit;                      // 0x08
     int bResetAi;                           // 0x10
     int bUpdateAnimRate;                    // 0x14
     int nSkillId;                           // 0x18
@@ -63,7 +63,7 @@ struct D2SeedStrc
     unsigned int nHighSeed;                 // 0x04
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     char unk0x00[0x28];
     D2SeedStrc pSeed;                       // 0x28
@@ -80,10 +80,10 @@ struct D2DataTablesSlotStrc
 extern const int gaMonCurseIds[5];
 const D2SkillsTxt* sub_000000014038E5C0(unsigned char nItemsTxtVersion, int nSkill);   // 0x000000014038E5C0
 extern D2DataTablesSlotStrc g_aDataTables[4];
-int sub_0000000140AE7590(unsigned char nItemsTxtVersion, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char nItemsTxtVersion, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
 int sub_000000014024D9C0(unsigned char nItemsTxtVersion, int nLevel, int nSkill);
-int sub_0000000140361D30(D2GameStrc* pGame, int nTargetType, D2UnitStrc* pUnit, int nRange, CURSECALLBACK pfCallback, void* pArg);
-int sub_000000014040F340(D2UnitStrc* pUnit, void* pArg);
+int sub_0000000140361D30(D2GameStrc* pGame, int nTargetType, UNIT* pUnit, int nRange, CURSECALLBACK pfCallback, void* pArg);
+int sub_000000014040F340(UNIT* pUnit, void* pArg);
 
 inline unsigned int SEED_RollRandomNumberInline(D2SeedStrc* pSeed)
 {
@@ -93,7 +93,7 @@ inline unsigned int SEED_RollRandomNumberInline(D2SeedStrc* pSeed)
     return static_cast<unsigned int>(lSeed);
 }
 
-inline D2SeedStrc* UNITS_GetSeed(D2UnitStrc* pUnit)
+inline D2SeedStrc* UNITS_GetSeed(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     return &pUnit->pSeed;
@@ -105,7 +105,7 @@ inline D2DataTables* DATATBLS_GetDataTables(unsigned char nVersion)
     return g_aDataTables[nVersion].pDataTables;
 }
 
-inline void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bSet)
+inline void UNITS_SetUnitFlag40(UNIT* pUnit, int bSet)
 {
     D2_ASSERT(pUnit);
         unsigned int dwFlagEx = pUnit->dwFlagEx;
@@ -116,7 +116,7 @@ inline void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bSet)
 }
 
 // 0x0000000140E62BA0
-int SKILLS_SrvDo112_MonCurseCast(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo112_MonCurseCast(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const int nIndex = SEED_RollRandomNumberInline(UNITS_GetSeed(pUnit)) % 5;
     const int nCurseSkillId = gaMonCurseIds[nIndex];

@@ -13,7 +13,7 @@ struct Record_140214DE0
     char unk0x94[0x1C0 - 0x94];
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     uint32_t dwClassId;                     // 0x04
@@ -26,7 +26,7 @@ Record_140214DE0* sub_0000000140214DE0(uint8_t nVersion, uint32_t nIndex);
 // Returns the item's record value at 0x90, or the one at 0x80 when that is zero. Asserts on a
 // missing item, a unit that is not an item, or a missing record.
 // 0x0000000140A41E30
-int sub_0000000140A41E30(D2UnitStrc* pItem)
+int sub_0000000140A41E30(UNIT* pItem)
 {
 #line 1796 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     D2_ASSERT(hItem);

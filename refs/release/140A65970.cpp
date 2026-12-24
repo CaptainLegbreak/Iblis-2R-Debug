@@ -2,8 +2,8 @@
 // 0x0000000140A65970 Source/D2Common/Path/Step.cpp
 // Fixed-point path coordinates and room/flag conventions follow D2MOO (MIT); offsets are x64.
 
-struct D2UnitStrc;
-struct D2ActiveRoomStrc;
+struct UNIT;
+struct ROOM;
 
 struct D2PreciseCoords
 {
@@ -17,16 +17,16 @@ struct D2DynamicPathStrc
 {
     D2PreciseCoords tGameCoords;
     unsigned char pad0008[0x18];
-    D2ActiveRoomStrc* pRoom;
+    ROOM* pRoom;
     unsigned char pad0028[0x20];
     unsigned int dwFlags;
 };
 
-D2DynamicPathStrc* sub_00000001409F41F0(D2UnitStrc* pUnit); // 0x00000001409F41F0
-void sub_00000001403818E0(D2DynamicPathStrc* pPath, D2PreciseCoords tCoords, D2ActiveRoomStrc* pRoom);
+D2DynamicPathStrc* sub_00000001409F41F0(UNIT* pUnit); // 0x00000001409F41F0
+void sub_00000001403818E0(D2DynamicPathStrc* pPath, D2PreciseCoords tCoords, ROOM* pRoom);
 
 // 0x0000000140A65970
-void sub_0000000140A65970_CopyPathPosition(D2UnitStrc* pUnit, D2UnitStrc* pTarget)
+void sub_0000000140A65970_CopyPathPosition(UNIT* pUnit, UNIT* pTarget)
 {
     D2DynamicPathStrc* const pPath = sub_00000001409F41F0(pUnit);
     const D2DynamicPathStrc* const pTargetPath = sub_00000001409F41F0(pTarget);

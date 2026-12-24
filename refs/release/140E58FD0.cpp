@@ -6,7 +6,7 @@
 // ends the state when nothing is left.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2StatListStrc;
 
 struct D2GameStrc
@@ -36,13 +36,13 @@ struct D2DamageStrc
 
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
 int sub_00000001402141A0(unsigned char nDataSet);
-D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc* pUnit, int nState);   // 0x0000000140911C30
+D2StatListStrc* STATLIST_GetStatListFromUnitAndState(UNIT* pUnit, int nState);   // 0x0000000140911C30
 int sub_00000001402141E0(unsigned char nDataSet);
 int STATLIST_GetStatValue(unsigned char nDataFlag, D2StatListStrc* pStatList, int nStatId, unsigned short nLayer);   // 0x00000001409162E0
 void STATLIST_SetStatIfListIsValid(unsigned char nDataSet, D2StatListStrc* pStatList, int nStatId, int nValue, unsigned short nLayer);
-void sub_00000001403355A0(D2UnitStrc*, int, int);
-void STATES_ToggleState(D2UnitStrc* pUnit, int nState, int bSet);   // 0x00000001409D1BD0
-int sub_00000001409160B0_Forward(D2UnitStrc* pUnit, void* pArg);   // 0x00000001409160B0
+void sub_00000001403355A0(UNIT*, int, int);
+void STATES_ToggleState(UNIT* pUnit, int nState, int bSet);   // 0x00000001409D1BD0
+int sub_00000001409160B0_Forward(UNIT* pUnit, void* pArg);   // 0x00000001409160B0
 void sub_00000001402F4180(unsigned char nDataFlag, D2StatListStrc* pStatList);
 
 static __forceinline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
@@ -75,7 +75,7 @@ static __forceinline int SKILLS_SubtractAbsorbedDamage(int* ptData, int nAbsorb)
 }
 
 // 0x0000000140E58FD0
-int SKILLS_EventFunc25_AbsorbElementalDamage(D2GameStrc* pGame, int nEvent, D2UnitStrc* hUnit, D2UnitStrc* pUnit, D2DamageStrc* ptData, int nSkillId, int nSkillLevel)
+int SKILLS_EventFunc25_AbsorbElementalDamage(D2GameStrc* pGame, int nEvent, UNIT* hUnit, UNIT* pUnit, D2DamageStrc* ptData, int nSkillId, int nSkillLevel)
 {
 #line 1422 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillDruid.cpp"
     D2_ASSERT(hUnit);

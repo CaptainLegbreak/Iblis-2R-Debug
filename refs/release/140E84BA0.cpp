@@ -11,14 +11,14 @@ struct D2GameStrc
     int dwGameFrame;                                 // +0x170
 };
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2SeedStrc;
 
 struct D2ObjOperateFnStrc
 {
     D2GameStrc* pGame;                               // +0x00
-    D2UnitStrc* hObject;                             // +0x08
-    D2UnitStrc* hPlayer;                             // +0x10
+    UNIT* hObject;                             // +0x08
+    UNIT* hPlayer;                             // +0x10
     D2SeedStrc* pSeed;                               // +0x18
     int nObjectIdx;                                  // +0x20
 };
@@ -40,11 +40,11 @@ struct D2DetailedAssertSite
 
 bool D2_ReportDetailedAssert(D2DetailedAssertSite* pSite);   // 0x0000000140335770
 
-unsigned int UNITS_GetUnitMode(const D2UnitStrc* pUnit);   // 0x00000001409F3EF0
-void UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode);   // 0x00000001409F82D0
+unsigned int UNITS_GetUnitMode(const UNIT* pUnit);   // 0x00000001409F3EF0
+void UNITS_ChangeAnimMode(UNIT* pUnit, int nMode);   // 0x00000001409F82D0
 void sub_0000000140593AB0(D2ObjOperateFnStrc* pOp);
 const D2ObjectsTxt* DATATBLS_GetObjectsTxtRecord(unsigned char nDataFlag, int nObjectId);
-void EVENT_SetEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, int nExpireFrame, int nCustomId, int nCustomParam, int nUnk);   // 0x0000000140C945D0
+void EVENT_SetEvent(D2GameStrc* pGame, UNIT* pUnit, int nEventType, int nExpireFrame, int nCustomId, int nCustomParam, int nUnk);   // 0x0000000140C945D0
 
 // 0x0000000140E84BA0
 int OBJECTS_OperateFunction07_ExplodingBarrel(D2ObjOperateFnStrc* pOp, int nOperate)

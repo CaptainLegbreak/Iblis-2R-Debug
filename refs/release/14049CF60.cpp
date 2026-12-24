@@ -5,7 +5,7 @@
 // marks the unit (+0xB9) and has no ping-based tolerance any more.
 #include "D2Assert.h"
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 
@@ -47,9 +47,9 @@ extern D2DrlgActStrc* gpGlobal_007A0634;   // 0x0000000149D2BA98
 
 int sub_0000000140367E00_GetLocalPlayerId();   // 0x0000000140367E00
 D2UnitStrc* sub_000000014039CEC0_GetPlayer(int nUnitId);   // 0x000000014039CEC0
-void sub_00000001400FDF60(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY);
+void sub_00000001400FDF60(D2UnitStrc* pUnit, ROOM* pRoom, int nX, int nY);
 int sub_0000000140195750(D2UnitStrc* pUnit, int nX, int nY);
-D2ActiveRoomStrc* DUNGEON_FindRoomBySubtileCoordinates(D2DrlgActStrc* pAct, int nX, int nY);
+ROOM* DUNGEON_FindRoomBySubtileCoordinates(D2DrlgActStrc* pAct, int nX, int nY);
 void DUNGEON_GameSubtileToClientCoords(int* pX, int* pY);
 int sub_00000001403412C0(int nX1, int nY1, int nX2, int nY2);
 int PATH_GetXPosition(D2DynamicPathStrc* pPath);
@@ -58,11 +58,11 @@ unsigned int UNITS_GetUnitMode(const D2UnitStrc* pUnit);   // 0x00000001409F3EF0
 D2DynamicPathStrc* sub_00000001409F41F0(D2UnitStrc* pUnit);   // 0x00000001409F41F0
 int UNITS_GetClientCoordX(const D2UnitStrc* pUnit);   // 0x00000001409F6E70
 int UNITS_GetClientCoordY(const D2UnitStrc* pUnit);   // 0x00000001409F6F10
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
+ROOM* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+int UnitGetType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
 int sub_00000001409F67C0(D2UnitStrc* pUnit);   // 0x00000001409F67C0
-void sub_00000001403817C0(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY);
-D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140A80530
+void sub_00000001403817C0(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, ROOM* pRoom, int nX, int nY);
+ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM* pRoom, int nX, int nY);   // 0x0000000140A80530
 
 inline int UNITS_GetClientX(const D2UnitStrc* pUnit)
 {
@@ -96,7 +96,7 @@ inline int UNITS_GetClientY(const D2UnitStrc* pUnit)
 // 0x000000014049CF60
 void UNITMODE_SetPosition(D2UnitStrc* pUnit, unsigned short nX, unsigned short nY, int nMode, int nTargetX, int nTargetY)
 {
-    const int nUnitType = UNITS_GetUnitType(pUnit);
+    const int nUnitType = UnitGetType(pUnit);
     if (!(nUnitType == 0 || nUnitType == 1))
     {
         if ([](...) -> bool
@@ -126,7 +126,7 @@ void UNITMODE_SetPosition(D2UnitStrc* pUnit, unsigned short nX, unsigned short n
         return;
     }
 
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    ROOM* pRoom = UNITS_GetRoom(pUnit);
     int bWarp = 0;
     const int nCurX = UNITS_GetClientX(pUnit);
     const int nCurY = UNITS_GetClientY(pUnit);
@@ -204,7 +204,7 @@ void UNITMODE_SetPosition(D2UnitStrc* pUnit, unsigned short nX, unsigned short n
         }
     }
 
-    D2ActiveRoomStrc* pNewRoom = COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY);
+    ROOM* pNewRoom = COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY);
     if (!pNewRoom)
     {
         pNewRoom = DUNGEON_FindRoomBySubtileCoordinates(gpGlobal_007A0634, nX, nY);

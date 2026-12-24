@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x14011B9D0 (another build of the same source): right about what the function does, not about Debug's exact form.
 // argument 5 of sub_000000014024CFD0 (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 // The unit's class id as it is drawn: for a player, the callee may substitute it (with the type and mode).
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                 // +0x00
     unsigned int dwClassId;         // +0x04
@@ -13,10 +13,10 @@ struct D2UnitStrc
     int n58;                        // +0x58
 };
 
-void sub_000000014024CFD0(D2UnitStrc* pUnit, int* pType, int* pClassId, int* pMode, int nUnused);
+void sub_000000014024CFD0(UNIT* pUnit, int* pType, int* pClassId, int* pMode, int nUnused);
 
 // 0x00000001404B2DA0
-int sub_00000001404B2DA0(D2UnitStrc* pUnit)
+int sub_00000001404B2DA0(UNIT* pUnit)
 {
     if (pUnit)
     {

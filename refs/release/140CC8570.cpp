@@ -39,7 +39,7 @@ struct D2SeedStrc
     unsigned int nHighSeed;                 // 0x04
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char _unk0x04[0x28 - 0x04];
@@ -52,7 +52,7 @@ struct D2UnitStrc
     };
 };
 
-int sub_00000001403D4A30(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nMode, int nX, int nY, unsigned char bStep, unsigned short nFlags);
+int sub_00000001403D4A30(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, int nMode, int nX, int nY, unsigned char bStep, unsigned short nFlags);
 
 // The helpers defined inline have no call here: the link inlined them (bodies after Iblis-Codex).
 inline int PATH_GetXPosition(D2DynamicPathStrc* pPath)
@@ -67,7 +67,7 @@ inline int PATH_GetYPosition(D2DynamicPathStrc* pPath)
     return pPath->wPosY;
 }
 
-inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+inline int UNITS_GetXPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -84,7 +84,7 @@ inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
     }
 }
 
-inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+inline int UNITS_GetYPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -125,7 +125,7 @@ inline unsigned int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
 // Walks a unit to a random point at nMaxDistance from where it stands.
 // After Iblis-Codex's AITACTICS_WalkCloseToUnit.
 // 0x0000000140CC8570
-int AITACTICS_WalkCloseToUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nMaxDistance)
+int AITACTICS_WalkCloseToUnit(D2GameStrc* pGame, UNIT* pUnit, unsigned char nMaxDistance)
 {
     const int nTargetX = UNITS_GetXPosition(pUnit);
     const int nTargetY = UNITS_GetYPosition(pUnit);

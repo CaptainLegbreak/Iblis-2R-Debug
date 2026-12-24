@@ -25,7 +25,7 @@ struct D2AnimDataStrc
     char unk0x00[0x10];
     unsigned char aFrameFlags[144];         // 0x10
 };
-struct D2UnitStrc
+struct UNIT
 {
     char unk0x000[0x40];
     D2AnimSeqFrameStrc* pAnimSeq;           // 0x040
@@ -44,9 +44,9 @@ struct D2UnitStrc
 };
 
 void sub_00000001402EB5B0(D2GameStrc* pGame, UnitEvent* pEvent);
-void EVENT_ScheduleTimer(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pArg, int nEvent, int a7, int a8);
+void EVENT_ScheduleTimer(D2GameStrc* pGame, UNIT* pUnit, int nType, unsigned int nFrame, void* pArg, int nEvent, int a7, int a8);
 
-inline void RemoveEvents(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType)
+inline void RemoveEvents(D2GameStrc* pGame, UNIT* pUnit, int nType)
 {
     UnitEvent* pNext;
     for (UnitEvent* pEvent = pUnit->pLinkedUnits; pEvent; pEvent = pNext)
@@ -57,13 +57,13 @@ inline void RemoveEvents(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType)
     }
 }
 
-inline D2AnimSeqFrameStrc* GetAnimSeqFrame(D2UnitStrc* pUnit, int nPosition)
+inline D2AnimSeqFrameStrc* GetAnimSeqFrame(UNIT* pUnit, int nPosition)
 {
     return &pUnit->pAnimSeq[nPosition >> 8];
 }
 
 // 0x0000000140C9C9D0
-void sub_0000000140C9C9D0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nPosition, int nCounter)
+void sub_0000000140C9C9D0(D2GameStrc* pGame, UNIT* pUnit, int nPosition, int nCounter)
 {
     int nGameFrame = pGame->nGameFrame;
     if (pUnit)

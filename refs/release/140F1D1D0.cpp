@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x1403D2350 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2QuestDataStrc;
 struct Inventory;
 struct D2ClientStrc;
@@ -29,7 +29,7 @@ struct D2PlayerDataStrc
     char p000[0xF0];
     D2ClientStrc* pClient;                  // 0x0F0
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -44,8 +44,8 @@ struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                      // 0x000
     char p008[0x8];
-    D2UnitStrc* pTarget;                    // 0x010
-    D2UnitStrc* pPlayer;                    // 0x018
+    UNIT* pTarget;                    // 0x010
+    UNIT* pPlayer;                    // 0x018
     char p020[0x8];
     unsigned short nNPCNo;                  // 0x028
     char p02A[0x6];
@@ -76,9 +76,9 @@ struct D2QuestDataStrc
     void (*pfSeqFilter)(D2QuestDataStrc* pQuestData);// 0x308
     D2QuestDataStrc* pNext;                 // 0x310
 };
-using UnitCallback = int (*)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
+using UnitCallback = int (*)(D2GameStrc* pGame, UNIT* pUnit, void* pArg);
 
-D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140BC9360
+D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, UNIT* pPlayer);   // 0x0000000140BC9360
 struct QuestGame_14031BB80;
 void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);
 void FormatText_140093210(char* szBuffer, const char* szFormat, ...);
@@ -99,11 +99,11 @@ __forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
     QUESTS_StateDebug(pQuestData->pGame, szMessage);
 }
 void sub_000000014031C510(D2QuestDataStrc* pQuestData, int nState, void* pArg, UnitCallback pfnCallback, char nIterate);
-D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback pfnCallback);   // 0x0000000140DA0340
-void sub_0000000140320230(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pTarget);
+UNIT* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback pfnCallback);   // 0x0000000140DA0340
+void sub_0000000140320230(D2GameStrc* pGame, UNIT* pPlayer, UNIT* pTarget);
 void sub_00000001403130A0(D2ClientStrc* pClient, void* pUnused, unsigned char nType, unsigned int nId, D2BitBufferStrc* pQuestFlags);
-int sub_0000000140F1D0D0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140F1D0D0
-int sub_00000001403D21B0(D2GameStrc* pGame, D2UnitStrc* pUnit);
+int sub_0000000140F1D0D0(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140F1D0D0
+int sub_00000001403D21B0(D2GameStrc* pGame, UNIT* pUnit);
 
 
 const unsigned int g_dwBitMasks[32] =
@@ -152,21 +152,21 @@ inline void QUESTS_SetGlobalState(D2GameStrc* pGame, int nQuest, int nState)
     QUESTRECORD_SetQuestState(pGame->pQuestControl->pQuestFlags, nQuest, nState);
 }
 
-inline D2ClientStrc* UNITS_GetClient(D2UnitStrc* pUnit)
+inline D2ClientStrc* UNITS_GetClient(UNIT* pUnit)
 {
     if (pUnit && pUnit->dwUnitType == 0)
         return pUnit->pPlayerData->pClient;
     return nullptr;
 }
 
-inline void QUESTS_UpdatePlayerFlags(D2GameStrc* pGame, D2UnitStrc* pPlayer)
+inline void QUESTS_UpdatePlayerFlags(D2GameStrc* pGame, UNIT* pPlayer)
 {
     D2BitBufferStrc* pQuestFlags = sub_0000000140BC9360(pGame, pPlayer);
     // the second argument is never read and the link removed it, so its value here is not known
     sub_00000001403130A0(UNITS_GetClient(pPlayer), nullptr, 6, 0, pQuestFlags);
 }
 
-inline unsigned int UNITS_GetUnitId(D2UnitStrc* pUnit)
+inline unsigned int UNITS_GetUnitId(UNIT* pUnit)
 {
     unsigned int nId = -1;
     if (pUnit)

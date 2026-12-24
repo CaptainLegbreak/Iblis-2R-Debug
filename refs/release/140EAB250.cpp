@@ -1,10 +1,10 @@
 // Starting point from Iblis-2R, Release 0x1403B7B40 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2QuestDataStrc;
 struct Inventory;
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2DynamicPathStrc;
 struct D2StaticPathStrc;
 struct StatRecord;
@@ -36,7 +36,7 @@ struct D2PlayerDataStrc
     char p000[0xF0];
     D2ClientStrc* pClient;                  // 0x0F0
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -54,8 +54,8 @@ struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                      // 0x000
     char p008[0x8];
-    D2UnitStrc* pTarget;                    // 0x010
-    D2UnitStrc* pPlayer;                    // 0x018
+    UNIT* pTarget;                    // 0x010
+    UNIT* pPlayer;                    // 0x018
     char p020[0x8];
     D2TextHeaderStrc* pTextControl;         // 0x028
 };
@@ -92,7 +92,7 @@ struct D2QuestDataStrc
     D2QuestDataStrc* pNext;                 // 0x310
 };
 
-D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140BC9360
+D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, UNIT* pPlayer);   // 0x0000000140BC9360
 int sub_0000000140B3BAC0(D2BitBufferStrc* pQuestFlags, int nQuest, int nState);   // 0x0000000140B3BAC0
 void QUESTS_InitScrollTextChain(D2QuestDataStrc* pQuestData, D2TextHeaderStrc* pTextControl, unsigned short nNpcId, int nIndex);   // 0x0000000140D9F560
 extern const int g_0000000141573188[];
@@ -119,14 +119,14 @@ inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, i
     return (pQuestFlags->pBuffer[nBit >> 3] & g_dwBitMasks[nBit & 7]) != 0;
 }
 
-inline unsigned int UNITS_GetUnitId(D2UnitStrc* pUnit)
+inline unsigned int UNITS_GetUnitId(UNIT* pUnit)
 {
     if (!pUnit)
         return -1;
     return pUnit->id;
 }
 
-inline unsigned int UNITS_GetClassId(D2UnitStrc* pUnit)
+inline unsigned int UNITS_GetClassId(UNIT* pUnit)
 {
     if (!pUnit)
         return -1;

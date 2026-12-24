@@ -3,8 +3,8 @@
 // 0x0000000140E20690  D2Game\src\Skills\SkillSor.cpp
 // From Iblis-Codex's SKILLS_SrvDo027_Teleport (1.14d 0x005CA360); offsets from the D2R disassembly.
 
-struct D2ActiveRoomStrc;
-struct D2UnitStrc;
+struct ROOM;
+struct UNIT;
 
 struct Game
 {
@@ -18,8 +18,8 @@ struct Record14029FB60
     unsigned char nTeleport;            // +0x0E
 };
 
-int D2GAME_GetXAndYFromTargetUnit(Game* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+int D2GAME_GetXAndYFromTargetUnit(Game* pGame, UNIT* pUnit, int* pX, int* pY);
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
 // The level id (+0x1F8 of the level) of the room's level (+0x90). Names from D2MOO.
 
 struct D2DrlgLevelStrc
@@ -43,7 +43,7 @@ inline int DRLGROOM_GetLevelId(D2DrlgRoomStrc* data)
 // and D2MOO; x64 offset of data taken from the disassembly.
 struct D2DrlgRoomStrc;
 
-struct D2ActiveRoomStrc
+struct ROOM
 {
     void* pUnknown0x00;
     void* pUnknown0x08;
@@ -53,7 +53,7 @@ struct D2ActiveRoomStrc
 
 
 
-inline int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
+inline int DUNGEON_GetLevelIdFromRoom(ROOM* pRoom)
 {
     if (!pRoom)
     {
@@ -65,17 +65,17 @@ inline int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
 
 Record14029FB60* sub_0000000140257E10(unsigned char nDataFlag, int nLevelId);
 // noalias: the link had this function's body and knew that it changes nothing the caller reads
-__declspec(noalias) int sub_000000014023BDE0(D2UnitStrc* pUnit, int nX, int nY, int nMask);
-int Teleport(Game* pGame, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY, int a6, int a7);   // 0x0000000140C9DF60
+__declspec(noalias) int sub_000000014023BDE0(UNIT* pUnit, int nX, int nY, int nMask);
+int Teleport(Game* pGame, UNIT* pUnit, ROOM* pRoom, int nX, int nY, int a6, int a7);   // 0x0000000140C9DF60
 
 // 0x0000000140E20690
-int SKILLS_SrvDo027_Teleport(Game* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo027_Teleport(Game* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     int nTargetY;
     int nTargetX;
     D2GAME_GetXAndYFromTargetUnit(pGame, pUnit, &nTargetX, &nTargetY);
 
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    ROOM* pRoom = UNITS_GetRoom(pUnit);
     if (!pRoom)
     {
         return 0;

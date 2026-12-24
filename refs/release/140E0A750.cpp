@@ -1,16 +1,16 @@
 // Starting point from Iblis-2R, Release 0x1403402A0 (another build of the same source): right about what the function does, not about Debug's exact form.
 // Source-anchored object Init69 NihlathakOutsideTown, full verified93847 unpaired548FD0 and primarya5q3.cpp887.
 #include "D2Assert.h"
-struct D2ActiveRoomStrc;
-struct D2UnitStrc{int type;unsigned cls;int id;};
+struct ROOM;
+struct UNIT{int type;unsigned cls;int id;};
 struct Quest{int id;char u4[0xA4];int leftTown;char uAC[6];unsigned char spawned;char uB3[0xD];int guid;char uC4[0x24C];Quest*prev;};
 struct Control{Quest*last;};
 struct Game{char u0[0x106];unsigned char version;char u107[0x20D1];Control*control;};
-struct Init{Game*game;D2UnitStrc*object;D2ActiveRoomStrc*room;char u18[0x10];int x,y;};
+struct Init{Game*game;UNIT*object;ROOM*room;char u18[0x10];int x,y;};
 struct Tables{char u0[0xF60];int nMonStats;char uF9C[0x1AC];unsigned short nNihlathak;};
 struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[];
-D2UnitStrc* sub_0000000140D8B680(Game*,D2ActiveRoomStrc*,int,int,int,int,short); // 0x0000000140D8B680
+UNIT* sub_0000000140D8B680(Game*,ROOM*,int,int,int,int,short); // 0x0000000140D8B680
 inline Quest* FindQuest(Game*g,int id){auto c=g->control;if(c)for(auto q=c->last;q;q=q->prev)if(q->id==id)return q;return nullptr;}
 inline Tables* DataTables(unsigned char version){D2_ASSERT(version>=1 && version<=3);return g_aDataTables[version].tables;}
 // Actual MonsterTbls.cpp3166 MapSuperUniqueId mode2 adds the dataset MonStats count.

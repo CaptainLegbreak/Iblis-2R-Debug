@@ -6,7 +6,7 @@
 // used skill.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2SkillStrc;
 struct D2SeedStrc
 {
@@ -138,16 +138,16 @@ static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 extern const unsigned int gdwBitMasks[32];
 
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
-D2UnitStrc* SKILLS_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
-unsigned short SUNITDMG_GetResultFlags(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-void SUNITDMG_AllocCombat(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage, unsigned char nSrcDam);   // 0x0000000140C1E5D0
+UNIT* SKILLS_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
+unsigned short SUNITDMG_GetResultFlags(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+void SUNITDMG_AllocCombat(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, D2DamageStrc* pDamage, unsigned char nSrcDam);   // 0x0000000140C1E5D0
 
 
-D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc* pUnit);   // 0x00000001409F64E0
-int sub_00000001403387D0(unsigned char nDataSet, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bElem);
-int sub_0000000140338340(unsigned char nDataSet, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bElem);
-D2SeedStrc* UNITS_GetSeed(D2UnitStrc* pUnit);   // 0x00000001409F4D40
+D2SkillStrc* UNITS_GetUsedSkill(UNIT* pUnit);   // 0x00000001409F64E0
+int sub_00000001403387D0(unsigned char nDataSet, UNIT* pUnit, int nSkillId, int nSkillLevel, int bElem);
+int sub_0000000140338340(unsigned char nDataSet, UNIT* pUnit, int nSkillId, int nSkillLevel, int bElem);
+D2SeedStrc* UNITS_GetSeed(UNIT* pUnit);   // 0x00000001409F4D40
 
 static __forceinline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 {
@@ -167,7 +167,7 @@ static __forceinline unsigned int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed
 }
 
 // 0x0000000140E25D30
-int SKILLS_SrvSt10_LightningStrike(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvSt10_LightningStrike(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* ptSkill = SKILLS_GetSkillsTxtRecord(pGame->nDataSet, nSkillId);
     if (!ptSkill)
@@ -185,7 +185,7 @@ int SKILLS_SrvSt10_LightningStrike(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSk
         return 0;
     }
 
-    D2UnitStrc* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
     if (!pTarget)
     {
         return 1;

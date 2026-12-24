@@ -60,7 +60,7 @@ struct D2PathStrc
     unsigned short nTargetX;                // 0x10
     unsigned short nTargetY;                // 0x12
     char unk0x14[0x70 - 0x14];
-    struct D2UnitStrc* pTargetUnit;         // 0x70
+    struct UNIT* pTargetUnit;         // 0x70
 };
 struct D2SkillListStrc
 {
@@ -68,7 +68,7 @@ struct D2SkillListStrc
     void* pLeftSkill;                       // 0x08
     void* pRightSkill;                      // 0x10
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
@@ -119,7 +119,7 @@ struct D2AiTickParamStrc
 {
     D2AiControlStrc* pAiControl;            // 0x00
     char unk0x08[0x10 - 0x8];
-    D2UnitStrc* pTarget;                    // 0x10
+    UNIT* pTarget;                    // 0x10
     char unk0x18[0x20 - 0x18];
     int nTargetDistance;                    // 0x20
     int bCombat;                            // 0x24
@@ -127,9 +127,9 @@ struct D2AiTickParamStrc
     D2MonStats2Txt* pMonstats2Txt;          // 0x30
     unsigned char nDifficulty;              // 0x38
 };
-void sub_00000001403D47E0(D2GameStrc* game, D2UnitStrc* unit, int delay);
-int sub_00000001403D4A30(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nMode, int nX, int nY, unsigned char bStep, unsigned short nFlags);
-inline void AITACTICS_WalkToTargetUnitWithFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned short nFlags)
+void sub_00000001403D47E0(D2GameStrc* game, UNIT* unit, int delay);
+int sub_00000001403D4A30(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, int nMode, int nX, int nY, unsigned char bStep, unsigned short nFlags);
+inline void AITACTICS_WalkToTargetUnitWithFlags(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, unsigned short nFlags)
 {
     sub_00000001403D4A30(pGame, pUnit, pTarget, 2, 0, 0, 1, nFlags);
 }
@@ -140,7 +140,7 @@ struct D2PathInfoStrc
     int nVelocity;                          // 0x24
     unsigned char nMaxDistance;             // 0x28
 };
-D2UnitStrc* sub_00000001403BC5D0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pContext, void* pfnCallback, int nFlag);
+UNIT* sub_00000001403BC5D0(D2GameStrc* pGame, UNIT* pUnit, void* pContext, void* pfnCallback, int nFlag);
 struct D2DrlgLevelStrc
 {
     char unk0x00[0x1F8];
@@ -151,12 +151,12 @@ struct D2DrlgRoomStrc
     char unk0x00[0x90];
     D2DrlgLevelStrc* pLevel;                // 0x90
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
     char unk0x00[0x18];
     D2DrlgRoomStrc* data;                   // 0x18
 };
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
 struct D2StatListStrc
 {
     char unk0x00[0x1C];
@@ -199,7 +199,7 @@ inline int MONSTERS_ValidateMonsterId(unsigned char nVersion, int nMonsterId)
     const int nRecords = DATATBLS_GetDataTables(nVersion)->nMonStatsTxtRecordCount;
     return nMonsterId >= nRecords ? -1 : nMonsterId;
 }
-inline D2PathInfoStrc* MONSTERS_GetPathInfo(D2UnitStrc* pUnit)
+inline D2PathInfoStrc* MONSTERS_GetPathInfo(UNIT* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 1)
         return nullptr;
@@ -222,7 +222,7 @@ inline void MONSTERMODE_SetVelocityParams(D2PathInfoStrc* pPathInfo, int nPathTy
         pPathInfo->nMaxDistance = nMaxDistance;
     }
 }
-inline void AITACTICS_SetAiParam(D2UnitStrc* pUnit, int nParam, int nValue, unsigned char nArg)
+inline void AITACTICS_SetAiParam(UNIT* pUnit, int nParam, int nValue, unsigned char nArg)
 {
     MONSTERMODE_SetVelocityParams(MONSTERS_GetPathInfo(pUnit), nParam, nValue, nArg);
 }
@@ -233,14 +233,14 @@ inline unsigned int AI_RollSeed(D2SeedStrc* pSeed)
     pSeed->nLowSeed = (unsigned int)nSeed;
     return (unsigned int)nSeed;
 }
-inline unsigned int AI_RollUnitSeed(D2UnitStrc* pUnit)
+inline unsigned int AI_RollUnitSeed(UNIT* pUnit)
 {
     unsigned long long nSeed = pUnit->pSeed.nHighSeed + 0x6AC690C5ull * pUnit->pSeed.nLowSeed;
     pUnit->pSeed.nLowSeed = (unsigned int)nSeed;
     pUnit->pSeed.nHighSeed = (unsigned int)(nSeed >> 32);
     return (unsigned int)nSeed;
 }
-inline int AI_RollPercentage(D2UnitStrc* pUnit)
+inline int AI_RollPercentage(UNIT* pUnit)
 {
     return AI_RollUnitSeed(pUnit) % 100;
 }
@@ -263,12 +263,12 @@ inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuest)
     }
     return nullptr;
 }
-typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
-D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_14032D5F0 pfnCallback);   // 0x0000000140DA0340
+typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, UNIT* pUnit, void* pArg);
+UNIT* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_14032D5F0 pfnCallback);   // 0x0000000140DA0340
 struct D2AiFindArgsStrc
 {
-    D2UnitStrc* pResult;                    // 0x00
-    D2UnitStrc* pSecond;                    // 0x08
+    UNIT* pResult;                    // 0x00
+    UNIT* pSecond;                    // 0x08
     char unk0x10[0x18 - 0x10];
     int nDistance;                          // 0x18
     int nSecondDistance;                    // 0x1C
@@ -285,12 +285,12 @@ struct Record_140180910
     unsigned char nStateFlags;              // 0x12
 };
 Record_140180910* sub_0000000140180910(unsigned char nVersion, int nIndex);
-void sub_0000000140A81DE0(D2UnitStrc* pUnit);   // 0x0000000140A81DE0
+void sub_0000000140A81DE0(UNIT* pUnit);   // 0x0000000140A81DE0
 __forceinline unsigned int* StateBits(D2StatListStrc* pStats)
 {
     return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xAF0);
 }
-__forceinline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
+__forceinline int STATES_CheckState(UNIT* pUnit, int nState)
 {
     if (!pUnit)
         return 0;
@@ -313,13 +313,13 @@ __forceinline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
         return 0;
     }
 }
-inline unsigned char GetVersion(D2UnitStrc* pUnit)
+inline unsigned char GetVersion(UNIT* pUnit)
 {
     if (!pUnit)
         return 0;
     return pUnit->nVersion;
 }
-__forceinline void EnableState(D2UnitStrc* pUnit, int nState)
+__forceinline void EnableState(UNIT* pUnit, int nState)
 {
     if (nState < 0)
         return;
@@ -345,7 +345,7 @@ __forceinline void EnableState(D2UnitStrc* pUnit, int nState)
         sub_0000000140A81DE0(pUnit);
     }
 }
-__forceinline void D2GAME_EVENTS_Delete(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType)
+__forceinline void D2GAME_EVENTS_Delete(D2GameStrc* pGame, UNIT* pUnit, int nType)
 {
     UnitEvent* pEvent = pUnit->pLinkedUnits;
     while (pEvent)
@@ -358,29 +358,29 @@ __forceinline void D2GAME_EVENTS_Delete(D2GameStrc* pGame, D2UnitStrc* pUnit, in
 }
 struct Object_140225C70;
 void sub_0000000140225C70(Object_140225C70* pObject);
-void sub_000000014090CBB0(D2ActiveRoomStrc* pRoom, int nUnitType, int nUnitId);   // 0x000000014090CBB0
-void UNITS_FreeCollisionPath(D2UnitStrc* pUnit);
-void sub_0000000140262690(D2UnitStrc* pUnit);
-void Remove(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C98F80
-inline D2PathStrc* UNITS_GetPath(D2UnitStrc* pUnit)
+void sub_000000014090CBB0(ROOM* pRoom, int nUnitType, int nUnitId);   // 0x000000014090CBB0
+void UNITS_FreeCollisionPath(UNIT* pUnit);
+void sub_0000000140262690(UNIT* pUnit);
+void Remove(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C98F80
+inline D2PathStrc* UNITS_GetPath(UNIT* pUnit)
 {
     D2_ASSERT(pUnit->dwUnitType != 5);
     return pUnit->pPath;
 }
-inline void SUNIT_RemoveUnitFromGame(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline void SUNIT_RemoveUnitFromGame(D2GameStrc* pGame, UNIT* pUnit)
 {
     sub_0000000140225C70(reinterpret_cast<Object_140225C70*>(UNITS_GetPath(pUnit)));
     D2GAME_EVENTS_Delete(pGame, pUnit, 2);
     const int nUnitId = pUnit->dwUnitId;
     const int nUnitType = pUnit->dwUnitType;
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    ROOM* pRoom = UNITS_GetRoom(pUnit);
     sub_000000014090CBB0(pRoom, nUnitType, nUnitId);
     UNITS_FreeCollisionPath(pUnit);
     sub_0000000140262690(pUnit);
     Remove(pGame, pUnit);
 }
-D2UnitStrc* sub_0000000140EF8D80(void*, void* data, D2UnitStrc* unit, struct SearchContext* context);   // 0x0000000140EF8D80
-int UNITS_GetDistanceToOtherUnit(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2);
+UNIT* sub_0000000140EF8D80(void*, void* data, UNIT* unit, struct SearchContext* context);   // 0x0000000140EF8D80
+int UNITS_GetDistanceToOtherUnit(UNIT* pUnit1, UNIT* pUnit2);
 struct D2TxtRecord_0000000140254330
 {
     char gap[0x98];
@@ -388,7 +388,7 @@ struct D2TxtRecord_0000000140254330
     char gapB8[0xB0];
 };
 D2TxtRecord_0000000140254330* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
-int VisitPlayer(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
+int VisitPlayer(D2GameStrc* pGame, UNIT* pUnit, void* pData);
 struct D2Act5Quest6Strc
 {
     char unk0x00[0x86];
@@ -410,13 +410,13 @@ inline void ACT5Q6_OpenWorldStoneChamber(D2GameStrc* pGame)
 
 // AITHINK_Fn138_BaalToStairs: walks to the portal; once there it opens the chamber, turns invisible and leaves the game.
 // 0x0000000140EF2870
-void sub_0000000140EF2870(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
+void sub_0000000140EF2870(D2GameStrc* pGame, UNIT* pUnit, D2AiTickParamStrc* pAiTickParam)
 {
     D2MonStatsTxt* pMonStatsTxt = pAiTickParam->pMonstatsTxt;
     unsigned char nDifficulty = pAiTickParam->nDifficulty;
     D2AiFindArgsStrc tArgs;
     tArgs.nMaxDistance = 25;
-    D2UnitStrc* pTarget = sub_00000001403BC5D0(pGame, pUnit, &tArgs, (void*)sub_0000000140EF8D80, 1);
+    UNIT* pTarget = sub_00000001403BC5D0(pGame, pUnit, &tArgs, (void*)sub_0000000140EF8D80, 1);
     if (pTarget)
     {
         if (UNITS_GetDistanceToOtherUnit(pUnit, pTarget) < pMonStatsTxt->wAiParam[0][nDifficulty])

@@ -5,7 +5,7 @@
 int PATH_GetPrecisionX(const D2DynamicPathStrc* pPath); // 0x0000000140A3EBF0
 
 // 0x00000001409F6BB0
-int UNITS_GetPrecisionX(const D2UnitStrc* ptUnit)
+int UNITS_GetPrecisionX(const UNIT* ptUnit)
 {
 #line 1629 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(ptUnit);

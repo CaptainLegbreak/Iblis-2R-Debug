@@ -2,17 +2,17 @@
 #include <cstdint>
 
 #include "D2Assert.h"
-struct D2UnitStrc { char unknown[0x1BD]; unsigned char tableIndex; };
+struct UNIT { char unknown[0x1BD]; unsigned char tableIndex; };
 struct D2DataTablesStrc { char unknown[0x298]; int nFlagCount; };
 struct D2DataTablesSlotStrc { D2DataTablesStrc* pDataTables; void* pUnused; };
 extern D2DataTablesSlotStrc g_aDataTables[];
 struct Record_1401B7560;
 Record_1401B7560* sub_000000014038E5C0(uint8_t nVersion, int nId);   // 0x000000014038E5C0
-uint32_t sub_0000000140913CA0(D2UnitStrc* pUnit, int nIndex);   // 0x0000000140913CA0
+uint32_t sub_0000000140913CA0(UNIT* pUnit, int nIndex);   // 0x0000000140913CA0
 // non-original: partial record view inferred from observed signed field access.
 struct RecordView_1401B4BA0 { char unknown[0xA0]; short flag; };
 // 0x000000014089DCD0
-int sub_000000014089DCD0(D2UnitStrc* unit,int id) {
+int sub_000000014089DCD0(UNIT* unit,int id) {
  unsigned char version;
  if(!unit) version=0; else version=unit->tableIndex;
  auto record=(RecordView_1401B4BA0*)((void*)sub_000000014038E5C0(version, id));

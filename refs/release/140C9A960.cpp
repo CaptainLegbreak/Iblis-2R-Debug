@@ -35,7 +35,7 @@ void sub_0000000140350B40(D2UnitStrc* pUnit, const char* szFile, int nLine);
 D2DynamicPathStrc* sub_00000001409F41F0(D2UnitStrc* pUnit);   // 0x00000001409F41F0
 unsigned int UNITS_GetUnitMode(const D2UnitStrc* pUnit);   // 0x00000001409F3EF0
 int UNITS_GetUnitClassId(D2UnitStrc* pUnit, const char* szFile, int nLine); // 0x00000001409F3E10
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
+int UnitGetType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
 void sub_000000014034D790(D2UnitStrc* pUnit, int nUnitType, int nClassId, int nMode);
 D2AnimDataRecordStrc* UNITS_GetAnimData(const D2UnitStrc* pUnit);   // 0x00000001409F6000
 
@@ -65,7 +65,7 @@ void SUNIT_InitializeAnimation(D2UnitStrc* ptUnit)
     {
         const int nMode = UNITS_GetUnitMode(ptUnit);
         const int nClassId = UNITS_GetUnitClassId(ptUnit, __FILE__, __LINE__);
-        const int nUnitType = UNITS_GetUnitType(ptUnit);
+        const int nUnitType = UnitGetType(ptUnit);
         sub_000000014034D790(ptUnit, nUnitType, nClassId, nMode);
     }
 

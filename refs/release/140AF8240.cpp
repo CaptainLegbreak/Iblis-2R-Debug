@@ -7,20 +7,20 @@ struct D2MissileDataStrc
     unsigned char pad[0x44];
     int nProjectileField;
 };
-struct D2UnitStrc
+struct UNIT
 {
     unsigned char pad[0x10];
     D2MissileDataStrc* pMissileData;
 };
 
-int UNITS_GetUnitType(D2UnitStrc* pUnit); // 0x00000001409F3CD0
+int UnitGetType(UNIT* pUnit); // 0x00000001409F3CD0
 
 // 0x0000000140AF8240
-void sub_0000000140AF8240(D2UnitStrc* pMissile, int nValue)
+void sub_0000000140AF8240(UNIT* pMissile, int nValue)
 {
 #line 803 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp"
     D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
-    if (pMissile && UNITS_GetUnitType(pMissile) == UNIT_MISSILE)
+    if (pMissile && UnitGetType(pMissile) == UNIT_MISSILE)
     {
         D2MissileDataStrc* ptMissileData = pMissile->pMissileData;
 #line 811 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp"

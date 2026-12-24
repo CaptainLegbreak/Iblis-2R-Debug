@@ -34,7 +34,7 @@ struct D2PathStrc
     unsigned short nTargetX;                // 0x10
     unsigned short nTargetY;                // 0x12
     char unk0x14[0x70 - 0x14];
-    struct D2UnitStrc* pTargetUnit;         // 0x70
+    struct UNIT* pTargetUnit;         // 0x70
 };
 struct D2SkillListStrc
 {
@@ -42,7 +42,7 @@ struct D2SkillListStrc
     void* pLeftSkill;                       // 0x08
     void* pRightSkill;                      // 0x10
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
@@ -98,7 +98,7 @@ struct D2AiTickParamStrc
 {
     D2AiControlStrc* pAiControl;            // 0x00
     char unk0x08[0x10 - 0x8];
-    D2UnitStrc* pTarget;                    // 0x10
+    UNIT* pTarget;                    // 0x10
     char unk0x18[0x20 - 0x18];
     int nTargetDistance;                    // 0x20
     int bCombat;                            // 0x24
@@ -109,8 +109,8 @@ struct D2AiTickParamStrc
 struct ModeChange
 {
     int mode;                               // 0x00
-    D2UnitStrc* unit;                       // 0x08
-    D2UnitStrc* target;                     // 0x10
+    UNIT* unit;                       // 0x08
+    UNIT* target;                     // 0x10
     int x, y;                               // 0x18
     unsigned char direction, event;         // 0x20
     unsigned short pad22;
@@ -119,16 +119,16 @@ struct ModeChange
     unsigned short pad2A;
 };
 struct SlotState_14038CB80;
-void sub_00000001409F6540(D2UnitStrc* pUnit, int nSlot, SlotState_14038CB80* pState);   // 0x00000001409F6540
+void sub_00000001409F6540(UNIT* pUnit, int nSlot, SlotState_14038CB80* pState);   // 0x00000001409F6540
 void D2GAME_ModeChange(D2GameStrc* pGame, ModeChange* pChange, int nFlag);
-__forceinline void AITACTICS_ChangeModeAndTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode, D2UnitStrc* pTargetUnit)
+__forceinline void AITACTICS_ChangeModeAndTargetUnit(D2GameStrc* pGame, UNIT* pUnit, int nMode, UNIT* pTargetUnit)
 {
     ModeChange tModeChange;
     sub_00000001409F6540(pUnit, nMode, (SlotState_14038CB80*)&tModeChange);
     tModeChange.target = pTargetUnit;
     D2GAME_ModeChange(pGame, &tModeChange, 1);
 }
-int sub_00000001403D4A30(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nMode, int nX, int nY, unsigned char bStep, unsigned short nFlags);
+int sub_00000001403D4A30(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, int nMode, int nX, int nY, unsigned char bStep, unsigned short nFlags);
 struct D2PathInfoStrc
 {
     char unk0x00[0x20];
@@ -156,7 +156,7 @@ inline int PATH_GetYPosition(D2PathStrc* pPath)
     D2_ASSERT(pPath);
     return pPath->nYPos;
 }
-__forceinline int CLIENTS_GetUnitX(D2UnitStrc* pUnit)
+__forceinline int CLIENTS_GetUnitX(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -170,7 +170,7 @@ __forceinline int CLIENTS_GetUnitX(D2UnitStrc* pUnit)
         return 0;
     }
 }
-__forceinline int CLIENTS_GetUnitY(D2UnitStrc* pUnit)
+__forceinline int CLIENTS_GetUnitY(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -184,9 +184,9 @@ __forceinline int CLIENTS_GetUnitY(D2UnitStrc* pUnit)
         return 0;
     }
 }
-void sub_00000001403BC5D0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pContext, void* pfnCallback, int nFlag);
-struct D2ActiveRoomStrc;
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+void sub_00000001403BC5D0(D2GameStrc* pGame, UNIT* pUnit, void* pContext, void* pfnCallback, int nFlag);
+struct ROOM;
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 struct UnitEvent
 {
@@ -197,9 +197,9 @@ struct UnitEvent
     UnitEvent* pNext;                       // 0x38
 };
 void sub_00000001402EB5B0(D2GameStrc* pGame, UnitEvent* pEvent);
-int sub_00000001403D5850(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nPathType, int nMove, int nDirection);
-D2UnitStrc* sub_0000000140C99C80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x0000000140C99C80
-inline D2PathInfoStrc* MONSTERS_GetPathInfo(D2UnitStrc* pUnit)
+int sub_00000001403D5850(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, int nPathType, int nMove, int nDirection);
+UNIT* sub_0000000140C99C80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x0000000140C99C80
+inline D2PathInfoStrc* MONSTERS_GetPathInfo(UNIT* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 1)
         return nullptr;
@@ -222,7 +222,7 @@ inline void MONSTERMODE_SetVelocityParams(D2PathInfoStrc* pPathInfo, int nPathTy
         pPathInfo->nMaxDistance = nMaxDistance;
     }
 }
-inline void AITACTICS_SetAiParam(D2UnitStrc* pUnit, int nParam, int nValue, unsigned char nArg)
+inline void AITACTICS_SetAiParam(UNIT* pUnit, int nParam, int nValue, unsigned char nArg)
 {
     MONSTERMODE_SetVelocityParams(MONSTERS_GetPathInfo(pUnit), nParam, nValue, nArg);
 }
@@ -233,16 +233,16 @@ __forceinline unsigned int AI_RollSeed(D2SeedStrc* pSeed)
     pSeed->nLowSeed = (unsigned int)nSeed;
     return (unsigned int)nSeed;
 }
-__forceinline unsigned int AI_RollUnitSeed(D2UnitStrc* pUnit)
+__forceinline unsigned int AI_RollUnitSeed(UNIT* pUnit)
 {
     return AI_RollSeed(&pUnit->pSeed);
 }
-__forceinline int AI_RollPercentage(D2UnitStrc* pUnit)
+__forceinline int AI_RollPercentage(UNIT* pUnit)
 {
     return AI_RollSeed(&pUnit->pSeed) % 100;
 }
 // Walks to the target along one of two kinds of path.
-__forceinline int AITACTICS_WalkToTargetWithRandomPathType(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nNewDistance, int bDeleteEvent)
+__forceinline int AITACTICS_WalkToTargetWithRandomPathType(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, int nNewDistance, int bDeleteEvent)
 {
     int nPathType = 6;
     if ((AI_RollUnitSeed(pUnit) & 0xFF) < 128)
@@ -260,8 +260,8 @@ __forceinline unsigned int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int n
 }
 struct D2AiFindArgsStrc
 {
-    D2UnitStrc* pResult;                    // 0x00
-    D2UnitStrc* pSecond;                    // 0x08
+    UNIT* pResult;                    // 0x00
+    UNIT* pSecond;                    // 0x08
     char unk0x10[0x18 - 0x10];
     int nDistance;                          // 0x18
     int nSecondDistance;                    // 0x1C
@@ -295,16 +295,16 @@ struct D2CoordStrc
     int nX;                                 // 0x00
     int nY;                                 // 0x04
 };
-int sub_000000014044F180(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2AiFindArgsStrc* pArgs);
-void sub_000000014044ECE0(D2GameStrc* pGame, D2UnitStrc* pUnit);
-int AITHINK_TryRestoreGroundCollision(D2GameStrc* pGame, D2UnitStrc* pUnit);
-int sub_0000000140CC3850(D2UnitStrc* pUnit, int nX, int nY);   // 0x0000000140CC3850
-unsigned int sub_0000000140391DF0(D2UnitStrc* pUnit, int nX, int nY);   // 0x0000000140391DF0
-void sub_00000001403D56D0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY);
-D2ActiveRoomStrc* FreeCoordinatesImpl(D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoord, D2CoordStrc* pSource, int nSize, unsigned int nMask, unsigned int nOtherMask, int nStep, int nMaxDistance, int bAdjacent);
-int sub_00000001409F70C0(D2UnitStrc* pUnit);   // 0x00000001409F70C0
-int sub_00000001409F7350(D2UnitStrc* pUnit);   // 0x00000001409F7350
-__forceinline int UNITS_GetUnitSizeX(D2UnitStrc* pUnit)
+int sub_000000014044F180(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, D2AiFindArgsStrc* pArgs);
+void sub_000000014044ECE0(D2GameStrc* pGame, UNIT* pUnit);
+int AITHINK_TryRestoreGroundCollision(D2GameStrc* pGame, UNIT* pUnit);
+int sub_0000000140CC3850(UNIT* pUnit, int nX, int nY);   // 0x0000000140CC3850
+unsigned int sub_0000000140391DF0(UNIT* pUnit, int nX, int nY);   // 0x0000000140391DF0
+void sub_00000001403D56D0(D2GameStrc* pGame, UNIT* pUnit, int nX, int nY);
+ROOM* FreeCoordinatesImpl(ROOM* pRoom, D2CoordStrc* pCoord, D2CoordStrc* pSource, int nSize, unsigned int nMask, unsigned int nOtherMask, int nStep, int nMaxDistance, int bAdjacent);
+int sub_00000001409F70C0(UNIT* pUnit);   // 0x00000001409F70C0
+int sub_00000001409F7350(UNIT* pUnit);   // 0x00000001409F7350
+__forceinline int UNITS_GetUnitSizeX(UNIT* pUnit)
 {
     if (pUnit->cachedType != pUnit->dwUnitType || pUnit->cachedKind != pUnit->dwClassId)
     {
@@ -315,7 +315,7 @@ __forceinline int UNITS_GetUnitSizeX(D2UnitStrc* pUnit)
     }
     return pUnit->width;
 }
-__forceinline int COLLISION_GetFreeCoordinates(D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoord, int nSize, unsigned int nMask, int bAdjacent)
+__forceinline int COLLISION_GetFreeCoordinates(ROOM* pRoom, D2CoordStrc* pCoord, int nSize, unsigned int nMask, int bAdjacent)
 {
     return FreeCoordinatesImpl(pRoom, pCoord, nullptr, nSize, nMask, nMask, 1, 50, bAdjacent) != nullptr;
 }
@@ -323,7 +323,7 @@ __forceinline int SEED_RollMasked(D2SeedStrc* pSeed, unsigned int nMax)
 {
     return AI_RollSeed(pSeed) & (nMax - 1);
 }
-inline D2UnitStrc* AIGENERAL_GetMinionOwner(D2UnitStrc* pUnit)
+inline UNIT* AIGENERAL_GetMinionOwner(UNIT* pUnit)
 {
     if (pUnit->dwUnitType != 1 || !pUnit->pMonsterData)
         return nullptr;
@@ -332,7 +332,7 @@ inline D2UnitStrc* AIGENERAL_GetMinionOwner(D2UnitStrc* pUnit)
         return nullptr;
     return sub_0000000140C99C80(pAiControl->pGame, pAiControl->dwOwnerTypeEx, pAiControl->dwOwnerGUIDEx);
 }
-__forceinline void D2GAME_EVENTS_Delete(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType)
+__forceinline void D2GAME_EVENTS_Delete(D2GameStrc* pGame, UNIT* pUnit, int nType)
 {
     UnitEvent* pEvent = pUnit->pLinkedUnits;
     while (pEvent)
@@ -343,7 +343,7 @@ __forceinline void D2GAME_EVENTS_Delete(D2GameStrc* pGame, D2UnitStrc* pUnit, in
         pEvent = pNext;
     }
 }
-__forceinline void AITACTICS_Idle(D2GameStrc* pGame, D2UnitStrc* pUnit, int nFrames)
+__forceinline void AITACTICS_Idle(D2GameStrc* pGame, UNIT* pUnit, int nFrames)
 {
     D2GAME_EVENTS_Delete(pGame, pUnit, 2);
     EVENT_SetEvent((Game*)pGame, (Unit*)pUnit, 2, pGame->frame + nFrames, 0, 0, 0);
@@ -351,10 +351,10 @@ __forceinline void AITACTICS_Idle(D2GameStrc* pGame, D2UnitStrc* pUnit, int nFra
 
 // AITHINK_Fn023_Vulture: flies off when nothing is near, circles above, comes down to a corpse or a target close by, and strikes.
 // 0x0000000140EBEE40
-void sub_0000000140EBEE40(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
+void sub_0000000140EBEE40(D2GameStrc* pGame, UNIT* pUnit, D2AiTickParamStrc* pAiTickParam)
 {
     const int bCombat = pAiTickParam->bCombat;
-    D2UnitStrc* pTarget = pAiTickParam->pTarget;
+    UNIT* pTarget = pAiTickParam->pTarget;
     D2_ASSERT(pUnit);
     D2AiControlStrc* pAiControl = pAiTickParam->pAiControl;
     D2MonStatsTxt* pMonStatsTxt = pAiTickParam->pMonstatsTxt;

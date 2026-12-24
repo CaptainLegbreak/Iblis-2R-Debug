@@ -30,7 +30,7 @@ struct D2StaticPathStrc
     D2CoordStrc tGameCoords;                           // +0x10
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                                    // +0x00
     unsigned char pad0004[0x38 - 0x04];
@@ -46,7 +46,7 @@ int PATH_GetYPosition(D2DynamicPathStrc* hPath);
 
 
 // 0x00000001409F7650
-void UNITS_GetCoords(D2UnitStrc* ptUnit, D2CoordStrc* pctGamePoint)
+void UNITS_GetCoords(UNIT* ptUnit, D2CoordStrc* pctGamePoint)
 {
 #line 1951 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(ptUnit);

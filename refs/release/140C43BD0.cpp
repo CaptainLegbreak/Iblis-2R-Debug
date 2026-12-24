@@ -7,7 +7,7 @@
 // The inline-storage vector follows the verified AiPetEntryVector (0x1405D83E0).
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct DamageAllocator;
 
 struct DamageAllocatorVTable
@@ -39,9 +39,9 @@ struct D2MissilesTxt
 struct D2MissileStrc
 {
     unsigned int dwFlags;
-    D2UnitStrc* pOwner;
-    D2UnitStrc* pOrigin;
-    D2UnitStrc* pTarget;
+    UNIT* pOwner;
+    UNIT* pOrigin;
+    UNIT* pTarget;
     int nMissile;
     int nX;
     int nY;
@@ -83,22 +83,22 @@ struct D2MissileParamVector
     }
 };
 
-D2UnitStrc* sub_0000000140C99D50_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C99D50
-int UNITS_GetUnitClassId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
+UNIT* sub_0000000140C99D50_GetOwner(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C99D50
+int UNITS_GetUnitClassId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
 const D2MissilesTxt* DATATBLS_GetMissilesTxtRecord(unsigned int nDataSet, int nId);
 struct D2DynamicPathStrc;
-D2DynamicPathStrc* sub_00000001409F41F0(D2UnitStrc* pUnit);   // 0x00000001409F41F0
+D2DynamicPathStrc* sub_00000001409F41F0(UNIT* pUnit);   // 0x00000001409F41F0
 int sub_0000000140639C30_GetMissilesTxtCount(unsigned char nDataSet);   // 0x0000000140639C30
-bool sub_00000001403BE8C0(unsigned char nDataSet, D2UnitStrc* pMissile, D2UnitStrc* pOwner, int nMissile, int nSubMissile, D2MissileParamVector* pParams);
-D2UnitStrc* sub_0000000140DDB8E0(D2GameStrc*, D2MissileStrc*); // 0x0000000140DDB8E0
-int sub_0000000140AF1F60(D2UnitStrc* pMissile);   // 0x0000000140AF1F60
-void sub_00000001403BD8A0(D2UnitStrc* pMissile, int nFrames);
-int sub_0000000140C30D70(D2GameStrc* pGame, D2UnitStrc* pMissile);   // 0x0000000140C30D70
+bool sub_00000001403BE8C0(unsigned char nDataSet, UNIT* pMissile, UNIT* pOwner, int nMissile, int nSubMissile, D2MissileParamVector* pParams);
+UNIT* sub_0000000140DDB8E0(D2GameStrc*, D2MissileStrc*); // 0x0000000140DDB8E0
+int sub_0000000140AF1F60(UNIT* pMissile);   // 0x0000000140AF1F60
+void sub_00000001403BD8A0(UNIT* pMissile, int nFrames);
+int sub_0000000140C30D70(D2GameStrc* pGame, UNIT* pMissile);   // 0x0000000140C30D70
 
 // 0x0000000140C43BD0
-int sub_0000000140C43BD0(D2GameStrc* pGame, D2UnitStrc* pMissile)
+int sub_0000000140C43BD0(D2GameStrc* pGame, UNIT* pMissile)
 {
-    D2UnitStrc* pOwner = sub_0000000140C99D50_GetOwner(pGame, pMissile);
+    UNIT* pOwner = sub_0000000140C99D50_GetOwner(pGame, pMissile);
     if (!pOwner)
     {
         return 2;
@@ -131,7 +131,7 @@ int sub_0000000140C43BD0(D2GameStrc* pGame, D2UnitStrc* pMissile)
         D2MissileStrc* const pEnd = tParams.pData + tParams.nSize;
         for (D2MissileStrc* pParam = tParams.pData; pParam != pEnd; ++pParam)
         {
-            D2UnitStrc* pCreated = sub_0000000140DDB8E0(pGame, pParam);
+            UNIT* pCreated = sub_0000000140DDB8E0(pGame, pParam);
             if (pCreated)
             {
                 sub_00000001403BD8A0(pCreated, sub_0000000140AF1F60(pMissile));

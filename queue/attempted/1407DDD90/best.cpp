@@ -2,10 +2,10 @@
 // at 0x142A98F2C.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
-int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
-extern D2UnitStrc* g_0000000149E8DFC8;   // 0x0000000149E8DFC8
+int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
+extern UNIT* g_0000000149E8DFC8;   // 0x0000000149E8DFC8
 extern int g_0000000149E8E228;   // 0x0000000149E8E228
 
 // 0x00000001407DDD90

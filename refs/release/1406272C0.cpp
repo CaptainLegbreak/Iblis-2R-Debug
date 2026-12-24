@@ -18,7 +18,7 @@ struct D2DrlgRoomStrc
     D2LevelStrc* pLevel;                    // 0x90
 };
 
-struct D2ActiveRoomStrc
+struct ROOM
 {
     char _unk0x00[0x18];
     D2DrlgRoomStrc* data;                   // 0x18
@@ -38,7 +38,7 @@ struct D2DynamicPathStrc
 
 struct D2StaticPathStrc
 {
-    D2ActiveRoomStrc* pRoom;                // 0x00
+    ROOM* pRoom;                // 0x00
     char _unk0x08[0x10 - 0x08];
     int dwPosX;                              // 0x10
     int dwPosY;                              // 0x14
@@ -100,7 +100,7 @@ Record_1400C5F30* sub_00000001403A81B0(unsigned char nVersion, int nId);   // 0x
 int sub_00000001401819F0(Object_00000001401819F0* pObject, Item_00000001401819F0* pItem);
 void sub_0000000140181660(void* pRoot, int nA, int nB, int nMode, int nTag, int (*pfnVisit)(void*, Search_140193010*), Search_140193010* pSearch, int nFlags);
 void sub_0000000140102B50(D2UnitStrc* pMissile, void* pTarget);
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+ROOM* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
 
 inline D2UnitStrc* GetOwner(D2UnitStrc* pUnit)
 {
@@ -215,7 +215,7 @@ int sub_00000001406272C0(D2UnitStrc* pMissile, D2UnitStrc* pTarget)
         return 1;
     }
 
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pMissile);
+    ROOM* pRoom = UNITS_GetRoom(pMissile);
     if (pRoom && DUNGEON_IsTownLevelId(pRoom->data->pLevel->nLevelId))
     {
         return 1;

@@ -8,7 +8,7 @@ struct Room {
     unsigned char reserved[144];
     Level* level;
 };
-struct D2ActiveRoomStrc {
+struct ROOM {
     unsigned char reserved[24];
     Room* data;
 };
@@ -20,7 +20,7 @@ struct Game {
 struct Event {
     Game* game;
     Unit* unit;
-    D2ActiveRoomStrc* room;
+    ROOM* room;
 };
 void sub_00000001409F82D0(Unit*, int); // 0x00000001409F82D0
 void sub_00000001402EC000(Game*, Unit*, int, unsigned int, void*, int, int, int);

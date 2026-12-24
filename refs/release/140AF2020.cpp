@@ -7,19 +7,19 @@ struct D2MissileDataStrc
     unsigned char pad[0x30];
     unsigned char nProjectileField;
 };
-struct D2UnitStrc
+struct UNIT
 {
     unsigned char pad[0x10];
     D2MissileDataStrc* pMissileData;
 };
 
-int UNITS_GetUnitType(D2UnitStrc* pUnit); // 0x00000001409F3CD0
+int UnitGetType(UNIT* pUnit); // 0x00000001409F3CD0
 
 // 0x0000000140AF2020
-void sub_0000000140AF2020(D2UnitStrc* pMissile, unsigned char nValue)
+void sub_0000000140AF2020(UNIT* pMissile, unsigned char nValue)
 {
-    D2_ASSERT(pMissile && UNITS_GetUnitType(pMissile) == UNIT_MISSILE);
-    if (pMissile && UNITS_GetUnitType(pMissile) == UNIT_MISSILE)
+    D2_ASSERT(pMissile && UnitGetType(pMissile) == UNIT_MISSILE);
+    if (pMissile && UnitGetType(pMissile) == UNIT_MISSILE)
     {
         D2MissileDataStrc* pData = pMissile->pMissileData;
         D2_ASSERT(pData);

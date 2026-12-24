@@ -3,7 +3,7 @@
 // and D2MOO; x64 offset of pDrlgRoom taken from the disassembly.
 struct D2DrlgRoomStrc;
 
-struct D2ActiveRoomStrc
+struct ROOM
 {
     void* pUnknown0x00;
     void* pUnknown0x08;
@@ -14,7 +14,7 @@ struct D2ActiveRoomStrc
 int DRLGROOM_GetLevelId(D2DrlgRoomStrc* pDrlgRoom);
 
 // 0x000000014090C630
-int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
+int DUNGEON_GetLevelIdFromRoom(ROOM* pRoom)
 {
     if (!pRoom)
     {

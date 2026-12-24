@@ -5,8 +5,8 @@ struct Unit_14006C8A0;struct Room_14006C8A0;
 Room_14006C8A0*sub_00000001409F3E10(Unit_14006C8A0*); // 0x00000001409F3E10
 // Canonical opaque names retained. Actual Path+70 returnedpointer is consumed
 // as Unit by this source-validated callback, not an original Room identityclaim.
-struct D2UnitStrc;
-int sub_00000001409D7D60(D2UnitStrc*,int); // 0x00000001409D7D60
+struct UNIT;
+int sub_00000001409D7D60(UNIT*,int); // 0x00000001409D7D60
 struct Linked_140067150;
 Linked_140067150* sub_00000001403A83B0(unsigned char nVersion, int nIndex); // 0x00000001403A83B0
 struct Flags_140067150{char gap0[5];unsigned char nFlags;};
@@ -18,4 +18,4 @@ __forceinline int Y(Unit*u){switch(u->type){case 2:case 4:case 5:return u->path-
 // Current extra row corpse-selection flag and signed-lowword class lookup are
 // labelled modern local projections, preserving observed actual accesses.
 // 0x00000001408A9930
-int sub_00000001408A9930(Unit*u,int skillId,int skillLevel){auto skill=Used(u);if(!skill)return 0;auto target=reinterpret_cast<Unit*>(sub_00000001409F3E10(reinterpret_cast<Unit_14006C8A0*>(u)));if(!target)return 0;if(!sub_00000001409D7D60(reinterpret_cast<D2UnitStrc*>(target),0))return 0;if(target->type!=1)return 0;auto record=reinterpret_cast<Flags_140067150*>(sub_00000001403A83B0(target->version,target->cls));if(!Bit(record))return 0;skill->targetX=X(target);skill->targetY=Y(target);skill->targetClass=target->cls;return 1;}
+int sub_00000001408A9930(Unit*u,int skillId,int skillLevel){auto skill=Used(u);if(!skill)return 0;auto target=reinterpret_cast<Unit*>(sub_00000001409F3E10(reinterpret_cast<Unit_14006C8A0*>(u)));if(!target)return 0;if(!sub_00000001409D7D60(reinterpret_cast<UNIT*>(target),0))return 0;if(target->type!=1)return 0;auto record=reinterpret_cast<Flags_140067150*>(sub_00000001403A83B0(target->version,target->cls));if(!Bit(record))return 0;skill->targetX=X(target);skill->targetY=Y(target);skill->targetClass=target->cls;return 1;}

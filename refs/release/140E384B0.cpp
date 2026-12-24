@@ -7,7 +7,7 @@
 // without a target, and inlines the weapon damage roll and DATATBLS_ApplyRatio.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2InventoryStrc;
 
 struct D2GameStrc
@@ -153,19 +153,19 @@ static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 extern const unsigned int gdwBitMasks[32];
 
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
-D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc* pUnit);   // 0x00000001409F64E0
-D2UnitStrc* SKILLS_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
-int SKILLS_GetToHitFactor(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);
-unsigned short SUNITDMG_GetResultFlags(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);
-int sub_000000014044D710(D2UnitStrc* pUnit, int nArg2, int nArg3, int nMinDamage, int nMaxDamage, int nDamagePercent, int nArg7, unsigned char nSrcDam);
-D2UnitStrc* sub_0000000140BE2AC0(D2UnitStrc* pUnit);   // 0x0000000140BE2AC0
-D2InventoryStrc* UNITS_GetInventory(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F4B40
-int sub_0000000140388910(D2UnitStrc* pUnit, D2InventoryStrc* pInventory, int nArg3);
-int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
-D2SeedStrc* UNITS_GetSeed(D2UnitStrc* pUnit);   // 0x00000001409F4D40
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nSkillLevel);   // 0x0000000140AE7590
-int sub_00000001409D7240(unsigned char nDataSet, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nType);   // 0x00000001409D7240
-void SUNITDMG_AllocCombat(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage, unsigned char nSrcDam);   // 0x0000000140C1E5D0
+D2SkillStrc* UNITS_GetUsedSkill(UNIT* pUnit);   // 0x00000001409F64E0
+UNIT* SKILLS_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
+int SKILLS_GetToHitFactor(UNIT* pUnit, int nSkillId, int nSkillLevel);
+unsigned short SUNITDMG_GetResultFlags(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);
+int sub_000000014044D710(UNIT* pUnit, int nArg2, int nArg3, int nMinDamage, int nMaxDamage, int nDamagePercent, int nArg7, unsigned char nSrcDam);
+UNIT* sub_0000000140BE2AC0(UNIT* pUnit);   // 0x0000000140BE2AC0
+D2InventoryStrc* UNITS_GetInventory(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F4B40
+int sub_0000000140388910(UNIT* pUnit, D2InventoryStrc* pInventory, int nArg3);
+int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
+D2SeedStrc* UNITS_GetSeed(UNIT* pUnit);   // 0x00000001409F4D40
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nSkillLevel);   // 0x0000000140AE7590
+int sub_00000001409D7240(unsigned char nDataSet, UNIT* pUnit, int nSkillId, int nSkillLevel, int nType);   // 0x00000001409D7240
+void SUNITDMG_AllocCombat(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, D2DamageStrc* pDamage, unsigned char nSrcDam);   // 0x0000000140C1E5D0
 
 static __forceinline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
 {
@@ -214,7 +214,7 @@ static __forceinline unsigned int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed
     return 0;
 }
 
-static __forceinline int SKILLS_RollWeaponPhysicalDamage(D2UnitStrc* pUnit)
+static __forceinline int SKILLS_RollWeaponPhysicalDamage(UNIT* pUnit)
 {
     int nMinDamage;
     int nMaxDamage;
@@ -267,7 +267,7 @@ static __forceinline int SKILLS_RollWeaponPhysicalDamage(D2UnitStrc* pUnit)
 }
 
 // 0x0000000140E384B0
-int SKILLS_SrvSt35_Vengeance(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvSt35_Vengeance(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(pGame->nDataSet, nSkillId);
     if (!pSkillsTxtRecord)
@@ -283,7 +283,7 @@ int SKILLS_SrvSt35_Vengeance(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId,
         return 0;
     }
 
-    D2UnitStrc* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
     if (!pTarget)
     {
         return 1;

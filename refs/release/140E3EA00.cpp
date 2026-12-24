@@ -5,7 +5,7 @@
 
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2SeedStrc;
 
 struct D2GameStrc
@@ -21,19 +21,19 @@ struct D2SkillsTxt
 };
 
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkillId);   // 0x000000014038E5C0
-D2UnitStrc* SKILLS_GetTargetUnit(D2GameStrc* game, D2UnitStrc* unit);   // 0x0000000140C9B350
-int SKILLS_IsFindItemCorpse(D2UnitStrc* pUnit);
-int STATES_CheckState(D2UnitStrc* pUnit, int nState);   // 0x00000001409D1C80
-void STATES_ToggleState(D2UnitStrc* pUnit, int nState, int bSet);   // 0x00000001409D1BD0
-void UNITROOM_RefreshUnit(D2UnitStrc* pUnit);   // 0x0000000140A81DE0
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, int nCalc, int nSkillId, int nSkillLevel);   // 0x0000000140AE7590
-D2SeedStrc* sub_00000001409F4D40(D2UnitStrc* pUnit);   // 0x00000001409F4D40
+UNIT* SKILLS_GetTargetUnit(D2GameStrc* game, UNIT* unit);   // 0x0000000140C9B350
+int SKILLS_IsFindItemCorpse(UNIT* pUnit);
+int STATES_CheckState(UNIT* pUnit, int nState);   // 0x00000001409D1C80
+void STATES_ToggleState(UNIT* pUnit, int nState, int bSet);   // 0x00000001409D1BD0
+void UNITROOM_RefreshUnit(UNIT* pUnit);   // 0x0000000140A81DE0
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, int nCalc, int nSkillId, int nSkillLevel);   // 0x0000000140AE7590
+D2SeedStrc* sub_00000001409F4D40(UNIT* pUnit);   // 0x00000001409F4D40
 int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax);
-int sub_0000000140E42BF0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x0000000140E42BF0
-void sub_0000000140436340(D2GameStrc* pGame, D2UnitStrc* pTarget, int dwCode, int nArg);
+int sub_0000000140E42BF0(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel);   // 0x0000000140E42BF0
+void sub_0000000140436340(D2GameStrc* pGame, UNIT* pTarget, int dwCode, int nArg);
 
 // 0x0000000140E3EA00
-int SKILLS_SrvDoStageRoll(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDoStageRoll(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(pGame->nDataSet, nSkillId);
     if (!pSkillsTxtRecord)
@@ -41,7 +41,7 @@ int SKILLS_SrvDoStageRoll(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, in
         return 0;
     }
 
-    D2UnitStrc* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
     if (!pTarget || !SKILLS_IsFindItemCorpse(pTarget) || STATES_CheckState(pTarget, 118))
     {
         return 0;

@@ -9,7 +9,7 @@ struct D2StaticPathStrc
     uint16_t nX;                          // 0x10
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char unk0x04[0x38 - 0x04];
@@ -17,7 +17,7 @@ struct D2UnitStrc
 };
 
 // 0x0000000140391D20
-int sub_0000000140391D20(D2UnitStrc* hUnit)
+int sub_0000000140391D20(UNIT* hUnit)
 {
 #line 1706 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     D2_ASSERT(hUnit);

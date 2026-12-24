@@ -10,7 +10,7 @@ struct Record_1400DD5D0;
 struct D2MonsterDataStrc;
 struct D2SkillsTxt;
 struct StatList;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2DamageStrc;
 struct IAllocator_415AEB00;
@@ -113,7 +113,7 @@ struct D2SkillsTxt
     int dwCalc2;                            // 0x194
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char unk0x04[0x8];
@@ -134,14 +134,14 @@ struct D2MonsterDataStrc
 };
 
 const D2SkillsTxt* sub_000000014038E5C0(unsigned char, int);   // 0x000000014038E5C0
-int sub_0000000140AE7590(unsigned char, D2UnitStrc*, int, int, int);   // 0x0000000140AE7590
-int STATLIST_GetMaxLifeFromUnit(D2UnitStrc*);
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+int STATLIST_GetMaxLifeFromUnit(UNIT*);
 Record_1400DD5D0* sub_00000001400DD5D0(unsigned char nDataFlag, int nStatId);
 int GetTotal(StatList* pStatList, int nLayer_StatId, Record_1400DD5D0* pItemStatCostTxtRecord);
-void SUNITDMG_ExecuteEvents(D2GameStrc*, D2UnitStrc*, D2UnitStrc*, int, D2DamageStrc*);   // 0x0000000140C1EED0
-void SUNITDMG_ExecuteMissileDamage(D2GameStrc*, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*);   // 0x0000000140C1F9A0
+void SUNITDMG_ExecuteEvents(D2GameStrc*, UNIT*, UNIT*, int, D2DamageStrc*);   // 0x0000000140C1EED0
+void SUNITDMG_ExecuteMissileDamage(D2GameStrc*, UNIT*, UNIT*, D2DamageStrc*);   // 0x0000000140C1F9A0
 
-inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
+inline int UnitGetType(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     if (pUnit)
@@ -151,7 +151,7 @@ inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
     return 6;
 }
 
-inline int UNITS_IsDead(D2UnitStrc* pUnit)
+inline int UNITS_IsDead(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     if (pUnit->dwFlagEx & 0x10000)
@@ -159,9 +159,9 @@ inline int UNITS_IsDead(D2UnitStrc* pUnit)
     return pUnit->mode == 0 || pUnit->mode == 12;
 }
 
-inline bool Helper_38E870_CheckTypeFlag(D2UnitStrc* pUnit, unsigned short nFlag)
+inline bool Helper_38E870_CheckTypeFlag(UNIT* pUnit, unsigned short nFlag)
 {
-    if (pUnit && UNITS_GetUnitType(pUnit) == 1)
+    if (pUnit && UnitGetType(pUnit) == 1)
     {
         D2MonsterDataStrc* pData = pUnit->pMonsterData;
         if (pData && (pData->wFlags & nFlag))
@@ -172,7 +172,7 @@ inline bool Helper_38E870_CheckTypeFlag(D2UnitStrc* pUnit, unsigned short nFlag)
     return false;
 }
 
-inline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer)
+inline int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer)
 {
     if (!pUnit)
         return 0;
@@ -186,14 +186,14 @@ inline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned sh
 }
 
 // 0x0000000140DDE210
-int sub_0000000140DDE210(D2GameStrc* pGame, D2UnitStrc*, D2UnitStrc* pTarget, D2UnitStrc* pSource,
+int sub_0000000140DDE210(D2GameStrc* pGame, UNIT*, UNIT* pTarget, UNIT* pSource,
     D2DamageStrc* pDamage, int nSkillId, int nSkillLevel)
 {
     if (!pTarget || !pSource)
         return 0;
-    if (UNITS_GetUnitType(pSource) != 0 && UNITS_GetUnitType(pSource) != 1)
+    if (UnitGetType(pSource) != 0 && UnitGetType(pSource) != 1)
         return 0;
-    if (UNITS_GetUnitType(pTarget) != 1 || UNITS_IsDead(pTarget))
+    if (UnitGetType(pTarget) != 1 || UNITS_IsDead(pTarget))
         return 0;
 
     const D2SkillsTxt* pSkill = sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId);

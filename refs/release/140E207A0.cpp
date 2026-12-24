@@ -1,13 +1,13 @@
 // Starting point from Iblis-2R, Release 0x1403FA800 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2GameStrc
 {
     char unk0x00[0x106];
     unsigned char nItemsTxtVersion;         // 0x106
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     char unk0x04[0x120];
@@ -38,9 +38,9 @@ struct Record_1401B7560
 struct MissileParams
 {
     unsigned int dwFlags;                   // 0x00
-    D2UnitStrc* pOwner;                     // 0x08
-    D2UnitStrc* pOrigin;                    // 0x10
-    D2UnitStrc* pTarget;                    // 0x18
+    UNIT* pOwner;                     // 0x08
+    UNIT* pOrigin;                    // 0x10
+    UNIT* pTarget;                    // 0x18
     int nMissile;                           // 0x20
     int nX;                                 // 0x24
     int nY;                                 // 0x28
@@ -63,9 +63,9 @@ struct D2MissileStrc;
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nSkill);   // 0x000000014038E5C0
 struct Unit_140281A90;
 int sub_00000001409A27E0(Unit_140281A90* pUnit, int nX, int nY);   // 0x00000001409A27E0
-int sub_0000000140368A20(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
-int sub_0000000140BF76F0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMissileId);   // 0x0000000140BF76F0
-D2UnitStrc* Create(D2GameStrc* pGame, D2MissileStrc* pParams);   // 0x0000000140DDB8E0
+int sub_0000000140368A20(D2GameStrc* pGame, UNIT* pUnit, int* pX, int* pY);
+int sub_0000000140BF76F0(D2GameStrc* pGame, UNIT* pUnit, int nMissileId);   // 0x0000000140BF76F0
+UNIT* Create(D2GameStrc* pGame, D2MissileStrc* pParams);   // 0x0000000140DDB8E0
 
 __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
 {
@@ -74,13 +74,13 @@ __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
     return g_aDataTables[nVersion].pDataTables;
 }
 
-inline void SUNIT_SetFlagEx(D2UnitStrc* pUnit, unsigned int nFlag)
+inline void SUNIT_SetFlagEx(UNIT* pUnit, unsigned int nFlag)
 {
     if (pUnit)
         pUnit->dwFlagEx |= nFlag;
 }
 
-inline D2UnitStrc* D2GAME_CreateMissile(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nCastId, int nMissileId, int nX, int nY)
+inline UNIT* D2GAME_CreateMissile(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel, int nCastId, int nMissileId, int nX, int nY)
 {
     if (!pUnit)
         return nullptr;
@@ -107,7 +107,7 @@ inline D2UnitStrc* D2GAME_CreateMissile(D2GameStrc* pGame, D2UnitStrc* pUnit, in
 }
 
 // 0x0000000140E207A0
-int sub_0000000140E207A0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140E207A0(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     Record_1401B7560* pSkillsTxt = sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId);
     if (!pSkillsTxt)
@@ -121,7 +121,7 @@ int sub_0000000140E207A0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     if (!pUnit)
         return 0;
     const int nCastId = pUnit->dwOwnerGUID;
-    D2UnitStrc* pMissile = D2GAME_CreateMissile(pGame, pUnit, nSkillId, nSkillLevel, nCastId, nMissileId, 0, 0);
+    UNIT* pMissile = D2GAME_CreateMissile(pGame, pUnit, nSkillId, nSkillLevel, nCastId, nMissileId, 0, 0);
     if (!pMissile)
         return 0;
     if (nMissileId == 0x222)

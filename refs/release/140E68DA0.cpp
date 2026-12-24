@@ -12,7 +12,7 @@ struct Seed
 {
     unsigned low, high;
 };
-struct D2UnitStrc
+struct UNIT
 {
     int type;
     char gap4[0x24];
@@ -46,12 +46,12 @@ struct D2DataTablesSlotStrc
     void* unused;
 };
 extern D2DataTablesSlotStrc g_aDataTables[4];
-int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc*, int, unsigned short);        // 0x0000000140912590
+int STATLIST_UnitGetItemStatOrSkillStatValue(UNIT*, int, unsigned short);        // 0x0000000140912590
 Record_1401B7560* sub_000000014038E5C0(unsigned char, int);        // 0x000000014038E5C0
-int sub_0000000140391D20(D2UnitStrc*);                             // 0x0000000140391D20
-int sub_0000000140236C40(D2UnitStrc*);
-int sub_000000014041F760(D2UnitStrc*, int, int, D2UnitStrc*, int);
-int sub_0000000140E786F0(D2UnitStrc*, int, int, int, int, int);    // 0x0000000140E786F0
+int sub_0000000140391D20(UNIT*);                             // 0x0000000140391D20
+int sub_0000000140236C40(UNIT*);
+int sub_000000014041F760(UNIT*, int, int, UNIT*, int);
+int sub_0000000140E786F0(UNIT*, int, int, int, int, int);    // 0x0000000140E786F0
 // Partial read-only views of proved retail versioned encoding/record fields.
 __forceinline D2DataTablesStrc* Data(unsigned char version)
 {
@@ -67,13 +67,13 @@ inline unsigned Roll(Seed* s)
 }
 // Non-original semantic wrappers for the retail scoped item-trigger flag, which surrounds opaque ordinary casts.
 // No cast/network helper body is reconstructed. Position snapshots retain the source's normal right-to-left argument evaluation.
-inline void CastTarget(D2UnitStrc* actor, int id, int level, D2UnitStrc* target, int effect)
+inline void CastTarget(UNIT* actor, int id, int level, UNIT* target, int effect)
 {
     actor->flagsEx |= 0x10000000;
     sub_000000014041F760(actor, id, level, target, effect);
     actor->flagsEx &= ~0x10000000u;
 }
-inline void CastCurrentPosition(D2UnitStrc* actor, int id, int level, int effect)
+inline void CastCurrentPosition(UNIT* actor, int id, int level, int effect)
 {
     actor->flagsEx |= 0x10000000;
     int y = sub_0000000140236C40(actor);
@@ -84,7 +84,7 @@ inline void CastCurrentPosition(D2UnitStrc* actor, int id, int level, int effect
 
 // Actual SkillItem.cpp1594 EventFunc30_SkillOnDeathLevelup.
 // 0x0000000140E68DA0
-int sub_0000000140E68DA0(Game* game, int event, D2UnitStrc* attacker, D2UnitStrc* target, Damage* damage, int skillId,
+int sub_0000000140E68DA0(Game* game, int event, UNIT* attacker, UNIT* target, Damage* damage, int skillId,
                          int skillLevel)
 {
     if (!attacker)

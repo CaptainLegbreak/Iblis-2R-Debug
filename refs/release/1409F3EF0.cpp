@@ -2,14 +2,14 @@
 #include "D2Assert.h"
 
 // Animation-mode field terminology follows D2MOO (MIT); this is the D2R offset.
-struct D2UnitStrc
+struct UNIT
 {
     unsigned char pad0[0x0c];
     unsigned int dwAnimMode;
 };
 
 // 0x00000001409F3EF0
-unsigned int UNITS_GetUnitMode(const D2UnitStrc* hUnit)
+unsigned int UNITS_GetUnitMode(const UNIT* hUnit)
 {
 #line 330 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(hUnit);

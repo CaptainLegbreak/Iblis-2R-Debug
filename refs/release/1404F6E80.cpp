@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x1400E1380 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
 #pragma pack(push, 1)
 struct Packet_1400E1380

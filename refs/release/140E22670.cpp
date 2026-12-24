@@ -32,7 +32,7 @@ struct UnitEvent
     UnitEvent* next;                        // 0x38
 };
 struct D2StatListStrc;
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -91,9 +91,9 @@ inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
 struct MissileParams
 {
     unsigned int dwFlags;                   // 0x00
-    D2UnitStrc* pOwner;                     // 0x08
-    D2UnitStrc* pOrigin;                    // 0x10
-    D2UnitStrc* pTarget;                    // 0x18
+    UNIT* pOwner;                     // 0x08
+    UNIT* pOrigin;                    // 0x10
+    UNIT* pTarget;                    // 0x18
     int nMissile;                           // 0x20
     int nX;                                 // 0x24
     int nY;                                 // 0x28
@@ -114,12 +114,12 @@ struct MissileParams
     char unk0x78[0x20];
 };
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nSkill);   // 0x000000014038E5C0
-void sub_0000000140912380(D2UnitStrc* pUnit, int nState, int bSet);   // 0x0000000140912380
-void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);
+void sub_0000000140912380(UNIT* pUnit, int nState, int bSet);   // 0x0000000140912380
+void Event(D2GameStrc* pGame, UNIT* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);
 struct D2MissileStrc;
-D2UnitStrc* Create(D2GameStrc* pGame, D2MissileStrc* pParams);   // 0x0000000140DDB8E0
+UNIT* Create(D2GameStrc* pGame, D2MissileStrc* pParams);   // 0x0000000140DDB8E0
 
-inline int UNITS_GetUnitType(const D2UnitStrc* pUnit)
+inline int UnitGetType(const UNIT* pUnit)
 {
     if (!pUnit)
         return 6;
@@ -136,7 +136,7 @@ struct Linked_140067150
     unsigned char nAttackDelay;             // 0x108
 };
 Linked_140067150* sub_00000001403A83B0(unsigned char nVersion, int nIndex);   // 0x00000001403A83B0
-int sub_0000000140368A20(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
+int sub_0000000140368A20(D2GameStrc* pGame, UNIT* pUnit, int* pX, int* pY);
 
 inline int D2_Max(int a, int b)
 {
@@ -148,7 +148,7 @@ inline bool DATATBLS_IsMissile(D2GameStrc* pGame, int nMissile)
     return nMissile >= 0 && nMissile < DATATBLS_GetDataTables(pGame->nItemsTxtVersion)->nMissilesTxtRecordCount;
 }
 
-inline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
+inline int STATES_CheckState(UNIT* pUnit, int nState)
 {
     if (!pUnit)
         return false;
@@ -169,7 +169,7 @@ inline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
     return (reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xAF0)[nState >> 5] & (1u << (nState & 31))) != 0;
 }
 
-inline void D2GAME_EVENTS_Delete(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType)
+inline void D2GAME_EVENTS_Delete(D2GameStrc* pGame, UNIT* pUnit, int nEventType)
 {
     if (!pUnit)
         return;
@@ -183,7 +183,7 @@ inline void D2GAME_EVENTS_Delete(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEven
     }
 }
 
-inline D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc* pUnit)
+inline D2SkillStrc* UNITS_GetUsedSkill(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     if (!pUnit->pSkills)
@@ -194,7 +194,7 @@ inline D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc* pUnit)
 // Lets out one more piece of a skill that goes on while it is used, a stream of missiles towards the target place, and keeps a monster in
 // its attack until the skill's end frame.
 // 0x0000000140E22670
-int sub_0000000140E22670(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nMissileId)
+int sub_0000000140E22670(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel, int nMissileId)
 {
     Record_1401B7560* pSkillsTxt = sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId);
     if (!pSkillsTxt || !DATATBLS_IsMissile(pGame, nMissileId))
@@ -218,7 +218,7 @@ int sub_0000000140E22670(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     tParams.nTargetY = nY;
     tParams.nFrames = nFrames;
     Create(pGame, reinterpret_cast<D2MissileStrc*>(&tParams));
-    if (UNITS_GetUnitType(pUnit) == 1)
+    if (UnitGetType(pUnit) == 1)
     {
         pUnit->nCurrentFramePrecise = 0xB00;
         pUnit->nPreviousFramePrecise = 0xB00;

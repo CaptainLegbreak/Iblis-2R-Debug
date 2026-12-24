@@ -4,19 +4,19 @@
 
 #include "D2Assert.h"
 
-struct D2UnitStrc;
-struct D2ActiveRoomStrc;
+struct UNIT;
+struct ROOM;
 
 int sub_0000000140367E00();   // 0x0000000140367E00
-D2UnitStrc* sub_000000014039CEC0(int nPlayerId);   // 0x000000014039CEC0
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-D2UnitStrc* UNITFINDS_FindUnitInNeighboredRooms(D2ActiveRoomStrc* hRoom, int nUnitType, int nClassId);   // 0x0000000140AE5EE0
-int UNITS_GetUnitId(D2UnitStrc* pUnit, const char*, int);   // 0x00000001409F3D30
-void sub_00000001400F1A60(int nArg, D2UnitStrc* pItem);
-void UNITMODE_DoUnitAction(int nAction, D2UnitStrc* pUnit, int nType, int nUnitId);
+UNIT* sub_000000014039CEC0(int nPlayerId);   // 0x000000014039CEC0
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+UNIT* UNITFINDS_FindUnitInNeighboredRooms(ROOM* hRoom, int nUnitType, int nClassId);   // 0x0000000140AE5EE0
+int UNITS_GetUnitId(UNIT* pUnit, const char*, int);   // 0x00000001409F3D30
+void sub_00000001400F1A60(int nArg, UNIT* pItem);
+void UNITMODE_DoUnitAction(int nAction, UNIT* pUnit, int nType, int nUnitId);
 void sub_00000001400915A0();
-extern D2UnitStrc* g_0000000149E8DDE0;   // 0x0000000149E8DDE0
-extern D2UnitStrc* g_0000000149E8DDE8;   // 0x0000000149E8DDE8
+extern UNIT* g_0000000149E8DDE0;   // 0x0000000149E8DDE0
+extern UNIT* g_0000000149E8DDE8;   // 0x0000000149E8DDE8
 extern int g_0000000149E8DDF8;   // 0x0000000149E8DDF8
 
 // 0x00000001407B63B0

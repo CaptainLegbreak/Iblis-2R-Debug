@@ -6,27 +6,27 @@
 struct D2GameStrc
 {
     char pad0x0000[0x3630];
-    struct D2UnitStrc* pTileList;   // +0x3630
+    struct UNIT* pTileList;   // +0x3630
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                 // +0x00
     int dwClassId;                  // +0x04
     int dwUnitId;                   // +0x08
     char pad0x0C[0x158 - 0x0C];
-    D2UnitStrc* pListNext;          // +0x158
+    UNIT* pListNext;          // +0x158
 };
 
-D2UnitStrc** sub_00000001404925B0(int nUnitType, D2GameStrc* pGame, int nUnitGUID);
+UNIT** sub_00000001404925B0(int nUnitType, D2GameStrc* pGame, int nUnitGUID);
 
 // 0x0000000140C99C80
-D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID)
+UNIT* SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID)
 {
 #line 719 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     D2_ASSERT(ptGame);
 
-    D2UnitStrc** ppUnitList;
+    UNIT** ppUnitList;
     if (nUnitType == 5)
     {
         ppUnitList = &ptGame->pTileList;
@@ -38,7 +38,7 @@ D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID
 
     if (ppUnitList)
     {
-        for (D2UnitStrc* pUnit = *ppUnitList; pUnit; pUnit = pUnit->pListNext)
+        for (UNIT* pUnit = *ppUnitList; pUnit; pUnit = pUnit->pListNext)
         {
             if (pUnit->dwUnitId == nUnitGUID)
             {

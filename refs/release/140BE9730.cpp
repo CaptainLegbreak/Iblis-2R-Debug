@@ -1,5 +1,5 @@
 // Starting point from Iblis-2R, Release 0x140337850 (another build of the same source): right about what the function does, not about Debug's exact form.
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct DynamicPath { char pad00[2]; unsigned short wPosX; char pad04[2]; unsigned short wPosY; };
 struct StaticPath { char pad00[0x10]; int nXPos; int nYPos; };
 struct Client_140337850 { char pad00[0xE]; unsigned short wFlags; };
@@ -19,8 +19,8 @@ struct Game_14032D230;
 
 extern "C" __declspec(dllimport) unsigned long long __stdcall GetTickCount64();
 
-D2ActiveRoomStrc* UNITS_GetRoom(Unit*); // 0x00000001409F7870
-void sub_00000001403353C0(Game* pGame, Unit* pUnit, int nX, int nY, D2ActiveRoomStrc* pRoom);
+ROOM* UNITS_GetRoom(Unit*); // 0x00000001409F7870
+void sub_00000001403353C0(Game* pGame, Unit* pUnit, int nX, int nY, ROOM* pRoom);
 void sub_00000001403179E0(Game* pGame, Unit* pUnit);
 void sub_0000000140B99950(Game* pGame);   // 0x0000000140B99950
 void sub_0000000140C9B2D0(Game_14032D230*, Unit*, int); // 0x0000000140C9B2D0
@@ -60,7 +60,7 @@ inline int GetY(Unit* pUnit)
 // 0x0000000140BE9730
 void sub_0000000140BE9730(Game* pGame, Unit* pUnit)
 {
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    ROOM* pRoom = UNITS_GetRoom(pUnit);
     sub_00000001403353C0(pGame, pUnit, GetX(pUnit), GetY(pUnit), pRoom);
     pUnit->secondaryFlags &= ~0x01000000;
     sub_00000001403179E0(pGame, pUnit);

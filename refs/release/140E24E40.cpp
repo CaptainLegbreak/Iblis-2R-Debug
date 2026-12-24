@@ -7,7 +7,7 @@
 // Adapted from Iblis-Codex SKILLS_SrvDo007_Jab (1.14d, Source/D2Game/SKILLS/SkillAma.cpp) and D2MOO (MIT): one thrust
 // of Jab, a rolled hit with dwCalc[0] percent more damage, an optional converted share and the skill's elemental
 // damage, then the wear on the weapon.
-struct D2UnitStrc;struct Path{char gap[0x70];D2UnitStrc*target;};struct D2UnitStrc{int type;char gap4[0x34];Path*path;};
+struct UNIT;struct Path{char gap[0x70];UNIT*target;};struct UNIT{int type;char gap4[0x34];Path*path;};
 
 struct GamePrefix
 {
@@ -127,22 +127,22 @@ static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 
 
 void* SKILLS_GetSkillsTxtRecord(unsigned char version, int nSkill);   // 0x000000014038E5C0
-void Validate(GamePrefix*,D2UnitStrc*); // 0x0000000140C9B350
-inline D2UnitStrc* SKILLS_GetTargetUnit(GamePrefix*g,D2UnitStrc*u){Validate(g,u);D2_ASSERT(u);D2_ASSERT(u->type!=5);auto p=u->path;if(!p)return nullptr;auto word=reinterpret_cast<unsigned long long>(p->target);return reinterpret_cast<D2UnitStrc*>(word!=reinterpret_cast<unsigned long long>(u)?word:0);}
-int SKILLS_GetToHitFactor(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x00000001409D68B0
-unsigned short SUNITDMG_GetResultFlags(GamePrefix* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);
-int sub_0000000140AE7590(unsigned char version, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-void SUNITDMG_AllocCombat(GamePrefix* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage, unsigned char nSrcDam);
+void Validate(GamePrefix*,UNIT*); // 0x0000000140C9B350
+inline UNIT* SKILLS_GetTargetUnit(GamePrefix*g,UNIT*u){Validate(g,u);D2_ASSERT(u);D2_ASSERT(u->type!=5);auto p=u->path;if(!p)return nullptr;auto word=reinterpret_cast<unsigned long long>(p->target);return reinterpret_cast<UNIT*>(word!=reinterpret_cast<unsigned long long>(u)?word:0);}
+int SKILLS_GetToHitFactor(UNIT* pUnit, int nSkillId, int nSkillLevel);   // 0x00000001409D68B0
+unsigned short SUNITDMG_GetResultFlags(GamePrefix* pGame, UNIT* pAttacker, UNIT* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);
+int sub_0000000140AE7590(unsigned char version, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+void SUNITDMG_AllocCombat(GamePrefix* pGame, UNIT* pAttacker, UNIT* pDefender, D2DamageStrc* pDamage, unsigned char nSrcDam);
 
-inline int UNITS_GetUnitType(D2UnitStrc*u){if(!u)return 6;return u->type;}
-void MONSTERMODE_UpdateModeAttackStats(D2UnitStrc* pUnit, int nMode);
+inline int UnitGetType(UNIT*u){if(!u)return 6;return u->type;}
+void MONSTERMODE_UpdateModeAttackStats(UNIT* pUnit, int nMode);
 struct Unit;
 struct Damage_140369EF0;
 int sub_0000000140369EF0(Unit* pUnit, Damage_140369EF0* pDamage, int nSkill, int nLevel);
-void Drain(GamePrefix* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nArg28, bool bArg20);   // 0x0000000140C1E780
+void Drain(GamePrefix* pGame, UNIT* pUnit, UNIT* pTarget, int nArg28, bool bArg20);   // 0x0000000140C1E780
 
 // 0x0000000140E24E40
-int SKILLS_SrvSt06_PowerStrike_ChargedStrike(GamePrefix* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvSt06_PowerStrike_ChargedStrike(GamePrefix* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = static_cast<D2SkillsTxt*>(SKILLS_GetSkillsTxtRecord(pGame->version, nSkillId));
     if (!pSkillsTxtRecord)
@@ -150,7 +150,7 @@ int SKILLS_SrvSt06_PowerStrike_ChargedStrike(GamePrefix* pGame, D2UnitStrc* pUni
         return 0;
     }
 
-    D2UnitStrc* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
     if (!pTarget)
     {
         return 1;

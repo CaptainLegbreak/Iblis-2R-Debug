@@ -5,7 +5,7 @@
 // the skill use and returns whether the mode was refused.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2SkillStrc;
 
 struct D2GameStrc
@@ -25,7 +25,7 @@ struct D2SkillsTxt
     unsigned char nFlags28;                          // +0x28
 };
 
-typedef void (*PLRMODESTARTID)(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nMode, D2UnitStrc* pTarget);
+typedef void (*PLRMODESTARTID)(D2GameStrc* pGame, UNIT* pPlayer, int nMode, UNIT* pTarget);
 
 struct D2PlayerModeChartStrc
 {
@@ -39,22 +39,22 @@ extern const D2PlayerModeChartStrc g_0000000141D18FB8[];
 
 int sub_000000014033E080(D2SkillStrc* skill, const char* szFile, int nLine);
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
-int sub_00000001404F6110(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2SkillStrc** ppSkill, int* pTargetGUID, int* pUnitType, int nArg6, int* pMode, int* pArg8);
-D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID);   // 0x0000000140C99C80
+int sub_00000001404F6110(D2GameStrc* pGame, UNIT* pPlayer, D2SkillStrc** ppSkill, int* pTargetGUID, int* pUnitType, int nArg6, int* pMode, int* pArg8);
+UNIT* SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID);   // 0x0000000140C99C80
 void LOG_11100(int nThreadId, int nLogLevel, int nComponent, int nSubsystem, const char* szContext, int nSequence, const char* szFormat, ...);
-int sub_000000014042BFB0(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nMode, D2SkillStrc* pSkill, int nArg5);
-int sub_00000001409D4660(D2UnitStrc* pUnit, D2SkillStrc* pSkill);   // 0x00000001409D4660
-int sub_000000014034A7D0(D2UnitStrc* pUnit, D2UnitStrc* pTarget);
-int sub_00000001409FDE50(D2UnitStrc*, D2UnitStrc*, int, int);   // 0x00000001409FDE50
-bool sub_00000001409FF140(D2UnitStrc* pUnit);   // 0x00000001409FF140
-void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140912620
-int STATLIST_GetUnitBaseStat(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912920
-void sub_00000001409F6540(D2UnitStrc* pUnit, D2SkillStrc* pSkill, int nValue);   // 0x00000001409F6540
+int sub_000000014042BFB0(D2GameStrc* pGame, UNIT* pPlayer, int nMode, D2SkillStrc* pSkill, int nArg5);
+int sub_00000001409D4660(UNIT* pUnit, D2SkillStrc* pSkill);   // 0x00000001409D4660
+int sub_000000014034A7D0(UNIT* pUnit, UNIT* pTarget);
+int sub_00000001409FDE50(UNIT*, UNIT*, int, int);   // 0x00000001409FDE50
+bool sub_00000001409FF140(UNIT* pUnit);   // 0x00000001409FF140
+void STATLIST_SetUnitStat(UNIT* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140912620
+int STATLIST_GetUnitBaseStat(UNIT* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912920
+void sub_00000001409F6540(UNIT* pUnit, D2SkillStrc* pSkill, int nValue);   // 0x00000001409F6540
 // D2RLoader redirected this call to D2RCore (0x143E2B64C); the original callee is unknown, so it has no marker.
 int sub_0000000143E2B64C_Unknown(D2GameStrc* pGame);
 
 // 0x0000000140BE5800
-int StartModeID(D2GameStrc* ptGame, D2UnitStrc* pPlayer, D2SkillStrc* pSkill, int nMode, int nUnitType, int nTargetGUID, int bAllowReEnter, int nUnk)
+int StartModeID(D2GameStrc* ptGame, UNIT* pPlayer, D2SkillStrc* pSkill, int nMode, int nUnitType, int nTargetGUID, int bAllowReEnter, int nUnk)
 {
 #line 2359 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
     D2_ASSERT(ptGame);
@@ -82,7 +82,7 @@ int StartModeID(D2GameStrc* ptGame, D2UnitStrc* pPlayer, D2SkillStrc* pSkill, in
         nMode = nNewMode;
     }
 
-    D2UnitStrc* pTarget = SUNIT_GetServerUnit(ptGame, nUnitType, nTargetGUID);
+    UNIT* pTarget = SUNIT_GetServerUnit(ptGame, nUnitType, nTargetGUID);
     if (!pTarget)
     {
         LOG_11100(1, 2, 4, 4, "D2Game\\src\\Player\\PlrModes.cpp", 2392, "StartModeID: Bad Target");

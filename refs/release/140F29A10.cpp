@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 // Tyrael's and Hadriel's scroll messages for The Hellforge/Terror's End (Act 4). From Iblis-Codex's
 // ACT4Q2_Callback11_ScrollMessage (a4q2.cpp); D2R keeps the quest's extra data inside the quest data (+0x20).
-struct D2UnitStrc;
+struct UNIT;
 struct D2BitBufferStrc {unsigned char* pBuffer;};
 
 struct D2GameStrc
@@ -32,8 +32,8 @@ struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                               // +0x00
     char pad0x08[0x8];
-    D2UnitStrc* pTarget;                             // +0x10
-    D2UnitStrc* pPlayer;                             // +0x18
+    UNIT* pTarget;                             // +0x10
+    UNIT* pPlayer;                             // +0x18
     char pad0x20[0x8];
     unsigned short nNPCNo;                           // +0x28
     char pad0x2A[0x6];
@@ -46,7 +46,7 @@ struct D2PlayerDataStrc
     D2BitBufferStrc* pQuestData[3];                  // +0x40
 };
 
-typedef int(*QUESTUNITITERATE)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
+typedef int(*QUESTUNITITERATE)(D2GameStrc* pGame, UNIT* pUnit, void* pData);
 
 struct Quest;
 struct Game;
@@ -75,12 +75,12 @@ __forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
     FormatText_140093210(szMessage, "changing state to %d\n", nState);
     QUESTS_StateDebug(pQuestData->pGame, szMessage);
 }
-D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nType, void* pArg, QUESTUNITITERATE pfIterate);   // 0x0000000140DA0340
+UNIT* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nType, void* pArg, QUESTUNITITERATE pfIterate);   // 0x0000000140DA0340
 int sub_00000001403E6AC0(Game* pGame, Unit* pUnit);
-void sub_0000000140320230(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pTarget);
+void sub_0000000140320230(D2GameStrc* pGame, UNIT* pPlayer, UNIT* pTarget);
 void* sub_0000000140BC9360(Owner_1402C4E80*, Unit_1402C4E80*); // 0x0000000140BC9360
 void sub_00000001403E6B70(Quest_1403E7D20*, QuestData_1403E7D20*, Event_1403E7D20*);
-inline D2BitBufferStrc* QUESTS_GetQuestFlags(D2GameStrc* g,D2UnitStrc* p){return static_cast<D2BitBufferStrc*>(sub_0000000140BC9360(reinterpret_cast<Owner_1402C4E80*>(g), reinterpret_cast<Unit_1402C4E80*>(p)));}
+inline D2BitBufferStrc* QUESTS_GetQuestFlags(D2GameStrc* g,UNIT* p){return static_cast<D2BitBufferStrc*>(sub_0000000140BC9360(reinterpret_cast<Owner_1402C4E80*>(g), reinterpret_cast<Unit_1402C4E80*>(p)));}
 // Non-original compile-time quest/state view of the same ordinary bit helpers.
 template<int Q,int N> inline void ClearState(D2BitBufferStrc* b){D2_ASSERT(b);b->pBuffer[(N+16*Q)>>3]&=(unsigned char)~(1u<<(N&7));}
 template<int Q,int N> inline void SetState(D2BitBufferStrc* b){D2_ASSERT(b);b->pBuffer[(N+16*Q)>>3]|=(unsigned char)(1u<<(N&7));}

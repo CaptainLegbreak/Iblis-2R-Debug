@@ -9,9 +9,9 @@ struct EventData
     int value;
 };
 
-struct D2UnitStrc;
+struct UNIT;
 struct EventArgs_1400B5960;
-int sub_0000000140A26260(int nEvent, D2UnitStrc* pUnit, EventArgs_1400B5960* pArgs, int nValue, int nAltValue);   // 0x0000000140A26260
+int sub_0000000140A26260(int nEvent, UNIT* pUnit, EventArgs_1400B5960* pArgs, int nValue, int nAltValue);   // 0x0000000140A26260
 
 // 0x00000001404F3180
 void sub_00000001404F3180_DispatchEvent(void* context, const EventData* event)
@@ -21,6 +21,6 @@ void sub_00000001404F3180_DispatchEvent(void* context, const EventData* event)
     int data[14] = {};
     data[0] = event->index;
     data[2] = value;
-    sub_0000000140A26260(event->type, (D2UnitStrc*)context, (EventArgs_1400B5960*)data, 1, 0);
+    sub_0000000140A26260(event->type, (UNIT*)context, (EventArgs_1400B5960*)data, 1, 0);
 }
 

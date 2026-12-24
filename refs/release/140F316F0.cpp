@@ -3,7 +3,7 @@
 
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2QuestDataStrc
 {
     int id;                                 // 0x000
@@ -22,14 +22,14 @@ struct D2QuestInfoStrc
     unsigned char n2C;                      // 0x2C
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
     int id;                                 // 0x008
     int mode;                               // 0x00C
     char unk0x10[0x148];
-    D2UnitStrc* pListNext;                  // 0x158
+    UNIT* pListNext;                  // 0x158
 };
 
 struct D2GameStrc
@@ -41,18 +41,18 @@ struct D2GameStrc
     char unk0x174[0x2064];
     D2QuestInfoStrc* pQuestInfo;            // 0x21D8
     char unk0x21E0[0x50];
-    D2UnitStrc* pPlayerList[128];           // 0x2230
-    D2UnitStrc* pMonsterList[128];          // 0x2630
-    D2UnitStrc* pObjectList[128];           // 0x2A30
-    D2UnitStrc* pItemList[128];             // 0x2E30
-    D2UnitStrc* pMissileList[128];          // 0x3230
+    UNIT* pPlayerList[128];           // 0x2230
+    UNIT* pMonsterList[128];          // 0x2630
+    UNIT* pObjectList[128];           // 0x2A30
+    UNIT* pItemList[128];             // 0x2E30
+    UNIT* pMissileList[128];          // 0x3230
 };
 
 struct D2ObjOperateFnStrc
 {
     D2GameStrc* pGame;                      // 0x00
-    D2UnitStrc* hObject;                    // 0x08
-    D2UnitStrc* hPlayer;                    // 0x10
+    UNIT* hObject;                    // 0x08
+    UNIT* hPlayer;                    // 0x10
     void* pSeed;                            // 0x18
     int nObjectIdx;                         // 0x20
 };
@@ -63,14 +63,14 @@ struct D2TxtRecord_0000000140254330
     int dwFrameCnt[8];                      // 0x98
 };
 D2TxtRecord_0000000140254330* sub_0000000140A82780(unsigned char nVersion, unsigned int nClassId);   // 0x0000000140A82780
-void UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode);   // 0x00000001409F82D0
-void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);
+void UNITS_ChangeAnimMode(UNIT* pUnit, int nMode);   // 0x00000001409F82D0
+void Event(D2GameStrc* pGame, UNIT* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);
 void NotifyPlayer();
 void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, void (*pfCallback)());   // 0x0000000140DA0340
 
 // Defined here because the original keeps the id in r8d across the call: the link knew the callee leaves it alone.
 
-static __declspec(noinline) D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
+static __declspec(noinline) UNIT** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
 {
     switch (nUnitType)
     {
@@ -88,14 +88,14 @@ static __declspec(noinline) D2UnitStrc** sub_000000014032BC10(int nUnitType, D2G
     return nullptr;
 }
 
-inline D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* pGame, int nUnitType, unsigned int nUnitGUID)
+inline UNIT* SUNIT_GetServerUnit(D2GameStrc* pGame, int nUnitType, unsigned int nUnitGUID)
 {
 #line 957 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q2.cpp"
     D2_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
-    D2UnitStrc** ppBucket = sub_000000014032BC10(nUnitType, pGame, nUnitGUID);
+    UNIT** ppBucket = sub_000000014032BC10(nUnitType, pGame, nUnitGUID);
     if (ppBucket)
     {
-        for (D2UnitStrc* pUnit = *ppBucket; pUnit; pUnit = pUnit->pListNext)
+        for (UNIT* pUnit = *ppBucket; pUnit; pUnit = pUnit->pListNext)
         {
             if (pUnit->id == nUnitGUID)
                 return pUnit;
@@ -104,7 +104,7 @@ inline D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* pGame, int nUnitType, unsigne
     return nullptr;
 }
 
-inline int UNITS_GetUnitMode(D2UnitStrc* pUnit)
+inline int UNITS_GetUnitMode(UNIT* pUnit)
 {
     return pUnit ? pUnit->mode : 0;
 }

@@ -25,7 +25,7 @@ struct D2StaticPathStrc
     int nY;                                          // +0x14
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     unsigned int dwUnitType;                         // +0x00
     unsigned char pad0004[0x34];
@@ -39,9 +39,9 @@ struct D2UnitStrc
 struct D2MissileStrc
 {
     unsigned int dwFlags;
-    D2UnitStrc* pOwner;
-    D2UnitStrc* pOrigin;
-    D2UnitStrc* pTarget;
+    UNIT* pOwner;
+    UNIT* pOrigin;
+    UNIT* pTarget;
     int nMissile;
     int nX;
     int nY;
@@ -55,20 +55,20 @@ struct D2MissileStrc
 };
 
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
-D2UnitStrc* SKILLS_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
-void sub_0000000140C1E780(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nArg28, bool bArg20);   // 0x0000000140C1E780
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-int UNITS_GetUnitId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
+UNIT* SKILLS_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
+void sub_0000000140C1E780(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, int nArg28, bool bArg20);   // 0x0000000140C1E780
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+int UNITS_GetUnitId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
 int PATH_GetXPosition(D2DynamicPathStrc* pPath);
 int PATH_GetYPosition(D2DynamicPathStrc* pPath);
-D2UnitStrc* sub_00000001404331D0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nMonsterId, void* pCallback);
-int sub_0000000140E47DC0(D2UnitStrc* pUnit, int nSkillId);   // 0x0000000140E47DC0
+UNIT* sub_00000001404331D0(D2GameStrc* pGame, UNIT* pUnit, int nX, int nY, int nRange, int nFlags, int nMonsterId, void* pCallback);
+int sub_0000000140E47DC0(UNIT* pUnit, int nSkillId);   // 0x0000000140E47DC0
 int sub_0000000140639C30_GetMissilesTxtCount(unsigned char nDataSet);   // 0x0000000140639C30
-D2UnitStrc* sub_0000000140DDB8E0(D2GameStrc* pGame, D2MissileStrc* pParams); // 0x0000000140DDB8E0
-void sub_00000001403BD8A0(D2UnitStrc* pMissile, int nStep);
-void sub_00000001404640F0(D2UnitStrc* pUnit, D2UnitStrc** ppMissile, bool bArg, D2UnitStrc* pTarget, void* pArg, unsigned short nArg);
+UNIT* sub_0000000140DDB8E0(D2GameStrc* pGame, D2MissileStrc* pParams); // 0x0000000140DDB8E0
+void sub_00000001403BD8A0(UNIT* pMissile, int nStep);
+void sub_00000001404640F0(UNIT* pUnit, UNIT** ppMissile, bool bArg, UNIT* pTarget, void* pArg, unsigned short nArg);
 
-inline int UNITS_GetClientX(const D2UnitStrc* pUnit)
+inline int UNITS_GetClientX(const UNIT* pUnit)
 {
 #line 1102 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAma.cpp"
     D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion));
@@ -83,7 +83,7 @@ inline int UNITS_GetClientX(const D2UnitStrc* pUnit)
     }
 }
 
-inline int UNITS_GetClientY(const D2UnitStrc* pUnit)
+inline int UNITS_GetClientY(const UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     switch (static_cast<int>(pUnit->dwUnitType))
@@ -98,7 +98,7 @@ inline int UNITS_GetClientY(const D2UnitStrc* pUnit)
 }
 
 // 0x0000000140E27E50
-int SKILLS_SrvDo014_LightningStrike(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo014_LightningStrike(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(pGame->nDataSet, nSkillId);
     if (!pSkillsTxtRecord)
@@ -106,7 +106,7 @@ int SKILLS_SrvDo014_LightningStrike(D2GameStrc* pGame, D2UnitStrc* pUnit, int nS
         return 0;
     }
 
-    D2UnitStrc* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
     if (!pTarget)
     {
         return 0;
@@ -115,7 +115,7 @@ int SKILLS_SrvDo014_LightningStrike(D2GameStrc* pGame, D2UnitStrc* pUnit, int nS
     sub_0000000140C1E780(pGame, pUnit, pTarget, 0, true);
     const int nRange = sub_0000000140AE7590(pGame->nDataSet, pUnit, pSkillsTxtRecord->dwCalc[0], nSkillId, nSkillLevel);
     const int nTargetGUID = UNITS_GetUnitId(pTarget, __FILE__, __LINE__);
-    D2UnitStrc* pNextTarget = sub_00000001404331D0(pGame, pUnit, UNITS_GetClientX(pTarget), UNITS_GetClientY(pTarget), nRange, 3, nTargetGUID, nullptr);
+    UNIT* pNextTarget = sub_00000001404331D0(pGame, pUnit, UNITS_GetClientX(pTarget), UNITS_GetClientY(pTarget), nRange, 3, nTargetGUID, nullptr);
     if (!pNextTarget)
     {
         return 0;
@@ -138,7 +138,7 @@ int SKILLS_SrvDo014_LightningStrike(D2GameStrc* pGame, D2UnitStrc* pUnit, int nS
     tParams.nMissile = nMissile;
     tParams.nTargetX = UNITS_GetClientX(pNextTarget);
     tParams.nTargetY = UNITS_GetClientY(pNextTarget);
-    D2UnitStrc* pMissile = sub_0000000140DDB8E0(pGame, &tParams);
+    UNIT* pMissile = sub_0000000140DDB8E0(pGame, &tParams);
     if (pMissile)
     {
         sub_00000001403BD8A0(pMissile, nDuration);

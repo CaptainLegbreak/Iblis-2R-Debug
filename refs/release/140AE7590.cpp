@@ -8,7 +8,7 @@
 
 using Size = unsigned long long;
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2DetailedAssertSite
 {
@@ -63,20 +63,20 @@ struct D2CalcFunctionStrc
 };
 
 const D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nDataFlag);   // 0x0000000143C68780
-int sub_000000014033B3B0(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned char nCode, int nSkillId, int nLevel);
+int sub_000000014033B3B0(unsigned char nDataSet, UNIT* pUnit, unsigned char nCode, int nSkillId, int nLevel);
 extern const D2CalcFunctionStrc g_0000000141D09C50[];
 
 struct D2SkillCalcStrc
 {
     virtual int GetCode(unsigned char nDataSet, unsigned char nCode);
 
-    D2UnitStrc* pUnit08;                             // +0x08
-    D2UnitStrc* pUnit10;                             // +0x10
-    D2UnitStrc* pUnit;                               // +0x18
-    D2UnitStrc* pUnit20;                             // +0x20
-    D2UnitStrc* pUnit28;                             // +0x28
-    D2UnitStrc* pUnit30;                             // +0x30
-    D2UnitStrc* pUnit38;                             // +0x38
+    UNIT* pUnit08;                             // +0x08
+    UNIT* pUnit10;                             // +0x10
+    UNIT* pUnit;                               // +0x18
+    UNIT* pUnit20;                             // +0x20
+    UNIT* pUnit28;                             // +0x28
+    UNIT* pUnit30;                             // +0x30
+    UNIT* pUnit38;                             // +0x38
     int nLevel40;                                    // +0x40
     bool bFlag44;                                    // +0x44
     int nSkillId;                                    // +0x48
@@ -110,7 +110,7 @@ static int sub_0000000140AE9B10(unsigned char nDataSet, unsigned char nCode, voi
 }
 
 // 0x0000000140AE7590
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel)
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel)
 {
     const D2DataTablesStrc* pDataTables = DATATBLS_GetDataTables(nDataSet);
     if (nCalc >= pDataTables->tSkillCalc.nSize)

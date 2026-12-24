@@ -29,7 +29,7 @@ struct D2PathStrc
     unsigned short nYOffset;                // 0x04
     unsigned short nYPos;                   // 0x06
     char unk0x08[0x70 - 0x08];
-    struct D2UnitStrc* pTargetUnit;         // 0x70
+    struct UNIT* pTargetUnit;         // 0x70
 };
 struct D2SkillListStrc
 {
@@ -37,7 +37,7 @@ struct D2SkillListStrc
     void* pLeftSkill;                       // 0x08
     void* pRightSkill;                      // 0x10
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
@@ -83,7 +83,7 @@ struct D2AiTickParamStrc
 {
     D2AiControlStrc* pAiControl;            // 0x00
     char unk0x08[0x10 - 0x08];
-    D2UnitStrc* pTarget;                    // 0x10
+    UNIT* pTarget;                    // 0x10
     char unk0x18[0x20 - 0x18];
     int nTargetDistance;                    // 0x20
     int bCombat;                            // 0x24
@@ -94,8 +94,8 @@ struct D2AiTickParamStrc
 struct ModeChange
 {
     int mode;                               // 0x00
-    D2UnitStrc* unit;                       // 0x08
-    D2UnitStrc* target;                     // 0x10
+    UNIT* unit;                       // 0x08
+    UNIT* target;                     // 0x10
     int x, y;                               // 0x18
     unsigned char direction, event;         // 0x20
     unsigned short pad22;
@@ -104,9 +104,9 @@ struct ModeChange
     unsigned short pad2A;
 };
 struct SlotState_14038CB80;
-void sub_00000001409F6540(D2UnitStrc* pUnit, int nSlot, SlotState_14038CB80* pState);   // 0x00000001409F6540
+void sub_00000001409F6540(UNIT* pUnit, int nSlot, SlotState_14038CB80* pState);   // 0x00000001409F6540
 void sub_000000014038C4A0(D2GameStrc* pGame, ModeChange* pChange, int nFlag);
-__forceinline void AITACTICS_ChangeModeAndTargetCoordinates(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode, int nX, int nY)
+__forceinline void AITACTICS_ChangeModeAndTargetCoordinates(D2GameStrc* pGame, UNIT* pUnit, int nMode, int nX, int nY)
 {
     ModeChange tModeChange;
     sub_00000001409F6540(pUnit, nMode, (SlotState_14038CB80*)&tModeChange);
@@ -114,7 +114,7 @@ __forceinline void AITACTICS_ChangeModeAndTargetCoordinates(D2GameStrc* pGame, D
     tModeChange.y = nY;
     sub_000000014038C4A0(pGame, &tModeChange, 1);
 }
-void sub_00000001403D47E0(D2GameStrc* game, D2UnitStrc* unit, int delay);
+void sub_00000001403D47E0(D2GameStrc* game, UNIT* unit, int delay);
 struct D2StaticPathStrc
 {
     void* pRoom;                            // 0x00
@@ -132,7 +132,7 @@ inline int PATH_GetYPosition(D2PathStrc* pPath)
     D2_ASSERT(pPath);
     return pPath->nYPos;
 }
-__forceinline int CLIENTS_GetUnitX(D2UnitStrc* pUnit)
+__forceinline int CLIENTS_GetUnitX(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -146,7 +146,7 @@ __forceinline int CLIENTS_GetUnitX(D2UnitStrc* pUnit)
         return 0;
     }
 }
-__forceinline int CLIENTS_GetUnitY(D2UnitStrc* pUnit)
+__forceinline int CLIENTS_GetUnitY(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -160,8 +160,8 @@ __forceinline int CLIENTS_GetUnitY(D2UnitStrc* pUnit)
         return 0;
     }
 }
-struct D2ActiveRoomStrc;
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+struct ROOM;
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
 struct D2DataTablesStrc
 {
     char unk0x000[0x2D0];
@@ -182,24 +182,24 @@ __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
     return g_aDataTables[nVersion].pDataTables;
 }
-int sub_0000000140447D00(unsigned char nVersion, int nMonsterId, D2ActiveRoomStrc* pRoom, int nX, int nY, int nArg6);
+int sub_0000000140447D00(unsigned char nVersion, int nMonsterId, ROOM* pRoom, int nX, int nY, int nArg6);
 inline int MONSTERS_ValidateMonsterId(unsigned char nVersion, int nMonsterId)
 {
     const int nRecords = DATATBLS_GetDataTables(nVersion)->nMonStatsTxtRecordCount;
     return nMonsterId >= nRecords ? -1 : nMonsterId;
 }
-inline int MONSTERSPAWN_CanSpawnMonster(unsigned char nVersion, int nMonsterId, D2ActiveRoomStrc* pRoom, int nX, int nY)
+inline int MONSTERSPAWN_CanSpawnMonster(unsigned char nVersion, int nMonsterId, ROOM* pRoom, int nX, int nY)
 {
     return sub_0000000140447D00(nVersion, MONSTERS_ValidateMonsterId(nVersion, nMonsterId), pRoom, nX, nY, 0);
 }
-bool sub_0000000140468480(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pMonsterId);
-int sub_00000001403D44E0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, unsigned long long pTarget);
+bool sub_0000000140468480(D2GameStrc* pGame, UNIT* pUnit, int* pMonsterId);
+int sub_00000001403D44E0(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, unsigned long long pTarget);
 
 // Hatches a monster at its own place from time to time, a set number of times, and then dies.
 // 0x0000000140EDD6A0
-void sub_0000000140EDD6A0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
+void sub_0000000140EDD6A0(D2GameStrc* pGame, UNIT* pUnit, D2AiTickParamStrc* pAiTickParam)
 {
-    D2UnitStrc* pTarget = pAiTickParam->pTarget;
+    UNIT* pTarget = pAiTickParam->pTarget;
     const int nDistance = pAiTickParam->nTargetDistance;
     D2MonStatsTxt* pMonStatsTxt = pAiTickParam->pMonstatsTxt;
     D2AiControlStrc* pAiControl = pAiTickParam->pAiControl;

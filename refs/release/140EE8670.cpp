@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x140439050 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct UnitEvent;
 struct D2SeedStrc
 {
@@ -22,7 +22,7 @@ struct D2DynamicPathStrc
     unsigned short wOffsetY;                // 0x04
     unsigned short wPosY;                   // 0x06
     char unk0x08[0x68];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 struct D2StaticPathStrc
 {
@@ -69,7 +69,7 @@ struct D2MonsterDataStrc
     D2AiControlStrc* pAiControl;            // 0x30
     D2PathInfoStrc* pPathInfo;              // 0x38
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -95,7 +95,7 @@ struct D2UnitStrc
     char unk0x150[0x6D];
     unsigned char nItemsTxtVersion;         // 0x1BD
 };
-inline int UNITS_GetUnitType(const D2UnitStrc* pUnit)
+inline int UnitGetType(const UNIT* pUnit)
 {
     int nUnitType = 6;
     if (pUnit)
@@ -103,29 +103,29 @@ inline int UNITS_GetUnitType(const D2UnitStrc* pUnit)
     return nUnitType;
 }
 
-void sub_0000000140C9B350(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
+void sub_0000000140C9B350(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
 
-inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* SUNIT_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit)
 {
     sub_0000000140C9B350(pGame, pUnit);
     D2_ASSERT(pUnit);
     D2_ASSERT(pUnit->dwUnitType != 5);
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
-    D2UnitStrc* pTarget = pPath ? pPath->pTargetUnit : nullptr;
+    UNIT* pTarget = pPath ? pPath->pTargetUnit : nullptr;
     return pTarget != pUnit ? pTarget : nullptr;
 }
 
 struct ModeChange
 {
     int nMode;                              // 0x00
-    D2UnitStrc* pUnit;                      // 0x08
-    D2UnitStrc* target;                     // 0x10
+    UNIT* pUnit;                      // 0x08
+    UNIT* target;                     // 0x10
     int nX;                                 // 0x18
     int nY;                                 // 0x1C
     void* pReserved20;                      // 0x20
     void* pReserved28;                      // 0x28
 };
-void sub_00000001409F6540(D2UnitStrc* pUnit, int nMode, ModeChange* pModeChange);   // 0x00000001409F6540
+void sub_00000001409F6540(UNIT* pUnit, int nMode, ModeChange* pModeChange);   // 0x00000001409F6540
 void D2GAME_ModeChange(D2GameStrc* pGame, ModeChange* pModeChange, int bSet);
 
 struct UnitEvent
@@ -139,7 +139,7 @@ struct Game;
 struct Unit;
 void EVENT_SetEvent(Game* pGame, Unit* pUnit, int type, unsigned int nExpireFrame, int nParam, int nExtra, int nFlags);   // 0x0000000140C945D0
 
-inline void D2GAME_EVENTS_Delete(D2GameStrc* pGame, D2UnitStrc* pUnit, int type)
+inline void D2GAME_EVENTS_Delete(D2GameStrc* pGame, UNIT* pUnit, int type)
 {
     if (!pUnit)
         return;
@@ -157,7 +157,7 @@ struct D2AiTickParamStrc
 {
     D2AiControlStrc* pAiControl;            // 0x00
     char unk0x08[0x8];
-    D2UnitStrc* pTarget;                    // 0x10
+    UNIT* pTarget;                    // 0x10
     char unk0x18[0x8];
     int nTargetDistance;                    // 0x20
     int bCombat;                            // 0x24
@@ -175,19 +175,19 @@ struct D2DrlgRoomStrc
     char unk0x00[0x90];
     D2LevelStrc* pLevel;                    // 0x90
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
     char unk0x00[0x18];
     D2DrlgRoomStrc* data;              // 0x18
 };
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
 struct Unit_140237D10;
 struct Link_140237D10;
 void sub_0000000140237D10(Unit_140237D10* pUnit, Link_140237D10* pTarget);
-int UNITS_IsInMeleeRange(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x00000001409FDE50
-D2UnitStrc* AITACTICS_FindTargetOrIdle(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pAiControl, int bUnused, int* pDistance, void* pbCombat, unsigned char nDifficulty);
-int sub_00000001403D4A30(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nMode, int nX, int nY, unsigned char bStep, unsigned short nFlags);
-void AITHINK_ExecuteAiFn(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc* pAiControl, int nAiState);   // 0x0000000140CC00A0
+int UNITS_IsInMeleeRange(UNIT* pUnit, UNIT* pTarget, int nFlags, int* pExtra);   // 0x00000001409FDE50
+UNIT* AITACTICS_FindTargetOrIdle(D2GameStrc* pGame, UNIT* pUnit, void* pAiControl, int bUnused, int* pDistance, void* pbCombat, unsigned char nDifficulty);
+int sub_00000001403D4A30(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, int nMode, int nX, int nY, unsigned char bStep, unsigned short nFlags);
+void AITHINK_ExecuteAiFn(D2GameStrc* pGame, UNIT* pUnit, D2AiControlStrc* pAiControl, int nAiState);   // 0x0000000140CC00A0
 
 inline bool DUNGEON_IsTownLevel(int nLevelId)
 {
@@ -204,18 +204,18 @@ inline bool DUNGEON_IsTownLevel(int nLevelId)
     }
 }
 
-inline bool UNITS_IsInTown(D2UnitStrc* pUnit)
+inline bool UNITS_IsInTown(UNIT* pUnit)
 {
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    ROOM* pRoom = UNITS_GetRoom(pUnit);
     int bInTown = 0;
     if (pRoom)
         bInTown = DUNGEON_IsTownLevel(pRoom->data->pLevel->nLevelId);
     return bInTown;
 }
 
-inline D2AiControlStrc* AIGENERAL_GetAiControl(D2UnitStrc* pUnit)
+inline D2AiControlStrc* AIGENERAL_GetAiControl(UNIT* pUnit)
 {
-    if (UNITS_GetUnitType(pUnit) == 1)
+    if (UnitGetType(pUnit) == 1)
     {
         if (!pUnit->pMonsterData)
             return nullptr;
@@ -224,14 +224,14 @@ inline D2AiControlStrc* AIGENERAL_GetAiControl(D2UnitStrc* pUnit)
     return nullptr;
 }
 
-inline D2PathInfoStrc* MONSTERS_GetPathInfo(D2UnitStrc* pUnit)
+inline D2PathInfoStrc* MONSTERS_GetPathInfo(UNIT* pUnit)
 {
-    if (UNITS_GetUnitType(pUnit) != 1)
+    if (UnitGetType(pUnit) != 1)
         return nullptr;
     return pUnit->pMonsterData ? pUnit->pMonsterData->pPathInfo : nullptr;
 }
 
-__forceinline void AITACTICS_ChangeModeAndTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode, D2UnitStrc* pTarget)
+__forceinline void AITACTICS_ChangeModeAndTargetUnit(D2GameStrc* pGame, UNIT* pUnit, int nMode, UNIT* pTarget)
 {
     ModeChange tModeChange;
     sub_00000001409F6540(pUnit, nMode, &tModeChange);
@@ -240,9 +240,9 @@ __forceinline void AITACTICS_ChangeModeAndTargetUnit(D2GameStrc* pGame, D2UnitSt
 }
 
 // 0x0000000140EE8670
-void sub_0000000140EE8670(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
+void sub_0000000140EE8670(D2GameStrc* pGame, UNIT* pUnit, D2AiTickParamStrc* pAiTickParam)
 {
-    D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
     if (pTarget && !UNITS_IsInTown(pTarget))
     {
         D2AiControlStrc* pAiControl = pAiTickParam->pAiControl;
@@ -259,7 +259,7 @@ void sub_0000000140EE8670(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
                 return;
             }
             int nDistance;
-            D2UnitStrc* pNewTarget = AITACTICS_FindTargetOrIdle(pGame, pUnit, reinterpret_cast<void*>(pAiTickParam->pAiControl), 1, &nDistance, reinterpret_cast<void*>(&bCombat), pAiTickParam->nDifficulty);
+            UNIT* pNewTarget = AITACTICS_FindTargetOrIdle(pGame, pUnit, reinterpret_cast<void*>(pAiTickParam->pAiControl), 1, &nDistance, reinterpret_cast<void*>(&bCombat), pAiTickParam->nDifficulty);
             if (pNewTarget && bCombat)
             {
                 pAiControl->dwAiParam[0] = 0;

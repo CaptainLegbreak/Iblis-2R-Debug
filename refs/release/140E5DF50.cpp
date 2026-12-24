@@ -4,8 +4,8 @@
 
 #include "D2Assert.h"
 
-struct D2UnitStrc;
-struct D2ActiveRoomStrc;
+struct UNIT;
+struct ROOM;
 struct D2SkillsTxt;
 
 struct D2GameStrc
@@ -25,16 +25,16 @@ struct D2SkillStrc
 };
 
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkillId);   // 0x000000014038E5C0
-D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc* pUnit);   // 0x00000001409F64E0
-int D2GAME_GetSummonIdFromSkill(D2UnitStrc* pUnit, int bFromMonster, int nSkillId, int nSkillLevel, int* pSpawnMode, int* pX, int* pY);
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140A80530
-void COLLISION_SetMaskWithPattern(D2ActiveRoomStrc* pRoom, int nX, int nY, int nPattern, int nMask);   // 0x0000000140A364D0
-void SUNIT_SetUninterruptable(D2UnitStrc* pUnit, int bSetUninterruptable);
-void EVENT_DeleteEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, int nArg);   // 0x0000000140C94A50
+D2SkillStrc* UNITS_GetUsedSkill(UNIT* pUnit);   // 0x00000001409F64E0
+int D2GAME_GetSummonIdFromSkill(UNIT* pUnit, int bFromMonster, int nSkillId, int nSkillLevel, int* pSpawnMode, int* pX, int* pY);
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM* pRoom, int nX, int nY);   // 0x0000000140A80530
+void COLLISION_SetMaskWithPattern(ROOM* pRoom, int nX, int nY, int nPattern, int nMask);   // 0x0000000140A364D0
+void SUNIT_SetUninterruptable(UNIT* pUnit, int bSetUninterruptable);
+void EVENT_DeleteEvent(D2GameStrc* pGame, UNIT* pUnit, int nEventType, int nArg);   // 0x0000000140C94A50
 
 // 0x0000000140E5DF50
-int SKILLS_SrvSt49_Nest_EvilHutSpawner(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvSt49_Nest_EvilHutSpawner(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     if (!SKILLS_GetSkillsTxtRecord(pGame->nDataSet, nSkillId))
     {
@@ -69,8 +69,8 @@ int SKILLS_SrvSt49_Nest_EvilHutSpawner(D2GameStrc* pGame, D2UnitStrc* pUnit, int
 
     const int nRoomY = nY;
     const int nRoomX = nX;
-    D2ActiveRoomStrc* pUnitRoom = UNITS_GetRoom(pUnit);
-    D2ActiveRoomStrc* pRoom = COLLISION_GetRoomBySubTileCoordinates(pUnitRoom, nRoomX, nRoomY);
+    ROOM* pUnitRoom = UNITS_GetRoom(pUnit);
+    ROOM* pRoom = COLLISION_GetRoomBySubTileCoordinates(pUnitRoom, nRoomX, nRoomY);
     COLLISION_SetMaskWithPattern(pRoom, nX, nY, 1, 0x100);
     SUNIT_SetUninterruptable(pUnit, 1);
     EVENT_DeleteEvent(pGame, pUnit, 1, 0);

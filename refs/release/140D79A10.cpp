@@ -5,7 +5,7 @@
 // type 7 asserts that it is 1. Structures as the verified PlayerPets functions name them (0x1404FEB50, 0x1404FE960).
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2PlayerPetNodeStrc;
 struct D2PlayerPetListStrc;
 struct D2PlayerPetEntryStrc;
@@ -40,12 +40,12 @@ struct D2PlayerDataStrc
     D2PlayerPetListStrc* pPetList;
 };
 
-D2PlayerDataStrc* UNITS_GetPlayerData(D2UnitStrc* pUnit); // 0x00000001409F37A0
+D2PlayerDataStrc* UNITS_GetPlayerData(UNIT* pUnit); // 0x00000001409F37A0
 D2PlayerPetEntryStrc* sub_00000001405013F0_GetEntry(unsigned char nDataSet, D2PlayerPetListStrc* pPetList, int nPetType);
-void sub_0000000140501AC0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2PlayerPetEntryStrc* pEntry);
+void sub_0000000140501AC0(D2GameStrc* pGame, UNIT* pPlayer, D2PlayerPetEntryStrc* pEntry);
 
 // 0x0000000140D79A10
-void sub_0000000140D79A10_SetPetTypeMax(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nPetType, int nMax, bool bUpdate)
+void sub_0000000140D79A10_SetPetTypeMax(D2GameStrc* pGame, UNIT* pPlayer, int nPetType, int nMax, bool bUpdate)
 {
     D2PlayerDataStrc* ptInfo = UNITS_GetPlayerData(pPlayer);
 #line 526 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"

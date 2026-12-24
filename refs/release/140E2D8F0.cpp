@@ -6,7 +6,7 @@
 // locations before the summon, and equips the item through 0x1404744A0.
 #include "D2Assert.h"
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2ClientStrc;
 struct D2DynamicPathStrc;
 
@@ -23,7 +23,7 @@ struct D2StaticPathStrc
     int nY;                                          // +0x14
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     unsigned int dwUnitType;                         // +0x00
     unsigned char pad0004[0x34];
@@ -45,7 +45,7 @@ struct D2SkillsTxt
 struct D2SummonArgStrc
 {
     unsigned long long dwFlags = 0;                  // +0x00
-    D2UnitStrc* pOwner = nullptr;                    // +0x08
+    UNIT* pOwner = nullptr;                    // +0x08
     short nHcIdx = 0;                                // +0x10
     short nUnk12 = 0;                                // +0x12
     int nAiSpecialState = 0;                         // +0x14
@@ -59,44 +59,44 @@ struct D2SummonArgStrc
     explicit D2SummonArgStrc(unsigned long long nFlags) : dwFlags(nFlags) {}
 };
 
-void sub_0000000140C9B0C0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B0C0
-D2DynamicPathStrc* sub_00000001409F41F0(D2UnitStrc* pUnit);   // 0x00000001409F41F0
-D2UnitStrc* PATH_GetTargetUnit(D2DynamicPathStrc* pDynamicPath);
+void sub_0000000140C9B0C0(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B0C0
+D2DynamicPathStrc* sub_00000001409F41F0(UNIT* pUnit);   // 0x00000001409F41F0
+UNIT* PATH_GetTargetUnit(D2DynamicPathStrc* pDynamicPath);
 void sub_0000000140341CB0(D2DynamicPathStrc* pDynamicPath, int* pTargetType, int* pTargetGUID);
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-void DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* pRoom, D2ActiveRoomStrc*** pppRoomList, int* pNumRooms);   // 0x000000014090BA80
-D2UnitStrc* sub_00000001402EFD90_GetFirstUnit(D2ActiveRoomStrc* pRoom);
-D2UnitStrc* sub_00000001409F4150_GetRoomNext(D2UnitStrc* pUnit);   // 0x00000001409F4150
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(D2UnitStrc* pUnit, const char*, int);   // 0x00000001409F3D30
-int sub_0000000140350550(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nMask);
-int sub_00000001409A2640(D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x00000001409A2640
-bool sub_000000014033E890(D2UnitStrc* pUnit);
-unsigned char sub_0000000140A3F330(D2UnitStrc* pItem);   // 0x0000000140A3F330
-unsigned char ITEMS_GetInvPage(D2UnitStrc* pItem);
-void sub_000000014036ED10(D2UnitStrc* pItem, unsigned char* pBodyLoc1, unsigned char* pBodyLoc2);
-void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bSet);   // 0x00000001409F4490
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM* pRoom, ROOM*** pppRoomList, int* pNumRooms);   // 0x000000014090BA80
+UNIT* sub_00000001402EFD90_GetFirstUnit(ROOM* pRoom);
+UNIT* sub_00000001409F4150_GetRoomNext(UNIT* pUnit);   // 0x00000001409F4150
+int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
+int UNITS_GetUnitId(UNIT* pUnit, const char*, int);   // 0x00000001409F3D30
+int sub_0000000140350550(UNIT* pUnit, UNIT* pTarget, int nMask);
+int sub_00000001409A2640(UNIT* pUnit, UNIT* pTarget);   // 0x00000001409A2640
+bool sub_000000014033E890(UNIT* pUnit);
+unsigned char sub_0000000140A3F330(UNIT* pItem);   // 0x0000000140A3F330
+unsigned char ITEMS_GetInvPage(UNIT* pItem);
+void sub_000000014036ED10(UNIT* pItem, unsigned char* pBodyLoc1, unsigned char* pBodyLoc2);
+void UNITS_SetUnitFlag40(UNIT* pUnit, int bSet);   // 0x00000001409F4490
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
-int D2GAME_GetSummonIdFromSkill(D2UnitStrc* pUnit, int bFromMonster, int nSkillId, int nSkillLevel, int* pSpawnMode, int* pX, int* pY);
+int D2GAME_GetSummonIdFromSkill(UNIT* pUnit, int bFromMonster, int nSkillId, int nSkillLevel, int* pSpawnMode, int* pX, int* pY);
 int sub_00000001402B4420(int nDataSet);
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-D2UnitStrc* SKILLS_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
-D2UnitStrc* sub_00000001404350E0(D2GameStrc* pGame, D2SummonArgStrc* pArgs);
-D2GameStrc* SUNIT_GetGameFromUnit(D2UnitStrc* pUnit);   // 0x0000000140C9CF50
-void sub_0000000140535D50(D2GameStrc* pGame, D2UnitStrc* pItem);
-void UNITS_FreeCollisionPath(D2UnitStrc* pUnit);
-void UNITROOM_RemoveUnitFromRoom(D2UnitStrc* hUnit);   // 0x0000000140A81840
-bool sub_00000001404744A0(D2GameStrc* pGame, D2UnitStrc* pPet, D2UnitStrc* pItem, unsigned char nBodyLoc);
-int GetUnitCastId(D2UnitStrc* pUnit);   // 0x00000001409F65F0
-void sub_000000014055B040(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pPet, int nSkillId, int nSkillLevel, int nCastId);
-D2ClientStrc* SUNIT_GetClientFromPlayer(D2UnitStrc* pPlayer);   // 0x0000000140C99910
-void sub_0000000140480AD0(D2ClientStrc* pClient, D2UnitStrc* pPet);
-int sub_00000001409F5FB0(D2UnitStrc* pUnit);   // 0x00000001409F5FB0
-void sub_0000000140E7F4E0(D2GameStrc* pGame, D2UnitStrc* pPet, int nArg, int nNodeIndex);   // 0x0000000140E7F4E0
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+UNIT* SKILLS_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
+UNIT* sub_00000001404350E0(D2GameStrc* pGame, D2SummonArgStrc* pArgs);
+D2GameStrc* SUNIT_GetGameFromUnit(UNIT* pUnit);   // 0x0000000140C9CF50
+void sub_0000000140535D50(D2GameStrc* pGame, UNIT* pItem);
+void UNITS_FreeCollisionPath(UNIT* pUnit);
+void UNITROOM_RemoveUnitFromRoom(UNIT* hUnit);   // 0x0000000140A81840
+bool sub_00000001404744A0(D2GameStrc* pGame, UNIT* pPet, UNIT* pItem, unsigned char nBodyLoc);
+int GetUnitCastId(UNIT* pUnit);   // 0x00000001409F65F0
+void sub_000000014055B040(D2GameStrc* pGame, UNIT* pUnit, UNIT* pPet, int nSkillId, int nSkillLevel, int nCastId);
+D2ClientStrc* SUNIT_GetClientFromPlayer(UNIT* pPlayer);   // 0x0000000140C99910
+void sub_0000000140480AD0(D2ClientStrc* pClient, UNIT* pPet);
+int sub_00000001409F5FB0(UNIT* pUnit);   // 0x00000001409F5FB0
+void sub_0000000140E7F4E0(D2GameStrc* pGame, UNIT* pPet, int nArg, int nNodeIndex);   // 0x0000000140E7F4E0
 int PATH_GetXPosition(D2DynamicPathStrc* pPath);
 int PATH_GetYPosition(D2DynamicPathStrc* pPath);
 
-inline int UNITS_GetClientX(const D2UnitStrc* pUnit)
+inline int UNITS_GetClientX(const UNIT* pUnit)
 {
 #line 2007 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
     D2_ASSERT(nMonster >= 0);
@@ -111,7 +111,7 @@ inline int UNITS_GetClientX(const D2UnitStrc* pUnit)
     }
 }
 
-inline int UNITS_GetClientY(const D2UnitStrc* pUnit)
+inline int UNITS_GetClientY(const UNIT* pUnit)
 {
 #line 2013 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
     D2_ASSERT(ptSkill->bPetType >= 0 && ptSkill->bPetType < DataTablesGetNumPetTypes(ptGame->gameVersion));
@@ -127,9 +127,9 @@ inline int UNITS_GetClientY(const D2UnitStrc* pUnit)
 }
 
 
-int SKILLS_SrvSt20_IronGolem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvSt20_IronGolem(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
-    D2UnitStrc* pItem = nullptr;
+    UNIT* pItem = nullptr;
     sub_0000000140C9B0C0(pGame, pUnit);
     if (!PATH_GetTargetUnit(sub_00000001409F41F0(pUnit)))
     {
@@ -144,14 +144,14 @@ int SKILLS_SrvSt20_IronGolem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId,
         return 0;
     }
 
-    D2ActiveRoomStrc** ppRoomList = nullptr;
+    ROOM** ppRoomList = nullptr;
     int nNumRooms = 0;
     DUNGEON_GetAdjacentRoomsListFromRoom(UNITS_GetRoom(pUnit), &ppRoomList, &nNumRooms);
     for (unsigned int i = 0; i < static_cast<unsigned int>(nNumRooms); ++i)
     {
-        for (D2UnitStrc* pTarget = sub_00000001402EFD90_GetFirstUnit(ppRoomList[i]); pTarget; pTarget = sub_00000001409F4150_GetRoomNext(pTarget))
+        for (UNIT* pTarget = sub_00000001402EFD90_GetFirstUnit(ppRoomList[i]); pTarget; pTarget = sub_00000001409F4150_GetRoomNext(pTarget))
         {
-            if (UNITS_GetUnitType(pTarget) == 4 && UNITS_GetUnitId(pTarget, __FILE__, __LINE__) == nTargetGUID)
+            if (UnitGetType(pTarget) == 4 && UNITS_GetUnitId(pTarget, __FILE__, __LINE__) == nTargetGUID)
             {
                 pItem = pTarget;
             }
@@ -185,7 +185,7 @@ int SKILLS_SrvSt20_IronGolem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId,
 }
 
 // 0x0000000140E2D8F0
-int SKILLS_SrvDo057_IronGolem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo057_IronGolem(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     if (!SKILLS_SrvSt20_IronGolem(pGame, pUnit, nSkillId, nSkillLevel))
     {
@@ -226,14 +226,14 @@ int SKILLS_SrvDo057_IronGolem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId
     summonArg.nY = UNITS_GetClientY(pUnit);
     summonArg.nPetMax = sub_0000000140AE7590(pGame->nDataSet, pUnit, pSkillsTxtRecord->dwPetMax, nSkillId, nSkillLevel);
 
-    D2UnitStrc* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
     unsigned char nBodyLoc1;
     unsigned char nBodyLoc2;
     sub_000000014036ED10(pTarget, &nBodyLoc1, &nBodyLoc2);
     summonArg.nX = UNITS_GetClientX(pTarget);
     summonArg.nY = UNITS_GetClientY(pTarget);
 
-    D2UnitStrc* pPet = sub_00000001404350E0(pGame, &summonArg);
+    UNIT* pPet = sub_00000001404350E0(pGame, &summonArg);
     if (!pPet)
     {
         return 0;

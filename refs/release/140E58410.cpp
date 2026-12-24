@@ -6,9 +6,9 @@
 // enters town.
 #include "D2Assert.h"
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2StatListStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2GameStrc
 {
@@ -152,20 +152,20 @@ extern const unsigned int gdwBitMasks[32];
 
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
 int sub_00000001402141A0(unsigned char nDataSet);
-int STATES_CheckState(D2UnitStrc* pUnit, int nState);   // 0x00000001409D1C80
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-int DUNGEON_IsRoomInTown(D2ActiveRoomStrc* pRoom);
-D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc* pUnit, int nState);   // 0x0000000140911C30
-int sub_00000001409160B0_Forward(D2UnitStrc* pUnit, void* pStatList);   // 0x00000001409160B0
+int STATES_CheckState(UNIT* pUnit, int nState);   // 0x00000001409D1C80
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+int DUNGEON_IsRoomInTown(ROOM* pRoom);
+D2StatListStrc* STATLIST_GetStatListFromUnitAndState(UNIT* pUnit, int nState);   // 0x0000000140911C30
+int sub_00000001409160B0_Forward(UNIT* pUnit, void* pStatList);   // 0x00000001409160B0
 void sub_00000001402F4180(unsigned char nDataSet, D2StatListStrc* pStatList);
-void STATES_ToggleState(D2UnitStrc* pUnit, int nState, int bSet);   // 0x00000001409D1BD0
-void EVENT_DeleteEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, int nArg);   // 0x0000000140C94A50
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-int GetUnitCastId(D2UnitStrc* pUnit);   // 0x00000001409F65F0
-void EVENT_SetEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, int nFrame, int nArg5, int nArg6, int nArg7);   // 0x0000000140C945D0
-void sub_0000000140438090(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);
-void sub_0000000140437D00(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);
-void sub_0000000140437820(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nRange, D2DamageStrc* pDamage, int nArg7, const D2OptionalAreaStrc& tArea);
+void STATES_ToggleState(UNIT* pUnit, int nState, int bSet);   // 0x00000001409D1BD0
+void EVENT_DeleteEvent(D2GameStrc* pGame, UNIT* pUnit, int nEventType, int nArg);   // 0x0000000140C94A50
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+int GetUnitCastId(UNIT* pUnit);   // 0x00000001409F65F0
+void EVENT_SetEvent(D2GameStrc* pGame, UNIT* pUnit, int nEventType, int nFrame, int nArg5, int nArg6, int nArg7);   // 0x0000000140C945D0
+void sub_0000000140438090(UNIT* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);
+void sub_0000000140437D00(UNIT* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);
+void sub_0000000140437820(D2GameStrc* pGame, UNIT* pUnit, int nX, int nY, int nRange, D2DamageStrc* pDamage, int nArg7, const D2OptionalAreaStrc& tArea);
 
 inline int SKILLS_GetParam4(unsigned char nDataSet, int nSkillId)
 {
@@ -174,7 +174,7 @@ inline int SKILLS_GetParam4(unsigned char nDataSet, int nSkillId)
 }
 
 // 0x0000000140E58410
-int SKILLS_SrvDo145_PeriodicAreaDamage(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo145_PeriodicAreaDamage(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(pGame->nDataSet, nSkillId);
     if (pSkillsTxtRecord)
@@ -186,7 +186,7 @@ int SKILLS_SrvDo145_PeriodicAreaDamage(D2GameStrc* pGame, D2UnitStrc* pUnit, int
         {
             if (!(pSkillsTxtRecord->nFlags25 & static_cast<unsigned char>(gdwBitMasks[0])))
             {
-                D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+                ROOM* pRoom = UNITS_GetRoom(pUnit);
                 if (pRoom && DUNGEON_IsRoomInTown(pRoom))
                 {
                     D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, pSkillsTxtRecord->nAuraSourceState);
@@ -209,7 +209,7 @@ int SKILLS_SrvDo145_PeriodicAreaDamage(D2GameStrc* pGame, D2UnitStrc* pUnit, int
                 EVENT_DeleteEvent(pGame, pUnit, 5, nSkillId);
                 EVENT_SetEvent(pGame, pUnit, 5, nFrame, nSkillId, nSkillLevel, GetUnitCastId(pUnit));
 
-                D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+                ROOM* pRoom = UNITS_GetRoom(pUnit);
                 if (!pRoom || DUNGEON_IsRoomInTown(pRoom))
                 {
                     return 0;

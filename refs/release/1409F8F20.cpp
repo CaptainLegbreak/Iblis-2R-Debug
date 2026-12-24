@@ -11,7 +11,7 @@ enum D2C_UnitTypes
     UNIT_MONSTER = 1,
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                 // +0x00
     char _unk0x04[0x8];
@@ -22,7 +22,7 @@ struct D2UnitStrc
     int dwSeqMode;                  // +0x58
 };
 
-inline D2AnimSeqTxt* UNITS_GetAnimSeq(D2UnitStrc* hUnit)
+inline D2AnimSeqTxt* UNITS_GetAnimSeq(UNIT* hUnit)
 {
     if (hUnit->dwUnitType == UNIT_PLAYER || hUnit->dwUnitType == UNIT_MONSTER)
     {
@@ -33,7 +33,7 @@ inline D2AnimSeqTxt* UNITS_GetAnimSeq(D2UnitStrc* hUnit)
 }
 
 // 0x00000001409F8F20
-int UNITS_GetAnimOrSeqMode(D2UnitStrc* hUnit)
+int UNITS_GetAnimOrSeqMode(UNIT* hUnit)
 {
 #line 2770 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(hUnit);

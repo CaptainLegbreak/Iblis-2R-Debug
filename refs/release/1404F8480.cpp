@@ -10,7 +10,7 @@ struct D2ItemDataStrc
     unsigned int dwItemFlags;               // 0x18
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char _unk0x04[0x10 - 0x4];
@@ -59,24 +59,24 @@ struct UnitHashTable_140067470
     void* apFirst[128];                     // by the low seven bits of the id
 };
 extern UnitHashTable_140067470 g_0000000141DCF310[];
-D2UnitStrc* sub_000000014049C1C0(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x000000014049C1C0
-inline D2UnitStrc* CLIENT_FindUnit(int nUnitId, int nUnitType)
+UNIT* sub_000000014049C1C0(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x000000014049C1C0
+inline UNIT* CLIENT_FindUnit(int nUnitId, int nUnitType)
 {
     return sub_000000014049C1C0(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
 }
-D2UnitStrc* sub_000000014006B290(int nUnitId);
-int ITEM_SetChargedSkill(D2UnitStrc* pUnit, int nSkill, int nLevel, int nCharges);
-void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);
-void ITEM_RefreshEquippedItems(D2UnitStrc* pUnit);
+UNIT* sub_000000014006B290(int nUnitId);
+int ITEM_SetChargedSkill(UNIT* pUnit, int nSkill, int nLevel, int nCharges);
+void STATLIST_SetUnitStat(UNIT* pUnit, int nStatId, int nValue, unsigned short nLayer);
+void ITEM_RefreshEquippedItems(UNIT* pUnit);
 
-inline D2ItemDataStrc* ITEMS_GetItemData(D2UnitStrc* pItem)
+inline D2ItemDataStrc* ITEMS_GetItemData(UNIT* pItem)
 {
     if (pItem && pItem->dwUnitType == 4)
         return pItem->pItemData;
     return nullptr;
 }
 
-inline unsigned int ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag)
+inline unsigned int ITEMS_CheckItemFlag(UNIT* pItem, unsigned int dwFlag)
 {
     D2ItemDataStrc* pItemData = ITEMS_GetItemData(pItem);
     if (!pItemData)
@@ -84,7 +84,7 @@ inline unsigned int ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag)
     return pItemData->dwItemFlags & dwFlag;
 }
 
-inline void ITEMS_SetItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int bSet)
+inline void ITEMS_SetItemFlag(UNIT* pItem, unsigned int dwFlag, int bSet)
 {
     D2ItemDataStrc* pItemData = ITEMS_GetItemData(pItem);
     if (!pItemData)
@@ -103,7 +103,7 @@ inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
 
 inline void ITEM_UpdateItemStat(int nItemId, unsigned char bSet, int nStat, int nValue, unsigned short nLayer)
 {
-    D2UnitStrc* pItem = CLIENT_FindUnit(nItemId, 4);
+    UNIT* pItem = CLIENT_FindUnit(nItemId, 4);
     if (!pItem)
         return;
 

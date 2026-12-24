@@ -5,7 +5,7 @@
 // effect parameter 0x60.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2GameStrc
 {
@@ -33,17 +33,17 @@ struct D2DamageStrc
     int nEffectParam;                                // +0x144
 };
 
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
+int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
+int UNITS_GetUnitClassId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
 const D2MissilesTxt* DATATBLS_GetMissilesTxtRecord(unsigned int nDataSet, int nId);
-D2UnitStrc* SUNIT_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C99D50
-int sub_0000000140AF0260(D2UnitStrc* pMissile);   // 0x0000000140AF0260
-int sub_0000000140AF0030(D2UnitStrc* pMissile);   // 0x0000000140AF0030
+UNIT* SUNIT_GetOwner(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C99D50
+int sub_0000000140AF0260(UNIT* pMissile);   // 0x0000000140AF0260
+int sub_0000000140AF0030(UNIT* pMissile);   // 0x0000000140AF0030
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
 
 // 0x0000000140C42520
-void sub_0000000140C42520(D2GameStrc* pGame, D2UnitStrc* pMissile, D2UnitStrc* pUnit, D2DamageStrc* pDamage)
+void sub_0000000140C42520(D2GameStrc* pGame, UNIT* pMissile, UNIT* pUnit, D2DamageStrc* pDamage)
 {
 #line 6231 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
     D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
@@ -62,7 +62,7 @@ void sub_0000000140C42520(D2GameStrc* pGame, D2UnitStrc* pMissile, D2UnitStrc* p
         if (pSkillsTxtRecord)
         {
             const int nSkillLevel = sub_0000000140AF0030(pMissile);
-            D2UnitStrc* pOwner = SUNIT_GetOwner(pGame, pMissile);
+            UNIT* pOwner = SUNIT_GetOwner(pGame, pMissile);
             nValue = sub_0000000140AE7590(pGame->nDataSet, pOwner, pSkillsTxtRecord->dwCalc[1], nSkillId, nSkillLevel);
         }
     }

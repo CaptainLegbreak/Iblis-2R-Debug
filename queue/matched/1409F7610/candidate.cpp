@@ -26,7 +26,7 @@ struct D2StaticPathStrc
     D2CoordStrc tGameCoords;                           // +0x10
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                                    // +0x00
     unsigned char pad0004[0x38 - 0x04];
@@ -43,11 +43,11 @@ inline int PATH_GetYPosition(D2DynamicPathStrc* hPath) {return hPath->wPosY;}
 
 
 
-void GetLocalCoords(D2UnitStrc* pUnit, D2CoordStrc* pCoord);   // 0x00000001409F7650
+void GetLocalCoords(UNIT* pUnit, D2CoordStrc* pCoord);   // 0x00000001409F7650
 
 struct D2PathPointStrc { unsigned short X, Y; };
 // 0x00000001409F7610
-D2PathPointStrc sub_00000001409F7610(D2UnitStrc* pUnit)
+D2PathPointStrc sub_00000001409F7610(UNIT* pUnit)
 {
     D2CoordStrc tCoords;
     GetLocalCoords(pUnit, &tCoords);

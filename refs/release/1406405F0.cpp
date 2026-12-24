@@ -4,7 +4,7 @@
 typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     unsigned int dwClassId;                 // 0x04
@@ -90,19 +90,19 @@ inline int RECORD_GetValueSlot(Record_140214DE0* pRecord)
 
 struct ObjectSpawn_140119710
 {
-    D2UnitStrc* pUnit;                      // 0x00
+    UNIT* pUnit;                      // 0x00
     Record_140214DE0* pRecord;              // 0x08
     void* pUnitData;                        // 0x10
     Element_14021DA80* pElement;            // 0x18
     int nValueSlot;                         // 0x20
     unsigned char nIndex;                   // 0x24
 
-    ObjectSpawn_140119710(D2UnitStrc* pObject);
+    ObjectSpawn_140119710(UNIT* pObject);
 };
 
 // Reads an object's record and the table entry its record leads to.
 // 0x00000001406405F0
-ObjectSpawn_140119710::ObjectSpawn_140119710(D2UnitStrc* pObject)
+ObjectSpawn_140119710::ObjectSpawn_140119710(UNIT* pObject)
     : pUnit(pObject), pRecord(nullptr), pUnitData(nullptr), pElement(nullptr), nValueSlot(0), nIndex(0)
 {
     uint8_t nVersion;

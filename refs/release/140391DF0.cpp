@@ -5,13 +5,13 @@ extern "C" int abs(int);
 struct D2DynamicPathStrc {
     unsigned short fractionX, x, fractionY, y;
 };
-struct D2UnitStrc {
+struct UNIT {
     int dwUnitType;
     unsigned char reserved[52];
     D2DynamicPathStrc* path;
 };
 // 0x0000000140391DF0
-unsigned int sub_0000000140391DF0(D2UnitStrc* hUnit, int x, int y)
+unsigned int sub_0000000140391DF0(UNIT* hUnit, int x, int y)
 {
 #line 1738 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     D2_ASSERT(hUnit);

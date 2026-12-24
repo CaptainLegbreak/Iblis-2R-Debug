@@ -1,8 +1,8 @@
 // Starting point from Iblis-2R, Release 0x1400E3300 (another build of the same source): right about what the function does, not about Debug's exact form.
 extern unsigned char g_0000000141C78ABF;
 void* sub_0000000140236D60(int nFirst, int nSecond);
-struct D2UnitStrc;
-D2UnitStrc* sub_00000001403A1A30(void* pUnit, int nId, int nClassId, int nX, int nY, int nType, int nMode, bool bFlag);   // 0x00000001403A1A30
+struct UNIT;
+UNIT* sub_00000001403A1A30(void* pUnit, int nId, int nClassId, int nX, int nY, int nType, int nMode, bool bFlag);   // 0x00000001403A1A30
 struct Unit;
 void sub_000000014023AA50(Unit* unit,const char* name);
 

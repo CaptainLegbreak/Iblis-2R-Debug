@@ -5,7 +5,7 @@
 // D2R reads records through the CmnAccess accessors and adds the unit to the skills manager's moving list.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2DynamicPathStrc;
 
 struct D2SkillStrc
@@ -83,36 +83,36 @@ struct D2DataTables
     TxtVector<D2CharStatsTxt> plrDataTbl;            // +0x1240
 };
 
-unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit);   // 0x00000001409F3830
-D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc* pUnit);   // 0x00000001409F64E0
+unsigned char UNITS_GetDataSet(const UNIT* pUnit);   // 0x00000001409F3830
+D2SkillStrc* UNITS_GetUsedSkill(UNIT* pUnit);   // 0x00000001409F64E0
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
 int sub_000000014033E080(D2SkillStrc* pSkill, const char* szFile, int nLine);
 int sub_0000000140367E00();   // 0x0000000140367E00
-D2UnitStrc* sub_000000014039CEC0(int nPlayerId);   // 0x000000014039CEC0
+UNIT* sub_000000014039CEC0(int nPlayerId);   // 0x000000014039CEC0
 int SKILLS_GetFlags(D2SkillStrc* pSkill);   // 0x00000001409D5F80
-D2DynamicPathStrc* sub_00000001409F41F0(D2UnitStrc* pUnit);   // 0x00000001409F41F0
-D2UnitStrc* sub_000000014009A570_GetSkillTarget(D2UnitStrc* pUnit);
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
-int sub_000000014034A7D0(D2UnitStrc* pUnit, D2UnitStrc* pTarget);
-int sub_00000001409FDE50(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nRange, int nUnused);   // 0x00000001409FDE50
-int sub_0000000140217500(D2UnitStrc* pUnit, D2UnitStrc* pTarget);
-int sub_00000001402CB420(D2UnitStrc* pUnit, int nSkillId);
-void sub_00000001401A0780(int nSound, D2UnitStrc* pUnit, int a3, int a4, bool a5);
-int STATES_CheckState(D2UnitStrc* pUnit, int nState);   // 0x00000001409D1C80
-int UNITS_GetUnitId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
-int UNITS_GetUnitClassId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
+D2DynamicPathStrc* sub_00000001409F41F0(UNIT* pUnit);   // 0x00000001409F41F0
+UNIT* sub_000000014009A570_GetSkillTarget(UNIT* pUnit);
+int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
+int sub_000000014034A7D0(UNIT* pUnit, UNIT* pTarget);
+int sub_00000001409FDE50(UNIT* pUnit, UNIT* pTarget, int nRange, int nUnused);   // 0x00000001409FDE50
+int sub_0000000140217500(UNIT* pUnit, UNIT* pTarget);
+int sub_00000001402CB420(UNIT* pUnit, int nSkillId);
+void sub_00000001401A0780(int nSound, UNIT* pUnit, int a3, int a4, bool a5);
+int STATES_CheckState(UNIT* pUnit, int nState);   // 0x00000001409D1C80
+int UNITS_GetUnitId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
+int UNITS_GetUnitClassId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
 D2DataTables* DATATBLS_GetDataTables(unsigned char nDataFlag);   // 0x0000000143C68780
 const D2MonStatsTxt* DATATBLS_GetMonStatsTxtRecord(unsigned char nDataSet, int nClassId);   // 0x00000001403A85A0
 void sub_0000000140342860(D2DynamicPathStrc* pPath, unsigned char nDistance);
-int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
+int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
 void PATH_SetVelocity(D2DynamicPathStrc* pPath, int nVelocity, const char* szFile, int nLine);
 void sub_0000000140342A70(D2DynamicPathStrc* pPath, int nType);
-void sub_0000000140215EF0(D2UnitStrc* pUnit, D2DynamicPathStrc* pPath);
-void sub_0000000140099EB0(D2UnitStrc* pUnit, int bSet);
+void sub_0000000140215EF0(UNIT* pUnit, D2DynamicPathStrc* pPath);
+void sub_0000000140099EB0(UNIT* pUnit, int bSet);
 void SKILLS_SetFlags(D2SkillStrc* ptSkill, int nValue);
-void sub_00000001402175D0(D2UnitStrc* pUnit);
+void sub_00000001402175D0(UNIT* pUnit);
 D2SkillsManager* sub_0000000140362360();
-void sub_00000001400980E0(void* pContainer, D2UnitStrc* const& pUnit);
+void sub_00000001400980E0(void* pContainer, UNIT* const& pUnit);
 
 static __forceinline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
 {
@@ -154,7 +154,7 @@ static __forceinline int SKILLS_GetFirstSkillParam(unsigned char nDataSet, int n
 }
 
 // 0x000000014072CE90
-int SKILLSPAL_StartCharge(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLSPAL_StartCharge(UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const unsigned char nDataSet = UNITS_GetDataSet(pUnit);
     D2SkillStrc* pSkill = UNITS_GetUsedSkill(pUnit);
@@ -175,20 +175,20 @@ int SKILLSPAL_StartCharge(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
     if (!pPath)
         return 0;
 
-    D2UnitStrc* pTarget = sub_000000014009A570_GetSkillTarget(pUnit);
-    if (UNITS_GetUnitType(pUnit) == 0)
+    UNIT* pTarget = sub_000000014009A570_GetSkillTarget(pUnit);
+    if (UnitGetType(pUnit) == 0)
     {
         const int nRange = sub_000000014034A7D0(pUnit, pTarget);
         if (pTarget && sub_00000001409FDE50(pUnit, pTarget, nRange, 0))
             return sub_0000000140217500(pUnit, pTarget);
     }
 
-    if (UNITS_GetUnitType(pUnit) == 0)
+    if (UnitGetType(pUnit) == 0)
     {
         if (pRecord->wDoSoundA > 0)
             sub_00000001401A0780(pRecord->wDoSoundA, pUnit, 0, 0, false);
     }
-    else if (UNITS_GetUnitType(pUnit) == 1)
+    else if (UnitGetType(pUnit) == 1)
     {
         const int nSound = sub_00000001402CB420(pUnit, nSkillId);
         if (nSound > 0)
@@ -197,7 +197,7 @@ int SKILLSPAL_StartCharge(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 
     if (pTarget && !STATES_CheckState(pTarget, 54))
     {
-        pSkill->nTargetType = UNITS_GetUnitType(pTarget);
+        pSkill->nTargetType = UnitGetType(pTarget);
         pSkill->nTargetGUID = UNITS_GetUnitId(pTarget, __FILE__, __LINE__);
     }
     else
@@ -208,7 +208,7 @@ int SKILLSPAL_StartCharge(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 
     int nVelocity = 256;
     pSkill->nParam2 = 7;
-    if (UNITS_GetUnitType(pUnit) == 0)
+    if (UnitGetType(pUnit) == 0)
     {
         const D2CharStatsTxt* pCharStatsTxtRecord = DATATBLS_GetCharStatsTxtRecord(nDataSet, UNITS_GetUnitClassId(pUnit, __FILE__, __LINE__));
         if (pCharStatsTxtRecord)
@@ -240,7 +240,7 @@ int SKILLSPAL_StartCharge(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
     pSkill->nParam1 = 0;
     sub_00000001402175D0(pUnit);
     D2SkillsManager* pManager = sub_0000000140362360();
-    D2UnitStrc* pKey = pUnit;
+    UNIT* pKey = pUnit;
     sub_00000001400980E0(pManager->tUnitList168, pKey);
     return 1;
 }

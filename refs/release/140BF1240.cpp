@@ -8,7 +8,7 @@ struct Path
     char gap8[8];
     int staticX, staticY;
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;
     char gap4[0x34];
@@ -17,7 +17,7 @@ struct D2UnitStrc
 struct D2MissileStrc
 {
     unsigned dwFlags;
-    D2UnitStrc *owner, *origin, *target;
+    UNIT *owner, *origin, *target;
     int missileId, x, y, targetX, targetY, gfx, velocity, skill, level, loops;
     char gap48[0x10];
     int attackBonus;
@@ -28,11 +28,11 @@ struct D2MissileStrc
     char gap78[0x20];
 };
 static_assert(sizeof(D2MissileStrc) == 152, "actual descriptor extent");
-int sub_0000000140368A20(D2GameStrc*, D2UnitStrc*, int*, int*);
+int sub_0000000140368A20(D2GameStrc*, UNIT*, int*, int*);
 struct State_140363700;
 int sub_0000000140BFA460(void*, void*, State_140363700*); // 0x0000000140BFA460
-D2UnitStrc* Create(D2GameStrc*, D2MissileStrc*); // 0x0000000140DDB8E0
-inline int X(D2UnitStrc* u)
+UNIT* Create(D2GameStrc*, D2MissileStrc*); // 0x0000000140DDB8E0
+inline int X(UNIT* u)
 {
     switch (u->dwUnitType)
     {
@@ -46,7 +46,7 @@ inline int X(D2UnitStrc* u)
         return 0;
     }
 }
-inline int Y(D2UnitStrc* u)
+inline int Y(UNIT* u)
 {
     switch (u->dwUnitType)
     {
@@ -61,7 +61,7 @@ inline int Y(D2UnitStrc* u)
     }
 }
 // Non-original semantic target-initialization boundary over the same source operations, without added calls or accesses.
-inline bool SetTarget(D2GameStrc* g, D2UnitStrc* u, D2MissileStrc& p, int x, int y)
+inline bool SetTarget(D2GameStrc* g, UNIT* u, D2MissileStrc& p, int x, int y)
 {
     if (x && y)
     {
@@ -73,7 +73,7 @@ inline bool SetTarget(D2GameStrc* g, D2UnitStrc* u, D2MissileStrc& p, int x, int
 }
 // Complete primary Skills.cpp2329 CreateMissileFromOrigin; exact Throw3B16C0 independently establishes all eleven current slots including context sixth. Actual152B descriptor and modern quantity-state third input retained. No dependency implementation or clobber claim.
 // 0x0000000140BF1240
-D2UnitStrc* sub_0000000140BF1240(D2GameStrc* g, int missile, D2UnitStrc* u, int skill, int level, int context, int x, int y, int targetX, int targetY, int skipCheck)
+UNIT* sub_0000000140BF1240(D2GameStrc* g, int missile, UNIT* u, int skill, int level, int context, int x, int y, int targetX, int targetY, int skipCheck)
 {
     D2MissileStrc p;
     memset(&p, 0, sizeof p);

@@ -3,7 +3,7 @@
 
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2DynamicPathStrc
 {
     char unk0x00[0x2];
@@ -11,7 +11,7 @@ struct D2DynamicPathStrc
     char unk0x04[0x2];
     unsigned short wPosY;                   // 0x06
     char unk0x08[0x68];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 
 struct D2UnitStaticPathStrc
@@ -29,7 +29,7 @@ struct D2SkillsTxt
     int dwCalc190;                          // 0x190
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -85,29 +85,29 @@ struct Record_1401B7560;
 struct Object_1401B5340;
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nSkill);   // 0x000000014038E5C0
 int sub_0000000140AE7590(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-void sub_0000000140C9B350(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
+void sub_0000000140C9B350(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
 // noalias (non-original): the link had this body and knew that it keeps no pointer to the command
-__declspec(noalias) void sub_00000001402EEF70(D2GameStrc* pGame, D2UnitStrc* pUnit, AiCommand* pCommand);
-void UNITS_SetOverlay(D2UnitStrc* pUnit, int nOverlay);
+__declspec(noalias) void sub_00000001402EEF70(D2GameStrc* pGame, UNIT* pUnit, AiCommand* pCommand);
+void UNITS_SetOverlay(UNIT* pUnit, int nOverlay);
 
-inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* SUNIT_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit)
 {
     sub_0000000140C9B350(pGame, pUnit);
     D2_ASSERT(pUnit);
     D2_ASSERT(pUnit->dwUnitType != 5);
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
-    D2UnitStrc* pTarget = pPath ? pPath->pTargetUnit : nullptr;
+    UNIT* pTarget = pPath ? pPath->pTargetUnit : nullptr;
     return pTarget != pUnit ? pTarget : nullptr;
 }
 
 // Gives the monster an order about its target for the length of the skill, and shows the skill's overlay on the target.
 // 0x0000000140E72220
-int sub_0000000140E72220(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140E72220(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = reinterpret_cast<const D2SkillsTxt*>(sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId));
     if (!pSkillsTxtRecord)
         return 0;
-    D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
+    UNIT* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
     if (!pTarget)
         return 0;
     if (pUnit->dwUnitType != 1)

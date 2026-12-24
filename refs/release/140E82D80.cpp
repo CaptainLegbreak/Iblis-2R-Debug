@@ -16,7 +16,7 @@ struct ObjectData_14038D2A0
     int n18;                           // +0x18
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // +0x00
     char pad004[0xC];
@@ -25,11 +25,11 @@ struct D2UnitStrc
     unsigned int dwFlagEx;                  // +0x124
 };
 
-void sub_0000000140A81DE0(D2UnitStrc* pUnit);   // 0x0000000140A81DE0
-void sub_00000001409F82D0(D2UnitStrc*, int); // 0x00000001409F82D0
+void sub_0000000140A81DE0(UNIT* pUnit);   // 0x0000000140A81DE0
+void sub_00000001409F82D0(UNIT*, int); // 0x00000001409F82D0
 
 // 0x0000000140E82D80
-void sub_0000000140E82D80(void* pGame, D2UnitStrc* pUnit)
+void sub_0000000140E82D80(void* pGame, UNIT* pUnit)
 {
     if (pUnit->dwUnitType != 2 || !(pUnit->pObjectData->pObjectTxt->nFlags127 & 1))
         return;

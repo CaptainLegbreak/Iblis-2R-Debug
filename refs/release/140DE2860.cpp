@@ -2,7 +2,7 @@
 // iblis: std:c++17
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct UnitEvent;
 struct D2SeedStrc
 {
@@ -23,7 +23,7 @@ struct D2DynamicPathStrc
     unsigned short wOffsetY;                // 0x04
     unsigned short wPosY;                   // 0x06
     char unk0x08[0x68];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 struct D2StaticPathStrc
 {
@@ -70,7 +70,7 @@ struct D2MonsterDataStrc
     D2AiControlStrc* pAiControl;            // 0x38
     D2PathInfoStrc* pPathInfo;              // 0x40
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -117,7 +117,7 @@ __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
     return g_aDataTables[nVersion].pDataTables;
 }
 
-inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+inline int UNITS_GetXPosition(UNIT* pUnit)
 {
     int nPosition;
     switch (pUnit->dwUnitType)
@@ -137,7 +137,7 @@ inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
     return nPosition;
 }
 
-inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+inline int UNITS_GetYPosition(UNIT* pUnit)
 {
     int nPosition;
     switch (pUnit->dwUnitType)
@@ -157,7 +157,7 @@ inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
     return nPosition;
 }
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct Record_1401B7560
 {
     char unk0x00[0x6E];
@@ -276,28 +276,28 @@ struct D2AreaDamageStrc
 };
 struct D2AuraPositionStrc
 {
-    D2ActiveRoomStrc* pRoom;                // 0x00
+    ROOM* pRoom;                // 0x00
     int nX;                                 // 0x08
     int nY;                                 // 0x0C
 };
 struct D2AuraCallbackStrc;
-typedef int (*AuraCallback)(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);
+typedef int (*AuraCallback)(D2AuraCallbackStrc* pAuraCallback, UNIT* pUnit);
 struct Object_1401B5340;
 struct Unit;
 struct Damage_140369EF0;
 struct Game;
 struct Skill;
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nSkill);   // 0x000000014038E5C0
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-D2UnitStrc* sub_0000000140C99C80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x0000000140C99C80
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+UNIT* sub_0000000140C99C80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x0000000140C99C80
 int sub_0000000140AE7590(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-void sub_000000014036A060(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);
+void sub_000000014036A060(UNIT* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);
 int sub_0000000140369EF0(Unit* pUnit, Damage_140369EF0* pDamage, int nSkillId, int nSkillLevel);
 bool sub_0000000140BF4C70(Game* pGame, Object_1401B5340* pUnit, Skill* pSkillsTxt, int nSkillId, int nSkillLevel);   // 0x0000000140BF4C70
-void SKILLS_IterateAuraTargets(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AuraPositionStrc tPosition, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags, const char* pUnused9, int nUnused10);
-int sub_000000014040BC90(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pTarget);
+void SKILLS_IterateAuraTargets(D2GameStrc* pGame, UNIT* pUnit, D2AuraPositionStrc tPosition, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags, const char* pUnused9, int nUnused10);
+int sub_000000014040BC90(D2AuraCallbackStrc* pAuraCallback, UNIT* pTarget);
 
-inline D2UnitStrc* SUNIT_GetOwnerOfMissile(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* SUNIT_GetOwnerOfMissile(D2GameStrc* pGame, UNIT* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 3)
         return pUnit;
@@ -311,7 +311,7 @@ inline bool DATATBLS_IsValidOverlay(unsigned char nVersion, int nOverlay)
     return nOverlay > 0 && nOverlay < DATATBLS_GetDataTables(nVersion)->nRecords_1268;
 }
 
-inline void SKILLS_FindTargetsAtPosition(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pCenter, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags)
+inline void SKILLS_FindTargetsAtPosition(D2GameStrc* pGame, UNIT* pUnit, UNIT* pCenter, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags)
 {
     if (!pCenter)
         return;
@@ -325,9 +325,9 @@ inline void SKILLS_FindTargetsAtPosition(D2GameStrc* pGame, D2UnitStrc* pUnit, D
 
 // Deals a skill's damage to everything around the unit, a missile's for its owner.
 // 0x0000000140DE2860
-int sub_0000000140DE2860(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140DE2860(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
-    D2UnitStrc* pOwner = SUNIT_GetOwnerOfMissile(pGame, pUnit);
+    UNIT* pOwner = SUNIT_GetOwnerOfMissile(pGame, pUnit);
     if (!pOwner)
         return 0;
     Record_1401B7560* pSkillsTxt = sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId);

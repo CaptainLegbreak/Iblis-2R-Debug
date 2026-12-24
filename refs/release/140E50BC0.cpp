@@ -15,7 +15,7 @@ struct D2MonsterDataStrc
     char unk0x00[0x30];
     D2AiControlStrc* pAiControl;            // 0x38
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -46,14 +46,14 @@ struct AuraStats
 struct D2AuraCallbackStrc
 {
     D2GameStrc* pGame;                      // 0x00
-    D2UnitStrc* pOwner;                      // 0x08
+    UNIT* pOwner;                      // 0x08
     char unk0x10[0x8];
     AuraStats* pArgs;                       // 0x18
 };
 struct Curse
 {
-    D2UnitStrc* caster;                    // 0x00
-    D2UnitStrc* target;                    // 0x08
+    UNIT* caster;                    // 0x00
+    UNIT* target;                    // 0x08
     int nSkillId;                           // 0x10
     int nSkillLevel;                        // 0x14
     int nLength;                            // 0x18
@@ -66,15 +66,15 @@ struct Curse
 int STATLIST_SetStatValue(unsigned char nVersion, StatList* pStatList, int nStat, int nValue, unsigned short nLayer);
 struct Event_140392720;
 void ApplyState(Event_140392720* pEvent);   // 0x0000000140BF07A0
-bool sub_000000014023D130(D2UnitStrc* pOwner, bool bArg2, bool bArg3, bool bArg4, bool bArg5);
+bool sub_000000014023D130(UNIT* pOwner, bool bArg2, bool bArg3, bool bArg4, bool bArg5);
 struct Game_1404525D0;
 struct Unit_1404525D0;
 struct AiData_1404525D0;
-struct D2UnitStrc;
-typedef bool (*AiCondition)(D2UnitStrc* pUnit, int nState);
-struct D2UnitStrc;
-typedef bool (*AiCondition)(D2UnitStrc* pUnit, int nState);
-void sub_0000000140CC00A0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc* pAiControl, int nState);   // 0x0000000140CC00A0
+struct UNIT;
+typedef bool (*AiCondition)(UNIT* pUnit, int nState);
+struct UNIT;
+typedef bool (*AiCondition)(UNIT* pUnit, int nState);
+void sub_0000000140CC00A0(D2GameStrc* pGame, UNIT* pUnit, D2AiControlStrc* pAiControl, int nState);   // 0x0000000140CC00A0
 void sub_000000014040F0C0();
 
 // The tree declares ApplyState as void; this caller uses the state list it returns.
@@ -84,7 +84,7 @@ inline StatList* SKILLS_ApplyState(Curse* pCurse)
     return reinterpret_cast<Function>(ApplyState)(reinterpret_cast<Event_140392720*>(pCurse));
 }
 
-inline int UNITS_IsDead(D2UnitStrc* pOwner)
+inline int UNITS_IsDead(UNIT* pOwner)
 {
     if (!pOwner || pOwner->dwFlags & 0x10000)
         return 1;
@@ -101,7 +101,7 @@ inline int UNITS_IsDead(D2UnitStrc* pOwner)
     }
 }
 
-inline D2AiControlStrc* AIGENERAL_GetAiControlFromUnit(D2UnitStrc* pOwner)
+inline D2AiControlStrc* AIGENERAL_GetAiControlFromUnit(UNIT* pOwner)
 {
     if (pOwner && pOwner->dwUnitType == 1 && pOwner->pMonsterData)
         return pOwner->pMonsterData->pAiControl;
@@ -110,7 +110,7 @@ inline D2AiControlStrc* AIGENERAL_GetAiControlFromUnit(D2UnitStrc* pOwner)
 
 // Area callback: puts the skill's state with its stats on the target, and makes a monster that can be moved think again.
 // 0x0000000140E50BC0
-int sub_0000000140E50BC0(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* target)
+int sub_0000000140E50BC0(D2AuraCallbackStrc* pAuraCallback, UNIT* target)
 {
     AuraStats* pArgs = pAuraCallback->pArgs;
     if (!(UNITS_IsDead(target))) { 
@@ -135,6 +135,6 @@ int sub_0000000140E50BC0(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* target)
             STATLIST_SetStatValue(nVersion, pStatList, pArgs->aStat[i], pArgs->aValue[i], 0);
     }
     if (target->dwUnitType == 1 && sub_000000014023D130(target, true, true, true, true))
-        sub_0000000140CC00A0((D2GameStrc*)(reinterpret_cast<Game_1404525D0*>(pAuraCallback->pGame)), (D2UnitStrc*)(reinterpret_cast<Unit_1404525D0*>(target)), (D2AiControlStrc*)(reinterpret_cast<AiData_1404525D0*>(AIGENERAL_GetAiControlFromUnit(target))), 10);
+        sub_0000000140CC00A0((D2GameStrc*)(reinterpret_cast<Game_1404525D0*>(pAuraCallback->pGame)), (UNIT*)(reinterpret_cast<Unit_1404525D0*>(target)), (D2AiControlStrc*)(reinterpret_cast<AiData_1404525D0*>(AIGENERAL_GetAiControlFromUnit(target))), 10);
     return 1; } return 0;
 }

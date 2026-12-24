@@ -6,15 +6,15 @@
 #include "D2Assert.h"
 
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 
-void sub_00000001404A6D00_ResetPath(D2UnitStrc* pUnit);
-void sub_0000000140CC9B00_SetVelocity(D2UnitStrc* pUnit, int nPathType, int nVelocityBonus, unsigned char nDistance);   // 0x0000000140CC9B00
-int AITACTICS_RunToTargetUnitWithFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags);   // 0x0000000140CC8C70
-int AITACTICS_WalkToTargetUnitWithFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags);   // 0x0000000140CC8380
-void sub_00000001405D74B0_OnWander(D2GameStrc* pGame, D2UnitStrc* pUnit);
+void sub_00000001404A6D00_ResetPath(UNIT* pUnit);
+void sub_0000000140CC9B00_SetVelocity(UNIT* pUnit, int nPathType, int nVelocityBonus, unsigned char nDistance);   // 0x0000000140CC9B00
+int AITACTICS_RunToTargetUnitWithFlags(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, int nFlags);   // 0x0000000140CC8C70
+int AITACTICS_WalkToTargetUnitWithFlags(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, int nFlags);   // 0x0000000140CC8380
+void sub_00000001405D74B0_OnWander(D2GameStrc* pGame, UNIT* pUnit);
 
-inline bool AIPET_MoveToUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nMoveMode, int nVelocityBonus, unsigned char nDistance, int nPathType)
+inline bool AIPET_MoveToUnit(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, int nMoveMode, int nVelocityBonus, unsigned char nDistance, int nPathType)
 {
 #line 556 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiPet.cpp"
     D2_ASSERT(pet && target);
@@ -41,7 +41,7 @@ inline bool AIPET_MoveToUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* p
 }
 
 // 0x0000000140F00170
-bool sub_0000000140F00170_MoveToUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nMoveMode)
+bool sub_0000000140F00170_MoveToUnit(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, int nMoveMode)
 {
     if (AIPET_MoveToUnit(pGame, pUnit, pTarget, nMoveMode, 0, 0, 0))
     {

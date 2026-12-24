@@ -1,8 +1,8 @@
 // Starting point from Iblis-2R, Release 0x1403690A0 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
-struct D2ActiveRoomStrc;
+struct UNIT;
+struct ROOM;
 struct D2GameStrc
 {
     char p00[0x170];
@@ -38,7 +38,7 @@ struct D2DynamicPathStrc
     unsigned short nAimX;                   // 0x10
     unsigned short nAimY;                   // 0x12
     char p14[0x5C];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 struct D2StaticPathStrc
 {
@@ -53,7 +53,7 @@ struct D2StatListStrc
     char p20[0xAD0];
     unsigned int aStates[8];                // 0xAF0
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -89,7 +89,7 @@ extern D2DataTablesSlotStrc g_aDataTables[4];
 struct D2SummonArgStrc
 {
     unsigned int dwFlags;                   // 0x00
-    D2UnitStrc* pOwner;                     // 0x08
+    UNIT* pOwner;                     // 0x08
     short nMonster;                         // 0x10
     short n12;                              // 0x12
     int nAiState;                           // 0x14
@@ -103,7 +103,7 @@ struct D2SummonArgStrc
 struct SpawnArgs_1403E4640
 {
     D2GameStrc* pGame;                      // 0x00
-    D2ActiveRoomStrc* pRoom;                // 0x08
+    ROOM* pRoom;                // 0x08
     void* p10;                              // 0x10
     int n18;                                // 0x18
     int n1C;                                // 0x1C
@@ -116,18 +116,18 @@ struct SpawnArgs_1403E4640
     int n34;                                // 0x34
     void* pExtra = nullptr;                 // 0x38
 };
-D2UnitStrc* Spawn(SpawnArgs_1403E4640* pArgs);   // 0x0000000140CA6820
-static __declspec(noinline) int sub_0000000140368A20(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
-void sub_0000000140C9B350(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140A80530
-void sub_0000000140368F00(D2GameStrc* pGame, D2SummonArgStrc* pArgs, D2UnitStrc* pUnit);
-void sub_0000000140CC00A0(D2GameStrc* pGame, D2UnitStrc* pUnit, AiControl_1403690A0* pAiControl, int nAiState);   // 0x0000000140CC00A0
-void sub_000000014035F140(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUnused);
+UNIT* Spawn(SpawnArgs_1403E4640* pArgs);   // 0x0000000140CA6820
+static __declspec(noinline) int sub_0000000140368A20(D2GameStrc* pGame, UNIT* pUnit, int* pX, int* pY);
+void sub_0000000140C9B350(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM* pRoom, int nX, int nY);   // 0x0000000140A80530
+void sub_0000000140368F00(D2GameStrc* pGame, D2SummonArgStrc* pArgs, UNIT* pUnit);
+void sub_0000000140CC00A0(D2GameStrc* pGame, UNIT* pUnit, AiControl_1403690A0* pAiControl, int nAiState);   // 0x0000000140CC00A0
+void sub_000000014035F140(D2GameStrc* pGame, UNIT* pUnit, int nUnused);
 void sub_00000001402EB5B0(D2GameStrc* pGame, UnitEvent* pEvent);
-void EVENT_SetEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, int n5, int n6, int n7);   // 0x0000000140C945D0
+void EVENT_SetEvent(D2GameStrc* pGame, UNIT* pUnit, int nType, unsigned int nFrame, int n5, int n6, int n7);   // 0x0000000140C945D0
 
-__forceinline int GetX(D2UnitStrc* pUnit)
+__forceinline int GetX(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -142,7 +142,7 @@ __forceinline int GetX(D2UnitStrc* pUnit)
     }
 }
 
-__forceinline int GetY(D2UnitStrc* pUnit)
+__forceinline int GetY(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -157,7 +157,7 @@ __forceinline int GetY(D2UnitStrc* pUnit)
     }
 }
 
-inline D2DynamicPathStrc* GetPath(D2UnitStrc* pUnit)
+inline D2DynamicPathStrc* GetPath(UNIT* pUnit)
 {
 #line 4612 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp"
     D2_ASSERT(!StatsGetState(hPet, UNIT_STATE_UNINTERRUPTABLE));
@@ -165,22 +165,22 @@ inline D2DynamicPathStrc* GetPath(D2UnitStrc* pUnit)
     return pUnit->pDynamicPath;
 }
 
-inline D2UnitStrc* GetPathTarget(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit)
+inline UNIT* GetPathTarget(D2DynamicPathStrc* pPath, UNIT* pUnit)
 {
     if (!pPath)
         return nullptr;
-    D2UnitStrc* pTarget = pPath->pTargetUnit;
+    UNIT* pTarget = pPath->pTargetUnit;
     return pTarget != pUnit ? pTarget : nullptr;
 }
 
 // The verified bodies of the callees that get the address of a local, kept here so the compiler sees that they do not
 // keep it, as the original's whole-program build did.
 
-static int sub_0000000140368A20(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY)
+static int sub_0000000140368A20(D2GameStrc* pGame, UNIT* pUnit, int* pX, int* pY)
 {
     sub_0000000140C9B350(pGame, pUnit);
     D2DynamicPathStrc* pPath = GetPath(pUnit);
-    D2UnitStrc* pTarget = GetPathTarget(pPath, pUnit);
+    UNIT* pTarget = GetPathTarget(pPath, pUnit);
     int nY = 0;
     if (pTarget)
     {
@@ -203,7 +203,7 @@ __forceinline D2DataTables* DATATBLS_GetDataTables(unsigned char nVersion)
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
     return g_aDataTables[nVersion].pDataTables;
 }
-inline int CheckState(D2UnitStrc* pUnit, int nState)
+inline int CheckState(UNIT* pUnit, int nState)
 {
     switch (pUnit->dwUnitType)
     {
@@ -220,7 +220,7 @@ inline int CheckState(D2UnitStrc* pUnit, int nState)
         return 0;
     return (pUnit->stats->aStates[nState >> 5] & (1u << (nState & 31))) != 0;
 }
-inline AiControl_1403690A0* GetAiControl(D2UnitStrc* pUnit)
+inline AiControl_1403690A0* GetAiControl(UNIT* pUnit)
 {
     if (pUnit->dwUnitType != 1)
         return nullptr;
@@ -228,7 +228,7 @@ inline AiControl_1403690A0* GetAiControl(D2UnitStrc* pUnit)
     return pData ? pData->pAiControl : nullptr;
 
 }
-inline void SetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit, int nOwnerId, int nOwnerType)
+inline void SetOwner(D2GameStrc* pGame, UNIT* pUnit, int nOwnerId, int nOwnerType)
 {
     if (pUnit->dwUnitType != 1)
         return;
@@ -242,9 +242,9 @@ inline void SetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit, int nOwnerId, int nOw
     pAiControl->nOwnerType = nOwnerType;
     pAiControl->pGame = pGame;
 }
-inline int GetUnitType(D2UnitStrc* pUnit) { if (!pUnit) return 6; return pUnit->dwUnitType; }
-inline unsigned int GetUnitId(D2UnitStrc* pUnit) { if (!pUnit) return -1; return pUnit->id; }
-__forceinline void EVENT_DeleteEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType)
+inline int GetUnitType(UNIT* pUnit) { if (!pUnit) return 6; return pUnit->dwUnitType; }
+inline unsigned int GetUnitId(UNIT* pUnit) { if (!pUnit) return -1; return pUnit->id; }
+__forceinline void EVENT_DeleteEvent(D2GameStrc* pGame, UNIT* pUnit, int nType)
 {
     UnitEvent* pNext;
     for (UnitEvent* pEvent = pUnit->pLinkedUnits; pEvent; pEvent = pNext)
@@ -254,7 +254,7 @@ __forceinline void EVENT_DeleteEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int n
             sub_00000001402EB5B0(pGame, pEvent);
     }
 }
-inline D2UnitStrc* SpawnMonster(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, int nClassId, int nMode, int n2C, unsigned short nFlags)
+inline UNIT* SpawnMonster(D2GameStrc* pGame, ROOM* pRoom, int nX, int nY, int nClassId, int nMode, int n2C, unsigned short nFlags)
 {
     SpawnArgs_1403E4640 tArgs;
     tArgs.n18 = nClassId;
@@ -272,7 +272,7 @@ inline D2UnitStrc* SpawnMonster(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int 
 
 // Makes a pet from the call's arguments near its owner and starts its behaviour a second later.
 // 0x0000000140BF2F90
-D2UnitStrc* sub_0000000140BF2F90(D2GameStrc* pGame, D2SummonArgStrc* pArg)
+UNIT* sub_0000000140BF2F90(D2GameStrc* pGame, D2SummonArgStrc* pArg)
 {
     int nX;
     int nY;
@@ -283,11 +283,11 @@ D2UnitStrc* sub_0000000140BF2F90(D2GameStrc* pGame, D2SummonArgStrc* pArg)
     }
     else
         sub_0000000140368A20(pGame, pArg->pOwner, &nX, &nY);
-    D2ActiveRoomStrc* pOwnerRoom = UNITS_GetRoom(pArg->pOwner);
-    D2ActiveRoomStrc* pRoom = COLLISION_GetRoomBySubTileCoordinates(pOwnerRoom, nX, nY);
+    ROOM* pOwnerRoom = UNITS_GetRoom(pArg->pOwner);
+    ROOM* pRoom = COLLISION_GetRoomBySubTileCoordinates(pOwnerRoom, nX, nY);
     if (!pRoom)
         return nullptr;
-    D2UnitStrc* pPet = SpawnMonster(pGame, pRoom, nX, nY, pArg->nMonster, pArg->nMode, -1, 66);
+    UNIT* pPet = SpawnMonster(pGame, pRoom, nX, nY, pArg->nMonster, pArg->nMode, -1, 66);
     if (!pPet)
     {
         if (pArg->dwFlags & 4)
@@ -298,7 +298,7 @@ D2UnitStrc* sub_0000000140BF2F90(D2GameStrc* pGame, D2SummonArgStrc* pArg)
     }
     sub_0000000140368F00(pGame, pArg, pPet);
     pPet->dwFlagEx |= 0x20000;
-    D2UnitStrc* pOwner = pArg->pOwner;
+    UNIT* pOwner = pArg->pOwner;
     const int nOwnerId = GetUnitId(pOwner);
     SetOwner(pGame, pPet, nOwnerId, GetUnitType(pOwner));
     D2_ASSERT(!CheckState(pPet, 54));

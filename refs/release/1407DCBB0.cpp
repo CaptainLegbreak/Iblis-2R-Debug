@@ -2,18 +2,18 @@
 // ProcessAbilitiesBVT.cpp: asserts the test player's stat 5 is 0 and its skill 6 is at level 1.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2SkillStrc;
 
-int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
+int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
 struct D2UnitGUIDStrc
 {
     int nValue;
 };
 
-D2SkillStrc* SKILLS_GetSkillById(D2UnitStrc* pUnit, int nSkillId, D2UnitGUIDStrc tOwnerGUID);
-int sub_000000014033D1E0_GetSkillLevel(D2UnitStrc* pUnit, D2SkillStrc* pSkill, unsigned char nValue, int nUnused);
-extern D2UnitStrc* g_0000000149E8DFC8;   // 0x0000000149E8DFC8
+D2SkillStrc* SKILLS_GetSkillById(UNIT* pUnit, int nSkillId, D2UnitGUIDStrc tOwnerGUID);
+int sub_000000014033D1E0_GetSkillLevel(UNIT* pUnit, D2SkillStrc* pSkill, unsigned char nValue, int nUnused);
+extern UNIT* g_0000000149E8DFC8;   // 0x0000000149E8DFC8
 
 // 0x00000001407DCBB0
 void sub_00000001407DCBB0(void* pTest)

@@ -3,7 +3,7 @@
 // D2R-only: caches two per-unit values keyed by unit type and class, recomputing them when either changes.
 #include "D2Assert.h"
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;
     int dwClassId;
@@ -14,11 +14,11 @@ struct D2UnitStrc
     int nCachedValueB;          // +0x184
 };
 
-int sub_00000001409F70C0(D2UnitStrc* pUnit);   // 0x00000001409F70C0
-int sub_00000001403482C0(D2UnitStrc* pUnit);
+int sub_00000001409F70C0(UNIT* pUnit);   // 0x00000001409F70C0
+int sub_00000001403482C0(UNIT* pUnit);
 
 // 0x00000001409F7240
-int sub_00000001409F7240_GetCachedValue(D2UnitStrc* pUnit)
+int sub_00000001409F7240_GetCachedValue(UNIT* pUnit)
 {
 #line 1792 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(hUnit);

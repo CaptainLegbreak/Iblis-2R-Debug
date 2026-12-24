@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x1400CB3B0 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc
+struct UNIT
 {
     unsigned int dwUnitType;                // 0x00
     unsigned int dwClassId;                 // 0x04
@@ -15,9 +15,9 @@ struct D2UnitStrc
     unsigned char* p78Holder;                    // 0x78  two bytes per mode
 };
 
-void* sub_00000001400C7B00(D2UnitStrc* pUnit, int nMode);
-void sub_00000001400C7EA0(D2UnitStrc* pUnit, int nMode);
-void sub_00000001400C7FE0(D2UnitStrc* pUnit, int nMode);
+void* sub_00000001400C7B00(UNIT* pUnit, int nMode);
+void sub_00000001400C7EA0(UNIT* pUnit, int nMode);
+void sub_00000001400C7FE0(UNIT* pUnit, int nMode);
 
 struct Coords_1400CB3B0
 {
@@ -26,11 +26,11 @@ struct Coords_1400CB3B0
     int Get(int nField) const { return aValues[nField]; }
 };
 
-__declspec(noalias) void sub_000000014024CFD0(D2UnitStrc* pUnit, unsigned int* pType, unsigned int* pClass, int* pMode);
+__declspec(noalias) void sub_000000014024CFD0(UNIT* pUnit, unsigned int* pType, unsigned int* pClass, int* pMode);
 
 // Refreshes a unit's graphics for its current mode: resolves type, class and mode, then prepares the entry by unit type.
 // 0x000000014053CA60
-void sub_000000014053CA60(D2UnitStrc* pUnit, int nMode)
+void sub_000000014053CA60(UNIT* pUnit, int nMode)
 {
     unsigned int nUnitType;
     {

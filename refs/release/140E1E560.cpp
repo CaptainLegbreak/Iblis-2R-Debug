@@ -1,6 +1,6 @@
 // Starting point from Iblis-2R, Release 0x1403F8200 (another build of the same source): right about what the function does, not about Debug's exact form.
-struct D2UnitStrc;
-struct D2ActiveRoomStrc;
+struct UNIT;
+struct ROOM;
 struct Level
 {
     char _unk0x00[0x1F8];
@@ -13,13 +13,13 @@ struct RoomData
     char _unk0x54[0x3C];
     Level* level;
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
-    D2ActiveRoomStrc** ppRoomList;
+    ROOM** ppRoomList;
     char _unk0x08[0x10];
     RoomData* data;
     char _unk0x20[0x10];
-    D2UnitStrc* updateHead;
+    UNIT* updateHead;
     char _unk0x38[8];
     unsigned nNumRooms;
     char _unk0x44[4];
@@ -27,12 +27,12 @@ struct D2ActiveRoomStrc
     char _unk0x50[4];
     unsigned flags;
     char _unk0x58[0x50];
-    D2UnitStrc* pUnitFirst;
+    UNIT* pUnitFirst;
 };
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc*);                        // 0x00000001409F7870
-D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc*, int, int); // 0x0000000140A80530
+ROOM* UNITS_GetRoom(UNIT*);                        // 0x00000001409F7870
+ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int); // 0x0000000140A80530
 struct D2GameStrc;
-int sub_0000000140368A20(D2GameStrc* p0, D2UnitStrc* p1, int* p2, int* p3);
+int sub_0000000140368A20(D2GameStrc* p0, UNIT* p1, int* p2, int* p3);
 struct Position_1403F8200
 {
     int y, x;
@@ -47,7 +47,7 @@ struct Position_1403F8200
 // Unit destination-level eligibility; canonical room/data/level layouts copied from generated verified Structs.h.
 // The parameters named u<n>_ are never read: they are inferred from the register choice alone.
 // 0x0000000140E1E560
-int sub_0000000140E1E560(void* context, D2UnitStrc* unit, long long u2_, long long u3_)
+int sub_0000000140E1E560(void* context, UNIT* unit, long long u2_, long long u3_)
 {
     auto room = UNITS_GetRoom(unit);
     if (!room)

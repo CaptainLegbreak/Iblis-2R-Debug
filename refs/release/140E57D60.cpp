@@ -13,7 +13,7 @@ struct D2MissileDataStrc;
 struct D2MissileStrc;
 struct D2SeedStrc;
 struct D2SkillsTxt;
-struct D2UnitStrc;
+struct UNIT;
 
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE };
 
@@ -27,9 +27,9 @@ struct D2MissileStrc
 {
     unsigned int dwFlags;                   // 0x00
     char unk0x04[0x4];
-    D2UnitStrc* pOwner;                     // 0x08
-    D2UnitStrc* pOrigin;                    // 0x10
-    D2UnitStrc* pTarget;                    // 0x18
+    UNIT* pOwner;                     // 0x08
+    UNIT* pOrigin;                    // 0x10
+    UNIT* pTarget;                    // 0x18
     int nMissile;                           // 0x20
     int nX;                                 // 0x24
     int nY;                                 // 0x28
@@ -68,7 +68,7 @@ struct D2SkillUpdateStrc
     int nY;                                 // 0x2C
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char unk0x04[0x4];
@@ -91,10 +91,10 @@ struct D2MissileDataStrc
 };
 
 const D2SkillsTxt* sub_000000014038E5C0(unsigned char nItemsTxtVersion, int nSkill);   // 0x000000014038E5C0
-int sub_0000000140E47DC0(D2UnitStrc* pUnit, int nSkillId);   // 0x0000000140E47DC0
-int sub_0000000140368A20(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
-int sub_0000000140BF76F0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMissileId);   // 0x0000000140BF76F0
-D2UnitStrc* Create(D2GameStrc*, D2MissileStrc*);   // 0x0000000140DDB8E0
+int sub_0000000140E47DC0(UNIT* pUnit, int nSkillId);   // 0x0000000140E47DC0
+int sub_0000000140368A20(D2GameStrc* pGame, UNIT* pUnit, int* pX, int* pY);
+int sub_0000000140BF76F0(D2GameStrc* pGame, UNIT* pUnit, int nMissileId);   // 0x0000000140BF76F0
+UNIT* Create(D2GameStrc*, D2MissileStrc*);   // 0x0000000140DDB8E0
 
 struct sub_0000000140B4D810_Object;
 extern sub_0000000140B4D810_Object g_0000000141D26430;
@@ -103,9 +103,9 @@ extern _RTL_SRWLOCK g_0000000141D264C8;
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(void*);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(void*);
 void* sub_0000000140B4DC60(sub_0000000140B4D810_Object*);
-void sub_0000000140A81DE0(D2UnitStrc* pUnit);   // 0x0000000140A81DE0
+void sub_0000000140A81DE0(UNIT* pUnit);   // 0x0000000140A81DE0
 
-inline void UNITS_QueueSkillUpdate(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nSkillId, int nSkillLevel, int nX, int nY, unsigned char nRand)
+inline void UNITS_QueueSkillUpdate(UNIT* pUnit, UNIT* pTarget, int nSkillId, int nSkillLevel, int nX, int nY, unsigned char nRand)
 {
     AcquireSRWLockExclusive(&g_0000000141D264C8);
     D2SkillUpdateStrc* pUpdate = static_cast<D2SkillUpdateStrc*>(sub_0000000140B4DC60(&g_0000000141D26430));
@@ -138,7 +138,7 @@ inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
     return (unsigned int)lSeed;
 }
 
-inline void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bSet)
+inline void UNITS_SetUnitFlag40(UNIT* pUnit, int bSet)
 {
     D2_ASSERT(pUnit);
     if (pUnit)
@@ -151,13 +151,13 @@ inline void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bSet)
     }
 }
 
-inline D2SeedStrc* UNITS_GetSeed(D2UnitStrc* pUnit)
+inline D2SeedStrc* UNITS_GetSeed(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     return &pUnit->pSeed;
 }
 
-inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
+inline int UnitGetType(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     if (pUnit)
@@ -167,7 +167,7 @@ inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
     return 6;
 }
 
-inline void MISSILE_SetStep(D2UnitStrc* pMissile, int nStep)
+inline void MISSILE_SetStep(UNIT* pMissile, int nStep)
 {
     if (pMissile->dwUnitType == 3)
     {
@@ -182,7 +182,7 @@ inline void MISSILE_SetStep(D2UnitStrc* pMissile, int nStep)
 }
 
 // 0x0000000140E57D60
-int sub_0000000140E57D60(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int sub_0000000140E57D60(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     if (!sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId))
     {
@@ -222,7 +222,7 @@ int sub_0000000140E57D60(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     missileParams.nSkillLevel = nSkillLevel;
     missileParams.nMissile = nMissileId;
 
-    D2UnitStrc* pMissile = Create(pGame, &missileParams);
+    UNIT* pMissile = Create(pGame, &missileParams);
     if (!pMissile)
     {
         return 0;

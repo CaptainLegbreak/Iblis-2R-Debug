@@ -18,7 +18,7 @@ struct D2DetailedAssertSite
 
 bool D2_ReportSizeComparison(D2DetailedAssertSite* pSite, const Size* pValue, const Size* pSize);
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                                  // +0x00
 };
@@ -45,21 +45,21 @@ struct TargetingController
     TargetingBestArray tBest;                        // +0xC20
 };
 
-float sub_00000001405E6020(TargetingController* pController, D2UnitStrc* pPlayer, D2UnitStrc* pTarget, int nClassId);   // 0x00000001405E6020
+float sub_00000001405E6020(TargetingController* pController, UNIT* pPlayer, UNIT* pTarget, int nClassId);   // 0x00000001405E6020
 ControllerManager* sub_000000014051D4C0();   // 0x000000014051D4C0
-unsigned int sub_000000014039CF70(D2UnitStrc* pUnit);   // 0x000000014039CF70
+unsigned int sub_000000014039CF70(UNIT* pUnit);   // 0x000000014039CF70
 int sub_00000001405200D0(ControllerManager* pManager, unsigned int nSlot);   // 0x00000001405200D0
 int sub_0000000140520030(ControllerManager* pManager, int nSlot);   // 0x0000000140520030
-int UNITS_GetUnitClassId(D2UnitStrc* pUnit, const char*, int);   // 0x00000001409F3E10
-float sub_00000001405EAB80(TargetingController* pController, D2UnitStrc* pUnit, void* pData, int nSkillId);   // 0x00000001405EAB80
-int sub_00000001405E9E40_GetUnitTargetType(TargetingController* pController, D2UnitStrc* pPlayer, D2UnitStrc* pTarget);   // 0x00000001405E9E40
-int sub_00000001409FF940(D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x00000001409FF940
-D2UnitStrc* sub_000000014039C750_FindUnit(int nUnitId, int nUnitType);   // 0x000000014039C750
-bool sub_00000001405E7230(TargetingController* pController, D2UnitStrc* pPlayer, D2UnitStrc* pTarget, D2UnitStrc* pOther);   // 0x00000001405E7230
-int UNITS_GetUnitId(D2UnitStrc* pUnit, const char*, int);   // 0x00000001409F3D30
+int UNITS_GetUnitClassId(UNIT* pUnit, const char*, int);   // 0x00000001409F3E10
+float sub_00000001405EAB80(TargetingController* pController, UNIT* pUnit, void* pData, int nSkillId);   // 0x00000001405EAB80
+int sub_00000001405E9E40_GetUnitTargetType(TargetingController* pController, UNIT* pPlayer, UNIT* pTarget);   // 0x00000001405E9E40
+int sub_00000001409FF940(UNIT* pUnit, UNIT* pTarget);   // 0x00000001409FF940
+UNIT* sub_000000014039C750_FindUnit(int nUnitId, int nUnitType);   // 0x000000014039C750
+bool sub_00000001405E7230(TargetingController* pController, UNIT* pPlayer, UNIT* pTarget, UNIT* pOther);   // 0x00000001405E7230
+int UNITS_GetUnitId(UNIT* pUnit, const char*, int);   // 0x00000001409F3D30
 
 // 0x00000001405E6F40
-bool sub_00000001405E6F40(TargetingController* pController, D2UnitStrc* pPlayer, D2UnitStrc* pTarget, D2UnitStrc* pCurrent)
+bool sub_00000001405E6F40(TargetingController* pController, UNIT* pPlayer, UNIT* pTarget, UNIT* pCurrent)
 {
     float fScore = sub_00000001405E6020(pController, pPlayer, pTarget, 8);
     ControllerManager* pManager = sub_000000014051D4C0();
@@ -77,7 +77,7 @@ bool sub_00000001405E6F40(TargetingController* pController, D2UnitStrc* pPlayer,
     const int nType = sub_00000001405E9E40_GetUnitTargetType(pController, pPlayer, pTarget);
     if (fScore != -1.0f && (nType != 2 || sub_00000001409FF940(pPlayer, pTarget)))
     {
-        D2UnitStrc* pBest = sub_000000014039C750_FindUnit(pController->tBest[nType].nUnitId, pController->tBest[nType].nUnitType);
+        UNIT* pBest = sub_000000014039C750_FindUnit(pController->tBest[nType].nUnitId, pController->tBest[nType].nUnitType);
         if (!pBest || sub_00000001405E7230(pController, pPlayer, pTarget, pBest))
         {
             pController->tBest[nType].nUnitId = UNITS_GetUnitId(pTarget, __FILE__, __LINE__);

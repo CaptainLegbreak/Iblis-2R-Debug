@@ -5,8 +5,8 @@
 // (or the player a killing pet belongs to) has not finished the monster's quest, and drops from it.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
-struct D2ActiveRoomStrc;
+struct UNIT;
+struct ROOM;
 struct D2StatListStrc;
 struct D2BitBufferStrc;
 
@@ -43,33 +43,33 @@ struct D2UnitLevelSettingsStrc
 struct sub_0000000140446E80_Params
 {
     char _unk0x00[0x8];
-    D2UnitStrc* hUnit;                               // +0x08
+    UNIT* hUnit;                               // +0x08
     void* pArg;                                      // +0x10
 };
 
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* hUnit);   // 0x00000001409F7870
-int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* hRoom);   // 0x000000014090C630
+ROOM* UNITS_GetRoom(UNIT* hUnit);   // 0x00000001409F7870
+int DUNGEON_GetLevelIdFromRoom(ROOM* hRoom);   // 0x000000014090C630
 unsigned char sub_0000000143E2B5C8_Unknown(unsigned char nDataSet, int nLevelId);
-int UNITS_GetUnitClassId(D2UnitStrc* hUnit, const char*, int);   // 0x00000001409F3E10
+int UNITS_GetUnitClassId(UNIT* hUnit, const char*, int);   // 0x00000001409F3E10
 const D2MonStatsTxt* DATATBLS_GetMonStatsTxtRecord(unsigned char nDataSet, int nClassId);   // 0x00000001403A85A0
-D2UnitLevelSettingsStrc sub_0000000140C99B60(D2GameStrc* pGame, D2UnitStrc* hUnit);   // 0x0000000140C99B60
-int sub_0000000140C09330(D2UnitStrc* hUnit, int nLevelId);   // 0x0000000140C09330
-bool sub_00000001403AF200(D2UnitStrc* hUnit);
-unsigned short sub_0000000143E2B45A_Unknown(D2GameStrc* pGame, D2UnitStrc* hUnit, int nDifficulty, bool bTerrorized);
-int UNITS_GetUnitType(D2UnitStrc* hUnit);   // 0x00000001409F3CD0
-D2UnitStrc* AIGENERAL_GetAiOwner(D2UnitStrc* hUnit);
-int sub_0000000140335DF0(D2UnitStrc* hUnit);
-D2StatListStrc* sub_0000000140912C50(D2UnitStrc* hUnit, int nFlag);   // 0x0000000140912C50
+D2UnitLevelSettingsStrc sub_0000000140C99B60(D2GameStrc* pGame, UNIT* hUnit);   // 0x0000000140C99B60
+int sub_0000000140C09330(UNIT* hUnit, int nLevelId);   // 0x0000000140C09330
+bool sub_00000001403AF200(UNIT* hUnit);
+unsigned short sub_0000000143E2B45A_Unknown(D2GameStrc* pGame, UNIT* hUnit, int nDifficulty, bool bTerrorized);
+int UnitGetType(UNIT* hUnit);   // 0x00000001409F3CD0
+UNIT* AIGENERAL_GetAiOwner(UNIT* hUnit);
+int sub_0000000140335DF0(UNIT* hUnit);
+D2StatListStrc* sub_0000000140912C50(UNIT* hUnit, int nFlag);   // 0x0000000140912C50
 int sub_00000001402F6E30(D2StatListStrc* pStatList);
 int sub_00000001402F6E20(D2StatListStrc* pStatList);
-D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID);   // 0x0000000140C99C80
-D2PlayerDataStrc* UNITS_GetPlayerData(D2UnitStrc* hUnit);   // 0x00000001409F37A0
+UNIT* SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID);   // 0x0000000140C99C80
+D2PlayerDataStrc* UNITS_GetPlayerData(UNIT* hUnit);   // 0x00000001409F37A0
 int QUESTRECORD_GetQuestState(D2BitBufferStrc* hQuestRecord, int nQuest, int nState);   // 0x00000001409A5180
-void* sub_0000000140441300(D2GameStrc* pGame, D2UnitStrc* hUnit, D2UnitStrc* pKiller, unsigned short nTreasureClass, int nArg5, int nLevel, int nMode, void* pArg8, void* pArg9, int nArg10);
+void* sub_0000000140441300(D2GameStrc* pGame, UNIT* hUnit, UNIT* pKiller, unsigned short nTreasureClass, int nArg5, int nLevel, int nMode, void* pArg8, void* pArg9, int nArg10);
 
-static __forceinline D2UnitStrc* MONSTERMODE_GetSummoner(D2GameStrc* pGame, D2UnitStrc* hUnit)
+static __forceinline UNIT* MONSTERMODE_GetSummoner(D2GameStrc* pGame, UNIT* hUnit)
 {
-    D2UnitStrc* pOwner = AIGENERAL_GetAiOwner(hUnit);
+    UNIT* pOwner = AIGENERAL_GetAiOwner(hUnit);
     if (sub_0000000140335DF0(hUnit))
     {
         D2StatListStrc* pStatList = sub_0000000140912C50(hUnit, 0x800);
@@ -84,11 +84,11 @@ static __forceinline D2UnitStrc* MONSTERMODE_GetSummoner(D2GameStrc* pGame, D2Un
     return pOwner;
 }
 
-static __forceinline D2UnitStrc* MONSTERMODE_GetKillerPlayer(D2GameStrc* pGame, D2UnitStrc* pKiller)
+static __forceinline UNIT* MONSTERMODE_GetKillerPlayer(D2GameStrc* pGame, UNIT* pKiller)
 {
-    if (UNITS_GetUnitType(pKiller) != 0)
+    if (UnitGetType(pKiller) != 0)
     {
-        D2UnitStrc* pOwner = MONSTERMODE_GetSummoner(pGame, pKiller);
+        UNIT* pOwner = MONSTERMODE_GetSummoner(pGame, pKiller);
         if (pOwner)
         {
             pKiller = pOwner;
@@ -99,11 +99,11 @@ static __forceinline D2UnitStrc* MONSTERMODE_GetKillerPlayer(D2GameStrc* pGame, 
 }
 
 // 0x0000000140C18790
-void* sub_0000000140C18790(D2GameStrc* pGame, D2UnitStrc* hUnit, int nMode, sub_0000000140446E80_Params* pParams)
+void* sub_0000000140C18790(D2GameStrc* pGame, UNIT* hUnit, int nMode, sub_0000000140446E80_Params* pParams)
 {
 #line 468 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     D2_ASSERT(hUnit);
-    D2ActiveRoomStrc* hRoom = UNITS_GetRoom(hUnit);
+    ROOM* hRoom = UNITS_GetRoom(hUnit);
 #line 470 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     D2_ASSERT(hRoom);
     const int nLevelId = DUNGEON_GetLevelIdFromRoom(hRoom);
@@ -118,11 +118,11 @@ void* sub_0000000140C18790(D2GameStrc* pGame, D2UnitStrc* hUnit, int nMode, sub_
     unsigned short nTreasureClass = sub_0000000143E2B45A_Unknown(pGame, hUnit, nDifficulty, sub_00000001403AF200(hUnit));
     if (ptMonsterStats->nTCQuestId > 0 && ptMonsterStats->wTreasureClass[nDifficulty][3] > 0 && pParams)
     {
-        D2UnitStrc* pKiller = static_cast<D2UnitStrc*>(pParams->pArg);
+        UNIT* pKiller = static_cast<UNIT*>(pParams->pArg);
         if (pKiller)
         {
             pKiller = MONSTERMODE_GetKillerPlayer(pGame, pKiller);
-            if (UNITS_GetUnitType(pKiller) == 0)
+            if (UnitGetType(pKiller) == 0)
             {
                 D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pKiller)->pQuestData[pGame->nDifficulty];
                 if (pQuestFlags
@@ -137,5 +137,5 @@ void* sub_0000000140C18790(D2GameStrc* pGame, D2UnitStrc* hUnit, int nMode, sub_
         }
     }
 
-    return sub_0000000140441300(pGame, hUnit, static_cast<D2UnitStrc*>(pParams->pArg), nTreasureClass, 0, nLevel, nMode, nullptr, nullptr, 0);
+    return sub_0000000140441300(pGame, hUnit, static_cast<UNIT*>(pParams->pArg), nTreasureClass, 0, nLevel, nMode, nullptr, nullptr, 0);
 }

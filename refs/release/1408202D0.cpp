@@ -5,8 +5,8 @@
 // growable string with a 0x100-byte inline buffer (capacity's top bit: inline), passed by value.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
-struct D2ActiveRoomStrc;
+struct UNIT;
+struct ROOM;
 
 struct BVTString
 {
@@ -18,12 +18,12 @@ struct BVTString
 
 void sub_0000000140076210_Reserve(BVTString* pString, unsigned long long nCapacity);
 int sub_0000000140367E00_GetLocalPlayerId();   // 0x0000000140367E00
-D2UnitStrc* sub_000000014039CEC0_GetPlayer(int nUnitId);   // 0x000000014039CEC0
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-D2UnitStrc* UNITFINDS_FindUnitInNeighboredRooms(D2ActiveRoomStrc* pRoom, int nUnitType, int nClassId);   // 0x0000000140AE5EE0
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
+UNIT* sub_000000014039CEC0_GetPlayer(int nUnitId);   // 0x000000014039CEC0
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+UNIT* UNITFINDS_FindUnitInNeighboredRooms(ROOM* pRoom, int nUnitType, int nClassId);   // 0x0000000140AE5EE0
+int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
 void sub_0000000140092400_ExecuteCommand(BVTString* pCommand);
-int UNITS_GetUnitClassId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
+int UNITS_GetUnitClassId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
 void sub_0000000140248DF0(int nUnitType, int nClassId, int nValue);
 
 extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
@@ -32,7 +32,7 @@ extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long lon
 // 0x00000001408202D0
 void sub_00000001408202D0_Run(void* pContext)
 {
-    D2UnitStrc* pMonster = UNITFINDS_FindUnitInNeighboredRooms(UNITS_GetRoom(sub_000000014039CEC0_GetPlayer(sub_0000000140367E00_GetLocalPlayerId())), 1, 0x15);
+    UNIT* pMonster = UNITFINDS_FindUnitInNeighboredRooms(UNITS_GetRoom(sub_000000014039CEC0_GetPlayer(sub_0000000140367E00_GetLocalPlayerId())), 1, 0x15);
 #line 92 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessWarlockBVT.cpp"
     D2_ASSERT(monster != nullptr);
 #line 93 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessWarlockBVT.cpp"
@@ -52,6 +52,6 @@ void sub_00000001408202D0_Run(void* pContext)
     }
 
     const int nClassId = UNITS_GetUnitClassId(pMonster, __FILE__, __LINE__);
-    const int nUnitType = UNITS_GetUnitType(pMonster);
+    const int nUnitType = UnitGetType(pMonster);
     sub_0000000140248DF0(nUnitType, nClassId, 1);
 }

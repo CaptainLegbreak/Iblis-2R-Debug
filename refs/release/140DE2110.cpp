@@ -3,7 +3,7 @@
 
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2DynamicPathStrc
 {
     char unk0x00[0x2];
@@ -11,7 +11,7 @@ struct D2DynamicPathStrc
     char unk0x04[0x2];
     unsigned short wPosY;                   // 0x06
     char unk0x08[0x68];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 
 struct D2UnitStaticPathStrc
@@ -21,7 +21,7 @@ struct D2UnitStaticPathStrc
     int nY;                                 // 0x14
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     char unk0x04[0x34];
@@ -38,7 +38,7 @@ struct D2GameStrc
     unsigned char nItemsTxtVersion;         // 0x106
 };
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2SkillsTxt
 {
     char unk0x00[0x70];
@@ -77,13 +77,13 @@ struct D2CoordStrc
 };
 struct D2RoomPositionStrc
 {
-    D2ActiveRoomStrc* pRoom;                // 0x00
+    ROOM* pRoom;                // 0x00
     int nX;                                 // 0x08
     int nY;                                 // 0x0C
 };
 struct D2AuraCallbackStrc;
-typedef int (*AuraCallback)(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);
-void sub_00000001403612D0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2RoomPositionStrc tPosition, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags, int nUnused9, int nUnused10);
+typedef int (*AuraCallback)(D2AuraCallbackStrc* pAuraCallback, UNIT* pUnit);
+void sub_00000001403612D0(D2GameStrc* pGame, UNIT* pUnit, D2RoomPositionStrc tPosition, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags, int nUnused9, int nUnused10);
 struct WarSkillUse
 {
     int nCharges;                           // 0x00
@@ -95,29 +95,29 @@ struct WarSkillUse
 D2SkillsTxt* sub_000000014038E5C0(unsigned char nVersion, int nSkill);   // 0x000000014038E5C0
 struct Object_1401B5340;
 int sub_0000000140AE7590(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-void sub_0000000140C9B350(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+void sub_0000000140C9B350(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
 struct Charges_14040B210;
-void sub_000000014040AF10(void* pGame, void* pCaster, D2UnitStrc* pTarget, Charges_14040B210* pUse);
+void sub_000000014040AF10(void* pGame, void* pCaster, UNIT* pTarget, Charges_14040B210* pUse);
 struct Game;
 struct Object_1401B5340;
 struct Skill;
 bool sub_0000000140BF4C70(Game* pGame, Object_1401B5340* pUnit, Skill* pSkillsTxt, int nSkillId, int nSkillLevel);   // 0x0000000140BF4C70
-int sub_0000000140368A20(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
+int sub_0000000140368A20(D2GameStrc* pGame, UNIT* pUnit, int* pX, int* pY);
 struct Context_14040B210;
-int sub_0000000140DE5A10(Context_14040B210* pAuraCallback, D2UnitStrc* pUnit);   // 0x0000000140DE5A10
+int sub_0000000140DE5A10(Context_14040B210* pAuraCallback, UNIT* pUnit);   // 0x0000000140DE5A10
 
-inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* SUNIT_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit)
 {
     sub_0000000140C9B350(pGame, pUnit);
     D2_ASSERT(pUnit);
     D2_ASSERT(pUnit->dwUnitType != 5);
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
-    D2UnitStrc* pTarget = pPath ? pPath->pTargetUnit : nullptr;
+    UNIT* pTarget = pPath ? pPath->pTargetUnit : nullptr;
     return pTarget != pUnit ? pTarget : nullptr;
 }
 
-inline void SKILLS_FindTargetsAtPosition(D2GameStrc* pGame, D2UnitStrc* pUnit, const int& nX, const int& nY, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags)
+inline void SKILLS_FindTargetsAtPosition(D2GameStrc* pGame, UNIT* pUnit, const int& nX, const int& nY, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags)
 {
     if (!pUnit)
         return;
@@ -132,9 +132,9 @@ inline void SKILLS_FindTargetsAtPosition(D2GameStrc* pGame, D2UnitStrc* pUnit, c
 
 // Uses one charge of a warlock skill on the target, then on every aura target around it.
 // 0x0000000140DE2110
-int sub_0000000140DE2110(D2GameStrc* pGame, D2UnitStrc* pCaster, int nSkillId, int nSkillLevel)
+int sub_0000000140DE2110(D2GameStrc* pGame, UNIT* pCaster, int nSkillId, int nSkillLevel)
 {
-    D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pCaster);
+    UNIT* pTarget = SUNIT_GetTargetUnit(pGame, pCaster);
     if (!pTarget)
         return 0;
     D2SkillsTxt* pSkillsTxt = sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId);
@@ -156,7 +156,7 @@ int sub_0000000140DE2110(D2GameStrc* pGame, D2UnitStrc* pCaster, int nSkillId, i
         if (!sub_0000000140368A20(pGame, pCaster, &nX, &nY))
             return 0;
         const int nRange = sub_0000000140AE7590(pGame->nItemsTxtVersion, reinterpret_cast<Object_1401B5340*>(pCaster), pSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
-        SKILLS_FindTargetsAtPosition(pGame, pCaster, nX, nY, nRange, pSkillsTxt->dwAuraFilter, reinterpret_cast<int(*)(D2AuraCallbackStrc*, D2UnitStrc*)>(sub_0000000140DE5A10), &use, 0);
+        SKILLS_FindTargetsAtPosition(pGame, pCaster, nX, nY, nRange, pSkillsTxt->dwAuraFilter, reinterpret_cast<int(*)(D2AuraCallbackStrc*, UNIT*)>(sub_0000000140DE5A10), &use, 0);
     }
     return 1;
 }

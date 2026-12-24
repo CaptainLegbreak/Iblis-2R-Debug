@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x14042B3D0 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct UnitEvent;
 struct D2SkillListStrc;
 struct D2StatListStrc;
@@ -26,7 +26,7 @@ struct D2DynamicPathStrc
     unsigned short nAimX;                   // 0x010
     unsigned short nAimY;                   // 0x012
     char p014[0x2C];
-    D2UnitStrc* pUnit;                      // 0x040
+    UNIT* pUnit;                      // 0x040
     unsigned int dwFlags;                   // 0x048
     int nStepCount;                         // 0x04C
     int nSkillId;                          // 0x050
@@ -34,7 +34,7 @@ struct D2DynamicPathStrc
     char p058[0xC];
     int nVelocity;                          // 0x064
     char p068[0x8];
-    D2UnitStrc* pTargetUnit;                // 0x070
+    UNIT* pTargetUnit;                // 0x070
     char p078[0x28];
     int bCollisionValid;                          // 0x0A0
     int nPreviousSpeed;                  // 0x0A4
@@ -77,7 +77,7 @@ struct D2PlayerDataStrc
     char p000[0xF0];
     D2ClientStrc* pClient;                  // 0x0F0
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -153,30 +153,30 @@ struct D2DataTablesSlotStrc
     void* pUnused;                          // 0x08
 };
 extern D2DataTablesSlotStrc g_aDataTables[];
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2PathPointStrc
 {
     unsigned int nX;                        // 0x00
     unsigned int dwPrecisionY;                        // 0x04
 };
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-void sub_0000000140244BB0(D2DynamicPathStrc* pPath, D2PathPointStrc tPoint, D2ActiveRoomStrc* pHintRoom);
-void sub_00000001409E7B60(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, int nArg3, int nArg4);   // 0x00000001409E7B60
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+void sub_0000000140244BB0(D2DynamicPathStrc* pPath, D2PathPointStrc tPoint, ROOM* pHintRoom);
+void sub_00000001409E7B60(D2DynamicPathStrc* pPath, UNIT* pUnit, int nArg3, int nArg4);   // 0x00000001409E7B60
 
 Record_1400670E0* sub_00000001400670E0(unsigned char nVersion, int nId);
 UnitRecord* sub_000000014006E750(unsigned char nVersion, int nId);
 void sub_00000001409E92C0(D2DynamicPathStrc* pPath, int nFlags);   // 0x00000001409E92C0
-int PATH_GetUnitCollisionPattern(D2UnitStrc* pUnit);
-void COLLISION_ResetMaskWithPattern(D2ActiveRoomStrc* pRoom, int nX, int nY, int nCollisionPattern, int nCollisionMask);
+int PATH_GetUnitCollisionPattern(UNIT* pUnit);
+void COLLISION_ResetMaskWithPattern(ROOM* pRoom, int nX, int nY, int nCollisionPattern, int nCollisionMask);
 void sub_00000001402EB5B0(D2GameStrc* pGame, UnitEvent* pEvent);
-D2UnitStrc* sub_0000000140C99C80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x0000000140C99C80
+UNIT* sub_0000000140C99C80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x0000000140C99C80
 enum Switch;
-void SUNIT_SetUninterruptable(D2UnitStrc* pUnit, Switch bSet);   // 0x0000000140C9DDD0
-bool Drain(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nFlags, bool bKnockback);   // 0x0000000140C1E780
+void SUNIT_SetUninterruptable(UNIT* pUnit, Switch bSet);   // 0x0000000140C9DDD0
+bool Drain(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, int nFlags, bool bKnockback);   // 0x0000000140C1E780
 static const int gaPathTypeFlags[20] = { 0x21900, 0x1900, 0, 0, 0x60000, 0, 0, 0x21900, 0x1E600, 0x1E800, 0x60000, 0x1E604, 0, 0x100, 0x60000, 0x800, 0, 0x16800, 0, 0 };
 static const int gaOffsetForPathType[20] = { 0, 0, 0, 0, 0, 2, -2, 0, 0, 0, 0, 0, -4, 0, 0, 0, 0, 0, 0, 0 };
 
-inline void SetAnimFrame(D2UnitStrc* pUnit, int nFrame)
+inline void SetAnimFrame(UNIT* pUnit, int nFrame)
 {
     pUnit->n4C = (pUnit->n4C & 0xFF) + (nFrame << 8);
     pUnit->n50 = pUnit->n4C;
@@ -211,13 +211,13 @@ __forceinline void SetTableType(D2DynamicPathStrc* pPath, int type)
     D2_ASSERT(pPath->nPreviousType != 8);
 }
 
-__forceinline D2SkillStrc* SKILLS_GetUsedSkill(D2UnitStrc* pUnit)
+__forceinline D2SkillStrc* SKILLS_GetUsedSkill(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     return pUnit->pSkills ? pUnit->pSkills->pUsedSkill : nullptr;
 }
 
-__forceinline void EVENT_DeleteEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int type)
+__forceinline void EVENT_DeleteEvent(D2GameStrc* pGame, UNIT* pUnit, int type)
 {
     UnitEvent* pNext;
     for (UnitEvent* pEvent = pUnit->pEvents; pEvent; pEvent = pNext)
@@ -228,7 +228,7 @@ __forceinline void EVENT_DeleteEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int t
     }
 }
 
-__forceinline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+__forceinline int UNITS_GetXPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -243,7 +243,7 @@ __forceinline int UNITS_GetXPosition(D2UnitStrc* pUnit)
     }
 }
 
-__forceinline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+__forceinline int UNITS_GetYPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -271,7 +271,7 @@ __forceinline int MONSTERS_Validate(int nVersion, int nId)
     return nId;
 }
 
-__forceinline int MONSTERS_GetClassBaseId(D2UnitStrc* pUnit)
+__forceinline int MONSTERS_GetClassBaseId(UNIT* pUnit)
 {
     int nId = pUnit->dwClassId;
     Record_1400670E0* pMonStatsTxt = sub_00000001400670E0(pUnit->tableIndex, nId);
@@ -280,12 +280,12 @@ __forceinline int MONSTERS_GetClassBaseId(D2UnitStrc* pUnit)
     return nId;
 }
 
-__forceinline short MONSTERS_GetBaseId(D2GameStrc* pGame, D2UnitStrc* pUnit)
+__forceinline short MONSTERS_GetBaseId(D2GameStrc* pGame, UNIT* pUnit)
 {
     return pUnit->dwUnitType == 1 ? MONSTERS_Validate(pGame->nItemsTxtVersion, MONSTERS_GetClassBaseId(pUnit)) : -1;
 }
 
-__forceinline int UNITS_GetBaseVelocity(D2UnitStrc* pUnit)
+__forceinline int UNITS_GetBaseVelocity(UNIT* pUnit)
 {
     if (pUnit->dwUnitType == 0)
     {
@@ -315,7 +315,7 @@ __forceinline void PATH_SetVelocity(D2DynamicPathStrc* pPath, int nVelocity)
 // A leap: hits in its attack's own frame, sets the path to the landing point off at the start, and after the landing either
 // stops or, for one kind of monster, slides on past the target.
 // 0x0000000140E5D870
-int sub_0000000140E5D870(D2GameStrc* pGame, D2UnitStrc* pUnit)
+int sub_0000000140E5D870(D2GameStrc* pGame, UNIT* pUnit)
 {
     D2SkillStrc* pSkill = SKILLS_GetUsedSkill(pUnit);
     if (!pSkill)
@@ -328,7 +328,7 @@ int sub_0000000140E5D870(D2GameStrc* pGame, D2UnitStrc* pUnit)
     if (pUnit->n6A == 2)
     {
         pUnit->n6A = 0;
-        D2UnitStrc* pTarget = sub_0000000140C99C80(pGame, pSkill->nTargetType, pSkill->nTargetGUID);
+        UNIT* pTarget = sub_0000000140C99C80(pGame, pSkill->nTargetType, pSkill->nTargetGUID);
         if (pTarget)
             Drain(pGame, pUnit, pTarget, 0, true);
         return 1;
@@ -343,14 +343,14 @@ int sub_0000000140E5D870(D2GameStrc* pGame, D2UnitStrc* pUnit)
             pSkill->nFlags = 0;
             SUNIT_SetUninterruptable(pUnit, static_cast<Switch>(0));
             const int nPattern = PATH_GetUnitCollisionPattern(pUnit);
-            D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+            ROOM* pRoom = UNITS_GetRoom(pUnit);
             COLLISION_ResetMaskWithPattern(pRoom, nX, nY, nPattern, 0x100);
             sub_00000001409E92C0(pPath, 0x100);
             pPath->nVelocity = 0x3C01;
             SetTableType(pPath, 101);
             if (pUnit->dwUnitType == 1 && MONSTERS_GetBaseId(pGame, pUnit) == 78)
             {
-                D2UnitStrc* pTarget = sub_0000000140C99C80(pGame, pSkill->nTargetType, pSkill->nTargetGUID);
+                UNIT* pTarget = sub_0000000140C99C80(pGame, pSkill->nTargetType, pSkill->nTargetGUID);
                 if (pTarget)
                 {
                     pSkill->nFlags = 1;

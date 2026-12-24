@@ -4,7 +4,7 @@
 // clears the item's affixes and file index, reseeds it, rerolls its quality as superior (3) and rolls the superior
 // record. D2R passes the game first (unused here).
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2SeedStrc;
 struct D2DynamicPathStrc;
 
@@ -14,20 +14,20 @@ struct D2ItemDropStrc
     int nQuality;                                    // +0x40
 };
 
-void sub_0000000140A3FBE0(D2UnitStrc* pItem, short nPrefix, int nIndex);   // 0x0000000140A3FBE0
-void sub_0000000140A3FD80(D2UnitStrc* pItem, short nSuffix, int nIndex);   // 0x0000000140A3FD80
-void sub_0000000140A3FF10(D2UnitStrc* pItem, int nRarePrefix);   // 0x0000000140A3FF10
-void sub_0000000140A400A0(D2UnitStrc* pItem, int nRareSuffix);   // 0x0000000140A400A0
-void ITEMS_SetItemRow(D2UnitStrc* pItem, int nRow);   // 0x0000000140A409E0
-void sub_0000000140A3F710(D2UnitStrc* pItem, unsigned int nSeed);   // 0x0000000140A3F710
-D2SeedStrc* ITEMS_GetItemSeed(D2UnitStrc* pItem);   // 0x0000000140A3F4C0
+void sub_0000000140A3FBE0(UNIT* pItem, short nPrefix, int nIndex);   // 0x0000000140A3FBE0
+void sub_0000000140A3FD80(UNIT* pItem, short nSuffix, int nIndex);   // 0x0000000140A3FD80
+void sub_0000000140A3FF10(UNIT* pItem, int nRarePrefix);   // 0x0000000140A3FF10
+void sub_0000000140A400A0(UNIT* pItem, int nRareSuffix);   // 0x0000000140A400A0
+void ITEMS_SetItemRow(UNIT* pItem, int nRow);   // 0x0000000140A409E0
+void sub_0000000140A3F710(UNIT* pItem, unsigned int nSeed);   // 0x0000000140A3F710
+D2SeedStrc* ITEMS_GetItemSeed(UNIT* pItem);   // 0x0000000140A3F4C0
 void sub_0000000140A3EC10(D2SeedStrc* pSeed, int nSeed);   // 0x0000000140A3EC10
-int ITEMS_RollItemQuality(D2UnitStrc* pItem, D2ItemDropStrc* pDrop);   // 0x0000000140C0ED60
-void sub_0000000140A3F8B0(D2UnitStrc* pItem, int nQuality);   // 0x0000000140A3F8B0
+int ITEMS_RollItemQuality(UNIT* pItem, D2ItemDropStrc* pDrop);   // 0x0000000140C0ED60
+void sub_0000000140A3F8B0(UNIT* pItem, int nQuality);   // 0x0000000140A3F8B0
 int PATH_GetPrecisionX(const D2DynamicPathStrc* pPath); // 0x0000000140A3EBF0
-int ITEMS_RollSuperiorItem(D2UnitStrc* pItem, D2ItemDropStrc* pItemDrop);   // 0x0000000140E79780
+int ITEMS_RollSuperiorItem(UNIT* pItem, D2ItemDropStrc* pItemDrop);   // 0x0000000140E79780
 
-static inline void ITEMS_ClearAffixesAndFileIndex(D2UnitStrc** ppItem)
+static inline void ITEMS_ClearAffixesAndFileIndex(UNIT** ppItem)
 {
     for (int i = 0; i < 3; i += 1)
     {
@@ -41,7 +41,7 @@ static inline void ITEMS_ClearAffixesAndFileIndex(D2UnitStrc** ppItem)
 }
 
 // 0x0000000140C0F440
-int ITEMS_ResetToSuperiorQuality(D2GameStrc* pGame, D2ItemDropStrc* pItemDrop, D2UnitStrc** ppItem, unsigned int* pLowSeed)
+int ITEMS_ResetToSuperiorQuality(D2GameStrc* pGame, D2ItemDropStrc* pItemDrop, UNIT** ppItem, unsigned int* pLowSeed)
 {
     ITEMS_ClearAffixesAndFileIndex(ppItem);
     sub_0000000140A3F710(*ppItem, *pLowSeed);

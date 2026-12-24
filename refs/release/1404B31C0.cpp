@@ -6,16 +6,16 @@ struct D2MonStats2Txt
     unsigned char nFlags4;
     unsigned char nFlags5;                       // 0x05
 };
-struct D2UnitStrc
+struct UNIT
 {
     char unk000[0x1BD];
     unsigned char nVersion;                      // 0x1BD
 };
 D2MonStats2Txt* sub_00000001403A83B0(unsigned char nVersion, int nIndex);   // 0x00000001403A83B0
-int UNITSND_GetUnitSndClassId(D2UnitStrc* pUnit);   // 0x00000001404B2DA0
-int UNITSND_GetUnitSndType(D2UnitStrc* pUnit);
+int UNITSND_GetUnitSndClassId(UNIT* pUnit);   // 0x00000001404B2DA0
+int UNITSND_GetUnitSndType(UNIT* pUnit);
 
-static inline unsigned char UNIT_GetVersion(const D2UnitStrc* pUnit)
+static inline unsigned char UNIT_GetVersion(const UNIT* pUnit)
 {
     if (!pUnit)
         return 0;
@@ -30,7 +30,7 @@ static inline int MONSTERS_TestStats2Flag(unsigned char nVersion, int nClassId)
 }
 
 // 0x00000001404B31C0
-void UNITSND_GetHitSounds(D2UnitStrc* pUnit, int nHitClass, int bParam, int* pSound1, int* pSound2)
+void UNITSND_GetHitSounds(UNIT* pUnit, int nHitClass, int bParam, int* pSound1, int* pSound2)
 {
     const int nType = UNITSND_GetUnitSndType(pUnit);
     *pSound1 = 0;

@@ -5,17 +5,17 @@ struct D2MonsterDataStrc
     unsigned char pad[0x70];
     unsigned short nFlags;
 };
-struct D2UnitStrc
+struct UNIT
 {
     unsigned char pad[0x10];
     D2MonsterDataStrc* pMonsterData;
 };
-int UNITS_GetUnitType(D2UnitStrc* pUnit); // 0x00000001409F3CD0
+int UnitGetType(UNIT* pUnit); // 0x00000001409F3CD0
 // 0x0000000140E03C40
-int sub_0000000140E03C40(D2UnitStrc* pUnit, unsigned short nMask)
+int sub_0000000140E03C40(UNIT* pUnit, unsigned short nMask)
 {
-    D2_ASSERT(pUnit && UNITS_GetUnitType(pUnit) == 1);
-    if (pUnit && UNITS_GetUnitType(pUnit) == 1)
+    D2_ASSERT(pUnit && UnitGetType(pUnit) == 1);
+    if (pUnit && UnitGetType(pUnit) == 1)
     {
         D2MonsterDataStrc* pData = pUnit->pMonsterData;
         if (pData && (pData->nFlags & nMask))

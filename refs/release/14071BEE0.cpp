@@ -18,9 +18,9 @@ void ResetRect(Room*,Rect*,int);
 __forceinline void Cell(Room*r,int x,int y,unsigned mask){r=Lookup(r,x,y);if(r){auto grid=r->grid;if(grid&&grid->cells){x-=grid->x;y-=grid->y;y*=grid->width;grid->cells[(long long)y+x]&=static_cast<unsigned short>(~mask);}}}
 inline void Big(Room*r,int x,int y,int mask){Rect bounds(x,y,3,3);ResetRect(r,&bounds,mask);}
 inline void COLLISION_ResetMaskWithPattern(Room*r,int x,int y,int pattern,int mask){if(r){switch(pattern){case 0:return;case 1:Cross(r,x,y,mask);if(mask)Cell(r,x,y,0x1000);break;case 2:Big(r,x,y,mask);if(mask)Cross(r,x,y,0x1000);break;case 3:Cross(r,x,y,mask);if(mask)Cell(r,x,y,0x2000);break;case 4:Big(r,x,y,mask);if(mask)Cross(r,x,y,0x2000);break;case 5:Cross(r,x,y,mask);break;}}}
-struct D2UnitStrc;struct D2ActiveRoomStrc;
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc*); // 0x00000001409F7870
+struct UNIT;struct ROOM;
+ROOM* UNITS_GetRoom(UNIT*); // 0x00000001409F7870
 // Physical same-pointer Unit/Room views retain canonical opaque callee declarations.
 // Modern parameter naming shifted: actual stored coordinate pair24/28 is primary Param2/3.
 // 0x000000014071BEE0
-int MISSILE_SkillDoClearTarget(Unit*u,int id,int level){auto s=Used(u);if(!s)return 0;int x=s->p1,y=s->p2;if(!x||!y)return 0;s->p1=0;s->p2=0;auto room=Lookup(reinterpret_cast<Room*>(UNITS_GetRoom(reinterpret_cast<D2UnitStrc*>(u))),x,y);if(!room)return 0;COLLISION_ResetMaskWithPattern(room,x,y,1,0x100);return 1;}
+int MISSILE_SkillDoClearTarget(Unit*u,int id,int level){auto s=Used(u);if(!s)return 0;int x=s->p1,y=s->p2;if(!x||!y)return 0;s->p1=0;s->p2=0;auto room=Lookup(reinterpret_cast<Room*>(UNITS_GetRoom(reinterpret_cast<UNIT*>(u))),x,y);if(!room)return 0;COLLISION_ResetMaskWithPattern(room,x,y,1,0x100);return 1;}

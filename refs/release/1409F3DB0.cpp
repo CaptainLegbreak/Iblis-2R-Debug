@@ -2,7 +2,7 @@
 extern "C" void __debugbreak();
 #pragma intrinsic(__debugbreak)
 
-struct D2UnitStrc
+struct UNIT
 {
     char _unk0x00[0x8];
     int dwUnitId;                                    // +0x08
@@ -11,7 +11,7 @@ struct D2UnitStrc
 bool sub_0000000140345550(bool* pValue);
 
 // 0x00000001409F3DB0
-void sub_00000001409F3DB0(D2UnitStrc* pUnit, int nUnitGUID)
+void sub_00000001409F3DB0(UNIT* pUnit, int nUnitGUID)
 {
     if (!pUnit)
     {

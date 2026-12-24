@@ -2,20 +2,20 @@
 #include "D2Assert.h"
 
 struct StatList;
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2DynamicPathStrc
 {
     unsigned short wOffsetX, wX, wOffsetY, wY;
     char pad08[8];
     unsigned short wTargetX, wTargetY;
     char pad14[0xC];
-    D2ActiveRoomStrc* pRoom;
+    ROOM* pRoom;
     char pad28[0x20];
     unsigned dwFlags;
     char pad4C[0xC];
     int nMissilePattern;
     char pad5C[0x14];
-    struct D2UnitStrc* pTargetUnit;
+    struct UNIT* pTargetUnit;
 };
 struct D2StaticPathStrc { char pad00[0x10]; int nX, nY; };
 struct D2MissileDataStrc
@@ -29,7 +29,7 @@ struct D2MissileDataStrc
     int nTargetX, nTargetY;
 };
 struct D2SeedStrc { unsigned int nLowSeed, nHighSeed; };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType, dwClassId;
     unsigned dwUnitId;
@@ -48,7 +48,7 @@ struct D2UnitStrc
     unsigned secondaryFlags;
     int dwOwnerGUID;
     char pad130[0x28];
-    D2UnitStrc* pListNext;
+    UNIT* pListNext;
     char pad160[0x5D];
     unsigned char nVersion;
 };
@@ -59,11 +59,11 @@ struct D2GameStrc
     char pad107[0x69];
     int dwGameFrame;
     char pad174[0x20BC];
-    D2UnitStrc* pPlayerList[128];
-    D2UnitStrc* pMonsterList[128];
-    D2UnitStrc* pObjectList[128];
-    D2UnitStrc* pItemList[128];
-    D2UnitStrc* pMissileList[128];
+    UNIT* pPlayerList[128];
+    UNIT* pMonsterList[128];
+    UNIT* pObjectList[128];
+    UNIT* pItemList[128];
+    UNIT* pMissileList[128];
 };
 struct Record_1400C5F30
 {
@@ -78,16 +78,16 @@ struct Record_1400C5F30
 };
 
 Record_1400C5F30* sub_00000001403A81B0(unsigned char nVersion, int nId);   // 0x00000001403A81B0
-D2UnitStrc* sub_0000000140C99C80(D2GameStrc* pGame, int nType, int nGUID);   // 0x0000000140C99C80
+UNIT* sub_0000000140C99C80(D2GameStrc* pGame, int nType, int nGUID);   // 0x0000000140C99C80
 
-inline unsigned MISSILE_GetClassId(D2UnitStrc* pUnit)
+inline unsigned MISSILE_GetClassId(UNIT* pUnit)
 {
     if (!pUnit)
         return 0xFFFFFFFF;
     return pUnit->dwClassId;
 }
 
-inline int MISSILE_GetSkill(D2UnitStrc* pUnit)
+inline int MISSILE_GetSkill(UNIT* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 3)
         return 0;
@@ -97,7 +97,7 @@ inline int MISSILE_GetSkill(D2UnitStrc* pUnit)
     return pData->nSkill;
 }
 
-inline int MISSILE_GetLevel(D2UnitStrc* pUnit)
+inline int MISSILE_GetLevel(UNIT* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 3)
         return 0;
@@ -107,7 +107,7 @@ inline int MISSILE_GetLevel(D2UnitStrc* pUnit)
     return pData->nSkillLevel;
 }
 
-inline int* MISSILE_GetTargetXPointer(D2UnitStrc* pUnit)
+inline int* MISSILE_GetTargetXPointer(UNIT* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 3)
         return nullptr;
@@ -117,14 +117,14 @@ inline int* MISSILE_GetTargetXPointer(D2UnitStrc* pUnit)
     return &pData->nTargetX;
 }
 
-inline int UNITS_GetCastId(D2UnitStrc* pUnit)
+inline int UNITS_GetCastId(UNIT* pUnit)
 {
     if (!pUnit)
         return -1;
     return pUnit->dwOwnerGUID;
 }
 
-inline D2UnitStrc* SUNIT_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline UNIT* SUNIT_GetOwner(D2GameStrc* pGame, UNIT* pUnit)
 {
     if (!pUnit)
         return nullptr;
@@ -133,7 +133,7 @@ inline D2UnitStrc* SUNIT_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit)
     return sub_0000000140C99C80(pGame, pUnit->nOwnerType, pUnit->nOwnerId);
 }
 
-inline int CLIENTS_GetUnitX(D2UnitStrc* pUnit)
+inline int CLIENTS_GetUnitX(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -148,7 +148,7 @@ inline int CLIENTS_GetUnitX(D2UnitStrc* pUnit)
     }
 }
 
-inline int CLIENTS_GetUnitY(D2UnitStrc* pUnit)
+inline int CLIENTS_GetUnitY(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -167,7 +167,7 @@ struct Game;
 struct Unit_140281A90;
 Unit_140281A90* sub_0000000140BF10E0(Game* pGame, Unit_140281A90* pOwner, int nSkillId, int nSkillLevel, int nCastId, int nMissileId, int nX, int nY);   // 0x0000000140BF10E0
 
-inline void MISSILE_CopyTargetX(D2UnitStrc* pSource, D2UnitStrc* pDestination)
+inline void MISSILE_CopyTargetX(UNIT* pSource, UNIT* pDestination)
 {
     int* pSourceX = MISSILE_GetTargetXPointer(pSource);
     int* pDestinationX = MISSILE_GetTargetXPointer(pDestination);
@@ -180,13 +180,13 @@ inline int MISSILE_GetHitSubMissile(const short& nMissile)
     return nMissile;
 }
 
-inline D2UnitStrc* MISSMODE_CreateHitSubMissile(D2GameStrc* pGame, D2UnitStrc* pOwner, const int& nSkillId, const int& nSkillLevel, const int& nCastId, const int& nMissileId, const int& nX, const int& nY)
+inline UNIT* MISSMODE_CreateHitSubMissile(D2GameStrc* pGame, UNIT* pOwner, const int& nSkillId, const int& nSkillLevel, const int& nCastId, const int& nMissileId, const int& nX, const int& nY)
 {
-    return reinterpret_cast<D2UnitStrc*>(sub_0000000140BF10E0(reinterpret_cast<Game*>(pGame), reinterpret_cast<Unit_140281A90*>(pOwner), nSkillId, nSkillLevel, nCastId, nMissileId, nX, nY));
+    return reinterpret_cast<UNIT*>(sub_0000000140BF10E0(reinterpret_cast<Game*>(pGame), reinterpret_cast<Unit_140281A90*>(pOwner), nSkillId, nSkillLevel, nCastId, nMissileId, nX, nY));
 }
 
 // 0x0000000140C3F290
-int MISSMODE_SrvHit36_MissileInAir(D2GameStrc* pGame, D2UnitStrc* pMissile, D2UnitStrc* pUnit)
+int MISSMODE_SrvHit36_MissileInAir(D2GameStrc* pGame, UNIT* pMissile, UNIT* pUnit)
 {
     Record_1400C5F30* pMissilesTxtRecord = sub_00000001403A81B0(pGame->nVersion, MISSILE_GetClassId(pMissile));
     if (!pMissilesTxtRecord)
@@ -198,7 +198,7 @@ int MISSMODE_SrvHit36_MissileInAir(D2GameStrc* pGame, D2UnitStrc* pMissile, D2Un
     if (pUnit)
         return 0;
 
-    D2UnitStrc* pSubMissile = MISSMODE_CreateHitSubMissile(pGame, SUNIT_GetOwner(pGame, pMissile), MISSILE_GetSkill(pMissile), MISSILE_GetLevel(pMissile), UNITS_GetCastId(pMissile), nSubMissile, CLIENTS_GetUnitX(pMissile), CLIENTS_GetUnitY(pMissile));
+    UNIT* pSubMissile = MISSMODE_CreateHitSubMissile(pGame, SUNIT_GetOwner(pGame, pMissile), MISSILE_GetSkill(pMissile), MISSILE_GetLevel(pMissile), UNITS_GetCastId(pMissile), nSubMissile, CLIENTS_GetUnitX(pMissile), CLIENTS_GetUnitY(pMissile));
     if (pSubMissile)
         MISSILE_CopyTargetX(pMissile, pSubMissile);
     return 1;

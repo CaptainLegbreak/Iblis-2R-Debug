@@ -9,13 +9,13 @@ static __forceinline Record_1401B7560* Wr_sub_0000000140067390(unsigned char aw0
 Record_1400670E0*sub_00000001400670E0(unsigned char,int);
 static __forceinline Record_1400670E0* Wr_sub_00000001400670E0(unsigned char aw0, int aw1) { return sub_00000001400670E0(aw0, aw1); }
 struct D2RoomCollisionGridStrc{int x,y,width,height;char gap10[0x10];unsigned short*mask;};
-struct D2ActiveRoomStrc{char gap0[0x38];D2RoomCollisionGridStrc*grid;};
-D2ActiveRoomStrc*UNITS_GetRoom(Unit*); // 0x00000001409F7870
-static __forceinline D2ActiveRoomStrc* Wr_UNITS_GetRoom(Unit* aw0) { return UNITS_GetRoom(aw0); }
-D2ActiveRoomStrc*COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc*,int,int); // 0x0000000140A80530
-static __forceinline D2ActiveRoomStrc* Wr_sub_0000000140255D60(D2ActiveRoomStrc* aw0, int aw1, int aw2) { return COLLISION_GetRoomBySubTileCoordinates(aw0, aw1, aw2); }
-void sub_0000000140264E10(D2ActiveRoomStrc*,int,int,unsigned);
-static __forceinline void Wr_sub_0000000140264E10(D2ActiveRoomStrc* aw0, int aw1, int aw2, unsigned aw3) { sub_0000000140264E10(aw0, aw1, aw2, aw3); }
+struct ROOM{char gap0[0x38];D2RoomCollisionGridStrc*grid;};
+ROOM*UNITS_GetRoom(Unit*); // 0x00000001409F7870
+static __forceinline ROOM* Wr_UNITS_GetRoom(Unit* aw0) { return UNITS_GetRoom(aw0); }
+ROOM*COLLISION_GetRoomBySubTileCoordinates(ROOM*,int,int); // 0x0000000140A80530
+static __forceinline ROOM* Wr_sub_0000000140255D60(ROOM* aw0, int aw1, int aw2) { return COLLISION_GetRoomBySubTileCoordinates(aw0, aw1, aw2); }
+void sub_0000000140264E10(ROOM*,int,int,unsigned);
+static __forceinline void Wr_sub_0000000140264E10(ROOM* aw0, int aw1, int aw2, unsigned aw3) { sub_0000000140264E10(aw0, aw1, aw2, aw3); }
 __forceinline unsigned char Version(Unit*u){return (!u) ? 0 : u->version;}
 #line 331 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsMon.cpp"
 __forceinline Skill*Used(Unit*u){D2_ASSERT(nMonster >= 0);return (u->skills) ? u->skills->used : nullptr;}
@@ -31,7 +31,7 @@ __forceinline Tables*GetTables(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_a
 __forceinline int SpawnPosition(Unit*u,int skill,Point*out){if(u&&u->type==1){auto r=Wr_sub_00000001400670E0(u->version,u->cls);if(r){const int spawn=r->spawn;out->x=X(u)+r->x;out->y=Y(u)+r->y;return spawn;}}else{auto r=Wr_sub_0000000140067390(Version(u),skill);if(r&&r->summon>=0&&r->summon<GetTables(u->version)->monsterCount){out->x=X(u);out->y=Y(u);return r->summon;}}return -1;}
 // Modern extra cell publication: complete matched SetCell semantic geometry,
 // same room lookup and observed mask1000, separate signed row/column offsets.
-__forceinline void Cell(D2ActiveRoomStrc*room,int x,int y){room=Wr_sub_0000000140255D60(room,x,y);if(room){auto g=room->grid;if(g&&g->mask){x-=g->x;y-=g->y;y*=g->width;g->mask[static_cast<long long>(y)+static_cast<long long>(x)]|=0x1000;}}}
+__forceinline void Cell(ROOM*room,int x,int y){room=Wr_sub_0000000140255D60(room,x,y);if(room){auto g=room->grid;if(g&&g->mask){x-=g->x;y-=g->y;y*=g->width;g->mask[static_cast<long long>(y)+static_cast<long long>(x)]|=0x1000;}}}
 // Primary Client/UNIT/PlrSkills1474; tablevalidatedclassicStart36. Current extra
 // collisionMarked34 and cell1000 are labelled local modern fields/effects.
 // 0x000000014071BD40

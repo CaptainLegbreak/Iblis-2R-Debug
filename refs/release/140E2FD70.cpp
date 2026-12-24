@@ -7,7 +7,7 @@
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2StatListStrc;
 
 struct D2GameStrc
@@ -32,21 +32,21 @@ struct D2DamageStrc
     int nTickCount;                                  // +0x18  (dwPhysDamage in Iblis-Codex; the verified tree's name)
 };
 
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
-int sub_00000001409F67C0(D2UnitStrc* pUnit);   // 0x00000001409F67C0
+int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
+int sub_00000001409F67C0(UNIT* pUnit);   // 0x00000001409F67C0
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
 int sub_00000001402141A0(unsigned char nDataSet);
-int STATES_CheckState(D2UnitStrc* pUnit, int nState);   // 0x00000001409D1C80
-D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc* pUnit, int nState);   // 0x0000000140911C30
+int STATES_CheckState(UNIT* pUnit, int nState);   // 0x00000001409D1C80
+D2StatListStrc* STATLIST_GetStatListFromUnitAndState(UNIT* pUnit, int nState);   // 0x0000000140911C30
 int sub_00000001402F6E20(D2StatListStrc* pStatList);
 int sub_00000001402F6E30(D2StatListStrc* pStatList);
-D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID);   // 0x0000000140C99C80
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
-int STATLIST_GetMaxLifeFromUnit(D2UnitStrc* pUnit);   // 0x00000001409160E0
-void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140912620
+UNIT* SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID);   // 0x0000000140C99C80
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
+int STATLIST_GetMaxLifeFromUnit(UNIT* pUnit);   // 0x00000001409160E0
+void STATLIST_SetUnitStat(UNIT* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140912620
 int sub_0000000140214160(unsigned char nTableSet);
-void UNITS_SetOverlay(D2UnitStrc* pUnit, int nOverlay, int nLayer);
+void UNITS_SetOverlay(UNIT* pUnit, int nOverlay, int nLayer);
 
 static __forceinline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
 {
@@ -71,19 +71,19 @@ static __forceinline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nD
 }
 
 // 0x0000000140E2FD70
-int SKILLS_EventFunc05_LifeTap(D2GameStrc* pGame, int nEvent, D2UnitStrc* pAttacker, D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel)
+int SKILLS_EventFunc05_LifeTap(D2GameStrc* pGame, int nEvent, UNIT* pAttacker, UNIT* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel)
 {
     if (!pAttacker || !pUnit)
     {
         return 0;
     }
 
-    if (UNITS_GetUnitType(pAttacker) != 0 && UNITS_GetUnitType(pAttacker) != 1)
+    if (UnitGetType(pAttacker) != 0 && UnitGetType(pAttacker) != 1)
     {
         return 0;
     }
 
-    if ((UNITS_GetUnitType(pUnit) != 0 && UNITS_GetUnitType(pUnit) != 1) || sub_00000001409F67C0(pUnit) || !pDamage || pDamage->nTickCount <= 0)
+    if ((UnitGetType(pUnit) != 0 && UnitGetType(pUnit) != 1) || sub_00000001409F67C0(pUnit) || !pDamage || pDamage->nTickCount <= 0)
     {
         return 0;
     }
@@ -115,7 +115,7 @@ int SKILLS_EventFunc05_LifeTap(D2GameStrc* pGame, int nEvent, D2UnitStrc* pAttac
 
     const int nOwnerGUID = sub_00000001402F6E20(pStatList);
     const int nOwnerType = sub_00000001402F6E30(pStatList);
-    D2UnitStrc* pOwner = SUNIT_GetServerUnit(pGame, nOwnerType, nOwnerGUID);
+    UNIT* pOwner = SUNIT_GetServerUnit(pGame, nOwnerType, nOwnerGUID);
     const int nPercent = sub_0000000140AE7590(pGame->nDataSet, pOwner, pSkillsTxtRecord->dwCalc[0], nSkillId, nLevel);
     const int nLifeGain = DATATBLS_ApplyRatio(pDamage->nTickCount, nPercent, 100);
     int nLife = STATLIST_UnitGetStatValue(pUnit, 6, 0);

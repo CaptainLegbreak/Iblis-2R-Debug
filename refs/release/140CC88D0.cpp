@@ -25,7 +25,7 @@ struct D2MonsterDataStrc
     D2AiParamStrc* pAiParam;                         // +0x38
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     unsigned int dwUnitType;                         // +0x00
     int dwClassId;                                   // +0x04
@@ -39,17 +39,17 @@ struct D2UnitStrc
     };
 };
 
-int UNITS_GetUnitType(D2UnitStrc* pUnit); // 0x00000001409F3CD0
+int UnitGetType(UNIT* pUnit); // 0x00000001409F3CD0
 int PATH_GetXPosition(D2DynamicPathStrc* pPath);
 int PATH_GetYPosition(D2DynamicPathStrc* pPath);
 void sub_0000000140C17420(D2AiParamStrc* pAiParam, int nMode, int nArg, unsigned char nFlag);   // 0x0000000140C17420
-int sub_00000001404A7540(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int nX, unsigned int nY, unsigned char nDistance, int bRun, unsigned short nSteps);
+int sub_00000001404A7540(D2GameStrc* pGame, UNIT* pUnit, unsigned int nX, unsigned int nY, unsigned char nDistance, int bRun, unsigned short nSteps);
 
-inline D2AiParamStrc* MONSTER_GetAiParam(D2UnitStrc* pUnit)
+inline D2AiParamStrc* MONSTER_GetAiParam(UNIT* pUnit)
 {
 #line 539 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiTactics.cpp"
     D2_ASSERT(hUnit && hTarget);
-    if (pUnit && UNITS_GetUnitType(pUnit) == 1)
+    if (pUnit && UnitGetType(pUnit) == 1)
     {
         D2_ASSERT(pUnit->pMonsterData);
         if (!pUnit->pMonsterData)
@@ -68,7 +68,7 @@ inline void* MONSTER_GetUnk38(D2MonsterDataStrc* pMonsterData)
     return pMonsterData ? pMonsterData->pAiParam : nullptr;
 }
 
-static __forceinline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+static __forceinline int UNITS_GetXPosition(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     switch (pUnit->dwUnitType)
@@ -82,7 +82,7 @@ static __forceinline int UNITS_GetXPosition(D2UnitStrc* pUnit)
     }
 }
 
-static __forceinline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+static __forceinline int UNITS_GetYPosition(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     switch (static_cast<int>(pUnit->dwUnitType))
@@ -97,7 +97,7 @@ static __forceinline int UNITS_GetYPosition(D2UnitStrc* pUnit)
 }
 
 // 0x0000000140CC88D0
-int sub_0000000140CC88D0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned char nDistance, int bFlag)
+int sub_0000000140CC88D0(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, unsigned char nDistance, int bFlag)
 {
     D2_ASSERT(pUnit && pTarget);
     if (!pUnit || !pTarget)

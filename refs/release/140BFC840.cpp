@@ -5,8 +5,8 @@ struct StatRecord;
 int BaseStat(StatList*,int,StatRecord*);
 struct Record_1400DD5D0;
 Record_1400DD5D0* sub_00000001400DD5D0(unsigned char,int);
-struct D2UnitStrc;
-void sub_0000000140912380(D2UnitStrc* pUnit, int nState, int nOn);   // 0x0000000140912380
+struct UNIT;
+void sub_0000000140912380(UNIT* pUnit, int nState, int nOn);   // 0x0000000140912380
 
 struct D2GameStrc;
 struct Missile_14036BA00
@@ -52,7 +52,7 @@ inline int GetStat_14036BA00(unsigned char nVersion, StatList* pStats, int nStat
 // 0x0000000140BFC840
 void sub_0000000140BFC840(unsigned char nVersion, D2UnitStrc_14036BA00* pUnit, int nState, StatList* pStats)
 {
-    sub_0000000140912380((D2UnitStrc*)pUnit, nState, 0);
+    sub_0000000140912380((UNIT*)pUnit, nState, 0);
     const int nSkill = GetStat_14036BA00(nVersion, pStats, 350);
     D2_ASSERT(pUnit);
     if (pUnit->pSkills && pUnit->pSkills->pUsed && *pUnit->pSkills->pUsed->pTxt == nSkill)

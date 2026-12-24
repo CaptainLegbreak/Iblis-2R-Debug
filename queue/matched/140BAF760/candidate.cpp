@@ -4,14 +4,14 @@
 // client (0x140484330); any other letter is refused. Handler signature as the cheat table's other entries use it:
 // (game, player, arguments).
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2ClientStrc;
 
-D2ClientStrc* SUNIT_GetClientFromPlayer(D2UnitStrc* pPlayer);   // 0x0000000140C99910
+D2ClientStrc* SUNIT_GetClientFromPlayer(UNIT* pPlayer);   // 0x0000000140C99910
 void sub_0000000140C82E50(D2ClientStrc* pClient, int nClass);   // 0x0000000140C82E50
 
 // 0x0000000140BAF760
-int PLRMSGCHEATS_CheatPlayerspawn(D2GameStrc* pGame, D2UnitStrc* pPlayer, const char* szArgs)
+int PLRMSGCHEATS_CheatPlayerspawn(D2GameStrc* pGame, UNIT* pPlayer, const char* szArgs)
 {
     int nClass;
     switch (szArgs[0])

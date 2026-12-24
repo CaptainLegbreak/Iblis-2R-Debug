@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 
 using Size = unsigned long long;
-struct D2UnitStrc;
+struct UNIT;
 struct D2PropertyCodeStrc { short nIndex; unsigned short nType; };
 
 struct D2PropertyStrc
@@ -80,12 +80,12 @@ struct alignas(16) D2PropertyGroupChoices
 };
 
 const D2PropertyGroupsTxt* DATATBLS_GetPropertyGroupCodeRecord(unsigned char nDataFlag, D2PropertyCodeStrc tCode);
-int ITEMS_GetItemQuality(D2UnitStrc* pItem); // 0x0000000140A3F7E0
+int ITEMS_GetItemQuality(UNIT* pItem); // 0x0000000140A3F7E0
 int sub_00000001403D2FD0(const D2PropertyGroupsTxt* pGroup, D2PropertyGroupChoices* pChoices);
-int ITEMMODS_RollPropertyValue(D2UnitStrc* pUnit, int nA, int nB);
+int ITEMMODS_RollPropertyValue(UNIT* pUnit, int nA, int nB);
 
 // 0x0000000140B1BDE0
-int ITEMMODS_GetPropertyGroupCount(unsigned char nDataFlag, int, D2UnitStrc* hItem, int, int, const D2PropertyStrc* ptProperty)
+int ITEMMODS_GetPropertyGroupCount(unsigned char nDataFlag, int, UNIT* hItem, int, int, const D2PropertyStrc* ptProperty)
 {
     D2_BC_ASSERT(ptProperty && ptProperty->tCode.nType == 1, "BC_ASSERT: ITEMMODSIsPropertyGroup(ptProperty)");
     if (!ptProperty || ptProperty->tCode.nType != 1)

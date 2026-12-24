@@ -1,5 +1,5 @@
 // Starting point from Iblis-2R, Release 0x14018D350 (another build of the same source): right about what the function does, not about Debug's exact form.
-struct D2UnitStrc {
+struct UNIT {
     unsigned int dwUnitType;
     unsigned int dwClassId;
     unsigned char reserved[284];
@@ -11,7 +11,7 @@ struct D2UnitStrc {
 struct Room_14006C8A0;
 struct Unit_14006C8A0;
 Room_14006C8A0* sub_00000001409F3E10(Unit_14006C8A0* pUnit);   // 0x00000001409F3E10
-int sub_00000001409D7D60(D2UnitStrc* pUnit,int includeDead);   // 0x00000001409D7D60
+int sub_00000001409D7D60(UNIT* pUnit,int includeDead);   // 0x00000001409D7D60
 
 struct MonsterStats {
     unsigned char reserved[5];
@@ -20,10 +20,10 @@ struct MonsterStats {
 MonsterStats* sub_00000001403A83B0(unsigned char, int); // 0x00000001403A83B0
 
 // 0x000000014072EAC0
-int sub_000000014072EAC0(D2UnitStrc* unit)
+int sub_000000014072EAC0(UNIT* unit)
 {
-    D2UnitStrc* target = ((D2UnitStrc*)sub_00000001409F3E10((Unit_14006C8A0*)unit));
-    if (!target || !sub_00000001409D7D60((D2UnitStrc*)target, 0) || target->dwUnitType != 1)
+    UNIT* target = ((UNIT*)sub_00000001409F3E10((Unit_14006C8A0*)unit));
+    if (!target || !sub_00000001409D7D60((UNIT*)target, 0) || target->dwUnitType != 1)
         return 0;
     MonsterStats* stats = sub_00000001403A83B0(target->tableIndex, target->dwClassId);
     int flag = stats ? stats->flags & 16 : 0;

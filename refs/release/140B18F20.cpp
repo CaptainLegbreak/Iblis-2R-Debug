@@ -3,7 +3,7 @@
 // D2MOO's Sequence.cpp (MIT).
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2SkillStrc;
 struct D2InventoryStrc;
 struct D2MonStatsTxt;
@@ -32,16 +32,16 @@ extern D2AnimSeqRecordStrc* gPlayerWeaponsSequenceTable[];
 extern const D2WeaponClassIndexStrc gWeaponClassIndexTable[14];
 
 const D2MonStatsTxt* DATATBLS_GetMonStatsTxtRecord(unsigned char nDataFlag, int nMonsterId);   // 0x00000001403A85A0
-int sub_00000001409D5510(D2UnitStrc* pUnit, D2SkillStrc* pSkill);   // 0x00000001409D5510
-int UNITS_GetUnitClassId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
-unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit);   // 0x00000001409F3830
-D2InventoryStrc* UNITS_GetInventory(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F4B40
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
-D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc* pUnit);   // 0x00000001409F64E0
+int sub_00000001409D5510(UNIT* pUnit, D2SkillStrc* pSkill);   // 0x00000001409D5510
+int UNITS_GetUnitClassId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
+unsigned char UNITS_GetDataSet(const UNIT* pUnit);   // 0x00000001409F3830
+D2InventoryStrc* UNITS_GetInventory(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F4B40
+int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
+D2SkillStrc* UNITS_GetUsedSkill(UNIT* pUnit);   // 0x00000001409F64E0
 D2AnimSeqRecordStrc* sub_0000000140396FE0(unsigned char nDataFlag, int nSequence);
-void sub_00000001403B6E00(D2UnitStrc* pUnit, D2InventoryStrc* pInventory, int* pWeaponClass, int nMode, int a5);
+void sub_00000001403B6E00(UNIT* pUnit, D2InventoryStrc* pInventory, int* pWeaponClass, int nMode, int a5);
 
-static __forceinline int DATATBLS_GetWeaponClassIndexFromUnit(D2UnitStrc* pUnit, int nMode)
+static __forceinline int DATATBLS_GetWeaponClassIndexFromUnit(UNIT* pUnit, int nMode)
 {
     int nWeaponClass;
     sub_00000001403B6E00(pUnit, UNITS_GetInventory(pUnit, "D2Common\\src\\DataTbls\\Sequence.cpp", 1628), &nWeaponClass, nMode, 1);
@@ -56,7 +56,7 @@ static __forceinline int DATATBLS_GetWeaponClassIndexFromUnit(D2UnitStrc* pUnit,
 }
 
 // 0x0000000140B18F20
-D2AnimSeqRecordStrc* DATATBLS_GetSeqRecordFromUnit(D2UnitStrc* pUnit)
+D2AnimSeqRecordStrc* DATATBLS_GetSeqRecordFromUnit(UNIT* pUnit)
 {
     D2SkillStrc* pSkill = UNITS_GetUsedSkill(pUnit);
     if (!pSkill)
@@ -70,7 +70,7 @@ D2AnimSeqRecordStrc* DATATBLS_GetSeqRecordFromUnit(D2UnitStrc* pUnit)
         return nullptr;
     }
 
-    const int nUnitType = UNITS_GetUnitType(pUnit);
+    const int nUnitType = UnitGetType(pUnit);
     D2AnimSeqRecordStrc* pSeqRecord = nullptr;
     if (nUnitType == 0)
     {

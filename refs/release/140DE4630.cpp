@@ -6,7 +6,7 @@
 
 struct BloodOathHitContext;
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2DamageStrc;
 struct IAllocator_415AEB00;
@@ -129,14 +129,14 @@ struct BloodOathHitContext
     int nRemaining;                         // 0x04
     int nEffectParam;                       // 0x08
     char unk0x0C[0x4];
-    D2UnitStrc* pSource;                    // 0x10
+    UNIT* pSource;                    // 0x10
 };
 
-void SUNITDMG_ExecuteEvents(D2GameStrc* pGame, D2UnitStrc* pSource, D2UnitStrc* pTarget, int nArg4, D2DamageStrc* pDamage);   // 0x0000000140C1EED0
-void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, D2UnitStrc* pSource, D2UnitStrc* pTarget, D2DamageStrc* pDamage);   // 0x0000000140C1F9A0
+void SUNITDMG_ExecuteEvents(D2GameStrc* pGame, UNIT* pSource, UNIT* pTarget, int nArg4, D2DamageStrc* pDamage);   // 0x0000000140C1EED0
+void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, UNIT* pSource, UNIT* pTarget, D2DamageStrc* pDamage);   // 0x0000000140C1F9A0
 
 // 0x0000000140DE4630
-void sub_0000000140DE4630_ApplyBloodOathHit(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, BloodOathHitContext* pContext)
+void sub_0000000140DE4630_ApplyBloodOathHit(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, BloodOathHitContext* pContext)
 {
     if (!pTarget || !pContext || pContext->nRemaining <= 0)
         return;

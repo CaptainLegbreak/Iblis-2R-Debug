@@ -3,13 +3,13 @@
 // unspent skill points (stat 5, newskills). Handler signature as the cheat table's other entries use it: (game,
 // player, arguments).
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 int sub_0000000143A6B4B0(const char* szString);   // 0x0000000143A6B4B0
-void sub_0000000140912830(D2UnitStrc* pUnit, int nStatId, int nValue, int nLayer);   // 0x0000000140912830
+void sub_0000000140912830(UNIT* pUnit, int nStatId, int nValue, int nLayer);   // 0x0000000140912830
 
 // 0x0000000140BB44D0
-int PLRMSGCHEATS_CheatSkillbonus(D2GameStrc* pGame, D2UnitStrc* pPlayer, const char* szArgs)
+int PLRMSGCHEATS_CheatSkillbonus(D2GameStrc* pGame, UNIT* pPlayer, const char* szArgs)
 {
     const int nValue = sub_0000000143A6B4B0(szArgs);
     if (nValue > 0)

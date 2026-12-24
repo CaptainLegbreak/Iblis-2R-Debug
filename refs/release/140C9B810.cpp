@@ -4,14 +4,14 @@
 
 struct D2TimerStrc;
 
-struct D2UnitStrc
+struct UNIT
 {
     char _unk0x00[0x148];
     D2TimerStrc* pTimer;                             // +0x148
 };
 
 // 0x0000000140C9B810
-D2TimerStrc* sub_0000000140C9B810(D2UnitStrc* hUnit)
+D2TimerStrc* sub_0000000140C9B810(UNIT* hUnit)
 {
 #line 1940 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     D2_ASSERT(hUnit);

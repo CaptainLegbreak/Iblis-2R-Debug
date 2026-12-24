@@ -31,7 +31,7 @@ struct D2TimerArgStrc;
 struct D2UnitEventStrc;
 struct D2UnitGfxDataStrc;
 struct D2UnitPacketListStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2BooksTxt
 {
@@ -55,7 +55,7 @@ union D2SeedStrc
     };
     unsigned __int64 lSeed;
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;
     int dwClassId;
@@ -108,7 +108,7 @@ struct D2UnitStrc
             unsigned char nInteract;
             unsigned char pad0x6D;
             unsigned short nUpdateType;
-            D2UnitStrc* pUpdateUnit;
+            UNIT* pUpdateUnit;
             D2QuestChainStrc* pQuestEventList;
             unsigned char bSparkChest;
             D2TimerArgStrc* pTimerArg;
@@ -155,22 +155,22 @@ struct D2UnitStrc
         D2PacketListStrc* pPacketList;
     };
     D2EventTimerStrc* pTimer;
-    D2UnitStrc* pChangeNextUnit;
-    D2UnitStrc* pListNext;
-    D2UnitStrc* ptRoomNext;
+    UNIT* pChangeNextUnit;
+    UNIT* pListNext;
+    UNIT* ptRoomNext;
     D2UnitPacketListStrc* pMsgFirst;
     D2UnitPacketListStrc* pMsgLast;
 };
 
 
-unsigned char UNITS_GetDataSet(D2UnitStrc* pUnit);   // 0x00000001409F3830
-int ITEMS_CheckItemTypeId(D2UnitStrc* hItem, int nItemType);   // 0x0000000140A411A0
+unsigned char UNITS_GetDataSet(UNIT* pUnit);   // 0x00000001409F3830
+int ITEMS_CheckItemTypeId(UNIT* hItem, int nItemType);   // 0x0000000140A411A0
 D2BooksTxt* DATATBLS_GetBooksTxtRecord(unsigned char nDataFlag, int nIndex);
-unsigned short ITEMS_GetSuffixId(D2UnitStrc* hItem, int nSuffixNo);   // 0x0000000140A3FCB0
+unsigned short ITEMS_GetSuffixId(UNIT* hItem, int nSuffixNo);   // 0x0000000140A3FCB0
 
 
 // 0x0000000140C6C290
-int ITEMMODE_GetBookSkillId(D2UnitStrc* hItem)
+int ITEMMODE_GetBookSkillId(UNIT* hItem)
 {
 #line 502 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
     D2_ASSERT(hItem);

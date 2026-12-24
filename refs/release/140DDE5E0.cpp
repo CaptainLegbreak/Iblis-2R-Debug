@@ -5,7 +5,7 @@
 
 #include <intrin.h>
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2DynamicPathStrc
 {
     char unk0x00[0x2];
@@ -13,7 +13,7 @@ struct D2DynamicPathStrc
     char unk0x04[0x2];
     unsigned short wPosY;                   // 0x06
     char unk0x08[0x68];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 
 struct D2UnitStaticPathStrc
@@ -23,7 +23,7 @@ struct D2UnitStaticPathStrc
     int nY;                                 // 0x14
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     char unk0x04[0x34];
@@ -69,13 +69,13 @@ inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
     return g_aDataTables[nVersion].pDataTables;
 }
 
-int sub_0000000140AE7590(unsigned char nVersion, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char nVersion, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
 struct D2MissileStrc
 {
     unsigned int dwFlags;                   // 0x00
-    D2UnitStrc* pOwner;                     // 0x08
-    D2UnitStrc* pOrigin;                    // 0x10
-    D2UnitStrc* pTarget;                    // 0x18
+    UNIT* pOwner;                     // 0x08
+    UNIT* pOrigin;                    // 0x10
+    UNIT* pTarget;                    // 0x18
     int nMissile;                           // 0x20
     int nX;                                 // 0x24
     int nY;                                 // 0x28
@@ -92,13 +92,13 @@ struct D2MissileStrc
     int nInitArg;                           // 0x74
     char unk0x78[0x20];
 };
-D2UnitStrc* Create(D2GameStrc* pGame, D2MissileStrc* pMissileParams);   // 0x0000000140DDB8E0
-int sub_0000000140E47DC0(D2UnitStrc* pUnit, int nSkillId);   // 0x0000000140E47DC0
+UNIT* Create(D2GameStrc* pGame, D2MissileStrc* pMissileParams);   // 0x0000000140DDB8E0
+int sub_0000000140E47DC0(UNIT* pUnit, int nSkillId);   // 0x0000000140E47DC0
 int sub_0000000140B01F60(unsigned char nVersion, int nMissileId, int nLevel);   // 0x0000000140B01F60
 extern const int OrbX[64];
 extern const int OrbY[64];
 
-inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+inline int UNITS_GetXPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -113,7 +113,7 @@ inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
     }
 }
 
-inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+inline int UNITS_GetYPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -128,7 +128,7 @@ inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
     }
 }
 
-inline void UNITS_SetFlagEx(D2UnitStrc* pUnit, unsigned int nFlag)
+inline void UNITS_SetFlagEx(UNIT* pUnit, unsigned int nFlag)
 {
     if (pUnit)
         pUnit->dwFlagEx |= nFlag;
@@ -139,7 +139,7 @@ inline int DATATBLS_GetMissilesTxtRecordCount(unsigned char nVersion)
     return DATATBLS_GetDataTables(nVersion)->nMissilesTxtRecordCount;
 }
 
-inline int UNITS_GetOwnerGUID(D2UnitStrc* pUnit)
+inline int UNITS_GetOwnerGUID(UNIT* pUnit)
 {
     unsigned int nId = -1;
     if (pUnit)
@@ -171,7 +171,7 @@ inline int Clamp(int nValue, int nMin, int nMax)
 
 // Sends a ring of missiles out from the unit, as many as the skill's calc says, rounded up to a power of two.
 // 0x0000000140DDE5E0
-int SKILLS_CreateNova(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_CreateNova(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     UNITS_SetFlagEx(pUnit, 0x40);
     const Record_1401B7560* pSkillsTxtRecord = sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkillId);

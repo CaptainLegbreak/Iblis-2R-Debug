@@ -26,7 +26,7 @@ struct D2StaticPathStrc
     D2CoordStrc tGameCoords;                           // +0x10
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                                    // +0x00
     unsigned char pad0004[0x38 - 0x04];
@@ -40,7 +40,7 @@ struct D2UnitStrc
 inline int PATH_GetXPosition(D2DynamicPathStrc* hPath) {return hPath->wPosX;}
 inline int PATH_GetYPosition(D2DynamicPathStrc* hPath) {return hPath->wPosY;}
 
-static __forceinline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+static __forceinline int UNITS_GetXPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -55,7 +55,7 @@ static __forceinline int UNITS_GetXPosition(D2UnitStrc* pUnit)
     }
 }
 
-static __forceinline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+static __forceinline int UNITS_GetYPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -81,7 +81,7 @@ struct Viewport_14006B3D0
 
 // True when the screen point lies inside the rectangle placed at the unit's isometric screen position.
 // 0x00000001403A2840
-int sub_00000001403A2840(D2UnitStrc* pUnit, Viewport_14006B3D0* pView, int nX, int nY)
+int sub_00000001403A2840(UNIT* pUnit, Viewport_14006B3D0* pView, int nX, int nY)
 {
     int nUnitX = UNITS_GetXPosition(pUnit);
     int nUnitY = UNITS_GetYPosition(pUnit);

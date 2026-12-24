@@ -34,10 +34,10 @@ struct Owner_1401F79B0
 };
 
 // Pushes a new (nA, nB) node onto the owner's list and marks it dirty.
-struct D2ActiveRoomStrc;
+struct ROOM;
 
 // 0x000000014090CBB0
-void sub_000000014090CBB0(D2ActiveRoomStrc* pRoom, int nA, int nB)
+void sub_000000014090CBB0(ROOM* pRoom, int nA, int nB)
 {
     Owner_1401F79B0* pOwner = (Owner_1401F79B0*)pRoom;
     if (!pOwner)

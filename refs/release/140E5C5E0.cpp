@@ -5,7 +5,7 @@
 // summon id.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2SkillStrc;
 
 struct D2GameStrc
@@ -21,16 +21,16 @@ struct D2SkillsTxt
 };
 
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
-int D2GAME_GetSummonIdFromSkill(D2UnitStrc* pUnit, int bFromMonster, int nSkillId, int nSkillLevel, int* pSpawnMode, int* pX, int* pY);
-D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc* pUnit);   // 0x00000001409F64E0
-void UNITS_SetSequenceSpeed(D2UnitStrc* pUnit, int nSpeed);   // 0x00000001409F5560
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nSkillLevel);   // 0x0000000140AE7590
-D2UnitStrc* sub_0000000140492B00(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMonsterId, int nAnimMode, int nMaxSearchRings, unsigned short nFlags);
-void sub_000000014034E8D0(D2UnitStrc* pUnit, int nValue);
-void sub_0000000140C1F650_KillUnit(D2GameStrc* pGame, D2UnitStrc* pVictim, D2UnitStrc* pKiller, int nFlag);   // 0x0000000140C1F650
+int D2GAME_GetSummonIdFromSkill(UNIT* pUnit, int bFromMonster, int nSkillId, int nSkillLevel, int* pSpawnMode, int* pX, int* pY);
+D2SkillStrc* UNITS_GetUsedSkill(UNIT* pUnit);   // 0x00000001409F64E0
+void UNITS_SetSequenceSpeed(UNIT* pUnit, int nSpeed);   // 0x00000001409F5560
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nSkillLevel);   // 0x0000000140AE7590
+UNIT* sub_0000000140492B00(D2GameStrc* pGame, UNIT* pUnit, int nMonsterId, int nAnimMode, int nMaxSearchRings, unsigned short nFlags);
+void sub_000000014034E8D0(UNIT* pUnit, int nValue);
+void sub_0000000140C1F650_KillUnit(D2GameStrc* pGame, UNIT* pVictim, UNIT* pKiller, int nFlag);   // 0x0000000140C1F650
 
 // 0x0000000140E5C5E0
-int SKILLS_SrvDo084_MaggotEgg(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo084_MaggotEgg(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(pGame->nDataSet, nSkillId);
     if (!pSkillsTxtRecord)
@@ -57,7 +57,7 @@ int SKILLS_SrvDo084_MaggotEgg(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId
     if (nCount > 0)
     {
         int nCounter1 = 0;
-        D2UnitStrc* pSummon = sub_0000000140492B00(pGame, pUnit, static_cast<short>(nSummonId), nSpawnMode, -1, 0);
+        UNIT* pSummon = sub_0000000140492B00(pGame, pUnit, static_cast<short>(nSummonId), nSpawnMode, -1, 0);
         if (pSummon)
         {
             sub_000000014034E8D0(pSummon, 1);

@@ -2,7 +2,7 @@
 // argument 6 of DropItem (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 #include "D2Assert.h"
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                             // 0x00
     int dwClassId;                              // 0x04
@@ -50,8 +50,8 @@ struct D2GameStrc
 struct D2ObjOperateFnStrc
 {
     D2GameStrc* pGame;                          // 0x00
-    D2UnitStrc* hObject;                        // 0x08
-    D2UnitStrc* hPlayer;                        // 0x10
+    UNIT* hObject;                        // 0x08
+    UNIT* hPlayer;                        // 0x10
 };
 
 struct Context;
@@ -60,15 +60,15 @@ struct Game;
 struct Unit;
 
 int sub_00000001409F3EF0(Context* pOp);   // 0x00000001409F3EF0
-void sub_0000000140396460(D2GameStrc* pGame, D2UnitStrc* success, unsigned int dwCode, int nQuality);
-D2UnitStrc* DropItem(D2GameStrc* pGame, D2UnitStrc* success, int nQuality, int* pItemLevel, void* pDrop, int nPrefix, int bInitSeed);
+void sub_0000000140396460(D2GameStrc* pGame, UNIT* success, unsigned int dwCode, int nQuality);
+UNIT* DropItem(D2GameStrc* pGame, UNIT* success, int nQuality, int* pItemLevel, void* pDrop, int nPrefix, int bInitSeed);
 void Drop(Context3EB720* pOp, int nObjects);
-D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, int (*pfCallback)(D2GameStrc*, D2UnitStrc*, void*));   // 0x0000000140DA0340
+UNIT* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, int (*pfCallback)(D2GameStrc*, UNIT*, void*));   // 0x0000000140DA0340
 int sub_0000000140F378C0(Game* pGame, Unit* pPlayer);   // 0x0000000140F378C0
 
-inline unsigned int GetAnimMode(D2UnitStrc* success) { return success ? success->mode : 0; }
+inline unsigned int GetAnimMode(UNIT* success) { return success ? success->mode : 0; }
 
-inline void SetDropCode(D2UnitStrc* success, unsigned int dwCode)
+inline void SetDropCode(UNIT* success, unsigned int dwCode)
 {
 #line 1175 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q2.cpp"
     D2_ASSERT(success);
@@ -136,7 +136,7 @@ int OBJECTS_OperateFunction58_KhalimChest(D2ObjOperateFnStrc* pOp, int nOperate)
 
     D2QuestDataStrc* pQuest = GetQuest(pOp->pGame, 16);
     pQuest->nToDrop = 0;
-    SUNIT_IterateUnitsOfType(pOp->pGame, 0, pOp->hPlayer, reinterpret_cast<int (*)(D2GameStrc*, D2UnitStrc*, void*)>(sub_0000000140F378C0));
+    SUNIT_IterateUnitsOfType(pOp->pGame, 0, pOp->hPlayer, reinterpret_cast<int (*)(D2GameStrc*, UNIT*, void*)>(sub_0000000140F378C0));
 
     for (int i = 0; i < pQuest->nToDrop; ++i)
     {

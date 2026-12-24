@@ -10,14 +10,14 @@ typedef unsigned int uint32_t;
 
 struct D2GameStrc;
 
-struct D2UnitStrc
+struct UNIT
 {
     int nUnitType;                          // 0x00
     uint32_t dwClassId;                     // 0x04
     char unk0x08[0xB2 - 0x08];
     uint16_t nSoundId;                      // 0xB2
     char unk0xB4[0xB8 - 0xB4];
-    D2UnitStrc* pSoundSync;                 // 0xB8
+    UNIT* pSoundSync;                 // 0xB8
     char unk0xC0[0x124 - 0xC0];
     uint32_t dwFlagEx;                      // 0x124
 };
@@ -41,7 +41,7 @@ struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                      // 0x00
     char unk0x08[0x18 - 0x08];
-    D2UnitStrc* pPlayer;                    // 0x18
+    UNIT* pPlayer;                    // 0x18
 };
 
 struct Game;
@@ -50,21 +50,21 @@ struct Unit_1402C4E80;
 typedef void(*SUNIT_IterateCallback)();
 
 struct D2GameStrc;
-struct D2UnitStrc;
-typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
+struct UNIT;
+typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, UNIT* pUnit, void* pArg);
 struct D2GameStrc;
-struct D2UnitStrc;
-typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
-D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_14032D5F0 pfnCallback);   // 0x0000000140DA0340
+struct UNIT;
+typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, UNIT* pUnit, void* pArg);
+UNIT* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_14032D5F0 pfnCallback);   // 0x0000000140DA0340
 void* sub_0000000140BC9360(Owner_1402C4E80* pOwner, Unit_1402C4E80* pUnit);   // 0x0000000140BC9360
-void sub_0000000140A81DE0(D2UnitStrc* pUnit);   // 0x0000000140A81DE0
+void sub_0000000140A81DE0(UNIT* pUnit);   // 0x0000000140A81DE0
 void UpdatePlayer();
 
 inline void QUESTS_UnitIterate(D2QuestDataStrc* pQuestData, uint8_t nState, SUNIT_IterateCallback pfCallback)
 {
     pQuestData->nStatusFlags = 0;
     pQuestData->nState = nState;
-    SUNIT_IterateUnitsOfType((D2GameStrc*)((Game*)pQuestData->pGame), 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*,D2UnitStrc*,void*)>(pfCallback));
+    SUNIT_IterateUnitsOfType((D2GameStrc*)((Game*)pQuestData->pGame), 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*,UNIT*,void*)>(pfCallback));
 }
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
@@ -81,7 +81,7 @@ inline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, 
     pQuestFlags->pBuffer[nBit >> 3] |= gnMasks[nBit & 7];
 }
 
-inline void SUNIT_AttachSound(D2UnitStrc* pUnit, int nSound, D2UnitStrc* pSoundUnit)
+inline void SUNIT_AttachSound(UNIT* pUnit, int nSound, UNIT* pSoundUnit)
 {
     D2_ASSERT(pUnit);
     pUnit->pSoundSync = pSoundUnit;

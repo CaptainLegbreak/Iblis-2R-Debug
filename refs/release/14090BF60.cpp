@@ -15,7 +15,7 @@ bool D2_ReportAssertMessage(D2AssertSite* pSite, const char* szFormat, ...);
         return D2_ReportAssertMessage(&site, msg); }()) __debugbreak(); } } while (0)
 
 struct D2DrlgStrc;
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2CoordStrc
 {
     int nX;
@@ -27,17 +27,17 @@ struct D2DrlgActStrc
     D2DrlgStrc* pDrlg;
 };
 
-D2ActiveRoomStrc* sub_00000001403DA650(void* pArg, D2DrlgStrc* pDrlg, int nLevelId, int nTileIndex, int* pX, int* pY);
+ROOM* sub_00000001403DA650(void* pArg, D2DrlgStrc* pDrlg, int nLevelId, int nTileIndex, int* pX, int* pY);
 void DUNGEON_GameTileToSubtileCoords(int* pX, int* pY);
-D2ActiveRoomStrc* COLLISION_GetFreeCoordinates(D2ActiveRoomStrc* pRoom, D2CoordStrc* pSpawnPoint, int nUnitSize, unsigned int nMask, int bOnlyCheckSpecialArea);   // 0x0000000140A36670
-D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140A80530
+ROOM* COLLISION_GetFreeCoordinates(ROOM* pRoom, D2CoordStrc* pSpawnPoint, int nUnitSize, unsigned int nMask, int bOnlyCheckSpecialArea);   // 0x0000000140A36670
+ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM* pRoom, int nX, int nY);   // 0x0000000140A80530
 
 // 0x000000014090BF60
-D2ActiveRoomStrc* DUNGEON_FindActSpawnLocationEx(void* pArg, D2DrlgActStrc* pAct, int nLevelId, int nTileIndex, int* pX, int* pY, int nUnitSize)
+ROOM* DUNGEON_FindActSpawnLocationEx(void* pArg, D2DrlgActStrc* pAct, int nLevelId, int nTileIndex, int* pX, int* pY, int nUnitSize)
 {
     int nX = 0;
     int nY = 0;
-    D2ActiveRoomStrc* pRoom = sub_00000001403DA650(pArg, pAct->pDrlg, nLevelId, nTileIndex, &nX, &nY);
+    ROOM* pRoom = sub_00000001403DA650(pArg, pAct->pDrlg, nLevelId, nTileIndex, &nX, &nY);
     if (pRoom)
     {
         DUNGEON_GameTileToSubtileCoords(&nX, &nY);

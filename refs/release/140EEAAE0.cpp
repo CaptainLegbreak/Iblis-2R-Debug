@@ -16,12 +16,12 @@ struct Unit
     char pad00[0x28];
     Seed_14043C980 pSeed;                   // 0x28
 };
-struct D2UnitStrc;
+struct UNIT;
 struct SlotState_14038CB80;
 struct ModeChange
 {
     int mode;                               // 0x00
-    D2UnitStrc* unit;                       // 0x08
+    UNIT* unit;                       // 0x08
     Unit* target;                           // 0x10
     int x;                                  // 0x18
     int y;                                  // 0x1C
@@ -33,7 +33,7 @@ struct ModeChange
 };
 
 void sub_00000001403D47E0(Game* game, Unit* unit, int delay);
-void sub_00000001409F6540(D2UnitStrc* pUnit, int nSlot, SlotState_14038CB80* pState);   // 0x00000001409F6540
+void sub_00000001409F6540(UNIT* pUnit, int nSlot, SlotState_14038CB80* pState);   // 0x00000001409F6540
 struct D2GameStrc;
 void sub_000000014038C4A0(D2GameStrc*, ModeChange*, int);
 int UseSkill(Game*,Unit*,unsigned char,int,Unit*,int,int,unsigned char); // 0x0000000140CC7D20
@@ -78,7 +78,7 @@ void sub_0000000140EEAAE0(Game* pGame, Unit* pUnit, AiTick_14043C980* pTick)
     if (pTick->pParam->nUntilFrame < pGame->frame)
     {
         ModeChange tChange;
-        sub_00000001409F6540((D2UnitStrc*)pUnit, 0, (SlotState_14038CB80*)&tChange);
+        sub_00000001409F6540((UNIT*)pUnit, 0, (SlotState_14038CB80*)&tChange);
         tChange.x = 0;
         tChange.y = 0;
         sub_000000014038C4A0((D2GameStrc*)pGame, &tChange, 1);

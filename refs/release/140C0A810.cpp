@@ -11,8 +11,8 @@ struct D2GameStrc
     int bExpansion;                                  // +0x124
 };
 
-struct D2UnitStrc;
-struct D2ActiveRoomStrc;
+struct UNIT;
+struct ROOM;
 struct D2ItemsTxt;
 
 struct D2CoordStrc
@@ -37,17 +37,17 @@ bool D2_ReportDetailedAssert(D2DetailedAssertSite* pSite);   // 0x00000001403357
         static D2DetailedAssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text }; \
         return D2_ReportDetailedAssert(&site); }()) __debugbreak(); } } while (0)
 
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
+int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
 const D2ItemsTxt* DATATBLS_GetItemRecordFromItemCode(unsigned int nDataSet, unsigned int nCode, int* pItemId);
-void UNITS_GetCoords(D2UnitStrc* pUnit, D2CoordStrc* pCoord);   // 0x00000001409F7650
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140A80530
-D2ActiveRoomStrc* COLLISION_FindFreeSpotWithMaskPair(D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoord, D2CoordStrc* pFrom, int nSize, int nMask, int nMoveMask, int nStep);
-int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
-D2UnitStrc* sub_000000014043D530(D2UnitStrc* pOwner, int nItemId, D2GameStrc* pGame, int nMode, int nQuality, int a6, int a7, int nLevel, int a9, int a10, int a11);
-void D2GAME_DropItem(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem, D2ActiveRoomStrc* pRoom, int nX, int nY);
+void UNITS_GetCoords(UNIT* pUnit, D2CoordStrc* pCoord);   // 0x00000001409F7650
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM* pRoom, int nX, int nY);   // 0x0000000140A80530
+ROOM* COLLISION_FindFreeSpotWithMaskPair(ROOM* pRoom, D2CoordStrc* pCoord, D2CoordStrc* pFrom, int nSize, int nMask, int nMoveMask, int nStep);
+int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
+UNIT* sub_000000014043D530(UNIT* pOwner, int nItemId, D2GameStrc* pGame, int nMode, int nQuality, int a6, int a7, int nLevel, int a9, int a10, int a11);
+void D2GAME_DropItem(D2GameStrc* pGame, UNIT* pUnit, UNIT* pItem, ROOM* pRoom, int nX, int nY);
 
-static __forceinline D2ActiveRoomStrc* ITEMS_FindDropSpace(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoords, D2CoordStrc* pResult)
+static __forceinline ROOM* ITEMS_FindDropSpace(D2GameStrc* pGame, ROOM* pRoom, D2CoordStrc* pCoords, D2CoordStrc* pResult)
 {
     const int nSize = pGame->bExpansion == 0 ? 1 : 3;
     const int nX = pCoords->nX + 2;
@@ -66,10 +66,10 @@ static __forceinline D2ActiveRoomStrc* ITEMS_FindDropSpace(D2GameStrc* pGame, D2
 }
 
 // 0x0000000140C0A810
-void ITEMS_DropPlayerEar(D2GameStrc* pGame, D2UnitStrc* pUnit)
+void ITEMS_DropPlayerEar(D2GameStrc* pGame, UNIT* pUnit)
 {
-    D2_BC_ASSERT(pUnit && UNITS_GetUnitType(pUnit) == 0, "hPlayer && UnitGetType(hPlayer) == UNIT_PLAYER");
-    if (!pUnit || UNITS_GetUnitType(pUnit) != 0)
+    D2_BC_ASSERT(pUnit && UnitGetType(pUnit) == 0, "hPlayer && UnitGetType(hPlayer) == UNIT_PLAYER");
+    if (!pUnit || UnitGetType(pUnit) != 0)
     {
         return;
     }
@@ -85,13 +85,13 @@ void ITEMS_DropPlayerEar(D2GameStrc* pGame, D2UnitStrc* pUnit)
     D2CoordStrc tUnitCoords;
     D2CoordStrc tCoords;
     UNITS_GetCoords(pUnit, &tUnitCoords);
-    D2ActiveRoomStrc* pDropRoom = ITEMS_FindDropSpace(pGame, UNITS_GetRoom(pUnit), &tUnitCoords, &tCoords);
+    ROOM* pDropRoom = ITEMS_FindDropSpace(pGame, UNITS_GetRoom(pUnit), &tUnitCoords, &tCoords);
     if (!pDropRoom)
     {
         return;
     }
 
-    D2UnitStrc* pItem = sub_000000014043D530(pUnit, nItemId, pGame, 4, 2, 1, 1, STATLIST_UnitGetStatValue(pUnit, 12, 0), 0, 0, 0);
+    UNIT* pItem = sub_000000014043D530(pUnit, nItemId, pGame, 4, 2, 1, 1, STATLIST_UnitGetStatValue(pUnit, 12, 0), 0, 0, 0);
     if (pItem)
     {
         D2GAME_DropItem(pGame, nullptr, pItem, pDropRoom, tCoords.nX, tCoords.nY);

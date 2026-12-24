@@ -4,7 +4,7 @@
 
 struct Room_14006C8A0;
 
-struct D2UnitStrc
+struct UNIT
 {
     char _unk0x00[0x124];
     unsigned int dwFlags;                   // 0x124
@@ -27,9 +27,9 @@ struct Record_1400670E0;
 struct D2MissileStrc
 {
     unsigned int dwFlags;                   // 0x00
-    D2UnitStrc* pOwner;                     // 0x08
-    D2UnitStrc* pOrigin;                    // 0x10
-    D2UnitStrc* pTarget;                    // 0x18
+    UNIT* pOwner;                     // 0x08
+    UNIT* pOrigin;                    // 0x10
+    UNIT* pTarget;                    // 0x18
     int nMissile;                           // 0x20
     int nX;                                 // 0x24
     int nY;                                 // 0x28
@@ -63,9 +63,9 @@ struct D2DataTablesSlotStrc
 extern D2DataTablesSlotStrc g_aDataTables[4];
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nId);   // 0x000000014038E5C0
 Record_1400670E0* sub_00000001400670E0(unsigned char nVersion, int nId);
-D2UnitStrc* sub_000000014061AB90(D2MissileStrc* pMissile, int nValue);   // 0x000000014061AB90
-void sub_0000000140101E70(D2UnitStrc* pMissile, int nMissile, int nOuterStep, int nInnerStep, int nLoops);
-Room_14006C8A0* sub_00000001409F3E10(D2UnitStrc* pUnit);   // 0x00000001409F3E10
+UNIT* sub_000000014061AB90(D2MissileStrc* pMissile, int nValue);   // 0x000000014061AB90
+void sub_0000000140101E70(UNIT* pMissile, int nMissile, int nOuterStep, int nInnerStep, int nLoops);
+Room_14006C8A0* sub_00000001409F3E10(UNIT* pUnit);   // 0x00000001409F3E10
 void sub_0000000140601530(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x0000000140601530
 
 // The helpers defined inline have no call here: the link inlined them (bodies after Iblis-Codex).
@@ -76,7 +76,7 @@ __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
     return g_aDataTables[nVersion].pDataTables;
 }
 
-inline unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit)
+inline unsigned char UNITS_GetDataSet(const UNIT* pUnit)
 {
     if (!pUnit)
     {
@@ -88,7 +88,7 @@ inline unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit)
 // Creates the client missiles of a skill at a point: the first, a third beside it, and a second as its effect.
 // After Iblis-Codex's SKILLSMON_CreateSkillMissiles.
 // 0x000000014089B530
-int SKILLSMON_CreateSkillMissiles(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nX, int nY, int nMonsterId)
+int SKILLSMON_CreateSkillMissiles(UNIT* pUnit, int nSkillId, int nSkillLevel, int nX, int nY, int nMonsterId)
 {
     const unsigned char nDataSet = UNITS_GetDataSet(pUnit);
     Record_1401B7560* pSkillsTxt = sub_000000014038E5C0(nDataSet, nSkillId);
@@ -125,7 +125,7 @@ int SKILLSMON_CreateSkillMissiles(D2UnitStrc* pUnit, int nSkillId, int nSkillLev
     tRequest.nSkill = nSkillId;
     tRequest.nSkillLevel = nSkillLevel;
     tRequest.nMissile = nMissile;
-    D2UnitStrc* pMissile = sub_000000014061AB90(&tRequest, 0);
+    UNIT* pMissile = sub_000000014061AB90(&tRequest, 0);
 
     const int nMissileC = pSkillsTxt->wCltMissileC;
     if (nMissileC > 0 && nMissileC < DATATBLS_GetDataTables(nDataSet)->nMissilesTxtRecordCount)

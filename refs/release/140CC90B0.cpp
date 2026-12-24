@@ -14,7 +14,7 @@ struct D2StaticPathStrc
     int nY;                                            // +0x14
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     unsigned int dwUnitType;                           // +0x00
     char _unk0x04[0x34];
@@ -28,8 +28,8 @@ struct D2UnitStrc
 struct D2MonsterModeEvent
 {
     int nMode;                                         // +0x00
-    D2UnitStrc* pUnit;                                 // +0x08
-    D2UnitStrc* pOwner;                                // +0x10
+    UNIT* pUnit;                                 // +0x08
+    UNIT* pOwner;                                // +0x10
     int nX;                                            // +0x18
     int nY;                                            // +0x1C
     long long nUnk20;                                  // +0x20
@@ -37,15 +37,15 @@ struct D2MonsterModeEvent
 };
 
 extern "C" int __cdecl abs(int nValue);
-int sub_0000000140596720(D2UnitStrc* pUnit, D2UnitStrc* pOther);
+int sub_0000000140596720(UNIT* pUnit, UNIT* pOther);
 int PATH_GetXPosition(D2DynamicPathStrc* pPath);
 int PATH_GetYPosition(D2DynamicPathStrc* pPath);
-void sub_0000000140C16DB0_InitModeEvent(D2UnitStrc* pUnit, int nMode, D2MonsterModeEvent* pEvent); // 0x0000000140C16DB0
-D2DynamicPathStrc* sub_00000001409F41F0(D2UnitStrc* pUnit); // 0x00000001409F41F0
+void sub_0000000140C16DB0_InitModeEvent(UNIT* pUnit, int nMode, D2MonsterModeEvent* pEvent); // 0x0000000140C16DB0
+D2DynamicPathStrc* sub_00000001409F41F0(UNIT* pUnit); // 0x00000001409F41F0
 void sub_00000001409E9DD0(D2DynamicPathStrc* pPath, bool bSet); // 0x00000001409E9DD0
 int sub_0000000140C16F40_SetMode(D2GameStrc* pGame, D2MonsterModeEvent* pEvent, int nValue); // 0x0000000140C16F40
 
-static __forceinline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+static __forceinline int UNITS_GetXPosition(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     switch (static_cast<int>(pUnit->dwUnitType))
@@ -59,7 +59,7 @@ static __forceinline int UNITS_GetXPosition(D2UnitStrc* pUnit)
     }
 }
 
-static __forceinline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+static __forceinline int UNITS_GetYPosition(UNIT* pUnit)
 {
     D2_ASSERT(pUnit);
     switch (static_cast<int>(pUnit->dwUnitType))
@@ -74,7 +74,7 @@ static __forceinline int UNITS_GetYPosition(D2UnitStrc* pUnit)
 }
 
 // 0x0000000140CC90B0
-int sub_0000000140CC90B0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nPathType, int nSteps, int nRadius)
+int sub_0000000140CC90B0(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, int nPathType, int nSteps, int nRadius)
 {
     const int nDistance = sub_0000000140596720(pUnit, pTarget);
     const int nDirection = nDistance < nRadius ? -1 : 1;

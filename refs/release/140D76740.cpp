@@ -8,7 +8,7 @@
 
 typedef unsigned long long size_t;
 
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2GameStrc
 {
@@ -110,12 +110,12 @@ struct D2AllocatorStrc
     const D2AllocatorVTableStrc* pVTable;
 };
 
-D2PlayerDataStrc* UNITS_GetPlayerData(D2UnitStrc* pUnit);   // 0x00000001409F37A0
+D2PlayerDataStrc* UNITS_GetPlayerData(UNIT* pUnit);   // 0x00000001409F37A0
 D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nDataSet);   // 0x0000000143C68780
 D2PlayerPetEntryStrc* sub_00000001405013F0_GetEntry(unsigned char nDataSet, D2PlayerPetListStrc* pPetList, int nPetType);
-void sub_0000000140501120(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2PlayerPetEntryStrc* pEntry, int bFlag1, int bFlag2);
+void sub_0000000140501120(D2GameStrc* pGame, UNIT* pPlayer, D2PlayerPetEntryStrc* pEntry, int bFlag1, int bFlag2);
 void sub_00000001404FEC20(unsigned char nDataSet, D2PlayerPetListStrc* pPetList);
-void sub_0000000140D79A10_SetPetTypeMax(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nPetType, int nMax, bool bUpdate);   // 0x0000000140D79A10
+void sub_0000000140D79A10_SetPetTypeMax(D2GameStrc* pGame, UNIT* pPlayer, int nPetType, int nMax, bool bUpdate);   // 0x0000000140D79A10
 void sub_0000000140A20BB0();
 D2AllocatorStrc* sub_0000000140A20C80();
 
@@ -181,7 +181,7 @@ D2PetTypeTxt* sub_000000014013A4F0_GetPetTypeRecord(unsigned char nDataSet, int 
 }
 
 // 0x0000000140D76980
-void sub_0000000140D76980_FreePets(D2GameStrc* pGame, D2UnitStrc* pPlayer)
+void sub_0000000140D76980_FreePets(D2GameStrc* pGame, UNIT* pPlayer)
 {
     D2PlayerDataStrc* pPlayerData = UNITS_GetPlayerData(pPlayer);
     D2_ASSERT(pPlayerData);
@@ -206,7 +206,7 @@ void sub_0000000140D76980_FreePets(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 }
 
 // 0x0000000140D76740
-void sub_0000000140D76740_InitPets(D2GameStrc* pGame, D2UnitStrc* pPlayer)
+void sub_0000000140D76740_InitPets(D2GameStrc* pGame, UNIT* pPlayer)
 {
     D2PlayerDataStrc* pPlayerData = UNITS_GetPlayerData(pPlayer);
     D2_ASSERT(pPlayerData);

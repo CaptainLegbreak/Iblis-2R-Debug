@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 #include <cstring>
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 
 enum D2C_UnitTypes
 {
@@ -40,7 +40,7 @@ struct D2MissileDataStrc
     unsigned char nTargetY;                 // 0x34
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
@@ -58,9 +58,9 @@ struct D2UnitStrc
 struct D2MissileStrc
 {
     unsigned int dwFlags;                   // 0x00
-    D2UnitStrc* pOwner;                     // 0x08
-    D2UnitStrc* pOrigin;                    // 0x10
-    D2UnitStrc* pTarget;                    // 0x18
+    UNIT* pOwner;                     // 0x08
+    UNIT* pOrigin;                    // 0x10
+    UNIT* pTarget;                    // 0x18
     int nMissile;                           // 0x20
     int nX;                                 // 0x24
     int nY;                                 // 0x28
@@ -79,9 +79,9 @@ struct D2MissileStrc
     char _unk0x78[0x20];                    // 0x78
 };
 
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-D2UnitStrc* sub_0000000140295C90(D2ActiveRoomStrc* pRoom, int nType, int nClassId);
-D2UnitStrc* sub_000000014061AB90(D2MissileStrc* pMissile, int nValue);   // 0x000000014061AB90
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+UNIT* sub_0000000140295C90(ROOM* pRoom, int nType, int nClassId);
+UNIT* sub_000000014061AB90(D2MissileStrc* pMissile, int nValue);   // 0x000000014061AB90
 
 // The helpers defined inline have no call here: the link inlined them (bodies after Iblis-Codex).
 inline int PATH_GetXPosition(D2DynamicPathStrc* pPath)
@@ -96,7 +96,7 @@ inline int PATH_GetYPosition(D2DynamicPathStrc* pPath)
     return pPath->wPosY;
 }
 
-inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+inline int UNITS_GetXPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -113,7 +113,7 @@ inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
     }
 }
 
-inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+inline int UNITS_GetYPosition(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -130,7 +130,7 @@ inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
     }
 }
 
-inline D2UnitStrc* MISSILE_SubmitMissileRequest(D2UnitStrc* pUnit, int nMissile, int nX, int nY, int nSkill, int nSkillLevel)
+inline UNIT* MISSILE_SubmitMissileRequest(UNIT* pUnit, int nMissile, int nX, int nY, int nSkill, int nSkillLevel)
 {
     if (!pUnit)
     {
@@ -150,7 +150,7 @@ inline D2UnitStrc* MISSILE_SubmitMissileRequest(D2UnitStrc* pUnit, int nMissile,
     return sub_000000014061AB90(&tMissile, 0);
 }
 
-inline unsigned char* MISSILE_GetTargetY(D2UnitStrc* pMissile)
+inline unsigned char* MISSILE_GetTargetY(UNIT* pMissile)
 {
     if (pMissile && pMissile->dwUnitType == UNIT_MISSILE)
     {
@@ -162,7 +162,7 @@ inline unsigned char* MISSILE_GetTargetY(D2UnitStrc* pMissile)
     return nullptr;
 }
 
-inline void MISSILE_SetTargetY(D2UnitStrc* pMissile, unsigned char nValue)
+inline void MISSILE_SetTargetY(UNIT* pMissile, unsigned char nValue)
 {
     if (unsigned char* pField = MISSILE_GetTargetY(pMissile))
     {
@@ -174,9 +174,9 @@ inline void MISSILE_SetTargetY(D2UnitStrc* pMissile, unsigned char nValue)
 // there is none, then requests missile 0x14C there and clears its target.
 // After Iblis-Codex's VIEW_SpawnMissileAtObject173.
 // 0x000000014057B3F0
-void VIEW_SpawnMissileAtObject173(D2UnitStrc* pUnit)
+void VIEW_SpawnMissileAtObject173(UNIT* pUnit)
 {
-    D2UnitStrc* pObject = sub_0000000140295C90(UNITS_GetRoom(pUnit), 2, 0x173);
+    UNIT* pObject = sub_0000000140295C90(UNITS_GetRoom(pUnit), 2, 0x173);
     int nX;
     int nY;
     if (pObject)
@@ -202,7 +202,7 @@ void VIEW_SpawnMissileAtObject173(D2UnitStrc* pUnit)
     tMissileParams.castId = -1;
     sub_000000014061AB90(&tMissileParams, 0);
 
-    D2UnitStrc* pMissile = MISSILE_SubmitMissileRequest(pUnit, 0x14C, nX, nY, 0, 1);
+    UNIT* pMissile = MISSILE_SubmitMissileRequest(pUnit, 0x14C, nX, nY, 0, 1);
     if (pMissile)
     {
         MISSILE_SetTargetY(pMissile, 0);

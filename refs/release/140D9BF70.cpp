@@ -7,7 +7,7 @@ struct Unit;
 struct StatList;
 struct StatRecord;
 struct D2QuestDataStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2QuestControlStrc
 {
@@ -28,8 +28,8 @@ struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                      // 0x00
     int nEventType;                             // 0x08
-    D2UnitStrc* pTarget;                    // 0x10
-    D2UnitStrc* pPlayer;                    // 0x18
+    UNIT* pTarget;                    // 0x10
+    UNIT* pPlayer;                    // 0x18
     void* pUnused0x20;                      // 0x20
     void* pUnused0x28;                      // 0x28
     void* pUnused0x30;                      // 0x30
@@ -50,7 +50,7 @@ struct D2QuestDataStrc
 struct D2ItemNodeStrc
 {
     char unk0x00[0x10];
-    D2UnitStrc* pNextItem;                  // 0x10
+    UNIT* pNextItem;                  // 0x10
 };
 
 struct D2ItemDataStrc
@@ -59,7 +59,7 @@ struct D2ItemDataStrc
     D2ItemNodeStrc tExtraData;                   // 0xA0
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -75,7 +75,7 @@ struct D2InventoryStrc
 {
     unsigned int dwSignature;               // 0x00
     char unk0x04[0x0C];
-    D2UnitStrc* pFirstItem;                 // 0x10
+    UNIT* pFirstItem;                 // 0x10
 };
 
 struct D2ItemsTxt
@@ -117,7 +117,7 @@ inline D2ItemsTxt* GetItemsTxtRecord(uint8_t nVersion, unsigned int nId)
     return &pTables->pItemsTxt[nId];
 }
 
-inline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer)
+inline int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer)
 {
     if (!pUnit)
         return 0;
@@ -130,26 +130,26 @@ inline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned sh
     return sub_000000014020BB70(pStatList, (nStatId << 16) + nLayer, pRecord);
 }
 
-inline D2UnitStrc* INVENTORY_GetFirstItem(D2InventoryStrc* pInventory)
+inline UNIT* INVENTORY_GetFirstItem(D2InventoryStrc* pInventory)
 {
     if (pInventory && pInventory->dwSignature == 0x1020304)
         return pInventory->pFirstItem;
     return nullptr;
 }
 
-inline D2UnitStrc* INVENTORY_UnitIsItem(D2UnitStrc* pItem)
+inline UNIT* INVENTORY_UnitIsItem(UNIT* pItem)
 {
     return pItem->dwUnitType == 4 ? pItem : nullptr;
 }
 
-inline D2ItemNodeStrc* ITEMS_GetExtraData(D2UnitStrc* pItem)
+inline D2ItemNodeStrc* ITEMS_GetExtraData(UNIT* pItem)
 {
     if (pItem && pItem->dwUnitType == 4 && pItem->pItemData)
         return &pItem->pItemData->tExtraData;
     return nullptr;
 }
 
-inline D2UnitStrc* INVENTORY_GetNextItem(D2UnitStrc* pItem)
+inline UNIT* INVENTORY_GetNextItem(UNIT* pItem)
 {
     D2ItemNodeStrc* pNode = ITEMS_GetExtraData(pItem);
     return pNode ? pNode->pNextItem : nullptr;
@@ -184,14 +184,14 @@ inline void QUESTS_Run(D2QuestArgStrc* pArg)
 
 // Tells the quests about a player: first each quest whose item the player carries, then every quest.
 // 0x0000000140D9BF70
-void sub_0000000140D9BF70(D2GameStrc* pGame, D2UnitStrc* pPlayer)
+void sub_0000000140D9BF70(D2GameStrc* pGame, UNIT* pPlayer)
 {
     D2QuestArgStrc tArg;
     tArg.pGame = pGame;
     tArg.nEventType = 9;
     tArg.pPlayer = pPlayer;
-    D2UnitStrc* pNext;
-    for (D2UnitStrc* pItem = INVENTORY_GetFirstItem(static_cast<D2InventoryStrc*>(sub_0000000140236970(reinterpret_cast<Unit*>(pPlayer)))); pItem; pItem = pNext)
+    UNIT* pNext;
+    for (UNIT* pItem = INVENTORY_GetFirstItem(static_cast<D2InventoryStrc*>(sub_0000000140236970(reinterpret_cast<Unit*>(pPlayer)))); pItem; pItem = pNext)
     {
         int nClassId;
         if (pItem->dwUnitType != 4)

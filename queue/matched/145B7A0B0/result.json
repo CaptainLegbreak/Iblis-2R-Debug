@@ -1,0 +1,10 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145B7A0B0",
+ "contributor": "claude",
+ "verifier": "claude",
+ "verified": "2026-12-24 22:32:48",
+ "cl": "19.28.29924",
+ "ported": "Iblis-2R 0x1415493B0",
+ "functions_verified": []
+}

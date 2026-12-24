@@ -3,7 +3,7 @@
 // caster, and otherwise the state is put on the caster.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2GameStrc
 {
     char p000[0x106];
@@ -32,7 +32,7 @@ struct RoomData_1403FA9D0
     char p00[0x90];
     D2LevelStrc_2* pLevel;                  // 0x90
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
     char p00[0x18];
     RoomData_1403FA9D0* data;               // 0x18
@@ -68,7 +68,7 @@ struct D2SkillListStrc
 {
     D2SkillStrc* pFirstSkill;               // 0x00
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
@@ -97,29 +97,29 @@ struct StatRecord;
 struct StatList;
 struct D2CurseStrc
 {
-    D2UnitStrc* pUnit;                      // 0x00
-    D2UnitStrc* pTarget;                    // 0x08
+    UNIT* pUnit;                      // 0x00
+    UNIT* pTarget;                    // 0x08
     int nSkill;                             // 0x10
     int nSkillLevel;                        // 0x14
     int nDuration;                          // 0x18
     int nStat;                              // 0x1C
     int nStatValue;                         // 0x20
     int nState;                             // 0x24
-    void (*pStateRemoveCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, int nState);   // 0x28
+    void (*pStateRemoveCallback)(D2GameStrc* pGame, UNIT* pUnit, int nState);   // 0x28
 };
 
 D2SkillsTxt* sub_000000014038E5C0(unsigned char nVersion, int nSkill);   // 0x000000014038E5C0
-unsigned int sub_0000000140913CA0(D2UnitStrc* pUnit, int nState);   // 0x0000000140913CA0
-StatList* sub_0000000140911C30(D2UnitStrc* pUnit, int nState);   // 0x0000000140911C30
+unsigned int sub_0000000140913CA0(UNIT* pUnit, int nState);   // 0x0000000140913CA0
+StatList* sub_0000000140911C30(UNIT* pUnit, int nState);   // 0x0000000140911C30
 StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nStat);
 int sub_000000014020BB00(StatList* pStatList, int nKey, StatRecord* pRecord);
-D2UnitStrc* sub_00000001403625B0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nUnitId, void* pCallback);
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-D2UnitStrc* sub_0000000140BF10E0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int nLevel, int nOwnerGUID, int nMissile, int nX, int nY);   // 0x0000000140BF10E0
-void MISSMODE_SrvDmgHitHandler(D2GameStrc* pGame, D2UnitStrc* pMissile, D2UnitStrc* pTarget, int nArg4);   // 0x0000000140C2FB30
-void Remove(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C98F80
-void sub_0000000140DEEBB0(D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned short nSkill, unsigned short nLevel, int nArg5, int nArg6, unsigned char nArg7);   // 0x0000000140DEEBB0
-int sub_0000000140AE7590(unsigned char nVersion, D2UnitStrc* pUnit, int nCalc, int nSkill, int nLevel);   // 0x0000000140AE7590
+UNIT* sub_00000001403625B0(D2GameStrc* pGame, UNIT* pUnit, int nX, int nY, int nRange, int nFlags, int nUnitId, void* pCallback);
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+UNIT* sub_0000000140BF10E0(D2GameStrc* pGame, UNIT* pUnit, int nSkill, int nLevel, int nOwnerGUID, int nMissile, int nX, int nY);   // 0x0000000140BF10E0
+void MISSMODE_SrvDmgHitHandler(D2GameStrc* pGame, UNIT* pMissile, UNIT* pTarget, int nArg4);   // 0x0000000140C2FB30
+void Remove(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C98F80
+void sub_0000000140DEEBB0(UNIT* pUnit, UNIT* pTarget, unsigned short nSkill, unsigned short nLevel, int nArg5, int nArg6, unsigned char nArg7);   // 0x0000000140DEEBB0
+int sub_0000000140AE7590(unsigned char nVersion, UNIT* pUnit, int nCalc, int nSkill, int nLevel);   // 0x0000000140AE7590
 StatList* ApplyState(D2CurseStrc* pCurse);   // 0x0000000140BF07A0
 int STATLIST_SetStatValue(unsigned char nVersion, StatList* pStatList, int nStat, int nValue, unsigned short nLayer);
 
@@ -130,7 +130,7 @@ __forceinline D2DataTablesStrc* GetTables(unsigned char nVersion)
     return g_aDataTables[nVersion].pTables;
 }
 
-__forceinline int GetX(D2UnitStrc* pUnit)
+__forceinline int GetX(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -145,7 +145,7 @@ __forceinline int GetX(D2UnitStrc* pUnit)
     }
 }
 
-__forceinline int GetY(D2UnitStrc* pUnit)
+__forceinline int GetY(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -160,7 +160,7 @@ __forceinline int GetY(D2UnitStrc* pUnit)
     }
 }
 
-inline D2SkillStrc* GetHighestLevelSkill(D2UnitStrc* pUnit, int nSkillId)
+inline D2SkillStrc* GetHighestLevelSkill(UNIT* pUnit, int nSkillId)
 {
 #line 1242 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillSor.cpp"
     D2_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion));
@@ -185,7 +185,7 @@ inline D2SkillStrc* GetHighestLevelSkill(D2UnitStrc* pUnit, int nSkillId)
     return pHighestLevelSkill;
 }
 
-inline int GetLevelId(D2ActiveRoomStrc* pRoom)
+inline int GetLevelId(ROOM* pRoom)
 {
     return pRoom->data->pLevel->nLevelId;
 }
@@ -204,9 +204,9 @@ inline bool IsTown(int nLevelId)
     return false;
 }
 
-inline bool IsInTown(D2UnitStrc* pUnit)
+inline bool IsInTown(UNIT* pUnit)
 {
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    ROOM* pRoom = UNITS_GetRoom(pUnit);
     return pRoom && IsTown(GetLevelId(pRoom));
 }
 
@@ -236,7 +236,7 @@ inline int GetParam7(unsigned char nVersion, int nSkill)
     return pSkillsTxt ? pSkillsTxt->nParam7 : 0;
 }
 
-inline int GetStateOwner(D2GameStrc* pGame, D2UnitStrc* pUnit, int nState)
+inline int GetStateOwner(D2GameStrc* pGame, UNIT* pUnit, int nState)
 {
     const int nOwnerGUID = pUnit->dwOwnerGUID;
     StatList* pStatList = sub_0000000140911C30(pUnit, nState);
@@ -250,7 +250,7 @@ inline void SetStateOwner(D2GameStrc* pGame, StatList* pStatList, int nOwnerGUID
     STATLIST_SetStatValue(pGame->nItemsTxtVersion, pStatList, 202, GetStatOr(pGame->nItemsTxtVersion, pStatList, 202, 0, nOwnerGUID), 0);
 }
 
-inline D2UnitStrc* CreateBolt(D2GameStrc* pGame, int nMissile, int nSkill, int nLevel, int nOwnerGUID, D2UnitStrc* pUnit, D2UnitStrc* pTarget)
+inline UNIT* CreateBolt(D2GameStrc* pGame, int nMissile, int nSkill, int nLevel, int nOwnerGUID, UNIT* pUnit, UNIT* pTarget)
 {
     if (IsInTown(pUnit) || IsInTown(pTarget))
         return nullptr;
@@ -261,7 +261,7 @@ inline void SetParam1(D2SkillStrc* pSkill, int nParam) { pSkill->nTargetGUID = n
 inline void SetParam2(D2SkillStrc* pSkill, unsigned char nParam) { pSkill->nParam2 = nParam; }
 
 // 0x0000000140E20910
-int sub_0000000140E20910(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int nLevel)
+int sub_0000000140E20910(D2GameStrc* pGame, UNIT* pUnit, int nSkill, int nLevel)
 {
     D2SkillsTxt* pSkillsTxt = sub_000000014038E5C0(pGame->nItemsTxtVersion, nSkill);
     if (!pSkillsTxt)
@@ -278,10 +278,10 @@ int sub_0000000140E20910(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int n
         const int nOwnerGUID = GetStateOwner(pGame, pUnit, pSkillsTxt->wAuraState);
         const int nParam1 = pSkill->nTargetGUID;
         const int nRange = GetParam7(pGame->nItemsTxtVersion, nSkill);
-        D2UnitStrc* pTarget = sub_00000001403625B0(pGame, pUnit, 0, 0, nRange, 3, nParam1, nullptr);
+        UNIT* pTarget = sub_00000001403625B0(pGame, pUnit, 0, 0, nRange, 3, nParam1, nullptr);
         if (pTarget)
         {
-            D2UnitStrc* pMissile = CreateBolt(pGame, nMissile, nSkill, nLevel, nOwnerGUID, pUnit, pTarget);
+            UNIT* pMissile = CreateBolt(pGame, nMissile, nSkill, nLevel, nOwnerGUID, pUnit, pTarget);
             if (pMissile)
             {
                 MISSMODE_SrvDmgHitHandler(pGame, pMissile, pTarget, 1);

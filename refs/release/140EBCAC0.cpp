@@ -26,9 +26,9 @@ struct D2MonsterDataStrc
 struct D2PathStrc
 {
     char unk0x00[0x70];
-    struct D2UnitStrc* pTargetUnit;         // 0x70
+    struct UNIT* pTargetUnit;         // 0x70
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
@@ -62,7 +62,7 @@ struct D2AiTickParamStrc
 {
     D2AiControlStrc* pAiControl;            // 0x00
     char unk0x08[0x10 - 0x08];
-    D2UnitStrc* pTarget;                    // 0x10
+    UNIT* pTarget;                    // 0x10
     char unk0x18[0x20 - 0x18];
     int nTargetDistance;                    // 0x20
     int bCombat;                            // 0x24
@@ -73,20 +73,20 @@ struct D2AiTickParamStrc
 struct Game;
 struct Unit;
 int UseSkill(Game* pGame, Unit* pUnit, unsigned char nMode, int nSkill, Unit* pTarget, int nX, int nY, unsigned char bFlag);   // 0x0000000140CC7D20
-void sub_0000000140C9B350(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
+void sub_0000000140C9B350(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
 void sub_00000001403D4950(Game* game, Unit* unit, int delay);
-void sub_0000000140CC00A0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc* pAiControl, int nAiState);   // 0x0000000140CC00A0
-inline D2UnitStrc* GetTargetUnit(D2PathStrc* pPath)
+void sub_0000000140CC00A0(D2GameStrc* pGame, UNIT* pUnit, D2AiControlStrc* pAiControl, int nAiState);   // 0x0000000140CC00A0
+inline UNIT* GetTargetUnit(D2PathStrc* pPath)
 {
     if (!pPath)
         return nullptr;
     return pPath->pTargetUnit;
 }
 // The unit the monster's path leads to, unless that is the monster itself.
-inline D2UnitStrc* GetPathTarget(D2UnitStrc* pUnit)
+inline UNIT* GetPathTarget(UNIT* pUnit)
 {
     D2_ASSERT(pUnit->dwUnitType != 5);
-    D2UnitStrc* pTarget = GetTargetUnit(pUnit->pPath);
+    UNIT* pTarget = GetTargetUnit(pUnit->pPath);
     return pTarget != pUnit ? pTarget : nullptr;
 }
 struct AiCommand
@@ -100,12 +100,12 @@ struct AiCommand
     AiCommand* pNext;                       // 0x20
     void* unk0x28;                          // 0x28
 };
-AiCommand* sub_00000001402EF0E0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nCommand);
+AiCommand* sub_00000001402EF0E0(D2GameStrc* pGame, UNIT* pUnit, int nCommand);
 
 // AI think: told to, the monster casts its skill at what its path leads to and waits 30 frames; otherwise it goes back to
 // its earlier state.
 // 0x0000000140EBCAC0
-void sub_0000000140EBCAC0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
+void sub_0000000140EBCAC0(D2GameStrc* pGame, UNIT* pUnit, D2AiTickParamStrc* pAiTickParam)
 {
     AiCommand* pCommand = sub_00000001402EF0E0(pGame, pUnit, 10);
     D2AiControlStrc* pAiControl = pAiTickParam->pAiControl;

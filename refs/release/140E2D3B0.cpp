@@ -6,9 +6,9 @@
 // (the monster is removed and freed).
 #include "D2Assert.h"
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2ClientStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2GameStrc
 {
@@ -38,7 +38,7 @@ struct D2SummonArgStrc
 {
     unsigned int dwFlags;                            // +0x00
     unsigned int nUnk04;                             // +0x04
-    D2UnitStrc* pOwner;                              // +0x08
+    UNIT* pOwner;                              // +0x08
     short nHcIdx;                                    // +0x10
     short nUnk12;                                    // +0x12
     int nAiSpecialState;                             // +0x14
@@ -52,30 +52,30 @@ struct D2SummonArgStrc
 
 extern const unsigned int gdwBitMasks[32];
 
-void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bSet);   // 0x00000001409F4490
+void UNITS_SetUnitFlag40(UNIT* pUnit, int bSet);   // 0x00000001409F4490
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
 D2DataTables* DATATBLS_GetDataTables(unsigned char nDataFlag);   // 0x0000000143C68780
-D2UnitStrc* SKILLS_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140C9B350
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
-bool sub_0000000140438E60(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId);
-int sub_000000014048E460(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget);
-int sub_00000001403501E0(D2UnitStrc* pUnit);
-int sub_000000014033A9A0(D2UnitStrc*, int);
+UNIT* SKILLS_GetTargetUnit(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C9B350
+int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
+bool sub_0000000140438E60(D2GameStrc* pGame, UNIT* pUnit, int nSkillId);
+int sub_000000014048E460(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget);
+int sub_00000001403501E0(UNIT* pUnit);
+int sub_000000014033A9A0(UNIT*, int);
 int sub_00000001402B4420(int nDataSet);
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-D2UnitStrc* sub_00000001404350E0(D2GameStrc* pGame, D2SummonArgStrc* pArgs);
-int GetUnitCastId(D2UnitStrc* pUnit);   // 0x00000001409F65F0
-void sub_000000014055B040(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pPet, int nSkillId, int nSkillLevel, int nCastId);
-void sub_0000000140CA9A90(D2GameStrc* pGame, D2UnitStrc* pPet, D2UnitStrc* pCorpse);   // 0x0000000140CA9A90
-void sub_00000001404371E0(D2UnitStrc*);
-int UNITS_GetUnitId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-void sub_00000001402EF4D0(D2ActiveRoomStrc* pRoom, int nUnitType, int nUnitId);
-void sub_000000014048FAA0_RemoveAndFreeUnit(D2GameStrc* pGame, D2UnitStrc* pUnit);
-D2ClientStrc* SUNIT_GetClientFromPlayer(D2UnitStrc* pPlayer);   // 0x0000000140C99910
-void sub_0000000140480AD0(D2ClientStrc* pClient, D2UnitStrc* pPet);
-int sub_00000001409F5FB0(D2UnitStrc* pUnit);   // 0x00000001409F5FB0
-void sub_0000000140E7F4E0(D2GameStrc* pGame, D2UnitStrc* pPet, int nArg, int nNodeIndex);   // 0x0000000140E7F4E0
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+UNIT* sub_00000001404350E0(D2GameStrc* pGame, D2SummonArgStrc* pArgs);
+int GetUnitCastId(UNIT* pUnit);   // 0x00000001409F65F0
+void sub_000000014055B040(D2GameStrc* pGame, UNIT* pUnit, UNIT* pPet, int nSkillId, int nSkillLevel, int nCastId);
+void sub_0000000140CA9A90(D2GameStrc* pGame, UNIT* pPet, UNIT* pCorpse);   // 0x0000000140CA9A90
+void sub_00000001404371E0(UNIT*);
+int UNITS_GetUnitId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+void sub_00000001402EF4D0(ROOM* pRoom, int nUnitType, int nUnitId);
+void sub_000000014048FAA0_RemoveAndFreeUnit(D2GameStrc* pGame, UNIT* pUnit);
+D2ClientStrc* SUNIT_GetClientFromPlayer(UNIT* pPlayer);   // 0x0000000140C99910
+void sub_0000000140480AD0(D2ClientStrc* pClient, UNIT* pPet);
+int sub_00000001409F5FB0(UNIT* pUnit);   // 0x00000001409F5FB0
+void sub_0000000140E7F4E0(D2GameStrc* pGame, UNIT* pPet, int nArg, int nNodeIndex);   // 0x0000000140E7F4E0
 
 template <typename T>
 inline T NarrowCast(unsigned long long nValue)
@@ -87,7 +87,7 @@ inline T NarrowCast(unsigned long long nValue)
 }
 
 // 0x0000000140E2D3B0
-int SKILLS_SrvDo056_Golem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo056_Golem(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     UNITS_SetUnitFlag40(pUnit, 1);
 
@@ -105,12 +105,12 @@ int SKILLS_SrvDo056_Golem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, in
     }
 
     bool bFromCorpse;
-    D2UnitStrc* pTarget;
+    UNIT* pTarget;
     if ((pSkillsTxtRecord->nFlags26 & static_cast<unsigned char>(gdwBitMasks[4])) && (pSkillsTxtRecord->nFlags27 & static_cast<unsigned char>(gdwBitMasks[0])))
     {
         bFromCorpse = true;
         pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
-        if (!pTarget || UNITS_GetUnitType(pTarget) != 1 || !sub_0000000140438E60(pGame, pUnit, nSkillId)
+        if (!pTarget || UnitGetType(pTarget) != 1 || !sub_0000000140438E60(pGame, pUnit, nSkillId)
             || !sub_000000014048E460(pGame, pUnit, pTarget) || !sub_00000001403501E0(pTarget) || !sub_000000014033A9A0(pTarget, 1))
         {
             return 0;
@@ -146,7 +146,7 @@ int SKILLS_SrvDo056_Golem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, in
     summonArg.nPetType = nPetType;
     summonArg.nPetMax = sub_0000000140AE7590(pGame->nDataSet, pUnit, pSkillsTxtRecord->dwPetMax, nSkillId, nSkillLevel);
 
-    D2UnitStrc* pPet = sub_00000001404350E0(pGame, &summonArg);
+    UNIT* pPet = sub_00000001404350E0(pGame, &summonArg);
     if (!pPet)
     {
         return 0;
@@ -156,14 +156,14 @@ int SKILLS_SrvDo056_Golem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, in
     if (bFromCorpse)
     {
         sub_0000000140CA9A90(pGame, pPet, pTarget);
-        if (UNITS_GetUnitType(pTarget) == 1)
+        if (UnitGetType(pTarget) == 1)
         {
             sub_00000001404371E0(pTarget);
         }
 
         const int nUnitId = UNITS_GetUnitId(pTarget, __FILE__, __LINE__);
-        const int nUnitType = UNITS_GetUnitType(pTarget);
-        D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pTarget);
+        const int nUnitType = UnitGetType(pTarget);
+        ROOM* pRoom = UNITS_GetRoom(pTarget);
         sub_00000001402EF4D0(pRoom, nUnitType, nUnitId);
         sub_000000014048FAA0_RemoveAndFreeUnit(pGame, pTarget);
     }

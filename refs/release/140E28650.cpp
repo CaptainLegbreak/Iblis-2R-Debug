@@ -4,8 +4,8 @@
 // summons the Valkyrie for a player, gives her the base and passive summon stats, restarts her AI and marks her.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
-struct D2ActiveRoomStrc;
+struct UNIT;
+struct ROOM;
 
 struct D2GameStrc
 {
@@ -44,7 +44,7 @@ struct D2SummonArgStrc
     }
 
     unsigned long long dwFlags;                      // +0x00
-    D2UnitStrc* pOwner;                              // +0x08
+    UNIT* pOwner;                              // +0x08
     short nHcIdx;                                    // +0x10
     short _unk0x12;
     int nAiSpecialState;                             // +0x14
@@ -57,26 +57,26 @@ struct D2SummonArgStrc
 };
 
 const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char nDataSet, int nSkill);   // 0x000000014038E5C0
-int D2GAME_GetSummonIdFromSkill(D2UnitStrc* pUnit, int bFromMonster, int nSkillId, int nSkillLevel, int* pSpawnMode, int* pX, int* pY);
+int D2GAME_GetSummonIdFromSkill(UNIT* pUnit, int bFromMonster, int nSkillId, int nSkillLevel, int* pSpawnMode, int* pX, int* pY);
 int sub_00000001402B4420(int nDataSet);
-int sub_0000000140AE7590(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
-D2UnitStrc* sub_00000001404350E0(D2GameStrc* pGame, D2SummonArgStrc* pSummonArg);
-void sub_000000014055EF80(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pPet, int nSkillId, int nSkillLevel, int nArg6, int nArg7);
+int sub_0000000140AE7590(unsigned char nDataSet, UNIT* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x0000000140AE7590
+UNIT* sub_00000001404350E0(D2GameStrc* pGame, D2SummonArgStrc* pSummonArg);
+void sub_000000014055EF80(D2GameStrc* pGame, UNIT* pOwner, UNIT* pPet, int nSkillId, int nSkillLevel, int nArg6, int nArg7);
 
-void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bSet);   // 0x00000001409F4490
-int sub_00000001409F5FB0(D2UnitStrc* pUnit);   // 0x00000001409F5FB0
-void sub_0000000140E7F4E0(D2GameStrc* pGame, D2UnitStrc* pPet, int nArg, int nNodeIndex);   // 0x0000000140E7F4E0
-void STATES_ToggleState(D2UnitStrc* pUnit, int nState, int bSet);   // 0x00000001409D1BD0
-int GetUnitCastId(D2UnitStrc* pMissile);   // 0x00000001409F65F0
+void UNITS_SetUnitFlag40(UNIT* pUnit, int bSet);   // 0x00000001409F4490
+int sub_00000001409F5FB0(UNIT* pUnit);   // 0x00000001409F5FB0
+void sub_0000000140E7F4E0(D2GameStrc* pGame, UNIT* pPet, int nArg, int nNodeIndex);   // 0x0000000140E7F4E0
+void STATES_ToggleState(UNIT* pUnit, int nState, int bSet);   // 0x00000001409D1BD0
+int GetUnitCastId(UNIT* pMissile);   // 0x00000001409F65F0
 
-int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x00000001409F3CD0
-void sub_000000014055FB50(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pPet, int nArg4, int nSkillLevel);
-void EVENT_DeleteEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, int nArg);   // 0x0000000140C94A50
-void EVENT_SetEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, int nExpireFrame, int nCustomId, int nCustomParam, int nUnk);   // 0x0000000140C945D0
-void sub_00000001409FBB80(D2UnitStrc* pUnit, D2UnitStrc* pOwner);   // 0x00000001409FBB80
+int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
+void sub_000000014055FB50(D2GameStrc* pGame, UNIT* pOwner, UNIT* pPet, int nArg4, int nSkillLevel);
+void EVENT_DeleteEvent(D2GameStrc* pGame, UNIT* pUnit, int nEventType, int nArg);   // 0x0000000140C94A50
+void EVENT_SetEvent(D2GameStrc* pGame, UNIT* pUnit, int nEventType, int nExpireFrame, int nCustomId, int nCustomParam, int nUnk);   // 0x0000000140C945D0
+void sub_00000001409FBB80(UNIT* pUnit, UNIT* pOwner);   // 0x00000001409FBB80
 
 // 0x0000000140E28650
-int SKILLS_SrvDo016_Valkyrie(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo016_Valkyrie(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(pGame->nDataSet, nSkillId);
     if (!pSkillsTxtRecord)
@@ -84,7 +84,7 @@ int SKILLS_SrvDo016_Valkyrie(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId,
         return 0;
     }
 
-    if (UNITS_GetUnitType(pUnit) != 0)
+    if (UnitGetType(pUnit) != 0)
     {
         return 0;
     }
@@ -114,7 +114,7 @@ int SKILLS_SrvDo016_Valkyrie(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId,
     summonArg.nMonMode = nSpawnMode;
     summonArg.nPetType = nPetType;
     summonArg.nPetMax = sub_0000000140AE7590(pGame->nDataSet, pUnit, pSkillsTxtRecord->dwPetMax, nSkillId, nSkillLevel);
-    D2UnitStrc* pPet = sub_00000001404350E0(pGame, &summonArg);
+    UNIT* pPet = sub_00000001404350E0(pGame, &summonArg);
     if (!pPet)
     {
         return 0;

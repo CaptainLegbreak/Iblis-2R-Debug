@@ -1,7 +1,7 @@
 // Starting point from Iblis-2R, Release 0x1403E4640 (another build of the same source): right about what the function does, not about Debug's exact form.
 typedef unsigned short uint16_t;
 struct D2GameStrc;
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2StaticPathStrc
 {
     char unk0x00[0x10];
@@ -15,7 +15,7 @@ struct D2DynamicPathStrc
     uint16_t wOffsetY;                      // 0x04
     uint16_t wPosY;                         // 0x06
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char unk0x04[0x38 - 0x04];
@@ -25,9 +25,9 @@ struct D2UnitStrc
         D2DynamicPathStrc* pDynamicPath;    // 0x38
     };
 };
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
 
-inline int GetUnitX_1403E4640(D2UnitStrc* pUnit)
+inline int GetUnitX_1403E4640(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -41,7 +41,7 @@ inline int GetUnitX_1403E4640(D2UnitStrc* pUnit)
     return 0;
 }
 
-inline int GetUnitY_1403E4640(D2UnitStrc* pUnit)
+inline int GetUnitY_1403E4640(UNIT* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -58,7 +58,7 @@ inline int GetUnitY_1403E4640(D2UnitStrc* pUnit)
 struct SpawnArgs_1403E4640
 {
     D2GameStrc* pGame;                      // 0x00
-    D2ActiveRoomStrc* pRoom;                // 0x08
+    ROOM* pRoom;                // 0x08
     void* p10;                              // 0x10
     int n18;                                // 0x18
     int n1C;                                // 0x1C
@@ -75,7 +75,7 @@ void* Spawn(SpawnArgs_1403E4640* pArgs);   // 0x0000000140CA6820
 
 // Fills the spawn arguments with the unit's room and position and the given values, then spawns through 0x1403E3D80.
 // 0x0000000140CA3EF0
-void* sub_0000000140CA3EF0(D2GameStrc* pGame, D2UnitStrc* pUnit, int n18, int n1C, int n2C, short n30)
+void* sub_0000000140CA3EF0(D2GameStrc* pGame, UNIT* pUnit, int n18, int n1C, int n2C, short n30)
 {
     SpawnArgs_1403E4640 tArgs;
     tArgs.n18 = n18;

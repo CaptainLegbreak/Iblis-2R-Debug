@@ -1,5 +1,5 @@
 // Starting point from Iblis-2R, Release 0x1400E0670 (another build of the same source): right about what the function does, not about Debug's exact form.
-struct D2UnitStrc
+struct UNIT
 {
     char unk0x00[0x1BD];
     unsigned char tableIndex;               // 0x1BD
@@ -10,8 +10,8 @@ struct UnitHashTable_140067470
     void* apFirst[128];                     // by the low seven bits of the id
 };
 extern UnitHashTable_140067470 g_0000000141DCF310[];
-D2UnitStrc* sub_000000014049C1C0(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x000000014049C1C0
-inline D2UnitStrc* CLIENT_FindUnit(int nUnitId, int nUnitType)
+UNIT* sub_000000014049C1C0(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x000000014049C1C0
+inline UNIT* CLIENT_FindUnit(int nUnitId, int nUnitType)
 {
     return sub_000000014049C1C0(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
 }
@@ -22,8 +22,8 @@ struct Record_1401B7560
 };
 Record_1401B7560* sub_000000014038E5C0(unsigned char nVersion, int nId);   // 0x000000014038E5C0
 
-void SKILLS_DoSkill(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nSkill, int nLevel, int nX, int nY, int nFlag);
-void sub_0000000140183470(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nSkill, int nLevel, int nX, int nY, unsigned char nFlag);
+void SKILLS_DoSkill(UNIT* pUnit, UNIT* pTarget, int nSkill, int nLevel, int nX, int nY, int nFlag);
+void sub_0000000140183470(UNIT* pUnit, UNIT* pTarget, int nSkill, int nLevel, int nX, int nY, unsigned char nFlag);
 
 #pragma pack(push, 1)
 struct Packet_1400E0670
@@ -45,10 +45,10 @@ struct Packet_1400E0670
 // 0x00000001404F5B50
 void sub_00000001404F5B50(const Packet_1400E0670* pPacket)
 {
-    D2UnitStrc* pUnit = CLIENT_FindUnit(pPacket->nUnitId, pPacket->nUnitType);
+    UNIT* pUnit = CLIENT_FindUnit(pPacket->nUnitId, pPacket->nUnitType);
     if (!pUnit)
         return;
-    D2UnitStrc* pTarget = CLIENT_FindUnit(pPacket->nTargetId, pPacket->nTargetType);
+    UNIT* pTarget = CLIENT_FindUnit(pPacket->nTargetId, pPacket->nTargetType);
     int nSkill = pPacket->nSkill;
     int nX = pPacket->nX;
     int nY = pPacket->nY;

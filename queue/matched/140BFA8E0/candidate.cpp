@@ -42,7 +42,7 @@ struct D2TimerArgStrc;
 struct D2UnitEventStrc;
 struct D2UnitGfxDataStrc;
 struct D2UnitPacketListStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2GameLinkStrc
 {
@@ -100,8 +100,8 @@ struct D2GameStrc
     D2ObjectControlStrc* pObjectControl;
     D2QuestInfoStrc* pQuestControl;
     D2TargetNodeStrc* pTargetNodes[10];
-    D2UnitStrc* pUnitList[5][128];
-    D2UnitStrc* pTileList;
+    UNIT* pUnitList[5][128];
+    UNIT* pTileList;
     unsigned int dwUniqueFlags[128];
     D2NpcControlStrc* pNpcControl;
     D2ArenaStrc* pArenaCtrl;
@@ -130,7 +130,7 @@ struct D2GameStrc
 
     void OBJRGN_BroadcastServerText(const char* szText);
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;
     int dwClassId;
@@ -183,7 +183,7 @@ struct D2UnitStrc
             unsigned char nInteract;
             unsigned char pad0x6D;
             unsigned short nUpdateType;
-            D2UnitStrc* pUpdateUnit;
+            UNIT* pUpdateUnit;
             D2QuestChainStrc* pQuestEventList;
             unsigned char bSparkChest;
             D2TimerArgStrc* pTimerArg;
@@ -230,21 +230,21 @@ struct D2UnitStrc
         D2PacketListStrc* pPacketList;
     };
     D2EventTimerStrc* pTimer;
-    D2UnitStrc* pChangeNextUnit;
-    D2UnitStrc* pListNext;
-    D2UnitStrc* ptRoomNext;
+    UNIT* pChangeNextUnit;
+    UNIT* pListNext;
+    UNIT* ptRoomNext;
     D2UnitPacketListStrc* pMsgFirst;
     D2UnitPacketListStrc* pMsgLast;
 };
 
 
-int sub_0000000140BF7510(D2UnitStrc* pUnit);   // 0x0000000140BF7510
-void sub_0000000140BE7A20(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140BE7A20
-void sub_0000000140BE7B20(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140BE7B20
+int sub_0000000140BF7510(UNIT* pUnit);   // 0x0000000140BF7510
+void sub_0000000140BE7A20(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140BE7A20
+void sub_0000000140BE7B20(D2GameStrc* pGame, UNIT* pPlayer);   // 0x0000000140BE7B20
 
 
 // 0x0000000140BFA8E0
-int SKILLS_SrvSt65_Throw_LeftHandThrow(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvSt65_Throw_LeftHandThrow(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
     if (!sub_0000000140BF7510(pUnit))
     {

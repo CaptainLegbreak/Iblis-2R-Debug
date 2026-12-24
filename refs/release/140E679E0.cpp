@@ -3,7 +3,7 @@
 // Source/D2Game/SKILLS/SkillItem.cpp) and D2MOO (MIT).
 struct StatList;struct StatRecord;struct Record_1400DD5D0;struct Event_140392720;
 struct MonsterData {char gap[0x1A];unsigned char flags;};
-struct D2UnitStrc {unsigned type;char gap4[0xC];MonsterData* data;char gap18[0x10];unsigned seedLow,seedHigh;char gap30[0x58];StatList* stats;char gap90[0x12D];unsigned char version;};
+struct UNIT {unsigned type;char gap4[0xC];MonsterData* data;char gap18[0x10];unsigned seedLow,seedHigh;char gap30[0x58];StatList* stats;char gap90[0x12D];unsigned char version;};
 struct D2GameStrc;
 struct D2DamageStrc;
 struct D2StatListStrc;
@@ -18,8 +18,8 @@ struct D2SeedStrc
 // and value here.
 struct StateListParams
 {
-    D2UnitStrc* pCaster;                             // +0x00
-    D2UnitStrc* pTarget;                             // +0x08
+    UNIT* pCaster;                             // +0x00
+    UNIT* pTarget;                             // +0x08
     int nSkillId;                                    // +0x10
     int nSkillLevel;                                 // +0x14
     int nDuration;                                   // +0x18
@@ -31,11 +31,11 @@ struct StateListParams
 
 Record_1400DD5D0* GetStatRecord(unsigned char,int);
 int GetTotal(StatList*,int,StatRecord*);
-__forceinline int STATLIST_UnitGetStatValue(D2UnitStrc*u,int stat,unsigned short layer){if(!u)return 0;auto st=u->stats;if(!st)return 0;auto rec=GetStatRecord(u->version,stat);if(!rec)return 0;return GetTotal(st,(stat<<16)+layer,reinterpret_cast<StatRecord*>(rec));}
-int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912590
-__forceinline D2SeedStrc* sub_000000014034A1E0(D2UnitStrc*u){return reinterpret_cast<D2SeedStrc*>(&u->seedLow);}
-__forceinline int UNITS_GetUnitType(D2UnitStrc*u){return u?u->type:6;}
-__forceinline bool sub_000000014038E870(D2UnitStrc*u,unsigned flag){return u->data&&(u->data->flags&flag)!=0;}
+__forceinline int STATLIST_UnitGetStatValue(UNIT*u,int stat,unsigned short layer){if(!u)return 0;auto st=u->stats;if(!st)return 0;auto rec=GetStatRecord(u->version,stat);if(!rec)return 0;return GetTotal(st,(stat<<16)+layer,reinterpret_cast<StatRecord*>(rec));}
+int STATLIST_UnitGetItemStatOrSkillStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912590
+__forceinline D2SeedStrc* sub_000000014034A1E0(UNIT*u){return reinterpret_cast<D2SeedStrc*>(&u->seedLow);}
+__forceinline int UnitGetType(UNIT*u){return u?u->type:6;}
+__forceinline bool sub_000000014038E870(UNIT*u,unsigned flag){return u->data&&(u->data->flags&flag)!=0;}
 void ApplyState(Event_140392720* pParams);   // 0x0000000140BF07A0
 
 static __forceinline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
@@ -77,7 +77,7 @@ static __forceinline int SKILLITEM_CalculateOpenWoundsHpRegen(int nLevel, const 
 }
 
 // 0x0000000140E679E0
-int SKILLITEM_EventFunc15_OpenWounds(D2GameStrc* pGame, int nEvent, D2UnitStrc* pAttacker, D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId)
+int SKILLITEM_EventFunc15_OpenWounds(D2GameStrc* pGame, int nEvent, UNIT* pAttacker, UNIT* pUnit, D2DamageStrc* pDamage, int nSkillId)
 {
     if (!pAttacker || !pUnit)
     {
@@ -100,7 +100,7 @@ int SKILLITEM_EventFunc15_OpenWounds(D2GameStrc* pGame, int nEvent, D2UnitStrc* 
 
     const int nValues[] = { 9, 18, 27, 36, 45 };
     int nHpRegen = SKILLITEM_CalculateOpenWoundsHpRegen(nLevel, nValues) + 40;
-    if (UNITS_GetUnitType(pUnit) == 0)
+    if (UnitGetType(pUnit) == 0)
     {
         nHpRegen /= 4;
         if (nEvent == 6)
@@ -108,7 +108,7 @@ int SKILLITEM_EventFunc15_OpenWounds(D2GameStrc* pGame, int nEvent, D2UnitStrc* 
             nHpRegen /= 2;
         }
     }
-    else if (UNITS_GetUnitType(pUnit) == 1 && sub_000000014038E870(pUnit, 0x0C))
+    else if (UnitGetType(pUnit) == 1 && sub_000000014038E870(pUnit, 0x0C))
     {
         nHpRegen /= 2;
     }

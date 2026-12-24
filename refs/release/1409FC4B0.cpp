@@ -38,10 +38,10 @@ void sub_0000000140C7C650(Target_140313930* pTarget);   // 0x0000000140C7C650
 
 // Sends a fixed-length name (0xA characters) for a player unit's target to the event sink.
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 // 0x00000001409FC4B0
-void sub_00000001409FC4B0(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg)
+void sub_00000001409FC4B0(D2GameStrc* pGame, UNIT* pPlayer, void* pArg)
 {
     void* pUnused = (void*)pGame;
     Unit_140313AF0* pUnit = (Unit_140313AF0*)pPlayer;

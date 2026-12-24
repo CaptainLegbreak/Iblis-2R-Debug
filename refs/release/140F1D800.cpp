@@ -8,7 +8,7 @@ typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
 
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 struct D2BitBufferStrc
 {
@@ -34,14 +34,14 @@ struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                      // 0x00
     char unk0x08[0x18 - 0x08];
-    D2UnitStrc* pPlayer;                    // 0x18
+    UNIT* pPlayer;                    // 0x18
     char unk0x20[0x28 - 0x20];
     int nOldLevel;                          // 0x28
     char unk0x2C[0x30 - 0x2C];
     int nNewLevel;                          // 0x30
 };
 
-typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
+typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, UNIT* pUnit, void* pData);
 
 struct Quest;
 void QUESTS_StateDebug(D2GameStrc* pGame, const char* szMessage);
@@ -62,7 +62,7 @@ __forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
     FormatText_140093210(szMessage, "changing state to %d\n", nState);
     QUESTS_StateDebug(pQuestData->pGame, szMessage);
 }
-D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pUnit, int(*pfCallback)(D2GameStrc*,D2UnitStrc*,void*));   // 0x0000000140DA0340
+UNIT* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pUnit, int(*pfCallback)(D2GameStrc*,UNIT*,void*));   // 0x0000000140DA0340
 
 struct Quest;
 struct Event;
@@ -70,8 +70,8 @@ void sub_000000014031FB10(Quest* pQuestData, Event* pQuestArg);
 struct Owner_1402C4E80;
 struct Unit_1402C4E80;
 void* sub_0000000140BC9360(Owner_1402C4E80* pGame, Unit_1402C4E80* pPlayer);   // 0x0000000140BC9360
-int sub_00000001403D21B0(D2GameStrc* pGame, D2UnitStrc* pUnit);
-int sub_0000000140F1D0D0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140F1D0D0
+int sub_00000001403D21B0(D2GameStrc* pGame, UNIT* pUnit);
+int sub_0000000140F1D0D0(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140F1D0D0
 
 const uint32_t gdwBitMasks[32] =
 {
@@ -108,17 +108,17 @@ void ACT1Q6_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
         {
             if (pQuestData->nState < 2)
             {
-                QUESTS_UnitIterate(pQuestData, 2, reinterpret_cast<int(*)(D2GameStrc*, D2UnitStrc*, void*)>(sub_00000001403D21B0), true);
+                QUESTS_UnitIterate(pQuestData, 2, reinterpret_cast<int(*)(D2GameStrc*, UNIT*, void*)>(sub_00000001403D21B0), true);
                 bChanged = true;
             }
         }
         else if (!pQuestData->nState)
         {
-            QUESTS_UnitIterate(pQuestData, 1, reinterpret_cast<int(*)(D2GameStrc*, D2UnitStrc*, void*)>(sub_00000001403D21B0), false);
+            QUESTS_UnitIterate(pQuestData, 1, reinterpret_cast<int(*)(D2GameStrc*, UNIT*, void*)>(sub_00000001403D21B0), false);
             bChanged = true;
         }
         if (bChanged)
-            SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*, D2UnitStrc*, void*)>(sub_0000000140F1D0D0));
+            SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*, UNIT*, void*)>(sub_0000000140F1D0D0));
         
             QUESTS_StateDebug(pQuestArg->pGame, "started quest by jumping to level");
         return;
@@ -137,7 +137,7 @@ void ACT1Q6_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
             if (QUESTRECORD_GetQuestState(pQuestFlags, pQuestData->nQuest, 0) != 1 && QUESTRECORD_GetQuestState(pQuestFlags, pQuestData->nQuest, 1) != 1)
             {
                 QUESTS_StateDebug_Inline((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 3);
-                SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*, D2UnitStrc*, void*)>(sub_0000000140F1D0D0));
+                SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*, UNIT*, void*)>(sub_0000000140F1D0D0));
             }
         }
     }

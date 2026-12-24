@@ -2,12 +2,12 @@
 // test player's stat 28 is at least 1000.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 
-D2UnitStrc* sub_000000014039C750_FindUnit(int nUnitId, int nUnitType);   // 0x000000014039C750
-int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
-extern D2UnitStrc* g_0000000149E8DFC8;   // 0x0000000149E8DFC8
-extern D2UnitStrc* g_0000000149E8DFD0;   // 0x0000000149E8DFD0
+UNIT* sub_000000014039C750_FindUnit(int nUnitId, int nUnitType);   // 0x000000014039C750
+int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
+extern UNIT* g_0000000149E8DFC8;   // 0x0000000149E8DFC8
+extern UNIT* g_0000000149E8DFD0;   // 0x0000000149E8DFD0
 extern int g_0000000149E8DFE0;   // 0x0000000149E8DFE0
 
 // 0x00000001407DDED0

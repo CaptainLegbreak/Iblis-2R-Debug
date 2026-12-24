@@ -7,7 +7,7 @@
 
 struct D2GameStrc;
 
-struct D2UnitStrc
+struct UNIT
 {
     char unk0x00[0x118];
     int dwDropItemCode;                     // 0x118
@@ -25,10 +25,10 @@ struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                      // 0x00
     char unk0x08[0x10 - 0x08];
-    D2UnitStrc* pTarget;                    // 0x10
+    UNIT* pTarget;                    // 0x10
 };
 
-D2UnitStrc* sub_00000001402E3B40(D2GameStrc* pGame, D2UnitStrc* pUnit, int nQuality, int* pItemLevel, void* pItemDrop, int nUnused, int nFlags);
+UNIT* sub_00000001402E3B40(D2GameStrc* pGame, UNIT* pUnit, int nQuality, int* pItemLevel, void* pItemDrop, int nUnused, int nFlags);
 
 // 0x0000000140F2C960
 void sub_0000000140F2C960(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)

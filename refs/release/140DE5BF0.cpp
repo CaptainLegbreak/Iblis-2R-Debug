@@ -2,7 +2,7 @@
 // The helpers defined inline have no call here: the link inlined them.
 
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2DynamicPathStrc
 {
     char unk0x00[0x2];
@@ -10,7 +10,7 @@ struct D2DynamicPathStrc
     char unk0x04[0x2];
     unsigned short wPosY;                   // 0x06
     char unk0x08[0x68];
-    D2UnitStrc* pTargetUnit;                // 0x70
+    UNIT* pTargetUnit;                // 0x70
 };
 
 struct D2UnitStaticPathStrc
@@ -28,8 +28,8 @@ union Tagged14005F1C0;
 void sub_000000014005EF70(Tagged14005F1C0* pTagged);
 struct IAllocator_415AEB00;
 IAllocator_415AEB00* sub_00000001436E8960(); // 0x00000001436E8960
-void SUNITDMG_ExecuteEvents(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int bMissile, D2DamageStrc* pDamage); // 0x0000000140C1EED0
-void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage); // 0x0000000140C1F9A0
+void SUNITDMG_ExecuteEvents(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, int bMissile, D2DamageStrc* pDamage); // 0x0000000140C1EED0
+void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, D2DamageStrc* pDamage); // 0x0000000140C1F9A0
 
 struct DamageCallbackObject
 {
@@ -124,7 +124,7 @@ struct Damage_14034DCB0
     DamageCallbackStorage callback;
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     char unk0x00[0x124];
     unsigned int dwFlagEx;                  // 0x124
@@ -141,7 +141,7 @@ struct D2GameStrc
 struct StatList;
 struct D2WarlockDamagePayloadStrc
 {
-    D2UnitStrc* pSource;                    // 0x00
+    UNIT* pSource;                    // 0x00
     const Damage_14034DCB0* pDamage;        // 0x08
     int nState;                             // 0x10
     int nCastId;                            // 0x14
@@ -153,13 +153,13 @@ struct D2AuraCallbackStrc
     char unk0x08[0x10];
     const D2WarlockDamagePayloadStrc* pArgs;   // 0x18
 };
-int sub_0000000140913CA0(D2UnitStrc* pUnit, int nState);   // 0x0000000140913CA0
-int sub_000000014032E420(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, bool bFlag);
-StatList* sub_0000000140911C30(D2UnitStrc* pUnit, int nState);   // 0x0000000140911C30
+int sub_0000000140913CA0(UNIT* pUnit, int nState);   // 0x0000000140913CA0
+int sub_000000014032E420(D2GameStrc* pGame, UNIT* pUnit, UNIT* pTarget, bool bFlag);
+StatList* sub_0000000140911C30(UNIT* pUnit, int nState);   // 0x0000000140911C30
 unsigned short sub_0000000140DE5AF0(unsigned char nVersion, StatList* pStatList, int nFrame, int nCastId);   // 0x0000000140DE5AF0
 int STATLIST_SetStatValue(unsigned char nVersion, StatList* pStatList, int nStatId, int nValue, unsigned short nLayer);
 
-inline bool UNITS_IsTargetable(D2UnitStrc* pUnit)
+inline bool UNITS_IsTargetable(UNIT* pUnit)
 {
     return pUnit && (pUnit->dwFlagEx & 4) != 0;
 }
@@ -188,7 +188,7 @@ inline void SUNITDMG_ClearEffects(Damage_14034DCB0* pDamage)
 
 // Aura callback: a target with the state takes the payload's damage once per cast and frame, scaled and without its side effects.
 // 0x0000000140DE5BF0
-int sub_0000000140DE5BF0(const D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pTarget)
+int sub_0000000140DE5BF0(const D2AuraCallbackStrc* pAuraCallback, UNIT* pTarget)
 {
     const D2WarlockDamagePayloadStrc* pArgs = pAuraCallback->pArgs;
     if (!sub_0000000140913CA0(pTarget, pArgs->nState) || !UNITS_IsTargetable(pTarget) || !sub_000000014032E420(pAuraCallback->pGame, pArgs->pSource, pTarget, true))

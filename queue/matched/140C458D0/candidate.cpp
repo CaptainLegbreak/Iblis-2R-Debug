@@ -3,7 +3,7 @@
 // D2R unit-iteration callback: hits each unit with a copy of the damage record held in the callback's arguments
 // (game and attacker beside it). Built on the verified MindBlast aura callback 0x14056E590.
 struct D2GameStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2DamageStrc;
 struct DamageCallbackStorage;
 struct DamageAllocator;
@@ -13,8 +13,8 @@ void sub_000000014005EF70(Tagged14005F1C0* pTagged);
 void Damage_14034DCB0(D2DamageStrc* pDestination, const D2DamageStrc* pSource); // 0x0000000140C2DC50
 struct IAllocator_415AEB00;
 IAllocator_415AEB00* sub_00000001436E8960(); // 0x00000001436E8960
-void SUNITDMG_ExecuteEvents(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int bMissile, D2DamageStrc* pDamage); // 0x0000000140C1EED0
-void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage); // 0x0000000140C1F9A0
+void SUNITDMG_ExecuteEvents(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, int bMissile, D2DamageStrc* pDamage); // 0x0000000140C1EED0
+void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, D2DamageStrc* pDamage); // 0x0000000140C1F9A0
 
 struct DamageCallbackObject
 {
@@ -67,20 +67,20 @@ struct D2DamageStrc
 struct D2MissileHitArgsStrc
 {
     D2GameStrc* pGame;                               // +0x00
-    D2UnitStrc* pAttacker;                           // +0x08
+    UNIT* pAttacker;                           // +0x08
     D2DamageStrc tDamage;                            // +0x10
 };
 
 struct D2AuraCallbackStrc
 {
     D2GameStrc* pGame;                               // +0x00
-    D2UnitStrc* pOwner;                              // +0x08
+    UNIT* pOwner;                              // +0x08
     void* pReserved;                                 // +0x10
     void* pArgs;                                     // +0x18
 };
 
 // 0x0000000140C458D0
-int sub_0000000140C458D0(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit)
+int sub_0000000140C458D0(D2AuraCallbackStrc* pAuraCallback, UNIT* pUnit)
 {
     D2MissileHitArgsStrc* pArgs = (D2MissileHitArgsStrc*)pAuraCallback->pArgs;
 

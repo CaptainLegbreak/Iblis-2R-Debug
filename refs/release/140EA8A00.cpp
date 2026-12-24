@@ -5,7 +5,7 @@
 
 typedef unsigned char uint8_t;
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2QuestDataStrc
 {
     int id;                                 // 0x00
@@ -33,7 +33,7 @@ struct D2BitBufferStrc
 struct Owner_1402C4E80;
 struct Unit_1402C4E80;
 void* sub_0000000140BC9360(Owner_1402C4E80* pOwner, Unit_1402C4E80* pUnit);   // 0x0000000140BC9360
-void* GetPlayerData(D2UnitStrc*);
+void* GetPlayerData(UNIT*);
 struct Unit;
 struct Inventory;
 Unit*ITEMS_FindQuestItemInInventory(Inventory*pInventory,unsigned code,unsigned char diff);   // 0x0000000140C087C0
@@ -57,7 +57,7 @@ inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuestId)
     return nullptr;
 }
 
-inline void* QUESTS_FindPlayerItem(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nItemCode)
+inline void* QUESTS_FindPlayerItem(D2GameStrc* pGame, UNIT* pPlayer, int nItemCode)
 {
     const unsigned char nDifficulty = pGame->nSlot;
     void* pPlayerData = GetPlayerData(pPlayer);
@@ -65,7 +65,7 @@ inline void* QUESTS_FindPlayerItem(D2GameStrc* pGame, D2UnitStrc* pPlayer, int n
 }
 
 // 0x0000000140EA8A00
-int sub_0000000140EA8A00(D2GameStrc* pGame, D2UnitStrc* pPlayer)
+int sub_0000000140EA8A00(D2GameStrc* pGame, UNIT* pPlayer)
 {
     if (QUESTS_FindPlayerItem(pGame, pPlayer, ' piv') || QUESTS_FindPlayerItem(pGame, pPlayer, ' tsh'))
         return 0;

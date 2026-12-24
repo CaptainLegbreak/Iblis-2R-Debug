@@ -6,7 +6,7 @@
 // player, arguments).
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2ClientStrc;
 
 struct D2GameStrc
@@ -45,10 +45,10 @@ const D2MagicAffixTable* DATATBLS_GetMagicAffixTable(unsigned char nDataSet);
 int sub_00000001412277D0(const char* szString1, const char* szString2);
 int sub_0000000140416860(char* szDest, const char* szFormat, ...);
 void sub_0000000141227A80(char* szDest, unsigned long long nDestSize, const char* szSource, unsigned long long nCount);
-D2ClientStrc* SUNIT_GetClientFromPlayer(D2UnitStrc* pPlayer);   // 0x0000000140C99910
+D2ClientStrc* SUNIT_GetClientFromPlayer(UNIT* pPlayer);   // 0x0000000140C99910
 void sub_0000000140477A30(D2ClientStrc* pClient, D2GSPacketSrv26* pPacket);
 
-__forceinline void PLRMSGCHEATS_SendText(D2UnitStrc* pPlayer, D2GSPacketSrv26& tPacket, const char* szText)
+__forceinline void PLRMSGCHEATS_SendText(UNIT* pPlayer, D2GSPacketSrv26& tPacket, const char* szText)
 {
     tPacket.nHeader = 0x26;
     tPacket.nMessageType = 2;
@@ -63,7 +63,7 @@ __forceinline void PLRMSGCHEATS_SendText(D2UnitStrc* pPlayer, D2GSPacketSrv26& t
 }
 
 // 0x0000000140BAC100
-int PLRMSGCHEATS_CheatTestmagicsuffixes(D2GameStrc* pGame, D2UnitStrc* pPlayer, const char* szArgs)
+int PLRMSGCHEATS_CheatTestmagicsuffixes(D2GameStrc* pGame, UNIT* pPlayer, const char* szArgs)
 {
     const D2MagicAffixTable* pTable = DATATBLS_GetMagicAffixTable(pGame->nDataSet);
 #line 1489 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"

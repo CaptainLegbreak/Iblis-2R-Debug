@@ -3,7 +3,7 @@
 // Struct layouts are Codex's made x64 (memory pool removed): a prediction an EQUAL match proves.
 #include "D2Assert.h"
 
-struct D2ActiveRoomStrc;
+struct ROOM;
 struct D2AnimDataRecordStrc;
 struct D2AnimSeqTxt;
 struct D2ArenaStrc;
@@ -48,7 +48,7 @@ struct D2TimerArgStrc;
 struct D2UnitEventStrc;
 struct D2UnitGfxDataStrc;
 struct D2UnitPacketListStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 union D2SeedStrc
 {
@@ -70,9 +70,9 @@ struct D2DrlgCoordsStrc
     int nTileWidth;
     int nTileHeight;
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
-    D2ActiveRoomStrc** ppRoomList;
+    ROOM** ppRoomList;
     unsigned int nMaxClients;
     D2DrlgRoomTilesStrc* pRoomTiles;
     int nTileCount;
@@ -80,7 +80,7 @@ struct D2ActiveRoomStrc
     unsigned char nCurrentDeathIndex;
     unsigned char pad0x15[3];
     D2DrlgDeleteStrc* pDrlgDelete;
-    D2UnitStrc* pUnitUpdate;
+    UNIT* pUnitUpdate;
     D2RoomCollisionGridStrc* pCollisionGrid;
     int nNumRooms;
     int nAllies;
@@ -91,9 +91,9 @@ struct D2ActiveRoomStrc
     D2ClientStrc** ppClients;
     D2DrlgCoordsStrc tCoords;
     D2SeedStrc pSeed;
-    D2UnitStrc* pUnitFirst;
+    UNIT* pUnitFirst;
     unsigned int nNumClients;
-    D2ActiveRoomStrc* pRoomNext;
+    ROOM* pRoomNext;
 };
 struct D2GameLinkStrc
 {
@@ -142,8 +142,8 @@ struct D2GameStrc
     D2ObjectControlStrc* pObjectControl;
     D2QuestInfoStrc* pQuestControl;
     D2TargetNodeStrc* pTargetNodes[10];
-    D2UnitStrc* pUnitList[5][128];
-    D2UnitStrc* pTileList;
+    UNIT* pUnitList[5][128];
+    UNIT* pTileList;
     unsigned int dwUniqueFlags[128];
     D2NpcControlStrc* pNpcControl;
     D2ArenaStrc* pArenaCtrl;
@@ -172,7 +172,7 @@ struct D2GameStrc
 
     void OBJRGN_BroadcastServerText(const char* szText);
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;
     int dwClassId;
@@ -225,7 +225,7 @@ struct D2UnitStrc
             unsigned char nInteract;
             unsigned char pad0x6D;
             unsigned short nUpdateType;
-            D2UnitStrc* pUpdateUnit;
+            UNIT* pUpdateUnit;
             D2QuestChainStrc* pQuestEventList;
             unsigned char bSparkChest;
             D2TimerArgStrc* pTimerArg;
@@ -272,24 +272,24 @@ struct D2UnitStrc
         D2PacketListStrc* pPacketList;
     };
     D2EventTimerStrc* pTimer;
-    D2UnitStrc* pChangeNextUnit;
-    D2UnitStrc* pListNext;
-    D2UnitStrc* ptRoomNext;
+    UNIT* pChangeNextUnit;
+    UNIT* pListNext;
+    UNIT* ptRoomNext;
     D2UnitPacketListStrc* pMsgFirst;
     D2UnitPacketListStrc* pMsgLast;
 };
 
 
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* ptUnit);   // 0x00000001409F7870
-void DUNGEON_ToggleHasPortalFlag(D2ActiveRoomStrc* pRoom, int bReset);   // 0x000000014090DBA0
+ROOM* UNITS_GetRoom(UNIT* ptUnit);   // 0x00000001409F7870
+void DUNGEON_ToggleHasPortalFlag(ROOM* pRoom, int bReset);   // 0x000000014090DBA0
 
 
 // 0x0000000140C3ECB0
-int MISSMODE_SrvHit33_TowerChestSpawner(D2GameStrc* pGame, D2UnitStrc* pMissile, D2UnitStrc* pUnit)
+int MISSMODE_SrvHit33_TowerChestSpawner(D2GameStrc* pGame, UNIT* pMissile, UNIT* pUnit)
 {
     if (!pUnit)
     {
-        D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pMissile);
+        ROOM* pRoom = UNITS_GetRoom(pMissile);
         if (pRoom)
         {
             DUNGEON_ToggleHasPortalFlag(pRoom, 1);

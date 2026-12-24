@@ -25,7 +25,7 @@ struct D2PlayerExtraStrc
     char p00[0xF0];
     D2InventoryNodeStrc* pF0;               // 0xF0
 };
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
@@ -56,15 +56,15 @@ struct Message_8E
 };
 #pragma pack(pop)
 void* AllocUnit(int nUnitType, int nClassId, int nX, int nY, D2GameStrc* pGame, Room* pRoom, unsigned short nArg7, int nMode, int nArg9, void* pArg10);   // 0x0000000140C98E50
-void sub_000000014023AA50(D2UnitStrc* pUnit, const char* szName);
-void sub_000000014032B0D0(D2UnitStrc* pUnit, void* pList);
-int PLRSAVE_ReadLegacyItems(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pData, int nSaveVersion, int nBytes, int nArg6, int* pUsed);   // 0x0000000140BD5940
-int PLRSAVE2_ReadPetSection(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pData, int nSaveVersion, int nBytes, int nArg6, int* pUsed);
+void sub_000000014023AA50(UNIT* pUnit, const char* szName);
+void sub_000000014032B0D0(UNIT* pUnit, void* pList);
+int PLRSAVE_ReadLegacyItems(D2GameStrc* pGame, UNIT* pUnit, unsigned char* pData, int nSaveVersion, int nBytes, int nArg6, int* pUsed);   // 0x0000000140BD5940
+int PLRSAVE2_ReadPetSection(D2GameStrc* pGame, UNIT* pUnit, unsigned char* pData, int nSaveVersion, int nBytes, int nArg6, int* pUsed);
 void sub_0000000140A705D0(void* pPlayerData, int nUnitId);   // 0x0000000140A705D0
 void sub_0000000140B57020(const char* szCategory, int nLevel, const char* szFile, int nLine, const char* szFormat, ...);
-void* sub_0000000140236970(D2UnitStrc* pUnit);
-void sub_00000001409FC4B0(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg);   // 0x00000001409FC4B0
-void sub_000000014032D800(D2GameStrc* pGame, void (*pfnCallback)(D2GameStrc*, D2UnitStrc*, void*), void* pArg);
+void* sub_0000000140236970(UNIT* pUnit);
+void sub_00000001409FC4B0(D2GameStrc* pGame, UNIT* pPlayer, void* pArg);   // 0x00000001409FC4B0
+void sub_000000014032D800(D2GameStrc* pGame, void (*pfnCallback)(D2GameStrc*, UNIT*, void*), void* pArg);
 
 struct Tables_14035AB60
 {
@@ -83,7 +83,7 @@ struct Record_140180910
     unsigned char nStateFlags;              // 0x12
 };
 Record_140180910* sub_0000000140180910(unsigned char nVersion, int nIndex);
-void sub_0000000140A81DE0(D2UnitStrc* pUnit);   // 0x0000000140A81DE0
+void sub_0000000140A81DE0(UNIT* pUnit);   // 0x0000000140A81DE0
 
 __forceinline Tables_14035AB60* GetTables(unsigned char nVersion)
 {
@@ -91,7 +91,7 @@ __forceinline Tables_14035AB60* GetTables(unsigned char nVersion)
     return g_aDataTables[nVersion].pDataTables;
 }
 
-inline unsigned char GetVersion(D2UnitStrc* pUnit)
+inline unsigned char GetVersion(UNIT* pUnit)
 {
     if (!pUnit)
         return 0;
@@ -103,7 +103,7 @@ __forceinline unsigned int* StateBits(D2StatListStrc* pStats)
     return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xAF0);
 }
 
-__forceinline void EnableState(D2UnitStrc* pUnit, int nState)
+__forceinline void EnableState(UNIT* pUnit, int nState)
 {
     if (nState < 0)
         return;
@@ -131,20 +131,20 @@ __forceinline void EnableState(D2UnitStrc* pUnit, int nState)
     }
 }
 
-inline D2InventoryNodeStrc* GetNode(D2UnitStrc* pUnit)
+inline D2InventoryNodeStrc* GetNode(UNIT* pUnit)
 {
     if (pUnit && pUnit->dwUnitType == 0)
         return pUnit->pPlayerData->pF0;
     return nullptr;
 }
 
-inline void SetNode(D2UnitStrc* pUnit, D2InventoryNodeStrc* pNode)
+inline void SetNode(UNIT* pUnit, D2InventoryNodeStrc* pNode)
 {
     D2_ASSERT(pUnit->dwUnitType == 0);
     pUnit->pPlayerData->pF0 = pNode;
 }
 
-inline int GetUnitId(D2UnitStrc* pUnit)
+inline int GetUnitId(UNIT* pUnit)
 {
     int nId = -1;
     if (pUnit)
@@ -152,7 +152,7 @@ inline int GetUnitId(D2UnitStrc* pUnit)
     return nId;
 }
 
-inline void AddCorpse(D2UnitStrc* pOwner, int nUnitId)
+inline void AddCorpse(UNIT* pOwner, int nUnitId)
 {
     void* pData = sub_0000000140236970(pOwner);
     sub_0000000140A705D0(pData, nUnitId);
@@ -175,7 +175,7 @@ inline int Fail(int* pError, int nError)
     return 21;
 }
 
-inline int LoadItems(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pData, int nSaveVersion, int nBytes, int* pUsed)
+inline int LoadItems(D2GameStrc* pGame, UNIT* pUnit, unsigned char* pData, int nSaveVersion, int nBytes, int* pUsed)
 {
     if (nSaveVersion == 71)
         return PLRSAVE_ReadLegacyItems(pGame, pUnit, pData, nSaveVersion, nBytes, 1, pUsed);
@@ -184,7 +184,7 @@ inline int LoadItems(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pData,
     return 1;
 }
 
-inline void SetKillerId(D2UnitStrc* pUnit, int nKillerId)
+inline void SetKillerId(UNIT* pUnit, int nKillerId)
 {
     D2PlayerDataStrc* pData = static_cast<D2PlayerDataStrc*>(sub_0000000140236970(pUnit));
     if (pData && pData->nMagic == 0x1020304)
@@ -195,7 +195,7 @@ inline void SetKillerId(D2UnitStrc* pUnit, int nKillerId)
 // the items that follow in the stream, and tells every player whose it is. Moves *ppData past what it read.
 // Returns 0, or 21 with the reason in *pError.
 // 0x0000000140DCF0F0
-int sub_0000000140DCF0F0(D2GameStrc* pGame, D2UnitStrc* pOwner, unsigned char** ppData, unsigned char* pEnd, int nSaveVersion, int* pError)
+int sub_0000000140DCF0F0(D2GameStrc* pGame, UNIT* pOwner, unsigned char** ppData, unsigned char* pEnd, int nSaveVersion, int* pError)
 {
     unsigned char* pData = *ppData;
     D2InventoryNodeStrc* pNode = GetNode(pOwner);
@@ -215,7 +215,7 @@ int sub_0000000140DCF0F0(D2GameStrc* pGame, D2UnitStrc* pOwner, unsigned char** 
         pData += 12;
         if (pData > pEnd)
             return Fail(pError, 105);
-        D2UnitStrc* pUnit = static_cast<D2UnitStrc*>(AllocUnit(0, pOwner->dwClassId, 0, 0, pGame, nullptr, 1, 17, 0, nullptr));
+        UNIT* pUnit = static_cast<UNIT*>(AllocUnit(0, pOwner->dwClassId, 0, 0, pGame, nullptr, 1, 17, 0, nullptr));
         if (!pUnit)
             return Fail(pError, 106);
         pUnit->dwFlagEx &= ~4u;

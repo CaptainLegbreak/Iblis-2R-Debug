@@ -3,22 +3,22 @@
 // the rooms around it (the result is kept at 0x142A98F80).
 #include "D2Assert.h"
 
-struct D2UnitStrc;
-struct D2ActiveRoomStrc;
+struct UNIT;
+struct ROOM;
 
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
-int sub_00000001402F0750(D2ActiveRoomStrc* pRoom);
-D2UnitStrc* UNITFINDS_FindUnitInNeighboredRooms(D2ActiveRoomStrc* hRoom, int nUnitType, int nClassId);   // 0x0000000140AE5EE0
-extern D2UnitStrc* g_0000000149E8DFC8;   // 0x0000000149E8DFC8
-extern D2UnitStrc* g_0000000142A98F80;
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+int sub_00000001402F0750(ROOM* pRoom);
+UNIT* UNITFINDS_FindUnitInNeighboredRooms(ROOM* hRoom, int nUnitType, int nClassId);   // 0x0000000140AE5EE0
+extern UNIT* g_0000000149E8DFC8;   // 0x0000000149E8DFC8
+extern UNIT* g_0000000142A98F80;
 
-static inline bool sub_00000001407DC530_IsOutOfTown(D2UnitStrc* pUnit)
+static inline bool sub_00000001407DC530_IsOutOfTown(UNIT* pUnit)
 {
     if (!pUnit)
     {
         return false;
     }
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    ROOM* pRoom = UNITS_GetRoom(pUnit);
     return pRoom && !sub_00000001402F0750(pRoom);
 }
 

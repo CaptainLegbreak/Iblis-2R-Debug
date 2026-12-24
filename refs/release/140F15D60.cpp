@@ -22,8 +22,8 @@ struct D2GameStrc
     char unk0x00[0x21D8];
     D2QuestInfoStrc* pQuestControl;         // 0x21D8
 };
-struct D2UnitStrc;
-D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140BC9360
+struct UNIT;
+D2BitBufferStrc* sub_0000000140BC9360(D2GameStrc* pGame, UNIT* pPlayer);   // 0x0000000140BC9360
 
 // QUESTRECORD_GetQuestState and QUESTRECORD_SetQuestState, inlined across files by LTCG.
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
@@ -55,7 +55,7 @@ inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuest)
 // Quest 2: unless its first or second state is set, copies quest 2's progress into it: state 2 when quest 2
 // is at step 2; at step 3, state 3 when its state is 1 and state 4 otherwise.
 // 0x0000000140F15D60
-int sub_0000000140F15D60(D2GameStrc* pGame, D2UnitStrc* pPlayer)
+int sub_0000000140F15D60(D2GameStrc* pGame, UNIT* pPlayer)
 {
     D2BitBufferStrc* pQuestFlags = sub_0000000140BC9360(pGame, pPlayer);
     D2_ASSERT(pQuestFlags);

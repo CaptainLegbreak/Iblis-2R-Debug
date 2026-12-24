@@ -10,7 +10,7 @@ struct D2GameStrc
     char unk0x00[0x106];
     unsigned char nItemsTxtVersion;         // 0x106
 };
-struct D2UnitStrc;
+struct UNIT;
 struct Level
 {
     unsigned char reserved[504];
@@ -21,7 +21,7 @@ struct RoomData
     unsigned char reserved[144];
     Level* level;                           // 0x90
 };
-struct D2ActiveRoomStrc
+struct ROOM
 {
     unsigned char reserved[24];
     RoomData* data;                         // 0x18
@@ -29,9 +29,9 @@ struct D2ActiveRoomStrc
 struct Owner_1402C4E80;
 struct Unit_1402C4E80;
 void* sub_0000000140BC9360(Owner_1402C4E80* pOwner, Unit_1402C4E80* pUnit);   // 0x0000000140BC9360
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x00000001409F7870
+ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
 unsigned char DATATBLS_GetActFromLevel(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001409A5C40
-void sub_0000000140F2A5E0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2BitBufferStrc* pQuestFlags);   // 0x0000000140F2A5E0
+void sub_0000000140F2A5E0(D2GameStrc* pGame, UNIT* pPlayer, D2BitBufferStrc* pQuestFlags);   // 0x0000000140F2A5E0
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
@@ -40,7 +40,7 @@ inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, i
 }
 
 // 0x0000000140F2A6E0
-void sub_0000000140F2A6E0(D2GameStrc* pGame, D2UnitStrc* pPlayer)
+void sub_0000000140F2A6E0(D2GameStrc* pGame, UNIT* pPlayer)
 {
     D2BitBufferStrc* pQuestFlags = (D2BitBufferStrc*)sub_0000000140BC9360((Owner_1402C4E80*)pGame, (Unit_1402C4E80*)pPlayer);
     D2_ASSERT(pQuestFlags);
@@ -48,7 +48,7 @@ void sub_0000000140F2A6E0(D2GameStrc* pGame, D2UnitStrc* pPlayer)
     if (QUESTRECORD_GetQuestState(pQuestFlags, 26, 0))
         return;
 
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pPlayer);
+    ROOM* pRoom = UNITS_GetRoom(pPlayer);
     if (!pRoom)
         return;
 

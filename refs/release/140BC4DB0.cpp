@@ -2,7 +2,7 @@
 // Debug.cpp: the quest data of a player unit (type, id) in the first game, for the game's difficulty.
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct UNIT;
 struct D2BitBufferStrc;
 
 struct D2GameStrc
@@ -18,8 +18,8 @@ struct D2PlayerDataStrc
 };
 
 D2GameStrc* sub_0000000140B9AAF0();   // 0x0000000140B9AAF0
-D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID);   // 0x0000000140C99C80
-D2PlayerDataStrc* UNITS_GetPlayerData(D2UnitStrc* pUnit);   // 0x00000001409F37A0
+UNIT* SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID);   // 0x0000000140C99C80
+D2PlayerDataStrc* UNITS_GetPlayerData(UNIT* pUnit);   // 0x00000001409F37A0
 
 // 0x0000000140BC4DB0
 D2BitBufferStrc* sub_0000000140BC4DB0(int nUnitType, int nUnitGUID)

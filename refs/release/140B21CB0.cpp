@@ -1,11 +1,11 @@
 // Starting point from Iblis-Resurrected, ReleaseAssert 0x1403D0EC0 (another build of the same source): right about what the function does, not about Debug's exact form.
 #include "D2Assert.h"
-struct D2UnitStrc;
+struct UNIT;
 struct D2PropertyStrc { int nCode; int nLayer; int nMin; int nMax; };
-int ITEMMODS_RollPropertyValue(D2UnitStrc*, int, int);
-int sub_0000000140B207F0(unsigned char, int, D2UnitStrc*, D2UnitStrc*, const D2PropertyStrc*, int, short, unsigned short, int, int, int, void*); // 0x0000000140B207F0
+int ITEMMODS_RollPropertyValue(UNIT*, int, int);
+int sub_0000000140B207F0(unsigned char, int, UNIT*, UNIT*, const D2PropertyStrc*, int, short, unsigned short, int, int, int, void*); // 0x0000000140B207F0
 // 0x0000000140B21CB0
-int sub_0000000140B21CB0(unsigned char nDataSet, int nOp, D2UnitStrc* pOwner, D2UnitStrc* pItem, const D2PropertyStrc* ptProperty, int bSet, short nStat, const D2PropertyStrc*, int nValue, int nState, int nFlags, void* pContext)
+int sub_0000000140B21CB0(unsigned char nDataSet, int nOp, UNIT* pOwner, UNIT* pItem, const D2PropertyStrc* ptProperty, int bSet, short nStat, const D2PropertyStrc*, int nValue, int nState, int nFlags, void* pContext)
 {
     if (!ptProperty)
     {

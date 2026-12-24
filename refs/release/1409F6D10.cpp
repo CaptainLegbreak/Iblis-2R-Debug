@@ -18,7 +18,7 @@ struct D2StaticPathStrc
     int nYPos;                              // 0x14
 };
 
-struct D2UnitStrc
+struct UNIT
 {
     int dwUnitType;                         // 0x00
     char pad0x04[0x34];
@@ -32,7 +32,7 @@ struct D2UnitStrc
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE };
 
 // 0x00000001409F6D10
-int sub_00000001409F6D10(D2UnitStrc* ptUnit)
+int sub_00000001409F6D10(UNIT* ptUnit)
 {
 #line 1653 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(ptUnit);
