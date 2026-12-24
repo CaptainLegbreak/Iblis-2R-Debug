@@ -370,6 +370,13 @@ class Obj:
                  if s['sec'] == sym['sec'] and s['value'] > sym['value'] and s['cls'] in (2, 3, 6)]
         return sec, sym['value'], min(later) if later else len(sec['data'])
 
+    def function_extent(self, sym):
+        """(section, start, end) of a function: up to the next function of its section. extent() stops at the compiler's own labels
+        inside it (a switch's cases, a jump's target)."""
+        sec = self.sections[sym['sec'] - 1]
+        later = [s['value'] for s in self.functions() if s['sec'] == sym['sec'] and s['value'] > sym['value']]
+        return sec, sym['value'], min(later) if later else len(sec['data'])
+
     def functions(self):
         return [s for s in self.symbols.values() if s['type'] == 0x20 and s['sec'] > 0
                 and self.sections[s['sec'] - 1]['name'].startswith('.text') and not is_funclet_label(s['name'])]

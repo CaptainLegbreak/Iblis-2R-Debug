@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 import common, capstone
 
+IMAGE = 'bcc501b35631b4ac85f691ca16ba7c4f85a9510d111fd511408be953ac33b6f9'     # Blizzard's own ReleaseAssert program; D2RLoader's copy of it has changed code
 FLAGS = ['/nologo', '/c', '/TP', '/O2', '/MT', '/Gy', '/GS', '/Zl', '/DNDEBUG']
 ap = argparse.ArgumentParser()
 ap.add_argument('--image')
@@ -19,6 +20,8 @@ ap.add_argument('va', nargs='*')
 a = ap.parse_args()
 s = settings()
 image = os.path.abspath(os.path.expanduser(a.image or s.get('optimized_image') or die('--image: the ReleaseAssert program')))
+if sha256(image) != IMAGE:
+    die('%s is not the ReleaseAssert program of build 91923 (its sha256 must be %s; a copy that D2RLoader changed does not do)' % (image, IMAGE))
 if a.image:
     s['optimized_image'] = image
     json.dump(s, open(SETTINGS, 'w'), indent=1)
@@ -70,7 +73,7 @@ for i in range(0, len(vas), 30):
             name = next((k for k, x in markers(os.path.join(d, short(v) + '.cpp'))[0].items() if va_key(x) == v), '')
             for sym in obj.functions():
                 if undecorate_base(sym['name']).split('::')[-1] == name.split('::')[-1]:
-                    sec, b, e = obj.extent(sym)
+                    sec, b, e = obj.function_extent(sym)
                     code = bytes(sec['data'][b:e]).rstrip(b'\xcc')
                     hit = known.get((len(code), masked(code)))
                     break

@@ -49,7 +49,7 @@ defs, _ = markers(src)
 name = next((k for k, v in defs.items() if va_key(v) == va), None) or die('no "// %s" above a definition in %s' % (va, src))
 sym = next((s for s in obj.functions() if undecorate_base(s['name']) == name), None) or \
     next((s for s in obj.functions() if undecorate_base(s['name']).split('::')[-1] == name.split('::')[-1]), None) or die('%s is not in the object' % name)
-sec, start, end = obj.extent(sym)
+sec, start, end = obj.function_extent(sym)
 f = functions().get(va) or functions().get(copy_of(va)) or die('%s is not a function' % va)
 ours = listing(sec['data'][start:end], [r[0] - start for r in sec['relocs'] if start <= r[0] < end])
 orig = listing(Image(settings()['image']).read(int(va, 16) - BASE, f['size']))
