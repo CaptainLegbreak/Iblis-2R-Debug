@@ -1,7 +1,7 @@
 """Shared helpers for the Iblis-2R tools. Python 3.9+; brief.py also needs capstone (pip install capstone).
 
 Your settings live in ~/.iblis-2r.json (written by setup.py):
-  {"image": ".../d2r91923.exe", "cl": ".../cl.exe", "runner": "native" | "wine", "name": "yourname"}
+  {"image": ".../d2r91923-debug.exe", "cl": ".../cl.exe", "runner": "native" | "wine", "name": "yourname"}
 """
 import tempfile, hashlib, json, os, random, re, shutil, string, struct, subprocess, sys, time
 
@@ -38,7 +38,7 @@ def settings():
     n = CFG['image'].get('size')
     if n and os.path.exists(s['image']) and os.path.getsize(s['image']) != n:
         die('the image in your settings (%s) is not build 91923, which this project moved to on 2026-12-24 (docs/BUILD91923.md). '
-            'Get d2r91923.exe from the owner, then run: python tools/setup.py --image PATH' % s['image'])
+            'Get d2r91923-debug.exe from the owner, then run: python tools/setup.py --image PATH' % s['image'])
     return s
 
 

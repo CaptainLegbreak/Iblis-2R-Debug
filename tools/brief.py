@@ -111,7 +111,7 @@ def unwind_codes(img, rva):
             out.append('handler %s: C++ exception handling. Its tables say: built with %s, %s%s%s. Declare `// iblis: %s` '
                        '(match.py compares the EH tables and every catch/unwind funclet with the code)%s. A callee the '
                        'original treats as unable to throw (the tables start later than ours) is declared noexcept '
-                       '(docs/MATCHING_LESSONS.md)'
+                       '(docs/LESSONS.md)'
                        % (name, '/EHs' if hd & 32 else '/EHa (asynchronous: the EHs flag is clear)',
                           'noexcept' if hd & 64 else 'not noexcept', ', a try block' if hd & 16 else '',
                           ', an unwind map' if hd & 8 else '', model,
@@ -296,7 +296,7 @@ def main():
         va = img.thunk(va - BASE) + BASE
         rep = copy_of(va_key(va))
     elif rep:
-        die('%s has the same code as %s: work on that one (tools/copies.py ports it)' % (va_key(va), rep))
+        die('%s has the same code as %s: work on that one' % (va_key(va), rep))
     me = funcs.get(rep or va_key(va)) or die('%s is not a function start in build/functions.json' % va_key(va))
     row = names.get(va, {})
     size = me['size']

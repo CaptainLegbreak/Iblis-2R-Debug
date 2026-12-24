@@ -164,7 +164,7 @@ _FAMILIES = None
 
 
 def families():
-    """{VA: [every target with the same code, itself included]} from build/families.json (tools/family.py --write)."""
+    """{VA: [every target with the same code, itself included]} from build/families.json."""
     global _FAMILIES
     if _FAMILIES is None:
         p = os.path.join(ROOT, 'build', 'families.json')
@@ -197,7 +197,7 @@ def waits(hist):
 def family_standing(funcs, st):
     """{VA: ('copy', a solved member) | ('family', open members) | ('later', why) } for the open members of a family.
 
-    copy: a member is solved, and nobody has failed to port it to this one yet (tools/family.py, clone_port.py).
+    copy: a member is solved, and nobody has failed to port it to this one yet.
     family: none is solved, and this is the one member handed out: the one whose best source is closest.
     later: another member is the one to solve first, somebody holds one, or the family waits (see waits)."""
     out = {}

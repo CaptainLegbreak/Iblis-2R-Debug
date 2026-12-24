@@ -68,6 +68,8 @@ show_notes(who)
 if a.areas:
     funcs, st, rows = functions(), queue_state(), {}
     for va, area in areas().items():
+        if va not in funcs:
+            continue        # a copy: its target counts
         if funcs[va]['state'] in NOT_TARGETS:
             continue
         s, info = st.get(va, (None, {}))

@@ -14,7 +14,7 @@ tree under Source/ (files no verified function has filled in yet).
   copies       about 509,000 functions hold about 98,000 different pieces of code: one template made for many types, one
                accessor per class, one lambda per assert. Functions whose code is the same once addresses are masked are one
                target. The one handed out is the first with a name, else the first in a known file, else the first; the others
-               are in build/copies.json and are ported from it by tools/copies.py when the program is put together.
+               are in build/copies.json: the same source with other addresses.
   files        an assert's record and __FILE__ arguments name the source file, and the linker keeps an object's functions
                together: everything between two functions of one .cpp is that .cpp's too.
   middleware   third-party code by its path (THIRD_PARTY below), the Microsoft runtime (build/library_functions.json,
