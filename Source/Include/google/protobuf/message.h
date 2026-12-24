@@ -202,7 +202,7 @@ class LIBPROTOBUF_EXPORT Message : public MessageLite {
 
   // Like FindInitializationErrors, but joins all the strings, delimited by
   // commas, and returns them.
-  string InitializationErrorString() const;
+  string InitializationErrorString() const;   // 0x00000001456D6610
 
   // Clears all unknown fields from this message and all embedded messages.
   // Normally, if unknown tag numbers are encountered when parsing a message,
@@ -269,7 +269,7 @@ class LIBPROTOBUF_EXPORT Message : public MessageLite {
   virtual string GetTypeName() const;   // 0x00000001456D6B20
   virtual void Clear();
   virtual bool IsInitialized() const;
-  virtual void CheckTypeAndMergeFrom(const MessageLite& other);
+  virtual void CheckTypeAndMergeFrom(const MessageLite& other);   // 0x00000001456D6BA0
   virtual bool MergePartialFromCodedStream(io::CodedInputStream* input);
   virtual int ByteSize() const;
   virtual void SerializeWithCachedSizes(io::CodedOutputStream* output) const;
