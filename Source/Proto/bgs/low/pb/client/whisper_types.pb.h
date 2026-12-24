@@ -50,10 +50,10 @@ class SendOptions;
 
 class Whisper : public ::google::protobuf::Message {
  public:
-  Whisper();
-  virtual ~Whisper();
+  Whisper();   // 0x0000000144C512A0
+  virtual ~Whisper();   // 0x0000000144C51300
 
-  Whisper(const Whisper& from);
+  Whisper(const Whisper& from);   // 0x0000000144C51360
 
   inline Whisper& operator=(const Whisper& from) {
     CopyFrom(from);
@@ -75,27 +75,27 @@ class Whisper : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  Whisper* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  Whisper* New() const;   // 0x0000000144C51590
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C515E0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C51640
   void CopyFrom(const Whisper& from);
   void MergeFrom(const Whisper& from);
-  void Clear();
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144C51A40
+  bool IsInitialized() const;   // 0x0000000144C51B80
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000144C51C10
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144C51E00
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144C521D0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144C52370
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144C55F70
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144C52540
+  void SharedDtor();   // 0x0000000144C525D0
+  void SetCachedSize(int size) const;   // 0x0000000144C52720
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144C52740
 
   // nested types ----------------------------------------------------
 
@@ -203,10 +203,10 @@ class Whisper : public ::google::protobuf::Message {
 
 class WhisperView : public ::google::protobuf::Message {
  public:
-  WhisperView();
-  virtual ~WhisperView();
+  WhisperView();   // 0x0000000144C527E0
+  virtual ~WhisperView();   // 0x0000000144C52830
 
-  WhisperView(const WhisperView& from);
+  WhisperView(const WhisperView& from);   // 0x0000000144C52880
 
   inline WhisperView& operator=(const WhisperView& from) {
     CopyFrom(from);
@@ -229,7 +229,7 @@ class WhisperView : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   WhisperView* New() const;   // 0x0000000144C52A30
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C52A80
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C52AE0
   void CopyFrom(const WhisperView& from);
   void MergeFrom(const WhisperView& from);
@@ -242,11 +242,11 @@ class WhisperView : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144C53270
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144C53340
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144C55F90
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144C53430
+  void SharedDtor();   // 0x0000000144C534A0
+  void SetCachedSize(int size) const;   // 0x0000000144C535A0
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144C535C0
 
@@ -311,10 +311,10 @@ class WhisperView : public ::google::protobuf::Message {
 
 class SendOptions : public ::google::protobuf::Message {
  public:
-  SendOptions();
-  virtual ~SendOptions();
+  SendOptions();   // 0x0000000144C53650
+  virtual ~SendOptions();   // 0x0000000144C536A0
 
-  SendOptions(const SendOptions& from);
+  SendOptions(const SendOptions& from);   // 0x0000000144C536F0
 
   inline SendOptions& operator=(const SendOptions& from) {
     CopyFrom(from);
@@ -337,11 +337,11 @@ class SendOptions : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   SendOptions* New() const;   // 0x0000000144C53880
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C538D0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C53930
   void CopyFrom(const SendOptions& from);
   void MergeFrom(const SendOptions& from);
-  void Clear();   // 0x0000000143BCD5E0
+  void Clear();   // 0x0000000144C53C10
   bool IsInitialized() const;   // 0x0000000144C53CD0
 
   int ByteSize() const;   // 0x0000000144C53D30
@@ -350,11 +350,11 @@ class SendOptions : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144C53FB0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144C54060
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144C55F30
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144C54120
+  void SharedDtor();   // 0x0000000144C54180
+  void SetCachedSize(int size) const;   // 0x0000000144C54230
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144C54250
 

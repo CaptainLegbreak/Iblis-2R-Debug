@@ -47,10 +47,10 @@ class Rank;
 
 class Score : public ::google::protobuf::Message {
  public:
-  Score();
-  virtual ~Score();
+  Score();   // 0x0000000144C8E0D0
+  virtual ~Score();   // 0x0000000144C8E120
 
-  Score(const Score& from);
+  Score(const Score& from);   // 0x0000000144C8E170
 
   inline Score& operator=(const Score& from) {
     CopyFrom(from);
@@ -72,27 +72,27 @@ class Score : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  Score* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  Score* New() const;   // 0x0000000144C8E300
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C8E350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C8E3B0
   void CopyFrom(const Score& from);
   void MergeFrom(const Score& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144C8E670
+  bool IsInitialized() const;   // 0x0000000144C8E710
 
   int ByteSize() const;   // 0x0000000144C8E720
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144C8E7F0
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144C8E9A0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144C8EA50
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144C91500
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144C8EB10
+  void SharedDtor();   // 0x0000000144C8EB70
+  void SetCachedSize(int size) const;   // 0x0000000144C8EBD0
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144C8EBF0
 
   // nested types ----------------------------------------------------
 
@@ -141,10 +141,10 @@ class Score : public ::google::protobuf::Message {
 
 class Rank : public ::google::protobuf::Message {
  public:
-  Rank();
-  virtual ~Rank();
+  Rank();   // 0x0000000144C8EC60
+  virtual ~Rank();   // 0x0000000144C8ECB0
 
-  Rank(const Rank& from);
+  Rank(const Rank& from);   // 0x0000000144C8ED00
 
   inline Rank& operator=(const Rank& from) {
     CopyFrom(from);
@@ -167,12 +167,12 @@ class Rank : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   Rank* New() const;   // 0x0000000144C8EF40
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C8EF90
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C8EFF0
   void CopyFrom(const Rank& from);
   void MergeFrom(const Rank& from);
   void Clear();   // 0x0000000144C8F460
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000144C8F620
 
   int ByteSize() const;   // 0x0000000144C8F630
   bool MergePartialFromCodedStream(
@@ -180,11 +180,11 @@ class Rank : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144C8FD90
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144C8FF70
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144BD6C90
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144C90190
+  void SharedDtor();   // 0x0000000144C90250
+  void SetCachedSize(int size) const;   // 0x0000000144C90450
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144C90470
 

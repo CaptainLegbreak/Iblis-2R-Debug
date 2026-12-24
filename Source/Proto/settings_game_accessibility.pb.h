@@ -43,10 +43,10 @@ class AccessibilitySettings;
 
 class AccessibilitySettings : public ::google::protobuf::Message {
  public:
-  AccessibilitySettings();
-  virtual ~AccessibilitySettings();
+  AccessibilitySettings();   // 0x0000000143C281F0
+  virtual ~AccessibilitySettings();   // 0x0000000143C28240
 
-  AccessibilitySettings(const AccessibilitySettings& from);
+  AccessibilitySettings(const AccessibilitySettings& from);   // 0x0000000143C28290
 
   inline AccessibilitySettings& operator=(const AccessibilitySettings& from) {
     CopyFrom(from);
@@ -68,13 +68,13 @@ class AccessibilitySettings : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  AccessibilitySettings* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  AccessibilitySettings* New() const;   // 0x0000000143C28470
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C284C0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C28520
   void CopyFrom(const AccessibilitySettings& from);
   void MergeFrom(const AccessibilitySettings& from);
   void Clear();   // 0x0000000143C28880
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000143C28920
 
   int ByteSize() const;   // 0x0000000143C28930
   bool MergePartialFromCodedStream(
@@ -82,13 +82,13 @@ class AccessibilitySettings : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C28D20
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C28E50
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD800
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C28FA0
+  void SharedDtor();   // 0x0000000143C29010
+  void SetCachedSize(int size) const;   // 0x0000000143C29030
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C29050
 
   // nested types ----------------------------------------------------
 

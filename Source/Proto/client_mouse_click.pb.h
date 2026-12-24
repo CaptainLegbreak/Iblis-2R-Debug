@@ -65,10 +65,10 @@ inline bool MouseClick_MouseButton_Parse(
 
 class MouseClick : public ::google::protobuf::Message {
  public:
-  MouseClick();
-  virtual ~MouseClick();
+  MouseClick();   // 0x0000000143C1DB00
+  virtual ~MouseClick();   // 0x0000000143C1DB50
 
-  MouseClick(const MouseClick& from);
+  MouseClick(const MouseClick& from);   // 0x0000000143C1DBA0
 
   inline MouseClick& operator=(const MouseClick& from) {
     CopyFrom(from);
@@ -90,27 +90,27 @@ class MouseClick : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  MouseClick* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  MouseClick* New() const;   // 0x0000000143C1DDA0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C1DDF0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C1DE50
   void CopyFrom(const MouseClick& from);
   void MergeFrom(const MouseClick& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000143C1E1F0
+  bool IsInitialized() const;   // 0x0000000143C1E2B0
 
   int ByteSize() const;   // 0x0000000143C1E2C0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000143C1E460
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C1E7C0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C1E920
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143C1F2B0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C1EAA0
+  void SharedDtor();   // 0x0000000143C1EB30
+  void SetCachedSize(int size) const;   // 0x0000000143C1EBA0
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C1EBC0
 
   // nested types ----------------------------------------------------
 

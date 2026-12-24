@@ -44,9 +44,9 @@ class AudioSettings;
 class AudioSettings : public ::google::protobuf::Message {
  public:
   AudioSettings();   // 0x0000000143C2A000
-  virtual ~AudioSettings();
+  virtual ~AudioSettings();   // 0x0000000143C2A050
 
-  AudioSettings(const AudioSettings& from);
+  AudioSettings(const AudioSettings& from);   // 0x0000000143C2A0A0
 
   inline AudioSettings& operator=(const AudioSettings& from) {
     CopyFrom(from);
@@ -69,12 +69,12 @@ class AudioSettings : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   AudioSettings* New() const;   // 0x0000000143C2A400
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C2A450
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C2A4B0
   void CopyFrom(const AudioSettings& from);
   void MergeFrom(const AudioSettings& from);
   void Clear();   // 0x0000000143C2AB20
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000143C2ACB0
 
   int ByteSize() const;   // 0x0000000143C2ACC0
   bool MergePartialFromCodedStream(
@@ -82,11 +82,11 @@ class AudioSettings : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C2BA60
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C2BE20
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD820
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C2C250
+  void SharedDtor();   // 0x0000000143C2C380
+  void SetCachedSize(int size) const;   // 0x0000000143C2C3E0
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C2C400
 

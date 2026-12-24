@@ -51,10 +51,10 @@ class CompletedRespec_RespecDetails;
 
 class CompletedRespec_RespecDetails : public ::google::protobuf::Message {
  public:
-  CompletedRespec_RespecDetails();
-  virtual ~CompletedRespec_RespecDetails();
+  CompletedRespec_RespecDetails();   // 0x0000000145828660
+  virtual ~CompletedRespec_RespecDetails();   // 0x00000001458286B0
 
-  CompletedRespec_RespecDetails(const CompletedRespec_RespecDetails& from);
+  CompletedRespec_RespecDetails(const CompletedRespec_RespecDetails& from);   // 0x0000000145828700
 
   inline CompletedRespec_RespecDetails& operator=(const CompletedRespec_RespecDetails& from) {
     CopyFrom(from);
@@ -76,27 +76,27 @@ class CompletedRespec_RespecDetails : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  CompletedRespec_RespecDetails* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  CompletedRespec_RespecDetails* New() const;   // 0x0000000145828870
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001458288C0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145828920
   void CopyFrom(const CompletedRespec_RespecDetails& from);
   void MergeFrom(const CompletedRespec_RespecDetails& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000145828BB0
+  bool IsInitialized() const;   // 0x0000000145828C20
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000145828C30
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000145828CE0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000145828E20
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000145828EA0
+  int GetCachedSize() const { return _cached_size_; }   // 0x000000014582B340
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000145828F30
+  void SharedDtor();   // 0x0000000145828F80
+  void SetCachedSize(int size) const;   // 0x0000000145828FE0
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000145829000
 
   // nested types ----------------------------------------------------
 
@@ -135,10 +135,10 @@ class CompletedRespec_RespecDetails : public ::google::protobuf::Message {
 
 class CompletedRespec : public ::google::protobuf::Message {
  public:
-  CompletedRespec();
+  CompletedRespec();   // 0x0000000145829070
   virtual ~CompletedRespec();   // 0x00000001458290D0
 
-  CompletedRespec(const CompletedRespec& from);
+  CompletedRespec(const CompletedRespec& from);   // 0x0000000145829130
 
   inline CompletedRespec& operator=(const CompletedRespec& from) {
     CopyFrom(from);
@@ -161,12 +161,12 @@ class CompletedRespec : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   CompletedRespec* New() const;   // 0x0000000145829360
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001458293B0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145829410
   void CopyFrom(const CompletedRespec& from);
   void MergeFrom(const CompletedRespec& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000145829870
+  bool IsInitialized() const;   // 0x00000001458299E0
 
   int ByteSize() const;   // 0x00000001458299F0
   bool MergePartialFromCodedStream(
@@ -174,11 +174,11 @@ class CompletedRespec : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000145829F50
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014582A0F0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x000000014582B320
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x000000014582A2C0
+  void SharedDtor();   // 0x000000014582A350
+  void SetCachedSize(int size) const;   // 0x000000014582A550
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014582A570
 

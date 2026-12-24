@@ -42,10 +42,10 @@ class RoleState;
 
 class Role : public ::google::protobuf::Message {
  public:
-  Role();
-  virtual ~Role();
+  Role();   // 0x0000000144ED47E0
+  virtual ~Role();   // 0x0000000144ED4880
 
-  Role(const Role& from);
+  Role(const Role& from);   // 0x0000000144ED4910
 
   inline Role& operator=(const Role& from) {
     CopyFrom(from);
@@ -68,12 +68,12 @@ class Role : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   Role* New() const;   // 0x0000000144ED4BC0
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144ED4C10
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144ED4C70
   void CopyFrom(const Role& from);
   void MergeFrom(const Role& from);
   void Clear();   // 0x0000000144ED5070
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000144ED5190
 
   int ByteSize() const;   // 0x0000000144ED51C0
   bool MergePartialFromCodedStream(
@@ -81,11 +81,11 @@ class Role : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144ED5AC0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144ED5D90
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144ED8B10
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144ED60C0
+  void SharedDtor();   // 0x0000000144ED6140
+  void SetCachedSize(int size) const;   // 0x0000000144ED61A0
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144ED61C0
 
@@ -225,10 +225,10 @@ class Role : public ::google::protobuf::Message {
 
 class RoleState : public ::google::protobuf::Message {
  public:
-  RoleState();
-  virtual ~RoleState();
+  RoleState();   // 0x0000000144ED6230
+  virtual ~RoleState();   // 0x0000000144ED62D0
 
-  RoleState(const RoleState& from);
+  RoleState(const RoleState& from);   // 0x0000000144ED6360
 
   inline RoleState& operator=(const RoleState& from) {
     CopyFrom(from);
@@ -251,12 +251,12 @@ class RoleState : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   RoleState* New() const;   // 0x0000000144ED65F0
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144ED6640
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144ED66A0
   void CopyFrom(const RoleState& from);
   void MergeFrom(const RoleState& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144ED6A70
+  bool IsInitialized() const;   // 0x0000000144ED6B80
 
   int ByteSize() const;   // 0x0000000144ED6B90
   bool MergePartialFromCodedStream(
@@ -264,11 +264,11 @@ class RoleState : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144ED73E0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144ED76B0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144D754D0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144ED79E0
+  void SharedDtor();   // 0x0000000144ED7A50
+  void SetCachedSize(int size) const;   // 0x0000000144ED7AB0
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144ED7AD0
 

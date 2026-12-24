@@ -67,9 +67,9 @@ inline bool AttributeFilter_Operation_Parse(
 class Variant : public ::google::protobuf::Message {
  public:
   Variant();   // 0x0000000144BBAFB0
-  virtual ~Variant();
+  virtual ~Variant();   // 0x0000000144BBB000
 
-  Variant(const Variant& from);
+  Variant(const Variant& from);   // 0x0000000144BBB050
 
   inline Variant& operator=(const Variant& from) {
     CopyFrom(from);
@@ -91,13 +91,13 @@ class Variant : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  Variant* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  Variant* New() const;   // 0x0000000144BBB290
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BBB2E0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BBB340
   void CopyFrom(const Variant& from);
   void MergeFrom(const Variant& from);
   void Clear();   // 0x0000000144BBB790
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000144BBB930
 
   int ByteSize() const;   // 0x0000000144BBB990
   bool MergePartialFromCodedStream(
@@ -105,13 +105,13 @@ class Variant : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144BBC070
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144BBC250
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144BBF610
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144BBC470
+  void SharedDtor();   // 0x0000000144BBC530
+  void SetCachedSize(int size) const;   // 0x0000000144BBC6D0
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144BBC6F0
 
   // nested types ----------------------------------------------------
 
@@ -247,10 +247,10 @@ class Variant : public ::google::protobuf::Message {
 
 class Attribute : public ::google::protobuf::Message {
  public:
-  Attribute();
-  virtual ~Attribute();
+  Attribute();   // 0x0000000144BBC780
+  virtual ~Attribute();   // 0x0000000144BBC7D0
 
-  Attribute(const Attribute& from);
+  Attribute(const Attribute& from);   // 0x0000000144BBC820
 
   inline Attribute& operator=(const Attribute& from) {
     CopyFrom(from);
@@ -273,7 +273,7 @@ class Attribute : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   Attribute* New() const;   // 0x0000000144BBC9B0
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BBCA00
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BBCA60
   void CopyFrom(const Attribute& from);
   void MergeFrom(const Attribute& from);
@@ -286,11 +286,11 @@ class Attribute : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144BBD0F0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144BBD1A0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144BBF5D0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144BBD260
+  void SharedDtor();   // 0x0000000144BBD2C0
+  void SetCachedSize(int size) const;   // 0x0000000144BBD370
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144BBD390
 
@@ -343,10 +343,10 @@ class Attribute : public ::google::protobuf::Message {
 
 class AttributeFilter : public ::google::protobuf::Message {
  public:
-  AttributeFilter();
-  virtual ~AttributeFilter();
+  AttributeFilter();   // 0x0000000144BBD420
+  virtual ~AttributeFilter();   // 0x0000000144BBD480
 
-  AttributeFilter(const AttributeFilter& from);
+  AttributeFilter(const AttributeFilter& from);   // 0x0000000144BBD4E0
 
   inline AttributeFilter& operator=(const AttributeFilter& from) {
     CopyFrom(from);
@@ -369,24 +369,24 @@ class AttributeFilter : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   AttributeFilter* New() const;   // 0x0000000144BBD690
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BBD6E0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BBD740
   void CopyFrom(const AttributeFilter& from);
   void MergeFrom(const AttributeFilter& from);
-  void Clear();   // 0x0000000143BCD5E0
+  void Clear();   // 0x0000000144BBDA00
   bool IsInitialized() const;   // 0x0000000144BBDA60
 
   int ByteSize() const;   // 0x0000000144BBDAC0
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144BBDBD0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144C00DB0
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144BBDD80
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144BBDE40
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144BBF5F0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144BBDF10
+  void SharedDtor();   // 0x0000000144BBDF60
+  void SetCachedSize(int size) const;   // 0x0000000144BBDF80
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144BBDFA0
 

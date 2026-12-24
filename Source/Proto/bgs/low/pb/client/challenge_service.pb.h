@@ -45,10 +45,10 @@ class ChallengeExternalResult;
 
 class ChallengeExternalRequest : public ::google::protobuf::Message {
  public:
-  ChallengeExternalRequest();
-  virtual ~ChallengeExternalRequest();
+  ChallengeExternalRequest();   // 0x0000000144EF8ED0
+  virtual ~ChallengeExternalRequest();   // 0x0000000144EF8F20
 
-  ChallengeExternalRequest(const ChallengeExternalRequest& from);
+  ChallengeExternalRequest(const ChallengeExternalRequest& from);   // 0x0000000144EF8F70
 
   inline ChallengeExternalRequest& operator=(const ChallengeExternalRequest& from) {
     CopyFrom(from);
@@ -70,27 +70,27 @@ class ChallengeExternalRequest : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ChallengeExternalRequest* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  ChallengeExternalRequest* New() const;   // 0x0000000144EF9120
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EF9170
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EF91D0
   void CopyFrom(const ChallengeExternalRequest& from);
   void MergeFrom(const ChallengeExternalRequest& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144EF94D0
+  bool IsInitialized() const;   // 0x0000000144EF95C0
 
-  int ByteSize() const;   // 0x0000000144E84140
+  int ByteSize() const;   // 0x0000000144EF95D0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144E84250
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144EF96E0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144E844A0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144E84570
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144EF9930
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144EF9A00
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144EFB1C0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144EF9AF0
+  void SharedDtor();   // 0x0000000144EF9B60
+  void SetCachedSize(int size) const;   // 0x0000000144EF9C50
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144EF9C70
 
   // nested types ----------------------------------------------------
 
@@ -159,10 +159,10 @@ class ChallengeExternalRequest : public ::google::protobuf::Message {
 
 class ChallengeExternalResult : public ::google::protobuf::Message {
  public:
-  ChallengeExternalResult();
+  ChallengeExternalResult();   // 0x0000000144EF9CE0
   virtual ~ChallengeExternalResult();   // 0x0000000144EF9D30
 
-  ChallengeExternalResult(const ChallengeExternalResult& from);
+  ChallengeExternalResult(const ChallengeExternalResult& from);   // 0x0000000144EF9D80
 
   inline ChallengeExternalResult& operator=(const ChallengeExternalResult& from) {
     CopyFrom(from);
@@ -185,24 +185,24 @@ class ChallengeExternalResult : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   ChallengeExternalResult* New() const;   // 0x0000000144EF9F10
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EF9F60
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EF9FC0
   void CopyFrom(const ChallengeExternalResult& from);
   void MergeFrom(const ChallengeExternalResult& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144EFA280
+  bool IsInitialized() const;   // 0x0000000144EFA310
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000144EFA320
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144FB0450
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144EFA3F0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144EFA5A0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144EFA650
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144EFB1E0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144EFA710
+  void SharedDtor();   // 0x0000000144EFA770
+  void SetCachedSize(int size) const;   // 0x0000000144EFA7D0
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144EFA7F0
 

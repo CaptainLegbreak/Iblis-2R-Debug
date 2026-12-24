@@ -432,10 +432,10 @@ inline bool LimitedTimeEventModifiers_Parse(
 
 class LimitedTimeEventStatus : public ::google::protobuf::Message {
  public:
-  LimitedTimeEventStatus();
-  virtual ~LimitedTimeEventStatus();
+  LimitedTimeEventStatus();   // 0x0000000145684E90
+  virtual ~LimitedTimeEventStatus();   // 0x0000000145684EF0
 
-  LimitedTimeEventStatus(const LimitedTimeEventStatus& from);
+  LimitedTimeEventStatus(const LimitedTimeEventStatus& from);   // 0x0000000145684F50
 
   inline LimitedTimeEventStatus& operator=(const LimitedTimeEventStatus& from) {
     CopyFrom(from);
@@ -458,24 +458,24 @@ class LimitedTimeEventStatus : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   LimitedTimeEventStatus* New() const;   // 0x0000000145685100
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000145685150
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001456851B0
   void CopyFrom(const LimitedTimeEventStatus& from);
   void MergeFrom(const LimitedTimeEventStatus& from);
-  void Clear();
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000145685470
+  bool IsInitialized() const;   // 0x00000001456854D0
 
   int ByteSize() const;   // 0x00000001456854E0
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x00000001456855F0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000145685770
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000145685830
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000145688B40
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000145685900
+  void SharedDtor();   // 0x0000000145685950
+  void SetCachedSize(int size) const;   // 0x0000000145685970
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000145685990
 
@@ -524,10 +524,10 @@ class LimitedTimeEventStatus : public ::google::protobuf::Message {
 
 class LimitedTimeEventModifier : public ::google::protobuf::Message {
  public:
-  LimitedTimeEventModifier();
-  virtual ~LimitedTimeEventModifier();
+  LimitedTimeEventModifier();   // 0x0000000145685A00
+  virtual ~LimitedTimeEventModifier();   // 0x0000000145685A50
 
-  LimitedTimeEventModifier(const LimitedTimeEventModifier& from);
+  LimitedTimeEventModifier(const LimitedTimeEventModifier& from);   // 0x0000000145685AA0
 
   inline LimitedTimeEventModifier& operator=(const LimitedTimeEventModifier& from) {
     CopyFrom(from);
@@ -555,27 +555,27 @@ class LimitedTimeEventModifier : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  LimitedTimeEventModifier* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  LimitedTimeEventModifier* New() const;   // 0x0000000145685C60
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000145685CB0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145685D10
   void CopyFrom(const LimitedTimeEventModifier& from);
   void MergeFrom(const LimitedTimeEventModifier& from);
-  void Clear();
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000145686010
+  bool IsInitialized() const;   // 0x0000000145686070
 
   int ByteSize() const;   // 0x0000000145686080
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000145686190
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001456863A0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000145686470
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000145688B20
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000145686560
+  void SharedDtor();   // 0x00000001456865B0
+  void SetCachedSize(int size) const;   // 0x00000001456865F0
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000145686610
 
   // nested types ----------------------------------------------------
 
@@ -638,10 +638,10 @@ class LimitedTimeEventModifier : public ::google::protobuf::Message {
 
 class LimitedTimeEventIntegerParam : public ::google::protobuf::Message {
  public:
-  LimitedTimeEventIntegerParam();
-  virtual ~LimitedTimeEventIntegerParam();
+  LimitedTimeEventIntegerParam();   // 0x0000000145686740
+  virtual ~LimitedTimeEventIntegerParam();   // 0x0000000145686790
 
-  LimitedTimeEventIntegerParam(const LimitedTimeEventIntegerParam& from);
+  LimitedTimeEventIntegerParam(const LimitedTimeEventIntegerParam& from);   // 0x00000001456867E0
 
   inline LimitedTimeEventIntegerParam& operator=(const LimitedTimeEventIntegerParam& from) {
     CopyFrom(from);
@@ -664,24 +664,24 @@ class LimitedTimeEventIntegerParam : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   LimitedTimeEventIntegerParam* New() const;   // 0x0000000145686970
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001456869C0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145686A20
   void CopyFrom(const LimitedTimeEventIntegerParam& from);
   void MergeFrom(const LimitedTimeEventIntegerParam& from);
-  void Clear();   // 0x0000000144BFBE50
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000145686CE0
+  bool IsInitialized() const;   // 0x0000000145686D60
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000145686D70
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000145686E50
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000145686FB0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000145687060
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000145688B00
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000145687120
+  void SharedDtor();   // 0x0000000145687180
+  void SetCachedSize(int size) const;   // 0x00000001456871A0
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001456871C0
 

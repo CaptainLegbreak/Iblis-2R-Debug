@@ -44,9 +44,9 @@ class UserData;
 class UserData : public ::google::protobuf::Message {
  public:
   UserData();   // 0x0000000143C25B30
-  virtual ~UserData();
+  virtual ~UserData();   // 0x0000000143C25B80
 
-  UserData(const UserData& from);
+  UserData(const UserData& from);   // 0x0000000143C25BD0
 
   inline UserData& operator=(const UserData& from) {
     CopyFrom(from);
@@ -69,12 +69,12 @@ class UserData : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   UserData* New() const;   // 0x0000000143C25DD0
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C25E20
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C25E80
   void CopyFrom(const UserData& from);
   void MergeFrom(const UserData& from);
   void Clear();   // 0x0000000143C26210
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000143C26340
 
   int ByteSize() const;   // 0x0000000143C26350
   bool MergePartialFromCodedStream(
@@ -82,11 +82,11 @@ class UserData : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C268E0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C26A40
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD9A0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C26BC0
+  void SharedDtor();   // 0x0000000143C26C50
+  void SetCachedSize(int size) const;   // 0x0000000143C26D40
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C26D60
 

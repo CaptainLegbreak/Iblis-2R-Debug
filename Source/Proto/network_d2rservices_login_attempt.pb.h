@@ -45,10 +45,10 @@ class D2RServicesLoginAttempt;
 
 class D2RServicesLoginAttempt : public ::google::protobuf::Message {
  public:
-  D2RServicesLoginAttempt();
-  virtual ~D2RServicesLoginAttempt();
+  D2RServicesLoginAttempt();   // 0x0000000143BE0820
+  virtual ~D2RServicesLoginAttempt();   // 0x0000000143BE0870
 
-  D2RServicesLoginAttempt(const D2RServicesLoginAttempt& from);
+  D2RServicesLoginAttempt(const D2RServicesLoginAttempt& from);   // 0x0000000143BE08C0
 
   inline D2RServicesLoginAttempt& operator=(const D2RServicesLoginAttempt& from) {
     CopyFrom(from);
@@ -71,12 +71,12 @@ class D2RServicesLoginAttempt : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   D2RServicesLoginAttempt* New() const;   // 0x0000000143BE0A80
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BE0AD0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BE0B30
   void CopyFrom(const D2RServicesLoginAttempt& from);
   void MergeFrom(const D2RServicesLoginAttempt& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000143BE0E70
+  bool IsInitialized() const;   // 0x0000000143BE0F30
 
   int ByteSize() const;   // 0x0000000143BE0F40
   bool MergePartialFromCodedStream(
@@ -84,11 +84,11 @@ class D2RServicesLoginAttempt : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143BE12C0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143BE13C0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BE1C00
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143BE14E0
+  void SharedDtor();   // 0x0000000143BE1550
+  void SetCachedSize(int size) const;   // 0x0000000143BE15C0
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143BE15E0
 

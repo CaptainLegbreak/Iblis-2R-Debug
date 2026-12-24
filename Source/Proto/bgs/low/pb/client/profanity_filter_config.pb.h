@@ -44,10 +44,10 @@ class WordFilters;
 
 class WordFilter : public ::google::protobuf::Message {
  public:
-  WordFilter();
-  virtual ~WordFilter();
+  WordFilter();   // 0x0000000144E65E60
+  virtual ~WordFilter();   // 0x0000000144E65EB0
 
-  WordFilter(const WordFilter& from);
+  WordFilter(const WordFilter& from);   // 0x0000000144E65F00
 
   inline WordFilter& operator=(const WordFilter& from) {
     CopyFrom(from);
@@ -69,27 +69,27 @@ class WordFilter : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  WordFilter* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  WordFilter* New() const;   // 0x0000000144E66090
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E660E0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E66140
   void CopyFrom(const WordFilter& from);
   void MergeFrom(const WordFilter& from);
   void Clear();   // 0x0000000144E66400
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000144E664C0
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000144E664F0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144E665D0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144E667C0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144E66870
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144E68410
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144E66930
+  void SharedDtor();   // 0x0000000144E66990
+  void SetCachedSize(int size) const;   // 0x0000000144E66A40
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144E66A60
 
   // nested types ----------------------------------------------------
 
@@ -143,10 +143,10 @@ class WordFilter : public ::google::protobuf::Message {
 
 class WordFilters : public ::google::protobuf::Message {
  public:
-  WordFilters();
-  virtual ~WordFilters();
+  WordFilters();   // 0x0000000144E66AD0
+  virtual ~WordFilters();   // 0x0000000144E66B30
 
-  WordFilters(const WordFilters& from);
+  WordFilters(const WordFilters& from);   // 0x0000000144E66B90
 
   inline WordFilters& operator=(const WordFilters& from) {
     CopyFrom(from);
@@ -169,24 +169,24 @@ class WordFilters : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   WordFilters* New() const;   // 0x0000000144E66D20
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E66D70
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E66DD0
   void CopyFrom(const WordFilters& from);
   void MergeFrom(const WordFilters& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144E67040
+  bool IsInitialized() const;   // 0x0000000144E67090
 
   int ByteSize() const;   // 0x0000000144E670D0
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144E671A0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144E672B0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144E67340
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144E68430
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144E673E0
+  void SharedDtor();   // 0x0000000144E67420
+  void SetCachedSize(int size) const;   // 0x0000000144E67440
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144E67460
 

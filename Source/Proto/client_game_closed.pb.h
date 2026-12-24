@@ -57,10 +57,10 @@ class GameClientClosed_ClosingContext;
 
 class GameClientClosed_ClosingContext : public ::google::protobuf::Message {
  public:
-  GameClientClosed_ClosingContext();
-  virtual ~GameClientClosed_ClosingContext();
+  GameClientClosed_ClosingContext();   // 0x0000000143BC7A30
+  virtual ~GameClientClosed_ClosingContext();   // 0x0000000143BC7A80
 
-  GameClientClosed_ClosingContext(const GameClientClosed_ClosingContext& from);
+  GameClientClosed_ClosingContext(const GameClientClosed_ClosingContext& from);   // 0x0000000143BC7AD0
 
   inline GameClientClosed_ClosingContext& operator=(const GameClientClosed_ClosingContext& from) {
     CopyFrom(from);
@@ -82,27 +82,27 @@ class GameClientClosed_ClosingContext : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  GameClientClosed_ClosingContext* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  GameClientClosed_ClosingContext* New() const;   // 0x0000000143BC7C80
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BC7CD0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BC7D30
   void CopyFrom(const GameClientClosed_ClosingContext& from);
   void MergeFrom(const GameClientClosed_ClosingContext& from);
   void Clear();   // 0x0000000143BC8030
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000143BC8100
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000143BC8110
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000143BC8220
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143BC8440
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143BC8510
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD8A0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143BC8600
+  void SharedDtor();   // 0x0000000143BC8670
+  void SetCachedSize(int size) const;   // 0x0000000143BC86D0
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143BC86F0
 
   // nested types ----------------------------------------------------
 
@@ -161,10 +161,10 @@ class GameClientClosed_ClosingContext : public ::google::protobuf::Message {
 
 class GameClientClosed : public ::google::protobuf::Message {
  public:
-  GameClientClosed();
+  GameClientClosed();   // 0x0000000143BC8760
   virtual ~GameClientClosed();   // 0x0000000143BC87B0
 
-  GameClientClosed(const GameClientClosed& from);
+  GameClientClosed(const GameClientClosed& from);   // 0x0000000143BC8800
 
   inline GameClientClosed& operator=(const GameClientClosed& from) {
     CopyFrom(from);
@@ -187,12 +187,12 @@ class GameClientClosed : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   GameClientClosed* New() const;   // 0x0000000143BC8AB0
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BC8B00
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BC8B60
   void CopyFrom(const GameClientClosed& from);
   void MergeFrom(const GameClientClosed& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000143BC91F0
+  bool IsInitialized() const;   // 0x0000000143BC94A0
 
   int ByteSize() const;   // 0x0000000143BC94B0
   bool MergePartialFromCodedStream(
@@ -200,11 +200,11 @@ class GameClientClosed : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143BC9D40
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143BC9FE0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD880
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143BCA2C0
+  void SharedDtor();   // 0x0000000143BCA3B0
+  void SetCachedSize(int size) const;   // 0x0000000143BCA830
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143BCA850
 

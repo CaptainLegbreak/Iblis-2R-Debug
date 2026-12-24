@@ -43,10 +43,10 @@ class CpuDetails;
 
 class CpuDetails : public ::google::protobuf::Message {
  public:
-  CpuDetails();
-  virtual ~CpuDetails();
+  CpuDetails();   // 0x0000000143C3D5A0
+  virtual ~CpuDetails();   // 0x0000000143C3D5F0
 
-  CpuDetails(const CpuDetails& from);
+  CpuDetails(const CpuDetails& from);   // 0x0000000143C3D640
 
   inline CpuDetails& operator=(const CpuDetails& from) {
     CopyFrom(from);
@@ -69,12 +69,12 @@ class CpuDetails : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   CpuDetails* New() const;   // 0x0000000143C3D820
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C3D870
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C3D8D0
   void CopyFrom(const CpuDetails& from);
   void MergeFrom(const CpuDetails& from);
   void Clear();   // 0x0000000143C3DC30
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000143C3DD30
 
   int ByteSize() const;   // 0x0000000143C3DD40
   bool MergePartialFromCodedStream(
@@ -84,9 +84,9 @@ class CpuDetails : public ::google::protobuf::Message {
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C3E320
   int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C3E470
+  void SharedDtor();   // 0x0000000143C3E4F0
+  void SetCachedSize(int size) const;   // 0x0000000143C3E5A0
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C3E5C0
 

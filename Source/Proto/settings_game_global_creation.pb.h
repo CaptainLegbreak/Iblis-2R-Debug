@@ -43,10 +43,10 @@ class GlobalGameCreationSettings;
 
 class GlobalGameCreationSettings : public ::google::protobuf::Message {
  public:
-  GlobalGameCreationSettings();
-  virtual ~GlobalGameCreationSettings();
+  GlobalGameCreationSettings();   // 0x0000000143C326A0
+  virtual ~GlobalGameCreationSettings();   // 0x0000000143C326F0
 
-  GlobalGameCreationSettings(const GlobalGameCreationSettings& from);
+  GlobalGameCreationSettings(const GlobalGameCreationSettings& from);   // 0x0000000143C32740
 
   inline GlobalGameCreationSettings& operator=(const GlobalGameCreationSettings& from) {
     CopyFrom(from);
@@ -68,27 +68,27 @@ class GlobalGameCreationSettings : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  GlobalGameCreationSettings* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001426988A0
+  GlobalGameCreationSettings* New() const;   // 0x0000000143C328B0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C32900
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C32960
   void CopyFrom(const GlobalGameCreationSettings& from);
   void MergeFrom(const GlobalGameCreationSettings& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000143C32BF0
+  bool IsInitialized() const;   // 0x0000000143C32C60
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000143C32C70
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000143C32D20
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C32E60
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C32EE0
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD8E0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C32F70
+  void SharedDtor();   // 0x0000000143C32FC0
+  void SetCachedSize(int size) const;   // 0x0000000143C33020
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C33040
 
   // nested types ----------------------------------------------------
 

@@ -70,10 +70,10 @@ inline bool ItemDetails_Container_Parse(
 
 class ItemDetails : public ::google::protobuf::Message {
  public:
-  ItemDetails();
-  virtual ~ItemDetails();
+  ItemDetails();   // 0x0000000143BF9230
+  virtual ~ItemDetails();   // 0x0000000143BF92B0
 
-  ItemDetails(const ItemDetails& from);
+  ItemDetails(const ItemDetails& from);   // 0x0000000143BF9330
 
   inline ItemDetails& operator=(const ItemDetails& from) {
     CopyFrom(from);
@@ -95,13 +95,13 @@ class ItemDetails : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ItemDetails* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  ItemDetails* New() const;   // 0x0000000143BF97B0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BF9800
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BF9860
   void CopyFrom(const ItemDetails& from);
   void MergeFrom(const ItemDetails& from);
   void Clear();   // 0x0000000143BFA030
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000143BFA2E0
 
   int ByteSize() const;   // 0x0000000143BFA2F0
   bool MergePartialFromCodedStream(
@@ -109,13 +109,13 @@ class ItemDetails : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143BFB640
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143BFBB90
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BFDFB0
   private:
   void SharedCtor();   // 0x0000000143BFC170
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedDtor();   // 0x0000000143BFC2D0
+  void SetCachedSize(int size) const;   // 0x0000000143BFC330
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143BFC350
 
   // nested types ----------------------------------------------------
 

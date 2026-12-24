@@ -45,10 +45,10 @@ class BGSDisconnect;
 
 class BGSDisconnect : public ::google::protobuf::Message {
  public:
-  BGSDisconnect();
-  virtual ~BGSDisconnect();
+  BGSDisconnect();   // 0x0000000143BD9340
+  virtual ~BGSDisconnect();   // 0x0000000143BD9390
 
-  BGSDisconnect(const BGSDisconnect& from);
+  BGSDisconnect(const BGSDisconnect& from);   // 0x0000000143BD93E0
 
   inline BGSDisconnect& operator=(const BGSDisconnect& from) {
     CopyFrom(from);
@@ -70,27 +70,27 @@ class BGSDisconnect : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  BGSDisconnect* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  BGSDisconnect* New() const;   // 0x0000000143BD9590
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BD95E0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BD9640
   void CopyFrom(const BGSDisconnect& from);
   void MergeFrom(const BGSDisconnect& from);
-  void Clear();
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000143BD9950
+  bool IsInitialized() const;   // 0x0000000143BD9A10
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000143BD9A20
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000143BD9B30
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143BD9D00
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143BD9DD0
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BDA580
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143BD9EC0
+  void SharedDtor();   // 0x0000000143BD9F20
+  void SetCachedSize(int size) const;   // 0x0000000143BD9F90
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143BD9FB0
 
   // nested types ----------------------------------------------------
 

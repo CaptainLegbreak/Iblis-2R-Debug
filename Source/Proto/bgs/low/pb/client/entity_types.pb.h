@@ -45,9 +45,9 @@ class Identity;
 class EntityId : public ::google::protobuf::Message {
  public:
   EntityId();   // 0x0000000144BFB8B0
-  virtual ~EntityId();
+  virtual ~EntityId();   // 0x0000000144BFB900
 
-  EntityId(const EntityId& from);
+  EntityId(const EntityId& from);   // 0x0000000144BFB950
 
   inline EntityId& operator=(const EntityId& from) {
     CopyFrom(from);
@@ -69,27 +69,27 @@ class EntityId : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  EntityId* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  EntityId* New() const;   // 0x0000000144BFBAE0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BFBB30
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BFBB90
   void CopyFrom(const EntityId& from);
   void MergeFrom(const EntityId& from);
   void Clear();   // 0x0000000144BFBE50
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000144BFBED0
 
   int ByteSize() const;   // 0x0000000144BFBF00
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144BFBFC0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144BFC120
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144BFC1D0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144B848B0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144BFC290
+  void SharedDtor();   // 0x0000000144BFC2F0
+  void SetCachedSize(int size) const;   // 0x0000000144BFC310
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144BFC330
 
   // nested types ----------------------------------------------------
 
@@ -133,10 +133,10 @@ class EntityId : public ::google::protobuf::Message {
 
 class Identity : public ::google::protobuf::Message {
  public:
-  Identity();
-  virtual ~Identity();
+  Identity();   // 0x0000000144BFC3A0
+  virtual ~Identity();   // 0x0000000144BFC3F0
 
-  Identity(const Identity& from);
+  Identity(const Identity& from);   // 0x0000000144BFC440
 
   inline Identity& operator=(const Identity& from) {
     CopyFrom(from);
@@ -159,11 +159,11 @@ class Identity : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   Identity* New() const;   // 0x0000000144BFC5D0
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BFC620
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BFC680
   void CopyFrom(const Identity& from);
   void MergeFrom(const Identity& from);
-  void Clear();   // 0x0000000143BCD5E0
+  void Clear();   // 0x0000000144BFC970
   bool IsInitialized() const;   // 0x0000000144BFCA20
 
   int ByteSize() const;   // 0x0000000144BFCAB0
@@ -172,11 +172,11 @@ class Identity : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144BFCCE0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144BFCD90
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144BFD8E0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144BFCE50
+  void SharedDtor();   // 0x0000000144BFCEB0
+  void SetCachedSize(int size) const;   // 0x0000000144BFCF60
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144BFCF80
 

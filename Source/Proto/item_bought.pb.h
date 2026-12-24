@@ -47,10 +47,10 @@ class ItemBought;
 
 class ItemBought : public ::google::protobuf::Message {
  public:
-  ItemBought();
-  virtual ~ItemBought();
+  ItemBought();   // 0x0000000143C02E10
+  virtual ~ItemBought();   // 0x0000000143C02E60
 
-  ItemBought(const ItemBought& from);
+  ItemBought(const ItemBought& from);   // 0x0000000143C02EB0
 
   inline ItemBought& operator=(const ItemBought& from) {
     CopyFrom(from);
@@ -72,27 +72,27 @@ class ItemBought : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ItemBought* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  ItemBought* New() const;   // 0x0000000143C03090
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C030E0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C03140
   void CopyFrom(const ItemBought& from);
   void MergeFrom(const ItemBought& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000143C034E0
+  bool IsInitialized() const;   // 0x0000000143C03600
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000143C03610
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000143C03770
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C03A10
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C03B40
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143C04500
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C03C90
+  void SharedDtor();   // 0x0000000143C03D10
+  void SetCachedSize(int size) const;   // 0x0000000143C03E10
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C03E30
 
   // nested types ----------------------------------------------------
 

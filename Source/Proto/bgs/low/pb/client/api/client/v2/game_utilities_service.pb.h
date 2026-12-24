@@ -49,10 +49,10 @@ class GetAllValuesForAttributeResponse;
 
 class ProcessTaskRequest : public ::google::protobuf::Message {
  public:
-  ProcessTaskRequest();
-  virtual ~ProcessTaskRequest();
+  ProcessTaskRequest();   // 0x0000000144C03020
+  virtual ~ProcessTaskRequest();   // 0x0000000144C03090
 
-  ProcessTaskRequest(const ProcessTaskRequest& from);
+  ProcessTaskRequest(const ProcessTaskRequest& from);   // 0x0000000144C03100
 
   inline ProcessTaskRequest& operator=(const ProcessTaskRequest& from) {
     CopyFrom(from);
@@ -74,27 +74,27 @@ class ProcessTaskRequest : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ProcessTaskRequest* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  ProcessTaskRequest* New() const;   // 0x0000000144C032C0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C03310
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C03370
   void CopyFrom(const ProcessTaskRequest& from);
   void MergeFrom(const ProcessTaskRequest& from);
-  void Clear();
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144C03610
+  bool IsInitialized() const;   // 0x0000000144C03680
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000144C03690
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144C037B0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144BA5310
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144C03940
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144C03A20
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144C07000
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144C03B10
+  void SharedDtor();   // 0x0000000144C03B50
+  void SetCachedSize(int size) const;   // 0x0000000144C03B70
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144C03B90
 
   // nested types ----------------------------------------------------
 
@@ -144,10 +144,10 @@ class ProcessTaskRequest : public ::google::protobuf::Message {
 
 class ProcessTaskResponse : public ::google::protobuf::Message {
  public:
-  ProcessTaskResponse();
-  virtual ~ProcessTaskResponse();
+  ProcessTaskResponse();   // 0x0000000144C03C00
+  virtual ~ProcessTaskResponse();   // 0x0000000144C03C60
 
-  ProcessTaskResponse(const ProcessTaskResponse& from);
+  ProcessTaskResponse(const ProcessTaskResponse& from);   // 0x0000000144C03CC0
 
   inline ProcessTaskResponse& operator=(const ProcessTaskResponse& from) {
     CopyFrom(from);
@@ -169,27 +169,27 @@ class ProcessTaskResponse : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ProcessTaskResponse* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  ProcessTaskResponse* New() const;   // 0x0000000144C03E50
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C03EA0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C03F00
   void CopyFrom(const ProcessTaskResponse& from);
   void MergeFrom(const ProcessTaskResponse& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144C04170
+  bool IsInitialized() const;   // 0x0000000144C041C0
 
-  int ByteSize() const;   // 0x0000000144C6A0D0
+  int ByteSize() const;   // 0x0000000144C041D0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144C6A1A0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144C042A0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144C6A340
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144C043B0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144C04440
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144C07020
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144C044E0
+  void SharedDtor();   // 0x0000000144C04520
+  void SetCachedSize(int size) const;   // 0x0000000144C04540
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144C04560
 
   // nested types ----------------------------------------------------
 
@@ -226,10 +226,10 @@ class ProcessTaskResponse : public ::google::protobuf::Message {
 
 class GetAllValuesForAttributeRequest : public ::google::protobuf::Message {
  public:
-  GetAllValuesForAttributeRequest();
-  virtual ~GetAllValuesForAttributeRequest();
+  GetAllValuesForAttributeRequest();   // 0x0000000144C045D0
+  virtual ~GetAllValuesForAttributeRequest();   // 0x0000000144C04620
 
-  GetAllValuesForAttributeRequest(const GetAllValuesForAttributeRequest& from);
+  GetAllValuesForAttributeRequest(const GetAllValuesForAttributeRequest& from);   // 0x0000000144C04670
 
   inline GetAllValuesForAttributeRequest& operator=(const GetAllValuesForAttributeRequest& from) {
     CopyFrom(from);
@@ -251,27 +251,27 @@ class GetAllValuesForAttributeRequest : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  GetAllValuesForAttributeRequest* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  GetAllValuesForAttributeRequest* New() const;   // 0x0000000144C047E0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C04830
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C04890
   void CopyFrom(const GetAllValuesForAttributeRequest& from);
   void MergeFrom(const GetAllValuesForAttributeRequest& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144C04B20
+  bool IsInitialized() const;   // 0x0000000144C04B90
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000144C04BA0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144C04C50
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144C04D90
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144C04E10
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144C06FC0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144C04EA0
+  void SharedDtor();   // 0x0000000144C04EF0
+  void SetCachedSize(int size) const;   // 0x0000000144C04F50
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144C04F70
 
   // nested types ----------------------------------------------------
 
@@ -310,10 +310,10 @@ class GetAllValuesForAttributeRequest : public ::google::protobuf::Message {
 
 class GetAllValuesForAttributeResponse : public ::google::protobuf::Message {
  public:
-  GetAllValuesForAttributeResponse();
-  virtual ~GetAllValuesForAttributeResponse();
+  GetAllValuesForAttributeResponse();   // 0x0000000144C04FE0
+  virtual ~GetAllValuesForAttributeResponse();   // 0x0000000144C05040
 
-  GetAllValuesForAttributeResponse(const GetAllValuesForAttributeResponse& from);
+  GetAllValuesForAttributeResponse(const GetAllValuesForAttributeResponse& from);   // 0x0000000144C050A0
 
   inline GetAllValuesForAttributeResponse& operator=(const GetAllValuesForAttributeResponse& from) {
     CopyFrom(from);
@@ -336,24 +336,24 @@ class GetAllValuesForAttributeResponse : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   GetAllValuesForAttributeResponse* New() const;   // 0x0000000144C05230
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C05280
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C052E0
   void CopyFrom(const GetAllValuesForAttributeResponse& from);
   void MergeFrom(const GetAllValuesForAttributeResponse& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144C05550
+  bool IsInitialized() const;   // 0x0000000144C055A0
 
   int ByteSize() const;   // 0x0000000144C055B0
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144C05680
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144C05790
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144C05820
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144C06FE0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144C058C0
+  void SharedDtor();   // 0x0000000144C05900
+  void SetCachedSize(int size) const;   // 0x0000000144C05920
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144C05940
 

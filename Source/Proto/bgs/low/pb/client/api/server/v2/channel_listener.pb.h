@@ -51,10 +51,10 @@ class MemberRoleChangedNotification;
 
 class ChannelStateChangedNotification : public ::google::protobuf::Message {
  public:
-  ChannelStateChangedNotification();
-  virtual ~ChannelStateChangedNotification();
+  ChannelStateChangedNotification();   // 0x0000000144E1EF70
+  virtual ~ChannelStateChangedNotification();   // 0x0000000144E1EFC0
 
-  ChannelStateChangedNotification(const ChannelStateChangedNotification& from);
+  ChannelStateChangedNotification(const ChannelStateChangedNotification& from);   // 0x0000000144E1F010
 
   inline ChannelStateChangedNotification& operator=(const ChannelStateChangedNotification& from) {
     CopyFrom(from);
@@ -76,27 +76,27 @@ class ChannelStateChangedNotification : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ChannelStateChangedNotification* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  ChannelStateChangedNotification* New() const;   // 0x0000000144E1F1C0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E1F210
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E1F270
   void CopyFrom(const ChannelStateChangedNotification& from);
   void MergeFrom(const ChannelStateChangedNotification& from);
-  void Clear();
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144E1F5B0
+  bool IsInitialized() const;   // 0x0000000144E1F690
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000144E1F720
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144E1F830
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144E1F9F0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144E1FAC0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144E25FB0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144E1FBB0
+  void SharedDtor();   // 0x0000000144E1FC10
+  void SetCachedSize(int size) const;   // 0x0000000144E1FD10
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144E1FD30
 
   // nested types ----------------------------------------------------
 
@@ -156,10 +156,10 @@ class ChannelStateChangedNotification : public ::google::protobuf::Message {
 
 class MemberAddedNotification : public ::google::protobuf::Message {
  public:
-  MemberAddedNotification();
-  virtual ~MemberAddedNotification();
+  MemberAddedNotification();   // 0x0000000144E1FDD0
+  virtual ~MemberAddedNotification();   // 0x0000000144E1FE30
 
-  MemberAddedNotification(const MemberAddedNotification& from);
+  MemberAddedNotification(const MemberAddedNotification& from);   // 0x0000000144E1FE90
 
   inline MemberAddedNotification& operator=(const MemberAddedNotification& from) {
     CopyFrom(from);
@@ -181,27 +181,27 @@ class MemberAddedNotification : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  MemberAddedNotification* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  MemberAddedNotification* New() const;   // 0x0000000144E20050
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E200A0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E20100
   void CopyFrom(const MemberAddedNotification& from);
   void MergeFrom(const MemberAddedNotification& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144E20420
+  bool IsInitialized() const;   // 0x0000000144E204E0
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000144E20590
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144E206D0
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144E208A0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144E20990
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144E25FD0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144E20AA0
+  void SharedDtor();   // 0x0000000144E20B00
+  void SetCachedSize(int size) const;   // 0x0000000144E20BB0
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144E20BD0
 
   // nested types ----------------------------------------------------
 
@@ -262,10 +262,10 @@ class MemberAddedNotification : public ::google::protobuf::Message {
 
 class MemberRemovedNotification : public ::google::protobuf::Message {
  public:
-  MemberRemovedNotification();
-  virtual ~MemberRemovedNotification();
+  MemberRemovedNotification();   // 0x0000000144E20C60
+  virtual ~MemberRemovedNotification();   // 0x0000000144E20CD0
 
-  MemberRemovedNotification(const MemberRemovedNotification& from);
+  MemberRemovedNotification(const MemberRemovedNotification& from);   // 0x0000000144E20D40
 
   inline MemberRemovedNotification& operator=(const MemberRemovedNotification& from) {
     CopyFrom(from);
@@ -288,7 +288,7 @@ class MemberRemovedNotification : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   MemberRemovedNotification* New() const;   // 0x0000000144E20F50
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E20FA0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E21000
   void CopyFrom(const MemberRemovedNotification& from);
   void MergeFrom(const MemberRemovedNotification& from);
@@ -301,11 +301,11 @@ class MemberRemovedNotification : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144E219F0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144E21B50
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144E25FF0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144E21CD0
+  void SharedDtor();   // 0x0000000144E21D30
+  void SetCachedSize(int size) const;   // 0x0000000144E21DE0
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144E21E00
 
@@ -391,10 +391,10 @@ class MemberRemovedNotification : public ::google::protobuf::Message {
 
 class MemberStateChangedNotification : public ::google::protobuf::Message {
  public:
-  MemberStateChangedNotification();
-  virtual ~MemberStateChangedNotification();
+  MemberStateChangedNotification();   // 0x0000000144E21E90
+  virtual ~MemberStateChangedNotification();   // 0x0000000144E21EF0
 
-  MemberStateChangedNotification(const MemberStateChangedNotification& from);
+  MemberStateChangedNotification(const MemberStateChangedNotification& from);   // 0x0000000144E21F50
 
   inline MemberStateChangedNotification& operator=(const MemberStateChangedNotification& from) {
     CopyFrom(from);
@@ -417,7 +417,7 @@ class MemberStateChangedNotification : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   MemberStateChangedNotification* New() const;   // 0x0000000144E22110
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E22160
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E221C0
   void CopyFrom(const MemberStateChangedNotification& from);
   void MergeFrom(const MemberStateChangedNotification& from);
@@ -430,11 +430,11 @@ class MemberStateChangedNotification : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144E22960
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144E22A50
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144E26050
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144E22B60
+  void SharedDtor();   // 0x0000000144E22BC0
+  void SetCachedSize(int size) const;   // 0x0000000144E22C70
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144E22C90
 
@@ -497,10 +497,10 @@ class MemberStateChangedNotification : public ::google::protobuf::Message {
 
 class MemberRoleChangedNotification : public ::google::protobuf::Message {
  public:
-  MemberRoleChangedNotification();
-  virtual ~MemberRoleChangedNotification();
+  MemberRoleChangedNotification();   // 0x0000000144E22D20
+  virtual ~MemberRoleChangedNotification();   // 0x0000000144E22D80
 
-  MemberRoleChangedNotification(const MemberRoleChangedNotification& from);
+  MemberRoleChangedNotification(const MemberRoleChangedNotification& from);   // 0x0000000144E22DE0
 
   inline MemberRoleChangedNotification& operator=(const MemberRoleChangedNotification& from) {
     CopyFrom(from);
@@ -523,11 +523,11 @@ class MemberRoleChangedNotification : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   MemberRoleChangedNotification* New() const;   // 0x0000000144E22FA0
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E22FF0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E23050
   void CopyFrom(const MemberRoleChangedNotification& from);
   void MergeFrom(const MemberRoleChangedNotification& from);
-  void Clear();   // 0x0000000143BCD5E0
+  void Clear();   // 0x0000000144E23370
   bool IsInitialized() const;   // 0x0000000144E23430
 
   int ByteSize() const;   // 0x0000000144E234E0
@@ -536,11 +536,11 @@ class MemberRoleChangedNotification : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144E237F0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144E238E0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144E26010
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144E239F0
+  void SharedDtor();   // 0x0000000144E23A50
+  void SetCachedSize(int size) const;   // 0x0000000144E23B00
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144E23B20
 

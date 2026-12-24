@@ -43,10 +43,10 @@ class GraphicsSettings;
 
 class GraphicsSettings : public ::google::protobuf::Message {
  public:
-  GraphicsSettings();
-  virtual ~GraphicsSettings();
+  GraphicsSettings();   // 0x0000000143C33C00
+  virtual ~GraphicsSettings();   // 0x0000000143C33C50
 
-  GraphicsSettings(const GraphicsSettings& from);
+  GraphicsSettings(const GraphicsSettings& from);   // 0x0000000143C33CA0
 
   inline GraphicsSettings& operator=(const GraphicsSettings& from) {
     CopyFrom(from);
@@ -69,12 +69,12 @@ class GraphicsSettings : public ::google::protobuf::Message {
   // implements Message ----------------------------------------------
 
   GraphicsSettings* New() const;   // 0x0000000143C340D0
-  void CopyFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C34120
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C34180
   void CopyFrom(const GraphicsSettings& from);
   void MergeFrom(const GraphicsSettings& from);
   void Clear();   // 0x0000000143C34990
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x0000000143C34BC0
 
   int ByteSize() const;   // 0x0000000143C34BD0
   bool MergePartialFromCodedStream(
@@ -82,11 +82,11 @@ class GraphicsSettings : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C35DD0
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C362F0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD920
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000143C368B0
+  void SharedDtor();   // 0x0000000143C36A30
+  void SetCachedSize(int size) const;   // 0x0000000143C36A50
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000143C36A70
 

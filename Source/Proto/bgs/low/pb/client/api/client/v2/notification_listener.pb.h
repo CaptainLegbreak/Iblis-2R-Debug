@@ -46,10 +46,10 @@ class NotificationReceivedNotification;
 
 class NotificationReceivedNotification : public ::google::protobuf::Message {
  public:
-  NotificationReceivedNotification();
-  virtual ~NotificationReceivedNotification();
+  NotificationReceivedNotification();   // 0x0000000144EDD620
+  virtual ~NotificationReceivedNotification();   // 0x0000000144EDD680
 
-  NotificationReceivedNotification(const NotificationReceivedNotification& from);
+  NotificationReceivedNotification(const NotificationReceivedNotification& from);   // 0x0000000144EDD6E0
 
   inline NotificationReceivedNotification& operator=(const NotificationReceivedNotification& from) {
     CopyFrom(from);
@@ -71,27 +71,27 @@ class NotificationReceivedNotification : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  NotificationReceivedNotification* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  NotificationReceivedNotification* New() const;   // 0x0000000144EDD870
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EDD8C0
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EDD920
   void CopyFrom(const NotificationReceivedNotification& from);
   void MergeFrom(const NotificationReceivedNotification& from);
-  void Clear();   // 0x0000000143BCD5E0
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144EDDB90
+  bool IsInitialized() const;   // 0x0000000144EDDBE0
 
-  int ByteSize() const;
+  int ByteSize() const;   // 0x0000000144EDDBF0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144EDDCC0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144EDDDD0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144EDDE60
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144EDEC70
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144EDDF00
+  void SharedDtor();   // 0x0000000144EDDF40
+  void SetCachedSize(int size) const;   // 0x0000000144EDDF60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144EDDF80
 
   // nested types ----------------------------------------------------
 

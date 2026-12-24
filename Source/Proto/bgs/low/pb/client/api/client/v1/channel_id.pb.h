@@ -44,10 +44,10 @@ class ChannelId;
 
 class ChannelId : public ::google::protobuf::Message {
  public:
-  ChannelId();
-  virtual ~ChannelId();
+  ChannelId();   // 0x0000000144E3BB70
+  virtual ~ChannelId();   // 0x0000000144E3BBC0
 
-  ChannelId(const ChannelId& from);
+  ChannelId(const ChannelId& from);   // 0x0000000144E3BC10
 
   inline ChannelId& operator=(const ChannelId& from) {
     CopyFrom(from);
@@ -69,13 +69,13 @@ class ChannelId : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ChannelId* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
+  ChannelId* New() const;   // 0x0000000144E3BDD0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E3BE20
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E3BE80
   void CopyFrom(const ChannelId& from);
   void MergeFrom(const ChannelId& from);
-  void Clear();
-  bool IsInitialized() const;
+  void Clear();   // 0x0000000144E3C1C0
+  bool IsInitialized() const;   // 0x0000000144E3C280
 
   int ByteSize() const;   // 0x0000000144E3C2E0
   bool MergePartialFromCodedStream(
@@ -83,13 +83,13 @@ class ChannelId : public ::google::protobuf::Message {
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144E3C650
   ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144E3C750
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000143BCD860
+  int GetCachedSize() const { return _cached_size_; }   // 0x0000000144E3CFA0
   private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedCtor();   // 0x0000000144E3C870
+  void SharedDtor();   // 0x0000000144E3C8E0
+  void SetCachedSize(int size) const;   // 0x0000000144E3C950
   public:
-  ::google::protobuf::Metadata GetMetadata() const;
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000144E3C970
 
   // nested types ----------------------------------------------------
 
