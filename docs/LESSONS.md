@@ -32,7 +32,13 @@ Add to this file when something new explains more than one function. One lesson,
   unit, `UnitGetMode` 0. An invented `return hUnit->eType;` matches nothing, and in the optimized build it moves code in every caller.
 - The two `hItem` checks in `sGetInvData` are only in Debug, next to a log call. A body with a debug-only part is written with it here.
 
+- **One name for several functions.** The Release linker merged functions with the same code, so a carried-over source calls one `DestroyHeld` for every member.
+  Debug keeps one per type. `match.py` says `DestroyHeld is marked 0x1403B6270 but the original uses 0x1403B62A0`: give each member its own type, with its own
+  destructor at the address the brief lists for that call (0x1403B6300, 0x1403AAF30).
+
 ## Asserts
+
+- A carried-over source that doesn't compile on an assert's name (`'m_pointer': undeclared identifier`): rename the member or parameter to what the assert says.
 
 - `D2_ASSERT(expr)` compares file, line and text. A wrong text is a wrong expression: copy it from the brief.
 - The text is before macro expansion of its argument: `DEBUG_MAGIC_TAG` stays a name, so define the macro, not the number.
