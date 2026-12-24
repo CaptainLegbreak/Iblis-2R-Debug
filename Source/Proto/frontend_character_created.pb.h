@@ -166,7 +166,7 @@ class CharacterCreated : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_frontend_5fcharacter_5fcreated_2eproto();
 
   void InitAsDefaultInstance();
-  static CharacterCreated* default_instance_;
+  static CharacterCreated* default_instance_;   // 0x000000014B89EA88
 };
 // ===================================================================
 

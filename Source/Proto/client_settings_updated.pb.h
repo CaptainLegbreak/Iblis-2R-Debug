@@ -164,7 +164,7 @@ class SettingsUpdated_SettingOption : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_client_5fsettings_5fupdated_2eproto();
 
   void InitAsDefaultInstance();
-  static SettingsUpdated_SettingOption* default_instance_;
+  static SettingsUpdated_SettingOption* default_instance_;   // 0x000000014B12A530
 };
 // -------------------------------------------------------------------
 
@@ -259,7 +259,7 @@ class SettingsUpdated : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_client_5fsettings_5fupdated_2eproto();
 
   void InitAsDefaultInstance();
-  static SettingsUpdated* default_instance_;
+  static SettingsUpdated* default_instance_;   // 0x000000014B12A538
 };
 // ===================================================================
 

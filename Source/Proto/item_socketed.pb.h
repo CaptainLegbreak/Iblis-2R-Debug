@@ -146,7 +146,7 @@ class ItemSocketed : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_item_5fsocketed_2eproto();
 
   void InitAsDefaultInstance();
-  static ItemSocketed* default_instance_;
+  static ItemSocketed* default_instance_;   // 0x000000014B89ECC8
 };
 // ===================================================================
 

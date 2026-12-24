@@ -197,7 +197,7 @@ class Whisper : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Whisper* default_instance_;
+  static Whisper* default_instance_;   // 0x000000014B8985F0
 };
 // -------------------------------------------------------------------
 
@@ -305,7 +305,7 @@ class WhisperView : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static WhisperView* default_instance_;
+  static WhisperView* default_instance_;   // 0x000000014B8985F8
 };
 // -------------------------------------------------------------------
 
@@ -401,7 +401,7 @@ class SendOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static SendOptions* default_instance_;
+  static SendOptions* default_instance_;   // 0x000000014B898600
 };
 // ===================================================================
 

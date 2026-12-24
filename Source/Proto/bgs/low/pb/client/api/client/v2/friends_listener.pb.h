@@ -138,7 +138,7 @@ class FriendAddedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static FriendAddedNotification* default_instance_;
+  static FriendAddedNotification* default_instance_;   // 0x000000014B899DD8
 };
 // -------------------------------------------------------------------
 
@@ -230,7 +230,7 @@ class FriendRemovedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static FriendRemovedNotification* default_instance_;
+  static FriendRemovedNotification* default_instance_;   // 0x000000014B899DE0
 };
 // -------------------------------------------------------------------
 
@@ -322,7 +322,7 @@ class ReceivedInvitationAddedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static ReceivedInvitationAddedNotification* default_instance_;
+  static ReceivedInvitationAddedNotification* default_instance_;   // 0x000000014B899DE8
 };
 // -------------------------------------------------------------------
 
@@ -414,7 +414,7 @@ class ReceivedInvitationRemovedNotification : public ::google::protobuf::Message
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static ReceivedInvitationRemovedNotification* default_instance_;
+  static ReceivedInvitationRemovedNotification* default_instance_;   // 0x000000014B899DF0
 };
 // -------------------------------------------------------------------
 
@@ -506,7 +506,7 @@ class SentInvitationAddedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static SentInvitationAddedNotification* default_instance_;
+  static SentInvitationAddedNotification* default_instance_;   // 0x000000014B899DF8
 };
 // -------------------------------------------------------------------
 
@@ -598,7 +598,7 @@ class SentInvitationRemovedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static SentInvitationRemovedNotification* default_instance_;
+  static SentInvitationRemovedNotification* default_instance_;   // 0x000000014B899E00
 };
 // -------------------------------------------------------------------
 
@@ -690,7 +690,7 @@ class UpdateFriendStateNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static UpdateFriendStateNotification* default_instance_;
+  static UpdateFriendStateNotification* default_instance_;   // 0x000000014B899E08
 };
 // ===================================================================
 

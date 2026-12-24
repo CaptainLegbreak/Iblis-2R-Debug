@@ -344,7 +344,7 @@ class Item : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_common_5finventory_5fstate_2eproto();
 
   void InitAsDefaultInstance();
-  static Item* default_instance_;
+  static Item* default_instance_;   // 0x000000014B12B1C8
 };
 // -------------------------------------------------------------------
 
@@ -456,7 +456,7 @@ class InventoryState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_common_5finventory_5fstate_2eproto();
 
   void InitAsDefaultInstance();
-  static InventoryState* default_instance_;
+  static InventoryState* default_instance_;   // 0x000000014B12B1D0
 };
 // ===================================================================
 

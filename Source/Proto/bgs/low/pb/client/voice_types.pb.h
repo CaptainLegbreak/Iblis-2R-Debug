@@ -229,7 +229,7 @@ class VoiceCredentials : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fvoice_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static VoiceCredentials* default_instance_;
+  static VoiceCredentials* default_instance_;   // 0x000000014B89AE90
 };
 // ===================================================================
 

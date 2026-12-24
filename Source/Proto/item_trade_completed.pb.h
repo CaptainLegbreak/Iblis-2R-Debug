@@ -180,7 +180,7 @@ class TradeTransactionCompleted : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_item_5ftrade_5fcompleted_2eproto();
 
   void InitAsDefaultInstance();
-  static TradeTransactionCompleted* default_instance_;
+  static TradeTransactionCompleted* default_instance_;   // 0x000000014B89ED10
 };
 // ===================================================================
 

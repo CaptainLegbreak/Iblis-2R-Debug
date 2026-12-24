@@ -163,7 +163,7 @@ class PlayerReport : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_player_5freport_2eproto();
 
   void InitAsDefaultInstance();
-  static PlayerReport* default_instance_;
+  static PlayerReport* default_instance_;   // 0x000000014B12ADB8
 };
 // ===================================================================
 

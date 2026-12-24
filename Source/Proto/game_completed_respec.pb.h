@@ -129,7 +129,7 @@ class CompletedRespec_RespecDetails : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fcompleted_5frespec_2eproto();
 
   void InitAsDefaultInstance();
-  static CompletedRespec_RespecDetails* default_instance_;
+  static CompletedRespec_RespecDetails* default_instance_;   // 0x000000014B89ED58
 };
 // -------------------------------------------------------------------
 
@@ -285,7 +285,7 @@ class CompletedRespec : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fcompleted_5frespec_2eproto();
 
   void InitAsDefaultInstance();
-  static CompletedRespec* default_instance_;
+  static CompletedRespec* default_instance_;   // 0x000000014B89ED60
 };
 // ===================================================================
 

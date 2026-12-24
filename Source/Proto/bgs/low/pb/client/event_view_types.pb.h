@@ -165,7 +165,7 @@ class GetEventOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fevent_5fview_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static GetEventOptions* default_instance_;
+  static GetEventOptions* default_instance_;   // 0x000000014B899970
 };
 // -------------------------------------------------------------------
 
@@ -254,7 +254,7 @@ class ViewMarker : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fevent_5fview_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static ViewMarker* default_instance_;
+  static ViewMarker* default_instance_;   // 0x000000014B899978
 };
 // ===================================================================
 

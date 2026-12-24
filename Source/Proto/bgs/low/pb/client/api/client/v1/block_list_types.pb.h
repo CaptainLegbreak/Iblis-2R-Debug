@@ -157,7 +157,7 @@ class BlockedPlayer : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_5flist_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static BlockedPlayer* default_instance_;
+  static BlockedPlayer* default_instance_;   // 0x000000014B898CD0
 };
 // -------------------------------------------------------------------
 
@@ -236,7 +236,7 @@ class BlockPlayerOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_5flist_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static BlockPlayerOptions* default_instance_;
+  static BlockPlayerOptions* default_instance_;   // 0x000000014B898CD8
 };
 // -------------------------------------------------------------------
 
@@ -315,7 +315,7 @@ class UnblockPlayerOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_5flist_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static UnblockPlayerOptions* default_instance_;
+  static UnblockPlayerOptions* default_instance_;   // 0x000000014B898CE0
 };
 // -------------------------------------------------------------------
 
@@ -394,7 +394,7 @@ class UnblockPlayerAssignment : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_5flist_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static UnblockPlayerAssignment* default_instance_;
+  static UnblockPlayerAssignment* default_instance_;   // 0x000000014B898CE8
 };
 // -------------------------------------------------------------------
 
@@ -476,7 +476,7 @@ class BlockListState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_5flist_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static BlockListState* default_instance_;
+  static BlockListState* default_instance_;   // 0x000000014B898CF0
 };
 // ===================================================================
 

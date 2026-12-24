@@ -146,7 +146,7 @@ class ItemDropped : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_item_5fdropped_2eproto();
 
   void InitAsDefaultInstance();
-  static ItemDropped* default_instance_;
+  static ItemDropped* default_instance_;   // 0x000000014B89EB60
 };
 // ===================================================================
 

@@ -130,7 +130,7 @@ class SubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5fmembership_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static SubscribeRequest* default_instance_;
+  static SubscribeRequest* default_instance_;   // 0x000000014B8984C0
 };
 // -------------------------------------------------------------------
 
@@ -211,7 +211,7 @@ class SubscribeResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5fmembership_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static SubscribeResponse* default_instance_;
+  static SubscribeResponse* default_instance_;   // 0x000000014B8984C8
 };
 // -------------------------------------------------------------------
 
@@ -292,7 +292,7 @@ class UnsubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5fmembership_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static UnsubscribeRequest* default_instance_;
+  static UnsubscribeRequest* default_instance_;   // 0x000000014B8984D0
 };
 // -------------------------------------------------------------------
 
@@ -373,7 +373,7 @@ class GetStateRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5fmembership_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetStateRequest* default_instance_;
+  static GetStateRequest* default_instance_;   // 0x000000014B8984D8
 };
 // -------------------------------------------------------------------
 
@@ -454,7 +454,7 @@ class GetStateResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5fmembership_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetStateResponse* default_instance_;
+  static GetStateResponse* default_instance_;   // 0x000000014B8984E0
 };
 // -------------------------------------------------------------------
 
@@ -559,7 +559,7 @@ class ChannelAddedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5fmembership_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static ChannelAddedNotification* default_instance_;
+  static ChannelAddedNotification* default_instance_;   // 0x000000014B8984E8
 };
 // -------------------------------------------------------------------
 
@@ -674,7 +674,7 @@ class ChannelRemovedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5fmembership_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static ChannelRemovedNotification* default_instance_;
+  static ChannelRemovedNotification* default_instance_;   // 0x000000014B8984F0
 };
 // -------------------------------------------------------------------
 
@@ -779,7 +779,7 @@ class ReceivedInvitationAddedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5fmembership_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static ReceivedInvitationAddedNotification* default_instance_;
+  static ReceivedInvitationAddedNotification* default_instance_;   // 0x000000014B8984F8
 };
 // -------------------------------------------------------------------
 
@@ -892,7 +892,7 @@ class ReceivedInvitationRemovedNotification : public ::google::protobuf::Message
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5fmembership_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static ReceivedInvitationRemovedNotification* default_instance_;
+  static ReceivedInvitationRemovedNotification* default_instance_;   // 0x000000014B898500
 };
 // ===================================================================
 

@@ -176,7 +176,7 @@ class AutoMapSettings : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_settings_5fgame_5fautomap_2eproto();
 
   void InitAsDefaultInstance();
-  static AutoMapSettings* default_instance_;
+  static AutoMapSettings* default_instance_;   // 0x000000014B12AED8
 };
 // ===================================================================
 

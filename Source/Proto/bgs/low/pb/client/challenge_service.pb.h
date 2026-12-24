@@ -153,7 +153,7 @@ class ChallengeExternalRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fchallenge_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static ChallengeExternalRequest* default_instance_;
+  static ChallengeExternalRequest* default_instance_;   // 0x000000014B89B880
 };
 // -------------------------------------------------------------------
 
@@ -247,7 +247,7 @@ class ChallengeExternalResult : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fchallenge_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static ChallengeExternalResult* default_instance_;
+  static ChallengeExternalResult* default_instance_;   // 0x000000014B89B888
 };
 // ===================================================================
 

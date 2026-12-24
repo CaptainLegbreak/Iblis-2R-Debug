@@ -241,7 +241,7 @@ class Variant : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fattribute_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Variant* default_instance_;
+  static Variant* default_instance_;   // 0x000000014B8978E8
 };
 // -------------------------------------------------------------------
 
@@ -455,7 +455,7 @@ class AttributeFilter : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fattribute_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static AttributeFilter* default_instance_;
+  static AttributeFilter* default_instance_;   // 0x000000014B8978F8
 };
 // ===================================================================
 

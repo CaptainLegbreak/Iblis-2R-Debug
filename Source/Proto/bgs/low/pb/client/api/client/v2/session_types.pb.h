@@ -186,7 +186,7 @@ class CreateOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static CreateOptions* default_instance_;
+  static CreateOptions* default_instance_;   // 0x000000014B89A538
 };
 // -------------------------------------------------------------------
 
@@ -275,7 +275,7 @@ class StateOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static StateOptions* default_instance_;
+  static StateOptions* default_instance_;   // 0x000000014B89A540
 };
 // -------------------------------------------------------------------
 
@@ -444,7 +444,7 @@ class RestoreOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static RestoreOptions* default_instance_;
+  static RestoreOptions* default_instance_;   // 0x000000014B89A548
 };
 // -------------------------------------------------------------------
 
@@ -560,7 +560,7 @@ class SessionId : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static SessionId* default_instance_;
+  static SessionId* default_instance_;   // 0x000000014B89A550
 };
 // -------------------------------------------------------------------
 
@@ -701,7 +701,7 @@ class BillingState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static BillingState* default_instance_;
+  static BillingState* default_instance_;   // 0x000000014B89A558
 };
 // -------------------------------------------------------------------
 
@@ -790,7 +790,7 @@ class SessionConstraint : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static SessionConstraint* default_instance_;
+  static SessionConstraint* default_instance_;   // 0x000000014B89A560
 };
 // -------------------------------------------------------------------
 
@@ -905,7 +905,7 @@ class SessionState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static SessionState* default_instance_;
+  static SessionState* default_instance_;   // 0x000000014B89A568
 };
 // -------------------------------------------------------------------
 
@@ -1012,7 +1012,7 @@ class BenefactorId : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static BenefactorId* default_instance_;
+  static BenefactorId* default_instance_;   // 0x000000014B89A570
 };
 // -------------------------------------------------------------------
 
@@ -1123,7 +1123,7 @@ class BenefactorState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static BenefactorState* default_instance_;
+  static BenefactorState* default_instance_;   // 0x000000014B89A578
 };
 // -------------------------------------------------------------------
 
@@ -1222,7 +1222,7 @@ class SessionVariables : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static SessionVariables* default_instance_;
+  static SessionVariables* default_instance_;   // 0x000000014B89A580
 };
 // -------------------------------------------------------------------
 
@@ -1316,7 +1316,7 @@ class SessionKey : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static SessionKey* default_instance_;
+  static SessionKey* default_instance_;   // 0x000000014B89A588
 };
 // ===================================================================
 

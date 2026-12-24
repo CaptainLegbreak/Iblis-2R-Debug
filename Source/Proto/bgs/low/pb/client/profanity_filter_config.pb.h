@@ -137,7 +137,7 @@ class WordFilter : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fprofanity_5ffilter_5fconfig_2eproto();
 
   void InitAsDefaultInstance();
-  static WordFilter* default_instance_;
+  static WordFilter* default_instance_;   // 0x000000014B89A6D0
 };
 // -------------------------------------------------------------------
 
@@ -219,7 +219,7 @@ class WordFilters : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fprofanity_5ffilter_5fconfig_2eproto();
 
   void InitAsDefaultInstance();
-  static WordFilters* default_instance_;
+  static WordFilters* default_instance_;   // 0x000000014B89A6D8
 };
 // ===================================================================
 

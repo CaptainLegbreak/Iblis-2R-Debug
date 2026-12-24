@@ -146,7 +146,7 @@ class ItemMoved : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_item_5fmoved_2eproto();
 
   void InitAsDefaultInstance();
-  static ItemMoved* default_instance_;
+  static ItemMoved* default_instance_;   // 0x000000014B89EC38
 };
 // ===================================================================
 

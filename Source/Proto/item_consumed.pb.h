@@ -146,7 +146,7 @@ class ItemConsumed : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_item_5fconsumed_2eproto();
 
   void InitAsDefaultInstance();
-  static ItemConsumed* default_instance_;
+  static ItemConsumed* default_instance_;   // 0x000000014B89EB18
 };
 // ===================================================================
 

@@ -156,7 +156,7 @@ class AccessibilitySettings : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_settings_5fgame_5faccessibility_2eproto();
 
   void InitAsDefaultInstance();
-  static AccessibilitySettings* default_instance_;
+  static AccessibilitySettings* default_instance_;   // 0x000000014B12AE48
 };
 // ===================================================================
 

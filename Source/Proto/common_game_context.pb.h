@@ -132,7 +132,7 @@ class Level : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_common_5fgame_5fcontext_2eproto();
 
   void InitAsDefaultInstance();
-  static Level* default_instance_;
+  static Level* default_instance_;   // 0x000000014B12AC08
 };
 // -------------------------------------------------------------------
 

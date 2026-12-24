@@ -290,7 +290,7 @@ class UniqueBonusState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_common_5fattacker_5fstate_2eproto();
 
   void InitAsDefaultInstance();
-  static UniqueBonusState* default_instance_;
+  static UniqueBonusState* default_instance_;   // 0x000000014B12B290
 };
 // -------------------------------------------------------------------
 
@@ -512,7 +512,7 @@ class AttackerState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_common_5fattacker_5fstate_2eproto();
 
   void InitAsDefaultInstance();
-  static AttackerState* default_instance_;
+  static AttackerState* default_instance_;   // 0x000000014B12B298
 };
 // ===================================================================
 

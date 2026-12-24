@@ -203,7 +203,7 @@ class AccountId : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static AccountId* default_instance_;
+  static AccountId* default_instance_;   // 0x000000014B897230
 };
 // -------------------------------------------------------------------
 
@@ -292,7 +292,7 @@ class AccountLicense : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static AccountLicense* default_instance_;
+  static AccountLicense* default_instance_;   // 0x000000014B897238
 };
 // -------------------------------------------------------------------
 
@@ -391,7 +391,7 @@ class GameAccountHandle : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static GameAccountHandle* default_instance_;
+  static GameAccountHandle* default_instance_;   // 0x000000014B897240
 };
 // -------------------------------------------------------------------
 
@@ -630,7 +630,7 @@ class Identity : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Identity* default_instance_;
+  static Identity* default_instance_;   // 0x000000014B897250
 };
 // -------------------------------------------------------------------
 
@@ -719,7 +719,7 @@ class ProgramTag : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static ProgramTag* default_instance_;
+  static ProgramTag* default_instance_;   // 0x000000014B897258
 };
 // -------------------------------------------------------------------
 
@@ -808,7 +808,7 @@ class RegionTag : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static RegionTag* default_instance_;
+  static RegionTag* default_instance_;   // 0x000000014B897260
 };
 // -------------------------------------------------------------------
 
@@ -956,7 +956,7 @@ class AccountFieldTags : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static AccountFieldTags* default_instance_;
+  static AccountFieldTags* default_instance_;   // 0x000000014B897268
 };
 // -------------------------------------------------------------------
 
@@ -1065,7 +1065,7 @@ class GameAccountFieldTags : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static GameAccountFieldTags* default_instance_;
+  static GameAccountFieldTags* default_instance_;   // 0x000000014B897270
 };
 // -------------------------------------------------------------------
 
@@ -1214,7 +1214,7 @@ class AccountFieldOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static AccountFieldOptions* default_instance_;
+  static AccountFieldOptions* default_instance_;   // 0x000000014B897278
 };
 // -------------------------------------------------------------------
 
@@ -1333,7 +1333,7 @@ class GameAccountFieldOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static GameAccountFieldOptions* default_instance_;
+  static GameAccountFieldOptions* default_instance_;   // 0x000000014B897280
 };
 // -------------------------------------------------------------------
 
@@ -1565,7 +1565,7 @@ class OptIns : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static OptIns* default_instance_;
+  static OptIns* default_instance_;   // 0x000000014B897290
 };
 // -------------------------------------------------------------------
 
@@ -1859,7 +1859,7 @@ class AccountLevelInfo : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static AccountLevelInfo* default_instance_;
+  static AccountLevelInfo* default_instance_;   // 0x000000014B897160
 };
 // -------------------------------------------------------------------
 
@@ -2003,7 +2003,7 @@ class PrivacyInfo : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static PrivacyInfo* default_instance_;
+  static PrivacyInfo* default_instance_;   // 0x000000014B897168
 };
 // -------------------------------------------------------------------
 
@@ -2160,7 +2160,7 @@ class ParentalControlInfo : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static ParentalControlInfo* default_instance_;
+  static ParentalControlInfo* default_instance_;   // 0x000000014B897170
 };
 // -------------------------------------------------------------------
 
@@ -2257,7 +2257,7 @@ class PlayScheduleRestriction : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static PlayScheduleRestriction* default_instance_;
+  static PlayScheduleRestriction* default_instance_;   // 0x000000014B897178
 };
 // -------------------------------------------------------------------
 
@@ -2424,7 +2424,7 @@ class GameLevelInfo : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static GameLevelInfo* default_instance_;
+  static GameLevelInfo* default_instance_;   // 0x000000014B897180
 };
 // -------------------------------------------------------------------
 
@@ -2533,7 +2533,7 @@ class GameTimeInfo : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static GameTimeInfo* default_instance_;
+  static GameTimeInfo* default_instance_;   // 0x000000014B897188
 };
 // -------------------------------------------------------------------
 
@@ -2642,7 +2642,7 @@ class GameTimeRemainingInfo : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static GameTimeRemainingInfo* default_instance_;
+  static GameTimeRemainingInfo* default_instance_;   // 0x000000014B897190
 };
 // -------------------------------------------------------------------
 
@@ -2771,7 +2771,7 @@ class GameStatus : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static GameStatus* default_instance_;
+  static GameStatus* default_instance_;   // 0x000000014B897198
 };
 // -------------------------------------------------------------------
 
@@ -2855,7 +2855,7 @@ class RAFInfo : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static RAFInfo* default_instance_;
+  static RAFInfo* default_instance_;   // 0x000000014B8971A0
 };
 // -------------------------------------------------------------------
 
@@ -3018,7 +3018,7 @@ class GameSessionInfo : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static GameSessionInfo* default_instance_;
+  static GameSessionInfo* default_instance_;   // 0x000000014B8971A8
 };
 // -------------------------------------------------------------------
 
@@ -3208,7 +3208,7 @@ class GameSessionLocation : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static GameSessionLocation* default_instance_;
+  static GameSessionLocation* default_instance_;   // 0x000000014B8971B8
 };
 // -------------------------------------------------------------------
 
@@ -3307,7 +3307,7 @@ class CAIS : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static CAIS* default_instance_;
+  static CAIS* default_instance_;   // 0x000000014B8971C0
 };
 // -------------------------------------------------------------------
 
@@ -3399,7 +3399,7 @@ class GameAccountList : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static GameAccountList* default_instance_;
+  static GameAccountList* default_instance_;   // 0x000000014B8971C8
 };
 // -------------------------------------------------------------------
 
@@ -3518,7 +3518,7 @@ class SecurityStatus : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static SecurityStatus* default_instance_;
+  static SecurityStatus* default_instance_;   // 0x000000014B8971D0
 };
 // -------------------------------------------------------------------
 
@@ -3779,7 +3779,7 @@ class AccountStateTagged : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static AccountStateTagged* default_instance_;
+  static AccountStateTagged* default_instance_;   // 0x000000014B8971E0
 };
 // -------------------------------------------------------------------
 
@@ -3896,7 +3896,7 @@ class GameAccountState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static GameAccountState* default_instance_;
+  static GameAccountState* default_instance_;   // 0x000000014B8971E8
 };
 // -------------------------------------------------------------------
 
@@ -3989,7 +3989,7 @@ class GameAccountStateTagged : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static GameAccountStateTagged* default_instance_;
+  static GameAccountStateTagged* default_instance_;   // 0x000000014B8971F0
 };
 // -------------------------------------------------------------------
 
@@ -4086,7 +4086,7 @@ class AuthorizedData : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static AuthorizedData* default_instance_;
+  static AuthorizedData* default_instance_;   // 0x000000014B8971F8
 };
 // -------------------------------------------------------------------
 
@@ -4205,7 +4205,7 @@ class IgrId : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static IgrId* default_instance_;
+  static IgrId* default_instance_;   // 0x000000014B897200
 };
 // -------------------------------------------------------------------
 
@@ -4299,7 +4299,7 @@ class IgrAddress : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static IgrAddress* default_instance_;
+  static IgrAddress* default_instance_;   // 0x000000014B897208
 };
 // -------------------------------------------------------------------
 
@@ -4408,7 +4408,7 @@ class AccountPrivacySetting : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static AccountPrivacySetting* default_instance_;
+  static AccountPrivacySetting* default_instance_;   // 0x000000014B897210
 };
 // -------------------------------------------------------------------
 
@@ -4763,7 +4763,7 @@ class RestrictionStatus : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static RestrictionStatus* default_instance_;
+  static RestrictionStatus* default_instance_;   // 0x000000014B897220
 };
 // -------------------------------------------------------------------
 

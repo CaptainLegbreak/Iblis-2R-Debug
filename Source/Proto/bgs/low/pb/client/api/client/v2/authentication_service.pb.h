@@ -174,7 +174,7 @@ class LogonRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static LogonRequest* default_instance_;
+  static LogonRequest* default_instance_;   // 0x000000014B89A7F8
 };
 // -------------------------------------------------------------------
 
@@ -258,7 +258,7 @@ class VerifyAuthTokenRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static VerifyAuthTokenRequest* default_instance_;
+  static VerifyAuthTokenRequest* default_instance_;   // 0x000000014B89A800
 };
 // -------------------------------------------------------------------
 
@@ -337,7 +337,7 @@ class GenerateAuthTokenRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GenerateAuthTokenRequest* default_instance_;
+  static GenerateAuthTokenRequest* default_instance_;   // 0x000000014B89A808
 };
 // -------------------------------------------------------------------
 
@@ -421,7 +421,7 @@ class GenerateAuthTokenResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GenerateAuthTokenResponse* default_instance_;
+  static GenerateAuthTokenResponse* default_instance_;   // 0x000000014B89A810
 };
 // ===================================================================
 

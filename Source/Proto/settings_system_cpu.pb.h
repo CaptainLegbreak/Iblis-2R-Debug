@@ -166,7 +166,7 @@ class CpuDetails : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_settings_5fsystem_5fcpu_2eproto();
 
   void InitAsDefaultInstance();
-  static CpuDetails* default_instance_;
+  static CpuDetails* default_instance_;   // 0x000000014B12B088
 };
 // ===================================================================
 

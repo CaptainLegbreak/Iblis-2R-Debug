@@ -134,7 +134,7 @@ class PlayerActivityChanged_SegmentDetails : public ::google::protobuf::Message 
   friend void protobuf_ShutdownFile_game_5fplayer_5factivity_5fchanged_2eproto();
 
   void InitAsDefaultInstance();
-  static PlayerActivityChanged_SegmentDetails* default_instance_;
+  static PlayerActivityChanged_SegmentDetails* default_instance_;   // 0x000000014B89EE08
 };
 // -------------------------------------------------------------------
 
@@ -290,7 +290,7 @@ class PlayerActivityChanged : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fplayer_5factivity_5fchanged_2eproto();
 
   void InitAsDefaultInstance();
-  static PlayerActivityChanged* default_instance_;
+  static PlayerActivityChanged* default_instance_;   // 0x000000014B89EE10
 };
 // ===================================================================
 

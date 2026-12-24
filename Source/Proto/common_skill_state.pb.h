@@ -142,7 +142,7 @@ class Skill : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_common_5fskill_5fstate_2eproto();
 
   void InitAsDefaultInstance();
-  static Skill* default_instance_;
+  static Skill* default_instance_;   // 0x000000014B12B160
 };
 // -------------------------------------------------------------------
 
@@ -244,7 +244,7 @@ class SkillState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_common_5fskill_5fstate_2eproto();
 
   void InitAsDefaultInstance();
-  static SkillState* default_instance_;
+  static SkillState* default_instance_;   // 0x000000014B12B168
 };
 // ===================================================================
 

@@ -140,7 +140,7 @@ class BGSDisconnect : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_network_5fbgs_5fdisconnect_2eproto();
 
   void InitAsDefaultInstance();
-  static BGSDisconnect* default_instance_;
+  static BGSDisconnect* default_instance_;   // 0x000000014B12A598
 };
 // ===================================================================
 

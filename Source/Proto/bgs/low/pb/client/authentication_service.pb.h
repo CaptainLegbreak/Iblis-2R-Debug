@@ -297,7 +297,7 @@ class LogonRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static LogonRequest* default_instance_;
+  static LogonRequest* default_instance_;   // 0x000000014B898900
 };
 // -------------------------------------------------------------------
 
@@ -509,7 +509,7 @@ class LogonResult : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static LogonResult* default_instance_;
+  static LogonResult* default_instance_;   // 0x000000014B898908
 };
 // -------------------------------------------------------------------
 
@@ -588,7 +588,7 @@ class LogonUpdateRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static LogonUpdateRequest* default_instance_;
+  static LogonUpdateRequest* default_instance_;   // 0x000000014B898910
 };
 // -------------------------------------------------------------------
 
@@ -687,7 +687,7 @@ class LogonQueueUpdateRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static LogonQueueUpdateRequest* default_instance_;
+  static LogonQueueUpdateRequest* default_instance_;   // 0x000000014B898918
 };
 // -------------------------------------------------------------------
 
@@ -776,7 +776,7 @@ class ServerStateChangeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static ServerStateChangeRequest* default_instance_;
+  static ServerStateChangeRequest* default_instance_;   // 0x000000014B898920
 };
 // -------------------------------------------------------------------
 
@@ -890,7 +890,7 @@ class VersionInfo : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static VersionInfo* default_instance_;
+  static VersionInfo* default_instance_;   // 0x000000014B898928
 };
 // -------------------------------------------------------------------
 
@@ -971,7 +971,7 @@ class VersionInfoNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static VersionInfoNotification* default_instance_;
+  static VersionInfoNotification* default_instance_;   // 0x000000014B898930
 };
 // -------------------------------------------------------------------
 
@@ -1050,7 +1050,7 @@ class GenerateWebCredentialsRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GenerateWebCredentialsRequest* default_instance_;
+  static GenerateWebCredentialsRequest* default_instance_;   // 0x000000014B898938
 };
 // -------------------------------------------------------------------
 
@@ -1134,7 +1134,7 @@ class GenerateWebCredentialsResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GenerateWebCredentialsResponse* default_instance_;
+  static GenerateWebCredentialsResponse* default_instance_;   // 0x000000014B898940
 };
 // -------------------------------------------------------------------
 
@@ -1218,7 +1218,7 @@ class VerifyWebCredentialsRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static VerifyWebCredentialsRequest* default_instance_;
+  static VerifyWebCredentialsRequest* default_instance_;   // 0x000000014B898948
 };
 // ===================================================================
 

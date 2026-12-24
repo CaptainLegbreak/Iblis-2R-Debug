@@ -142,7 +142,7 @@ class EmbedImage : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fembed_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static EmbedImage* default_instance_;
+  static EmbedImage* default_instance_;   // 0x000000014B89AEF8
 };
 // -------------------------------------------------------------------
 
@@ -226,7 +226,7 @@ class Provider : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fembed_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Provider* default_instance_;
+  static Provider* default_instance_;   // 0x000000014B89AF00
 };
 // -------------------------------------------------------------------
 
@@ -330,7 +330,7 @@ class EmbedHTML : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fembed_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static EmbedHTML* default_instance_;
+  static EmbedHTML* default_instance_;   // 0x000000014B89AF08
 };
 // -------------------------------------------------------------------
 

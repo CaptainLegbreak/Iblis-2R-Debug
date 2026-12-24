@@ -448,7 +448,7 @@ class ItemDetails : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_common_5fitem_5fdetailed_5fstate_2eproto();
 
   void InitAsDefaultInstance();
-  static ItemDetails* default_instance_;
+  static ItemDetails* default_instance_;   // 0x000000014B12A938
 };
 // ===================================================================
 

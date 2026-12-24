@@ -133,7 +133,7 @@ class BlockedPlayerAddedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_5flist_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static BlockedPlayerAddedNotification* default_instance_;
+  static BlockedPlayerAddedNotification* default_instance_;   // 0x000000014B89B040
 };
 // -------------------------------------------------------------------
 
@@ -225,7 +225,7 @@ class BlockedPlayerRemovedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_5flist_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static BlockedPlayerRemovedNotification* default_instance_;
+  static BlockedPlayerRemovedNotification* default_instance_;   // 0x000000014B89B048
 };
 // ===================================================================
 

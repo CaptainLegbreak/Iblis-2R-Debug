@@ -149,7 +149,7 @@ class ChannelId : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fchannel_5fid_2eproto();
 
   void InitAsDefaultInstance();
-  static ChannelId* default_instance_;
+  static ChannelId* default_instance_;   // 0x000000014B89A2B8
 };
 // ===================================================================
 

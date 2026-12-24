@@ -150,7 +150,7 @@ class ChannelStateChangedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fserver_2fv2_2fchannel_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static ChannelStateChangedNotification* default_instance_;
+  static ChannelStateChangedNotification* default_instance_;   // 0x000000014B89A088
 };
 // -------------------------------------------------------------------
 
@@ -256,7 +256,7 @@ class MemberAddedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fserver_2fv2_2fchannel_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static MemberAddedNotification* default_instance_;
+  static MemberAddedNotification* default_instance_;   // 0x000000014B89A090
 };
 // -------------------------------------------------------------------
 
@@ -385,7 +385,7 @@ class MemberRemovedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fserver_2fv2_2fchannel_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static MemberRemovedNotification* default_instance_;
+  static MemberRemovedNotification* default_instance_;   // 0x000000014B89A098
 };
 // -------------------------------------------------------------------
 
@@ -491,7 +491,7 @@ class MemberStateChangedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fserver_2fv2_2fchannel_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static MemberStateChangedNotification* default_instance_;
+  static MemberStateChangedNotification* default_instance_;   // 0x000000014B89A0A0
 };
 // -------------------------------------------------------------------
 
@@ -597,7 +597,7 @@ class MemberRoleChangedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fserver_2fv2_2fchannel_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static MemberRoleChangedNotification* default_instance_;
+  static MemberRoleChangedNotification* default_instance_;   // 0x000000014B89A0A8
 };
 // ===================================================================
 

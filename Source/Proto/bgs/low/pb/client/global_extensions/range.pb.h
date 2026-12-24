@@ -126,7 +126,7 @@ class UnsignedIntRange : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frange_2eproto();
 
   void InitAsDefaultInstance();
-  static UnsignedIntRange* default_instance_;
+  static UnsignedIntRange* default_instance_;   // 0x000000014B89B918
 };
 // -------------------------------------------------------------------
 
@@ -215,7 +215,7 @@ class SignedIntRange : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frange_2eproto();
 
   void InitAsDefaultInstance();
-  static SignedIntRange* default_instance_;
+  static SignedIntRange* default_instance_;   // 0x000000014B89B920
 };
 // -------------------------------------------------------------------
 
@@ -304,7 +304,7 @@ class FloatRange : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frange_2eproto();
 
   void InitAsDefaultInstance();
-  static FloatRange* default_instance_;
+  static FloatRange* default_instance_;   // 0x000000014B89B928
 };
 // ===================================================================
 

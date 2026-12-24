@@ -124,7 +124,7 @@ class GameEnded_GameSessionDetails : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fended_2eproto();
 
   void InitAsDefaultInstance();
-  static GameEnded_GameSessionDetails* default_instance_;
+  static GameEnded_GameSessionDetails* default_instance_;   // 0x000000014B12A770
 };
 // -------------------------------------------------------------------
 
@@ -280,7 +280,7 @@ class GameEnded : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fended_2eproto();
 
   void InitAsDefaultInstance();
-  static GameEnded* default_instance_;
+  static GameEnded* default_instance_;   // 0x000000014B12A778
 };
 // ===================================================================
 

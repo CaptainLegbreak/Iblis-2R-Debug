@@ -124,7 +124,7 @@ class FileOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_telemetry_5fextensions_2eproto();
 
   void InitAsDefaultInstance();
-  static FileOptions* default_instance_;
+  static FileOptions* default_instance_;   // 0x000000014B89BAE8
 };
 // -------------------------------------------------------------------
 
@@ -283,7 +283,7 @@ class MessageOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_telemetry_5fextensions_2eproto();
 
   void InitAsDefaultInstance();
-  static MessageOptions* default_instance_;
+  static MessageOptions* default_instance_;   // 0x000000014B89BAF0
 };
 // -------------------------------------------------------------------
 
@@ -377,7 +377,7 @@ class LogMessageOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_telemetry_5fextensions_2eproto();
 
   void InitAsDefaultInstance();
-  static LogMessageOptions* default_instance_;
+  static LogMessageOptions* default_instance_;   // 0x000000014B89BAF8
 };
 // -------------------------------------------------------------------
 
@@ -516,7 +516,7 @@ class FieldOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_telemetry_5fextensions_2eproto();
 
   void InitAsDefaultInstance();
-  static FieldOptions* default_instance_;
+  static FieldOptions* default_instance_;   // 0x000000014B89BB00
 };
 // -------------------------------------------------------------------
 
@@ -600,7 +600,7 @@ class LogFieldOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_telemetry_5fextensions_2eproto();
 
   void InitAsDefaultInstance();
-  static LogFieldOptions* default_instance_;
+  static LogFieldOptions* default_instance_;   // 0x000000014B89BB08
 };
 // ===================================================================
 

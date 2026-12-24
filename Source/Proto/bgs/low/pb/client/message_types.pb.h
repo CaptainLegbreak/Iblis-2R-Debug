@@ -144,7 +144,7 @@ class MessageId : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fmessage_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static MessageId* default_instance_;
+  static MessageId* default_instance_;   // 0x000000014B8995D8
 };
 // ===================================================================
 

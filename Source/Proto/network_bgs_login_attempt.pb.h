@@ -150,7 +150,7 @@ class BGSLoginAttempt : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_network_5fbgs_5flogin_5fattempt_2eproto();
 
   void InitAsDefaultInstance();
-  static BGSLoginAttempt* default_instance_;
+  static BGSLoginAttempt* default_instance_;   // 0x000000014B12A5E0
 };
 // ===================================================================
 

@@ -518,7 +518,7 @@ class LimitedTimeEventStatus : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_rpc_5fexternal_2fv1_2flimited_5ftime_5fevent_5fcommon_2eproto();
 
   void InitAsDefaultInstance();
-  static LimitedTimeEventStatus* default_instance_;
+  static LimitedTimeEventStatus* default_instance_;   // 0x000000014B89CFD0
 };
 // -------------------------------------------------------------------
 
@@ -632,7 +632,7 @@ class LimitedTimeEventModifier : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_rpc_5fexternal_2fv1_2flimited_5ftime_5fevent_5fcommon_2eproto();
 
   void InitAsDefaultInstance();
-  static LimitedTimeEventModifier* default_instance_;
+  static LimitedTimeEventModifier* default_instance_;   // 0x000000014B89CFD8
 };
 // -------------------------------------------------------------------
 
@@ -721,7 +721,7 @@ class LimitedTimeEventIntegerParam : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_rpc_5fexternal_2fv1_2flimited_5ftime_5fevent_5fcommon_2eproto();
 
   void InitAsDefaultInstance();
-  static LimitedTimeEventIntegerParam* default_instance_;
+  static LimitedTimeEventIntegerParam* default_instance_;   // 0x000000014B89CFE0
 };
 // ===================================================================
 

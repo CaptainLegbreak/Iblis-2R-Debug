@@ -167,7 +167,7 @@ class ChangedInputMethod_InputMethodUsage : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_client_5fchanged_5finput_5fmethod_2eproto();
 
   void InitAsDefaultInstance();
-  static ChangedInputMethod_InputMethodUsage* default_instance_;
+  static ChangedInputMethod_InputMethodUsage* default_instance_;   // 0x000000014B12AD50
 };
 // -------------------------------------------------------------------
 
@@ -274,7 +274,7 @@ class ChangedInputMethod : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_client_5fchanged_5finput_5fmethod_2eproto();
 
   void InitAsDefaultInstance();
-  static ChangedInputMethod* default_instance_;
+  static ChangedInputMethod* default_instance_;   // 0x000000014B12AD58
 };
 // ===================================================================
 

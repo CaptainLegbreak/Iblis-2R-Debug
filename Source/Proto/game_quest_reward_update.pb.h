@@ -174,7 +174,7 @@ class QuestRewardUpdate_QuestRewardDetails : public ::google::protobuf::Message 
   friend void protobuf_ShutdownFile_game_5fquest_5freward_5fupdate_2eproto();
 
   void InitAsDefaultInstance();
-  static QuestRewardUpdate_QuestRewardDetails* default_instance_;
+  static QuestRewardUpdate_QuestRewardDetails* default_instance_;   // 0x000000014B89EE70
 };
 // -------------------------------------------------------------------
 
@@ -330,7 +330,7 @@ class QuestRewardUpdate : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fquest_5freward_5fupdate_2eproto();
 
   void InitAsDefaultInstance();
-  static QuestRewardUpdate* default_instance_;
+  static QuestRewardUpdate* default_instance_;   // 0x000000014B89EE78
 };
 // ===================================================================
 

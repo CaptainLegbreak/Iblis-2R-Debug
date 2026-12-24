@@ -146,7 +146,7 @@ class CharacterConverted : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_frontend_5fcharacter_5fconverted_2eproto();
 
   void InitAsDefaultInstance();
-  static CharacterConverted* default_instance_;
+  static CharacterConverted* default_instance_;   // 0x000000014B12AC70
 };
 // ===================================================================
 

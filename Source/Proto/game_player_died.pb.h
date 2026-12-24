@@ -145,7 +145,7 @@ class PlayerDied_PlayerDeathDetails : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fplayer_5fdied_2eproto();
 
   void InitAsDefaultInstance();
-  static PlayerDied_PlayerDeathDetails* default_instance_;
+  static PlayerDied_PlayerDeathDetails* default_instance_;   // 0x000000014B12A8D0
 };
 // -------------------------------------------------------------------
 

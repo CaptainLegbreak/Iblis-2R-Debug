@@ -164,7 +164,7 @@ class RichPresenceLocalizationKey : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static RichPresenceLocalizationKey* default_instance_;
+  static RichPresenceLocalizationKey* default_instance_;   // 0x000000014B897970
 };
 // -------------------------------------------------------------------
 
@@ -273,7 +273,7 @@ class FieldKey : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static FieldKey* default_instance_;
+  static FieldKey* default_instance_;   // 0x000000014B897978
 };
 // -------------------------------------------------------------------
 
@@ -366,7 +366,7 @@ class Field : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Field* default_instance_;
+  static Field* default_instance_;   // 0x000000014B897980
 };
 // -------------------------------------------------------------------
 
@@ -481,7 +481,7 @@ class FieldOperation : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static FieldOperation* default_instance_;
+  static FieldOperation* default_instance_;   // 0x000000014B897988
 };
 // -------------------------------------------------------------------
 
@@ -575,7 +575,7 @@ class PresenceState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static PresenceState* default_instance_;
+  static PresenceState* default_instance_;   // 0x000000014B897990
 };
 // -------------------------------------------------------------------
 
@@ -683,7 +683,7 @@ class ChannelState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static ChannelState* default_instance_;
+  static ChannelState* default_instance_;   // 0x000000014B8979A0
 };
 // ===================================================================
 

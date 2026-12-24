@@ -155,7 +155,7 @@ class GetRanksRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksRequest* default_instance_;
+  static GetRanksRequest* default_instance_;   // 0x000000014B897A58
 };
 // -------------------------------------------------------------------
 
@@ -257,7 +257,7 @@ class GetRanksResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksResponse* default_instance_;
+  static GetRanksResponse* default_instance_;   // 0x000000014B897A60
 };
 // -------------------------------------------------------------------
 
@@ -355,7 +355,7 @@ class GetRanksByPositionRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksByPositionRequest* default_instance_;
+  static GetRanksByPositionRequest* default_instance_;   // 0x000000014B897A68
 };
 // -------------------------------------------------------------------
 
@@ -437,7 +437,7 @@ class GetRanksByPositionResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksByPositionResponse* default_instance_;
+  static GetRanksByPositionResponse* default_instance_;   // 0x000000014B897A70
 };
 // -------------------------------------------------------------------
 
@@ -541,7 +541,7 @@ class GetRanksByPositionRangeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksByPositionRangeRequest* default_instance_;
+  static GetRanksByPositionRangeRequest* default_instance_;   // 0x000000014B897A78
 };
 // -------------------------------------------------------------------
 
@@ -633,7 +633,7 @@ class GetRanksByPositionRangeResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksByPositionRangeResponse* default_instance_;
+  static GetRanksByPositionRangeResponse* default_instance_;   // 0x000000014B897A80
 };
 // -------------------------------------------------------------------
 
@@ -752,7 +752,7 @@ class GetRanksByEntityRangeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksByEntityRangeRequest* default_instance_;
+  static GetRanksByEntityRangeRequest* default_instance_;   // 0x000000014B897A88
 };
 // -------------------------------------------------------------------
 
@@ -834,7 +834,7 @@ class GetRanksByEntityRangeResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksByEntityRangeResponse* default_instance_;
+  static GetRanksByEntityRangeResponse* default_instance_;   // 0x000000014B897A90
 };
 // -------------------------------------------------------------------
 
@@ -935,7 +935,7 @@ class GetRanksByEntityIdsRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksByEntityIdsRequest* default_instance_;
+  static GetRanksByEntityIdsRequest* default_instance_;   // 0x000000014B897A98
 };
 // -------------------------------------------------------------------
 
@@ -1017,7 +1017,7 @@ class GetRanksByEntityIdsResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksByEntityIdsResponse* default_instance_;
+  static GetRanksByEntityIdsResponse* default_instance_;   // 0x000000014B897AA0
 };
 // -------------------------------------------------------------------
 
@@ -1121,7 +1121,7 @@ class GetRanksByClubIdRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksByClubIdRequest* default_instance_;
+  static GetRanksByClubIdRequest* default_instance_;   // 0x000000014B897AA8
 };
 // -------------------------------------------------------------------
 
@@ -1213,7 +1213,7 @@ class GetRanksByClubIdResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetRanksByClubIdResponse* default_instance_;
+  static GetRanksByClubIdResponse* default_instance_;   // 0x000000014B897AB0
 };
 // ===================================================================
 

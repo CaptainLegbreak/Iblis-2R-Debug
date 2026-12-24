@@ -186,7 +186,7 @@ class LevelLandmarkReached : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5flevel_5flandmark_5freached_2eproto();
 
   void InitAsDefaultInstance();
-  static LevelLandmarkReached* default_instance_;
+  static LevelLandmarkReached* default_instance_;   // 0x000000014B89EDC0
 };
 // ===================================================================
 

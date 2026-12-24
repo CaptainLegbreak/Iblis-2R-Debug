@@ -156,7 +156,7 @@ class ItemSold : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_item_5fsold_2eproto();
 
   void InitAsDefaultInstance();
-  static ItemSold* default_instance_;
+  static ItemSold* default_instance_;   // 0x000000014B12AA18
 };
 // ===================================================================
 

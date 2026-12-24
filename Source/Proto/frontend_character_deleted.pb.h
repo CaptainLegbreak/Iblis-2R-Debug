@@ -166,7 +166,7 @@ class CharacterDeleted : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_frontend_5fcharacter_5fdeleted_2eproto();
 
   void InitAsDefaultInstance();
-  static CharacterDeleted* default_instance_;
+  static CharacterDeleted* default_instance_;   // 0x000000014B12ACB8
 };
 // ===================================================================
 

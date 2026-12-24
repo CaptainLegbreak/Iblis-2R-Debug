@@ -155,7 +155,7 @@ class ContentHandle : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fcontent_5fhandle_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static ContentHandle* default_instance_;
+  static ContentHandle* default_instance_;   // 0x000000014B898BE8
 };
 // -------------------------------------------------------------------
 
@@ -246,7 +246,7 @@ class TitleIconContentHandle : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fcontent_5fhandle_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static TitleIconContentHandle* default_instance_;
+  static TitleIconContentHandle* default_instance_;   // 0x000000014B898BF0
 };
 // ===================================================================
 

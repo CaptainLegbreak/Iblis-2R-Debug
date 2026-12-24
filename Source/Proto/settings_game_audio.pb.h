@@ -311,7 +311,7 @@ class AudioSettings : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_settings_5fgame_5faudio_2eproto();
 
   void InitAsDefaultInstance();
-  static AudioSettings* default_instance_;
+  static AudioSettings* default_instance_;   // 0x000000014B12AE90
 };
 // ===================================================================
 

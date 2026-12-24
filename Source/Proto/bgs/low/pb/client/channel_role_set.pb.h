@@ -258,7 +258,7 @@ class ChannelPrivilegeSet : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fchannel_5frole_5fset_2eproto();
 
   void InitAsDefaultInstance();
-  static ChannelPrivilegeSet* default_instance_;
+  static ChannelPrivilegeSet* default_instance_;   // 0x000000014B899528
 };
 // -------------------------------------------------------------------
 
@@ -472,7 +472,7 @@ class ChannelRoleSet : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fchannel_5frole_5fset_2eproto();
 
   void InitAsDefaultInstance();
-  static ChannelRoleSet* default_instance_;
+  static ChannelRoleSet* default_instance_;   // 0x000000014B899538
 };
 // ===================================================================
 

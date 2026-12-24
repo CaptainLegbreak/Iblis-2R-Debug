@@ -121,7 +121,7 @@ class SendNotificationRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static SendNotificationRequest* default_instance_;
+  static SendNotificationRequest* default_instance_;   // 0x000000014B899898
 };
 // ===================================================================
 

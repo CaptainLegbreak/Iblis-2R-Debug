@@ -158,7 +158,7 @@ class ItemChronicleAdded : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_item_5fchronicle_5fadded_2eproto();
 
   void InitAsDefaultInstance();
-  static ItemChronicleAdded* default_instance_;
+  static ItemChronicleAdded* default_instance_;   // 0x000000014B12AB10
 };
 // ===================================================================
 

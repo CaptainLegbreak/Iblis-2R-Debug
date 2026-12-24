@@ -212,7 +212,7 @@ class BGSFieldOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2ffield_5foptions_2eproto();
 
   void InitAsDefaultInstance();
-  static BGSFieldOptions* default_instance_;
+  static BGSFieldOptions* default_instance_;   // 0x000000014B89A9D8
 };
 // -------------------------------------------------------------------
 
@@ -390,7 +390,7 @@ class FieldRestriction : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2ffield_5foptions_2eproto();
 
   void InitAsDefaultInstance();
-  static FieldRestriction* default_instance_;
+  static FieldRestriction* default_instance_;   // 0x000000014B89A9E0
 };
 // -------------------------------------------------------------------
 
@@ -660,7 +660,7 @@ class SignedFieldRestriction : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2ffield_5foptions_2eproto();
 
   void InitAsDefaultInstance();
-  static SignedFieldRestriction* default_instance_;
+  static SignedFieldRestriction* default_instance_;   // 0x000000014B89A9F0
 };
 // -------------------------------------------------------------------
 
@@ -754,7 +754,7 @@ class UnsignedFieldRestriction : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2ffield_5foptions_2eproto();
 
   void InitAsDefaultInstance();
-  static UnsignedFieldRestriction* default_instance_;
+  static UnsignedFieldRestriction* default_instance_;   // 0x000000014B89A9F8
 };
 // -------------------------------------------------------------------
 
@@ -1063,7 +1063,7 @@ class EntityIdRestriction : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2ffield_5foptions_2eproto();
 
   void InitAsDefaultInstance();
-  static EntityIdRestriction* default_instance_;
+  static EntityIdRestriction* default_instance_;   // 0x000000014B89AA10
 };
 // -------------------------------------------------------------------
 
@@ -1142,7 +1142,7 @@ class MessageFieldRestriction : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2ffield_5foptions_2eproto();
 
   void InitAsDefaultInstance();
-  static MessageFieldRestriction* default_instance_;
+  static MessageFieldRestriction* default_instance_;   // 0x000000014B89AA18
 };
 // ===================================================================
 

@@ -174,7 +174,7 @@ class QuestUpdate_QuestProgressDetails : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fquest_5fupdate_2eproto();
 
   void InitAsDefaultInstance();
-  static QuestUpdate_QuestProgressDetails* default_instance_;
+  static QuestUpdate_QuestProgressDetails* default_instance_;   // 0x000000014B12A820
 };
 // -------------------------------------------------------------------
 

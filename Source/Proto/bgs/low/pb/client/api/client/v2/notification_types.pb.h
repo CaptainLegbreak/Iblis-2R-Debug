@@ -123,7 +123,7 @@ class UserDescription : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static UserDescription* default_instance_;
+  static UserDescription* default_instance_;   // 0x000000014B8997D8
 };
 // -------------------------------------------------------------------
 
@@ -227,7 +227,7 @@ class Filter : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Filter* default_instance_;
+  static Filter* default_instance_;   // 0x000000014B8997E0
 };
 // -------------------------------------------------------------------
 
@@ -346,7 +346,7 @@ class SendNotificationOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static SendNotificationOptions* default_instance_;
+  static SendNotificationOptions* default_instance_;   // 0x000000014B8997E8
 };
 // -------------------------------------------------------------------
 
@@ -477,7 +477,7 @@ class Notification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Notification* default_instance_;
+  static Notification* default_instance_;   // 0x000000014B8997F0
 };
 // ===================================================================
 

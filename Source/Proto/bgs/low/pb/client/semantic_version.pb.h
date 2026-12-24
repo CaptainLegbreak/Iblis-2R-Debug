@@ -149,7 +149,7 @@ class SemanticVersion : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fsemantic_5fversion_2eproto();
 
   void InitAsDefaultInstance();
-  static SemanticVersion* default_instance_;
+  static SemanticVersion* default_instance_;   // 0x000000014B899440
 };
 // ===================================================================
 

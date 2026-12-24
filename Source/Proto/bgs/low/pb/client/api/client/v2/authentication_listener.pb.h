@@ -133,7 +133,7 @@ class LogonCompleteNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static LogonCompleteNotification* default_instance_;
+  static LogonCompleteNotification* default_instance_;   // 0x000000014B89A958
 };
 // -------------------------------------------------------------------
 
@@ -214,7 +214,7 @@ class LogonQueueUpdateNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static LogonQueueUpdateNotification* default_instance_;
+  static LogonQueueUpdateNotification* default_instance_;   // 0x000000014B89A960
 };
 // -------------------------------------------------------------------
 
@@ -328,7 +328,7 @@ class ExternalChallengeNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static ExternalChallengeNotification* default_instance_;
+  static ExternalChallengeNotification* default_instance_;   // 0x000000014B89A968
 };
 // ===================================================================
 

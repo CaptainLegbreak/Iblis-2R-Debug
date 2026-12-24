@@ -154,7 +154,7 @@ class WhisperNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static WhisperNotification* default_instance_;
+  static WhisperNotification* default_instance_;   // 0x000000014B898670
 };
 // -------------------------------------------------------------------
 
@@ -247,7 +247,7 @@ class WhisperEchoNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static WhisperEchoNotification* default_instance_;
+  static WhisperEchoNotification* default_instance_;   // 0x000000014B898678
 };
 // -------------------------------------------------------------------
 
@@ -350,7 +350,7 @@ class TypingIndicatorNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static TypingIndicatorNotification* default_instance_;
+  static TypingIndicatorNotification* default_instance_;   // 0x000000014B898680
 };
 // -------------------------------------------------------------------
 
@@ -453,7 +453,7 @@ class AdvanceViewTimeNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static AdvanceViewTimeNotification* default_instance_;
+  static AdvanceViewTimeNotification* default_instance_;   // 0x000000014B898688
 };
 // -------------------------------------------------------------------
 
@@ -546,7 +546,7 @@ class WhisperUpdatedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static WhisperUpdatedNotification* default_instance_;
+  static WhisperUpdatedNotification* default_instance_;   // 0x000000014B898690
 };
 // -------------------------------------------------------------------
 
@@ -649,7 +649,7 @@ class AdvanceClearTimeNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static AdvanceClearTimeNotification* default_instance_;
+  static AdvanceClearTimeNotification* default_instance_;   // 0x000000014B898698
 };
 // ===================================================================
 

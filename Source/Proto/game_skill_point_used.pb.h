@@ -126,7 +126,7 @@ class SkillPointUsed_SkillUpdateDetails : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fskill_5fpoint_5fused_2eproto();
 
   void InitAsDefaultInstance();
-  static SkillPointUsed_SkillUpdateDetails* default_instance_;
+  static SkillPointUsed_SkillUpdateDetails* default_instance_;   // 0x000000014B89EED8
 };
 // -------------------------------------------------------------------
 
@@ -282,7 +282,7 @@ class SkillPointUsed : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fskill_5fpoint_5fused_2eproto();
 
   void InitAsDefaultInstance();
-  static SkillPointUsed* default_instance_;
+  static SkillPointUsed* default_instance_;   // 0x000000014B89EEE0
 };
 // ===================================================================
 

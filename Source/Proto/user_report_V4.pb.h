@@ -320,7 +320,7 @@ class UserReportV4 : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_user_5freport_5fV4_2eproto();
 
   void InitAsDefaultInstance();
-  static UserReportV4* default_instance_;
+  static UserReportV4* default_instance_;   // 0x000000014B89EF40
 };
 // ===================================================================
 

@@ -145,7 +145,7 @@ class SubscribeNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static SubscribeNotification* default_instance_;
+  static SubscribeNotification* default_instance_;   // 0x000000014B89B138
 };
 // -------------------------------------------------------------------
 
@@ -249,7 +249,7 @@ class StateChangedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static StateChangedNotification* default_instance_;
+  static StateChangedNotification* default_instance_;   // 0x000000014B89B140
 };
 // ===================================================================
 

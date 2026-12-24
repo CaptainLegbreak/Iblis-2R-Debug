@@ -141,7 +141,7 @@ class StatEntry : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_common_5fstat_5fentry_2eproto();
 
   void InitAsDefaultInstance();
-  static StatEntry* default_instance_;
+  static StatEntry* default_instance_;   // 0x000000014B12B248
 };
 // ===================================================================
 

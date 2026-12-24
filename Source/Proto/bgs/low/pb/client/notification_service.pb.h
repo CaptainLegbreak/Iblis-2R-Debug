@@ -122,7 +122,7 @@ class SubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fnotification_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static SubscribeRequest* default_instance_;
+  static SubscribeRequest* default_instance_;   // 0x000000014B899758
 };
 // -------------------------------------------------------------------
 
@@ -203,7 +203,7 @@ class UnsubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fnotification_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static UnsubscribeRequest* default_instance_;
+  static UnsubscribeRequest* default_instance_;   // 0x000000014B899760
 };
 // -------------------------------------------------------------------
 
@@ -296,7 +296,7 @@ class PublishRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fnotification_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static PublishRequest* default_instance_;
+  static PublishRequest* default_instance_;   // 0x000000014B899768
 };
 // ===================================================================
 

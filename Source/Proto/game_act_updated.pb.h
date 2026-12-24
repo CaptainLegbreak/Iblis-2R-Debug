@@ -134,7 +134,7 @@ class ActUpdated_ActSessionDetails : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fact_5fupdated_2eproto();
 
   void InitAsDefaultInstance();
-  static ActUpdated_ActSessionDetails* default_instance_;
+  static ActUpdated_ActSessionDetails* default_instance_;   // 0x000000014B12A708
 };
 // -------------------------------------------------------------------
 

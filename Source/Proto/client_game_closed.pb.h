@@ -155,7 +155,7 @@ class GameClientClosed_ClosingContext : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_client_5fgame_5fclosed_2eproto();
 
   void InitAsDefaultInstance();
-  static GameClientClosed_ClosingContext* default_instance_;
+  static GameClientClosed_ClosingContext* default_instance_;   // 0x000000014B12A460
 };
 // -------------------------------------------------------------------
 

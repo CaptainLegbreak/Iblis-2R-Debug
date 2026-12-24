@@ -156,7 +156,7 @@ class ItemRepaired : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_item_5frepaired_2eproto();
 
   void InitAsDefaultInstance();
-  static ItemRepaired* default_instance_;
+  static ItemRepaired* default_instance_;   // 0x000000014B12AA60
 };
 // ===================================================================
 

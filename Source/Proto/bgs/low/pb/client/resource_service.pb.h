@@ -140,7 +140,7 @@ class ContentHandleRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fresource_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static ContentHandleRequest* default_instance_;
+  static ContentHandleRequest* default_instance_;   // 0x000000014B898C50
 };
 // -------------------------------------------------------------------
 
@@ -243,7 +243,7 @@ class GetTitleIconsRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fresource_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetTitleIconsRequest* default_instance_;
+  static GetTitleIconsRequest* default_instance_;   // 0x000000014B898C58
 };
 // -------------------------------------------------------------------
 
@@ -325,7 +325,7 @@ class GetTitleIconsResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fresource_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetTitleIconsResponse* default_instance_;
+  static GetTitleIconsResponse* default_instance_;   // 0x000000014B898C60
 };
 // ===================================================================
 

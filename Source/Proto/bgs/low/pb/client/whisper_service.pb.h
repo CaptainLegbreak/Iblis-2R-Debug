@@ -132,7 +132,7 @@ class SubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static SubscribeRequest* default_instance_;
+  static SubscribeRequest* default_instance_;   // 0x000000014B8999E0
 };
 // -------------------------------------------------------------------
 
@@ -214,7 +214,7 @@ class SubscribeResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static SubscribeResponse* default_instance_;
+  static SubscribeResponse* default_instance_;   // 0x000000014B8999E8
 };
 // -------------------------------------------------------------------
 
@@ -295,7 +295,7 @@ class UnsubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static UnsubscribeRequest* default_instance_;
+  static UnsubscribeRequest* default_instance_;   // 0x000000014B8999F0
 };
 // -------------------------------------------------------------------
 
@@ -388,7 +388,7 @@ class SendWhisperRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static SendWhisperRequest* default_instance_;
+  static SendWhisperRequest* default_instance_;   // 0x000000014B8999F8
 };
 // -------------------------------------------------------------------
 
@@ -469,7 +469,7 @@ class SendWhisperResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static SendWhisperResponse* default_instance_;
+  static SendWhisperResponse* default_instance_;   // 0x000000014B899A00
 };
 // -------------------------------------------------------------------
 
@@ -572,7 +572,7 @@ class SetTypingIndicatorRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static SetTypingIndicatorRequest* default_instance_;
+  static SetTypingIndicatorRequest* default_instance_;   // 0x000000014B899A08
 };
 // -------------------------------------------------------------------
 
@@ -665,7 +665,7 @@ class AdvanceViewTimeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static AdvanceViewTimeRequest* default_instance_;
+  static AdvanceViewTimeRequest* default_instance_;   // 0x000000014B899A10
 };
 // -------------------------------------------------------------------
 
@@ -758,7 +758,7 @@ class AdvanceClearTimeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static AdvanceClearTimeRequest* default_instance_;
+  static AdvanceClearTimeRequest* default_instance_;   // 0x000000014B899A18
 };
 // -------------------------------------------------------------------
 
@@ -863,7 +863,7 @@ class GetWhisperMessagesRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetWhisperMessagesRequest* default_instance_;
+  static GetWhisperMessagesRequest* default_instance_;   // 0x000000014B899A20
 };
 // -------------------------------------------------------------------
 
@@ -955,7 +955,7 @@ class GetWhisperMessagesResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static GetWhisperMessagesResponse* default_instance_;
+  static GetWhisperMessagesResponse* default_instance_;   // 0x000000014B899A28
 };
 // ===================================================================
 

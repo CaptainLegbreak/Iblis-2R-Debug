@@ -146,7 +146,7 @@ class ItemPickedUp : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_item_5fpicked_5fup_2eproto();
 
   void InitAsDefaultInstance();
-  static ItemPickedUp* default_instance_;
+  static ItemPickedUp* default_instance_;   // 0x000000014B89EC80
 };
 // ===================================================================
 

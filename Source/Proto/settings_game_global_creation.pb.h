@@ -121,7 +121,7 @@ class GlobalGameCreationSettings : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_settings_5fgame_5fglobal_5fcreation_2eproto();
 
   void InitAsDefaultInstance();
-  static GlobalGameCreationSettings* default_instance_;
+  static GlobalGameCreationSettings* default_instance_;   // 0x000000014B12AF68
 };
 // ===================================================================
 

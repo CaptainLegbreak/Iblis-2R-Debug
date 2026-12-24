@@ -161,7 +161,7 @@ class GpuDetails : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_settings_5fsystem_5fgpu_2eproto();
 
   void InitAsDefaultInstance();
-  static GpuDetails* default_instance_;
+  static GpuDetails* default_instance_;   // 0x000000014B12B0D0
 };
 // ===================================================================
 

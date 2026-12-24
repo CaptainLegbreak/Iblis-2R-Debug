@@ -135,7 +135,7 @@ class Score : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Score* default_instance_;
+  static Score* default_instance_;   // 0x000000014B898B20
 };
 // -------------------------------------------------------------------
 
@@ -318,7 +318,7 @@ class Rank : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Rank* default_instance_;
+  static Rank* default_instance_;   // 0x000000014B898B28
 };
 // ===================================================================
 

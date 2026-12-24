@@ -115,7 +115,7 @@ class NO_RESPONSE : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2frpc_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static NO_RESPONSE* default_instance_;
+  static NO_RESPONSE* default_instance_;   // 0x000000014B89A1B0
 };
 // -------------------------------------------------------------------
 
@@ -209,7 +209,7 @@ class Address : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2frpc_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Address* default_instance_;
+  static Address* default_instance_;   // 0x000000014B89A1B8
 };
 // -------------------------------------------------------------------
 
@@ -298,7 +298,7 @@ class ProcessId : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2frpc_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static ProcessId* default_instance_;
+  static ProcessId* default_instance_;   // 0x000000014B89A1C0
 };
 // -------------------------------------------------------------------
 
@@ -389,7 +389,7 @@ class ObjectAddress : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2frpc_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static ObjectAddress* default_instance_;
+  static ObjectAddress* default_instance_;   // 0x000000014B89A1C8
 };
 // -------------------------------------------------------------------
 
@@ -458,7 +458,7 @@ class NoData : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2frpc_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static NoData* default_instance_;
+  static NoData* default_instance_;   // 0x000000014B89A1D0
 };
 // -------------------------------------------------------------------
 
@@ -569,7 +569,7 @@ class ErrorInfo : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2frpc_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static ErrorInfo* default_instance_;
+  static ErrorInfo* default_instance_;   // 0x000000014B89A1D8
 };
 // -------------------------------------------------------------------
 
@@ -678,7 +678,7 @@ class FanoutTarget : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2frpc_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static FanoutTarget* default_instance_;
+  static FanoutTarget* default_instance_;   // 0x000000014B89A1E0
 };
 // -------------------------------------------------------------------
 
@@ -973,7 +973,7 @@ class Header : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2frpc_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Header* default_instance_;
+  static Header* default_instance_;   // 0x000000014B89A1A8
 };
 // ===================================================================
 

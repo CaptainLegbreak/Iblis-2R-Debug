@@ -177,7 +177,7 @@ class SubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static SubscribeRequest* default_instance_;
+  static SubscribeRequest* default_instance_;   // 0x000000014B898EE0
 };
 // -------------------------------------------------------------------
 
@@ -280,7 +280,7 @@ class UnsubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static UnsubscribeRequest* default_instance_;
+  static UnsubscribeRequest* default_instance_;   // 0x000000014B898EE8
 };
 // -------------------------------------------------------------------
 
@@ -396,7 +396,7 @@ class UpdateRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static UpdateRequest* default_instance_;
+  static UpdateRequest* default_instance_;   // 0x000000014B898EF0
 };
 // -------------------------------------------------------------------
 
@@ -502,7 +502,7 @@ class QueryRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static QueryRequest* default_instance_;
+  static QueryRequest* default_instance_;   // 0x000000014B898EF8
 };
 // -------------------------------------------------------------------
 
@@ -584,7 +584,7 @@ class QueryResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static QueryResponse* default_instance_;
+  static QueryResponse* default_instance_;   // 0x000000014B898F00
 };
 // -------------------------------------------------------------------
 
@@ -714,7 +714,7 @@ class BatchSubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static BatchSubscribeRequest* default_instance_;
+  static BatchSubscribeRequest* default_instance_;   // 0x000000014B898F08
 };
 // -------------------------------------------------------------------
 
@@ -805,7 +805,7 @@ class SubscribeResult : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static SubscribeResult* default_instance_;
+  static SubscribeResult* default_instance_;   // 0x000000014B898F10
 };
 // -------------------------------------------------------------------
 
@@ -887,7 +887,7 @@ class BatchSubscribeResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static BatchSubscribeResponse* default_instance_;
+  static BatchSubscribeResponse* default_instance_;   // 0x000000014B898F18
 };
 // -------------------------------------------------------------------
 
@@ -991,7 +991,7 @@ class BatchUnsubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static BatchUnsubscribeRequest* default_instance_;
+  static BatchUnsubscribeRequest* default_instance_;   // 0x000000014B898F20
 };
 // ===================================================================
 

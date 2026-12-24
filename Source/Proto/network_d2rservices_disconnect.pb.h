@@ -140,7 +140,7 @@ class D2RServiceDisconnect : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_network_5fd2rservices_5fdisconnect_2eproto();
 
   void InitAsDefaultInstance();
-  static D2RServiceDisconnect* default_instance_;
+  static D2RServiceDisconnect* default_instance_;   // 0x000000014B12A678
 };
 // ===================================================================
 

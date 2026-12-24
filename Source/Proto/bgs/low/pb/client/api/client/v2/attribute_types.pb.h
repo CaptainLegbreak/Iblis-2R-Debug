@@ -212,7 +212,7 @@ class Variant : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fattribute_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Variant* default_instance_;
+  static Variant* default_instance_;   // 0x000000014B897EF0
 };
 // -------------------------------------------------------------------
 
@@ -308,7 +308,7 @@ class Attribute : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fattribute_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Attribute* default_instance_;
+  static Attribute* default_instance_;   // 0x000000014B897EF8
 };
 // -------------------------------------------------------------------
 
@@ -426,7 +426,7 @@ class AttributeFilter : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fattribute_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static AttributeFilter* default_instance_;
+  static AttributeFilter* default_instance_;   // 0x000000014B897F00
 };
 // ===================================================================
 

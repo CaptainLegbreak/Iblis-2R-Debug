@@ -130,7 +130,7 @@ class GameClientOpened_OpeningContext : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_client_5fgame_5fopened_2eproto();
 
   void InitAsDefaultInstance();
-  static GameClientOpened_OpeningContext* default_instance_;
+  static GameClientOpened_OpeningContext* default_instance_;   // 0x000000014B12A4C8
 };
 // -------------------------------------------------------------------
 

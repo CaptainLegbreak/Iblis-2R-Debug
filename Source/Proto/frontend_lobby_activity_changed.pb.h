@@ -130,7 +130,7 @@ class LobbyActivityChanged : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_frontend_5flobby_5factivity_5fchanged_2eproto();
 
   void InitAsDefaultInstance();
-  static LobbyActivityChanged* default_instance_;
+  static LobbyActivityChanged* default_instance_;   // 0x000000014B89EAD0
 };
 // ===================================================================
 

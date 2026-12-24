@@ -386,7 +386,7 @@ class GraphicsSettings : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_settings_5fgame_5fgraphics_2eproto();
 
   void InitAsDefaultInstance();
-  static GraphicsSettings* default_instance_;
+  static GraphicsSettings* default_instance_;   // 0x000000014B12AFB0
 };
 // ===================================================================
 

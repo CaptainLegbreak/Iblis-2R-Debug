@@ -266,7 +266,7 @@ class RPCMethodConfig : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2frpc_5fconfig_2eproto();
 
   void InitAsDefaultInstance();
-  static RPCMethodConfig* default_instance_;
+  static RPCMethodConfig* default_instance_;   // 0x000000014B89A140
 };
 // -------------------------------------------------------------------
 
@@ -388,7 +388,7 @@ class RPCMeterConfig : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2frpc_5fconfig_2eproto();
 
   void InitAsDefaultInstance();
-  static RPCMeterConfig* default_instance_;
+  static RPCMeterConfig* default_instance_;   // 0x000000014B89A148
 };
 // ===================================================================
 

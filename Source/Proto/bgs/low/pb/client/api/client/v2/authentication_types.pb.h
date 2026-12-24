@@ -214,7 +214,7 @@ class LogonOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static LogonOptions* default_instance_;
+  static LogonOptions* default_instance_;   // 0x000000014B89A738
 };
 // -------------------------------------------------------------------
 
@@ -361,7 +361,7 @@ class LogonRecord : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static LogonRecord* default_instance_;
+  static LogonRecord* default_instance_;   // 0x000000014B89A740
 };
 // -------------------------------------------------------------------
 
@@ -460,7 +460,7 @@ class LogonQueueState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static LogonQueueState* default_instance_;
+  static LogonQueueState* default_instance_;   // 0x000000014B89A748
 };
 // ===================================================================
 

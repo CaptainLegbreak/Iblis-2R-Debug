@@ -219,7 +219,7 @@ class Role : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2frole_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Role* default_instance_;
+  static Role* default_instance_;   // 0x000000014B89B290
 };
 // -------------------------------------------------------------------
 
@@ -389,7 +389,7 @@ class RoleState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2frole_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static RoleState* default_instance_;
+  static RoleState* default_instance_;   // 0x000000014B89B298
 };
 // ===================================================================
 

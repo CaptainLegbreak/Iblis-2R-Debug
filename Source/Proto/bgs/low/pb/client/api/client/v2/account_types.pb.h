@@ -130,7 +130,7 @@ class Identity : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Identity* default_instance_;
+  static Identity* default_instance_;   // 0x000000014B89AF98
 };
 // ===================================================================
 

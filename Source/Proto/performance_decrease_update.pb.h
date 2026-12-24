@@ -382,7 +382,7 @@ class PerformanceDecreaseUpdate : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_performance_5fdecrease_5fupdate_2eproto();
 
   void InitAsDefaultInstance();
-  static PerformanceDecreaseUpdate* default_instance_;
+  static PerformanceDecreaseUpdate* default_instance_;   // 0x000000014B89EF88
 };
 // ===================================================================
 

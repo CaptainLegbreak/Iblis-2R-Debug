@@ -139,7 +139,7 @@ class BossKilled_BossDetails : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fboss_5fkilled_2eproto();
 
   void InitAsDefaultInstance();
-  static BossKilled_BossDetails* default_instance_;
+  static BossKilled_BossDetails* default_instance_;   // 0x000000014B12AB58
 };
 // -------------------------------------------------------------------
 

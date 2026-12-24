@@ -159,7 +159,7 @@ class KeybindingsUpdated_KeybindingCommand : public ::google::protobuf::Message 
   friend void protobuf_ShutdownFile_client_5fkeybindings_5fupdated_2eproto();
 
   void InitAsDefaultInstance();
-  static KeybindingsUpdated_KeybindingCommand* default_instance_;
+  static KeybindingsUpdated_KeybindingCommand* default_instance_;   // 0x000000014B12AAA8
 };
 // -------------------------------------------------------------------
 
@@ -255,7 +255,7 @@ class KeybindingsUpdated : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_client_5fkeybindings_5fupdated_2eproto();
 
   void InitAsDefaultInstance();
-  static KeybindingsUpdated* default_instance_;
+  static KeybindingsUpdated* default_instance_;   // 0x000000014B12AAB0
 };
 // ===================================================================
 

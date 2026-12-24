@@ -137,7 +137,7 @@ class GameAccountHandle : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_5faccount_5fhandle_2eproto();
 
   void InitAsDefaultInstance();
-  static GameAccountHandle* default_instance_;
+  static GameAccountHandle* default_instance_;   // 0x000000014B89A4F0
 };
 // ===================================================================
 

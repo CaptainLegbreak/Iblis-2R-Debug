@@ -239,7 +239,7 @@ class BGSServiceOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2fservice_5foptions_2eproto();
 
   void InitAsDefaultInstance();
-  static BGSServiceOptions* default_instance_;
+  static BGSServiceOptions* default_instance_;   // 0x000000014B89B740
 };
 // -------------------------------------------------------------------
 
@@ -338,7 +338,7 @@ class SDKServiceOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2fservice_5foptions_2eproto();
 
   void InitAsDefaultInstance();
-  static SDKServiceOptions* default_instance_;
+  static SDKServiceOptions* default_instance_;   // 0x000000014B89B748
 };
 // ===================================================================
 
