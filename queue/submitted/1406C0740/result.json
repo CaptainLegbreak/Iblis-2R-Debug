@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406C0740",
+ "target": "sub_00000001406C0740",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406C0740"
+ ],
+ "imports": {},
+ "source_sha256": "50fd476c676d45517c693b403a709b80ad90985bab1e2dac2e54a755a4d9646c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 15:56:42",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "sub_00000001406C0740+0x16: fclose is marked 0x143ad82b0 but the original uses 0x140601a30",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14020B760: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: sub_00000001406C0740+0x16: fclose is marked 0x143ad82b0 but the original uses 0x140601a30"
+  }
+ ]
+}
