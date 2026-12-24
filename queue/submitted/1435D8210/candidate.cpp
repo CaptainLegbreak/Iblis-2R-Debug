@@ -11,13 +11,16 @@ struct IReader
     virtual ReadState Read(void* slot, void* key, unsigned long long offset, unsigned int size, ReadDoneFn fn, ReadCtx* ctx) = 0;
 };
 struct Client { char _unk0x00[0x9F8]; IReader* m_reader; };
-struct Buffer { char _unk0x00[8]; void* m_data; unsigned int m_size; void* data() { return m_data; } unsigned int size() { return m_size; } };
+struct Buffer { char _unk0x00[8]; void* m_data; unsigned int m_size; 
+    void* data();   // 0x00000001435DA2F0
+    unsigned int size();   // 0x000000014355F500
+};
 struct FileStreamer
 {
     char _unk0x00[0x18]; Buffer m_buffer; char _unk0x30[0xC0]; Client* m_client; char m_file[0x14]; Span m_requestedSpan; char _unk0x114[0x44];
     void (*m_callback)(void* param, ReadState ok, void* data, unsigned int size); void* m_param; char _unk0x168[0xC]; ReadState m_ok;
-    void AddPending(ReadCtx* ctx);
-    bool CheckFinished();
+    void AddPending(ReadCtx* ctx);   // 0x00000001435D8B00
+    bool CheckFinished();   // 0x00000001435D8690
     void StartRead(ReadCtx* ctx);
 };
 // 0x00000001435D8210

@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A6D7E0",
+ "target": "InventoryFindStackable",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A6D7E0",
+  "0x0000000140A73050",
+  "0x0000000140A7B9E0",
+  "0x0000000140A7C7A0",
+  "0x0000000140A7C7E0",
+  "0x0000000140A7CB20",
+  "0x0000000140A7CFA0",
+  "0x0000000140A7DF60",
+  "0x0000000140A7F6A0"
+ ],
+ "imports": {},
+ "source_sha256": "4a55f22b5170e95cb338caaca879a599dc84f2ed690745c44b93a35d16f94900",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 14:37:43",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:22:36Z",
+   "compiles": 2,
+   "distance": 1,
+   "last_problem": "",
+   "best": true,
+   "reason": "written from the Debug code; every instruction is equal. What is left: an address marker, an assert's #line, or a helper's own body (run match.py)."
+  }
+ ]
+}
