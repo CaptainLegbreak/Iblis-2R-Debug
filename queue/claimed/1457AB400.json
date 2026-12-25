@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001457AB400",
+ "chat": "2d-8osc",
+ "contributor": "8osc",
+ "claimed": "2026-12-25 03:45:43Z",
+ "batch": "2d-8osc-20261224194543",
+ "size": 173,
+ "name": "sub_00000001457AB400",
+ "file": "Source/Packages/telemetry-sdk-cpp/src/service/service_state_manager.cpp",
+ "via": "va"
+}
