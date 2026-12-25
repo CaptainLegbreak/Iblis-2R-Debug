@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D78350",
+ "target": "sub_0000000140D78350_GetPetTotal",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D78350"
+ ],
+ "imports": {},
+ "source_sha256": "a496ae24299ec2e9e28b4b7388c6693fbbed16d6c634495f0562a873475041e0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 23:37:44",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 2,
+ "history": []
+}
