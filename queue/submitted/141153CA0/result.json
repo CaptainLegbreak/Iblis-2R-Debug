@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141153CA0",
+ "target": "sProcessPendingUnitVfxOperations",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141153CA0"
+ ],
+ "imports": {},
+ "source_sha256": "7a4f1330adf97ed614495e182c7c7b5e39b733dda5aff370dc49f1f4ef9455bb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 07:57:12",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140615230",
+ "target": "MONSTER_UpdateFrame",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140615230"
+ ],
+ "imports": {},
+ "source_sha256": "fd30a5c06ddebefb8352f44e9ba359c79586d4de61cdd87e8d5555db57243e15",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:56:59",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

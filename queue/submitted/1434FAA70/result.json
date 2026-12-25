@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001434FAA70",
+ "target": "Class_1434FAA70::Class_1434FAA70",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001434FAA70",
+  "0x0000000145B4C990"
+ ],
+ "imports": {},
+ "source_sha256": "1b15432c93d2c4202e7d19262034d023f50604532ad2565d63ad4d76ef535153",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:19:40",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
