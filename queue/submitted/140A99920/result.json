@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A99920",
+ "target": "DATATBLS_LoadNpcTxt",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A99920"
+ ],
+ "imports": {},
+ "source_sha256": "abef09712d0c9d409055cc42cd25d4771083eb298a54013c8aebe8d3fbb22e43",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:45:46",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A9E600",
+ "target": "DATATBLS_LoadMonLvlTxt",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A9E600"
+ ],
+ "imports": {},
+ "source_sha256": "ce683e40f2ab38b2bb1004eba5d71a68940db12ac36d72165efee7b5534f00fd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:45:53",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

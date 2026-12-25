@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140964C80",
+ "target": "DATATBLS_LoadSets_SetItemsTxt",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140964C80",
+  "0x000000014098D090",
+  "0x000000014098DAE0",
+  "0x000000014098E130"
+ ],
+ "imports": {},
+ "source_sha256": "f067f8eccbdd74a051fdf12164e3d3c94fadc5b6d314fdb14760661f022953f6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:45:12",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

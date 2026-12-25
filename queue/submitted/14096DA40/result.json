@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014096DA40",
+ "target": "DATATBLS_LoadRunesTxt",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014096DA40"
+ ],
+ "imports": {},
+ "source_sha256": "9e9a5c0dcd47707592916bd00a1e07bb1e5a0d649714b3e6d45b10576389b1e4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:45:21",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
