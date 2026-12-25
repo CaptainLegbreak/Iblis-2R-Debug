@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C7AB40",
+ "target": "SCMD_BroadcastPlayerParty",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C7AB40"
+ ],
+ "imports": {},
+ "source_sha256": "46d94ee7bdd08ea6ba1ee1b21c7ece22aa1471c3be52b81114ace8fdfa115bf7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:33:01",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 08:47:23"
+}

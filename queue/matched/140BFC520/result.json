@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BFC520",
+ "target": "SKILLS_StatRemoveCallback_ResetAiAndRefresh",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BFC520"
+ ],
+ "imports": {},
+ "source_sha256": "313fafb57a7e18834d6b860ea5e28e376d80d08f9945e645cad46bd514d9f7de",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:43:33",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 08:47:23"
+}

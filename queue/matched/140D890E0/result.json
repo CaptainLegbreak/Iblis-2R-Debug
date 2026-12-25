@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D890E0",
+ "target": "PLAYERLIST_InitializePlayerRelations",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D890E0",
+  "0x0000000140D89920"
+ ],
+ "imports": {},
+ "source_sha256": "dba61128383590ae53d5eac2885fcf9a70e6f471117dd314a6b759a3bef0c09e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:33:01",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 08:47:23"
+}

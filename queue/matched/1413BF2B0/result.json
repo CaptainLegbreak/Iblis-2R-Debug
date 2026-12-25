@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413BF2B0",
+ "target": "_Tidy",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405921D0",
+  "0x00000001411C4EA0",
+  "0x00000001413B5930",
+  "0x00000001413B6660",
+  "0x00000001413B73D0",
+  "0x00000001413BF2B0",
+  "0x00000001413E0DA0",
+  "0x00000001413E0E00"
+ ],
+ "imports": {},
+ "source_sha256": "c3623ae83f6c3073312d0af7f141251df9ad4e2b8cbb12283b4e60b47802de39",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:35:40",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 08:47:23"
+}

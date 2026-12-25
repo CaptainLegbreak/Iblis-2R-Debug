@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143830580",
+ "target": "_Orphan_ptr",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143830580"
+ ],
+ "imports": {},
+ "source_sha256": "0adb563440e54e900d848402e2c43b884eae9f7ceb16f2d675aabf3275d1e82a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:35:47",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 08:47:23"
+}

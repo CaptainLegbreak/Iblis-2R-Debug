@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E61E00",
+ "target": "SKILLS_ConsumeCorpse",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E61E00"
+ ],
+ "imports": {},
+ "source_sha256": "46938444e32510027e8f5b094e7d1d4b5312f8971e92c94c7e07f9e53528acec",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:43:41",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 08:47:23"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014084DA60",
+ "target": "SKILLDESC_GetETypeColor",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014084DA60"
+ ],
+ "imports": {},
+ "source_sha256": "f3c722c951e94c1dca8f0e706c1615790da1634c41011c31db62b7c77741bc44",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:33:05",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 08:47:23"
+}

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C9D020",
+ "target": "SUNIT_GetTrackedSummonGUID",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C9D020",
+  "0x0000000140CA3440"
+ ],
+ "imports": {},
+ "source_sha256": "6e399b2c4d76defb339554bc88b1227bfda4ce50f8950e8d11f80601c4df7d42",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:32:54",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 08:47:23"
+}
