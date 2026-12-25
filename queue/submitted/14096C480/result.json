@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014096C480",
+ "target": "DATATBLS_LoadGambleTxt",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014096C480",
+  "0x000000014098E760"
+ ],
+ "imports": {},
+ "source_sha256": "009a073ceed03816a503738f540d497c9659c40ee40782255a7663d19d93143a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:57:11",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
