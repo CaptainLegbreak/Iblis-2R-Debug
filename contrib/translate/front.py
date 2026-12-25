@@ -92,9 +92,10 @@ class Program:
     def reporter(s, lam):
         """what an assert's lambda hands its record to"""
         a, e = s.code(lam)
+        r = None
         for i in MD.disasm(s.img.read(a, e - a), a):
-            if i.mnemonic == 'call' and i.operands[0].type == X.X86_OP_IMM: return s.img.thunk(i.operands[0].imm)
-        return None
+            if i.mnemonic == 'call' and i.operands[0].type == X.X86_OP_IMM: r = s.img.thunk(i.operands[0].imm)
+        return r
     def stacked(s, M):
         out = []; k = 32
         while M.get(k) and M[k][0] != 'v': out.append(M[k]); k += 8
@@ -121,12 +122,13 @@ class Program:
         for i in MD.disasm(s.img.read(a, e - a), a):
             m, o = i.mnemonic, i.operands
             if m == 'call':
+                if s.img.thunk(o[0].imm if o[0].type == X.X86_OP_IMM else 0) != s.reporter(lam): return None
                 L = [R.get(r) for r in ('rdx', 'r8', 'r9')] + s.stacked(M)
                 if L and L[0] == ('text',): text = True; L = L[1:]
                 while L and L[-1] is None: L.pop()
                 out = []
                 for x in L:
-                    if x and x[0] == 'c': out.append((x[1], x[2]))
+                    if x and x[0] == 'c': out.append((x[1], x[2]) + x[3:])
                     elif x and x[0] == 'p' and x[2] == 0: out.append(('member', x[1], x[3]))
                     elif x and x[0] == 'slot' and (M.get(x[1]) or ('',))[0] == 'v': out.append(('value',) + M[x[1]][1:])
                     else: return None
@@ -141,7 +143,7 @@ class Program:
                     x = R.get(nm(i, o[1].mem.base))
                     R[r] = ('c', d // 8, 0) if x == ('this', 0) else ('v', x[1], x[2] + d, 0) if x and x[0] == 'c' and o[0].size == 4 else ('p', x[1], x[2], 0) if x and x[0] == 'c' and o[0].size == 8 else None
             elif m == 'mov' and o[0].type == X.X86_OP_MEM and o[1].type == X.X86_OP_REG and i.reg_name(o[0].mem.base) == 'rsp': M[o[0].mem.disp] = R.get(nm(i, o[1].reg))
-            elif m == 'mov' and o[0].type == o[1].type == X.X86_OP_REG: R[nm(i, o[0].reg)] = R.get(nm(i, o[1].reg))
+            elif m == 'mov' and o[0].type == o[1].type == X.X86_OP_REG: x = R.get(nm(i, o[1].reg)); R[nm(i, o[0].reg)] = ('c', x[1], 0, 1) if x and x[:1] == ('c',) and x[2] == 0 else x   # in two steps: the address of the first member
             elif m in ('add', 'inc') and o[0].type == X.X86_OP_REG:
                 r = nm(i, o[0].reg); x = R.get(r); c = 1 if m == 'inc' else o[1].imm if o[1].type == X.X86_OP_IMM else None
                 R[r] = None if x is None or c is None else ('c', x[1], x[2] + c) if x[0] == 'c' else (x[0], x[1], x[2], x[3] + c) if x[0] in 'vp' else None
@@ -190,7 +192,7 @@ class Program:
 
 class Reader:
     def __init__(s, P, rva, proto_of):
-        s.P, s.rva, s.proto_of = P, rva, proto_of; s.img = P.img; s.items = []; s.R = {}; s.F = {}; s.cmp = None; s.used = set(); s.out = {}; s.slots = {}; s.spill = set(); s.held = set(); s.away = set(); s.cpp17 = False; s.lea = set(); s.pend = None; s.flags = set(); s.zero = {}
+        s.P, s.rva, s.proto_of = P, rva, proto_of; s.img = P.img; s.items = []; s.R = {}; s.F = {}; s.cmp = None; s.used = set(); s.out = {}; s.slots = {}; s.spill = set(); s.held = set(); s.twice = set(); s.away = set(); s.cpp17 = False; s.lea = set(); s.pend = None; s.flags = set(); s.zero = {}
     def access(s, off, sz, how): s.slots.setdefault(off, []).append((sz, how))
     # frame ---------------------------------------------------------------
     def frame(s):
@@ -401,6 +403,7 @@ class Reader:
             if p[1].type == X.X86_OP_MEM and I[k-1].reg_name(p[1].mem.base) == 'rsp' and not p[1].mem.index and p[1].mem.disp < s.fr and REG[i.reg_name(o[1].reg)][0] == r and (o[0].type == X.X86_OP_MEM and o[0].size < 4 or o[0].type == X.X86_OP_REG and i.reg_name(o[0].reg) == 'eax'): s.held.add(p[1].mem.disp)
         if m in ('mov', 'movss', 'movsd') and o[0].type == X.X86_OP_MEM and o[1].type == X.X86_OP_REG and i.reg_name(o[0].mem.base) == 'rsp' and not o[0].mem.index and o[0].mem.disp < s.fr and o[0].mem.disp not in s.outargs and i.reg_name(o[1].reg) in ('rcx', 'ecx', 'cx', 'cl', 'rdx', 'edx', 'xmm1'):
             s.held.add(o[0].mem.disp); s.away.add(o[0].mem.disp)   # what the source stores goes through rax; this is a value put away while rax is busy
+        if m == 'mov' and o[0].type == o[1].type == X.X86_OP_REG and o[0].size == 8 and k and i.reg_name(o[0].reg) in ('rcx', 'rdx', 'r8', 'r9') and I[k-1].mnemonic == 'mov' and I[k-1].operands[0].type == X.X86_OP_REG and I[k-1].operands[0].reg == o[1].reg and I[k-1].operands[1].type == X.X86_OP_MEM and i.reg_name(I[k-1].operands[1].mem.base) == 'rsp' and not I[k-1].operands[1].mem.index: s.twice.add(I[k-1].operands[1].mem.disp)   # a variable goes to its register in one step
         if m in ('mov', 'movabs'):
             if o[0].type == X.X86_OP_REG:
                 d = i.reg_name(o[0].reg); n = s.val(i, o[1]); s.setreg(d, n if n.sz == o[0].size else zx(n, o[0].size)); s.fresh[REG[d][0]] = len(s.items)

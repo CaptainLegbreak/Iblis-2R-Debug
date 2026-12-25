@@ -467,7 +467,7 @@ class Flow:
                 if x.k != 'S' or x.n.op != '=': continue
                 v = slot_of(x.n.a[0])
                 if v is None or v in s.addrs or len(s.loads.get(v, [])) != 1 or len(s.stores.get(v, [])) != 1: continue
-                if how == 'spill' and x.e not in s.rd.spill or how == 'force' and v not in s.force: continue
+                if how == 'spill' and x.e not in s.rd.spill or how == 'force' and v not in s.force or how == 'twice' and (v not in s.rd.twice or not any(z.op == 'call' for z in walk(s.it[k+1].n or N('c', 1, d=0)))): continue
                 if how == 'callee':
                     c = next((z for y in s.it[k+1:k+14] if y.n is not None for z in walk(y.n) if z.op == 'call' and (z.a[0] is s.loads[v][0] or z.a[0].op == 'ld' and (z.a[0].a[0] is s.loads[v][0] or z.a[0].a[0].op == 'at' and len(z.a[0].a[0].a) == 1 and z.a[0].a[0].a[0] is s.loads[v][0]))), None)
                     if c is None: continue
@@ -652,6 +652,7 @@ class Flow:
         if s.rd.held: s.chains(); s.force = set(s.rd.held); s.folds('force')
         s.early()
         if s.rd.spill: s.folds('spill'); s.ternaries()
+        if s.rd.twice and s.opt.get('twice', 1): s.folds('twice')
         s.virtuals()
         if s.opt.get('only'): s.force = set(s.opt['only']); s.folds('force'); s.ternaries()
         s.count(); s.rd.foldable = sorted(v for v in s.stores if v not in s.addrs and len(s.stores[v]) == len(s.loads.get(v, [])) == 1 and v < s.rd.pb)
