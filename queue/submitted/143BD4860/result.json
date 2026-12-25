@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BD4860",
+ "target": "Blizzard::Telemetry::Fenway::Client::GameClientOpened::has_total_online_characters",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BD4860"
+ ],
+ "imports": {},
+ "source_sha256": "2068645d6755d9833fd542478c392e8afea2986ea94ea88309839e98deac6642",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:51:20",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

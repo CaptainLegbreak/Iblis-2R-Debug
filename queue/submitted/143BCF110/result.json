@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BCF110",
+ "target": "Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::mutable_location_closed_from",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCF110",
+  "0x0000000143BCF820"
+ ],
+ "imports": {},
+ "source_sha256": "9724d96ead60d734f9bf1d36ac84d8db74c168857c9427094c9e9217f4961cb9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:51:32",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

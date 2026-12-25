@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BCEA10",
+ "target": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_memory_details",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCEA10"
+ ],
+ "imports": {},
+ "source_sha256": "3a56e52255274fa99cbf66bfbd67a50bafe3e43f523a8f2a6fd5bdc06d9ea6ee",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:51:40",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
