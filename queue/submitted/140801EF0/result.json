@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140801EF0",
+ "target": "UnitsAreWithinRangeOfHavingLeapt",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140801EF0"
+ ],
+ "imports": {},
+ "source_sha256": "222f0ca94c6bef3cf258a594aff4da4c8165b8bc13bbfdf0b26b3ee25069fa16",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:51:48",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}
