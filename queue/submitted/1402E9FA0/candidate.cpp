@@ -1,0 +1,20 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+extern char g_000000014AFB83F0[];   // 0x000000014AFB83F0
+extern char g_000000014AFB83FC[];   // 0x000000014AFB83FC
+extern char g_000000014AFB8408[];   // 0x000000014AFB8408
+extern char g_000000014AFB8414[];   // 0x000000014AFB8414
+extern char g_000000014AFB8420[];   // 0x000000014AFB8420
+extern char g_000000014AFB842C[];   // 0x000000014AFB842C
+void* sub_0000000141A36D90(void*, float, float, float);   // 0x0000000141A36D90
+
+// 0x00000001402E9FA0
+void* sub_00000001402E9FA0()
+{
+    sub_0000000141A36D90(g_000000014AFB83F0, 1.0f, 0.0f, 0.0f);
+    sub_0000000141A36D90(g_000000014AFB83FC, -1.0f, 0.0f, 0.0f);
+    sub_0000000141A36D90(g_000000014AFB8408, 0.0f, 1.0f, 0.0f);
+    sub_0000000141A36D90(g_000000014AFB8414, 0.0f, -1.0f, 0.0f);
+    sub_0000000141A36D90(g_000000014AFB8420, 0.0f, 0.0f, 1.0f);
+    return sub_0000000141A36D90(g_000000014AFB842C, 0.0f, 0.0f, -1.0f);
+}
