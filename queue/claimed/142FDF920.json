@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000142FDF920",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 10:24:11Z",
+ "batch": "2d-cx7a-20261225022411",
+ "size": 478,
+ "name": "PopcornAsset::Create",
+ "file": "Source/D2Render/popcorn_asset.cpp",
+ "via": "va"
+}
