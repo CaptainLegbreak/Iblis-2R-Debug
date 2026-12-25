@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453E2F50",
+ "target": "Message_1413387A0::SerializeWithCachedSizes",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033EFC0",
+  "0x0000000140362620",
+  "0x0000000143BCDAE0",
+  "0x0000000143BE7040",
+  "0x0000000144B85A80",
+  "0x0000000144B85AB0",
+  "0x00000001451E0AF0",
+  "0x00000001451E2D70",
+  "0x00000001453E2F50",
+  "0x00000001453F3EC0",
+  "0x00000001453F62B0",
+  "0x00000001453F6B10",
+  "0x00000001453F6B50",
+  "0x00000001453FB1F0",
+  "0x00000001456E14E0"
+ ],
+ "imports": {},
+ "source_sha256": "6925db4772ce9afecc621d1ff48deefef259f86cec871abd6c7e31aa58d4a422",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:08:13",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
