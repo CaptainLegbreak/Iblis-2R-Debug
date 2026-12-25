@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E32590",
+ "target": "bgs::protocol::FanoutTarget::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144E32590",
+  "0x0000000144E39B80",
+  "0x0000000144E39DE0",
+  "0x0000000144E39F20",
+  "0x0000000144E3A060",
+  "0x0000000144E3A340",
+  "0x0000000144E3A900",
+  "0x0000000144E3AA20",
+  "0x0000000144E3ABE0",
+  "0x0000000144E3AE50",
+  "0x0000000144E3AF50",
+  "0x0000000144E3B010",
+  "0x0000000144E3B210",
+  "0x0000000144E3B300",
+  "0x0000000144E3B640"
+ ],
+ "imports": {},
+ "source_sha256": "004e44b47ebe6f7379542664c001858bedf84458cd1b822f9c596bf9b6cf5ed4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:31:34",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E30320",
+ "target": "bgs::protocol::ObjectAddress::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144E30320",
+  "0x0000000144E39ED0",
+  "0x0000000144E3A0B0",
+  "0x0000000144E3A2E0",
+  "0x0000000144E3A980",
+  "0x0000000144E3AA40",
+  "0x0000000144E3B050",
+  "0x0000000144E3B340",
+  "0x0000000144E3B6C0"
+ ],
+ "imports": {},
+ "source_sha256": "dbbf340ceb94ccfb25ae1ae99beb41af06b402a1dd90d257bc1fd582fc7aaed0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:31:36",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
