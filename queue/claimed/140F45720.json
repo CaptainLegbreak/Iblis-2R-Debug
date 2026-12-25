@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140F45720",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 17:16:08Z",
+ "batch": "2d-cx7a-20261225091608",
+ "size": 2691,
+ "name": "LoadStringTable",
+ "file": "Source/D2Lang/StrTable.cpp",
+ "via": "va"
+}
