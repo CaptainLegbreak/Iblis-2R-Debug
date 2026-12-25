@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E6B960",
+ "target": "bgs::protocol::authentication::v2::client::LogonRecord::SharedDtor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403357B0",
+  "0x0000000144E6B960"
+ ],
+ "imports": {},
+ "source_sha256": "518e0c9805b81b3928a252f38fde6215a8ff49a09502ee7ce7245c0e985ebec0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:20:43",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
