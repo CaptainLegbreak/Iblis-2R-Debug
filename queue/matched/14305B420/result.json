@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014305B420",
+ "target": "D2ElementVector_14305B420::operator=",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014305B420"
+ ],
+ "imports": {},
+ "source_sha256": "b206998a1dbd256a3c7654c69a7de774de191a3a1db9a21aa1b3103d5433f597",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:29:19",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:39:37"
+}
