@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C76F30",
+ "target": "ClientSendUpdateBeltGold",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C76F30"
+ ],
+ "imports": {},
+ "source_sha256": "0c543c7aa25b150bd75522cce0cc3a4ed4314f0170ee6a738c8580c9817bf848",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:17:16",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:31:54"
+}

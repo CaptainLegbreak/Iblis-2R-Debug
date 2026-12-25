@@ -1,0 +1,26 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+extern char g_000000014AAE2570[];   // 0x000000014AAE2570
+extern char g_000000014AAE2588[];   // 0x000000014AAE2588
+extern char g_000000014AAE2590[];   // 0x000000014AAE2590
+extern char g_000000014AAE2598[];   // 0x000000014AAE2598
+void sub_0000000140338810(void*, void*);   // 0x0000000140338810
+void sub_000000014378F680(void*);   // 0x000000014378F680
+void sub_000000014378F8B0(void*);   // 0x000000014378F8B0
+bool sub_000000014378F980(void*);   // 0x000000014378F980
+void sub_00000001437AC980(void*);   // 0x00000001437AC980
+void sub_00000001437AC9B0(void*);   // 0x00000001437AC9B0
+
+// 0x000000014159A3F0
+void sub_000000014159A3F0()
+{
+    if (sub_000000014378F980(g_000000014AAE2570))
+    {
+        unsigned char nLocal1 = 1;
+        sub_0000000140338810(g_000000014AAE2598, &nLocal1);
+        sub_00000001437AC9B0(g_000000014AAE2588);
+        sub_000000014378F8B0(g_000000014AAE2570);
+        sub_00000001437AC980(g_000000014AAE2588);
+        sub_000000014378F680(g_000000014AAE2590);
+    }
+}
