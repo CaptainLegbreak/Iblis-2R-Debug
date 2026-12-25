@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145675D60",
+ "target": "classic::protocol::v1::igr::CreateAuroraAccountRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145332C40",
+  "0x0000000145332CC0",
+  "0x0000000145332D80",
+  "0x0000000145332E00",
+  "0x0000000145332F60",
+  "0x0000000145333100",
+  "0x0000000145675D60",
+  "0x0000000145677580",
+  "0x00000001456775D0",
+  "0x0000000145677670",
+  "0x0000000145677870",
+  "0x0000000145677940",
+  "0x0000000145677960",
+  "0x0000000145677A70",
+  "0x0000000145677AB0"
+ ],
+ "imports": {},
+ "source_sha256": "afba2b34a14f8c23e89d3eb3e34b1f4f9db0bc397718e531b5ef6ec852489d23",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:16:26",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

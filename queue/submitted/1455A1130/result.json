@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001455A1130",
+ "target": "classic::protocol::v1::lobby::SendChatMessageRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001452D0B50",
+  "0x00000001452D0CD0",
+  "0x00000001452D0F50",
+  "0x00000001455A1130",
+  "0x00000001455A7EC0",
+  "0x00000001455A8370",
+  "0x00000001455A8730",
+  "0x00000001455A8860",
+  "0x00000001455A9070",
+  "0x00000001455A9F70",
+  "0x00000001455AA670"
+ ],
+ "imports": {},
+ "source_sha256": "12a520c01a44a6d52d44ad0efb1be5953d573eb4607cba7aa6176c4755ee34a1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:16:41",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

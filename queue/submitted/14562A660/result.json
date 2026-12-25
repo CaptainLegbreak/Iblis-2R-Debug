@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014562A660",
+ "target": "classic::protocol::v1::warden::PacketRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014562A660",
+  "0x000000014562AF40",
+  "0x000000014562AF60"
+ ],
+ "imports": {},
+ "source_sha256": "8974d21375b91bc2dff106a795804d3ad41f077291eddfe202577b74e4260110",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:16:29",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
