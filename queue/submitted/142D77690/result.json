@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142D77690",
+ "target": "FindRuntimeTexture",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142D77690"
+ ],
+ "imports": {},
+ "source_sha256": "49cdfa8a372aa2860e376a7f2d4c31764ee26e785ca7315914fe20ef4d7c8b67",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:18:16",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 2,
+ "history": []
+}

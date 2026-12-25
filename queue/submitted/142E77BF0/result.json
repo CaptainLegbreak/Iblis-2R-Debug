@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142E77BF0",
+ "target": "CreateDescriptorTable",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142E77BF0"
+ ],
+ "imports": {},
+ "source_sha256": "9b88250928c85b97ce08dd655933e4e94e1fb4eaa02970f5c55a6e166335cd16",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 12:18:21",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
