@@ -31,7 +31,7 @@ def variants(a):
     if hasattr(signal, 'SIGALRM'): signal.signal(signal.SIGALRM, _late)
     for o in L:
         try:
-            if hasattr(signal, 'SIGALRM'): signal.alarm(20)
+            if hasattr(signal, 'SIGALRM'): signal.alarm(90 if run.big(int(v, 16) - BASE) else 20)
             t = run.translate(int(v, 16) - BASE, **o)
             if t not in r: r.append(t)
         except (Bail, Late, RecursionError) as e: why = why or str(e) or 'too long'

@@ -202,3 +202,8 @@ def translate(rva, slots=False, **opt):
         rd = Reader(P, rva, psig); rd.read(); t = tables.text(rd, dict(INFO, self=selfinfo(rva))); return (t, []) if slots else t
     h = img.handler(rva)
     w = Writer(rd, tree, dict(INFO, self=selfinfo(rva)), opt); t = w.write(); return (t, rd.foldable) if slots else t
+
+
+def big(rva):
+    """functions of 6,000 bytes and more take the translator longer"""
+    pd = img.unwind(rva); return bool(pd) and pd[1] - pd[0] > 6000

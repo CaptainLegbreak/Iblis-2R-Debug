@@ -19,10 +19,10 @@ def slotted(a):
 class Again(Exception): pass
 class Ev:
     """what is known about one variable, member or global"""
-    def __init__(s, sz): s.sz = sz; s.s = s.u = s.p = s.f = s.b = s.e = 0; s.st = None; s.fix = None; s.arr = 0; s.el = None; s.ix = 0; s.diff = None; s.sizes = collections.Counter()
+    def __init__(s, sz): s.sz = sz; s.s = s.u = s.p = s.f = s.b = s.e = 0; s.st = None; s.fix = None; s.arr = 0; s.el = None; s.ix = 0; s.diff = None; s.nof = False; s.sizes = collections.Counter()
     def type(s):
         if s.fix: return s.fix
-        if s.f: return 'float' if s.sz == 4 else 'double'
+        if s.f and not s.nof: return 'float' if s.sz == 4 else 'double'
         if s.sz == 1 and s.b and not s.e and not s.s: return 'bool'
         if s.sz == 1: return 'E8' if s.e else 'char' if s.s > s.u else 'unsigned char'
         if s.sz == 2: return 'short' if s.s > s.u else 'unsigned short'
@@ -250,7 +250,7 @@ class Writer:
         return ('v', o), off - o
     def ev(s, key, sz):
         e = s.V.get(key)
-        if e is None: e = s.V[key] = Ev(sz)
+        if e is None: e = s.V[key] = Ev(sz); e.nof = key[0] == 'p' and s.rd.params.get(key[1], (0, True))[1] is False
         e.sizes[sz] += 1
         if sz > e.sz: e.sz = sz
         return e
@@ -991,6 +991,7 @@ class Writer:
         if o == '+' and y.op == 'c' and y.x == 'addneg' and y.sz == 4: return s.par('%s + 0x%X' % (s.ex(x, None, 11) if not isp(s.ty(x)) else '(int)(long long)' + s.ex(x, None, 14), y.d), 11, prec) if not (want and (isp(want) or (tsize(want) or 4) < 4)) else s.par('(%s)(%s + 0x%X)' % (want, s.ex(x, None, 11), y.d), 14, prec)
         if o == '+' and y.op == 'c' and sval(y) < 0 and sval(y) != -(1 << 8*y.sz-1): o = '-'; y = const(-sval(y), y.sz)
         def side(z, q):
+            if z.op == 'c' and o == '>>' and z is x and w and w.startswith('unsigned') and z.d >> (8*z.sz - 1): return '0x%X%s' % (z.d, 'ULL' if z.sz == 8 else 'U')
             if z.op == 'c': return s.num(const(z.d, z.sz), 'unsigned' if o in '&|^' else None)
             t = s.ty(z)
             if w and (w.startswith('unsigned') != (t.startswith('unsigned') and tsize(t) == n.sz)) and not (w == 'int' and tsize(t) and tsize(t) < 4) : return s.ex(z, None, 14) if t == w else '(%s)%s' % (w, s.ex(z, None, 14))
@@ -1062,7 +1063,7 @@ class Writer:
             return s.cast('&%s.a%02X[%s]' % (s.full(key), d, s.idx(i)), 13, st.arr[d] + '*', want or 'void*', prec)
         if b.op == 'at': raise Bail('address of a local element')
         if k == 1 and n.d == 'ptr' and not disp: return s.cast('&((char*)%s)[%s]' % (s.ex(b, 'void*', 14), s.idx(i)), 13, 'char*', want or 'void*', prec)
-        if k == 1 and i.op == 'c' and disp and b.op in ('ld', 'call') and (s.struct(s.key(b)).name, disp) not in s.bad: st = s.struct(s.key(b)); st.used = True; st.arr.setdefault(disp, 'char'); return s.cast('&%sa%02X[%s]' % (s.base(b, st), disp, s.idx(i)), 13, st.arr[disp] + '*', want or 'void*', prec)
+        if k == 1 and (i.op == 'c' or n.op == 'lea' and disp > 0 and s.opt.get('elem', 1)) and disp and b.op in ('ld', 'call') and (s.struct(s.key(b)).name, disp) not in s.bad: st = s.struct(s.key(b)); st.used = True; st.arr.setdefault(disp, 'char'); return s.cast('&%sa%02X[%s]' % (s.base(b, st), disp, s.idx(i)), 13, st.arr[disp] + '*', want or 'void*', prec)
         if k == 1: t = '(char*)%s + %s' % (s.ex(b, 'void*', 14), s.idx(i) if not (i.op in ('sx', 'zx') and i.a[0].op not in ('ld', 'call', 'c')) else '(%s)' % s.idx(i)); t += ' + %d' % disp if disp else ''; return s.cast(t, 11, 'char*', want or 'void*', prec)
         k0 = s.key(b)
         qs = lambda t: min([z.q for z in walk(t) if z.op in ('ld', 'call')] or [0])
@@ -1290,6 +1291,9 @@ class Writer:
             if n.d == 'copy' and l.sz in (4, 8): st = s.struct(('blk', l.sz)); st.size = l.sz; st.used = True; y = s.lval(r)[0]; return '*(%s*)&%s = *(%s*)&%s;' % (st.name, s.par(x, 13 if x[0] == '*' else 15, 13), st.name, s.par(y, 13 if y[0] == '*' else 15, 13))
             if r.d == 'inc' and l.sz == 8: s.note(l, 'ix')
             if r.op == '+' and r.d == 'inc' and repr(r.a[0]) == repr(l): return '++%s;' % s.par(x, 13 if x[0] == '*' else 15, 13)
+            if r.op == '+' and r.sz == l.sz == 4 and len(r.a) == 2 and r.a[1].op == 'tr' and r.a[1].a[0].op == '+' and r.a[1].a[0].sz == 8:
+                u_ = r.a[1].a[0].a; k_ = next((w for w in u_ if w.op == 'c'), None); v_ = next((w for w in u_ if w.op in ('zx', 'sx') and repr(w.a[0]) == repr(l)), None)
+                if k_ is not None and v_ is not None: return '%s += %s + 0x%XU;' % (s.par(x, 13 if x[0] == '*' else 15, 13), s.ex(r.a[0], None, 11), k_.d & 0xFFFFFFFF)
             if r.op == '-' and r.d == 'inc' and repr(r.a[0]) == repr(l): return '--%s;' % s.par(x, 13 if x[0] == '*' else 15, 13)
             if t == 'E8': s.E8 = True; v = '(E8)' + s.ex(r, 'unsigned char', 14)
             else: v = s.ex(r, t, 1)
