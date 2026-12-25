@@ -65,7 +65,7 @@ class basic_storage: public basic_sparse_set<Entity> {
     class storage_iterator final {
         friend class basic_storage<Entity, Type>;
 
-        using instance_type = constness_as_t<std::vector<Type>, Value>;
+        using instance_type = constness_as_t<std::vector<Type, EnttAllocator<Type>>, Value>;
         using index_type = typename traits_type::difference_type;
 
         storage_iterator(instance_type &ref, const index_type idx) ENTT_NOEXCEPT
@@ -483,7 +483,7 @@ public:
     }
 
 private:
-    std::vector<value_type> instances;
+    std::vector<value_type, EnttAllocator<value_type>> instances;
 };
 
 

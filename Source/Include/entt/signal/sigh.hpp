@@ -9,6 +9,7 @@
 #include <functional>
 #include <type_traits>
 #include "../config/config.h"
+#include "../core/allocator.hpp"
 #include "delegate.hpp"
 #include "fwd.hpp"
 
@@ -138,7 +139,7 @@ public:
     }
 
 private:
-    std::vector<delegate<Ret(Args...)>> calls;
+    std::vector<delegate<Ret(Args...)>, EnttAllocator<delegate<Ret(Args...)>>> calls;
 };
 
 
