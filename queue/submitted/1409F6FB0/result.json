@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409F6FB0",
+ "target": "GetCachedSizeX",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409F6FB0",
+  "0x0000000140A06030",
+  "0x0000000140A07D70"
+ ],
+ "imports": {},
+ "source_sha256": "03e3f32b77766b0e2cca188c9e426abd179b4008067b212a6b9c13f63380ffca",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 23:25:24",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
