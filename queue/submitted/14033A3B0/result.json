@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014033A3B0",
+ "target": "ZoneScoped",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033A3B0"
+ ],
+ "imports": {},
+ "source_sha256": "4f7950d71d988ba1bf8fe801c9ab2c6069195f8e5475221ad261ee4afc928aa6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:38:03",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
