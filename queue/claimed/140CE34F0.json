@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140CE34F0",
+ "chat": "2d-k7m3",
+ "contributor": "2d-k7m3",
+ "claimed": "2026-12-25 17:08:56Z",
+ "batch": "2d-k7m3-20261225090856",
+ "size": 243,
+ "name": "Handle_CCMD_END_QUEST_DIALOG",
+ "file": "Source/D2Game/Player/PlrMsg.cpp",
+ "via": "filter"
+}
