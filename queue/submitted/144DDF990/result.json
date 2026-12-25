@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144DDF990",
+ "target": "bgs::protocol::friends::v2::client::RemoveFriendRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001449FECF0",
+  "0x00000001449FEF70",
+  "0x0000000144DDF990",
+  "0x0000000144DE82A0",
+  "0x0000000144DE8730",
+  "0x0000000144DE8E60",
+  "0x0000000144DE9000"
+ ],
+ "imports": {},
+ "source_sha256": "7808c48d8fc7225395203df80963b9060c9699715fec643c43ec45d9eb713d6b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:15:51",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
