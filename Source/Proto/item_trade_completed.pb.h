@@ -75,7 +75,7 @@ class TradeTransactionCompleted : public ::google::protobuf::Message {
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001458264E0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145826540
   void CopyFrom(const TradeTransactionCompleted& from);   // 0x0000000145826640
-  void MergeFrom(const TradeTransactionCompleted& from);   // 0x0000000145826690
+  void MergeFrom(const TradeTransactionCompleted& from);   // 0x0000000143C49840
   void Clear();   // 0x00000001458268F0
   bool IsInitialized() const;   // 0x0000000145826A00
 

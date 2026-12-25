@@ -666,7 +666,7 @@ class LimitedTimeEventIntegerParam : public ::google::protobuf::Message {
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001456869C0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145686A20
   void CopyFrom(const LimitedTimeEventIntegerParam& from);   // 0x0000000145686B20
-  void MergeFrom(const LimitedTimeEventIntegerParam& from);   // 0x0000000145686B70
+  void MergeFrom(const LimitedTimeEventIntegerParam& from);   // 0x0000000145688350
   void Clear();   // 0x0000000145686CE0
   bool IsInitialized() const;   // 0x0000000145686D60
 
