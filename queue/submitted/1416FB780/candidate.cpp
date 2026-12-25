@@ -1,0 +1,27 @@
+// The standard library's (MSVC 2019), for an element of 0xC50 bytes; its name is a placeholder.
+// iblis: std:c++17
+#define _HAS_EXCEPTIONS 0
+#include <memory>
+#include <vector>
+
+namespace std
+{
+[[noreturn]] void __cdecl _Xlength_error(const char* szMessage);   // 0x00000001439F4770
+[[noreturn]] void __cdecl _Xout_of_range(const char* szMessage);   // 0x00000001439F47B0
+}
+void __cdecl operator delete(void* pMemory, size_t nSize) noexcept;   // 0x00000001437D55F0
+
+struct Element_1416FB780
+{
+    double aData[0x18A];
+
+    Element_1416FB780();
+    Element_1416FB780(const Element_1416FB780& tOther);
+    Element_1416FB780(Element_1416FB780&& tOther) noexcept;
+    Element_1416FB780& operator=(const Element_1416FB780& tOther);
+    Element_1416FB780& operator=(Element_1416FB780&& tOther) noexcept;
+    ~Element_1416FB780();
+};
+
+// 0x00000001416FB780
+template void std::_Vector_val<std::_Simple_types<Element_1416FB780>>::_Take_contents(std::_Vector_val<std::_Simple_types<Element_1416FB780>> &) noexcept;
