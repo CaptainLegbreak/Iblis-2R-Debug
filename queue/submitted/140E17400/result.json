@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E17400",
+ "target": "ACT5Q6_Callback02_NpcDeactivate",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E17400"
+ ],
+ "imports": {},
+ "source_sha256": "1677132751dd51b458c71542cb0dd0dba3c32b28719fe10182cd3b267019bbe2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:47",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

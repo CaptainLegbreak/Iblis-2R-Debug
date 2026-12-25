@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CB2AA0",
+ "target": "MONSTERUNIQUE_ColdEnchantedModeChange",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CB2AA0"
+ ],
+ "imports": {},
+ "source_sha256": "e791cb93d1a67dc9e166e6332c81f7b2563631a445095b45b4b7a3924a78d24f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:45",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

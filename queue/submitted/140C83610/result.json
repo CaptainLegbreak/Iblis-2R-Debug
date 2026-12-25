@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C83610",
+ "target": "ClientGetGuildColorAndEmblem",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C83610"
+ ],
+ "imports": {},
+ "source_sha256": "3d19990a4354336eb18792569262b24643f02944b34f413745a67936c28ab032",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:37",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

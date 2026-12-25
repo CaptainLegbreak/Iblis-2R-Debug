@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EEF830",
+ "target": "AITHINK_InitializeRaven",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EEF830"
+ ],
+ "imports": {},
+ "source_sha256": "c1212f97a2251003fca4c556553dc3a937e4ad669349cac055963f595cccdfd3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:46",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

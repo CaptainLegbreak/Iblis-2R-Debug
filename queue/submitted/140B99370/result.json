@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B99370",
+ "target": "GameHirelingCache_Find",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B99370"
+ ],
+ "imports": {},
+ "source_sha256": "b264c6c53954eed88ce232dc8dd256e43a1219028009ce493bd1327168d98ad9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:56",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

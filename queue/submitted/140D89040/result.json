@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D89040",
+ "target": "PLAYERLIST_BroadcastFlags",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D89040"
+ ],
+ "imports": {},
+ "source_sha256": "edc1a7e047d7c8dfaceb265c6292674c94c83f3f7f993e52cb70c0636b69d6b8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:39",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

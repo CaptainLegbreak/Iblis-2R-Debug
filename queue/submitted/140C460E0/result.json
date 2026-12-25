@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C460E0",
+ "target": "MISSMODE_IsUnitTypeValidForMissileMode",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C460E0"
+ ],
+ "imports": {},
+ "source_sha256": "7a51536f09e7e57f6f475488e1b6ed9cb089933d3dc71e7e040c39d9d688743b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:43",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

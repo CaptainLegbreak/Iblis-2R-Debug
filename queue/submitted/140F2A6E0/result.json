@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F2A6E0",
+ "target": "ACT4Q2_UnitIterate_SetPrimaryGoalDone",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F2A6E0"
+ ],
+ "imports": {},
+ "source_sha256": "a7dbe82b6f0a166eec5a2c1703f98b898a1eb117c744f6749b3b0c2a4f5ff8cc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:43",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

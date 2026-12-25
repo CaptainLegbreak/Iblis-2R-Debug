@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F17DB0",
+ "target": "ACT1Q3_UnitIterate_CheckForMalus",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F17DB0"
+ ],
+ "imports": {},
+ "source_sha256": "dbe18f6455cd6717597699a858f046c824ba1c1012031575f05a03f1cf392a30",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:47",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

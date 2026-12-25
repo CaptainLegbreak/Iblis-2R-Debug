@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F1ABE0",
+ "target": "ACT1Q4_UnitIterate_FindPlayersInTristram",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F1ABE0"
+ ],
+ "imports": {},
+ "source_sha256": "8cb4683bb84a45b4689479808eef904581fcacd867cb161486a695cca68a3b82",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:46",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

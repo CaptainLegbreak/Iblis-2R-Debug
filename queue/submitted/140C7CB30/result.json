@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C7CB30",
+ "target": "D2GAME_SendP0x9D_ItemAction_Equip",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C7CB30"
+ ],
+ "imports": {},
+ "source_sha256": "76b2cc568538e31ecf45f888a90812b793c112eed018474be0d0d2e3e175bf75",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:48",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

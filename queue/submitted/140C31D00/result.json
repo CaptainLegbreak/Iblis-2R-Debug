@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C31D00",
+ "target": "MISSMODE_RollMissileHit",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C31D00"
+ ],
+ "imports": {},
+ "source_sha256": "0a76be4bd55954567306b07961b75c500a6a523bc38cad1da36e520ff6a655c6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:49",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

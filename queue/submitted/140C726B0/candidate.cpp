@@ -1,0 +1,28 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+struct Object_140C726B0;
+struct Object_140C726B0_1;
+struct Object_140C726B0_2;
+struct Object_140C726B0
+{
+    void* p00;                          // 0x00
+};
+struct Object_140C726B0_1
+{
+    void* p00;                          // 0x00
+};
+struct Object_140C726B0_2
+{
+    void* p00;                          // 0x00
+};
+
+void* sub_000000014048C8B0(void*);   // 0x000000014048C8B0
+void* sub_0000000140C728F0(void*);   // 0x0000000140C728F0
+
+// 0x0000000140C726B0
+void* sub_0000000140C726B0(Object_140C726B0_1* pArg1, void* pArg2)
+{
+    void* pLocal1 = ((Object_140C726B0*)sub_000000014048C8B0(pArg1))->p00;
+    pArg1->p00 = ((Object_140C726B0_2*)sub_0000000140C728F0(pArg2))->p00;
+    return pLocal1;
+}

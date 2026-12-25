@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CC0910",
+ "target": "AITHINK_CanUnitSwitchAi",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CC0910"
+ ],
+ "imports": {},
+ "source_sha256": "acd2d1871de7c496492485ffcbee87f26f8d1254a0cf4e6da424c3c8db67a5d9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:48",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F16370",
+ "target": "ACT1Q2_Callback10_PlayerLeavesGame",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F16370"
+ ],
+ "imports": {},
+ "source_sha256": "49cd4f4c8d63683a57c73e108b9de21a52ee889a38fe6d609f4a1135d4fb8e3c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:39",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

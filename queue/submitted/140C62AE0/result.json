@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C62AE0",
+ "target": "ITEMMODE_SendGroundItemToClient",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C62AE0"
+ ],
+ "imports": {},
+ "source_sha256": "5307a7d8e930445d68a4138b78e69ef69fd750901c1f82fdd9cfe9a54cca00a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:40",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

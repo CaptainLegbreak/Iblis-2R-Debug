@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C7CDF0",
+ "target": "D2GAME_SendP0x9C_ItemAction_AddQuantity",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C7CDF0",
+  "0x0000000140C81BB0"
+ ],
+ "imports": {},
+ "source_sha256": "d395205f86aebf4af44a41bde634ac27c138235f4b4b863cea1590c84431b076",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:55",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

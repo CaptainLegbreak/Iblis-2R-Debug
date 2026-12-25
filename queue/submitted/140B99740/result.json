@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B99740",
+ "target": "GAME_ActivateRoom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B99740"
+ ],
+ "imports": {},
+ "source_sha256": "c3a75d79ca94401a8e6c4d6a40a108c3ecfdcc4286cf716fd08c1e9ffd61414c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:53",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C83990",
+ "target": "ClientSetActCopy",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C83990",
+  "0x0000000140C8D540"
+ ],
+ "imports": {},
+ "source_sha256": "de2b4d0f09c43805ab9f8e973c913dc76d74ff3bb9a4fc452730086a7a5d36c0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:39",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

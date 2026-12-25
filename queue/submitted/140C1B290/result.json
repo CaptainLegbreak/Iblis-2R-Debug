@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C1B290",
+ "target": "MONSTERMODE_StartBlock",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C1B290"
+ ],
+ "imports": {},
+ "source_sha256": "c9359ddcb8150d43dba2c92552b10c559d1c11737326d4a072318f7ebaae5e03",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:55",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

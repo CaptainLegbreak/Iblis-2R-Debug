@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C299A0",
+ "target": "SUNITDMG_GetExperienceOwner",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C299A0"
+ ],
+ "imports": {},
+ "source_sha256": "3284719b37981302925948c29a3e1c648a2ec5778ca318c106a5bb8b03d7cb8b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:51",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

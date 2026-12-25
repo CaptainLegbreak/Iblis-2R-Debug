@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C836E0",
+ "target": "ClientSetExpLoss",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C836E0",
+  "0x0000000140C8D150"
+ ],
+ "imports": {},
+ "source_sha256": "68b35298284efcdb872a1fe7ca04e7ecaf542844add5a7df263c5ef200e054ba",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:49",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

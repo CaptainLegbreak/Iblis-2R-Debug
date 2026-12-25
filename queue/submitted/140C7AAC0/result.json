@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C7AAC0",
+ "target": "D2GAME_PACKETS_SendPacket0x8C",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C7AAC0"
+ ],
+ "imports": {},
+ "source_sha256": "c617ff42e6cd9be56c9f71942d4106c077832e1f2d5afbcec0b56fcef4344927",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:39",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

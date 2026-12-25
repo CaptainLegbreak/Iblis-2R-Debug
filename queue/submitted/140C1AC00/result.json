@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C1AC00",
+ "target": "MONSTERMODE_StartSkill4",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C1AC00"
+ ],
+ "imports": {},
+ "source_sha256": "deaac8c1a9085dc8de8e6c4803e999e5f6b1815ffd0de3c33e62debac3db00a1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:51",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

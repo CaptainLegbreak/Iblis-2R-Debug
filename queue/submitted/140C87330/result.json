@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C87330",
+ "target": "ClientSetClientHasShareData",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C87330",
+  "0x0000000140C8CC50"
+ ],
+ "imports": {},
+ "source_sha256": "ab2e0fedadfe6505328eb656e95fb13b4b8ad88ae41285c9ce6b05d27a74e11b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:43",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C10400",
+ "target": "ITEMS_RollVarInvGfx",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C10400"
+ ],
+ "imports": {},
+ "source_sha256": "05163bfbce91e10ee90b7b11eb41f1d97a724add53460a179e839110305bb9ca",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:38",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
