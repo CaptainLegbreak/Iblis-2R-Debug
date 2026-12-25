@@ -207,7 +207,7 @@ class CreateSessionRequest : public ::google::protobuf::Message {
   inline void set_mac_address(const ::google::protobuf::string& value);
   inline void set_mac_address(const char* value);
   inline void set_mac_address(const char* value, size_t size);
-  inline ::google::protobuf::string* mutable_mac_address();
+  ::google::protobuf::string* mutable_mac_address();
   inline ::google::protobuf::string* release_mac_address();
   inline void set_allocated_mac_address(::google::protobuf::string* mac_address);
 
@@ -2798,6 +2798,7 @@ inline void CreateSessionRequest::set_mac_address(const char* value, size_t size
   mac_address_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.session.v1.CreateSessionRequest.mac_address)
 }
+#ifndef IBLIS_KEPT_CreateSessionRequest_mutable_mac_address
 inline ::google::protobuf::string* CreateSessionRequest::mutable_mac_address() {
   set_has_mac_address();
   if (mac_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -2806,6 +2807,7 @@ inline ::google::protobuf::string* CreateSessionRequest::mutable_mac_address() {
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.CreateSessionRequest.mac_address)
   return mac_address_;
 }
+#endif
 inline ::google::protobuf::string* CreateSessionRequest::release_mac_address() {
   clear_has_mac_address();
   if (mac_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
