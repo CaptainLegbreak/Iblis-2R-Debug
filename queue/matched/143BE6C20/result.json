@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BE6C20",
+ "target": "Blizzard::Telemetry::Fenway::Client::ActUpdated::mutable_inventory_state",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::size, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::io::?A0xacbe9cdb::ReadVarint32FromArray, google::protobuf::?A0xacbe9cdb::UnknownFieldSet_field_count, google::protobuf::io::?A0xacbe9cdb::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0xacbe9cdb::WireFormat_ComputeUnknownFieldsSize, google::protobuf::io::?A0xacbe9cdb::CodedOutputStream_WriteVarint32FallbackToArray, google::protobuf::io::?A0xacbe9cdb::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0xacbe9cdb::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0xacbe9cdb::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0xacbe9cdb::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0xacbe9cdb::Inline_WriteFixed64ToArray, google::protobuf::internal::?A0xacbe9cdb::Inline_WriteDoubleToArray, google::protobuf::internal::?A0xacbe9cdb::Inline_WriteBoolToArray, google::protobuf::internal::?A0xacbe9cdb::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0xacbe9cdb::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0xacbe9cdb::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0xacbe9cdb::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0xacbe9cdb::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0xacbe9cdb::WireFormatLite_WriteFixed64ToArray, google::protobuf::internal::?A0xacbe9cdb::WireFormatLite_WriteDoubleToArray"
+ ],
+ "functions_verified": [
+  "0x0000000143BE6C20",
+  "0x0000000143BE6EE0"
+ ],
+ "imports": {},
+ "source_sha256": "a89156895dd23e884dc43844b1c717e8479107af203bac02bce1ae8ffe80b2ca",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 15:38:39",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud-c2",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "target: Blizzard::Telemetry::Fenway::Client::ActUpdated::mutable_inventory_state is marked 0x143bf1920 but the original uses 0x143be6c20",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1406B1F60: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: target: Blizzard::Telemetry::Fenway::Client::ActUpdated::mutable_inventory_state is marked 0x143bf1920 but the original uses 0x143be6c20"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:37:53"
+}

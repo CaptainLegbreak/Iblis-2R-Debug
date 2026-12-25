@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BF4C50",
+ "target": "Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BF4C50",
+  "0x0000000143BF7BC0"
+ ],
+ "imports": {},
+ "source_sha256": "5a3a37eed1d7f5232637549bb16e05345e3c0517d708a182737ac8cc4b3de316",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:45:28",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:37:53"
+}

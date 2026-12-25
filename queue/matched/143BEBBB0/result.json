@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BEBBB0",
+ "problems": [],
+ "source_sha256": "0e02bbcf2cbf346068b10b2c0c211a266f9f12be8f20a3184b47549396ae8b36",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1406B88D0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Blizzard::Telemetry::Fenway::Client::VStatEntry::?$RepeatedPtrField::Clear+0xf: Clear is marked 0x143bcd5e0 but the original uses 0x143be52f0",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1406B88D0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Blizzard::Telemetry::Fenway::Client::VStatEntry::?$RepeatedPtrField::Clear+0xf: Clear is marked 0x143bcd5e0 but the original uses 0x143be52f0"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000143BE52F0",
+  "0x0000000143BE6010",
+  "0x0000000143BE6400",
+  "0x0000000143BE6430",
+  "0x0000000143BEBBB0",
+  "0x0000000143BED020",
+  "0x0000000143BED070",
+  "0x0000000143BED0C0",
+  "0x0000000143BED110",
+  "0x0000000143BED160",
+  "0x0000000143BED450"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:37:53",
+ "cl": "19.28.29924"
+}

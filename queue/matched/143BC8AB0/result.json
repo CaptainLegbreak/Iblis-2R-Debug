@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BC8AB0",
+ "problems": [],
+ "source_sha256": "d2c67cab449d88015be2f08e9cf87886150191e6a4562440c5ccecc7e3298b1f",
+ "build": "unit",
+ "contributor": "claude-cloud",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1406A5510",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "data ??_7MessageLite@protobuf@google@@6B@+0x50: google::protobuf::MessageLite::SerializeWithCachedSizesToArray is marked 0x144c6b400 but the original uses 0x145691d80",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1406A5510: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: data ??_7MessageLite@protobuf@google@@6B@+0x50: google::protobuf::MessageLite::SerializeWithCachedSizesToArray is marked 0x144c6b400 but the original uses 0x145691d80"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BC8760",
+  "0x0000000143BC8AB0",
+  "0x0000000143BCA2C0",
+  "0x0000000143BCD380",
+  "0x0000000143BCD3C0",
+  "0x0000000143BCD440",
+  "0x0000000143BCD4E0",
+  "0x0000000143BCD530",
+  "0x0000000143BCD880",
+  "0x0000000143BCD9F0",
+  "0x0000000145690FC0",
+  "0x00000001456D60F0",
+  "0x00000001456DAE80"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:37:53",
+ "cl": "19.28.29924"
+}

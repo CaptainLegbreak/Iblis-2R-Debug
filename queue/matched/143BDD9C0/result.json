@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BDD9C0",
+ "target": "Blizzard::Telemetry::Fenway::Client::BGSUtilQueryAttempt::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BDD9C0"
+ ],
+ "imports": {},
+ "source_sha256": "2e86131f94bbd7e2d1643227b3fb785b947b084cd660255b13aced11a7fabcd8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:35:42",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:37:53"
+}

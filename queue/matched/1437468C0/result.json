@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001437468C0",
+ "target": "SystemError_140B46E60::SystemError_140B46E60",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437468C0"
+ ],
+ "imports": {},
+ "source_sha256": "13e85766afb682728e82619c269ef68169a6f6009a48179ebd54a03d5fad97fa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 15:56:50",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Z:\\home\\claude\\iblis-dbg\\work\\_j2\\300\\u1437468C0.cpp(36): fatal error C1004: unexpected end-of-file found",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x140B46E60: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Z:\\home\\claude\\iblis-dbg\\work\\_j2\\300\\u1437468C0.cpp(36): fatal error C1004: unexpected end-of-file found"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:37:53"
+}

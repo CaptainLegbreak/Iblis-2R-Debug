@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BE40D0",
+ "problems": [],
+ "source_sha256": "d355cada7d84ea918a8c863cb49f0c8335af61b47968750b0601b5d60c09d900",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1406B7160",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Blizzard::Telemetry::Fenway::Client::ActUpdated::stats: ours is 39 bytes, the original is 46",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1406B7160: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Blizzard::Telemetry::Fenway::Client::ActUpdated::stats: ours is 39 bytes, the original is 46"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BE40D0",
+  "0x0000000143BE53F0",
+  "0x0000000143BE6010",
+  "0x0000000143BE64C0",
+  "0x0000000143BE66B0",
+  "0x0000000143BE6740",
+  "0x0000000143BE67C0",
+  "0x0000000143BE6820",
+  "0x0000000143BE6870",
+  "0x0000000143BE6910",
+  "0x0000000143BE6960",
+  "0x0000000143BE6A00",
+  "0x0000000143BE6A50",
+  "0x0000000143BE6AA0",
+  "0x0000000143BE7020",
+  "0x0000000143BE7040",
+  "0x0000000143BE7060",
+  "0x0000000143BE70C0",
+  "0x0000000143BE7100",
+  "0x0000000143BE7130",
+  "0x0000000143BE7170"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:37:53",
+ "cl": "19.28.29924"
+}

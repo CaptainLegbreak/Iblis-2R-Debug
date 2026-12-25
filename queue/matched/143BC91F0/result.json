@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BC91F0",
+ "problems": [],
+ "source_sha256": "36d33179daceacd2b25c2a1ab76d10754c89c09e9be2db53a7dfa01846729082",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1406A55B0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "target: Blizzard::Telemetry::Fenway::Client::GameClientClosed::Clear is marked 0x143bcd5e0 but the original uses 0x143bc91f0",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1406A55B0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: target: Blizzard::Telemetry::Fenway::Client::GameClientClosed::Clear is marked 0x143bcd5e0 but the original uses 0x143bc91f0"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BC8030",
+  "0x0000000143BC91F0",
+  "0x0000000143BCD5E0",
+  "0x0000000143BCE650",
+  "0x0000000143BCE6A0",
+  "0x0000000143BCE6F0",
+  "0x0000000143BCE790",
+  "0x0000000143BCE7E0",
+  "0x0000000143BCE880",
+  "0x0000000143BCE8D0",
+  "0x0000000143BCE920",
+  "0x0000000143BCE970",
+  "0x0000000143BCE9C0",
+  "0x0000000143BCEA10",
+  "0x0000000143BCEA60",
+  "0x0000000143BCEAB0",
+  "0x0000000143BCEB00",
+  "0x0000000143BCF350",
+  "0x0000000143BCF370"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:37:53",
+ "cl": "19.28.29924"
+}

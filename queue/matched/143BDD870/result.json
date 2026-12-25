@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BDD870",
+ "problems": [],
+ "source_sha256": "3a2fa291a2ae8974a491d07fae62276dd5ae385245f49496a7297582833d1700",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1406B0CA0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "google::protobuf::internal::WireFormatLite::WriteEnumNoTagToArray+0x17: google::protobuf::io::CodedOutputStream::WriteVarint32SignExtendedToArray is marked 0x143bce1b0 but the original uses 0x143bde2b0",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1406B0CA0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: google::protobuf::internal::WireFormatLite::WriteEnumNoTagToArray+0x17: google::protobuf::io::CodedOutputStream::WriteVarint32SignExtendedToArray is marked 0x143bce1b0 but the original uses 0x143bde2b"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCDAE0",
+  "0x0000000143BCE030",
+  "0x0000000143BCE0F0",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BDD870",
+  "0x0000000143BDE230",
+  "0x0000000143BDE260",
+  "0x0000000143BDE300",
+  "0x0000000143BDE320",
+  "0x0000000143BDE370",
+  "0x0000000143BDE390",
+  "0x0000000143BDE3E0",
+  "0x0000000143BDE430",
+  "0x0000000143BDE480",
+  "0x0000000143BDE4D0",
+  "0x0000000143BDE870",
+  "0x0000000143BDE890",
+  "0x0000000143BDE8B0",
+  "0x00000001456DF130",
+  "0x00000001456DFFD0"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:37:53",
+ "cl": "19.28.29924"
+}

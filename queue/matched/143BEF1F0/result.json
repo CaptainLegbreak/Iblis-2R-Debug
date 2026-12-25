@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BEF1F0",
+ "target": "Blizzard::Telemetry::Fenway::Client::QuestUpdate::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BEF1F0",
+  "0x0000000143BF1130"
+ ],
+ "imports": {},
+ "source_sha256": "14fad3b8677492a09f7540906903e2b08cb16e2486689edc3d2207a7f81acb0d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:35:57",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:37:53"
+}

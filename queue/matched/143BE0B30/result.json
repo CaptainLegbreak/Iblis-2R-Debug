@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BE0B30",
+ "target": "Blizzard::Telemetry::Fenway::Client::D2RServicesLoginAttempt::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BE0B30",
+  "0x0000000143BE1B70"
+ ],
+ "imports": {},
+ "source_sha256": "b01f338efea7dabfff0c0fdfcbc70f0a78da66146233a690c151f006ec84efe0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:44:14",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:37:53"
+}

@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BD6B10",
+ "problems": [],
+ "source_sha256": "27b2bd9c88f03a7a6c913a40f37e43ebd687d7c91e84ace3b6fe3f10f3929a32",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1406ADF60",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:27:26Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption::SerializeWithCachedSizesToArray+0x102: google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray is marked 0x1456f9cf0 but the original uses 0x1456f9950",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1406ADF60: the function's own code is equal here already; what still differs is something it uses. First problem: Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption::SerializeWithCachedSizesToArray+0x102: google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray is marked 0x1456f9cf0 b"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BD6B10",
+  "0x0000000143BD8750",
+  "0x0000000143BD87A0",
+  "0x0000000143BD87F0",
+  "0x0000000143BD8840",
+  "0x0000000143BD8930",
+  "0x0000000143BD8BD0",
+  "0x0000000143BD8BF0",
+  "0x0000000143BD8C10",
+  "0x0000000143BD8E50"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:37:53",
+ "cl": "19.28.29924"
+}

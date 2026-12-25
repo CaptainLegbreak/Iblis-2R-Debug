@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BAB390",
+ "target": "stbi__out_gif_code",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BAB390"
+ ],
+ "imports": {},
+ "source_sha256": "4b1533e9b5c8d8ba3e3730bda1275c34e49644d7eb711b92398a0863bd4552b5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 16:58:41",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:37:53"
+}

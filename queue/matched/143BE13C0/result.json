@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BE13C0",
+ "problems": [],
+ "source_sha256": "768e598a5a162979972621d5a8ceb23cfab5d46c77c6c53189ed9cb96db9cba4",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1406A9A00",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Blizzard::Telemetry::Fenway::Client::D2RServicesLoginAttempt::SerializeWithCachedSizesToArray+0x102: google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray is marked 0x1456f9cf0 but the original uses 0x1456f9950",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1406A9A00: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Blizzard::Telemetry::Fenway::Client::D2RServicesLoginAttempt::SerializeWithCachedSizesToArray+0x102: google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray is marked 0x1456f9cf0 but the"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BE13C0",
+  "0x0000000143BE1C20",
+  "0x0000000143BE1C40",
+  "0x0000000143BE1C60",
+  "0x0000000143BE1CB0",
+  "0x0000000143BE1D00",
+  "0x0000000143BE1D50",
+  "0x0000000143BE2040",
+  "0x0000000143BE2060",
+  "0x0000000143BE2080"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:37:53",
+ "cl": "19.28.29924"
+}
