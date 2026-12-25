@@ -6,18 +6,19 @@ struct UNIT;
 struct D2InventoryStrc;
 
 UNIT* sub_000000014039C750_FindUnit(int nUnitId, int nUnitType);   // 0x000000014039C750
-UNIT* INVENTORY_GetCursorItem(const D2InventoryStrc* pInventory);   // 0x0000000140A6D450
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
+UNIT* INVENTORYGetHandItem(void* pInventory);   // 0x0000000140A6D450
 int UNITS_GetUnitId(UNIT* pUnit, const char*, int);   // 0x00000001409F3D30
 void sub_0000000140481FD0(unsigned char nCommand, int nUnitId, int nArg2, int nArg3, int nArg4);   // 0x0000000140481FD0
-extern UNIT* g_0000000149E8DDE8;   // 0x0000000149E8DDE8
+extern UNIT* item;   // 0x0000000149E8DDE8
 extern int g_0000000149E8DDF8;   // 0x0000000149E8DDF8
-extern D2InventoryStrc* g_0000000149E8DE08;   // 0x0000000149E8DE08
+extern D2InventoryStrc* inventory;   // 0x0000000149E8DE08
 
 // 0x00000001407B60B0
 void sub_00000001407B60B0(void* pTest)
 {
-    g_0000000149E8DDE8 = sub_000000014039C750_FindUnit(g_0000000149E8DDF8, 4);
+    item = sub_000000014039C750_FindUnit(g_0000000149E8DDF8, 4);
 #line 498 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
     D2_ASSERT(INVENTORYGetHandItem(inventory) == item);
-    sub_0000000140481FD0(0x18, UNITS_GetUnitId(g_0000000149E8DDE8, __FILE__, __LINE__), 0, 0, 0);
+    sub_0000000140481FD0(0x18, UNITS_GetUnitId(item, __FILE__, __LINE__), 0, 0, 0);
 }
