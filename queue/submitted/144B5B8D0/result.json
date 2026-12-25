@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144B5B8D0",
+ "target": "bgs::protocol::account::v1::PlayScheduleRestriction::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144B5B8D0",
+  "0x0000000144B81BC0"
+ ],
+ "imports": {},
+ "source_sha256": "ab80131ade2447f51f015db47398cbbe1033732e01b8ca7ee9759bee0351913b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:53:40",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
