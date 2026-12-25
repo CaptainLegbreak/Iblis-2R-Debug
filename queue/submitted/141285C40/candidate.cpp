@@ -1,0 +1,86 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_1406EB990;
+struct Object_141285C40;
+struct Object_141285C40_1;
+struct Object_141285C40_2;
+struct Object_141285C40_3;
+struct Object_141285C40_4;
+struct Object_141285C40_4
+{
+    void* _unk0x00[3];
+};
+struct Object_141285C40_3
+{
+    void* _unk0x00[2];
+};
+struct Object_141285C40_2
+{
+    void* _unk0x00[2];
+};
+struct Object_141285C40_1
+{
+    void* _unk0x00[2];
+};
+struct Object_141285C40
+{
+    unsigned char n00;                      // 0x00
+    char _unk0x01[0xF];
+    unsigned char n10;                      // 0x10
+};
+
+bool sub_000000014068A150(void*, int);   // 0x000000014068A150
+void* sub_00000001406DD590(void*, void*);   // 0x00000001406DD590
+bool sub_00000001406E5890(void*, void*);   // 0x00000001406E5890
+void* sub_00000001406E6980(void*);   // 0x00000001406E6980
+void* sub_00000001406E6B50(void*);   // 0x00000001406E6B50
+void* sub_00000001406EAA40(void*, void*);   // 0x00000001406EAA40
+void* sub_00000001406EB990(Object_1406EB990*, void*);   // 0x00000001406EB990
+void sub_00000001411E7F70(void*, void*);   // 0x00000001411E7F70
+void* sub_0000000141229030(void*, void*, void*, int);   // 0x0000000141229030
+void* sub_0000000141229EF0(void*, void*, void*, int);   // 0x0000000141229EF0
+void* sub_000000014124DF50(void*);   // 0x000000014124DF50
+void* sub_000000014124E080(void*);   // 0x000000014124E080
+void* sub_000000014124E4B0(void*);   // 0x000000014124E4B0
+void* sub_000000014128F820(void*, void*, void*, void*);   // 0x000000014128F820
+bool sub_0000000141383F00(void*);   // 0x0000000141383F00
+void* sub_0000000141387A10(void*);   // 0x0000000141387A10
+void* sub_00000001413D6090(void*, void*);   // 0x00000001413D6090
+
+// 0x0000000141285C40
+void sub_0000000141285C40(Object_141285C40* pArg1, void* pArg2)
+{
+    if (sub_0000000141383F00(pArg1))
+    {
+        void* pLocal1 = *(void**)sub_000000014124E080(&pArg1->n00);
+        Object_141285C40_1 tLocal2;
+        sub_00000001413D6090(pLocal1, &tLocal2);
+        Object_1406EB990* pLocal3 = *(Object_1406EB990**)sub_000000014124E080(&pArg1->n00);
+        Object_141285C40_2 tLocal4;
+        sub_00000001406EAA40(pLocal3, &tLocal4);
+        Object_141285C40_3 tLocal5;
+        sub_00000001406EB990(pLocal3, &tLocal5);
+        for (; sub_00000001406E5890(&tLocal4, &tLocal5); sub_00000001406E6B50(&tLocal4))
+        {
+            int nLocal6 = *(int*)sub_00000001406E6980(&tLocal4);
+            void* pLocal7;
+            void* pLocal8;
+            int nLocal9;
+            int nLocal10;
+            if (0 != 1 && (0 || (pLocal8 = *(void**)sub_000000014124DF50(&pArg1->n00), (nLocal10 = nLocal6, sub_000000014068A150(pLocal8, nLocal10)))) && !(pLocal7 = *(void**)sub_000000014124E4B0(&pArg1->n10), (nLocal9 = nLocal6, sub_000000014068A150(pLocal7, nLocal9))))
+            {
+                void* pLocal11;
+                void* pLocal12 = sub_0000000141229030(pArg1, &pLocal11, &tLocal2, nLocal6);
+                void* pLocal13;
+                void* pLocal14 = sub_0000000141229EF0(pArg1, &pLocal13, &tLocal2, nLocal6);
+                int nLocal15;
+                void* pLocal16 = sub_00000001406DD590(&nLocal15, &nLocal6);
+                Object_141285C40_4 tLocal17;
+                void* pLocal18 = sub_000000014128F820(&tLocal17, pLocal16, pLocal14, pLocal12);
+                void* pLocal19 = pArg2;
+                sub_00000001411E7F70(pLocal19, pLocal18);
+            }
+            sub_0000000141387A10(&tLocal2);
+        }
+    }
+}
