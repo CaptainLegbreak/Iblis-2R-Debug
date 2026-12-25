@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A09C40",
+ "target": "EnvironmentProcess",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A09C40"
+ ],
+ "imports": {},
+ "source_sha256": "f72abbbc2363e35ee870a4ed5a706c97428268edceb96dfb0f0710c4d15f38ef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:59:05",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
