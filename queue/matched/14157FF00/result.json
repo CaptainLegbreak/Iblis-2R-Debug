@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014157FF00",
+ "target": "D2SoundEAXSetParams",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014157FF00",
+  "0x0000000145B64410"
+ ],
+ "imports": {},
+ "source_sha256": "006e574d5a1ab81c8cb415cf586ce62c964d48d1ef663d8a8409bde0a2ba007d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:44:00",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:50:52"
+}

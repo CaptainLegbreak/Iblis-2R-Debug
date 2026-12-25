@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140489C20",
+ "target": "SELECT_CheckDoorSideA",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140489C20"
+ ],
+ "imports": {},
+ "source_sha256": "055a44f63508606f775f705002c450ef1dd2926f9ca9cd701bb757358a2e8434",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:44:08",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:50:52"
+}
