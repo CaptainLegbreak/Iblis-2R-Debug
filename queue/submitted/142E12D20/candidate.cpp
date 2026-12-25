@@ -1,0 +1,34 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_142E12D20;
+struct Object_142E12D20
+{
+    char _unk0x00[0x48];
+    unsigned char n48;                      // 0x48
+};
+
+extern unsigned char g_000000014B021B5C;   // 0x000000014B021B5C
+int sub_0000000141559AF0(void*);   // 0x0000000141559AF0
+int sub_0000000141A35D00(void*, void*, int, void*, void*, void*);   // 0x0000000141A35D00
+bool sub_0000000142E22360(void*);   // 0x0000000142E22360
+// iblis: differs this caller does not show the class behind the pointer
+
+// 0x0000000142E12D20
+int sub_0000000142E12D20(Object_142E12D20* pArg1)
+{
+    do
+    {
+        if (!g_000000014B021B5C && !sub_0000000142E22360(pArg1))
+        {
+            switch (sub_0000000141A35D00((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\contrib\\PopcornFX\\source_tree\\Runtime\\pk_render_helpers\\include\\draw_requests\\rh_ribbon_cpu.h", (void*)"PopcornFX::Drawers::CRibbon_Exec_Positions::MappedVertexCount", 270, (void*)"Valid()", (void*)"Valid()", (void*)"Valid()"))
+            {
+            case 0:
+                __debugbreak();
+                break;
+            case 1:
+                g_000000014B021B5C = 1;
+            }
+        }
+    } while (0);
+    return sub_0000000141559AF0(&pArg1->n48);
+}
