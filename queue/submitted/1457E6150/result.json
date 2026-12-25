@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001457E6150",
+ "target": "sub_00000001457E6150",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001457E6150"
+ ],
+ "imports": {},
+ "source_sha256": "a157660100253e6c938bea821bc5f852eea3267000a444eab372eb2011d8133d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:57:02",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "2026-12-25 12:34:27Z",
+   "released": "2026-12-25 12:35:57Z",
+   "reason": "transplanted from a verified function of the same shape; the final match or submit refused it, see the logged problem",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ]
+}
