@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410CE3D0",
+ "target": "std::_Copy_memmove",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001410CE3D0"
+ ],
+ "imports": {},
+ "source_sha256": "7f0a1ebd0bd8cfb8e47deed09eaf3058d6f57f9728923bd29b59df00c21d0401",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 23:32:17",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
