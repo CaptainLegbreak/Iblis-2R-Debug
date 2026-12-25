@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409E9710",
+ "target": "PATH_SetNewDistance",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409E9710"
+ ],
+ "imports": {},
+ "source_sha256": "983840f41e28e1a9e2f309b2b6fb93cc67285d02c1d34d9e3d83fec49e1e355b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:08:40",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

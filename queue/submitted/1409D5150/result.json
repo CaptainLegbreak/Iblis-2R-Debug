@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409D5150",
+ "target": "SKILLS_SetCharges",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409D5150",
+  "0x00000001409E4DB0"
+ ],
+ "imports": {},
+ "source_sha256": "a1a407e1e7eab8692e39c3f842d1f635b9ff6f1cad6cb3ddb69c4ac512131793",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:08:48",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
