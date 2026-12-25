@@ -60,7 +60,7 @@ def proto(t):
     if c: return c, CRT[c][0], list(CRT[c][1]), False, False
     k = '0x%016X' % (t + BASE); e = RF.get(k); sg, va = P.signature(t); r = None
     if e:
-        pt = e.get('proto')
+        pt = (e.get('proto') or '').replace('[[noreturn]]', '').replace('[[noreturn]', '').strip() or None
         if pt and '&*' in pt and e.get('text'):   # a reference to an array: its size is in the text
             w = splitargs(e['text'][e['text'].index('(') + 1:e['text'].rindex(')')]); q = splitargs(pt[pt.index('(') + 1:pt.rindex(')')])
             if len(w) == len(q):
@@ -141,6 +141,11 @@ Program.wassert = {t - BASE for t, r in NM.items() if r['name'] == '_wassert'}
 INFO = dict(eh=eh, complex=COMPLEX, gtype=gtype, wide=wide, lib=libname, proto=proto, what=what, data=dname)
 INFO['import'] = lambda a: (lambda n: n.split('!')[1] if n and '#' not in n and '?' not in n else None)(img.imports().get(a)); INFO['enums'] = ENUMS
 def translate(rva, **opt):
-    rd = Reader(P, rva, psig); rd.read(); fl = Flow(rd, opt); tree = fl.run()
+    rd = Reader(P, rva, psig); rd.read(); fl = Flow(rd, opt)
+    try: tree = fl.run()
+    except Bail as e:
+        if 'several steps' not in str(e): raise
+        import tables
+        rd = Reader(P, rva, psig); rd.read(); return tables.text(rd, dict(INFO, self=selfinfo(rva)))
     h = img.handler(rva)
     w = Writer(rd, tree, dict(INFO, self=selfinfo(rva)), opt); return w.write()
