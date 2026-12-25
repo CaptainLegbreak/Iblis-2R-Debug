@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415B94E0",
+ "target": "RectangleWidget::Draw",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415B94E0"
+ ],
+ "imports": {},
+ "source_sha256": "f3d5e40ea0dc48024ce71859afdb6e245538e63f16397548b1fbd69e9702de7b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:59:15",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}

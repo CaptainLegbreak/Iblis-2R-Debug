@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415FE180",
+ "target": "SettingsSliderWidget::Draw",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415FE180"
+ ],
+ "imports": {},
+ "source_sha256": "5d9f2b58bf4d6e2588eaba9bcfca2acc3f12b82e7286f4fbb14225fcb7fc0e61",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 12:59:47",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}

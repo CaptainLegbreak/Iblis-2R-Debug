@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001416094C0",
+ "target": "TextInputModal::Draw",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001416094C0"
+ ],
+ "imports": {},
+ "source_sha256": "4b7375568db81e08da4e3643eb14c494dc88690e452b61774b3f5362e7541cfc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:59:38",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}

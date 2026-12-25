@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143D1DB60",
+ "target": "D2BackendServices::BGS::BGSAccountStorage::Update",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143D1DB60"
+ ],
+ "imports": {},
+ "source_sha256": "b8a86f197af162bfb584eedc0ead78529b67e6320071790f98cba4c8e8698f6a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:59:51",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}
