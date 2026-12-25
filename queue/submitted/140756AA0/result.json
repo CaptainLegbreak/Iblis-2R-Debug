@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140756AA0",
+ "target": "CorrectAmountOfManaUsed",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140756AA0"
+ ],
+ "imports": {},
+ "source_sha256": "a4379bc6970a339d082ea0d0875c45499431028b2b68a7469470fdf36448ac3b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:36:01",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
