@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140469450",
+ "target": "dLightMapUpdate",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140469450"
+ ],
+ "imports": {},
+ "source_sha256": "e9f4a2bed93ad6a5944f222fe72ff210dda87763c6d4e88b875160ce5284faab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:27:30",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 08:30:42"
+}
