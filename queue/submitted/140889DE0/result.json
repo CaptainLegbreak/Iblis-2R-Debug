@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140889DE0",
+ "target": "_Tidy_deallocate",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x000000014058EB30",
+  "0x0000000140591790",
+  "0x00000001405921D0",
+  "0x0000000140883D40",
+  "0x0000000140888830",
+  "0x0000000140888870",
+  "0x00000001408893E0",
+  "0x0000000140889DE0",
+  "0x000000014088A500",
+  "0x000000014088AA20"
+ ],
+ "imports": {},
+ "source_sha256": "40d911b4600abbb0de1f8a0aefdb6e275cc4aa22574e399c0d5972be62708d54",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 23:53:38",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145A57250",
+ "target": "_Become_small",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x000000014058EB30",
+  "0x0000000140591790",
+  "0x00000001405921D0",
+  "0x0000000140883D40",
+  "0x00000001408848A0",
+  "0x0000000140888830",
+  "0x0000000140888870",
+  "0x000000014088A9E0",
+  "0x000000014088AA20",
+  "0x0000000145A57250"
+ ],
+ "imports": {},
+ "source_sha256": "5d4918896115e635dd31335d6e66485c1fcd06770b410dee40af2a3c7cc0563b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 23:53:36",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
