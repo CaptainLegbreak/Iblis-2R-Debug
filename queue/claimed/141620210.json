@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000141620210",
+ "chat": "2d-9zy1",
+ "contributor": "claude",
+ "claimed": "2026-12-25 21:33:12Z",
+ "batch": "2d-9zy1-20261225133312",
+ "size": 1102,
+ "name": "PanelManager::Update",
+ "file": "Source/D2UI/PanelManager.cpp",
+ "via": "va"
+}
