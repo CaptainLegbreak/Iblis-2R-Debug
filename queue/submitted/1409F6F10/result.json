@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409F6F10",
+ "target": "UNITS_GetClientCoordY",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409F6F10",
+  "0x0000000140A06170"
+ ],
+ "imports": {},
+ "source_sha256": "526c7fb45791e97d0e6261dfe33bc3a90a1c6852a07dbe70745fd4e24f647d09",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:38:30",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": []
+}
