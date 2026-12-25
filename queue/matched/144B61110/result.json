@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144B61110",
+ "target": "sub_0000000144B61110",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144B61110"
+ ],
+ "imports": {},
+ "source_sha256": "4ecf9314abad18ab5c59ab6bb3036980849d26a5bc6061e5f57369231c6f6adf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 22:25:44",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 01:53:01",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "bgs::protocol::account::v1::GameSessionInfo::MergeFrom+0x217: bgs::protocol::account::v1::GameSessionInfo::mutable_igr_id is marked 0x144eb6c00 but the original uses 0x144b8b920",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:44:24"
+}

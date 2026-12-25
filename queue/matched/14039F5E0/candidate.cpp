@@ -8,7 +8,7 @@ void* sub_000000014039C750(int, int);   // 0x000000014039C750
 int sub_00000001403A32B0(UNIT*, void*);   // 0x00000001403A32B0
 void sub_000000014064A1A0(void*, UNIT*, int, int);   // 0x000000014064A1A0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2InventoryStrc* UnitGetInventoryEx(UNIT*, char const*, int);   // 0x00000001409F4B40
 void* sub_0000000140A6B520(void*, UNIT*);   // 0x0000000140A6B520
 UNIT* INVENTORY_GetFirstItem(D2InventoryStrc const*);   // 0x0000000140A6F520
@@ -39,7 +39,7 @@ void sub_000000014039F5E0(UNIT* pArg1, int nArg2)
                     sub_000000014064A1A0(pLocal5, pArg1, 0, 0);
                     sub_0000000140A6B520(pLocal1, pLocal5);
                     int nLocal7 = UnitGetType(pLocal5);
-                    int nLocal8 = UNITS_GetUnitId(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0xD74);
+                    int nLocal8 = UnitGetIdEx(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0xD74);
                     sub_000000014039AA90(nLocal8, nLocal7, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0xD74);
                 }
                 else

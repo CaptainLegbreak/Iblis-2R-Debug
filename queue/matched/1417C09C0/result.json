@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001417C09C0",
+ "target": "Deserialize",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001417C09C0"
+ ],
+ "imports": {},
+ "source_sha256": "e0b057e20bbdb57f491593272271470ea36b5c0264297400d6f12b61eaad3ee1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:26:24",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:44:24"
+}

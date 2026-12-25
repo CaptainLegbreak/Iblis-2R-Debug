@@ -23,7 +23,7 @@ void* sub_000000014090E170(void*);   // 0x000000014090E170
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
 
 // 0x0000000140A81EF0
-int sub_0000000140A81EF0(UNIT* hUnit, ROOM* hRoom, int nArg3)
+int sTestUnitInRoom(UNIT* hUnit, ROOM* hRoom, int nArg3)
 {
     Object_140A81EF0 tLocal1;
     sub_000000014090B9F0(hRoom, &tLocal1);

@@ -5,12 +5,12 @@ struct UNIT;
 int sub_00000001403A3380(unsigned char, int);   // 0x00000001403A3380
 void* sub_0000000140601530(int, void*, int, int, unsigned char);   // 0x0000000140601530
 // iblis: differs the function keeps parameters of other sizes
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x00000001403A33E0
 void* sub_00000001403A33E0(UNIT* pArg1, int nArg2)
 {
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     int nLocal2 = 0;
     switch (nArg2)
     {

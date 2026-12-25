@@ -54,7 +54,7 @@ void* sub_0000000141983FC0();   // 0x0000000141983FC0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 
 // 0x00000001437031F0
-bool sub_00000001437031F0(Object_1437031F0* pArg1)
+bool OpenOnScreenKeyboard(Object_1437031F0* pArg1)
 {
     LogWrite((char const*)"SteamDeck", 1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Os\\src\\SteamDeck.cpp", 62, (char const*)"OpenOnScreenKeyboard for x: %d y: %d w: %d h: %d", pArg1->n00, pArg1->n04, pArg1->n08, pArg1->n0C);
     Object_1437031F0_1* pLocal1 = (Object_1437031F0_1*)sub_0000000141983FC0();

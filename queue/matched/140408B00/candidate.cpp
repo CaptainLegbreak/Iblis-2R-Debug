@@ -21,8 +21,8 @@ void* sub_000000014040D2A0(void*, void*);   // 0x000000014040D2A0
 int sub_000000014050BCE0(int, int);   // 0x000000014050BCE0
 void* sub_000000014050BF60(UNIT*);   // 0x000000014050BF60
 int sub_000000014050CDA0(int);   // 0x000000014050CDA0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
-unsigned int UNITS_GetUnitMode(UNIT const*);   // 0x00000001409F3EF0
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
+unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void* sub_0000000140F44630(void*);   // 0x0000000140F44630
 int sub_0000000140F44B20();   // 0x0000000140F44B20
 void sub_0000000140F4D040(void*, void*, void*, int, int);   // 0x0000000140F4D040
@@ -32,7 +32,7 @@ void sub_0000000140F4D040(void*, void*, void*, int, int);   // 0x0000000140F4D04
 void sub_0000000140408B00(UNIT* pArg1, int* pArg2, int* pArg3, void* pArg4)
 {
     void* pLocal1 = sub_000000014050BF60(pArg1);
-    if (UNITS_GetUnitMode((UNIT const*)pArg1) == 17)
+    if (UnitGetMode((UNIT const*)pArg1) == 17)
     {
         *pArg2 = 0;
         *pArg3 = 1;
@@ -45,10 +45,10 @@ void sub_0000000140408B00(UNIT* pArg1, int* pArg2, int* pArg3, void* pArg4)
         sub_0000000140F4D040(pArg4, &tLocal2, pLocal6, nLocal3, 0);
         return;
     }
-    *pArg2 = sub_000000014050CDA0(UNITS_GetUnitId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp", 823)) * 128 / 100;
+    *pArg2 = sub_000000014050CDA0(UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp", 823)) * 128 / 100;
     *pArg3 = 0;
-    int nLocal7 = UNITS_GetUnitId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp", 825);
-    int nLocal8 = UNITS_GetUnitId(UnitGetControl(sub_0000000140367E00()), (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp", 825);
+    int nLocal7 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp", 825);
+    int nLocal8 = UnitGetIdEx(UnitGetControl(sub_0000000140367E00()), (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp", 825);
     if (sub_000000014050BCE0(nLocal8, nLocal7))
         *pArg3 = 1;
     sub_000000014040D2A0(pArg4, pLocal1);

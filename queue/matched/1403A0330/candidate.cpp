@@ -14,14 +14,14 @@ struct Object_1403A0330
 };
 
 int sub_0000000140367E00();   // 0x0000000140367E00
-UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
+UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void sub_000000014039D010(void*);   // 0x000000014039D010
 void sub_00000001403A8BE0(void*, void*);   // 0x00000001403A8BE0
 char* sub_00000001403A9220(sub_00000001403A9220_Object*);   // 0x00000001403A9220
 bool sub_00000001404A13E0(void*);   // 0x00000001404A13E0
 int sub_00000001409E9F30(Object_1409E9F30*);   // 0x00000001409E9F30
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-unsigned int UNITS_GetUnitMode(UNIT const*);   // 0x00000001409F3EF0
+unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
 // iblis: differs the result is used here
@@ -31,13 +31,13 @@ void sub_0000000140AD4390(void*);   // 0x0000000140AD4390
 // 0x00000001403A0330
 int sub_00000001403A0330(UNIT* pArg1, int nArg2)
 {
-    unsigned int nLocal1 = UNITS_GetUnitMode((UNIT const*)pArg1);
+    unsigned int nLocal1 = UnitGetMode((UNIT const*)pArg1);
     if (UNITS_ChangeAnimMode(pArg1, nArg2))
     {
         if (!UnitGetType(pArg1))
         {
             sub_000000014039D010(pArg1);
-            if (pArg1 == sub_000000014039CEC0(sub_0000000140367E00()) && (!sub_00000001404A13E0(pArg1) || !sub_00000001409E9F30((Object_1409E9F30*)sub_00000001409F41F0(pArg1))))
+            if (pArg1 == UnitGetControl(sub_0000000140367E00()) && (!sub_00000001404A13E0(pArg1) || !sub_00000001409E9F30((Object_1409E9F30*)sub_00000001409F41F0(pArg1))))
             {
                 D2DynamicPathStrc* pLocal2 = sub_00000001409F41F0(pArg1);
                 sub_0000000140AD4390(pLocal2);

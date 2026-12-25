@@ -45,7 +45,7 @@ bool sub_00000001433CB1B0(unsigned char, unsigned char);   // 0x00000001433CB1B0
 int bcVSPrintf(void*, void*, void*, void*);   // 0x0000000143782830
 
 // 0x0000000143280900
-void sub_0000000143280900(Object_143280900_2* pArg1, unsigned char nArg2, void* pArg3, void* pArg4, int nArg5, void* pArg6, void* pArg7)
+void pmLogV(Object_143280900_2* pArg1, unsigned char nArg2, void* pArg3, void* pArg4, int nArg5, void* pArg6, void* pArg7)
 {
     Object_143280900 tLocal1;
     bcVSPrintf(&tLocal1, (void*)0x400, pArg6, pArg7);

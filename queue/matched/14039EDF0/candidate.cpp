@@ -14,24 +14,24 @@ struct UNIT
 };
 
 int sub_00000001403A8D60(unsigned char, int, int);   // 0x00000001403A8D60
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
-unsigned int UNITS_GetUnitMode(UNIT const*);   // 0x00000001409F3EF0
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
+unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void* sub_0000000140A82780(unsigned char, int);   // 0x0000000140A82780
 
 // 0x000000014039EDF0
 int sub_000000014039EDF0(UNIT* pArg1)
 {
     int nLocal1 = UnitGetType(pArg1);
-    unsigned int nLocal2 = UNITS_GetUnitMode((UNIT const*)pArg1);
-    unsigned char nLocal3 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned int nLocal2 = UnitGetMode((UNIT const*)pArg1);
+    unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
     UNIT* pLocal4;
     Object_14039EDF0* pLocal5;
     switch (nLocal1)
     {
     case 2:
-        pLocal5 = (Object_14039EDF0*)sub_0000000140A82780(nLocal3, UNITS_GetUnitClassId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0xBD1));
+        pLocal5 = (Object_14039EDF0*)sub_0000000140A82780(nLocal3, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0xBD1));
         if (pLocal5->n162 & 2)
             return 1;
         if (nLocal2 == 2 && pLocal5->n162 & 1)
@@ -44,7 +44,7 @@ int sub_000000014039EDF0(UNIT* pArg1)
             return 0;
         break;
     case 1:
-        if (sub_00000001403A8D60(nLocal3, UNITS_GetUnitClassId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0xBEE), 20))
+        if (sub_00000001403A8D60(nLocal3, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0xBEE), 20))
             return 0;
         if (nLocal2 == 12)
             return 1;
