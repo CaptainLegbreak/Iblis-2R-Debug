@@ -1,12 +1,11 @@
-// Blizzard::Telemetry::Fenway::Client::GameplaySettings::Clear, as protoc wrote it in settings_game_gameplay.pb.cc
-// (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "settings_game_gameplay.pb.h"
+// bgs::protocol::account::v1::GameAccountHandle::Clear, as protoc wrote it in account_types.pb.cc
+#include "bgs/low/pb/client/account_types.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000144B4CBA0
-void Blizzard::Telemetry::Fenway::Client::GameplaySettings::Clear() {
+void bgs::protocol::account::v1::GameAccountHandle::Clear() {
 #define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
-  &reinterpret_cast<GameplaySettings*>(16)->f) - \
+  &reinterpret_cast<GameAccountHandle*>(16)->f) - \
    reinterpret_cast<char*>(16))
 
 #define ZR_(first, last) do {                              \
@@ -15,7 +14,7 @@ void Blizzard::Telemetry::Fenway::Client::GameplaySettings::Clear() {
     ::memset(&first, 0, n);                                \
   } while (0)
 
-  ZR_(auto_collect_gold_, item_drop_spacing_);
+  ZR_(id_, region_);
 
 #undef OFFSET_OF_FIELD_
 #undef ZR_
