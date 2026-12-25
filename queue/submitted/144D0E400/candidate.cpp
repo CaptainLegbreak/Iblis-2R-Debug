@@ -1,23 +1,12 @@
-// bgs::protocol::account::v1::GameAccountNotification::SerializeWithCachedSizesToArray, as protoc wrote it in account_service.pb.cc
-// (Source/Proto/README.md; drafted by tools/protogen.py).
-// The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_WRITER __forceinline
-#define IBLIS_MSG_SIZE __forceinline
-#define IBLIS_MSG_TOARRAY __forceinline
-#define IBLIS_MSG_READ __forceinline
+// iblis: std:c++17
+// bgs::protocol::account::v1::GameAccountNotification::SerializeWithCachedSizesToArray, as protoc wrote it in account_service.pb.cc (Source/Proto/README.md).
+#define IBLIS_PLAIN
+#include "google/protobuf/stubs/common.h"
 #include "bgs/low/pb/client/account_service.pb.h"
+#include <algorithm>
 #include "google/protobuf/generated_ltcg.h"
-
-namespace google {
-namespace protobuf {
-namespace internal {
-
-template <>
-uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::bgs::protocol::account::v1::GameAccountList>(int field_number_arg, const ::bgs::protocol::account::v1::GameAccountList& value, uint8* target);   // 0x0000000144B80B90
-
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_message_reflection.h"
 
 // 0x0000000144D0E400
 ::google::protobuf::uint8* bgs::protocol::account::v1::GameAccountNotification::SerializeWithCachedSizesToArray(
