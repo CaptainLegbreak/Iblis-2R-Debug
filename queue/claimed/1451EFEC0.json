@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001451EFEC0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 08:22:47Z",
+ "batch": "2d-cx7a-20261225002247",
+ "size": 84,
+ "name": "sub_00000001451EFEC0",
+ "file": "Source/BlizzardLibs/dll/client_sdk/src/upnp_helper.cpp",
+ "via": "va"
+}
