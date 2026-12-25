@@ -1,0 +1,157 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+struct ImGuiContext;
+struct Object_14297F940;
+struct Object_14297F940_1;
+struct Object_14297F940_2;
+struct Object_14297F940
+{
+    char _unk0x00[0x149];
+    unsigned char n149;                 // 0x149
+    unsigned char n14A;                 // 0x14A
+    char _unk0x14B[0x275];
+    unsigned char n3C0;                 // 0x3C0
+    char _unk0x3C1[0xD3];
+    float a494[1424];
+    unsigned char n1AD4;                // 0x1AD4
+    char _unk0x1AD5[0x2B];
+    int n1B00;                          // 0x1B00
+    char _unk0x1B04[0x14C8];
+    unsigned char n2FCC;                // 0x2FCC
+    char _unk0x2FCD[0x3];
+    float f2FD0;                        // 0x2FD0
+    float f2FD4;                        // 0x2FD4
+};
+struct Object_14297F940_1
+{
+    float f00;                          // 0x00
+};
+struct Object_14297F940_2
+{
+    int n00;                            // 0x00
+};
+
+extern ImGuiContext* GImGui_00000001434F0E50;   // 0x000000014AFB85C0
+int sub_000000014295E450(unsigned long long, int);   // 0x000000014295E450
+float sub_000000014295E7B0(float, float);   // 0x000000014295E7B0
+float sub_000000014295EA90(float);   // 0x000000014295EA90
+float sub_000000014295ECB0(float, float);   // 0x000000014295ECB0
+float sub_0000000142970230(int);   // 0x0000000142970230
+int sub_0000000142983630(void*, int, int);   // 0x0000000142983630
+void* sub_000000014298B860(int*, long long);   // 0x000000014298B860
+bool sub_000000014299B3D0(void*);   // 0x000000014299B3D0
+void* sub_00000001429A76B0(void**, int, int, float, float);   // 0x00000001429A76B0
+
+// 0x000000014297F940
+bool sub_000000014297F940(int nArg1, Object_14297F940_2* pArg2, float fArg3, int nArg4, int nArg5, void* pArg6, float fArg7, int nArg8)
+{
+    Object_14297F940* pLocal1 = (Object_14297F940*)GImGui_00000001434F0E50;
+    int nLocal2 = (nArg8 & 1) != 0;
+    unsigned char nLocal3 = nArg1 != 8 && nArg1 != 9 ? false : true;
+    unsigned char nLocal4 = nArg4 < nArg5 ? true : false;
+    unsigned char nLocal5 = fArg7 != 1.0f && nLocal3 && nLocal4 && 3.402823466e+38f > (float)(nArg5 - nArg4) ? true : false;
+    unsigned char nLocal6 = nArg4 > nArg5 ? true : false;
+    if (nLocal6)
+    {
+        return false;
+    }
+    if (fArg3 == 0.0f && nLocal4 && 3.402823466e+38f > (float)(nArg5 - nArg4))
+    {
+        fArg3 = (float)(nArg5 - nArg4) * pLocal1->f2FD4;
+    }
+    float fLocal7 = 0.0f;
+    if (pLocal1->n1B00 == 1 && sub_000000014299B3D0(0) && pLocal1->a494[0] > 1.0f)
+    {
+        void* pLocal8 = &pLocal1->n3C0;
+        fLocal7 = ((Object_14297F940_1*)sub_000000014298B860((int*)pLocal8, (long long)nLocal2))->f00;
+        if (pLocal1->n14A)
+        {
+            fLocal7 *= 0.00999999978f;
+        }
+        if (pLocal1->n149)
+        {
+            fLocal7 *= 10.0f;
+        }
+    }
+    else
+    {
+        if (pLocal1->n1B00 == 2)
+        {
+            int nLocal9 = nLocal3 ? sub_000000014295E450((unsigned long long)pArg6, 3) : 0;
+            void* pLocal11;
+            void* pLocal10 = sub_00000001429A76B0(&pLocal11, 3, 5, 0.100000001f, 10.0f);
+            fLocal7 = ((Object_14297F940_1*)sub_000000014298B860((int*)pLocal10, (long long)nLocal2))->f00;
+            fArg3 = sub_000000014295ECB0(fArg3, sub_0000000142970230(nLocal9));
+        }
+    }
+    fLocal7 *= fArg3;
+    if (nLocal2 == 1)
+    {
+        fLocal7 = -fLocal7;
+    }
+    unsigned char nLocal12 = pLocal1->n1AD4;
+    bool nLocal13 = nLocal4 && ((pArg2->n00 >= nArg5 && fLocal7 > 0.0f) || (pArg2->n00 <= nArg4 && 0.0f > fLocal7));
+    bool nLocal14 = nLocal5 && ((0.0f > fLocal7 && pLocal1->f2FD0 > 0.0f) || (fLocal7 > 0.0f && 0.0f > pLocal1->f2FD0));
+    if (nLocal12 || nLocal13 || nLocal14)
+    {
+        pLocal1->f2FD0 = 0.0f;
+        pLocal1->n2FCC = 0;
+    }
+    else
+    {
+        if (fLocal7 != 0.0f)
+        {
+            pLocal1->f2FD0 += fLocal7;
+            pLocal1->n2FCC = 1;
+        }
+    }
+    if (!pLocal1->n2FCC)
+    {
+        return false;
+    }
+    int nLocal15 = pArg2->n00;
+    float fLocal16 = 0.0f;
+    if (nLocal5)
+    {
+        float fLocal17 = sub_000000014295E7B0((float)(nLocal15 - nArg4) / (float)(nArg5 - nArg4), 1.0f / fArg7);
+        float fLocal18 = fLocal17 + pLocal1->f2FD0 / (float)(nArg5 - nArg4);
+        nLocal15 = nArg4 + (int)sub_000000014295E7B0(sub_000000014295EA90(fLocal18), fArg7) * (nArg5 - nArg4);
+        fLocal16 = fLocal17;
+    }
+    else
+    {
+        nLocal15 += (int)pLocal1->f2FD0;
+    }
+    nLocal15 = sub_0000000142983630(pArg6, nArg1, nLocal15);
+    pLocal1->n2FCC = 0;
+    if (nLocal5)
+    {
+        float fLocal19 = sub_000000014295E7B0((float)(nLocal15 - nArg4) / (float)(nArg5 - nArg4), 1.0f / fArg7);
+        pLocal1->f2FD0 -= fLocal19 - fLocal16;
+    }
+    else
+    {
+        pLocal1->f2FD0 -= (float)(nLocal15 - pArg2->n00);
+    }
+    if (!nLocal15)
+    {
+        nLocal15 = 0;
+    }
+    if (pArg2->n00 != nLocal15 && nLocal4)
+    {
+        if (nLocal15 < nArg4 || (nLocal15 > pArg2->n00 && 0.0f > fLocal7 && !nLocal3))
+        {
+            nLocal15 = nArg4;
+        }
+        if (nLocal15 > nArg5 || (nLocal15 < pArg2->n00 && fLocal7 > 0.0f && !nLocal3))
+        {
+            nLocal15 = nArg5;
+        }
+    }
+    if (pArg2->n00 == nLocal15)
+    {
+        return false;
+    }
+    pArg2->n00 = nLocal15;
+    return true;
+}
