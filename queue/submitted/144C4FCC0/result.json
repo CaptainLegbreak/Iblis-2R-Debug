@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C4FCC0",
+ "target": "bgs::protocol::channel::v2::membership::ChannelAddedNotification::mutable_membership",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144C4FCC0",
+  "0x0000000144C50400"
+ ],
+ "imports": {},
+ "source_sha256": "60ff159967282e61855530200fca3c866aff2563b14c9ca26c021983be22062e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 18:08:58",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

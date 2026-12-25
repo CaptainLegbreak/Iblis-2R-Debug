@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C66040",
+ "target": "bgs::protocol::friends::v2::client::ReceivedInvitation::~ReceivedInvitation",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD9F0",
+  "0x0000000143D17AD0",
+  "0x0000000143D80FD0",
+  "0x0000000143D83660",
+  "0x0000000143D848D0",
+  "0x0000000144C66040",
+  "0x0000000144C70F20",
+  "0x0000000144C71240"
+ ],
+ "imports": {},
+ "source_sha256": "75c5214ee07a5a00b95ac4e5df1d88784dfa994d68363e7733011787cc9f36ee",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 18:08:51",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 01:53:02",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Destroy+0x45: bgs::protocol::v2::VAttribute::?$GenericTypeHandler::Delete is marked 0x143bc4cc0 but the original uses 0x143d848d0",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}

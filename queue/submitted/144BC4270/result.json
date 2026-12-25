@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144BC4270",
+ "target": "bgs::protocol::presence::v1::PresenceState::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144BC4270",
+  "0x0000000144BC7970"
+ ],
+ "imports": {},
+ "source_sha256": "2aa7175182bc7797b52fcfbd0d69d8eb024130350509787d520ce30c7081275b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 18:09:06",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
