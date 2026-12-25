@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BF6CD0",
+ "target": "Blizzard::Telemetry::Fenway::Client::PlayerDied::InitAsDefaultInstance",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BF6CD0"
+ ],
+ "imports": {},
+ "source_sha256": "38c9e80cce9b8c6ec5a84bfdbc685c483a784497fd2e8b3fbce305665b47ab20",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:49:01",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
