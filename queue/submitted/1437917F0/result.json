@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437917F0",
+ "target": "bcReadFile",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437917F0"
+ ],
+ "imports": {},
+ "source_sha256": "ad518c592d31dcdf749ef0d6a4f7786780ffccebb6b55ecd248abd5db00fbeeb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:52:16",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001435EC9D0",
+ "target": "bcIsPrint",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001435EC9D0"
+ ],
+ "imports": {},
+ "source_sha256": "6169bb3cf3bdb61bec4abc6bc977011418d63845dabfdff9bbfa69761a22b6ca",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:52:12",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
