@@ -6,7 +6,6 @@ struct Object_1448C2830;
 struct sub_00000001448FF860_Arg
 {
     sub_00000001448FF860_Arg(void*, void*, void*, void*, void*);   // 0x00000001448FF860
-    // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
     sub_00000001448FF860_Arg(const sub_00000001448FF860_Arg&);
     char _unk0x00[0x88];
 };
@@ -18,7 +17,6 @@ struct Object_1448C2830
 void sub_0000000140356920(void*);   // 0x0000000140356920
 // iblis: differs a destructor, called for a part of the object
 void* sub_00000001448D6D30(void*, sub_00000001448FF860_Arg);   // 0x00000001448D6D30
-// iblis: differs its class has the placeholder name of its constructor here
 void* sub_00000001448F7720(void*);   // 0x00000001448F7720
 void sub_0000000144A13030(void*, void*);   // 0x0000000144A13030
 

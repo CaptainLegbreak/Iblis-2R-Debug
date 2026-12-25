@@ -21916,9 +21916,9 @@
 },
 "0x0000000140355A80": {
 "name": "sub_0000000140355A80",
-"proto": null,
+"proto": "void*(void*,sub_000000014035B680_Arg,sub_000000014035B680_Arg)",
 "source": "declarations in 42 unit(s)",
-"text": null
+"text": "void* sub_0000000140355A80(void*, sub_000000014035B680_Arg, sub_000000014035B680_Arg);"
 },
 "0x0000000140355B40": {
 "name": "sub_0000000140355B40",
@@ -39231,7 +39231,7 @@
 "text": "void* sub_000000014052EDD0(void*, void*);"
 },
 "0x000000014052EE20": {
-"name": "Arg_14052EE20",
+"name": "sub_000000014052EE20",
 "proto": "void*(void*,void*)",
 "source": "declarations in 4 unit(s)",
 "text": "void* sub_000000014052EE20(void*, void*);"
@@ -119427,10 +119427,10 @@
 "text": "void* sub_0000000141599280(void*);"
 },
 "0x0000000141599A10": {
-"name": "sub_0000000141599A10",
-"proto": "void(void*,int)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000141599A10(void*, int);"
+"name": "Blizzard::Telemetry::Fenway::Client::MouseClick::set_mouse_button",
+"proto": "void(:: Blizzard :: Telemetry :: Fenway :: Client :: MouseClick_MouseButton)",
+"source": "definition in 0x0000000141599A10",
+"text": "void Blizzard::Telemetry::Fenway::Client::MouseClick::set_mouse_button(::Blizzard::Telemetry::Fenway::Client::MouseClick_MouseButton value);"
 },
 "0x0000000141599A80": {
 "name": "sub_0000000141599A80",
@@ -172354,9 +172354,9 @@
 },
 "0x00000001430C0550": {
 "name": "sub_00000001430C0550",
-"proto": "void(void*,void*,void*,int,unsigned char,unsigned char,void*,void*,unsigned char,Arg_1430C3630,Object_1430C0550_Arg11,unsigned char,unsigned char)",
+"proto": null,
 "source": "declarations in 1 unit(s)",
-"text": "void sub_00000001430C0550(void*, void*, void*, int, unsigned char, unsigned char, void*, void*, unsigned char, Arg_1430C3630, Object_1430C0550_Arg11, unsigned char, unsigned char);"
+"text": null
 },
 "0x00000001430C0770": {
 "name": "sub_00000001430C0770",
@@ -172413,7 +172413,7 @@
 "text": "void* sub_00000001430C3450(void*);"
 },
 "0x00000001430C3630": {
-"name": "Arg_1430C3630",
+"name": "sub_00000001430C3630_Arg",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -218601,10 +218601,22 @@
 "text": "void* sub_0000000143BC70F0(void*);"
 },
 "0x0000000143BC73D0": {
-"name": "sub_0000000143BC73D0",
+"name": "protobuf_AddDesc_client_5fgame_5fclosed_2eproto",
 "proto": "void()",
-"source": "declarations in 2 unit(s)",
-"text": "void sub_0000000143BC73D0();"
+"source": "definition in 0x0000000143BC73D0",
+"text": "void protobuf_AddDesc_client_5fgame_5fclosed_2eproto();"
+},
+"0x0000000143BC7620": {
+"name": "protobuf_AssignDesc_client_5fgame_5fclosed_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BC7620",
+"text": "void protobuf_AssignDesc_client_5fgame_5fclosed_2eproto();"
+},
+"0x0000000143BC7910": {
+"name": "protobuf_ShutdownFile_client_5fgame_5fclosed_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BC7910",
+"text": "void protobuf_ShutdownFile_client_5fgame_5fclosed_2eproto();"
 },
 "0x0000000143BC7A30": {
 "name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::GameClientClosed_ClosingContext",
@@ -219008,11 +219020,149 @@
 "source": "declarations in 1 unit(s)",
 "text": "void* sub_0000000143BCE1B0(unsigned int, void*);"
 },
+"0x0000000143BCE210": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::accessibility_settings",
+"proto": ":: const Blizzard :: Telemetry :: Fenway :: Client :: AccessibilitySettings&() const",
+"source": "definition in 0x0000000143BCE210",
+"text": "const ::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings& Blizzard::Telemetry::Fenway::Client::GameClientClosed::accessibility_settings() const;"
+},
+"0x0000000143BCE270": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::audio_settings",
+"proto": ":: const Blizzard :: Telemetry :: Fenway :: Client :: AudioSettings&() const",
+"source": "definition in 0x0000000143BCE270",
+"text": "const ::Blizzard::Telemetry::Fenway::Client::AudioSettings& Blizzard::Telemetry::Fenway::Client::GameClientClosed::audio_settings() const;"
+},
+"0x0000000143BCE2D0": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::automap_settings",
+"proto": ":: const Blizzard :: Telemetry :: Fenway :: Client :: AutoMapSettings&() const",
+"source": "definition in 0x0000000143BCE2D0",
+"text": "const ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings& Blizzard::Telemetry::Fenway::Client::GameClientClosed::automap_settings() const;"
+},
+"0x0000000143BCE350": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::closing_context",
+"proto": ":: const Blizzard :: Telemetry :: Fenway :: Client :: GameClientClosed_ClosingContext&() const",
+"source": "definition in 0x0000000143BCE350",
+"text": "const ::Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext& Blizzard::Telemetry::Fenway::Client::GameClientClosed::closing_context() const;"
+},
+"0x0000000143BCE3B0": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::cpu_details",
+"proto": ":: const Blizzard :: Telemetry :: Fenway :: Client :: CpuDetails&() const",
+"source": "definition in 0x0000000143BCE3B0",
+"text": "const ::Blizzard::Telemetry::Fenway::Client::CpuDetails& Blizzard::Telemetry::Fenway::Client::GameClientClosed::cpu_details() const;"
+},
 "0x0000000143BCE470": {
 "name": "sub_0000000143BCE470",
 "proto": "bool(void*)",
 "source": "declarations in 2 unit(s)",
 "text": "bool sub_0000000143BCE470(void*);"
+},
+"0x0000000143BCE4D0": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::gameplay_settings",
+"proto": ":: const Blizzard :: Telemetry :: Fenway :: Client :: GameplaySettings&() const",
+"source": "definition in 0x0000000143BCE4D0",
+"text": "const ::Blizzard::Telemetry::Fenway::Client::GameplaySettings& Blizzard::Telemetry::Fenway::Client::GameClientClosed::gameplay_settings() const;"
+},
+"0x0000000143BCE530": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::global_game_creation_settings",
+"proto": ":: const Blizzard :: Telemetry :: Fenway :: Client :: GlobalGameCreationSettings&() const",
+"source": "definition in 0x0000000143BCE530",
+"text": "const ::Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings& Blizzard::Telemetry::Fenway::Client::GameClientClosed::global_game_creation_settings() const;"
+},
+"0x0000000143BCE590": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::gpu_details",
+"proto": ":: const Blizzard :: Telemetry :: Fenway :: Client :: GpuDetails&() const",
+"source": "definition in 0x0000000143BCE590",
+"text": "const ::Blizzard::Telemetry::Fenway::Client::GpuDetails& Blizzard::Telemetry::Fenway::Client::GameClientClosed::gpu_details() const;"
+},
+"0x0000000143BCE5F0": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::graphics_settings",
+"proto": ":: const Blizzard :: Telemetry :: Fenway :: Client :: GraphicsSettings&() const",
+"source": "definition in 0x0000000143BCE5F0",
+"text": "const ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings& Blizzard::Telemetry::Fenway::Client::GameClientClosed::graphics_settings() const;"
+},
+"0x0000000143BCE650": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_accessibility_settings",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BCE650",
+"text": "bool Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_accessibility_settings() const;"
+},
+"0x0000000143BCE6A0": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_audio_settings",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BCE6A0",
+"text": "bool Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_audio_settings() const;"
+},
+"0x0000000143BCE6F0": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_automap_settings",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BCE6F0",
+"text": "bool Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_automap_settings() const;"
+},
+"0x0000000143BCE740": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::has_closed_at",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BCE740",
+"text": "bool Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::has_closed_at() const;"
+},
+"0x0000000143BCE7E0": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_cpu_details",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BCE7E0",
+"text": "bool Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_cpu_details() const;"
+},
+"0x0000000143BCE830": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::has_duration_open_ms",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BCE830",
+"text": "bool Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::has_duration_open_ms() const;"
+},
+"0x0000000143BCE880": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_gameplay_settings",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BCE880",
+"text": "bool Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_gameplay_settings() const;"
+},
+"0x0000000143BCE8D0": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_global_game_creation_settings",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BCE8D0",
+"text": "bool Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_global_game_creation_settings() const;"
+},
+"0x0000000143BCE920": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_gpu_details",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BCE920",
+"text": "bool Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_gpu_details() const;"
+},
+"0x0000000143BCE970": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_graphics_settings",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BCE970",
+"text": "bool Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_graphics_settings() const;"
+},
+"0x0000000143BCEA10": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_memory_details",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BCEA10",
+"text": "bool Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_memory_details() const;"
+},
+"0x0000000143BCEA60": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_online_game_creation_settings",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BCEA60",
+"text": "bool Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_online_game_creation_settings() const;"
+},
+"0x0000000143BCEAB0": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_ui_settings",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BCEAB0",
+"text": "bool Blizzard::Telemetry::Fenway::Client::GameClientClosed::has_ui_settings() const;"
+},
+"0x0000000143BCEB70": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::memory_details",
+"proto": ":: const Blizzard :: Telemetry :: Fenway :: Client :: MemoryDetails&() const",
+"source": "definition in 0x0000000143BCEB70",
+"text": "const ::Blizzard::Telemetry::Fenway::Client::MemoryDetails& Blizzard::Telemetry::Fenway::Client::GameClientClosed::memory_details() const;"
 },
 "0x0000000143BCEBD0": {
 "name": "sub_0000000143BCEBD0",
@@ -219038,11 +219188,23 @@
 "source": "definition in 0x0000000143BCEED0",
 "text": "::Blizzard::Telemetry::Fenway::Client::GameplaySettings* Blizzard::Telemetry::Fenway::Client::GameClientClosed::mutable_gameplay_settings();"
 },
+"0x0000000143BCF110": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::mutable_location_closed_from",
+"proto": ":: google :: protobuf :: string*()",
+"source": "definition in 0x0000000143BCF110",
+"text": "::google::protobuf::string* Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::mutable_location_closed_from();"
+},
 "0x0000000143BCF2C0": {
 "name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::mutable_ui_settings",
 "proto": ":: Blizzard :: Telemetry :: Fenway :: Client :: UISettings*()",
 "source": "definition in 0x0000000143BCF2C0",
 "text": "::Blizzard::Telemetry::Fenway::Client::UISettings* Blizzard::Telemetry::Fenway::Client::GameClientClosed::mutable_ui_settings();"
+},
+"0x0000000143BCF450": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::online_game_creation_settings",
+"proto": ":: const Blizzard :: Telemetry :: Fenway :: Client :: OnlineGameCreationSettings&() const",
+"source": "definition in 0x0000000143BCF450",
+"text": "const ::Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings& Blizzard::Telemetry::Fenway::Client::GameClientClosed::online_game_creation_settings() const;"
 },
 "0x0000000143BCF4B0": {
 "name": "sub_0000000143BCF4B0",
@@ -219115,6 +219277,30 @@
 "proto": "void(Object_143BCF8E0*)",
 "source": "definition in 0x0000000143BCF8E0",
 "text": "void sub_0000000143BCF8E0(Object_143BCF8E0* pArg1);"
+},
+"0x0000000143BCFA10": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::ui_settings",
+"proto": ":: const Blizzard :: Telemetry :: Fenway :: Client :: UISettings&() const",
+"source": "definition in 0x0000000143BCFA10",
+"text": "const ::Blizzard::Telemetry::Fenway::Client::UISettings& Blizzard::Telemetry::Fenway::Client::GameClientClosed::ui_settings() const;"
+},
+"0x0000000143BCFAB0": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::user_data",
+"proto": ":: const Blizzard :: Telemetry :: Fenway :: Client :: UserData&() const",
+"source": "definition in 0x0000000143BCFAB0",
+"text": "const ::Blizzard::Telemetry::Fenway::Client::UserData& Blizzard::Telemetry::Fenway::Client::GameClientClosed::user_data() const;"
+},
+"0x0000000143BCFB10": {
+"name": "protobuf_AddDesc_client_5fgame_5fopened_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BCFB10",
+"text": "void protobuf_AddDesc_client_5fgame_5fopened_2eproto();"
+},
+"0x0000000143BCFD60": {
+"name": "protobuf_AssignDesc_client_5fgame_5fopened_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BCFD60",
+"text": "void protobuf_AssignDesc_client_5fgame_5fopened_2eproto();"
 },
 "0x0000000143BD02D0": {
 "name": "Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext::Swap",
@@ -219236,6 +219422,18 @@
 "source": "declarations in 1 unit(s)",
 "text": "void* sub_0000000143BD4100(int, int, void*);"
 },
+"0x0000000143BD4810": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientOpened::has_total_offline_characters",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BD4810",
+"text": "bool Blizzard::Telemetry::Fenway::Client::GameClientOpened::has_total_offline_characters() const;"
+},
+"0x0000000143BD4860": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientOpened::has_total_online_characters",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BD4860",
+"text": "bool Blizzard::Telemetry::Fenway::Client::GameClientOpened::has_total_online_characters() const;"
+},
 "0x0000000143BD49B0": {
 "name": "mutable_field6",
 "proto": null,
@@ -219344,6 +219542,18 @@
 "source": "definition in 0x0000000143BD56D0",
 "text": "void sub_0000000143BD56D0(Object_143BD56D0* pArg1, int nArg2);"
 },
+"0x0000000143BD5850": {
+"name": "protobuf_AddDesc_client_5fsettings_5fupdated_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BD5850",
+"text": "void protobuf_AddDesc_client_5fsettings_5fupdated_2eproto();"
+},
+"0x0000000143BD5A70": {
+"name": "protobuf_AssignDesc_client_5fsettings_5fupdated_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BD5A70",
+"text": "void protobuf_AssignDesc_client_5fsettings_5fupdated_2eproto();"
+},
 "0x0000000143BD5FE0": {
 "name": "Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption::Swap",
 "proto": "void(SettingsUpdated_SettingOption*)",
@@ -219428,6 +219638,36 @@
 "source": "definition in 0x0000000143BD7260",
 "text": "void Blizzard::Telemetry::Fenway::Client::SettingsUpdated::MergeFrom(const SettingsUpdated& from);"
 },
+"0x0000000143BD89E0": {
+"name": "Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption::mutable_old_value",
+"proto": ":: google :: protobuf :: string*()",
+"source": "definition in 0x0000000143BD89E0",
+"text": "::google::protobuf::string* Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption::mutable_old_value();"
+},
+"0x0000000143BD8A70": {
+"name": "Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption::mutable_option_name",
+"proto": ":: google :: protobuf :: string*()",
+"source": "definition in 0x0000000143BD8A70",
+"text": "::google::protobuf::string* Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption::mutable_option_name();"
+},
+"0x0000000143BD8ED0": {
+"name": "protobuf_AddDesc_network_5fbgs_5fdisconnect_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BD8ED0",
+"text": "void protobuf_AddDesc_network_5fbgs_5fdisconnect_2eproto();"
+},
+"0x0000000143BD90A0": {
+"name": "protobuf_AssignDesc_network_5fbgs_5fdisconnect_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BD90A0",
+"text": "void protobuf_AssignDesc_network_5fbgs_5fdisconnect_2eproto();"
+},
+"0x0000000143BD92A0": {
+"name": "protobuf_ShutdownFile_network_5fbgs_5fdisconnect_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BD92A0",
+"text": "void protobuf_ShutdownFile_network_5fbgs_5fdisconnect_2eproto();"
+},
 "0x0000000143BD9340": {
 "name": "sub_0000000143BD9340",
 "proto": "void*(void*)",
@@ -219494,6 +219734,18 @@
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000143BDA870(void*);"
 },
+"0x0000000143BDA970": {
+"name": "protobuf_AddDesc_network_5fbgs_5flogin_5fattempt_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BDA970",
+"text": "void protobuf_AddDesc_network_5fbgs_5flogin_5fattempt_2eproto();"
+},
+"0x0000000143BDAB40": {
+"name": "protobuf_AssignDesc_network_5fbgs_5flogin_5fattempt_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BDAB40",
+"text": "void protobuf_AssignDesc_network_5fbgs_5flogin_5fattempt_2eproto();"
+},
 "0x0000000143BDADE0": {
 "name": "sub_0000000143BDADE0",
 "proto": "void*(void*)",
@@ -219547,6 +219799,24 @@
 "proto": "void(void*,void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000143BDC5C0(void*, void*);"
+},
+"0x0000000143BDC6A0": {
+"name": "protobuf_AddDesc_network_5fbgs_5futil_5fquery_5fattempt_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BDC6A0",
+"text": "void protobuf_AddDesc_network_5fbgs_5futil_5fquery_5fattempt_2eproto();"
+},
+"0x0000000143BDC870": {
+"name": "protobuf_AssignDesc_network_5fbgs_5futil_5fquery_5fattempt_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BDC870",
+"text": "void protobuf_AssignDesc_network_5fbgs_5futil_5fquery_5fattempt_2eproto();"
+},
+"0x0000000143BDCB20": {
+"name": "Blizzard::Telemetry::Fenway::Client::BGSUtilError_IsValid",
+"proto": "bool(int)",
+"source": "definition in 0x0000000143BDCB20",
+"text": "bool Blizzard::Telemetry::Fenway::Client::BGSUtilError_IsValid(int value);"
 },
 "0x0000000143BDCB80": {
 "name": "sub_0000000143BDCB80",
@@ -219639,16 +219909,22 @@
 "text": "void sub_0000000143BDE640(void*, void*);"
 },
 "0x0000000143BDE680": {
-"name": "sub_0000000143BDE680",
-"proto": "void(void*,int)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000143BDE680(void*, int);"
+"name": "Blizzard::Telemetry::Fenway::Client::BGSUtilQueryAttempt::set_error",
+"proto": "void(:: Blizzard :: Telemetry :: Fenway :: Client :: BGSUtilError)",
+"source": "definition in 0x0000000143BDE680",
+"text": "void Blizzard::Telemetry::Fenway::Client::BGSUtilQueryAttempt::set_error(::Blizzard::Telemetry::Fenway::Client::BGSUtilError value);"
 },
 "0x0000000143BDE830": {
 "name": "sub_0000000143BDE830",
 "proto": "void(void*,void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000143BDE830(void*, void*);"
+},
+"0x0000000143BDE910": {
+"name": "protobuf_AddDesc_network_5fd2rservices_5fdisconnect_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BDE910",
+"text": "void protobuf_AddDesc_network_5fd2rservices_5fdisconnect_2eproto();"
 },
 "0x0000000143BDF080": {
 "name": "Blizzard::Telemetry::Fenway::Client::D2RServiceDisconnect::MergeFrom",
@@ -219673,6 +219949,12 @@
 "proto": "void(void*,void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000143BE0230(void*, void*);"
+},
+"0x0000000143BE03B0": {
+"name": "protobuf_AddDesc_network_5fd2rservices_5flogin_5fattempt_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BE03B0",
+"text": "void protobuf_AddDesc_network_5fd2rservices_5flogin_5fattempt_2eproto();"
 },
 "0x0000000143BE0B30": {
 "name": "Blizzard::Telemetry::Fenway::Client::D2RServicesLoginAttempt::MergeFrom",
@@ -219727,6 +220009,18 @@
 "proto": "void(void*,void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000143BE2000(void*, void*);"
+},
+"0x0000000143BE20E0": {
+"name": "protobuf_AddDesc_game_5fact_5fupdated_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BE20E0",
+"text": "void protobuf_AddDesc_game_5fact_5fupdated_2eproto();"
+},
+"0x0000000143BE2310": {
+"name": "protobuf_AssignDesc_game_5fact_5fupdated_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BE2310",
+"text": "void protobuf_AssignDesc_game_5fact_5fupdated_2eproto();"
 },
 "0x0000000143BE2A00": {
 "name": "Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails::MergeFrom",
@@ -219818,6 +220112,12 @@
 "source": "definition in 0x0000000143BE44D0",
 "text": "void Blizzard::Telemetry::Fenway::Client::ActUpdated::SharedDtor();"
 },
+"0x0000000143BE4750": {
+"name": "Blizzard::Telemetry::Fenway::Client::ActUpdated::InitAsDefaultInstance",
+"proto": "void()",
+"source": "definition in 0x0000000143BE4750",
+"text": "void Blizzard::Telemetry::Fenway::Client::ActUpdated::InitAsDefaultInstance();"
+},
 "0x0000000143BE52F0": {
 "name": "Clear",
 "proto": null,
@@ -219859,6 +220159,18 @@
 "proto": ":: Blizzard :: Telemetry :: Fenway :: Client :: SkillState*()",
 "source": "definition in 0x0000000143BE6CB0",
 "text": "::Blizzard::Telemetry::Fenway::Client::SkillState* Blizzard::Telemetry::Fenway::Client::ActUpdated::mutable_skill_state();"
+},
+"0x0000000143BE71D0": {
+"name": "protobuf_AddDesc_game_5fended_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BE71D0",
+"text": "void protobuf_AddDesc_game_5fended_2eproto();"
+},
+"0x0000000143BE7400": {
+"name": "protobuf_AssignDesc_game_5fended_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BE7400",
+"text": "void protobuf_AssignDesc_game_5fended_2eproto();"
 },
 "0x0000000143BE7AD0": {
 "name": "Blizzard::Telemetry::Fenway::Client::GameEnded_GameSessionDetails::MergeFrom",
@@ -219926,11 +220238,29 @@
 "source": "definition in 0x0000000143BE9460",
 "text": "void Blizzard::Telemetry::Fenway::Client::GameEnded::SharedDtor();"
 },
+"0x0000000143BE96E0": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameEnded::InitAsDefaultInstance",
+"proto": "void()",
+"source": "definition in 0x0000000143BE96E0",
+"text": "void Blizzard::Telemetry::Fenway::Client::GameEnded::InitAsDefaultInstance();"
+},
 "0x0000000143BEAE80": {
 "name": "sub_0000000143BEAE80",
 "proto": "void*(Object_143BEAE80*,int)",
 "source": "definition in 0x0000000143BEAE80",
 "text": "void* sub_0000000143BEAE80(Object_143BEAE80* pArg1, int nArg2);"
+},
+"0x0000000143BEAF90": {
+"name": "protobuf_AddDesc_game_5fstarted_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BEAF90",
+"text": "void protobuf_AddDesc_game_5fstarted_2eproto();"
+},
+"0x0000000143BEB180": {
+"name": "protobuf_AssignDesc_game_5fstarted_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BEB180",
+"text": "void protobuf_AssignDesc_game_5fstarted_2eproto();"
 },
 "0x0000000143BEB420": {
 "name": "sub_0000000143BEB420",
@@ -219997,6 +220327,24 @@
 "proto": "void()",
 "source": "definition in 0x0000000143BEC580",
 "text": "void Blizzard::Telemetry::Fenway::Client::GameStarted::SharedDtor();"
+},
+"0x0000000143BEC7B0": {
+"name": "Blizzard::Telemetry::Fenway::Client::GameStarted::InitAsDefaultInstance",
+"proto": "void()",
+"source": "definition in 0x0000000143BEC7B0",
+"text": "void Blizzard::Telemetry::Fenway::Client::GameStarted::InitAsDefaultInstance();"
+},
+"0x0000000143BED7C0": {
+"name": "protobuf_AddDesc_game_5fquest_5fupdate_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BED7C0",
+"text": "void protobuf_AddDesc_game_5fquest_5fupdate_2eproto();"
+},
+"0x0000000143BED9F0": {
+"name": "protobuf_AssignDesc_game_5fquest_5fupdate_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BED9F0",
+"text": "void protobuf_AssignDesc_game_5fquest_5fupdate_2eproto();"
 },
 "0x0000000143BEDF60": {
 "name": "Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails::Swap",
@@ -220082,6 +220430,18 @@
 "source": "definition in 0x0000000143BEFED0",
 "text": "::google::protobuf::uint8* Blizzard::Telemetry::Fenway::Client::QuestUpdate::SerializeWithCachedSizesToArray( ::google::protobuf::uint8* target) const;"
 },
+"0x0000000143BF1F70": {
+"name": "protobuf_AddDesc_client_5floading_5fscreen_5fupdated_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BF1F70",
+"text": "void protobuf_AddDesc_client_5floading_5fscreen_5fupdated_2eproto();"
+},
+"0x0000000143BF2150": {
+"name": "protobuf_AssignDesc_client_5floading_5fscreen_5fupdated_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BF2150",
+"text": "void protobuf_AssignDesc_client_5floading_5fscreen_5fupdated_2eproto();"
+},
 "0x0000000143BF2550": {
 "name": "Blizzard::Telemetry::Fenway::Client::LoadingScreenUpdated::Swap",
 "proto": "void(LoadingScreenUpdated*)",
@@ -220147,6 +220507,18 @@
 "proto": "void(Object_143BF42A0*,void*)",
 "source": "definition in 0x0000000143BF42A0",
 "text": "void sub_0000000143BF42A0(Object_143BF42A0* pArg1, void* pArg2);"
+},
+"0x0000000143BF4300": {
+"name": "protobuf_AddDesc_game_5fplayer_5fdied_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BF4300",
+"text": "void protobuf_AddDesc_game_5fplayer_5fdied_2eproto();"
+},
+"0x0000000143BF4540": {
+"name": "protobuf_AssignDesc_game_5fplayer_5fdied_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BF4540",
+"text": "void protobuf_AssignDesc_game_5fplayer_5fdied_2eproto();"
 },
 "0x0000000143BF4C50": {
 "name": "Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails::MergeFrom",
@@ -220256,6 +220628,12 @@
 "source": "definition in 0x0000000143BF69F0",
 "text": "void Blizzard::Telemetry::Fenway::Client::PlayerDied::SharedDtor();"
 },
+"0x0000000143BF6CD0": {
+"name": "Blizzard::Telemetry::Fenway::Client::PlayerDied::InitAsDefaultInstance",
+"proto": "void()",
+"source": "definition in 0x0000000143BF6CD0",
+"text": "void Blizzard::Telemetry::Fenway::Client::PlayerDied::InitAsDefaultInstance();"
+},
 "0x0000000143BF7DE0": {
 "name": "UInt64Size_Wrapped",
 "proto": "int(:: google :: protobuf :: uint64)",
@@ -220279,6 +220657,24 @@
 "proto": "void(Object_143BF8B10*,unsigned char)",
 "source": "definition in 0x0000000143BF8B10",
 "text": "void sub_0000000143BF8B10(Object_143BF8B10* pArg1, unsigned char nArg2);"
+},
+"0x0000000143BF8D20": {
+"name": "protobuf_AddDesc_common_5fitem_5fdetailed_5fstate_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BF8D20",
+"text": "void protobuf_AddDesc_common_5fitem_5fdetailed_5fstate_2eproto();"
+},
+"0x0000000143BF8EF0": {
+"name": "protobuf_AssignDesc_common_5fitem_5fdetailed_5fstate_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143BF8EF0",
+"text": "void protobuf_AssignDesc_common_5fitem_5fdetailed_5fstate_2eproto();"
+},
+"0x0000000143BF91A0": {
+"name": "Blizzard::Telemetry::Fenway::Client::ItemDetails_Container_IsValid",
+"proto": "bool(int)",
+"source": "definition in 0x0000000143BF91A0",
+"text": "bool Blizzard::Telemetry::Fenway::Client::ItemDetails_Container_IsValid(int value);"
 },
 "0x0000000143BF9230": {
 "name": "Blizzard::Telemetry::Fenway::Client::ItemDetails::ItemDetails",
@@ -220460,6 +220856,78 @@
 "source": "definition in 0x0000000143BFE980",
 "text": "bool sub_0000000143BFE980(Object_143BFE980* pArg1);"
 },
+"0x0000000143BFE9A0": {
+"name": "Blizzard::Telemetry::Fenway::Client::ItemDetails::has_base_max_damage",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BFE9A0",
+"text": "bool Blizzard::Telemetry::Fenway::Client::ItemDetails::has_base_max_damage() const;"
+},
+"0x0000000143BFE9F0": {
+"name": "Blizzard::Telemetry::Fenway::Client::ItemDetails::has_base_min_damage",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BFE9F0",
+"text": "bool Blizzard::Telemetry::Fenway::Client::ItemDetails::has_base_min_damage() const;"
+},
+"0x0000000143BFEB80": {
+"name": "Blizzard::Telemetry::Fenway::Client::ItemDetails::has_cost",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BFEB80",
+"text": "bool Blizzard::Telemetry::Fenway::Client::ItemDetails::has_cost() const;"
+},
+"0x0000000143BFEBD0": {
+"name": "Blizzard::Telemetry::Fenway::Client::ItemDetails::has_dexterity_mod_required",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BFEBD0",
+"text": "bool Blizzard::Telemetry::Fenway::Client::ItemDetails::has_dexterity_mod_required() const;"
+},
+"0x0000000143BFEC20": {
+"name": "Blizzard::Telemetry::Fenway::Client::ItemDetails::has_durability",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BFEC20",
+"text": "bool Blizzard::Telemetry::Fenway::Client::ItemDetails::has_durability() const;"
+},
+"0x0000000143BFED10": {
+"name": "Blizzard::Telemetry::Fenway::Client::ItemDetails::has_max_durability",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BFED10",
+"text": "bool Blizzard::Telemetry::Fenway::Client::ItemDetails::has_max_durability() const;"
+},
+"0x0000000143BFED60": {
+"name": "Blizzard::Telemetry::Fenway::Client::ItemDetails::has_min_level_requirement",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BFED60",
+"text": "bool Blizzard::Telemetry::Fenway::Client::ItemDetails::has_min_level_requirement() const;"
+},
+"0x0000000143BFEE50": {
+"name": "Blizzard::Telemetry::Fenway::Client::ItemDetails::has_quantity",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BFEE50",
+"text": "bool Blizzard::Telemetry::Fenway::Client::ItemDetails::has_quantity() const;"
+},
+"0x0000000143BFEF40": {
+"name": "Blizzard::Telemetry::Fenway::Client::ItemDetails::has_requires_dexterity",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BFEF40",
+"text": "bool Blizzard::Telemetry::Fenway::Client::ItemDetails::has_requires_dexterity() const;"
+},
+"0x0000000143BFEF90": {
+"name": "Blizzard::Telemetry::Fenway::Client::ItemDetails::has_requires_level",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BFEF90",
+"text": "bool Blizzard::Telemetry::Fenway::Client::ItemDetails::has_requires_level() const;"
+},
+"0x0000000143BFEFE0": {
+"name": "Blizzard::Telemetry::Fenway::Client::ItemDetails::has_requires_strength",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BFEFE0",
+"text": "bool Blizzard::Telemetry::Fenway::Client::ItemDetails::has_requires_strength() const;"
+},
+"0x0000000143BFF080": {
+"name": "Blizzard::Telemetry::Fenway::Client::ItemDetails::has_strength_mod_required",
+"proto": "bool() const",
+"source": "definition in 0x0000000143BFF080",
+"text": "bool Blizzard::Telemetry::Fenway::Client::ItemDetails::has_strength_mod_required() const;"
+},
 "0x0000000143BFF120": {
 "name": "sub_0000000143BFF120",
 "proto": "int(Object_143BFF120*,int)",
@@ -220477,6 +220945,12 @@
 "proto": "int(Object_143BFF200*)",
 "source": "definition in 0x0000000143BFF200",
 "text": "int sub_0000000143BFF200(Object_143BFF200* pArg1);"
+},
+"0x0000000143BFF260": {
+"name": "Blizzard::Telemetry::Fenway::Client::ItemDetails::mutable_code",
+"proto": ":: google :: protobuf :: string*()",
+"source": "definition in 0x0000000143BFF260",
+"text": "::google::protobuf::string* Blizzard::Telemetry::Fenway::Client::ItemDetails::mutable_code();"
 },
 "0x0000000143BFF420": {
 "name": "sub_0000000143BFF420",
@@ -220525,6 +220999,12 @@
 "proto": "void(Object_143BFF5B0*,unsigned char)",
 "source": "definition in 0x0000000143BFF5B0",
 "text": "void sub_0000000143BFF5B0(Object_143BFF5B0* pArg1, unsigned char nArg2);"
+},
+"0x0000000143BFF6A0": {
+"name": "Blizzard::Telemetry::Fenway::Client::ItemDetails::set_container",
+"proto": "void(:: Blizzard :: Telemetry :: Fenway :: Client :: ItemDetails_Container)",
+"source": "definition in 0x0000000143BFF6A0",
+"text": "void Blizzard::Telemetry::Fenway::Client::ItemDetails::set_container(::Blizzard::Telemetry::Fenway::Client::ItemDetails_Container value);"
 },
 "0x0000000143BFF710": {
 "name": "sub_0000000143BFF710",
@@ -220760,6 +221240,18 @@
 "source": "definition in 0x0000000143C00210",
 "text": "bool sub_0000000143C00210(Object_143C00210* pArg1);"
 },
+"0x0000000143C00250": {
+"name": "protobuf_AddDesc_item_5ftransmogrified_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143C00250",
+"text": "void protobuf_AddDesc_item_5ftransmogrified_2eproto();"
+},
+"0x0000000143C00430": {
+"name": "protobuf_AssignDesc_item_5ftransmogrified_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143C00430",
+"text": "void protobuf_AssignDesc_item_5ftransmogrified_2eproto();"
+},
 "0x0000000143C006D0": {
 "name": "sub_0000000143C006D0",
 "proto": "void*(void*)",
@@ -220843,6 +221335,12 @@
 "proto": ":: Blizzard :: Telemetry :: Fenway :: Client :: GameContext*()",
 "source": "definition in 0x0000000143C026A0",
 "text": "::Blizzard::Telemetry::Fenway::Client::GameContext* Blizzard::Telemetry::Fenway::Client::ItemTransmogrified::mutable_game_context();"
+},
+"0x0000000143C02990": {
+"name": "protobuf_AddDesc_item_5fbought_2eproto",
+"proto": "void()",
+"source": "definition in 0x0000000143C02990",
+"text": "void protobuf_AddDesc_item_5fbought_2eproto();"
 },
 "0x0000000143C03290": {
 "name": "Blizzard::Telemetry::Fenway::Client::ItemBought::MergeFrom",
@@ -241120,9 +241618,9 @@
 },
 "0x0000000143FB6500": {
 "name": "sub_0000000143FB6500",
-"proto": null,
+"proto": "void*(void*,sub_000000014035B680_Arg,sub_000000014035B680_Arg,void*)",
 "source": "declarations in 1 unit(s)",
-"text": null
+"text": "void* sub_0000000143FB6500(void*, sub_000000014035B680_Arg, sub_000000014035B680_Arg, void*);"
 },
 "0x0000000143FB69E0": {
 "name": "sub_0000000143FB69E0",
@@ -251902,9 +252400,9 @@
 },
 "0x00000001448D2FC0": {
 "name": "sub_00000001448D2FC0",
-"proto": "void*(void*,Arg_1448FAD50)",
+"proto": null,
 "source": "declarations in 1 unit(s)",
-"text": "void* sub_00000001448D2FC0(void*, Arg_1448FAD50);"
+"text": null
 },
 "0x00000001448D38C0": {
 "name": "sub_00000001448D38C0",
@@ -251926,9 +252424,9 @@
 },
 "0x00000001448D6D30": {
 "name": "sub_00000001448D6D30",
-"proto": null,
+"proto": "void*(void*,sub_00000001448FF860_Arg)",
 "source": "declarations in 1 unit(s)",
-"text": null
+"text": "void* sub_00000001448D6D30(void*, sub_00000001448FF860_Arg);"
 },
 "0x00000001448D7700": {
 "name": "sub_00000001448D7700",
@@ -252063,7 +252561,7 @@
 "text": "void* sub_00000001448FA510(Object_1448FA510* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6);"
 },
 "0x00000001448FAD50": {
-"name": "Arg_1448FAD50",
+"name": "sub_00000001448FAD50_Arg",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -290164,9 +290662,9 @@
 },
 "0x00000001452A7280": {
 "name": "sub_00000001452A7280",
-"proto": null,
+"proto": "void*(void*,sub_00000001452A8A00_Arg)",
 "source": "declarations in 1 unit(s)",
-"text": null
+"text": "void* sub_00000001452A7280(void*, sub_00000001452A8A00_Arg);"
 },
 "0x00000001452A8A00": {
 "name": "sub_00000001452A8A00_Arg",

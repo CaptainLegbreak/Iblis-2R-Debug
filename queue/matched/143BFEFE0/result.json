@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BFEFE0",
+ "target": "Blizzard::Telemetry::Fenway::Client::ItemDetails::has_requires_strength",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BFEFE0"
+ ],
+ "imports": {},
+ "source_sha256": "f293ac8a4e207441057d48f8b383f3c08c769affcff2a2b5321a5e9cd454fd0b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:48:38",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:55:25"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BDCB20",
+ "target": "Blizzard::Telemetry::Fenway::Client::BGSUtilError_IsValid",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BDCB20"
+ ],
+ "imports": {},
+ "source_sha256": "3c1965cfd3047fd0fd571e8ff3205cfae2d10ebe70563c5a557bf428ab011303",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:50:14",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:55:25"
+}

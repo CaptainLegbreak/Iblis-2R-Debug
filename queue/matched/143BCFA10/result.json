@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BCFA10",
+ "target": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::ui_settings",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCFA10"
+ ],
+ "imports": {},
+ "source_sha256": "6e0a5860d46ee9beb756a640b5114ee5951a7ea4dae7fafb5ddc3bbeb2dd4594",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:51:29",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:55:25"
+}

@@ -20,7 +20,6 @@ struct UISystem
 };
 
 void* sub_0000000140355A80(void*, sub_000000014035B680_Arg, sub_000000014035B680_Arg);   // 0x0000000140355A80
-// iblis: differs its class has the placeholder name of its constructor here
 void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
 
 // 0x000000014162C810

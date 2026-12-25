@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BD89E0",
+ "target": "Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption::mutable_old_value",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140365190",
+  "0x0000000143BD89E0"
+ ],
+ "imports": {},
+ "source_sha256": "9b3f8c75570b6437ecea01c7a7ff525411e6f9c5688d8e409e0d3e7675e146f4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:51:15",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:55:25"
+}

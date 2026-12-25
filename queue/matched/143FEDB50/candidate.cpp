@@ -37,7 +37,8 @@ struct Object_143FEDB50
     char _unk0x00[0x90];
 };
 
-void* Arg_14035B680(void*, void*, void*);   // 0x000000014035B680
+void* sub_000000014035B680_Arg(void*, void*, void*);   // 0x000000014035B680
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 bool sub_00000001403670A0(void*, void*);   // 0x00000001403670A0
 int sub_0000000140F4E1C0();   // 0x0000000140F4E1C0
 bool sub_0000000143FED950(void*);   // 0x0000000143FED950
@@ -52,14 +53,14 @@ void sub_0000000143FEDB50(void* pArg1, Object_143FEDB50_1* pArg2)
     {
         Object_143FEDB50 tLocal1;
         void* pLocal2;
-        if ((pLocal2 = &pArg2->n88, sub_00000001403670A0(pLocal2, Arg_14035B680(&tLocal1, (void*)"ToMainMenu", (void*)10))))
+        if ((pLocal2 = &pArg2->n88, sub_00000001403670A0(pLocal2, sub_000000014035B680_Arg(&tLocal1, (void*)"ToMainMenu", (void*)10))))
         {
             sub_0000000143FEDCD0(pArg1);
             return;
         }
         void* pLocal3 = &pArg2->n88;
         Object_143FEDB50_2 tLocal4;
-        if (sub_00000001403670A0(pLocal3, Arg_14035B680(&tLocal4, (void*)"TriggerSignIn", (void*)13)))
+        if (sub_00000001403670A0(pLocal3, sub_000000014035B680_Arg(&tLocal4, (void*)"TriggerSignIn", (void*)13)))
         {
             Object_143FEDB50_3* pLocal5 = (Object_143FEDB50_3*)sub_0000000143FEF770(pArg1, (void*)"MoviePlayer");
             if (pLocal5)
@@ -69,7 +70,7 @@ void sub_0000000143FEDB50(void* pArg1, Object_143FEDB50_1* pArg2)
         }
         void* pLocal6 = &pArg2->n88;
         Object_143FEDB50_4 tLocal7;
-        if (sub_00000001403670A0(pLocal6, Arg_14035B680(&tLocal7, (void*)"ToExit", (void*)6)))
+        if (sub_00000001403670A0(pLocal6, sub_000000014035B680_Arg(&tLocal7, (void*)"ToExit", (void*)6)))
             sub_0000000140F4E1C0();
     }
 }

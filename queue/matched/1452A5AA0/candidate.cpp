@@ -10,7 +10,6 @@ struct Object_1452A5AA0_3;
 struct sub_00000001452A8A00_Arg
 {
     sub_00000001452A8A00_Arg(void*);   // 0x00000001452A8A00
-    // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
     sub_00000001452A8A00_Arg(const sub_00000001452A8A00_Arg&);
     char _unk0x00[0x28];
 };
@@ -44,7 +43,6 @@ void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* D2Value1414FAA90Strc(void*, void*);   // 0x0000000140339790
 void sub_0000000143E010C0(void*);   // 0x0000000143E010C0
 void* sub_00000001452A7280(void*, sub_00000001452A8A00_Arg);   // 0x00000001452A7280
-// iblis: differs its class has the placeholder name of its constructor here
 void* sub_00000001452AC210(void*, void*);   // 0x00000001452AC210
 void* sub_000000014557D340(void*);   // 0x000000014557D340
 void sub_000000014557D390(void*);   // 0x000000014557D390
