@@ -26764,7 +26764,7 @@
     {
      "va": "0x0000000140384160",
      "length": 56,
-     "name": "sub_0000000140384160"
+     "name": "blz::string::from_c_str"
     },
     {
      "va": "0x00000001403841B0",
@@ -45963,7 +45963,7 @@
     {
      "va": "0x0000000140924590",
      "length": 145,
-     "name": "sub_0000000140924590"
+     "name": "DataTablesGetInstance"
     },
     {
      "va": "0x0000000140924630",
@@ -51545,7 +51545,7 @@
     {
      "va": "0x000000014090BA80",
      "length": 100,
-     "name": "sub_000000014090BA80"
+     "name": "RoomGetClientRooms"
     },
     {
      "va": "0x000000014090BAF0",
@@ -51630,7 +51630,7 @@
     {
      "va": "0x000000014090C630",
      "length": 85,
-     "name": "sub_000000014090C630"
+     "name": "RoomGetLevelID"
     },
     {
      "va": "0x000000014090C690",
@@ -59019,7 +59019,7 @@
     {
      "va": "0x00000001409FD7D0",
      "length": 99,
-     "name": "sub_00000001409FD7D0"
+     "name": "PlayerGetChronicleData"
     },
     {
      "va": "0x00000001409FD840",
@@ -65218,7 +65218,7 @@
     {
      "va": "0x0000000140C87550",
      "length": 516,
-     "name": "sub_0000000140C87550"
+     "name": "GetSysErrorEnumName"
     },
     {
      "va": "0x0000000140C87760",
@@ -66701,7 +66701,7 @@
     {
      "va": "0x0000000140C7AEB0",
      "length": 113,
-     "name": "sub_0000000140C7AEB0"
+     "name": "ClientSendPacket"
     },
     {
      "va": "0x0000000140C7AF30",
@@ -172242,7 +172242,7 @@
     {
      "va": "0x00000001436E8960",
      "length": 125,
-     "name": "sub_00000001436E8960"
+     "name": "bc::AllocatorInstance"
     },
     {
      "va": "0x00000001436E8AB0",
