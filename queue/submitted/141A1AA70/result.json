@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141A1AA70",
+ "target": "sub_0000000141A1AA70",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141A1AA70"
+ ],
+ "imports": {},
+ "source_sha256": "b0d5e52bc4347a44a6c1e4c29165951b1536e139d26a2c27c442b0f1f52e3a1e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:42:39",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 11:40:59",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 11:58:55",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\141A1AA70\\candidate.cpp(37): error C2664: 'void *sub_0000000141A34480(__int64,__int64)': cannot convert argument 1 from 'void *' to '__int64'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
