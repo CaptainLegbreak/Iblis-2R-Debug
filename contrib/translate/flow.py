@@ -285,10 +285,27 @@ class Flow:
                 w, q = h[0]; w.a[q] = N('rref', 8, [x.n.a[1]]); w.a[q].q = x.n.a[1].q; w.a[q].u = True; y.a = x.a; del s.it[k]; s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.rd.big[v] = x.n.a[2].d; s.rd.alone.add(v); s.count()
             else: s.rd.cpp17 = True
         s.index(); s.count()
+    def fresh(s):
+        """a parameter is no value where this function hands on something that is no copy"""
+        C = {}; S = set()
+        for y in s.it:
+            for w in walk(y.n) if y.n is not None else ():
+                if w.op == 'sl': C[w.d] = C.get(w.d, 0) + 1
+            if y.k == 'S' and y.n.op == 'copy' and y.n.a[0].op == 'ao' and y.n.a[0].a[0].op == 'sl': S.add(y.n.a[0].a[0].d)
+            if y.k == 'S' and y.n.op == '=' and y.n.a[0].sz == 16 and slot_of(y.n.a[0]) is not None: S.add(slot_of(y.n.a[0]))
+        for y in s.it:
+            for c in walk(y.n) if y.n is not None else ():
+                if c.op == 'call' and c.a[0].op == 'fn':
+                    for i, w in enumerate(c.a):
+                        if i and (c.a[0].d, i) in s.bv and not (w.op == 'ao' and w.a[0].op == 'sl' and w.a[0].d in S and C[w.a[0].d] == 2) and w.op != 'valcopy': s.bv.discard((c.a[0].d, i))
     def valcopies(s, inner=False):
         """f(..., x) with x a struct passed by value: its copy is made among the arguments, after the ones to its right"""
         s.count(); tg = {y.t for y in s.it if y.t is not None}; k = 0; more = False
         def at_(x): return x.a[0].d if x.op == 'ao' and x.a[0].op == 'sl' else None
+        R = set(); ins = False   # a static table's list is read as a whole later
+        for y in s.it:
+            ins = (ins or y.k == 'G') and y.k != 'H'
+            if ins: R.add(y.e)
         while k < len(s.it) - 1:
             x, y = s.it[k], s.it[k+1]; k += 1
             if x.k != 'S' or y.n is None or y.a in tg or y.k not in 'SCR': continue
@@ -300,7 +317,7 @@ class Flow:
             if len(hit) != 1: continue
             p, i = hit[0]; q = min(w.q for w in walk(x.n))
             r = s.proto(p.a[0].d)[2] if z == 16 and s.proto and p.a[0].op == 'fn' else None   # the callee's verified prototype says it takes an __m128
-            if not any(w.op in ('ld', 'call') and w.q < q for w in walk(y.n)) and not (r and i <= len(r) and r[i-1] == '__m128') and not (p.a[0].op == 'fn' and (p.a[0].d, i) in s.bv) and x.e not in s.rd.byv and not (x.n.op == 'copy' and (at_(x.n.a[1]) in s.handed or x.n.a[1].op == 'rcall' and x.n.a[1].d[2])) and not (x.n.op == 'copy' and x.n.a[1].op == 'call' and len(x.n.a[1].a) > 1 and x.n.a[1].a[1].op == 'ao' and x.n.a[1].a[1].a[0].op == 'sl' and s.opt.get('callcopy', 1)) and not (z == 16 and any(w.op == 'valcopy' and w.d == 16 for w in p.a[1:])) and not inner: continue
+            if not any(w.op in ('ld', 'call') and w.q < q for w in walk(y.n)) and not (r and i <= len(r) and r[i-1] == '__m128') and not (p.a[0].op == 'fn' and (p.a[0].d, i) in s.bv and not (x.n.op == 'copy' and x.e in R)) and x.e not in s.rd.byv and not (x.n.op == 'copy' and (at_(x.n.a[1]) in s.handed or x.n.a[1].op == 'rcall' and x.n.a[1].d[2])) and not (x.n.op == 'copy' and x.n.a[1].op == 'call' and len(x.n.a[1].a) > 1 and x.n.a[1].a[1].op == 'ao' and x.n.a[1].a[1].a[0].op == 'sl' and s.opt.get('callcopy', 1)) and not (z == 16 and any(w.op == 'valcopy' and w.d == 16 for w in p.a[1:])) and not inner: continue
             if sum(1 for it in s.it if it.n is not None for w in walk(it.n) if w.op in ('ao', 'sl') and (w.d if w.op == 'sl' else None) == v) != 2: continue
             if x.n.op == 'copy' and x.e in s.rd.byv and p.a[0].op == 'fn' and (p.a[0].d, i) not in s.bv: s.bv.add((p.a[0].d, i)); more = True
             if x.n.op == '=':
@@ -1053,7 +1070,7 @@ class Flow:
         s.guards(); s.index(); s.throws()
         s.ilists(); s.listloops(); s.byvals()
         s.ilists()   # again: elements made from objects passed by value
-        s.temps()
+        s.fresh(); s.temps()
         if s.opt.get('rets', 1): s.rets()
         s.valcopies(); s.nested(); s.aggs(); s.vectors(); s.bases()
         s.statics(); s.ends(); s.asserts()
