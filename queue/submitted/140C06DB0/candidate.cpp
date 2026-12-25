@@ -61,25 +61,39 @@ int PATH_GetYPosition(D2DynamicPathStrc* pPath);
 unsigned short ITEMS_GetItemFormat(UNIT* pItem);   // 0x0000000140A4A770
 int sub_0000000140A407B0(UNIT* pItem);   // 0x0000000140A407B0
 int UNITS_GetUnitClassId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 unsigned int UNITS_GetUnitMode(const UNIT* pUnit);   // 0x00000001409F3EF0
 int ITEMS_GetItemQuality(UNIT* pItem);   // 0x0000000140A3F7E0
 int ITEMS_GetPrimaryType(UNIT* pUnit);   // 0x0000000140A42620
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 unsigned int ITEMS_CheckIfStackable(UNIT* pUnit);   // 0x0000000140A45060
 D2SeedStrc* UNITS_GetSeed(UNIT* pUnit);   // 0x00000001409F4D40
 unsigned int sub_00000001409F4D90(UNIT* pUnit);   // 0x00000001409F4D90
 int sub_0000000140A3F650(UNIT* pItem);   // 0x0000000140A3F650
 int sub_0000000140A40920(UNIT* pItem);   // 0x0000000140A40920
 unsigned int sub_0000000140A40370(UNIT* pItem);   // 0x0000000140A40370
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 int STATLIST_GetUnitBaseStat(UNIT* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912920
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 const char* sub_0000000140A441D0(UNIT* pItem);   // 0x0000000140A441D0
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 void sub_0000000143776A30(char* szDest, unsigned long long nCount, const char* szSource);   // 0x0000000143776A30
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 unsigned char sub_0000000140A44360(UNIT* pItem);   // 0x0000000140A44360
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 int ITEMS_CheckItemFlag(UNIT* pItem, unsigned int dwFlag, int nLine, const char* szFile);   // 0x0000000140A40170
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 int UNITS_GetClientX(const UNIT* pUnit);   // 0x0000000140391D20
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 int UNITS_GetClientY(const UNIT* pUnit);   // 0x0000000140391DF0
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 
 template <size_t N>
 __forceinline void D2_StrCopy(char (&szDest)[N], const char* szSource)
@@ -99,7 +113,7 @@ void ITEMS_FillItemDrop(D2GameStrc* pGame, D2ItemDropStrc* pItemDrop, UNIT* pIte
         pItemDrop->nItemLvl = 1;
     }
 
-    pItemDrop->nId = UNITS_GetUnitClassId(pItem, __FILE__, __LINE__);
+    pItemDrop->nId = UNITS_GetUnitClassId(pItem, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 3531);
     pItemDrop->nSpawnType = UNITS_GetUnitMode(pItem);
     pItemDrop->nQuality = ITEMS_GetItemQuality(pItem);
     pItemDrop->nX = UNITS_GetClientX(pItem);
