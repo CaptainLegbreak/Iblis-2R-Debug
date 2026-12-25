@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A0D5A0",
+ "target": "DesecrateGetUpcomingBreakStartTime",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A0D5A0"
+ ],
+ "imports": {},
+ "source_sha256": "7cc2239c22ed32c8e74ea4b4c6720ba5f203bec061f503399d8d538eb1704856",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:35:35",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
