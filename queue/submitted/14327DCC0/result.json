@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014327DCC0",
+ "target": "LogFmt",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014327DCC0"
+ ],
+ "imports": {},
+ "source_sha256": "4bddb65bf40017e71d095fc3d23517ce90ee65cabeec531c8f82c92ca977dac5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:01:23",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 03:08:59Z",
+   "released": "2026-12-25 03:26:59Z",
+   "reason": "target is 136 bytes vs 135 in the original (1 byte long); fixed stack-return and vararg form tried, target body not matched.",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "sub_00000001409A2A10Strc::sub_000000014327DCC0: ours is 136 bytes, the original is 135",
+   "best": true
+  }
+ ]
+}

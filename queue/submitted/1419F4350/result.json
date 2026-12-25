@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001419F4350",
+ "target": "ComputeSaveDataHash",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001419F4350"
+ ],
+ "imports": {},
+ "source_sha256": "f90f3075233961cd19af7fe100d662067b0060676bc3e94de1f4b3e8059933df",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:01:18",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405F1630",
+ "target": "GFXUTIL_SetMotionFlag10",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405F1630"
+ ],
+ "imports": {},
+ "source_sha256": "16d734c13c3d54b64c7f45d0bd1f236290625f0db4b2d691a17eb21817a162b2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:01:40",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

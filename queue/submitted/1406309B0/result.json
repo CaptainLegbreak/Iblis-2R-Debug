@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406309B0",
+ "target": "MISSILE_CltDoRotateTargetPoint",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406309B0"
+ ],
+ "imports": {},
+ "source_sha256": "cec2c54cd753577e890cb328d5b72512981164708c64a0a92d3af59fd7d3a632",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:01:23",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
