@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140391D20",
+ "target": "UNITS_GetXPosition",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140389CE0",
+  "0x0000000140391D20"
+ ],
+ "imports": {},
+ "source_sha256": "68356c11d7c082149a970e32a3d337094280c13b877bb10011210ae366bb04bc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:24:17",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 5,
+ "history": []
+}
