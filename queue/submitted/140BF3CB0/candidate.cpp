@@ -1,0 +1,26 @@
+// The first unit a search around a unit's place finds.
+struct Object_140BF8DB0_1;
+struct ROOM;
+struct UNIT;
+struct D2RoomPositionStrc
+{
+    ROOM* hRoom;                            // 0x00
+    int nX;                                 // 0x08
+    int nY;                                 // 0x0C
+    D2RoomPositionStrc();   // 0x0000000140C026A0
+};
+
+ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
+int sub_0000000140BF8DB0(UNIT*, UNIT*, Object_140BF8DB0_1*, int);   // 0x0000000140BF8DB0
+
+// 0x0000000140BF3CB0
+int sub_0000000140BF3CB0(UNIT* hUnit, UNIT* hTarget, int nRange)
+{
+    D2RoomPositionStrc tPosition;
+    tPosition.hRoom = UnitGetRoom(hUnit);
+    tPosition.nX = UnitGetGameX(hUnit);
+    tPosition.nY = UnitGetGameY(hUnit);
+    return sub_0000000140BF8DB0(hUnit, hTarget, (Object_140BF8DB0_1*)&tPosition, nRange);
+}
