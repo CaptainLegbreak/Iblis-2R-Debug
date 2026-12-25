@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C0F310",
+ "target": "ITEMS_ClearAffixesAndFileIndex",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C0F310"
+ ],
+ "imports": {},
+ "source_sha256": "8c0aa11b7f5ffa8f056765715e9ba007feaaedb2e59eafcb913b7127a4d9894c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:19:31",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

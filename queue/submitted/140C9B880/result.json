@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C9B880",
+ "target": "SUNIT_IterateUnitsOfType",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C9B880",
+  "0x0000000140CA2270",
+  "0x0000000140CA23B0"
+ ],
+ "imports": {},
+ "source_sha256": "8af096155220d162cc7b9b0f7a6678ed224ba69e48d28a2d795b53b5b453fc63",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:19:24",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

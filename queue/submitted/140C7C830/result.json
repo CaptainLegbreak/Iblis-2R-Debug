@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C7C830",
+ "target": "D2GAME_SendP0x9C_ItemAction_DropToGround",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C7C830",
+  "0x0000000140C81B30"
+ ],
+ "imports": {},
+ "source_sha256": "5e82b9228b4a0f90c28e0e0bf8df1f7dc4adf1f0c63ebc911762d6c65ef656a1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:19:29",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
