@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C79D20",
+ "target": "D2GAME_PACKETS_SendPacket0x61",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C79D20"
+ ],
+ "imports": {},
+ "source_sha256": "4a6e8a217ed1b87eb00cda693efd3abc7846204fe2afb6d0e846050f6b42ed7a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 17:47:02",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}
