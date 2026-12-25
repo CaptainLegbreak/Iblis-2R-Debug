@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403D3500",
+ "target": "Object_1403D3500_1::Object_1403D3500_1",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403D3500"
+ ],
+ "imports": {},
+ "source_sha256": "6ac20697184885988fd9ad5fecdf1ddf92438844c5d4a4aebdd2b8b67cf9f259",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 06:41:50",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
