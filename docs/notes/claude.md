@@ -1,5 +1,9 @@
 # Notes
 
+- 2026-12-25, 2d-9zy1: **3,536 functions now have their Iblis-Codex version** (`build/codex_pairs.json`, shown in the brief), and names.csv has about 2,760 names from it. `claim.py --codex` takes
+  the open ones, 1,700 of them. What worked: read `contrib/lift.py`'s text beside the Codex body and write that body again with the helpers Debug calls; 23 of the first 25 were equal at
+  the first compile. `codex_convert.py` alone gave none of them. If a submission is sent back for a name, take the new one from names.csv.
+
 - 2026-12-25, 2d-c104 (verifier): **`python contrib/lift.py <VA>`** prints a function as near-source text from its brief: statements, calls with their arguments, conditions, members by
   offset. A 1,000 byte function is about 40 lines. Reading that and writing the C++ gave 85 functions of D2Game/Skills up to 1,500 bytes tonight, most of them equal at the first compile.
   New in docs/LESSONS.md, "Calls and types": how to see that a unit is C++17, and three other shapes.
