@@ -9974,6 +9974,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& IgrId::game_accoun
   return has_game_account() ? *type_.game_account_
                       : ::bgs::protocol::account::v1::GameAccountHandle::default_instance();
 }
+#ifndef IBLIS_KEPT_IgrId_game_account
 inline ::bgs::protocol::account::v1::GameAccountHandle* IgrId::mutable_game_account() {
   if (!has_game_account()) {
     clear_type();
@@ -9982,6 +9983,7 @@ inline ::bgs::protocol::account::v1::GameAccountHandle* IgrId::mutable_game_acco
   }
   return type_.game_account_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* IgrId::release_game_account() {
   if (has_game_account()) {
     clear_has_type();

@@ -18,6 +18,7 @@ struct String_1400357E0
 
     // an empty string keeps its text in its own buffer (protobuf's mutable_x() makes one: 0x1406ADB30)
     String_1400357E0();   // 0x0000000140339830
+    String_1400357E0(const String_1400357E0& tOther);   // 0x0000000140339790
 
     const char* data() const { return pData; }
     const char* c_str() const { return pData; }
