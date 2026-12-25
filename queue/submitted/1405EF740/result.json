@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405EF740",
+ "target": "UpdateAutoGold",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405EF740"
+ ],
+ "imports": {},
+ "source_sha256": "9ef15e806610b660ea0b218f2e7174b0ef8543e17648f9c9717684c5991281c5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:39:16",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
