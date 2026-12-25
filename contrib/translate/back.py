@@ -353,19 +353,59 @@ class Writer:
         if t.endswith('[]'): e.arr = 1; e.el = t[:-2]
         elif isp(t) and re.fullmatch(r'[\w\s\*]+', t) or t in SIZE: e.fix = t
         else: e.arr = 1; e.diff = t
+    def pad(s, z): return ['    %s _unk0x00[%d];' % (('void*', z // 8) if z % 8 == 0 else ('int', z // 4) if z % 4 == 0 else ('short', z // 2) if z % 2 == 0 else ('char', z))]
+    def element(s, M, st, de):
+        """the class of the elements of a table: every constructor used on them"""
+        c = 'Element_%X' % (M[0].a[0].d + s.B); K = {}; R = []; T = []; many = len({y.a[0].d for y in M}) > 1
+        for m in M:
+            P = []; A = []
+            for x in m.a[2:]:
+                if x.op == 'ref': P.append(s.reft(x.a[0]) + '&&'); A.append(s.ex(x.a[0], P[-1][:-2], 1) if x.a[0].op != 'c' or x.a[0].sz == 4 else '(%s)%s' % (P[-1][:-2], s.ex(x.a[0], P[-1][:-2], 15))); continue
+                t = s.argt(x); e = s.ex(x, 'const char*' if x.op == 'ao' and x.a[0].op == 'g' else t, 1)
+                if many and not A and x.op == 'ao' and x.a[0].op == 'g':   # pair<const char (&)[5], int>: the judge tells two constructors apart by a class name
+                    h = 'Text%d' % (len(re.sub(r'\\(x[0-9A-Fa-f]{2}|.)', '.', e)) - 1) if e[0] == '"' else 'Text_%X' % (m.a[0].d + s.B); t = 'const %s*' % h; e = '(%s)%s' % (t, e); T.append('struct %s;' % h)
+                elif x.op == 'ao' and x.a[0].op == 'g': t = 'const char*'
+                P.append(t); A.append(e)
+            f = m.a[0].d; s.callee(m)['skip'] = 1
+            if K.setdefault(tuple(P), f) != f: raise Bail('two constructors with the same arguments')
+            R.append(A)
+        L = ['struct %s' % c, '{']
+        for P, f in K.items(): L += ['    %s(%s);   // 0x%016X' % (c, ', '.join(P), f + s.B)] + (['    // iblis: differs a constructor'] if s.info['known'](f) else [])
+        if de is not None: L.append('    ~%s();   // 0x%016X' % (c, de + s.B))
+        s.boxes[c] = sorted(set(T)) + L + s.pad(st) + ['};']; return c, R
+    def reft(s, x): t = s.ty(x); return t if tsize(t) == x.sz else INT[x.sz]
     def boxed(s, x):
         """the class of an object passed by value: its constructor, a copy constructor nobody calls, and the size of its slot"""
         f = x.a[0].d; c = 'Object_%X' % (f + s.B); A = x.a[1:]; r = s.info['proto'](f); ps = [s.argt(w) for w in A] if r[2] is None or len(r[2]) != len(A) + 1 else list(r[2][1:])
         for q, w in enumerate(A):
             if w.op == 'empty': ps[q] = 'Empty'; s.empties = True
         o = max((z for z in s.obj if z <= x.d), default=None); z = s.obj[o][1] if o == x.d else 8
-        L = ['struct %s' % c, '{', '    %s(%s);   // 0x%016X' % (c, ', '.join(ps), f + s.B), '    %s(const %s&);' % (c, c)] + (s.filler(0, z) if z % 8 or z < 8 else ['    void* _unk0x00[%d];' % (z // 8)]) + ['};']
+        L = ['struct %s' % c, '{', '    %s(%s);   // 0x%016X' % (c, ', '.join(ps), f + s.B), '    %s(const %s&);' % (c, c)] + s.pad(z) + ['};']
         s.boxes[c] = L; return c, ps
     def boxargs(s, q, a, first=0):
         for z, x in enumerate(a):
             if x.op == 'byval' and z + first < len(q['par']): q['par'][z + first] = s.boxed(x)[0]; q['differs2'] = 'an object is passed by value'
     def static(s, n):
-        o, dt, k = n.d; w = n.a[0]; nm = 's_t%X' % (o + s.B)
+        o, dt, k = n.d[:3]; w = n.a[0]; nm = 's_t%X' % (o + s.B)
+        if k == 'array':
+            c, ps = s.element(n.a, n.d[3], None); s.statics[o] = (nm, None)
+            return 'static %s %s[] = { %s };' % (c, nm, ', '.join('%s(%s)' % (c, ', '.join(a)) for a in ps))
+        if k == 'list':
+            c, ps = s.element(n.a[:-1], n.d[3], n.d[4]); w = n.a[-1]; q = s.callee(w); q['skip'] = 1; m = 'Container_%X' % (w.a[0].d + s.B); P = ['std::initializer_list<%s>' % c]; A = ['{ %s }' % ', '.join('%s(%s)' % (c, ', '.join(a)) for a in ps)]
+            L = []
+            for i, x in enumerate(w.a[3:]):
+                e = 'Extra%d_%X' % (i, w.a[0].d + s.B); y = x.a[1] if x.op == 'call' and len(x.a) == 2 else x
+                if y.op == 'ao' and y.a[0].op == 'sl':
+                    f = None
+                    if x.op == 'call': s.callee(x)['skip'] = 1; f = x.a[0].d + s.B
+                    L.append('struct %s {};' % e)
+                    if f is not None: L[-1:] = ['struct %s' % e, '{', '    %s();   // 0x%016X' % (e, f), '};']
+                    P.append('const %s&' % e); A.append(e + '()')
+                else: P.append(s.argt(x)); A.append(s.ex(x, P[-1], 1))
+            L += ['struct %s' % m, '{', '    %s(%s);   // 0x%016X' % (m, ', '.join(P), w.a[0].d + s.B)] + (['    // iblis: differs a constructor'] if s.info['known'](w.a[0].d) else [])
+            if dt is not None: L.append('    ~%s();   // 0x%016X' % (m, dt + s.B))
+            L += ['    void* _unk0x00[1];', '};']; s.incl.add('initializer_list'); s.cpp17 = True; s.boxes[m] = L; s.statics[o] = (nm, None)
+            return 'static %s %s(%s);' % (m, nm, ', '.join(A))
         if k == '=':
             t = s.ty(w); t = t if tsize(t) == w.sz else INT[w.sz]; s.statics[o] = (nm, t); return 'static %s %s = %s;' % (t, nm, s.ex(w, t, 1))
         q = s.callee(w); w.x = None; q['skip'] = 1; p = q['name'].split('::'); a = w.a[2:]; s.boxargs(q, w.a[1:]); ps = q['par'][1:]

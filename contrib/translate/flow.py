@@ -105,6 +105,35 @@ class Flow:
             p.a[z] = N('byval', 8, [N('fnref', 8, d=c.a[0].d)] + A, T); p.a[z].u = True
             s.it[k].a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.count(); k -= 1
         s.index()
+    def static_list(s, B, dt):
+        """static X s_a[] = { X(...), X(...) }, or a container made from an initializer list of objects"""
+        def made(n): return n.a[0] if n.op == 'do' and n.a[0].op == 'call' and n.a[0].a[0].op == 'fn' and len(n.a[0].a) > 1 and n.a[0].a[1].op == 'ao' else None
+        def at(x, op): return x.a[0].d if x.op == 'ao' and x.a[0].op == op else None
+        M = [made(y.n) for y in B]
+        if all(m is not None and at(m.a[1], 'g') is not None for m in M) and dt is None:
+            o = [m.a[1].a[0].d for m in M]; st = o[1] - o[0]
+            if st > 0 and all(b - a == st for a, b in zip(o, o[1:])): return N('static', 0, M, (o[0], None, 'array', st))
+            return None
+        k = len(B) - 1; de = None
+        if M[k] is not None and at(M[k].a[1], 'sl') is not None and len(M[k].a) == 5 and M[k].a[2].op == M[k].a[3].op == 'c': de = M[k]; k -= 1
+        if k < 3 or M[k] is None or at(M[k].a[1], 'g') is None: return None
+        c, y, z = M[k], B[k-1].n, B[k-2].n
+        if len(c.a) < 3 or y.op != 'copy' or z.op != 'copy' or y.a[2].d != 16 or z.a[2].d != 16 or z.a[1].op != 'call' or len(z.a[1].a) != 4 or repr(c.a[2]) != repr(y.a[0]) or repr(y.a[1]) != repr(z.a[0]): return None
+        o = at(z.a[1].a[2], 'sl'); L = []; T = {}
+        if o is None: return None
+        for x, m in zip(B[:k-2], M):
+            if m is not None and at(m.a[1], 'sl') is not None:
+                L.append(m)
+                for i, w in enumerate(m.a):
+                    if i > 1 and at(w, 'sl') in T: m.a[i] = N('ref', 8, [T.pop(at(w, 'sl'))])
+            elif x.n.op == '=' and slot_of(x.n.a[0]) is not None: T[slot_of(x.n.a[0])] = x.n.a[1]
+            else: return None
+        if T or not L: return None
+        q = [at(m.a[1], 'sl') for m in L]; e = z.a[1].a[3]; e = e.a[0] if e.op == 'first' else e; st = (at(e, 'sl') or 0) - o
+        if st <= 0 or st % len(q) or q != [o + i * (st // len(q)) for i in range(len(q))]: return None
+        st //= len(q)
+        if de is not None and (at(de.a[1], 'sl') != o or de.a[2].d != st or de.a[3].d != len(q) or at(de.a[4], 'g') is None): return None
+        return N('static', 0, L + [c], (at(c.a[1], 'g'), dt, 'list', st, None if de is None else s.rd.P.img.thunk(at(de.a[4], 'g'))))
     def statics(s):
         q = 0
         while q < len(s.it):
@@ -122,6 +151,13 @@ class Flow:
                         if q2.n is not None: s.subst(q2.n, s.loads[v][0], y.n.a[1])
                     del B[z]; s.rd.slots.pop(v, None); continue
                 z += 1
+            many = s.static_list(B, dt) if len(B) > 1 and all(y.k == 'S' for y in B) else None
+            if many is not None:
+                gone = {w.a[0].d for y in B for w in walk(y.n) if w.op in ('ld', 'ao') and w.a[0].op == 'sl'}
+                s.it[q:r+1] = [Item('S', s.it[q].a, end, many)]; s.count(); q += 1
+                for v in gone:
+                    if v not in s.addrs and v not in s.loads and v not in s.stores: s.rd.slots.pop(v, None); s.rd.lea.discard(v)
+                continue
             if len(B) != 1 or B[0].k != 'S': raise Bail('static set in several steps')
             n = B[0].n
             if n.op == '=' and n.a[0].op == 'ld' and n.a[0].a[0].op == 'g' and dt is None: o = n.a[0].a[0].d; w = n.a[1]
