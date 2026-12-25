@@ -1,0 +1,29 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+
+extern int g_000000014B891A24;   // 0x000000014B891A24
+void sub_00000001442B6580();   // 0x00000001442B6580
+void sub_00000001442B93D0();   // 0x00000001442B93D0
+void sub_00000001443C3A30();   // 0x00000001443C3A30
+void sub_00000001443CEE20();   // 0x00000001443CEE20
+void sub_000000014447F680();   // 0x000000014447F680
+void sub_00000001444AA910();   // 0x00000001444AA910
+void sub_00000001444CD920();   // 0x00000001444CD920
+void sub_00000001444F5A30();   // 0x00000001444F5A30
+
+// 0x000000014446F360
+void sub_000000014446F360()
+{
+    if (!*(volatile int*)&g_000000014B891A24)
+    {
+        sub_00000001443CEE20();
+        sub_00000001442B6580();
+        sub_00000001442B93D0();
+        sub_00000001443C3A30();
+        sub_00000001444AA910();
+        sub_00000001444CD920();
+        sub_00000001444F5A30();
+        sub_000000014447F680();
+        g_000000014B891A24 = 1;
+    }
+}
