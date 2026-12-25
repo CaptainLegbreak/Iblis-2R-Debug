@@ -11,6 +11,8 @@
 
 struct Object_141110BB0;
 struct Object_141110BB0_1;
+struct Object_1414DD6D0;
+struct Object_1414DD6D0_1;
 struct Object_1414E75F0;
 struct Object_1414E75F0_1;
 struct Object_141830470;
@@ -65,11 +67,10 @@ struct Object_141891E60_5
 };
 
 extern __m128 g_0000000145FF6390;   // 0x0000000145FF6390
-__m128 bcDot3(void*, void*);   // 0x00000001406EA7D0
+__m128 bcDot3(__m128, __m128);   // 0x00000001406EA7D0
 __m128 sub_0000000141110BB0(Object_141110BB0*, Object_141110BB0_1*);   // 0x0000000141110BB0
 __m128 bcCross(__m128, __m128);   // 0x00000001414DD240
-__m128 sub_00000001414DD6D0(void*, void*);   // 0x00000001414DD6D0
-// iblis: differs this caller does not show the class behind the pointer
+__m128 sub_00000001414DD6D0(Object_1414DD6D0*, Object_1414DD6D0_1*);   // 0x00000001414DD6D0
 bool bcIsZeroSafe3(__m128);   // 0x00000001414E7350
 // iblis: differs a struct is passed by value
 __m128 bcNormalize3(void*);   // 0x00000001414E73F0
@@ -119,118 +120,108 @@ bool sub_0000000141891E60(Object_141891E60* pArg1, Object_141891E60_5* pArg2, Ob
         __m128 nLocal26 = nLocal23;
         __m128 nLocal27 = sub_0000000141110BB0((Object_141110BB0*)(&nLocal26), (Object_141110BB0_1*)(&nLocal25));
         __m128 nLocal28 = nLocal27;
-        __m128 nLocal29 = nLocal24;
-        __m128 nLocal30 = nLocal28;
-        __m128 nLocal31 = bcDot3(&nLocal30, &nLocal29);
-        pArg2->n00 = nLocal31;
+        __m128 nLocal29 = bcDot3(nLocal28, nLocal24);
+        pArg2->n00 = nLocal29;
         return true;
     }
     case 1:
     {
-        __m128 nLocal32 = pArg1->nF0;
-        __m128 nLocal33 = tLocal3.n10;
-        __m128 nLocal34 = sub_00000001414DD6D0(&nLocal33, &nLocal32);
-        __m128 nLocal35 = pArg1->nE0;
-        __m128 nLocal36 = sub_00000001414E75F0((Object_1414E75F0*)(&tLocal3), (Object_1414E75F0_1*)(&nLocal35));
-        __m128 nLocal37 = nLocal34;
-        __m128 nLocal38 = sub_00000001418004B0(&nLocal37);
-        __m128 nLocal39 = nLocal38;
-        __m128 nLocal40 = tLocal3.n30;
-        __m128 nLocal41 = sub_0000000141802B10(&nLocal40, &nLocal39);
+        __m128 nLocal30 = pArg1->nF0;
+        __m128 nLocal31 = tLocal3.n10;
+        __m128 nLocal32 = sub_00000001414DD6D0((Object_1414DD6D0*)(&nLocal31), (Object_1414DD6D0_1*)(&nLocal30));
+        __m128 nLocal33 = pArg1->nE0;
+        __m128 nLocal34 = sub_00000001414E75F0((Object_1414E75F0*)(&tLocal3), (Object_1414E75F0_1*)(&nLocal33));
+        __m128 nLocal35 = nLocal32;
+        __m128 nLocal36 = sub_00000001418004B0(&nLocal35);
+        __m128 nLocal37 = nLocal36;
+        __m128 nLocal38 = tLocal3.n30;
+        __m128 nLocal39 = sub_0000000141802B10(&nLocal38, &nLocal37);
         pArg3->n00 = -1;
-        void* pLocal42 = pArg1->p08;
-        __m128 nLocal43 = nLocal41;
-            __m128 nLocal44;
-        pArg4->n00 = sub_00000001418D7120((Object_1418D7120*)pLocal42, (Object_1418D7120_2*)(&nLocal44), (Object_1418D7120_1*)(&nLocal43));
-        __m128 nLocal45 = nLocal44;
-        __m128 nLocal46 = sub_00000001414E75F0((Object_1414E75F0*)(&tLocal3.n20), (Object_1414E75F0_1*)(&nLocal45));
-        __m128 nLocal47 = nLocal36;
-        __m128 nLocal48 = nLocal46;
-        __m128 nLocal49 = sub_0000000141110BB0((Object_141110BB0*)(&nLocal48), (Object_141110BB0_1*)(&nLocal47));
-        __m128 nLocal50 = nLocal34;
-        __m128 nLocal51 = nLocal49;
-        __m128 nLocal52 = bcDot3(&nLocal51, &nLocal50);
-        pArg2->n00 = nLocal52;
+        void* pLocal40 = pArg1->p08;
+        __m128 nLocal41 = nLocal39;
+            __m128 nLocal42;
+        pArg4->n00 = sub_00000001418D7120((Object_1418D7120*)pLocal40, (Object_1418D7120_2*)(&nLocal42), (Object_1418D7120_1*)(&nLocal41));
+        __m128 nLocal43 = nLocal42;
+        __m128 nLocal44 = sub_00000001414E75F0((Object_1414E75F0*)(&tLocal3.n20), (Object_1414E75F0_1*)(&nLocal43));
+        __m128 nLocal45 = nLocal34;
+        __m128 nLocal46 = nLocal44;
+        __m128 nLocal47 = sub_0000000141110BB0((Object_141110BB0*)(&nLocal46), (Object_141110BB0_1*)(&nLocal45));
+        __m128 nLocal48 = bcDot3(nLocal47, nLocal32);
+        pArg2->n00 = nLocal48;
         return true;
     }
     case 2:
     {
-        __m128 nLocal53 = pArg1->nF0;
-        __m128 nLocal54 = tLocal3.n30;
-        __m128 nLocal55 = sub_00000001414DD6D0(&nLocal54, &nLocal53);
-        __m128 nLocal56 = pArg1->nE0;
-        __m128 nLocal57 = sub_00000001414E75F0((Object_1414E75F0*)(&tLocal3.n20), (Object_1414E75F0_1*)(&nLocal56));
-        __m128 nLocal58 = nLocal55;
-        __m128 nLocal59 = sub_00000001418004B0(&nLocal58);
-        __m128 nLocal60 = nLocal59;
-        __m128 nLocal61 = tLocal3.n10;
-        __m128 nLocal62 = sub_0000000141802B10(&nLocal61, &nLocal60);
+        __m128 nLocal49 = pArg1->nF0;
+        __m128 nLocal50 = tLocal3.n30;
+        __m128 nLocal51 = sub_00000001414DD6D0((Object_1414DD6D0*)(&nLocal50), (Object_1414DD6D0_1*)(&nLocal49));
+        __m128 nLocal52 = pArg1->nE0;
+        __m128 nLocal53 = sub_00000001414E75F0((Object_1414E75F0*)(&tLocal3.n20), (Object_1414E75F0_1*)(&nLocal52));
+        __m128 nLocal54 = nLocal51;
+        __m128 nLocal55 = sub_00000001418004B0(&nLocal54);
+        __m128 nLocal56 = nLocal55;
+        __m128 nLocal57 = tLocal3.n10;
+        __m128 nLocal58 = sub_0000000141802B10(&nLocal57, &nLocal56);
         pArg4->n00 = -1;
-        void* pLocal63 = pArg1->p00;
-        __m128 nLocal64 = nLocal62;
-            __m128 nLocal65;
-        pArg3->n00 = sub_00000001418D7120((Object_1418D7120*)pLocal63, (Object_1418D7120_2*)(&nLocal65), (Object_1418D7120_1*)(&nLocal64));
-        __m128 nLocal66 = nLocal65;
-        __m128 nLocal67 = sub_00000001414E75F0((Object_1414E75F0*)(&tLocal3), (Object_1414E75F0_1*)(&nLocal66));
-        __m128 nLocal68 = nLocal57;
-        __m128 nLocal69 = nLocal67;
-        __m128 nLocal70 = sub_0000000141110BB0((Object_141110BB0*)(&nLocal69), (Object_141110BB0_1*)(&nLocal68));
-        __m128 nLocal71 = nLocal55;
-        __m128 nLocal72 = nLocal70;
-        __m128 nLocal73 = bcDot3(&nLocal72, &nLocal71);
-        pArg2->n00 = nLocal73;
+        void* pLocal59 = pArg1->p00;
+        __m128 nLocal60 = nLocal58;
+            __m128 nLocal61;
+        pArg3->n00 = sub_00000001418D7120((Object_1418D7120*)pLocal59, (Object_1418D7120_2*)(&nLocal61), (Object_1418D7120_1*)(&nLocal60));
+        __m128 nLocal62 = nLocal61;
+        __m128 nLocal63 = sub_00000001414E75F0((Object_1414E75F0*)(&tLocal3), (Object_1414E75F0_1*)(&nLocal62));
+        __m128 nLocal64 = nLocal53;
+        __m128 nLocal65 = nLocal63;
+        __m128 nLocal66 = sub_0000000141110BB0((Object_141110BB0*)(&nLocal65), (Object_141110BB0_1*)(&nLocal64));
+        __m128 nLocal67 = bcDot3(nLocal66, nLocal51);
+        pArg2->n00 = nLocal67;
         return true;
     }
     case 3:
     {
-        __m128 nLocal74 = pArg1->n110;
-        __m128 nLocal75 = tLocal3.n30;
-        __m128 nLocal76 = sub_00000001414DD6D0(&nLocal75, &nLocal74);
-        __m128 nLocal77 = pArg1->n100;
-        __m128 nLocal78 = tLocal3.n10;
-        __m128 nLocal79 = sub_00000001414DD6D0(&nLocal78, &nLocal77);
-        __m128 nLocal80 = bcCross(nLocal79, nLocal76);
-        __m128 nLocal81 = pArg1->nF0;
-        __m128 nLocal82 = nLocal80;
-        __m128 nLocal83 = bcDot3(&nLocal82, &nLocal81);
-        __m128 nLocal84 = nLocal83;
-        if (dmLEZ(&nLocal84) || !bcIsZeroSafe3(nLocal80))
+        __m128 nLocal68 = pArg1->n110;
+        __m128 nLocal69 = tLocal3.n30;
+        __m128 nLocal70 = sub_00000001414DD6D0((Object_1414DD6D0*)(&nLocal69), (Object_1414DD6D0_1*)(&nLocal68));
+        __m128 nLocal71 = pArg1->n100;
+        __m128 nLocal72 = tLocal3.n10;
+        __m128 nLocal73 = sub_00000001414DD6D0((Object_1414DD6D0*)(&nLocal72), (Object_1414DD6D0_1*)(&nLocal71));
+        __m128 nLocal74 = bcCross(nLocal73, nLocal70);
+        __m128 nLocal75 = bcDot3(nLocal74, pArg1->nF0);
+        __m128 nLocal76 = nLocal75;
+        if (dmLEZ(&nLocal76) || !bcIsZeroSafe3(nLocal74))
         {
             pArg3->n00 = -1;
             pArg4->n00 = -1;
             pArg2->n00 = g_0000000145FF6390;
             return false;
         }
-        __m128 nLocal85 = nLocal80;
-        __m128 nLocal86 = bcNormalize3(&nLocal85);
-        nLocal80 = nLocal86;
-        __m128 nLocal87 = nLocal80;
-        __m128 nLocal88 = tLocal3.n10;
-        __m128 nLocal89 = sub_0000000141802B10(&nLocal88, &nLocal87);
-        __m128 nLocal90 = nLocal80;
-        __m128 nLocal91 = sub_00000001418004B0(&nLocal90);
-        __m128 nLocal92 = nLocal91;
-        __m128 nLocal93 = tLocal3.n30;
-        __m128 nLocal94 = sub_0000000141802B10(&nLocal93, &nLocal92);
-        void* pLocal95 = pArg1->p00;
-        __m128 nLocal96 = nLocal89;
-            __m128 nLocal97;
-        pArg3->n00 = sub_00000001418D7120((Object_1418D7120*)pLocal95, (Object_1418D7120_2*)(&nLocal97), (Object_1418D7120_1*)(&nLocal96));
-        void* pLocal98 = pArg1->p08;
-        __m128 nLocal99 = nLocal94;
-            __m128 nLocal100;
-        pArg4->n00 = sub_00000001418D7120((Object_1418D7120*)pLocal98, (Object_1418D7120_2*)(&nLocal100), (Object_1418D7120_1*)(&nLocal99));
-        __m128 nLocal101 = nLocal97;
-        __m128 nLocal102 = sub_00000001414E75F0((Object_1414E75F0*)(&tLocal3), (Object_1414E75F0_1*)(&nLocal101));
-        __m128 nLocal103 = nLocal100;
-        __m128 nLocal104 = sub_00000001414E75F0((Object_1414E75F0*)(&tLocal3.n20), (Object_1414E75F0_1*)(&nLocal103));
-        __m128 nLocal105 = nLocal102;
-        __m128 nLocal106 = nLocal104;
-        __m128 nLocal107 = sub_0000000141110BB0((Object_141110BB0*)(&nLocal106), (Object_141110BB0_1*)(&nLocal105));
-        __m128 nLocal108 = nLocal80;
-        __m128 nLocal109 = nLocal107;
-        __m128 nLocal110 = bcDot3(&nLocal109, &nLocal108);
-        pArg2->n00 = nLocal110;
+        __m128 nLocal77 = nLocal74;
+        __m128 nLocal78 = bcNormalize3(&nLocal77);
+        nLocal74 = nLocal78;
+        __m128 nLocal79 = nLocal74;
+        __m128 nLocal80 = tLocal3.n10;
+        __m128 nLocal81 = sub_0000000141802B10(&nLocal80, &nLocal79);
+        __m128 nLocal82 = nLocal74;
+        __m128 nLocal83 = sub_00000001418004B0(&nLocal82);
+        __m128 nLocal84 = nLocal83;
+        __m128 nLocal85 = tLocal3.n30;
+        __m128 nLocal86 = sub_0000000141802B10(&nLocal85, &nLocal84);
+        void* pLocal87 = pArg1->p00;
+        __m128 nLocal88 = nLocal81;
+            __m128 nLocal89;
+        pArg3->n00 = sub_00000001418D7120((Object_1418D7120*)pLocal87, (Object_1418D7120_2*)(&nLocal89), (Object_1418D7120_1*)(&nLocal88));
+        void* pLocal90 = pArg1->p08;
+        __m128 nLocal91 = nLocal86;
+            __m128 nLocal92;
+        pArg4->n00 = sub_00000001418D7120((Object_1418D7120*)pLocal90, (Object_1418D7120_2*)(&nLocal92), (Object_1418D7120_1*)(&nLocal91));
+        __m128 nLocal93 = nLocal89;
+        __m128 nLocal94 = sub_00000001414E75F0((Object_1414E75F0*)(&tLocal3), (Object_1414E75F0_1*)(&nLocal93));
+        __m128 nLocal95 = nLocal92;
+        __m128 nLocal96 = sub_00000001414E75F0((Object_1414E75F0*)(&tLocal3.n20), (Object_1414E75F0_1*)(&nLocal95));
+        __m128 nLocal97 = nLocal94;
+        __m128 nLocal98 = nLocal96;
+        __m128 nLocal99 = sub_0000000141110BB0((Object_141110BB0*)(&nLocal98), (Object_141110BB0_1*)(&nLocal97));
+        __m128 nLocal100 = bcDot3(nLocal99, nLocal74);
+        pArg2->n00 = nLocal100;
         return true;
     }
     default:

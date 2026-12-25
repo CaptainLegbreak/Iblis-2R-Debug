@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E902B0",
+ "target": "AIUTIL_HasClearApproachToTarget",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E902B0"
+ ],
+ "imports": {},
+ "source_sha256": "0cc8524b482f6b7497d55fa02e485a81ac1924a6b69ba04a4014371d9b87e815",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:49:02",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
