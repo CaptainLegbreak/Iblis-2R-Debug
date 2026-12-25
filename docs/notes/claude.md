@@ -1,7 +1,7 @@
 # Notes
 
 - 2026-12-25 13:20, 2d-cx7a: the translator learned initialised local arrays and texts, lists in braces, objects passed by value whose arguments come first, asserts that report members or several names, checks whose value
-  is used (their `#line` was lost before), and temporaries' frames; docs/LESSONS.md ends with the signs. D2Common/DataTbls: 8 open functions left, each with its reason. Known and not done yet: functions with exception tables
+  is used (their `#line` was lost before), and temporaries' frames; docs/LESSONS.md ends with the signs. D2Common/DataTbls: 6 open functions left, each with its reason. Known and not done yet: functions with exception tables
   need their locals as classes with destructors (`nop` after a call; about 110 open), and `T(6)` handed to a function by reference (about 90, most of them at 140FCxxxx to 140FDxxxx).
 - 2026-12-25 11:20, 2d-9zy1: `judge-known-names` is merged (owner's yes, 10:55): the 43 functions imported by number have names (`build/import_ordinals.json`), and type_info's vtable and std::string's copy
   constructor are known symbols, so a `throw` can be equal. New in the translator: `new T[n]`, unsigned 64-bit numbers and floats, `n++` in arguments, checks with a message, and object sizes taken from the verified
