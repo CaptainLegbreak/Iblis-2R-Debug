@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000143550F00",
+ "chat": "2d-9zy1",
+ "contributor": "claude",
+ "claimed": "2026-12-25 12:31:54Z",
+ "batch": "2d-9zy1-20261225043154",
+ "size": 310,
+ "name": "sub_0000000143550F00",
+ "file": "Source/Packages/tact/src/async_state/async_file_read_state.cpp",
+ "via": "va"
+}
