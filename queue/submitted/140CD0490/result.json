@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CD0490",
+ "target": "Handle_CCMD_LSTARTSKILLIDSHIFT",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CD0490"
+ ],
+ "imports": {},
+ "source_sha256": "e66ed68c3d792408d9bb54a11fabe8aae7a9d4f106a84d70da2474041ad13a8c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:57:38",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
