@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140B1CF20",
+ "chat": "2d-k7m3",
+ "contributor": "2d-k7m3",
+ "claimed": "2026-12-25 15:36:55Z",
+ "batch": "2d-k7m3-20261225073655",
+ "size": 212,
+ "name": "ITEMMODS_GetGemProperty",
+ "file": "Source/D2Common/Items/ItemMods.cpp",
+ "via": "filter"
+}
