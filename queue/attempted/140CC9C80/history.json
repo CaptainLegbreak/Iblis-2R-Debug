@@ -9,5 +9,15 @@
   "last_problem": "sub_0000000140CC7D20: ours is 307 bytes, the original is 324",
   "best": true,
   "reason": "carried over from Iblis-Resurrected 0x1404A7990: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: sub_0000000140CC7D20: ours is 307 bytes, the original is 324"
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 00:15:45Z",
+  "released": "2026-12-25 00:30:32Z",
+  "reason": "helper sub_140CC7D20 (UseSkillInRange body) is 307 bytes vs 324 original; target itself is 209 bytes and not yet matched",
+  "compiles": 2,
+  "distance": 1017,
+  "last_problem": "sub_0000000140CC7D20: ours is 307 bytes, the original is 324"
  }
 ]
