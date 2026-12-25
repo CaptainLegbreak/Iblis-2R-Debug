@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D88E00",
+ "target": "PLAYERLIST_CheckFlag",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D88E00"
+ ],
+ "imports": {},
+ "source_sha256": "77aaaea82518f22f9c427992bfbeded452500e4001c45b7b4bd57f9cc379fef7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:32:54",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

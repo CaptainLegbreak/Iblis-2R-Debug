@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EADC10",
+ "target": "ACT2Q6_UnitIterate_CheckDistanceToTyrael",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EADC10"
+ ],
+ "imports": {},
+ "source_sha256": "83c335688155da89e38509eb6001e75f1d6c2ba7f896cd1c51d42148f3a0db82",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:32:58",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

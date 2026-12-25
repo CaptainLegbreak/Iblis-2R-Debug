@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F3C9F0",
+ "target": "ACT3Q5_UnitIterate_AttachCompletionSound",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F3C9F0"
+ ],
+ "imports": {},
+ "source_sha256": "ef72075c7ab78e48fdceed5e22019b6a26f1c98867ce31831cd8a9bde0ea7f4f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:33:14",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

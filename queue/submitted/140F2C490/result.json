@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F2C490",
+ "target": "ACT4Q3_Callback09_PlayerDroppedWithQuestItem",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F2C490"
+ ],
+ "imports": {},
+ "source_sha256": "582633cb9e60f0552bd09688b48e3fb03a9e0ae228036b2d4ea875c6b9c675ad",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:33:06",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

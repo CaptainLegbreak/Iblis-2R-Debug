@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B1CEC0",
+ "target": "ITEMMODS_GetGradeProperty",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B1CEC0",
+  "0x0000000140B28E40"
+ ],
+ "imports": {},
+ "source_sha256": "d340c637a8c064a3717a1181ad5aa6886b5c67f0831a821c555b3ea17ee42d57",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:33:06",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

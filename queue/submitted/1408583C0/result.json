@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408583C0",
+ "target": "SKILLDESC_AddToHit",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001408583C0"
+ ],
+ "imports": {},
+ "source_sha256": "9c66b9fa4da9956276d684fb740772984cb76db45dc3afb273b47ab8776ba1d0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:32:59",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
