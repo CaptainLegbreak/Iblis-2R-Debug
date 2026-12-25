@@ -361,6 +361,15 @@ def _owners(reg):
     return _OWNERS[1]
 
 
+def is_overload(proto, other):
+    """Two function prototypes, both known, whose parameter lists differ."""
+    def parameters(p):
+        m = re.search(r'\((.*)\)', p or '')
+        return m and [re.sub(r'\s+|^::', '', q.replace('const', '')) for q in _split_params(m.group(1))]
+    mine, theirs = parameters(proto), parameters(other)
+    return mine is not None and theirs is not None and mine != theirs
+
+
 _UNIFY = None
 
 
@@ -453,6 +462,8 @@ def check(src_path, target_va=None, reg=None, probed=None):
         if x['kind'] == 'def':
             # a definition may (re)name and (re)type its function; it must not take a name another address owns
             other = owners.get(name, set()) - {va}
+            # overloads share a name and link (their decorated names differ): MergeFrom(const Message&) and MergeFrom(const X&)
+            other = {o for o in other if not is_overload(x['proto'], (reg['functions'].get(o) or {}).get('proto'))}
             if other and not placeholder(name):
                 problems.append('%s: %s is already the name of %s; a second definition by that name would not link'
                                 % (where, name, ', '.join(sorted(other))))
