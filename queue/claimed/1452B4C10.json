@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001452B4C10",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 13:20:07Z",
+ "batch": "2d-cx7a-20261225052007",
+ "size": 1593,
+ "name": "sub_00000001452B4C10",
+ "file": "Source/BlizzardLibs/dll/client_sdk/src/lobby_impl.cpp",
+ "via": "va"
+}
