@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E55140",
+ "target": "bgs::protocol::session::v2::client::CreateOptions::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144E55140",
+  "0x0000000144E630C0",
+  "0x0000000144E63630",
+  "0x0000000144E63E40",
+  "0x0000000144E64B10",
+  "0x0000000144E65060",
+  "0x0000000144E656A0"
+ ],
+ "imports": {},
+ "source_sha256": "a0437d07b091f1e7f68d365c27045b2588eeff1526995cd641bbe66e73a6b05f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:30:28",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

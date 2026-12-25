@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E66290",
+ "target": "bgs::protocol::profanity::v1::WordFilter::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144AFD610",
+  "0x0000000144AFE580",
+  "0x0000000144E66290",
+  "0x0000000144E68580",
+  "0x0000000144E685D0",
+  "0x0000000144E68740",
+  "0x0000000144E687B0",
+  "0x0000000144E687F0",
+  "0x0000000144E68830",
+  "0x0000000144E688E0",
+  "0x0000000144E68990"
+ ],
+ "imports": {},
+ "source_sha256": "252d39874e087c578db1a519d78b3620c42430848f351567700e6cce361d4b81",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:30:18",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
