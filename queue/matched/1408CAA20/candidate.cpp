@@ -28,7 +28,7 @@ void sub_00000001408CBB30(void*, void*);   // 0x00000001408CBB30
 void sub_00000001408CBE10(void*, int);   // 0x00000001408CBE10
 void* sub_00000001408CBF00(Object_1408CBF00*);   // 0x00000001408CBF00
 void sub_00000001408CBF20(Object_1408CBF20*);   // 0x00000001408CBF20
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 bool sub_0000000140C6BB50(Object_140C6BB50*);   // 0x0000000140C6BB50
 void sub_00000001415E69A0(TipWidget_140603F60*);   // 0x00000001415E69A0
 bool sub_00000001415E72B0(void*);   // 0x00000001415E72B0
@@ -54,7 +54,7 @@ void sub_00000001408CAA20(Object_1408CBF00* pArg1)
     {
         if (nLocal5)
         {
-            if (pLocal4 && UNITS_GetUnitClassId(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStashSlotWidget.cpp", 113) != UNITS_GetUnitClassId((UNIT*)pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStashSlotWidget.cpp", 113) || (unsigned int)bLocal2 >= 99)
+            if (pLocal4 && UnitGetClassEx(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStashSlotWidget.cpp", 113) != UnitGetClassEx((UNIT*)pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStashSlotWidget.cpp", 113) || (unsigned int)bLocal2 >= 99)
                 sub_00000001408CBE10(pArg1, 0);
             else
                 sub_00000001408CBE10(pArg1, 1);

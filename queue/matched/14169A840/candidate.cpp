@@ -30,9 +30,11 @@ extern char g_0000000145FBDF5A[];   // 0x0000000145FBDF5A
 extern char g_0000000149A1D1F0[];   // 0x0000000149A1D1F0
 extern char g_0000000149A1D2C4[];   // 0x0000000149A1D2C4
 void* sub_0000000140335370(void*);   // 0x0000000140335370
-void Arg_1403353E0(void*, void const*, unsigned long long);   // 0x00000001403353E0
+void sub_00000001403353E0_Arg(void*, void const*, unsigned long long);   // 0x00000001403353E0
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void FreeBuffer(Buffer&);   // 0x0000000140335510
-void* Arg_140384160(void*, void*);   // 0x0000000140384160
+void* sub_0000000140384160_Arg(void*, void*);   // 0x0000000140384160
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void sub_00000001404D6190(int, unsigned char);   // 0x00000001404D6190
 class UISystem
 {
@@ -54,7 +56,7 @@ void sub_000000014169A840(D2UIWidgetStrc* pArg1)
     {
         void* pLocal1 = pArg1->p400;
         Object_14169A840 tLocal2;
-        Arg_140384160(&tLocal2, g_0000000145FBDF59);
+        sub_0000000140384160_Arg(&tLocal2, g_0000000145FBDF59);
         sub_00000001415D8460(pLocal1, &tLocal2);
     }
     if (pArg1->p3E8)
@@ -62,7 +64,7 @@ void sub_000000014169A840(D2UIWidgetStrc* pArg1)
         void* pLocal3 = pArg1->p3E8;
         Buffer tLocal4;
         unsigned char nLocal5;
-        Arg_1403353E0(&tLocal4, (void const*)g_0000000145FBDF5A, (unsigned long long)sub_0000000140335370(&nLocal5));
+        sub_00000001403353E0_Arg(&tLocal4, (void const*)g_0000000145FBDF5A, (unsigned long long)sub_0000000140335370(&nLocal5));
         sub_00000001416B4BF0(pLocal3, &tLocal4);
         FreeBuffer(tLocal4);
     }

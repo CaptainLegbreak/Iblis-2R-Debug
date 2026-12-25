@@ -12,13 +12,13 @@ struct D2SkillsTxt
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 void* sub_0000000140704FD0(UNIT*, int, int, int, int);   // 0x0000000140704FD0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 
 // 0x0000000140899FB0
 int sub_0000000140899FB0(UNIT* pArg1, int nArg2, int nArg3)
 {
-    unsigned char ver = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char ver = UnitGetGameVersion((UNIT const*)pArg1);
     D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ver, nArg2);
     if (!pLocal1)
         return 0;

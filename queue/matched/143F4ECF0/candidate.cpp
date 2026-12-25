@@ -23,7 +23,8 @@ struct Object_143F4ECF0
     unsigned char n88;                      // 0x88
 };
 
-void* Arg_14035B680(void*, void*, void*);   // 0x000000014035B680
+void* sub_000000014035B680_Arg(void*, void*, void*);   // 0x000000014035B680
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 bool sub_00000001403670A0(void*, void*);   // 0x00000001403670A0
 void* sub_00000001404526C0();   // 0x00000001404526C0
 void* sub_00000001404527B0();   // 0x00000001404527B0
@@ -41,7 +42,7 @@ void sub_0000000143F4ECF0(Object_143F4ECF0_3* pArg1, Object_143F4ECF0* pArg2)
     Object_143F4ECF0_1 tLocal2;
     Object_143F4ECF0_2 tLocal3;
     void* pLocal4;
-    if (sub_00000001403670A0(pLocal1, Arg_14035B680(&tLocal3, (void*)"InputMessage", (void*)12)) && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, Arg_14035B680(&tLocal2, (void*)"LeftMouseButtonDown", (void*)19))) && sub_00000001415E72B0(pArg1))
+    if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal3, (void*)"InputMessage", (void*)12)) && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal2, (void*)"LeftMouseButtonDown", (void*)19))) && sub_00000001415E72B0(pArg1))
     {
         if (pArg1->n558 == 0)
         {

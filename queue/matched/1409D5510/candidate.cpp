@@ -23,9 +23,9 @@ struct Object_1409D5510
 };
 
 void* DATATBLS_GetMonStatsTxtRecord(unsigned char, int);   // 0x00000001403A85A0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 
 // 0x00000001409D5510
 int sub_00000001409D5510(UNIT* hUnit, Object_1409D5510** hSkill)
@@ -36,7 +36,7 @@ int sub_00000001409D5510(UNIT* hUnit, Object_1409D5510** hSkill)
         return 0;
     Object_1409D5510** pLocal1 = hSkill;
     int eTOU = UnitGetType(hUnit);
-    int nLocal2 = UNITS_GetUnitClassId(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x5C4);
+    int nLocal2 = UnitGetClassEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x5C4);
     if (eTOU == 0)
     {
         Object_1409D5510* pLocal3 = *pLocal1;
@@ -51,7 +51,7 @@ int sub_00000001409D5510(UNIT* hUnit, Object_1409D5510** hSkill)
         int nLocal4 = (*pLocal1)->n00;
         if (nLocal4 == 199)
             return 0;
-        Object_1409D5510_1* pLocal5 = (Object_1409D5510_1*)DATATBLS_GetMonStatsTxtRecord(UNITS_GetDataSet((UNIT const*)hUnit), nLocal2);
+        Object_1409D5510_1* pLocal5 = (Object_1409D5510_1*)DATATBLS_GetMonStatsTxtRecord(UnitGetGameVersion((UNIT const*)hUnit), nLocal2);
         for (int nLocal6 = 0; nLocal6 < 8; ++nLocal6)
         {
             if (pLocal5->an1C4[nLocal6] == nLocal4)

@@ -26,9 +26,9 @@ UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
 void* sub_00000001407065A0(void*, int, int, int, int, int, int*);   // 0x00000001407065A0
 int sub_0000000140707C10(UNIT*);   // 0x0000000140707C10
 void sub_00000001409EAAD0(void*, int, int, int);   // 0x00000001409EAAD0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
@@ -36,7 +36,7 @@ int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 
 // 0x0000000140898140
 int sub_0000000140898140(UNIT* pArg1, int nArg2, int nArg3)
 {
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (!pLocal2)
         return 0;
@@ -64,6 +64,6 @@ int sub_0000000140898140(UNIT* pArg1, int nArg2, int nArg3)
     D2DynamicPathStrc* pLocal10 = sub_00000001409F41F0(pArg1);
     sub_00000001409EAAD0(pLocal10, nLocal9, nLocal8, 0);
     pLocal4->n2C = UnitGetType(pLocal6);
-    pLocal4->n30 = UNITS_GetUnitId(pLocal6, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAma.cpp", 215);
+    pLocal4->n30 = UnitGetIdEx(pLocal6, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAma.cpp", 215);
     return 1;
 }

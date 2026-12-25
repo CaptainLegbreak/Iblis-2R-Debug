@@ -30,7 +30,7 @@ struct D2DataTablesStrc
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 void* sub_0000000140867EE0(void*, void*);   // 0x0000000140867EE0
 D2DataTablesStrc const* DATATBLS_GetDataTables(unsigned char);   // 0x0000000140924590
-int sub_00000001409E5DA0(unsigned char);   // 0x00000001409E5DA0
+int DataTablesGetNumItemTypes(unsigned char);   // 0x00000001409E5DA0
 
 // 0x00000001409D8430
 int sub_00000001409D8430(unsigned char nArg1, Object_1409D8430** pArg2)
@@ -41,7 +41,7 @@ int sub_00000001409D8430(unsigned char nArg1, Object_1409D8430** pArg2)
         for (int nLocal3 = 0; nLocal3 < 3; ++nLocal3)
         {
             int nLocal4 = (&(*pArg2)->at38[nLocal2])->an00[nLocal3];
-            for (int nLocal5 = 0; nLocal5 < sub_00000001409E5DA0(nArg1); ++nLocal5)
+            for (int nLocal5 = 0; nLocal5 < DataTablesGetNumItemTypes(nArg1); ++nLocal5)
             {
                 Object_1409D8430_2 tLocal6;
                 void* pLocal7;

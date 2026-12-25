@@ -49,7 +49,7 @@ void* sub_0000000140601530(int, void*, int, int, unsigned char);   // 0x00000001
 // iblis: differs the function keeps parameters of other sizes
 void sub_0000000140650900(D2UnitStrc*);   // 0x0000000140650900
 bool sub_00000001408BF300(void*);   // 0x00000001408BF300
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 unsigned char sub_0000000140A43D20(UNIT*);   // 0x0000000140A43D20
 class UISystem
 {
@@ -67,7 +67,7 @@ void sub_00000001408BA090(Object_1408BA090* pArg1, void* pArg2)
         {
             Unk_14010F420_UI* pLocal2 = UISystem::GetPropertyStore();
             int nLocal3 = sub_0000000140558F30(pLocal2, (void*)-8264922637945197612LL);
-            int nLocal4 = UNITS_GetUnitId(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 0x47E);
+            int nLocal4 = UnitGetIdEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 0x47E);
             int nLocal5 = sub_000000014054C850(pLocal1);
             sub_0000000140481F60(70, nLocal4, nLocal3, nLocal5);
             sub_0000000140650900((D2UnitStrc*)pLocal1);
@@ -82,7 +82,7 @@ void sub_00000001408BA090(Object_1408BA090* pArg1, void* pArg2)
         int nLocal6 = sub_0000000140A43D20(pLocal1);
         int nLocal7 = UnitGetGameY(pLocal1);
         int nLocal8 = UnitGetGameX(pLocal1);
-        int nLocal9 = UNITS_GetUnitId(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 0x48A);
+        int nLocal9 = UnitGetIdEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 0x48A);
         sub_0000000140481FD0(25, nLocal9, nLocal8, nLocal7, nLocal6);
         sub_0000000140650900((D2UnitStrc*)pLocal1);
     }

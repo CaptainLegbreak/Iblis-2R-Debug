@@ -22,7 +22,7 @@ void* sub_00000001407279C0(void*, unsigned char);   // 0x00000001407279C0
 void sub_00000001408E47A0(void*, void*, int, int, int, int, int, int, void*, void*);   // 0x00000001408E47A0
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
 int sub_0000000140A40920(UNIT*);   // 0x0000000140A40920
 
@@ -32,7 +32,7 @@ void sub_00000001408E0AB0(UNIT* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
     D2StatListStrc* pLocal1 = nullptr;
     if (sub_0000000140A3F7E0(pArg2) != 5)
         return;
-    unsigned char nLocal2 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     Object_1408E0AB0* pLocal3 = (Object_1408E0AB0*)sub_000000014040F000(nLocal2, sub_0000000140A40920(pArg2));
     if (!pLocal3)
         return;

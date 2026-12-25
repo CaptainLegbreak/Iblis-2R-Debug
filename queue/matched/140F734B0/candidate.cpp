@@ -34,6 +34,7 @@ int sub_0000000140F72960();   // 0x0000000140F72960
 int sub_0000000140F72980();   // 0x0000000140F72980
 bool sub_0000000140F729C0();   // 0x0000000140F729C0
 void sub_0000000140F72A00(void*, int, unsigned char, int, int, unsigned char, void*, void*);   // 0x0000000140F72A00
+// iblis: differs this caller does not show the class behind the pointer
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 
 // 0x0000000140F734B0

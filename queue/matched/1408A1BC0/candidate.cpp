@@ -24,7 +24,7 @@ int sub_000000014072EB70(void*, int, int);   // 0x000000014072EB70
 void sub_00000001408A2D60(void*, int);   // 0x00000001408A2D60
 void sub_00000001408A6A40(void*, void*);   // 0x00000001408A6A40
 void* sub_00000001408A6BF0(void*);   // 0x00000001408A6BF0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
 int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
 int COMPOSITIsRangedAttack(void*);   // 0x0000000140AEF070
@@ -32,7 +32,7 @@ int COMPOSITIsRangedAttack(void*);   // 0x0000000140AEF070
 // 0x00000001408A1BC0
 int sub_00000001408A1BC0(UNIT* pArg1, int nArg2, int nArg3)
 {
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (pLocal2)
     {

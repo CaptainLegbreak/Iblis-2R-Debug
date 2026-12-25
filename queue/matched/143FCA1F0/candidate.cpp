@@ -47,7 +47,8 @@ struct D2ClientGlobalsStrc
 
 extern char g_00000001489D8310[];   // 0x00000001489D8310
 D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
-void* Arg_140384160(void*, void*);   // 0x0000000140384160
+void* sub_0000000140384160_Arg(void*, void*);   // 0x0000000140384160
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void* sub_0000000140387BE0(void*, void*);   // 0x0000000140387BE0
 void* sub_00000001404D02D0(void*);   // 0x00000001404D02D0
 void* DataTablesGetItemStatsByCode(unsigned char, int, void*);   // 0x000000014095E090
@@ -70,7 +71,7 @@ void* sub_0000000143FCA1F0(Object_143FCA1F0* pArg1, Object_143FCA1F0_1* pArg2, v
     pArg1->p10 = pArg3;
     pArg1->n08 = 2;
     Object_143FCA1F0_2 tLocal1;
-    Arg_140384160(&tLocal1, sub_00000001404D02D0(sub_0000000140F44550(pArg1->p40->nFC)));
+    sub_0000000140384160_Arg(&tLocal1, sub_00000001404D02D0(sub_0000000140F44550(pArg1->p40->nFC)));
     sub_0000000140387BE0(&pArg1->n18, &tLocal1);
     pArg1->p30 = pArg4;
     Object_143FD2330* pLocal2 = (Object_143FD2330*)sub_0000000143F25270(pArg4);

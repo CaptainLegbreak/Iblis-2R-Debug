@@ -22,7 +22,7 @@ struct D2StatListExStrc
 
 void sub_00000001409147C0(unsigned char, void*);   // 0x00000001409147C0
 void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2StatListExStrc* UNITS_GetStatListEx(UNIT*);   // 0x00000001409F4E40
 
 // 0x0000000140912270
@@ -43,7 +43,7 @@ void sub_0000000140912270(UNIT* hUnit)
         {
             if (pLocal2->n20 != 0)
                 STATES_ToggleState(hUnit, pLocal2->n20, 0);
-            sub_00000001409147C0(UNITS_GetDataSet((UNIT const*)hUnit), pLocal2);
+            sub_00000001409147C0(UnitGetGameVersion((UNIT const*)hUnit), pLocal2);
             pLocal3 = pLocal1->p90;
         }
         pLocal2 = pLocal3;

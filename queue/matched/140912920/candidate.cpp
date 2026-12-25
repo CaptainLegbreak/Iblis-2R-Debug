@@ -7,7 +7,7 @@ struct UNIT;
 void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 // iblis: differs its verified types are not declared in this unit
 int sub_0000000140917650(void*, int, void*);   // 0x0000000140917650
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2StatListExStrc* UNITS_GetStatListEx(UNIT*);   // 0x00000001409F4E40
 
 // 0x0000000140912920
@@ -17,7 +17,7 @@ int STATLIST_GetUnitBaseStat(UNIT* hUnit, int nArg2, unsigned short nArg3)
     D2_ASSERT(hUnit);
     if (!hUnit)
         return 0;
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)hUnit);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hUnit);
     void* pLocal2 = DataTablesGetItemStatCost(nLocal1, nArg2);
     if (!pLocal2)
         return 0;

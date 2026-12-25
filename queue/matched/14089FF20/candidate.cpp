@@ -36,7 +36,7 @@ unsigned int SEED_RollRandomNumber(D2SeedStrc*);   // 0x00000001403A9280
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
 int sub_0000000140899E90(unsigned char, int);   // 0x0000000140899E90
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 void sub_0000000140AF1CA0(void*, int);   // 0x0000000140AF1CA0
 
@@ -57,7 +57,7 @@ void sub_000000014089FF20(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg
     tLocal3.n3C = nArg6;
     tLocal3.n40 = nArg7;
     tLocal3.n70 = 3;
-    unsigned char nLocal4 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
     for (int nLocal5 = 0; nLocal5 < 64; nLocal5 += nArg8)
     {
         tLocal3.n2C = g_0000000145CA4300[nLocal5];

@@ -14,12 +14,12 @@ void* sub_0000000140601530(int, void*, int, int, unsigned char);   // 0x00000001
 // iblis: differs the function keeps parameters of other sizes
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int sub_000000014089F2E0(UNIT*, int);   // 0x000000014089F2E0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x00000001408A8390
 int sub_00000001408A8390(UNIT* pArg1, int nArg2, int nArg3)
 {
-    unsigned char ver = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char ver = UnitGetGameVersion((UNIT const*)pArg1);
     D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ver, nArg2);
     if (!pLocal1)
         return 0;

@@ -12,7 +12,7 @@ struct D2StatListExStrc
 
 void* sub_0000000140912C50(void*, int);   // 0x0000000140912C50
 void sub_0000000140915380(unsigned char, Object_140915380*);   // 0x0000000140915380
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2StatListExStrc* UNITS_GetStatListEx(UNIT*);   // 0x00000001409F4E40
 
 // 0x0000000140913890
@@ -29,5 +29,5 @@ void sub_0000000140913890(UNIT* hUnit)
     Object_140915380* pLocal2 = (Object_140915380*)sub_0000000140912C50(hUnit, 128);
     if (!pLocal2)
         return;
-    sub_0000000140915380(UNITS_GetDataSet((UNIT const*)hUnit), pLocal2);
+    sub_0000000140915380(UnitGetGameVersion((UNIT const*)hUnit), pLocal2);
 }

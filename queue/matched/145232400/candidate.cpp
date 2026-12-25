@@ -36,7 +36,8 @@ struct Buffer
 };
 
 void* sub_0000000140335370(void*);   // 0x0000000140335370
-void Arg_1403353E0(void*, void const*, unsigned long long);   // 0x00000001403353E0
+void sub_00000001403353E0_Arg(void*, void const*, unsigned long long);   // 0x00000001403353E0
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* sub_000000014511D670(void*);   // 0x000000014511D670
 void* sub_000000014523BB30(void*, void*);   // 0x000000014523BB30
@@ -58,7 +59,7 @@ void sub_0000000145232400(Object_145232400* pArg1, void* pArg2, void* pArg3)
     void* pLocal4 = pArg1->p48;
     Buffer tLocal5;
     unsigned char nLocal6;
-    Arg_1403353E0(&tLocal5, (void const*)"udp-proxy", (unsigned long long)sub_0000000140335370(&nLocal6));
+    sub_00000001403353E0_Arg(&tLocal5, (void const*)"udp-proxy", (unsigned long long)sub_0000000140335370(&nLocal6));
     Object_145232400_2 tLocal7;
     void* pLocal8 = sub_000000014525C250(pLocal4, &tLocal7, &tLocal5);
     void* pLocal9 = sub_000000014511D670(&pArg1->n1D0);

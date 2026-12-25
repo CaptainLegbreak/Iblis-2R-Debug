@@ -24,7 +24,8 @@ struct Object_14177EA70
     unsigned char nA08;                     // 0xA08
 };
 
-void* Static_149D3DCB0(void*, int);   // 0x00000001404268D0
+void* sub_0000000149D3DCB0_Static(void*, int);   // 0x00000001404268D0
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void* sub_0000000141064A50(void*);   // 0x0000000141064A50
 void sub_00000001412C7B50(void*);   // 0x00000001412C7B50
 void* sub_000000014177C9D0(void*);   // 0x000000014177C9D0
@@ -40,7 +41,7 @@ void* sub_000000014177EA70(Object_14177EA70* pArg1, void* pArg2, void* pArg3, vo
     sub_000000014177E050(&pArg1->n10);
     sub_0000000141064A50(&pArg1->n28);
     void* pLocal1 = &pArg1->t40;
-    Static_149D3DCB0(pLocal1, 0x1571);
+    sub_0000000149D3DCB0_Static(pLocal1, 0x1571);
     sub_000000014177C9D0(&pArg1->nA08);
     pArg1->p00 = pArg2;
     pArg1->p08 = pArg3;
@@ -49,7 +50,7 @@ void* sub_000000014177EA70(Object_14177EA70* pArg1, void* pArg2, void* pArg3, vo
     void* pLocal3 = &pArg1->n28;
     sub_0000000141799CE0(pLocal3, sub_000000014179C940(pArg1->p00));
     Object_14177EA70_2 tLocal4;
-    pArg1->t40 = *(Object_14177EA70_1*)Static_149D3DCB0(&tLocal4, nArg5);
+    pArg1->t40 = *(Object_14177EA70_1*)sub_0000000149D3DCB0_Static(&tLocal4, nArg5);
     sub_0000000141780B30(&pArg1->nA08, pArg4);
     pArg1->nA04 = nArg5;
     sub_00000001412C7B50(pArg4);

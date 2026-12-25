@@ -36,20 +36,20 @@ void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 void* sub_000000014089B800(UNIT*);   // 0x000000014089B800
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 
 // 0x000000014089B130
 int sub_000000014089B130(UNIT* pArg1, int nArg2, int nArg3)
 {
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (!pLocal2)
         return 0;
     UNIT* pLocal3 = (UNIT*)sub_000000014089B800(pArg1);
     if (!pLocal3)
         return 0;
-    Object_14089B130* pLocal4 = (Object_14089B130*)sub_00000001403A83B0(nLocal1, UNITS_GetUnitClassId(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsNec.cpp", 637));
+    Object_14089B130* pLocal4 = (Object_14089B130*)sub_00000001403A83B0(nLocal1, UnitGetClassEx(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsNec.cpp", 637));
     if (!pLocal4)
         return 0;
     int nLocal5 = pLocal2->an140[0];

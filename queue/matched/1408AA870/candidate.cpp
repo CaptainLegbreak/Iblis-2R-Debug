@@ -23,23 +23,23 @@ struct D2SkillsTxt
 };
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-UNIT* Target(UNIT*);   // 0x000000014039EF70
+UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void sub_000000014060FFE0(void*, int, int);   // 0x000000014060FFE0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x00000001408AA870
 int sub_00000001408AA870(UNIT* pArg1, int nArg2, int nArg3)
 {
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (!pLocal2)
         return 0;
     if (pLocal2->an140[1] < 0 || pLocal2->an140[1] >= DataTablesGetNumMissileStats(nLocal1))
         return 0;
-    UNIT* pLocal3 = Target(pArg1);
+    UNIT* pLocal3 = UnitGetEnemy(pArg1);
     if (!pLocal3)
         return 0;
     sub_000000014060FFE0(pLocal3, 3, 0);

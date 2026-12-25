@@ -20,7 +20,8 @@ struct Object_141119E80
 };
 
 void* sub_0000000140335370(void*);   // 0x0000000140335370
-void Arg_1403353E0(void*, void const*, unsigned long long);   // 0x00000001403353E0
+void sub_00000001403353E0_Arg(void*, void const*, unsigned long long);   // 0x00000001403353E0
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* sub_000000014106DA60(void*, sub_0000000140354F20_Arg);   // 0x000000014106DA60
 // iblis: differs the caller makes a copy of the object: it is passed by value
@@ -42,14 +43,14 @@ void sub_00000001410B1440(void** pArg1, int nArg2)
     void* pLocal4 = sub_0000000140335370(&nLocal3);
     void* pLocal5 = pArg1[2];
     Buffer tLocal6;
-    Arg_1403353E0(&tLocal6, (void const*)pLocal5, (unsigned long long)pLocal4);
+    sub_00000001403353E0_Arg(&tLocal6, (void const*)pLocal5, (unsigned long long)pLocal4);
     int nLocal7 = sub_000000014376F3C0(&tLocal6, nullptr, 10);
     FreeBuffer(tLocal6);
     unsigned char nLocal8;
     void* pLocal9 = sub_0000000140335370(&nLocal8);
     void* pLocal10 = pArg1[3];
     Buffer tLocal11;
-    Arg_1403353E0(&tLocal11, (void const*)pLocal10, (unsigned long long)pLocal9);
+    sub_00000001403353E0_Arg(&tLocal11, (void const*)pLocal10, (unsigned long long)pLocal9);
     int nLocal12 = sub_000000014376F3C0(&tLocal11, nullptr, 10);
     FreeBuffer(tLocal11);
     void* pLocal13 = sub_0000000141119E80((Object_141119E80*)GetInstance());

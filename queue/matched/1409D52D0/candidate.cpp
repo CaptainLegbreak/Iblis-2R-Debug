@@ -19,14 +19,14 @@ struct D2SkillListStrc
 };
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2SkillListStrc* UNITS_GetSkillList(UNIT*);   // 0x00000001409F5D10
 D2SkillStrc* UNITS_GetStartSkill(UNIT*);   // 0x00000001409F63C0
 
 // 0x00000001409D52D0
 void sub_00000001409D52D0(UNIT* pArg1, int nArg2, int nArg3)
 {
-    D2SkillsTxt* ptTable = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UNITS_GetDataSet((UNIT const*)pArg1), nArg2);
+    D2SkillsTxt* ptTable = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nArg2);
 #line 1401 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp"
     D2_ASSERT(ptTable);
     D2SkillStrc* pLocal1 = UNITS_GetStartSkill(pArg1);

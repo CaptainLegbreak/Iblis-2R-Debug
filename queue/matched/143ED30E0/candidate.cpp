@@ -17,7 +17,8 @@ struct Object_143ED30E0
 };
 
 int sub_0000000140367E00();   // 0x0000000140367E00
-void* Arg_140384160(void*, void*);   // 0x0000000140384160
+void* sub_0000000140384160_Arg(void*, void*);   // 0x0000000140384160
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void* sub_000000014050BF60(void*);   // 0x000000014050BF60
 // iblis: differs this caller does not show the class behind the pointer
@@ -45,7 +46,7 @@ void sub_0000000143ED30E0(void* pArg1)
             if (pLocal3)
             {
                 Object_143ED30E0 tLocal4;
-                Arg_140384160(&tLocal4, pLocal3);
+                sub_0000000140384160_Arg(&tLocal4, pLocal3);
                 sub_00000001415D8460(pLocal1, &tLocal4);
                 long long nLocal5 = 0;
                 void* pLocal6 = (void*)strlen((const char*)pLocal3);

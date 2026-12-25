@@ -30,7 +30,7 @@ struct D2StatListExStrc
 
 void sub_00000001409147C0(unsigned char, void*);   // 0x00000001409147C0
 int sub_00000001409D2DB0(void*, int);   // 0x00000001409D2DB0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2StatListExStrc* UNITS_GetStatListEx(UNIT*);   // 0x00000001409F4E40
 
 // 0x00000001409142A0
@@ -47,7 +47,7 @@ void sub_00000001409142A0(UNIT* hUnit)
     D2_ASSERT_TEXT(pLocal1->n1C & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
     if (!(pLocal1->n1C & 0x80000000))
         return;
-    unsigned char nLocal2 = UNITS_GetDataSet((UNIT const*)hUnit);
+    unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hUnit);
     Object_1409142A0* pLocal3 = pLocal1->p90;
     while (pLocal3)
     {

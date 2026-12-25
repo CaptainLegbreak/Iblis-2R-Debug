@@ -17,7 +17,7 @@ void* sub_00000001403B12F0(Object_1403B12F0*);   // 0x00000001403B12F0
 void StatListAddStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140915220
 // iblis: differs its verified types are not declared in this unit
 void sub_00000001409211E0(void*, void*);   // 0x00000001409211E0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2StatListExStrc* UNITS_GetStatListEx(UNIT*);   // 0x00000001409F4E40
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
 
@@ -29,7 +29,7 @@ void sub_0000000140912830(UNIT* hUnit, int nArg2, int nArg3, unsigned short nArg
     if (nArg3 == 0)
         return;
     D2StatListExStrc* pLocal1 = UNITS_GetStatListEx(hUnit);
-    unsigned char nLocal2 = UNITS_GetDataSet((UNIT const*)hUnit);
+    unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hUnit);
     StatListAddStat(nLocal2, pLocal1, nArg2, nArg3, nArg4);
     if (nArg3 > 0)
     {

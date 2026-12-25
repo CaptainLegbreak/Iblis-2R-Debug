@@ -28,12 +28,12 @@ void* sub_0000000140917B10(void*, int);   // 0x0000000140917B10
 void* sub_0000000140917BB0(void*, int);   // 0x0000000140917BB0
 void* sub_0000000140917C80(void*, void*);   // 0x0000000140917C80
 void* sub_0000000140923AA0(void*);   // 0x0000000140923AA0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 
 // 0x0000000140917CF0
 void* sub_0000000140917CF0(Object_140917CF0_1* pArg1, int nArg2, int nArg3, UNIT* pArg4)
 {
-    int nLocal1 = pArg4 ? UNITS_GetUnitId(pArg4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp", 502) : -1;
+    int nLocal1 = pArg4 ? UnitGetIdEx(pArg4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp", 502) : -1;
     Object_140917CF0* pLocal2 = (Object_140917CF0*)sub_0000000140917B10(&pArg1->nD8, nLocal1);
     if (!pLocal2)
         pLocal2 = (Object_140917CF0*)sub_0000000140917BB0(&pArg1->nD8, nLocal1);

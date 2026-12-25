@@ -25,13 +25,13 @@ D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
 D2DataTablesStrc const* DATATBLS_GetDataTables(unsigned char);   // 0x0000000140924590
 int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x00000001409D6050
 int sub_00000001409D6050(UNIT* pArg1, void* pArg2)
 {
     int nLocal1 = 0;
-    unsigned char nLocal2 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     D2DataTablesStrc* pLocal3 = (D2DataTablesStrc*)DATATBLS_GetDataTables(nLocal2);
     Object_140420460* pLocal4 = (Object_140420460*)(&pLocal3->n420);
     short* pLocal5 = (short*)sub_000000014070C780(pLocal4);

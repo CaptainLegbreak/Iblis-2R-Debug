@@ -17,8 +17,8 @@ struct D2StatListExStrc
     int anAF0[1];                           // 0xAF0
 };
 
-int sub_0000000140573F50(unsigned char);   // 0x0000000140573F50
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2StatListExStrc* UNITS_GetStatListEx(UNIT*);   // 0x00000001409F4E40
 
 // 0x0000000140913EA0
@@ -35,6 +35,6 @@ void* sub_0000000140913EA0(UNIT* hUnit)
     D2_ASSERT_TEXT(pLocal1->n1C & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
     if (!(pLocal1->n1C & 0x80000000))
         return nullptr;
-    unsigned char nLocal2 = UNITS_GetDataSet((UNIT const*)hUnit);
-    return &pLocal1->anAF0[(sub_0000000140573F50(nLocal2) + 31) / 32];
+    unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hUnit);
+    return &pLocal1->anAF0[(DataTablesGetNumStates(nLocal2) + 31) / 32];
 }

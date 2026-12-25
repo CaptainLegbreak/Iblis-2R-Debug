@@ -33,7 +33,7 @@ int UnitIsInTown(void*);   // 0x0000000140391EC0
 int sub_0000000140488590(void*, void*, ...);   // 0x0000000140488590
 void sub_0000000140488F20(int, void*);   // 0x0000000140488F20
 void sub_000000014049B7B0(int, void*, int, int);   // 0x000000014049B7B0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140AE5EE0(ROOM*, int, int);   // 0x0000000140AE5EE0
 
@@ -45,7 +45,7 @@ void sub_00000001407DB870(void* pArg1)
     portal = (UNIT*)sub_0000000140AE5EE0(UnitGetRoom(player), 2, 59);
 #line 447 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp"
     D2_ASSERT(portal);
-    g_0000000149E8E2B4 = UNITS_GetUnitId(portal, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp", 448);
+    g_0000000149E8E2B4 = UnitGetIdEx(portal, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp", 448);
     int nLocal1 = UnitGetGameY(portal);
     int nLocal2 = UnitGetGameX(portal);
     Object_1407DB870 tLocal3;

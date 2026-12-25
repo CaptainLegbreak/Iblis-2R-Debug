@@ -8,5 +8,22 @@
  "verifier": "claude",
  "cl": "19.28.29924",
  "ported": "Iblis-2R 0x1402817F0",
- "verified": "2026-12-24 22:27:26"
+ "verified": "2026-12-24 22:27:26",
+ "functions_verified": [
+  "0x00000001409A2640"
+ ],
+ "imports": {},
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-9zy1",
+   "verified": "2026-12-25 07:26:29",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x00000001409A2640"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

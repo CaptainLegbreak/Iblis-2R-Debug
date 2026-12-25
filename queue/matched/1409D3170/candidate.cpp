@@ -15,7 +15,7 @@ struct D2DataTablesStrc
 
 D2DataTablesStrc const* DATATBLS_GetDataTables(unsigned char);   // 0x0000000140924590
 int sub_00000001409D33A0(void*, void*);   // 0x00000001409D33A0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x00000001409D3170
 int sub_00000001409D3170(UNIT* hUnit, int nStateFlag)
@@ -28,6 +28,6 @@ int sub_00000001409D3170(UNIT* hUnit, int nStateFlag)
     D2_ASSERT(nStateFlag > 0 && nStateFlag < NUM_STATEFLAGS);
     if (nStateFlag < 0 || nStateFlag >= 43)
         return 0;
-    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DATATBLS_GetDataTables(UNITS_GetDataSet((UNIT const*)hUnit));
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DATATBLS_GetDataTables(UnitGetGameVersion((UNIT const*)hUnit));
     return sub_00000001409D33A0(hUnit, pLocal1->ap2C8[nStateFlag]);
 }

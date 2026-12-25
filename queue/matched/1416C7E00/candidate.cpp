@@ -39,7 +39,8 @@ struct sub_00000001415F2B80_Object
 };
 
 void* sub_0000000140335370(void*);   // 0x0000000140335370
-void Arg_1403353E0(void*, void const*, unsigned long long);   // 0x00000001403353E0
+void sub_00000001403353E0_Arg(void*, void const*, unsigned long long);   // 0x00000001403353E0
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* sub_0000000140699470(void*, void*);   // 0x0000000140699470
 Widget* FindTile_140496060(Widget*, char const*);   // 0x00000001406A2C70
@@ -75,7 +76,7 @@ void sub_00000001416C7E00(sub_00000001415F2B80_Object* pArg1)
                 sub_00000001415B7850((Object_1415B7850*)pLocal6, pLocal4->n04);
             Buffer tLocal7;
             unsigned char nLocal8;
-            Arg_1403353E0(&tLocal7, (void const*)sub_0000000140F44630(sub_0000000140384160_Arg(&pLocal4->n08)), (unsigned long long)sub_0000000140335370(&nLocal8));
+            sub_00000001403353E0_Arg(&tLocal7, (void const*)sub_0000000140F44630(sub_0000000140384160_Arg(&pLocal4->n08)), (unsigned long long)sub_0000000140335370(&nLocal8));
             sub_0000000141614940((Object_141614940*)pLocal5, &tLocal7);
             FreeBuffer(tLocal7);
         }

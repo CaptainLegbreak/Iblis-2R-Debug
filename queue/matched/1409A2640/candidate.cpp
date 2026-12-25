@@ -8,11 +8,11 @@ struct UNIT { int dwUnitType; int dwClassId; char unknown[0x38-8]; union { D2Dyn
 inline int PATH_GetXPosition(D2DynamicPathStrc* pPath) { D2_ASSERT(pPath); return pPath->nX; }
 inline int PATH_GetYPosition(D2DynamicPathStrc* pPath) { D2_ASSERT(pPath); return pPath->nY; }
 // Coordinate accessors from Codex Units.cpp, preserving their original branches.
-int UNITS_GetX(UNIT* pUnit);   // 0x0000000140391D20
-int UNITS_GetY(UNIT* pUnit);   // 0x0000000140391DF0
+int UnitGetGameX(UNIT* pUnit);   // 0x0000000140391D20
+int UnitGetGameY(UNIT* pUnit);   // 0x0000000140391DF0
 int sub_00000001409F70C0(UNIT*); // 0x00000001409F70C0
-int sub_00000001409F7350(UNIT*); // 0x00000001409F7350
+int UnitCalculateSizeY(UNIT*); // 0x00000001409F7350
 int sub_00000001409A2420(UNIT*,int,int,int); // 0x00000001409A2420
 int GetCachedSizeX(UNIT* p);   // 0x00000001409F6FB0
 // 0x00000001409A2640
-int sub_00000001409A2640(UNIT* first,UNIT* second){int size=GetCachedSizeX(second);int y=UNITS_GetY(second);int x=UNITS_GetX(second);return sub_00000001409A2420(first,x,y,size);}
+int sub_00000001409A2640(UNIT* first,UNIT* second){int size=GetCachedSizeX(second);int y=UnitGetGameY(second);int x=UnitGetGameX(second);return sub_00000001409A2420(first,x,y,size);}

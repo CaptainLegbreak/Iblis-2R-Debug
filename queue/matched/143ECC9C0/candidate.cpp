@@ -30,7 +30,8 @@ struct Object_143ECD570
 };
 
 void* sub_0000000140335370(void*);   // 0x0000000140335370
-void* Arg_14035B680(void*, void*, void*);   // 0x000000014035B680
+void* sub_000000014035B680_Arg(void*, void*, void*);   // 0x000000014035B680
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 bool sub_00000001403670A0(void*, void*);   // 0x00000001403670A0
 void* sub_00000001406A2CF0(void*, void*);   // 0x00000001406A2CF0
 int sub_00000001406A3DD0(Object_1406A3DD0*);   // 0x00000001406A3DD0
@@ -58,7 +59,7 @@ void sub_0000000143ECC9C0(Object_143ECD570* pArg1)
             void* pLocal10;
             void* pLocal11;
             unsigned char nLocal12;
-            if (sub_00000001403670A0(pLocal4, Arg_14035B680(&tLocal6, (void*)"ChroniclePanelMessage", (void*)21)) && (pLocal11 = &pLocal3->n88, sub_00000001403670A0(pLocal11, Arg_14035B680(&tLocal5, (void*)"ToggleChildPanel", (void*)16))) && pArg1->n1A0 == sub_0000000143ECD570(pArg1, (pLocal8 = &tLocal7, (pLocal10 = sub_0000000140335370(&nLocal12), (pLocal9 = sub_0000000140F86460(pLocal3), sub_000000014162A850(pLocal8, pLocal9, pLocal10))))))
+            if (sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal6, (void*)"ChroniclePanelMessage", (void*)21)) && (pLocal11 = &pLocal3->n88, sub_00000001403670A0(pLocal11, sub_000000014035B680_Arg(&tLocal5, (void*)"ToggleChildPanel", (void*)16))) && pArg1->n1A0 == sub_0000000143ECD570(pArg1, (pLocal8 = &tLocal7, (pLocal10 = sub_0000000140335370(&nLocal12), (pLocal9 = sub_0000000140F86460(pLocal3), sub_000000014162A850(pLocal8, pLocal9, pLocal10))))))
             {
                 sub_00000001415EB2B0(pLocal1, nLocal2, 0);
                 break;

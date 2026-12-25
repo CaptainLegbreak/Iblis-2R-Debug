@@ -41,7 +41,7 @@ int sub_000000014036B170();   // 0x000000014036B170
 int sub_0000000140381040(void*, void*, ...);   // 0x0000000140381040
 void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void* sub_000000014040D240(void*, void*);   // 0x000000014040D240
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_0000000140A8D820(unsigned char, int, int, int, int, int, void*, int);   // 0x0000000140A8D820
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
 void* sub_0000000140F44630(sub_0000000140384160_Arg);   // 0x0000000140F44630
@@ -50,7 +50,7 @@ void* sub_0000000140F44630(sub_0000000140384160_Arg);   // 0x0000000140F44630
 // 0x00000001408597A0
 void sub_00000001408597A0(UNIT* pArg1, void* pArg2, int nArg3, Object_1408597A0_1* pArg4, unsigned short nArg5, int nArg6, int nArg7, int nArg8)
 {
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     Object_1408597A0* pLocal2 = (Object_1408597A0*)sub_00000001403A85A0(nLocal1, pArg4->n110);
     if (!pLocal2)
         return;

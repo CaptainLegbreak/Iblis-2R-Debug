@@ -20,15 +20,15 @@ struct Object_1408C6710
 };
 
 void* DATATBLS_GetMonStatsTxtRecord(unsigned char, int);   // 0x00000001403A85A0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* sub_0000000140A8D580(unsigned char, int);   // 0x0000000140A8D580
 
 // 0x00000001408C6710
 int sub_00000001408C6710(UNIT* pArg1, int nArg2)
 {
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
-    Object_1408C6710* pLocal2 = (Object_1408C6710*)DATATBLS_GetMonStatsTxtRecord(nLocal1, UNITS_GetUnitClassId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\MonSkill.cpp", 52));
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
+    Object_1408C6710* pLocal2 = (Object_1408C6710*)DATATBLS_GetMonStatsTxtRecord(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\MonSkill.cpp", 52));
     if (!pLocal2)
         return 0;
     Object_1408C6710_1* pLocal3 = (Object_1408C6710_1*)sub_0000000140A8D580(nLocal1, pLocal2->n48);

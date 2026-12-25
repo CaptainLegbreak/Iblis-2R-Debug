@@ -11,7 +11,7 @@ void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 // iblis: differs its verified types are not declared in this unit
 D2StatStrc* STATLIST_FindStat(D2StatsArrayStrc*, int);   // 0x0000000140917230
 void* sub_00000001409176B0(Object_1409176B0*);   // 0x00000001409176B0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2StatListExStrc* UNITS_GetStatListEx(UNIT*);   // 0x00000001409F4E40
 
 // 0x0000000140912480
@@ -21,7 +21,7 @@ void* sub_0000000140912480(UNIT* unit, int nArg2, unsigned short nArg3)
     D2_ASSERT(unit);
     if (!unit)
         return nullptr;
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)unit);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)unit);
     D2StatListExStrc* pLocal2 = UNITS_GetStatListEx(unit);
     if (!pLocal2)
         return nullptr;

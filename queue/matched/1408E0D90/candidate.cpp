@@ -31,12 +31,12 @@ void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 // iblis: differs its verified types are not declared in this unit
 bool sub_00000001408E59C0(void*, void*, int, int, unsigned char, void*, int);   // 0x00000001408E59C0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x00000001408E0D90
 bool sub_00000001408E0D90(Object_1408E0D90* pArg1, int nArg2, void* pArg3, int nArg4)
 {
-    unsigned char nLocal1 = UnitGetControl(sub_0000000140367E00()) ? UNITS_GetDataSet((UNIT const*)UnitGetControl(sub_0000000140367E00())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal1 = UnitGetControl(sub_0000000140367E00()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(sub_0000000140367E00())) : GetGlobalInitParams()->n9CF;
     if (pArg1->n50 >= 2 && pArg1->n50 <= 5)
     {
         Object_1408E0D90_1* pLocal2 = (Object_1408E0D90_1*)DataTablesGetItemStatCost(nLocal1, pArg1->n52);

@@ -49,7 +49,8 @@ struct Object_1408CF150
 };
 
 bool sub_0000000140336690();   // 0x0000000140336690
-void* Arg_140384160(void*, void*);   // 0x0000000140384160
+void* sub_0000000140384160_Arg(void*, void*);   // 0x0000000140384160
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 bool sub_000000014038FF10(Object_14038FF10*);   // 0x000000014038FF10
 void sub_000000014059D430(int);   // 0x000000014059D430
 void* sub_00000001406A2C30(void*, void*);   // 0x00000001406A2C30
@@ -67,7 +68,7 @@ void sub_00000001408CF150(void* pArg1)
         D2_ASSERT_TEXT_MESSAGE(pLocal1 && sub_000000014038FF10(pLocal1), "characterCreateNamePanel && characterCreateNamePanel->GetVisible()", "Character naming panel is not visible.");
         void* pLocal2 = sub_000000014082CE60(pLocal1, (void*)"InputText");
         Object_1408CF150 tLocal3;
-        Arg_140384160(&tLocal3, pArg1);
+        sub_0000000140384160_Arg(&tLocal3, pArg1);
         sub_0000000141603830(pLocal2, &tLocal3);
         sub_000000014059D430(9);
         return;
@@ -77,7 +78,7 @@ void sub_00000001408CF150(void* pArg1)
     D2_ASSERT_TEXT_MESSAGE(pLocal4 && sub_000000014038FF10(pLocal4), "characterCreatePanel && characterCreatePanel->GetVisible()", "Character create panel is not visible.");
     void* pLocal5 = sub_000000014082CE60(pLocal4, (void*)"InputText");
     Object_1408CF150_1 tLocal6;
-    Arg_140384160(&tLocal6, pArg1);
+    sub_0000000140384160_Arg(&tLocal6, pArg1);
     sub_0000000141603830(pLocal5, &tLocal6);
     Object_1408CF150_2* pLocal7 = (Object_1408CF150_2*)sub_00000001406A2C30(pLocal4, (void*)"ToGame");
     pLocal7->Slot24();

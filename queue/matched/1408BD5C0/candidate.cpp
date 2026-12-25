@@ -14,7 +14,7 @@ void* sub_0000000140601530(int, void*, int, int, unsigned char);   // 0x00000001
 int sub_000000014064FEF0(void*);   // 0x000000014064FEF0
 void sub_0000000140650900(D2UnitStrc*);   // 0x0000000140650900
 void* sub_000000014088DBF0(void*);   // 0x000000014088DBF0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int sub_00000001409F8DC0(UNIT*, unsigned char, int);   // 0x00000001409F8DC0
 unsigned char sub_0000000140A43D20(UNIT*);   // 0x0000000140A43D20
 int sub_0000000140A6B630(void*, void*, int, void*, void*, unsigned char);   // 0x0000000140A6B630
@@ -31,8 +31,8 @@ void sub_00000001408BD5C0(void* pArg1, void* pArg2, UNIT* pArg3, UNIT* pArg4)
         int nLocal5 = sub_000000014049F170(nLocal1, nLocal2);
         int nLocal6 = sub_000000014054C850(pArg4);
         int nLocal7 = sub_0000000140A43D20(pArg4);
-        int nLocal8 = UNITS_GetUnitId(pArg4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 0x443);
-        int nLocal9 = UNITS_GetUnitId(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 0x443);
+        int nLocal8 = UnitGetIdEx(pArg4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 0x443);
+        int nLocal9 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 0x443);
         sub_0000000140482050(42, nLocal9, nLocal8, nLocal7, nLocal6, nLocal5);
         sub_0000000140650900((D2UnitStrc*)pArg3);
         sub_0000000140601530(sub_000000014064FEF0(pArg4), nullptr, 0, 0, 0);

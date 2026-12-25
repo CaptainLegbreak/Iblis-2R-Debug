@@ -10,7 +10,7 @@ struct Object_14090B1B0
 
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
 void* sub_0000000140B395C0(unsigned char, void*, int, void*, void*);   // 0x0000000140B395C0
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
@@ -28,7 +28,7 @@ void* sub_000000014090B1B0(unsigned char nArg1, Object_14090B1B0* pArg2, int nAr
     while (pLocal5)
     {
         int nLocal6 = UnitGetType(pLocal5);
-        int nLocal7 = UNITS_GetUnitClassId(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 124);
+        int nLocal7 = UnitGetClassEx(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 124);
         if (nLocal6 == 5 && nLocal7 == nLocal3)
             break;
         pLocal5 = sub_00000001409F4150(pLocal5);

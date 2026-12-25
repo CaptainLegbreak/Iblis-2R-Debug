@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E72CF0",
+ "target": "SKILLS_SrvDo134_SiegeBeastStomp",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E72CF0"
+ ],
+ "imports": {},
+ "source_sha256": "384fb4ec7fbc32b168900376908f75d691a0483b02bdee28632b6761e161dcb4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 07:24:53",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 07:26:29"
+}

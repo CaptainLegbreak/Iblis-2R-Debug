@@ -44,7 +44,8 @@ struct Buffer
 
 extern char g_0000000149CEA0E0[];   // 0x0000000149CEA0E0
 void* sub_0000000140335370(void*);   // 0x0000000140335370
-void Arg_1403353E0(void*, void const*, unsigned long long);   // 0x00000001403353E0
+void sub_00000001403353E0_Arg(void*, void const*, unsigned long long);   // 0x00000001403353E0
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 bool sub_00000001404777B0(void*, void*);   // 0x00000001404777B0
 void* sub_0000000140477C90(void*);   // 0x0000000140477C90
@@ -65,7 +66,7 @@ void sub_0000000145055E50(Object_145055E50* pArg1, void* pArg2, void* pArg3, voi
     void* pLocal1 = sub_00000001450149F0(pArg4);
     Buffer tLocal2;
     unsigned char nLocal3;
-    Arg_1403353E0(&tLocal2, (void const*)"VarInfo Startup Values", (unsigned long long)sub_0000000140335370(&nLocal3));
+    sub_00000001403353E0_Arg(&tLocal2, (void const*)"VarInfo Startup Values", (unsigned long long)sub_0000000140335370(&nLocal3));
     sub_0000000144FDBA00(pLocal1, &tLocal2, g_0000000149CEA0E0);
     FreeBuffer(tLocal2);
     void* pLocal4 = &pArg1->n08;

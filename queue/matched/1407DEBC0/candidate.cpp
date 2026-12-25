@@ -31,7 +31,7 @@ bool sub_000000014036B040();   // 0x000000014036B040
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void sub_000000014059D2F0();   // 0x000000014059D2F0
 int GetItemClassFromCode(int);   // 0x000000014059D690
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2InventoryStrc* UnitGetInventoryEx(UNIT*, char const*, int);   // 0x00000001409F4B40
 int sub_00000001409F8DC0(UNIT*, unsigned char, int);   // 0x00000001409F8DC0
 void* sub_0000000140A6C250(void*, int, int, void*, void*, int, unsigned char);   // 0x0000000140A6C250
@@ -49,7 +49,7 @@ void sub_00000001407DEBC0(void* pArg1)
     D2_ASSERT(item);
 #line 359 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp"
     D2_ASSERT_TEXT(item->dwClassId == GetItemClassFromCode(0x20637369), "item->nClass == ProcessBVTCore::GetItemClassFromCode(MAKECODE('isc '))");
-    g_0000000149E8DFE0 = UNITS_GetUnitId(item, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp", 360);
+    g_0000000149E8DFE0 = UnitGetIdEx(item, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp", 360);
     magicItem = (Object_1407DEBC0*)sub_0000000140A6C250(g_0000000149E8DFE8, 9, 0, &nLocal2, &nLocal2, nLocal1, 0);
 #line 362 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp"
     D2_ASSERT(magicItem);

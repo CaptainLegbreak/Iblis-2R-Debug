@@ -10,13 +10,13 @@ void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int sub_00000001408E1EE0(void*, int, int, void*, void*, unsigned char);   // 0x00000001408E1EE0
 int sub_00000001408E2110(void*, void*, int, int, void*, void*);   // 0x00000001408E2110
 bool sub_00000001408E59C0(void*, void*, int, int, unsigned char, void*, int);   // 0x00000001408E59C0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x00000001408E4620
 int sub_00000001408E4620(UNIT* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, unsigned char* pArg6, int nArg7)
 {
     pArg6[0] = 0;
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     void* pLocal2 = DataTablesGetItemStatCost(nLocal1, nArg3);
     if (!pLocal2)
         return 0;

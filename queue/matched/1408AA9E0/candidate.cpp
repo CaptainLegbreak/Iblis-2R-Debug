@@ -35,14 +35,14 @@ void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 void sub_0000000140704540(int, void*);   // 0x0000000140704540
 int sub_000000014089F2E0(UNIT*, int);   // 0x000000014089F2E0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
 
 // 0x00000001408AA9E0
 int sub_00000001408AA9E0(UNIT* pArg1, int nArg2, int nArg3)
 {
-    unsigned char ver = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char ver = UnitGetGameVersion((UNIT const*)pArg1);
     UNITS_SetUnitFlag40(pArg1, 1);
     D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ver, nArg2);
     if (!pLocal1)
