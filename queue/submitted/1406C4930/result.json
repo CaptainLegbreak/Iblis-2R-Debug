@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406C4930",
+ "target": "SoundChannelSetLocation",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406C4930"
+ ],
+ "imports": {},
+ "source_sha256": "2163257951606929b111d83fd809d6482256c2ba8a687172429772c3f61f8b53",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:20:49",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
