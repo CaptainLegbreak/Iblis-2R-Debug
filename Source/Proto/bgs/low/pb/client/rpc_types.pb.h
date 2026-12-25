@@ -359,7 +359,7 @@ class ObjectAddress : public ::google::protobuf::Message {
   inline void clear_host();
   static const int kHostFieldNumber = 1;
   inline const ::bgs::protocol::ProcessId& host() const;
-  ::bgs::protocol::ProcessId* mutable_host();   // 0x0000000144BB7870
+  ::bgs::protocol::ProcessId* mutable_host();   // 0x0000000144E3A670
   inline ::bgs::protocol::ProcessId* release_host();
   inline void set_allocated_host(::bgs::protocol::ProcessId* host);
 

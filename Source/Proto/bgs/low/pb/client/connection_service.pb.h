@@ -57,7 +57,7 @@ enum MeteringLevel {
   METERING_LEVEL_LEGACY = 0,
   METERING_LEVEL_CATEGORIZED = 1
 };
-bool MeteringLevel_IsValid(int value);
+bool MeteringLevel_IsValid(int value);   // 0x0000000144E3EC30
 const MeteringLevel MeteringLevel_MIN = METERING_LEVEL_LEGACY;
 const MeteringLevel MeteringLevel_MAX = METERING_LEVEL_CATEGORIZED;
 const int MeteringLevel_ARRAYSIZE = MeteringLevel_MAX + 1;
@@ -144,7 +144,7 @@ class ClientSdkVersionInfo : public ::google::protobuf::Message {
   inline void clear_sdk_version();
   static const int kSdkVersionFieldNumber = 2;
   inline const ::bgs::protocol::SemanticVersion& sdk_version() const;
-  ::bgs::protocol::SemanticVersion* mutable_sdk_version();
+  ::bgs::protocol::SemanticVersion* mutable_sdk_version();   // 0x0000000144A38FF0
   inline ::bgs::protocol::SemanticVersion* release_sdk_version();
   inline void set_allocated_sdk_version(::bgs::protocol::SemanticVersion* sdk_version);
 
@@ -153,7 +153,7 @@ class ClientSdkVersionInfo : public ::google::protobuf::Message {
   inline void clear_protocol_version();
   static const int kProtocolVersionFieldNumber = 3;
   inline const ::bgs::protocol::SemanticVersion& protocol_version() const;
-  ::bgs::protocol::SemanticVersion* mutable_protocol_version();
+  ::bgs::protocol::SemanticVersion* mutable_protocol_version();   // 0x0000000144A38ED0
   inline ::bgs::protocol::SemanticVersion* release_protocol_version();
   inline void set_allocated_protocol_version(::bgs::protocol::SemanticVersion* protocol_version);
 
