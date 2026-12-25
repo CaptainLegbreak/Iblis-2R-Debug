@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Buffer;
+struct Object_143E2D030;
 struct Object_144A22DE0;
 struct Object_144A230E0_1;
 struct Object_144A24E00;
@@ -54,7 +55,7 @@ extern char g_000000014902D5DF[];   // 0x000000014902D5DF
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* operator new(unsigned long long);   // 0x00000001437D54F0
 void sub_0000000143E2CCA0(void*);   // 0x0000000143E2CCA0
-void sub_0000000143E2D030(void*);   // 0x0000000143E2D030
+void sub_0000000143E2D030(Object_143E2D030*);   // 0x0000000143E2D030
 void sub_0000000144A230E0(Object_144A22DE0*, int, Object_144A230E0_1*, void*);   // 0x0000000144A230E0
 void sub_0000000144A23A50(void*, void*);   // 0x0000000144A23A50
 void* sub_0000000144A245A0(void*, void*, void*, void*, void*, void*);   // 0x0000000144A245A0
@@ -94,5 +95,5 @@ void sub_0000000144A22F00(void* pArg1, void* pArg2)
         ((Object_144A22F00_6*)sub_0000000144A250E0(pLocal12, &nLocal11))->p00 = pLocal4;
         FreeBuffer(*(Buffer*)(&tLocal5));
     }
-    sub_0000000143E2D030(&tLocal1);
+    sub_0000000143E2D030((Object_143E2D030*)(&tLocal1));
 }
