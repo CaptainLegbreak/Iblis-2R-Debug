@@ -1,0 +1,55 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014582A0F0",
+ "target": "Blizzard::Telemetry::Fenway::Client::CompletedRespec::SerializeWithCachedSizesToArray",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::size, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::io::?A0xc7c54ad8::ReadVarint32FromArray, google::protobuf::?A0xc7c54ad8::UnknownFieldSet_field_count, google::protobuf::io::?A0xc7c54ad8::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0xc7c54ad8::WireFormat_ComputeUnknownFieldsSize, google::protobuf::io::?A0xc7c54ad8::CodedOutputStream_WriteVarint32FallbackToArray, google::protobuf::io::?A0xc7c54ad8::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0xc7c54ad8::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0xc7c54ad8::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0xc7c54ad8::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0xc7c54ad8::Inline_WriteFixed64ToArray, google::protobuf::internal::?A0xc7c54ad8::Inline_WriteDoubleToArray, google::protobuf::internal::?A0xc7c54ad8::Inline_WriteBoolToArray, google::protobuf::internal::?A0xc7c54ad8::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0xc7c54ad8::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0xc7c54ad8::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0xc7c54ad8::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0xc7c54ad8::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0xc7c54ad8::WireFormatLite_WriteFixed64ToArray, google::protobuf::internal::?A0xc7c54ad8::WireFormatLite_WriteDoubleToArray"
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BE53F0",
+  "0x0000000143BE6010",
+  "0x0000000143BE64C0",
+  "0x0000000143BE7020",
+  "0x0000000143BE7040",
+  "0x000000014582A0F0",
+  "0x000000014582B390",
+  "0x000000014582B3F0",
+  "0x000000014582B450",
+  "0x000000014582B4A0",
+  "0x000000014582B4F0",
+  "0x000000014582B540",
+  "0x000000014582B5E0",
+  "0x000000014582B630",
+  "0x000000014582B680",
+  "0x000000014582B870",
+  "0x000000014582BA20",
+  "0x000000014582BA80",
+  "0x000000014582BAC0",
+  "0x000000014582BAF0",
+  "0x000000014582BB30"
+ ],
+ "imports": {},
+ "source_sha256": "46f0a169056a2b7833945b33c279fcb34c520a0eede1e3cb737037954cbb2c80",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 16:50:11",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x140CE4800: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: "
+  }
+ ]
+}
