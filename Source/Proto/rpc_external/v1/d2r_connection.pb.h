@@ -1955,7 +1955,7 @@ class ServerPingResponse : public ::google::protobuf::MessageLite {
 class ConsoleEntitlementRequest : public ::google::protobuf::MessageLite {
  public:
   ConsoleEntitlementRequest();   // 0x00000001453ECFC0
-  virtual ~ConsoleEntitlementRequest();
+  virtual ~ConsoleEntitlementRequest();   // 0x00000001453ED020
 
   ConsoleEntitlementRequest(const ConsoleEntitlementRequest& from);   // 0x00000001453ED080
 
@@ -2004,8 +2004,8 @@ class ConsoleEntitlementRequest : public ::google::protobuf::MessageLite {
   int GetCachedSize() const { return _cached_size_; }
   private:
   void SharedCtor();   // 0x00000001453ED9D0
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedDtor();   // 0x00000001453EDA30
+  void SetCachedSize(int size) const;   // 0x00000001453EDAE0
   public:
   ::google::protobuf::string GetTypeName() const;   // 0x00000001453EDB00
 

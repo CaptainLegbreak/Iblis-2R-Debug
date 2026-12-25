@@ -1528,7 +1528,7 @@ class NewInviteRequest : public ::google::protobuf::MessageLite {
 class LobbyInfo : public ::google::protobuf::MessageLite {
  public:
   LobbyInfo();   // 0x000000014559ED80
-  virtual ~LobbyInfo();
+  virtual ~LobbyInfo();   // 0x000000014559EDF0
 
   LobbyInfo(const LobbyInfo& from);   // 0x000000014559EE60
 
@@ -1577,8 +1577,8 @@ class LobbyInfo : public ::google::protobuf::MessageLite {
   int GetCachedSize() const { return _cached_size_; }
   private:
   void SharedCtor();   // 0x000000014559FA40
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedDtor();   // 0x000000014559FAA0
+  void SetCachedSize(int size) const;   // 0x000000014559FAC0
   public:
   ::google::protobuf::string GetTypeName() const;   // 0x000000014559FAE0
 
