@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E068B0",
+ "target": "MONSTERAI_AssignHireling",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E068B0"
+ ],
+ "imports": {},
+ "source_sha256": "f66a69188949b19e7c75c66a6a978d59764f792d23257153d1fc666ea4887d50",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:36:57",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": []
+}
