@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144BCD800",
+ "target": "bgs::protocol::leaderboard::v1::client::GetRanksByPositionRangeRequest::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000144BCD800",
+  "0x0000000144BD73C0",
+  "0x0000000144BD7B80"
+ ],
+ "imports": {},
+ "source_sha256": "8eed4ce42b6fe2c76f8a87f10e0bc85d0d4e6f442f0e38ca0b0636e8297a4506",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:02:14",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
