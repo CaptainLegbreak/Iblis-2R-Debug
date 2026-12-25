@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143242650",
+ "target": "sub_0000000143242650",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001431FD4C0",
+  "0x000000014323F420",
+  "0x0000000143242650",
+  "0x0000000143243B90"
+ ],
+ "imports": {},
+ "source_sha256": "58b81e6cbf9602bf859ee0680d14c386bbbd78c98221ebe73b9a2f97ea6dcbdc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:03:45",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-lane12",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "data cff_builder_funcs+0x0: sub_0000000140980C20 has no address marker; the original uses 0x14323f420. Declare it with a trailing \"// 0x000000014323f420\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1409820B0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: data cff_builder_funcs+0x0: sub_0000000140980C20 has no address marker; the original uses 0x14323f420. Declare it with a trailing \"// 0x000000014323f420\""
+  }
+ ]
+}
