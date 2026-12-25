@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141563930",
+ "target": "SeekSoundFileSample",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141563930",
+  "0x0000000141564ED0",
+  "0x0000000141565320"
+ ],
+ "imports": {},
+ "source_sha256": "79c8ff22ac85dfd375b8fa7de495a6c7cbda3f0f4ed835cae12ed60c45118ba4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:21:18",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
