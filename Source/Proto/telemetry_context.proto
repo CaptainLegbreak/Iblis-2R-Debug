@@ -1,0 +1,82 @@
+// Written back from the program: its lite messages carry no descriptor, so the numbers, types, labels, order and package are
+// what its parsers and writers do, and the field names (and the enums' values' names) are ours. The messages' and enums' names are Blizzard's.
+package Blizzard.Telemetry;
+
+option optimize_for = LITE_RUNTIME;
+
+message Context {
+  message HostInfo {
+    optional string field1 = 1;
+    optional string field2 = 2;
+    optional string field3 = 3;
+    optional string field4 = 4;
+    optional string field5 = 5;
+    optional string field10 = 10;
+    optional string field20 = 20;
+    optional string field21 = 21;
+    repeated string field100 = 100;
+  }
+  message ProgramInfo {
+    message SdkInfo {
+      optional string field1 = 1;
+      optional string field2 = 2;
+      optional .Blizzard.Telemetry.Context.ProgramInfo.VersionInfo field3 = 3;
+    }
+    message VersionInfo {
+      optional uint32 field1 = 1;
+      optional uint32 field2 = 2;
+      optional uint32 field3 = 3;
+      optional string field4 = 4;
+    }
+    optional string field1 = 1;
+    optional string field2 = 2;
+    optional string field3 = 3;
+    optional .Blizzard.Telemetry.Context.ProgramInfo.VersionInfo field4 = 4;
+    optional .Blizzard.Telemetry.Context.ProgramInfo.SdkInfo field100 = 100;
+  }
+  message TraceInfo {
+    optional string field1 = 1;
+    optional string field2 = 2;
+    optional string field3 = 3;
+  }
+  message LocationInfo {
+    optional string field1 = 1;
+    optional string field2 = 2;
+    optional string field3 = 3;
+    optional string field4 = 4;
+    optional int32 field5 = 5;
+  }
+  optional .Blizzard.Telemetry.Context.ProgramInfo field1 = 1;
+  optional uint64 field2 = 2;
+  optional int64 field3 = 3;
+  optional .Blizzard.Telemetry.Context.HostInfo field4 = 4;
+  optional .Blizzard.Telemetry.Context.TraceInfo field5 = 5;
+  optional string field6 = 6;
+  optional uint32 field7 = 7;
+  optional uint64 field8 = 8;
+  optional uint64 field9 = 9;
+  optional string field10 = 10;
+  optional .Blizzard.Telemetry.Context.LocationInfo field20 = 20;
+  optional .Blizzard.Telemetry.Context.LocationInfo field21 = 21;
+  optional .Blizzard.Telemetry.IdentityContextExtensions.IdentityInfo field1000 = 1000;
+  optional .Blizzard.Telemetry.CrmContextExtensions.CrmInfo field1001 = 1001;
+}
+
+message IdentityContextExtensions {
+  message IdentityInfo {
+    optional string field1 = 1;
+    optional string field2 = 2;
+    optional string field3 = 3;
+    optional string field100 = 100;
+    optional string field101 = 101;
+    optional string field102 = 102;
+    optional string field103 = 103;
+  }
+}
+
+message CrmContextExtensions {
+  message CrmInfo {
+    optional string field1 = 1;
+    optional string field2 = 2;
+  }
+}

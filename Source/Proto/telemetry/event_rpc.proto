@@ -1,0 +1,14 @@
+// Written back from the program: its lite messages carry no descriptor, so the numbers, types, labels, order and package are
+// what its parsers and writers do, and the field names (and the enums' values' names) are ours. The messages' and enums' names are Blizzard's.
+package Blizzard.Telemetry.Fenway.D2RServices;
+
+option optimize_for = LITE_RUNTIME;
+
+message EventRpc {
+  optional uint32 field1 = 1;
+  optional uint32 field2 = 2;
+  optional uint32 field3 = 3;
+  optional uint32 field4 = 4;
+  optional string field5 = 5;
+  optional string field6 = 6;
+}
