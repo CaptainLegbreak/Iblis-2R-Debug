@@ -1709,7 +1709,7 @@ class AccountLevelInfo : public ::google::protobuf::Message {
   inline void clear_identity_check_status();
   static const int kIdentityCheckStatusFieldNumber = 12;
   inline ::bgs::protocol::account::v1::IdentityVerificationStatus identity_check_status() const;
-  inline void set_identity_check_status(::bgs::protocol::account::v1::IdentityVerificationStatus value);
+  void set_identity_check_status(::bgs::protocol::account::v1::IdentityVerificationStatus value);
 
   // optional string email = 13;
   inline bool has_email() const;
@@ -1719,7 +1719,7 @@ class AccountLevelInfo : public ::google::protobuf::Message {
   inline void set_email(const ::google::protobuf::string& value);
   inline void set_email(const char* value);
   inline void set_email(const char* value, size_t size);
-  inline ::google::protobuf::string* mutable_email();
+  ::google::protobuf::string* mutable_email();
   inline ::google::protobuf::string* release_email();
   inline void set_allocated_email(::google::protobuf::string* email);
 
@@ -1759,7 +1759,7 @@ class AccountLevelInfo : public ::google::protobuf::Message {
   inline void set_phone_number(const ::google::protobuf::string& value);
   inline void set_phone_number(const char* value);
   inline void set_phone_number(const char* value, size_t size);
-  inline ::google::protobuf::string* mutable_phone_number();
+  ::google::protobuf::string* mutable_phone_number();
   inline ::google::protobuf::string* release_phone_number();
   inline void set_allocated_phone_number(::google::protobuf::string* phone_number);
 
@@ -1771,7 +1771,7 @@ class AccountLevelInfo : public ::google::protobuf::Message {
   inline void set_birthdate(const ::google::protobuf::string& value);
   inline void set_birthdate(const char* value);
   inline void set_birthdate(const char* value, size_t size);
-  inline ::google::protobuf::string* mutable_birthdate();
+  ::google::protobuf::string* mutable_birthdate();
   inline ::google::protobuf::string* release_birthdate();
   inline void set_allocated_birthdate(::google::protobuf::string* birthdate);
 
@@ -1966,7 +1966,7 @@ class PrivacyInfo : public ::google::protobuf::Message {
   inline void clear_game_info_privacy();
   static const int kGameInfoPrivacyFieldNumber = 6;
   inline ::bgs::protocol::account::v1::PrivacyInfo_GameInfoPrivacy game_info_privacy() const;
-  inline void set_game_info_privacy(::bgs::protocol::account::v1::PrivacyInfo_GameInfoPrivacy value);
+  void set_game_info_privacy(::bgs::protocol::account::v1::PrivacyInfo_GameInfoPrivacy value);
 
   // optional bool only_allow_friend_whispers = 7;
   inline bool has_only_allow_friend_whispers() const;
@@ -3650,7 +3650,7 @@ class AccountState : public ::google::protobuf::Message {
   inline bool has_government_curfew() const;
   inline void clear_government_curfew();
   static const int kGovernmentCurfewFieldNumber = 9;
-  inline const ::bgs::protocol::account::v1::PlayScheduleRestriction& government_curfew() const;
+  const ::bgs::protocol::account::v1::PlayScheduleRestriction& government_curfew() const;
   ::bgs::protocol::account::v1::PlayScheduleRestriction* mutable_government_curfew();   // 0x0000000144B8B7D0
   inline ::bgs::protocol::account::v1::PlayScheduleRestriction* release_government_curfew();
   inline void set_allocated_government_curfew(::bgs::protocol::account::v1::PlayScheduleRestriction* government_curfew);
@@ -4532,7 +4532,7 @@ class AccountInfo : public ::google::protobuf::Message {
   inline void set_country(const ::google::protobuf::string& value);
   inline void set_country(const char* value);
   inline void set_country(const char* value, size_t size);
-  inline ::google::protobuf::string* mutable_country();
+  ::google::protobuf::string* mutable_country();
   inline ::google::protobuf::string* release_country();
   inline void set_allocated_country(::google::protobuf::string* country);
 
@@ -6844,6 +6844,7 @@ inline ::bgs::protocol::account::v1::IdentityVerificationStatus AccountLevelInfo
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.AccountLevelInfo.identity_check_status)
   return static_cast< ::bgs::protocol::account::v1::IdentityVerificationStatus >(identity_check_status_);
 }
+#ifndef IBLIS_KEPT_AccountLevelInfo_set_identity_check_status
 inline void AccountLevelInfo::set_identity_check_status(::bgs::protocol::account::v1::IdentityVerificationStatus value) {
 #line 6837 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\account_types.pb.h"
   assert(::bgs::protocol::account::v1::IdentityVerificationStatus_IsValid(value));
@@ -6851,6 +6852,7 @@ inline void AccountLevelInfo::set_identity_check_status(::bgs::protocol::account
   identity_check_status_ = value;
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.AccountLevelInfo.identity_check_status)
 }
+#endif
 
 // optional string email = 13;
 inline bool AccountLevelInfo::has_email() const {
@@ -6896,6 +6898,7 @@ inline void AccountLevelInfo::set_email(const char* value, size_t size) {
   email_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.AccountLevelInfo.email)
 }
+#ifndef IBLIS_KEPT_AccountLevelInfo_mutable_email
 inline ::google::protobuf::string* AccountLevelInfo::mutable_email() {
   set_has_email();
   if (email_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -6904,6 +6907,7 @@ inline ::google::protobuf::string* AccountLevelInfo::mutable_email() {
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountLevelInfo.email)
   return email_;
 }
+#endif
 inline ::google::protobuf::string* AccountLevelInfo::release_email() {
   clear_has_email();
   if (email_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -7068,6 +7072,7 @@ inline void AccountLevelInfo::set_phone_number(const char* value, size_t size) {
   phone_number_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.AccountLevelInfo.phone_number)
 }
+#ifndef IBLIS_KEPT_AccountLevelInfo_mutable_phone_number
 inline ::google::protobuf::string* AccountLevelInfo::mutable_phone_number() {
   set_has_phone_number();
   if (phone_number_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -7076,6 +7081,7 @@ inline ::google::protobuf::string* AccountLevelInfo::mutable_phone_number() {
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountLevelInfo.phone_number)
   return phone_number_;
 }
+#endif
 inline ::google::protobuf::string* AccountLevelInfo::release_phone_number() {
   clear_has_phone_number();
   if (phone_number_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -7144,6 +7150,7 @@ inline void AccountLevelInfo::set_birthdate(const char* value, size_t size) {
   birthdate_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.AccountLevelInfo.birthdate)
 }
+#ifndef IBLIS_KEPT_AccountLevelInfo_mutable_birthdate
 inline ::google::protobuf::string* AccountLevelInfo::mutable_birthdate() {
   set_has_birthdate();
   if (birthdate_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -7152,6 +7159,7 @@ inline ::google::protobuf::string* AccountLevelInfo::mutable_birthdate() {
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountLevelInfo.birthdate)
   return birthdate_;
 }
+#endif
 inline ::google::protobuf::string* AccountLevelInfo::release_birthdate() {
   clear_has_birthdate();
   if (birthdate_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -7337,6 +7345,7 @@ inline ::bgs::protocol::account::v1::PrivacyInfo_GameInfoPrivacy PrivacyInfo::ga
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.PrivacyInfo.game_info_privacy)
   return static_cast< ::bgs::protocol::account::v1::PrivacyInfo_GameInfoPrivacy >(game_info_privacy_);
 }
+#ifndef IBLIS_KEPT_PrivacyInfo_set_game_info_privacy
 inline void PrivacyInfo::set_game_info_privacy(::bgs::protocol::account::v1::PrivacyInfo_GameInfoPrivacy value) {
 #line 7327 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\account_types.pb.h"
   assert(::bgs::protocol::account::v1::PrivacyInfo_GameInfoPrivacy_IsValid(value));
@@ -7344,6 +7353,7 @@ inline void PrivacyInfo::set_game_info_privacy(::bgs::protocol::account::v1::Pri
   game_info_privacy_ = value;
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.PrivacyInfo.game_info_privacy)
 }
+#endif
 
 // optional bool only_allow_friend_whispers = 7;
 inline bool PrivacyInfo::has_only_allow_friend_whispers() const {
@@ -9462,10 +9472,12 @@ inline void AccountState::clear_government_curfew() {
   if (government_curfew_ != NULL) government_curfew_->::bgs::protocol::account::v1::PlayScheduleRestriction::Clear();
   clear_has_government_curfew();
 }
+#ifndef IBLIS_KEPT_AccountState_government_curfew
 inline const ::bgs::protocol::account::v1::PlayScheduleRestriction& AccountState::government_curfew() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.AccountState.government_curfew)
   return government_curfew_ != NULL ? *government_curfew_ : *default_instance_->government_curfew_;
 }
+#endif
 #ifndef IBLIS_KEPT_AccountState_government_curfew   // retail also has this accessor at 0x00000001410EC860
 inline ::bgs::protocol::account::v1::PlayScheduleRestriction* AccountState::mutable_government_curfew() {
   set_has_government_curfew();
@@ -9970,10 +9982,12 @@ inline void IgrId::clear_game_account() {
     clear_has_type();
   }
 }
+#ifndef IBLIS_KEPT_IgrId_game_account
 inline const ::bgs::protocol::account::v1::GameAccountHandle& IgrId::game_account() const {
   return has_game_account() ? *type_.game_account_
                       : ::bgs::protocol::account::v1::GameAccountHandle::default_instance();
 }
+#endif
 #ifndef IBLIS_KEPT_IgrId_game_account
 inline ::bgs::protocol::account::v1::GameAccountHandle* IgrId::mutable_game_account() {
   if (!has_game_account()) {
@@ -10740,6 +10754,7 @@ inline void AccountInfo::set_country(const char* value, size_t size) {
   country_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.AccountInfo.country)
 }
+#ifndef IBLIS_KEPT_AccountInfo_mutable_country
 inline ::google::protobuf::string* AccountInfo::mutable_country() {
   set_has_country();
   if (country_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -10748,6 +10763,7 @@ inline ::google::protobuf::string* AccountInfo::mutable_country() {
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountInfo.country)
   return country_;
 }
+#endif
 inline ::google::protobuf::string* AccountInfo::release_country() {
   clear_has_country();
   if (country_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {

@@ -424,7 +424,7 @@ class AttributeFilter : public ::google::protobuf::Message {
   inline void clear_op();
   static const int kOpFieldNumber = 1;
   inline ::bgs::protocol::AttributeFilter_Operation op() const;
-  inline void set_op(::bgs::protocol::AttributeFilter_Operation value);
+  void set_op(::bgs::protocol::AttributeFilter_Operation value);
 
   // repeated .bgs.protocol.Attribute attribute = 2;
   inline int attribute_size() const;
@@ -1053,6 +1053,7 @@ inline ::bgs::protocol::AttributeFilter_Operation AttributeFilter::op() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.AttributeFilter.op)
   return static_cast< ::bgs::protocol::AttributeFilter_Operation >(op_);
 }
+#ifndef IBLIS_KEPT_AttributeFilter_set_op
 inline void AttributeFilter::set_op(::bgs::protocol::AttributeFilter_Operation value) {
 #line 1056 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\attribute_types.pb.h"
   assert(::bgs::protocol::AttributeFilter_Operation_IsValid(value));
@@ -1060,6 +1061,7 @@ inline void AttributeFilter::set_op(::bgs::protocol::AttributeFilter_Operation v
   op_ = value;
   // @@protoc_insertion_point(field_set:bgs.protocol.AttributeFilter.op)
 }
+#endif
 
 // repeated .bgs.protocol.Attribute attribute = 2;
 inline int AttributeFilter::attribute_size() const {
