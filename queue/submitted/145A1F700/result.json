@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145A1F700",
+ "target": "field_a8",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145A1F700"
+ ],
+ "imports": {},
+ "source_sha256": "4debf3f6640341d2b15da78c6e12fcb7529bfbb81425771c71b16d816f4a3587",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 17:26:14",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 3,
+ "history": []
+}
