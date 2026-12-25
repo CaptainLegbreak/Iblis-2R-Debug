@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406A36D0",
+ "target": "D2Array_1406A36D0::operator[]",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406A3150",
+  "0x00000001406A36D0",
+  "0x00000001406A3BA0"
+ ],
+ "imports": {},
+ "source_sha256": "61b7365a9be5abab535d36d53cef882d148274e5fa531028f0a12b52fef7324a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:03:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:09:38"
+}

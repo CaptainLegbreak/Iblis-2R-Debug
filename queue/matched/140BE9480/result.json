@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BE9480",
+ "target": "PLRMODE_IsOtherPlayerOrMinion",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BE9480"
+ ],
+ "imports": {},
+ "source_sha256": "e95e63671f1815f37bf7e7520a16eadd7b42bba440f0e8974b9176691b4e55aa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:04:17",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:09:39"
+}

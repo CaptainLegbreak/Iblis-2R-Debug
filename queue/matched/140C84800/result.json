@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C84800",
+ "target": "ClientSetQueuedPacketData",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C84800",
+  "0x0000000140C8C5D0",
+  "0x0000000140C8CD50"
+ ],
+ "imports": {},
+ "source_sha256": "38facd5afaae638fa4e3824df44037abcce654783ca3399985f4aa9b75646a87",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:55:53",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:09:39"
+}

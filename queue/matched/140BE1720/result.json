@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BE1720",
+ "target": "PLAYER_RemoveAllPlayers",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BE1720"
+ ],
+ "imports": {},
+ "source_sha256": "9c0395a4b0c08a12a623ebe0019e4c7a03e4d7f19bfb47552e24ba7a3c3dacbc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:04:24",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:09:39"
+}

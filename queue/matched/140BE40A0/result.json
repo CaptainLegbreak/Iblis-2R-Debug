@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BE40A0",
+ "target": "PLAYER_CheckHostilityCallback",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BE40A0"
+ ],
+ "imports": {},
+ "source_sha256": "7e7ecc82ca60bc8a1d5e9d797744864595b406687559716c22046582f325d53a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:04:21",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:09:39"
+}

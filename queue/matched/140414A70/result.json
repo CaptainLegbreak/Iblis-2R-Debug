@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140414A70",
+ "target": "AUTOMAP_UnlinkAutomapLayer",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140414A70"
+ ],
+ "imports": {},
+ "source_sha256": "101aac8bb02eac0c941fe3febdc58d6c98a447285fc1725fb88c43e7a8189896",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:59:16",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:09:38"
+}

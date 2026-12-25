@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CD0A30",
+ "target": "Handle_CCMD_RSTARTSKILLIDSHIFT",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CD0A30"
+ ],
+ "imports": {},
+ "source_sha256": "47c6174258a63cfcf30f59e08bbf5b3ee7a6b731485fa4d15100c0869ed0caad",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:03:47",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:09:39"
+}

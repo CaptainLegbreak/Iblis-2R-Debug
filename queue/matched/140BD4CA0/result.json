@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BD4CA0",
+ "target": "PLRSAVE_SetSkillIfLevelSet",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BD4CA0"
+ ],
+ "imports": {},
+ "source_sha256": "c82990352fb6ec5928e10c1b645fb22cf927512137291de503c4d568589863e0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:03:00",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:09:39"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BDAE60",
+ "target": "PLRSAVE_ReadHotkeySection",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BDAE60"
+ ],
+ "imports": {},
+ "source_sha256": "8cc9c51708b9a7a1c1eab61a1299418174724db0b7113d54050c0bb3d9a5796d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:04:16",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:09:39"
+}

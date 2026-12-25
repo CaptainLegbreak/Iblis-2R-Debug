@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B99640",
+ "target": "GameGetNextCastId",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B99640"
+ ],
+ "imports": {},
+ "source_sha256": "26a66f7e5055a9ba84c27e278ae0fd94195719a924cee02c58f76895fee4a536",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:58:38",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:09:38"
+}

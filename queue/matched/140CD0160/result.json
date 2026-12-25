@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CD0160",
+ "target": "Handle_CCMD_LSKILLXY",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CD0160"
+ ],
+ "imports": {},
+ "source_sha256": "be6a13b71abb15fbf34a5a6b23af6e9b129ac48cf3d5189b2512d125b428473e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:01:56",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:09:39"
+}

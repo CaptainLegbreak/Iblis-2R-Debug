@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140DB53D0",
+ "target": "PLRTRADE_CountCubeItems",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DB53D0"
+ ],
+ "imports": {},
+ "source_sha256": "0ea0708d5f8fee84b93c7299c94f1bbe9dc9c25996abe7059bc7a0e3de7f9de6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:04:17",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:09:39"
+}

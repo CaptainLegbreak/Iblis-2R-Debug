@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140DCE930",
+ "target": "PLRSAVE2_ReadStats",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DCE930"
+ ],
+ "imports": {},
+ "source_sha256": "c954141bedb16c903120b426a5a9b3c43c92e1e82e7451d5cf61dec21fd590b0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:04:22",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:09:39"
+}
