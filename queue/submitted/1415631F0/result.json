@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415631F0",
+ "target": "SeekSoundFileStream",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415631F0",
+  "0x0000000141565140"
+ ],
+ "imports": {},
+ "source_sha256": "09306aed566cf66b254e8b4a7e7b77a6795baf00e0e98a430774fc7ec67a804c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:15:58",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

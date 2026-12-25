@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C247A0",
+ "target": "SUNITDMG_ApplyStun",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C247A0"
+ ],
+ "imports": {},
+ "source_sha256": "cb49435cafd5e996484acef10de34bb378c3ff5ffa88814ae76cf9833199ab00",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:15:41",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 3,
+ "history": []
+}

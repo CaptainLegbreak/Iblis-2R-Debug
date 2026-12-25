@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140AEE920",
+ "target": "COMPOSIT_GetWeaponClassCode",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140AEE920"
+ ],
+ "imports": {},
+ "source_sha256": "4303b0ddd37cb9de12870a2f3d7151c1000f59fa964bbb72aac4f5e8aa228cf7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:15:41",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C76FB0",
+ "target": "ClientSend_SCMD_STATCHANGE_CONTROL_EXP",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C76FB0"
+ ],
+ "imports": {},
+ "source_sha256": "137333dd8330de6efb94260f58a675197d47a1bf2260e1ba8a8cdd5721fd81c8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:15:44",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
