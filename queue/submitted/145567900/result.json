@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145567900",
+ "target": "classic::protocol::v1::game_proxy::DelClientRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453251A0",
+  "0x0000000145567900",
+  "0x000000014556A760",
+  "0x000000014556B310",
+  "0x000000014556B410",
+  "0x000000014556B570",
+  "0x000000014556B7C0"
+ ],
+ "imports": {},
+ "source_sha256": "bcd3be6b532042d2c8cf0d769dd7cb8137af8065a018d37c55ad5381b905970d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:19:29",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
