@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143265970",
+ "target": "sfnt_open_font",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143265970"
+ ],
+ "imports": {},
+ "source_sha256": "760e40547db1681d2345081607448587616170934b6e39dc32e38118d6a1e7c6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:50",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:06:51"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001436BAFD0",
+ "target": "Curl_SOCKS5",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436BAFD0"
+ ],
+ "imports": {},
+ "source_sha256": "503077e6c3395f0657d3e4ebd3426e112c0aa4c7d57a7b063218c2f207002297",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:22",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:05:50"
+}

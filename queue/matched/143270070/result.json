@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143270070",
+ "target": "tt_sbit_decoder_load_compound",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143270070"
+ ],
+ "imports": {},
+ "source_sha256": "a4eae41de77edc3c0b42e452d9b61dba6d7ec9f069e81c00bbb28c1fbe58b92d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:06:51"
+}

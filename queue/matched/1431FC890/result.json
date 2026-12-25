@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001431FC890",
+ "target": "FT_Set_Renderer",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001431FC890"
+ ],
+ "imports": {},
+ "source_sha256": "c6c2c388caeacf1bba3fda732a481a5759ced0274656b2695fe8ff44edd3c29e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:48",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:06:51"
+}

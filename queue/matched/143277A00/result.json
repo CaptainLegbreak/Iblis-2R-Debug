@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143277A00",
+ "target": "gray_convert_glyph",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143277A00"
+ ],
+ "imports": {},
+ "source_sha256": "8f29b2aa7673cb2eb81d5fd3cbd53993664af8dcd3ca988399803557c6b93de1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:06:51"
+}

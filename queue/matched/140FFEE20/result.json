@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FFEE20",
+ "target": "PrismBlit",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140FFEE20",
+  "0x0000000141019D60",
+  "0x0000000141019D90",
+  "0x0000000141019E30",
+  "0x0000000141020860",
+  "0x0000000141022420",
+  "0x0000000141022480",
+  "0x0000000141022DE0"
+ ],
+ "imports": {},
+ "source_sha256": "dba6c5a4f61bf01ea1c5e389b472de94eb6d4ab0d6a56de323d7954851fafece",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 12:02:43",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:05:50"
+}

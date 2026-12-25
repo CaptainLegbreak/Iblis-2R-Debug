@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143277970",
+ "target": "gray_convert_glyph_inner",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143277970"
+ ],
+ "imports": {},
+ "source_sha256": "1e0eac55022711ba453da6901b942939dbc7a722be0686c809f5543d6de26a09",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
