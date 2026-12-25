@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405E5950",
+ "target": "SkillCanTarget",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405E5950"
+ ],
+ "imports": {},
+ "source_sha256": "caefd5f60c6a27b1f7d13aeeffff01a133cef412bcc3206bf18b0a8571e3eb74",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:20:49",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
