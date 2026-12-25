@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141004580",
+ "target": "D2HDRender",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141004580"
+ ],
+ "imports": {},
+ "source_sha256": "c6264e4ed89fd1911f539ddc67d11892fdd545acc65f63dd346114edb2a20cad",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:29:30",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
