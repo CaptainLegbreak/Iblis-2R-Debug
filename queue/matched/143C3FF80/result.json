@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143C3FF80",
+ "problems": [],
+ "source_sha256": "23a4cc5376ae53bf759a74646ca7f224a43e8da2ca1173c0658ff8a64f1132a3",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1406E6CE0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Blizzard::Telemetry::Fenway::Client::GpuDetails::ByteSize+0x12d: google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize has no address marker; the original uses 0x1456f9cf0. Declare it with a trailing \"// 0x00000001456f9cf0\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1406E6CE0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Blizzard::Telemetry::Fenway::Client::GpuDetails::ByteSize+0x12d: google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize has no address marker; the original uses 0x1456f9cf0. Declare it with "
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCDFA0",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BD40B0",
+  "0x0000000143C3FF80",
+  "0x0000000143C40FB0",
+  "0x0000000143C40FD0",
+  "0x0000000143C40FF0",
+  "0x0000000143C41010",
+  "0x0000000143C41060",
+  "0x0000000143C410B0",
+  "0x0000000143C41100",
+  "0x0000000143C41150",
+  "0x0000000143C41570",
+  "0x0000000143C41590",
+  "0x00000001456DF160"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:44:19",
+ "cl": "19.28.29924"
+}

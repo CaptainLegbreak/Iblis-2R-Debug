@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143C09AB0",
+ "target": "Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated_KeybindingCommand::SharedDtor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403357B0",
+  "0x0000000143C09AB0"
+ ],
+ "imports": {},
+ "source_sha256": "cc926f9e8a15d5d0468eac87098eae90e88a1d5c746d206c51de11d267be0c4c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:46:28",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:44:19"
+}

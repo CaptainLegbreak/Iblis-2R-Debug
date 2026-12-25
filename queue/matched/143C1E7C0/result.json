@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143C1E7C0",
+ "problems": [],
+ "source_sha256": "68440abdeaa2d97a46e09c740cc08952f819ccfa5280931d405e78019549ba17",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1406D4580",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "google::protobuf::internal::WireFormatLite::WriteInt32NoTag+0x17: google::protobuf::io::CodedOutputStream::WriteVarint32SignExtended is marked 0x1456dec40 but the original uses 0x1456e22a0",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1406D4580: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: google::protobuf::internal::WireFormatLite::WriteInt32NoTag+0x17: google::protobuf::io::CodedOutputStream::WriteVarint32SignExtended is marked 0x1456dec40 but the original uses 0x1456e22a0"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCDAE0",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143C1E7C0",
+  "0x0000000143C1F2D0",
+  "0x0000000143C1F320",
+  "0x0000000143C1F370",
+  "0x0000000143C1F3C0",
+  "0x0000000143C1F410",
+  "0x0000000143C1F460",
+  "0x0000000143C1F4B0",
+  "0x0000000143C1F4D0",
+  "0x0000000143C1F4F0",
+  "0x0000000143C1F5F0",
+  "0x0000000143C1F610",
+  "0x0000000143C1F670",
+  "0x0000000143C1F690",
+  "0x0000000144B85A80",
+  "0x0000000144B85AB0",
+  "0x00000001456E0C30",
+  "0x00000001456E0F90",
+  "0x00000001456E2070",
+  "0x00000001456E2110"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:44:19",
+ "cl": "19.28.29924"
+}

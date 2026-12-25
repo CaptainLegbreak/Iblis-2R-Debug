@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143C1FEB0",
+ "target": "Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage::Swap",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140338CA0",
+  "0x00000001403390D0",
+  "0x00000001404415F0",
+  "0x00000001404421C0",
+  "0x0000000140867AA0",
+  "0x0000000140867AD0",
+  "0x0000000143BCCB00",
+  "0x0000000143BCCB10",
+  "0x0000000143BCCCF0",
+  "0x0000000143BCCD60",
+  "0x0000000143BCDF50",
+  "0x0000000143C1FEB0",
+  "0x0000000143C22C70"
+ ],
+ "imports": {},
+ "source_sha256": "944128355b190ce7984a4238016f762b0dd134bf8ec4973a1d67b55a97fa90a5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:47:40",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:44:19"
+}

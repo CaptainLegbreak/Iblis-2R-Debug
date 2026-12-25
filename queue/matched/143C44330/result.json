@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143C44330",
+ "problems": [],
+ "source_sha256": "e964f33992ba3ec43e61bd0d60033a0e2d91da871bbd4cf163981779e48cd6e5",
+ "build": "unit",
+ "contributor": "claude-cloud7",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1406EA870",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud7",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Blizzard::Telemetry::Fenway::Client::SkillState::skills: ours is 39 bytes, the original is 46",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1406EA870: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Blizzard::Telemetry::Fenway::Client::SkillState::skills: ours is 39 bytes, the original is 46"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BE7040",
+  "0x0000000143C44330",
+  "0x0000000143C453E0",
+  "0x0000000143C45880",
+  "0x0000000143C45AB0",
+  "0x0000000143C45CB0",
+  "0x0000000143C45D00",
+  "0x0000000143C46190",
+  "0x0000000143C461F0",
+  "0x0000000143C46210",
+  "0x0000000143C46250",
+  "0x0000000143C46290",
+  "0x0000000143C462E0"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:44:19",
+ "cl": "19.28.29924"
+}

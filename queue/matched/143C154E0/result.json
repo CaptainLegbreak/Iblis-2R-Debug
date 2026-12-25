@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143C154E0",
+ "target": "Blizzard::Telemetry::Fenway::Client::Level::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC6620",
+  "0x0000000143BC6640",
+  "0x0000000143BC6850",
+  "0x0000000143BC68A0",
+  "0x0000000143BC6940",
+  "0x0000000143BC6970",
+  "0x0000000143BC6A10",
+  "0x0000000143BCD9C0",
+  "0x0000000143C154E0"
+ ],
+ "imports": {},
+ "source_sha256": "d547c545b8851a298906c01b15a9a95f448e1e54cc4ff36f69c6c099a6e3bb58",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:47:13",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:44:19"
+}

@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143C2EF40",
+ "target": "Blizzard::Telemetry::Fenway::Client::AutoMapSettings::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::size, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::io::?A0x7e8b790c::ReadVarint32FromArray, google::protobuf::?A0x7e8b790c::UnknownFieldSet_field_count, google::protobuf::io::?A0x7e8b790c::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0x7e8b790c::WireFormat_ComputeUnknownFieldsSize, google::protobuf::io::?A0x7e8b790c::CodedOutputStream_WriteVarint32FallbackToArray, google::protobuf::io::?A0x7e8b790c::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0x7e8b790c::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0x7e8b790c::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0x7e8b790c::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0x7e8b790c::Inline_WriteFixed64ToArray, google::protobuf::internal::?A0x7e8b790c::Inline_WriteDoubleToArray, google::protobuf::internal::?A0x7e8b790c::Inline_WriteBoolToArray, google::protobuf::internal::?A0x7e8b790c::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0x7e8b790c::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0x7e8b790c::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0x7e8b790c::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0x7e8b790c::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0x7e8b790c::WireFormatLite_WriteFixed64ToArray, google::protobuf::internal::?A0x7e8b790c::WireFormatLite_WriteDoubleToArray"
+ ],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000143C2EF40",
+  "0x0000000143C30280"
+ ],
+ "imports": {},
+ "source_sha256": "6903829ff8cea8c40f5ef8f38e9e27854debe8615f980f5b26c715f8f99e5645",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 16:24:05",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Blizzard::Telemetry::Fenway::Client::AutoMapSettings::Clear+0x82: google::protobuf::UnknownFieldSet::Clear is marked 0x143c2ef40 but the original uses 0x143bcd5e0",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1406E14C0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Blizzard::Telemetry::Fenway::Client::AutoMapSettings::Clear+0x82: google::protobuf::UnknownFieldSet::Clear is marked 0x143c2ef40 but the original uses 0x143bcd5e0"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:44:19"
+}

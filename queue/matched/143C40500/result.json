@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143C40500",
+ "problems": [],
+ "source_sha256": "9d341d6eb91f50822d9cf27484785bfa318abeb18735d4a7160a3159392c3cff",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1406E6C00",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:27:26Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Blizzard::Telemetry::Fenway::Client::GpuDetails::SerializeWithCachedSizesToArray+0x132: google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray is marked 0x1456f9cf0 but the original uses 0x1456f9950",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1406E6C00: the function's own code is equal here already; what still differs is something it uses. First problem: Blizzard::Telemetry::Fenway::Client::GpuDetails::SerializeWithCachedSizesToArray+0x132: google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray is marked 0x1456f9cf0 but the original use"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCDAE0",
+  "0x0000000143BCE030",
+  "0x0000000143BCE0F0",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143C40500",
+  "0x0000000143C40E30",
+  "0x0000000143C40E90",
+  "0x0000000143C40ED0",
+  "0x0000000143C40F20",
+  "0x0000000143C40FB0",
+  "0x0000000143C40FD0",
+  "0x0000000143C40FF0",
+  "0x0000000143C41010",
+  "0x0000000143C41060",
+  "0x0000000143C410B0",
+  "0x0000000143C41100",
+  "0x0000000143C41150",
+  "0x0000000143C41570",
+  "0x0000000143C41590",
+  "0x0000000143C415B0",
+  "0x00000001456DF130",
+  "0x00000001456DFFD0"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:44:19",
+ "cl": "19.28.29924"
+}

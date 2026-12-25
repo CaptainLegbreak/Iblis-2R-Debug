@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143E7F400",
+ "target": "Blizzard::Telemetry::Fenway::Client::PerformanceDecreaseUpdate::mutable_game_context",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::size, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::io::?A0xf1d2019c::ReadVarint32FromArray, google::protobuf::?A0xf1d2019c::UnknownFieldSet_field_count, google::protobuf::io::?A0xf1d2019c::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0xf1d2019c::WireFormat_ComputeUnknownFieldsSize, google::protobuf::io::?A0xf1d2019c::CodedOutputStream_WriteVarint32FallbackToArray, google::protobuf::io::?A0xf1d2019c::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0xf1d2019c::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0xf1d2019c::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0xf1d2019c::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0xf1d2019c::Inline_WriteFixed64ToArray, google::protobuf::internal::?A0xf1d2019c::Inline_WriteDoubleToArray, google::protobuf::internal::?A0xf1d2019c::Inline_WriteBoolToArray, google::protobuf::internal::?A0xf1d2019c::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0xf1d2019c::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0xf1d2019c::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0xf1d2019c::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0xf1d2019c::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0xf1d2019c::WireFormatLite_WriteFixed64ToArray, google::protobuf::internal::?A0xf1d2019c::WireFormatLite_WriteDoubleToArray"
+ ],
+ "functions_verified": [
+  "0x0000000143E7F400",
+  "0x0000000143E836D0"
+ ],
+ "imports": {},
+ "source_sha256": "671ed58c036ee2416e369bebe231d923e77047f8ccafb31bbba9c61104c7ab22",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 23:57:36",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud-l3",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "target: Blizzard::Telemetry::Fenway::Client::LoadingScreenUpdated::mutable_game_context is marked 0x143bf3f60 but the original uses 0x143e7f400",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1406BB6E0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: target: Blizzard::Telemetry::Fenway::Client::LoadingScreenUpdated::mutable_game_context is marked 0x143bf3f60 but the original uses 0x143e7f400"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:44:19"
+}

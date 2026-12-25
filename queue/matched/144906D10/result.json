@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144906D10",
+ "problems": [],
+ "source_sha256": "b1061d03c9e1f8a0bd54cef27224feee4205874889c6b0dc10d55a70b9118c6f",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x141086010",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Object_141086010::~Object_141086010+0x3a: Message_0000000140B9D430::~Message_0000000140B9D430 has no address marker; the original uses 0x144b95d40. Declare it with a trailing \"// 0x0000000144b95d40\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141086010: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Object_141086010::~Object_141086010+0x3a: Message_0000000140B9D430::~Message_0000000140B9D430 has no address marker; the original uses 0x144b95d40. Declare it with a trailing \"// 0x0000000144b95d40\""
+  }
+ ],
+ "functions_verified": [
+  "0x0000000144906D10"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:44:20",
+ "cl": "19.28.29924"
+}
