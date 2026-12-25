@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432639E0",
+ "target": "sfnt_get_name_id",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432639E0"
+ ],
+ "imports": {},
+ "source_sha256": "cc35a017e6f481260cd702287b9061a520da9d35c9778ed82f3130f8060072c4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 20:02:29",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
