@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145A41B30",
+ "target": "Value::Value",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete, ??__E?null@Value@Json@@2V12@B@@YAXXZ, ??__F?null@Value@Json@@2V12@B@@YAXXZ"
+ ],
+ "functions_verified": [
+  "0x00000001405903F0",
+  "0x0000000140590D40",
+  "0x0000000145A41B30",
+  "0x0000000145A47BB0",
+  "0x0000000145A47E30",
+  "0x0000000145A4B890",
+  "0x0000000145A4BD30",
+  "0x0000000145A4C190",
+  "0x0000000145A4C3C0",
+  "0x0000000145A4C440",
+  "0x0000000145B5A2F8"
+ ],
+ "imports": {},
+ "source_sha256": "408040b9bc5ef3107015fe649ff15601c5119c13321239d333917e6fa0e05468",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:16:37",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

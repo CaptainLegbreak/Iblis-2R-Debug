@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145A43250",
+ "target": "Value::asBool",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete, ??__E?null@Value@Json@@2V12@B@@YAXXZ, ??__F?null@Value@Json@@2V12@B@@YAXXZ"
+ ],
+ "functions_verified": [
+  "0x0000000145A43250",
+  "0x0000000145A4ADE0",
+  "0x0000000145A4F1A0",
+  "0x0000000145A50F50"
+ ],
+ "imports": {},
+ "source_sha256": "e5829a1e2fd085be9833138f4aa5f118a8996d31103e9b5f24414fcd148910d2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:16:37",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
