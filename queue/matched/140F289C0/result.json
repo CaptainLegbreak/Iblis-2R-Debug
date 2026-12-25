@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F289C0",
+ "target": "ACT4Q1_UnitIterate_SetPrimaryGoalDone",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F289C0"
+ ],
+ "imports": {},
+ "source_sha256": "9c3372e6967f7563322e972fcada6a84efc4f41bedea9f51dbfb5c73dc3e62f3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:04:50",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:16:22"
+}

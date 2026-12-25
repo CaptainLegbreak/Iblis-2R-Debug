@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014039BD40",
+ "target": "UnitsForceSyncToServerState",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014039BD40"
+ ],
+ "imports": {},
+ "source_sha256": "fd734209c38808ca99298414c0b26adaf45ec1b69106b0113859385855b9e62a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:03:06",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:16:22"
+}

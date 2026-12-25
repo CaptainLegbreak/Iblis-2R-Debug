@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CD0DC0",
+ "target": "Handle_CCMD_DEBUGCHEAT",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CD0DC0",
+  "0x0000000140D17C40",
+  "0x0000000140D1F9C0",
+  "0x0000000140D2C4D0",
+  "0x0000000140D3E710",
+  "0x0000000140D52CE0"
+ ],
+ "imports": {},
+ "source_sha256": "5d4da55e68774b97d2cc99cf8fde49c0f03a609908b7f77a71f7596d5893a790",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:04:46",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:16:22"
+}

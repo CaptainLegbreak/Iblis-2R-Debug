@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C79E10",
+ "target": "SCMD_AssertFail",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C79E10",
+  "0x0000000140C81510"
+ ],
+ "imports": {},
+ "source_sha256": "6703ffb115ee363d34a5def60f23086aa601a8196c52d74e0e707e4f3131d21e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:04:43",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:16:22"
+}

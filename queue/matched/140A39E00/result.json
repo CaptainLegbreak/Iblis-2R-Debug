@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A39E00",
+ "target": "COLLISION_GetNearbyMaskedCell",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A39E00",
+  "0x0000000140A3E1E0"
+ ],
+ "imports": {},
+ "source_sha256": "6a132ae8791a703ca9f38d9243968d7e39f87a6c0a5b494dfd017088b8e16327",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:03:28",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:16:22"
+}
