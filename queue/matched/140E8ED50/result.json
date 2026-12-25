@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E8ED50",
+ "target": "sub_0000000140E8ED50",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E8ED50"
+ ],
+ "imports": {},
+ "source_sha256": "20ede886e63409f3b370ecbf664f6ac1077ff7b66fe6810f6d94342700a5a029",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:29:28",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "data $SG2854: 47 byte(s) differ, first at +0x0: ours 5a 3a 5c 68 6f 6d 65 5c / original 44 3a 5c 6a 65 6e 6b 69",
+   "best": true,
+   "reason": "carried over from Iblis-Resurrected 0x1405971B0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: data $SG2854: 47 byte(s) differ, first at +0x0: ours 5a 3a 5c 68 6f 6d 65 5c / original 44 3a 5c 6a 65 6e 6b 69"
+  },
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-25 01:26:12",
+   "compiles": 4,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:33:34"
+}
