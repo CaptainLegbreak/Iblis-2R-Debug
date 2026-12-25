@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001405425B0",
+ "chat": "2d-mr5v",
+ "contributor": "Mars",
+ "claimed": "2026-12-25 13:02:43Z",
+ "batch": "2d-mr5v-20261225130243",
+ "size": 714,
+ "name": "GFX_GetHealthBarOffset",
+ "file": "Source/D2Client/Engine/Gfx.cpp",
+ "via": "va"
+}
