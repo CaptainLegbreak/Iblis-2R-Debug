@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014446C6F0",
+ "target": "vp9_init_plane_quantizers",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014446C6F0"
+ ],
+ "imports": {},
+ "source_sha256": "0c224041a1f3b70c04a4a678d426825189ac5e97475bbb855cc77be842cf898c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:47:17",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

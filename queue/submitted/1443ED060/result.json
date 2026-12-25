@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001443ED060",
+ "target": "decode_split_mv",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001443ED060"
+ ],
+ "imports": {},
+ "source_sha256": "60a40aa04184d03dbd1f8e50f94ee84c700ee58bf37269061702b0c9e77ca6a3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:47:15",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

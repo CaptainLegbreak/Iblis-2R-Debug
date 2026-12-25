@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001444EC4F0",
+ "target": "vp9_caq_select_segment",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001444EC4F0"
+ ],
+ "imports": {},
+ "source_sha256": "1618cc99fac5d65cba8538e24986251af1487ccd9a447e0424a2f13976cf7cfd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:47:18",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
