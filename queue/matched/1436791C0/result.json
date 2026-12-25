@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001436791C0",
+ "target": "Curl_cookie_add",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436791A0",
+  "0x00000001436791C0"
+ ],
+ "imports": {},
+ "source_sha256": "956a910e7e59078253fdd554aed311992087aaccb53d4c274e7aa26a622ddf08",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:03:11",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:15:07"
+}

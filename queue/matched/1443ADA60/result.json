@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001443ADA60",
+ "target": "decode_macroblock",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001443ADA60"
+ ],
+ "imports": {},
+ "source_sha256": "fca044b8ea409b8f11fd40bfa748bc4380a779835b1b790c1e82ee8fcf220fb7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:45:43",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:15:07"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143686450",
+ "target": "Curl_ssl_push_certinfo_len",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143686450"
+ ],
+ "imports": {},
+ "source_sha256": "cf1bfbf358a73697b2c6b2d9bb4a552a10c62d122b9f1a54a8240c1352a98539",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:36",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:15:07"
+}
