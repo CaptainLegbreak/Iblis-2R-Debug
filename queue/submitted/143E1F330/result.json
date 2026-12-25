@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143E1F330",
+ "target": "classic::protocol::external::v1::http_proxy::PerformRequest::set_field1",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143E1F180",
+  "0x0000000143E1F330"
+ ],
+ "imports": {},
+ "source_sha256": "ec2b81917b7b665a35809d454a17dd6f2975111e8270dc770a027216dff1c7b8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:40:35",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

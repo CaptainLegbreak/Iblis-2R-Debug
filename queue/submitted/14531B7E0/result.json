@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014531B7E0",
+ "target": "classic::protocol::v1::game_proxy::UDPPacket::has_field11",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014531B7E0"
+ ],
+ "imports": {},
+ "source_sha256": "5d6d6b620abe296914ff93fe961cab8f8020b998ba506c7c8541e88142f76bf8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:40:28",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

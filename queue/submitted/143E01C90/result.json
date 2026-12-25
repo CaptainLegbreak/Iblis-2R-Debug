@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143E01C90",
+ "target": "classic::protocol::external::v1::cs_report::ReportPlayerRequest::set_field4",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143E01B90",
+  "0x0000000143E01C90"
+ ],
+ "imports": {},
+ "source_sha256": "ccf24116c942153756f839ee6e1f3c00f5dc7903bfc61757ac8b27592dd48500",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:40:38",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

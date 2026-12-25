@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453C6990",
+ "target": "classic::protocol::ErrorInfo::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453C6990",
+  "0x00000001453C9900"
+ ],
+ "imports": {},
+ "source_sha256": "e384b7b8c9c77dd07c6896a68810d7dadb7c1b5c982d506ae7ea6d4c1a915f71",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:40:23",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
