@@ -267,6 +267,10 @@ class Reader:
         if any(i.mnemonic == 'ret' for i in I[k:j]): raise Bail('two returns')
     # values --------------------------------------------------------------
     def use(s, n): n.u = True; return n
+    def fval(s, n, z):
+        """a call's result in xmm0 as a number of z bytes"""
+        if n.op == 'call' and n.x == 'f': n.x = n.sz = z; n.d = 'f'
+        return n
     def reg(s, name):
         if name.startswith('xmm'):
             n = s.F.get(name)
@@ -395,7 +399,7 @@ class Reader:
         if w[:6] == ['xor', w[1], 'jb', 'sub' + w[1][-2:], w[1], 'jae'] and w[1] in ('comiss', 'comisd') and w[6:10] == ['movabs', 'add' if w[7] == 'add' else 'mov', w[8], w[9]] and 'cvttss2si' in w[8:10] + ['cvttss2si' if 'cvttsd2si' in w[8:10] else '']:
             e = k + w.index('cvttss2si' if w[1] == 'comiss' else 'cvttsd2si'); c = I[e]
             if [i.mnemonic for i in I[e+1:e+3]] != ['add', 'mov']: return None
-            z = 4 if w[1] == 'comiss' else 8; s.setreg(I[e+2].reg_name(I[e+2].operands[0].reg), N('f2i', 8, [s.val(I[k+1], I[k+1].operands[0])], 'u')); s.fresh['rax'] = len(s.items); s.targets.discard(I[e].address); return e + 3
+            z = 4 if w[1] == 'comiss' else 8; s.setreg(I[e+2].reg_name(I[e+2].operands[0].reg), N('f2i', 8, [s.fval(s.val(I[k+1], I[k+1].operands[0]), z)], 'u')); s.fresh['rax'] = len(s.items); s.targets.discard(I[e].address); return e + 3
     def unordered(s):
         """a float == or != jumps twice, once for no number: `jp L; jne L` or `jp past; je L; past:`"""
         L = s.items; k = 0
@@ -528,7 +532,7 @@ class Reader:
             s.cmp = (x, y, False); return k + 1
         if m in ('comiss', 'comisd', 'ucomiss', 'ucomisd'):
             s.fall(0)
-            z = 4 if m.endswith('ss') else 8; x = s.val(i, o[0], True) if o[0].type == X.X86_OP_REG else s.load(i, o[0], z, True); y = s.val(i, o[1]) if o[1].type == X.X86_OP_REG else s.fload(i, o[1], z); s.cmp = (x, y, m); return k + 1
+            z = 4 if m.endswith('ss') else 8; x = s.val(i, o[0], True) if o[0].type == X.X86_OP_REG else s.load(i, o[0], z, True); y = s.val(i, o[1]) if o[1].type == X.X86_OP_REG else s.fload(i, o[1], z); s.cmp = (s.fval(x, z), s.fval(y, z), m); return k + 1
         if m.startswith('set'):
             c = CC.get('j' + m[3:]); 
             if not c or not s.cmp: raise Bail(m)

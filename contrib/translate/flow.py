@@ -688,13 +688,56 @@ class Flow:
                 out.append(('if', neg(c), s.parse(m+1, f, brk, cont, lim), None)); k = f; continue
             raise Bail('item ' + x.k)
         return out
+    def casetree(s, k, hi, v):
+        """labels far apart: `> n` leads to the upper half, `== n`, and the lower half (a table or more of the same) follows. (labels, default, unsigned, the item behind)"""
+        def isv(n):
+            while n.op in ('zx', 'sx'): n = n.a[0]
+            return slot_of(n) == v
+        M = {}; seen = set(); work = [(k + 1, 0)]; default = None; uns = False
+        def setd(t):
+            nonlocal default
+            if default is None: default = t
+            return default == t
+        while work:
+            d, base = work.pop(0); bound = None
+            while True:
+                if d >= hi or d in seen: return None
+                y = s.it[d]; seen.add(d)
+                if y.k == 'C' and y.n.op == 'cmp' and isv(y.n.a[0]) and y.n.a[1].op == 'c' and not y.n.d[1]:
+                    c = y.n.a[1]; val = c.d - (1 << 8*c.sz) if c.d >> (8*c.sz-1) else c.d; cc = y.n.d[0]
+                    if cc == '==': M[val + base] = y.t
+                    elif cc in ('>', 'u>'):
+                        z = s.it[d+1] if d + 1 < hi else None
+                        if z is not None and z.k == 'C' and z.n.op == 'cmp' and isv(z.n.a[0]) and z.n.a[1].op == 'c' and z.n.a[1].d == c.d and z.n.d[0] == '==' and y.t in s.ix:
+                            work.append((s.ix[y.t], base)); uns = uns or cc == 'u>'
+                        elif cc == 'u>': bound = val; r = setd(y.t); 
+                        else: return None
+                        if bound is not None and not r: return None
+                    else: return None
+                    d += 1; continue
+                if y.k == 'S' and y.n.op == '=' and slot_of(y.n.a[0]) == v and y.n.a[1].op in ('+', '-') and isv(y.n.a[1].a[0]) and y.n.a[1].a[1].op == 'c' and y.n.a[1].a[1].d:
+                    w = y.n.a[1]; c = w.a[1].d if w.a[1].d < 1 << 31 else w.a[1].d - (1 << 32); base += c if w.op == '-' else -c; d += 1; continue
+                if y.k == 'T' and y.d[0] == v and bound is not None:
+                    for q in range(bound + 1):
+                        j = s.img.read(y.d[2] + q, 1)[0] if y.d[2] else q; t = struct.unpack('<I', s.img.read(y.d[1] + 4*j, 4))[0]
+                        if t != default or q in (0, bound): M[q + base] = t
+                    break
+                if y.k == 'J' or y.k == 'R' and y.n is None and y.t == s.rd.END:
+                    if not setd(y.t): return None
+                    break
+                return None
+        if default is None or len(M) < 3 or max(seen) - k != len(seen): return None
+        return M, default, uns, max(seen) + 1
     def switch(s, k, hi, cont, lim):
         x = s.it[k]; v = slot_of(x.n.a[0]); d = k + 1; M = {}; first = False; default = None; base = 0; bound = None; ok = False; tg = set(); n = 0; uns = False; order = []
         if d >= hi: return None
         def isv(n):
             while n.op in ('zx', 'sx'): n = n.a[0]
             return slot_of(n) == v
-        while d < hi:
+        far = None; y, z = (s.it[d], s.it[d+1]) if d + 1 < hi else (None, None)
+        if y is not None and y.k == z.k == 'C' and y.n.op == z.n.op == 'cmp' and y.n.d[0] in ('>', 'u>') and z.n.d[0] == '==' and isv(y.n.a[0]) and isv(z.n.a[0]) and y.n.a[1].op == z.n.a[1].op == 'c' and y.n.a[1].d == z.n.a[1].d: far = s.casetree(k, hi, v)
+        if far: M, default, uns, d = far; ok = True; n = len(M)
+        while d < hi and not far:
             y = s.it[d]
             if y.a in tg:
                 if default is None and n >= 2 and y.a in M.values(): default = y.a; ok = True
