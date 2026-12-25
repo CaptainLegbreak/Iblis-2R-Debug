@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404F0EE0",
+ "target": "GetOffset",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404F0EE0"
+ ],
+ "imports": {},
+ "source_sha256": "8859c424d8e900fad00f3889f1278f6b43a906b048b45aed42f7878277c7dee5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 16:33:25",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
