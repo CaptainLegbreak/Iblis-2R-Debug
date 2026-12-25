@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B69A00",
+ "target": "DRLGOUTPLACE_SetOverlapWarps",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B69A00"
+ ],
+ "imports": {},
+ "source_sha256": "f2b8fb1bbc7154afd3ee47c950ace4b8cf7f3e1a2a3d03c7fc0e7b5a6944f246",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:49:35",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
