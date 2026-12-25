@@ -174,9 +174,11 @@ class Writer:
                 I = [x for x in S if o <= x.o < o + n_]; S = sorted([x for x in S if x not in I] + [frame.Slot(o, 0, sum(x.uses for x in I), True, n_, 1)])
             one = {it.n.a[0].a[0].d for it in rd.items if it.n is not None and it.n.op == '=' and it.n.a[0].sz == 16 and it.n.a[0].a[0].op == 'sl' and it.n.a[1].op == 'call'} | rd.alone; one = {'alone': one} if one else {}   # a call's __m128 goes straight into a variable, into a member by way of a temporary
             if rd.inner: one['inner'] = rd.inner
-            if rd.cookie is not None and len(S) >= 4 and not any(x.big or x.step or x.addr and x.o >= S[-4].o for x in S) and all(x.z == 4 and x.o == top - 16 + 4*q for q, x in enumerate(S[-4:])) and s.opt.get('rect', 1):   # the cookie stands behind four whole numbers: a rectangle
+            for m, e in ((4, top), (3, top - 4)) if rd.cookie is not None and s.opt.get('rect', 1) else ():   # the cookie stands behind three or four whole numbers: a point in space, a rectangle
+                if len(S) < m or any(x.z != 4 or x.addr or x.big or x.step or x.o != e - 4*m + 4*q for q, x in enumerate(S[-m:])): continue
                 t0 = frame.solve(S, top, True, **one)
-                if t0 and not any(g for i, k, z, lo, hi, g in t0[1] if S[i].addr): S = S[:-4] + [frame.Slot(S[-4].o, 0, sum(x.uses for x in S[-4:]), True, 16, 0)]
+                if t0 and not any(g for i, k, z, lo, hi, g in t0[1] if S[i].addr): S = S[:-m] + [frame.Slot(S[-m].o, 0, sum(x.uses for x in S[-m:]), True, 4*m, 0)]
+                break
             r = frame.solve(S, top, rd.cookie is not None, **one); H = s.hints(rd) if s.opt.get('sizes', 1) else {}
             if H and r:   # what other functions handed the same callees
                 S2 = [x._replace(big=H[x.o]) if not x.big and not x.step and x.addr and x.o in H and H[x.o] >= x.z and not any(y.big and x.o < y.o < x.o + H[x.o] for y in S) and min([y.o for y in S if y.o > x.o] + [top]) - x.o - H[x.o] < 64 else x for x in S]; r2 = frame.solve(S2, top, rd.cookie is not None, **one) if S2 != S else None
@@ -208,7 +210,8 @@ class Writer:
                     if k == 1 and not x.z and not x.big and not x.step and z == 2: z = 1   # an empty object rather than a short
                     if g == 2 and not x.big and not any(y.z for y in S[i:i+k]): s.obj[x.o] = ('arr', z, x.step or 1); continue
                     if x.step and not x.z: s.obj[x.o] = ('arr', z, x.step)
-                    elif k == 1 and not x.big and (z == x.z or not x.z and z in (1, 2, 4, 8)) and not (g and z == 8 and not x.z): s.obj[x.o] = ('v', z)
+                    elif g and k == 1 and z == x.z == 8 and x.addr: s.obj[x.o] = ('arr', 8, 1)   # a number kept in `char a[8]`: nothing else of 8 bytes is guarded
+                    elif k == 1 and not x.big and (z == x.z or not x.z and z in (1, 2, 4, 8)) and not (g and z == 8 and not x.z) and not (g and z in (8, 16) and x.addr): s.obj[x.o] = ('v', z)
                     else: s.obj[x.o] = ('st', z)
                 for o, (P, m, F, _) in s.tab.items(): s.obj = {k: v for k, v in s.obj.items() if not o <= k < o + P*m}; s.obj[o] = ('arr', P*m, P)
                 for o, (n_, _) in s.txt.items(): s.obj = {k: v for k, v in s.obj.items() if not o <= k < o + n_}; s.obj[o] = ('arr', n_, tsize(s.txtt.get(o, 'char')))
@@ -910,7 +913,11 @@ class Writer:
             if w is None and len({s.ty(z) for z in n.a[1:] if z.op != 'c'}) > 1: w = 'void*'
             if w == 'void*' and len({s.ty(z) for z in n.a[1:] if z.op != 'c'}) > 1: w = 'void*!'
             if w and isp(w) and w != 'void*!' and any(z.op in ('ao', 'lea', '+', '-', '?') for z in n.a[1:]) and not any(z.op == 'c' for z in n.a[1:]): w = 'void*!'
-            x = '%s ? %s : %s' % (s.cond(n.a[0], 3), s.arm(n.a[1], w, n.sz), s.arm(n.a[2], w, n.sz))
+            arms = [s.arm(z, w, n.sz) for z in n.a[1:]]
+            if n.sz == 1:   # kept in one byte: both arms have the same type of one byte, or an int comes out
+                t_ = [re.match(r'\((unsigned char|char|signed char)\)', z) for z in arms]; T = next((m[1] for m in t_ if m), None) or next((s.ty(z) for z in n.a[1:] if z.op in ('ld', 'call') and s.ty(z) in ('unsigned char', 'char', 'signed char')), None)
+                if T: arms = ['(%s)%d' % (T, z.d) if z.op == 'c' and z.sz == 1 else y for z, y in zip(n.a[1:], arms)]
+            x = '%s ? %s : %s' % (s.cond(n.a[0], 3), arms[0], arms[1])
             if w == 'void*!' and want and isp(want) and want not in ('void*', 'const void*', 'void const*'): return s.par('(%s)(%s)' % (want, x), 14, prec)
             return s.par(x, 2, prec)
         if o == 'i2f' and n.a[0].op == 'zx' and n.a[0].sz == 8 and n.a[0].a[0].sz == 4:
