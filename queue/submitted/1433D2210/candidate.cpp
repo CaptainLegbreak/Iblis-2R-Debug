@@ -32,9 +32,9 @@ bool sub_00000001433D5050(long long, long long, long long);   // 0x00000001433D5
 bool sub_00000001433D2210(void* pArg1, Object_1433D2210_2* pArg2, Object_1433D2210* pArg3, Object_1433D2210_1* pArg4)
 {
     unsigned char nLocal1 = 1;
-    nLocal1 = (unsigned char)(nLocal1 & !sub_00000001432AFB20(sub_00000001430C3A90(pArg3->n04, 0x1000)));
-    nLocal1 = (unsigned char)(nLocal1 & !sub_00000001432AFB20(sub_00000001430C3A90(pArg4->n04, 0x800)));
-    nLocal1 = (unsigned char)(nLocal1 & sub_00000001433D5050((void*)(unsigned long long)pArg2->n00, (void*)(unsigned long long)pArg2->n08, (void*)(unsigned long long)pArg3->n0C));
-    nLocal1 = (unsigned char)(nLocal1 & sub_00000001433D5050((void*)(unsigned long long)pArg2->n04, (void*)(unsigned long long)pArg2->n08, (void*)(unsigned long long)pArg4->n0C));
+    nLocal1 &= !sub_00000001432AFB20(sub_00000001430C3A90(pArg3->n04, 0x1000));
+    nLocal1 &= !sub_00000001432AFB20(sub_00000001430C3A90(pArg4->n04, 0x800));
+    nLocal1 = (unsigned char)(nLocal1 & sub_00000001433D5050((unsigned long long)pArg2->n00, (unsigned long long)pArg2->n08, (unsigned long long)pArg3->n0C));
+    nLocal1 = (unsigned char)(nLocal1 & sub_00000001433D5050((unsigned long long)pArg2->n04, (unsigned long long)pArg2->n08, (unsigned long long)pArg4->n0C));
     return *(bool*)&nLocal1;
 }
