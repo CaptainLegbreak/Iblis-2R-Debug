@@ -240,6 +240,34 @@ class Flow:
             if any(o < z < d for z in s.rd.slots) or not any(it.k == 'S' and it.n.op == 'do' and it.n.a[0].op == 'call' and len(it.n.a[0].a) > 1 and it.n.a[0].a[1].op == 'ao' and it.n.a[0].a[1].a[0].op == 'sl' and it.n.a[0].a[1].a[0].d == o for it in s.it): continue
             for w in L: w.op = 'base2'; w.a = [N('ao', 8, [N('sl', 8, d=o)])]
             s.rd.slots.pop(d, None); s.rd.lea.discard(d); s.rd.all.pop(d, None); s.rd.based = getattr(s.rd, 'based', set()) | {o}
+    def listloops(s):
+        """for (T x : { a, b, c }): the elements, their std::initializer_list, a reference to it, and copies of it for std::begin and std::end"""
+        def at(x): return x.a[0].d if x.op == 'ao' and x.a[0].op == 'sl' else None
+        s.count(); tg = {y.t for y in s.it if y.t is not None}; k = 0
+        while k < len(s.it) - 6:
+            y = s.it[k]; k += 1; c = y.n.a[0] if y.k == 'S' and y.n.op == 'do' else None
+            if c is None or c.op != 'call' or len(c.a) != 4 or None in (at(c.a[1]), at(c.a[2])): continue
+            L, o, e = at(c.a[1]), at(c.a[2]), c.a[3]; e = at(e.a[0] if e.op == 'first' else e); I = s.it[k:k+5]
+            if e is None or e <= o or any(x.k != 'S' or x.a in tg for x in I): continue
+            r, c1, b, c2, z_ = [x.n for x in I]; R = slot_of(r.a[0]) if r.op == '=' else None
+            if R is None or at(r.a[1]) != L or not all(x.op == 'copy' and x.a[2].d == 16 and slot_of(x.a[1]) == R for x in (c1, c2)): continue
+            if not all(x.op == '=' and x.a[1].op == 'call' and len(x.a[1].a) == 2 and at(x.a[1].a[1]) == at(q.a[0]) is not None for x, q in ((b, c1), (z_, c2))): continue
+            j = k - 2; V = []
+            while j >= 0 and s.it[j].k == 'S' and s.it[j].n.op == '=' and slot_of(s.it[j].n.a[0]) is not None and o <= slot_of(s.it[j].n.a[0]) < e and s.it[j + 1].a not in tg:
+                V.append((slot_of(s.it[j].n.a[0]), s.it[j].n)); j -= 1
+                if V[-1][0] == o: break
+            V.reverse()
+            if not V: continue
+            st = (e - o) // len(V)
+            if [v[0] for v in V] != [o + i * st for i in range(len(V))] or any(v[1].a[0].sz != st for v in V) or st * len(V) != e - o: continue
+            q = j + 1; gone = {w.a[0].d for x in s.it[q:k+5] for w in walk(x.n) if w.op in ('ld', 'ao') and w.a[0].op == 'sl'} & ({L, R, e, at(c1.a[0]), at(c2.a[0])} | {v[0] for v in V})
+            for x in (L, at(c1.a[0]), at(c2.a[0])): s.rd.big[x] = 16
+            s.rd.big[o] = e - o; s.rd.alone |= {L, R, o, at(c1.a[0]), at(c2.a[0])}
+            b.a[1] = N('listend', 8, [], (R, 'begin')); z_.a[1] = N('listend', 8, [], (R, 'end'))
+            s.it[q:k+5] = [Item('S', s.it[q].a, y.e, N('listvar', 0, [N('ilist', 8, [v[1].a[1] for v in V], (st, None, False))], R)), I[2], I[4]]
+            for v in gone: s.rd.slots.pop(v, None); s.rd.lea.discard(v)
+            s.count(); k = q + 3
+        s.index()
     def ilists(s):
         """f(..., { a, b, c }): the elements are built in a row, then std::initializer_list(first, last) is copied for the call"""
         def at(x): return x.a[0].d if x.op == 'ao' and x.a[0].op == 'sl' else None
@@ -694,7 +722,7 @@ class Flow:
     def run(s):
         if len(s.it) > 2 and s.it[-1].k == 'R' and s.it[-1].t is None and s.it[-1].n is not None and s.it[-1].n.op == 'c' and s.it[-1].n.d == 0 and s.it[-2].k == 'S' and s.it[-2].n.op == 'do' and s.it[-2].n.a[0].op == 'call' and s.it[-2].n.a[0].a[0].op == 'fn' and s.it[-2].n.a[0].a[0].d in s.rd.P.wassert and any(x.k == 'R' and x.t is not None for x in s.it):
             s.it[-2].n.d = 'zero'; s.it[-2].e = s.it[-1].e; del s.it[-1]   # assert() of a C file: `x || (_wassert(...), 0)`
-        s.guards(); s.index(); s.throws(); s.ilists(); s.byvals(); s.valcopies(); s.aggs(); s.bases(); s.statics(); s.ends(); s.asserts(); s.ternaries(); s.reassert()
+        s.guards(); s.index(); s.throws(); s.ilists(); s.listloops(); s.byvals(); s.valcopies(); s.aggs(); s.bases(); s.statics(); s.ends(); s.asserts(); s.ternaries(); s.reassert()
         s.force = set(); s.folds('callee')
         s.count()
         for x in s.it:   # `new T[n]` and `delete[] p` keep the pointer in a slot of their own

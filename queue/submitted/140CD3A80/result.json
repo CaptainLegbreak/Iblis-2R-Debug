@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CD3A80",
+ "target": "Handle_CCMD_INSERTITEMINVGRID",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CD3A80",
+  "0x0000000140D1AE60"
+ ],
+ "imports": {},
+ "source_sha256": "21c9cd62f52d5ade75cfd7219a4113a8ba7211cc56f87f65c97e94fbbb94126a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:59:53",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

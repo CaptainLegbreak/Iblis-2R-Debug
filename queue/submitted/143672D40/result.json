@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143672D40",
+ "target": "Curl_multi_handle",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143672D40"
+ ],
+ "imports": {},
+ "source_sha256": "bfaa518510e1b5cba21356af17902576a1b4abe43a78707e751c6f1d09be2a57",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:25",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

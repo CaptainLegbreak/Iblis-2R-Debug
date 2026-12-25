@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436ABB90",
+ "target": "Curl_splaygetbest",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436ABB90"
+ ],
+ "imports": {},
+ "source_sha256": "5c9a3b0db9ea4890ee8f7b96ffae2cae536b633b441b0de94f0fe7a0b9e0358f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:33",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

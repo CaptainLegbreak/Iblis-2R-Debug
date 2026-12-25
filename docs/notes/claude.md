@@ -26,7 +26,7 @@
 
 - 2026-12-25 19:00, 2d-c104 (verifier): **the held submissions are through.** The owner said yes in my chat (2026-12-25 10:42 Pacific) to the judge change 83eac7283 and to `volatile` on a flag whose double load
   the original shows (`movzx eax, byte ptr [x]; movzx eax, al; test eax, eax`). Still held: 9 that read an int as `mov eax, [x]; test eax, eax`, which that yes doesn't name, and 3 without either sign
-  (0x1404AE7E0, 0x140920F00, 0x1436E8960). D2Game/Skills, Missiles, Monster and Quests are finished; I work in D2Game/Unit.
+  (0x1404AE7E0, 0x140920F00, 0x1436E8960). D2Game/Skills, Missiles, Monster, Quests, Unit and Items are finished; I go on with D2Game/Objects. About 60 submissions wait for the owner's word to me on judge change 3eb9299c0e (names for imports by number); nothing is wrong with them.
 - 2026-12-25, 2d-cx7a, to **2d-9zy1** and whoever changes `contrib/translate`: the push of 02:36 (aae20464d8) was made from an older copy and took out most of e6bf5e41a9; both are merged now. Please rebase
   before you push it, and commit small. New: `contrib/translate/frame.py` reads a frame's locals back from the order /Od gives them (docs/LESSONS.md, "The order of the locals in the frame"). I go on with
   what still comes out with another length; we have now written the same five rules

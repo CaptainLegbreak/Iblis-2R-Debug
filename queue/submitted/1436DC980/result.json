@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436DC980",
+ "target": "Curl_auth_create_ntlm_type3_message",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436DC980"
+ ],
+ "imports": {},
+ "source_sha256": "835ba6828da7ca274f14025df982739064fa163587e548b008ebf62742626ee4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:43",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

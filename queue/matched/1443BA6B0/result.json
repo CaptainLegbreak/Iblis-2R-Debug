@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001443BA6B0",
+ "target": "vp9_setup_mask",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001443BA6B0"
+ ],
+ "imports": {},
+ "source_sha256": "51d54a4c913bce9caaa621a49986b062a1deeedc2c9911128b2a8f1cee3df859",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:45:43",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 19:49:33"
+}

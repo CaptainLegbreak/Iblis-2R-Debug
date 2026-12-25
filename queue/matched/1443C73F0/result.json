@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001443C73F0",
+ "target": "vp9_decode_block_tokens",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001443C73F0"
+ ],
+ "imports": {},
+ "source_sha256": "f9be7e0499a382fa799b0b54f346c034888c4f1559189da575b8bf8442e9b80c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:45:44",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 19:49:33"
+}

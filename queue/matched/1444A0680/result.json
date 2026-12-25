@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001444A0680",
+ "target": "vp8cx_create_encoder_threads",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001444A0680"
+ ],
+ "imports": {},
+ "source_sha256": "fcd9aef93a7ab05a391c14df2b54d3a74e576449c1d502d620cdecec629c2bc6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:48:53",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 19:50:22"
+}

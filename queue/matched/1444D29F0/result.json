@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001444D29F0",
+ "target": "rc_pick_q_and_bounds_one_pass_vbr",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001444D29F0"
+ ],
+ "imports": {},
+ "source_sha256": "e5160c0eab17fa65e9f2eef3e9e627269b7ed6dbe85bc6f7a3f9e066e9860413",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:45:55",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 19:49:33"
+}

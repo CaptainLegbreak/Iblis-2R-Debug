@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436BEF80",
+ "target": "Curl_he2ai",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436BEF80"
+ ],
+ "imports": {},
+ "source_sha256": "42d6e6f072be5a7a346c91ab4494a343cef5d621d48e22e1be368c6008e82265",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:23",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

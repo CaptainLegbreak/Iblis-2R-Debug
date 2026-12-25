@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436D7980",
+ "target": "dohprobe",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436D7980"
+ ],
+ "imports": {},
+ "source_sha256": "3a65edab7c58f6c7be1ba2173265a1154ae68213de053bc04492f84f734caa81",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:41",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

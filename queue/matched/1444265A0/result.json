@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001444265A0",
+ "target": "vp9_get_mvpred_var",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001444265A0"
+ ],
+ "imports": {},
+ "source_sha256": "4305d82cc9deca7c32215bf75e04fb47af01520ac57e5697eb3515eb4c4eb45d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:19",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 19:49:33"
+}

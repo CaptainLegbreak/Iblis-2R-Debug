@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436C4150",
+ "target": "schannel_connect_step3",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436C4150"
+ ],
+ "imports": {},
+ "source_sha256": "b467af11f15efd3d7d28bd56f961efde2718552125bea0b277efc4e2c4c33839",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:26",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

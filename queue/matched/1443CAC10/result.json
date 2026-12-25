@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001443CAC10",
+ "target": "read_ref_frames",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001443CAC10"
+ ],
+ "imports": {},
+ "source_sha256": "ebb641be23d894067c9d9a911dd08f19373936f8d3c05fbfa7db9fde14273153",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:45:44",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 19:49:33"
+}

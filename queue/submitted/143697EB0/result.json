@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143697EB0",
+ "target": "singleipconnect",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143697EB0"
+ ],
+ "imports": {},
+ "source_sha256": "5d889f9d9ed3cb5cd08da8227b8b5ca3818cda9f1063b7c8b3e13768c158725d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:23",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

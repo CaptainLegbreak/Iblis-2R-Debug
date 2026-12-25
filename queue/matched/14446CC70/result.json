@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014446CC70",
+ "target": "vp9_init_quantizer",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014446CC70"
+ ],
+ "imports": {},
+ "source_sha256": "e78dd44e61d4aa72a4868c9b4a661efcd98b84bbc5fec10325f2ea94c0bd32f6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:22",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 19:49:33"
+}

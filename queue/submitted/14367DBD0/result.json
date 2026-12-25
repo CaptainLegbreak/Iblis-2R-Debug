@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014367DBD0",
+ "target": "destroy_async_data",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014367DBD0"
+ ],
+ "imports": {},
+ "source_sha256": "7c33c3f9dfe7558ca1b643064b1416e0695ce4234dae2b7d229c0bf9024ce9cb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:29",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
