@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-25 02:09:32Z",
+  "released": "2026-12-25 02:28:22Z",
+  "reason": "protoc's own text, code equal. The one difference: kMinRepeatedFieldAllocationSize (static const int = 4, repeated_field.h) is followed in our object by 4 bytes of alignment, in the program by the next string (43 48 45 43); the compare reads up to our next symbol. Something 4 bytes long has to follow it, or tools/match.py has to leave alignment out as it does for strings",
+  "compiles": 1,
+  "distance": 4,
+  "last_problem": "data google::protobuf::internal::kMinRepeatedFieldAllocationSize: 4 byte(s) differ, first at +0x4: ours 00 00 00 00 / original 43 48 45 43",
+  "best": true
+ }
+]
