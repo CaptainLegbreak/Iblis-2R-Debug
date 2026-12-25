@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145826C10",
+ "target": "Blizzard::Telemetry::Fenway::Client::TradeTransactionCompleted::MergePartialFromCodedStream",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140352CE0",
+  "0x0000000140472AD0",
+  "0x0000000140CBA790",
+  "0x0000000143BCB760",
+  "0x0000000143BCB7C0",
+  "0x0000000143BCC520",
+  "0x0000000143BCCC10",
+  "0x0000000143BCCC80",
+  "0x0000000143BCD580",
+  "0x0000000143BCD5B0",
+  "0x0000000143BCD660",
+  "0x0000000143BCD6D0",
+  "0x0000000143BCDA40",
+  "0x0000000143BCDA50",
+  "0x0000000143BCDB00",
+  "0x0000000143BCDE70",
+  "0x0000000145826C10",
+  "0x0000000145827B30",
+  "0x0000000145827B60",
+  "0x0000000145827DC0",
+  "0x0000000145827EE0",
+  "0x0000000145827F20"
+ ],
+ "imports": {},
+ "source_sha256": "35add610a57fc38fa48999c547a1d0605e15f93b191dc4e9961aab2504889bee",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 18:03:04",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x140CF9C40: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: "
+  }
+ ]
+}
