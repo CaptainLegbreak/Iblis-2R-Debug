@@ -9,5 +9,15 @@
   "last_problem": "",
   "best": true,
   "reason": "written from the Debug code; every instruction is equal. What is left: an address marker, an assert's #line, or a helper's own body (run match.py)."
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 00:15:45Z",
+  "released": "2026-12-25 00:30:38Z",
+  "reason": "target and LogLastError now match; helper AllocNew is 100 bytes vs 102 original (value-init zeroing plus aioRequest ctor 0x143663B40), differs by 2 bytes",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "AllocNew: ours is 100 bytes, the original is 102"
  }
 ]
