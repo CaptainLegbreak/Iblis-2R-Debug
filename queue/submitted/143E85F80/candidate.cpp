@@ -51,7 +51,7 @@ extern char g_0000000149D2C138[];   // 0x0000000149D2C138
 // iblis: differs only its bytes are used here
 extern int g_000000014A890FD4;   // 0x000000014A890FD4
 D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
-void* sub_000000014033DC20(void*);   // 0x000000014033DC20
+void* c_str(void*);   // 0x000000014033DC20
 int sub_0000000140367E00();   // 0x0000000140367E00
 bool sub_000000014037A490(void*, void*);   // 0x000000014037A490
 void sub_0000000140386E50(void*);   // 0x0000000140386E50
@@ -68,9 +68,7 @@ void* sub_000000014090C7F0(void*);   // 0x000000014090C7F0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_000000014107FCD0();   // 0x000000014107FCD0
 void* sub_00000001410A5710(void*, void*, UNIT*, unsigned char);   // 0x00000001410A5710
-namespace UISystem { 
-bool InFrontEnd();   // 0x000000014158F9C0
-}
+bool sub_000000014158F9C0();   // 0x000000014158F9C0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 void* sub_0000000143C18C30(void*);   // 0x0000000143C18C30
 void sub_0000000143C190A0(Object_143C190A0*, unsigned char);   // 0x0000000143C190A0
@@ -94,7 +92,7 @@ void sub_0000000143E85F80(void* pArg1)
 {
     Object_143E85F80_3* pLocal1 = (Object_143E85F80_3*)GetGlobalInitParams();
     ((Interface_143E85F80*)pArg1)->vf3();
-    unsigned char nLocal2 = !UISystem::InFrontEnd() && !sub_000000014037A490(g_0000000149D2C138, 0) ? false : true;
+    unsigned char nLocal2 = !sub_000000014158F9C0() && !sub_000000014037A490(g_0000000149D2C138, 0) ? false : true;
     sub_0000000143C19740((Object_143C19740*)pArg1, nLocal2);
     if (!nLocal2)
     {
@@ -123,7 +121,7 @@ void sub_0000000143E85F80(void* pArg1)
             sub_00000001410A5710(pLocal7, &pLocal8, (UNIT*)pLocal3, 0);
             if (sub_00000001404B6740(&pLocal8))
             {
-                sub_0000000143E90530(pArg1, sub_000000014033DC20(&((Object_143E85F80*)sub_00000001403888E0(&pLocal8))->n08));
+                sub_0000000143E90530(pArg1, c_str(&((Object_143E85F80*)sub_00000001403888E0(&pLocal8))->n08));
             }
             sub_0000000140386E50(&pLocal8);
         }
