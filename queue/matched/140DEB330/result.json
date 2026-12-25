@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140DEB330",
+ "target": "D2Record_140DEB330::D2Record_140DEB330",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DEB330"
+ ],
+ "imports": {},
+ "source_sha256": "87cf97eadc65d923034ad90b53963aa499a75bb467559e3c2b27969156c36491",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 07:51:46",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 07:54:31"
+}

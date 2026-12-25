@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144A16980",
+ "target": "OnInvitationAdded",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144A16980"
+ ],
+ "imports": {},
+ "source_sha256": "eb906664c32fc5d4878c7f26336f58adcd0c1faa3edcc9afcd4be5de9d9e42af",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 23:43:50",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 07:54:31"
+}

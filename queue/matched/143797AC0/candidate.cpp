@@ -16,7 +16,7 @@ struct Object_143797AC0
 
 extern int g_000000014826FEB8;   // 0x000000014826FEB8
 int sub_0000000141966340(void*);   // 0x0000000141966340
-int sub_00000001432C7A90(int);   // 0x00000001432C7A90
+int bcWin32Result(int);   // 0x00000001432C7A90
 void sub_000000014353F270(void*);   // 0x000000014353F270
 int sub_0000000143798360(void*, void*);   // 0x0000000143798360
 extern "C" __declspec(dllimport) void* FindFirstFileW(void*, void*);
@@ -39,7 +39,7 @@ int sub_0000000143797AC0(Object_143797AC0* pArg1, void* pArg2, void* pArg3)
     pArg1->an258[0] = 0;
     if (pArg1->p250 == (void*)-1)
     {
-        int nLocal5 = sub_00000001432C7A90(GetLastError());
+        int nLocal5 = bcWin32Result(GetLastError());
         return nLocal5;
     }
     return g_000000014826FEB8;

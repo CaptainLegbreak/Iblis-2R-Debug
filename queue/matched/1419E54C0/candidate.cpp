@@ -25,7 +25,7 @@ void* sub_00000001437905E0(void*);   // 0x00000001437905E0
 void sub_0000000143790650(void*);   // 0x0000000143790650
 int sub_0000000143791140(void*, void*, int, int);   // 0x0000000143791140
 void* bcGetFileSize(void*);   // 0x0000000143791470
-int sub_00000001437917F0(void**, void*, int, int*);   // 0x00000001437917F0
+int bcReadFile(void**, void*, int, int*);   // 0x00000001437917F0
 
 // 0x00000001419E54C0
 void sub_00000001419E54C0()
@@ -51,7 +51,7 @@ void sub_00000001419E54C0()
     void* pLocal5 = &g_000000014AF75448->n38;
     sub_0000000140480EA0(pLocal5, (void*)(unsigned long long)nLocal3);
     int nLocal6 = 0;
-    int nLocal7 = sub_00000001437917F0(&pLocal1, sub_000000014033DF70(&g_000000014AF75448->n38), nLocal3, &nLocal6);
+    int nLocal7 = bcReadFile(&pLocal1, sub_000000014033DF70(&g_000000014AF75448->n38), nLocal3, &nLocal6);
     if (!sub_000000014033AD30(&nLocal7))
     {
         sub_0000000143790650(&pLocal1);

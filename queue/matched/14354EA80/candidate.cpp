@@ -36,14 +36,14 @@ struct Object_14354EA80
 void* sub_0000000140A26B90(void*, void*);   // 0x0000000140A26B90
 void sub_0000000140A26BD0(void*);   // 0x0000000140A26BD0
 // iblis: differs a destructor, called for a part of the object
-int sub_00000001410173A0(int, int);   // 0x00000001410173A0
+int bcAlignUp(int, int);   // 0x00000001410173A0
 void* sub_000000014354ED70(void*, int);   // 0x000000014354ED70
 void* sub_000000014354EE60(void*, void*, int);   // 0x000000014354EE60
 
 // 0x000000014354EA80
 void* sub_000000014354EA80(Object_14354EA80* pArg1, int nArg2)
 {
-    unsigned int nLocal1 = sub_00000001410173A0(nArg2, 16);
+    unsigned int nLocal1 = bcAlignUp(nArg2, 16);
     unsigned int nLocal2 = (unsigned int)((unsigned long long)nLocal1 + 16);
     if (nLocal2 < 0x1FFF0)
     {

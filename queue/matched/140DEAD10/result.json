@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140DEAD10",
+ "target": "NarrowCast",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DEAD10",
+  "0x0000000140DEBC00"
+ ],
+ "imports": {},
+ "source_sha256": "1886f3ac6615927345edc881bae2c5675b22cfd95244dbabc0a75dcbe084e85c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 07:51:49",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 07:54:31"
+}

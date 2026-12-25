@@ -31,7 +31,7 @@ struct Object_143790CF0
 };
 
 extern int g_000000014826FEB8;   // 0x000000014826FEB8
-int sub_00000001432C7A90(int);   // 0x00000001432C7A90
+int bcWin32Result(int);   // 0x00000001432C7A90
 void* sub_00000001437929E0(void*, int);   // 0x00000001437929E0
 void* sub_00000001437AA8D0(void*);   // 0x00000001437AA8D0
 extern "C" __declspec(dllimport) int GetFileInformationByHandleEx(void*, int, void*, int);
@@ -43,13 +43,13 @@ int sub_0000000143790CF0(void** pArg1, Object_143790CF0_2* pArg2)
     Object_143790CF0 tLocal1 = {};
     if (!GetFileInformationByHandleEx(*pArg1, 0, &tLocal1, 40))
     {
-        int nLocal2 = sub_00000001432C7A90(GetLastError());
+        int nLocal2 = bcWin32Result(GetLastError());
         return nLocal2;
     }
     Object_143790CF0_1 tLocal3 = {};
     if (!GetFileInformationByHandleEx(*pArg1, 1, &tLocal3, 24))
     {
-        int nLocal4 = sub_00000001432C7A90(GetLastError());
+        int nLocal4 = bcWin32Result(GetLastError());
         return nLocal4;
     }
     pArg2->n00 = 0;

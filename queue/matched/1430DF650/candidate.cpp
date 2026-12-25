@@ -8,7 +8,7 @@ struct Object_1430DF650
     void* _unk0x10[1];
 };
 
-int sub_00000001410173A0(int, int);   // 0x00000001410173A0
+int bcAlignUp(int, int);   // 0x00000001410173A0
 void* sub_0000000142F002A0(void*, void*, unsigned int, int, int);   // 0x0000000142F002A0
 void sub_00000001430DF570(void*, void*);   // 0x00000001430DF570
 void sub_00000001430DF5E0(void*, void*);   // 0x00000001430DF5E0
@@ -17,8 +17,8 @@ void sub_00000001430DF5E0(void*, void*);   // 0x00000001430DF5E0
 void* sub_00000001430DF650(Object_1430DF650* pArg1, void* pArg2, void* pArg3, void* pArg4)
 {
     int nLocal1 = 16;
-    int nLocal2 = sub_00000001410173A0(224, nLocal1);
-    int nLocal3 = nLocal2 + sub_00000001410173A0(416, nLocal1);
+    int nLocal2 = bcAlignUp(224, nLocal1);
+    int nLocal3 = nLocal2 + bcAlignUp(416, nLocal1);
     Object_1430DF650 tLocal4;
     sub_0000000142F002A0(pArg2, &tLocal4, nLocal3, 256, 0);
     void* pLocal5 = tLocal4.p08;

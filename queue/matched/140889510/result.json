@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140889510",
+ "target": "_Memcpy_val_from",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x0000000140884A60",
+  "0x0000000140884A90",
+  "0x0000000140889510"
+ ],
+ "imports": {},
+ "source_sha256": "461cada0a5bd9b3d9a7eb80b56cec1a8e68718e5cbd292be77b204a80754c750",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 23:49:07",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 07:54:31"
+}

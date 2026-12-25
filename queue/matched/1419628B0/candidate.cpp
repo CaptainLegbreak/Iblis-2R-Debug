@@ -38,7 +38,7 @@ extern char g_000000014ADD9BF0[];   // 0x000000014ADD9BF0
 extern Object_1419628B0_3 g_000000014ADD9C10[];   // 0x000000014ADD9C10
 extern int g_000000014ADDB2E0[];   // 0x000000014ADDB2E0
 void sub_0000000140343C30(void*, void*);   // 0x0000000140343C30
-void sub_0000000141964210(void*);   // 0x0000000141964210
+void LogThread(void*);   // 0x0000000141964210
 int sub_000000014378F7B0(void*, void*, void*, int);   // 0x000000014378F7B0
 unsigned long long sub_0000000143794CB0();   // 0x0000000143794CB0
 int sub_0000000143794FC0();   // 0x0000000143794FC0
@@ -50,7 +50,7 @@ void sub_00000001419628B0()
     Object_1419628B0 tLocal1;
     tLocal1.n00 = 0;
     sub_0000000140343C30(g_000000014ADD9BC4, &tLocal1);
-    tLocal1.n10 = sub_000000014378F7B0(g_000000014ADD9BF0, (void*)sub_0000000141964210, nullptr, 0);
+    tLocal1.n10 = sub_000000014378F7B0(g_000000014ADD9BF0, (void*)LogThread, nullptr, 0);
     g_000000014ADD9BC0 = 1;
     tLocal1.p18 = (void*)sub_0000000143794CB0();
     tLocal1.n0C = sub_0000000143794FC0();

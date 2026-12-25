@@ -16,7 +16,7 @@ struct Object_1432C65A0
 int sub_00000001432C71C0(void*, void*, void*);   // 0x00000001432C71C0
 int sub_00000001432C7200(int);   // 0x00000001432C7200
 int sub_00000001432C7210(int, int);   // 0x00000001432C7210
-void sub_0000000143781D40(char const*);   // 0x0000000143781D40
+void bcOutputDebugString(char const*);   // 0x0000000143781D40
 
 // 0x00000001432C65A0
 void sub_00000001432C65A0(Object_1432C65A0* pArg1, int nArg2, void* pArg3, ...)
@@ -28,5 +28,5 @@ void sub_00000001432C65A0(Object_1432C65A0* pArg1, int nArg2, void* pArg3, ...)
     Object_1432C65A0_1 tLocal2;
     sub_00000001432C71C0(&tLocal2, pArg3, pLocal1);
     va_end(pLocal1);
-    sub_0000000143781D40((char const*)(&tLocal2));
+    bcOutputDebugString((char const*)(&tLocal2));
 }

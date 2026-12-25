@@ -10,7 +10,7 @@ struct Object_1437919F0
 };
 
 extern int g_000000014826FEB8;   // 0x000000014826FEB8
-int sub_00000001432C7A90(int);   // 0x00000001432C7A90
+int bcWin32Result(int);   // 0x00000001432C7A90
 extern "C" __declspec(dllimport) int GetLastError();
 extern "C" __declspec(dllimport) int WriteFile(void*, void*, int, void*, void*);
 
@@ -24,7 +24,7 @@ int sub_00000001437919F0(void** pArg1, void* pArg2, int nArg3, unsigned long lon
     if (!WriteFile(*pArg1, pArg2, nArg3, &nLocal2, &tLocal1))
     {
         *pArg5 = 0;
-        int nLocal3 = sub_00000001432C7A90(GetLastError());
+        int nLocal3 = bcWin32Result(GetLastError());
         return nLocal3;
     }
     *pArg5 = nLocal2;

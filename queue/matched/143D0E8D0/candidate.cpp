@@ -26,7 +26,7 @@ void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* sub_000000014033DC20(void*);   // 0x000000014033DC20
 void* sub_00000001403EF270(void*);   // 0x00000001403EF270
 void* sub_000000014376CC50(void*, void*, ...);   // 0x000000014376CC50
-void sub_0000000143781D40(char const*);   // 0x0000000143781D40
+void bcOutputDebugString(char const*);   // 0x0000000143781D40
 void* sub_0000000143D14EA0(void*, void*);   // 0x0000000143D14EA0
 
 // 0x0000000143D0E8D0
@@ -39,7 +39,7 @@ void sub_0000000143D0E8D0(Object_143D0E8D0* pArg1, int nArg2, void* pArg3, void*
     if (nArg2 != 0)
     {
         Buffer tLocal2;
-        sub_0000000143781D40((char const*)sub_000000014033DC20(sub_000000014376CC50(&tLocal2, (void*)"Failed to create BGS session - %u\n", nArg2)));
+        bcOutputDebugString((char const*)sub_000000014033DC20(sub_000000014376CC50(&tLocal2, (void*)"Failed to create BGS session - %u\n", nArg2)));
         FreeBuffer(tLocal2);
         pArg1->n00 = 6;
         return;

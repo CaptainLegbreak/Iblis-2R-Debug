@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C025D0",
+ "target": "D2OptionalArea::D2OptionalArea",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140335550",
+  "0x0000000140C025D0"
+ ],
+ "imports": {},
+ "source_sha256": "65349fa204fe13fa1e670cba33bab3c3fcd326a4bfcc979c5e9ea03bf77784c8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 07:52:13",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 07:54:31"
+}

@@ -6,7 +6,7 @@ struct Object_1434F1B60
     char _unk0x00[0x110];
 };
 
-void* common_fsopen(void*, void*, void*);   // 0x00000001403358A0
+void* SStrCopySafe(void*, void*, void*);   // 0x00000001403358A0
 // iblis: differs the function keeps parameters of other sizes
 void* sub_00000001419E8EB0(void*, void*);   // 0x00000001419E8EB0
 void sub_00000001434F5F50(void*, void*, void*, int);   // 0x00000001434F5F50
@@ -32,7 +32,7 @@ int sub_00000001434F1B60(char* pArg1, int nArg2, Object_1434F1B60* pArg3, void* 
         if (nLocal1 == 0 && nArg2 & 1)
         {
             if (pArg1[0] == 92 || pArg1[0] == 47 || sub_00000001419E8EB0(pArg1, (void*)":\\") || sub_00000001419E8EB0(pArg1, (void*)":/") || sub_00000001419E8EB0(pArg1, (void*)"\\\\"))
-                common_fsopen(pArg3, pArg1, pArg4);
+                SStrCopySafe(pArg3, pArg1, pArg4);
             else
                 sub_00000001434F5F50(pArg1, pArg3, pArg4, 0);
             nLocal1 = sub_00000001437906D0(pArg3);

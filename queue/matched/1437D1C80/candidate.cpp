@@ -9,8 +9,8 @@ struct Object_1437D1C80
 };
 
 extern int g_000000014826FEB8;   // 0x000000014826FEB8
-int sub_00000001432C7A90(int);   // 0x00000001432C7A90
-int sub_00000001437C57A0(int);   // 0x00000001437C57A0
+int bcWin32Result(int);   // 0x00000001432C7A90
+int bcInternalResult(int);   // 0x00000001437C57A0
 extern "C" __declspec(dllimport) int GetLastError();
 extern "C" __declspec(dllimport) int VirtualProtect(void*, void*, int, void*);
 
@@ -19,7 +19,7 @@ int sub_00000001437D1C80(Object_1437D1C80* pArg1, int nArg2)
 {
     if (pArg1->n00 == 0)
     {
-        int nLocal1 = sub_00000001437C57A0(2);
+        int nLocal1 = bcInternalResult(2);
         return nLocal1;
     }
     long long nLocal2 = pArg1->n00 - pArg1->n10;
@@ -28,7 +28,7 @@ int sub_00000001437D1C80(Object_1437D1C80* pArg1, int nArg2)
     int nLocal5;
     if (!VirtualProtect((void*)nLocal2, (void*)nLocal3, nLocal4, &nLocal5))
     {
-        int nLocal6 = sub_00000001432C7A90(GetLastError());
+        int nLocal6 = bcWin32Result(GetLastError());
         return nLocal6;
     }
     return g_000000014826FEB8;

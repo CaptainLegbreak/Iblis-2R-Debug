@@ -7,7 +7,7 @@ struct Object_143CCB190
 };
 
 void* sub_0000000140419150(void*, void*);   // 0x0000000140419150
-void* sub_000000014041FFC0(void*);   // 0x000000014041FFC0
+void* bcToSeconds(void*);   // 0x000000014041FFC0
 void* sub_0000000143CC7A00(void*, void*);   // 0x0000000143CC7A00
 bool sub_0000000143CC96B0(void*, void*);   // 0x0000000143CC96B0
 bool sub_0000000143CC9750(void*, void*);   // 0x0000000143CC9750
@@ -25,7 +25,7 @@ bool sub_0000000143CCB190(void* pArg1)
     void* pLocal5;
     void* pLocal6 = *(void**)sub_0000000143CC7A00(pArg1, &pLocal5);
     void* pLocal7 = sub_0000000140419150(pLocal6, pLocal4);
-    unsigned long long nLocal8 = (unsigned long long)sub_000000014041FFC0(pLocal7);
+    unsigned long long nLocal8 = (unsigned long long)bcToSeconds(pLocal7);
     if ((long long)nLocal8 < 0)
         return false;
     unsigned long long nLocal9 = nLocal8;

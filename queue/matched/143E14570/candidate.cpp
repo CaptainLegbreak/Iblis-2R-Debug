@@ -1,4 +1,4 @@
-void sub_0000000143781D40(const char* szText);   // 0x0000000143781D40
+void bcOutputDebugString(const char* szText);   // 0x0000000143781D40
 
 struct sub_0000000143E14570_Object
 {
@@ -12,6 +12,6 @@ struct sub_0000000143E14570_Object
 void sub_0000000143E14570(sub_0000000143E14570_Object* pObject, void* pData, void* pArg)
 {
     pObject->nState = 1;
-    sub_0000000143781D40((const char*)pArg);
+    bcOutputDebugString((const char*)pArg);
     pObject->pData = pData;
 }

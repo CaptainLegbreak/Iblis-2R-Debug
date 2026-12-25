@@ -19,7 +19,7 @@ bool sub_000000014036B040();   // 0x000000014036B040
 void sub_00000001404035E0(int, unsigned char);   // 0x00000001404035E0
 D2ClientEntryStrc* sub_0000000140510ED0(int);   // 0x0000000140510ED0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void* sub_0000000140A8CB10(unsigned char, int, int, int);   // 0x0000000140A8CB10
 void Update(Owner_00000001413418C0*);   // 0x00000001415B02A0
 void sub_0000000143F84830(void*);   // 0x0000000143F84830
@@ -33,7 +33,7 @@ void sub_0000000143F83D50(Owner_00000001413418C0* pArg1)
     UNIT* pLocal1 = (UNIT*)sub_0000000143F849E0(pArg1);
     if (pLocal1)
     {
-        unsigned char nLocal2 = UNITS_GetDataSet((UNIT const*)pLocal1);
+        unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pLocal1);
         void* pLocal3 = nullptr;
         D2ClientEntryStrc* pLocal4 = sub_0000000140510ED0(pLocal1->n08);
         if (pLocal4)

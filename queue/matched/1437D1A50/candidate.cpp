@@ -10,7 +10,7 @@ struct Object_1437D1A50
     void* p20;                              // 0x20
 };
 
-int sub_00000001432C7A90(int);   // 0x00000001432C7A90
+int bcWin32Result(int);   // 0x00000001432C7A90
 extern "C" __declspec(dllimport) int CloseHandle(void*);
 extern "C" __declspec(dllimport) int GetLastError();
 extern "C" __declspec(dllimport) int UnmapViewOfFile(void*);
@@ -31,6 +31,6 @@ int sub_00000001437D1A50(void* pArg1)
     ((Object_1437D1A50*)pArg1)->n10 = 0;
     ((Object_1437D1A50*)pArg1)->p18 = nullptr;
     ((Object_1437D1A50*)pArg1)->p20 = (void*)-1;
-    int nLocal3 = sub_00000001432C7A90(nLocal1);
+    int nLocal3 = bcWin32Result(nLocal1);
     return nLocal3;
 }
