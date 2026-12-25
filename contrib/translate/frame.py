@@ -53,6 +53,7 @@ def _solve(S, end, cookie, dense, alone=()):
             if room - hi >= pad: cost += .6   # a hole: something the reader didn't see
             if not one: cost += (.25 if s.addr or s.big else 1.6) + .02 * (j - i) + (.4 if not s.big and all(x.z == s.z and not x.addr for x in S[i:j]) and not s.addr else 0)
             if one and s.z and s.addr and lo > s.z: cost += .5
+            if s.big and need > s.big: cost += .5   # known to end before the others begin
             if align(lo) > low(s.o): 
                 a = low(s.o)
                 if a >= 4: cost += 3

@@ -266,7 +266,7 @@ class Writer:
         if o == 'ld': return s.load(n)[1]
         if o == 'assign': return s.ty(n.a[0])
         if o == 'valcopy': return s.valtype(n)
-        if o in ('ilist', 'byval', 'empty', 'ref', 'tmp', 'agg'): return 'void*'
+        if o in ('ilist', 'byval', 'empty', 'ref', 'tmp', 'agg', 'listend'): return 'void*'
         if o == 'call': return s.calltype(n)
         if o in ('ao', 'lea', 'fn', 'first', 'base2'): return 'void*'
         if o in ('cmp', '!', '&&', '||', 'comma'): return 'bool'
@@ -754,6 +754,7 @@ class Writer:
             if d or key[0] != 'v' or s.obj[key[1]][0] != 'st': raise Bail('base of something else')
             s.ev(key, 8); st = s.struct(('loc', key[1])); st.size = s.obj[key[1]][1]; st.used = True; st.based = True
             return s.cast('&(%s_Base2&)%s' % (st.name, s.full(key)), 13, st.name + '_Base2*', want or 'void*', prec)
+        if o == 'listend': s.incl.add('initializer_list'); return s.cast('std::%s(list%X)' % (n.d[1], n.d[0]), 15, 'const void*', want or 'void*', prec)
         if o == 'ilist': t, L = s.ilist(n); return 'std::initializer_list<%s>{ %s }' % (t, ', '.join(L))
         if o == 'empty': s.empties = True; return (want if want and want.startswith('Empty_') else 'Empty') + n.d
         if o == 'byval': c, ps = s.boxed(n); return '%s(%s)' % (c, ', '.join(s.ex(x, p, 1) for x, p in zip(n.a[1:], ps)))
@@ -1173,6 +1174,7 @@ class Writer:
             K = s.thrownby.setdefault(own[0], {}); K.setdefault(tuple(ps), c.a[0].d + s.B); return 'throw %s(%s);' % (own[0], ', '.join(s.ex(x, p, 1) for x, p in zip(a, ps)))
         if o == 'brk': s.incl.add('intrin.h'); return '(__debugbreak(), 0);' if n.d == 'zero' else '__debugbreak();'
         if o == 'assert': return s.asserted(n)
+        if o == 'listvar': t, L = s.ilist(n.a[0]); s.incl.add('initializer_list'); return 'std::initializer_list<%s>&& list%X = { %s };' % (t, n.d, ', '.join(L))
         if o == 'zero' and n.d == 'member' and s.first and n.a[0].op == 'ld' and slotted(n.a[0]) and s.var(n.a[0].a[0].d) == (('p', 0), 0) and n.a[2].op == 'c' and s.info['self'][0].split('::')[-1].startswith('sub_') and '::' not in s.info['self'][0]:
             # the first member is set up by the constructor's own list: `X::X() : m() {}`
             s.ctor = n.a[2].d; s.ptr(n.a[0]); return ''
