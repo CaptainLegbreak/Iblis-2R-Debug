@@ -42,7 +42,7 @@ struct sub_00000001433997B0_Guard
 void* sub_0000000140A26B90(void*, void*);   // 0x0000000140A26B90
 int sub_0000000143619650(Object_143619650*, int);   // 0x0000000143619650
 int sub_0000000143619C10(Object_143619C10_1*, int, void*, unsigned char, void*, void*);   // 0x0000000143619C10
-bool sub_000000014361ACB0(void*, int);   // 0x000000014361ACB0
+unsigned char sub_000000014361ACB0(void*, int);   // 0x000000014361ACB0
 int sub_000000014361AE20(Object_14361AE20*, unsigned char);   // 0x000000014361AE20
 void sub_000000014361E390(void*, void*);   // 0x000000014361E390
 void* sub_000000014361ECE0(void*, void*);   // 0x000000014361ECE0
@@ -60,8 +60,8 @@ int sub_0000000143616D30(Object_143616D30* pArg1, Object_143616D30_4* pArg2, uns
     {
         return 11;
     }
-    void* pLocal2;
     Object_143616D30_1 tLocal1;
+    void* pLocal2;
     sub_000000014361E390(&tLocal1, sub_000000014361ECE0(&pLocal2, pArg1));
     unsigned int nLocal3 = sub_000000014361AE20((Object_14361AE20*)pArg2, nArg3);
     void* pLocal4;
