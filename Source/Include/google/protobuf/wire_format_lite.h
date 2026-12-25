@@ -167,7 +167,7 @@ class LIBPROTOBUF_EXPORT WireFormatLite {
   // positioned immediately after the tag. Skipped values are recorded to a
   // CodedOutputStream.
   static bool SkipField(io::CodedInputStream* input, uint32 tag,
-                        io::CodedOutputStream* output);
+                        io::CodedOutputStream* output);   // 0x00000001456E0720
 
   // Reads and ignores a message from the input.  Skipped values are simply
   // discarded, not recorded anywhere.  See WireFormat::SkipMessage() for a
@@ -356,14 +356,14 @@ class LIBPROTOBUF_EXPORT WireFormatLite {
   static void WriteEnum    (field_number,    int value, output);   // 0x00000001456E0F90
 
   static void WriteString(field_number, const string& value, output);   // 0x00000001456E0FD0
-  static void WriteBytes (field_number, const string& value, output);
+  static void WriteBytes (field_number, const string& value, output);   // 0x00000001456E10E0
   static void WriteStringMaybeAliased(field_number, const string& value, output);   // 0x00000001456E11F0
   static void WriteBytesMaybeAliased(field_number, const string& value, output);   // 0x00000001456E1330
 
   static void WriteGroup(
     field_number, const MessageLite& value, output);
   static void WriteMessage(
-    field_number, const MessageLite& value, output);
+    field_number, const MessageLite& value, output);   // 0x00000001456E14E0
   // Like above, but these will check if the output stream has enough
   // space to write directly to a flat array.
   static void WriteGroupMaybeToArray(

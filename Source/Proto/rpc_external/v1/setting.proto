@@ -1,0 +1,16 @@
+// Written back from the program: its lite messages carry no descriptor, so the numbers, types, labels, order and package are
+// what its parsers and writers do, and the field names (and the enums' values' names) are ours. The messages' and enums' names are Blizzard's.
+package classic.protocol.v1.setting;
+
+import "rpc_external/header.proto";
+option optimize_for = LITE_RUNTIME;
+
+message PushSettingRequest {
+  required string field1 = 1;
+  required string field2 = 2;
+}
+
+message ApplySettingRequest {
+  required string field1 = 1;
+  required string field2 = 2;
+}

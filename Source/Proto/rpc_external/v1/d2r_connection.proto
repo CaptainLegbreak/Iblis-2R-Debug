@@ -1,0 +1,132 @@
+// Written back from the program: its lite messages carry no descriptor, so the numbers, types, labels, order and package are
+// what its parsers and writers do, and the field names (and the enums' values' names) are ours. The messages' and enums' names are Blizzard's.
+package classic.protocol.v1.d2r_connection;
+
+import "rpc_external/header.proto";
+import "rpc_external/v1/game_version.proto";
+option optimize_for = LITE_RUNTIME;
+
+message OfflineCookie {
+  optional string field1 = 1;
+  optional bytes field2 = 2;
+  optional bytes field3 = 3;
+  optional uint32 field4 = 4;
+}
+
+message OfflineCookies {
+  repeated .classic.protocol.v1.d2r_connection.OfflineCookie field5 = 5;
+}
+
+message AuroraAccountInfo {
+  optional uint64 field1 = 1;
+  optional uint64 field2 = 2;
+  optional uint64 field3 = 3;
+  optional uint64 field4 = 4;
+}
+
+message SessionInfo {
+  optional bytes field1 = 1;
+  optional uint32 field2 = 2;
+  optional uint32 field3 = 3;
+  optional uint32 field4 = 4;
+  optional string field5 = 5;
+  optional .classic.protocol.v1.d2r_connection.AuroraAccountInfo field6 = 6;
+  optional int32 field7 = 7;
+  optional int32 field8 = 8;
+}
+
+message AuthSessionRequest {
+  optional bytes field1 = 1;
+  optional .classic.protocol.v1.d2r_connection.SessionInfo field2 = 2;
+  optional uint32 field3 = 3;
+  optional string field4 = 4;
+  optional string field5 = 5;
+  optional uint32 field6 = 6;
+  optional uint32 field7 = 7;
+  optional bool field8 = 8;
+  repeated bytes field9 = 9;
+  optional bytes field10 = 10;
+  optional string field11 = 11;
+  optional string field12 = 12;
+  optional string field13 = 13;
+}
+
+message OnlineStats {
+  optional uint32 field1 = 1;
+  optional uint32 field2 = 2;
+  optional uint64 field3 = 3;
+}
+
+message UnackedConsumable {
+  optional int32 field1 = 1;
+  optional string field2 = 2;
+}
+
+message FlagInfo {
+  optional string field1 = 1;
+  optional uint64 field2 = 2;
+}
+
+message AuthSessionResponse {
+  repeated string field1 = 1;
+  optional string field3 = 3;
+  optional uint32 field4 = 4;
+  optional uint64 field5 = 5;
+  optional uint64 field6 = 6;
+  optional .classic.protocol.v1.d2r_connection.OnlineStats field7 = 7;
+  optional uint32 field8 = 8;
+  optional string field9 = 9;
+  optional uint32 field10 = 10;
+  optional uint32 field11 = 11;
+  repeated .classic.protocol.v1.d2r_connection.UnackedConsumable field12 = 12;
+  repeated .classic.protocol.v1.d2r_connection.FlagInfo field13 = 13;
+}
+
+message SessionUpdateRequest {
+  optional bytes field1 = 1;
+  optional .classic.protocol.v1.d2r_connection.AuthSessionResponse field2 = 2;
+}
+
+message CookieUpdateRequest {
+  optional .classic.protocol.v1.d2r_connection.OfflineCookie field1 = 1;
+}
+
+message SessionDestroyedRequest {
+  optional uint32 field1 = 1;
+}
+
+message ClientPing {
+  optional uint32 field1 = 1;
+}
+
+message ServerPingRequest {
+  optional uint32 field1 = 1;
+}
+
+message ServerPingResponse {
+  optional uint32 field1 = 1;
+}
+
+message ConsoleEntitlementRequest {
+  repeated string field1 = 1;
+  optional string field2 = 2;
+  optional string field3 = 3;
+}
+
+message ConsoleEntitlementResponse {
+  repeated string field1 = 1;
+}
+
+message LoginRequest {
+  repeated bytes field1 = 1;
+  optional uint32 field2 = 2;
+  optional string field3 = 3;
+  optional uint32 field4 = 4;
+}
+
+message LoginResponse {
+  optional string field1 = 1;
+  optional string field2 = 2;
+  optional bool field3 = 3;
+  optional .classic.protocol.v1.game_version.GameUpdateRequest field4 = 4;
+}

@@ -621,11 +621,11 @@ class LIBPROTOBUF_EXPORT CodedInputStream {
 class LIBPROTOBUF_EXPORT CodedOutputStream {
  public:
   // Create an CodedOutputStream that writes to the given ZeroCopyOutputStream.
-  explicit CodedOutputStream(ZeroCopyOutputStream* output);
+  explicit CodedOutputStream(ZeroCopyOutputStream* output);   // 0x00000001456DE6A0
 
   // Destroy the CodedOutputStream and position the underlying
   // ZeroCopyOutputStream immediately after the last byte written.
-  ~CodedOutputStream();
+  ~CodedOutputStream();   // 0x00000001456DE720
 
   // Skips a number of bytes, leaving the bytes unmodified in the underlying
   // buffer.  Returns false if an underlying write error occurs.  This is

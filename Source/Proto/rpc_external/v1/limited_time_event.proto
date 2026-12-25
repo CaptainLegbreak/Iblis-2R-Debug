@@ -1,0 +1,14 @@
+// Written back from the program: its lite messages carry no descriptor, so the numbers, types, labels, order and package are
+// what its parsers and writers do, and the field names (and the enums' values' names) are ours. The messages' and enums' names are Blizzard's.
+package classic.protocol.external.v1.limited_time_event;
+
+import "rpc_external/header.proto";
+import "rpc_external/v1/limited_time_event_common.proto";
+option optimize_for = LITE_RUNTIME;
+
+message SetLimitedTimeEventStatusRequest {
+  optional .classic.protocol.common_client.v1.limited_time_event.LimitedTimeEventStatus field1 = 1;
+}
+
+message SetLimitedTimeEventStatusResponse {
+}

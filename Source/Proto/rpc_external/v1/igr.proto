@@ -1,0 +1,15 @@
+// Written back from the program: its lite messages carry no descriptor, so the numbers, types, labels, order and package are
+// what its parsers and writers do, and the field names (and the enums' values' names) are ours. The messages' and enums' names are Blizzard's.
+package classic.protocol.v1.igr;
+
+option optimize_for = LITE_RUNTIME;
+
+message CreateAuroraAccountRequest {
+  required string field1 = 1;
+  required string field2 = 2;
+  required string field3 = 3;
+}
+
+message CreateAuroraAccountResponse {
+  optional string field1 = 1;
+}

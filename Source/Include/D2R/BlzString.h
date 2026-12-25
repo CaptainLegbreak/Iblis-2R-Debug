@@ -9,6 +9,12 @@ struct IAllocator_415AEB00 : IAllocator {};                 // the name the veri
 IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x00000001436E8960
 
 
+// The allocator a string is given: it has no members.
+struct StringAllocator
+{
+    StringAllocator();   // 0x0000000140335370
+};
+
 struct String_1400357E0
 {
     char* pData;                    // 0x00
@@ -33,9 +39,10 @@ struct String_1400357E0
     String_1400357E0& assign(const char* pText, unsigned long long nLength);   // 0x00000001403620E0
     String_1400357E0& assign(const char* pText);   // 0x00000001403620A0
     String_1400357E0& assign(const String_1400357E0& tOther);   // 0x0000000140362050
-    String_1400357E0& append(const char* pText, unsigned long long nLength);   // 0x000000014069E5D0
+    String_1400357E0& append(const char* pText, unsigned long long nLength);   // 0x000000014033D920
+    String_1400357E0& append(const String_1400357E0& tOther);   // 0x00000001403C2910
     String_1400357E0(const char* pText, unsigned long long nLength);
-    String_1400357E0(const char* pText);
+    String_1400357E0(const char* pText, const StringAllocator& tAllocator = StringAllocator());   // 0x00000001403353E0
     ~String_1400357E0();   // 0x0000000140335510
     String_1400357E0& operator=(const String_1400357E0& tOther);   // 0x00000001403BFE60
     String_1400357E0& operator=(const char* pText);   // 0x0000000140387B90

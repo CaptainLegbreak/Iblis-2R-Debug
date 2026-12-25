@@ -32,6 +32,9 @@
 //
 // Contains basic types and utilities used by the rest of the library.
 
+#ifndef GOOGLE_PROTOBUF_NO_RTTI
+#define GOOGLE_PROTOBUF_NO_RTTI   // Blizzard builds without RTTI: down_cast checks nothing
+#endif
 #ifndef GOOGLE_PROTOBUF_COMMON_H__
 #define GOOGLE_PROTOBUF_COMMON_H__
 
@@ -142,7 +145,7 @@ static const int kMinHeaderVersionForProtoc = 2006000;
 // Verifies that the headers and libraries are compatible.  Use the macro
 // below to call this.
 void LIBPROTOBUF_EXPORT VerifyVersion(int headerVersion, int minLibraryVersion,
-                                      const char* filename);
+                                      const char* filename);   // 0x0000000143BC4DA0
 
 // Converts a numeric version number to a string.
 std::string LIBPROTOBUF_EXPORT VersionString(int version);
@@ -1203,7 +1206,11 @@ LIBPROTOBUF_EXPORT void ShutdownProtobufLibrary();
 namespace internal {
 
 // Register a function to be called when ShutdownProtocolBuffers() is called.
-LIBPROTOBUF_EXPORT void OnShutdown(void (*func)());
+LIBPROTOBUF_EXPORT void OnShutdown(void (*func)());   // 0x0000000143BC5D80
+
+// Blizzard's: generated files check that they are set up while the library starts (0x0000000145377B50 and every other AddDesc).
+bool IsStartupProtobufLibraryStarted();   // 0x0000000143BC5BD0
+bool IsStartupProtobufLibraryComplete();   // 0x0000000143BC5BE0
 
 }  // namespace internal
 
