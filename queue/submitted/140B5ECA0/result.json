@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B5ECA0",
+ "target": "DRLGMAZE_RollAct_1_2_3_BasicPresets",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B5ECA0"
+ ],
+ "imports": {},
+ "source_sha256": "8bb5dcac0b833d0f0eed2366ed144d29249aa5ea391749f0b7b8bae4e6e4ab67",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:31:33",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
