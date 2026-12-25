@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-25 06:51:20Z",
+  "reason": "meta_node<void>::resolve: the instantiation is not found under its name; the text is as in 0x14109C850 with void"
+ }
+]
