@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140756AA0",
+ "target": "CorrectAmountOfManaUsed",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140756AA0"
+ ],
+ "imports": {},
+ "source_sha256": "259e0b15f54194b88708535ea734a5d528948d632a54d594773310fca238c809",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 23:20:59",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 2,
+ "history": []
+}
