@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145A32960",
+ "target": "Blizzard::Telemetry::Standard::Network::UdpQualitySample::SharedDtor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403357B0",
+  "0x0000000145A32960"
+ ],
+ "imports": {},
+ "source_sha256": "ea0f0573c6b7ade658b69b1f177fb4e48f4b16cc4cabdf5d7bbd8f871d5b155d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:38:43",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
