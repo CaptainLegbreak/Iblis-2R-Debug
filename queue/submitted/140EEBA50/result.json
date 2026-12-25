@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EEBA50",
+ "target": "AITHINK_Fn103_InvisoPet",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EEBA50"
+ ],
+ "imports": {},
+ "source_sha256": "4cd94fcb8e263ebe8988f4f5b77a8d291b0a22226bac92ec8c28fd9ea97fd79c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 07:16:52",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

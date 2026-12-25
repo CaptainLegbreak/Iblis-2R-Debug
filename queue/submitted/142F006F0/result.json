@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142F006F0",
+ "target": "AllocPage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142F006F0",
+  "0x0000000142F017C0",
+  "0x0000000142F01A50"
+ ],
+ "imports": {},
+ "source_sha256": "10a2eb521f8bd0ab6c5ddcf977b02a325d3e6dba55779fed12e1608e72ae4e02",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 15:16:25",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 2,
+ "history": []
+}

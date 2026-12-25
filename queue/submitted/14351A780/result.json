@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014351A780",
+ "target": "Class_14351A780::Class_14351A780",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014351A780",
+  "0x0000000145B4D8CD"
+ ],
+ "imports": {},
+ "source_sha256": "4d622f883c62e80e4ecc75234fddb81c73e1286993f0c4b8ce080a2b53d4f411",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:16:56",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

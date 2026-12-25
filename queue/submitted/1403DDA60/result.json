@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403DDA60",
+ "target": "Peek_1403DDA60",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403DDA60"
+ ],
+ "imports": {},
+ "source_sha256": "1003d23e563bd3d2c60399fee492a10d84b84c0f4c807828ca8876998c7d5016",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:12:52",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

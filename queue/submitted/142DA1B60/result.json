@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142DA1B60",
+ "target": "SubmitDrawCalls_142DA1B60",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142DA1B60"
+ ],
+ "imports": {},
+ "source_sha256": "5ed4066ae95db4087c2aa3eb98564e417528beb110c4b79c6edf554002ab03ad",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 15:13:45",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 2,
+ "history": []
+}

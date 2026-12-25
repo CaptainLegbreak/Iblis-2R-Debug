@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EACAB0",
+ "target": "ACT2Q6_Callback08_MonsterKilled",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EACAB0"
+ ],
+ "imports": {},
+ "source_sha256": "bd43de162fb3960f0f9197deee983368da0256d021d877ec6eed55846437c105",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:13:16",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 2,
+ "history": []
+}

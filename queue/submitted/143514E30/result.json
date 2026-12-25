@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143514E30",
+ "target": "DecodeOne",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143514E30"
+ ],
+ "imports": {},
+ "source_sha256": "013aa2b9db0f3f1f229e72b9a6b0fc3c3333e739d4989390f405ca629669c7b3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:16:54",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

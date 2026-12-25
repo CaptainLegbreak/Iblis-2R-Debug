@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014315E430",
+ "target": "Destroy_14315E430",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014315E430"
+ ],
+ "imports": {},
+ "source_sha256": "ae7609b0dd0a5a9ad068d9624003cfed60d1d4fe30dc378a56dcb5cc1c2afba0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:16:36",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 2,
+ "history": []
+}
