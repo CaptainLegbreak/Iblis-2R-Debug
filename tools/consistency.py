@@ -412,9 +412,18 @@ def member_names():
     return _MEMBER_NAMES['rows']
 
 
+_MEMBERS = {}
+
+
 def members():
+    """build/members.json, read again only when it changed."""
+    p = os.path.join(ROOT, 'build', 'members.json')
     try:
-        return json.load(open(os.path.join(ROOT, 'build', 'members.json')))
+        st = os.stat(p)
+        key = (st.st_mtime_ns, st.st_size)
+        if _MEMBERS.get('key') != key:
+            _MEMBERS.update(key=key, table=json.load(open(p)))
+        return _MEMBERS['table']
     except (OSError, ValueError):
         return {}
 
