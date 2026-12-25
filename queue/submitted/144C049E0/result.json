@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C049E0",
+ "target": "sub_0000000144C049E0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144C049E0"
+ ],
+ "imports": {},
+ "source_sha256": "44b9be755f996715671a1f3c7ef28b52677db217e88e21b569d9e87a60cbb8ed",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:47:17",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "2026-12-25 02:14:55Z",
+   "released": "2026-12-25 02:15:22Z",
+   "reason": "bytes EQUAL: protoc's own MergeFrom from Source/Proto. submit.py refuses it only because the message's other MergeFrom overload is already verified and tools/consistency.py compares names without parameter types. The source needs no change; it can be submitted as it is once the check knows overloads.",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  }
+ ]
+}
