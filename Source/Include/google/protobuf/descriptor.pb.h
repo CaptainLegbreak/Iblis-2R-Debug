@@ -1520,7 +1520,7 @@ class LIBPROTOBUF_EXPORT FileOptions : public ::google::protobuf::Message {
   }
 
   static const ::google::protobuf::Descriptor* descriptor();
-  static const FileOptions& default_instance();
+  static const FileOptions& default_instance();   // 0x0000000145737920
 
   void Swap(FileOptions* other);
 
@@ -1755,7 +1755,7 @@ class LIBPROTOBUF_EXPORT MessageOptions : public ::google::protobuf::Message {
   }
 
   static const ::google::protobuf::Descriptor* descriptor();
-  static const MessageOptions& default_instance();
+  static const MessageOptions& default_instance();   // 0x00000001457398D0
 
   void Swap(MessageOptions* other);
 
@@ -1870,7 +1870,7 @@ class LIBPROTOBUF_EXPORT FieldOptions : public ::google::protobuf::Message {
   }
 
   static const ::google::protobuf::Descriptor* descriptor();
-  static const FieldOptions& default_instance();
+  static const FieldOptions& default_instance();   // 0x000000014573A8A0
 
   void Swap(FieldOptions* other);
 
@@ -2245,7 +2245,7 @@ class LIBPROTOBUF_EXPORT ServiceOptions : public ::google::protobuf::Message {
   }
 
   static const ::google::protobuf::Descriptor* descriptor();
-  static const ServiceOptions& default_instance();
+  static const ServiceOptions& default_instance();   // 0x000000014573DA30
 
   void Swap(ServiceOptions* other);
 
@@ -2340,7 +2340,7 @@ class LIBPROTOBUF_EXPORT MethodOptions : public ::google::protobuf::Message {
   }
 
   static const ::google::protobuf::Descriptor* descriptor();
-  static const MethodOptions& default_instance();
+  static const MethodOptions& default_instance();   // 0x000000014573E760
 
   void Swap(MethodOptions* other);
 

@@ -174,7 +174,7 @@ class LIBPROTOBUF_EXPORT ExtensionSet {
   static void RegisterMessageExtension(const MessageLite* containing_type,
                                        int number, FieldType type,
                                        bool is_repeated, bool is_packed,
-                                       const MessageLite* prototype);
+                                       const MessageLite* prototype);   // 0x0000000145710900
 
   // =================================================================
 
