@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144EFCA50",
+ "target": "bgs::protocol::UnsignedIntRange::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144EFCA50",
+  "0x0000000144EFF3A0",
+  "0x0000000144EFF490",
+  "0x0000000144EFF520",
+  "0x0000000144EFF580",
+  "0x0000000144EFF5E0",
+  "0x0000000144EFF6B0",
+  "0x0000000144EFF770",
+  "0x0000000144EFF830",
+  "0x0000000144EFF8F0",
+  "0x0000000144EFF970"
+ ],
+ "imports": {},
+ "source_sha256": "6af21dd56496724acab05e3553f45450cdf3b52c88ccd5c5e2294cbf5dc04cba",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:12:02",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

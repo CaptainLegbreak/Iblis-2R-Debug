@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144EFE030",
+ "target": "bgs::protocol::FloatRange::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144EFE030",
+  "0x0000000144EFF300",
+  "0x0000000144EFF3F0",
+  "0x0000000144EFF4E0",
+  "0x0000000144EFF540",
+  "0x0000000144EFF5A0",
+  "0x0000000144EFF630",
+  "0x0000000144EFF6F0",
+  "0x0000000144EFF7B0",
+  "0x0000000144EFF870",
+  "0x0000000144EFF930"
+ ],
+ "imports": {},
+ "source_sha256": "6846a5d2d2b2d27ce2f56922eca35486f0a498fb5c2c17ba14446546336d4dac",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:11:58",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
