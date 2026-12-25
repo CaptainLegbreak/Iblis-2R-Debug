@@ -148,7 +148,7 @@ class LogonOptions : public ::google::protobuf::Message {
   inline void set_email(const ::google::protobuf::string& value);
   inline void set_email(const char* value);
   inline void set_email(const char* value, size_t size);
-  inline ::google::protobuf::string* mutable_email();
+  ::google::protobuf::string* mutable_email();
   inline ::google::protobuf::string* release_email();
   inline void set_allocated_email(::google::protobuf::string* email);
 
@@ -740,6 +740,7 @@ inline void LogonOptions::set_email(const char* value, size_t size) {
   additional_id_.email_->assign(
       reinterpret_cast<const char*>(value), size);
 }
+#ifndef IBLIS_KEPT_LogonOptions_mutable_email
 inline ::google::protobuf::string* LogonOptions::mutable_email() {
   if (!has_email()) {
     clear_additional_id();
@@ -748,6 +749,7 @@ inline ::google::protobuf::string* LogonOptions::mutable_email() {
   }
   return additional_id_.email_;
 }
+#endif
 inline ::google::protobuf::string* LogonOptions::release_email() {
   if (has_email()) {
     clear_has_additional_id();
