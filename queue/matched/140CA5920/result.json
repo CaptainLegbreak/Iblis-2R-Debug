@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CA5920",
+ "target": "MONSTERSPAWN_SetupBossMods",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CA5920"
+ ],
+ "imports": {},
+ "source_sha256": "6b2fd7228662da49d334a1169bc1b6d565df6ef4ab8bc87b23b732a18264097f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 14:07:50",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 14:09:30"
+}

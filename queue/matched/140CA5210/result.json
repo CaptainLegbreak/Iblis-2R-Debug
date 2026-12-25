@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CA5210",
+ "target": "MONSTERSPAWN_EquipAncientBarbarians",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CA5210"
+ ],
+ "imports": {},
+ "source_sha256": "92bfc95c2292736f15dda3db639891672214bd098f59be00200c92a9e3134363",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 14:08:14",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 14:09:30"
+}

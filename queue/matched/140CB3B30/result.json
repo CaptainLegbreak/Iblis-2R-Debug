@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CB3B30",
+ "target": "MONSTERUNIQUE_CastSuicideExplodeMissile",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CB3B30"
+ ],
+ "imports": {},
+ "source_sha256": "3f7e36e7a942efaa8c5a601d3a2fc89cc2f1062ee4121f4db8b4e8dc3c8ab892",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 14:08:20",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 14:09:30"
+}

@@ -9,5 +9,15 @@
   "distance": 17,
   "last_problem": "AITHINK_BaalThroneSetAiParamFlag: 17 byte(s) differ, first at +0x44: ours 48 8b 44 24 20 48 8b 00 / original 8b 44 24 28 f7 d0 48 8b",
   "best": true
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 14:08:02Z",
+  "released": "2026-12-25 14:10:38Z",
+  "reason": "retry with local mask: best source 127 bytes vs 119; local mask spills to [rsp+8] and shifts nResult to [rsp+0xc]; first diff at +0x24 instead of matching; original clear branch has rhs mask in register eax then field ecx and and ecx,eax; family: result-used compound on double-indirection member emits lvalue-first complex template in this compiler; release for good",
+  "compiles": 5,
+  "distance": 17,
+  "last_problem": "AITHINK_BaalThroneSetAiParamFlag: ours is 127 bytes, the original is 119"
  }
 ]

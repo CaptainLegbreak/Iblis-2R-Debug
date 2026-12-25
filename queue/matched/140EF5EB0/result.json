@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EF5EB0",
+ "target": "AITHINK_ShadowWarriorCheckUseSkill",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EF5EB0"
+ ],
+ "imports": {},
+ "source_sha256": "9d609558755ced239ee09349ff25fe48588e0b73c223581d82073451d6d05a0f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 14:00:20",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 14:09:30"
+}
