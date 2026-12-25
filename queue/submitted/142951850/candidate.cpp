@@ -1,0 +1,10 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+
+bool sub_0000000142951C90(void*, int, void*, float, void*, void*, void*, float);   // 0x0000000142951C90
+
+// 0x0000000142951850
+bool sub_0000000142951850(void* pArg1, void* pArg2, float fArg3, int nArg4, void* pArg5, void* pArg6)
+{
+    return sub_0000000142951C90(pArg1, 4, pArg2, fArg3, &nArg4, &pArg5, pArg6, 1.0f);
+}
