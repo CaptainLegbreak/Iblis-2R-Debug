@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145209470",
+ "target": "DelListener",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145209470"
+ ],
+ "imports": {},
+ "source_sha256": "ecabc96f172ced017da623a1186b6aea09f18efaeb5c50130fe3d6855765c229",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:16:56",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A425A0",
+ "target": "ITEMS_GetItemTypeFromItemId",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A425A0",
+  "0x0000000140A62500"
+ ],
+ "imports": {},
+ "source_sha256": "e012ba1d337aa0d166f488f277cd4326808a337a00b43c2873732a71394f6c84",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:16:41",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
