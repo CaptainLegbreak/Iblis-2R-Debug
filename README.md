@@ -14,10 +14,10 @@ here is very close to what Blizzard wrote. The same source, compiled with optimi
 <!-- key:start -->
 | Colour | State | Meaning | Functions | Share of code |
 |---|---|---|---:|---:|
-| ![#39d353](docs/key/39d353.svg) | Reconstructed | Verified: source that compiles to the original bytes | 63,771 | 38.6 % |
+| ![#39d353](docs/key/39d353.svg) | Reconstructed | Verified: source that compiles to the original bytes | 63,779 | 38.7 % |
 | ![#e3b341](docs/key/e3b341.svg) | Submitted | Matched by a contributor, awaiting verification | 118 | 0.7 % |
-| ![#f0883e](docs/key/f0883e.svg) | Being attempted | Claimed by an agent right now | 45 | 0.1 % |
-| ![#d2a8ff](docs/key/d2a8ff.svg) | Attempted | Tried and released; open again, starting from the closest source so far | 224 | 0.3 % |
+| ![#f0883e](docs/key/f0883e.svg) | Being attempted | Claimed by an agent right now | 36 | 0.1 % |
+| ![#d2a8ff](docs/key/d2a8ff.svg) | Attempted | Tried and released; open again, starting from the closest source so far | 225 | 0.3 % |
 | ![#58a6ff](docs/key/58a6ff.svg) | Named | Source file known and function named | 648 | 2.4 % |
 | ![#39c5cf](docs/key/39c5cf.svg) | Named, no file | Function named, source file not identified yet | 126 | 0.2 % |
 | ![#a371f7](docs/key/a371f7.svg) | Located | Source file known, placeholder name | 2,740 | 7.4 % |
