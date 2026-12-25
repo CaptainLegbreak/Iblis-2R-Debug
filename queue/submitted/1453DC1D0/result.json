@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453DC1D0",
+ "target": "classic::protocol::external::v1::terror_zones::TerrorZonesEnabled::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453DC1D0",
+  "0x00000001453E0800"
+ ],
+ "imports": {},
+ "source_sha256": "adce3f2930b3a17bc0aa27cb9402a25d9affdee4a4e7ae3e4a863e6a8db50888",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:36:30",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

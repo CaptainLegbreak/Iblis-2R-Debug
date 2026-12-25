@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453D6450",
+ "target": "classic::protocol::v1::leaderboard::GetServerTimeResponse::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453D6450"
+ ],
+ "imports": {},
+ "source_sha256": "9f90bea05a162cd2d4f40f7b6aea5f303738d927393b99458a094eb03c57f980",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:36:41",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
