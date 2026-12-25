@@ -1,0 +1,93 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_1439B96F0;
+struct Object_1439B96F0
+{
+    void* p00;                              // 0x00
+    char _unk0x08[0x10];
+    void* p18;                              // 0x18
+    char _unk0x20[0x10];
+    void* p30;                              // 0x30
+    char _unk0x38[0x10];
+};
+
+extern unsigned char g_0000000149C74098;   // 0x0000000149C74098
+extern char g_000000014B0E6F60[];   // 0x000000014B0E6F60
+extern char g_000000014B0E7010[];   // 0x000000014B0E7010
+extern void* g_000000014B0E70A8;   // 0x000000014B0E70A8
+extern void* g_000000014B0E70B8;   // 0x000000014B0E70B8
+extern unsigned char g_000000014B0E70C2;   // 0x000000014B0E70C2
+extern void* g_000000014B0E70C8;   // 0x000000014B0E70C8
+extern void* g_000000014B0E70D0;   // 0x000000014B0E70D0
+extern void* g_000000014B0E70D8;   // 0x000000014B0E70D8
+extern void* g_000000014B0E70E0;   // 0x000000014B0E70E0
+extern void* g_000000014B0E70E8;   // 0x000000014B0E70E8
+extern void* g_000000014B0E70F0;   // 0x000000014B0E70F0
+extern void* g_000000014B0E70F8;   // 0x000000014B0E70F8
+extern void* g_000000014B0E7100;   // 0x000000014B0E7100
+extern void* g_000000014B0E7108;   // 0x000000014B0E7108
+extern void* g_000000014B0E7110;   // 0x000000014B0E7110
+extern void* g_000000014B0E7118;   // 0x000000014B0E7118
+extern Object_1439B96F0 g_000000014B0E7120[];   // 0x000000014B0E7120
+void sub_0000000143285DB0(void*, void*);   // 0x0000000143285DB0
+void sub_0000000143285F90(void*, void*);   // 0x0000000143285F90
+void sub_0000000143286080(void*, void*);   // 0x0000000143286080
+void sub_00000001432860E0(void*, void*);   // 0x00000001432860E0
+void sub_0000000143286170(void*, void*);   // 0x0000000143286170
+void sub_00000001432861A0(void*, void*);   // 0x00000001432861A0
+void sub_0000000143286200(void*, void*);   // 0x0000000143286200
+void sub_0000000143286230(void*, void*);   // 0x0000000143286230
+void sub_0000000143286290(void*, void*);   // 0x0000000143286290
+void sub_00000001439BEF10(void*);   // 0x00000001439BEF10
+
+// 0x00000001439B96F0
+void sub_00000001439B96F0()
+{
+    if (!g_000000014B0E70A8)
+        return;
+    for (unsigned int nLocal1 = 0; nLocal1 < 3; ++nLocal1)
+    {
+        Object_1439B96F0* pLocal2 = &g_000000014B0E7120[(unsigned long long)nLocal1];
+        sub_0000000143285DB0(g_000000014B0E70B8, pLocal2->p00);
+        sub_0000000143285DB0(g_000000014B0E70B8, pLocal2->p18);
+        sub_0000000143285DB0(g_000000014B0E70B8, pLocal2->p30);
+        pLocal2->p00 = nullptr;
+        pLocal2->p18 = nullptr;
+        pLocal2->p30 = nullptr;
+    }
+    sub_0000000143285F90(g_000000014B0E70B8, g_000000014B0E7100);
+    g_000000014B0E7100 = nullptr;
+    sub_0000000143286170(g_000000014B0E70B8, g_000000014B0E70E8);
+    g_000000014B0E70E8 = nullptr;
+    if (g_000000014B0E7110)
+    {
+        sub_0000000143286200(g_000000014B0E70B8, g_000000014B0E7110);
+        g_000000014B0E7110 = nullptr;
+    }
+    if (g_000000014B0E7118)
+    {
+        sub_0000000143286230(g_000000014B0E70B8, g_000000014B0E7118);
+        g_000000014B0E7118 = nullptr;
+    }
+    if (g_000000014B0E7108)
+    {
+        sub_0000000143285F90(g_000000014B0E70B8, g_000000014B0E7108);
+        g_000000014B0E7108 = nullptr;
+    }
+    g_0000000149C74098 = 1;
+    sub_0000000143286080(g_000000014B0E70B8, g_000000014B0E70D8);
+    g_000000014B0E70D8 = nullptr;
+    sub_0000000143286080(g_000000014B0E70B8, g_000000014B0E70E0);
+    g_000000014B0E70E0 = nullptr;
+    sub_0000000143286290(g_000000014B0E70B8, g_000000014B0E70D0);
+    g_000000014B0E70D0 = nullptr;
+    sub_00000001432860E0(g_000000014B0E70B8, g_000000014B0E70C8);
+    g_000000014B0E70C8 = nullptr;
+    sub_00000001439BEF10(g_000000014B0E6F60);
+    sub_00000001439BEF10(g_000000014B0E7010);
+    sub_00000001432861A0(g_000000014B0E70B8, g_000000014B0E70F8);
+    sub_00000001432861A0(g_000000014B0E70B8, g_000000014B0E70F0);
+    g_000000014B0E70F8 = nullptr;
+    g_000000014B0E70F0 = nullptr;
+    g_000000014B0E70C2 = 0;
+}
