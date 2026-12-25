@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C6A460",
+ "target": "ITEMMODE_IsInLimitedLists",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C6A460"
+ ],
+ "imports": {},
+ "source_sha256": "2efe039c658e6bc94accf351a6f69a249e9240174efddb0a549b2e9d2d61d41f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 19:21:10",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

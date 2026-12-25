@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C0E080",
+ "target": "ITEMS_AssignCharmAffixes",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C0E080",
+  "0x0000000140C16450"
+ ],
+ "imports": {},
+ "source_sha256": "1b05557a274685bae0f917729a424c04bbb3b9eab5c55edd06c9f735ae23ff73",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 19:21:19",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

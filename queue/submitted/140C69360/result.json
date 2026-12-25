@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C69360",
+ "target": "ITEMMODE_MapKind",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C69360"
+ ],
+ "imports": {},
+ "source_sha256": "99ece7deec4737bbafed0e79bb6573064714ebbd831277d630bf90798372e3aa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 19:20:56",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C63EA0",
+ "target": "ITEMMODE_PlaceCursorItemInBelt",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C63EA0",
+  "0x0000000140C73610",
+  "0x0000000140C73D30",
+  "0x0000000140C74190",
+  "0x0000000140C746B0",
+  "0x0000000140C749A0"
+ ],
+ "imports": {},
+ "source_sha256": "2b41cd292f9f43837dca2bc38c22b462e2f54d8900a5e778cadd937ab4828423",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 19:20:52",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
