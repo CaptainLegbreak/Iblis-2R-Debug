@@ -16,7 +16,7 @@ import run
 from run import Bail, BASE
 import common, match
 from multiprocessing import Pool
-VAR = [{}, {'pad': 8}, {'fold': 'all'}, {'std17': 1}, {'std17': 1, 'fold': 'all'}, {'std17': 1, 'fold': 'args'}, {'fold': 'args'}, {'fold': 'all', 'pad': 8}, {'compound': 0}, {'elem': 1}, {'grow': 1}, {'std17': 1, 'pad': 8}]
+VAR = [{}, {'pad': 8}, {'fold': 'args'}, {'fold': 'all'}, {'std17': 1}, {'std17': 1,'fold': 'all'}, {'std17': 1,'fold': 'args'}, {'fold': 'all','pad': 8}, {'compound': 0}, {'elem': 1}, {'grow': 1}, {'std17': 1,'pad': 8}, {'ref': 4}, {'ref': 1}, {'guard': 1}]
 
 
 class Late(Exception): pass
@@ -134,7 +134,8 @@ def main():
     if not a.grind: ap.error('give a VA, --test or --grind')
     if not a.chat: ap.error('--grind needs --chat')
     tried = set(open(a.skip).read().split()) if os.path.exists(a.skip) else set(); total = 0; env = dict(os.environ, IBLIS_CHAT=a.chat); tool = lambda *x: subprocess.run([sys.executable, os.path.join('tools', x[0])] + list(x[1:]), env=env, capture_output=True, text=True)
-    while total < a.max:
+    stop = os.path.join(common.WORK, '_translate_stop')      # make this file to end after the current window
+    while total < a.max and not os.path.exists(stop):
         common.git('pull', '-q', '--no-rebase', '--no-edit', check=False); common.functions.cache_clear() if hasattr(common.functions, 'cache_clear') else None
         L = [v for v in open_functions(a.area, a.max_size) if v not in tried]
         if not L: print('nothing left to try'); break

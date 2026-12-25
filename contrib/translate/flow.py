@@ -11,6 +11,7 @@ def neg(c):
     if c.op == '!': return c.a[0]
     if c.op == '&&': return N('||', 1, [neg(x) for x in c.a])
     if c.op == '||': return N('&&', 1, [neg(x) for x in c.a])
+    if c.op == 'comma': return N('comma', 1, c.a[:-1] + [neg(c.a[-1])])
     return N('!', 1, [c])
 def walk(n):
     yield n
@@ -18,7 +19,7 @@ def walk(n):
 def slot_of(n): return n.a[0].d if n.op == 'ld' and n.a[0].op == 'sl' else None
 
 class Flow:
-    def __init__(s, rd, opt): s.rd, s.opt = rd, opt; s.it = rd.items; s.img = rd.img; s.gotos = set(); s.loads = {}; s.base = rd.P.BASE
+    def __init__(s, rd, opt): s.rd, s.opt = rd, opt; s.it = rd.items; s.img = rd.img; s.gotos = set(); s.comma = 0; s.loads = {}; s.base = rd.P.BASE
     def index(s): s.ix = {}; [s.ix.setdefault(x.a, k) for k, x in reversed(list(enumerate(s.it)))]
     def count(s):
         s.loads = {}; s.stores = {}; s.addrs = set()
@@ -38,17 +39,21 @@ class Flow:
     def group(s, k, hi):
         """the longest run of conditional jumps from k that makes one condition: (last, jump condition, target)"""
         best = None; tg = {}
-        for x in s.it: 
+        for x in s.it:
             if x.t is not None: tg.setdefault(x.t, []).append(x)
-        m = k
-        while m < hi and s.it[m].k == 'C':
-            if m > k and any(not (s.it[k].a <= y.a < s.it[m].a) for y in tg.get(s.it[m].a, [])): break
-            F = s.it[m].t; B = s.after(m); ok = True
-            for q in range(k, m):
-                t = s.it[q].t
-                if t != F and t != B and not (t > s.it[q].a and t in s.ix and k < s.ix[t] <= m): ok = False
+        L = []; m = k; pre = []; start = s.it[k].a
+        while m < hi and (s.it[m].k == 'C' or s.comma and s.it[m].k == 'S' and s.it[m].n.op in ('=', 'do') and (L or s.comma == 2)):
+            y = s.it[m]
+            if m > k and any(not (s.it[k].a <= z.a < y.a) for z in tg.get(y.a, [])): break
+            if m > k and pre and tg.get(y.a): break
+            if y.k == 'S': 
+                if not pre: start = y.a
+                pre.append(y.n); m += 1; continue
+            if not pre: start = y.a
+            L.append((start, N('comma', 1, pre + [y.n]) if pre else y.n, y.t)); pre = []
+            F = y.t; B = s.after(m); st = {q[0] for q in L}; ok = all(t == F or t == B or t in st and t > a0 for a0, c, t in L[:-1])
             if ok:
-                c = s.reduce([(s.it[q].a, s.it[q].n, s.it[q].t) for q in range(k, m+1)], B)
+                c = s.reduce(L, B)
                 if c is not None: best = (m, c, F)
             m += 1
         return best
@@ -113,7 +118,10 @@ class Flow:
                 elif z == 4 and s.loads[v][0].sz == 1 and all(w.op in ('b2i', 'c', '?') for w in (x, y)): r = N('?', 1, [c, tr(x, 1) if x.op == 'c' else x, tr(y, 1) if y.op == 'c' else y])
                 elif s.loads[v][0].sz != z: continue
                 else: r = N('?', z, [c, x, y])
-                s.subst(u.n, s.loads[v][0], r); u.a = s.it[k].a; del s.it[k:m+4]; s.rd.slots.pop(v, None); go = True; break
+                old = s.loads[v][0]
+                if u.n is old: u.n = r
+                else: s.subst(u.n, old, r)
+                u.a = s.it[k].a; del s.it[k:m+4]; s.rd.slots.pop(v, None); go = True; break
         s.index(); s.count()
     def subst(s, n, old, new):
         for q, x in enumerate(n.a):
@@ -141,7 +149,8 @@ class Flow:
                 if l.sz != x.n.a[1].sz: continue
                 if how == 'args' and not any(z.op == 'call' and any(w is l for w in z.a[1:]) for z in walk(s.it[j].n)): continue
                 if x.n.a[1].op == 'call' and x.n.a[1].x is None: x.n.a[1].x = l.sz
-                s.subst(s.it[j].n, l, x.n.a[1])
+                if s.it[j].n is l: s.it[j].n = x.n.a[1]
+                else: s.subst(s.it[j].n, l, x.n.a[1])
                 if j == k + 1: s.it[j].a = x.a
                 del s.it[k]; s.rd.slots.pop(v, None); go = True; break
         s.index(); s.count()
@@ -158,6 +167,8 @@ class Flow:
                 q = back[-1]; y = s.it[q]; end = s.after(q)
                 if y.k == 'J':
                     g = s.group(k, q) if x.k == 'C' else None
+                    if not g and x.k == 'S':
+                        old = s.comma; s.comma = 2; g = s.group(k, q); s.comma = old
                     while g and g[2] != end:
                         # the condition may be shorter than the longest run
                         g2 = s.group(k, g[0]); 
@@ -185,6 +196,7 @@ class Flow:
                 out.append(('e', x.n)); k += 1; continue
             if x.k == 'R':
                 if x.t is None and x.n is None: k += 1; continue
+                if x.n is None and x.t == brk: out.append(('break',)); k += 1; continue
                 out.append(('ret', x.n, x.d, x.t is None)); k += 1; continue
             if x.k == 'J':
                 if x.t == brk: out.append(('break',))
@@ -218,7 +230,9 @@ class Flow:
             return slot_of(n) == v
         while d < hi:
             y = s.it[d]
-            if y.a in tg: break
+            if y.a in tg:
+                if default is None and n >= 2 and y.a in M.values(): default = y.a; ok = True
+                break
             if y.k == 'C' and y.n.op == 'cmp' and isv(y.n.a[0]) and y.n.a[1].op == 'c' and not y.n.d[1]:
                 c = y.n.a[1]; val = c.d - (1 << 8*c.sz) if c.d >> (8*c.sz-1) else c.d; cc = y.n.d[0]
                 if cc == '==': M[val + base] = y.t; tg.add(y.t); n += 1
@@ -249,6 +263,7 @@ class Flow:
         if L is None:
             cand = [z.t for z in s.it[d:hi] if z.k == 'J' and z.t > top]
             L = cand[0] if cand else endA
+        if not cand and default == top and any(z.k == 'R' and z.n is None and z.t == s.rd.END for z in s.it[d:hi]) and endA == s.rd.END: L = s.rd.END
         if L > endA: raise Bail('switch end')
         e = hi if L == endA else s.pos(L); cases = []; T = [t for t in T if t != L]
         for q, t in enumerate(T):
@@ -260,6 +275,10 @@ class Flow:
         s.index(); s.asserts(); s.ternaries()
         if s.opt.get('fold'): s.folds(s.opt['fold']); s.ternaries()
         s.count()
-        n = len(s.it); r = s.parse(0, n, None, None)
+        n = len(s.it)
+        try: r = s.parse(0, n, None, None)
+        except Bail as e:
+            if 'out of its block' not in str(e) and 'condition' not in str(e): raise
+            s.comma = 1; s.gotos = set(); r = s.parse(0, n, None, None)
         if s.gotos: s.index(); g = set(s.gotos); r = s.parse(0, n, None, None)
         return r

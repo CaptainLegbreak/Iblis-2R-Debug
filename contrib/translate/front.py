@@ -5,6 +5,7 @@ from capstone import x86 as X
 MD = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64); MD.detail = True
 
 class Bail(Exception): pass
+SSE = {'addps': '_mm_add_ps', 'subps': '_mm_sub_ps', 'mulps': '_mm_mul_ps', 'divps': '_mm_div_ps', 'andps': '_mm_and_ps', 'orps': '_mm_or_ps', 'andnps': '_mm_andnot_ps', 'xorps': '_mm_xor_ps', 'minps': '_mm_min_ps', 'maxps': '_mm_max_ps', 'unpcklps': '_mm_unpacklo_ps', 'unpckhps': '_mm_unpackhi_ps', 'movlhps': '_mm_movelh_ps', 'movhlps': '_mm_movehl_ps'}
 
 class N:
     """expression node: op, size in bytes, children, data"""
@@ -63,6 +64,7 @@ class Program:
                     e = i.address + i.size
                     if i.mnemonic in ('ret', 'jmp'): break
         return rva, e
+    def open(s, rva): return True
     def reporter(s, lam):
         """what an assert's lambda hands its record to"""
         a, e = s.code(lam)
@@ -231,11 +233,14 @@ class Reader:
         while k < len(I):
             i = I[k]
             if i.address in T:
-                s.flush(i.address); s.fall(i.address); s.R = {}; s.F = {}; s.cmp = None; s.at = i.address
+                s.fall(i.address); s.flush(i.address); s.R = {}; s.F = {}; s.cmp = None; s.at = i.address
             k = s.step(I, k)
         s.ret(s.END, None)
         return s.items
     def fall(s, a):
+        n = s.R.get('rax'); p = s.pend
+        if n is not None and n.op == 'c' and n.d == 0 and n.sz == 4 and not n.u and p is not None and not p.u and s.fresh.get('rax') == len(s.items):
+            s.pend = None; s.items.append(Item('S', s.at, s.at, N('do', 0, [p], 'zero'))); s.R.pop('rax'); return
         # a zero nobody takes, right after a call: `cond || (f(), 0)`
         n = s.R.get('rax')
         if n is not None and n.op == 'c' and n.d == 0 and n.sz == 4 and not n.u and s.items and s.items[-1].k == 'S' and s.items[-1].n.op == 'do' and s.fresh.get('rax') == len(s.items): s.items[-1].n.d = 'zero'
@@ -360,6 +365,14 @@ class Reader:
             if n.op == 'call' and n.x == 'f': n.x = n.sz = z; n.d = 'f'
             return n
         def put(n): d = i.reg_name(o[0].reg); s.F[d] = n; s.fresh[d] = len(s.items); return k + 1
+        if m in ('movups', 'movaps', 'movapd', 'movupd') and X.X86_OP_MEM in (o[0].type, o[1].type):
+            if o[1].type == X.X86_OP_MEM:
+                n = s.load(i, o[1], 16); 
+                return put(n)
+            n = s.val(i, o[1])
+            if n.op == 'call' and n.x == 'f': n.x = n.sz = 16
+            if n.sz != 16: raise Bail('part of a vector')
+            s.store(i, o[0], n); return k + 1
         if m in ('movss', 'movsd', 'movaps', 'movapd'):
             n = src(1, z)
             if n.op == 'call' and n.x == 'f': n.x = n.sz = z; n.d = 'f'
@@ -373,7 +386,17 @@ class Reader:
         if m in ('cvttss2si', 'cvttsd2si'): d = i.reg_name(o[0].reg); s.setreg(d, N('f2i', o[0].size, [src(1, 4 if 'ss2' in m else 8)])); s.fresh[REG[d][0]] = len(s.items); return k + 1
         if m == 'cvtss2sd': return put(N('f2f', 8, [src(1, 4)]))
         if m == 'cvtsd2ss': return put(N('f2f', 4, [src(1, 8)]))
-        if m == 'xorps' and o[1].type == X.X86_OP_MEM: return put(N('neg', 4, [s.val(i, o[0])], 'f'))
+        if m == 'xorps' and o[1].type == X.X86_OP_MEM and o[0].type == X.X86_OP_REG and (s.F.get(i.reg_name(o[0].reg)) or const(0, 4)).sz < 16: return put(N('neg', 4, [s.val(i, o[0])], 'f'))
+        if m in SSE and not (m == 'xorps' and o[1].type == X.X86_OP_REG and o[0].reg == o[1].reg):
+            x = s.val(i, o[0]); y = s.val(i, o[1]) if o[1].type == X.X86_OP_REG else s.load(i, o[1], 16)
+            for q in (x, y):
+                if q.op == 'call' and q.x == 'f': q.x = q.sz = 16
+            if x.sz == y.sz == 16: return put(N('sse', 16, [x, y], SSE[m]))
+        if m == 'shufps':
+            x = s.val(i, o[0]); y = s.val(i, o[1]) if o[1].type == X.X86_OP_REG else s.load(i, o[1], 16)
+            for q in (x, y):
+                if q.op == 'call' and q.x == 'f': q.x = q.sz = 16
+            if x.sz == y.sz == 16: return put(N('sse', 16, [x, y, const(o[2].imm, 4)], '_mm_shuffle_ps'))
         raise Bail(m)
     def table(s, I, k):
         """jmp rax through a table of offsets from the image's base: mov eax,[rcx+rax*4+T]; add rax,rcx"""
@@ -409,6 +432,8 @@ class Reader:
                     n = s.out.get(8*q)
                     if n is None: raise Bail('stack argument %d missing for %X' % (q + 1, t))
                     a.append(n if n.sz <= sz else tr(n, sz))
+            q = max(len(ps), 4)
+            while len(ps) >= 4 and s.P.open(t) and 8*q in s.out: a.append(s.out[8*q]); q += 1
         else:
             for q in range(4):
                 n = live(ARG[q], 'xmm%d' % q)

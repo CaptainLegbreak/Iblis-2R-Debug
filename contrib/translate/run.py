@@ -37,7 +37,10 @@ def parse_proto(p, sizes=None):
         if not sizes or q >= len(sizes) or sizes[q][0] == 8 or sizes[q][1] or not re.fullmatch(r'\w+', a[q]): return 'complex'
         ENUMS[a[q]] = sizes[q][0]
     return r, a
-P = Program(img, FS, site, brief.table_start, None, BASE)
+class Prog(Program):
+    pass
+Prog.open = lambda s, t: not (lambda e: e and parse_proto(e.get('proto')) not in (None, 'complex'))(RF.get('0x%016X' % (t + BASE)))
+P = Prog(img, FS, site, brief.table_start, None, BASE)
 def ctype(z, f): return ('float' if z == 4 else 'double') if f else {8: 'void*', 4: 'int', 2: 'unsigned short', 1: 'unsigned char'}[z]
 def fname(t):
     k = '0x%016X' % (t + BASE); e = RF.get(k); n = NM.get(t + BASE)
@@ -46,17 +49,17 @@ def fname(t):
     return e['name'] if e and e.get('name') else 'sub_%016X' % (t + BASE)
 def proto(t):
     c = libname(t)
-    if c: return c, CRT[c][0], list(CRT[c][1]), False
+    if c: return c, CRT[c][0], list(CRT[c][1]), False, False
     k = '0x%016X' % (t + BASE); e = RF.get(k); sg, va = P.signature(t); r = None
     if e: r = parse_proto(e.get('proto'), sg)
     if r == 'complex': raise Bail('complex prototype ' + str(e.get('proto'))[:60])
     n = fname(t)
     if '<' in n or '~' in n or 'operator' in n: raise Bail('special name ' + n[:30])
-    if sg is None and not (r and r[1] and False): return n, r[0] if r else None, r[1] if r and '...' not in r[1] else None, False
+    if sg is None and not (r and r[1] and False): return n, r[0] if r else None, r[1] if r and '...' not in r[1] else None, False, False
     if r and (len(r[1]) == len(sg) or r[1] and r[1][-1] == '...'):
-        a = r[1]; v = bool(a) and a[-1] == '...'; return n, r[0], a[:-1] if v else a, v
+        a = r[1]; v = bool(a) and a[-1] == '...'; return n, r[0], a[:-1] if v else a, v, False
     if va: raise Bail('variable arguments')
-    return n, None, [ctype(*x) for x in sg], False
+    return n, None, [ctype(*x) for x in sg], False, True
 CRT = {'memcpy': ('void*', ['void*', 'const void*', 'unsigned long long']), 'memmove': ('void*', ['void*', 'const void*', 'unsigned long long']), 'memset': ('void*', ['void*', 'int', 'unsigned long long']), 'memcmp': ('int', ['const void*', 'const void*', 'unsigned long long']),
  'strlen': ('unsigned long long', ['const char*']), 'strcmp': ('int', ['const char*', 'const char*']), 'strncmp': ('int', ['const char*', 'const char*', 'unsigned long long']), 'strcpy': ('char*', ['char*', 'const char*']), 'strncpy': ('char*', ['char*', 'const char*', 'unsigned long long']), 'strcat': ('char*', ['char*', 'const char*']), 'strchr': ('char*', ['const char*', 'int']), 'strstr': ('char*', ['const char*', 'const char*']), 'strrchr': ('char*', ['const char*', 'int']),
  'wcslen': ('unsigned long long', ['const wchar_t*']), 'free': ('void', ['void*']), 'malloc': ('void*', ['unsigned long long']), 'atoi': ('int', ['const char*']), 'atof': ('double', ['const char*']), 'abs': ('int', ['int']), 'tolower': ('int', ['int']), 'toupper': ('int', ['int']), 'isalpha': ('int', ['int']), 'isdigit': ('int', ['int']), 'isspace': ('int', ['int']), 'rand': ('int', []), 'srand': ('void', ['unsigned int']), 'exit': ('void', ['int']), 'abort': ('void', []),
@@ -94,7 +97,10 @@ def wide(t):
         if c == 0: return o
         if not (31 < c < 127 or c in (9, 10, 13)): return None
         o += chr(c)
-INFO = dict(wide=wide, lib=libname, proto=proto, what=what, data=dname)
+def gtype(rva):
+    e = RD.get('0x%016X' % (rva + BASE)); t = (e or {}).get('proto') or None
+    return t.replace(' *', '*') if t else None
+INFO = dict(gtype=gtype, wide=wide, lib=libname, proto=proto, what=what, data=dname)
 INFO['import'] = lambda a: (lambda n: n.split('!')[1] if n and '#' not in n and '?' not in n else None)(img.imports().get(a)); INFO['enums'] = ENUMS
 def translate(rva, **opt):
     rd = Reader(P, rva, psig); rd.read(); fl = Flow(rd, opt); tree = fl.run()
