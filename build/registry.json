@@ -823733,7 +823733,7 @@
 "0x00000001459F45C0": {
 "name": "sub_00000001459F45C0",
 "proto": "int(void*,int)",
-"source": "declarations in 12 unit(s)",
+"source": "declarations in 13 unit(s)",
 "text": "int sub_00000001459F45C0(void*, int);"
 },
 "0x00000001459F46B0": {
@@ -823948,9 +823948,9 @@
 },
 "0x00000001459F9A50": {
 "name": "sub_00000001459F9A50",
-"proto": "int(void*,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "int sub_00000001459F9A50(void*, void*);"
+"proto": "int(Object_1459F9A50*,void*)",
+"source": "definition in 0x00000001459F9A50",
+"text": "int sub_00000001459F9A50(Object_1459F9A50* pArg1, void* pArg2);"
 },
 "0x00000001459F9CE0": {
 "name": "sub_00000001459F9CE0",
