@@ -1,0 +1,11 @@
+{
+ "va": "0x000000014488CBB0",
+ "chat": "2d-mr5v",
+ "contributor": "Mars",
+ "claimed": "2026-12-25 15:57:46Z",
+ "batch": "2d-mr5v-20261225155746",
+ "size": 259,
+ "name": "bgs_client::CAuthHandler::GenerateWebCredentials",
+ "file": "Source/D2BGS/Client/CAuthHandler.cpp",
+ "via": "va"
+}
