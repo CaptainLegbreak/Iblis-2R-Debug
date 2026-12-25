@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001452DD4C0",
+ "chat": "2d-8osc",
+ "contributor": "8osc",
+ "claimed": "2026-12-25 02:25:19Z",
+ "batch": "2d-8osc-20261224182519",
+ "size": 225,
+ "name": "sub_00000001452DD4C0",
+ "file": "Source/BlizzardLibs/dll/client_sdk/src/ping_client_impl.cpp",
+ "via": "va"
+}
