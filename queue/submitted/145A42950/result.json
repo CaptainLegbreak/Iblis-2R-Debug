@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145A42950",
+ "target": "Value::operator==",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145A42950"
+ ],
+ "imports": {},
+ "source_sha256": "71507671aacdc1878b2df9d53fc24367e5959a6f2cab2d98a1f130600ec78e67",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:27:21",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

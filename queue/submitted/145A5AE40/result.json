@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145A5AE40",
+ "target": "StyledStreamWriter::writeIndent",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __local_stdio_printf_options, _vsprintf_s_l, sprintf_s, valueToString, valueToString, valueToString, valueToString"
+ ],
+ "functions_verified": [
+  "0x0000000145A5AE40"
+ ],
+ "imports": {},
+ "source_sha256": "10999091e4798dc26a563f7271a58a6fabd3dfe0aef0901e14d850b9694274fb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:27:20",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

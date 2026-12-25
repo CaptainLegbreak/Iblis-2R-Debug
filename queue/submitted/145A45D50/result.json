@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145A45D50",
+ "target": "Path::makePath",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145A45D50",
+  "0x0000000145A4CB70",
+  "0x0000000145B5A6BE",
+  "0x0000000145B5A6D6",
+  "0x0000000145B5A6F1",
+  "0x0000000145B5A70C"
+ ],
+ "imports": {},
+ "source_sha256": "8e0d0c97e26964867076ff4eaafb99b35c2ce3686a417cc558a35569f5c78d10",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:27:21",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

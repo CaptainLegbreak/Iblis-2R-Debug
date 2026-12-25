@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145A53290",
+ "target": "Reader::decodeDouble",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404510C0",
+  "0x00000001404510D0",
+  "0x0000000140451140",
+  "0x0000000145A53290",
+  "0x0000000145B5B020",
+  "0x0000000145B5B03B",
+  "0x0000000145B5B056",
+  "0x0000000145B5B071"
+ ],
+ "imports": {},
+ "source_sha256": "8a7518f1587479f151652dd3bda59d094f7f805edb7511356637afaabb983f0c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:27:21",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

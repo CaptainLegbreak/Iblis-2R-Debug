@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145A511C0",
+ "target": "Reader::parse",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145A511C0",
+  "0x0000000145B5AC87"
+ ],
+ "imports": {},
+ "source_sha256": "f7482f223c0487aa7abee498481336854da600a690c48469e40ad1d78815500e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:27:21",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
