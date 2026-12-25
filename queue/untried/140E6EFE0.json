@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2d-c104",
+  "contributor": "claude",
+  "time": "2026-12-25 08:17:03Z",
+  "reason": "the body of the assert lambda in blz::array<T, 11>::operator[] (0x140E6E970): the compiler makes it, no unit defines it by name"
+ }
+]
