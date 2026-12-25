@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140623F80",
+ "target": "MISSILE_CltDoParamCallSub",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140623F80"
+ ],
+ "imports": {},
+ "source_sha256": "7472ca135e6969ae0c894205217dfc68da0e8d1703c33746579e1989365b6c35",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:28:49",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:30:24"
+}
