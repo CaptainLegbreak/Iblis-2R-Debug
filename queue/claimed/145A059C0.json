@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000145A059C0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 05:42:50Z",
+ "batch": "2d-cx7a-20261224214250",
+ "size": 124,
+ "name": "sub_0000000145A059C0",
+ "file": "Source/Packages/telemetry-standard-messages-blizzard/src/telemetry_context.pb.cc",
+ "via": "va"
+}
