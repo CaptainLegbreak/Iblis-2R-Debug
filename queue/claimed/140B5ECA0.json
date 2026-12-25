@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140B5ECA0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 19:21:59Z",
+ "batch": "2d-cx7a-20261225112159",
+ "size": 900,
+ "name": "DRLGMAZE_RollAct_1_2_3_BasicPresets",
+ "file": "Source/D2Common/Drlg/Maze.cpp",
+ "via": "va"
+}
