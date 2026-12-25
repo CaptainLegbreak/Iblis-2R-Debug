@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000142B21360",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 21:35:09Z",
+ "batch": "2d-cx7a-20261225133509",
+ "size": 818,
+ "name": "ResourceManager::ReleaseManifest_Internal",
+ "file": "Source/D2Glue/resource_manager.cpp",
+ "via": "va"
+}
