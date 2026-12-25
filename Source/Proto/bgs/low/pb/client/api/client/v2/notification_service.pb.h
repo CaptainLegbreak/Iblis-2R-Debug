@@ -101,7 +101,7 @@ class SendNotificationRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 2;
   inline const ::bgs::protocol::notification::v2::client::SendNotificationOptions& options() const;
-  ::bgs::protocol::notification::v2::client::SendNotificationOptions* mutable_options();
+  ::bgs::protocol::notification::v2::client::SendNotificationOptions* mutable_options();   // 0x0000000144953B10
   inline ::bgs::protocol::notification::v2::client::SendNotificationOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::notification::v2::client::SendNotificationOptions* options);
 

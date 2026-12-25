@@ -208,7 +208,7 @@ class Filter : public ::google::protobuf::Message {
   inline void set_has_handle();
 
   inline bool has_type();
-  void clear_type();
+  void clear_type();   // 0x0000000144DAA6B0
   inline void clear_has_type();
 
   ::google::protobuf::UnknownFieldSet _unknown_fields_;

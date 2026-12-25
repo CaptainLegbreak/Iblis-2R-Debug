@@ -42,7 +42,7 @@ enum EventOrder {
   EVENT_DESCENDING = 0,
   EVENT_ASCENDING = 1
 };
-bool EventOrder_IsValid(int value);
+bool EventOrder_IsValid(int value);   // 0x0000000144DB2240
 const EventOrder EventOrder_MIN = EVENT_DESCENDING;
 const EventOrder EventOrder_MAX = EVENT_ASCENDING;
 const int EventOrder_ARRAYSIZE = EventOrder_MAX + 1;

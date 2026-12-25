@@ -2729,7 +2729,7 @@ class GameAccountSessionNotification : public ::google::protobuf::Message {
   inline void clear_game_account();
   static const int kGameAccountFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& game_account() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_game_account();   // 0x0000000144D1B0A0
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_game_account();   // 0x0000000144D1B130
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_game_account();
   inline void set_allocated_game_account(::bgs::protocol::account::v1::GameAccountHandle* game_account);
 
