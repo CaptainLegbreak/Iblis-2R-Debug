@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E40170",
+ "target": "bgs::protocol::connection::v1::ConnectRequest::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000144E40170",
+  "0x0000000144E4E7E0",
+  "0x0000000144E4E920",
+  "0x0000000144E4E9C0",
+  "0x0000000144E4FA10"
+ ],
+ "imports": {},
+ "source_sha256": "941cbb007d5dba9d1b191cff358abbbf4b3eaabae9ed33c7338aae1464778d76",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:18:15",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
