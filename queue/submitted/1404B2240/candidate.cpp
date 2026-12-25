@@ -3,10 +3,10 @@
 struct D2SkillsTxt;
 struct D2StatListStrc;
 struct D2UnitStrc;
+struct Object_142A47E70;
 struct Setting_0000000140093760;
 struct UNIT;
 struct Object_1404B2240;
-struct Object_1404B2240_1;
 struct Object_1404B2240
 {
     char _unk0x00[0x2C];
@@ -15,24 +15,20 @@ struct Object_1404B2240
     short n152;                         // 0x152
     short n154;                         // 0x154
 };
-struct Object_1404B2240_1
-{
-    int n00;                            // 0x00
-};
 
 int sub_0000000140367E00();   // 0x0000000140367E00
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-void* UnitGetFromId(int, int);   // 0x000000014039C750
-UNIT* UnitGetControl(int);   // 0x000000014039CEC0
+void* sub_000000014039C750(int, int);   // 0x000000014039C750
+UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 int SoundSelectRandom(int, int);   // 0x0000000140421640
 int sub_0000000140421A40(void*);   // 0x0000000140421A40
 bool sub_0000000140421D10();   // 0x0000000140421D10
 Setting_0000000140093760* sub_0000000140451E40();   // 0x0000000140451E40
 void sub_0000000140486890(int, int);   // 0x0000000140486890
 void UNITSND_PlayPlayerSpeech(void*, unsigned short);   // 0x00000001404B17B0
-int UNITSND_GetUnitSndType(void*);   // 0x00000001404B2EF0
+int sub_00000001404B2EF0(UNIT*);   // 0x00000001404B2EF0
 int sub_00000001404B3C20(void*);   // 0x00000001404B3C20
-void UNITSND_PlayFleeSound(void*);   // 0x00000001404B4560
+void sub_00000001404B4560(void*);   // 0x00000001404B4560
 bool sub_00000001404B4640(UNIT*);   // 0x00000001404B4640
 void sub_00000001404B7260(void*, void*);   // 0x00000001404B7260
 void* sub_00000001404B7390(void*);   // 0x00000001404B7390
@@ -46,17 +42,17 @@ unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
-int sub_0000000142A47E70(void*);   // 0x0000000142A47E70
+int sub_0000000142A47E70(Object_142A47E70*);   // 0x0000000142A47E70
 
 // 0x00000001404B2240
 void UNITSND_PlayEventSound(int nArg1, unsigned char nArg2, unsigned short nArg3)
 {
-    void* pLocal1 = UnitGetFromId(nArg1, nArg2);
+    void* pLocal1 = sub_000000014039C750(nArg1, nArg2);
     if (!pLocal1)
     {
         return;
     }
-    switch (nArg3)
+    switch ((int)nArg3)
     {
     case 97:
         sub_0000000140601530(0x111B, (UNIT*)pLocal1, 0, 0, 0);
@@ -152,7 +148,7 @@ void UNITSND_PlayEventSound(int nArg1, unsigned char nArg2, unsigned short nArg3
         return;
     case 17:
     {
-        if (UNITSND_GetUnitSndType(pLocal1) == 1)
+        if (sub_00000001404B2EF0((UNIT*)pLocal1) == 1)
         {
             int nLocal9 = SoundSelectRandom(sub_00000001404B3C20(pLocal1), 1);
             sub_0000000140601530(nLocal9, (UNIT*)pLocal1, 0, 1, 0);
@@ -160,12 +156,12 @@ void UNITSND_PlayEventSound(int nArg1, unsigned char nArg2, unsigned short nArg3
         return;
     }
     case 18:
-        UNITSND_PlayFleeSound(pLocal1);
+        sub_00000001404B4560(pLocal1);
         return;
     case 19:
     {
         int nLocal10 = sub_0000000140721EE0(pLocal1, 1);
-        sub_0000000140601530(nLocal10, UnitGetControl(sub_0000000140367E00()), 0, 1, !sub_0000000142A47E70(sub_0000000140451E40()) ? true : false);
+        sub_0000000140601530(nLocal10, sub_000000014039CEC0(sub_0000000140367E00()), 0, 1, !sub_0000000142A47E70((Object_142A47E70*)sub_0000000140451E40()) ? true : false);
         return;
     }
     case 13:
@@ -181,7 +177,7 @@ void UNITSND_PlayEventSound(int nArg1, unsigned char nArg2, unsigned short nArg3
         sub_0000000140486890(25, 1);
         return;
     case 98:
-        sub_0000000140601530(8, UnitGetControl(sub_0000000140367E00()), 0, 0, 0);
+        sub_0000000140601530(8, sub_000000014039CEC0(sub_0000000140367E00()), 0, 0, 0);
         return;
     case 101:
     case 102:
@@ -191,9 +187,8 @@ void UNITSND_PlayEventSound(int nArg1, unsigned char nArg2, unsigned short nArg3
         if (sub_0000000140421D10())
         {
             void* pLocal11 = sub_00000001404B7390(sub_0000000140A2E750());
-                Object_1404B2240_1 tLocal12;
-            tLocal12.n00 = nArg3;
-            sub_00000001404B7260(pLocal11, &tLocal12);
+            int nLocal12 = nArg3;
+            sub_00000001404B7260(pLocal11, &nLocal12);
             break;
         }
         nArg3 = 1;
