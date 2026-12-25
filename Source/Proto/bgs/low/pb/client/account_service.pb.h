@@ -949,7 +949,7 @@ class GetGameAccountStateRequest : public ::google::protobuf::Message {
   inline void clear_account_id() PROTOBUF_DEPRECATED;
   static const int kAccountIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& account_id() const PROTOBUF_DEPRECATED;
-  ::bgs::protocol::EntityId* mutable_account_id() PROTOBUF_DEPRECATED;   // 0x0000000144BFDB00
+  ::bgs::protocol::EntityId* mutable_account_id() PROTOBUF_DEPRECATED;   // 0x0000000144D1AA70
   inline ::bgs::protocol::EntityId* release_account_id() PROTOBUF_DEPRECATED;
   inline void set_allocated_account_id(::bgs::protocol::EntityId* account_id) PROTOBUF_DEPRECATED;
 
@@ -958,7 +958,7 @@ class GetGameAccountStateRequest : public ::google::protobuf::Message {
   inline void clear_game_account_id();
   static const int kGameAccountIdFieldNumber = 2;
   inline const ::bgs::protocol::EntityId& game_account_id() const;
-  ::bgs::protocol::EntityId* mutable_game_account_id();   // 0x0000000144BFDB90
+  ::bgs::protocol::EntityId* mutable_game_account_id();   // 0x0000000144D1B1C0
   inline ::bgs::protocol::EntityId* release_game_account_id();
   inline void set_allocated_game_account_id(::bgs::protocol::EntityId* game_account_id);
 
@@ -1075,7 +1075,7 @@ class GetGameAccountStateResponse : public ::google::protobuf::Message {
   inline void clear_tags();
   static const int kTagsFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::GameAccountFieldTags& tags() const;
-  inline ::bgs::protocol::account::v1::GameAccountFieldTags* mutable_tags();
+  ::bgs::protocol::account::v1::GameAccountFieldTags* mutable_tags();   // 0x0000000144D1BAC0
   inline ::bgs::protocol::account::v1::GameAccountFieldTags* release_tags();
   inline void set_allocated_tags(::bgs::protocol::account::v1::GameAccountFieldTags* tags);
 
@@ -1372,7 +1372,7 @@ class GetGameSessionInfoRequest : public ::google::protobuf::Message {
   inline void clear_entity_id();
   static const int kEntityIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& entity_id() const;
-  inline ::bgs::protocol::EntityId* mutable_entity_id();
+  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x0000000144D1B010
   inline ::bgs::protocol::EntityId* release_entity_id();
   inline void set_allocated_entity_id(::bgs::protocol::EntityId* entity_id);
 
@@ -1534,7 +1534,7 @@ class GetGameTimeRemainingInfoRequest : public ::google::protobuf::Message {
   inline void clear_game_account_id();
   static const int kGameAccountIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& game_account_id() const;
-  ::bgs::protocol::EntityId* mutable_game_account_id();
+  ::bgs::protocol::EntityId* mutable_game_account_id();   // 0x0000000144D1B250
   inline ::bgs::protocol::EntityId* release_game_account_id();
   inline void set_allocated_game_account_id(::bgs::protocol::EntityId* game_account_id);
 
@@ -1543,7 +1543,7 @@ class GetGameTimeRemainingInfoRequest : public ::google::protobuf::Message {
   inline void clear_account_id();
   static const int kAccountIdFieldNumber = 2;
   inline const ::bgs::protocol::EntityId& account_id() const;
-  ::bgs::protocol::EntityId* mutable_account_id();
+  ::bgs::protocol::EntityId* mutable_account_id();   // 0x0000000144D1AB00
   inline ::bgs::protocol::EntityId* release_account_id();
   inline void set_allocated_account_id(::bgs::protocol::EntityId* account_id);
 
@@ -1723,7 +1723,7 @@ class GetCAISInfoRequest : public ::google::protobuf::Message {
   inline void clear_entity_id();
   static const int kEntityIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& entity_id() const;
-  inline ::bgs::protocol::EntityId* mutable_entity_id();
+  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x0000000144D1AF80
   inline ::bgs::protocol::EntityId* release_entity_id();
   inline void set_allocated_entity_id(::bgs::protocol::EntityId* entity_id);
 
@@ -1885,7 +1885,7 @@ class GetAuthorizedDataRequest : public ::google::protobuf::Message {
   inline void clear_entity_id();
   static const int kEntityIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& entity_id() const;
-  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x0000000144BC8380
+  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x0000000144D1AEF0
   inline ::bgs::protocol::EntityId* release_entity_id();
   inline void set_allocated_entity_id(::bgs::protocol::EntityId* entity_id);
 
@@ -2075,7 +2075,7 @@ class GetAccountInfoRequest : public ::google::protobuf::Message {
   inline void clear_account_id();
   static const int kAccountIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& account_id() const;
-  inline ::bgs::protocol::EntityId* mutable_account_id();
+  ::bgs::protocol::EntityId* mutable_account_id();   // 0x0000000144D1A950
   inline ::bgs::protocol::EntityId* release_account_id();
   inline void set_allocated_account_id(::bgs::protocol::EntityId* account_id);
 
@@ -2237,7 +2237,7 @@ class GetAccountPlatformRestrictionsRequest : public ::google::protobuf::Message
   inline void clear_account_id();
   static const int kAccountIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& account_id() const;
-  inline ::bgs::protocol::EntityId* mutable_account_id();
+  ::bgs::protocol::EntityId* mutable_account_id();   // 0x0000000144D1A9E0
   inline ::bgs::protocol::EntityId* release_account_id();
   inline void set_allocated_account_id(::bgs::protocol::EntityId* account_id);
 
@@ -3677,12 +3677,14 @@ inline const ::bgs::protocol::account::v1::GameAccountFieldTags& GetGameAccountS
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.GetGameAccountStateResponse.tags)
   return tags_ != NULL ? *tags_ : *default_instance_->tags_;
 }
+#ifndef IBLIS_KEPT_GetGameAccountStateResponse_tags
 inline ::bgs::protocol::account::v1::GameAccountFieldTags* GetGameAccountStateResponse::mutable_tags() {
   set_has_tags();
   if (tags_ == NULL) tags_ = new ::bgs::protocol::account::v1::GameAccountFieldTags;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GetGameAccountStateResponse.tags)
   return tags_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountFieldTags* GetGameAccountStateResponse::release_tags() {
   clear_has_tags();
   ::bgs::protocol::account::v1::GameAccountFieldTags* temp = tags_;
@@ -3923,12 +3925,14 @@ inline const ::bgs::protocol::EntityId& GetGameSessionInfoRequest::entity_id() c
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.GetGameSessionInfoRequest.entity_id)
   return entity_id_ != NULL ? *entity_id_ : *default_instance_->entity_id_;
 }
+#ifndef IBLIS_KEPT_GetGameSessionInfoRequest_entity_id
 inline ::bgs::protocol::EntityId* GetGameSessionInfoRequest::mutable_entity_id() {
   set_has_entity_id();
   if (entity_id_ == NULL) entity_id_ = new ::bgs::protocol::EntityId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GetGameSessionInfoRequest.entity_id)
   return entity_id_;
 }
+#endif
 inline ::bgs::protocol::EntityId* GetGameSessionInfoRequest::release_entity_id() {
   clear_has_entity_id();
   ::bgs::protocol::EntityId* temp = entity_id_;
@@ -4228,12 +4232,14 @@ inline const ::bgs::protocol::EntityId& GetCAISInfoRequest::entity_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.GetCAISInfoRequest.entity_id)
   return entity_id_ != NULL ? *entity_id_ : *default_instance_->entity_id_;
 }
+#ifndef IBLIS_KEPT_GetCAISInfoRequest_entity_id
 inline ::bgs::protocol::EntityId* GetCAISInfoRequest::mutable_entity_id() {
   set_has_entity_id();
   if (entity_id_ == NULL) entity_id_ = new ::bgs::protocol::EntityId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GetCAISInfoRequest.entity_id)
   return entity_id_;
 }
+#endif
 inline ::bgs::protocol::EntityId* GetCAISInfoRequest::release_entity_id() {
   clear_has_entity_id();
   ::bgs::protocol::EntityId* temp = entity_id_;
@@ -4479,12 +4485,14 @@ inline const ::bgs::protocol::EntityId& GetAccountInfoRequest::account_id() cons
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.GetAccountInfoRequest.account_id)
   return account_id_ != NULL ? *account_id_ : *default_instance_->account_id_;
 }
+#ifndef IBLIS_KEPT_GetAccountInfoRequest_account_id
 inline ::bgs::protocol::EntityId* GetAccountInfoRequest::mutable_account_id() {
   set_has_account_id();
   if (account_id_ == NULL) account_id_ = new ::bgs::protocol::EntityId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GetAccountInfoRequest.account_id)
   return account_id_;
 }
+#endif
 inline ::bgs::protocol::EntityId* GetAccountInfoRequest::release_account_id() {
   clear_has_account_id();
   ::bgs::protocol::EntityId* temp = account_id_;
@@ -4571,12 +4579,14 @@ inline const ::bgs::protocol::EntityId& GetAccountPlatformRestrictionsRequest::a
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.GetAccountPlatformRestrictionsRequest.account_id)
   return account_id_ != NULL ? *account_id_ : *default_instance_->account_id_;
 }
+#ifndef IBLIS_KEPT_GetAccountPlatformRestrictionsRequest_account_id
 inline ::bgs::protocol::EntityId* GetAccountPlatformRestrictionsRequest::mutable_account_id() {
   set_has_account_id();
   if (account_id_ == NULL) account_id_ = new ::bgs::protocol::EntityId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GetAccountPlatformRestrictionsRequest.account_id)
   return account_id_;
 }
+#endif
 inline ::bgs::protocol::EntityId* GetAccountPlatformRestrictionsRequest::release_account_id() {
   clear_has_account_id();
   ::bgs::protocol::EntityId* temp = account_id_;
