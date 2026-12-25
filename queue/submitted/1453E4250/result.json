@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453E4250",
+ "target": "classic::protocol::v1::d2r_connection::SessionInfo::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453E4250",
+  "0x00000001453F7180",
+  "0x00000001453F7F90",
+  "0x00000001453F8080",
+  "0x00000001453F91D0"
+ ],
+ "imports": {},
+ "source_sha256": "5ad74cf4740f0b903ade3820f3296cb0fd4905a88c90b8372518f622448f7ddf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:34:29",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453E7720",
+ "target": "classic::protocol::v1::d2r_connection::UnackedConsumable::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453E7720",
+  "0x00000001453F72C0",
+  "0x00000001453F9210"
+ ],
+ "imports": {},
+ "source_sha256": "ac91bab01a25f64a39955f2a5881b4589bdf73f320689733adfdaf8ce7c4f546",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:33:57",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

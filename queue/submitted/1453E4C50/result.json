@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453E4C50",
+ "target": "classic::protocol::v1::d2r_connection::SessionInfo::SharedDtor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403357B0",
+  "0x00000001453E4C50"
+ ],
+ "imports": {},
+ "source_sha256": "352db44a851977b0817dd3f8034d305e5b94e6d5ac21aed58ae386eee9a46bbe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:34:23",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
