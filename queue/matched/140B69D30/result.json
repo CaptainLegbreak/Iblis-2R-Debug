@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B69D30",
+ "target": "DRLGOUTPLACE_CreateAct1LevelConnections",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B69D30"
+ ],
+ "imports": {},
+ "source_sha256": "4c0877b5c9917abc759b01fb2bd3778740bacfc17fd5ae338561f2b5a0d7f206",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:27:57",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:35:20"
+}

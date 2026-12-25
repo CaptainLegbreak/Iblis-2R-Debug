@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C05510",
+ "target": "D2GAME_InitItemStats",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C05510",
+  "0x0000000140C15330",
+  "0x0000000140C15600",
+  "0x0000000140C15950",
+  "0x0000000140C15A10",
+  "0x0000000140C15CD0",
+  "0x0000000140C163D0"
+ ],
+ "imports": {},
+ "source_sha256": "5614eab724aba21860041c53d141b1eab60be35009775db9aa9a0520c9911330",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 04:29:12",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:35:20"
+}

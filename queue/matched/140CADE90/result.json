@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CADE90",
+ "target": "MONSTERUNIQUE_UMod30_AuraEnchanted",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CADE90",
+  "0x0000000140CBCD80"
+ ],
+ "imports": {},
+ "source_sha256": "f0dcf048f48ccb6572097de8818d95f47270e9536b6bb988ff16c660db8fc6e6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:29:47",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:35:20"
+}

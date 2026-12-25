@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C24290",
+ "target": "SUNITDMG_RollDamageValueInRange",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C24290"
+ ],
+ "imports": {},
+ "source_sha256": "7cf41da3cad321d67e2310d8971a28862c2aa0e0c9e7c1b1a084ac86b50b911b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:29:12",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:35:20"
+}

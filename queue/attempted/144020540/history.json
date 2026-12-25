@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "",
+  "released": "2026-12-25 12:35:20",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\144020540\\candidate.cpp(56): error C2528: 'abstract declarator': pointer to reference is illegal",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]
