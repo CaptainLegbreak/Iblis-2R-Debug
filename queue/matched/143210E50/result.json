@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143210E50",
+ "target": "TT_Get_MM_Var",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143210E50"
+ ],
+ "imports": {},
+ "source_sha256": "9b4bdbe1e27410f037645115fa7d904f60712ad96e8a6eb59cdc101a9b763a08",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:06:51"
+}

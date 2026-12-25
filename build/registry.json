@@ -14659,9 +14659,9 @@
 "text": "extern const FT_ServiceDescRec_FT g_0000000148176F30[];"
 },
 "0x00000001481772A8": {
-"name": "g_00000001481772A8",
+"name": "power_tens",
 "proto": "int[]",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern int g_00000001481772A8[];"
 },
 "0x00000001481772D0": {
@@ -14676,11 +14676,59 @@
 "source": "declarations in 1 unit(s)",
 "text": "extern int g_0000000148177380[];"
 },
-"0x0000000148178CD0": {
-"name": "g_0000000148178CD0",
-"proto": "char[]",
+"0x00000001481773C0": {
+"name": "cff_field_handlers",
+"proto": "CFF_Field_Handler[]",
 "source": "declarations in 1 unit(s)",
-"text": "extern char g_0000000148178CD0[];"
+"text": "extern const CFF_Field_Handler cff_field_handlers[];"
+},
+"0x0000000148177D60": {
+"name": "cff_isoadobe_charset",
+"proto": "unsigned short[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const FT_UShort cff_isoadobe_charset[229];"
+},
+"0x0000000148177F30": {
+"name": "cff_expert_charset",
+"proto": "unsigned short[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const FT_UShort cff_expert_charset[166];"
+},
+"0x0000000148178080": {
+"name": "cff_expertsubset_charset",
+"proto": "unsigned short[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const FT_UShort cff_expertsubset_charset[87];"
+},
+"0x0000000148178130": {
+"name": "cff_standard_encoding",
+"proto": "unsigned short[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const FT_UShort cff_standard_encoding[256];"
+},
+"0x0000000148178330": {
+"name": "cff_expert_encoding",
+"proto": "unsigned short[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const FT_UShort cff_expert_encoding[256];"
+},
+"0x0000000148178530": {
+"name": "cff_cmap_encoding_class_rec",
+"proto": "FT_CMap_ClassRec",
+"source": "declarations in 1 unit(s)",
+"text": "extern const FT_CMap_ClassRec cff_cmap_encoding_class_rec;"
+},
+"0x0000000148178580": {
+"name": "cff_cmap_unicode_class_rec",
+"proto": "FT_CMap_ClassRec",
+"source": "declarations in 1 unit(s)",
+"text": "extern const FT_CMap_ClassRec cff_cmap_unicode_class_rec;"
+},
+"0x0000000148178CD0": {
+"name": "ft_char_table",
+"proto": "signed char[]",
+"source": "declarations in 3 unit(s)",
+"text": "extern const FT_Char ft_char_table[128];"
 },
 "0x0000000148178E00": {
 "name": "g_0000000148178E00",
@@ -14724,6 +14772,12 @@
 "source": "declarations in 2 unit(s)",
 "text": "extern int g_0000000148179328[];"
 },
+"0x000000014817AAE0": {
+"name": "ft_adobe_glyph_list",
+"proto": "unsigned char[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const unsigned char ft_adobe_glyph_list[55997L];"
+},
 "0x0000000148188660": {
 "name": "g_0000000148188660",
 "proto": "char[]",
@@ -14759,6 +14813,12 @@
 "proto": "unsigned char[]",
 "source": "declarations in 1 unit(s)",
 "text": "extern unsigned char g_000000014818BF68[];"
+},
+"0x000000014818BF78": {
+"name": "hexdigits",
+"proto": "char[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const char hexdigits[16];"
 },
 "0x000000014818C100": {
 "name": "g_000000014818C100",
@@ -488133,10 +488193,10 @@
 "text": "int sub_00000001431F9830(void* pArg1, void* pArg2);"
 },
 "0x00000001431F9890": {
-"name": "sub_00000001431F9890",
-"proto": "int(void*,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "int sub_00000001431F9890(void*, void*);"
+"name": "FT_Attach_Stream",
+"proto": "int(FT_FaceRec_*,FT_Open_Args*)",
+"source": "definition in 0x00000001431F9890",
+"text": "FT_Error FT_Attach_Stream( FT_Face face, FT_Open_Args* parameters );"
 },
 "0x00000001431F9980": {
 "name": "sub_00000001431F9980",
@@ -488175,10 +488235,10 @@
 "text": "int sub_00000001431F9DC0(void* pArg1, unsigned int nArg2, unsigned int nArg3);"
 },
 "0x00000001431F9EA0": {
-"name": "sub_00000001431F9EA0",
-"proto": "int(void*,int,int)",
-"source": "declarations in 2 unit(s)",
-"text": "int sub_00000001431F9EA0(void*, int, int);"
+"name": "FT_Load_Glyph",
+"proto": "int(FT_FaceRec_*,unsigned int,int)",
+"source": "definition in 0x00000001431F9EA0",
+"text": "FT_Error FT_Load_Glyph( FT_Face face, FT_UInt glyph_index, FT_Int32 load_flags );"
 },
 "0x00000001431FA620": {
 "name": "sub_00000001431FA620",
@@ -488355,10 +488415,10 @@
 "text": "void sub_00000001431FBCA0(Object_1431FBCA0* pArg1, int* pArg2, int* pArg3, int* pArg4);"
 },
 "0x00000001431FBD40": {
-"name": "sub_00000001431FBD40",
-"proto": "int(void*,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "int sub_00000001431FBD40(void*, void*);"
+"name": "FT_Add_Module",
+"proto": "int(FT_LibraryRec_*,FT_Module_Class const*)",
+"source": "definition in 0x00000001431FBD40",
+"text": "FT_Error FT_Add_Module( FT_Library library, const FT_Module_Class* clazz );"
 },
 "0x00000001431FC000": {
 "name": "sub_00000001431FC000",
@@ -488425,6 +488485,12 @@
 "proto": "int(Object_1431FC770*)",
 "source": "definition in 0x00000001431FC770",
 "text": "int sub_00000001431FC770(Object_1431FC770* pArg1);"
+},
+"0x00000001431FC890": {
+"name": "FT_Set_Renderer",
+"proto": "int(FT_LibraryRec_*,FT_RendererRec_*,unsigned int,FT_Parameter*)",
+"source": "definition in 0x00000001431FC890",
+"text": "FT_Error FT_Set_Renderer( FT_Library library, FT_Renderer renderer, FT_UInt num_params, FT_Parameter* parameters );"
 },
 "0x00000001431FC9D0": {
 "name": "sub_00000001431FC9D0",
@@ -488535,10 +488601,10 @@
 "text": "void sub_00000001431FD4C0(Object_1431FD4C0_1* pArg1);"
 },
 "0x00000001431FD530": {
-"name": "sub_00000001431FD530",
-"proto": "int(void*,int,int)",
-"source": "declarations in 5 unit(s)",
-"text": "int sub_00000001431FD530(void*, int, int);"
+"name": "FT_GlyphLoader_CheckPoints",
+"proto": "int(FT_GlyphLoader,unsigned int,unsigned int)",
+"source": "definition in 0x00000001431FD530",
+"text": "FT_Error FT_GlyphLoader_CheckPoints( FT_GlyphLoader loader, FT_UInt n_points, FT_UInt n_contours );"
 },
 "0x00000001431FD810": {
 "name": "sub_00000001431FD810",
@@ -488619,10 +488685,10 @@
 "text": "long sub_00000001431FE680(int nArg1, int nArg2);"
 },
 "0x00000001431FE6C0": {
-"name": "sub_00000001431FE6C0",
+"name": "FT_CMap_New",
 "proto": "int(FT_CMap_ClassRec_ const*,void*,FT_CharMapRec_*,FT_CMapRec_**)",
-"source": "declarations in 1 unit(s)",
-"text": "FT_Error sub_00000001431FE6C0(FT_CMap_Class clazz, FT_Pointer init_data, FT_CharMap charmap, FT_CMap *acmap);"
+"source": "definition in 0x00000001431FE6C0",
+"text": "FT_Error FT_CMap_New( FT_CMap_Class clazz, FT_Pointer init_data, FT_CharMap charmap, FT_CMap *acmap );"
 },
 "0x00000001431FE870": {
 "name": "sub_00000001431FE870",
@@ -488644,9 +488710,9 @@
 },
 "0x00000001431FEAE0": {
 "name": "ft_module_get_service",
-"proto": "void*(FT_ModuleRec_FT*,char const*,unsigned char)",
-"source": "declarations in 7 unit(s)",
-"text": "void* ft_module_get_service(FT_ModuleRec_FT*, char const*, unsigned char);"
+"proto": "void*(FT_ModuleRec_*,char const*,unsigned char)",
+"source": "definition in 0x00000001431FEAE0",
+"text": "FT_Pointer ft_module_get_service( FT_Module module, const char* service_id, FT_Bool global );"
 },
 "0x00000001431FEC40": {
 "name": "sub_00000001431FEC40",
@@ -488727,10 +488793,10 @@
 "text": "int sub_00000001431FFD60(Object_1432000F0* pArg1, unsigned int nArg2, int nArg3, void* pArg4);"
 },
 "0x00000001431FFE80": {
-"name": "sub_00000001431FFE80",
-"proto": "int(void*,unsigned int,int,int,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "int sub_00000001431FFE80(void*, unsigned int, int, int, void*);"
+"name": "FT_Get_Advances",
+"proto": "int(FT_FaceRec_*,unsigned int,unsigned int,int,signed long*)",
+"source": "definition in 0x00000001431FFE80",
+"text": "FT_Error FT_Get_Advances( FT_Face face, FT_UInt start, FT_UInt count, FT_Int32 flags, FT_Fixed *padvances );"
 },
 "0x00000001432000F0": {
 "name": "sub_00000001432000F0",
@@ -488937,9 +489003,9 @@
 "text": "int sub_00000001432013A0(Object_1432013A0* pArg1, int nArg2);"
 },
 "0x00000001432013E0": {
-"name": "sub_00000001432013E0",
+"name": "FT_Stream_Pos",
 "proto": "void*(void*)",
-"source": "declarations in 5 unit(s)",
+"source": "declarations in 16 unit(s)",
 "text": "void* sub_00000001432013E0(void*);"
 },
 "0x0000000143201400": {
@@ -489057,10 +489123,10 @@
 "text": "int sub_0000000143202260(Object_143202260_1* pArg1, Object_143202260* pArg2);"
 },
 "0x00000001432023B0": {
-"name": "sub_00000001432023B0",
-"proto": "int(void*,void*,void*)",
-"source": "declarations in 3 unit(s)",
-"text": "int sub_00000001432023B0(void*, void*, void*);"
+"name": "FT_Stream_ReadFields",
+"proto": "int(FT_StreamRec_*,FT_Frame_Field const*,void*)",
+"source": "definition in 0x00000001432023B0",
+"text": "FT_Error FT_Stream_ReadFields( FT_Stream stream, const FT_Frame_Field* fields, void* structure );"
 },
 "0x00000001432028D0": {
 "name": "sub_00000001432028D0",
@@ -489093,16 +489159,22 @@
 "text": "void sub_0000000143202AD0(Object_143202AD0* pArg1, Object_143202AD0_1* pArg2);"
 },
 "0x0000000143202B90": {
-"name": "sub_0000000143202B90",
-"proto": "int(void*,void*,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "int sub_0000000143202B90(void*, void*, void*);"
+"name": "FT_List_Iterate",
+"proto": "int(FT_ListRec_*,FT_List_Iterator,void*)",
+"source": "definition in 0x0000000143202B90",
+"text": "FT_Error FT_List_Iterate( FT_List list, FT_List_Iterator iterator, void* user );"
 },
 "0x0000000143202C20": {
 "name": "sub_0000000143202C20",
 "proto": "void(Object_143202C20*,void(*)(void*,void*,void*),Object_1431FD090*,void*)",
 "source": "definition in 0x0000000143202C20",
 "text": "void sub_0000000143202C20(Object_143202C20* pArg1, Fn_143202C20 pArg2, Object_1431FD090* pArg3, void* pArg4);"
+},
+"0x0000000143202CF0": {
+"name": "FT_Outline_Decompose",
+"proto": "int(FT_Outline*,FT_Outline_Funcs const*,void*)",
+"source": "definition in 0x0000000143202CF0",
+"text": "FT_Error FT_Outline_Decompose( FT_Outline* outline, const FT_Outline_Funcs* func_interface, void* user );"
 },
 "0x00000001432037F0": {
 "name": "sub_00000001432037F0",
@@ -489165,10 +489237,10 @@
 "text": "int sub_0000000143203FA0(void* pArg1, int nArg2);"
 },
 "0x0000000143203FD0": {
-"name": "sub_0000000143203FD0",
-"proto": "int(void*,int,int)",
-"source": "declarations in 1 unit(s)",
-"text": "int sub_0000000143203FD0(void*, int, int);"
+"name": "FT_Outline_EmboldenXY",
+"proto": "int(FT_Outline*,signed long,signed long)",
+"source": "definition in 0x0000000143203FD0",
+"text": "FT_Error FT_Outline_EmboldenXY( FT_Outline* outline, FT_Pos xstrength, FT_Pos ystrength );"
 },
 "0x00000001432044B0": {
 "name": "sub_00000001432044B0",
@@ -489187,6 +489259,12 @@
 "proto": "int(Object_1432046F0*,void*,Object_1432046F0_1*)",
 "source": "definition in 0x00000001432046F0",
 "text": "int sub_00000001432046F0(Object_1432046F0* pArg1, void* pArg2, Object_1432046F0_1* pArg3);"
+},
+"0x00000001432047E0": {
+"name": "FT_Outline_Get_Orientation",
+"proto": "FT_Orientation(FT_Outline*)",
+"source": "definition in 0x00000001432047E0",
+"text": "FT_Orientation FT_Outline_Get_Orientation( FT_Outline* outline );"
 },
 "0x0000000143204A60": {
 "name": "sub_0000000143204A60",
@@ -489217,6 +489295,12 @@
 "proto": "int(void*,Object_143201400*,int,int*,int*)",
 "source": "definition in 0x0000000143204BB0",
 "text": "int sub_0000000143204BB0(void* pArg1, Object_143201400* pArg2, int nArg3, int* pArg4, int* pArg5);"
+},
+"0x00000001432050B0": {
+"name": "FT_Raccess_Get_DataOffsets",
+"proto": "int(FT_LibraryRec_*,FT_StreamRec_*,signed long,signed long,signed long,unsigned char,signed long**,signed long*)",
+"source": "definition in 0x00000001432050B0",
+"text": "FT_Error FT_Raccess_Get_DataOffsets( FT_Library library, FT_Stream stream, FT_Long map_offset, FT_Long rdata_pos, FT_Long tag, FT_Bool sort_by_res_id, FT_Long **offsets, FT_Long *count );"
 },
 "0x00000001432054E0": {
 "name": "sub_00000001432054E0",
@@ -489344,6 +489428,12 @@
 "source": "definition in 0x0000000143206E00",
 "text": "void sub_0000000143206E00(Object_143206E00* pArg1);"
 },
+"0x0000000143206E40": {
+"name": "ft_add_renderer",
+"proto": "int(FT_ModuleRec_*)",
+"source": "definition in 0x0000000143206E40",
+"text": "FT_Error ft_add_renderer( FT_Module module );"
+},
 "0x0000000143206FB0": {
 "name": "sub_0000000143206FB0",
 "proto": "void(Object_143206FB0_1*)",
@@ -489357,10 +489447,10 @@
 "text": "void sub_00000001432070A0(FT_Module module);"
 },
 "0x0000000143207180": {
-"name": "sub_0000000143207180",
-"proto": "void(void*,void*,void*,void*,unsigned char,unsigned char)",
-"source": "declarations in 2 unit(s)",
-"text": "void sub_0000000143207180(void*, void*, void*, void*, unsigned char, unsigned char);"
+"name": "ft_property_do",
+"proto": "int(FT_LibraryRec_*,char const*,char const*,void*,unsigned char,unsigned char)",
+"source": "definition in 0x0000000143207180",
+"text": "FT_Error ft_property_do( FT_Library library, const FT_String* module_name, const FT_String* property_name, void* value, FT_Bool set, FT_Bool value_is_string );"
 },
 "0x00000001432073D0": {
 "name": "sub_00000001432073D0",
@@ -489373,6 +489463,12 @@
 "proto": "int(void*,void*,void*)",
 "source": "definition in 0x0000000143207720",
 "text": "int sub_0000000143207720(void* pArg1, void* pArg2, void* pArg3);"
+},
+"0x0000000143207940": {
+"name": "ft_raccess_sort_ref_by_id",
+"proto": "int(FT_RFork_Ref*,FT_RFork_Ref*)",
+"source": "declarations in 1 unit(s)",
+"text": "int ft_raccess_sort_ref_by_id( FT_RFork_Ref* a, FT_RFork_Ref* b );"
 },
 "0x0000000143207990": {
 "name": "sub_0000000143207990",
@@ -489602,6 +489698,12 @@
 "source": "definition in 0x00000001432100C0",
 "text": "void sub_00000001432100C0(Object_1432100C0* pArg1);"
 },
+"0x0000000143210110": {
+"name": "tt_face_load_cvt",
+"proto": "int(TT_FaceRec_*,FT_StreamRec_*)",
+"source": "definition in 0x0000000143210110",
+"text": "FT_Error tt_face_load_cvt( TT_Face face, FT_Stream stream );"
+},
 "0x00000001432102C0": {
 "name": "sub_00000001432102C0",
 "proto": "int(Object_1432102C0*,void*)",
@@ -489613,6 +489715,12 @@
 "proto": "int(Object_143210380*,void*)",
 "source": "definition in 0x0000000143210380",
 "text": "int sub_0000000143210380(Object_143210380* pArg1, void* pArg2);"
+},
+"0x0000000143210440": {
+"name": "tt_face_load_hdmx",
+"proto": "int(TT_FaceRec_*,FT_StreamRec_*)",
+"source": "definition in 0x0000000143210440",
+"text": "FT_Error tt_face_load_hdmx( TT_Face face, FT_Stream stream );"
 },
 "0x0000000143210710": {
 "name": "sub_0000000143210710",
@@ -489638,11 +489746,17 @@
 "source": "definition in 0x00000001432108E0",
 "text": "int sub_00000001432108E0(Node_140998040* pArg1, unsigned int nArg2, int* pArg3);"
 },
+"0x0000000143210A50": {
+"name": "TT_Set_Var_Design",
+"proto": "int(TT_FaceRec_*,unsigned int,signed long*)",
+"source": "declarations in 1 unit(s)",
+"text": "FT_Error TT_Set_Var_Design( TT_Face face, FT_UInt num_coords, FT_Fixed* coords );"
+},
 "0x0000000143210E50": {
-"name": "sub_0000000143210E50",
-"proto": "int(void*,void*)",
-"source": "declarations in 2 unit(s)",
-"text": "int sub_0000000143210E50(void*, void*);"
+"name": "TT_Get_MM_Var",
+"proto": "int(TT_FaceRec_*,FT_MM_Var**)",
+"source": "definition in 0x0000000143210E50",
+"text": "FT_Error TT_Get_MM_Var( TT_Face face, FT_MM_Var* *master );"
 },
 "0x0000000143211B90": {
 "name": "sub_0000000143211B90",
@@ -489650,11 +489764,23 @@
 "source": "definition in 0x0000000143211B90",
 "text": "int sub_0000000143211B90(Node_140998040* pArg1, unsigned int nArg2, int* pArg3);"
 },
+"0x0000000143211D00": {
+"name": "TT_Set_Named_Instance",
+"proto": "int(TT_FaceRec_*,unsigned int)",
+"source": "definition in 0x0000000143211D00",
+"text": "FT_Error TT_Set_Named_Instance( TT_Face face, FT_UInt instance_index );"
+},
+"0x0000000143211EC0": {
+"name": "tt_face_vary_cvt",
+"proto": "int(TT_FaceRec_*,FT_StreamRec_*)",
+"source": "definition in 0x0000000143211EC0",
+"text": "FT_Error tt_face_vary_cvt( TT_Face face, FT_Stream stream );"
+},
 "0x00000001432128A0": {
-"name": "sub_00000001432128A0",
-"proto": "int(void*,int,void*,int)",
-"source": "declarations in 1 unit(s)",
-"text": "int sub_00000001432128A0(void*, int, void*, int);"
+"name": "TT_Vary_Apply_Glyph_Deltas",
+"proto": "int(TT_FaceRec_*,unsigned int,FT_Outline*,unsigned int)",
+"source": "definition in 0x00000001432128A0",
+"text": "FT_Error TT_Vary_Apply_Glyph_Deltas( TT_Face face, FT_UInt glyph_index, FT_Outline* outline, FT_UInt n_points );"
 },
 "0x00000001432138E0": {
 "name": "sub_00000001432138E0",
@@ -489697,6 +489823,12 @@
 "proto": "int(void*,int,int,Object_143214180_1*)",
 "source": "definition in 0x0000000143214180",
 "text": "int sub_0000000143214180(void* pArg1, int nArg2, int nArg3, Object_143214180_1* pArg4);"
+},
+"0x0000000143214200": {
+"name": "tt_get_advances",
+"proto": "int(FT_FaceRec_*,unsigned int,unsigned int,int,signed long*)",
+"source": "definition in 0x0000000143214200",
+"text": "FT_Error tt_get_advances( FT_Face ttface, FT_UInt start, FT_UInt count, FT_Int32 flags, FT_Fixed *advances );"
 },
 "0x0000000143214370": {
 "name": "sub_0000000143214370",
@@ -489747,16 +489879,16 @@
 "text": "int sub_00000001432149D0(Object_1432149D0* pArg1);"
 },
 "0x0000000143214B80": {
-"name": "sub_0000000143214B80",
-"proto": "void(void*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000143214B80(void*);"
+"name": "TT_Load_Simple_Glyph",
+"proto": "int(TT_LoaderRec_*)",
+"source": "definition in 0x0000000143214B80",
+"text": "FT_Error TT_Load_Simple_Glyph( TT_Loader load );"
 },
 "0x00000001432154F0": {
-"name": "sub_00000001432154F0",
-"proto": "void(void*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_00000001432154F0(void*);"
+"name": "TT_Load_Composite_Glyph",
+"proto": "int(TT_LoaderRec_*)",
+"source": "definition in 0x00000001432154F0",
+"text": "FT_Error TT_Load_Composite_Glyph( TT_Loader loader );"
 },
 "0x0000000143215B90": {
 "name": "sub_0000000143215B90",
@@ -489765,10 +489897,10 @@
 "text": "void sub_0000000143215B90(Object_143215B90* pArg1, Object_143215B90_1* pArg2, unsigned int nArg3, int nArg4);"
 },
 "0x0000000143215C70": {
-"name": "sub_0000000143215C70",
-"proto": "int(void*,unsigned char)",
-"source": "declarations in 2 unit(s)",
-"text": "int sub_0000000143215C70(void*, unsigned char);"
+"name": "TT_Hint_Glyph",
+"proto": "int(TT_LoaderRec_*,unsigned char)",
+"source": "definition in 0x0000000143215C70",
+"text": "FT_Error TT_Hint_Glyph( TT_Loader loader, FT_Bool is_composite );"
 },
 "0x0000000143216100": {
 "name": "sub_0000000143216100",
@@ -489842,6 +489974,12 @@
 "source": "definition in 0x0000000143219350",
 "text": "void sub_0000000143219350(Object_143219350* pArg1);"
 },
+"0x0000000143219670": {
+"name": "ft_var_load_item_variation_store",
+"proto": "int(TT_FaceRec_*,unsigned long,GX_ItemVarStore)",
+"source": "definition in 0x0000000143219670",
+"text": "FT_Error ft_var_load_item_variation_store( TT_Face face, FT_ULong offset, GX_ItemVarStore itemStore );"
+},
 "0x0000000143219E20": {
 "name": "sub_0000000143219E20",
 "proto": "int(Object_143219E20*,unsigned int,Object_143219E20_2*,Object_143219E20_3*)",
@@ -489849,10 +489987,10 @@
 "text": "int sub_0000000143219E20(Object_143219E20* pArg1, unsigned int nArg2, Object_143219E20_2* pArg3, Object_143219E20_3* pArg4);"
 },
 "0x000000014321A0E0": {
-"name": "sub_000000014321A0E0",
-"proto": "int(void*,unsigned char)",
-"source": "declarations in 1 unit(s)",
-"text": "int sub_000000014321A0E0(void*, unsigned char);"
+"name": "ft_var_load_hvvar",
+"proto": "int(TT_FaceRec_*,unsigned char)",
+"source": "definition in 0x000000014321A0E0",
+"text": "FT_Error ft_var_load_hvvar( TT_Face face, FT_Bool vertical );"
 },
 "0x000000014321A3A0": {
 "name": "ft_var_get_item_delta",
@@ -489872,11 +490010,23 @@
 "source": "definition in 0x000000014321A8B0",
 "text": "FT_Short* sub_000000014321A8B0(TT_Face face, FT_ULong mvar_tag);"
 },
+"0x000000014321AFF0": {
+"name": "ft_var_load_mvar",
+"proto": "void(TT_FaceRec_*)",
+"source": "definition in 0x000000014321AFF0",
+"text": "void ft_var_load_mvar( TT_Face face );"
+},
 "0x000000014321B3E0": {
 "name": "sub_000000014321B3E0",
 "proto": "int(Object_14321B3E0*,void*)",
 "source": "definition in 0x000000014321B3E0",
 "text": "int sub_000000014321B3E0(Object_14321B3E0* pArg1, void* pArg2);"
+},
+"0x000000014321B420": {
+"name": "ft_var_load_gvar",
+"proto": "int(TT_FaceRec_*)",
+"source": "definition in 0x000000014321B420",
+"text": "FT_Error ft_var_load_gvar( TT_Face face );"
 },
 "0x000000014321B8B0": {
 "name": "sub_000000014321B8B0",
@@ -489897,10 +490047,16 @@
 "text": "void sub_000000014321BED0(TT_Face face, FT_UInt num_coords, FT_Fixed* coords, FT_Fixed* design);"
 },
 "0x000000014321C1F0": {
-"name": "sub_000000014321C1F0",
-"proto": "int(Node_140998040*,int,void*,bool)",
-"source": "declarations in 3 unit(s)",
-"text": "int sub_000000014321C1F0(Node_140998040*, int, void*, bool);"
+"name": "tt_set_mm_blend",
+"proto": "int(TT_FaceRec_*,unsigned int,signed long*,unsigned char)",
+"source": "definition in 0x000000014321C1F0",
+"text": "FT_Error tt_set_mm_blend( TT_Face face, FT_UInt num_coords, FT_Fixed* coords, FT_Bool set_design_coords );"
+},
+"0x000000014321C780": {
+"name": "tt_delta_shift",
+"proto": "void(int,int,int,FT_Vector*,FT_Vector*)",
+"source": "definition in 0x000000014321C780",
+"text": "void tt_delta_shift( int p1, int p2, int ref, FT_Vector* in_points, FT_Vector* out_points );"
 },
 "0x000000014321C8B0": {
 "name": "sub_000000014321C8B0",
@@ -489931,6 +490087,12 @@
 "proto": "int(int,int)",
 "source": "definition in 0x000000014321CF70",
 "text": "int sub_000000014321CF70(int nArg1, int nArg2);"
+},
+"0x000000014321D060": {
+"name": "TT_DotFix14",
+"proto": "int(int,int,int,int)",
+"source": "definition in 0x000000014321D060",
+"text": "FT_Int32 TT_DotFix14( FT_Int32 ax, FT_Int32 ay, FT_Int bx, FT_Int by );"
 },
 "0x000000014321D240": {
 "name": "sub_000000014321D240",
@@ -489999,10 +490161,10 @@
 "text": "unsigned char sub_000000014321D5A0(Object_14321D5A0* pArg1, int nArg2, int nArg3);"
 },
 "0x000000014321D680": {
-"name": "sub_000000014321D680",
-"proto": "void(TT_ExecContextRec_*,TT_GlyphZoneRec_ TT_GlyphZoneRec,*,unsigned short,signed long)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_000000014321D680(TT_ExecContext exc, TT_GlyphZone zone, FT_UShort point, FT_F26Dot6 distance);"
+"name": "Direct_Move",
+"proto": "void(TT_ExecContextRec_*,TT_GlyphZone,unsigned short,signed long)",
+"source": "definition in 0x000000014321D680",
+"text": "void Direct_Move( TT_ExecContext exc, TT_GlyphZone zone, FT_UShort point, FT_F26Dot6 distance );"
 },
 "0x000000014321D8C0": {
 "name": "sub_000000014321D8C0",
@@ -490431,16 +490593,16 @@
 "text": "void sub_000000014321FDE0(Object_14321FDE0* pArg1);"
 },
 "0x000000014321FEC0": {
-"name": "sub_000000014321FEC0",
-"proto": "void(void*,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_000000014321FEC0(void*, void*);"
+"name": "Ins_CALL",
+"proto": "void(TT_ExecContextRec_*,signed long*)",
+"source": "definition in 0x000000014321FEC0",
+"text": "void Ins_CALL( TT_ExecContext exc, FT_Long* args );"
 },
 "0x00000001432200A0": {
-"name": "sub_00000001432200A0",
-"proto": "void(void*,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_00000001432200A0(void*, void*);"
+"name": "Ins_LOOPCALL",
+"proto": "void(TT_ExecContextRec_*,signed long*)",
+"source": "definition in 0x00000001432200A0",
+"text": "void Ins_LOOPCALL( TT_ExecContext exc, FT_Long* args );"
 },
 "0x00000001432202F0": {
 "name": "sub_00000001432202F0",
@@ -490653,10 +490815,10 @@
 "text": "void sub_0000000143221170(Object_143221170* pArg1, unsigned int* pArg2);"
 },
 "0x0000000143221290": {
-"name": "sub_0000000143221290",
-"proto": "void(void*,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000143221290(void*, void*);"
+"name": "Ins_SCFS",
+"proto": "void(TT_ExecContextRec_*,signed long*)",
+"source": "definition in 0x0000000143221290",
+"text": "void Ins_SCFS( TT_ExecContext exc, FT_Long* args );"
 },
 "0x00000001432213C0": {
 "name": "sub_00000001432213C0",
@@ -490791,10 +490953,10 @@
 "text": "void sub_00000001432233C0(Object_1432233C0* pArg1, Object_1432233C0_1* pArg2);"
 },
 "0x0000000143223830": {
-"name": "sub_0000000143223830",
-"proto": "void(void*,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000143223830(void*, void*);"
+"name": "Ins_MIRP",
+"proto": "void(TT_ExecContextRec_*,signed long*)",
+"source": "definition in 0x0000000143223830",
+"text": "void Ins_MIRP( TT_ExecContext exc, FT_Long* args );"
 },
 "0x0000000143223E10": {
 "name": "sub_0000000143223E10",
@@ -490845,16 +491007,16 @@
 "text": "void sub_0000000143225210(Object_143225210* pArg1);"
 },
 "0x0000000143225560": {
-"name": "sub_0000000143225560",
-"proto": "void(void*,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000143225560(void*, void*);"
+"name": "Ins_DELTAP",
+"proto": "void(TT_ExecContextRec_*,signed long*)",
+"source": "definition in 0x0000000143225560",
+"text": "void Ins_DELTAP( TT_ExecContext exc, FT_Long* args );"
 },
 "0x0000000143225830": {
-"name": "sub_0000000143225830",
-"proto": "void(void*,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000143225830(void*, void*);"
+"name": "Ins_DELTAC",
+"proto": "void(TT_ExecContextRec_*,signed long*)",
+"source": "definition in 0x0000000143225830",
+"text": "void Ins_DELTAC( TT_ExecContext exc, FT_Long* args );"
 },
 "0x0000000143225A40": {
 "name": "sub_0000000143225A40",
@@ -490947,10 +491109,10 @@
 "text": "void sub_000000014322D8A0(Object_14322D8A0* pArg1);"
 },
 "0x000000014322D8F0": {
-"name": "sub_000000014322D8F0",
-"proto": "int(void*,void*,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "int sub_000000014322D8F0(void*, void*, void*);"
+"name": "cff_parser_run",
+"proto": "int(CFF_Parser,unsigned char*,unsigned char*)",
+"source": "definition in 0x000000014322D8F0",
+"text": "FT_Error cff_parser_run( CFF_Parser parser, FT_Byte* start, FT_Byte* limit );"
 },
 "0x000000014322DF00": {
 "name": "sub_000000014322DF00",
@@ -490971,10 +491133,10 @@
 "text": "int sub_000000014322DF90(Object_14322DF90* pArg1, unsigned int nArg2);"
 },
 "0x000000014322E000": {
-"name": "sub_000000014322E000",
-"proto": "int(void*,unsigned int,void*,void*)",
-"source": "declarations in 2 unit(s)",
-"text": "int sub_000000014322E000(void*, unsigned int, void*, void*);"
+"name": "cff_index_access_element",
+"proto": "int(CFF_Index,unsigned int,unsigned char**,unsigned long*)",
+"source": "definition in 0x000000014322E000",
+"text": "FT_Error cff_index_access_element( CFF_Index idx, FT_UInt element, FT_Byte** pbytes, FT_ULong* pbyte_len );"
 },
 "0x000000014322E270": {
 "name": "sub_000000014322E270",
@@ -490993,6 +491155,12 @@
 "proto": "int(Object_14322E3A0*,unsigned int)",
 "source": "definition in 0x000000014322E3A0",
 "text": "int sub_000000014322E3A0(Object_14322E3A0* pArg1, unsigned int nArg2);"
+},
+"0x000000014322E3F0": {
+"name": "cff_font_load",
+"proto": "int(FT_LibraryRec_*,FT_StreamRec_*,int,CFF_FontRec_*,TT_FaceRec_*,unsigned char,unsigned char)",
+"source": "definition in 0x000000014322E3F0",
+"text": "FT_Error cff_font_load( FT_Library library, FT_Stream stream, FT_Int face_index, CFF_Font font, CFF_Face face, FT_Bool pure_cff, FT_Bool cff2 );"
 },
 "0x000000014322EED0": {
 "name": "sub_000000014322EED0",
@@ -491114,6 +491282,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "int sub_0000000143230680(void*, void*, unsigned int, int);"
 },
+"0x00000001432315B0": {
+"name": "cff_size_init",
+"proto": "int(FT_SizeRec_*)",
+"source": "definition in 0x00000001432315B0",
+"text": "FT_Error cff_size_init( FT_Size cffsize );"
+},
 "0x0000000143231790": {
 "name": "sub_0000000143231790",
 "proto": "void(FT_SizeRec_FT*)",
@@ -491138,6 +491312,12 @@
 "source": "definition in 0x0000000143231CB0",
 "text": "FT_Error sub_0000000143231CB0(FT_GlyphSlotRec_CFF_FT* slot);"
 },
+"0x0000000143231D60": {
+"name": "cff_face_init",
+"proto": "int(FT_StreamRec_*,FT_FaceRec_*,int,int,FT_Parameter*)",
+"source": "definition in 0x0000000143231D60",
+"text": "FT_Error cff_face_init( FT_Stream stream, FT_Face cffface, FT_Int face_index, FT_Int num_params, FT_Parameter* params );"
+},
 "0x0000000143233140": {
 "name": "sub_0000000143233140",
 "proto": "void(Object_1432301E0_1*)",
@@ -491155,6 +491335,12 @@
 "proto": "int(Object_143233410*,void**,int,int)",
 "source": "definition in 0x0000000143233410",
 "text": "int sub_0000000143233410(Object_143233410* pArg1, void** pArg2, int nArg3, int nArg4);"
+},
+"0x00000001432334D0": {
+"name": "cff_get_advances",
+"proto": "int(FT_FaceRec_*,unsigned int,unsigned int,int,signed long*)",
+"source": "definition in 0x00000001432334D0",
+"text": "FT_Error cff_get_advances( FT_Face face, FT_UInt start, FT_UInt count, FT_Int32 flags, FT_Fixed* advances );"
 },
 "0x00000001432337C0": {
 "name": "sub_00000001432337C0",
@@ -491271,10 +491457,10 @@
 "text": "FT_Module_Interface sub_0000000143234570(FT_Module driver, const char* module_interface);"
 },
 "0x0000000143234620": {
-"name": "sub_0000000143234620",
-"proto": "int(void*,void*)",
-"source": "declarations in 2 unit(s)",
-"text": "int sub_0000000143234620(void*, void*);"
+"name": "cff_parse_integer",
+"proto": "signed long(unsigned char*,unsigned char*)",
+"source": "definition in 0x0000000143234620",
+"text": "FT_Long cff_parse_integer( FT_Byte* start, FT_Byte* limit );"
 },
 "0x00000001432347E0": {
 "name": "sub_00000001432347E0",
@@ -491289,10 +491475,28 @@
 "text": "int sub_0000000143234E10(Object_143234E10* pArg1, unsigned char** pArg2, int nArg3);"
 },
 "0x0000000143234F40": {
-"name": "sub_0000000143234F40",
+"name": "cff_parse_fixed",
 "proto": "int(void*,void*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "int sub_0000000143234F40(void*, void*);"
+},
+"0x0000000143234F70": {
+"name": "cff_parse_fixed_scaled",
+"proto": "signed long(CFF_Parser,unsigned char**,signed long)",
+"source": "declarations in 1 unit(s)",
+"text": "FT_Fixed cff_parse_fixed_scaled( CFF_Parser parser, FT_Byte** d, FT_Long scaling );"
+},
+"0x0000000143234FB0": {
+"name": "cff_parse_fixed_dynamic",
+"proto": "signed long(CFF_Parser,unsigned char**,signed long*)",
+"source": "definition in 0x0000000143234FB0",
+"text": "FT_Fixed cff_parse_fixed_dynamic( CFF_Parser parser, FT_Byte** d, FT_Long* scaling );"
+},
+"0x0000000143235120": {
+"name": "cff_parse_font_matrix",
+"proto": "int(CFF_Parser)",
+"source": "definition in 0x0000000143235120",
+"text": "FT_Error cff_parse_font_matrix( CFF_Parser parser );"
 },
 "0x00000001432354D0": {
 "name": "sub_00000001432354D0",
@@ -491342,6 +491546,12 @@
 "source": "definition in 0x0000000143235C00",
 "text": "int sub_0000000143235C00(Object_143235C00* pArg1, int* pArg2);"
 },
+"0x0000000143235CA0": {
+"name": "cff_index_init",
+"proto": "int(CFF_Index,FT_StreamRec_*,unsigned char,unsigned char)",
+"source": "definition in 0x0000000143235CA0",
+"text": "FT_Error cff_index_init( CFF_Index idx, FT_Stream stream, FT_Bool load, FT_Bool cff2 );"
+},
 "0x0000000143235EE0": {
 "name": "cff_index_done",
 "proto": "void(CFF_IndexRec_FT*)",
@@ -491366,6 +491576,12 @@
 "source": "definition in 0x00000001432366A0",
 "text": "void sub_00000001432366A0(Object_1432366A0* pArg1, void* pArg2);"
 },
+"0x0000000143236700": {
+"name": "CFF_Load_FD_Select",
+"proto": "int(CFF_FDSelect,unsigned int,FT_StreamRec_*,unsigned long)",
+"source": "definition in 0x0000000143236700",
+"text": "FT_Error CFF_Load_FD_Select( CFF_FDSelect fdselect, FT_UInt num_glyphs, FT_Stream stream, FT_ULong offset );"
+},
 "0x0000000143236820": {
 "name": "sub_0000000143236820",
 "proto": "int(Object_143236820*,unsigned int,FT_MemoryRec_FT*)",
@@ -491384,17 +491600,41 @@
 "source": "definition in 0x00000001432369A0",
 "text": "void sub_00000001432369A0(Object_1432369A0_1* pArg1, Object_1432369A0* pArg2);"
 },
+"0x0000000143236A20": {
+"name": "cff_charset_load",
+"proto": "int(CFF_Charset,unsigned int,FT_StreamRec_*,unsigned long,unsigned long,unsigned char)",
+"source": "definition in 0x0000000143236A20",
+"text": "FT_Error cff_charset_load( CFF_Charset charset, FT_UInt num_glyphs, FT_Stream stream, FT_ULong base_offset, FT_ULong offset, FT_Bool invert );"
+},
 "0x0000000143236F60": {
 "name": "sub_0000000143236F60",
 "proto": "void(Object_143236F60*,Object_1431FD090*)",
 "source": "definition in 0x0000000143236F60",
 "text": "void sub_0000000143236F60(Object_143236F60* pArg1, Object_1431FD090* pArg2);"
 },
+"0x00000001432370A0": {
+"name": "cff_vstore_load",
+"proto": "int(CFF_VStoreRec*,FT_StreamRec_*,unsigned long,unsigned long)",
+"source": "definition in 0x00000001432370A0",
+"text": "FT_Error cff_vstore_load( CFF_VStoreRec* vstore, FT_Stream stream, FT_ULong base_offset, FT_ULong offset );"
+},
 "0x0000000143237670": {
 "name": "sub_0000000143237670",
 "proto": "void(Object_143237670*)",
 "source": "definition in 0x0000000143237670",
 "text": "void sub_0000000143237670(Object_143237670* pArg1);"
+},
+"0x00000001432376A0": {
+"name": "cff_encoding_load",
+"proto": "int(CFF_Encoding,CFF_Charset,unsigned int,FT_StreamRec_*,unsigned long,unsigned long)",
+"source": "definition in 0x00000001432376A0",
+"text": "FT_Error cff_encoding_load( CFF_Encoding encoding, CFF_Charset charset, FT_UInt num_glyphs, FT_Stream stream, FT_ULong base_offset, FT_ULong offset );"
+},
+"0x0000000143237C80": {
+"name": "cff_subfont_load",
+"proto": "int(CFF_SubFontRec_*,CFF_Index,unsigned int,FT_StreamRec_*,unsigned long,unsigned int,CFF_FontRec_*,TT_FaceRec_*)",
+"source": "declarations in 1 unit(s)",
+"text": "FT_Error cff_subfont_load( CFF_SubFont subfont, CFF_Index idx, FT_UInt font_index, FT_Stream stream, FT_ULong base_offset, FT_UInt code, CFF_Font font, CFF_Face face );"
 },
 "0x00000001432381D0": {
 "name": "sub_00000001432381D0",
@@ -491457,10 +491697,10 @@
 "text": "void* sub_000000014323BD70(Object_14323BD70* pArg1, unsigned char nArg2, void** pArg3);"
 },
 "0x000000014323BEB0": {
-"name": "sub_000000014323BEB0",
-"proto": "long(unsigned char**,unsigned char*,long)",
-"source": "declarations in 1 unit(s)",
-"text": "FT_Long sub_000000014323BEB0(FT_Byte** cursor, FT_Byte* limit, FT_Long base);"
+"name": "PS_Conv_Strtol",
+"proto": "signed long(unsigned char**,unsigned char*,signed long)",
+"source": "definition in 0x000000014323BEB0",
+"text": "FT_Long PS_Conv_Strtol( FT_Byte** cursor, FT_Byte* limit, FT_Long base );"
 },
 "0x000000014323C0F0": {
 "name": "sub_000000014323C0F0",
@@ -491469,10 +491709,10 @@
 "text": "FT_Long sub_000000014323C0F0(FT_Byte** cursor, FT_Byte* limit);"
 },
 "0x000000014323C1C0": {
-"name": "sub_000000014323C1C0",
-"proto": "int(void*,void*,int)",
-"source": "declarations in 3 unit(s)",
-"text": "int sub_000000014323C1C0(void*, void*, int);"
+"name": "PS_Conv_ToFixed",
+"proto": "signed long(unsigned char**,unsigned char*,signed long)",
+"source": "definition in 0x000000014323C1C0",
+"text": "FT_Fixed PS_Conv_ToFixed( FT_Byte** cursor, FT_Byte* limit, FT_Long power_ten );"
 },
 "0x000000014323C610": {
 "name": "sub_000000014323C610",
@@ -491517,10 +491757,10 @@
 "text": "int sub_000000014323CC60(void* pArg1, Object_14323CC60* pArg2);"
 },
 "0x000000014323CCC0": {
-"name": "sub_000000014323CCC0",
-"proto": "int(void*)",
-"source": "declarations in 1 unit(s)",
-"text": "int sub_000000014323CCC0(void*);"
+"name": "afm_parse_track_kern",
+"proto": "int(AFM_ParserRec_*)",
+"source": "definition in 0x000000014323CCC0",
+"text": "FT_Error afm_parse_track_kern( AFM_Parser parser );"
 },
 "0x000000014323CF50": {
 "name": "sub_000000014323CF50",
@@ -491594,6 +491834,18 @@
 "source": "definition in 0x000000014323DF40",
 "text": "void sub_000000014323DF40(Object_14323DF40_1* pArg1, Object_14323DF40_2* pArg2, int nArg3, int* pArg4);"
 },
+"0x000000014323E0C0": {
+"name": "ps_parser_load_field",
+"proto": "int(PS_ParserRec_*,T1_FieldRec_ const*,void**,unsigned int,unsigned long*)",
+"source": "definition in 0x000000014323E0C0",
+"text": "FT_Error ps_parser_load_field( PS_Parser parser, const T1_Field field, void** objects, FT_UInt max_objects, FT_ULong* pflags );"
+},
+"0x000000014323E830": {
+"name": "ps_parser_load_field_table",
+"proto": "int(PS_ParserRec_*,T1_FieldRec_ const*,void**,unsigned int,unsigned long*)",
+"source": "definition in 0x000000014323E830",
+"text": "FT_Error ps_parser_load_field_table( PS_Parser parser, const T1_Field field, void** objects, FT_UInt max_objects, FT_ULong* pflags );"
+},
 "0x000000014323EA60": {
 "name": "sub_000000014323EA60",
 "proto": "int(Object_14323EA60*)",
@@ -491643,10 +491895,10 @@
 "text": "void sub_000000014323EEB0(Object_14323EEB0_1* pArg1);"
 },
 "0x000000014323EF00": {
-"name": "sub_000000014323EF00",
-"proto": "int(void*,int)",
-"source": "declarations in 1 unit(s)",
-"text": "int sub_000000014323EF00(void*, int);"
+"name": "t1_builder_check_points",
+"proto": "int(T1_BuilderRec_*,int)",
+"source": "definition in 0x000000014323EF00",
+"text": "FT_Error t1_builder_check_points( T1_Builder builder, FT_Int count );"
 },
 "0x000000014323EF90": {
 "name": "sub_000000014323EF90",
@@ -492075,10 +492327,10 @@
 "text": "int sub_0000000143242E70(Object_143242E70* pArg1, void* pArg2);"
 },
 "0x0000000143242F70": {
-"name": "sub_0000000143242F70",
-"proto": "int(void*,void*)",
-"source": "declarations in 2 unit(s)",
-"text": "int sub_0000000143242F70(void*, void*);"
+"name": "skip_procedure",
+"proto": "int(unsigned char**,unsigned char*)",
+"source": "definition in 0x0000000143242F70",
+"text": "FT_Error skip_procedure( FT_Byte* *acur, FT_Byte* limit );"
 },
 "0x00000001432430A0": {
 "name": "ps_tocoordarray",
@@ -492182,6 +492434,12 @@
 "source": "definition in 0x0000000143243D10",
 "text": "void sub_0000000143243D10(Object_143243D10_1* pArg1, Object_143243D10* pArg2);"
 },
+"0x00000001432447E0": {
+"name": "cf2_blues_capture",
+"proto": "unsigned char(CF2_Blues,CF2_HintRec_ CF2_HintRec,*,CF2_HintRec_ CF2_HintRec,*)",
+"source": "definition in 0x00000001432447E0",
+"text": "FT_Bool cf2_blues_capture( const CF2_Blues blues, CF2_Hint bottomHintEdge, CF2_Hint topHintEdge );"
+},
 "0x0000000143244B80": {
 "name": "sub_0000000143244B80",
 "proto": "bool(int*)",
@@ -492278,6 +492536,12 @@
 "source": "definition in 0x00000001432460B0",
 "text": "void sub_00000001432460B0(Object_1432460B0* pArg1, unsigned char nArg2);"
 },
+"0x00000001432460F0": {
+"name": "cf2_hintmask_setAll",
+"proto": "void(CF2_HintMask,unsigned long long)",
+"source": "definition in 0x00000001432460F0",
+"text": "void cf2_hintmask_setAll( CF2_HintMask hintmask, size_t bitCount );"
+},
 "0x00000001432461C0": {
 "name": "sub_00000001432461C0",
 "proto": "void(void*,void*,void*,void*,unsigned char,int,int,void*)",
@@ -492285,10 +492549,10 @@
 "text": "void sub_00000001432461C0(void*, void*, void*, void*, unsigned char, int, int, void*);"
 },
 "0x000000014324A2D0": {
-"name": "sub_000000014324A2D0",
-"proto": "void(int,int,int,void*,int,unsigned char,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_000000014324A2D0(int, int, int, void*, int, unsigned char, void*);"
+"name": "cf2_computeDarkening",
+"proto": "void(int,int,int,int*,int,unsigned char,int*)",
+"source": "definition in 0x000000014324A2D0",
+"text": "void cf2_computeDarkening( CF2_F16Dot16 emRatio, CF2_F16Dot16 ppem, CF2_F16Dot16 stemWidth, CF2_F16Dot16* darkenAmount, CF2_F16Dot16 boldenAmount, FT_Bool stemDarkened, FT_Int* darkenParams );"
 },
 "0x000000014324A6E0": {
 "name": "sub_000000014324A6E0",
@@ -492411,10 +492675,10 @@
 "text": "void sub_000000014324BEE0(Object_14324BEE0_2* pArg1, Object_14324BEE0_1* pArg2, Object_14324BEE0* pArg3);"
 },
 "0x000000014324C340": {
-"name": "sub_000000014324C340",
-"proto": "void(CF2_GlyphPathRec_FT*,CF2_HintMapRec_FT*,FT_Vector_FT*,int,int)",
-"source": "declarations in 2 unit(s)",
-"text": "void sub_000000014324C340(CF2_GlyphPathRec_FT*, CF2_HintMapRec_FT*, FT_Vector_FT*, int, int);"
+"name": "cf2_glyphpath_hintPoint",
+"proto": "void(CF2_GlyphPath,CF2_HintMap,FT_Vector*,int,int)",
+"source": "definition in 0x000000014324C340",
+"text": "void cf2_glyphpath_hintPoint( CF2_GlyphPath glyphpath, CF2_HintMap hintmap, FT_Vector* ppt, CF2_F16Dot16 x, CF2_F16Dot16 y );"
 },
 "0x000000014324C440": {
 "name": "sub_000000014324C440",
@@ -492531,10 +492795,10 @@
 "text": "void sub_000000014324E1E0(Object_14324E1E0* pArg1, Object_14324D3A0* pArg2, int nArg3);"
 },
 "0x0000000143252EA0": {
-"name": "sub_0000000143252EA0",
+"name": "ft_get_adobe_glyph_index",
 "proto": "unsigned long(char const*,char const*)",
-"source": "declarations in 1 unit(s)",
-"text": "unsigned long sub_0000000143252EA0(const char* name, const char* limit);"
+"source": "definition in 0x0000000143252EA0",
+"text": "unsigned long ft_get_adobe_glyph_index( const char* name, const char* limit );"
 },
 "0x00000001432531C0": {
 "name": "sub_00000001432531C0",
@@ -492681,16 +492945,22 @@
 "text": "int sub_00000001432551E0(int nArg1, int nArg2);"
 },
 "0x0000000143255270": {
-"name": "sub_0000000143255270",
-"proto": "void(void*,void*,int,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000143255270(void*, void*, int, void*);"
+"name": "psh_hint_align",
+"proto": "void(PSH_HintRec_*,PSH_GlobalsRec_*,int,PSH_Glyph)",
+"source": "definition in 0x0000000143255270",
+"text": "void psh_hint_align( PSH_Hint hint, PSH_Globals globals, FT_Int dimension, PSH_Glyph glyph );"
 },
 "0x0000000143255850": {
 "name": "sub_0000000143255850",
 "proto": "void(Object_143255850_1*,void*,int,void*)",
 "source": "definition in 0x0000000143255850",
 "text": "void sub_0000000143255850(Object_143255850_1* pArg1, void* pArg2, int nArg3, void* pArg4);"
+},
+"0x00000001432558D0": {
+"name": "psh_glyph_compute_inflections",
+"proto": "void(PSH_Glyph)",
+"source": "definition in 0x00000001432558D0",
+"text": "void psh_glyph_compute_inflections( PSH_Glyph glyph );"
 },
 "0x0000000143255B90": {
 "name": "sub_0000000143255B90",
@@ -492711,16 +492981,16 @@
 "text": "void sub_0000000143255D30(Object_143255D30_1* pArg1, int nArg2);"
 },
 "0x0000000143255E10": {
-"name": "sub_0000000143255E10",
-"proto": "void(void*,int)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000143255E10(void*, int);"
+"name": "psh_glyph_save_points",
+"proto": "void(PSH_Glyph,int)",
+"source": "definition in 0x0000000143255E10",
+"text": "void psh_glyph_save_points( PSH_Glyph glyph, FT_Int dimension );"
 },
 "0x0000000143255F10": {
-"name": "sub_0000000143255F10",
-"proto": "int(void*,void*,void*,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "int sub_0000000143255F10(void*, void*, void*, void*);"
+"name": "psh_glyph_init",
+"proto": "int(PSH_Glyph,FT_Outline*,PS_Hints,PSH_GlobalsRec_*)",
+"source": "definition in 0x0000000143255F10",
+"text": "FT_Error psh_glyph_init( PSH_Glyph glyph, FT_Outline* outline, PS_Hints ps_hints, PSH_Globals globals );"
 },
 "0x0000000143256540": {
 "name": "sub_0000000143256540",
@@ -492759,10 +493029,10 @@
 "text": "void sub_00000001432573D0(Object_1432573D0* pArg1, int nArg2);"
 },
 "0x0000000143257910": {
-"name": "sub_0000000143257910",
-"proto": "void(void*,int)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000143257910(void*, int);"
+"name": "psh_glyph_interpolate_other_points",
+"proto": "void(PSH_Glyph,int)",
+"source": "definition in 0x0000000143257910",
+"text": "void psh_glyph_interpolate_other_points( PSH_Glyph glyph, FT_Int dimension );"
 },
 "0x0000000143257CD0": {
 "name": "sub_0000000143257CD0",
@@ -492891,10 +493161,10 @@
 "text": "int sub_00000001432596D0(Object_1432596D0* pArg1, void* pArg2, void** pArg3);"
 },
 "0x0000000143259760": {
-"name": "sub_0000000143259760",
-"proto": "int(void*,void*,int,int,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "int sub_0000000143259760(void*, void*, int, int, void*);"
+"name": "ps_mask_table_set_bits",
+"proto": "int(PS_Mask_Table,unsigned char const*,unsigned int,unsigned int,FT_MemoryRec_*)",
+"source": "definition in 0x0000000143259760",
+"text": "FT_Error ps_mask_table_set_bits( PS_Mask_Table table, const FT_Byte* source, FT_UInt bit_pos, FT_UInt bit_count, FT_Memory memory );"
 },
 "0x0000000143259900": {
 "name": "sub_0000000143259900",
@@ -492945,10 +493215,10 @@
 "text": "int sub_0000000143259EB0(Object_143259EB0* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, void* pArg6);"
 },
 "0x0000000143259F30": {
-"name": "sub_0000000143259F30",
+"name": "ps_dimension_add_t1stem",
 "proto": "int(PS_Dimension,int,int,FT_MemoryRec_*,int*)",
-"source": "declarations in 2 unit(s)",
-"text": "FT_Error sub_0000000143259F30(PS_Dimension dim, FT_Int pos, FT_Int len, FT_Memory memory, FT_Int *aindex);"
+"source": "definition in 0x0000000143259F30",
+"text": "FT_Error ps_dimension_add_t1stem( PS_Dimension dim, FT_Int pos, FT_Int len, FT_Memory memory, FT_Int *aindex );"
 },
 "0x000000014325A0D0": {
 "name": "sub_000000014325A0D0",
@@ -492975,10 +493245,10 @@
 "text": "void ps_hints_stem(Object_14325A2D0* pArg1, unsigned int nArg2, int nArg3, Object_14325A2D0_2* pArg4);"
 },
 "0x000000014325A3E0": {
-"name": "sub_0000000140990260",
+"name": "ps_hints_t1stem3",
 "proto": "void(PS_Hints,unsigned int,signed long*)",
-"source": "declarations in 2 unit(s)",
-"text": "void sub_0000000140990260(PS_Hints hints, FT_UInt dimension, FT_Fixed* stems);"
+"source": "definition in 0x000000014325A3E0",
+"text": "void ps_hints_t1stem3( PS_Hints hints, FT_UInt dimension, FT_Fixed* stems );"
 },
 "0x000000014325A5D0": {
 "name": "sub_000000014325A5D0",
@@ -492987,16 +493257,16 @@
 "text": "void sub_000000014325A5D0(Object_14325A5D0* pArg1, int nArg2);"
 },
 "0x000000014325A6A0": {
-"name": "sub_0000000140990410",
+"name": "ps_hints_t2mask",
 "proto": "void(PS_Hints,unsigned int,unsigned int,unsigned char const*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000140990410(PS_Hints hints, FT_UInt end_point, FT_UInt bit_count, const FT_Byte* bytes);"
+"source": "definition in 0x000000014325A6A0",
+"text": "void ps_hints_t2mask( PS_Hints hints, FT_UInt end_point, FT_UInt bit_count, const FT_Byte* bytes );"
 },
 "0x000000014325A7E0": {
-"name": "sub_00000001409904B0",
+"name": "ps_hints_t2counter",
 "proto": "void(PS_Hints,unsigned int,unsigned char const*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_00000001409904B0(PS_Hints hints, FT_UInt bit_count, const FT_Byte* bytes);"
+"source": "definition in 0x000000014325A7E0",
+"text": "void ps_hints_t2counter( PS_Hints hints, FT_UInt bit_count, const FT_Byte* bytes );"
 },
 "0x000000014325A910": {
 "name": "sub_000000014325A910",
@@ -493040,6 +493310,12 @@
 "source": "definition in 0x000000014325C7A0",
 "text": "int sub_000000014325C7A0(void* pArg1, int nArg2, void* pArg3, int* pArg4);"
 },
+"0x000000014325C830": {
+"name": "tt_face_load_font_dir",
+"proto": "int(TT_FaceRec_*,FT_StreamRec_*)",
+"source": "definition in 0x000000014325C830",
+"text": "FT_Error tt_face_load_font_dir( TT_Face face, FT_Stream stream );"
+},
 "0x000000014325CBB0": {
 "name": "sub_000000014325CBB0",
 "proto": "int(Object_14325CBB0_2*,int,int,void*,int*)",
@@ -493057,6 +493333,18 @@
 "proto": "int(Object_14325CCD0*,void*)",
 "source": "definition in 0x000000014325CCD0",
 "text": "int sub_000000014325CCD0(Object_14325CCD0* pArg1, void* pArg2);"
+},
+"0x000000014325CD60": {
+"name": "tt_face_load_maxp",
+"proto": "int(TT_FaceRec_*,FT_StreamRec_*)",
+"source": "definition in 0x000000014325CD60",
+"text": "FT_Error tt_face_load_maxp( TT_Face face, FT_Stream stream );"
+},
+"0x000000014325D3D0": {
+"name": "tt_face_load_os2",
+"proto": "int(TT_FaceRec_*,FT_StreamRec_*)",
+"source": "definition in 0x000000014325D3D0",
+"text": "FT_Error tt_face_load_os2( TT_Face face, FT_Stream stream );"
 },
 "0x000000014325D570": {
 "name": "sub_000000014325D570",
@@ -493106,6 +493394,12 @@
 "source": "definition in 0x000000014325F930",
 "text": "int sub_000000014325F930(Object_14325F930* pArg1, unsigned short nArg2, Object_14325F930_3* pArg3);"
 },
+"0x000000014325FD40": {
+"name": "tt_face_load_sbit",
+"proto": "int(TT_FaceRec_*,FT_StreamRec_*)",
+"source": "definition in 0x000000014325FD40",
+"text": "FT_Error tt_face_load_sbit( TT_Face face, FT_Stream stream );"
+},
 "0x0000000143260390": {
 "name": "sub_0000000143260390",
 "proto": "void(Object_143260390*)",
@@ -493118,6 +493412,12 @@
 "source": "definition in 0x0000000143260400",
 "text": "int sub_0000000143260400(void* pArg1, void* pArg2, void* pArg3);"
 },
+"0x0000000143260440": {
+"name": "tt_face_load_strike_metrics",
+"proto": "int(TT_FaceRec_*,unsigned long,FT_Size_Metrics*)",
+"source": "definition in 0x0000000143260440",
+"text": "FT_Error tt_face_load_strike_metrics( TT_Face face, FT_ULong strike_index, FT_Size_Metrics* metrics );"
+},
 "0x0000000143260AA0": {
 "name": "sub_0000000143260AA0",
 "proto": "int(Object_143260AA0_1*,int,int,int,void*,Object_143260AA0_2*,void*)",
@@ -493125,10 +493425,10 @@
 "text": "int sub_0000000143260AA0(Object_143260AA0_1* pArg1, int nArg2, int nArg3, int nArg4, void* pArg5, Object_143260AA0_2* pArg6, void* pArg7);"
 },
 "0x0000000143260D20": {
-"name": "sub_0000000143260D20",
+"name": "tt_face_get_ps_name",
 "proto": "int(TT_FaceRec_*,unsigned int,char**)",
-"source": "declarations in 3 unit(s)",
-"text": "int sub_0000000143260D20(TT_FaceRec_*, unsigned int, char**);"
+"source": "definition in 0x0000000143260D20",
+"text": "FT_Error tt_face_get_ps_name( TT_Face face, FT_UInt idx, FT_String** PSname );"
 },
 "0x0000000143260F10": {
 "name": "sub_0000000143260F10",
@@ -493143,10 +493443,10 @@
 "text": "void sub_00000001432610A0(Object_1432610A0_1* pArg1);"
 },
 "0x0000000143261130": {
-"name": "sub_0000000143261130",
+"name": "tt_face_find_bdf_prop",
 "proto": "int(TT_FaceRec_*,char const*,BDF_PropertyRec*)",
-"source": "declarations in 1 unit(s)",
-"text": "FT_Error sub_0000000143261130(TT_Face face, const char* property_name, BDF_PropertyRec *aprop);"
+"source": "definition in 0x0000000143261130",
+"text": "FT_Error tt_face_find_bdf_prop( TT_Face face, const char* property_name, BDF_PropertyRec *aprop );"
 },
 "0x0000000143261590": {
 "name": "sub_0000000143261590",
@@ -493160,17 +493460,41 @@
 "source": "definition in 0x0000000143261990",
 "text": "int sub_0000000143261990(Object_143261990* pArg1, void* pArg2);"
 },
+"0x00000001432619F0": {
+"name": "tt_face_load_kern",
+"proto": "int(TT_FaceRec_*,FT_StreamRec_*)",
+"source": "definition in 0x00000001432619F0",
+"text": "FT_Error tt_face_load_kern( TT_Face face, FT_Stream stream );"
+},
 "0x0000000143261ED0": {
 "name": "sub_0000000143261ED0",
 "proto": "void(Object_143261ED0*)",
 "source": "definition in 0x0000000143261ED0",
 "text": "void sub_0000000143261ED0(Object_143261ED0* pArg1);"
 },
+"0x0000000143261F50": {
+"name": "tt_face_get_kerning",
+"proto": "int(TT_FaceRec_*,unsigned int,unsigned int)",
+"source": "definition in 0x0000000143261F50",
+"text": "FT_Int tt_face_get_kerning( TT_Face face, FT_UInt left_glyph, FT_UInt right_glyph );"
+},
+"0x0000000143262410": {
+"name": "tt_face_load_hhea",
+"proto": "int(TT_FaceRec_*,FT_StreamRec_*,unsigned char)",
+"source": "definition in 0x0000000143262410",
+"text": "FT_Error tt_face_load_hhea( TT_Face face, FT_Stream stream, FT_Bool vertical );"
+},
 "0x0000000143262510": {
 "name": "sub_0000000143262510",
 "proto": "int(Object_143262510*,void*,unsigned char)",
 "source": "definition in 0x0000000143262510",
 "text": "int sub_0000000143262510(Object_143262510* pArg1, void* pArg2, unsigned char nArg3);"
+},
+"0x00000001432625E0": {
+"name": "tt_face_get_metrics",
+"proto": "void(TT_FaceRec_*,unsigned char,unsigned int,short*,unsigned short*)",
+"source": "definition in 0x00000001432625E0",
+"text": "void tt_face_get_metrics( TT_Face face, FT_Bool vertical, FT_UInt gindex, FT_Short *abearing, FT_UShort *aadvance );"
 },
 "0x0000000143262960": {
 "name": "sub_0000000143262960",
@@ -493239,10 +493563,10 @@
 "text": "unsigned long long sub_0000000143263B20(int nArg1, void* pArg2);"
 },
 "0x0000000143263DA0": {
-"name": "sub_0000000143263DA0",
+"name": "sfnt_get_var_ps_name",
 "proto": "char const*(TT_FaceRec_*)",
-"source": "declarations in 1 unit(s)",
-"text": "const char* sub_0000000143263DA0(TT_Face face);"
+"source": "definition in 0x0000000143263DA0",
+"text": "const char* sfnt_get_var_ps_name( TT_Face face );"
 },
 "0x00000001432646C0": {
 "name": "sub_00000001432646C0",
@@ -493286,11 +493610,29 @@
 "source": "definition in 0x0000000143264C30",
 "text": "int sub_0000000143264C30(Object_143264C30** pArg1, Object_143264C30_1** pArg2);"
 },
-"0x0000000143265970": {
-"name": "sub_0000000143265970",
-"proto": "int(void*,void*)",
+"0x0000000143264CA0": {
+"name": "woff_open_font",
+"proto": "int(FT_StreamRec_*,TT_FaceRec_*)",
 "source": "declarations in 1 unit(s)",
-"text": "int sub_0000000143265970(void*, void*);"
+"text": "FT_Error woff_open_font( FT_Stream stream, TT_Face face );"
+},
+"0x0000000143265970": {
+"name": "sfnt_open_font",
+"proto": "int(FT_StreamRec_*,TT_FaceRec_*)",
+"source": "definition in 0x0000000143265970",
+"text": "FT_Error sfnt_open_font( FT_Stream stream, TT_Face face );"
+},
+"0x0000000143265CA0": {
+"name": "tt_face_load_bdf_props",
+"proto": "int(TT_FaceRec_*,FT_StreamRec_*)",
+"source": "definition in 0x0000000143265CA0",
+"text": "FT_Error tt_face_load_bdf_props( TT_Face face, FT_Stream stream );"
+},
+"0x0000000143265FD0": {
+"name": "tt_cmap0_validate",
+"proto": "int(unsigned char*,FT_ValidatorRec_*)",
+"source": "definition in 0x0000000143265FD0",
+"text": "FT_Error tt_cmap0_validate( FT_Byte* table, FT_Validator valid );"
 },
 "0x0000000143266120": {
 "name": "sub_0000000143266120",
@@ -493310,11 +493652,17 @@
 "source": "definition in 0x0000000143266220",
 "text": "int sub_0000000143266220(Object_143266220_1* pArg1, Object_143266220_2* pArg2);"
 },
+"0x0000000143266290": {
+"name": "tt_cmap2_validate",
+"proto": "int(unsigned char*,FT_ValidatorRec_*)",
+"source": "definition in 0x0000000143266290",
+"text": "FT_Error tt_cmap2_validate( FT_Byte* table, FT_Validator valid );"
+},
 "0x0000000143266740": {
 "name": "tt_cmap2_get_subheader",
 "proto": "unsigned char*(unsigned char*,unsigned int)",
-"source": "declarations in 2 unit(s)",
-"text": "FT_Byte* tt_cmap2_get_subheader(FT_Byte* table, FT_UInt32 char_code);"
+"source": "definition in 0x0000000143266740",
+"text": "FT_Byte* tt_cmap2_get_subheader( FT_Byte* table, FT_UInt32 char_code );"
 },
 "0x0000000143266880": {
 "name": "sub_0000000143266880",
@@ -493360,9 +493708,9 @@
 },
 "0x0000000143267BF0": {
 "name": "tt_cmap4_char_map_linear",
-"proto": "unsigned int(TT_CMapRec_FT*,unsigned int*,unsigned char)",
-"source": "declarations in 1 unit(s)",
-"text": "FT_UInt tt_cmap4_char_map_linear(TT_CMap cmap, FT_UInt32* pcharcode, FT_Bool next);"
+"proto": "unsigned int(TT_CMap,unsigned int*,unsigned char)",
+"source": "definition in 0x0000000143267BF0",
+"text": "FT_UInt tt_cmap4_char_map_linear( TT_CMap cmap, FT_UInt32* pcharcode, FT_Bool next );"
 },
 "0x0000000143268030": {
 "name": "sub_0000000143268030",
@@ -493387,6 +493735,12 @@
 "proto": "int(Object_143268C00*,Object_143268C00_2*)",
 "source": "definition in 0x0000000143268C00",
 "text": "int sub_0000000143268C00(Object_143268C00* pArg1, Object_143268C00_2* pArg2);"
+},
+"0x0000000143268C70": {
+"name": "tt_cmap6_validate",
+"proto": "int(unsigned char*,FT_ValidatorRec_*)",
+"source": "definition in 0x0000000143268C70",
+"text": "FT_Error tt_cmap6_validate( FT_Byte* table, FT_Validator valid );"
 },
 "0x0000000143268E20": {
 "name": "sub_0000000143268E20",
@@ -493430,11 +493784,23 @@
 "source": "definition in 0x0000000143269BB0",
 "text": "int sub_0000000143269BB0(Object_143269BB0_1* pArg1, Object_143269BB0_2* pArg2);"
 },
+"0x0000000143269C50": {
+"name": "tt_cmap10_validate",
+"proto": "int(unsigned char*,FT_ValidatorRec_*)",
+"source": "definition in 0x0000000143269C50",
+"text": "FT_Error tt_cmap10_validate( FT_Byte* table, FT_Validator valid );"
+},
 "0x0000000143269E60": {
 "name": "sub_0000000143269E60",
 "proto": "int(Object_143269E60*,unsigned int)",
 "source": "definition in 0x0000000143269E60",
 "text": "int sub_0000000143269E60(Object_143269E60* pArg1, unsigned int nArg2);"
+},
+"0x0000000143269FF0": {
+"name": "tt_cmap10_char_next",
+"proto": "unsigned int(TT_CMap,unsigned int*)",
+"source": "definition in 0x0000000143269FF0",
+"text": "FT_UInt32 tt_cmap10_char_next( TT_CMap cmap, FT_UInt32 *pchar_code );"
 },
 "0x000000014326A1E0": {
 "name": "sub_000000014326A1E0",
@@ -493449,10 +493815,10 @@
 "text": "FT_Error sub_000000014326A320(FT_Byte* table, TT_ValidatorRec_FT* valid);"
 },
 "0x000000014326A6B0": {
-"name": "sub_000000014326A6B0",
-"proto": "void(TT_CMap12Rec_FT*)",
-"source": "declarations in 2 unit(s)",
-"text": "void sub_000000014326A6B0(TT_CMap12Rec_FT* cmap);"
+"name": "tt_cmap12_next",
+"proto": "void(TT_CMap12)",
+"source": "definition in 0x000000014326A6B0",
+"text": "void tt_cmap12_next( TT_CMap12 cmap );"
 },
 "0x000000014326A930": {
 "name": "sub_000000014326A930",
@@ -493514,6 +493880,12 @@
 "source": "definition in 0x000000014326B9C0",
 "text": "FT_Error sub_000000014326B9C0(TT_CMap14 cmap, FT_UInt32 num_results, FT_Memory memory);"
 },
+"0x000000014326BB20": {
+"name": "tt_cmap14_validate",
+"proto": "int(unsigned char*,FT_ValidatorRec_*)",
+"source": "definition in 0x000000014326BB20",
+"text": "FT_Error tt_cmap14_validate( FT_Byte* table, FT_Validator valid );"
+},
 "0x000000014326C310": {
 "name": "sub_000000014326C310",
 "proto": "unsigned int(unsigned char*,unsigned int)",
@@ -493531,6 +493903,12 @@
 "proto": "FT_Byte*(FT_Byte*,FT_UInt32)",
 "source": "definition in 0x000000014326C610",
 "text": "FT_Byte* sub_000000014326C610(FT_Byte* base, FT_UInt32 variantCode);"
+},
+"0x000000014326C770": {
+"name": "tt_cmap14_char_var_index",
+"proto": "unsigned int(TT_CMap,TT_CMap,unsigned int,unsigned int)",
+"source": "definition in 0x000000014326C770",
+"text": "FT_UInt tt_cmap14_char_var_index( TT_CMap cmap, TT_CMap ucmap, FT_UInt32 charcode, FT_UInt32 variantSelector );"
 },
 "0x000000014326C900": {
 "name": "sub_000000014326C900",
@@ -493598,6 +493976,12 @@
 "source": "definition in 0x000000014326DB60",
 "text": "void sub_000000014326DB60(Object_14326DB60* pArg1, void* pArg2);"
 },
+"0x000000014326DBB0": {
+"name": "check_table_dir",
+"proto": "int(SFNT_Header,FT_StreamRec_*,unsigned short*)",
+"source": "definition in 0x000000014326DBB0",
+"text": "FT_Error check_table_dir( SFNT_Header sfnt, FT_Stream stream, FT_UShort* valid );"
+},
 "0x000000014326DE60": {
 "name": "sub_000000014326DE60",
 "proto": "int(Object_14326DE60*,void*,int)",
@@ -493611,10 +493995,10 @@
 "text": "int sub_000000014326DEF0(Object_14326DEF0_1* pArg1, Object_14326DEF0* pArg2, unsigned int nArg3);"
 },
 "0x000000014326E3B0": {
-"name": "sub_000000014326E3B0",
-"proto": "int(void*,void*,int)",
-"source": "declarations in 1 unit(s)",
-"text": "int sub_000000014326E3B0(void*, void*, int);"
+"name": "load_format_25",
+"proto": "int(TT_FaceRec_*,FT_StreamRec_*,unsigned long)",
+"source": "definition in 0x000000014326E3B0",
+"text": "FT_Error load_format_25( TT_Face face, FT_Stream stream, FT_ULong post_limit );"
 },
 "0x000000014326E550": {
 "name": "sub_000000014326E550",
@@ -493623,10 +494007,10 @@
 "text": "int sub_000000014326E550(Object_14326E550* pArg1);"
 },
 "0x000000014326E650": {
-"name": "sub_000000014326E650",
-"proto": "int(void*,void*,int,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "int sub_000000014326E650(void*, void*, int, void*);"
+"name": "tt_sbit_decoder_init",
+"proto": "int(TT_SBitDecoder,TT_FaceRec_*,unsigned long,TT_SBit_MetricsRec*)",
+"source": "definition in 0x000000014326E650",
+"text": "FT_Error tt_sbit_decoder_init( TT_SBitDecoder decoder, TT_Face face, FT_ULong strike_index, TT_SBit_MetricsRec* metrics );"
 },
 "0x000000014326E920": {
 "name": "sub_000000014326E920",
@@ -493647,16 +494031,40 @@
 "text": "int sub_000000014326EB50(Object_14326EB50_1* pArg1, Object_14326EB50* pArg2, unsigned long long nArg3, unsigned char nArg4);"
 },
 "0x000000014326ECF0": {
-"name": "sub_000000014326ECF0",
-"proto": "int(void*,unsigned int,int,int,unsigned int,unsigned char)",
+"name": "tt_sbit_decoder_load_image",
+"proto": "int(TT_SBitDecoder,unsigned int,int,int,unsigned int,unsigned char)",
+"source": "definition in 0x000000014326ECF0",
+"text": "FT_Error tt_sbit_decoder_load_image( TT_SBitDecoder decoder, FT_UInt glyph_index, FT_Int x_pos, FT_Int y_pos, FT_UInt recurse_count, FT_Bool metrics_only );"
+},
+"0x000000014326F7B0": {
+"name": "tt_sbit_decoder_load_byte_aligned",
+"proto": "int(TT_SBitDecoder,unsigned char*,unsigned char*,int,int,unsigned int)",
+"source": "definition in 0x000000014326F7B0",
+"text": "FT_Error tt_sbit_decoder_load_byte_aligned( TT_SBitDecoder decoder, FT_Byte* p, FT_Byte* limit, FT_Int x_pos, FT_Int y_pos, FT_UInt recurse_count );"
+},
+"0x000000014326FBF0": {
+"name": "tt_sbit_decoder_load_bit_aligned",
+"proto": "int(TT_SBitDecoder,unsigned char*,unsigned char*,int,int,unsigned int)",
+"source": "definition in 0x000000014326FBF0",
+"text": "FT_Error tt_sbit_decoder_load_bit_aligned( TT_SBitDecoder decoder, FT_Byte* p, FT_Byte* limit, FT_Int x_pos, FT_Int y_pos, FT_UInt recurse_count );"
+},
+"0x0000000143270070": {
+"name": "tt_sbit_decoder_load_compound",
+"proto": "int(TT_SBitDecoder,unsigned char*,unsigned char*,int,int,unsigned int)",
+"source": "definition in 0x0000000143270070",
+"text": "FT_Error tt_sbit_decoder_load_compound( TT_SBitDecoder decoder, FT_Byte* p, FT_Byte* limit, FT_Int x_pos, FT_Int y_pos, FT_UInt recurse_count );"
+},
+"0x0000000143270330": {
+"name": "tt_sbit_decoder_load_bitmap",
+"proto": "int(TT_SBitDecoder,unsigned int,unsigned long,unsigned long,int,int,unsigned int,unsigned char)",
 "source": "declarations in 1 unit(s)",
-"text": "int sub_000000014326ECF0(void*, unsigned int, int, int, unsigned int, unsigned char);"
+"text": "FT_Error tt_sbit_decoder_load_bitmap( TT_SBitDecoder decoder, FT_UInt glyph_format, FT_ULong glyph_start, FT_ULong glyph_size, FT_Int x_pos, FT_Int y_pos, FT_UInt recurse_count, FT_Bool metrics_only );"
 },
 "0x00000001432706E0": {
-"name": "sub_00000001432706E0",
-"proto": "int(void*,int,unsigned int,void*,void*,void*,unsigned char)",
-"source": "declarations in 1 unit(s)",
-"text": "int sub_00000001432706E0(void*, int, unsigned int, void*, void*, void*, unsigned char);"
+"name": "tt_face_load_sbix_image",
+"proto": "int(TT_FaceRec_*,unsigned long,unsigned int,FT_StreamRec_*,FT_Bitmap*,TT_SBit_MetricsRec*,unsigned char)",
+"source": "definition in 0x00000001432706E0",
+"text": "FT_Error tt_face_load_sbix_image( TT_Face face, FT_ULong strike_index, FT_UInt glyph_index, FT_Stream stream, FT_Bitmap *map, TT_SBit_MetricsRec *metrics, FT_Bool metrics_only );"
 },
 "0x0000000143275C10": {
 "name": "sub_0000000143275C10",
@@ -493726,15 +494134,33 @@
 },
 "0x00000001432775A0": {
 "name": "gray_hline",
-"proto": "void(gray_TWorker_FT*,int,int,long,int)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_00000001432775A0(gray_PWorker worker, TCoord x, TCoord y, TArea coverage, TCoord acount);"
+"proto": "void(gray_PWorker,int,int,int,int)",
+"source": "definition in 0x00000001432775A0",
+"text": "void gray_hline( gray_PWorker worker, TCoord x, TCoord y, TArea coverage, TCoord acount );"
 },
 "0x00000001432777D0": {
 "name": "sub_00000001432777D0",
 "proto": "void(gray_TWorker_FT*)",
 "source": "definition in 0x00000001432777D0",
 "text": "void sub_00000001432777D0(gray_PWorker worker);"
+},
+"0x0000000143277970": {
+"name": "gray_convert_glyph_inner",
+"proto": "int(gray_PWorker)",
+"source": "declarations in 1 unit(s)",
+"text": "int gray_convert_glyph_inner( gray_PWorker worker );"
+},
+"0x0000000143277A00": {
+"name": "gray_convert_glyph",
+"proto": "int(gray_PWorker)",
+"source": "definition in 0x0000000143277A00",
+"text": "int gray_convert_glyph( gray_PWorker worker );"
+},
+"0x0000000143277D70": {
+"name": "gray_raster_render",
+"proto": "int(FT_RasterRec_*,FT_Raster_Params const*)",
+"source": "definition in 0x0000000143277D70",
+"text": "int gray_raster_render( FT_Raster raster, const FT_Raster_Params* params );"
 },
 "0x0000000143278200": {
 "name": "sub_0000000143278200",
@@ -493773,10 +494199,10 @@
 "text": "void sub_0000000143278450(Object_143278450_1* pArg1, Object_143278450* pArg2, void* pArg3);"
 },
 "0x00000001432784B0": {
-"name": "sub_00000001432784B0",
-"proto": "void(void*,void*,int,void*,int)",
-"source": "declarations in 3 unit(s)",
-"text": "void sub_00000001432784B0(void*, void*, int, void*, int);"
+"name": "ft_smooth_render_generic",
+"proto": "int(FT_RendererRec_*,FT_GlyphSlotRec_*,FT_Render_Mode,FT_Vector const*,FT_Render_Mode)",
+"source": "definition in 0x00000001432784B0",
+"text": "FT_Error ft_smooth_render_generic( FT_Renderer render, FT_GlyphSlot slot, FT_Render_Mode mode, const FT_Vector* origin, FT_Render_Mode required_mode );"
 },
 "0x0000000143278CB0": {
 "name": "sub_0000000143278CB0",
@@ -596807,7 +597233,7 @@
 "0x0000000143A46000": {
 "name": "strstr",
 "proto": "char*(char const*,char const*)",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "char* strstr(char const*, char const*);"
 },
 "0x0000000143A467D0": {
@@ -597119,13 +597545,13 @@
 "0x0000000143AD9CF0": {
 "name": "qsort",
 "proto": "void(void*,unsigned long long,unsigned long long,int(*)(void const*,void const*))",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "void qsort(void*, size_t, size_t, int (__cdecl*)(void const*, void const*));"
 },
 "0x0000000143ADE350": {
 "name": "strncmp",
 "proto": "int(char const*,char const*,unsigned long long)",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 5 unit(s)",
 "text": "int strncmp(char const*, char const*, size_t);"
 },
 "0x0000000143AE2860": {

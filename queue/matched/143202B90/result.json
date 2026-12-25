@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143202B90",
+ "target": "FT_List_Iterate",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143202B90"
+ ],
+ "imports": {},
+ "source_sha256": "a2a903b1a7eb1fce23ae93d9300f8021e2fd923db64e8e8cca76d64a69353d79",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:48",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:06:51"
+}

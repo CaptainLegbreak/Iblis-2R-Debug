@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143259F30",
+ "target": "ps_dimension_add_t1stem",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143259F30"
+ ],
+ "imports": {},
+ "source_sha256": "3fe92b4c599157cd59709d35d4b576097f3842e54d2a26245c1b6e61ab893797",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:48",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:06:51"
+}
