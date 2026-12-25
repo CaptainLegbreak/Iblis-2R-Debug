@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C20A30",
+ "target": "SUNITDMG_CalculateTotalDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C20A30"
+ ],
+ "imports": {},
+ "source_sha256": "2cccc361c0bbefac0d2a89671f6372a6dedbf65a8562139956ca74f2f4773fd1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 18:46:05",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 3,
+ "history": []
+}
