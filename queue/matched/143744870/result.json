@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143744870",
+ "target": "sub_0000000143744870",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143744870",
+  "0x0000000145B4E680"
+ ],
+ "imports": {},
+ "source_sha256": "fe3a43fe586c5688602b85afda220fe0daaee1bb5b276f7b931b653d04238df9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 18:53:45",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "2026-12-25 16:30:00Z",
+   "released": "2026-12-25 16:30:57Z",
+   "reason": "transplanted from a verified function of the same shape; the final match or submit refused it, see the logged problem",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "unwind info of sub_0000000143744870+0x8: __GSHandlerCheck is marked 0x143a41280 but the original uses 0x143a429c0"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 18:57:46"
+}
