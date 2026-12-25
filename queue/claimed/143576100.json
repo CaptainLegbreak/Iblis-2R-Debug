@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000143576100",
+ "chat": "2d-8osc",
+ "contributor": "8osc",
+ "claimed": "2026-12-25 06:32:01Z",
+ "batch": "2d-8osc-20261224223201",
+ "size": 1153,
+ "name": "sub_0000000143576100",
+ "file": "Source/Packages/tact/src/async_state/async_file_make_resident_state.cpp",
+ "via": "va"
+}
