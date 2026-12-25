@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142D3FDB0",
+ "target": "thunk:vdtor:Object_1412FA240",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142D3FDB0"
+ ],
+ "imports": {},
+ "source_sha256": "2361e241c9958abfcbde9728225c67cfaead746a078666d6a5d12a1550633005",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:12:45",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

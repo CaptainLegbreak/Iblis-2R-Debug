@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142CDE610",
+ "target": "allocate",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142CB8470",
+  "0x0000000142CDE610"
+ ],
+ "imports": {},
+ "source_sha256": "a775cb6d3cdcca80a3d4fa95a9138dee9ac08a345a443883ae5f8def144560d1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 10:12:33",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
