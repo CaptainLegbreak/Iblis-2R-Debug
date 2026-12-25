@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CD0990",
+ "target": "Handle_CCMD_RSTARTSKILLID",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CD0990"
+ ],
+ "imports": {},
+ "source_sha256": "269763183c7fb8fc3585ef0008bf4d00ff092ed5f72e6a28a226a5432b512987",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:03:47",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
