@@ -11,6 +11,12 @@ Add to this file when something new explains more than one function. One lesson,
   all others, again smallest first; if the original has no cookie, the struct has a pointer in it.
 - A frame 0x10 smaller than the original usually means one or two missing locals, sometimes one that is stored and never read again. `const int n = 8;` is still stored.
 - `mov rax, [param]; mov [slot], rax` at the start: `Unit* ptUnit = hUnit;`. Blizzard does this right after checking a handle.
+- **A named local of 64 bytes or more is 16 aligned, a smaller one 8.** A large object at an address that is 8 and not 16 aligned is therefore
+  no local: the compiler made it, for a class a function gives back by value or a temporary of one statement.
+- **With the stack cookie the frame has two parts**, each sorted by size: first plain objects (anything with a pointer in it), then those that can
+  overflow (char arrays, larger structs without a pointer). Two objects of one size whose order looks wrong, or a size that goes down, is the border.
+- Two addresses the code takes from the frame can be one object: the client SDK's logger (`0x145127D70`, 0x100 bytes) has its stream at +0x68,
+  `sub_00000001403BD1A0(&log.stream, "text")`. What the constructor writes shows how far the object reaches.
 
 ## Conditions
 
