@@ -9,5 +9,15 @@
   "last_problem": "?0UValue_140823840: ours is 137 bytes, the original is 106",
   "best": true,
   "reason": "carried over from Iblis-2R 0x140823840: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: ?0UValue_140823840: ours is 137 bytes, the original is 106"
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 02:49:19Z",
+  "released": "2026-12-25 03:05:52Z",
+  "reason": "helper ?0UValue_140823840 is 139 bytes vs 106 in the original (33 bytes long); entt getter helper form tried; target body equal.",
+  "compiles": 2,
+  "distance": 1033,
+  "last_problem": "?0UValue_140823840: ours is 139 bytes, the original is 106"
  }
 ]

@@ -9,5 +9,15 @@
   "last_problem": "?0UValue_140824FD0: ours is 137 bytes, the original is 139",
   "best": true,
   "reason": "carried over from Iblis-2R 0x140824FD0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: ?0UValue_140824FD0: ours is 137 bytes, the original is 139"
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 02:49:19Z",
+  "released": "2026-12-25 03:05:52Z",
+  "reason": "helper Value_140824FD0::operator new is 61 bytes vs 34 in the original (27 bytes long); custom allocator operator new form tried; target body equal.",
+  "compiles": 3,
+  "distance": 1027,
+  "last_problem": "Value_140824FD0::operator new: ours is 61 bytes, the original is 34"
  }
 ]

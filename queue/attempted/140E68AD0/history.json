@@ -9,5 +9,15 @@
   "last_problem": "",
   "best": true,
   "reason": "written from the Debug code; every instruction is equal. What is left: an address marker, an assert's #line, or a helper's own body (run match.py)."
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 02:49:19Z",
+  "released": "2026-12-25 03:05:52Z",
+  "reason": "helper SeedRand is 36 bytes vs 32 in the original after fixing the ptData assert string; seed helper inline form and no-cast form tried; target body equal.",
+  "compiles": 6,
+  "distance": 5,
+  "last_problem": "SeedRand: ours is 36 bytes, the original is 32"
  }
 ]

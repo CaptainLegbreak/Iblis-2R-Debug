@@ -9,5 +9,15 @@
   "last_problem": "Z:\\home\\claude\\iblis-dbg\\work\\_j2\\510\\u143D41C10.cpp(52): error C2761: '=': redeclaration of member is not allowed Z:\\home\\claude\\iblis-dbg\\work\\_j2\\510\\u143D41C10.cpp(108): error C2761: '=': redeclaration of member is not allowed",
   "best": true,
   "reason": "carried over from Iblis-2R 0x140BD76E0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Z:\\home\\claude\\iblis-dbg\\work\\_j2\\510\\u143D41C10.cpp(52): error C2761: '=': redeclaration of member is not allowed Z:\\home\\claude\\iblis-dbg\\work\\_j2\\510\\u143D41C10.cpp(108): error C2761: '=': redeclar"
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 02:49:19Z",
+  "released": "2026-12-25 03:05:52Z",
+  "reason": "compile C2761 operator= redeclaration of member not allowed when out-of-class move assignment declarations were added; removing them leaves no target definition; target body not matched.",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "no \"// 0x0000000143D41C10\" line directly above the definition of the function"
  }
 ]
