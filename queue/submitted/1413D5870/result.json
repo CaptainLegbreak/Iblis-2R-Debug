@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413D5870",
+ "target": "bcNegate",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001413D5870"
+ ],
+ "imports": {},
+ "source_sha256": "832e1c8de052ac640b88025f74a18e236d0edb271ac4a074ab87abc121db3337",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:55:16",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
