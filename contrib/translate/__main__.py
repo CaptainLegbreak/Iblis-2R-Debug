@@ -16,7 +16,8 @@ import run
 from run import Bail, BASE
 import common, match
 from multiprocessing import Pool
-VAR = [{}, {'pad': 8}, {'fold': 'args'}, {'fold': 'all'}, {'std17': 1}, {'std17': 1,'fold': 'all'}, {'std17': 1,'fold': 'args'}, {'fold': 'all','pad': 8}, {'compound': 0}, {'elem': 1}, {'grow': 1}, {'std17': 1,'pad': 8}, {'ref': 4}, {'ref': 1}, {'guard': 1}, {'blob': 1}, {'blob': 1,'fold': 'all'}]
+OLD = [{'frame': 0}, {'frame': 0, 'pad': 8}, {'frame': 0, 'fold': 'all'}, {'frame': 0, 'std17': 1}, {'frame': 0, 'grow': 1}, {'frame': 0, 'ref': 4}, {'frame': 0, 'ref': 1}, {'frame': 0, 'guard': 1}]
+VAR = [{}, {'fold': 'args'}, {'fold': 'all'}, {'std17': 1}, {'std17': 1, 'fold': 'all'}, {'std17': 1, 'fold': 'args'}, {'compound': 0}, {'elem': 1}, {'blob': 1}, {'blob': 1, 'fold': 'all'}] + OLD
 
 
 class Late(Exception): pass

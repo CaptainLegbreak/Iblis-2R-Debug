@@ -1,0 +1,97 @@
+"""The locals of a frame, read back from their places.
+
+/Od puts the locals in this order (measured): up to 8 of them by size, the smallest first, and among equal ones the most used first; more than 8 by uses per byte,
+the most first, and among equal ones the smallest first. 1, 2, 4 and 8 bytes are aligned to themselves, anything larger to 8. Locals nobody uses have no place,
+and the area as a whole is rounded up to 16 bytes. With a stack cookie the arrays and plain structs come behind everything else, in an order of their own.
+solve() finds the objects that explain a frame best: which offsets are variables, which are members of one, and how large those are that only pass their address."""
+import collections
+Slot = collections.namedtuple('Slot', 'o z uses addr big step')   # offset, largest direct access, how often, address taken, size when known, stride when indexed
+
+
+def align(n): return 8 if n > 4 else 4 if n > 2 else n
+
+
+def low(o, most=8):
+    a = 1
+    while a < most and o % (2 * a) == 0: a *= 2
+    return a
+
+
+def solve(slots, end, cookie, most=140):
+    """[(first slot, slots, size, smallest and largest size possible)], or None"""
+    n = len(slots)
+    if not n or n > most: return None
+    best = None
+    for dense in (False, True):
+        r = _solve(slots, end, cookie, dense)
+        if r is None: continue
+        cost, L = r
+        if (len(L) > 8) != dense: cost += 1.5
+        if best is None or cost < best[0]: best = (cost, L, dense)
+    return best and (best[0], _sizes(best[1], slots, best[2]))
+
+
+def _solve(S, end, cookie, dense):
+    n = len(S); T = {}
+    for j in range(1, n + 1):
+        nx = S[j].o if j < n else end
+        for i in range(j - 1, -1, -1):
+            s = S[i]; one = j == i + 1; room = nx - s.o
+            need = max([x.o - s.o + (x.big or x.z or 1) for x in S[i:j]])
+            if not one and not (s.addr or s.big or s.step or s.z): break
+            if need > room: 
+                if one: need = room
+                else: continue
+            pad = (8 if cookie else 16) if j == n else low(nx); lo = max(need, room - pad + 1); hi = room
+            if s.big: lo = hi = max(s.big, need)
+            elif one and not s.addr and not s.step and s.z: lo = hi = s.z
+            elif one and s.z and lo <= s.z: lo = s.z
+            cost = 0
+            if room - hi >= pad: cost += .6   # a hole: something the reader didn't see
+            if not one: cost += (.25 if s.addr or s.big else 1.6) + .02 * (j - i) + (.4 if not s.big and all(x.z == s.z and not x.addr for x in S[i:j]) and not s.addr else 0)
+            if one and s.z and s.addr and lo > s.z: cost += .5
+            if align(lo) > low(s.o): 
+                a = low(s.o)
+                if a >= 4: cost += 3
+                elif not one or a < align(max(s.z, 1)) or lo > a: cost += 6
+            u = sum(x.uses for x in S[i:j]); w = None
+            for (pc, pk, pm, ph) in ([(0, None, None, False)] if i == 0 else [(v[0], v[1], k, v[3]) for k, v in T.get(i, {}).items()]):
+                c, reset = pc + cost, ph
+                if pk is None: m = lo; ok = True
+                elif dense:
+                    m = max(lo, -(-u * 1000000 // max(int(pk * 1000000), 1))) if u / lo > pk else lo; ok = m <= hi
+                    if u / max(m, 1) > pk + 1e-6 and m <= hi: ok = u / m <= pk * 1.0001
+                else: m = max(lo, pk); ok = m <= hi
+                if not ok:
+                    m = lo
+                    if cookie and not reset and hi > 4 and (s.addr or s.big or s.step): reset = True
+                    else: c += 2
+                k = u / m if dense else m
+                if w is None or c < w[0] - 1e-9 or abs(c - w[0]) < 1e-9 and (k > w[1] if dense else k < w[1]): w = (c, k, pm, reset, m, lo, hi)
+            if w: T.setdefault(j, {})[i] = w
+    if n not in T: return None
+    i = min(T[n], key=lambda k: T[n][k][0]); cost = T[n][i][0]; L = []; j = n
+    while True:
+        w = T[j][i]; L.append((i, j - i, w[4], w[5], w[6])); j = i
+        if i == 0: break
+        i = w[2]
+    return cost, L[::-1]
+
+
+def _sizes(L, S, dense):
+    """a size for each within what its neighbours allow: the likeliest"""
+    out = []; nxt = None
+    for i, k, m, lo, hi in reversed(L):
+        u = sum(x.uses for x in S[i:i+k]); top = hi
+        if nxt is not None:
+            t = int(u / nxt + 1e-6) if dense else nxt
+            if t >= m: top = min(top, t)
+        s = S[i]
+        if s.big or lo == hi: z = m if lo != hi else lo
+        elif k == 1 and s.z and m <= s.z <= top: z = s.z
+        elif s.step: z = max(m, top // s.step * s.step)
+        else:
+            c = [x for x in (8, 4, 2, 1) if m <= x <= top and top <= 8]
+            z = c[0] if c else next((x for x in range(top, m - 1, -1) if x % 8 == 0), None) or next((x for x in range(top, m - 1, -1) if x % 4 == 0), top)
+        out.append((i, k, z, lo, hi)); nxt = u / z if dense else z
+    return out[::-1]
