@@ -4,8 +4,8 @@
 
 struct UNIT;
 
-int sub_0000000140511260_IsInRoster(UNIT* pUnit);   // 0x0000000140511260
-extern UNIT* g_0000000149E8DDE0;   // 0x0000000149E8DDE0
+int RosterPetsHasPets(UNIT* pPlayer);   // 0x0000000140511260
+extern UNIT* player;   // 0x0000000149E8DDE0
 
 // The original takes one parameter it does not use (its local sits in rdx's home slot).
 // 0x00000001407B7300
