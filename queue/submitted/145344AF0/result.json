@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145344AF0",
+ "target": "_uhash_create",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014533DA20",
+  "0x000000014533DB30",
+  "0x0000000145344AF0"
+ ],
+ "imports": {},
+ "source_sha256": "8d6a4d5437b8ed56ba0d03a6eba4173d92417a44b6694566b6135b6b68f8eae3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 17:23:08",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "uprv_malloc+0x14: g_0000000141E791D0 has no address marker; the original uses 0x14b89c6b8. Declare it with a trailing \"// 0x000000014b89c6b8\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1413A5E70: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: uprv_malloc+0x14: g_0000000141E791D0 has no address marker; the original uses 0x14b89c6b8. Declare it with a trailing \"// 0x000000014b89c6b8\""
+  }
+ ]
+}

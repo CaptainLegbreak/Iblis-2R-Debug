@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143D41A80",
+ "target": "Object_140B94DF0::Object_140B94DF0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143D41A80"
+ ],
+ "imports": {},
+ "source_sha256": "c67b0ad785533b33a0e3f7d7a2787d99fd1895ecf2fb83e62a35108790dd4b40",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 17:23:17",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "UString_140488540::?$Optional_140B94DF0::?$Optional_140B94DF0: ours is 95 bytes, the original is 126",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x140B94DF0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: UString_140488540::?$Optional_140B94DF0::?$Optional_140B94DF0: ours is 95 bytes, the original is 126"
+  }
+ ]
+}
