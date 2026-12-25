@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F19D40",
+ "target": "ACT1Q4_ResetInifussTree",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F19D40"
+ ],
+ "imports": {},
+ "source_sha256": "58b70cf460bfb817f7ae521940756defb844a1bc36a151b3ab7eaa3f0d87f615",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 23:45:29",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
