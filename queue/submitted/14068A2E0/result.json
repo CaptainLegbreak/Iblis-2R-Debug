@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014068A2E0",
+ "target": "deallocate",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014068A2E0"
+ ],
+ "imports": {},
+ "source_sha256": "ef0e6f938b76c2b517dc282e3460fee4d60501b19e56bab08b66fb8c6ed87b06",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:19:16",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
