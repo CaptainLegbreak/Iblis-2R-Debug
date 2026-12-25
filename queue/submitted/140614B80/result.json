@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140614B80",
+ "target": "MONSTER_SpawnQuillRatMissiles",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140614B80"
+ ],
+ "imports": {},
+ "source_sha256": "21a8fd3d6b0eec856e14d11353e37271029110e3be33146e30d490ea6b738e24",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:56:10",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

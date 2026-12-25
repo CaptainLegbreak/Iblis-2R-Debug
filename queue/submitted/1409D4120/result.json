@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409D4120",
+ "target": "SKILLS_RefreshSkill",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409D4120",
+  "0x00000001409E57D0",
+  "0x00000001409E5950",
+  "0x00000001409E59F0"
+ ],
+ "imports": {},
+ "source_sha256": "b737e0f461ae8394b11772a55d28b72c2f70206fef30a53e272525f278dbcf3c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:56:11",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
