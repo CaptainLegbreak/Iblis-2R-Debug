@@ -3,8 +3,12 @@
 #include "intrin.h"
 #include <xmmintrin.h>
 
+struct Object_141110BB0;
+struct Object_141110BB0_1;
 struct Object_141110BF0;
 struct Object_141110BF0_1;
+struct Object_141123440;
+struct Object_141123440_1;
 struct Object_141801700;
 struct Object_141801700_1;
 struct Object_141801750;
@@ -52,10 +56,9 @@ struct Object_141908D20_3
 
 extern __m128 g_0000000145FFFBE0;   // 0x0000000145FFFBE0
 __m128 bcDot3(void*, void*);   // 0x00000001406EA7D0
-__m128 sub_0000000141110BB0(void*, void*);   // 0x0000000141110BB0
-// iblis: differs the object is seen here through a placeholder type of this unit
+__m128 sub_0000000141110BB0(Object_141110BB0*, Object_141110BB0_1*);   // 0x0000000141110BB0
 __m128 sub_0000000141110BF0(Object_141110BF0*, Object_141110BF0_1*);   // 0x0000000141110BF0
-__m128 sub_0000000141123440(void*, void*);   // 0x0000000141123440
+__m128 sub_0000000141123440(Object_141123440*, Object_141123440_1*);   // 0x0000000141123440
 __m128 sub_0000000141123A60(float);   // 0x0000000141123A60
 __m128 sub_00000001414DCC20(void*, void*);   // 0x00000001414DCC20
 __m128 sub_00000001418004B0(void*);   // 0x00000001418004B0
@@ -84,7 +87,7 @@ void sub_0000000141908D20(Object_141908D20_3* pArg1, Object_141908D20_2* pArg2, 
         __m128 nLocal15 = pArg1->n50;
         __m128 nLocal16 = nLocal5;
         __m128 nLocal17 = nLocal7;
-        __m128 nLocal18 = sub_0000000141110BB0(&nLocal17, &nLocal16);
+        __m128 nLocal18 = sub_0000000141110BB0((Object_141110BB0*)(&nLocal17), (Object_141110BB0_1*)(&nLocal16));
         __m128 nLocal19 = nLocal18;
         __m128 nLocal20 = nLocal15;
         __m128 nLocal21 = nLocal19;
@@ -94,7 +97,7 @@ void sub_0000000141908D20(Object_141908D20_3* pArg1, Object_141908D20_2* pArg2, 
         __m128 nLocal25 = sub_0000000141110BF0((Object_141110BF0*)(&nLocal24), (Object_141110BF0_1*)(&nLocal23));
         __m128 nLocal26 = nLocal11;
         __m128 nLocal27 = nLocal25;
-        __m128 nLocal28 = sub_0000000141110BB0(&nLocal27, &nLocal26);
+        __m128 nLocal28 = sub_0000000141110BB0((Object_141110BB0*)(&nLocal27), (Object_141110BB0_1*)(&nLocal26));
         __m128 nLocal29 = pArg1->nA0;
         __m128 nLocal30 = pArg1->nD0;
         __m128 nLocal31 = sub_00000001414DCC20(&nLocal30, &nLocal29);
@@ -148,7 +151,7 @@ void sub_0000000141908D20(Object_141908D20_3* pArg1, Object_141908D20_2* pArg2, 
             __m128 nLocal69 = pArg1->n50;
             __m128 nLocal70 = nLocal5;
             __m128 nLocal71 = nLocal7;
-            __m128 nLocal72 = sub_0000000141110BB0(&nLocal71, &nLocal70);
+            __m128 nLocal72 = sub_0000000141110BB0((Object_141110BB0*)(&nLocal71), (Object_141110BB0_1*)(&nLocal70));
             __m128 nLocal73 = nLocal72;
             __m128 nLocal74 = nLocal69;
             __m128 nLocal75 = nLocal73;
@@ -158,7 +161,7 @@ void sub_0000000141908D20(Object_141908D20_3* pArg1, Object_141908D20_2* pArg2, 
             __m128 nLocal79 = sub_0000000141110BF0((Object_141110BF0*)(&nLocal78), (Object_141110BF0_1*)(&nLocal77));
             __m128 nLocal80 = nLocal65;
             __m128 nLocal81 = nLocal79;
-            __m128 nLocal82 = sub_0000000141110BB0(&nLocal81, &nLocal80);
+            __m128 nLocal82 = sub_0000000141110BB0((Object_141110BB0*)(&nLocal81), (Object_141110BB0_1*)(&nLocal80));
             __m128 nLocal83 = pArg1->nA0;
             __m128 nLocal84 = pArg1->nD0;
             __m128 nLocal85 = sub_00000001414DCC20(&nLocal84, &nLocal83);
@@ -179,11 +182,11 @@ void sub_0000000141908D20(Object_141908D20_3* pArg1, Object_141908D20_2* pArg2, 
             __m128 nLocal100 = sub_0000000141110BF0((Object_141110BF0*)(&nLocal99), (Object_141110BF0_1*)(&nLocal98));
             __m128 nLocal101 = nLocal100;
             __m128 nLocal102 = g_0000000145FFFBE0;
-            __m128 nLocal103 = sub_0000000141123440(&nLocal102, &nLocal101);
+            __m128 nLocal103 = sub_0000000141123440((Object_141123440*)(&nLocal102), (Object_141123440_1*)(&nLocal101));
             pArg1->nA0 = nLocal103;
             __m128 nLocal104 = nLocal97;
             __m128 nLocal105 = pArg1->nA0;
-            __m128 nLocal106 = sub_0000000141110BB0(&nLocal105, &nLocal104);
+            __m128 nLocal106 = sub_0000000141110BB0((Object_141110BB0*)(&nLocal105), (Object_141110BB0_1*)(&nLocal104));
             nLocal96 = nLocal106;
             __m128 nLocal107 = pArg1->n50;
             __m128 nLocal108 = nLocal96;
@@ -221,13 +224,13 @@ void sub_0000000141908D20(Object_141908D20_3* pArg1, Object_141908D20_2* pArg2, 
             __m128 nLocal133 = bcDot3(&nLocal132, &nLocal131);
             __m128 nLocal134 = nLocal5;
             __m128 nLocal135 = nLocal7;
-            __m128 nLocal136 = sub_0000000141110BB0(&nLocal135, &nLocal134);
+            __m128 nLocal136 = sub_0000000141110BB0((Object_141110BB0*)(&nLocal135), (Object_141110BB0_1*)(&nLocal134));
             __m128 nLocal137 = nLocal127;
             __m128 nLocal138 = nLocal136;
             __m128 nLocal139 = bcDot3(&nLocal138, &nLocal137);
             __m128 nLocal140 = nLocal133;
             __m128 nLocal141 = nLocal139;
-            __m128 nLocal142 = sub_0000000141110BB0(&nLocal141, &nLocal140);
+            __m128 nLocal142 = sub_0000000141110BB0((Object_141110BB0*)(&nLocal141), (Object_141110BB0_1*)(&nLocal140));
             __m128 nLocal143 = nLocal130;
             __m128 nLocal144 = nLocal142;
             __m128 nLocal145 = sub_0000000141110BF0((Object_141110BF0*)(&nLocal144), (Object_141110BF0_1*)(&nLocal143));
@@ -251,11 +254,11 @@ void sub_0000000141908D20(Object_141908D20_3* pArg1, Object_141908D20_2* pArg2, 
             __m128 nLocal163 = sub_0000000141110BF0((Object_141110BF0*)(&nLocal162), (Object_141110BF0_1*)(&nLocal161));
             __m128 nLocal164 = nLocal163;
             __m128 nLocal165 = g_0000000145FFFBE0;
-            __m128 nLocal166 = sub_0000000141123440(&nLocal165, &nLocal164);
+            __m128 nLocal166 = sub_0000000141123440((Object_141123440*)(&nLocal165), (Object_141123440_1*)(&nLocal164));
             pArg1->nB0 = nLocal166;
             __m128 nLocal167 = nLocal160;
             __m128 nLocal168 = pArg1->nB0;
-            __m128 nLocal169 = sub_0000000141110BB0(&nLocal168, &nLocal167);
+            __m128 nLocal169 = sub_0000000141110BB0((Object_141110BB0*)(&nLocal168), (Object_141110BB0_1*)(&nLocal167));
             nLocal159 = nLocal169;
             __m128 nLocal170 = nLocal127;
             __m128 nLocal171 = nLocal159;

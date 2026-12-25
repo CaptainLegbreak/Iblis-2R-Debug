@@ -1,5 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
+struct Object_1442AECE0;
+struct Object_1442CF070;
+struct Object_1442CF070_1;
 struct Object_1443B1CF0;
 struct Object_1443B1CF0_1;
 struct Object_1442CE630;
@@ -25,8 +28,8 @@ struct Object_1442CE630_1
 extern char g_0000000149CAB9C8[];   // 0x0000000149CAB9C8
 extern char g_0000000149CAB9E0[];   // 0x0000000149CAB9E0
 extern char g_0000000149CABA00[];   // 0x0000000149CABA00
-void sub_00000001442AECE0(void*, int, void*, ...);   // 0x00000001442AECE0
-int sub_00000001442CF070(void*, void*);   // 0x00000001442CF070
+void sub_00000001442AECE0(Object_1442AECE0*, int, void*, ...);   // 0x00000001442AECE0
+int sub_00000001442CF070(Object_1442CF070*, Object_1442CF070_1*);   // 0x00000001442CF070
 void sub_00000001443B1CF0(Object_1443B1CF0*, Object_1443B1CF0_1*);   // 0x00000001443B1CF0
 
 // 0x00000001442CE630
@@ -52,20 +55,20 @@ int sub_00000001442CE630(Object_1442CE630* pArg1, int nArg2, void* pArg3)
             }
             else
             {
-                sub_00000001442AECE0(&pArg1->n00, 1, g_0000000149CAB9C8);
+                sub_00000001442AECE0((Object_1442AECE0*)(&pArg1->n00), 1, g_0000000149CAB9C8);
                 return pArg1->n00;
             }
         }
     }
     if (nLocal2 < 0 || nLocal2 >= 15)
     {
-        sub_00000001442AECE0(&pArg1->n00, 1, g_0000000149CAB9E0);
+        sub_00000001442AECE0((Object_1442AECE0*)(&pArg1->n00), 1, g_0000000149CAB9E0);
         return pArg1->n00;
     }
     pLocal1 = &pArg1->p4578->a70[nLocal2];
-    if (!sub_00000001442CF070(pLocal1, pArg3))
+    if (!sub_00000001442CF070((Object_1442CF070*)pLocal1, (Object_1442CF070_1*)pArg3))
     {
-        sub_00000001442AECE0(&pArg1->n00, 1, g_0000000149CABA00);
+        sub_00000001442AECE0((Object_1442AECE0*)(&pArg1->n00), 1, g_0000000149CABA00);
     }
     else
     {

@@ -1,5 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
+struct Object_143427990;
+struct Object_1434279F0;
 struct Object_1434BBDA0;
 struct Object_1434BCBA0;
 struct Object_1434BCBA0_1;
@@ -57,9 +59,8 @@ struct Object_1434BCBA0_6
 };
 
 int sub_00000001433FEE50(void*);   // 0x00000001433FEE50
-void* sub_0000000143427990(void*, int);   // 0x0000000143427990
-// iblis: differs the object is seen here through a placeholder type of this unit
-void* sub_00000001434279F0(void*, int);   // 0x00000001434279F0
+void* sub_0000000143427990(Object_143427990*, int);   // 0x0000000143427990
+int sub_00000001434279F0(Object_1434279F0*, int);   // 0x00000001434279F0
 int sub_00000001434BBDA0(Object_1434BBDA0*);   // 0x00000001434BBDA0
 char sub_00000001434BBEE0(void*);   // 0x00000001434BBEE0
 char sub_00000001434BFF10(int);   // 0x00000001434BFF10
@@ -94,8 +95,8 @@ void sub_00000001434BCBA0(Object_1434BCBA0_1* pArg1, void* pArg2)
     for (; nLocal2 < pLocal1->n00; ++nLocal2)
     {
         void* pLocal3 = pArg1->p18;
-        Object_1434BCBA0_5* pLocal4 = (Object_1434BCBA0_5*)sub_0000000143427990(pLocal3, nLocal2);
-        Object_1434BCBA0_6* pLocal5 = (Object_1434BCBA0_6*)((char*)pLocal1 + nLocal2 * pLocal1->n04 + 16);
+        Object_1434BCBA0_5* pLocal4 = (Object_1434BCBA0_5*)sub_0000000143427990((Object_143427990*)pLocal3, nLocal2);
+        Object_1434BCBA0_6* pLocal5 = (Object_1434BCBA0_6*)((char*)pLocal1 + (nLocal2 * pLocal1->n04) + 16);
         pLocal4->n04 > -0x8000 && pLocal4->n04 <= 0x7FFF || (_wassert(L"-32768 < sd->fAccepting && sd->fAccepting <= 32767", L"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\ICU_legacy\\5.8.1-src-revision-4\\noarch\\src\\common\\rbbitblb.cpp", 0x47E), 0);
         pLocal4->n08 > -0x8000 && pLocal4->n08 <= 0x7FFF || (_wassert(L"-32768 < sd->fLookAhead && sd->fLookAhead <= 32767", L"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\ICU_legacy\\5.8.1-src-revision-4\\noarch\\src\\common\\rbbitblb.cpp", 0x47F), 0);
         pLocal5->n00 = *(unsigned short*)((char*)pLocal4 + 4);
@@ -105,7 +106,7 @@ void sub_00000001434BCBA0(Object_1434BCBA0_1* pArg1, void* pArg2)
         for (; nLocal6 < sub_00000001434BBDA0((Object_1434BBDA0*)pArg1->p00->p60); ++nLocal6)
         {
             void* pLocal7 = pLocal4->p28;
-            pLocal5->a08[nLocal6] = (unsigned short)(long long)sub_00000001434279F0(pLocal7, nLocal6);
+            pLocal5->a08[nLocal6] = (unsigned short)sub_00000001434279F0((Object_1434279F0*)pLocal7, nLocal6);
         }
     }
 }
