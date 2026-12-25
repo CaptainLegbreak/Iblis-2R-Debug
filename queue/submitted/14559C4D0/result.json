@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014559C4D0",
+ "target": "classic::protocol::v1::lobby::ToonInfo::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001452D0910",
+  "0x00000001452D09D0",
+  "0x00000001452D0D10",
+  "0x000000014559C4D0",
+  "0x00000001455A7900",
+  "0x00000001455A7B00",
+  "0x00000001455A83C0",
+  "0x00000001455A90D0",
+  "0x00000001455A9180",
+  "0x00000001455AA020",
+  "0x00000001455AA6D0"
+ ],
+ "imports": {},
+ "source_sha256": "f1c0ee7d2d28d910f6b0ee2ba9a5751ba0bce775e5fba40a8725033dad8e99a2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:18:00",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

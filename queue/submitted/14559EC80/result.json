@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014559EC80",
+ "target": "classic::protocol::v1::lobby::NewInviteRequest::SharedDtor",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014559EC80"
+ ],
+ "imports": {},
+ "source_sha256": "6ee2aa8f9644a12def47529df3b1989a1841da52d32d058d720f74682131e371",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:17:37",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

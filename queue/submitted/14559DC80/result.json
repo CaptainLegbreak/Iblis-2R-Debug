@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014559DC80",
+ "target": "classic::protocol::v1::lobby::InviteResponse::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014559DC80",
+  "0x00000001455A8460",
+  "0x00000001455A8F50"
+ ],
+ "imports": {},
+ "source_sha256": "5ad62ca5c59e78d41514cba0999dfe66976b5626be8506f1d3dbb9527a19248f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:17:50",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

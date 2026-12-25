@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145599FD0",
+ "target": "classic::protocol::v1::lobby::RejectInviteRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001452D0B10",
+  "0x00000001452D0D50",
+  "0x00000001452D0F10",
+  "0x0000000145599FD0",
+  "0x00000001455A7E70",
+  "0x00000001455A8410",
+  "0x00000001455A8710",
+  "0x00000001455A9050",
+  "0x00000001455A91A0",
+  "0x00000001455AA0D0",
+  "0x00000001455AA650"
+ ],
+ "imports": {},
+ "source_sha256": "8802c3334ede5de0482f31931b188075cd3a551e018b13f2abbd3a986b53b48e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:18:08",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
