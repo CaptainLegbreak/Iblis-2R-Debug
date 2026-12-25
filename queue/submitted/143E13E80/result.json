@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143E13E80",
+ "target": "AddEventCallback",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143E13E80"
+ ],
+ "imports": {},
+ "source_sha256": "bbca68f842dfd4be9e265bc941725a5848338676e50460cf32357d6ed139f687",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 11:58:12",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
