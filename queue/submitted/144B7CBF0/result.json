@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144B7CBF0",
+ "target": "google::protobuf::internal::AllAreInitialized",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BE7040",
+  "0x0000000144B7CBF0",
+  "0x0000000144B7D4F0",
+  "0x0000000144B818F0",
+  "0x0000000144B845C0",
+  "0x0000000144B923A0"
+ ],
+ "imports": {},
+ "source_sha256": "0ec503fe9c3e56c27fbe0db992391337f5235ffed70106daa439880002ceb891",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:01:07",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

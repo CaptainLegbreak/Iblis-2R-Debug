@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BFE610",
+ "target": "Swap",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BFE610"
+ ],
+ "imports": {},
+ "source_sha256": "ef0fa1aeaccc690f67fa6855bf1cbde0ac0645bc613afb7f2eec396812f25184",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:01:05",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

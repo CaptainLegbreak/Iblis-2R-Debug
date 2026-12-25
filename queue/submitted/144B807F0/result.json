@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144B807F0",
+ "target": "google::protobuf::internal::WireFormatLite::ReadPackedPrimitive",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403BE2E0",
+  "0x0000000143BCD580",
+  "0x0000000143BCDDE0",
+  "0x0000000143BCDE70",
+  "0x0000000143BD8410",
+  "0x0000000144B807F0",
+  "0x0000000144B82AC0",
+  "0x0000000144B837D0",
+  "0x0000000144B83F30",
+  "0x0000000144B85240",
+  "0x0000000144B855E0"
+ ],
+ "imports": {},
+ "source_sha256": "51f4b2039414aaa6d6c2ba8e304b45b4eaaa28da5a52d2a22963c5141665ef97",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:01:22",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

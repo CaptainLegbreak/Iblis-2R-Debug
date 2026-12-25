@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144CE1B60",
+ "target": "CodedInputStream::ExpectTagFromArray",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144CE1B60"
+ ],
+ "imports": {},
+ "source_sha256": "85b87a9b01140f6f3b718720dcdf474f5b6e3e3310342f0798e4a364f1cea944",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:01:12",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

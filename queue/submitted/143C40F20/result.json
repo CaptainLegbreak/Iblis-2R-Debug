@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143C40F20",
+ "target": "CodedOutputStream::WriteLittleEndian32ToArray",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143C40F20"
+ ],
+ "imports": {},
+ "source_sha256": "f83797bdf4cfc5d287f798afc840115ed9d7778820d005fe9b142cf03bb924c7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:00:56",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

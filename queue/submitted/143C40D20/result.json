@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143C40D20",
+ "target": "WireFormatLite::ReadPrimitive",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143C40D20",
+  "0x0000000143C40E10",
+  "0x0000000143C40E60"
+ ],
+ "imports": {},
+ "source_sha256": "2b88ba8ddbfd1e56f7d3c4b869749ee7cece7e7f9309e6e5c6fe3342681963b3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:00:57",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
