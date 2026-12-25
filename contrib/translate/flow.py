@@ -741,6 +741,8 @@ class Flow:
             while q + 1 < hi and s.it[q+1].k in 'RJ' and s.it[q+1].n is None and s.it[q+1].a not in tg_: q += 1
             if q < hi: L = s.after(q)
         if first: L = default   # its break goes where no case leads
+        if L in (s.rd.END, endA) and default == top != L and any(z.k == 'J' and z.t == top and z.a >= T[0] for z in s.it[d:s.pos(top)]): L = top   # most cases return; those that break go to what follows, which is also where no case goes
+        if L in (s.rd.END, endA) and len(set(cand) - {L}) == 1 and top < min(set(cand) - {L}) < L and s.rd.END == L: L = min(set(cand) - {L})   # a jump into the last case's body: there the switch has ended
         if L > endA: raise Bail('switch end')
         e = hi if L == endA else s.pos(L); cases = []; T = [t for t in T if t != L]
         for q, t in enumerate(T):
