@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D9FA30",
+ "target": "QUESTS_DeleteItem",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D9FA30",
+  "0x0000000140DA5370",
+  "0x0000000140DA57B0"
+ ],
+ "imports": {},
+ "source_sha256": "e4984108366fb7a589f8430794aab369d1c0f041d695ab3ba6766c4b77d9d143",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 18:31:15",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
