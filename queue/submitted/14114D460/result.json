@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014114D460",
+ "target": "FinalizeCreateOverlayInstance",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014114D460",
+  "0x0000000141389580",
+  "0x00000001413976A0"
+ ],
+ "imports": {},
+ "source_sha256": "1bd7e260b8bb18c2642abcab86210585a0f383775f831b6289516debb8975b01",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:16:26",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
