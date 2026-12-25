@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B1D160",
+ "target": "sItemModsGetStatList",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B1D160",
+  "0x0000000140B27F00"
+ ],
+ "imports": {},
+ "source_sha256": "d32ac8c899ab9261bcb35c8c7b6b3b7f3c80b4c5dc4d08d7abb456cccd13156f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:38:13",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}
