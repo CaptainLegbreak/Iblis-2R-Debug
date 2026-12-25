@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409A5180",
+ "target": "sub_00000001409A5180",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409A5180",
+  "0x00000001409A5A20"
+ ],
+ "imports": {},
+ "source_sha256": "2a06a947704b93ad7c1a6b3bc45c8fce42f56548d4f41206e44f9c24990bbb1f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:22:00",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 03:08:59Z",
+   "released": "2026-12-25 03:26:59Z",
+   "reason": "target is 124 bytes vs 150 in the original (26 bytes short); simplified quest-state body tried, target body not matched.",
+   "compiles": 1,
+   "distance": 1026,
+   "last_problem": "QUESTRECORD_GetQuestState: ours is 124 bytes, the original is 150",
+   "best": true
+  }
+ ]
+}
