@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C66C50",
+ "target": "ITEMMODE_MoveItems",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C66C50"
+ ],
+ "imports": {},
+ "source_sha256": "85ae86aa28e1e42c60edd78d9b02e3de6ee2e734f0fcd7e03ebd16a39dc2df7a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 19:32:55",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 3,
+ "history": []
+}
