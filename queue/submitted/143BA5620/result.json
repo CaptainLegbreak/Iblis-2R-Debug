@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BA5620",
+ "target": "stbi__fill_bits",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BA5620"
+ ],
+ "imports": {},
+ "source_sha256": "5ec2adcec217adbf8d12c8ebff1aa7bba34c2ff3e17b340d2e21ed3191d323ba",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:16:55",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
