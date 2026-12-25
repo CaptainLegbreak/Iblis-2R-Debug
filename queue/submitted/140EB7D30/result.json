@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EB7D30",
+ "target": "AIBAAL_SpawnUberBaalMinion",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EB7D30"
+ ],
+ "imports": {},
+ "source_sha256": "15c29cf916aaeec0b4d1a83cb556f8abad2f25627f3a4260db077f3dd2dad74d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:44:27",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
