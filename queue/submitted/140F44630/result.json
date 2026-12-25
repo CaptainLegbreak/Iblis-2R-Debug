@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F44630",
+ "target": "StrGetStringByKey",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F44630"
+ ],
+ "imports": {},
+ "source_sha256": "625ff5259d03ba1dd191f42ac45f2b13306608bf81c519006dbb9974bf278ad1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 17:23:53",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
