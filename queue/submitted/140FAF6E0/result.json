@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FAF6E0",
+ "target": "std::swap",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140FAF3E0",
+  "0x0000000140FAF6E0"
+ ],
+ "imports": {},
+ "source_sha256": "df9cfb12fc6c2d6eb059b57f838ca765ec6c080fdbb9b4333fef25f0d2f4522f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:01:02",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
