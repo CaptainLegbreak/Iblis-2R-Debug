@@ -475,6 +475,8 @@ namespace protobuf {
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000143C45B60 instance:GenericTypeHandler<Blizzard::Telemetry::Fenway::Client::Skill>::New
+// 0x0000000143C45B00 instance:GenericTypeHandler<Blizzard::Telemetry::Fenway::Client::Skill>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_common_5fskill_5fstate_2eproto__INCLUDED

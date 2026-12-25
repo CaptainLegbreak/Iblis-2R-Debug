@@ -198,8 +198,8 @@ bool GlobalGameCreationSettings::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_item_drop_spacing()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->item_drop_spacing(), ::google::protobuf::internal::WireFormat::PARSE, "item_drop_spacing"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->item_drop_spacing().data(), this->item_drop_spacing().length()));
         } else {
           goto handle_unusual;
         }

@@ -2940,7 +2940,7 @@ inline const ::google::protobuf::string& FileDescriptorProto::name() const {
 inline void FileDescriptorProto::set_name(const ::google::protobuf::string& value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.FileDescriptorProto.name)
@@ -2948,7 +2948,7 @@ inline void FileDescriptorProto::set_name(const ::google::protobuf::string& valu
 inline void FileDescriptorProto::set_name(const char* value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.FileDescriptorProto.name)
@@ -2956,7 +2956,7 @@ inline void FileDescriptorProto::set_name(const char* value) {
 inline void FileDescriptorProto::set_name(const char* value, size_t size) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.FileDescriptorProto.name)
@@ -2964,7 +2964,7 @@ inline void FileDescriptorProto::set_name(const char* value, size_t size) {
 inline ::google::protobuf::string* FileDescriptorProto::mutable_name() {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.FileDescriptorProto.name)
   return name_;
@@ -3016,7 +3016,7 @@ inline const ::google::protobuf::string& FileDescriptorProto::package() const {
 inline void FileDescriptorProto::set_package(const ::google::protobuf::string& value) {
   set_has_package();
   if (package_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    package_ = ::google::protobuf::internal::NewString();
+    package_ = new ::google::protobuf::string;
   }
   package_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.FileDescriptorProto.package)
@@ -3024,7 +3024,7 @@ inline void FileDescriptorProto::set_package(const ::google::protobuf::string& v
 inline void FileDescriptorProto::set_package(const char* value) {
   set_has_package();
   if (package_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    package_ = ::google::protobuf::internal::NewString();
+    package_ = new ::google::protobuf::string;
   }
   package_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.FileDescriptorProto.package)
@@ -3032,7 +3032,7 @@ inline void FileDescriptorProto::set_package(const char* value) {
 inline void FileDescriptorProto::set_package(const char* value, size_t size) {
   set_has_package();
   if (package_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    package_ = ::google::protobuf::internal::NewString();
+    package_ = new ::google::protobuf::string;
   }
   package_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.FileDescriptorProto.package)
@@ -3040,7 +3040,7 @@ inline void FileDescriptorProto::set_package(const char* value, size_t size) {
 inline ::google::protobuf::string* FileDescriptorProto::mutable_package() {
   set_has_package();
   if (package_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    package_ = ::google::protobuf::internal::NewString();
+    package_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.FileDescriptorProto.package)
   return package_;
@@ -3464,7 +3464,7 @@ inline const ::google::protobuf::string& DescriptorProto::name() const {
 inline void DescriptorProto::set_name(const ::google::protobuf::string& value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.DescriptorProto.name)
@@ -3472,7 +3472,7 @@ inline void DescriptorProto::set_name(const ::google::protobuf::string& value) {
 inline void DescriptorProto::set_name(const char* value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.DescriptorProto.name)
@@ -3480,7 +3480,7 @@ inline void DescriptorProto::set_name(const char* value) {
 inline void DescriptorProto::set_name(const char* value, size_t size) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.DescriptorProto.name)
@@ -3488,7 +3488,7 @@ inline void DescriptorProto::set_name(const char* value, size_t size) {
 inline ::google::protobuf::string* DescriptorProto::mutable_name() {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.DescriptorProto.name)
   return name_;
@@ -3765,7 +3765,7 @@ inline const ::google::protobuf::string& FieldDescriptorProto::name() const {
 inline void FieldDescriptorProto::set_name(const ::google::protobuf::string& value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.FieldDescriptorProto.name)
@@ -3773,7 +3773,7 @@ inline void FieldDescriptorProto::set_name(const ::google::protobuf::string& val
 inline void FieldDescriptorProto::set_name(const char* value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.FieldDescriptorProto.name)
@@ -3781,7 +3781,7 @@ inline void FieldDescriptorProto::set_name(const char* value) {
 inline void FieldDescriptorProto::set_name(const char* value, size_t size) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.FieldDescriptorProto.name)
@@ -3789,7 +3789,7 @@ inline void FieldDescriptorProto::set_name(const char* value, size_t size) {
 inline ::google::protobuf::string* FieldDescriptorProto::mutable_name() {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.FieldDescriptorProto.name)
   return name_;
@@ -3915,7 +3915,7 @@ inline const ::google::protobuf::string& FieldDescriptorProto::type_name() const
 inline void FieldDescriptorProto::set_type_name(const ::google::protobuf::string& value) {
   set_has_type_name();
   if (type_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_name_ = ::google::protobuf::internal::NewString();
+    type_name_ = new ::google::protobuf::string;
   }
   type_name_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.FieldDescriptorProto.type_name)
@@ -3923,7 +3923,7 @@ inline void FieldDescriptorProto::set_type_name(const ::google::protobuf::string
 inline void FieldDescriptorProto::set_type_name(const char* value) {
   set_has_type_name();
   if (type_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_name_ = ::google::protobuf::internal::NewString();
+    type_name_ = new ::google::protobuf::string;
   }
   type_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.FieldDescriptorProto.type_name)
@@ -3931,7 +3931,7 @@ inline void FieldDescriptorProto::set_type_name(const char* value) {
 inline void FieldDescriptorProto::set_type_name(const char* value, size_t size) {
   set_has_type_name();
   if (type_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_name_ = ::google::protobuf::internal::NewString();
+    type_name_ = new ::google::protobuf::string;
   }
   type_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.FieldDescriptorProto.type_name)
@@ -3939,7 +3939,7 @@ inline void FieldDescriptorProto::set_type_name(const char* value, size_t size) 
 inline ::google::protobuf::string* FieldDescriptorProto::mutable_type_name() {
   set_has_type_name();
   if (type_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_name_ = ::google::protobuf::internal::NewString();
+    type_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.FieldDescriptorProto.type_name)
   return type_name_;
@@ -3991,7 +3991,7 @@ inline const ::google::protobuf::string& FieldDescriptorProto::extendee() const 
 inline void FieldDescriptorProto::set_extendee(const ::google::protobuf::string& value) {
   set_has_extendee();
   if (extendee_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    extendee_ = ::google::protobuf::internal::NewString();
+    extendee_ = new ::google::protobuf::string;
   }
   extendee_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.FieldDescriptorProto.extendee)
@@ -3999,7 +3999,7 @@ inline void FieldDescriptorProto::set_extendee(const ::google::protobuf::string&
 inline void FieldDescriptorProto::set_extendee(const char* value) {
   set_has_extendee();
   if (extendee_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    extendee_ = ::google::protobuf::internal::NewString();
+    extendee_ = new ::google::protobuf::string;
   }
   extendee_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.FieldDescriptorProto.extendee)
@@ -4007,7 +4007,7 @@ inline void FieldDescriptorProto::set_extendee(const char* value) {
 inline void FieldDescriptorProto::set_extendee(const char* value, size_t size) {
   set_has_extendee();
   if (extendee_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    extendee_ = ::google::protobuf::internal::NewString();
+    extendee_ = new ::google::protobuf::string;
   }
   extendee_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.FieldDescriptorProto.extendee)
@@ -4015,7 +4015,7 @@ inline void FieldDescriptorProto::set_extendee(const char* value, size_t size) {
 inline ::google::protobuf::string* FieldDescriptorProto::mutable_extendee() {
   set_has_extendee();
   if (extendee_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    extendee_ = ::google::protobuf::internal::NewString();
+    extendee_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.FieldDescriptorProto.extendee)
   return extendee_;
@@ -4067,7 +4067,7 @@ inline const ::google::protobuf::string& FieldDescriptorProto::default_value() c
 inline void FieldDescriptorProto::set_default_value(const ::google::protobuf::string& value) {
   set_has_default_value();
   if (default_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    default_value_ = ::google::protobuf::internal::NewString();
+    default_value_ = new ::google::protobuf::string;
   }
   default_value_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.FieldDescriptorProto.default_value)
@@ -4075,7 +4075,7 @@ inline void FieldDescriptorProto::set_default_value(const ::google::protobuf::st
 inline void FieldDescriptorProto::set_default_value(const char* value) {
   set_has_default_value();
   if (default_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    default_value_ = ::google::protobuf::internal::NewString();
+    default_value_ = new ::google::protobuf::string;
   }
   default_value_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.FieldDescriptorProto.default_value)
@@ -4083,7 +4083,7 @@ inline void FieldDescriptorProto::set_default_value(const char* value) {
 inline void FieldDescriptorProto::set_default_value(const char* value, size_t size) {
   set_has_default_value();
   if (default_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    default_value_ = ::google::protobuf::internal::NewString();
+    default_value_ = new ::google::protobuf::string;
   }
   default_value_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.FieldDescriptorProto.default_value)
@@ -4091,7 +4091,7 @@ inline void FieldDescriptorProto::set_default_value(const char* value, size_t si
 inline ::google::protobuf::string* FieldDescriptorProto::mutable_default_value() {
   set_has_default_value();
   if (default_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    default_value_ = ::google::protobuf::internal::NewString();
+    default_value_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.FieldDescriptorProto.default_value)
   return default_value_;
@@ -4212,7 +4212,7 @@ inline const ::google::protobuf::string& OneofDescriptorProto::name() const {
 inline void OneofDescriptorProto::set_name(const ::google::protobuf::string& value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.OneofDescriptorProto.name)
@@ -4220,7 +4220,7 @@ inline void OneofDescriptorProto::set_name(const ::google::protobuf::string& val
 inline void OneofDescriptorProto::set_name(const char* value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.OneofDescriptorProto.name)
@@ -4228,7 +4228,7 @@ inline void OneofDescriptorProto::set_name(const char* value) {
 inline void OneofDescriptorProto::set_name(const char* value, size_t size) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.OneofDescriptorProto.name)
@@ -4236,7 +4236,7 @@ inline void OneofDescriptorProto::set_name(const char* value, size_t size) {
 inline ::google::protobuf::string* OneofDescriptorProto::mutable_name() {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.OneofDescriptorProto.name)
   return name_;
@@ -4292,7 +4292,7 @@ inline const ::google::protobuf::string& EnumDescriptorProto::name() const {
 inline void EnumDescriptorProto::set_name(const ::google::protobuf::string& value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.EnumDescriptorProto.name)
@@ -4300,7 +4300,7 @@ inline void EnumDescriptorProto::set_name(const ::google::protobuf::string& valu
 inline void EnumDescriptorProto::set_name(const char* value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.EnumDescriptorProto.name)
@@ -4308,7 +4308,7 @@ inline void EnumDescriptorProto::set_name(const char* value) {
 inline void EnumDescriptorProto::set_name(const char* value, size_t size) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.EnumDescriptorProto.name)
@@ -4316,7 +4316,7 @@ inline void EnumDescriptorProto::set_name(const char* value, size_t size) {
 inline ::google::protobuf::string* EnumDescriptorProto::mutable_name() {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.EnumDescriptorProto.name)
   return name_;
@@ -4443,7 +4443,7 @@ inline const ::google::protobuf::string& EnumValueDescriptorProto::name() const 
 inline void EnumValueDescriptorProto::set_name(const ::google::protobuf::string& value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.EnumValueDescriptorProto.name)
@@ -4451,7 +4451,7 @@ inline void EnumValueDescriptorProto::set_name(const ::google::protobuf::string&
 inline void EnumValueDescriptorProto::set_name(const char* value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.EnumValueDescriptorProto.name)
@@ -4459,7 +4459,7 @@ inline void EnumValueDescriptorProto::set_name(const char* value) {
 inline void EnumValueDescriptorProto::set_name(const char* value, size_t size) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.EnumValueDescriptorProto.name)
@@ -4467,7 +4467,7 @@ inline void EnumValueDescriptorProto::set_name(const char* value, size_t size) {
 inline ::google::protobuf::string* EnumValueDescriptorProto::mutable_name() {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.EnumValueDescriptorProto.name)
   return name_;
@@ -4588,7 +4588,7 @@ inline const ::google::protobuf::string& ServiceDescriptorProto::name() const {
 inline void ServiceDescriptorProto::set_name(const ::google::protobuf::string& value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.ServiceDescriptorProto.name)
@@ -4596,7 +4596,7 @@ inline void ServiceDescriptorProto::set_name(const ::google::protobuf::string& v
 inline void ServiceDescriptorProto::set_name(const char* value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.ServiceDescriptorProto.name)
@@ -4604,7 +4604,7 @@ inline void ServiceDescriptorProto::set_name(const char* value) {
 inline void ServiceDescriptorProto::set_name(const char* value, size_t size) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.ServiceDescriptorProto.name)
@@ -4612,7 +4612,7 @@ inline void ServiceDescriptorProto::set_name(const char* value, size_t size) {
 inline ::google::protobuf::string* ServiceDescriptorProto::mutable_name() {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.ServiceDescriptorProto.name)
   return name_;
@@ -4739,7 +4739,7 @@ inline const ::google::protobuf::string& MethodDescriptorProto::name() const {
 inline void MethodDescriptorProto::set_name(const ::google::protobuf::string& value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.MethodDescriptorProto.name)
@@ -4747,7 +4747,7 @@ inline void MethodDescriptorProto::set_name(const ::google::protobuf::string& va
 inline void MethodDescriptorProto::set_name(const char* value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.MethodDescriptorProto.name)
@@ -4755,7 +4755,7 @@ inline void MethodDescriptorProto::set_name(const char* value) {
 inline void MethodDescriptorProto::set_name(const char* value, size_t size) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.MethodDescriptorProto.name)
@@ -4763,7 +4763,7 @@ inline void MethodDescriptorProto::set_name(const char* value, size_t size) {
 inline ::google::protobuf::string* MethodDescriptorProto::mutable_name() {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.MethodDescriptorProto.name)
   return name_;
@@ -4815,7 +4815,7 @@ inline const ::google::protobuf::string& MethodDescriptorProto::input_type() con
 inline void MethodDescriptorProto::set_input_type(const ::google::protobuf::string& value) {
   set_has_input_type();
   if (input_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    input_type_ = ::google::protobuf::internal::NewString();
+    input_type_ = new ::google::protobuf::string;
   }
   input_type_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.MethodDescriptorProto.input_type)
@@ -4823,7 +4823,7 @@ inline void MethodDescriptorProto::set_input_type(const ::google::protobuf::stri
 inline void MethodDescriptorProto::set_input_type(const char* value) {
   set_has_input_type();
   if (input_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    input_type_ = ::google::protobuf::internal::NewString();
+    input_type_ = new ::google::protobuf::string;
   }
   input_type_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.MethodDescriptorProto.input_type)
@@ -4831,7 +4831,7 @@ inline void MethodDescriptorProto::set_input_type(const char* value) {
 inline void MethodDescriptorProto::set_input_type(const char* value, size_t size) {
   set_has_input_type();
   if (input_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    input_type_ = ::google::protobuf::internal::NewString();
+    input_type_ = new ::google::protobuf::string;
   }
   input_type_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.MethodDescriptorProto.input_type)
@@ -4839,7 +4839,7 @@ inline void MethodDescriptorProto::set_input_type(const char* value, size_t size
 inline ::google::protobuf::string* MethodDescriptorProto::mutable_input_type() {
   set_has_input_type();
   if (input_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    input_type_ = ::google::protobuf::internal::NewString();
+    input_type_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.MethodDescriptorProto.input_type)
   return input_type_;
@@ -4891,7 +4891,7 @@ inline const ::google::protobuf::string& MethodDescriptorProto::output_type() co
 inline void MethodDescriptorProto::set_output_type(const ::google::protobuf::string& value) {
   set_has_output_type();
   if (output_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    output_type_ = ::google::protobuf::internal::NewString();
+    output_type_ = new ::google::protobuf::string;
   }
   output_type_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.MethodDescriptorProto.output_type)
@@ -4899,7 +4899,7 @@ inline void MethodDescriptorProto::set_output_type(const ::google::protobuf::str
 inline void MethodDescriptorProto::set_output_type(const char* value) {
   set_has_output_type();
   if (output_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    output_type_ = ::google::protobuf::internal::NewString();
+    output_type_ = new ::google::protobuf::string;
   }
   output_type_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.MethodDescriptorProto.output_type)
@@ -4907,7 +4907,7 @@ inline void MethodDescriptorProto::set_output_type(const char* value) {
 inline void MethodDescriptorProto::set_output_type(const char* value, size_t size) {
   set_has_output_type();
   if (output_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    output_type_ = ::google::protobuf::internal::NewString();
+    output_type_ = new ::google::protobuf::string;
   }
   output_type_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.MethodDescriptorProto.output_type)
@@ -4915,7 +4915,7 @@ inline void MethodDescriptorProto::set_output_type(const char* value, size_t siz
 inline ::google::protobuf::string* MethodDescriptorProto::mutable_output_type() {
   set_has_output_type();
   if (output_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    output_type_ = ::google::protobuf::internal::NewString();
+    output_type_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.MethodDescriptorProto.output_type)
   return output_type_;
@@ -5012,7 +5012,7 @@ inline const ::google::protobuf::string& FileOptions::java_package() const {
 inline void FileOptions::set_java_package(const ::google::protobuf::string& value) {
   set_has_java_package();
   if (java_package_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    java_package_ = ::google::protobuf::internal::NewString();
+    java_package_ = new ::google::protobuf::string;
   }
   java_package_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.FileOptions.java_package)
@@ -5020,7 +5020,7 @@ inline void FileOptions::set_java_package(const ::google::protobuf::string& valu
 inline void FileOptions::set_java_package(const char* value) {
   set_has_java_package();
   if (java_package_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    java_package_ = ::google::protobuf::internal::NewString();
+    java_package_ = new ::google::protobuf::string;
   }
   java_package_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.FileOptions.java_package)
@@ -5028,7 +5028,7 @@ inline void FileOptions::set_java_package(const char* value) {
 inline void FileOptions::set_java_package(const char* value, size_t size) {
   set_has_java_package();
   if (java_package_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    java_package_ = ::google::protobuf::internal::NewString();
+    java_package_ = new ::google::protobuf::string;
   }
   java_package_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.FileOptions.java_package)
@@ -5036,7 +5036,7 @@ inline void FileOptions::set_java_package(const char* value, size_t size) {
 inline ::google::protobuf::string* FileOptions::mutable_java_package() {
   set_has_java_package();
   if (java_package_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    java_package_ = ::google::protobuf::internal::NewString();
+    java_package_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.FileOptions.java_package)
   return java_package_;
@@ -5088,7 +5088,7 @@ inline const ::google::protobuf::string& FileOptions::java_outer_classname() con
 inline void FileOptions::set_java_outer_classname(const ::google::protobuf::string& value) {
   set_has_java_outer_classname();
   if (java_outer_classname_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    java_outer_classname_ = ::google::protobuf::internal::NewString();
+    java_outer_classname_ = new ::google::protobuf::string;
   }
   java_outer_classname_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.FileOptions.java_outer_classname)
@@ -5096,7 +5096,7 @@ inline void FileOptions::set_java_outer_classname(const ::google::protobuf::stri
 inline void FileOptions::set_java_outer_classname(const char* value) {
   set_has_java_outer_classname();
   if (java_outer_classname_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    java_outer_classname_ = ::google::protobuf::internal::NewString();
+    java_outer_classname_ = new ::google::protobuf::string;
   }
   java_outer_classname_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.FileOptions.java_outer_classname)
@@ -5104,7 +5104,7 @@ inline void FileOptions::set_java_outer_classname(const char* value) {
 inline void FileOptions::set_java_outer_classname(const char* value, size_t size) {
   set_has_java_outer_classname();
   if (java_outer_classname_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    java_outer_classname_ = ::google::protobuf::internal::NewString();
+    java_outer_classname_ = new ::google::protobuf::string;
   }
   java_outer_classname_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.FileOptions.java_outer_classname)
@@ -5112,7 +5112,7 @@ inline void FileOptions::set_java_outer_classname(const char* value, size_t size
 inline ::google::protobuf::string* FileOptions::mutable_java_outer_classname() {
   set_has_java_outer_classname();
   if (java_outer_classname_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    java_outer_classname_ = ::google::protobuf::internal::NewString();
+    java_outer_classname_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.FileOptions.java_outer_classname)
   return java_outer_classname_;
@@ -5261,7 +5261,7 @@ inline const ::google::protobuf::string& FileOptions::go_package() const {
 inline void FileOptions::set_go_package(const ::google::protobuf::string& value) {
   set_has_go_package();
   if (go_package_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    go_package_ = ::google::protobuf::internal::NewString();
+    go_package_ = new ::google::protobuf::string;
   }
   go_package_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.FileOptions.go_package)
@@ -5269,7 +5269,7 @@ inline void FileOptions::set_go_package(const ::google::protobuf::string& value)
 inline void FileOptions::set_go_package(const char* value) {
   set_has_go_package();
   if (go_package_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    go_package_ = ::google::protobuf::internal::NewString();
+    go_package_ = new ::google::protobuf::string;
   }
   go_package_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.FileOptions.go_package)
@@ -5277,7 +5277,7 @@ inline void FileOptions::set_go_package(const char* value) {
 inline void FileOptions::set_go_package(const char* value, size_t size) {
   set_has_go_package();
   if (go_package_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    go_package_ = ::google::protobuf::internal::NewString();
+    go_package_ = new ::google::protobuf::string;
   }
   go_package_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.FileOptions.go_package)
@@ -5285,7 +5285,7 @@ inline void FileOptions::set_go_package(const char* value, size_t size) {
 inline ::google::protobuf::string* FileOptions::mutable_go_package() {
   set_has_go_package();
   if (go_package_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    go_package_ = ::google::protobuf::internal::NewString();
+    go_package_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.FileOptions.go_package)
   return go_package_;
@@ -5670,7 +5670,7 @@ inline const ::google::protobuf::string& FieldOptions::experimental_map_key() co
 inline void FieldOptions::set_experimental_map_key(const ::google::protobuf::string& value) {
   set_has_experimental_map_key();
   if (experimental_map_key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    experimental_map_key_ = ::google::protobuf::internal::NewString();
+    experimental_map_key_ = new ::google::protobuf::string;
   }
   experimental_map_key_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.FieldOptions.experimental_map_key)
@@ -5678,7 +5678,7 @@ inline void FieldOptions::set_experimental_map_key(const ::google::protobuf::str
 inline void FieldOptions::set_experimental_map_key(const char* value) {
   set_has_experimental_map_key();
   if (experimental_map_key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    experimental_map_key_ = ::google::protobuf::internal::NewString();
+    experimental_map_key_ = new ::google::protobuf::string;
   }
   experimental_map_key_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.FieldOptions.experimental_map_key)
@@ -5686,7 +5686,7 @@ inline void FieldOptions::set_experimental_map_key(const char* value) {
 inline void FieldOptions::set_experimental_map_key(const char* value, size_t size) {
   set_has_experimental_map_key();
   if (experimental_map_key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    experimental_map_key_ = ::google::protobuf::internal::NewString();
+    experimental_map_key_ = new ::google::protobuf::string;
   }
   experimental_map_key_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.FieldOptions.experimental_map_key)
@@ -5694,7 +5694,7 @@ inline void FieldOptions::set_experimental_map_key(const char* value, size_t siz
 inline ::google::protobuf::string* FieldOptions::mutable_experimental_map_key() {
   set_has_experimental_map_key();
   if (experimental_map_key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    experimental_map_key_ = ::google::protobuf::internal::NewString();
+    experimental_map_key_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.FieldOptions.experimental_map_key)
   return experimental_map_key_;
@@ -6060,7 +6060,7 @@ inline const ::google::protobuf::string& UninterpretedOption_NamePart::name_part
 inline void UninterpretedOption_NamePart::set_name_part(const ::google::protobuf::string& value) {
   set_has_name_part();
   if (name_part_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_part_ = ::google::protobuf::internal::NewString();
+    name_part_ = new ::google::protobuf::string;
   }
   name_part_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.UninterpretedOption.NamePart.name_part)
@@ -6068,7 +6068,7 @@ inline void UninterpretedOption_NamePart::set_name_part(const ::google::protobuf
 inline void UninterpretedOption_NamePart::set_name_part(const char* value) {
   set_has_name_part();
   if (name_part_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_part_ = ::google::protobuf::internal::NewString();
+    name_part_ = new ::google::protobuf::string;
   }
   name_part_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.UninterpretedOption.NamePart.name_part)
@@ -6076,7 +6076,7 @@ inline void UninterpretedOption_NamePart::set_name_part(const char* value) {
 inline void UninterpretedOption_NamePart::set_name_part(const char* value, size_t size) {
   set_has_name_part();
   if (name_part_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_part_ = ::google::protobuf::internal::NewString();
+    name_part_ = new ::google::protobuf::string;
   }
   name_part_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.UninterpretedOption.NamePart.name_part)
@@ -6084,7 +6084,7 @@ inline void UninterpretedOption_NamePart::set_name_part(const char* value, size_
 inline ::google::protobuf::string* UninterpretedOption_NamePart::mutable_name_part() {
   set_has_name_part();
   if (name_part_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_part_ = ::google::protobuf::internal::NewString();
+    name_part_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.UninterpretedOption.NamePart.name_part)
   return name_part_;
@@ -6194,7 +6194,7 @@ inline const ::google::protobuf::string& UninterpretedOption::identifier_value()
 inline void UninterpretedOption::set_identifier_value(const ::google::protobuf::string& value) {
   set_has_identifier_value();
   if (identifier_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    identifier_value_ = ::google::protobuf::internal::NewString();
+    identifier_value_ = new ::google::protobuf::string;
   }
   identifier_value_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.UninterpretedOption.identifier_value)
@@ -6202,7 +6202,7 @@ inline void UninterpretedOption::set_identifier_value(const ::google::protobuf::
 inline void UninterpretedOption::set_identifier_value(const char* value) {
   set_has_identifier_value();
   if (identifier_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    identifier_value_ = ::google::protobuf::internal::NewString();
+    identifier_value_ = new ::google::protobuf::string;
   }
   identifier_value_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.UninterpretedOption.identifier_value)
@@ -6210,7 +6210,7 @@ inline void UninterpretedOption::set_identifier_value(const char* value) {
 inline void UninterpretedOption::set_identifier_value(const char* value, size_t size) {
   set_has_identifier_value();
   if (identifier_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    identifier_value_ = ::google::protobuf::internal::NewString();
+    identifier_value_ = new ::google::protobuf::string;
   }
   identifier_value_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.UninterpretedOption.identifier_value)
@@ -6218,7 +6218,7 @@ inline void UninterpretedOption::set_identifier_value(const char* value, size_t 
 inline ::google::protobuf::string* UninterpretedOption::mutable_identifier_value() {
   set_has_identifier_value();
   if (identifier_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    identifier_value_ = ::google::protobuf::internal::NewString();
+    identifier_value_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.UninterpretedOption.identifier_value)
   return identifier_value_;
@@ -6342,7 +6342,7 @@ inline const ::google::protobuf::string& UninterpretedOption::string_value() con
 inline void UninterpretedOption::set_string_value(const ::google::protobuf::string& value) {
   set_has_string_value();
   if (string_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    string_value_ = ::google::protobuf::internal::NewString();
+    string_value_ = new ::google::protobuf::string;
   }
   string_value_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.UninterpretedOption.string_value)
@@ -6350,7 +6350,7 @@ inline void UninterpretedOption::set_string_value(const ::google::protobuf::stri
 inline void UninterpretedOption::set_string_value(const char* value) {
   set_has_string_value();
   if (string_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    string_value_ = ::google::protobuf::internal::NewString();
+    string_value_ = new ::google::protobuf::string;
   }
   string_value_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.UninterpretedOption.string_value)
@@ -6358,7 +6358,7 @@ inline void UninterpretedOption::set_string_value(const char* value) {
 inline void UninterpretedOption::set_string_value(const void* value, size_t size) {
   set_has_string_value();
   if (string_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    string_value_ = ::google::protobuf::internal::NewString();
+    string_value_ = new ::google::protobuf::string;
   }
   string_value_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.UninterpretedOption.string_value)
@@ -6366,7 +6366,7 @@ inline void UninterpretedOption::set_string_value(const void* value, size_t size
 inline ::google::protobuf::string* UninterpretedOption::mutable_string_value() {
   set_has_string_value();
   if (string_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    string_value_ = ::google::protobuf::internal::NewString();
+    string_value_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.UninterpretedOption.string_value)
   return string_value_;
@@ -6418,7 +6418,7 @@ inline const ::google::protobuf::string& UninterpretedOption::aggregate_value() 
 inline void UninterpretedOption::set_aggregate_value(const ::google::protobuf::string& value) {
   set_has_aggregate_value();
   if (aggregate_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    aggregate_value_ = ::google::protobuf::internal::NewString();
+    aggregate_value_ = new ::google::protobuf::string;
   }
   aggregate_value_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.UninterpretedOption.aggregate_value)
@@ -6426,7 +6426,7 @@ inline void UninterpretedOption::set_aggregate_value(const ::google::protobuf::s
 inline void UninterpretedOption::set_aggregate_value(const char* value) {
   set_has_aggregate_value();
   if (aggregate_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    aggregate_value_ = ::google::protobuf::internal::NewString();
+    aggregate_value_ = new ::google::protobuf::string;
   }
   aggregate_value_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.UninterpretedOption.aggregate_value)
@@ -6434,7 +6434,7 @@ inline void UninterpretedOption::set_aggregate_value(const char* value) {
 inline void UninterpretedOption::set_aggregate_value(const char* value, size_t size) {
   set_has_aggregate_value();
   if (aggregate_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    aggregate_value_ = ::google::protobuf::internal::NewString();
+    aggregate_value_ = new ::google::protobuf::string;
   }
   aggregate_value_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.UninterpretedOption.aggregate_value)
@@ -6442,7 +6442,7 @@ inline void UninterpretedOption::set_aggregate_value(const char* value, size_t s
 inline ::google::protobuf::string* UninterpretedOption::mutable_aggregate_value() {
   set_has_aggregate_value();
   if (aggregate_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    aggregate_value_ = ::google::protobuf::internal::NewString();
+    aggregate_value_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.UninterpretedOption.aggregate_value)
   return aggregate_value_;
@@ -6558,7 +6558,7 @@ inline const ::google::protobuf::string& SourceCodeInfo_Location::leading_commen
 inline void SourceCodeInfo_Location::set_leading_comments(const ::google::protobuf::string& value) {
   set_has_leading_comments();
   if (leading_comments_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leading_comments_ = ::google::protobuf::internal::NewString();
+    leading_comments_ = new ::google::protobuf::string;
   }
   leading_comments_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.SourceCodeInfo.Location.leading_comments)
@@ -6566,7 +6566,7 @@ inline void SourceCodeInfo_Location::set_leading_comments(const ::google::protob
 inline void SourceCodeInfo_Location::set_leading_comments(const char* value) {
   set_has_leading_comments();
   if (leading_comments_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leading_comments_ = ::google::protobuf::internal::NewString();
+    leading_comments_ = new ::google::protobuf::string;
   }
   leading_comments_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.SourceCodeInfo.Location.leading_comments)
@@ -6574,7 +6574,7 @@ inline void SourceCodeInfo_Location::set_leading_comments(const char* value) {
 inline void SourceCodeInfo_Location::set_leading_comments(const char* value, size_t size) {
   set_has_leading_comments();
   if (leading_comments_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leading_comments_ = ::google::protobuf::internal::NewString();
+    leading_comments_ = new ::google::protobuf::string;
   }
   leading_comments_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.SourceCodeInfo.Location.leading_comments)
@@ -6582,7 +6582,7 @@ inline void SourceCodeInfo_Location::set_leading_comments(const char* value, siz
 inline ::google::protobuf::string* SourceCodeInfo_Location::mutable_leading_comments() {
   set_has_leading_comments();
   if (leading_comments_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leading_comments_ = ::google::protobuf::internal::NewString();
+    leading_comments_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.SourceCodeInfo.Location.leading_comments)
   return leading_comments_;
@@ -6634,7 +6634,7 @@ inline const ::google::protobuf::string& SourceCodeInfo_Location::trailing_comme
 inline void SourceCodeInfo_Location::set_trailing_comments(const ::google::protobuf::string& value) {
   set_has_trailing_comments();
   if (trailing_comments_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    trailing_comments_ = ::google::protobuf::internal::NewString();
+    trailing_comments_ = new ::google::protobuf::string;
   }
   trailing_comments_->assign(value);
   // @@protoc_insertion_point(field_set:google.protobuf.SourceCodeInfo.Location.trailing_comments)
@@ -6642,7 +6642,7 @@ inline void SourceCodeInfo_Location::set_trailing_comments(const ::google::proto
 inline void SourceCodeInfo_Location::set_trailing_comments(const char* value) {
   set_has_trailing_comments();
   if (trailing_comments_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    trailing_comments_ = ::google::protobuf::internal::NewString();
+    trailing_comments_ = new ::google::protobuf::string;
   }
   trailing_comments_->assign(value);
   // @@protoc_insertion_point(field_set_char:google.protobuf.SourceCodeInfo.Location.trailing_comments)
@@ -6650,7 +6650,7 @@ inline void SourceCodeInfo_Location::set_trailing_comments(const char* value) {
 inline void SourceCodeInfo_Location::set_trailing_comments(const char* value, size_t size) {
   set_has_trailing_comments();
   if (trailing_comments_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    trailing_comments_ = ::google::protobuf::internal::NewString();
+    trailing_comments_ = new ::google::protobuf::string;
   }
   trailing_comments_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:google.protobuf.SourceCodeInfo.Location.trailing_comments)
@@ -6658,7 +6658,7 @@ inline void SourceCodeInfo_Location::set_trailing_comments(const char* value, si
 inline ::google::protobuf::string* SourceCodeInfo_Location::mutable_trailing_comments() {
   set_has_trailing_comments();
   if (trailing_comments_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    trailing_comments_ = ::google::protobuf::internal::NewString();
+    trailing_comments_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:google.protobuf.SourceCodeInfo.Location.trailing_comments)
   return trailing_comments_;

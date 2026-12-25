@@ -2335,8 +2335,8 @@ bool AccountReference::MergePartialFromCodedStream(
          parse_email:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_email()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->email(), ::google::protobuf::internal::WireFormat::PARSE, "email"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->email().data(), this->email().length()));
         } else {
           goto handle_unusual;
         }
@@ -2363,8 +2363,8 @@ bool AccountReference::MergePartialFromCodedStream(
          parse_battle_tag:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_battle_tag()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->battle_tag(), ::google::protobuf::internal::WireFormat::PARSE, "battle_tag"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->battle_tag().data(), this->battle_tag().length()));
         } else {
           goto handle_unusual;
         }
@@ -2378,8 +2378,8 @@ bool AccountReference::MergePartialFromCodedStream(
          parse_phone_number:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_phone_number()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->phone_number(), ::google::protobuf::internal::WireFormat::PARSE, "phone_number"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->phone_number().data(), this->phone_number().length()));
         } else {
           goto handle_unusual;
         }
@@ -6094,8 +6094,8 @@ bool AccountLevelInfo::MergePartialFromCodedStream(
          parse_country:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_country()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->country(), ::google::protobuf::internal::WireFormat::PARSE, "country"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->country().data(), this->country().length()));
         } else {
           goto handle_unusual;
         }
@@ -6124,8 +6124,8 @@ bool AccountLevelInfo::MergePartialFromCodedStream(
          parse_full_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_full_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->full_name(), ::google::protobuf::internal::WireFormat::PARSE, "full_name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->full_name().data(), this->full_name().length()));
         } else {
           goto handle_unusual;
         }
@@ -6139,8 +6139,8 @@ bool AccountLevelInfo::MergePartialFromCodedStream(
          parse_battle_tag:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_battle_tag()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->battle_tag(), ::google::protobuf::internal::WireFormat::PARSE, "battle_tag"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->battle_tag().data(), this->battle_tag().length()));
         } else {
           goto handle_unusual;
         }
@@ -6219,8 +6219,8 @@ bool AccountLevelInfo::MergePartialFromCodedStream(
          parse_email:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_email()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->email(), ::google::protobuf::internal::WireFormat::PARSE, "email"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->email().data(), this->email().length()));
         } else {
           goto handle_unusual;
         }
@@ -6294,8 +6294,8 @@ bool AccountLevelInfo::MergePartialFromCodedStream(
          parse_phone_number:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_phone_number()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->phone_number(), ::google::protobuf::internal::WireFormat::PARSE, "phone_number"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->phone_number().data(), this->phone_number().length()));
         } else {
           goto handle_unusual;
         }
@@ -6309,8 +6309,8 @@ bool AccountLevelInfo::MergePartialFromCodedStream(
          parse_birthdate:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_birthdate()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->birthdate(), ::google::protobuf::internal::WireFormat::PARSE, "birthdate"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->birthdate().data(), this->birthdate().length()));
         } else {
           goto handle_unusual;
         }
@@ -7406,8 +7406,8 @@ bool ParentalControlInfo::MergePartialFromCodedStream(
         if (tag == 26) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_timezone()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->timezone(), ::google::protobuf::internal::WireFormat::PARSE, "timezone"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->timezone().data(), this->timezone().length()));
         } else {
           goto handle_unusual;
         }
@@ -7909,8 +7909,8 @@ bool PlayScheduleRestriction::MergePartialFromCodedStream(
          parse_timezone:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_timezone()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->timezone(), ::google::protobuf::internal::WireFormat::PARSE, "timezone"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->timezone().data(), this->timezone().length()));
         } else {
           goto handle_unusual;
         }
@@ -8258,8 +8258,8 @@ bool GameLevelInfo::MergePartialFromCodedStream(
          parse_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->name(), ::google::protobuf::internal::WireFormat::PARSE, "name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->name().data(), this->name().length()));
         } else {
           goto handle_unusual;
         }
@@ -10854,8 +10854,8 @@ bool GameSessionLocation::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_ip_address()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->ip_address(), ::google::protobuf::internal::WireFormat::PARSE, "ip_address"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->ip_address().data(), this->ip_address().length()));
         } else {
           goto handle_unusual;
         }
@@ -10884,8 +10884,8 @@ bool GameSessionLocation::MergePartialFromCodedStream(
          parse_city:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_city()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->city(), ::google::protobuf::internal::WireFormat::PARSE, "city"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->city().data(), this->city().length()));
         } else {
           goto handle_unusual;
         }
@@ -13561,8 +13561,8 @@ bool AuthorizedData::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_data()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->data(), ::google::protobuf::internal::WireFormat::PARSE, "data"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->data().data(), this->data().length()));
         } else {
           goto handle_unusual;
         }
@@ -13889,8 +13889,8 @@ bool IgrId::MergePartialFromCodedStream(
          parse_uuid:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_uuid()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->uuid(), ::google::protobuf::internal::WireFormat::PARSE, "uuid"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->uuid().data(), this->uuid().length()));
         } else {
           goto handle_unusual;
         }
@@ -14181,8 +14181,8 @@ bool IgrAddress::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_client_address()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->client_address(), ::google::protobuf::internal::WireFormat::PARSE, "client_address"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->client_address().data(), this->client_address().length()));
         } else {
           goto handle_unusual;
         }
@@ -14895,8 +14895,8 @@ bool AccountInfo::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_battle_tag()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->battle_tag(), ::google::protobuf::internal::WireFormat::PARSE, "battle_tag"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->battle_tag().data(), this->battle_tag().length()));
         } else {
           goto handle_unusual;
         }
@@ -14910,8 +14910,8 @@ bool AccountInfo::MergePartialFromCodedStream(
          parse_email:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_email()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->email(), ::google::protobuf::internal::WireFormat::PARSE, "email"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->email().data(), this->email().length()));
         } else {
           goto handle_unusual;
         }
@@ -14925,8 +14925,8 @@ bool AccountInfo::MergePartialFromCodedStream(
          parse_phone_number:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_phone_number()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->phone_number(), ::google::protobuf::internal::WireFormat::PARSE, "phone_number"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->phone_number().data(), this->phone_number().length()));
         } else {
           goto handle_unusual;
         }
@@ -14940,8 +14940,8 @@ bool AccountInfo::MergePartialFromCodedStream(
          parse_full_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_full_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->full_name(), ::google::protobuf::internal::WireFormat::PARSE, "full_name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->full_name().data(), this->full_name().length()));
         } else {
           goto handle_unusual;
         }
@@ -14955,8 +14955,8 @@ bool AccountInfo::MergePartialFromCodedStream(
          parse_birthdate:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_birthdate()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->birthdate(), ::google::protobuf::internal::WireFormat::PARSE, "birthdate"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->birthdate().data(), this->birthdate().length()));
         } else {
           goto handle_unusual;
         }
@@ -14970,8 +14970,8 @@ bool AccountInfo::MergePartialFromCodedStream(
          parse_country:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_country()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->country(), ::google::protobuf::internal::WireFormat::PARSE, "country"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->country().data(), this->country().length()));
         } else {
           goto handle_unusual;
         }
@@ -14985,8 +14985,8 @@ bool AccountInfo::MergePartialFromCodedStream(
          parse_default_currency:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_default_currency()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->default_currency(), ::google::protobuf::internal::WireFormat::PARSE, "default_currency"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->default_currency().data(), this->default_currency().length()));
         } else {
           goto handle_unusual;
         }

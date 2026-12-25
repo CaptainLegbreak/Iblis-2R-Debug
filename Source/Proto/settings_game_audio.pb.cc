@@ -335,8 +335,8 @@ bool AudioSettings::MergePartialFromCodedStream(
          parse_language:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_language()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->language(), ::google::protobuf::internal::WireFormat::PARSE, "language"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->language().data(), this->language().length()));
         } else {
           goto handle_unusual;
         }

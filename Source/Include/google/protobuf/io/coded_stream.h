@@ -176,7 +176,7 @@ class LIBPROTOBUF_EXPORT CodedInputStream {
 
   // Skips a number of bytes.  Returns false if an underlying read error
   // occurs.
-  bool Skip(int count);
+  bool Skip(int count);   // 0x00000001456DD280
 
   // Sets *data to point directly at the unread part of the CodedInputStream's
   // underlying buffer, and *size to the size of that buffer, but does not
@@ -369,7 +369,7 @@ class LIBPROTOBUF_EXPORT CodedInputStream {
 
   // The Total Bytes Limit minus the Current Position, or -1 if there
   // is no Total Bytes Limit.
-  int BytesUntilTotalBytesLimit() const;
+  int BytesUntilTotalBytesLimit() const;   // 0x00000001456DD710
 
   // Recursion Limit -------------------------------------------------
   // To prevent corrupt or malicious messages from causing stack overflows,

@@ -269,8 +269,8 @@ bool SemanticVersion::MergePartialFromCodedStream(
          parse_version_string:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_version_string()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->version_string(), ::google::protobuf::internal::WireFormat::PARSE, "version_string"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->version_string().data(), this->version_string().length()));
         } else {
           goto handle_unusual;
         }

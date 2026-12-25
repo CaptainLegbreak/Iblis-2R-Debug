@@ -258,8 +258,8 @@ bool ChangedInputMethod_InputMethodUsage::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_new_input_method()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->new_input_method(), ::google::protobuf::internal::WireFormat::PARSE, "new_input_method"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->new_input_method().data(), this->new_input_method().length()));
         } else {
           goto handle_unusual;
         }
@@ -273,8 +273,8 @@ bool ChangedInputMethod_InputMethodUsage::MergePartialFromCodedStream(
          parse_previous_input_method:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_previous_input_method()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->previous_input_method(), ::google::protobuf::internal::WireFormat::PARSE, "previous_input_method"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->previous_input_method().data(), this->previous_input_method().length()));
         } else {
           goto handle_unusual;
         }
@@ -303,9 +303,9 @@ bool ChangedInputMethod_InputMethodUsage::MergePartialFromCodedStream(
          parse_open_ui_panels:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->add_open_ui_panels()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->open_ui_panels(this->open_ui_panels_size() - 1),
-            ::google::protobuf::internal::WireFormat::PARSE, "open_ui_panels"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->open_ui_panels(this->open_ui_panels_size() - 1).data(),
+            this->open_ui_panels(this->open_ui_panels_size() - 1).length()));
         } else {
           goto handle_unusual;
         }

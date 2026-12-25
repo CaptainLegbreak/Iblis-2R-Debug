@@ -168,8 +168,7 @@ struct Metadata {
 class LIBPROTOBUF_EXPORT Message : public MessageLite {
  public:
   inline Message() {}   // 0x0000000143BCD380
-  // message.cc has it out of line (an empty body); LTCG inlined it into every derived destructor
-  virtual ~Message() {}   // 0x00000001456D60F0
+  virtual ~Message();   // 0x00000001456D60F0
 
   // Basic Operations ------------------------------------------------
 

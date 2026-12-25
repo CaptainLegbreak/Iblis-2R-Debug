@@ -1075,8 +1075,8 @@ bool AttackerState::MergePartialFromCodedStream(
          parse_attacker_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_attacker_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->attacker_name(), ::google::protobuf::internal::WireFormat::PARSE, "attacker_name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->attacker_name().data(), this->attacker_name().length()));
         } else {
           goto handle_unusual;
         }

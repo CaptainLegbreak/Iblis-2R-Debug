@@ -257,8 +257,8 @@ bool ItemChronicleAdded::MergePartialFromCodedStream(
          parse_entry_type:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_entry_type()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->entry_type(), ::google::protobuf::internal::WireFormat::PARSE, "entry_type"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->entry_type().data(), this->entry_type().length()));
         } else {
           goto handle_unusual;
         }

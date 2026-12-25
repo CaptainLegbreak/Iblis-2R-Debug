@@ -247,7 +247,7 @@ class GameClientOpened : public ::google::protobuf::Message {
   inline void clear_audio_settings();
   static const int kAudioSettingsFieldNumber = 7;
   inline const ::Blizzard::Telemetry::Fenway::Client::AudioSettings& audio_settings() const;
-  ::Blizzard::Telemetry::Fenway::Client::AudioSettings* mutable_audio_settings();   // 0x0000000143BCEC90
+  ::Blizzard::Telemetry::Fenway::Client::AudioSettings* mutable_audio_settings();   // 0x0000000143BD4A40
   inline ::Blizzard::Telemetry::Fenway::Client::AudioSettings* release_audio_settings();
   inline void set_allocated_audio_settings(::Blizzard::Telemetry::Fenway::Client::AudioSettings* audio_settings);
 
@@ -256,7 +256,7 @@ class GameClientOpened : public ::google::protobuf::Message {
   inline void clear_automap_settings();
   static const int kAutomapSettingsFieldNumber = 8;
   inline const ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings& automap_settings() const;
-  ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings* mutable_automap_settings();   // 0x0000000143BCED20
+  ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings* mutable_automap_settings();   // 0x0000000143BD4AD0
   inline ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings* release_automap_settings();
   inline void set_allocated_automap_settings(::Blizzard::Telemetry::Fenway::Client::AutoMapSettings* automap_settings);
 
@@ -265,7 +265,7 @@ class GameClientOpened : public ::google::protobuf::Message {
   inline void clear_gameplay_settings();
   static const int kGameplaySettingsFieldNumber = 9;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameplaySettings& gameplay_settings() const;
-  ::Blizzard::Telemetry::Fenway::Client::GameplaySettings* mutable_gameplay_settings();   // 0x0000000143BCEED0
+  ::Blizzard::Telemetry::Fenway::Client::GameplaySettings* mutable_gameplay_settings();   // 0x0000000143BD4BF0
   inline ::Blizzard::Telemetry::Fenway::Client::GameplaySettings* release_gameplay_settings();
   inline void set_allocated_gameplay_settings(::Blizzard::Telemetry::Fenway::Client::GameplaySettings* gameplay_settings);
 
@@ -301,7 +301,7 @@ class GameClientOpened : public ::google::protobuf::Message {
   inline void clear_ui_settings();
   static const int kUiSettingsFieldNumber = 13;
   inline const ::Blizzard::Telemetry::Fenway::Client::UISettings& ui_settings() const;
-  ::Blizzard::Telemetry::Fenway::Client::UISettings* mutable_ui_settings();   // 0x0000000143BCF2C0
+  ::Blizzard::Telemetry::Fenway::Client::UISettings* mutable_ui_settings();   // 0x0000000143BD4FE0
   inline ::Blizzard::Telemetry::Fenway::Client::UISettings* release_ui_settings();
   inline void set_allocated_ui_settings(::Blizzard::Telemetry::Fenway::Client::UISettings* ui_settings);
 

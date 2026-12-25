@@ -235,8 +235,8 @@ bool StatEntry::MergePartialFromCodedStream(
          parse_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->name(), ::google::protobuf::internal::WireFormat::PARSE, "name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->name().data(), this->name().length()));
         } else {
           goto handle_unusual;
         }

@@ -772,8 +772,8 @@ bool GetAllValuesForAttributeRequest::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_attribute_key()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->attribute_key(), ::google::protobuf::internal::WireFormat::PARSE, "attribute_key"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->attribute_key().data(), this->attribute_key().length()));
         } else {
           goto handle_unusual;
         }

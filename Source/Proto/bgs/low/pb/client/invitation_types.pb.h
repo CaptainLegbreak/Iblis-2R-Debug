@@ -48,7 +48,7 @@ enum InvitationRemovedReason {
   INVITATION_REMOVED_REASON_EXPIRED = 4,
   INVITATION_REMOVED_REASON_CANCELED = 5
 };
-bool InvitationRemovedReason_IsValid(int value);
+bool InvitationRemovedReason_IsValid(int value);   // 0x0000000144EB8B60
 const InvitationRemovedReason InvitationRemovedReason_MIN = INVITATION_REMOVED_REASON_ACCEPTED;
 const InvitationRemovedReason InvitationRemovedReason_MAX = INVITATION_REMOVED_REASON_CANCELED;
 const int InvitationRemovedReason_ARRAYSIZE = InvitationRemovedReason_MAX + 1;
@@ -870,6 +870,7 @@ inline const EnumDescriptor* GetEnumDescriptor< ::bgs::protocol::SuggestionRemov
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000144EA8DD0 instance:GenericTypeHandler<bgs::protocol::Invitation>::New
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_bgs_2flow_2fpb_2fclient_2finvitation_5ftypes_2eproto__INCLUDED

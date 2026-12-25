@@ -430,6 +430,8 @@ namespace protobuf {
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000144E684B0 instance:GenericTypeHandler<bgs::protocol::profanity::v1::WordFilter>::New
+// 0x0000000144E68450 instance:GenericTypeHandler<bgs::protocol::profanity::v1::WordFilter>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_bgs_2flow_2fpb_2fclient_2fprofanity_5ffilter_5fconfig_2eproto__INCLUDED

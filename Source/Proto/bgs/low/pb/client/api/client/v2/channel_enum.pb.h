@@ -66,7 +66,7 @@ enum ChannelRemovedReason {
   CHANNEL_REMOVED_REASON_DISCONNECTED = 6,
   CHANNEL_REMOVED_REASON_FOUNDER_LEFT = 14
 };
-bool ChannelRemovedReason_IsValid(int value);
+bool ChannelRemovedReason_IsValid(int value);   // 0x0000000144D6F510
 const ChannelRemovedReason ChannelRemovedReason_MIN = CHANNEL_REMOVED_REASON_MEMBER_LEFT;
 const ChannelRemovedReason ChannelRemovedReason_MAX = CHANNEL_REMOVED_REASON_FOUNDER_LEFT;
 const int ChannelRemovedReason_ARRAYSIZE = ChannelRemovedReason_MAX + 1;

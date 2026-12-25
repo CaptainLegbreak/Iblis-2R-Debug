@@ -253,8 +253,8 @@ bool CompletedRespec_RespecDetails::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_respec_method()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->respec_method(), ::google::protobuf::internal::WireFormat::PARSE, "respec_method"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->respec_method().data(), this->respec_method().length()));
         } else {
           goto handle_unusual;
         }

@@ -319,7 +319,7 @@ class RoleAssignment : public ::google::protobuf::Message {
   inline void clear_member_id();
   static const int kMemberIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& member_id() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_member_id();   // 0x0000000143D7B910
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_member_id();   // 0x0000000143D7B9A0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_member_id();
   inline void set_allocated_member_id(::bgs::protocol::account::v1::GameAccountHandle* member_id);
 
@@ -414,7 +414,7 @@ class AttributeAssignment : public ::google::protobuf::Message {
   inline void clear_member_id();
   static const int kMemberIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& member_id() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_member_id();
+  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_member_id();   // 0x000000014493E6A0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_member_id();
   inline void set_allocated_member_id(::bgs::protocol::account::v1::GameAccountHandle* member_id);
 
@@ -750,7 +750,7 @@ class CreateChannelOptions : public ::google::protobuf::Message {
   inline void clear_type();
   static const int kTypeFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::UniqueChannelType& type() const;
-  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x000000014493EBB0
+  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000143D7BB50
   inline ::bgs::protocol::channel::v2::UniqueChannelType* release_type();
   inline void set_allocated_type(::bgs::protocol::channel::v2::UniqueChannelType* type);
 
@@ -881,7 +881,7 @@ class PublicChannelType : public ::google::protobuf::Message {
   inline void clear_type();
   static const int kTypeFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::UniqueChannelType& type() const;
-  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x000000014493EBB0
+  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000144BB8520
   inline ::bgs::protocol::channel::v2::UniqueChannelType* release_type();
   inline void set_allocated_type(::bgs::protocol::channel::v2::UniqueChannelType* type);
 
@@ -1073,7 +1073,7 @@ class FindChannelOptions : public ::google::protobuf::Message {
   inline void clear_type();
   static const int kTypeFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::UniqueChannelType& type() const;
-  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x000000014493EBB0
+  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000143D7BBE0
   inline ::bgs::protocol::channel::v2::UniqueChannelType* release_type();
   inline void set_allocated_type(::bgs::protocol::channel::v2::UniqueChannelType* type);
 
@@ -1555,7 +1555,7 @@ class Channel : public ::google::protobuf::Message {
   inline void clear_type();
   static const int kTypeFieldNumber = 2;
   inline const ::bgs::protocol::channel::v2::UniqueChannelType& type() const;
-  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();
+  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000144BB8400
   inline ::bgs::protocol::channel::v2::UniqueChannelType* release_type();
   inline void set_allocated_type(::bgs::protocol::channel::v2::UniqueChannelType* type);
 
@@ -1648,7 +1648,7 @@ class Channel : public ::google::protobuf::Message {
   inline void set_has_public_channel_state();
 
   inline bool has_state_type();
-  void clear_state_type();
+  void clear_state_type();   // 0x0000000144BA3250
   inline void clear_has_state_type();
 
   ::google::protobuf::UnknownFieldSet _unknown_fields_;
@@ -1749,7 +1749,7 @@ class ChannelDescription : public ::google::protobuf::Message {
   inline void clear_type();
   static const int kTypeFieldNumber = 2;
   inline const ::bgs::protocol::channel::v2::UniqueChannelType& type() const;
-  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();
+  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000144BB8490
   inline ::bgs::protocol::channel::v2::UniqueChannelType* release_type();
   inline void set_allocated_type(::bgs::protocol::channel::v2::UniqueChannelType* type);
 
@@ -1816,7 +1816,7 @@ class ChannelDescription : public ::google::protobuf::Message {
   inline void set_has_public_channel_state();
 
   inline bool has_state_type();
-  void clear_state_type();
+  void clear_state_type();   // 0x0000000144BA48D0
   inline void clear_has_state_type();
 
   ::google::protobuf::UnknownFieldSet _unknown_fields_;
@@ -2443,7 +2443,7 @@ class SendSuggestionOptions : public ::google::protobuf::Message {
   inline void clear_channel_id();
   static const int kChannelIdFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::ChannelId& channel_id() const;
-  ::bgs::protocol::channel::v2::ChannelId* mutable_channel_id();   // 0x000000014493E070
+  ::bgs::protocol::channel::v2::ChannelId* mutable_channel_id();   // 0x000000014493E190
   inline ::bgs::protocol::channel::v2::ChannelId* release_channel_id();
   inline void set_allocated_channel_id(::bgs::protocol::channel::v2::ChannelId* channel_id);
 
@@ -2452,7 +2452,7 @@ class SendSuggestionOptions : public ::google::protobuf::Message {
   inline void clear_target_id();
   static const int kTargetIdFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& target_id() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_target_id();   // 0x000000014493EA90
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_target_id();   // 0x000000014493EB20
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_target_id();
   inline void set_allocated_target_id(::bgs::protocol::account::v1::GameAccountHandle* target_id);
 
@@ -2548,7 +2548,7 @@ class Suggestion : public ::google::protobuf::Message {
   inline void clear_channel_id();
   static const int kChannelIdFieldNumber = 2;
   inline const ::bgs::protocol::channel::v2::ChannelId& channel_id() const;
-  ::bgs::protocol::channel::v2::ChannelId* mutable_channel_id();   // 0x000000014493E070
+  ::bgs::protocol::channel::v2::ChannelId* mutable_channel_id();   // 0x0000000144BB7630
   inline ::bgs::protocol::channel::v2::ChannelId* release_channel_id();
   inline void set_allocated_channel_id(::bgs::protocol::channel::v2::ChannelId* channel_id);
 
@@ -6065,6 +6065,16 @@ namespace protobuf {
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000144C3CAB0 instance:GenericTypeHandler<bgs::protocol::channel::v2::PublicChannelType>::New
+// 0x0000000144BB55A0 instance:GenericTypeHandler<bgs::protocol::channel::v2::ChannelDescription>::New
+// 0x0000000144C3C9F0 instance:GenericTypeHandler<bgs::protocol::channel::v2::PublicChannelType>::Merge
+// 0x0000000144C3CB00 instance:GenericTypeHandler<bgs::protocol::channel::v2::RoleAssignment>::New
+// 0x0000000144BB55F0 instance:GenericTypeHandler<bgs::protocol::channel::v2::ChannelInvitation>::New
+// 0x0000000144BB53D0 instance:GenericTypeHandler<bgs::protocol::channel::v2::ChannelDescription>::Merge
+// 0x0000000144BB5640 instance:GenericTypeHandler<bgs::protocol::channel::v2::Member>::New
+// 0x0000000144C3CA20 instance:GenericTypeHandler<bgs::protocol::channel::v2::RoleAssignment>::Merge
+// 0x0000000144BB5430 instance:GenericTypeHandler<bgs::protocol::channel::v2::Member>::Merge
+// 0x0000000144EEDB40 instance:GenericTypeHandler<bgs::protocol::channel::v2::CreateMemberOptions>::New
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto__INCLUDED

@@ -610,8 +610,8 @@ bool BGSFieldOptions::MergePartialFromCodedStream(
          parse_realized_enum:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_realized_enum()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->realized_enum(), ::google::protobuf::internal::WireFormat::PARSE, "realized_enum"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->realized_enum().data(), this->realized_enum().length()));
         } else {
           goto handle_unusual;
         }
@@ -2848,9 +2848,9 @@ bool StringFieldRestriction::MergePartialFromCodedStream(
          parse_exclude:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->add_exclude()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->exclude(this->exclude_size() - 1),
-            ::google::protobuf::internal::WireFormat::PARSE, "exclude"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->exclude(this->exclude_size() - 1).data(),
+            this->exclude(this->exclude_size() - 1).length()));
         } else {
           goto handle_unusual;
         }

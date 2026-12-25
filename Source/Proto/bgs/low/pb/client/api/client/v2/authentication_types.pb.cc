@@ -356,8 +356,8 @@ bool LogonOptions::MergePartialFromCodedStream(
          parse_user_agent:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_user_agent()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->user_agent(), ::google::protobuf::internal::WireFormat::PARSE, "user_agent"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->user_agent().data(), this->user_agent().length()));
         } else {
           goto handle_unusual;
         }
@@ -371,8 +371,8 @@ bool LogonOptions::MergePartialFromCodedStream(
          parse_device_id:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_device_id()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->device_id(), ::google::protobuf::internal::WireFormat::PARSE, "device_id"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->device_id().data(), this->device_id().length()));
         } else {
           goto handle_unusual;
         }
@@ -386,8 +386,8 @@ bool LogonOptions::MergePartialFromCodedStream(
          parse_email:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_email()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->email(), ::google::protobuf::internal::WireFormat::PARSE, "email"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->email().data(), this->email().length()));
         } else {
           goto handle_unusual;
         }
@@ -401,8 +401,8 @@ bool LogonOptions::MergePartialFromCodedStream(
          parse_phone_number:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_phone_number()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->phone_number(), ::google::protobuf::internal::WireFormat::PARSE, "phone_number"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->phone_number().data(), this->phone_number().length()));
         } else {
           goto handle_unusual;
         }
@@ -416,8 +416,8 @@ bool LogonOptions::MergePartialFromCodedStream(
          parse_auth_platform:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_auth_platform()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->auth_platform(), ::google::protobuf::internal::WireFormat::PARSE, "auth_platform"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->auth_platform().data(), this->auth_platform().length()));
         } else {
           goto handle_unusual;
         }
@@ -840,8 +840,8 @@ bool LogonRecord::MergePartialFromCodedStream(
          parse_battle_tag:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_battle_tag()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->battle_tag(), ::google::protobuf::internal::WireFormat::PARSE, "battle_tag"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->battle_tag().data(), this->battle_tag().length()));
         } else {
           goto handle_unusual;
         }
@@ -855,8 +855,8 @@ bool LogonRecord::MergePartialFromCodedStream(
          parse_geoip_country:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_geoip_country()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->geoip_country(), ::google::protobuf::internal::WireFormat::PARSE, "geoip_country"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->geoip_country().data(), this->geoip_country().length()));
         } else {
           goto handle_unusual;
         }

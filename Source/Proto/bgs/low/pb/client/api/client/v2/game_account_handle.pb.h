@@ -234,6 +234,8 @@ namespace protobuf {
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000144A85320 instance:GenericTypeHandler<bgs::protocol::account::v2::GameAccountHandle>::New
+// 0x0000000144E6DEC0 instance:GenericTypeHandler<bgs::protocol::account::v2::GameAccountHandle>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_5faccount_5fhandle_2eproto__INCLUDED

@@ -358,8 +358,8 @@ bool FileOptions::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_telemetry_message()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->telemetry_message(), ::google::protobuf::internal::WireFormat::PARSE, "telemetry_message"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->telemetry_message().data(), this->telemetry_message().length()));
         } else {
           goto handle_unusual;
         }
@@ -720,8 +720,8 @@ bool MessageOptions::MergePartialFromCodedStream(
          parse_attribution:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_attribution()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->attribution(), ::google::protobuf::internal::WireFormat::PARSE, "attribution"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->attribution().data(), this->attribution().length()));
         } else {
           goto handle_unusual;
         }
@@ -735,8 +735,8 @@ bool MessageOptions::MergePartialFromCodedStream(
          parse_crm:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_crm()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->crm(), ::google::protobuf::internal::WireFormat::PARSE, "crm"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->crm().data(), this->crm().length()));
         } else {
           goto handle_unusual;
         }
@@ -1111,8 +1111,8 @@ bool LogMessageOptions::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_grok()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->grok(), ::google::protobuf::internal::WireFormat::PARSE, "grok"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->grok().data(), this->grok().length()));
         } else {
           goto handle_unusual;
         }
@@ -1413,8 +1413,8 @@ bool FieldOptions::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_mapped_type()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->mapped_type(), ::google::protobuf::internal::WireFormat::PARSE, "mapped_type"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->mapped_type().data(), this->mapped_type().length()));
         } else {
           goto handle_unusual;
         }
@@ -1428,8 +1428,8 @@ bool FieldOptions::MergePartialFromCodedStream(
          parse_elastic_analyzer:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_elastic_analyzer()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->elastic_analyzer(), ::google::protobuf::internal::WireFormat::PARSE, "elastic_analyzer"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->elastic_analyzer().data(), this->elastic_analyzer().length()));
         } else {
           goto handle_unusual;
         }
@@ -1458,8 +1458,8 @@ bool FieldOptions::MergePartialFromCodedStream(
          parse_elastic_path_move:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_elastic_path_move()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->elastic_path_move(), ::google::protobuf::internal::WireFormat::PARSE, "elastic_path_move"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->elastic_path_move().data(), this->elastic_path_move().length()));
         } else {
           goto handle_unusual;
         }
@@ -1473,8 +1473,8 @@ bool FieldOptions::MergePartialFromCodedStream(
          parse_crm_field_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_crm_field_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->crm_field_name(), ::google::protobuf::internal::WireFormat::PARSE, "crm_field_name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->crm_field_name().data(), this->crm_field_name().length()));
         } else {
           goto handle_unusual;
         }
@@ -1797,8 +1797,8 @@ bool LogFieldOptions::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_syslog_field()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->syslog_field(), ::google::protobuf::internal::WireFormat::PARSE, "syslog_field"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->syslog_field().data(), this->syslog_field().length()));
         } else {
           goto handle_unusual;
         }

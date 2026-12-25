@@ -1009,6 +1009,8 @@ namespace protobuf {
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000144EDECF0 instance:GenericTypeHandler<bgs::protocol::notification::v2::client::Notification>::New
+// 0x0000000144EDEC90 instance:GenericTypeHandler<bgs::protocol::notification::v2::client::Notification>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_5ftypes_2eproto__INCLUDED

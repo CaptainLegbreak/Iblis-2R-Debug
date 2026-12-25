@@ -310,8 +310,8 @@ bool RPCMethodConfig::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_service_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->service_name(), ::google::protobuf::internal::WireFormat::PARSE, "service_name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->service_name().data(), this->service_name().length()));
         } else {
           goto handle_unusual;
         }
@@ -325,8 +325,8 @@ bool RPCMethodConfig::MergePartialFromCodedStream(
          parse_method_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_method_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->method_name(), ::google::protobuf::internal::WireFormat::PARSE, "method_name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->method_name().data(), this->method_name().length()));
         } else {
           goto handle_unusual;
         }

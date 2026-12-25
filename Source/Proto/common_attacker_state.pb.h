@@ -55,7 +55,7 @@ enum AttackerState_AttackerType {
   AttackerState_AttackerType_Self = 8,
   AttackerState_AttackerType_Unknown = 9
 };
-bool AttackerState_AttackerType_IsValid(int value);
+bool AttackerState_AttackerType_IsValid(int value);   // 0x0000000143C4CA90
 const AttackerState_AttackerType AttackerState_AttackerType_AttackerType_MIN = AttackerState_AttackerType_Standard;
 const AttackerState_AttackerType AttackerState_AttackerType_AttackerType_MAX = AttackerState_AttackerType_Unknown;
 const int AttackerState_AttackerType_AttackerType_ARRAYSIZE = AttackerState_AttackerType_AttackerType_MAX + 1;
@@ -77,7 +77,7 @@ enum AttackerState_ChampionBonus {
   AttackerState_ChampionBonus_Berseker = 3,
   AttackerState_ChampionBonus_Possessed = 4
 };
-bool AttackerState_ChampionBonus_IsValid(int value);
+bool AttackerState_ChampionBonus_IsValid(int value);   // 0x0000000143C4CB20
 const AttackerState_ChampionBonus AttackerState_ChampionBonus_ChampionBonus_MIN = AttackerState_ChampionBonus_None;
 const AttackerState_ChampionBonus AttackerState_ChampionBonus_ChampionBonus_MAX = AttackerState_ChampionBonus_Possessed;
 const int AttackerState_ChampionBonus_ChampionBonus_ARRAYSIZE = AttackerState_ChampionBonus_ChampionBonus_MAX + 1;
@@ -441,7 +441,7 @@ class AttackerState : public ::google::protobuf::Message {
   inline void clear_skill_state();
   static const int kSkillStateFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& skill_state() const;
-  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000143C11B80
+  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000143C51680
   inline ::Blizzard::Telemetry::Fenway::Client::SkillState* release_skill_state();
   inline void set_allocated_skill_state(::Blizzard::Telemetry::Fenway::Client::SkillState* skill_state);
 
@@ -450,7 +450,7 @@ class AttackerState : public ::google::protobuf::Message {
   inline void clear_inventory_state();
   static const int kInventoryStateFieldNumber = 5;
   inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& inventory_state() const;
-  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x0000000143E7FA50
+  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x0000000143C515F0
   inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* release_inventory_state();
   inline void set_allocated_inventory_state(::Blizzard::Telemetry::Fenway::Client::InventoryState* inventory_state);
 

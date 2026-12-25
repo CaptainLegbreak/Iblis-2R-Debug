@@ -1287,6 +1287,8 @@ namespace protobuf {
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000144C56010 instance:GenericTypeHandler<bgs::protocol::EmbedInfo>::New
+// 0x0000000144C55FB0 instance:GenericTypeHandler<bgs::protocol::EmbedInfo>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_bgs_2flow_2fpb_2fclient_2fembed_5ftypes_2eproto__INCLUDED

@@ -235,8 +235,8 @@ bool OnlineGameCreationSettings::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_difficulty()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->difficulty(), ::google::protobuf::internal::WireFormat::PARSE, "difficulty"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->difficulty().data(), this->difficulty().length()));
         } else {
           goto handle_unusual;
         }

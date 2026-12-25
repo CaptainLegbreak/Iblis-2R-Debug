@@ -48,7 +48,7 @@ enum BGSUtilError {
   MissingProtobufResponse = 3,
   ProtobufParseError = 4
 };
-bool BGSUtilError_IsValid(int value);
+bool BGSUtilError_IsValid(int value);   // 0x0000000143BDCB20
 const BGSUtilError BGSUtilError_MIN = Ok;
 const BGSUtilError BGSUtilError_MAX = ProtobufParseError;
 const int BGSUtilError_ARRAYSIZE = BGSUtilError_MAX + 1;
@@ -123,7 +123,7 @@ class BGSUtilQueryAttempt : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000143C02750
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000143BDE540
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 

@@ -9399,8 +9399,8 @@ bool GetJoinVoiceTokenResponse::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_channel_uri()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->channel_uri(), ::google::protobuf::internal::WireFormat::PARSE, "channel_uri"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->channel_uri().data(), this->channel_uri().length()));
         } else {
           goto handle_unusual;
         }

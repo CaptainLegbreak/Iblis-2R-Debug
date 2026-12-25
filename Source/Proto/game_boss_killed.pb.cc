@@ -274,8 +274,8 @@ bool BossKilled_BossDetails::MergePartialFromCodedStream(
          parse_boss_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_boss_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->boss_name(), ::google::protobuf::internal::WireFormat::PARSE, "boss_name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->boss_name().data(), this->boss_name().length()));
         } else {
           goto handle_unusual;
         }

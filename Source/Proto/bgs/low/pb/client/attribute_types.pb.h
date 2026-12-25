@@ -46,7 +46,7 @@ enum AttributeFilter_Operation {
   AttributeFilter_Operation_MATCH_ALL = 2,
   AttributeFilter_Operation_MATCH_ALL_MOST_SPECIFIC = 3
 };
-bool AttributeFilter_Operation_IsValid(int value);
+bool AttributeFilter_Operation_IsValid(int value);   // 0x0000000144BBAF50
 const AttributeFilter_Operation AttributeFilter_Operation_Operation_MIN = AttributeFilter_Operation_MATCH_NONE;
 const AttributeFilter_Operation AttributeFilter_Operation_Operation_MAX = AttributeFilter_Operation_MATCH_ALL_MOST_SPECIFIC;
 const int AttributeFilter_Operation_Operation_ARRAYSIZE = AttributeFilter_Operation_Operation_MAX + 1;
@@ -1109,6 +1109,8 @@ inline const EnumDescriptor* GetEnumDescriptor< ::bgs::protocol::AttributeFilter
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000144951E10 instance:GenericTypeHandler<bgs::protocol::Attribute>::New
+// 0x0000000144951C00 instance:GenericTypeHandler<bgs::protocol::Attribute>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_bgs_2flow_2fpb_2fclient_2fattribute_5ftypes_2eproto__INCLUDED

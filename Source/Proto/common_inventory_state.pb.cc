@@ -409,8 +409,8 @@ bool Item::MergePartialFromCodedStream(
          parse_item_code:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_item_code()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->item_code(), ::google::protobuf::internal::WireFormat::PARSE, "item_code"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->item_code().data(), this->item_code().length()));
         } else {
           goto handle_unusual;
         }

@@ -983,6 +983,12 @@ namespace protobuf {
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000143DC32A0 instance:GenericTypeHandler<bgs::protocol::recent_players::v1::client::RecentPlayerOptions>::New
+// 0x0000000144C8CF40 instance:GenericTypeHandler<bgs::protocol::recent_players::v1::client::RecentPlayer>::New
+// 0x0000000144EE48A0 instance:GenericTypeHandler<bgs::protocol::recent_players::v1::client::RecentPlayerRemovedAssignment>::New
+// 0x0000000144C8CEB0 instance:GenericTypeHandler<bgs::protocol::recent_players::v1::client::RecentPlayerOptions>::Merge
+// 0x0000000144C8CE80 instance:GenericTypeHandler<bgs::protocol::recent_players::v1::client::RecentPlayer>::Merge
+// 0x0000000144EE4840 instance:GenericTypeHandler<bgs::protocol::recent_players::v1::client::RecentPlayerRemovedAssignment>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto__INCLUDED

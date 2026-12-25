@@ -588,8 +588,8 @@ bool ClientSdkVersionInfo::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_sdk_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->sdk_name(), ::google::protobuf::internal::WireFormat::PARSE, "sdk_name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->sdk_name().data(), this->sdk_name().length()));
         } else {
           goto handle_unusual;
         }
@@ -1693,8 +1693,8 @@ bool ConnectResponse::MergePartialFromCodedStream(
          parse_ciid:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_ciid()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->ciid(), ::google::protobuf::internal::WireFormat::PARSE, "ciid"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->ciid().data(), this->ciid().length()));
         } else {
           goto handle_unusual;
         }
@@ -3115,8 +3115,8 @@ bool EchoRequest::MergePartialFromCodedStream(
          parse_forward_client_id:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_forward_client_id()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->forward_client_id(), ::google::protobuf::internal::WireFormat::PARSE, "forward_client_id"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->forward_client_id().data(), this->forward_client_id().length()));
         } else {
           goto handle_unusual;
         }
@@ -3950,8 +3950,8 @@ bool DisconnectNotification::MergePartialFromCodedStream(
          parse_reason:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_reason()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->reason(), ::google::protobuf::internal::WireFormat::PARSE, "reason"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->reason().data(), this->reason().length()));
         } else {
           goto handle_unusual;
         }

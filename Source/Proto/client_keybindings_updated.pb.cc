@@ -267,8 +267,8 @@ bool KeybindingsUpdated_KeybindingCommand::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_command_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->command_name(), ::google::protobuf::internal::WireFormat::PARSE, "command_name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->command_name().data(), this->command_name().length()));
         } else {
           goto handle_unusual;
         }
@@ -282,8 +282,8 @@ bool KeybindingsUpdated_KeybindingCommand::MergePartialFromCodedStream(
          parse_command_type:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_command_type()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->command_type(), ::google::protobuf::internal::WireFormat::PARSE, "command_type"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->command_type().data(), this->command_type().length()));
         } else {
           goto handle_unusual;
         }

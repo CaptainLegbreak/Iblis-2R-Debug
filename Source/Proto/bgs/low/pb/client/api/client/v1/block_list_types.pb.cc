@@ -346,8 +346,8 @@ bool BlockedPlayer::MergePartialFromCodedStream(
          parse_battle_tag:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_battle_tag()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->battle_tag(), ::google::protobuf::internal::WireFormat::PARSE, "battle_tag"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->battle_tag().data(), this->battle_tag().length()));
         } else {
           goto handle_unusual;
         }

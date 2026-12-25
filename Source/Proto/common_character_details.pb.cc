@@ -244,8 +244,8 @@ bool CharacterDetails::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_character_id()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->character_id(), ::google::protobuf::internal::WireFormat::PARSE, "character_id"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->character_id().data(), this->character_id().length()));
         } else {
           goto handle_unusual;
         }
@@ -259,8 +259,8 @@ bool CharacterDetails::MergePartialFromCodedStream(
          parse_character_class:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_character_class()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->character_class(), ::google::protobuf::internal::WireFormat::PARSE, "character_class"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->character_class().data(), this->character_class().length()));
         } else {
           goto handle_unusual;
         }
@@ -304,8 +304,8 @@ bool CharacterDetails::MergePartialFromCodedStream(
          parse_character_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_character_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->character_name(), ::google::protobuf::internal::WireFormat::PARSE, "character_name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->character_name().data(), this->character_name().length()));
         } else {
           goto handle_unusual;
         }

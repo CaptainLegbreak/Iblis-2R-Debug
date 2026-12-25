@@ -597,8 +597,8 @@ bool Address::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_address()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->address(), ::google::protobuf::internal::WireFormat::PARSE, "address"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->address().data(), this->address().length()));
         } else {
           goto handle_unusual;
         }
@@ -1965,8 +1965,8 @@ bool FanoutTarget::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_client_id()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->client_id(), ::google::protobuf::internal::WireFormat::PARSE, "client_id"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->client_id().data(), this->client_id().length()));
         } else {
           goto handle_unusual;
         }
@@ -2521,8 +2521,8 @@ bool Header::MergePartialFromCodedStream(
          parse_client_id:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_client_id()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->client_id(), ::google::protobuf::internal::WireFormat::PARSE, "client_id"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->client_id().data(), this->client_id().length()));
         } else {
           goto handle_unusual;
         }
@@ -2550,9 +2550,9 @@ bool Header::MergePartialFromCodedStream(
          parse_client_id_fanout_target:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->add_client_id_fanout_target()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->client_id_fanout_target(this->client_id_fanout_target_size() - 1),
-            ::google::protobuf::internal::WireFormat::PARSE, "client_id_fanout_target"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->client_id_fanout_target(this->client_id_fanout_target_size() - 1).data(),
+            this->client_id_fanout_target(this->client_id_fanout_target_size() - 1).length()));
         } else {
           goto handle_unusual;
         }
@@ -2623,8 +2623,8 @@ bool Header::MergePartialFromCodedStream(
          parse_error_reason:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_error_reason()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->error_reason(), ::google::protobuf::internal::WireFormat::PARSE, "error_reason"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->error_reason().data(), this->error_reason().length()));
         } else {
           goto handle_unusual;
         }

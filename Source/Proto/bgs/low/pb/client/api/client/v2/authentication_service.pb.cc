@@ -351,8 +351,8 @@ bool LogonRequest::MergePartialFromCodedStream(
          parse_platform:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_platform()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->platform(), ::google::protobuf::internal::WireFormat::PARSE, "platform"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->platform().data(), this->platform().length()));
         } else {
           goto handle_unusual;
         }
@@ -366,8 +366,8 @@ bool LogonRequest::MergePartialFromCodedStream(
          parse_locale:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_locale()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->locale(), ::google::protobuf::internal::WireFormat::PARSE, "locale"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->locale().data(), this->locale().length()));
         } else {
           goto handle_unusual;
         }

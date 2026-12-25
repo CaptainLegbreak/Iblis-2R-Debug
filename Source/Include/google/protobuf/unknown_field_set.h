@@ -116,7 +116,7 @@ class LIBPROTOBUF_EXPORT UnknownFieldSet {
 
   // Adding fields ---------------------------------------------------
 
-  void AddVarint(int number, uint64 value);
+  void AddVarint(int number, uint64 value);   // 0x00000001456DB100
   void AddFixed32(int number, uint32 value);
   void AddFixed64(int number, uint64 value);
   void AddLengthDelimited(int number, const string& value);

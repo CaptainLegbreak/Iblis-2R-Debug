@@ -267,8 +267,8 @@ bool Skill::MergePartialFromCodedStream(
          parse_skill_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_skill_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->skill_name(), ::google::protobuf::internal::WireFormat::PARSE, "skill_name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->skill_name().data(), this->skill_name().length()));
         } else {
           goto handle_unusual;
         }

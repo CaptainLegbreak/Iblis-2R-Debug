@@ -45,7 +45,7 @@ enum MouseClick_MouseButton {
   MouseClick_MouseButton_Left = 0,
   MouseClick_MouseButton_Right = 1
 };
-bool MouseClick_MouseButton_IsValid(int value);
+bool MouseClick_MouseButton_IsValid(int value);   // 0x0000000143C1DAB0
 const MouseClick_MouseButton MouseClick_MouseButton_MouseButton_MIN = MouseClick_MouseButton_Left;
 const MouseClick_MouseButton MouseClick_MouseButton_MouseButton_MAX = MouseClick_MouseButton_Right;
 const int MouseClick_MouseButton_MouseButton_ARRAYSIZE = MouseClick_MouseButton_MouseButton_MAX + 1;
@@ -144,7 +144,7 @@ class MouseClick : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000143C02750
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000143C1F530
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 

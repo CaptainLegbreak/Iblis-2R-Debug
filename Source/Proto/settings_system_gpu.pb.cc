@@ -259,8 +259,8 @@ bool GpuDetails::MergePartialFromCodedStream(
          parse_device_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_device_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->device_name(), ::google::protobuf::internal::WireFormat::PARSE, "device_name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->device_name().data(), this->device_name().length()));
         } else {
           goto handle_unusual;
         }

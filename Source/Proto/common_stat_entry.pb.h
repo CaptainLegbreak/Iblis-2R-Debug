@@ -290,6 +290,8 @@ namespace protobuf {
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000143BE6630 instance:GenericTypeHandler<Blizzard::Telemetry::Fenway::Client::StatEntry>::New
+// 0x0000000143BE65D0 instance:GenericTypeHandler<Blizzard::Telemetry::Fenway::Client::StatEntry>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_common_5fstat_5fentry_2eproto__INCLUDED

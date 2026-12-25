@@ -333,8 +333,8 @@ bool Whisper::MergePartialFromCodedStream(
          parse_content:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_content()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->content(), ::google::protobuf::internal::WireFormat::PARSE, "content"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->content().data(), this->content().length()));
         } else {
           goto handle_unusual;
         }
@@ -806,8 +806,8 @@ bool WhisperView::MergePartialFromCodedStream(
          parse_sender_battle_tag:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_sender_battle_tag()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->sender_battle_tag(), ::google::protobuf::internal::WireFormat::PARSE, "sender_battle_tag"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->sender_battle_tag().data(), this->sender_battle_tag().length()));
         } else {
           goto handle_unusual;
         }
@@ -1112,8 +1112,8 @@ bool SendOptions::MergePartialFromCodedStream(
          parse_content:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_content()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->content(), ::google::protobuf::internal::WireFormat::PARSE, "content"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->content().data(), this->content().length()));
         } else {
           goto handle_unusual;
         }

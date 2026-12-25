@@ -248,8 +248,8 @@ bool Score::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_type()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->type(), ::google::protobuf::internal::WireFormat::PARSE, "type"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->type().data(), this->type().length()));
         } else {
           goto handle_unusual;
         }
@@ -596,8 +596,8 @@ bool Rank::MergePartialFromCodedStream(
          parse_leaderboard_id:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_leaderboard_id()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->leaderboard_id(), ::google::protobuf::internal::WireFormat::PARSE, "leaderboard_id"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->leaderboard_id().data(), this->leaderboard_id().length()));
         } else {
           goto handle_unusual;
         }
@@ -611,8 +611,8 @@ bool Rank::MergePartialFromCodedStream(
          parse_entity_id:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_entity_id()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->entity_id(), ::google::protobuf::internal::WireFormat::PARSE, "entity_id"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->entity_id().data(), this->entity_id().length()));
         } else {
           goto handle_unusual;
         }
@@ -626,8 +626,8 @@ bool Rank::MergePartialFromCodedStream(
          parse_battle_tag:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_battle_tag()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->battle_tag(), ::google::protobuf::internal::WireFormat::PARSE, "battle_tag"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->battle_tag().data(), this->battle_tag().length()));
         } else {
           goto handle_unusual;
         }

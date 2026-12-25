@@ -549,8 +549,8 @@ bool GetRanksRequest::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_leaderboard_id()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->leaderboard_id(), ::google::protobuf::internal::WireFormat::PARSE, "leaderboard_id"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->leaderboard_id().data(), this->leaderboard_id().length()));
         } else {
           goto handle_unusual;
         }
@@ -1169,8 +1169,8 @@ bool GetRanksByPositionRequest::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_leaderboard_id()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->leaderboard_id(), ::google::protobuf::internal::WireFormat::PARSE, "leaderboard_id"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->leaderboard_id().data(), this->leaderboard_id().length()));
         } else {
           goto handle_unusual;
         }
@@ -1703,8 +1703,8 @@ bool GetRanksByPositionRangeRequest::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_leaderboard_id()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->leaderboard_id(), ::google::protobuf::internal::WireFormat::PARSE, "leaderboard_id"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->leaderboard_id().data(), this->leaderboard_id().length()));
         } else {
           goto handle_unusual;
         }
@@ -2300,8 +2300,8 @@ bool GetRanksByEntityRangeRequest::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_leaderboard_id()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->leaderboard_id(), ::google::protobuf::internal::WireFormat::PARSE, "leaderboard_id"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->leaderboard_id().data(), this->leaderboard_id().length()));
         } else {
           goto handle_unusual;
         }
@@ -2315,8 +2315,8 @@ bool GetRanksByEntityRangeRequest::MergePartialFromCodedStream(
          parse_entity_id:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_entity_id()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->entity_id(), ::google::protobuf::internal::WireFormat::PARSE, "entity_id"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->entity_id().data(), this->entity_id().length()));
         } else {
           goto handle_unusual;
         }
@@ -2865,8 +2865,8 @@ bool GetRanksByEntityIdsRequest::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_leaderboard_id()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->leaderboard_id(), ::google::protobuf::internal::WireFormat::PARSE, "leaderboard_id"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->leaderboard_id().data(), this->leaderboard_id().length()));
         } else {
           goto handle_unusual;
         }
@@ -2880,9 +2880,9 @@ bool GetRanksByEntityIdsRequest::MergePartialFromCodedStream(
          parse_entity_ids:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->add_entity_ids()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->entity_ids(this->entity_ids_size() - 1),
-            ::google::protobuf::internal::WireFormat::PARSE, "entity_ids"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->entity_ids(this->entity_ids_size() - 1).data(),
+            this->entity_ids(this->entity_ids_size() - 1).length()));
         } else {
           goto handle_unusual;
         }
@@ -3376,8 +3376,8 @@ bool GetRanksByClubIdRequest::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_leaderboard_id()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->leaderboard_id(), ::google::protobuf::internal::WireFormat::PARSE, "leaderboard_id"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->leaderboard_id().data(), this->leaderboard_id().length()));
         } else {
           goto handle_unusual;
         }

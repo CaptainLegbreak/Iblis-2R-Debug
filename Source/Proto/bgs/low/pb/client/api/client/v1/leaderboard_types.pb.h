@@ -910,6 +910,8 @@ namespace protobuf {
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000144BD6D10 instance:GenericTypeHandler<bgs::protocol::leaderboard::v1::client::Rank>::New
+// 0x0000000144BD6CB0 instance:GenericTypeHandler<bgs::protocol::leaderboard::v1::client::Rank>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5ftypes_2eproto__INCLUDED

@@ -236,8 +236,8 @@ bool WordFilter::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_type()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->type(), ::google::protobuf::internal::WireFormat::PARSE, "type"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->type().data(), this->type().length()));
         } else {
           goto handle_unusual;
         }
@@ -251,8 +251,8 @@ bool WordFilter::MergePartialFromCodedStream(
          parse_regex:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_regex()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->regex(), ::google::protobuf::internal::WireFormat::PARSE, "regex"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->regex().data(), this->regex().length()));
         } else {
           goto handle_unusual;
         }

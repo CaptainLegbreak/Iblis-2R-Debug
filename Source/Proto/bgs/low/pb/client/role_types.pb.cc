@@ -292,8 +292,8 @@ bool Role::MergePartialFromCodedStream(
          parse_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->name(), ::google::protobuf::internal::WireFormat::PARSE, "name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->name().data(), this->name().length()));
         } else {
           goto handle_unusual;
         }
@@ -307,9 +307,9 @@ bool Role::MergePartialFromCodedStream(
          parse_privilege:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->add_privilege()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->privilege(this->privilege_size() - 1),
-            ::google::protobuf::internal::WireFormat::PARSE, "privilege"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->privilege(this->privilege_size() - 1).data(),
+            this->privilege(this->privilege_size() - 1).length()));
         } else {
           goto handle_unusual;
         }
@@ -903,8 +903,8 @@ bool RoleState::MergePartialFromCodedStream(
         if (tag == 18) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->name(), ::google::protobuf::internal::WireFormat::PARSE, "name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->name().data(), this->name().length()));
         } else {
           goto handle_unusual;
         }

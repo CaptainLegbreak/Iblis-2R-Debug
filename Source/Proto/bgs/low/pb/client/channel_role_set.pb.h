@@ -1110,6 +1110,8 @@ namespace protobuf {
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000144D75550 instance:GenericTypeHandler<bgs::protocol::channel::ChannelRole>::New
+// 0x0000000144D754F0 instance:GenericTypeHandler<bgs::protocol::channel::ChannelRole>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_bgs_2flow_2fpb_2fclient_2fchannel_5frole_5fset_2eproto__INCLUDED

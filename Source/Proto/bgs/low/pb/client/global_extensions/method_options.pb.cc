@@ -362,8 +362,8 @@ bool BGSMethodOptions::MergePartialFromCodedStream(
          parse_legacy_fanout_replacement:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_legacy_fanout_replacement()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->legacy_fanout_replacement(), ::google::protobuf::internal::WireFormat::PARSE, "legacy_fanout_replacement"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->legacy_fanout_replacement().data(), this->legacy_fanout_replacement().length()));
         } else {
           goto handle_unusual;
         }
@@ -377,8 +377,8 @@ bool BGSMethodOptions::MergePartialFromCodedStream(
          parse_forward_key:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_forward_key()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->forward_key(), ::google::protobuf::internal::WireFormat::PARSE, "forward_key"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->forward_key().data(), this->forward_key().length()));
         } else {
           goto handle_unusual;
         }
@@ -422,8 +422,8 @@ bool BGSMethodOptions::MergePartialFromCodedStream(
          parse_custom_region_resolver:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_custom_region_resolver()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->custom_region_resolver(), ::google::protobuf::internal::WireFormat::PARSE, "custom_region_resolver"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->custom_region_resolver().data(), this->custom_region_resolver().length()));
         } else {
           goto handle_unusual;
         }
@@ -487,8 +487,8 @@ bool BGSMethodOptions::MergePartialFromCodedStream(
          parse_forward_key_proto_file:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_forward_key_proto_file()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->forward_key_proto_file(), ::google::protobuf::internal::WireFormat::PARSE, "forward_key_proto_file"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->forward_key_proto_file().data(), this->forward_key_proto_file().length()));
         } else {
           goto handle_unusual;
         }
@@ -502,8 +502,8 @@ bool BGSMethodOptions::MergePartialFromCodedStream(
          parse_forward_shard_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_forward_shard_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->forward_shard_name(), ::google::protobuf::internal::WireFormat::PARSE, "forward_shard_name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->forward_shard_name().data(), this->forward_shard_name().length()));
         } else {
           goto handle_unusual;
         }

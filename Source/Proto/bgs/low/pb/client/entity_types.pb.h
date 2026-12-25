@@ -381,6 +381,8 @@ namespace protobuf {
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x000000014485C0B0 instance:GenericTypeHandler<bgs::protocol::EntityId>::New
+// 0x0000000144C82660 instance:GenericTypeHandler<bgs::protocol::EntityId>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_bgs_2flow_2fpb_2fclient_2fentity_5ftypes_2eproto__INCLUDED

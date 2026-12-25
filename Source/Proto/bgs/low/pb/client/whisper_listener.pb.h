@@ -116,7 +116,7 @@ class WhisperNotification : public ::google::protobuf::Message {
   inline void clear_whisper();
   static const int kWhisperFieldNumber = 2;
   inline const ::bgs::protocol::whisper::v1::Whisper& whisper() const;
-  ::bgs::protocol::whisper::v1::Whisper* mutable_whisper();   // 0x0000000144C5F950
+  ::bgs::protocol::whisper::v1::Whisper* mutable_whisper();   // 0x0000000144C5F8C0
   inline ::bgs::protocol::whisper::v1::Whisper* release_whisper();
   inline void set_allocated_whisper(::bgs::protocol::whisper::v1::Whisper* whisper);
 
@@ -224,7 +224,7 @@ class WhisperEchoNotification : public ::google::protobuf::Message {
   inline void clear_whisper();
   static const int kWhisperFieldNumber = 2;
   inline const ::bgs::protocol::whisper::v1::Whisper& whisper() const;
-  inline ::bgs::protocol::whisper::v1::Whisper* mutable_whisper();
+  inline ::bgs::protocol::whisper::v1::Whisper* mutable_whisper();   // 0x0000000144C5F830
   inline ::bgs::protocol::whisper::v1::Whisper* release_whisper();
   inline void set_allocated_whisper(::bgs::protocol::whisper::v1::Whisper* whisper);
 
@@ -523,7 +523,7 @@ class WhisperUpdatedNotification : public ::google::protobuf::Message {
   inline void clear_whisper();
   static const int kWhisperFieldNumber = 2;
   inline const ::bgs::protocol::whisper::v1::Whisper& whisper() const;
-  inline ::bgs::protocol::whisper::v1::Whisper* mutable_whisper();
+  inline ::bgs::protocol::whisper::v1::Whisper* mutable_whisper();   // 0x0000000144C5F950
   inline ::bgs::protocol::whisper::v1::Whisper* release_whisper();
   inline void set_allocated_whisper(::bgs::protocol::whisper::v1::Whisper* whisper);
 

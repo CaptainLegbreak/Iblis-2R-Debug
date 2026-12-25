@@ -2497,6 +2497,8 @@ inline const EnumDescriptor* GetEnumDescriptor< ::bgs::protocol::channel::v1::Ch
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000144EA8E20 instance:GenericTypeHandler<bgs::protocol::channel::v1::Member>::New
+// 0x0000000144EA8D40 instance:GenericTypeHandler<bgs::protocol::channel::v1::Member>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto__INCLUDED

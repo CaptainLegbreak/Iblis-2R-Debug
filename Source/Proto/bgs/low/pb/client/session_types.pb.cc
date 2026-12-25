@@ -780,8 +780,8 @@ bool SessionState::MergePartialFromCodedStream(
          parse_client_address:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_client_address()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->client_address(), ::google::protobuf::internal::WireFormat::PARSE, "client_address"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->client_address().data(), this->client_address().length()));
         } else {
           goto handle_unusual;
         }
@@ -926,8 +926,8 @@ bool SessionState::MergePartialFromCodedStream(
          parse_mac_address:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_mac_address()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->mac_address(), ::google::protobuf::internal::WireFormat::PARSE, "mac_address"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->mac_address().data(), this->mac_address().length()));
         } else {
           goto handle_unusual;
         }
@@ -1463,8 +1463,8 @@ bool SessionIdentifier::MergePartialFromCodedStream(
          parse_session_id:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_session_id()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->session_id(), ::google::protobuf::internal::WireFormat::PARSE, "session_id"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->session_id().data(), this->session_id().length()));
         } else {
           goto handle_unusual;
         }
@@ -2328,8 +2328,8 @@ bool GameSessionLocation::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_ip_address()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->ip_address(), ::google::protobuf::internal::WireFormat::PARSE, "ip_address"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->ip_address().data(), this->ip_address().length()));
         } else {
           goto handle_unusual;
         }
@@ -2358,8 +2358,8 @@ bool GameSessionLocation::MergePartialFromCodedStream(
          parse_city:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_city()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->city(), ::google::protobuf::internal::WireFormat::PARSE, "city"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->city().data(), this->city().length()));
         } else {
           goto handle_unusual;
         }
@@ -2688,8 +2688,8 @@ bool IgrId::MergePartialFromCodedStream(
          parse_uuid:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_uuid()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->uuid(), ::google::protobuf::internal::WireFormat::PARSE, "uuid"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->uuid().data(), this->uuid().length()));
         } else {
           goto handle_unusual;
         }

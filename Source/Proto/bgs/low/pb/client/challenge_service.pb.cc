@@ -259,8 +259,8 @@ bool ChallengeExternalRequest::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_request_token()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->request_token(), ::google::protobuf::internal::WireFormat::PARSE, "request_token"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->request_token().data(), this->request_token().length()));
         } else {
           goto handle_unusual;
         }
@@ -274,8 +274,8 @@ bool ChallengeExternalRequest::MergePartialFromCodedStream(
          parse_payload_type:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_payload_type()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->payload_type(), ::google::protobuf::internal::WireFormat::PARSE, "payload_type"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->payload_type().data(), this->payload_type().length()));
         } else {
           goto handle_unusual;
         }
@@ -573,8 +573,8 @@ bool ChallengeExternalResult::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_request_token()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->request_token(), ::google::protobuf::internal::WireFormat::PARSE, "request_token"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->request_token().data(), this->request_token().length()));
         } else {
           goto handle_unusual;
         }

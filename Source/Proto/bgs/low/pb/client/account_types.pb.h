@@ -85,7 +85,7 @@ enum PrivacyInfo_GameInfoPrivacy {
   PrivacyInfo_GameInfoPrivacy_PRIVACY_FRIENDS = 1,
   PrivacyInfo_GameInfoPrivacy_PRIVACY_EVERYONE = 2
 };
-bool PrivacyInfo_GameInfoPrivacy_IsValid(int value);
+bool PrivacyInfo_GameInfoPrivacy_IsValid(int value);   // 0x0000000144B4B040
 const PrivacyInfo_GameInfoPrivacy PrivacyInfo_GameInfoPrivacy_GameInfoPrivacy_MIN = PrivacyInfo_GameInfoPrivacy_PRIVACY_ME;
 const PrivacyInfo_GameInfoPrivacy PrivacyInfo_GameInfoPrivacy_GameInfoPrivacy_MAX = PrivacyInfo_GameInfoPrivacy_PRIVACY_EVERYONE;
 const int PrivacyInfo_GameInfoPrivacy_GameInfoPrivacy_ARRAYSIZE = PrivacyInfo_GameInfoPrivacy_GameInfoPrivacy_MAX + 1;
@@ -110,7 +110,7 @@ enum IdentityVerificationStatus {
   IDENT_SUCC_MNL = 6,
   IDENT_UNKNOWN = 7
 };
-bool IdentityVerificationStatus_IsValid(int value);
+bool IdentityVerificationStatus_IsValid(int value);   // 0x0000000144B4B0A0
 const IdentityVerificationStatus IdentityVerificationStatus_MIN = IDENT_NO_DATA;
 const IdentityVerificationStatus IdentityVerificationStatus_MAX = IDENT_UNKNOWN;
 const int IdentityVerificationStatus_ARRAYSIZE = IdentityVerificationStatus_MAX + 1;
@@ -3756,7 +3756,7 @@ class AccountStateTagged : public ::google::protobuf::Message {
   inline void clear_account_tags();
   static const int kAccountTagsFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::AccountFieldTags& account_tags() const;
-  inline ::bgs::protocol::account::v1::AccountFieldTags* mutable_account_tags();
+  inline ::bgs::protocol::account::v1::AccountFieldTags* mutable_account_tags();   // 0x0000000144B8A800
   inline ::bgs::protocol::account::v1::AccountFieldTags* release_account_tags();
   inline void set_allocated_account_tags(::bgs::protocol::account::v1::AccountFieldTags* account_tags);
 
@@ -3966,7 +3966,7 @@ class GameAccountStateTagged : public ::google::protobuf::Message {
   inline void clear_game_account_tags();
   static const int kGameAccountTagsFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::GameAccountFieldTags& game_account_tags() const;
-  inline ::bgs::protocol::account::v1::GameAccountFieldTags* mutable_game_account_tags();
+  inline ::bgs::protocol::account::v1::GameAccountFieldTags* mutable_game_account_tags();   // 0x0000000144B8B500
   inline ::bgs::protocol::account::v1::GameAccountFieldTags* release_game_account_tags();
   inline void set_allocated_game_account_tags(::bgs::protocol::account::v1::GameAccountFieldTags* game_account_tags);
 
@@ -4185,7 +4185,7 @@ class IgrId : public ::google::protobuf::Message {
   inline void set_has_uuid();
 
   inline bool has_type();
-  void clear_type();
+  void clear_type();   // 0x0000000144B6B9E0
   inline void clear_has_type();
 
   ::google::protobuf::UnknownFieldSet _unknown_fields_;
@@ -11240,6 +11240,23 @@ inline const EnumDescriptor* GetEnumDescriptor< ::bgs::protocol::account::v1::Id
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000144B85330 instance:GenericTypeHandler<bgs::protocol::account::v1::GameAccountList>::New
+// 0x0000000144B85420 instance:GenericTypeHandler<bgs::protocol::account::v1::ProgramTag>::New
+// 0x0000000144B85290 instance:GenericTypeHandler<bgs::protocol::account::v1::AccountLicense>::New
+// 0x0000000144B852E0 instance:GenericTypeHandler<bgs::protocol::account::v1::GameAccountHandle>::New
+// 0x0000000144B85380 instance:GenericTypeHandler<bgs::protocol::account::v1::GameLevelInfo>::New
+// 0x0000000144D18BE0 instance:GenericTypeHandler<bgs::protocol::account::v1::SubscriberReference>::New
+// 0x0000000144B84C10 instance:GenericTypeHandler<bgs::protocol::account::v1::AccountLicense>::Merge
+// 0x0000000144D18B90 instance:GenericTypeHandler<bgs::protocol::account::v1::AuthorizedData>::New
+// 0x0000000144B84C70 instance:GenericTypeHandler<bgs::protocol::account::v1::GameAccountList>::Merge
+// 0x0000000144B85470 instance:GenericTypeHandler<bgs::protocol::account::v1::RegionTag>::New
+// 0x0000000144B84D00 instance:GenericTypeHandler<bgs::protocol::account::v1::ProgramTag>::Merge
+// 0x0000000144B84C40 instance:GenericTypeHandler<bgs::protocol::account::v1::GameAccountHandle>::Merge
+// 0x0000000144B853D0 instance:GenericTypeHandler<bgs::protocol::account::v1::GameStatus>::New
+// 0x0000000144B84CA0 instance:GenericTypeHandler<bgs::protocol::account::v1::GameLevelInfo>::Merge
+// 0x0000000144BB5550 instance:GenericTypeHandler<bgs::protocol::account::v1::AccountId>::New
+// 0x0000000144D18B00 instance:GenericTypeHandler<bgs::protocol::account::v1::SubscriberReference>::Merge
+// 0x0000000144D18AD0 instance:GenericTypeHandler<bgs::protocol::account::v1::AuthorizedData>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_bgs_2flow_2fpb_2fclient_2faccount_5ftypes_2eproto__INCLUDED

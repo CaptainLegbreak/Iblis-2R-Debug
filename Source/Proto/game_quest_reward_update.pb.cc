@@ -307,8 +307,8 @@ bool QuestRewardUpdate_QuestRewardDetails::MergePartialFromCodedStream(
          parse_quest_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_quest_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->quest_name(), ::google::protobuf::internal::WireFormat::PARSE, "quest_name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->quest_name().data(), this->quest_name().length()));
         } else {
           goto handle_unusual;
         }
@@ -322,8 +322,8 @@ bool QuestRewardUpdate_QuestRewardDetails::MergePartialFromCodedStream(
          parse_quest_reward:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_quest_reward()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->quest_reward(), ::google::protobuf::internal::WireFormat::PARSE, "quest_reward"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->quest_reward().data(), this->quest_reward().length()));
         } else {
           goto handle_unusual;
         }

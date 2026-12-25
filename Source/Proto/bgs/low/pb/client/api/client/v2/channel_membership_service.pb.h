@@ -110,7 +110,7 @@ class SubscribeRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& agent_id() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();
+  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();   // 0x000000014493D610
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::GameAccountHandle* agent_id);
 
@@ -191,7 +191,7 @@ class SubscribeResponse : public ::google::protobuf::Message {
   inline void clear_state();
   static const int kStateFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::ChannelMembershipState& state() const;
-  inline ::bgs::protocol::channel::v2::ChannelMembershipState* mutable_state();
+  inline ::bgs::protocol::channel::v2::ChannelMembershipState* mutable_state();   // 0x0000000144C4FDE0
   inline ::bgs::protocol::channel::v2::ChannelMembershipState* release_state();
   inline void set_allocated_state(::bgs::protocol::channel::v2::ChannelMembershipState* state);
 
@@ -272,7 +272,7 @@ class UnsubscribeRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& agent_id() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();
+  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();   // 0x000000014493D7C0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::GameAccountHandle* agent_id);
 
@@ -353,7 +353,7 @@ class GetStateRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& agent_id() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();
+  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();   // 0x0000000144C4F9F0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::GameAccountHandle* agent_id);
 
@@ -434,7 +434,7 @@ class GetStateResponse : public ::google::protobuf::Message {
   inline void clear_state();
   static const int kStateFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::ChannelMembershipState& state() const;
-  inline ::bgs::protocol::channel::v2::ChannelMembershipState* mutable_state();
+  inline ::bgs::protocol::channel::v2::ChannelMembershipState* mutable_state();   // 0x0000000144C4FD50
   inline ::bgs::protocol::channel::v2::ChannelMembershipState* release_state();
   inline void set_allocated_state(::bgs::protocol::channel::v2::ChannelMembershipState* state);
 
@@ -515,7 +515,7 @@ class ChannelAddedNotification : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& agent_id() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();   // 0x0000000144C404F0
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();   // 0x0000000144C4F8D0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::GameAccountHandle* agent_id);
 
@@ -524,7 +524,7 @@ class ChannelAddedNotification : public ::google::protobuf::Message {
   inline void clear_subscriber_id();
   static const int kSubscriberIdFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& subscriber_id() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_subscriber_id();   // 0x0000000144C418A0
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_subscriber_id();   // 0x0000000144C4FE70
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_subscriber_id();
   inline void set_allocated_subscriber_id(::bgs::protocol::account::v1::GameAccountHandle* subscriber_id);
 
@@ -620,7 +620,7 @@ class ChannelRemovedNotification : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& agent_id() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();   // 0x0000000144C404F0
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();   // 0x0000000144C4F960
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::GameAccountHandle* agent_id);
 
@@ -629,7 +629,7 @@ class ChannelRemovedNotification : public ::google::protobuf::Message {
   inline void clear_subscriber_id();
   static const int kSubscriberIdFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& subscriber_id() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_subscriber_id();   // 0x0000000144C418A0
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_subscriber_id();   // 0x0000000144C4FF00
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_subscriber_id();
   inline void set_allocated_subscriber_id(::bgs::protocol::account::v1::GameAccountHandle* subscriber_id);
 
@@ -638,7 +638,7 @@ class ChannelRemovedNotification : public ::google::protobuf::Message {
   inline void clear_channel_id();
   static const int kChannelIdFieldNumber = 4;
   inline const ::bgs::protocol::channel::v2::ChannelId& channel_id() const;
-  ::bgs::protocol::channel::v2::ChannelId* mutable_channel_id();   // 0x0000000144C40FA0
+  ::bgs::protocol::channel::v2::ChannelId* mutable_channel_id();   // 0x0000000144C4FBA0
   inline ::bgs::protocol::channel::v2::ChannelId* release_channel_id();
   inline void set_allocated_channel_id(::bgs::protocol::channel::v2::ChannelId* channel_id);
 
@@ -735,7 +735,7 @@ class ReceivedInvitationAddedNotification : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& agent_id() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();   // 0x0000000144C404F0
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();   // 0x0000000144C4FA80
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::GameAccountHandle* agent_id);
 
@@ -744,7 +744,7 @@ class ReceivedInvitationAddedNotification : public ::google::protobuf::Message {
   inline void clear_subscriber_id();
   static const int kSubscriberIdFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& subscriber_id() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_subscriber_id();   // 0x0000000144C418A0
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_subscriber_id();   // 0x0000000144C4FF90
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_subscriber_id();
   inline void set_allocated_subscriber_id(::bgs::protocol::account::v1::GameAccountHandle* subscriber_id);
 
@@ -840,7 +840,7 @@ class ReceivedInvitationRemovedNotification : public ::google::protobuf::Message
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& agent_id() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();   // 0x0000000144C404F0
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();   // 0x0000000144C4FB10
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::GameAccountHandle* agent_id);
 
@@ -849,7 +849,7 @@ class ReceivedInvitationRemovedNotification : public ::google::protobuf::Message
   inline void clear_subscriber_id();
   static const int kSubscriberIdFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& subscriber_id() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_subscriber_id();   // 0x0000000144C418A0
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_subscriber_id();   // 0x0000000144C50020
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_subscriber_id();
   inline void set_allocated_subscriber_id(::bgs::protocol::account::v1::GameAccountHandle* subscriber_id);
 

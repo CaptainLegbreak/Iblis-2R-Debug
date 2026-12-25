@@ -3241,6 +3241,20 @@ inline const EnumDescriptor* GetEnumDescriptor< ::bgs::protocol::friends::v2::cl
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000144DF2780 instance:GenericTypeHandler<bgs::protocol::friends::v2::client::FriendStateAssignment>::New
+// 0x0000000144DF27D0 instance:GenericTypeHandler<bgs::protocol::friends::v2::client::RemovedFriendAssignment>::New
+// 0x0000000144DE78C0 instance:GenericTypeHandler<bgs::protocol::friends::v2::client::Friend>::New
+// 0x0000000144DE7960 instance:GenericTypeHandler<bgs::protocol::friends::v2::client::ReceivedInvitation>::New
+// 0x0000000144DF2820 instance:GenericTypeHandler<bgs::protocol::friends::v2::client::RemovedInvitationAssignment>::New
+// 0x0000000144DE79B0 instance:GenericTypeHandler<bgs::protocol::friends::v2::client::SentInvitation>::New
+// 0x0000000144DF2660 instance:GenericTypeHandler<bgs::protocol::friends::v2::client::FriendStateAssignment>::Merge
+// 0x0000000144DE7910 instance:GenericTypeHandler<bgs::protocol::friends::v2::client::FriendOfFriend>::New
+// 0x0000000144DF2690 instance:GenericTypeHandler<bgs::protocol::friends::v2::client::RemovedFriendAssignment>::Merge
+// 0x0000000144DE7740 instance:GenericTypeHandler<bgs::protocol::friends::v2::client::Friend>::Merge
+// 0x0000000144DE77A0 instance:GenericTypeHandler<bgs::protocol::friends::v2::client::ReceivedInvitation>::Merge
+// 0x0000000144DF26C0 instance:GenericTypeHandler<bgs::protocol::friends::v2::client::RemovedInvitationAssignment>::Merge
+// 0x0000000144DE77D0 instance:GenericTypeHandler<bgs::protocol::friends::v2::client::SentInvitation>::Merge
+// 0x0000000144DE7770 instance:GenericTypeHandler<bgs::protocol::friends::v2::client::FriendOfFriend>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5ftypes_2eproto__INCLUDED

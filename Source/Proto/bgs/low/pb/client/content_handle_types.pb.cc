@@ -301,8 +301,8 @@ bool ContentHandle::MergePartialFromCodedStream(
          parse_proto_url:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_proto_url()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->proto_url(), ::google::protobuf::internal::WireFormat::PARSE, "proto_url"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->proto_url().data(), this->proto_url().length()));
         } else {
           goto handle_unusual;
         }

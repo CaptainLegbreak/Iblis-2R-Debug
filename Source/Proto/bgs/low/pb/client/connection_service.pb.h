@@ -135,7 +135,7 @@ class ClientSdkVersionInfo : public ::google::protobuf::Message {
   inline void set_sdk_name(const ::google::protobuf::string& value);
   inline void set_sdk_name(const char* value);
   inline void set_sdk_name(const char* value, size_t size);
-  ::google::protobuf::string* mutable_sdk_name();
+  ::google::protobuf::string* mutable_sdk_name();   // 0x0000000144A38F60
   inline ::google::protobuf::string* release_sdk_name();
   inline void set_allocated_sdk_name(::google::protobuf::string* sdk_name);
 
@@ -2830,6 +2830,8 @@ inline const EnumDescriptor* GetEnumDescriptor< ::bgs::protocol::connection::v1:
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000144E4E140 instance:GenericTypeHandler<bgs::protocol::connection::v1::BoundService>::New
+// 0x0000000144E4E080 instance:GenericTypeHandler<bgs::protocol::connection::v1::BoundService>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto__INCLUDED

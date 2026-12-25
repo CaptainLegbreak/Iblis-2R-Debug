@@ -50,7 +50,7 @@ enum ItemDetails_Container {
   ItemDetails_Container_TransmogrifyBox = 7,
   ItemDetails_Container_TradeInteraction = 8
 };
-bool ItemDetails_Container_IsValid(int value);
+bool ItemDetails_Container_IsValid(int value);   // 0x0000000143BF91A0
 const ItemDetails_Container ItemDetails_Container_Container_MIN = ItemDetails_Container_None;
 const ItemDetails_Container ItemDetails_Container_Container_MAX = ItemDetails_Container_TradeInteraction;
 const int ItemDetails_Container_Container_ARRAYSIZE = ItemDetails_Container_Container_MAX + 1;
@@ -1198,6 +1198,8 @@ inline const EnumDescriptor* GetEnumDescriptor< ::Blizzard::Telemetry::Fenway::C
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x00000001408C9CF0 instance:GenericTypeHandler<Blizzard::Telemetry::Fenway::Client::ItemDetails>::New
+// 0x0000000143C02420 instance:GenericTypeHandler<Blizzard::Telemetry::Fenway::Client::ItemDetails>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_common_5fitem_5fdetailed_5fstate_2eproto__INCLUDED

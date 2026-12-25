@@ -418,8 +418,8 @@ bool WhisperNotification::MergePartialFromCodedStream(
          parse_sender_battle_tag:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_sender_battle_tag()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->sender_battle_tag(), ::google::protobuf::internal::WireFormat::PARSE, "sender_battle_tag"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->sender_battle_tag().data(), this->sender_battle_tag().length()));
         } else {
           goto handle_unusual;
         }

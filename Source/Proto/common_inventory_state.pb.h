@@ -52,7 +52,7 @@ enum Item_Quality {
   Item_Quality_Crafted = 8,
   Item_Quality_Tempered = 9
 };
-bool Item_Quality_IsValid(int value);
+bool Item_Quality_IsValid(int value);   // 0x0000000143C46970
 const Item_Quality Item_Quality_Quality_MIN = Item_Quality_Any;
 const Item_Quality Item_Quality_Quality_MAX = Item_Quality_Tempered;
 const int Item_Quality_Quality_ARRAYSIZE = Item_Quality_Quality_MAX + 1;
@@ -78,7 +78,7 @@ enum Item_Container {
   Item_Container_TransmogrifyBox = 7,
   Item_Container_TradeInteraction = 8
 };
-bool Item_Container_IsValid(int value);
+bool Item_Container_IsValid(int value);   // 0x0000000143C46A00
 const Item_Container Item_Container_Container_MIN = Item_Container_None;
 const Item_Container Item_Container_Container_MAX = Item_Container_TradeInteraction;
 const int Item_Container_Container_ARRAYSIZE = Item_Container_Container_MAX + 1;
@@ -108,7 +108,7 @@ enum Item_EquippedSlot {
   Item_EquippedSlot_RightArmAlternative = 11,
   Item_EquippedSlot_LeftArmAlternative = 12
 };
-bool Item_EquippedSlot_IsValid(int value);
+bool Item_EquippedSlot_IsValid(int value);   // 0x0000000143C46A90
 const Item_EquippedSlot Item_EquippedSlot_EquippedSlot_MIN = Item_EquippedSlot_Empty;
 const Item_EquippedSlot Item_EquippedSlot_EquippedSlot_MAX = Item_EquippedSlot_LeftArmAlternative;
 const int Item_EquippedSlot_EquippedSlot_ARRAYSIZE = Item_EquippedSlot_EquippedSlot_MAX + 1;
@@ -780,6 +780,8 @@ inline const EnumDescriptor* GetEnumDescriptor< ::Blizzard::Telemetry::Fenway::C
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000143C49E20 instance:GenericTypeHandler<Blizzard::Telemetry::Fenway::Client::Item>::New
+// 0x0000000143C49DC0 instance:GenericTypeHandler<Blizzard::Telemetry::Fenway::Client::Item>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_common_5finventory_5fstate_2eproto__INCLUDED

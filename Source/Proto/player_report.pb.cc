@@ -235,8 +235,8 @@ bool PlayerReport::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_category()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->category(), ::google::protobuf::internal::WireFormat::PARSE, "category"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->category().data(), this->category().length()));
         } else {
           goto handle_unusual;
         }
@@ -250,8 +250,8 @@ bool PlayerReport::MergePartialFromCodedStream(
          parse_description:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_description()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->description(), ::google::protobuf::internal::WireFormat::PARSE, "description"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->description().data(), this->description().length()));
         } else {
           goto handle_unusual;
         }

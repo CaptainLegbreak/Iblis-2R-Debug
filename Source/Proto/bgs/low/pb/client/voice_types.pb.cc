@@ -300,8 +300,8 @@ bool VoiceCredentials::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_voice_id()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->voice_id(), ::google::protobuf::internal::WireFormat::PARSE, "voice_id"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->voice_id().data(), this->voice_id().length()));
         } else {
           goto handle_unusual;
         }
@@ -315,8 +315,8 @@ bool VoiceCredentials::MergePartialFromCodedStream(
          parse_token:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_token()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->token(), ::google::protobuf::internal::WireFormat::PARSE, "token"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->token().data(), this->token().length()));
         } else {
           goto handle_unusual;
         }
@@ -330,8 +330,8 @@ bool VoiceCredentials::MergePartialFromCodedStream(
          parse_url:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_url()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->url(), ::google::protobuf::internal::WireFormat::PARSE, "url"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->url().data(), this->url().length()));
         } else {
           goto handle_unusual;
         }

@@ -57,6 +57,13 @@
 #include "google/protobuf/stubs/type_traits.h"
 #include "google/protobuf/generated_message_util.h"
 #include "google/protobuf/message_lite.h"
+// 0x0000000143BFE3D0 instance:RepeatedField<int>::Reserve
+// 0x0000000143BFE3D0 instance:RepeatedField<int>::Reserve
+// 0x0000000144E95590 instance:RepeatedField<float>::Reserve
+// 0x0000000144E956B0 instance:RepeatedField<__int64>::Reserve
+// 0x0000000143BFE4F0 instance:RepeatedField<unsigned int>::Reserve
+// 0x0000000144B855E0 instance:RepeatedField<bool>::Reserve
+// 0x0000000144B854C0 instance:RepeatedField<unsigned __int64>::Reserve
 
 // D2R: whether retail kept these two out of line differs from one element type to the next (generated_ltcg.h)
 #ifndef IBLIS_REPEATED_DTOR
@@ -77,6 +84,12 @@ class GMR_Handlers;
 namespace protobuf {
 
 class Message;
+
+// D2R: the max Reserve calls (0x1403BE2E0) takes the first of two equal values, so it isn't <algorithm>'s
+template <typename T>
+inline const T& max(const T& a, const T& b) {
+  return a >= b ? a : b;
+}
 
 namespace internal {
 
@@ -413,10 +426,10 @@ inline const Message& GenericTypeHandler<Message>::default_instance() {
 class LIBPROTOBUF_EXPORT StringTypeHandlerBase {
  public:
   typedef string Type;
-  static string* New();
+  static string* New();   // 0x0000000143BC4C70
   static void Delete(string* value);
   static void Clear(string* value) { value->clear(); }   // 0x000000014162D6D0
-  static void Merge(const string& from, string* to) { *to = from; }
+  static void Merge(const string& from, string* to) { *to = from; }   // 0x0000000143C22C10
   static const Type& default_instance() {
     return ::google::protobuf::internal::GetEmptyString();
   }

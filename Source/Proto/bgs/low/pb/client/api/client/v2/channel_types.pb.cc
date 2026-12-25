@@ -1228,8 +1228,8 @@ bool UniqueChannelType::MergePartialFromCodedStream(
          parse_channel_type:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_channel_type()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->channel_type(), ::google::protobuf::internal::WireFormat::PARSE, "channel_type"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->channel_type().data(), this->channel_type().length()));
         } else {
           goto handle_unusual;
         }
@@ -2350,8 +2350,8 @@ bool Member::MergePartialFromCodedStream(
          parse_battle_tag:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_battle_tag()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->battle_tag(), ::google::protobuf::internal::WireFormat::PARSE, "battle_tag"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->battle_tag().data(), this->battle_tag().length()));
         } else {
           goto handle_unusual;
         }
@@ -2365,8 +2365,8 @@ bool Member::MergePartialFromCodedStream(
          parse_voice_id:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_voice_id()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->voice_id(), ::google::protobuf::internal::WireFormat::PARSE, "voice_id"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->voice_id().data(), this->voice_id().length()));
         } else {
           goto handle_unusual;
         }
@@ -2817,8 +2817,8 @@ bool CreateChannelOptions::MergePartialFromCodedStream(
          parse_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->name(), ::google::protobuf::internal::WireFormat::PARSE, "name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->name().data(), this->name().length()));
         } else {
           goto handle_unusual;
         }
@@ -3225,8 +3225,8 @@ bool PublicChannelType::MergePartialFromCodedStream(
          parse_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->name(), ::google::protobuf::internal::WireFormat::PARSE, "name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->name().data(), this->name().length()));
         } else {
           goto handle_unusual;
         }
@@ -3240,8 +3240,8 @@ bool PublicChannelType::MergePartialFromCodedStream(
          parse_identity:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_identity()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->identity(), ::google::protobuf::internal::WireFormat::PARSE, "identity"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->identity().data(), this->identity().length()));
         } else {
           goto handle_unusual;
         }
@@ -3777,8 +3777,8 @@ bool FindChannelOptions::MergePartialFromCodedStream(
          parse_identity:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_identity()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->identity(), ::google::protobuf::internal::WireFormat::PARSE, "identity"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->identity().data(), this->identity().length()));
         } else {
           goto handle_unusual;
         }
@@ -4145,8 +4145,8 @@ bool SendMessageOptions::MergePartialFromCodedStream(
         if (tag == 34) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_content()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->content(), ::google::protobuf::internal::WireFormat::PARSE, "content"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->content().data(), this->content().length()));
         } else {
           goto handle_unusual;
         }
@@ -4442,8 +4442,8 @@ bool ChannelMessage::MergePartialFromCodedStream(
          parse_content:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_content()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->content(), ::google::protobuf::internal::WireFormat::PARSE, "content"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->content().data(), this->content().length()));
         } else {
           goto handle_unusual;
         }
@@ -4784,8 +4784,8 @@ bool PublicChannelState::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_identity()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->identity(), ::google::protobuf::internal::WireFormat::PARSE, "identity"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->identity().data(), this->identity().length()));
         } else {
           goto handle_unusual;
         }
@@ -5205,8 +5205,8 @@ bool Channel::MergePartialFromCodedStream(
          parse_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->name(), ::google::protobuf::internal::WireFormat::PARSE, "name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->name().data(), this->name().length()));
         } else {
           goto handle_unusual;
         }
@@ -5804,8 +5804,8 @@ bool ChannelDescription::MergePartialFromCodedStream(
          parse_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->name(), ::google::protobuf::internal::WireFormat::PARSE, "name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->name().data(), this->name().length()));
         } else {
           goto handle_unusual;
         }
@@ -7133,8 +7133,8 @@ bool MemberDescription::MergePartialFromCodedStream(
          parse_battle_tag:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_battle_tag()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->battle_tag(), ::google::protobuf::internal::WireFormat::PARSE, "battle_tag"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->battle_tag().data(), this->battle_tag().length()));
         } else {
           goto handle_unusual;
         }

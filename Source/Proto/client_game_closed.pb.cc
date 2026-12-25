@@ -337,8 +337,8 @@ bool GameClientClosed_ClosingContext::MergePartialFromCodedStream(
          parse_location_closed_from:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_location_closed_from()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->location_closed_from(), ::google::protobuf::internal::WireFormat::PARSE, "location_closed_from"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->location_closed_from().data(), this->location_closed_from().length()));
         } else {
           goto handle_unusual;
         }

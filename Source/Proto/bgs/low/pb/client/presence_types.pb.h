@@ -51,7 +51,7 @@ enum FieldOperation_OperationType {
   FieldOperation_OperationType_SET = 0,
   FieldOperation_OperationType_CLEAR = 1
 };
-bool FieldOperation_OperationType_IsValid(int value);
+bool FieldOperation_OperationType_IsValid(int value);   // 0x0000000144BC0C60
 const FieldOperation_OperationType FieldOperation_OperationType_OperationType_MIN = FieldOperation_OperationType_SET;
 const FieldOperation_OperationType FieldOperation_OperationType_OperationType_MAX = FieldOperation_OperationType_CLEAR;
 const int FieldOperation_OperationType_OperationType_ARRAYSIZE = FieldOperation_OperationType_OperationType_MAX + 1;
@@ -451,7 +451,7 @@ class FieldOperation : public ::google::protobuf::Message {
   inline void clear_field();
   static const int kFieldFieldNumber = 1;
   inline const ::bgs::protocol::presence::v1::Field& field() const;
-  ::bgs::protocol::presence::v1::Field* mutable_field();
+  ::bgs::protocol::presence::v1::Field* mutable_field();   // 0x000000014483B650
   inline ::bgs::protocol::presence::v1::Field* release_field();
   inline void set_allocated_field(::bgs::protocol::presence::v1::Field* field);
 
@@ -636,7 +636,7 @@ class ChannelState : public ::google::protobuf::Message {
   inline void clear_entity_id();
   static const int kEntityIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& entity_id() const;
-  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x0000000144BC8380
+  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x0000000144BC82F0
   inline ::bgs::protocol::EntityId* release_entity_id();
   inline void set_allocated_entity_id(::bgs::protocol::EntityId* entity_id);
 
@@ -1226,6 +1226,14 @@ inline const EnumDescriptor* GetEnumDescriptor< ::bgs::protocol::presence::v1::F
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000144CE1F40 instance:GenericTypeHandler<bgs::protocol::presence::v1::Field>::New
+// 0x000000014483A520 instance:GenericTypeHandler<bgs::protocol::presence::v1::FieldOperation>::New
+// 0x0000000144ED12B0 instance:GenericTypeHandler<bgs::protocol::presence::v1::PresenceState>::New
+// 0x000000014483A4D0 instance:GenericTypeHandler<bgs::protocol::presence::v1::FieldKey>::New
+// 0x0000000144CE1E20 instance:GenericTypeHandler<bgs::protocol::presence::v1::Field>::Merge
+// 0x0000000144BC7E90 instance:GenericTypeHandler<bgs::protocol::presence::v1::FieldOperation>::Merge
+// 0x0000000144ED1250 instance:GenericTypeHandler<bgs::protocol::presence::v1::PresenceState>::Merge
+// 0x0000000144CE1E50 instance:GenericTypeHandler<bgs::protocol::presence::v1::FieldKey>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto__INCLUDED

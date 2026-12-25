@@ -264,8 +264,8 @@ bool Level::MergePartialFromCodedStream(
          parse_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->name(), ::google::protobuf::internal::WireFormat::PARSE, "name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->name().data(), this->name().length()));
         } else {
           goto handle_unusual;
         }
@@ -594,8 +594,8 @@ bool GameContext::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_game_type()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->game_type(), ::google::protobuf::internal::WireFormat::PARSE, "game_type"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->game_type().data(), this->game_type().length()));
         } else {
           goto handle_unusual;
         }
@@ -609,8 +609,8 @@ bool GameContext::MergePartialFromCodedStream(
          parse_game_difficulty:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_game_difficulty()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->game_difficulty(), ::google::protobuf::internal::WireFormat::PARSE, "game_difficulty"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->game_difficulty().data(), this->game_difficulty().length()));
         } else {
           goto handle_unusual;
         }
@@ -684,8 +684,8 @@ bool GameContext::MergePartialFromCodedStream(
          parse_preset_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_preset_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->preset_name(), ::google::protobuf::internal::WireFormat::PARSE, "preset_name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->preset_name().data(), this->preset_name().length()));
         } else {
           goto handle_unusual;
         }
@@ -772,8 +772,8 @@ bool GameContext::MergePartialFromCodedStream(
          parse_biome_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_biome_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->biome_name(), ::google::protobuf::internal::WireFormat::PARSE, "biome_name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->biome_name().data(), this->biome_name().length()));
         } else {
           goto handle_unusual;
         }

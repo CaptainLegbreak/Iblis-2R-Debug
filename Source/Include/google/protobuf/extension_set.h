@@ -358,7 +358,7 @@ class LIBPROTOBUF_EXPORT ExtensionSet {
                   const MessageLite* containing_type);
   bool ParseField(uint32 tag, io::CodedInputStream* input,
                   const Message* containing_type,
-                  UnknownFieldSet* unknown_fields);
+                  UnknownFieldSet* unknown_fields);   // 0x00000001457558A0
   bool ParseField(uint32 tag, io::CodedInputStream* input,
                   const MessageLite* containing_type,
                   io::CodedOutputStream* unknown_fields);
@@ -383,7 +383,7 @@ class LIBPROTOBUF_EXPORT ExtensionSet {
   // last called.  Note that the range bounds are inclusive-exclusive.
   void SerializeWithCachedSizes(int start_field_number,
                                 int end_field_number,
-                                io::CodedOutputStream* output) const;
+                                io::CodedOutputStream* output) const;   // 0x000000014571B350
 
   // Same as SerializeWithCachedSizes, but without any bounds checking.
   // The caller must ensure that target has sufficient capacity for the

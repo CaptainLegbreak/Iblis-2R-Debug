@@ -264,8 +264,8 @@ bool UserData::MergePartialFromCodedStream(
          parse_account_region:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_account_region()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->account_region(), ::google::protobuf::internal::WireFormat::PARSE, "account_region"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->account_region().data(), this->account_region().length()));
         } else {
           goto handle_unusual;
         }
@@ -279,8 +279,8 @@ bool UserData::MergePartialFromCodedStream(
          parse_country:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_country()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->country(), ::google::protobuf::internal::WireFormat::PARSE, "country"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->country().data(), this->country().length()));
         } else {
           goto handle_unusual;
         }
@@ -309,8 +309,8 @@ bool UserData::MergePartialFromCodedStream(
          parse_platform_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_platform_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->platform_name(), ::google::protobuf::internal::WireFormat::PARSE, "platform_name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->platform_name().data(), this->platform_name().length()));
         } else {
           goto handle_unusual;
         }

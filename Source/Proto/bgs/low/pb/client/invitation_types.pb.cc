@@ -389,8 +389,8 @@ bool Invitation::MergePartialFromCodedStream(
          parse_inviter_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_inviter_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->inviter_name(), ::google::protobuf::internal::WireFormat::PARSE, "inviter_name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->inviter_name().data(), this->inviter_name().length()));
         } else {
           goto handle_unusual;
         }
@@ -404,8 +404,8 @@ bool Invitation::MergePartialFromCodedStream(
          parse_invitee_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_invitee_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->invitee_name(), ::google::protobuf::internal::WireFormat::PARSE, "invitee_name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->invitee_name().data(), this->invitee_name().length()));
         } else {
           goto handle_unusual;
         }
@@ -419,8 +419,8 @@ bool Invitation::MergePartialFromCodedStream(
          parse_invitation_message:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_invitation_message()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->invitation_message(), ::google::protobuf::internal::WireFormat::PARSE, "invitation_message"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->invitation_message().data(), this->invitation_message().length()));
         } else {
           goto handle_unusual;
         }
@@ -870,8 +870,8 @@ bool InvitationParams::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_invitation_message()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->invitation_message(), ::google::protobuf::internal::WireFormat::PARSE, "invitation_message"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->invitation_message().data(), this->invitation_message().length()));
         } else {
           goto handle_unusual;
         }

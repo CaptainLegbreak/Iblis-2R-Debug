@@ -1965,6 +1965,8 @@ namespace protobuf {
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000144CE1F90 instance:GenericTypeHandler<bgs::protocol::presence::v1::SubscribeResult>::New
+// 0x0000000144CE1E80 instance:GenericTypeHandler<bgs::protocol::presence::v1::SubscribeResult>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto__INCLUDED

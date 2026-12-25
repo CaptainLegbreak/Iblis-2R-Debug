@@ -967,6 +967,8 @@ inline const EnumDescriptor* GetEnumDescriptor< ::classic::protocol::common_clie
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000145688BC0 instance:GenericTypeHandler<classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifier>::New
+// 0x0000000145688B60 instance:GenericTypeHandler<classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifier>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_rpc_5fexternal_2fv1_2flimited_5ftime_5fevent_5fcommon_2eproto__INCLUDED

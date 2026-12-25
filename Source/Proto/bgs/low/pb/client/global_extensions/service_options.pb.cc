@@ -329,8 +329,8 @@ bool BGSServiceOptions::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_descriptor_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->descriptor_name(), ::google::protobuf::internal::WireFormat::PARSE, "descriptor_name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->descriptor_name().data(), this->descriptor_name().length()));
         } else {
           goto handle_unusual;
         }
@@ -359,8 +359,8 @@ bool BGSServiceOptions::MergePartialFromCodedStream(
          parse_shard_name:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_shard_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->shard_name(), ::google::protobuf::internal::WireFormat::PARSE, "shard_name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->shard_name().data(), this->shard_name().length()));
         } else {
           goto handle_unusual;
         }
@@ -409,8 +409,8 @@ bool BGSServiceOptions::MergePartialFromCodedStream(
          parse_api_type:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_api_type()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->api_type(), ::google::protobuf::internal::WireFormat::PARSE, "api_type"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->api_type().data(), this->api_type().length()));
         } else {
           goto handle_unusual;
         }

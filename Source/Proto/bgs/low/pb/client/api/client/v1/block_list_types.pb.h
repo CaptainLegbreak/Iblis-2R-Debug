@@ -768,6 +768,10 @@ namespace protobuf {
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000144CC2600 instance:GenericTypeHandler<bgs::protocol::block_list::v1::client::BlockedPlayer>::New
+// 0x0000000144ECC6B0 instance:GenericTypeHandler<bgs::protocol::block_list::v1::client::UnblockPlayerAssignment>::New
+// 0x0000000144CC25A0 instance:GenericTypeHandler<bgs::protocol::block_list::v1::client::BlockedPlayer>::Merge
+// 0x0000000144ECC650 instance:GenericTypeHandler<bgs::protocol::block_list::v1::client::UnblockPlayerAssignment>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_5flist_5ftypes_2eproto__INCLUDED

@@ -2192,6 +2192,10 @@ inline const EnumDescriptor* GetEnumDescriptor< ::bgs::protocol::session::v1::Se
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000144BF5AA0 instance:GenericTypeHandler<bgs::protocol::session::v1::SessionIdentifier>::New
+// 0x0000000144BF5AF0 instance:GenericTypeHandler<bgs::protocol::session::v1::SessionState>::New
+// 0x0000000144BF59E0 instance:GenericTypeHandler<bgs::protocol::session::v1::SessionIdentifier>::Merge
+// 0x0000000144BF5A10 instance:GenericTypeHandler<bgs::protocol::session::v1::SessionState>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto__INCLUDED

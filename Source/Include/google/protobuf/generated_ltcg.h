@@ -8,6 +8,8 @@ void* operator new(size_t nSize) noexcept(false);   // 0x00000001437D54F0
 
 // delete [], inlined where a repeated field frees its elements' array
 void operator delete[](void* pMemory) noexcept;   // 0x00000001437D56D0
+void* operator new[](size_t nSize) noexcept(false);   // 0x00000001437D56A0
+extern "C" void __cdecl _wassert(const wchar_t* message, const wchar_t* file, unsigned line);   // 0x0000000143A72220
 
 #ifndef IBLIS_CTOR
 #define IBLIS_CTOR

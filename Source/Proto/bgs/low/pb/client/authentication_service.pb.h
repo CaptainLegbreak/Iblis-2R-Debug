@@ -365,7 +365,7 @@ class LogonResult : public ::google::protobuf::Message {
   inline void clear_account_id();
   static const int kAccountIdFieldNumber = 2;
   inline const ::bgs::protocol::EntityId& account_id() const;
-  ::bgs::protocol::EntityId* mutable_account_id();
+  ::bgs::protocol::EntityId* mutable_account_id();   // 0x0000000144C83400
   inline ::bgs::protocol::EntityId* release_account_id();
   inline void set_allocated_account_id(::bgs::protocol::EntityId* account_id);
 

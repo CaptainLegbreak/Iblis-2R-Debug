@@ -839,8 +839,8 @@ bool SendNotificationOptions::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_type()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->type(), ::google::protobuf::internal::WireFormat::PARSE, "type"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->type().data(), this->type().length()));
         } else {
           goto handle_unusual;
         }
@@ -1206,8 +1206,8 @@ bool Notification::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_type()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->type(), ::google::protobuf::internal::WireFormat::PARSE, "type"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->type().data(), this->type().length()));
         } else {
           goto handle_unusual;
         }

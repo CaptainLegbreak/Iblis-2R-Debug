@@ -114,7 +114,7 @@ class Whisper : public ::google::protobuf::Message {
   inline void clear_recipient_id();
   static const int kRecipientIdFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::AccountId& recipient_id() const;
-  ::bgs::protocol::account::v1::AccountId* mutable_recipient_id();   // 0x0000000144DC18A0
+  ::bgs::protocol::account::v1::AccountId* mutable_recipient_id();   // 0x0000000144C56670
   inline ::bgs::protocol::account::v1::AccountId* release_recipient_id();
   inline void set_allocated_recipient_id(::bgs::protocol::account::v1::AccountId* recipient_id);
 
@@ -998,6 +998,10 @@ namespace protobuf {
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000144DC0F20 instance:GenericTypeHandler<bgs::protocol::whisper::v1::WhisperView>::New
+// 0x0000000144DC0E90 instance:GenericTypeHandler<bgs::protocol::whisper::v1::WhisperView>::Merge
+// 0x00000001449806B0 instance:GenericTypeHandler<bgs::protocol::whisper::v1::Whisper>::New
+// 0x00000001449800B0 instance:GenericTypeHandler<bgs::protocol::whisper::v1::Whisper>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_bgs_2flow_2fpb_2fclient_2fwhisper_5ftypes_2eproto__INCLUDED

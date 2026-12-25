@@ -540,6 +540,10 @@ namespace protobuf {
 }  // namespace protobuf
 #endif  // SWIG
 
+// 0x0000000144CBC490 instance:GenericTypeHandler<bgs::protocol::TitleIconContentHandle>::New
+// 0x0000000144E4E190 instance:GenericTypeHandler<bgs::protocol::ContentHandle>::New
+// 0x0000000144CBC430 instance:GenericTypeHandler<bgs::protocol::TitleIconContentHandle>::Merge
+// 0x0000000144E4E0B0 instance:GenericTypeHandler<bgs::protocol::ContentHandle>::Merge
 // @@protoc_insertion_point(global_scope)
 
 #endif  // PROTOBUF_bgs_2flow_2fpb_2fclient_2fcontent_5fhandle_5ftypes_2eproto__INCLUDED

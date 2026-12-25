@@ -236,8 +236,8 @@ bool CpuDetails::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_vendor()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->vendor(), ::google::protobuf::internal::WireFormat::PARSE, "vendor"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->vendor().data(), this->vendor().length()));
         } else {
           goto handle_unusual;
         }
@@ -251,8 +251,8 @@ bool CpuDetails::MergePartialFromCodedStream(
          parse_brand:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_brand()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->brand(), ::google::protobuf::internal::WireFormat::PARSE, "brand"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->brand().data(), this->brand().length()));
         } else {
           goto handle_unusual;
         }

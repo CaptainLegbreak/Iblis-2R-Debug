@@ -3232,8 +3232,8 @@ bool GetSignedAccountStateResponse::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_token()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->token(), ::google::protobuf::internal::WireFormat::PARSE, "token"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->token().data(), this->token().length()));
         } else {
           goto handle_unusual;
         }
@@ -5257,8 +5257,8 @@ bool GetGameTimeRemainingInfoRequest::MergePartialFromCodedStream(
          parse_benefactor_id:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_benefactor_id()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->benefactor_id(), ::google::protobuf::internal::WireFormat::PARSE, "benefactor_id"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->benefactor_id().data(), this->benefactor_id().length()));
         } else {
           goto handle_unusual;
         }
@@ -6245,9 +6245,9 @@ bool GetAuthorizedDataRequest::MergePartialFromCodedStream(
          parse_tag:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->add_tag()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->tag(this->tag_size() - 1),
-            ::google::protobuf::internal::WireFormat::PARSE, "tag"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->tag(this->tag_size() - 1).data(),
+            this->tag(this->tag_size() - 1).length()));
         } else {
           goto handle_unusual;
         }

@@ -260,8 +260,8 @@ bool SettingsUpdated_SettingOption::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_option_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->option_name(), ::google::protobuf::internal::WireFormat::PARSE, "option_name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->option_name().data(), this->option_name().length()));
         } else {
           goto handle_unusual;
         }
@@ -275,8 +275,8 @@ bool SettingsUpdated_SettingOption::MergePartialFromCodedStream(
          parse_old_value:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_old_value()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->old_value(), ::google::protobuf::internal::WireFormat::PARSE, "old_value"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->old_value().data(), this->old_value().length()));
         } else {
           goto handle_unusual;
         }
@@ -290,8 +290,8 @@ bool SettingsUpdated_SettingOption::MergePartialFromCodedStream(
          parse_new_value:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_new_value()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->new_value(), ::google::protobuf::internal::WireFormat::PARSE, "new_value"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->new_value().data(), this->new_value().length()));
         } else {
           goto handle_unusual;
         }

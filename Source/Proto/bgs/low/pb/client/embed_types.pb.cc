@@ -306,8 +306,8 @@ bool EmbedImage::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_url()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->url(), ::google::protobuf::internal::WireFormat::PARSE, "url"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->url().data(), this->url().length()));
         } else {
           goto handle_unusual;
         }
@@ -611,8 +611,8 @@ bool Provider::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_name()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->name(), ::google::protobuf::internal::WireFormat::PARSE, "name"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->name().data(), this->name().length()));
         } else {
           goto handle_unusual;
         }
@@ -865,8 +865,8 @@ bool EmbedHTML::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_content()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->content(), ::google::protobuf::internal::WireFormat::PARSE, "content"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->content().data(), this->content().length()));
         } else {
           goto handle_unusual;
         }
@@ -1223,8 +1223,8 @@ bool EmbedInfo::MergePartialFromCodedStream(
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_title()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->title(), ::google::protobuf::internal::WireFormat::PARSE, "title"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->title().data(), this->title().length()));
         } else {
           goto handle_unusual;
         }
@@ -1238,8 +1238,8 @@ bool EmbedInfo::MergePartialFromCodedStream(
          parse_type:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_type()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->type(), ::google::protobuf::internal::WireFormat::PARSE, "type"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->type().data(), this->type().length()));
         } else {
           goto handle_unusual;
         }
@@ -1253,8 +1253,8 @@ bool EmbedInfo::MergePartialFromCodedStream(
          parse_original_url:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_original_url()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->original_url(), ::google::protobuf::internal::WireFormat::PARSE, "original_url"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->original_url().data(), this->original_url().length()));
         } else {
           goto handle_unusual;
         }
@@ -1294,8 +1294,8 @@ bool EmbedInfo::MergePartialFromCodedStream(
          parse_description:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_description()));
-          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->description(), ::google::protobuf::internal::WireFormat::PARSE, "description"));
+          DO_(::google::protobuf::internal::IsStructurallyValidUTF8(
+            this->description().data(), this->description().length()));
         } else {
           goto handle_unusual;
         }
