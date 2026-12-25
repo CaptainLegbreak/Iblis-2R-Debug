@@ -1,0 +1,26 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+
+extern char g_0000000145EC0760[];   // 0x0000000145EC0760
+extern unsigned char g_000000014AAC32F0;   // 0x000000014AAC32F0
+extern unsigned char g_000000014AAC32F1;   // 0x000000014AAC32F1
+extern int g_000000014AAC32F4;   // 0x000000014AAC32F4
+extern void* g_000000014AAC32F8;   // 0x000000014AAC32F8
+extern int g_000000014AAC3300;   // 0x000000014AAC3300
+extern void* g_000000014AAC3308;   // 0x000000014AAC3308
+extern int g_000000014AAC3310;   // 0x000000014AAC3310
+extern char g_000000014AAC3318[];   // 0x000000014AAC3318
+void* sub_0000000141430210(void*, void*);   // 0x0000000141430210
+
+// 0x00000001402C7280
+void* sub_00000001402C7280()
+{
+    g_000000014AAC32F0 = 4;
+    g_000000014AAC32F1 = 0;
+    g_000000014AAC32F4 = 0;
+    g_000000014AAC32F8 = g_0000000145EC0760;
+    g_000000014AAC3300 = 556;
+    g_000000014AAC3308 = 0;
+    g_000000014AAC3310 = 0;
+    return sub_0000000141430210(g_000000014AAC3318, (void*)"Dx50_simple_vs_main");
+}

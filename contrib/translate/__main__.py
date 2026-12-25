@@ -16,8 +16,9 @@ import run
 from run import Bail, BASE
 import common, match
 from multiprocessing import Pool
-OLD = [{'frame': 0}, {'frame': 0, 'pad': 8}, {'frame': 0, 'fold': 'all'}, {'frame': 0, 'std17': 1}, {'frame': 0, 'grow': 1}, {'frame': 0, 'ref': 4}, {'frame': 0, 'ref': 1}, {'frame': 0, 'guard': 1}]
-VAR = [{}, {'fold': 'args'}, {'fold': 'all'}, {'std17': 1}, {'std17': 1, 'fold': 'all'}, {'std17': 1, 'fold': 'args'}, {'compound': 0}, {'elem': 1}, {'blob': 1}, {'blob': 1, 'fold': 'all'}] + OLD
+# in the order they win: of 267 solved functions the first made 238, C++17 11, folding 11, the older frame rules 7; the variants that won nothing are gone
+OLD = [{'frame': 0}, {'frame': 0, 'pad': 8}, {'frame': 0, 'fold': 'all'}, {'frame': 0, 'std17': 1}, {'frame': 0, 'ref': 4}, {'frame': 0, 'guard': 1}]
+VAR = [{}, {'std17': 1}, {'fold': 'all'}, {'std17': 1, 'fold': 'all'}, {'fold': 'args'}, {'std17': 1, 'fold': 'args'}] + OLD
 
 
 class Late(Exception): pass

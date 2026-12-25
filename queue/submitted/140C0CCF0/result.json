@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C0CCF0",
+ "target": "ITEMS_SelectRandomDropItemId",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C0CCF0",
+  "0x0000000140C15540",
+  "0x0000000140C15A50",
+  "0x0000000140C15DD0",
+  "0x0000000140C16310"
+ ],
+ "imports": {},
+ "source_sha256": "2bfca946aa768914976fd36cb5a94b109a764c8f11d0328d2a6f576fe25fa667",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:30:26",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
