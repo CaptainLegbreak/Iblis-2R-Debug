@@ -339,8 +339,9 @@ class Reader:
                 s.out[ad.d] = n; return
             s.access(ad.d, op.size, 'store')
             if i.mnemonic == 'movss' and op.size == 4: s.fstore = e, ad.d
+            if fl and i.operands[1].type == X.X86_OP_REG and i.reg_name(i.operands[1].reg) != 'xmm0' and any(s.F.get('xmm%d' % q) is not None and not s.F['xmm%d' % q].u for q in range(int(i.reg_name(i.operands[1].reg)[3:]))): s.spill.add(e)   # worked out while others were waiting: an argument
             if i.operands[1].type == X.X86_OP_REG and i.reg_name(i.operands[1].reg) in ('rdi', 'rsi'): s.spill.add(e)   # a register put away while a struct is copied: no variable
-        if not (ad.op == 'sl' and ad.d in s.held and s.pend is not None and s.R.get('rax') is s.pend and i.operands[1].type == X.X86_OP_REG and i.reg_name(i.operands[1].reg) in ('rcx', 'ecx', 'rdx', 'edx')): s.flush(i.address)   # put away while rax still has the call's result
+        if not (ad.op == 'sl' and ad.d in s.held and s.pend is not None and s.R.get('rax') is s.pend and i.operands[1].type == X.X86_OP_REG and i.reg_name(i.operands[1].reg) in ('rcx', 'ecx', 'rdx', 'edx') or ad.op == 'sl' and op.size == 16 and s.pend is not None and s.F.get('xmm0') is s.pend and i.operands[1].type == X.X86_OP_REG and i.reg_name(i.operands[1].reg) != 'xmm0'): s.flush(i.address)   # put away while rax still has the call's result
         if n.op == 'ao' and n.a[0].op == 'sl' and ad.op == 'at' and len(ad.a) == 2 and n.q < min(z.q for z in s.walk(ad.a[1])): n = N('first', 8, [n])   # worked out before the place: `(char*)&t + 64`
         w = N('=', op.size, [N('ld', op.size, [ad], 'f' if fl else None), n])
         if n.op == 'ld' and ad.op != 'sl' and ad.op != 'g' and n.q < (min(z.q for z in s.walk(ad.a[-1])) if ad.op == 'at' and ad.a[0].op == 'sl' else (ad.a[0] if ad.op == 'at' else ad).q): w.d = 'copy'

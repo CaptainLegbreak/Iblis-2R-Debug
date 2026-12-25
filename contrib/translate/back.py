@@ -1239,6 +1239,9 @@ class Writer:
                 key, q = s.var(d.a[0].d); 
                 if q == 0 and s.obj.get(key[1], (0,))[0] == 'st' and s.obj[key[1]][1] == c.d and key[0] == 'v': s.ev(key, 8); return ('init', key, '{}')
             s.incl.add('intrin.h'); return '__stosb((unsigned char*)%s, 0, %d);' % (s.ex(d, 'void*', 14), c.d)
+        if o == 'braces':
+            for q in range(len(n.a) - 1): s.lval(N('ld', 16, [N('sl', 8, d=n.a[0].a[0].d + 16*q)]))
+            key, q = s.var(n.a[0].a[0].d); s.ev(key, 8); s.cpp17 = True; return ('init', key, '{ %s }' % ', '.join(s.ex(x, '__m128', 1) for x in n.a[1:]))
         if o == 'copy':
             d, v, c = n.a
             if c.op != 'c': raise Bail('copy of a computed size')
@@ -1287,7 +1290,7 @@ class Writer:
                 a, b = r.a[0].a; a0 = a.a[0] if a.op in ('zx', 'sx') else a; q = [z.q for z in walk(b) if z.op in ('ld', 'g', '*')]
                 if repr(a0) == repr(l) and q and min(q) < min(z.q for z in walk(a0)): return '%s %s= %s%s;' % (s.par(x, 13 if x[0] == '*' else 15, 13), r.a[0].op, '(int)(long long)' if b.op == 'call' and isp(s.calltype(b) or '') else '', s.ex(b, None, 14 if b.op == 'call' else 1))
             if l.sz < 4 and r.sz == l.sz and r.op in ('u>>', '<<') and repr(r.a[0]) == repr(l): return '%s %s= %s;' % (s.par(x, 13 if x[0] == '*' else 15, 13), r.op.replace('u', ''), s.count_(r.a[1]))   # only the compound form stays in 16 bits
-            if n.d == 'copy' and l.sz in (4, 8): st = s.struct(('blk', l.sz)); st.size = l.sz; st.used = True; y = s.lval(r)[0]; return '*(%s*)&%s = *(%s*)&%s;' % (st.name, s.par(x, 13 if x[0] == '*' else 15, 13), st.name, s.par(y, 13 if y[0] == '*' else 15, 13))
+            if n.d == 'copy' and l.sz in (2, 4, 8): st = s.struct(('blk', l.sz)); st.size = l.sz; st.used = True; y = s.lval(r)[0]; return '*(%s*)&%s = *(%s*)&%s;' % (st.name, s.par(x, 13 if x[0] == '*' else 15, 13), st.name, s.par(y, 13 if y[0] == '*' else 15, 13))
             if r.d == 'inc' and l.sz == 8: s.note(l, 'ix')
             if r.op == '+' and r.d == 'inc' and repr(r.a[0]) == repr(l): return '++%s;' % s.par(x, 13 if x[0] == '*' else 15, 13)
             if r.op == '-' and r.d == 'inc' and repr(r.a[0]) == repr(l): return '--%s;' % s.par(x, 13 if x[0] == '*' else 15, 13)

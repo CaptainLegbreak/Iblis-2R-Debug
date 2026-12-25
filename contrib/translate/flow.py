@@ -1,6 +1,6 @@
 """Structure: items -> statements. /Od code keeps the source's order, so every shape can be read off the jumps."""
 import struct
-import collections
+import collections, byval
 from front import tr, N, NEG, Item, Bail, const, REG
 
 def neg(c):
@@ -23,7 +23,7 @@ def slot_of(n): return n.a[0].d if n.op == 'ld' and n.a[0].op == 'sl' else None
 
 class Flow:
     proto = None
-    def __init__(s, rd, opt): s.rd, s.opt = rd, opt; s.it = rd.items; s.bv = set(); s.handed = set(); s.img = rd.img; s.gotos = set(); s.comma = 0; s.loads = {}; s.base = rd.P.BASE
+    def __init__(s, rd, opt): s.rd, s.opt = rd, opt; s.it = rd.items; s.bv = set(byval.table(rd.P.BASE)) if opt.get('byval', 1) else set(); s.handed = set(); s.img = rd.img; s.gotos = set(); s.comma = 0; s.loads = {}; s.base = rd.P.BASE
     def index(s): s.ix = {}; [s.ix.setdefault(x.a, k) for k, x in enumerate(s.it)]
     def count(s):
         s.loads = {}; s.stores = {}; s.addrs = set()
@@ -219,6 +219,23 @@ class Flow:
                 v = at(c.a[i]); w = N('call', 8, c.a[:i] + c.a[i+1:], c.d); w.x = 8; w.q = c.q; w.u = True; r = N('rcall', 8, [w], (z, i - 1, np[0])); r.q = c.q; r.x = 'init'; r.u = True
                 y.n.a[1] = r; s.rd.big[v] = z; s.rd.alone.add(v); s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.handed.add(at(y.n.a[0]))
         s.moved()
+    def vectors(s):
+        """__m128 x = f(...): C++14 puts every call's result away and copies it from there, C++17 makes it in its place. So does Struct x = { f(...), g(...) }"""
+        s.count(); big = {}
+        for y in s.it:
+            for w in walk(y.n) if y.n is not None else ():
+                if w.op == 'copy' and w.a[1].op == 'ao' and w.a[1].a[0].op == 'sl' and w.a[2].op == 'c': big[w.a[1].a[0].d] = w.a[2].d
+        k = 0; tg = {y.t for y in s.it if y.t is not None}
+        while k < len(s.it):
+            y = s.it[k]; k += 1; o = slot_of(y.n.a[0]) if y.k == 'S' and y.n.op == '=' and y.n.a[0].sz == 16 else None
+            if o is None or big.get(o, 0) < 32 or big[o] % 16: continue
+            n = big[o] // 16; L = s.it[k-1:k-1+n]
+            if len(L) != n or not all(z.k == 'S' and z.n.op == '=' and z.n.a[0].sz == 16 and slot_of(z.n.a[0]) == o + 16*q and (q == 0 or z.a not in tg) for q, z in enumerate(L)) or not any(z.n.a[1].op == 'call' for z in L): continue
+            y.n = N('braces', 0, [N('ao', 8, [N('sl', 8, d=o)])] + [z.n.a[1] for z in L]); y.e = L[-1].e; del s.it[k:k-1+n]; s.rd.big[o] = big[o]; s.rd.cpp17 = True
+        s.index(); s.count()
+        for y in s.it:
+            o = slot_of(y.n.a[0]) if y.k == 'S' and y.n.op == '=' and y.n.a[0].sz == 16 and y.n.a[1].op == 'call' else None
+            if o is not None and (len(s.loads.get(o, [])) != 1 or o in s.addrs): s.rd.cpp17 = True
     def moved(s):
         """the copy between: `*p = f(...)` with a struct, and in C++17 `*g() = x`, where what is on the right is worked out first and kept"""
         def at(x): return x.a[0].d if x.op == 'ao' and x.a[0].op == 'sl' else None
@@ -939,7 +956,7 @@ class Flow:
         s.ilists()   # again: elements made from objects passed by value
         s.temps()
         if s.opt.get('rets', 1): s.rets()
-        s.valcopies(); s.nested(); s.aggs(); s.bases()
+        s.valcopies(); s.nested(); s.aggs(); s.vectors(); s.bases()
         s.statics(); s.ends(); s.asserts(); s.ternaries(); s.reassert()
         if s.inside: s.folds('inside')
         s.force = set(); s.folds('callee')
