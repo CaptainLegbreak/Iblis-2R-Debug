@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BCE270",
+ "target": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::audio_settings",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCE270"
+ ],
+ "imports": {},
+ "source_sha256": "83ccc8a1639a16cc4fd2836ea9240fe37935ef6d264e17fb4f5d76efe9a6c240",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:52:51",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BCE210",
+ "target": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::accessibility_settings",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCE210"
+ ],
+ "imports": {},
+ "source_sha256": "e47106f3fb7b5b9b2ff9cdb781e956f524359d562bcf5f624dc68a81e25f9ad6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:52:52",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
