@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 09:13:54Z",
+  "released": "2026-12-25 09:33:00Z",
+  "reason": "compiled TLS access body did not match the original 41-byte instruction sequence.",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001439D60C0: ours ends after 81 bytes, but the original continues (next byte 71)"
+ }
+]
