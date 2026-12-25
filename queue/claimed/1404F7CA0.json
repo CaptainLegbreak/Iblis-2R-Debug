@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001404F7CA0",
+ "chat": "2d-9zy1",
+ "contributor": "claude",
+ "claimed": "2026-12-25 09:39:21Z",
+ "batch": "2d-9zy1-20261225013921",
+ "size": 73,
+ "name": "Handle_SCMD_SYSTEMMSG",
+ "file": "Source/D2Client/Game/SCmd.cpp",
+ "via": "va"
+}
