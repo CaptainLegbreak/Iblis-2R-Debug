@@ -182,6 +182,7 @@ def sizes(f):
     return _SIZES.get('%09X' % (f + BASE), {})
 INFO['sizes'] = sizes; INFO['cpplib'] = lambda t: t + BASE in LIB and LIB[t + BASE].startswith('?') and bool(re.search(r'[?$<~ ]|operator', fname(t)))
 INFO['import'] = lambda a: (lambda n: n.split('!')[1] if n and '#' not in n and '?' not in n else None)(img.imports().get(a)); INFO['enums'] = ENUMS
+Flow.proto = staticmethod(proto)
 def translate(rva, slots=False, **opt):
     rd = Reader(P, rva, psig); rd.read(); fl = Flow(rd, opt)
     try: tree = fl.run()

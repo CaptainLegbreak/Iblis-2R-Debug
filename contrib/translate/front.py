@@ -291,6 +291,7 @@ class Reader:
                 if n.op == 'ld' and n.sz == 8 and any(d > ad.d and z.op == 'ld' and z.sz == 8 and z.q > n.q for d, z in s.out.items()): n = N('first', 8, [n])   # worked out before the argument after it
                 s.out[ad.d] = n; return
             s.access(ad.d, op.size, 'store')
+            if i.operands[1].type == X.X86_OP_REG and i.reg_name(i.operands[1].reg) in ('rdi', 'rsi'): s.spill.add(e)   # a register put away while a struct is copied: no variable
         if not (ad.op == 'sl' and ad.d in s.held and s.pend is not None and s.R.get('rax') is s.pend and i.operands[1].type == X.X86_OP_REG and i.reg_name(i.operands[1].reg) in ('rcx', 'ecx', 'rdx', 'edx')): s.flush(i.address)   # put away while rax still has the call's result
         w = N('=', op.size, [N('ld', op.size, [ad], 'f' if fl else None), n])
         if n.op == 'ld' and ad.op != 'sl' and ad.op != 'g' and n.q < (min(z.q for z in s.walk(ad.a[-1])) if ad.op == 'at' and ad.a[0].op == 'sl' else (ad.a[0] if ad.op == 'at' else ad).q): w.d = 'copy'

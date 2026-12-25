@@ -18,5 +18,15 @@
   "distance": null,
   "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\143EB27E0\\candidate.cpp(86): error C2664: 'void *sub_00000001403A6390(void *,void *,unsigned __int64)': cannot convert argument 3 from 'void *' to 'unsigned __int64'",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "",
+  "released": "2026-12-25 19:05:08",
+  "compiles": 6,
+  "distance": null,
+  "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\143EB27E0\\candidate.cpp(86): error C2664: 'void *sub_00000001403A6390(void *,void *,unsigned __int64)': cannot convert argument 3 from 'void *' to 'unsigned __int64'",
+  "reason": "verifier (claude) could not reproduce the submission"
  }
 ]

@@ -167,6 +167,12 @@ Add to this file when something new explains more than one function. One lesson,
 ## What a difference of one or two instructions says (2026-12-25, measured with this compiler)
 
 - `goto L;` leaves **two** jumps to L; with an `else` behind it there are three. One jump alone is the end of a block.
+- **`goto` with a single jump means the file is C.** The C compiler makes one jump of it, C++ two. ICU, cJSON, vpx and the like: `// iblis: lang:c` on the first line. C also has no bool: `x == 0` used as a value is an
+  int (`mov dword [t], 1`), and `!p ? a : b` fills a temporary where `p == 0 ? a : b` doesn't. `python contrib/translate` tries it (`c`).
+- `p[i].x` works out the index first, `p->a[i]` loads the pointer first.
+- `mov dword [t], 1 / jmp / mov dword [t], 0`, then one byte of t read: an int made smaller, `c ? 1 : 0` into an unsigned char, or a plain bool. `(unsigned char)(a == b)` fills one byte.
+- A function pointer kept in a slot, then a small object filled in member by member, then `call [slot]` with its address: `p->f(x, Values{ a, b, c })`. The object by reference when it has more than 8 bytes, else by value.
+- `mov [t], rdi` between two parts of an address, before `rep movsb`: the compiler's own, no variable.
 - `if (a > (b = *p))`: the side that assigns is worked out first, so `a` is read after it (`cmp ecx, eax` with `a` in ecx).
 - `cmp [mem], eax` with a call's result in eax: the member is on the left, `p->x < f()`.
 - `find(begin(), end(), x) != end()` in C++17 works out `end()` on the right before it calls `find`: three slots, all the compiler's own.
