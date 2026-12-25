@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142D5A170",
+ "target": "UpdateDecals",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142D5A170"
+ ],
+ "imports": {},
+ "source_sha256": "85a9fe58773737c483429b9398fd278efd456e3ec37c469de353f46b8d734887",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 23:33:03",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
