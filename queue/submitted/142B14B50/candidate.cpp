@@ -1,0 +1,27 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+struct Object_142B14B50;
+struct Object_142B14B50_1;
+struct Object_142B14B50
+{
+    char _unk0x00[0x8];
+    void* p08;                          // 0x08
+    unsigned long long n10;             // 0x10
+    unsigned long long n18;             // 0x18
+};
+struct Object_142B14B50_1
+{
+    unsigned char n00;                  // 0x00
+};
+
+
+// 0x0000000142B14B50
+void sub_0000000142B14B50(Object_142B14B50* pArg1, unsigned char nArg2, unsigned long long nArg3)
+{
+    void* pLocal1;
+    while ((pLocal1 = (void*)nArg3, --nArg3, pLocal1) && pArg1->n10 - (long long)pArg1->p08 < pArg1->n18)
+    {
+        ((Object_142B14B50_1*)pArg1->n10)->n00 = nArg2;
+        ++pArg1->n10;
+    }
+}
