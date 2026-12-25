@@ -1,0 +1,53 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+struct Object_143354680;
+struct Object_143354760;
+struct Object_143354760_1;
+struct Object_143354760_2;
+struct Object_143354760_3;
+struct Object_143354760_4;
+struct Object_143354760
+{
+    char _unk0x00[0x10];
+    void* p10;                          // 0x10
+    char _unk0x18[0x8];
+    void* p20;                          // 0x20
+    char _unk0x28[0x20];
+    int n48;                            // 0x48
+};
+struct Object_143354760_1
+{
+    char _unk0x00[0x10];
+    Object_143354760* p10;              // 0x10
+    Object_143354760_2* p18;            // 0x18
+};
+struct Object_143354760_2
+{
+    char _unk0x00[0x100];
+    int n100;                           // 0x100
+};
+struct Object_143354760_3
+{
+    void* p00;                          // 0x00
+};
+struct Object_143354760_4
+{
+    void* p00;                          // 0x00
+};
+
+bool sub_0000000143354680(Object_143354680*, unsigned int);   // 0x0000000143354680
+
+// 0x0000000143354760
+bool sub_0000000143354760(Object_143354760_1* pArg1, unsigned int nArg2, Object_143354760_3* pArg3, Object_143354760_4* pArg4)
+{
+    if (!sub_0000000143354680((Object_143354680*)pArg1, nArg2))
+    {
+        return false;
+    }
+    void* pLocal1 = (char*)pArg1->p10->p10 + ((unsigned int)(pArg1->p10->n48 * pArg1->p18->n100));
+    pArg3->p00 = pLocal1;
+    void* pLocal2 = (char*)pArg1->p10->p20 + ((unsigned int)(pArg1->p10->n48 * pArg1->p18->n100));
+    pArg4->p00 = pLocal2;
+    pArg1->p10->n48 += nArg2;
+    return true;
+}
