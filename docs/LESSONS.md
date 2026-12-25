@@ -179,3 +179,7 @@ Add to this file when something new explains more than one function. One lesson,
 - `lea rax, [end]; mov r8, rax` and a constructor of std::initializer_list: `{ a, b, c }`.
 - A value stored to a slot from rcx, edx or xmm1 is one the compiler puts away itself; what the source assigns goes through rax or xmm0.
 - An array of more than four chars gets a stack cookie. Without a cookie it was smaller.
+- **A guard that does something at every return** (`lea rcx; call` before each `return`): `Guard tGuard = Callback(pObjectParam);` with declared constructors for both and a declared destructor; `Dismiss()` is a member. A value of a class
+  that a call returns through a hidden pointer reads `mov [slot], rax` after the call; a constructed argument passed by value has its address stored before the call instead (0x140F38710, 0x140F262D0).
+- **`rep stosb` on one member of a local** whose first member has its own constructor: the whole is an aggregate, `D2UnitFindStrc tFind = {};` (0x140EB38F0).
+- **`'BC_VERIFY: 0' with a message`** in the brief: the record's message is the literal with its quotes (`#message`) and the reporter is the one the brief shows in the lambda (0x140D833C0).
