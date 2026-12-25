@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001434036F0",
+ "target": "Appendable::appendCodePoint",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001434036F0"
+ ],
+ "imports": {},
+ "source_sha256": "9e3758c8f2d16d8bea7c9e38f10f786f6e5f8fb4187ab15a456bebdd55246ea3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:22:36",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

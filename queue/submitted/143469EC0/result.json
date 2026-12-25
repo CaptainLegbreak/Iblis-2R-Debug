@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143469EC0",
+ "target": "ures_getStringByIndex_58",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D$0CI::?$MaybeStackArray::?$MaybeStackArray, D$0CI::?$MaybeStackArray::~?$MaybeStackArray, D$0CI::?$MaybeStackArray::getCapacity, D$0CI::?$MaybeStackArray::getAlias, D$0CI::?$MaybeStackArray::getArrayLimit, D$0CI::?$MaybeStackArray::operator[], D$0CI::?$MaybeStackArray::operator[], D$0CI::?$MaybeStackArray::aliasInstead, D$0CI::?$MaybeStackArray::resize, D$0CI::?$MaybeStackArray::orphanOrClone, D$0CI::?$MaybeStackArray::releaseArray, D$0CI::?$MaybeStackArray::operator==, D$0CI::?$MaybeStackArray::operator!=, D$0CI::?$MaybeStackArray::?$MaybeStackArray, D$0CI::?$MaybeStackArray::operator="
+ ],
+ "functions_verified": [
+  "0x0000000143469EC0"
+ ],
+ "imports": {},
+ "source_sha256": "cecde9e2e95ac64a3b35fc1bb60d45fb39077c0aff0ef688b073b7550bf5c73a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:23:00",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

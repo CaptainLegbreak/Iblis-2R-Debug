@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001434736F0",
+ "target": "newUnicodeStringArray",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x000000014033B950",
+  "0x000000014033B9D0",
+  "0x000000014033D040",
+  "0x0000000140C5D540",
+  "0x0000000140C5D640",
+  "0x0000000140C5D660",
+  "0x0000000140C5FC70",
+  "0x0000000140C5FCE0",
+  "0x00000001433DD850",
+  "0x00000001434736F0"
+ ],
+ "imports": {},
+ "source_sha256": "b5f9328756d43e03e4836058043b8c4cee680f9faefcefcde60da6de7a3e4bf8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:23:00",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

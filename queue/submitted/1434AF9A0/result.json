@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001434AF9A0",
+ "target": "utrie_unserialize_58",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001434AF9A0"
+ ],
+ "imports": {},
+ "source_sha256": "d6f98f07075089b6dda2558f04273d90c97e56613cee4d5a9c423537696e3789",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:22:33",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

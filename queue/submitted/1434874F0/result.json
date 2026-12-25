@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001434874F0",
+ "target": "BMPSet::spanBack",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001434874F0",
+  "0x00000001434893A0"
+ ],
+ "imports": {},
+ "source_sha256": "00115cc6568cbc15ec85faed88a827d1e5a1b5df1fad15cb29320a0d19ce145d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:22:31",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

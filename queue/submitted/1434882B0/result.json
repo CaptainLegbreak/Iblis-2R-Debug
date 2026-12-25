@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001434882B0",
+ "target": "BMPSet::initBits",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001434882B0"
+ ],
+ "imports": {},
+ "source_sha256": "0fef4853fc508a1d4e8cdde17cf32e3ef664054d759625f85727baced2b39754",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:22:31",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
