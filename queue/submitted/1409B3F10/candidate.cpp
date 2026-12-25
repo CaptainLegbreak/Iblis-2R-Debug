@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct D2DataTablesStrc;
@@ -24,7 +25,7 @@ struct Object_1409B3F10
 };
 struct Object_1409B3F10_1
 {
-    long long _unk0x00[96];
+    void* _unk0x00[3];
 };
 struct Object_1409B3F10_3
 {
@@ -48,9 +49,15 @@ void sub_0000000140947C70(void*);   // 0x0000000140947C70
 void sub_00000001409B6450(void*, void*);   // 0x00000001409B6450
 void* sub_00000001409BC100(void*, unsigned char, void*, void*);   // 0x00000001409BC100
 void sub_00000001409C4A40(void*, void*);   // 0x00000001409C4A40
-void* sub_00000001409C4C20(void*, void*);   // 0x00000001409C4C20
+struct Class_1409B3F10_1409C4C20
+{
+    void* sub_00000001409C4C20(void*);   // 0x00000001409C4C20
+};
 void* sub_00000001409CC720(void*);   // 0x00000001409CC720
-void sub_00000001409CF290(void*, void*);   // 0x00000001409CF290
+struct Class_1409B3F10_1409CF290
+{
+    void sub_00000001409CF290(void*);   // 0x00000001409CF290
+};
 void sub_0000000140B3EEC0(unsigned char, Object_140B3EEC0_1*, void*);   // 0x0000000140B3EEC0
 extern "C" unsigned long long strlen(const char*);
 
@@ -100,8 +107,7 @@ void sub_00000001409B3F10(unsigned char nArg1, unsigned char nArg2)
     if (nArg2)
     {
         pLocal4 = (Object_1409B3F10_2*)sub_00000001409CC720(&pLocal1->n14B8);
-        void* pLocal7 = &pLocal1->n1920;
-        sub_00000001409CF290(pLocal7, (void*)((long long)sub_00000001404E9990(&pLocal1->n14B8) * 6));
+        ((Class_1409B3F10_1409CF290*)(&pLocal1->n1920))->sub_00000001409CF290((void*)((long long)sub_00000001404E9990(&pLocal1->n14B8) * 6));
         unsigned long long nLocal8 = 0;
         for (; (void*)nLocal8 < sub_00000001404E9990(&pLocal1->n14B8); ++nLocal8, pLocal4 = (Object_1409B3F10_2*)(&pLocal4->n1AC))
         {
@@ -110,8 +116,7 @@ void sub_00000001409B3F10(unsigned char nArg1, unsigned char nArg2)
             {
                 if (strlen((const char*)(&pLocal4->a40[nLocal9])) > 1)
                 {
-                    void* pLocal10 = &pLocal1->n1920;
-                    sub_0000000140B3EEC0(nArg1, (Object_140B3EEC0_1*)sub_00000001409C4C20(pLocal10, (void*)(nLocal8 * 6 + (unsigned long long)nLocal9)), &((Object_1409B3F10_4*)(&pLocal4->a40[nLocal9]))->n00);
+                    sub_0000000140B3EEC0(nArg1, (Object_140B3EEC0_1*)((Class_1409B3F10_1409C4C20*)(&pLocal1->n1920))->sub_00000001409C4C20((void*)(nLocal8 * 6 + (unsigned long long)nLocal9)), &((Object_1409B3F10_4*)(&pLocal4->a40[nLocal9]))->n00);
                 }
             }
         }
