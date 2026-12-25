@@ -1,0 +1,11 @@
+{
+ "va": "0x000000014559F400",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 00:48:52Z",
+ "batch": "2d-cx7a-20261224164852",
+ "size": 407,
+ "name": "classic::protocol::v1::lobby::LobbyInfo::ByteSize",
+ "file": "Source/Generated/pb_rpc_external/rpc_external/v1/lobby.pb.cc",
+ "via": "va"
+}
