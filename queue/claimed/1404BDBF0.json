@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001404BDBF0",
+ "chat": "2d-8osc",
+ "contributor": "8osc",
+ "claimed": "2026-12-25 09:29:26Z",
+ "batch": "2d-8osc-20261225012926",
+ "size": 226,
+ "name": "NPCMENU_NpcMessageCallback",
+ "file": "Source/D2Client/UI/npcmenu.cpp",
+ "via": "va"
+}
