@@ -1,5 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
+struct Object_1434539D0;
 struct Object_14534E5E0;
 struct Object_14534EA10;
 struct Object_14534F4F0;
@@ -30,7 +31,7 @@ struct Object_14534F4F0_4
 };
 
 int sub_0000000143406590(unsigned char*, int, int, int*);   // 0x0000000143406590
-int sub_00000001434539D0(void*, void*, int, void*);   // 0x00000001434539D0
+int sub_00000001434539D0(void*, void*, int, Object_1434539D0*);   // 0x00000001434539D0
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 extern "C" unsigned long long strlen(const char*);
 extern "C" int strcmp(const char*, const char*);
@@ -53,7 +54,7 @@ int sub_000000014534F4F0(void* pArg1, void* pArg2, int nArg3, char nArg4, Object
         return 0;
     }
     Object_14534F4F0_1 tLocal4;
-    int nLocal3 = sub_00000001434539D0(pArg1, &tLocal4, 157, &nLocal1);
+    int nLocal3 = sub_00000001434539D0(pArg1, &tLocal4, 157, (Object_1434539D0*)(&nLocal1));
     if (nLocal1 > 0 || nLocal1 == -124)
     {
         if (nArg4)
