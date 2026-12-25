@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000143C26A40",
+ "chat": "2d-mr5v",
+ "contributor": "Mars",
+ "claimed": "2026-12-25 00:35:33Z",
+ "batch": "2d-mr5v-20261225003533",
+ "size": 375,
+ "name": "Blizzard::Telemetry::Fenway::Client::UserData::SerializeWithCachedSizesToArray",
+ "file": "",
+ "via": "va"
+}
