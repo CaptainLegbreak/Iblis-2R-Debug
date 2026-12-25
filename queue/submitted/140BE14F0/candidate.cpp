@@ -18,7 +18,7 @@ typedef void (*STATLISTCALLBACK)(D2GameStrc*, UNIT*, UNIT*, int, int, int);
 void sub_00000001409F3DB0(UNIT* pUnit, int nUnitGUID);   // 0x00000001409F3DB0
 void sub_00000001409F47E0(UNIT* pUnit, int bSet);   // 0x00000001409F47E0
 void sub_00000001409F4720(UNIT* pUnit, int bSet);   // 0x00000001409F4720
-void sub_00000001409F4780(UNIT* pUnit, int bSet);   // 0x00000001409F4780
+void UNITS_SetUnitFlag04(UNIT* pUnit, int bSet);   // 0x00000001409F4780
 void INVENTORY_AllocInventory(UNIT* pUnit);   // 0x0000000140A6A5A0
 void SKILLS_AllocSkillList(UNIT* pUnit);   // 0x00000001409F5DC0
 void SKILLS_InitSkillList(UNIT* pUnit);   // 0x00000001409D4710
@@ -26,7 +26,7 @@ void STATLIST_AllocStatListEx(UNIT* pUnit, unsigned char nFlags, STATLISTCALLBAC
 void D2GAME_ITEMMODE_ServerStatlistCallback(D2GameStrc* pGame, UNIT* pUnit, UNIT* pItem, int nStat, int nOldValue, int nNewValue);   // 0x0000000140C61690
 void UNITS_AllocPlayerData(UNIT* pUnit);   // 0x00000001409FC160
 D2PlayerDataStrc* UNITS_GetPlayerData(UNIT* pUnit);   // 0x00000001409F37A0
-D2PlayerIntroStrc* PLRINTRO_Create(D2GameStrc* pGame);
+D2PlayerIntroStrc* PLRINTRO_Create(D2GameStrc* pGame);   // 0x0000000140e08e70
 void SUNIT_InitClientInPlayerData(UNIT* pUnit, int a2);   // 0x0000000140C99860
 void D2GAME_DeleteTimersOnUnit(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C94D70
 void PLAYERPETS_AllocPetList(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140D76740
@@ -54,7 +54,7 @@ void PLAYER_Create(D2GameStrc* pGame, UNIT* hUnit, int nPlayerGUID)
     sub_00000001409F3DB0(hUnit, nPlayerGUID);
     sub_00000001409F47E0(hUnit, 1);
     sub_00000001409F4720(hUnit, 1);
-    sub_00000001409F4780(hUnit, 1);
+    UNITS_SetUnitFlag04(hUnit, 1);
 
     INVENTORY_AllocInventory(hUnit);
 
