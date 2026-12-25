@@ -17,18 +17,18 @@ from run import Bail, BASE
 import common, match
 from multiprocessing import Pool
 OLD = [{'frame': 0}, {'frame': 0, 'pad': 8}, {'frame': 0, 'fold': 'all'}, {'frame': 0, 'std17': 1}, {'frame': 0, 'grow': 1}, {'frame': 0, 'ref': 4}, {'frame': 0, 'ref': 1}, {'frame': 0, 'guard': 1}]
-VAR = [{}, {'pad': 8}, {'fold': 'args'}, {'fold': 'all'}, {'std17': 1}, {'std17': 1,'fold': 'all'}, {'std17': 1,'fold': 'args'}, {'fold': 'all','pad': 8}, {'compound': 0}, {'elem': 1}, {'grow': 1}, {'std17': 1,'pad': 8}, {'ref': 4}, {'ref': 1}, {'guard': 1}, {'blob': 1}, {'blob': 1,'fold': 'all'}] + OLD
+VAR = [{}, {'fold': 'args'}, {'fold': 'all'}, {'std17': 1}, {'std17': 1, 'fold': 'all'}, {'std17': 1, 'fold': 'args'}, {'compound': 0}, {'elem': 1}, {'blob': 1}, {'blob': 1, 'fold': 'all'}] + OLD
 
 
 class Late(Exception): pass
 def _late(*a): raise Late()
 
 
-def variants(v):
-    """(VA, [sources that differ], why none)"""
-    r, why = [], None
+def variants(a):
+    """(VA, [sources that differ], why none): the plain one first, the others only for what it didn't solve"""
+    v, L, r = a; r, why = list(r), None
     if hasattr(signal, 'SIGALRM'): signal.signal(signal.SIGALRM, _late)
-    for o in VAR:
+    for o in L:
         try:
             if hasattr(signal, 'SIGALRM'): signal.alarm(20)
             t = run.translate(int(v, 16) - BASE, **o)
@@ -85,16 +85,21 @@ def judge(a):
 
 def solve(vas, jobs):
     """{VA: source} of the equal ones, and {VA: why not}"""
-    with Pool(jobs) as p: T = {v: (r, w) for v, r, w in p.imap_unordered(variants, vas, chunksize=4)}
-    good, why = {}, {v: w for v, (r, w) in T.items() if not r}
-    for n in range(len(VAR)):
-        L = [(v, r[n]) for v, (r, w) in T.items() if v not in good and len(r) > n]
+    T, good, why, done = {}, {}, {}, set()
+    for part in (VAR[:1], VAR[1:]):
+        L = [(v, part, T[v][0] if v in T else []) for v in vas if v not in good and (v not in T or T[v][0])]
         if not L: break
-        with Pool(jobs, fast) as p:
-            for r in p.imap_unordered(judge, [(i, L[i:i + 30]) for i in range(0, len(L), 30)]):
-                for v, (st, pr) in r.items():
-                    if st == 'EQUAL': good[v] = T[v][0][n]
-                    elif v not in why or st == 'INCONSISTENT': why[v] = st + ' ' + pr
+        with Pool(jobs) as p: T.update({v: (r, w) for v, r, w in p.imap_unordered(variants, L, chunksize=4)})
+        why.update({v: w for v, (r, w) in T.items() if not r})
+        for n in range(len(VAR)):
+            L = [(v, r[n]) for v, (r, w) in T.items() if v not in good and len(r) > n and (v, n) not in done]
+            if not L: continue
+            done |= {(v, n) for v, t in L}
+            with Pool(jobs, fast) as p:
+                for r in p.imap_unordered(judge, [(i, L[i:i + 30]) for i in range(0, len(L), 30)]):
+                    for v, (st, pr) in r.items():
+                        if st == 'EQUAL': good[v] = T[v][0][n]
+                        elif v not in why or st == 'INCONSISTENT': why[v] = st + ' ' + pr
     return good, {v: w for v, w in why.items() if v not in good}, {v: r[0] for v, (r, w) in T.items() if r}
 
 

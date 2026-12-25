@@ -33,6 +33,9 @@ a way you can name: a missing local, another type, a helper written into the cal
    agent starts from your closest source and your reason, so be exact.
 6. Hold nothing back at the end: submit or release everything before the session ends. A claim goes stale after 8 hours.
 
+**Let the translator go first.** `python contrib/translate --grind --chat <id>` writes the C++ of open functions straight from their code, claims only the ones that come out equal, and submits
+them: about half of what is open, 200 every few minutes. Any number of chats can run it. `python contrib/translate <VA>` gives a start for one function. Work by hand on what it leaves, with real names.
+
 Hand in whole batches (`submit.py <VA> <VA> ...`, `release.py --batch <file>`): every command is one commit and one push.
 
 ## What the queue hands out first
