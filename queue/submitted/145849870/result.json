@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145849870",
+ "target": "classic::protocol::local::v1::player::GameInfo::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145849870",
+  "0x000000014584C4D0",
+  "0x000000014584C9C0"
+ ],
+ "imports": {},
+ "source_sha256": "1722b155e9bc5e07fc5453b52275f0706e02f396f5e56636929ad121be2e6dbd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:13:26",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
