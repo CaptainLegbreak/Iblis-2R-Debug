@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144F8FAF0",
+ "target": "compile_backtrackingpath",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144F6A590",
+  "0x0000000144F6D520",
+  "0x0000000144F79500",
+  "0x0000000144F79550",
+  "0x0000000144F798D0",
+  "0x0000000144F8FAF0",
+  "0x0000000144F9DC80"
+ ],
+ "imports": {},
+ "source_sha256": "07a034c05318b45cdd2dd0929f06915cf43d03813e5e5cb2f9e9e873c82e7fbc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 16:13:23",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "sljit_alloc_memory+0x52: sub_0000000144F79550 is marked 0x144f79550 but the original uses 0x144f6e740",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141282EB0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: sljit_alloc_memory+0x52: sub_0000000144F79550 is marked 0x144f79550 but the original uses 0x144f6e740"
+  }
+ ]
+}

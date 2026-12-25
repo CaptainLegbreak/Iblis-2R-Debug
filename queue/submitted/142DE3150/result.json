@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142DE3150",
+ "target": "Object_1407720B0::~Object_1407720B0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142DE3150"
+ ],
+ "imports": {},
+ "source_sha256": "f475938ff881ce349540f7829ce983ea88b27f0c21800329eb21f10f35acfd43",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 16:09:27",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Object_1407720B0::~Object_1407720B0+0x16: SlotArray_1407720B0::~SlotArray_1407720B0 is marked 0x142309870 but the original uses 0x141af5ba0",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1407720B0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Object_1407720B0::~Object_1407720B0+0x16: SlotArray_1407720B0::~SlotArray_1407720B0 is marked 0x142309870 but the original uses 0x141af5ba0"
+  }
+ ]
+}

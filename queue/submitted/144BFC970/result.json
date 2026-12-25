@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144BFC970",
+ "target": "Identity::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144BFC970"
+ ],
+ "imports": {},
+ "source_sha256": "fcfa6bb4f7f16488793311a025b088f44b57a9b6739454ecfd00f516a64dd82f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 16:09:28",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "target: bgs::protocol::Identity::Clear is marked 0x143bcd5e0 but the original uses 0x144bfc970",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141141630: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: target: bgs::protocol::Identity::Clear is marked 0x143bcd5e0 but the original uses 0x144bfc970"
+  }
+ ]
+}
