@@ -44,6 +44,7 @@ void* sub_0000000143C62DC0(Object_143C62DC0*, void*);   // 0x0000000143C62DC0
 void* sub_0000000145057890();   // 0x0000000145057890
 bool sub_0000000145057AD0(int, int);   // 0x0000000145057AD0
 void sub_0000000145072610(void*, void*, void*, float, int, void*);   // 0x0000000145072610
+// iblis: differs its verified name or types are not declared in this unit
 void* sub_000000014509C6E0(void*, void*, sub_00000001403353E0_Arg);   // 0x000000014509C6E0
 // iblis: differs the caller makes a copy of the object: it is passed by value
 void* sub_000000014509F890(void*);   // 0x000000014509F890
