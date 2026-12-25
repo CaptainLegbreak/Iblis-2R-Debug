@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BF6530",
+ "target": "SKILLS_HasManaOrChargesForUsedSkill",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BF6530",
+  "0x0000000140C03710"
+ ],
+ "imports": {},
+ "source_sha256": "b793a8ee5737765e6ddd3d8964874f755e484b378824579a847435d04820e121",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:54:08",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

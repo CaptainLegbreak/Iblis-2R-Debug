@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E44E90",
+ "target": "SKILLS_ApplyLeapAttackDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E44E90",
+  "0x0000000140E47240"
+ ],
+ "imports": {},
+ "source_sha256": "b6653f64fda77c4d3c27783b49d170e855dd87a87d3f43377241d3f849f6d6d7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:54:35",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
