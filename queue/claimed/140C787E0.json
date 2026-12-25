@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140C787E0",
+ "chat": "2d-c104",
+ "contributor": "claude",
+ "claimed": "2026-12-25 10:14:26Z",
+ "batch": "2d-c104-20261225101426",
+ "size": 127,
+ "name": "D2GAME_PACKETS_SendPacket0x27",
+ "file": "Source/D2Game/Game/SCmd.cpp",
+ "via": "va"
+}
