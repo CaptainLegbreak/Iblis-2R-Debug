@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:52:11Z",
+  "released": "2026-12-25 04:54:29Z",
+  "reason": "bytes equal, INCONSISTENT only for its name: protobuf_RegisterTypes is file-local in every generated .pb.cc, and 12 verified functions already have that name (their batch went in together). It cannot be defined under a qualified name (C2251). work: the text of Source/Proto/client_game_closed.pb.cc.",
+  "compiles": 2,
+  "distance": 0,
+  "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\143BCA980\\candidate.cpp(48): error C2251: namespace 'Blizzard::Telemetry::Fenway::Client' does not have a member 'protobuf_RegisterTypes' - Did you mean 'Blizzard::Telemetry::Fenway::Client::`anonymous-namespace'::protobuf_RegisterTypes'?",
+  "best": true
+ }
+]
