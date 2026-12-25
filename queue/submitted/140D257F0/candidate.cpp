@@ -1,0 +1,84 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+typedef bool (*Fn_140D257F0)(void*, void*);
+struct Buffer;
+struct D2ClientStrc;
+struct D2PlayerDataStrc;
+struct Object_140D257F0;
+struct Object_140D257F0_1;
+struct Object_140D257F0_2;
+struct Object_140D257F0_3;
+struct UNIT;
+#pragma pack(push, 1)
+struct Object_140D257F0_3
+{
+    char _unk0x00[0x9];
+    int n09;                                // 0x09
+};
+#pragma pack(pop)
+struct Object_140D257F0_2
+{
+    Object_140D257F0_1** p00;               // 0x00
+    UNIT** p08;                             // 0x08
+    UNIT** p10;                             // 0x10
+    Object_140D257F0_3* p18;                // 0x18
+};
+struct Object_140D257F0_1
+{
+    char _unk0x00[0x1AAB0];
+    unsigned char n1AAB0;                   // 0x1AAB0
+};
+struct Object_140D257F0
+{
+    char _unk0x00[0x50];
+    Fn_140D257F0 p50;                       // 0x50
+};
+struct Buffer
+{
+    char _unk0x00[0x28];
+};
+struct D2ClientStrc
+{
+    char _unk0x00[0x7C];
+    int n7C;                                // 0x7C
+    unsigned char an80[1];                  // 0x80
+};
+
+void* sub_0000000140335370(void*);   // 0x0000000140335370
+void sub_00000001403353E0(void*, void const*, unsigned long long);   // 0x00000001403353E0
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
+void FreeBuffer(Buffer&);   // 0x0000000140335510
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
+void* sub_0000000140BA3EF0(void*);   // 0x0000000140BA3EF0
+D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
+void LOGMANAGER_LogWritePrefixedLine(char const*, char const*, ...);   // 0x0000000141962FC0
+
+// 0x0000000140D257F0
+int sub_0000000140D257F0(Object_140D257F0_2* pArg1)
+{
+    Object_140D257F0** pLocal1 = (Object_140D257F0**)sub_0000000140BA3EF0(&(*pArg1->p00)->n1AAB0);
+    Fn_140D257F0 pLocal2 = (*pLocal1)->p50;
+    Buffer tLocal3;
+    unsigned char nLocal4;
+    sub_00000001403353E0(&tLocal3, (void const*)"3101174B-4F18-4934-ADC7-45B6B19D5903", (unsigned long long)sub_0000000140335370(&nLocal4));
+    bool bLocal5 = pLocal2(pLocal1, &tLocal3);
+    FreeBuffer(tLocal3);
+    if (bLocal5)
+    {
+        int nLocal6 = pArg1->p18->n09;
+        int nLocal7;
+        if (*pArg1->p10)
+            nLocal7 = UnitGetIdEx(*pArg1->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1BD4);
+        else
+            nLocal7 = -1;
+        int nLocal8 = UnitGetClient(*pArg1->p08)->an80[3];
+        int nLocal9 = UnitGetClient(*pArg1->p08)->an80[2];
+        int nLocal10 = UnitGetClient(*pArg1->p08)->an80[1];
+        int nLocal11 = UnitGetClient(*pArg1->p08)->an80[0];
+        D2PlayerDataStrc* pLocal12 = UnitGetPlayerInfo(*pArg1->p08);
+        int nLocal13 = UnitGetClient(*pArg1->p08)->n7C;
+        LOGMANAGER_LogWritePrefixedLine((char const*)"MSGC", (char const*)"\t3101174B-4F18-4934-ADC7-45B6B19D5903\tAccountCreated: %u\tCharacter: %s\tAddress: %u.%u.%u.%u\tAttempted sWeapoSwap with invalid lArm2. Equipped: 0x%08X, Supplied: 0x%08X.", nLocal13, pLocal12, nLocal11, nLocal10, nLocal9, nLocal8, nLocal7, nLocal6);
+    }
+    return 1;
+}
