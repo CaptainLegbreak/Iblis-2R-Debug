@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415DAC90",
+ "target": "sub_00000001415DAC90",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415DAC90"
+ ],
+ "imports": {},
+ "source_sha256": "a11558da540bf65dee17eb77ecfead947b4ce23e0864bbd6d2230f0fec05e640",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:37:46",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
