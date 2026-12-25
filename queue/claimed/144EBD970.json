@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000144EBD970",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 01:19:50Z",
+ "batch": "2d-cx7a-20261224171950",
+ "size": 509,
+ "name": "sub_0000000144EBD970",
+ "file": "Source/Packages/bgs-sdk/src/low/pb/client/voice_types.pb.cc",
+ "via": "va"
+}
