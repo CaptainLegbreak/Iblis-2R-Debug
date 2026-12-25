@@ -1,0 +1,26 @@
+// iblis: std:c++17
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Arg_140383FB0;
+struct Arg_140383FB0
+{
+    Arg_140383FB0(void*, void*);   // 0x0000000140383FB0
+    Arg_140383FB0(const Arg_140383FB0&);
+    char _unk0x00[0x118];
+};
+
+void* sub_0000000140335370(void*);   // 0x0000000140335370
+float sub_000000014036A8A0(Arg_140383FB0);   // 0x000000014036A8A0
+void sub_00000001407567D0(int, unsigned char);   // 0x00000001407567D0
+
+// 0x00000001407F6DA0
+float sub_00000001407F6DA0(int* pArg1)
+{
+    sub_00000001407567D0(*pArg1, 0);
+    unsigned char nLocal1;
+    sub_000000014036A8A0(Arg_140383FB0((void*)"god 0", sub_0000000140335370(&nLocal1)));
+    unsigned char nLocal2;
+    sub_000000014036A8A0(Arg_140383FB0((void*)"monster player 0", sub_0000000140335370(&nLocal2)));
+    unsigned char nLocal3;
+    return sub_000000014036A8A0(Arg_140383FB0((void*)"killmonster", sub_0000000140335370(&nLocal3)));
+}
