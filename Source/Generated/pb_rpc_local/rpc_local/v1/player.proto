@@ -1,0 +1,35 @@
+// Written back from the program: its lite messages carry no descriptor, so the numbers, types, labels, order and package are
+// what its parsers and writers do, and the field names (and the enums' values' names) are ours. The messages' and enums' names are Blizzard's.
+package classic.protocol.local.v1.player;
+
+option optimize_for = LITE_RUNTIME;
+
+message Attribute {
+  required string field1 = 1;
+  required string field2 = 2;
+}
+
+message Attributes {
+  repeated .classic.protocol.local.v1.player.Attribute field1 = 1;
+}
+
+message PlayerInfo {
+  required string field1 = 1;
+  repeated .classic.protocol.local.v1.player.Attribute field3 = 3;
+}
+
+message LobbyInfo {
+  required uint32 field1 = 1;
+  required uint32 field2 = 2;
+  required string field3 = 3;
+  optional bool field4 = 4;
+  optional string field5 = 5;
+  repeated .classic.protocol.local.v1.player.PlayerInfo field6 = 6;
+  repeated .classic.protocol.local.v1.player.Attribute field7 = 7;
+}
+
+message GameInfo {
+  required string field1 = 1;
+  repeated .classic.protocol.local.v1.player.PlayerInfo field2 = 2;
+  repeated .classic.protocol.local.v1.player.Attribute field3 = 3;
+}

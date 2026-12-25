@@ -1,292 +1,6625 @@
-// Source/Generated/pb_rpc_external/rpc_external/v1/game_management.pb.cc
-// D2R 91923 Debug - 96 functions, 44,824 bytes
-//
-// STATUS: stub - addresses and sizes only, no reconstruction yet
-
-// 0x00000001453FCE10
-// sub_00000001453FCE10 - 1898 bytes
-
-// 0x00000001453FDE40
-// sub_00000001453FDE40 - 360 bytes
-
-// 0x00000001453FDFB0
-// sub_00000001453FDFB0 - 176 bytes
-
-// 0x00000001453FE3C0
-// sub_00000001453FE3C0 - 84 bytes
-
-// 0x00000001453FE420
-// sub_00000001453FE420 - 159 bytes
-
-// 0x00000001453FE820
-// sub_00000001453FE820 - 359 bytes
-
-// 0x00000001453FE990
-// sub_00000001453FE990 - 141 bytes
-
-// 0x00000001453FEA40
-// classic::protocol::external::v1::game_management::GameSiteLatency::ByteSize - 191 bytes
-
-// 0x00000001453FED90
-// sub_00000001453FED90 - 82 bytes
-
-// 0x00000001453FEEC0
-// sub_00000001453FEEC0 - 105 bytes
-
-// 0x00000001453FEF30
-// sub_00000001453FEF30 - 100 bytes
-
-// 0x00000001453FEFA0
-// sub_00000001453FEFA0 - 125 bytes
-
-// 0x00000001453FF060
-// sub_00000001453FF060 - 510 bytes
-
-// 0x00000001453FF340
-// sub_00000001453FF340 - 870 bytes
-
-// 0x00000001453FF6B0
-// sub_00000001453FF6B0 - 502 bytes
-
-// 0x00000001453FF8C0
-// sub_00000001453FF8C0 - 768 bytes
-
-// 0x00000001453FFBD0
-// sub_00000001453FFBD0 - 1496 bytes
-
-// 0x00000001454001B0
-// sub_00000001454001B0 - 670 bytes
-
-// 0x0000000145400460
-// sub_0000000145400460 - 204 bytes
-
-// 0x0000000145400540
-// sub_0000000145400540 - 408 bytes
-
-// 0x0000000145400A50
-// sub_0000000145400A50 - 411 bytes
-
-// 0x0000000145400C00
-// sub_0000000145400C00 - 187 bytes
-
-// 0x0000000145400DE0
-// sub_0000000145400DE0 - 535 bytes
-
-// 0x00000001454010E0
-// sub_00000001454010E0 - 94 bytes
-
-// 0x0000000145401360
-// sub_0000000145401360 - 377 bytes
-
-// 0x00000001454015B0
-// sub_00000001454015B0 - 734 bytes
-
-// 0x00000001454018A0
-// sub_00000001454018A0 - 312 bytes
-
-// 0x00000001454019F0
-// classic::protocol::external::v1::game_management::GameJoinRequest::ByteSize - 511 bytes
-
-// 0x0000000145401C00
-// sub_0000000145401C00 - 1164 bytes
-
-// 0x00000001454020A0
-// sub_00000001454020A0 - 486 bytes
-
-// 0x0000000145402290
-// sub_0000000145402290 - 165 bytes
-
-// 0x0000000145402340
-// sub_0000000145402340 - 228 bytes
-
-// 0x00000001454025E0
-// sub_00000001454025E0 - 455 bytes
-
-// 0x0000000145402880
-// sub_0000000145402880 - 882 bytes
-
-// 0x0000000145402C00
-// sub_0000000145402C00 - 488 bytes
-
-// 0x0000000145402E00
-// sub_0000000145402E00 - 653 bytes
-
-// 0x00000001454030A0
-// sub_00000001454030A0 - 1460 bytes
-
-// 0x0000000145403660
-// sub_0000000145403660 - 618 bytes
-
-// 0x00000001454038D0
-// sub_00000001454038D0 - 202 bytes
-
-// 0x00000001454039A0
-// sub_00000001454039A0 - 297 bytes
-
-// 0x0000000145403B40
-// sub_0000000145403B40 - 107 bytes
-
-// 0x0000000145403BC0
-// sub_0000000145403BC0 - 102 bytes
-
-// 0x0000000145403C30
-// sub_0000000145403C30 - 127 bytes
-
-// 0x0000000145403CF0
-// sub_0000000145403CF0 - 484 bytes
-
-// 0x0000000145403FB0
-// sub_0000000145403FB0 - 868 bytes
-
-// 0x0000000145404320
-// sub_0000000145404320 - 410 bytes
-
-// 0x00000001454044D0
-// classic::protocol::external::v1::game_management::GameListRequest::ByteSize - 773 bytes
-
-// 0x00000001454047E0
-// sub_00000001454047E0 - 1580 bytes
-
-// 0x0000000145404E20
-// sub_0000000145404E20 - 667 bytes
-
-// 0x00000001454050D0
-// sub_00000001454050D0 - 181 bytes
-
-// 0x0000000145405190
-// sub_0000000145405190 - 159 bytes
-
-// 0x00000001454053F0
-// sub_00000001454053F0 - 486 bytes
-
-// 0x00000001454056B0
-// sub_00000001454056B0 - 931 bytes
-
-// 0x0000000145405A60
-// sub_0000000145405A60 - 418 bytes
-
-// 0x0000000145405C20
-// classic::protocol::external::v1::game_management::GameListInfo::ByteSize - 719 bytes
-
-// 0x0000000145405F00
-// sub_0000000145405F00 - 1564 bytes
-
-// 0x0000000145406530
-// sub_0000000145406530 - 663 bytes
-
-// 0x00000001454067D0
-// sub_00000001454067D0 - 222 bytes
-
-// 0x00000001454068C0
-// sub_00000001454068C0 - 297 bytes
-
-// 0x0000000145406D60
-// sub_0000000145406D60 - 274 bytes
-
-// 0x0000000145406F90
-// sub_0000000145406F90 - 349 bytes
-
-// 0x0000000145407100
-// sub_0000000145407100 - 154 bytes
-
-// 0x0000000145407530
-// sub_0000000145407530 - 311 bytes
-
-// 0x0000000145407670
-// sub_0000000145407670 - 104 bytes
-
-// 0x0000000145407BD0
-// sub_0000000145407BD0 - 299 bytes
-
-// 0x0000000145407DE0
-// sub_0000000145407DE0 - 557 bytes
-
-// 0x0000000145408020
-// sub_0000000145408020 - 187 bytes
-
-// 0x0000000145408100
-// classic::protocol::external::v1::game_management::GameDetailPlayer::ByteSize - 381 bytes
-
-// 0x0000000145408290
-// sub_0000000145408290 - 880 bytes
-
-// 0x0000000145408610
-// sub_0000000145408610 - 351 bytes
-
-// 0x0000000145408780
-// sub_0000000145408780 - 132 bytes
-
-// 0x00000001454088E0
-// sub_00000001454088E0 - 88 bytes
-
-// 0x0000000145408940
-// sub_0000000145408940 - 83 bytes
-
-// 0x00000001454089A0
-// sub_00000001454089A0 - 108 bytes
-
-// 0x0000000145408A50
-// sub_0000000145408A50 - 387 bytes
-
-// 0x0000000145408CB0
-// sub_0000000145408CB0 - 695 bytes
-
-// 0x0000000145408F70
-// sub_0000000145408F70 - 374 bytes
-
-// 0x0000000145409100
-// classic::protocol::external::v1::game_management::GameDetailResponse::ByteSize - 567 bytes
-
-// 0x0000000145409340
-// sub_0000000145409340 - 1180 bytes
-
-// 0x00000001454097F0
-// sub_00000001454097F0 - 509 bytes
-
-// 0x0000000145409A00
-// sub_0000000145409A00 - 158 bytes
-
-// 0x0000000145409AB0
-// sub_0000000145409AB0 - 228 bytes
-
-// 0x0000000145409E90
-// sub_0000000145409E90 - 232 bytes
-
-// 0x000000014540A4F0
-// sub_000000014540A4F0 - 310 bytes
-
-// 0x000000014540AB70
-// sub_000000014540AB70 - 439 bytes
-
-// 0x000000014540AE00
-// sub_000000014540AE00 - 820 bytes
-
-// 0x000000014540B140
-// sub_000000014540B140 - 326 bytes
-
-// 0x000000014540B2A0
-// classic::protocol::external::v1::game_management::GameMatchmakeRequest::ByteSize - 685 bytes
-
-// 0x000000014540B560
-// sub_000000014540B560 - 1412 bytes
-
-// 0x000000014540BAF0
-// sub_000000014540BAF0 - 596 bytes
-
-// 0x000000014540BD50
-// sub_000000014540BD50 - 179 bytes
-
-// 0x000000014540BE10
-// sub_000000014540BE10 - 90 bytes
-
-// 0x000000014540C1A0
-// sub_000000014540C1A0 - 333 bytes
-
-// 0x000000014540C380
-// classic::protocol::external::v1::game_management::GameMatchmakeResponse::ByteSize - 145 bytes
-
-// 0x000000014540CA30
-// sub_000000014540CA30 - 360 bytes
-
-// 0x000000014540D480
-// sub_000000014540D480 - 316 bytes
+// Generated by the protocol buffer compiler.  DO NOT EDIT!
+// source: rpc_external/v1/game_management.proto
+
+#define INTERNAL_SUPPRESS_PROTOBUF_FIELD_DEPRECATION
+#include "rpc_external/v1/game_management.pb.h"
+
+#include <algorithm>
+
+#include "google/protobuf/stubs/common.h"
+#include "google/protobuf/stubs/once.h"
+#include "google/protobuf/io/coded_stream.h"
+#include "google/protobuf/wire_format_lite_inl.h"
+#include "google/protobuf/io/zero_copy_stream_impl_lite.h"
+// @@protoc_insertion_point(includes)
+
+namespace classic {
+namespace protocol {
+namespace external {
+namespace v1 {
+namespace game_management {
+
+void protobuf_ShutdownFile_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto() {
+  delete GameAttribute::default_instance_;
+  delete GameSiteLatency::default_instance_;
+  delete GameCreateRequest::default_instance_;
+  delete GameCreateResponse::default_instance_;
+  delete GameJoinRequest::default_instance_;
+  delete GameJoinResponse::default_instance_;
+  delete GameListRequest::default_instance_;
+  delete GameListInfo::default_instance_;
+  delete GameListResponse::default_instance_;
+  delete GameDetailRequest::default_instance_;
+  delete GameDetailPlayer::default_instance_;
+  delete GameDetailResponse::default_instance_;
+  delete GameCreateQueueTimeRequest::default_instance_;
+  delete GameCreateQueueTimeResponse::default_instance_;
+  delete GameMatchmakeRequest::default_instance_;
+  delete GameMatchmakeResponse::default_instance_;
+  delete PingTargetRecord::default_instance_;
+  delete GameSitePingListResponse::default_instance_;
+}
+
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+void protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto_impl() {
+  GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+#else
+void protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto() {
+  static bool already_here = false;
+  if (already_here) return;
+  already_here = true;
+  GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
+  GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
+  GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+#endif
+  ::classic::protocol::protobuf_AddDesc_rpc_5fexternal_2fheader_2eproto();
+  GameAttribute::default_instance_ = new GameAttribute();
+  GameSiteLatency::default_instance_ = new GameSiteLatency();
+  GameCreateRequest::default_instance_ = new GameCreateRequest();
+  GameCreateResponse::default_instance_ = new GameCreateResponse();
+  GameJoinRequest::default_instance_ = new GameJoinRequest();
+  GameJoinResponse::default_instance_ = new GameJoinResponse();
+  GameListRequest::default_instance_ = new GameListRequest();
+  GameListInfo::default_instance_ = new GameListInfo();
+  GameListResponse::default_instance_ = new GameListResponse();
+  GameDetailRequest::default_instance_ = new GameDetailRequest();
+  GameDetailPlayer::default_instance_ = new GameDetailPlayer();
+  GameDetailResponse::default_instance_ = new GameDetailResponse();
+  GameCreateQueueTimeRequest::default_instance_ = new GameCreateQueueTimeRequest();
+  GameCreateQueueTimeResponse::default_instance_ = new GameCreateQueueTimeResponse();
+  GameMatchmakeRequest::default_instance_ = new GameMatchmakeRequest();
+  GameMatchmakeResponse::default_instance_ = new GameMatchmakeResponse();
+  PingTargetRecord::default_instance_ = new PingTargetRecord();
+  GameSitePingListResponse::default_instance_ = new GameSitePingListResponse();
+  GameAttribute::default_instance_->InitAsDefaultInstance();
+  GameSiteLatency::default_instance_->InitAsDefaultInstance();
+  GameCreateRequest::default_instance_->InitAsDefaultInstance();
+  GameCreateResponse::default_instance_->InitAsDefaultInstance();
+  GameJoinRequest::default_instance_->InitAsDefaultInstance();
+  GameJoinResponse::default_instance_->InitAsDefaultInstance();
+  GameListRequest::default_instance_->InitAsDefaultInstance();
+  GameListInfo::default_instance_->InitAsDefaultInstance();
+  GameListResponse::default_instance_->InitAsDefaultInstance();
+  GameDetailRequest::default_instance_->InitAsDefaultInstance();
+  GameDetailPlayer::default_instance_->InitAsDefaultInstance();
+  GameDetailResponse::default_instance_->InitAsDefaultInstance();
+  GameCreateQueueTimeRequest::default_instance_->InitAsDefaultInstance();
+  GameCreateQueueTimeResponse::default_instance_->InitAsDefaultInstance();
+  GameMatchmakeRequest::default_instance_->InitAsDefaultInstance();
+  GameMatchmakeResponse::default_instance_->InitAsDefaultInstance();
+  PingTargetRecord::default_instance_->InitAsDefaultInstance();
+  GameSitePingListResponse::default_instance_->InitAsDefaultInstance();
+  ::google::protobuf::internal::OnShutdown(&protobuf_ShutdownFile_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto);
+}
+
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+GOOGLE_PROTOBUF_DECLARE_ONCE(protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto_once_);
+void protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto() {
+  ::google::protobuf::GoogleOnceInit(&protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto_once_,
+                 &protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto_impl);
+}
+#else
+// Force AddDescriptors() to be called at static initialization time.
+struct StaticDescriptorInitializer_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto {
+  StaticDescriptorInitializer_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto() {
+    protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+  }
+} static_descriptor_initializer_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto_;
+#endif
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int GameAttribute::kField1FieldNumber;
+const int GameAttribute::kField2FieldNumber;
+#endif  // !_MSC_VER
+
+GameAttribute::GameAttribute()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.external.v1.game_management.GameAttribute)
+}
+
+void GameAttribute::InitAsDefaultInstance() {
+}
+
+GameAttribute::GameAttribute(const GameAttribute& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.external.v1.game_management.GameAttribute)
+}
+
+void GameAttribute::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field1_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field2_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+GameAttribute::~GameAttribute() {
+  // @@protoc_insertion_point(destructor:classic.protocol.external.v1.game_management.GameAttribute)
+  SharedDtor();
+}
+
+void GameAttribute::SharedDtor() {
+  if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field1_;
+  }
+  if (field2_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field2_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void GameAttribute::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const GameAttribute& GameAttribute::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#endif
+  return *default_instance_;
+}
+
+GameAttribute* GameAttribute::default_instance_ = NULL;
+
+GameAttribute* GameAttribute::New() const {
+  return new GameAttribute;
+}
+
+void GameAttribute::Clear() {
+  if (_has_bits_[0 / 32] & 3) {
+    if (has_field1()) {
+      if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field1_->clear();
+      }
+    }
+    if (has_field2()) {
+      if (field2_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field2_->clear();
+      }
+    }
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool GameAttribute::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.external.v1.game_management.GameAttribute)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional string field1 = 1;
+      case 1: {
+        if (tag == 10) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field1()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(18)) goto parse_field2;
+        break;
+      }
+
+      // optional string field2 = 2;
+      case 2: {
+        if (tag == 18) {
+         parse_field2:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field2()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.external.v1.game_management.GameAttribute)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.external.v1.game_management.GameAttribute)
+  return false;
+#undef DO_
+}
+
+void GameAttribute::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.external.v1.game_management.GameAttribute)
+  // optional string field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      1, this->field1(), output);
+  }
+
+  // optional string field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      2, this->field2(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.external.v1.game_management.GameAttribute)
+}
+
+int GameAttribute::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional string field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field1());
+    }
+
+    // optional string field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field2());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void GameAttribute::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const GameAttribute*>(&from));
+}
+
+void GameAttribute::MergeFrom(const GameAttribute& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+    if (from.has_field2()) {
+      set_field2(from.field2());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void GameAttribute::CopyFrom(const GameAttribute& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool GameAttribute::IsInitialized() const {
+
+  return true;
+}
+
+void GameAttribute::Swap(GameAttribute* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(field2_, other->field2_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string GameAttribute::GetTypeName() const {
+  return "classic.protocol.external.v1.game_management.GameAttribute";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int GameSiteLatency::kField1FieldNumber;
+const int GameSiteLatency::kField2FieldNumber;
+#endif  // !_MSC_VER
+
+GameSiteLatency::GameSiteLatency()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.external.v1.game_management.GameSiteLatency)
+}
+
+void GameSiteLatency::InitAsDefaultInstance() {
+}
+
+GameSiteLatency::GameSiteLatency(const GameSiteLatency& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.external.v1.game_management.GameSiteLatency)
+}
+
+void GameSiteLatency::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field1_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field2_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+GameSiteLatency::~GameSiteLatency() {
+  // @@protoc_insertion_point(destructor:classic.protocol.external.v1.game_management.GameSiteLatency)
+  SharedDtor();
+}
+
+void GameSiteLatency::SharedDtor() {
+  if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field1_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void GameSiteLatency::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const GameSiteLatency& GameSiteLatency::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#endif
+  return *default_instance_;
+}
+
+GameSiteLatency* GameSiteLatency::default_instance_ = NULL;
+
+GameSiteLatency* GameSiteLatency::New() const {
+  return new GameSiteLatency;
+}
+
+void GameSiteLatency::Clear() {
+  if (_has_bits_[0 / 32] & 3) {
+    if (has_field1()) {
+      if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field1_->clear();
+      }
+    }
+    field2_ = 0u;
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool GameSiteLatency::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.external.v1.game_management.GameSiteLatency)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional string field1 = 1;
+      case 1: {
+        if (tag == 10) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field1()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(16)) goto parse_field2;
+        break;
+      }
+
+      // optional uint32 field2 = 2;
+      case 2: {
+        if (tag == 16) {
+         parse_field2:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field2_)));
+          set_has_field2();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.external.v1.game_management.GameSiteLatency)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.external.v1.game_management.GameSiteLatency)
+  return false;
+#undef DO_
+}
+
+void GameSiteLatency::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.external.v1.game_management.GameSiteLatency)
+  // optional string field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      1, this->field1(), output);
+  }
+
+  // optional uint32 field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(2, this->field2(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.external.v1.game_management.GameSiteLatency)
+}
+
+int GameSiteLatency::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional string field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field1());
+    }
+
+    // optional uint32 field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field2());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void GameSiteLatency::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const GameSiteLatency*>(&from));
+}
+
+void GameSiteLatency::MergeFrom(const GameSiteLatency& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+    if (from.has_field2()) {
+      set_field2(from.field2());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void GameSiteLatency::CopyFrom(const GameSiteLatency& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool GameSiteLatency::IsInitialized() const {
+
+  return true;
+}
+
+void GameSiteLatency::Swap(GameSiteLatency* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(field2_, other->field2_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string GameSiteLatency::GetTypeName() const {
+  return "classic.protocol.external.v1.game_management.GameSiteLatency";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int GameCreateRequest::kField2FieldNumber;
+const int GameCreateRequest::kField3FieldNumber;
+const int GameCreateRequest::kField4FieldNumber;
+const int GameCreateRequest::kField6FieldNumber;
+const int GameCreateRequest::kField7FieldNumber;
+const int GameCreateRequest::kField9FieldNumber;
+const int GameCreateRequest::kField10FieldNumber;
+const int GameCreateRequest::kField11FieldNumber;
+const int GameCreateRequest::kField12FieldNumber;
+const int GameCreateRequest::kField13FieldNumber;
+const int GameCreateRequest::kField14FieldNumber;
+const int GameCreateRequest::kField15FieldNumber;
+#endif  // !_MSC_VER
+
+GameCreateRequest::GameCreateRequest()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.external.v1.game_management.GameCreateRequest)
+}
+
+void GameCreateRequest::InitAsDefaultInstance() {
+}
+
+GameCreateRequest::GameCreateRequest(const GameCreateRequest& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.external.v1.game_management.GameCreateRequest)
+}
+
+void GameCreateRequest::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field2_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field3_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field6_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field9_ = 0u;
+  field10_ = 0u;
+  field11_ = 0u;
+  field12_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field13_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field14_ = false;
+  field15_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+GameCreateRequest::~GameCreateRequest() {
+  // @@protoc_insertion_point(destructor:classic.protocol.external.v1.game_management.GameCreateRequest)
+  SharedDtor();
+}
+
+void GameCreateRequest::SharedDtor() {
+  if (field2_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field2_;
+  }
+  if (field3_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field3_;
+  }
+  if (field6_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field6_;
+  }
+  if (field12_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field12_;
+  }
+  if (field13_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field13_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void GameCreateRequest::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const GameCreateRequest& GameCreateRequest::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#endif
+  return *default_instance_;
+}
+
+GameCreateRequest* GameCreateRequest::default_instance_ = NULL;
+
+GameCreateRequest* GameCreateRequest::New() const {
+  return new GameCreateRequest;
+}
+
+void GameCreateRequest::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<GameCreateRequest*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 235) {
+    ZR_(field9_, field10_);
+    if (has_field2()) {
+      if (field2_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field2_->clear();
+      }
+    }
+    if (has_field3()) {
+      if (field3_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field3_->clear();
+      }
+    }
+    if (has_field6()) {
+      if (field6_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field6_->clear();
+      }
+    }
+    field11_ = 0u;
+  }
+  if (_has_bits_[8 / 32] & 3840) {
+    if (has_field12()) {
+      if (field12_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field12_->clear();
+      }
+    }
+    if (has_field13()) {
+      if (field13_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field13_->clear();
+      }
+    }
+    field14_ = false;
+    field15_ = 0u;
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  field4_.Clear();
+  field7_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool GameCreateRequest::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.external.v1.game_management.GameCreateRequest)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional string field2 = 2;
+      case 2: {
+        if (tag == 18) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field2()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_field3;
+        break;
+      }
+
+      // optional string field3 = 3;
+      case 3: {
+        if (tag == 26) {
+         parse_field3:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field3()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(34)) goto parse_field4;
+        break;
+      }
+
+      // repeated .classic.protocol.external.v1.game_management.GameAttribute field4 = 4;
+      case 4: {
+        if (tag == 34) {
+         parse_field4:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_field4()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(34)) goto parse_field4;
+        if (input->ExpectTag(50)) goto parse_field6;
+        break;
+      }
+
+      // optional string field6 = 6;
+      case 6: {
+        if (tag == 50) {
+         parse_field6:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field6()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(58)) goto parse_field7;
+        break;
+      }
+
+      // repeated .classic.protocol.external.v1.game_management.GameSiteLatency field7 = 7;
+      case 7: {
+        if (tag == 58) {
+         parse_field7:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_field7()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(58)) goto parse_field7;
+        if (input->ExpectTag(72)) goto parse_field9;
+        break;
+      }
+
+      // optional uint32 field9 = 9;
+      case 9: {
+        if (tag == 72) {
+         parse_field9:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field9_)));
+          set_has_field9();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(80)) goto parse_field10;
+        break;
+      }
+
+      // optional uint32 field10 = 10;
+      case 10: {
+        if (tag == 80) {
+         parse_field10:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field10_)));
+          set_has_field10();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(88)) goto parse_field11;
+        break;
+      }
+
+      // optional uint32 field11 = 11;
+      case 11: {
+        if (tag == 88) {
+         parse_field11:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field11_)));
+          set_has_field11();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(98)) goto parse_field12;
+        break;
+      }
+
+      // optional string field12 = 12;
+      case 12: {
+        if (tag == 98) {
+         parse_field12:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field12()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(106)) goto parse_field13;
+        break;
+      }
+
+      // optional string field13 = 13;
+      case 13: {
+        if (tag == 106) {
+         parse_field13:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field13()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(112)) goto parse_field14;
+        break;
+      }
+
+      // optional bool field14 = 14;
+      case 14: {
+        if (tag == 112) {
+         parse_field14:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
+                 input, &field14_)));
+          set_has_field14();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(120)) goto parse_field15;
+        break;
+      }
+
+      // optional uint32 field15 = 15;
+      case 15: {
+        if (tag == 120) {
+         parse_field15:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field15_)));
+          set_has_field15();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.external.v1.game_management.GameCreateRequest)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.external.v1.game_management.GameCreateRequest)
+  return false;
+#undef DO_
+}
+
+void GameCreateRequest::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.external.v1.game_management.GameCreateRequest)
+  // optional string field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      2, this->field2(), output);
+  }
+
+  // optional string field3 = 3;
+  if (has_field3()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      3, this->field3(), output);
+  }
+
+  // repeated .classic.protocol.external.v1.game_management.GameAttribute field4 = 4;
+  for (int i = 0; i < this->field4_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessage(
+      4, this->field4(i), output);
+  }
+
+  // optional string field6 = 6;
+  if (has_field6()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      6, this->field6(), output);
+  }
+
+  // repeated .classic.protocol.external.v1.game_management.GameSiteLatency field7 = 7;
+  for (int i = 0; i < this->field7_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessage(
+      7, this->field7(i), output);
+  }
+
+  // optional uint32 field9 = 9;
+  if (has_field9()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(9, this->field9(), output);
+  }
+
+  // optional uint32 field10 = 10;
+  if (has_field10()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(10, this->field10(), output);
+  }
+
+  // optional uint32 field11 = 11;
+  if (has_field11()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(11, this->field11(), output);
+  }
+
+  // optional string field12 = 12;
+  if (has_field12()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      12, this->field12(), output);
+  }
+
+  // optional string field13 = 13;
+  if (has_field13()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      13, this->field13(), output);
+  }
+
+  // optional bool field14 = 14;
+  if (has_field14()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(14, this->field14(), output);
+  }
+
+  // optional uint32 field15 = 15;
+  if (has_field15()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(15, this->field15(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.external.v1.game_management.GameCreateRequest)
+}
+
+int GameCreateRequest::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional string field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field2());
+    }
+
+    // optional string field3 = 3;
+    if (has_field3()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field3());
+    }
+
+    // optional string field6 = 6;
+    if (has_field6()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field6());
+    }
+
+    // optional uint32 field9 = 9;
+    if (has_field9()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field9());
+    }
+
+    // optional uint32 field10 = 10;
+    if (has_field10()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field10());
+    }
+
+    // optional uint32 field11 = 11;
+    if (has_field11()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field11());
+    }
+
+  }
+  if (_has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    // optional string field12 = 12;
+    if (has_field12()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field12());
+    }
+
+    // optional string field13 = 13;
+    if (has_field13()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field13());
+    }
+
+    // optional bool field14 = 14;
+    if (has_field14()) {
+      total_size += 1 + 1;
+    }
+
+    // optional uint32 field15 = 15;
+    if (has_field15()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field15());
+    }
+
+  }
+  // repeated .classic.protocol.external.v1.game_management.GameAttribute field4 = 4;
+  total_size += 1 * this->field4_size();
+  for (int i = 0; i < this->field4_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->field4(i));
+  }
+
+  // repeated .classic.protocol.external.v1.game_management.GameSiteLatency field7 = 7;
+  total_size += 1 * this->field7_size();
+  for (int i = 0; i < this->field7_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->field7(i));
+  }
+
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void GameCreateRequest::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const GameCreateRequest*>(&from));
+}
+
+void GameCreateRequest::MergeFrom(const GameCreateRequest& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  field4_.MergeFrom(from.field4_);
+  field7_.MergeFrom(from.field7_);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field2()) {
+      set_field2(from.field2());
+    }
+    if (from.has_field3()) {
+      set_field3(from.field3());
+    }
+    if (from.has_field6()) {
+      set_field6(from.field6());
+    }
+    if (from.has_field9()) {
+      set_field9(from.field9());
+    }
+    if (from.has_field10()) {
+      set_field10(from.field10());
+    }
+    if (from.has_field11()) {
+      set_field11(from.field11());
+    }
+  }
+  if (from._has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    if (from.has_field12()) {
+      set_field12(from.field12());
+    }
+    if (from.has_field13()) {
+      set_field13(from.field13());
+    }
+    if (from.has_field14()) {
+      set_field14(from.field14());
+    }
+    if (from.has_field15()) {
+      set_field15(from.field15());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void GameCreateRequest::CopyFrom(const GameCreateRequest& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool GameCreateRequest::IsInitialized() const {
+
+  return true;
+}
+
+void GameCreateRequest::Swap(GameCreateRequest* other) {
+  if (other != this) {
+    std::swap(field2_, other->field2_);
+    std::swap(field3_, other->field3_);
+    field4_.Swap(&other->field4_);
+    std::swap(field6_, other->field6_);
+    field7_.Swap(&other->field7_);
+    std::swap(field9_, other->field9_);
+    std::swap(field10_, other->field10_);
+    std::swap(field11_, other->field11_);
+    std::swap(field12_, other->field12_);
+    std::swap(field13_, other->field13_);
+    std::swap(field14_, other->field14_);
+    std::swap(field15_, other->field15_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string GameCreateRequest::GetTypeName() const {
+  return "classic.protocol.external.v1.game_management.GameCreateRequest";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int GameCreateResponse::kField1FieldNumber;
+const int GameCreateResponse::kField2FieldNumber;
+const int GameCreateResponse::kField3FieldNumber;
+#endif  // !_MSC_VER
+
+GameCreateResponse::GameCreateResponse()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.external.v1.game_management.GameCreateResponse)
+}
+
+void GameCreateResponse::InitAsDefaultInstance() {
+}
+
+GameCreateResponse::GameCreateResponse(const GameCreateResponse& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.external.v1.game_management.GameCreateResponse)
+}
+
+void GameCreateResponse::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field1_ = 0u;
+  field2_ = 0u;
+  field3_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+GameCreateResponse::~GameCreateResponse() {
+  // @@protoc_insertion_point(destructor:classic.protocol.external.v1.game_management.GameCreateResponse)
+  SharedDtor();
+}
+
+void GameCreateResponse::SharedDtor() {
+  if (field3_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field3_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void GameCreateResponse::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const GameCreateResponse& GameCreateResponse::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#endif
+  return *default_instance_;
+}
+
+GameCreateResponse* GameCreateResponse::default_instance_ = NULL;
+
+GameCreateResponse* GameCreateResponse::New() const {
+  return new GameCreateResponse;
+}
+
+void GameCreateResponse::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<GameCreateResponse*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 7) {
+    ZR_(field1_, field2_);
+    if (has_field3()) {
+      if (field3_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field3_->clear();
+      }
+    }
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool GameCreateResponse::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.external.v1.game_management.GameCreateResponse)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional uint32 field1 = 1;
+      case 1: {
+        if (tag == 8) {
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field1_)));
+          set_has_field1();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(16)) goto parse_field2;
+        break;
+      }
+
+      // optional uint32 field2 = 2;
+      case 2: {
+        if (tag == 16) {
+         parse_field2:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field2_)));
+          set_has_field2();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_field3;
+        break;
+      }
+
+      // optional string field3 = 3;
+      case 3: {
+        if (tag == 26) {
+         parse_field3:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field3()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.external.v1.game_management.GameCreateResponse)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.external.v1.game_management.GameCreateResponse)
+  return false;
+#undef DO_
+}
+
+void GameCreateResponse::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.external.v1.game_management.GameCreateResponse)
+  // optional uint32 field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(1, this->field1(), output);
+  }
+
+  // optional uint32 field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(2, this->field2(), output);
+  }
+
+  // optional string field3 = 3;
+  if (has_field3()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      3, this->field3(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.external.v1.game_management.GameCreateResponse)
+}
+
+int GameCreateResponse::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional uint32 field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field1());
+    }
+
+    // optional uint32 field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field2());
+    }
+
+    // optional string field3 = 3;
+    if (has_field3()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field3());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void GameCreateResponse::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const GameCreateResponse*>(&from));
+}
+
+void GameCreateResponse::MergeFrom(const GameCreateResponse& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+    if (from.has_field2()) {
+      set_field2(from.field2());
+    }
+    if (from.has_field3()) {
+      set_field3(from.field3());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void GameCreateResponse::CopyFrom(const GameCreateResponse& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool GameCreateResponse::IsInitialized() const {
+
+  return true;
+}
+
+void GameCreateResponse::Swap(GameCreateResponse* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(field2_, other->field2_);
+    std::swap(field3_, other->field3_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string GameCreateResponse::GetTypeName() const {
+  return "classic.protocol.external.v1.game_management.GameCreateResponse";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int GameJoinRequest::kField1FieldNumber;
+const int GameJoinRequest::kField2FieldNumber;
+const int GameJoinRequest::kField3FieldNumber;
+const int GameJoinRequest::kField4FieldNumber;
+const int GameJoinRequest::kField5FieldNumber;
+const int GameJoinRequest::kField6FieldNumber;
+const int GameJoinRequest::kField7FieldNumber;
+const int GameJoinRequest::kField8FieldNumber;
+const int GameJoinRequest::kField9FieldNumber;
+#endif  // !_MSC_VER
+
+GameJoinRequest::GameJoinRequest()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.external.v1.game_management.GameJoinRequest)
+}
+
+void GameJoinRequest::InitAsDefaultInstance() {
+}
+
+GameJoinRequest::GameJoinRequest(const GameJoinRequest& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.external.v1.game_management.GameJoinRequest)
+}
+
+void GameJoinRequest::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field1_ = GOOGLE_ULONGLONG(0);
+  field2_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field3_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field4_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field5_ = 0u;
+  field6_ = false;
+  field7_ = false;
+  field8_ = 0u;
+  field9_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+GameJoinRequest::~GameJoinRequest() {
+  // @@protoc_insertion_point(destructor:classic.protocol.external.v1.game_management.GameJoinRequest)
+  SharedDtor();
+}
+
+void GameJoinRequest::SharedDtor() {
+  if (field2_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field2_;
+  }
+  if (field3_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field3_;
+  }
+  if (field4_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field4_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void GameJoinRequest::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const GameJoinRequest& GameJoinRequest::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#endif
+  return *default_instance_;
+}
+
+GameJoinRequest* GameJoinRequest::default_instance_ = NULL;
+
+GameJoinRequest* GameJoinRequest::New() const {
+  return new GameJoinRequest;
+}
+
+void GameJoinRequest::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<GameJoinRequest*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 255) {
+    ZR_(field5_, field8_);
+    field1_ = GOOGLE_ULONGLONG(0);
+    if (has_field2()) {
+      if (field2_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field2_->clear();
+      }
+    }
+    if (has_field3()) {
+      if (field3_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field3_->clear();
+      }
+    }
+    if (has_field4()) {
+      if (field4_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field4_->clear();
+      }
+    }
+  }
+  field9_ = 0u;
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool GameJoinRequest::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.external.v1.game_management.GameJoinRequest)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional uint64 field1 = 1;
+      case 1: {
+        if (tag == 8) {
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &field1_)));
+          set_has_field1();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(18)) goto parse_field2;
+        break;
+      }
+
+      // optional string field2 = 2;
+      case 2: {
+        if (tag == 18) {
+         parse_field2:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field2()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_field3;
+        break;
+      }
+
+      // optional string field3 = 3;
+      case 3: {
+        if (tag == 26) {
+         parse_field3:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field3()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(34)) goto parse_field4;
+        break;
+      }
+
+      // optional string field4 = 4;
+      case 4: {
+        if (tag == 34) {
+         parse_field4:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field4()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(40)) goto parse_field5;
+        break;
+      }
+
+      // optional uint32 field5 = 5;
+      case 5: {
+        if (tag == 40) {
+         parse_field5:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field5_)));
+          set_has_field5();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(48)) goto parse_field6;
+        break;
+      }
+
+      // optional bool field6 = 6;
+      case 6: {
+        if (tag == 48) {
+         parse_field6:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
+                 input, &field6_)));
+          set_has_field6();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(56)) goto parse_field7;
+        break;
+      }
+
+      // optional bool field7 = 7;
+      case 7: {
+        if (tag == 56) {
+         parse_field7:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
+                 input, &field7_)));
+          set_has_field7();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(64)) goto parse_field8;
+        break;
+      }
+
+      // optional uint32 field8 = 8;
+      case 8: {
+        if (tag == 64) {
+         parse_field8:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field8_)));
+          set_has_field8();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(72)) goto parse_field9;
+        break;
+      }
+
+      // optional uint32 field9 = 9;
+      case 9: {
+        if (tag == 72) {
+         parse_field9:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field9_)));
+          set_has_field9();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.external.v1.game_management.GameJoinRequest)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.external.v1.game_management.GameJoinRequest)
+  return false;
+#undef DO_
+}
+
+void GameJoinRequest::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.external.v1.game_management.GameJoinRequest)
+  // optional uint64 field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(1, this->field1(), output);
+  }
+
+  // optional string field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      2, this->field2(), output);
+  }
+
+  // optional string field3 = 3;
+  if (has_field3()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      3, this->field3(), output);
+  }
+
+  // optional string field4 = 4;
+  if (has_field4()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      4, this->field4(), output);
+  }
+
+  // optional uint32 field5 = 5;
+  if (has_field5()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(5, this->field5(), output);
+  }
+
+  // optional bool field6 = 6;
+  if (has_field6()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(6, this->field6(), output);
+  }
+
+  // optional bool field7 = 7;
+  if (has_field7()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(7, this->field7(), output);
+  }
+
+  // optional uint32 field8 = 8;
+  if (has_field8()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(8, this->field8(), output);
+  }
+
+  // optional uint32 field9 = 9;
+  if (has_field9()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(9, this->field9(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.external.v1.game_management.GameJoinRequest)
+}
+
+int GameJoinRequest::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional uint64 field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->field1());
+    }
+
+    // optional string field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field2());
+    }
+
+    // optional string field3 = 3;
+    if (has_field3()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field3());
+    }
+
+    // optional string field4 = 4;
+    if (has_field4()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field4());
+    }
+
+    // optional uint32 field5 = 5;
+    if (has_field5()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field5());
+    }
+
+    // optional bool field6 = 6;
+    if (has_field6()) {
+      total_size += 1 + 1;
+    }
+
+    // optional bool field7 = 7;
+    if (has_field7()) {
+      total_size += 1 + 1;
+    }
+
+    // optional uint32 field8 = 8;
+    if (has_field8()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field8());
+    }
+
+  }
+  if (_has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    // optional uint32 field9 = 9;
+    if (has_field9()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field9());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void GameJoinRequest::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const GameJoinRequest*>(&from));
+}
+
+void GameJoinRequest::MergeFrom(const GameJoinRequest& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+    if (from.has_field2()) {
+      set_field2(from.field2());
+    }
+    if (from.has_field3()) {
+      set_field3(from.field3());
+    }
+    if (from.has_field4()) {
+      set_field4(from.field4());
+    }
+    if (from.has_field5()) {
+      set_field5(from.field5());
+    }
+    if (from.has_field6()) {
+      set_field6(from.field6());
+    }
+    if (from.has_field7()) {
+      set_field7(from.field7());
+    }
+    if (from.has_field8()) {
+      set_field8(from.field8());
+    }
+  }
+  if (from._has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    if (from.has_field9()) {
+      set_field9(from.field9());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void GameJoinRequest::CopyFrom(const GameJoinRequest& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool GameJoinRequest::IsInitialized() const {
+
+  return true;
+}
+
+void GameJoinRequest::Swap(GameJoinRequest* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(field2_, other->field2_);
+    std::swap(field3_, other->field3_);
+    std::swap(field4_, other->field4_);
+    std::swap(field5_, other->field5_);
+    std::swap(field6_, other->field6_);
+    std::swap(field7_, other->field7_);
+    std::swap(field8_, other->field8_);
+    std::swap(field9_, other->field9_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string GameJoinRequest::GetTypeName() const {
+  return "classic.protocol.external.v1.game_management.GameJoinRequest";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int GameJoinResponse::kField1FieldNumber;
+const int GameJoinResponse::kField2FieldNumber;
+const int GameJoinResponse::kField3FieldNumber;
+const int GameJoinResponse::kField4FieldNumber;
+const int GameJoinResponse::kField5FieldNumber;
+const int GameJoinResponse::kField6FieldNumber;
+const int GameJoinResponse::kField7FieldNumber;
+const int GameJoinResponse::kField8FieldNumber;
+const int GameJoinResponse::kField9FieldNumber;
+const int GameJoinResponse::kField10FieldNumber;
+const int GameJoinResponse::kField11FieldNumber;
+const int GameJoinResponse::kField12FieldNumber;
+#endif  // !_MSC_VER
+
+GameJoinResponse::GameJoinResponse()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.external.v1.game_management.GameJoinResponse)
+}
+
+void GameJoinResponse::InitAsDefaultInstance() {
+}
+
+GameJoinResponse::GameJoinResponse(const GameJoinResponse& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.external.v1.game_management.GameJoinResponse)
+}
+
+void GameJoinResponse::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field1_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field2_ = 0u;
+  field3_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field4_ = 0u;
+  field5_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field6_ = false;
+  field7_ = 0u;
+  field8_ = 0u;
+  field9_ = 0u;
+  field10_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field11_ = false;
+  field12_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+GameJoinResponse::~GameJoinResponse() {
+  // @@protoc_insertion_point(destructor:classic.protocol.external.v1.game_management.GameJoinResponse)
+  SharedDtor();
+}
+
+void GameJoinResponse::SharedDtor() {
+  if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field1_;
+  }
+  if (field3_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field3_;
+  }
+  if (field5_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field5_;
+  }
+  if (field10_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field10_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void GameJoinResponse::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const GameJoinResponse& GameJoinResponse::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#endif
+  return *default_instance_;
+}
+
+GameJoinResponse* GameJoinResponse::default_instance_ = NULL;
+
+GameJoinResponse* GameJoinResponse::New() const {
+  return new GameJoinResponse;
+}
+
+void GameJoinResponse::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<GameJoinResponse*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 255) {
+    ZR_(field2_, field4_);
+    ZR_(field7_, field6_);
+    if (has_field1()) {
+      if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field1_->clear();
+      }
+    }
+    if (has_field3()) {
+      if (field3_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field3_->clear();
+      }
+    }
+    if (has_field5()) {
+      if (field5_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field5_->clear();
+      }
+    }
+  }
+  if (_has_bits_[8 / 32] & 3840) {
+    ZR_(field11_, field9_);
+    if (has_field10()) {
+      if (field10_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field10_->clear();
+      }
+    }
+    field12_ = 0u;
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool GameJoinResponse::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.external.v1.game_management.GameJoinResponse)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional string field1 = 1;
+      case 1: {
+        if (tag == 10) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field1()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(16)) goto parse_field2;
+        break;
+      }
+
+      // optional uint32 field2 = 2;
+      case 2: {
+        if (tag == 16) {
+         parse_field2:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field2_)));
+          set_has_field2();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_field3;
+        break;
+      }
+
+      // optional bytes field3 = 3;
+      case 3: {
+        if (tag == 26) {
+         parse_field3:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadBytes(
+                input, this->mutable_field3()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(32)) goto parse_field4;
+        break;
+      }
+
+      // optional uint32 field4 = 4;
+      case 4: {
+        if (tag == 32) {
+         parse_field4:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field4_)));
+          set_has_field4();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(42)) goto parse_field5;
+        break;
+      }
+
+      // optional string field5 = 5;
+      case 5: {
+        if (tag == 42) {
+         parse_field5:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field5()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(48)) goto parse_field6;
+        break;
+      }
+
+      // optional bool field6 = 6;
+      case 6: {
+        if (tag == 48) {
+         parse_field6:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
+                 input, &field6_)));
+          set_has_field6();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(56)) goto parse_field7;
+        break;
+      }
+
+      // optional uint32 field7 = 7;
+      case 7: {
+        if (tag == 56) {
+         parse_field7:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field7_)));
+          set_has_field7();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(64)) goto parse_field8;
+        break;
+      }
+
+      // optional uint32 field8 = 8;
+      case 8: {
+        if (tag == 64) {
+         parse_field8:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field8_)));
+          set_has_field8();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(72)) goto parse_field9;
+        break;
+      }
+
+      // optional uint32 field9 = 9;
+      case 9: {
+        if (tag == 72) {
+         parse_field9:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field9_)));
+          set_has_field9();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(82)) goto parse_field10;
+        break;
+      }
+
+      // optional string field10 = 10;
+      case 10: {
+        if (tag == 82) {
+         parse_field10:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field10()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(88)) goto parse_field11;
+        break;
+      }
+
+      // optional bool field11 = 11;
+      case 11: {
+        if (tag == 88) {
+         parse_field11:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
+                 input, &field11_)));
+          set_has_field11();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(96)) goto parse_field12;
+        break;
+      }
+
+      // optional uint32 field12 = 12;
+      case 12: {
+        if (tag == 96) {
+         parse_field12:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field12_)));
+          set_has_field12();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.external.v1.game_management.GameJoinResponse)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.external.v1.game_management.GameJoinResponse)
+  return false;
+#undef DO_
+}
+
+void GameJoinResponse::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.external.v1.game_management.GameJoinResponse)
+  // optional string field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      1, this->field1(), output);
+  }
+
+  // optional uint32 field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(2, this->field2(), output);
+  }
+
+  // optional bytes field3 = 3;
+  if (has_field3()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBytesMaybeAliased(
+      3, this->field3(), output);
+  }
+
+  // optional uint32 field4 = 4;
+  if (has_field4()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(4, this->field4(), output);
+  }
+
+  // optional string field5 = 5;
+  if (has_field5()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      5, this->field5(), output);
+  }
+
+  // optional bool field6 = 6;
+  if (has_field6()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(6, this->field6(), output);
+  }
+
+  // optional uint32 field7 = 7;
+  if (has_field7()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(7, this->field7(), output);
+  }
+
+  // optional uint32 field8 = 8;
+  if (has_field8()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(8, this->field8(), output);
+  }
+
+  // optional uint32 field9 = 9;
+  if (has_field9()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(9, this->field9(), output);
+  }
+
+  // optional string field10 = 10;
+  if (has_field10()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      10, this->field10(), output);
+  }
+
+  // optional bool field11 = 11;
+  if (has_field11()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(11, this->field11(), output);
+  }
+
+  // optional uint32 field12 = 12;
+  if (has_field12()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(12, this->field12(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.external.v1.game_management.GameJoinResponse)
+}
+
+int GameJoinResponse::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional string field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field1());
+    }
+
+    // optional uint32 field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field2());
+    }
+
+    // optional bytes field3 = 3;
+    if (has_field3()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::BytesSize(
+          this->field3());
+    }
+
+    // optional uint32 field4 = 4;
+    if (has_field4()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field4());
+    }
+
+    // optional string field5 = 5;
+    if (has_field5()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field5());
+    }
+
+    // optional bool field6 = 6;
+    if (has_field6()) {
+      total_size += 1 + 1;
+    }
+
+    // optional uint32 field7 = 7;
+    if (has_field7()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field7());
+    }
+
+    // optional uint32 field8 = 8;
+    if (has_field8()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field8());
+    }
+
+  }
+  if (_has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    // optional uint32 field9 = 9;
+    if (has_field9()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field9());
+    }
+
+    // optional string field10 = 10;
+    if (has_field10()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field10());
+    }
+
+    // optional bool field11 = 11;
+    if (has_field11()) {
+      total_size += 1 + 1;
+    }
+
+    // optional uint32 field12 = 12;
+    if (has_field12()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field12());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void GameJoinResponse::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const GameJoinResponse*>(&from));
+}
+
+void GameJoinResponse::MergeFrom(const GameJoinResponse& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+    if (from.has_field2()) {
+      set_field2(from.field2());
+    }
+    if (from.has_field3()) {
+      set_field3(from.field3());
+    }
+    if (from.has_field4()) {
+      set_field4(from.field4());
+    }
+    if (from.has_field5()) {
+      set_field5(from.field5());
+    }
+    if (from.has_field6()) {
+      set_field6(from.field6());
+    }
+    if (from.has_field7()) {
+      set_field7(from.field7());
+    }
+    if (from.has_field8()) {
+      set_field8(from.field8());
+    }
+  }
+  if (from._has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    if (from.has_field9()) {
+      set_field9(from.field9());
+    }
+    if (from.has_field10()) {
+      set_field10(from.field10());
+    }
+    if (from.has_field11()) {
+      set_field11(from.field11());
+    }
+    if (from.has_field12()) {
+      set_field12(from.field12());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void GameJoinResponse::CopyFrom(const GameJoinResponse& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool GameJoinResponse::IsInitialized() const {
+
+  return true;
+}
+
+void GameJoinResponse::Swap(GameJoinResponse* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(field2_, other->field2_);
+    std::swap(field3_, other->field3_);
+    std::swap(field4_, other->field4_);
+    std::swap(field5_, other->field5_);
+    std::swap(field6_, other->field6_);
+    std::swap(field7_, other->field7_);
+    std::swap(field8_, other->field8_);
+    std::swap(field9_, other->field9_);
+    std::swap(field10_, other->field10_);
+    std::swap(field11_, other->field11_);
+    std::swap(field12_, other->field12_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string GameJoinResponse::GetTypeName() const {
+  return "classic.protocol.external.v1.game_management.GameJoinResponse";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int GameListRequest::kField1FieldNumber;
+const int GameListRequest::kField2FieldNumber;
+const int GameListRequest::kField3FieldNumber;
+const int GameListRequest::kField4FieldNumber;
+const int GameListRequest::kField5FieldNumber;
+const int GameListRequest::kField6FieldNumber;
+const int GameListRequest::kField7FieldNumber;
+const int GameListRequest::kField8FieldNumber;
+const int GameListRequest::kField9FieldNumber;
+const int GameListRequest::kField10FieldNumber;
+const int GameListRequest::kField11FieldNumber;
+const int GameListRequest::kField12FieldNumber;
+#endif  // !_MSC_VER
+
+GameListRequest::GameListRequest()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.external.v1.game_management.GameListRequest)
+}
+
+void GameListRequest::InitAsDefaultInstance() {
+}
+
+GameListRequest::GameListRequest(const GameListRequest& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.external.v1.game_management.GameListRequest)
+}
+
+void GameListRequest::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field1_ = GOOGLE_ULONGLONG(0);
+  field2_ = 0u;
+  field3_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field4_ = 0u;
+  field5_ = 0u;
+  field6_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field7_ = 0u;
+  field8_ = 0u;
+  field11_ = false;
+  field12_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+GameListRequest::~GameListRequest() {
+  // @@protoc_insertion_point(destructor:classic.protocol.external.v1.game_management.GameListRequest)
+  SharedDtor();
+}
+
+void GameListRequest::SharedDtor() {
+  if (field3_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field3_;
+  }
+  if (field6_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field6_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void GameListRequest::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const GameListRequest& GameListRequest::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#endif
+  return *default_instance_;
+}
+
+GameListRequest* GameListRequest::default_instance_ = NULL;
+
+GameListRequest* GameListRequest::New() const {
+  return new GameListRequest;
+}
+
+void GameListRequest::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<GameListRequest*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 255) {
+    ZR_(field2_, field4_);
+    ZR_(field5_, field7_);
+    field1_ = GOOGLE_ULONGLONG(0);
+    if (has_field3()) {
+      if (field3_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field3_->clear();
+      }
+    }
+    if (has_field6()) {
+      if (field6_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field6_->clear();
+      }
+    }
+    field8_ = 0u;
+  }
+  if (_has_bits_[8 / 32] & 3072) {
+    field11_ = false;
+    field12_ = 0u;
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  field9_.Clear();
+  field10_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool GameListRequest::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.external.v1.game_management.GameListRequest)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional uint64 field1 = 1;
+      case 1: {
+        if (tag == 8) {
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &field1_)));
+          set_has_field1();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(16)) goto parse_field2;
+        break;
+      }
+
+      // optional uint32 field2 = 2;
+      case 2: {
+        if (tag == 16) {
+         parse_field2:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field2_)));
+          set_has_field2();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_field3;
+        break;
+      }
+
+      // optional string field3 = 3;
+      case 3: {
+        if (tag == 26) {
+         parse_field3:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field3()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(32)) goto parse_field4;
+        break;
+      }
+
+      // optional uint32 field4 = 4;
+      case 4: {
+        if (tag == 32) {
+         parse_field4:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field4_)));
+          set_has_field4();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(40)) goto parse_field5;
+        break;
+      }
+
+      // optional uint32 field5 = 5;
+      case 5: {
+        if (tag == 40) {
+         parse_field5:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field5_)));
+          set_has_field5();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(50)) goto parse_field6;
+        break;
+      }
+
+      // optional string field6 = 6;
+      case 6: {
+        if (tag == 50) {
+         parse_field6:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field6()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(56)) goto parse_field7;
+        break;
+      }
+
+      // optional uint32 field7 = 7;
+      case 7: {
+        if (tag == 56) {
+         parse_field7:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field7_)));
+          set_has_field7();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(64)) goto parse_field8;
+        break;
+      }
+
+      // optional uint32 field8 = 8;
+      case 8: {
+        if (tag == 64) {
+         parse_field8:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field8_)));
+          set_has_field8();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(74)) goto parse_field9;
+        break;
+      }
+
+      // repeated .classic.protocol.external.v1.game_management.GameSiteLatency field9 = 9;
+      case 9: {
+        if (tag == 74) {
+         parse_field9:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_field9()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(74)) goto parse_field9;
+        if (input->ExpectTag(80)) goto parse_field10;
+        break;
+      }
+
+      // repeated uint32 field10 = 10;
+      case 10: {
+        if (tag == 80) {
+         parse_field10:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadRepeatedPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 1, 80, input, this->mutable_field10())));
+        } else if (tag == 82) {
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPackedPrimitiveNoInline<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, this->mutable_field10())));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(80)) goto parse_field10;
+        if (input->ExpectTag(88)) goto parse_field11;
+        break;
+      }
+
+      // optional bool field11 = 11;
+      case 11: {
+        if (tag == 88) {
+         parse_field11:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
+                 input, &field11_)));
+          set_has_field11();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(96)) goto parse_field12;
+        break;
+      }
+
+      // optional uint32 field12 = 12;
+      case 12: {
+        if (tag == 96) {
+         parse_field12:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field12_)));
+          set_has_field12();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.external.v1.game_management.GameListRequest)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.external.v1.game_management.GameListRequest)
+  return false;
+#undef DO_
+}
+
+void GameListRequest::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.external.v1.game_management.GameListRequest)
+  // optional uint64 field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(1, this->field1(), output);
+  }
+
+  // optional uint32 field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(2, this->field2(), output);
+  }
+
+  // optional string field3 = 3;
+  if (has_field3()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      3, this->field3(), output);
+  }
+
+  // optional uint32 field4 = 4;
+  if (has_field4()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(4, this->field4(), output);
+  }
+
+  // optional uint32 field5 = 5;
+  if (has_field5()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(5, this->field5(), output);
+  }
+
+  // optional string field6 = 6;
+  if (has_field6()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      6, this->field6(), output);
+  }
+
+  // optional uint32 field7 = 7;
+  if (has_field7()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(7, this->field7(), output);
+  }
+
+  // optional uint32 field8 = 8;
+  if (has_field8()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(8, this->field8(), output);
+  }
+
+  // repeated .classic.protocol.external.v1.game_management.GameSiteLatency field9 = 9;
+  for (int i = 0; i < this->field9_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessage(
+      9, this->field9(i), output);
+  }
+
+  // repeated uint32 field10 = 10;
+  for (int i = 0; i < this->field10_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(
+      10, this->field10(i), output);
+  }
+
+  // optional bool field11 = 11;
+  if (has_field11()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(11, this->field11(), output);
+  }
+
+  // optional uint32 field12 = 12;
+  if (has_field12()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(12, this->field12(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.external.v1.game_management.GameListRequest)
+}
+
+int GameListRequest::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional uint64 field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->field1());
+    }
+
+    // optional uint32 field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field2());
+    }
+
+    // optional string field3 = 3;
+    if (has_field3()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field3());
+    }
+
+    // optional uint32 field4 = 4;
+    if (has_field4()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field4());
+    }
+
+    // optional uint32 field5 = 5;
+    if (has_field5()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field5());
+    }
+
+    // optional string field6 = 6;
+    if (has_field6()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field6());
+    }
+
+    // optional uint32 field7 = 7;
+    if (has_field7()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field7());
+    }
+
+    // optional uint32 field8 = 8;
+    if (has_field8()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field8());
+    }
+
+  }
+  if (_has_bits_[10 / 32] & (0xffu << (10 % 32))) {
+    // optional bool field11 = 11;
+    if (has_field11()) {
+      total_size += 1 + 1;
+    }
+
+    // optional uint32 field12 = 12;
+    if (has_field12()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field12());
+    }
+
+  }
+  // repeated .classic.protocol.external.v1.game_management.GameSiteLatency field9 = 9;
+  total_size += 1 * this->field9_size();
+  for (int i = 0; i < this->field9_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->field9(i));
+  }
+
+  // repeated uint32 field10 = 10;
+  {
+    int data_size = 0;
+    for (int i = 0; i < this->field10_size(); i++) {
+      data_size += ::google::protobuf::internal::WireFormatLite::
+        UInt32Size(this->field10(i));
+    }
+    total_size += 1 * this->field10_size() + data_size;
+  }
+
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void GameListRequest::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const GameListRequest*>(&from));
+}
+
+void GameListRequest::MergeFrom(const GameListRequest& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  field9_.MergeFrom(from.field9_);
+  field10_.MergeFrom(from.field10_);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+    if (from.has_field2()) {
+      set_field2(from.field2());
+    }
+    if (from.has_field3()) {
+      set_field3(from.field3());
+    }
+    if (from.has_field4()) {
+      set_field4(from.field4());
+    }
+    if (from.has_field5()) {
+      set_field5(from.field5());
+    }
+    if (from.has_field6()) {
+      set_field6(from.field6());
+    }
+    if (from.has_field7()) {
+      set_field7(from.field7());
+    }
+    if (from.has_field8()) {
+      set_field8(from.field8());
+    }
+  }
+  if (from._has_bits_[10 / 32] & (0xffu << (10 % 32))) {
+    if (from.has_field11()) {
+      set_field11(from.field11());
+    }
+    if (from.has_field12()) {
+      set_field12(from.field12());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void GameListRequest::CopyFrom(const GameListRequest& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool GameListRequest::IsInitialized() const {
+
+  return true;
+}
+
+void GameListRequest::Swap(GameListRequest* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(field2_, other->field2_);
+    std::swap(field3_, other->field3_);
+    std::swap(field4_, other->field4_);
+    std::swap(field5_, other->field5_);
+    std::swap(field6_, other->field6_);
+    std::swap(field7_, other->field7_);
+    std::swap(field8_, other->field8_);
+    field9_.Swap(&other->field9_);
+    field10_.Swap(&other->field10_);
+    std::swap(field11_, other->field11_);
+    std::swap(field12_, other->field12_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string GameListRequest::GetTypeName() const {
+  return "classic.protocol.external.v1.game_management.GameListRequest";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int GameListInfo::kField1FieldNumber;
+const int GameListInfo::kField2FieldNumber;
+const int GameListInfo::kField3FieldNumber;
+const int GameListInfo::kField4FieldNumber;
+const int GameListInfo::kField5FieldNumber;
+const int GameListInfo::kField6FieldNumber;
+const int GameListInfo::kField7FieldNumber;
+const int GameListInfo::kField8FieldNumber;
+const int GameListInfo::kField9FieldNumber;
+const int GameListInfo::kField10FieldNumber;
+const int GameListInfo::kField11FieldNumber;
+const int GameListInfo::kField12FieldNumber;
+const int GameListInfo::kField13FieldNumber;
+#endif  // !_MSC_VER
+
+GameListInfo::GameListInfo()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.external.v1.game_management.GameListInfo)
+}
+
+void GameListInfo::InitAsDefaultInstance() {
+}
+
+GameListInfo::GameListInfo(const GameListInfo& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.external.v1.game_management.GameListInfo)
+}
+
+void GameListInfo::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field1_ = 0u;
+  field2_ = 0u;
+  field3_ = 0u;
+  field4_ = 0u;
+  field5_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field6_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field7_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field8_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field9_ = 0u;
+  field10_ = GOOGLE_ULONGLONG(0);
+  field11_ = 0u;
+  field12_ = GOOGLE_ULONGLONG(0);
+  field13_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+GameListInfo::~GameListInfo() {
+  // @@protoc_insertion_point(destructor:classic.protocol.external.v1.game_management.GameListInfo)
+  SharedDtor();
+}
+
+void GameListInfo::SharedDtor() {
+  if (field5_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field5_;
+  }
+  if (field6_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field6_;
+  }
+  if (field7_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field7_;
+  }
+  if (field8_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field8_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void GameListInfo::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const GameListInfo& GameListInfo::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#endif
+  return *default_instance_;
+}
+
+GameListInfo* GameListInfo::default_instance_ = NULL;
+
+GameListInfo* GameListInfo::New() const {
+  return new GameListInfo;
+}
+
+void GameListInfo::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<GameListInfo*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 255) {
+    ZR_(field1_, field4_);
+    if (has_field5()) {
+      if (field5_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field5_->clear();
+      }
+    }
+    if (has_field6()) {
+      if (field6_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field6_->clear();
+      }
+    }
+    if (has_field7()) {
+      if (field7_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field7_->clear();
+      }
+    }
+    if (has_field8()) {
+      if (field8_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field8_->clear();
+      }
+    }
+  }
+  if (_has_bits_[8 / 32] & 7936) {
+    ZR_(field10_, field13_);
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool GameListInfo::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.external.v1.game_management.GameListInfo)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional uint32 field1 = 1;
+      case 1: {
+        if (tag == 8) {
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field1_)));
+          set_has_field1();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(16)) goto parse_field2;
+        break;
+      }
+
+      // optional uint32 field2 = 2;
+      case 2: {
+        if (tag == 16) {
+         parse_field2:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field2_)));
+          set_has_field2();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(24)) goto parse_field3;
+        break;
+      }
+
+      // optional uint32 field3 = 3;
+      case 3: {
+        if (tag == 24) {
+         parse_field3:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field3_)));
+          set_has_field3();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(32)) goto parse_field4;
+        break;
+      }
+
+      // optional uint32 field4 = 4;
+      case 4: {
+        if (tag == 32) {
+         parse_field4:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field4_)));
+          set_has_field4();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(42)) goto parse_field5;
+        break;
+      }
+
+      // optional string field5 = 5;
+      case 5: {
+        if (tag == 42) {
+         parse_field5:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field5()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(50)) goto parse_field6;
+        break;
+      }
+
+      // optional string field6 = 6;
+      case 6: {
+        if (tag == 50) {
+         parse_field6:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field6()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(58)) goto parse_field7;
+        break;
+      }
+
+      // optional string field7 = 7;
+      case 7: {
+        if (tag == 58) {
+         parse_field7:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field7()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(66)) goto parse_field8;
+        break;
+      }
+
+      // optional string field8 = 8;
+      case 8: {
+        if (tag == 66) {
+         parse_field8:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field8()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(72)) goto parse_field9;
+        break;
+      }
+
+      // optional uint32 field9 = 9;
+      case 9: {
+        if (tag == 72) {
+         parse_field9:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field9_)));
+          set_has_field9();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(80)) goto parse_field10;
+        break;
+      }
+
+      // optional uint64 field10 = 10;
+      case 10: {
+        if (tag == 80) {
+         parse_field10:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &field10_)));
+          set_has_field10();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(88)) goto parse_field11;
+        break;
+      }
+
+      // optional uint32 field11 = 11;
+      case 11: {
+        if (tag == 88) {
+         parse_field11:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field11_)));
+          set_has_field11();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(96)) goto parse_field12;
+        break;
+      }
+
+      // optional uint64 field12 = 12;
+      case 12: {
+        if (tag == 96) {
+         parse_field12:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &field12_)));
+          set_has_field12();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(104)) goto parse_field13;
+        break;
+      }
+
+      // optional bool field13 = 13;
+      case 13: {
+        if (tag == 104) {
+         parse_field13:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
+                 input, &field13_)));
+          set_has_field13();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.external.v1.game_management.GameListInfo)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.external.v1.game_management.GameListInfo)
+  return false;
+#undef DO_
+}
+
+void GameListInfo::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.external.v1.game_management.GameListInfo)
+  // optional uint32 field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(1, this->field1(), output);
+  }
+
+  // optional uint32 field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(2, this->field2(), output);
+  }
+
+  // optional uint32 field3 = 3;
+  if (has_field3()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(3, this->field3(), output);
+  }
+
+  // optional uint32 field4 = 4;
+  if (has_field4()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(4, this->field4(), output);
+  }
+
+  // optional string field5 = 5;
+  if (has_field5()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      5, this->field5(), output);
+  }
+
+  // optional string field6 = 6;
+  if (has_field6()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      6, this->field6(), output);
+  }
+
+  // optional string field7 = 7;
+  if (has_field7()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      7, this->field7(), output);
+  }
+
+  // optional string field8 = 8;
+  if (has_field8()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      8, this->field8(), output);
+  }
+
+  // optional uint32 field9 = 9;
+  if (has_field9()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(9, this->field9(), output);
+  }
+
+  // optional uint64 field10 = 10;
+  if (has_field10()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(10, this->field10(), output);
+  }
+
+  // optional uint32 field11 = 11;
+  if (has_field11()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(11, this->field11(), output);
+  }
+
+  // optional uint64 field12 = 12;
+  if (has_field12()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(12, this->field12(), output);
+  }
+
+  // optional bool field13 = 13;
+  if (has_field13()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(13, this->field13(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.external.v1.game_management.GameListInfo)
+}
+
+int GameListInfo::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional uint32 field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field1());
+    }
+
+    // optional uint32 field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field2());
+    }
+
+    // optional uint32 field3 = 3;
+    if (has_field3()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field3());
+    }
+
+    // optional uint32 field4 = 4;
+    if (has_field4()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field4());
+    }
+
+    // optional string field5 = 5;
+    if (has_field5()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field5());
+    }
+
+    // optional string field6 = 6;
+    if (has_field6()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field6());
+    }
+
+    // optional string field7 = 7;
+    if (has_field7()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field7());
+    }
+
+    // optional string field8 = 8;
+    if (has_field8()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field8());
+    }
+
+  }
+  if (_has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    // optional uint32 field9 = 9;
+    if (has_field9()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field9());
+    }
+
+    // optional uint64 field10 = 10;
+    if (has_field10()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->field10());
+    }
+
+    // optional uint32 field11 = 11;
+    if (has_field11()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field11());
+    }
+
+    // optional uint64 field12 = 12;
+    if (has_field12()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->field12());
+    }
+
+    // optional bool field13 = 13;
+    if (has_field13()) {
+      total_size += 1 + 1;
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void GameListInfo::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const GameListInfo*>(&from));
+}
+
+void GameListInfo::MergeFrom(const GameListInfo& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+    if (from.has_field2()) {
+      set_field2(from.field2());
+    }
+    if (from.has_field3()) {
+      set_field3(from.field3());
+    }
+    if (from.has_field4()) {
+      set_field4(from.field4());
+    }
+    if (from.has_field5()) {
+      set_field5(from.field5());
+    }
+    if (from.has_field6()) {
+      set_field6(from.field6());
+    }
+    if (from.has_field7()) {
+      set_field7(from.field7());
+    }
+    if (from.has_field8()) {
+      set_field8(from.field8());
+    }
+  }
+  if (from._has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    if (from.has_field9()) {
+      set_field9(from.field9());
+    }
+    if (from.has_field10()) {
+      set_field10(from.field10());
+    }
+    if (from.has_field11()) {
+      set_field11(from.field11());
+    }
+    if (from.has_field12()) {
+      set_field12(from.field12());
+    }
+    if (from.has_field13()) {
+      set_field13(from.field13());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void GameListInfo::CopyFrom(const GameListInfo& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool GameListInfo::IsInitialized() const {
+
+  return true;
+}
+
+void GameListInfo::Swap(GameListInfo* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(field2_, other->field2_);
+    std::swap(field3_, other->field3_);
+    std::swap(field4_, other->field4_);
+    std::swap(field5_, other->field5_);
+    std::swap(field6_, other->field6_);
+    std::swap(field7_, other->field7_);
+    std::swap(field8_, other->field8_);
+    std::swap(field9_, other->field9_);
+    std::swap(field10_, other->field10_);
+    std::swap(field11_, other->field11_);
+    std::swap(field12_, other->field12_);
+    std::swap(field13_, other->field13_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string GameListInfo::GetTypeName() const {
+  return "classic.protocol.external.v1.game_management.GameListInfo";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int GameListResponse::kField3FieldNumber;
+#endif  // !_MSC_VER
+
+GameListResponse::GameListResponse()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.external.v1.game_management.GameListResponse)
+}
+
+void GameListResponse::InitAsDefaultInstance() {
+}
+
+GameListResponse::GameListResponse(const GameListResponse& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.external.v1.game_management.GameListResponse)
+}
+
+void GameListResponse::SharedCtor() {
+  _cached_size_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+GameListResponse::~GameListResponse() {
+  // @@protoc_insertion_point(destructor:classic.protocol.external.v1.game_management.GameListResponse)
+  SharedDtor();
+}
+
+void GameListResponse::SharedDtor() {
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void GameListResponse::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const GameListResponse& GameListResponse::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#endif
+  return *default_instance_;
+}
+
+GameListResponse* GameListResponse::default_instance_ = NULL;
+
+GameListResponse* GameListResponse::New() const {
+  return new GameListResponse;
+}
+
+void GameListResponse::Clear() {
+  field3_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool GameListResponse::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.external.v1.game_management.GameListResponse)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // repeated .classic.protocol.external.v1.game_management.GameListInfo field3 = 3;
+      case 3: {
+        if (tag == 26) {
+         parse_field3:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_field3()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_field3;
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.external.v1.game_management.GameListResponse)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.external.v1.game_management.GameListResponse)
+  return false;
+#undef DO_
+}
+
+void GameListResponse::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.external.v1.game_management.GameListResponse)
+  // repeated .classic.protocol.external.v1.game_management.GameListInfo field3 = 3;
+  for (int i = 0; i < this->field3_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessage(
+      3, this->field3(i), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.external.v1.game_management.GameListResponse)
+}
+
+int GameListResponse::ByteSize() const {
+  int total_size = 0;
+
+  // repeated .classic.protocol.external.v1.game_management.GameListInfo field3 = 3;
+  total_size += 1 * this->field3_size();
+  for (int i = 0; i < this->field3_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->field3(i));
+  }
+
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void GameListResponse::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const GameListResponse*>(&from));
+}
+
+void GameListResponse::MergeFrom(const GameListResponse& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  field3_.MergeFrom(from.field3_);
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void GameListResponse::CopyFrom(const GameListResponse& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool GameListResponse::IsInitialized() const {
+
+  return true;
+}
+
+void GameListResponse::Swap(GameListResponse* other) {
+  if (other != this) {
+    field3_.Swap(&other->field3_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string GameListResponse::GetTypeName() const {
+  return "classic.protocol.external.v1.game_management.GameListResponse";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int GameDetailRequest::kField1FieldNumber;
+#endif  // !_MSC_VER
+
+GameDetailRequest::GameDetailRequest()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.external.v1.game_management.GameDetailRequest)
+}
+
+void GameDetailRequest::InitAsDefaultInstance() {
+}
+
+GameDetailRequest::GameDetailRequest(const GameDetailRequest& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.external.v1.game_management.GameDetailRequest)
+}
+
+void GameDetailRequest::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field1_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+GameDetailRequest::~GameDetailRequest() {
+  // @@protoc_insertion_point(destructor:classic.protocol.external.v1.game_management.GameDetailRequest)
+  SharedDtor();
+}
+
+void GameDetailRequest::SharedDtor() {
+  if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field1_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void GameDetailRequest::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const GameDetailRequest& GameDetailRequest::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#endif
+  return *default_instance_;
+}
+
+GameDetailRequest* GameDetailRequest::default_instance_ = NULL;
+
+GameDetailRequest* GameDetailRequest::New() const {
+  return new GameDetailRequest;
+}
+
+void GameDetailRequest::Clear() {
+  if (has_field1()) {
+    if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+      field1_->clear();
+    }
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool GameDetailRequest::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.external.v1.game_management.GameDetailRequest)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional string field1 = 1;
+      case 1: {
+        if (tag == 10) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field1()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.external.v1.game_management.GameDetailRequest)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.external.v1.game_management.GameDetailRequest)
+  return false;
+#undef DO_
+}
+
+void GameDetailRequest::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.external.v1.game_management.GameDetailRequest)
+  // optional string field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      1, this->field1(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.external.v1.game_management.GameDetailRequest)
+}
+
+int GameDetailRequest::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional string field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field1());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void GameDetailRequest::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const GameDetailRequest*>(&from));
+}
+
+void GameDetailRequest::MergeFrom(const GameDetailRequest& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void GameDetailRequest::CopyFrom(const GameDetailRequest& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool GameDetailRequest::IsInitialized() const {
+
+  return true;
+}
+
+void GameDetailRequest::Swap(GameDetailRequest* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string GameDetailRequest::GetTypeName() const {
+  return "classic.protocol.external.v1.game_management.GameDetailRequest";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int GameDetailPlayer::kField1FieldNumber;
+const int GameDetailPlayer::kField2FieldNumber;
+const int GameDetailPlayer::kField3FieldNumber;
+const int GameDetailPlayer::kField4FieldNumber;
+const int GameDetailPlayer::kField5FieldNumber;
+const int GameDetailPlayer::kField6FieldNumber;
+#endif  // !_MSC_VER
+
+GameDetailPlayer::GameDetailPlayer()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.external.v1.game_management.GameDetailPlayer)
+}
+
+void GameDetailPlayer::InitAsDefaultInstance() {
+}
+
+GameDetailPlayer::GameDetailPlayer(const GameDetailPlayer& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.external.v1.game_management.GameDetailPlayer)
+}
+
+void GameDetailPlayer::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field1_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field2_ = 0u;
+  field3_ = 0u;
+  field4_ = GOOGLE_ULONGLONG(0);
+  field5_ = 0u;
+  field6_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+GameDetailPlayer::~GameDetailPlayer() {
+  // @@protoc_insertion_point(destructor:classic.protocol.external.v1.game_management.GameDetailPlayer)
+  SharedDtor();
+}
+
+void GameDetailPlayer::SharedDtor() {
+  if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field1_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void GameDetailPlayer::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const GameDetailPlayer& GameDetailPlayer::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#endif
+  return *default_instance_;
+}
+
+GameDetailPlayer* GameDetailPlayer::default_instance_ = NULL;
+
+GameDetailPlayer* GameDetailPlayer::New() const {
+  return new GameDetailPlayer;
+}
+
+void GameDetailPlayer::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<GameDetailPlayer*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 63) {
+    ZR_(field2_, field5_);
+    if (has_field1()) {
+      if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field1_->clear();
+      }
+    }
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool GameDetailPlayer::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.external.v1.game_management.GameDetailPlayer)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional string field1 = 1;
+      case 1: {
+        if (tag == 10) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field1()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(16)) goto parse_field2;
+        break;
+      }
+
+      // optional uint32 field2 = 2;
+      case 2: {
+        if (tag == 16) {
+         parse_field2:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field2_)));
+          set_has_field2();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(24)) goto parse_field3;
+        break;
+      }
+
+      // optional uint32 field3 = 3;
+      case 3: {
+        if (tag == 24) {
+         parse_field3:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field3_)));
+          set_has_field3();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(32)) goto parse_field4;
+        break;
+      }
+
+      // optional uint64 field4 = 4;
+      case 4: {
+        if (tag == 32) {
+         parse_field4:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &field4_)));
+          set_has_field4();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(40)) goto parse_field5;
+        break;
+      }
+
+      // optional uint32 field5 = 5;
+      case 5: {
+        if (tag == 40) {
+         parse_field5:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field5_)));
+          set_has_field5();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(48)) goto parse_field6;
+        break;
+      }
+
+      // optional uint64 field6 = 6;
+      case 6: {
+        if (tag == 48) {
+         parse_field6:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &field6_)));
+          set_has_field6();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.external.v1.game_management.GameDetailPlayer)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.external.v1.game_management.GameDetailPlayer)
+  return false;
+#undef DO_
+}
+
+void GameDetailPlayer::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.external.v1.game_management.GameDetailPlayer)
+  // optional string field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      1, this->field1(), output);
+  }
+
+  // optional uint32 field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(2, this->field2(), output);
+  }
+
+  // optional uint32 field3 = 3;
+  if (has_field3()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(3, this->field3(), output);
+  }
+
+  // optional uint64 field4 = 4;
+  if (has_field4()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(4, this->field4(), output);
+  }
+
+  // optional uint32 field5 = 5;
+  if (has_field5()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(5, this->field5(), output);
+  }
+
+  // optional uint64 field6 = 6;
+  if (has_field6()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(6, this->field6(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.external.v1.game_management.GameDetailPlayer)
+}
+
+int GameDetailPlayer::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional string field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field1());
+    }
+
+    // optional uint32 field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field2());
+    }
+
+    // optional uint32 field3 = 3;
+    if (has_field3()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field3());
+    }
+
+    // optional uint64 field4 = 4;
+    if (has_field4()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->field4());
+    }
+
+    // optional uint32 field5 = 5;
+    if (has_field5()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field5());
+    }
+
+    // optional uint64 field6 = 6;
+    if (has_field6()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->field6());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void GameDetailPlayer::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const GameDetailPlayer*>(&from));
+}
+
+void GameDetailPlayer::MergeFrom(const GameDetailPlayer& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+    if (from.has_field2()) {
+      set_field2(from.field2());
+    }
+    if (from.has_field3()) {
+      set_field3(from.field3());
+    }
+    if (from.has_field4()) {
+      set_field4(from.field4());
+    }
+    if (from.has_field5()) {
+      set_field5(from.field5());
+    }
+    if (from.has_field6()) {
+      set_field6(from.field6());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void GameDetailPlayer::CopyFrom(const GameDetailPlayer& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool GameDetailPlayer::IsInitialized() const {
+
+  return true;
+}
+
+void GameDetailPlayer::Swap(GameDetailPlayer* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(field2_, other->field2_);
+    std::swap(field3_, other->field3_);
+    std::swap(field4_, other->field4_);
+    std::swap(field5_, other->field5_);
+    std::swap(field6_, other->field6_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string GameDetailPlayer::GetTypeName() const {
+  return "classic.protocol.external.v1.game_management.GameDetailPlayer";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int GameDetailResponse::kField1FieldNumber;
+const int GameDetailResponse::kField2FieldNumber;
+const int GameDetailResponse::kField3FieldNumber;
+const int GameDetailResponse::kField4FieldNumber;
+const int GameDetailResponse::kField5FieldNumber;
+const int GameDetailResponse::kField6FieldNumber;
+const int GameDetailResponse::kField7FieldNumber;
+const int GameDetailResponse::kField8FieldNumber;
+const int GameDetailResponse::kField9FieldNumber;
+#endif  // !_MSC_VER
+
+GameDetailResponse::GameDetailResponse()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.external.v1.game_management.GameDetailResponse)
+}
+
+void GameDetailResponse::InitAsDefaultInstance() {
+}
+
+GameDetailResponse::GameDetailResponse(const GameDetailResponse& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.external.v1.game_management.GameDetailResponse)
+}
+
+void GameDetailResponse::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field1_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field2_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field3_ = 0u;
+  field4_ = 0u;
+  field5_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field6_ = 0u;
+  field7_ = 0u;
+  field8_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+GameDetailResponse::~GameDetailResponse() {
+  // @@protoc_insertion_point(destructor:classic.protocol.external.v1.game_management.GameDetailResponse)
+  SharedDtor();
+}
+
+void GameDetailResponse::SharedDtor() {
+  if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field1_;
+  }
+  if (field2_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field2_;
+  }
+  if (field5_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field5_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void GameDetailResponse::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const GameDetailResponse& GameDetailResponse::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#endif
+  return *default_instance_;
+}
+
+GameDetailResponse* GameDetailResponse::default_instance_ = NULL;
+
+GameDetailResponse* GameDetailResponse::New() const {
+  return new GameDetailResponse;
+}
+
+void GameDetailResponse::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<GameDetailResponse*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 255) {
+    ZR_(field3_, field4_);
+    ZR_(field6_, field7_);
+    if (has_field1()) {
+      if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field1_->clear();
+      }
+    }
+    if (has_field2()) {
+      if (field2_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field2_->clear();
+      }
+    }
+    if (has_field5()) {
+      if (field5_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field5_->clear();
+      }
+    }
+    field8_ = 0u;
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  field9_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool GameDetailResponse::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.external.v1.game_management.GameDetailResponse)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional string field1 = 1;
+      case 1: {
+        if (tag == 10) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field1()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(18)) goto parse_field2;
+        break;
+      }
+
+      // optional string field2 = 2;
+      case 2: {
+        if (tag == 18) {
+         parse_field2:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field2()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(24)) goto parse_field3;
+        break;
+      }
+
+      // optional uint32 field3 = 3;
+      case 3: {
+        if (tag == 24) {
+         parse_field3:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field3_)));
+          set_has_field3();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(32)) goto parse_field4;
+        break;
+      }
+
+      // optional uint32 field4 = 4;
+      case 4: {
+        if (tag == 32) {
+         parse_field4:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field4_)));
+          set_has_field4();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(42)) goto parse_field5;
+        break;
+      }
+
+      // optional string field5 = 5;
+      case 5: {
+        if (tag == 42) {
+         parse_field5:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field5()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(48)) goto parse_field6;
+        break;
+      }
+
+      // optional uint32 field6 = 6;
+      case 6: {
+        if (tag == 48) {
+         parse_field6:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field6_)));
+          set_has_field6();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(56)) goto parse_field7;
+        break;
+      }
+
+      // optional uint32 field7 = 7;
+      case 7: {
+        if (tag == 56) {
+         parse_field7:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field7_)));
+          set_has_field7();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(64)) goto parse_field8;
+        break;
+      }
+
+      // optional uint32 field8 = 8;
+      case 8: {
+        if (tag == 64) {
+         parse_field8:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field8_)));
+          set_has_field8();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(74)) goto parse_field9;
+        break;
+      }
+
+      // repeated .classic.protocol.external.v1.game_management.GameDetailPlayer field9 = 9;
+      case 9: {
+        if (tag == 74) {
+         parse_field9:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_field9()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(74)) goto parse_field9;
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.external.v1.game_management.GameDetailResponse)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.external.v1.game_management.GameDetailResponse)
+  return false;
+#undef DO_
+}
+
+void GameDetailResponse::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.external.v1.game_management.GameDetailResponse)
+  // optional string field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      1, this->field1(), output);
+  }
+
+  // optional string field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      2, this->field2(), output);
+  }
+
+  // optional uint32 field3 = 3;
+  if (has_field3()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(3, this->field3(), output);
+  }
+
+  // optional uint32 field4 = 4;
+  if (has_field4()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(4, this->field4(), output);
+  }
+
+  // optional string field5 = 5;
+  if (has_field5()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      5, this->field5(), output);
+  }
+
+  // optional uint32 field6 = 6;
+  if (has_field6()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(6, this->field6(), output);
+  }
+
+  // optional uint32 field7 = 7;
+  if (has_field7()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(7, this->field7(), output);
+  }
+
+  // optional uint32 field8 = 8;
+  if (has_field8()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(8, this->field8(), output);
+  }
+
+  // repeated .classic.protocol.external.v1.game_management.GameDetailPlayer field9 = 9;
+  for (int i = 0; i < this->field9_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessage(
+      9, this->field9(i), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.external.v1.game_management.GameDetailResponse)
+}
+
+int GameDetailResponse::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional string field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field1());
+    }
+
+    // optional string field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field2());
+    }
+
+    // optional uint32 field3 = 3;
+    if (has_field3()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field3());
+    }
+
+    // optional uint32 field4 = 4;
+    if (has_field4()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field4());
+    }
+
+    // optional string field5 = 5;
+    if (has_field5()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field5());
+    }
+
+    // optional uint32 field6 = 6;
+    if (has_field6()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field6());
+    }
+
+    // optional uint32 field7 = 7;
+    if (has_field7()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field7());
+    }
+
+    // optional uint32 field8 = 8;
+    if (has_field8()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field8());
+    }
+
+  }
+  // repeated .classic.protocol.external.v1.game_management.GameDetailPlayer field9 = 9;
+  total_size += 1 * this->field9_size();
+  for (int i = 0; i < this->field9_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->field9(i));
+  }
+
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void GameDetailResponse::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const GameDetailResponse*>(&from));
+}
+
+void GameDetailResponse::MergeFrom(const GameDetailResponse& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  field9_.MergeFrom(from.field9_);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+    if (from.has_field2()) {
+      set_field2(from.field2());
+    }
+    if (from.has_field3()) {
+      set_field3(from.field3());
+    }
+    if (from.has_field4()) {
+      set_field4(from.field4());
+    }
+    if (from.has_field5()) {
+      set_field5(from.field5());
+    }
+    if (from.has_field6()) {
+      set_field6(from.field6());
+    }
+    if (from.has_field7()) {
+      set_field7(from.field7());
+    }
+    if (from.has_field8()) {
+      set_field8(from.field8());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void GameDetailResponse::CopyFrom(const GameDetailResponse& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool GameDetailResponse::IsInitialized() const {
+
+  return true;
+}
+
+void GameDetailResponse::Swap(GameDetailResponse* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(field2_, other->field2_);
+    std::swap(field3_, other->field3_);
+    std::swap(field4_, other->field4_);
+    std::swap(field5_, other->field5_);
+    std::swap(field6_, other->field6_);
+    std::swap(field7_, other->field7_);
+    std::swap(field8_, other->field8_);
+    field9_.Swap(&other->field9_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string GameDetailResponse::GetTypeName() const {
+  return "classic.protocol.external.v1.game_management.GameDetailResponse";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+#endif  // !_MSC_VER
+
+GameCreateQueueTimeRequest::GameCreateQueueTimeRequest()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.external.v1.game_management.GameCreateQueueTimeRequest)
+}
+
+void GameCreateQueueTimeRequest::InitAsDefaultInstance() {
+}
+
+GameCreateQueueTimeRequest::GameCreateQueueTimeRequest(const GameCreateQueueTimeRequest& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.external.v1.game_management.GameCreateQueueTimeRequest)
+}
+
+void GameCreateQueueTimeRequest::SharedCtor() {
+  _cached_size_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+GameCreateQueueTimeRequest::~GameCreateQueueTimeRequest() {
+  // @@protoc_insertion_point(destructor:classic.protocol.external.v1.game_management.GameCreateQueueTimeRequest)
+  SharedDtor();
+}
+
+void GameCreateQueueTimeRequest::SharedDtor() {
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void GameCreateQueueTimeRequest::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const GameCreateQueueTimeRequest& GameCreateQueueTimeRequest::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#endif
+  return *default_instance_;
+}
+
+GameCreateQueueTimeRequest* GameCreateQueueTimeRequest::default_instance_ = NULL;
+
+GameCreateQueueTimeRequest* GameCreateQueueTimeRequest::New() const {
+  return new GameCreateQueueTimeRequest;
+}
+
+void GameCreateQueueTimeRequest::Clear() {
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool GameCreateQueueTimeRequest::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.external.v1.game_management.GameCreateQueueTimeRequest)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+  handle_unusual:
+    if (tag == 0 ||
+        ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+        ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+      goto success;
+    }
+    DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+        input, tag, &unknown_fields_stream));
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.external.v1.game_management.GameCreateQueueTimeRequest)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.external.v1.game_management.GameCreateQueueTimeRequest)
+  return false;
+#undef DO_
+}
+
+void GameCreateQueueTimeRequest::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.external.v1.game_management.GameCreateQueueTimeRequest)
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.external.v1.game_management.GameCreateQueueTimeRequest)
+}
+
+int GameCreateQueueTimeRequest::ByteSize() const {
+  int total_size = 0;
+
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void GameCreateQueueTimeRequest::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const GameCreateQueueTimeRequest*>(&from));
+}
+
+void GameCreateQueueTimeRequest::MergeFrom(const GameCreateQueueTimeRequest& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void GameCreateQueueTimeRequest::CopyFrom(const GameCreateQueueTimeRequest& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool GameCreateQueueTimeRequest::IsInitialized() const {
+
+  return true;
+}
+
+void GameCreateQueueTimeRequest::Swap(GameCreateQueueTimeRequest* other) {
+  if (other != this) {
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string GameCreateQueueTimeRequest::GetTypeName() const {
+  return "classic.protocol.external.v1.game_management.GameCreateQueueTimeRequest";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int GameCreateQueueTimeResponse::kField1FieldNumber;
+#endif  // !_MSC_VER
+
+GameCreateQueueTimeResponse::GameCreateQueueTimeResponse()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.external.v1.game_management.GameCreateQueueTimeResponse)
+}
+
+void GameCreateQueueTimeResponse::InitAsDefaultInstance() {
+}
+
+GameCreateQueueTimeResponse::GameCreateQueueTimeResponse(const GameCreateQueueTimeResponse& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.external.v1.game_management.GameCreateQueueTimeResponse)
+}
+
+void GameCreateQueueTimeResponse::SharedCtor() {
+  _cached_size_ = 0;
+  field1_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+GameCreateQueueTimeResponse::~GameCreateQueueTimeResponse() {
+  // @@protoc_insertion_point(destructor:classic.protocol.external.v1.game_management.GameCreateQueueTimeResponse)
+  SharedDtor();
+}
+
+void GameCreateQueueTimeResponse::SharedDtor() {
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void GameCreateQueueTimeResponse::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const GameCreateQueueTimeResponse& GameCreateQueueTimeResponse::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#endif
+  return *default_instance_;
+}
+
+GameCreateQueueTimeResponse* GameCreateQueueTimeResponse::default_instance_ = NULL;
+
+GameCreateQueueTimeResponse* GameCreateQueueTimeResponse::New() const {
+  return new GameCreateQueueTimeResponse;
+}
+
+void GameCreateQueueTimeResponse::Clear() {
+  field1_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool GameCreateQueueTimeResponse::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.external.v1.game_management.GameCreateQueueTimeResponse)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional uint32 field1 = 1;
+      case 1: {
+        if (tag == 8) {
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field1_)));
+          set_has_field1();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.external.v1.game_management.GameCreateQueueTimeResponse)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.external.v1.game_management.GameCreateQueueTimeResponse)
+  return false;
+#undef DO_
+}
+
+void GameCreateQueueTimeResponse::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.external.v1.game_management.GameCreateQueueTimeResponse)
+  // optional uint32 field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(1, this->field1(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.external.v1.game_management.GameCreateQueueTimeResponse)
+}
+
+int GameCreateQueueTimeResponse::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional uint32 field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field1());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void GameCreateQueueTimeResponse::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const GameCreateQueueTimeResponse*>(&from));
+}
+
+void GameCreateQueueTimeResponse::MergeFrom(const GameCreateQueueTimeResponse& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void GameCreateQueueTimeResponse::CopyFrom(const GameCreateQueueTimeResponse& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool GameCreateQueueTimeResponse::IsInitialized() const {
+
+  return true;
+}
+
+void GameCreateQueueTimeResponse::Swap(GameCreateQueueTimeResponse* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string GameCreateQueueTimeResponse::GetTypeName() const {
+  return "classic.protocol.external.v1.game_management.GameCreateQueueTimeResponse";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int GameMatchmakeRequest::kField1FieldNumber;
+const int GameMatchmakeRequest::kField2FieldNumber;
+const int GameMatchmakeRequest::kField3FieldNumber;
+const int GameMatchmakeRequest::kField4FieldNumber;
+const int GameMatchmakeRequest::kField5FieldNumber;
+const int GameMatchmakeRequest::kField6FieldNumber;
+const int GameMatchmakeRequest::kField7FieldNumber;
+const int GameMatchmakeRequest::kField8FieldNumber;
+const int GameMatchmakeRequest::kField9FieldNumber;
+const int GameMatchmakeRequest::kField10FieldNumber;
+const int GameMatchmakeRequest::kField11FieldNumber;
+#endif  // !_MSC_VER
+
+GameMatchmakeRequest::GameMatchmakeRequest()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.external.v1.game_management.GameMatchmakeRequest)
+}
+
+void GameMatchmakeRequest::InitAsDefaultInstance() {
+}
+
+GameMatchmakeRequest::GameMatchmakeRequest(const GameMatchmakeRequest& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.external.v1.game_management.GameMatchmakeRequest)
+}
+
+void GameMatchmakeRequest::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field1_ = GOOGLE_ULONGLONG(0);
+  field2_ = 0u;
+  field3_ = 0u;
+  field4_ = 0u;
+  field5_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field6_ = 0u;
+  field7_ = 0u;
+  field8_ = 0u;
+  field9_ = 0u;
+  field11_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+GameMatchmakeRequest::~GameMatchmakeRequest() {
+  // @@protoc_insertion_point(destructor:classic.protocol.external.v1.game_management.GameMatchmakeRequest)
+  SharedDtor();
+}
+
+void GameMatchmakeRequest::SharedDtor() {
+  if (field5_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field5_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void GameMatchmakeRequest::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const GameMatchmakeRequest& GameMatchmakeRequest::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#endif
+  return *default_instance_;
+}
+
+GameMatchmakeRequest* GameMatchmakeRequest::default_instance_ = NULL;
+
+GameMatchmakeRequest* GameMatchmakeRequest::New() const {
+  return new GameMatchmakeRequest;
+}
+
+void GameMatchmakeRequest::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<GameMatchmakeRequest*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 255) {
+    ZR_(field1_, field3_);
+    ZR_(field4_, field8_);
+    if (has_field5()) {
+      if (field5_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field5_->clear();
+      }
+    }
+  }
+  ZR_(field9_, field11_);
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  field10_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool GameMatchmakeRequest::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.external.v1.game_management.GameMatchmakeRequest)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional uint64 field1 = 1;
+      case 1: {
+        if (tag == 8) {
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &field1_)));
+          set_has_field1();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(16)) goto parse_field2;
+        break;
+      }
+
+      // optional uint32 field2 = 2;
+      case 2: {
+        if (tag == 16) {
+         parse_field2:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field2_)));
+          set_has_field2();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(24)) goto parse_field3;
+        break;
+      }
+
+      // optional uint32 field3 = 3;
+      case 3: {
+        if (tag == 24) {
+         parse_field3:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field3_)));
+          set_has_field3();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(32)) goto parse_field4;
+        break;
+      }
+
+      // optional uint32 field4 = 4;
+      case 4: {
+        if (tag == 32) {
+         parse_field4:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field4_)));
+          set_has_field4();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(42)) goto parse_field5;
+        break;
+      }
+
+      // optional string field5 = 5;
+      case 5: {
+        if (tag == 42) {
+         parse_field5:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field5()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(48)) goto parse_field6;
+        break;
+      }
+
+      // optional uint32 field6 = 6;
+      case 6: {
+        if (tag == 48) {
+         parse_field6:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field6_)));
+          set_has_field6();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(56)) goto parse_field7;
+        break;
+      }
+
+      // optional uint32 field7 = 7;
+      case 7: {
+        if (tag == 56) {
+         parse_field7:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field7_)));
+          set_has_field7();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(64)) goto parse_field8;
+        break;
+      }
+
+      // optional uint32 field8 = 8;
+      case 8: {
+        if (tag == 64) {
+         parse_field8:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field8_)));
+          set_has_field8();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(72)) goto parse_field9;
+        break;
+      }
+
+      // optional uint32 field9 = 9;
+      case 9: {
+        if (tag == 72) {
+         parse_field9:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field9_)));
+          set_has_field9();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(82)) goto parse_field10;
+        break;
+      }
+
+      // repeated .classic.protocol.external.v1.game_management.GameSiteLatency field10 = 10;
+      case 10: {
+        if (tag == 82) {
+         parse_field10:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_field10()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(82)) goto parse_field10;
+        if (input->ExpectTag(88)) goto parse_field11;
+        break;
+      }
+
+      // optional uint32 field11 = 11;
+      case 11: {
+        if (tag == 88) {
+         parse_field11:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field11_)));
+          set_has_field11();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.external.v1.game_management.GameMatchmakeRequest)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.external.v1.game_management.GameMatchmakeRequest)
+  return false;
+#undef DO_
+}
+
+void GameMatchmakeRequest::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.external.v1.game_management.GameMatchmakeRequest)
+  // optional uint64 field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(1, this->field1(), output);
+  }
+
+  // optional uint32 field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(2, this->field2(), output);
+  }
+
+  // optional uint32 field3 = 3;
+  if (has_field3()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(3, this->field3(), output);
+  }
+
+  // optional uint32 field4 = 4;
+  if (has_field4()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(4, this->field4(), output);
+  }
+
+  // optional string field5 = 5;
+  if (has_field5()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      5, this->field5(), output);
+  }
+
+  // optional uint32 field6 = 6;
+  if (has_field6()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(6, this->field6(), output);
+  }
+
+  // optional uint32 field7 = 7;
+  if (has_field7()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(7, this->field7(), output);
+  }
+
+  // optional uint32 field8 = 8;
+  if (has_field8()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(8, this->field8(), output);
+  }
+
+  // optional uint32 field9 = 9;
+  if (has_field9()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(9, this->field9(), output);
+  }
+
+  // repeated .classic.protocol.external.v1.game_management.GameSiteLatency field10 = 10;
+  for (int i = 0; i < this->field10_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessage(
+      10, this->field10(i), output);
+  }
+
+  // optional uint32 field11 = 11;
+  if (has_field11()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(11, this->field11(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.external.v1.game_management.GameMatchmakeRequest)
+}
+
+int GameMatchmakeRequest::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional uint64 field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->field1());
+    }
+
+    // optional uint32 field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field2());
+    }
+
+    // optional uint32 field3 = 3;
+    if (has_field3()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field3());
+    }
+
+    // optional uint32 field4 = 4;
+    if (has_field4()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field4());
+    }
+
+    // optional string field5 = 5;
+    if (has_field5()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field5());
+    }
+
+    // optional uint32 field6 = 6;
+    if (has_field6()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field6());
+    }
+
+    // optional uint32 field7 = 7;
+    if (has_field7()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field7());
+    }
+
+    // optional uint32 field8 = 8;
+    if (has_field8()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field8());
+    }
+
+  }
+  if (_has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    // optional uint32 field9 = 9;
+    if (has_field9()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field9());
+    }
+
+    // optional uint32 field11 = 11;
+    if (has_field11()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field11());
+    }
+
+  }
+  // repeated .classic.protocol.external.v1.game_management.GameSiteLatency field10 = 10;
+  total_size += 1 * this->field10_size();
+  for (int i = 0; i < this->field10_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->field10(i));
+  }
+
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void GameMatchmakeRequest::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const GameMatchmakeRequest*>(&from));
+}
+
+void GameMatchmakeRequest::MergeFrom(const GameMatchmakeRequest& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  field10_.MergeFrom(from.field10_);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+    if (from.has_field2()) {
+      set_field2(from.field2());
+    }
+    if (from.has_field3()) {
+      set_field3(from.field3());
+    }
+    if (from.has_field4()) {
+      set_field4(from.field4());
+    }
+    if (from.has_field5()) {
+      set_field5(from.field5());
+    }
+    if (from.has_field6()) {
+      set_field6(from.field6());
+    }
+    if (from.has_field7()) {
+      set_field7(from.field7());
+    }
+    if (from.has_field8()) {
+      set_field8(from.field8());
+    }
+  }
+  if (from._has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    if (from.has_field9()) {
+      set_field9(from.field9());
+    }
+    if (from.has_field11()) {
+      set_field11(from.field11());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void GameMatchmakeRequest::CopyFrom(const GameMatchmakeRequest& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool GameMatchmakeRequest::IsInitialized() const {
+
+  return true;
+}
+
+void GameMatchmakeRequest::Swap(GameMatchmakeRequest* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(field2_, other->field2_);
+    std::swap(field3_, other->field3_);
+    std::swap(field4_, other->field4_);
+    std::swap(field5_, other->field5_);
+    std::swap(field6_, other->field6_);
+    std::swap(field7_, other->field7_);
+    std::swap(field8_, other->field8_);
+    std::swap(field9_, other->field9_);
+    field10_.Swap(&other->field10_);
+    std::swap(field11_, other->field11_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string GameMatchmakeRequest::GetTypeName() const {
+  return "classic.protocol.external.v1.game_management.GameMatchmakeRequest";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int GameMatchmakeResponse::kField1FieldNumber;
+#endif  // !_MSC_VER
+
+GameMatchmakeResponse::GameMatchmakeResponse()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.external.v1.game_management.GameMatchmakeResponse)
+}
+
+void GameMatchmakeResponse::InitAsDefaultInstance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  field1_ = const_cast< ::classic::protocol::external::v1::game_management::GameListInfo*>(
+      ::classic::protocol::external::v1::game_management::GameListInfo::internal_default_instance());
+#else
+  field1_ = const_cast< ::classic::protocol::external::v1::game_management::GameListInfo*>(&::classic::protocol::external::v1::game_management::GameListInfo::default_instance());
+#endif
+}
+
+GameMatchmakeResponse::GameMatchmakeResponse(const GameMatchmakeResponse& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.external.v1.game_management.GameMatchmakeResponse)
+}
+
+void GameMatchmakeResponse::SharedCtor() {
+  _cached_size_ = 0;
+  field1_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+GameMatchmakeResponse::~GameMatchmakeResponse() {
+  // @@protoc_insertion_point(destructor:classic.protocol.external.v1.game_management.GameMatchmakeResponse)
+  SharedDtor();
+}
+
+void GameMatchmakeResponse::SharedDtor() {
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+    delete field1_;
+  }
+}
+
+void GameMatchmakeResponse::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const GameMatchmakeResponse& GameMatchmakeResponse::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#endif
+  return *default_instance_;
+}
+
+GameMatchmakeResponse* GameMatchmakeResponse::default_instance_ = NULL;
+
+GameMatchmakeResponse* GameMatchmakeResponse::New() const {
+  return new GameMatchmakeResponse;
+}
+
+void GameMatchmakeResponse::Clear() {
+  if (has_field1()) {
+    if (field1_ != NULL) field1_->::classic::protocol::external::v1::game_management::GameListInfo::Clear();
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool GameMatchmakeResponse::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.external.v1.game_management.GameMatchmakeResponse)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional .classic.protocol.external.v1.game_management.GameListInfo field1 = 1;
+      case 1: {
+        if (tag == 10) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_field1()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.external.v1.game_management.GameMatchmakeResponse)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.external.v1.game_management.GameMatchmakeResponse)
+  return false;
+#undef DO_
+}
+
+void GameMatchmakeResponse::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.external.v1.game_management.GameMatchmakeResponse)
+  // optional .classic.protocol.external.v1.game_management.GameListInfo field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessage(
+      1, this->field1(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.external.v1.game_management.GameMatchmakeResponse)
+}
+
+int GameMatchmakeResponse::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional .classic.protocol.external.v1.game_management.GameListInfo field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->field1());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void GameMatchmakeResponse::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const GameMatchmakeResponse*>(&from));
+}
+
+void GameMatchmakeResponse::MergeFrom(const GameMatchmakeResponse& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      mutable_field1()->::classic::protocol::external::v1::game_management::GameListInfo::MergeFrom(from.field1());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void GameMatchmakeResponse::CopyFrom(const GameMatchmakeResponse& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool GameMatchmakeResponse::IsInitialized() const {
+
+  return true;
+}
+
+void GameMatchmakeResponse::Swap(GameMatchmakeResponse* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string GameMatchmakeResponse::GetTypeName() const {
+  return "classic.protocol.external.v1.game_management.GameMatchmakeResponse";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int PingTargetRecord::kField1FieldNumber;
+const int PingTargetRecord::kField2FieldNumber;
+#endif  // !_MSC_VER
+
+PingTargetRecord::PingTargetRecord()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.external.v1.game_management.PingTargetRecord)
+}
+
+void PingTargetRecord::InitAsDefaultInstance() {
+}
+
+PingTargetRecord::PingTargetRecord(const PingTargetRecord& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.external.v1.game_management.PingTargetRecord)
+}
+
+void PingTargetRecord::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field1_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field2_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+PingTargetRecord::~PingTargetRecord() {
+  // @@protoc_insertion_point(destructor:classic.protocol.external.v1.game_management.PingTargetRecord)
+  SharedDtor();
+}
+
+void PingTargetRecord::SharedDtor() {
+  if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field1_;
+  }
+  if (field2_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field2_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void PingTargetRecord::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const PingTargetRecord& PingTargetRecord::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#endif
+  return *default_instance_;
+}
+
+PingTargetRecord* PingTargetRecord::default_instance_ = NULL;
+
+PingTargetRecord* PingTargetRecord::New() const {
+  return new PingTargetRecord;
+}
+
+void PingTargetRecord::Clear() {
+  if (_has_bits_[0 / 32] & 3) {
+    if (has_field1()) {
+      if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field1_->clear();
+      }
+    }
+    if (has_field2()) {
+      if (field2_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field2_->clear();
+      }
+    }
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool PingTargetRecord::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.external.v1.game_management.PingTargetRecord)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional string field1 = 1;
+      case 1: {
+        if (tag == 10) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field1()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(18)) goto parse_field2;
+        break;
+      }
+
+      // optional string field2 = 2;
+      case 2: {
+        if (tag == 18) {
+         parse_field2:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field2()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.external.v1.game_management.PingTargetRecord)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.external.v1.game_management.PingTargetRecord)
+  return false;
+#undef DO_
+}
+
+void PingTargetRecord::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.external.v1.game_management.PingTargetRecord)
+  // optional string field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      1, this->field1(), output);
+  }
+
+  // optional string field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      2, this->field2(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.external.v1.game_management.PingTargetRecord)
+}
+
+int PingTargetRecord::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional string field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field1());
+    }
+
+    // optional string field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field2());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void PingTargetRecord::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const PingTargetRecord*>(&from));
+}
+
+void PingTargetRecord::MergeFrom(const PingTargetRecord& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+    if (from.has_field2()) {
+      set_field2(from.field2());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void PingTargetRecord::CopyFrom(const PingTargetRecord& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool PingTargetRecord::IsInitialized() const {
+
+  return true;
+}
+
+void PingTargetRecord::Swap(PingTargetRecord* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(field2_, other->field2_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string PingTargetRecord::GetTypeName() const {
+  return "classic.protocol.external.v1.game_management.PingTargetRecord";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int GameSitePingListResponse::kField1FieldNumber;
+const int GameSitePingListResponse::kField2FieldNumber;
+#endif  // !_MSC_VER
+
+GameSitePingListResponse::GameSitePingListResponse()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.external.v1.game_management.GameSitePingListResponse)
+}
+
+void GameSitePingListResponse::InitAsDefaultInstance() {
+}
+
+GameSitePingListResponse::GameSitePingListResponse(const GameSitePingListResponse& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.external.v1.game_management.GameSitePingListResponse)
+}
+
+void GameSitePingListResponse::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+GameSitePingListResponse::~GameSitePingListResponse() {
+  // @@protoc_insertion_point(destructor:classic.protocol.external.v1.game_management.GameSitePingListResponse)
+  SharedDtor();
+}
+
+void GameSitePingListResponse::SharedDtor() {
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void GameSitePingListResponse::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const GameSitePingListResponse& GameSitePingListResponse::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fmanagement_2eproto();
+#endif
+  return *default_instance_;
+}
+
+GameSitePingListResponse* GameSitePingListResponse::default_instance_ = NULL;
+
+GameSitePingListResponse* GameSitePingListResponse::New() const {
+  return new GameSitePingListResponse;
+}
+
+void GameSitePingListResponse::Clear() {
+  field1_.Clear();
+  field2_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool GameSitePingListResponse::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.external.v1.game_management.GameSitePingListResponse)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // repeated .classic.protocol.external.v1.game_management.PingTargetRecord field1 = 1;
+      case 1: {
+        if (tag == 10) {
+         parse_field1:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_field1()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(10)) goto parse_field1;
+        if (input->ExpectTag(18)) goto parse_field2;
+        break;
+      }
+
+      // repeated string field2 = 2;
+      case 2: {
+        if (tag == 18) {
+         parse_field2:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->add_field2()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(18)) goto parse_field2;
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.external.v1.game_management.GameSitePingListResponse)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.external.v1.game_management.GameSitePingListResponse)
+  return false;
+#undef DO_
+}
+
+void GameSitePingListResponse::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.external.v1.game_management.GameSitePingListResponse)
+  // repeated .classic.protocol.external.v1.game_management.PingTargetRecord field1 = 1;
+  for (int i = 0; i < this->field1_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessage(
+      1, this->field1(i), output);
+  }
+
+  // repeated string field2 = 2;
+  for (int i = 0; i < this->field2_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteString(
+      2, this->field2(i), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.external.v1.game_management.GameSitePingListResponse)
+}
+
+int GameSitePingListResponse::ByteSize() const {
+  int total_size = 0;
+
+  // repeated .classic.protocol.external.v1.game_management.PingTargetRecord field1 = 1;
+  total_size += 1 * this->field1_size();
+  for (int i = 0; i < this->field1_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->field1(i));
+  }
+
+  // repeated string field2 = 2;
+  total_size += 1 * this->field2_size();
+  for (int i = 0; i < this->field2_size(); i++) {
+    total_size += ::google::protobuf::internal::WireFormatLite::StringSize(
+      this->field2(i));
+  }
+
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void GameSitePingListResponse::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const GameSitePingListResponse*>(&from));
+}
+
+void GameSitePingListResponse::MergeFrom(const GameSitePingListResponse& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  field1_.MergeFrom(from.field1_);
+  field2_.MergeFrom(from.field2_);
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void GameSitePingListResponse::CopyFrom(const GameSitePingListResponse& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool GameSitePingListResponse::IsInitialized() const {
+
+  return true;
+}
+
+void GameSitePingListResponse::Swap(GameSitePingListResponse* other) {
+  if (other != this) {
+    field1_.Swap(&other->field1_);
+    field2_.Swap(&other->field2_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string GameSitePingListResponse::GetTypeName() const {
+  return "classic.protocol.external.v1.game_management.GameSitePingListResponse";
+}
+
+
+// @@protoc_insertion_point(namespace_scope)
+
+}  // namespace game_management
+}  // namespace v1
+}  // namespace external
+}  // namespace protocol
+}  // namespace classic
+
+// @@protoc_insertion_point(global_scope)

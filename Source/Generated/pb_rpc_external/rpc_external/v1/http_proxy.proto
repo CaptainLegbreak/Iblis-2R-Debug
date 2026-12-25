@@ -1,0 +1,30 @@
+// Written back from the program: its lite messages carry no descriptor, so the numbers, types, labels, order and package are
+// what its parsers and writers do, and the field names (and the enums' values' names) are ours. The messages' and enums' names are Blizzard's.
+package classic.protocol.external.v1.http_proxy;
+
+option optimize_for = LITE_RUNTIME;
+
+enum Method {
+  METHOD_1 = 1;
+  METHOD_2 = 2;
+  METHOD_3 = 3;
+}
+
+message Header {
+  optional string field1 = 1;
+  optional string field2 = 2;
+}
+
+message PerformRequest {
+  optional Method field1 = 1;
+  optional string field2 = 2;
+  repeated .classic.protocol.external.v1.http_proxy.Header field3 = 3;
+  optional bytes field4 = 4;
+  optional uint32 field5 = 5;
+}
+
+message PerformResponse {
+  optional int32 field1 = 1;
+  repeated .classic.protocol.external.v1.http_proxy.Header field2 = 2;
+  optional bytes field3 = 3;
+}

@@ -1,0 +1,22 @@
+// Written back from the program: its lite messages carry no descriptor, so the numbers, types, labels, order and package are
+// what its parsers and writers do, and the field names (and the enums' values' names) are ours. The messages' and enums' names are Blizzard's.
+package classic.protocol.v1.webapi;
+
+option optimize_for = LITE_RUNTIME;
+
+message Attribute {
+  required string field1 = 1;
+  required string field2 = 2;
+}
+
+message WebApiRequest {
+  required string field1 = 1;
+  repeated .classic.protocol.v1.webapi.Attribute field2 = 2;
+  repeated .classic.protocol.v1.webapi.Attribute field3 = 3;
+  optional bytes field4 = 4;
+}
+
+message WebApiResponse {
+  repeated .classic.protocol.v1.webapi.Attribute field1 = 1;
+  required bytes field2 = 2;
+}

@@ -1,0 +1,37 @@
+// Written back from the program: its lite messages carry no descriptor, so the numbers, types, labels, order and package are
+// what its parsers and writers do, and the field names (and the enums' values' names) are ours. The messages' and enums' names are Blizzard's.
+package classic.protocol.external.v1.generic_resource;
+
+option optimize_for = LITE_RUNTIME;
+
+message SourceData {
+  required string field1 = 1;
+  repeated string field2 = 2;
+}
+
+message GenericResourceRequest {
+  repeated string field1 = 1;
+  repeated .classic.protocol.external.v1.generic_resource.SourceData field2 = 2;
+}
+
+message LocaleData {
+  optional string field1 = 1;
+  optional string field2 = 2;
+  optional string field3 = 3;
+}
+
+message ResourceData {
+  optional string field1 = 1;
+  repeated .classic.protocol.external.v1.generic_resource.LocaleData field2 = 2;
+}
+
+message GenericResourceResponse {
+  repeated .classic.protocol.external.v1.generic_resource.ResourceData field1 = 1;
+}
+
+message SetAvailableResourcesRequest {
+  repeated .classic.protocol.external.v1.generic_resource.ResourceData field1 = 1;
+}
+
+message SetAvailableResourcesResponse {
+}

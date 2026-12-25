@@ -33,3 +33,25 @@ link-time code generation inlined different helpers in different functions, and 
 candidate (`#define IBLIS_...`) say which. They describe the retail build, not the source.
 
 The files are generated: change the scripts in `contrib/protobuf/`, not these.
+
+## Working copies here, Blizzard's files in the source tree
+
+The headers in this folder are **working copies**: each function is one unit here, and MSVC writes an inline function out only when the file uses it, so a header has to be able to
+declare a function without `inline`, with its address beside it (`IBLIS_KEPT_...`). 3,469 solved functions include them as they are.
+
+What Blizzard compiled is in the source tree at Blizzard's paths: `Source/Generated/protobuf/D2Proto`, `Source/Generated/pb_rpc_external`, `pb_rpc_local`, `pb_telemetry`,
+`Source/Packages/bgs-sdk` and `Source/Packages/telemetry-standard-messages-blizzard`. No addresses, no guards, `inline` as protoc writes it. Checked 2026-12-24:
+
+- 153 of the 159 headers are protoc 2.6.0's output to the letter; the other 6 have Blizzard's extension pointers (below).
+- Compiled whole, 46,954 functions are byte for byte the working copies', 1,379 differ only in a line number, and the 131 others are the set-up functions, whose start-up checks
+  the working copies leave out. All 159 set-up functions then have the size of one in the program (150 are solved, all 150 agree).
+
+Blizzard's generator differs from Google's 2.6.0 in this (Warcraft III's symbols show the same start-up code, refs/w3r):
+
+1. Bad UTF-8 in a string field fails the parse: `DO_(IsStructurallyValidUTF8(...))`.
+2. Set-up functions check `IsStartupProtobufLibraryStarted()` and `!IsStartupProtobufLibraryComplete()`.
+3. An extension is a pointer created in the set-up function and deleted in the shutdown function.
+4. A oneof's defaults are created with `new XOneofInstance()`.
+
+Not reproduced: Blizzard's files are a few lines shorter or longer than ours, so line numbers in them don't match the asserts'.
+

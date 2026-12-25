@@ -1,0 +1,70 @@
+// Written back from the program: its lite messages carry no descriptor, so the numbers, types, labels, order and package are
+// what its parsers and writers do, and the field names (and the enums' values' names) are ours. The messages' and enums' names are Blizzard's.
+package classic.protocol.v1.game_proxy;
+
+import "rpc_external/header.proto";
+option optimize_for = LITE_RUNTIME;
+
+enum UDPType {
+  UDPTYPE_1 = 1;
+  UDPTYPE_2 = 2;
+  UDPTYPE_3 = 3;
+  UDPTYPE_5 = 5;
+  UDPTYPE_6 = 6;
+  UDPTYPE_7 = 7;
+  UDPTYPE_8 = 8;
+  UDPTYPE_9 = 9;
+}
+
+message EchoPacket {
+  optional uint64 field1 = 1;
+  optional uint32 field2 = 2;
+  optional uint32 field3 = 3;
+  optional uint32 field4 = 4;
+  optional uint32 field5 = 5;
+}
+
+message NatPacket {
+  optional uint64 field1 = 1;
+  optional uint64 field2 = 2;
+  optional uint32 field3 = 3;
+  optional uint32 field4 = 4;
+}
+
+message AddressInfo {
+  optional uint32 field1 = 1;
+  optional uint32 field2 = 2;
+  optional uint32 field3 = 3;
+  optional uint32 field4 = 4;
+  optional bool field5 = 5;
+  optional uint32 field6 = 6;
+  optional uint32 field7 = 7;
+}
+
+message UDPPacket {
+  optional UDPType field1 = 1;
+  optional bytes field2 = 2;
+  optional uint32 field3 = 3;
+  optional uint32 field4 = 4;
+  optional uint64 field5 = 5;
+  optional uint64 field9 = 9;
+  optional .classic.protocol.v1.game_proxy.AddressInfo field11 = 11;
+  optional UDPType field12 = 12;
+}
+
+message Packet {
+  required string field1 = 1;
+  required bytes field2 = 2;
+}
+
+message NewClientRequest {
+  required string field1 = 1;
+}
+
+message DelClientRequest {
+  required string field1 = 1;
+}
+
+message DisconnectClientRequest {
+  required string field1 = 1;
+}

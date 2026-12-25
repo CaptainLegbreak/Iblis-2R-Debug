@@ -1,310 +1,5680 @@
-// Source/Generated/pb_rpc_external/rpc_external/v1/d2r_connection.pb.cc
-// D2R 91923 Debug - 102 functions, 37,045 bytes
-//
-// STATUS: stub - addresses and sizes only, no reconstruction yet
-
-// 0x00000001453E0E00
-// sub_00000001453E0E00 - 1994 bytes
-
-// 0x00000001453E15D0
-// sub_00000001453E15D0 - 1581 bytes
-
-// 0x00000001453E1F20
-// sub_00000001453E1F20 - 461 bytes
-
-// 0x00000001453E2100
-// sub_00000001453E2100 - 239 bytes
-
-// 0x00000001453E2210
-// classic::protocol::v1::d2r_connection::OfflineCookie::ByteSize - 289 bytes
-
-// 0x00000001453E2340
-// sub_00000001453E2340 - 627 bytes
-
-// 0x00000001453E25C0
-// sub_00000001453E25C0 - 263 bytes
-
-// 0x00000001453E26D0
-// sub_00000001453E26D0 - 110 bytes
-
-// 0x00000001453E2BB0
-// sub_00000001453E2BB0 - 274 bytes
-
-// 0x00000001453E2DE0
-// sub_00000001453E2DE0 - 349 bytes
-
-// 0x00000001453E2F50
-// sub_00000001453E2F50 - 154 bytes
-
-// 0x00000001453E33D0
-// sub_00000001453E33D0 - 462 bytes
-
-// 0x00000001453E35B0
-// sub_00000001453E35B0 - 115 bytes
-
-// 0x00000001453E3640
-// classic::protocol::v1::d2r_connection::AuroraAccountInfo::ByteSize - 290 bytes
-
-// 0x00000001453E3770
-// sub_00000001453E3770 - 663 bytes
-
-// 0x00000001453E3B20
-// sub_00000001453E3B20 - 103 bytes
-
-// 0x00000001453E3D60
-// sub_00000001453E3D60 - 351 bytes
-
-// 0x00000001453E3FA0
-// sub_00000001453E3FA0 - 675 bytes
-
-// 0x00000001453E4250
-// sub_00000001453E4250 - 353 bytes
-
-// 0x00000001453E43D0
-// classic::protocol::v1::d2r_connection::SessionInfo::ByteSize - 473 bytes
-
-// 0x00000001453E45B0
-// sub_00000001453E45B0 - 1060 bytes
-
-// 0x00000001453E49E0
-// sub_00000001453E49E0 - 439 bytes
-
-// 0x00000001453E4BA0
-// sub_00000001453E4BA0 - 157 bytes
-
-// 0x00000001453E4C50
-// sub_00000001453E4C50 - 234 bytes
-
-// 0x00000001453E4DA0
-// sub_00000001453E4DA0 - 28 bytes
-
-// 0x00000001453E4DD0
-// sub_00000001453E4DD0 - 88 bytes
-
-// 0x00000001453E4E30
-// sub_00000001453E4E30 - 83 bytes
-
-// 0x00000001453E4E90
-// sub_00000001453E4E90 - 108 bytes
-
-// 0x00000001453E4F40
-// sub_00000001453E4F40 - 511 bytes
-
-// 0x00000001453E5150
-// sub_00000001453E5150 - 68 bytes
-
-// 0x00000001453E5220
-// sub_00000001453E5220 - 949 bytes
-
-// 0x00000001453E55E0
-// sub_00000001453E55E0 - 647 bytes
-
-// 0x00000001453E5880
-// classic::protocol::v1::d2r_connection::AuthSessionRequest::ByteSize - 769 bytes
-
-// 0x00000001453E5B90
-// sub_00000001453E5B90 - 1524 bytes
-
-// 0x00000001453E6190
-// sub_00000001453E6190 - 691 bytes
-
-// 0x00000001453E6450
-// sub_00000001453E6450 - 224 bytes
-
-// 0x00000001453E6540
-// sub_00000001453E6540 - 687 bytes
-
-// 0x00000001453E6860
-// sub_00000001453E6860 - 28 bytes
-
-// 0x00000001453E69D0
-// sub_00000001453E69D0 - 221 bytes
-
-// 0x00000001453E6B90
-// sub_00000001453E6B90 - 411 bytes
-
-// 0x00000001453E6D40
-// sub_00000001453E6D40 - 115 bytes
-
-// 0x00000001453E6DD0
-// classic::protocol::v1::d2r_connection::OnlineStats::ByteSize - 241 bytes
-
-// 0x00000001453E6ED0
-// sub_00000001453E6ED0 - 553 bytes
-
-// 0x00000001453E7100
-// sub_00000001453E7100 - 217 bytes
-
-// 0x00000001453E71E0
-// sub_00000001453E71E0 - 88 bytes
-
-// 0x00000001453E7410
-// sub_00000001453E7410 - 195 bytes
-
-// 0x00000001453E75B0
-// sub_00000001453E75B0 - 359 bytes
-
-// 0x00000001453E7720
-// sub_00000001453E7720 - 141 bytes
-
-// 0x00000001453E77D0
-// classic::protocol::v1::d2r_connection::UnackedConsumable::ByteSize - 191 bytes
-
-// 0x00000001453E78A0
-// sub_00000001453E78A0 - 425 bytes
-
-// 0x00000001453E7A50
-// sub_00000001453E7A50 - 173 bytes
-
-// 0x00000001453E7B10
-// sub_00000001453E7B10 - 82 bytes
-
-// 0x00000001453E7F20
-// sub_00000001453E7F20 - 360 bytes
-
-// 0x00000001453E8090
-// sub_00000001453E8090 - 142 bytes
-
-// 0x00000001453E8210
-// sub_00000001453E8210 - 431 bytes
-
-// 0x00000001453E8490
-// sub_00000001453E8490 - 83 bytes
-
-// 0x00000001453E85C0
-// sub_00000001453E85C0 - 126 bytes
-
-// 0x00000001453E8650
-// sub_00000001453E8650 - 121 bytes
-
-// 0x00000001453E86D0
-// sub_00000001453E86D0 - 146 bytes
-
-// 0x00000001453E87A0
-// sub_00000001453E87A0 - 503 bytes
-
-// 0x00000001453E89A0
-// sub_00000001453E89A0 - 68 bytes
-
-// 0x00000001453E8A70
-// sub_00000001453E8A70 - 889 bytes
-
-// 0x00000001453E8DF0
-// sub_00000001453E8DF0 - 398 bytes
-
-// 0x00000001453E8FA0
-// sub_00000001453E8FA0 - 830 bytes
-
-// 0x00000001453E92F0
-// sub_00000001453E92F0 - 1528 bytes
-
-// 0x00000001453E98F0
-// sub_00000001453E98F0 - 695 bytes
-
-// 0x00000001453E9BB0
-// sub_00000001453E9BB0 - 177 bytes
-
-// 0x00000001453E9C70
-// sub_00000001453E9C70 - 234 bytes
-
-// 0x00000001453E9DC0
-// sub_00000001453E9DC0 - 28 bytes
-
-// 0x00000001453EA0D0
-// sub_00000001453EA0D0 - 382 bytes
-
-// 0x00000001453EA260
-// sub_00000001453EA260 - 172 bytes
-
-// 0x00000001453EA330
-// classic::protocol::v1::d2r_connection::SessionUpdateRequest::ByteSize - 192 bytes
-
-// 0x00000001453EA6D0
-// sub_00000001453EA6D0 - 165 bytes
-
-// 0x00000001453EAAD0
-// sub_00000001453EAAD0 - 333 bytes
-
-// 0x00000001453EAC30
-// sub_00000001453EAC30 - 100 bytes
-
-// 0x00000001453EAD50
-// sub_00000001453EAD50 - 319 bytes
-
-// 0x00000001453EB340
-// sub_00000001453EB340 - 310 bytes
-
-// 0x00000001453EB480
-// sub_00000001453EB480 - 69 bytes
-
-// 0x00000001453EB4E0
-// sub_00000001453EB4E0 - 144 bytes
-
-// 0x00000001453EB6E0
-// sub_00000001453EB6E0 - 128 bytes
-
-// 0x00000001453EB770
-// sub_00000001453EB770 - 63 bytes
-
-// 0x00000001453EBB10
-// sub_00000001453EBB10 - 310 bytes
-
-// 0x00000001453EC2E0
-// sub_00000001453EC2E0 - 310 bytes
-
-// 0x00000001453ECAB0
-// sub_00000001453ECAB0 - 310 bytes
-
-// 0x00000001453ED130
-// sub_00000001453ED130 - 231 bytes
-
-// 0x00000001453ED2F0
-// sub_00000001453ED2F0 - 402 bytes
-
-// 0x00000001453ED490
-// sub_00000001453ED490 - 193 bytes
-
-// 0x00000001453ED570
-// sub_00000001453ED570 - 286 bytes
-
-// 0x00000001453ED6A0
-// sub_00000001453ED6A0 - 542 bytes
-
-// 0x00000001453ED8D0
-// sub_00000001453ED8D0 - 244 bytes
-
-// 0x00000001453ED9D0
-// sub_00000001453ED9D0 - 84 bytes
-
-// 0x00000001453EDA30
-// sub_00000001453EDA30 - 159 bytes
-
-// 0x00000001453EDE50
-// sub_00000001453EDE50 - 274 bytes
-
-// 0x00000001453EE4D0
-// sub_00000001453EE4D0 - 257 bytes
-
-// 0x00000001453EE6B0
-// sub_00000001453EE6B0 - 453 bytes
-
-// 0x00000001453EE880
-// sub_00000001453EE880 - 204 bytes
-
-// 0x00000001453EE970
-// classic::protocol::v1::d2r_connection::LoginRequest::ByteSize - 335 bytes
-
-// 0x00000001453EEAD0
-// sub_00000001453EEAD0 - 670 bytes
-
-// 0x00000001453EED80
-// sub_00000001453EED80 - 287 bytes
-
-// 0x00000001453EEEB0
-// sub_00000001453EEEB0 - 94 bytes
-
-// 0x00000001453EF130
-// sub_00000001453EF130 - 247 bytes
-
-// 0x00000001453EF300
-// sub_00000001453EF300 - 484 bytes
+// Generated by the protocol buffer compiler.  DO NOT EDIT!
+// source: rpc_external/v1/d2r_connection.proto
+
+#define INTERNAL_SUPPRESS_PROTOBUF_FIELD_DEPRECATION
+#include "rpc_external/v1/d2r_connection.pb.h"
+
+#include <algorithm>
+
+#include "google/protobuf/stubs/common.h"
+#include "google/protobuf/stubs/once.h"
+#include "google/protobuf/io/coded_stream.h"
+#include "google/protobuf/wire_format_lite_inl.h"
+#include "google/protobuf/io/zero_copy_stream_impl_lite.h"
+// @@protoc_insertion_point(includes)
+
+namespace classic {
+namespace protocol {
+namespace v1 {
+namespace d2r_connection {
+
+void protobuf_ShutdownFile_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto() {
+  delete OfflineCookie::default_instance_;
+  delete OfflineCookies::default_instance_;
+  delete AuroraAccountInfo::default_instance_;
+  delete SessionInfo::default_instance_;
+  delete AuthSessionRequest::default_instance_;
+  delete OnlineStats::default_instance_;
+  delete UnackedConsumable::default_instance_;
+  delete FlagInfo::default_instance_;
+  delete AuthSessionResponse::default_instance_;
+  delete SessionUpdateRequest::default_instance_;
+  delete CookieUpdateRequest::default_instance_;
+  delete SessionDestroyedRequest::default_instance_;
+  delete ClientPing::default_instance_;
+  delete ServerPingRequest::default_instance_;
+  delete ServerPingResponse::default_instance_;
+  delete ConsoleEntitlementRequest::default_instance_;
+  delete ConsoleEntitlementResponse::default_instance_;
+  delete LoginRequest::default_instance_;
+  delete LoginResponse::default_instance_;
+}
+
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+void protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto_impl() {
+  GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+#else
+void protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto() {
+  static bool already_here = false;
+  if (already_here) return;
+  already_here = true;
+  GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
+  GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
+  GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+#endif
+  ::classic::protocol::protobuf_AddDesc_rpc_5fexternal_2fheader_2eproto();
+  ::classic::protocol::v1::game_version::protobuf_AddDesc_rpc_5fexternal_2fv1_2fgame_5fversion_2eproto();
+  OfflineCookie::default_instance_ = new OfflineCookie();
+  OfflineCookies::default_instance_ = new OfflineCookies();
+  AuroraAccountInfo::default_instance_ = new AuroraAccountInfo();
+  SessionInfo::default_instance_ = new SessionInfo();
+  AuthSessionRequest::default_instance_ = new AuthSessionRequest();
+  OnlineStats::default_instance_ = new OnlineStats();
+  UnackedConsumable::default_instance_ = new UnackedConsumable();
+  FlagInfo::default_instance_ = new FlagInfo();
+  AuthSessionResponse::default_instance_ = new AuthSessionResponse();
+  SessionUpdateRequest::default_instance_ = new SessionUpdateRequest();
+  CookieUpdateRequest::default_instance_ = new CookieUpdateRequest();
+  SessionDestroyedRequest::default_instance_ = new SessionDestroyedRequest();
+  ClientPing::default_instance_ = new ClientPing();
+  ServerPingRequest::default_instance_ = new ServerPingRequest();
+  ServerPingResponse::default_instance_ = new ServerPingResponse();
+  ConsoleEntitlementRequest::default_instance_ = new ConsoleEntitlementRequest();
+  ConsoleEntitlementResponse::default_instance_ = new ConsoleEntitlementResponse();
+  LoginRequest::default_instance_ = new LoginRequest();
+  LoginResponse::default_instance_ = new LoginResponse();
+  OfflineCookie::default_instance_->InitAsDefaultInstance();
+  OfflineCookies::default_instance_->InitAsDefaultInstance();
+  AuroraAccountInfo::default_instance_->InitAsDefaultInstance();
+  SessionInfo::default_instance_->InitAsDefaultInstance();
+  AuthSessionRequest::default_instance_->InitAsDefaultInstance();
+  OnlineStats::default_instance_->InitAsDefaultInstance();
+  UnackedConsumable::default_instance_->InitAsDefaultInstance();
+  FlagInfo::default_instance_->InitAsDefaultInstance();
+  AuthSessionResponse::default_instance_->InitAsDefaultInstance();
+  SessionUpdateRequest::default_instance_->InitAsDefaultInstance();
+  CookieUpdateRequest::default_instance_->InitAsDefaultInstance();
+  SessionDestroyedRequest::default_instance_->InitAsDefaultInstance();
+  ClientPing::default_instance_->InitAsDefaultInstance();
+  ServerPingRequest::default_instance_->InitAsDefaultInstance();
+  ServerPingResponse::default_instance_->InitAsDefaultInstance();
+  ConsoleEntitlementRequest::default_instance_->InitAsDefaultInstance();
+  ConsoleEntitlementResponse::default_instance_->InitAsDefaultInstance();
+  LoginRequest::default_instance_->InitAsDefaultInstance();
+  LoginResponse::default_instance_->InitAsDefaultInstance();
+  ::google::protobuf::internal::OnShutdown(&protobuf_ShutdownFile_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto);
+}
+
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+GOOGLE_PROTOBUF_DECLARE_ONCE(protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto_once_);
+void protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto() {
+  ::google::protobuf::GoogleOnceInit(&protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto_once_,
+                 &protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto_impl);
+}
+#else
+// Force AddDescriptors() to be called at static initialization time.
+struct StaticDescriptorInitializer_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto {
+  StaticDescriptorInitializer_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto() {
+    protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+  }
+} static_descriptor_initializer_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto_;
+#endif
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int OfflineCookie::kField1FieldNumber;
+const int OfflineCookie::kField2FieldNumber;
+const int OfflineCookie::kField3FieldNumber;
+const int OfflineCookie::kField4FieldNumber;
+#endif  // !_MSC_VER
+
+OfflineCookie::OfflineCookie()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.v1.d2r_connection.OfflineCookie)
+}
+
+void OfflineCookie::InitAsDefaultInstance() {
+}
+
+OfflineCookie::OfflineCookie(const OfflineCookie& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.v1.d2r_connection.OfflineCookie)
+}
+
+void OfflineCookie::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field1_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field2_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field3_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field4_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+OfflineCookie::~OfflineCookie() {
+  // @@protoc_insertion_point(destructor:classic.protocol.v1.d2r_connection.OfflineCookie)
+  SharedDtor();
+}
+
+void OfflineCookie::SharedDtor() {
+  if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field1_;
+  }
+  if (field2_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field2_;
+  }
+  if (field3_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field3_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void OfflineCookie::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const OfflineCookie& OfflineCookie::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#endif
+  return *default_instance_;
+}
+
+OfflineCookie* OfflineCookie::default_instance_ = NULL;
+
+OfflineCookie* OfflineCookie::New() const {
+  return new OfflineCookie;
+}
+
+void OfflineCookie::Clear() {
+  if (_has_bits_[0 / 32] & 15) {
+    if (has_field1()) {
+      if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field1_->clear();
+      }
+    }
+    if (has_field2()) {
+      if (field2_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field2_->clear();
+      }
+    }
+    if (has_field3()) {
+      if (field3_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field3_->clear();
+      }
+    }
+    field4_ = 0u;
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool OfflineCookie::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.v1.d2r_connection.OfflineCookie)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional string field1 = 1;
+      case 1: {
+        if (tag == 10) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field1()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(18)) goto parse_field2;
+        break;
+      }
+
+      // optional bytes field2 = 2;
+      case 2: {
+        if (tag == 18) {
+         parse_field2:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadBytes(
+                input, this->mutable_field2()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_field3;
+        break;
+      }
+
+      // optional bytes field3 = 3;
+      case 3: {
+        if (tag == 26) {
+         parse_field3:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadBytes(
+                input, this->mutable_field3()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(32)) goto parse_field4;
+        break;
+      }
+
+      // optional uint32 field4 = 4;
+      case 4: {
+        if (tag == 32) {
+         parse_field4:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field4_)));
+          set_has_field4();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.v1.d2r_connection.OfflineCookie)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.v1.d2r_connection.OfflineCookie)
+  return false;
+#undef DO_
+}
+
+void OfflineCookie::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.v1.d2r_connection.OfflineCookie)
+  // optional string field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      1, this->field1(), output);
+  }
+
+  // optional bytes field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBytesMaybeAliased(
+      2, this->field2(), output);
+  }
+
+  // optional bytes field3 = 3;
+  if (has_field3()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBytesMaybeAliased(
+      3, this->field3(), output);
+  }
+
+  // optional uint32 field4 = 4;
+  if (has_field4()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(4, this->field4(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.v1.d2r_connection.OfflineCookie)
+}
+
+int OfflineCookie::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional string field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field1());
+    }
+
+    // optional bytes field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::BytesSize(
+          this->field2());
+    }
+
+    // optional bytes field3 = 3;
+    if (has_field3()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::BytesSize(
+          this->field3());
+    }
+
+    // optional uint32 field4 = 4;
+    if (has_field4()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field4());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void OfflineCookie::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const OfflineCookie*>(&from));
+}
+
+void OfflineCookie::MergeFrom(const OfflineCookie& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+    if (from.has_field2()) {
+      set_field2(from.field2());
+    }
+    if (from.has_field3()) {
+      set_field3(from.field3());
+    }
+    if (from.has_field4()) {
+      set_field4(from.field4());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void OfflineCookie::CopyFrom(const OfflineCookie& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool OfflineCookie::IsInitialized() const {
+
+  return true;
+}
+
+void OfflineCookie::Swap(OfflineCookie* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(field2_, other->field2_);
+    std::swap(field3_, other->field3_);
+    std::swap(field4_, other->field4_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string OfflineCookie::GetTypeName() const {
+  return "classic.protocol.v1.d2r_connection.OfflineCookie";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int OfflineCookies::kField5FieldNumber;
+#endif  // !_MSC_VER
+
+OfflineCookies::OfflineCookies()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.v1.d2r_connection.OfflineCookies)
+}
+
+void OfflineCookies::InitAsDefaultInstance() {
+}
+
+OfflineCookies::OfflineCookies(const OfflineCookies& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.v1.d2r_connection.OfflineCookies)
+}
+
+void OfflineCookies::SharedCtor() {
+  _cached_size_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+OfflineCookies::~OfflineCookies() {
+  // @@protoc_insertion_point(destructor:classic.protocol.v1.d2r_connection.OfflineCookies)
+  SharedDtor();
+}
+
+void OfflineCookies::SharedDtor() {
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void OfflineCookies::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const OfflineCookies& OfflineCookies::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#endif
+  return *default_instance_;
+}
+
+OfflineCookies* OfflineCookies::default_instance_ = NULL;
+
+OfflineCookies* OfflineCookies::New() const {
+  return new OfflineCookies;
+}
+
+void OfflineCookies::Clear() {
+  field5_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool OfflineCookies::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.v1.d2r_connection.OfflineCookies)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // repeated .classic.protocol.v1.d2r_connection.OfflineCookie field5 = 5;
+      case 5: {
+        if (tag == 42) {
+         parse_field5:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_field5()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(42)) goto parse_field5;
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.v1.d2r_connection.OfflineCookies)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.v1.d2r_connection.OfflineCookies)
+  return false;
+#undef DO_
+}
+
+void OfflineCookies::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.v1.d2r_connection.OfflineCookies)
+  // repeated .classic.protocol.v1.d2r_connection.OfflineCookie field5 = 5;
+  for (int i = 0; i < this->field5_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessage(
+      5, this->field5(i), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.v1.d2r_connection.OfflineCookies)
+}
+
+int OfflineCookies::ByteSize() const {
+  int total_size = 0;
+
+  // repeated .classic.protocol.v1.d2r_connection.OfflineCookie field5 = 5;
+  total_size += 1 * this->field5_size();
+  for (int i = 0; i < this->field5_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->field5(i));
+  }
+
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void OfflineCookies::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const OfflineCookies*>(&from));
+}
+
+void OfflineCookies::MergeFrom(const OfflineCookies& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  field5_.MergeFrom(from.field5_);
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void OfflineCookies::CopyFrom(const OfflineCookies& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool OfflineCookies::IsInitialized() const {
+
+  return true;
+}
+
+void OfflineCookies::Swap(OfflineCookies* other) {
+  if (other != this) {
+    field5_.Swap(&other->field5_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string OfflineCookies::GetTypeName() const {
+  return "classic.protocol.v1.d2r_connection.OfflineCookies";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int AuroraAccountInfo::kField1FieldNumber;
+const int AuroraAccountInfo::kField2FieldNumber;
+const int AuroraAccountInfo::kField3FieldNumber;
+const int AuroraAccountInfo::kField4FieldNumber;
+#endif  // !_MSC_VER
+
+AuroraAccountInfo::AuroraAccountInfo()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.v1.d2r_connection.AuroraAccountInfo)
+}
+
+void AuroraAccountInfo::InitAsDefaultInstance() {
+}
+
+AuroraAccountInfo::AuroraAccountInfo(const AuroraAccountInfo& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.v1.d2r_connection.AuroraAccountInfo)
+}
+
+void AuroraAccountInfo::SharedCtor() {
+  _cached_size_ = 0;
+  field1_ = GOOGLE_ULONGLONG(0);
+  field2_ = GOOGLE_ULONGLONG(0);
+  field3_ = GOOGLE_ULONGLONG(0);
+  field4_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+AuroraAccountInfo::~AuroraAccountInfo() {
+  // @@protoc_insertion_point(destructor:classic.protocol.v1.d2r_connection.AuroraAccountInfo)
+  SharedDtor();
+}
+
+void AuroraAccountInfo::SharedDtor() {
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void AuroraAccountInfo::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const AuroraAccountInfo& AuroraAccountInfo::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#endif
+  return *default_instance_;
+}
+
+AuroraAccountInfo* AuroraAccountInfo::default_instance_ = NULL;
+
+AuroraAccountInfo* AuroraAccountInfo::New() const {
+  return new AuroraAccountInfo;
+}
+
+void AuroraAccountInfo::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<AuroraAccountInfo*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  ZR_(field1_, field4_);
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool AuroraAccountInfo::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.v1.d2r_connection.AuroraAccountInfo)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional uint64 field1 = 1;
+      case 1: {
+        if (tag == 8) {
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &field1_)));
+          set_has_field1();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(16)) goto parse_field2;
+        break;
+      }
+
+      // optional uint64 field2 = 2;
+      case 2: {
+        if (tag == 16) {
+         parse_field2:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &field2_)));
+          set_has_field2();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(24)) goto parse_field3;
+        break;
+      }
+
+      // optional uint64 field3 = 3;
+      case 3: {
+        if (tag == 24) {
+         parse_field3:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &field3_)));
+          set_has_field3();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(32)) goto parse_field4;
+        break;
+      }
+
+      // optional uint64 field4 = 4;
+      case 4: {
+        if (tag == 32) {
+         parse_field4:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &field4_)));
+          set_has_field4();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.v1.d2r_connection.AuroraAccountInfo)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.v1.d2r_connection.AuroraAccountInfo)
+  return false;
+#undef DO_
+}
+
+void AuroraAccountInfo::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.v1.d2r_connection.AuroraAccountInfo)
+  // optional uint64 field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(1, this->field1(), output);
+  }
+
+  // optional uint64 field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(2, this->field2(), output);
+  }
+
+  // optional uint64 field3 = 3;
+  if (has_field3()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(3, this->field3(), output);
+  }
+
+  // optional uint64 field4 = 4;
+  if (has_field4()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(4, this->field4(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.v1.d2r_connection.AuroraAccountInfo)
+}
+
+int AuroraAccountInfo::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional uint64 field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->field1());
+    }
+
+    // optional uint64 field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->field2());
+    }
+
+    // optional uint64 field3 = 3;
+    if (has_field3()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->field3());
+    }
+
+    // optional uint64 field4 = 4;
+    if (has_field4()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->field4());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void AuroraAccountInfo::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const AuroraAccountInfo*>(&from));
+}
+
+void AuroraAccountInfo::MergeFrom(const AuroraAccountInfo& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+    if (from.has_field2()) {
+      set_field2(from.field2());
+    }
+    if (from.has_field3()) {
+      set_field3(from.field3());
+    }
+    if (from.has_field4()) {
+      set_field4(from.field4());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void AuroraAccountInfo::CopyFrom(const AuroraAccountInfo& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool AuroraAccountInfo::IsInitialized() const {
+
+  return true;
+}
+
+void AuroraAccountInfo::Swap(AuroraAccountInfo* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(field2_, other->field2_);
+    std::swap(field3_, other->field3_);
+    std::swap(field4_, other->field4_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string AuroraAccountInfo::GetTypeName() const {
+  return "classic.protocol.v1.d2r_connection.AuroraAccountInfo";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int SessionInfo::kField1FieldNumber;
+const int SessionInfo::kField2FieldNumber;
+const int SessionInfo::kField3FieldNumber;
+const int SessionInfo::kField4FieldNumber;
+const int SessionInfo::kField5FieldNumber;
+const int SessionInfo::kField6FieldNumber;
+const int SessionInfo::kField7FieldNumber;
+const int SessionInfo::kField8FieldNumber;
+#endif  // !_MSC_VER
+
+SessionInfo::SessionInfo()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.v1.d2r_connection.SessionInfo)
+}
+
+void SessionInfo::InitAsDefaultInstance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  field6_ = const_cast< ::classic::protocol::v1::d2r_connection::AuroraAccountInfo*>(
+      ::classic::protocol::v1::d2r_connection::AuroraAccountInfo::internal_default_instance());
+#else
+  field6_ = const_cast< ::classic::protocol::v1::d2r_connection::AuroraAccountInfo*>(&::classic::protocol::v1::d2r_connection::AuroraAccountInfo::default_instance());
+#endif
+}
+
+SessionInfo::SessionInfo(const SessionInfo& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.v1.d2r_connection.SessionInfo)
+}
+
+void SessionInfo::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field1_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field2_ = 0u;
+  field3_ = 0u;
+  field4_ = 0u;
+  field5_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field6_ = NULL;
+  field7_ = 0;
+  field8_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+SessionInfo::~SessionInfo() {
+  // @@protoc_insertion_point(destructor:classic.protocol.v1.d2r_connection.SessionInfo)
+  SharedDtor();
+}
+
+void SessionInfo::SharedDtor() {
+  if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field1_;
+  }
+  if (field5_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field5_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+    delete field6_;
+  }
+}
+
+void SessionInfo::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const SessionInfo& SessionInfo::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#endif
+  return *default_instance_;
+}
+
+SessionInfo* SessionInfo::default_instance_ = NULL;
+
+SessionInfo* SessionInfo::New() const {
+  return new SessionInfo;
+}
+
+void SessionInfo::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<SessionInfo*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 255) {
+    ZR_(field2_, field3_);
+    ZR_(field4_, field7_);
+    if (has_field1()) {
+      if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field1_->clear();
+      }
+    }
+    if (has_field5()) {
+      if (field5_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field5_->clear();
+      }
+    }
+    if (has_field6()) {
+      if (field6_ != NULL) field6_->::classic::protocol::v1::d2r_connection::AuroraAccountInfo::Clear();
+    }
+    field8_ = 0;
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool SessionInfo::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.v1.d2r_connection.SessionInfo)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional bytes field1 = 1;
+      case 1: {
+        if (tag == 10) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadBytes(
+                input, this->mutable_field1()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(16)) goto parse_field2;
+        break;
+      }
+
+      // optional uint32 field2 = 2;
+      case 2: {
+        if (tag == 16) {
+         parse_field2:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field2_)));
+          set_has_field2();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(24)) goto parse_field3;
+        break;
+      }
+
+      // optional uint32 field3 = 3;
+      case 3: {
+        if (tag == 24) {
+         parse_field3:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field3_)));
+          set_has_field3();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(32)) goto parse_field4;
+        break;
+      }
+
+      // optional uint32 field4 = 4;
+      case 4: {
+        if (tag == 32) {
+         parse_field4:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field4_)));
+          set_has_field4();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(42)) goto parse_field5;
+        break;
+      }
+
+      // optional string field5 = 5;
+      case 5: {
+        if (tag == 42) {
+         parse_field5:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field5()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(50)) goto parse_field6;
+        break;
+      }
+
+      // optional .classic.protocol.v1.d2r_connection.AuroraAccountInfo field6 = 6;
+      case 6: {
+        if (tag == 50) {
+         parse_field6:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_field6()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(56)) goto parse_field7;
+        break;
+      }
+
+      // optional int32 field7 = 7;
+      case 7: {
+        if (tag == 56) {
+         parse_field7:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int32, ::google::protobuf::internal::WireFormatLite::TYPE_INT32>(
+                 input, &field7_)));
+          set_has_field7();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(64)) goto parse_field8;
+        break;
+      }
+
+      // optional int32 field8 = 8;
+      case 8: {
+        if (tag == 64) {
+         parse_field8:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int32, ::google::protobuf::internal::WireFormatLite::TYPE_INT32>(
+                 input, &field8_)));
+          set_has_field8();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.v1.d2r_connection.SessionInfo)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.v1.d2r_connection.SessionInfo)
+  return false;
+#undef DO_
+}
+
+void SessionInfo::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.v1.d2r_connection.SessionInfo)
+  // optional bytes field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBytesMaybeAliased(
+      1, this->field1(), output);
+  }
+
+  // optional uint32 field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(2, this->field2(), output);
+  }
+
+  // optional uint32 field3 = 3;
+  if (has_field3()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(3, this->field3(), output);
+  }
+
+  // optional uint32 field4 = 4;
+  if (has_field4()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(4, this->field4(), output);
+  }
+
+  // optional string field5 = 5;
+  if (has_field5()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      5, this->field5(), output);
+  }
+
+  // optional .classic.protocol.v1.d2r_connection.AuroraAccountInfo field6 = 6;
+  if (has_field6()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessage(
+      6, this->field6(), output);
+  }
+
+  // optional int32 field7 = 7;
+  if (has_field7()) {
+    ::google::protobuf::internal::WireFormatLite::WriteInt32(7, this->field7(), output);
+  }
+
+  // optional int32 field8 = 8;
+  if (has_field8()) {
+    ::google::protobuf::internal::WireFormatLite::WriteInt32(8, this->field8(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.v1.d2r_connection.SessionInfo)
+}
+
+int SessionInfo::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional bytes field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::BytesSize(
+          this->field1());
+    }
+
+    // optional uint32 field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field2());
+    }
+
+    // optional uint32 field3 = 3;
+    if (has_field3()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field3());
+    }
+
+    // optional uint32 field4 = 4;
+    if (has_field4()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field4());
+    }
+
+    // optional string field5 = 5;
+    if (has_field5()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field5());
+    }
+
+    // optional .classic.protocol.v1.d2r_connection.AuroraAccountInfo field6 = 6;
+    if (has_field6()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->field6());
+    }
+
+    // optional int32 field7 = 7;
+    if (has_field7()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::Int32Size(
+          this->field7());
+    }
+
+    // optional int32 field8 = 8;
+    if (has_field8()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::Int32Size(
+          this->field8());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void SessionInfo::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const SessionInfo*>(&from));
+}
+
+void SessionInfo::MergeFrom(const SessionInfo& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+    if (from.has_field2()) {
+      set_field2(from.field2());
+    }
+    if (from.has_field3()) {
+      set_field3(from.field3());
+    }
+    if (from.has_field4()) {
+      set_field4(from.field4());
+    }
+    if (from.has_field5()) {
+      set_field5(from.field5());
+    }
+    if (from.has_field6()) {
+      mutable_field6()->::classic::protocol::v1::d2r_connection::AuroraAccountInfo::MergeFrom(from.field6());
+    }
+    if (from.has_field7()) {
+      set_field7(from.field7());
+    }
+    if (from.has_field8()) {
+      set_field8(from.field8());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void SessionInfo::CopyFrom(const SessionInfo& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool SessionInfo::IsInitialized() const {
+
+  return true;
+}
+
+void SessionInfo::Swap(SessionInfo* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(field2_, other->field2_);
+    std::swap(field3_, other->field3_);
+    std::swap(field4_, other->field4_);
+    std::swap(field5_, other->field5_);
+    std::swap(field6_, other->field6_);
+    std::swap(field7_, other->field7_);
+    std::swap(field8_, other->field8_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string SessionInfo::GetTypeName() const {
+  return "classic.protocol.v1.d2r_connection.SessionInfo";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int AuthSessionRequest::kField1FieldNumber;
+const int AuthSessionRequest::kField2FieldNumber;
+const int AuthSessionRequest::kField3FieldNumber;
+const int AuthSessionRequest::kField4FieldNumber;
+const int AuthSessionRequest::kField5FieldNumber;
+const int AuthSessionRequest::kField6FieldNumber;
+const int AuthSessionRequest::kField7FieldNumber;
+const int AuthSessionRequest::kField8FieldNumber;
+const int AuthSessionRequest::kField9FieldNumber;
+const int AuthSessionRequest::kField10FieldNumber;
+const int AuthSessionRequest::kField11FieldNumber;
+const int AuthSessionRequest::kField12FieldNumber;
+const int AuthSessionRequest::kField13FieldNumber;
+#endif  // !_MSC_VER
+
+AuthSessionRequest::AuthSessionRequest()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.v1.d2r_connection.AuthSessionRequest)
+}
+
+void AuthSessionRequest::InitAsDefaultInstance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  field2_ = const_cast< ::classic::protocol::v1::d2r_connection::SessionInfo*>(
+      ::classic::protocol::v1::d2r_connection::SessionInfo::internal_default_instance());
+#else
+  field2_ = const_cast< ::classic::protocol::v1::d2r_connection::SessionInfo*>(&::classic::protocol::v1::d2r_connection::SessionInfo::default_instance());
+#endif
+}
+
+AuthSessionRequest::AuthSessionRequest(const AuthSessionRequest& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.v1.d2r_connection.AuthSessionRequest)
+}
+
+void AuthSessionRequest::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field1_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field2_ = NULL;
+  field3_ = 0u;
+  field4_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field5_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field6_ = 0u;
+  field7_ = 0u;
+  field8_ = false;
+  field10_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field11_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field12_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field13_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+AuthSessionRequest::~AuthSessionRequest() {
+  // @@protoc_insertion_point(destructor:classic.protocol.v1.d2r_connection.AuthSessionRequest)
+  SharedDtor();
+}
+
+void AuthSessionRequest::SharedDtor() {
+  if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field1_;
+  }
+  if (field4_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field4_;
+  }
+  if (field5_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field5_;
+  }
+  if (field10_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field10_;
+  }
+  if (field11_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field11_;
+  }
+  if (field12_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field12_;
+  }
+  if (field13_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field13_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+    delete field2_;
+  }
+}
+
+void AuthSessionRequest::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const AuthSessionRequest& AuthSessionRequest::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#endif
+  return *default_instance_;
+}
+
+AuthSessionRequest* AuthSessionRequest::default_instance_ = NULL;
+
+AuthSessionRequest* AuthSessionRequest::New() const {
+  return new AuthSessionRequest;
+}
+
+void AuthSessionRequest::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<AuthSessionRequest*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 255) {
+    ZR_(field3_, field6_);
+    ZR_(field7_, field8_);
+    if (has_field1()) {
+      if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field1_->clear();
+      }
+    }
+    if (has_field2()) {
+      if (field2_ != NULL) field2_->::classic::protocol::v1::d2r_connection::SessionInfo::Clear();
+    }
+    if (has_field4()) {
+      if (field4_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field4_->clear();
+      }
+    }
+    if (has_field5()) {
+      if (field5_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field5_->clear();
+      }
+    }
+  }
+  if (_has_bits_[8 / 32] & 7680) {
+    if (has_field10()) {
+      if (field10_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field10_->clear();
+      }
+    }
+    if (has_field11()) {
+      if (field11_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field11_->clear();
+      }
+    }
+    if (has_field12()) {
+      if (field12_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field12_->clear();
+      }
+    }
+    if (has_field13()) {
+      if (field13_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field13_->clear();
+      }
+    }
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  field9_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool AuthSessionRequest::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.v1.d2r_connection.AuthSessionRequest)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional bytes field1 = 1;
+      case 1: {
+        if (tag == 10) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadBytes(
+                input, this->mutable_field1()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(18)) goto parse_field2;
+        break;
+      }
+
+      // optional .classic.protocol.v1.d2r_connection.SessionInfo field2 = 2;
+      case 2: {
+        if (tag == 18) {
+         parse_field2:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_field2()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(24)) goto parse_field3;
+        break;
+      }
+
+      // optional uint32 field3 = 3;
+      case 3: {
+        if (tag == 24) {
+         parse_field3:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field3_)));
+          set_has_field3();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(34)) goto parse_field4;
+        break;
+      }
+
+      // optional string field4 = 4;
+      case 4: {
+        if (tag == 34) {
+         parse_field4:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field4()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(42)) goto parse_field5;
+        break;
+      }
+
+      // optional string field5 = 5;
+      case 5: {
+        if (tag == 42) {
+         parse_field5:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field5()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(48)) goto parse_field6;
+        break;
+      }
+
+      // optional uint32 field6 = 6;
+      case 6: {
+        if (tag == 48) {
+         parse_field6:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field6_)));
+          set_has_field6();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(56)) goto parse_field7;
+        break;
+      }
+
+      // optional uint32 field7 = 7;
+      case 7: {
+        if (tag == 56) {
+         parse_field7:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field7_)));
+          set_has_field7();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(64)) goto parse_field8;
+        break;
+      }
+
+      // optional bool field8 = 8;
+      case 8: {
+        if (tag == 64) {
+         parse_field8:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
+                 input, &field8_)));
+          set_has_field8();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(74)) goto parse_field9;
+        break;
+      }
+
+      // repeated bytes field9 = 9;
+      case 9: {
+        if (tag == 74) {
+         parse_field9:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadBytes(
+                input, this->add_field9()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(74)) goto parse_field9;
+        if (input->ExpectTag(82)) goto parse_field10;
+        break;
+      }
+
+      // optional bytes field10 = 10;
+      case 10: {
+        if (tag == 82) {
+         parse_field10:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadBytes(
+                input, this->mutable_field10()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(90)) goto parse_field11;
+        break;
+      }
+
+      // optional string field11 = 11;
+      case 11: {
+        if (tag == 90) {
+         parse_field11:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field11()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(98)) goto parse_field12;
+        break;
+      }
+
+      // optional string field12 = 12;
+      case 12: {
+        if (tag == 98) {
+         parse_field12:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field12()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(106)) goto parse_field13;
+        break;
+      }
+
+      // optional string field13 = 13;
+      case 13: {
+        if (tag == 106) {
+         parse_field13:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field13()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.v1.d2r_connection.AuthSessionRequest)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.v1.d2r_connection.AuthSessionRequest)
+  return false;
+#undef DO_
+}
+
+void AuthSessionRequest::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.v1.d2r_connection.AuthSessionRequest)
+  // optional bytes field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBytesMaybeAliased(
+      1, this->field1(), output);
+  }
+
+  // optional .classic.protocol.v1.d2r_connection.SessionInfo field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessage(
+      2, this->field2(), output);
+  }
+
+  // optional uint32 field3 = 3;
+  if (has_field3()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(3, this->field3(), output);
+  }
+
+  // optional string field4 = 4;
+  if (has_field4()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      4, this->field4(), output);
+  }
+
+  // optional string field5 = 5;
+  if (has_field5()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      5, this->field5(), output);
+  }
+
+  // optional uint32 field6 = 6;
+  if (has_field6()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(6, this->field6(), output);
+  }
+
+  // optional uint32 field7 = 7;
+  if (has_field7()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(7, this->field7(), output);
+  }
+
+  // optional bool field8 = 8;
+  if (has_field8()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(8, this->field8(), output);
+  }
+
+  // repeated bytes field9 = 9;
+  for (int i = 0; i < this->field9_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteBytes(
+      9, this->field9(i), output);
+  }
+
+  // optional bytes field10 = 10;
+  if (has_field10()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBytesMaybeAliased(
+      10, this->field10(), output);
+  }
+
+  // optional string field11 = 11;
+  if (has_field11()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      11, this->field11(), output);
+  }
+
+  // optional string field12 = 12;
+  if (has_field12()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      12, this->field12(), output);
+  }
+
+  // optional string field13 = 13;
+  if (has_field13()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      13, this->field13(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.v1.d2r_connection.AuthSessionRequest)
+}
+
+int AuthSessionRequest::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional bytes field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::BytesSize(
+          this->field1());
+    }
+
+    // optional .classic.protocol.v1.d2r_connection.SessionInfo field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->field2());
+    }
+
+    // optional uint32 field3 = 3;
+    if (has_field3()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field3());
+    }
+
+    // optional string field4 = 4;
+    if (has_field4()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field4());
+    }
+
+    // optional string field5 = 5;
+    if (has_field5()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field5());
+    }
+
+    // optional uint32 field6 = 6;
+    if (has_field6()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field6());
+    }
+
+    // optional uint32 field7 = 7;
+    if (has_field7()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field7());
+    }
+
+    // optional bool field8 = 8;
+    if (has_field8()) {
+      total_size += 1 + 1;
+    }
+
+  }
+  if (_has_bits_[9 / 32] & (0xffu << (9 % 32))) {
+    // optional bytes field10 = 10;
+    if (has_field10()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::BytesSize(
+          this->field10());
+    }
+
+    // optional string field11 = 11;
+    if (has_field11()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field11());
+    }
+
+    // optional string field12 = 12;
+    if (has_field12()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field12());
+    }
+
+    // optional string field13 = 13;
+    if (has_field13()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field13());
+    }
+
+  }
+  // repeated bytes field9 = 9;
+  total_size += 1 * this->field9_size();
+  for (int i = 0; i < this->field9_size(); i++) {
+    total_size += ::google::protobuf::internal::WireFormatLite::BytesSize(
+      this->field9(i));
+  }
+
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void AuthSessionRequest::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const AuthSessionRequest*>(&from));
+}
+
+void AuthSessionRequest::MergeFrom(const AuthSessionRequest& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  field9_.MergeFrom(from.field9_);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+    if (from.has_field2()) {
+      mutable_field2()->::classic::protocol::v1::d2r_connection::SessionInfo::MergeFrom(from.field2());
+    }
+    if (from.has_field3()) {
+      set_field3(from.field3());
+    }
+    if (from.has_field4()) {
+      set_field4(from.field4());
+    }
+    if (from.has_field5()) {
+      set_field5(from.field5());
+    }
+    if (from.has_field6()) {
+      set_field6(from.field6());
+    }
+    if (from.has_field7()) {
+      set_field7(from.field7());
+    }
+    if (from.has_field8()) {
+      set_field8(from.field8());
+    }
+  }
+  if (from._has_bits_[9 / 32] & (0xffu << (9 % 32))) {
+    if (from.has_field10()) {
+      set_field10(from.field10());
+    }
+    if (from.has_field11()) {
+      set_field11(from.field11());
+    }
+    if (from.has_field12()) {
+      set_field12(from.field12());
+    }
+    if (from.has_field13()) {
+      set_field13(from.field13());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void AuthSessionRequest::CopyFrom(const AuthSessionRequest& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool AuthSessionRequest::IsInitialized() const {
+
+  return true;
+}
+
+void AuthSessionRequest::Swap(AuthSessionRequest* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(field2_, other->field2_);
+    std::swap(field3_, other->field3_);
+    std::swap(field4_, other->field4_);
+    std::swap(field5_, other->field5_);
+    std::swap(field6_, other->field6_);
+    std::swap(field7_, other->field7_);
+    std::swap(field8_, other->field8_);
+    field9_.Swap(&other->field9_);
+    std::swap(field10_, other->field10_);
+    std::swap(field11_, other->field11_);
+    std::swap(field12_, other->field12_);
+    std::swap(field13_, other->field13_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string AuthSessionRequest::GetTypeName() const {
+  return "classic.protocol.v1.d2r_connection.AuthSessionRequest";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int OnlineStats::kField1FieldNumber;
+const int OnlineStats::kField2FieldNumber;
+const int OnlineStats::kField3FieldNumber;
+#endif  // !_MSC_VER
+
+OnlineStats::OnlineStats()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.v1.d2r_connection.OnlineStats)
+}
+
+void OnlineStats::InitAsDefaultInstance() {
+}
+
+OnlineStats::OnlineStats(const OnlineStats& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.v1.d2r_connection.OnlineStats)
+}
+
+void OnlineStats::SharedCtor() {
+  _cached_size_ = 0;
+  field1_ = 0u;
+  field2_ = 0u;
+  field3_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+OnlineStats::~OnlineStats() {
+  // @@protoc_insertion_point(destructor:classic.protocol.v1.d2r_connection.OnlineStats)
+  SharedDtor();
+}
+
+void OnlineStats::SharedDtor() {
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void OnlineStats::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const OnlineStats& OnlineStats::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#endif
+  return *default_instance_;
+}
+
+OnlineStats* OnlineStats::default_instance_ = NULL;
+
+OnlineStats* OnlineStats::New() const {
+  return new OnlineStats;
+}
+
+void OnlineStats::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<OnlineStats*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  ZR_(field1_, field3_);
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool OnlineStats::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.v1.d2r_connection.OnlineStats)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional uint32 field1 = 1;
+      case 1: {
+        if (tag == 8) {
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field1_)));
+          set_has_field1();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(16)) goto parse_field2;
+        break;
+      }
+
+      // optional uint32 field2 = 2;
+      case 2: {
+        if (tag == 16) {
+         parse_field2:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field2_)));
+          set_has_field2();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(24)) goto parse_field3;
+        break;
+      }
+
+      // optional uint64 field3 = 3;
+      case 3: {
+        if (tag == 24) {
+         parse_field3:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &field3_)));
+          set_has_field3();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.v1.d2r_connection.OnlineStats)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.v1.d2r_connection.OnlineStats)
+  return false;
+#undef DO_
+}
+
+void OnlineStats::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.v1.d2r_connection.OnlineStats)
+  // optional uint32 field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(1, this->field1(), output);
+  }
+
+  // optional uint32 field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(2, this->field2(), output);
+  }
+
+  // optional uint64 field3 = 3;
+  if (has_field3()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(3, this->field3(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.v1.d2r_connection.OnlineStats)
+}
+
+int OnlineStats::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional uint32 field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field1());
+    }
+
+    // optional uint32 field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field2());
+    }
+
+    // optional uint64 field3 = 3;
+    if (has_field3()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->field3());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void OnlineStats::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const OnlineStats*>(&from));
+}
+
+void OnlineStats::MergeFrom(const OnlineStats& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+    if (from.has_field2()) {
+      set_field2(from.field2());
+    }
+    if (from.has_field3()) {
+      set_field3(from.field3());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void OnlineStats::CopyFrom(const OnlineStats& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool OnlineStats::IsInitialized() const {
+
+  return true;
+}
+
+void OnlineStats::Swap(OnlineStats* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(field2_, other->field2_);
+    std::swap(field3_, other->field3_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string OnlineStats::GetTypeName() const {
+  return "classic.protocol.v1.d2r_connection.OnlineStats";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int UnackedConsumable::kField1FieldNumber;
+const int UnackedConsumable::kField2FieldNumber;
+#endif  // !_MSC_VER
+
+UnackedConsumable::UnackedConsumable()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.v1.d2r_connection.UnackedConsumable)
+}
+
+void UnackedConsumable::InitAsDefaultInstance() {
+}
+
+UnackedConsumable::UnackedConsumable(const UnackedConsumable& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.v1.d2r_connection.UnackedConsumable)
+}
+
+void UnackedConsumable::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field1_ = 0;
+  field2_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+UnackedConsumable::~UnackedConsumable() {
+  // @@protoc_insertion_point(destructor:classic.protocol.v1.d2r_connection.UnackedConsumable)
+  SharedDtor();
+}
+
+void UnackedConsumable::SharedDtor() {
+  if (field2_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field2_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void UnackedConsumable::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const UnackedConsumable& UnackedConsumable::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#endif
+  return *default_instance_;
+}
+
+UnackedConsumable* UnackedConsumable::default_instance_ = NULL;
+
+UnackedConsumable* UnackedConsumable::New() const {
+  return new UnackedConsumable;
+}
+
+void UnackedConsumable::Clear() {
+  if (_has_bits_[0 / 32] & 3) {
+    field1_ = 0;
+    if (has_field2()) {
+      if (field2_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field2_->clear();
+      }
+    }
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool UnackedConsumable::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.v1.d2r_connection.UnackedConsumable)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional int32 field1 = 1;
+      case 1: {
+        if (tag == 8) {
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int32, ::google::protobuf::internal::WireFormatLite::TYPE_INT32>(
+                 input, &field1_)));
+          set_has_field1();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(18)) goto parse_field2;
+        break;
+      }
+
+      // optional string field2 = 2;
+      case 2: {
+        if (tag == 18) {
+         parse_field2:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field2()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.v1.d2r_connection.UnackedConsumable)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.v1.d2r_connection.UnackedConsumable)
+  return false;
+#undef DO_
+}
+
+void UnackedConsumable::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.v1.d2r_connection.UnackedConsumable)
+  // optional int32 field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteInt32(1, this->field1(), output);
+  }
+
+  // optional string field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      2, this->field2(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.v1.d2r_connection.UnackedConsumable)
+}
+
+int UnackedConsumable::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional int32 field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::Int32Size(
+          this->field1());
+    }
+
+    // optional string field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field2());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void UnackedConsumable::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const UnackedConsumable*>(&from));
+}
+
+void UnackedConsumable::MergeFrom(const UnackedConsumable& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+    if (from.has_field2()) {
+      set_field2(from.field2());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void UnackedConsumable::CopyFrom(const UnackedConsumable& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool UnackedConsumable::IsInitialized() const {
+
+  return true;
+}
+
+void UnackedConsumable::Swap(UnackedConsumable* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(field2_, other->field2_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string UnackedConsumable::GetTypeName() const {
+  return "classic.protocol.v1.d2r_connection.UnackedConsumable";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int FlagInfo::kField1FieldNumber;
+const int FlagInfo::kField2FieldNumber;
+#endif  // !_MSC_VER
+
+FlagInfo::FlagInfo()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.v1.d2r_connection.FlagInfo)
+}
+
+void FlagInfo::InitAsDefaultInstance() {
+}
+
+FlagInfo::FlagInfo(const FlagInfo& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.v1.d2r_connection.FlagInfo)
+}
+
+void FlagInfo::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field1_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field2_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+FlagInfo::~FlagInfo() {
+  // @@protoc_insertion_point(destructor:classic.protocol.v1.d2r_connection.FlagInfo)
+  SharedDtor();
+}
+
+void FlagInfo::SharedDtor() {
+  if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field1_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void FlagInfo::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const FlagInfo& FlagInfo::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#endif
+  return *default_instance_;
+}
+
+FlagInfo* FlagInfo::default_instance_ = NULL;
+
+FlagInfo* FlagInfo::New() const {
+  return new FlagInfo;
+}
+
+void FlagInfo::Clear() {
+  if (_has_bits_[0 / 32] & 3) {
+    if (has_field1()) {
+      if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field1_->clear();
+      }
+    }
+    field2_ = GOOGLE_ULONGLONG(0);
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool FlagInfo::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.v1.d2r_connection.FlagInfo)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional string field1 = 1;
+      case 1: {
+        if (tag == 10) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field1()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(16)) goto parse_field2;
+        break;
+      }
+
+      // optional uint64 field2 = 2;
+      case 2: {
+        if (tag == 16) {
+         parse_field2:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &field2_)));
+          set_has_field2();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.v1.d2r_connection.FlagInfo)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.v1.d2r_connection.FlagInfo)
+  return false;
+#undef DO_
+}
+
+void FlagInfo::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.v1.d2r_connection.FlagInfo)
+  // optional string field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      1, this->field1(), output);
+  }
+
+  // optional uint64 field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(2, this->field2(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.v1.d2r_connection.FlagInfo)
+}
+
+int FlagInfo::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional string field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field1());
+    }
+
+    // optional uint64 field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->field2());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void FlagInfo::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const FlagInfo*>(&from));
+}
+
+void FlagInfo::MergeFrom(const FlagInfo& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+    if (from.has_field2()) {
+      set_field2(from.field2());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void FlagInfo::CopyFrom(const FlagInfo& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool FlagInfo::IsInitialized() const {
+
+  return true;
+}
+
+void FlagInfo::Swap(FlagInfo* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(field2_, other->field2_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string FlagInfo::GetTypeName() const {
+  return "classic.protocol.v1.d2r_connection.FlagInfo";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int AuthSessionResponse::kField1FieldNumber;
+const int AuthSessionResponse::kField3FieldNumber;
+const int AuthSessionResponse::kField4FieldNumber;
+const int AuthSessionResponse::kField5FieldNumber;
+const int AuthSessionResponse::kField6FieldNumber;
+const int AuthSessionResponse::kField7FieldNumber;
+const int AuthSessionResponse::kField8FieldNumber;
+const int AuthSessionResponse::kField9FieldNumber;
+const int AuthSessionResponse::kField10FieldNumber;
+const int AuthSessionResponse::kField11FieldNumber;
+const int AuthSessionResponse::kField12FieldNumber;
+const int AuthSessionResponse::kField13FieldNumber;
+#endif  // !_MSC_VER
+
+AuthSessionResponse::AuthSessionResponse()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.v1.d2r_connection.AuthSessionResponse)
+}
+
+void AuthSessionResponse::InitAsDefaultInstance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  field7_ = const_cast< ::classic::protocol::v1::d2r_connection::OnlineStats*>(
+      ::classic::protocol::v1::d2r_connection::OnlineStats::internal_default_instance());
+#else
+  field7_ = const_cast< ::classic::protocol::v1::d2r_connection::OnlineStats*>(&::classic::protocol::v1::d2r_connection::OnlineStats::default_instance());
+#endif
+}
+
+AuthSessionResponse::AuthSessionResponse(const AuthSessionResponse& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.v1.d2r_connection.AuthSessionResponse)
+}
+
+void AuthSessionResponse::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field3_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field4_ = 0u;
+  field5_ = GOOGLE_ULONGLONG(0);
+  field6_ = GOOGLE_ULONGLONG(0);
+  field7_ = NULL;
+  field8_ = 0u;
+  field9_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field10_ = 0u;
+  field11_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+AuthSessionResponse::~AuthSessionResponse() {
+  // @@protoc_insertion_point(destructor:classic.protocol.v1.d2r_connection.AuthSessionResponse)
+  SharedDtor();
+}
+
+void AuthSessionResponse::SharedDtor() {
+  if (field3_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field3_;
+  }
+  if (field9_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field9_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+    delete field7_;
+  }
+}
+
+void AuthSessionResponse::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const AuthSessionResponse& AuthSessionResponse::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#endif
+  return *default_instance_;
+}
+
+AuthSessionResponse* AuthSessionResponse::default_instance_ = NULL;
+
+AuthSessionResponse* AuthSessionResponse::New() const {
+  return new AuthSessionResponse;
+}
+
+void AuthSessionResponse::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<AuthSessionResponse*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 254) {
+    ZR_(field5_, field8_);
+    if (has_field3()) {
+      if (field3_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field3_->clear();
+      }
+    }
+    if (has_field7()) {
+      if (field7_ != NULL) field7_->::classic::protocol::v1::d2r_connection::OnlineStats::Clear();
+    }
+    if (has_field9()) {
+      if (field9_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field9_->clear();
+      }
+    }
+  }
+  ZR_(field10_, field11_);
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  field1_.Clear();
+  field12_.Clear();
+  field13_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool AuthSessionResponse::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.v1.d2r_connection.AuthSessionResponse)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // repeated string field1 = 1;
+      case 1: {
+        if (tag == 10) {
+         parse_field1:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->add_field1()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(10)) goto parse_field1;
+        if (input->ExpectTag(26)) goto parse_field3;
+        break;
+      }
+
+      // optional string field3 = 3;
+      case 3: {
+        if (tag == 26) {
+         parse_field3:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field3()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(32)) goto parse_field4;
+        break;
+      }
+
+      // optional uint32 field4 = 4;
+      case 4: {
+        if (tag == 32) {
+         parse_field4:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field4_)));
+          set_has_field4();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(40)) goto parse_field5;
+        break;
+      }
+
+      // optional uint64 field5 = 5;
+      case 5: {
+        if (tag == 40) {
+         parse_field5:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &field5_)));
+          set_has_field5();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(48)) goto parse_field6;
+        break;
+      }
+
+      // optional uint64 field6 = 6;
+      case 6: {
+        if (tag == 48) {
+         parse_field6:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &field6_)));
+          set_has_field6();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(58)) goto parse_field7;
+        break;
+      }
+
+      // optional .classic.protocol.v1.d2r_connection.OnlineStats field7 = 7;
+      case 7: {
+        if (tag == 58) {
+         parse_field7:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_field7()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(64)) goto parse_field8;
+        break;
+      }
+
+      // optional uint32 field8 = 8;
+      case 8: {
+        if (tag == 64) {
+         parse_field8:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field8_)));
+          set_has_field8();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(74)) goto parse_field9;
+        break;
+      }
+
+      // optional string field9 = 9;
+      case 9: {
+        if (tag == 74) {
+         parse_field9:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field9()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(80)) goto parse_field10;
+        break;
+      }
+
+      // optional uint32 field10 = 10;
+      case 10: {
+        if (tag == 80) {
+         parse_field10:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field10_)));
+          set_has_field10();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(88)) goto parse_field11;
+        break;
+      }
+
+      // optional uint32 field11 = 11;
+      case 11: {
+        if (tag == 88) {
+         parse_field11:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field11_)));
+          set_has_field11();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(98)) goto parse_field12;
+        break;
+      }
+
+      // repeated .classic.protocol.v1.d2r_connection.UnackedConsumable field12 = 12;
+      case 12: {
+        if (tag == 98) {
+         parse_field12:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_field12()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(98)) goto parse_field12;
+        if (input->ExpectTag(106)) goto parse_field13;
+        break;
+      }
+
+      // repeated .classic.protocol.v1.d2r_connection.FlagInfo field13 = 13;
+      case 13: {
+        if (tag == 106) {
+         parse_field13:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_field13()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(106)) goto parse_field13;
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.v1.d2r_connection.AuthSessionResponse)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.v1.d2r_connection.AuthSessionResponse)
+  return false;
+#undef DO_
+}
+
+void AuthSessionResponse::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.v1.d2r_connection.AuthSessionResponse)
+  // repeated string field1 = 1;
+  for (int i = 0; i < this->field1_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteString(
+      1, this->field1(i), output);
+  }
+
+  // optional string field3 = 3;
+  if (has_field3()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      3, this->field3(), output);
+  }
+
+  // optional uint32 field4 = 4;
+  if (has_field4()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(4, this->field4(), output);
+  }
+
+  // optional uint64 field5 = 5;
+  if (has_field5()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(5, this->field5(), output);
+  }
+
+  // optional uint64 field6 = 6;
+  if (has_field6()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(6, this->field6(), output);
+  }
+
+  // optional .classic.protocol.v1.d2r_connection.OnlineStats field7 = 7;
+  if (has_field7()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessage(
+      7, this->field7(), output);
+  }
+
+  // optional uint32 field8 = 8;
+  if (has_field8()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(8, this->field8(), output);
+  }
+
+  // optional string field9 = 9;
+  if (has_field9()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      9, this->field9(), output);
+  }
+
+  // optional uint32 field10 = 10;
+  if (has_field10()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(10, this->field10(), output);
+  }
+
+  // optional uint32 field11 = 11;
+  if (has_field11()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(11, this->field11(), output);
+  }
+
+  // repeated .classic.protocol.v1.d2r_connection.UnackedConsumable field12 = 12;
+  for (int i = 0; i < this->field12_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessage(
+      12, this->field12(i), output);
+  }
+
+  // repeated .classic.protocol.v1.d2r_connection.FlagInfo field13 = 13;
+  for (int i = 0; i < this->field13_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessage(
+      13, this->field13(i), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.v1.d2r_connection.AuthSessionResponse)
+}
+
+int AuthSessionResponse::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[1 / 32] & (0xffu << (1 % 32))) {
+    // optional string field3 = 3;
+    if (has_field3()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field3());
+    }
+
+    // optional uint32 field4 = 4;
+    if (has_field4()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field4());
+    }
+
+    // optional uint64 field5 = 5;
+    if (has_field5()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->field5());
+    }
+
+    // optional uint64 field6 = 6;
+    if (has_field6()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->field6());
+    }
+
+    // optional .classic.protocol.v1.d2r_connection.OnlineStats field7 = 7;
+    if (has_field7()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->field7());
+    }
+
+    // optional uint32 field8 = 8;
+    if (has_field8()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field8());
+    }
+
+    // optional string field9 = 9;
+    if (has_field9()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field9());
+    }
+
+  }
+  if (_has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    // optional uint32 field10 = 10;
+    if (has_field10()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field10());
+    }
+
+    // optional uint32 field11 = 11;
+    if (has_field11()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field11());
+    }
+
+  }
+  // repeated string field1 = 1;
+  total_size += 1 * this->field1_size();
+  for (int i = 0; i < this->field1_size(); i++) {
+    total_size += ::google::protobuf::internal::WireFormatLite::StringSize(
+      this->field1(i));
+  }
+
+  // repeated .classic.protocol.v1.d2r_connection.UnackedConsumable field12 = 12;
+  total_size += 1 * this->field12_size();
+  for (int i = 0; i < this->field12_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->field12(i));
+  }
+
+  // repeated .classic.protocol.v1.d2r_connection.FlagInfo field13 = 13;
+  total_size += 1 * this->field13_size();
+  for (int i = 0; i < this->field13_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->field13(i));
+  }
+
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void AuthSessionResponse::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const AuthSessionResponse*>(&from));
+}
+
+void AuthSessionResponse::MergeFrom(const AuthSessionResponse& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  field1_.MergeFrom(from.field1_);
+  field12_.MergeFrom(from.field12_);
+  field13_.MergeFrom(from.field13_);
+  if (from._has_bits_[1 / 32] & (0xffu << (1 % 32))) {
+    if (from.has_field3()) {
+      set_field3(from.field3());
+    }
+    if (from.has_field4()) {
+      set_field4(from.field4());
+    }
+    if (from.has_field5()) {
+      set_field5(from.field5());
+    }
+    if (from.has_field6()) {
+      set_field6(from.field6());
+    }
+    if (from.has_field7()) {
+      mutable_field7()->::classic::protocol::v1::d2r_connection::OnlineStats::MergeFrom(from.field7());
+    }
+    if (from.has_field8()) {
+      set_field8(from.field8());
+    }
+    if (from.has_field9()) {
+      set_field9(from.field9());
+    }
+  }
+  if (from._has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    if (from.has_field10()) {
+      set_field10(from.field10());
+    }
+    if (from.has_field11()) {
+      set_field11(from.field11());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void AuthSessionResponse::CopyFrom(const AuthSessionResponse& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool AuthSessionResponse::IsInitialized() const {
+
+  return true;
+}
+
+void AuthSessionResponse::Swap(AuthSessionResponse* other) {
+  if (other != this) {
+    field1_.Swap(&other->field1_);
+    std::swap(field3_, other->field3_);
+    std::swap(field4_, other->field4_);
+    std::swap(field5_, other->field5_);
+    std::swap(field6_, other->field6_);
+    std::swap(field7_, other->field7_);
+    std::swap(field8_, other->field8_);
+    std::swap(field9_, other->field9_);
+    std::swap(field10_, other->field10_);
+    std::swap(field11_, other->field11_);
+    field12_.Swap(&other->field12_);
+    field13_.Swap(&other->field13_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string AuthSessionResponse::GetTypeName() const {
+  return "classic.protocol.v1.d2r_connection.AuthSessionResponse";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int SessionUpdateRequest::kField1FieldNumber;
+const int SessionUpdateRequest::kField2FieldNumber;
+#endif  // !_MSC_VER
+
+SessionUpdateRequest::SessionUpdateRequest()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.v1.d2r_connection.SessionUpdateRequest)
+}
+
+void SessionUpdateRequest::InitAsDefaultInstance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  field2_ = const_cast< ::classic::protocol::v1::d2r_connection::AuthSessionResponse*>(
+      ::classic::protocol::v1::d2r_connection::AuthSessionResponse::internal_default_instance());
+#else
+  field2_ = const_cast< ::classic::protocol::v1::d2r_connection::AuthSessionResponse*>(&::classic::protocol::v1::d2r_connection::AuthSessionResponse::default_instance());
+#endif
+}
+
+SessionUpdateRequest::SessionUpdateRequest(const SessionUpdateRequest& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.v1.d2r_connection.SessionUpdateRequest)
+}
+
+void SessionUpdateRequest::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field1_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field2_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+SessionUpdateRequest::~SessionUpdateRequest() {
+  // @@protoc_insertion_point(destructor:classic.protocol.v1.d2r_connection.SessionUpdateRequest)
+  SharedDtor();
+}
+
+void SessionUpdateRequest::SharedDtor() {
+  if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field1_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+    delete field2_;
+  }
+}
+
+void SessionUpdateRequest::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const SessionUpdateRequest& SessionUpdateRequest::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#endif
+  return *default_instance_;
+}
+
+SessionUpdateRequest* SessionUpdateRequest::default_instance_ = NULL;
+
+SessionUpdateRequest* SessionUpdateRequest::New() const {
+  return new SessionUpdateRequest;
+}
+
+void SessionUpdateRequest::Clear() {
+  if (_has_bits_[0 / 32] & 3) {
+    if (has_field1()) {
+      if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field1_->clear();
+      }
+    }
+    if (has_field2()) {
+      if (field2_ != NULL) field2_->::classic::protocol::v1::d2r_connection::AuthSessionResponse::Clear();
+    }
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool SessionUpdateRequest::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.v1.d2r_connection.SessionUpdateRequest)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional bytes field1 = 1;
+      case 1: {
+        if (tag == 10) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadBytes(
+                input, this->mutable_field1()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(18)) goto parse_field2;
+        break;
+      }
+
+      // optional .classic.protocol.v1.d2r_connection.AuthSessionResponse field2 = 2;
+      case 2: {
+        if (tag == 18) {
+         parse_field2:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_field2()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.v1.d2r_connection.SessionUpdateRequest)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.v1.d2r_connection.SessionUpdateRequest)
+  return false;
+#undef DO_
+}
+
+void SessionUpdateRequest::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.v1.d2r_connection.SessionUpdateRequest)
+  // optional bytes field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBytesMaybeAliased(
+      1, this->field1(), output);
+  }
+
+  // optional .classic.protocol.v1.d2r_connection.AuthSessionResponse field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessage(
+      2, this->field2(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.v1.d2r_connection.SessionUpdateRequest)
+}
+
+int SessionUpdateRequest::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional bytes field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::BytesSize(
+          this->field1());
+    }
+
+    // optional .classic.protocol.v1.d2r_connection.AuthSessionResponse field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->field2());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void SessionUpdateRequest::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const SessionUpdateRequest*>(&from));
+}
+
+void SessionUpdateRequest::MergeFrom(const SessionUpdateRequest& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+    if (from.has_field2()) {
+      mutable_field2()->::classic::protocol::v1::d2r_connection::AuthSessionResponse::MergeFrom(from.field2());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void SessionUpdateRequest::CopyFrom(const SessionUpdateRequest& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool SessionUpdateRequest::IsInitialized() const {
+
+  return true;
+}
+
+void SessionUpdateRequest::Swap(SessionUpdateRequest* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(field2_, other->field2_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string SessionUpdateRequest::GetTypeName() const {
+  return "classic.protocol.v1.d2r_connection.SessionUpdateRequest";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int CookieUpdateRequest::kField1FieldNumber;
+#endif  // !_MSC_VER
+
+CookieUpdateRequest::CookieUpdateRequest()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.v1.d2r_connection.CookieUpdateRequest)
+}
+
+void CookieUpdateRequest::InitAsDefaultInstance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  field1_ = const_cast< ::classic::protocol::v1::d2r_connection::OfflineCookie*>(
+      ::classic::protocol::v1::d2r_connection::OfflineCookie::internal_default_instance());
+#else
+  field1_ = const_cast< ::classic::protocol::v1::d2r_connection::OfflineCookie*>(&::classic::protocol::v1::d2r_connection::OfflineCookie::default_instance());
+#endif
+}
+
+CookieUpdateRequest::CookieUpdateRequest(const CookieUpdateRequest& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.v1.d2r_connection.CookieUpdateRequest)
+}
+
+void CookieUpdateRequest::SharedCtor() {
+  _cached_size_ = 0;
+  field1_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+CookieUpdateRequest::~CookieUpdateRequest() {
+  // @@protoc_insertion_point(destructor:classic.protocol.v1.d2r_connection.CookieUpdateRequest)
+  SharedDtor();
+}
+
+void CookieUpdateRequest::SharedDtor() {
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+    delete field1_;
+  }
+}
+
+void CookieUpdateRequest::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const CookieUpdateRequest& CookieUpdateRequest::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#endif
+  return *default_instance_;
+}
+
+CookieUpdateRequest* CookieUpdateRequest::default_instance_ = NULL;
+
+CookieUpdateRequest* CookieUpdateRequest::New() const {
+  return new CookieUpdateRequest;
+}
+
+void CookieUpdateRequest::Clear() {
+  if (has_field1()) {
+    if (field1_ != NULL) field1_->::classic::protocol::v1::d2r_connection::OfflineCookie::Clear();
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool CookieUpdateRequest::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.v1.d2r_connection.CookieUpdateRequest)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional .classic.protocol.v1.d2r_connection.OfflineCookie field1 = 1;
+      case 1: {
+        if (tag == 10) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_field1()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.v1.d2r_connection.CookieUpdateRequest)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.v1.d2r_connection.CookieUpdateRequest)
+  return false;
+#undef DO_
+}
+
+void CookieUpdateRequest::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.v1.d2r_connection.CookieUpdateRequest)
+  // optional .classic.protocol.v1.d2r_connection.OfflineCookie field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessage(
+      1, this->field1(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.v1.d2r_connection.CookieUpdateRequest)
+}
+
+int CookieUpdateRequest::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional .classic.protocol.v1.d2r_connection.OfflineCookie field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->field1());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void CookieUpdateRequest::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const CookieUpdateRequest*>(&from));
+}
+
+void CookieUpdateRequest::MergeFrom(const CookieUpdateRequest& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      mutable_field1()->::classic::protocol::v1::d2r_connection::OfflineCookie::MergeFrom(from.field1());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void CookieUpdateRequest::CopyFrom(const CookieUpdateRequest& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CookieUpdateRequest::IsInitialized() const {
+
+  return true;
+}
+
+void CookieUpdateRequest::Swap(CookieUpdateRequest* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string CookieUpdateRequest::GetTypeName() const {
+  return "classic.protocol.v1.d2r_connection.CookieUpdateRequest";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int SessionDestroyedRequest::kField1FieldNumber;
+#endif  // !_MSC_VER
+
+SessionDestroyedRequest::SessionDestroyedRequest()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.v1.d2r_connection.SessionDestroyedRequest)
+}
+
+void SessionDestroyedRequest::InitAsDefaultInstance() {
+}
+
+SessionDestroyedRequest::SessionDestroyedRequest(const SessionDestroyedRequest& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.v1.d2r_connection.SessionDestroyedRequest)
+}
+
+void SessionDestroyedRequest::SharedCtor() {
+  _cached_size_ = 0;
+  field1_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+SessionDestroyedRequest::~SessionDestroyedRequest() {
+  // @@protoc_insertion_point(destructor:classic.protocol.v1.d2r_connection.SessionDestroyedRequest)
+  SharedDtor();
+}
+
+void SessionDestroyedRequest::SharedDtor() {
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void SessionDestroyedRequest::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const SessionDestroyedRequest& SessionDestroyedRequest::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#endif
+  return *default_instance_;
+}
+
+SessionDestroyedRequest* SessionDestroyedRequest::default_instance_ = NULL;
+
+SessionDestroyedRequest* SessionDestroyedRequest::New() const {
+  return new SessionDestroyedRequest;
+}
+
+void SessionDestroyedRequest::Clear() {
+  field1_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool SessionDestroyedRequest::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.v1.d2r_connection.SessionDestroyedRequest)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional uint32 field1 = 1;
+      case 1: {
+        if (tag == 8) {
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field1_)));
+          set_has_field1();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.v1.d2r_connection.SessionDestroyedRequest)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.v1.d2r_connection.SessionDestroyedRequest)
+  return false;
+#undef DO_
+}
+
+void SessionDestroyedRequest::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.v1.d2r_connection.SessionDestroyedRequest)
+  // optional uint32 field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(1, this->field1(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.v1.d2r_connection.SessionDestroyedRequest)
+}
+
+int SessionDestroyedRequest::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional uint32 field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field1());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void SessionDestroyedRequest::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const SessionDestroyedRequest*>(&from));
+}
+
+void SessionDestroyedRequest::MergeFrom(const SessionDestroyedRequest& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void SessionDestroyedRequest::CopyFrom(const SessionDestroyedRequest& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool SessionDestroyedRequest::IsInitialized() const {
+
+  return true;
+}
+
+void SessionDestroyedRequest::Swap(SessionDestroyedRequest* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string SessionDestroyedRequest::GetTypeName() const {
+  return "classic.protocol.v1.d2r_connection.SessionDestroyedRequest";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int ClientPing::kField1FieldNumber;
+#endif  // !_MSC_VER
+
+ClientPing::ClientPing()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.v1.d2r_connection.ClientPing)
+}
+
+void ClientPing::InitAsDefaultInstance() {
+}
+
+ClientPing::ClientPing(const ClientPing& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.v1.d2r_connection.ClientPing)
+}
+
+void ClientPing::SharedCtor() {
+  _cached_size_ = 0;
+  field1_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+ClientPing::~ClientPing() {
+  // @@protoc_insertion_point(destructor:classic.protocol.v1.d2r_connection.ClientPing)
+  SharedDtor();
+}
+
+void ClientPing::SharedDtor() {
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void ClientPing::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const ClientPing& ClientPing::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#endif
+  return *default_instance_;
+}
+
+ClientPing* ClientPing::default_instance_ = NULL;
+
+ClientPing* ClientPing::New() const {
+  return new ClientPing;
+}
+
+void ClientPing::Clear() {
+  field1_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool ClientPing::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.v1.d2r_connection.ClientPing)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional uint32 field1 = 1;
+      case 1: {
+        if (tag == 8) {
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field1_)));
+          set_has_field1();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.v1.d2r_connection.ClientPing)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.v1.d2r_connection.ClientPing)
+  return false;
+#undef DO_
+}
+
+void ClientPing::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.v1.d2r_connection.ClientPing)
+  // optional uint32 field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(1, this->field1(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.v1.d2r_connection.ClientPing)
+}
+
+int ClientPing::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional uint32 field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field1());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void ClientPing::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const ClientPing*>(&from));
+}
+
+void ClientPing::MergeFrom(const ClientPing& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void ClientPing::CopyFrom(const ClientPing& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool ClientPing::IsInitialized() const {
+
+  return true;
+}
+
+void ClientPing::Swap(ClientPing* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string ClientPing::GetTypeName() const {
+  return "classic.protocol.v1.d2r_connection.ClientPing";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int ServerPingRequest::kField1FieldNumber;
+#endif  // !_MSC_VER
+
+ServerPingRequest::ServerPingRequest()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.v1.d2r_connection.ServerPingRequest)
+}
+
+void ServerPingRequest::InitAsDefaultInstance() {
+}
+
+ServerPingRequest::ServerPingRequest(const ServerPingRequest& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.v1.d2r_connection.ServerPingRequest)
+}
+
+void ServerPingRequest::SharedCtor() {
+  _cached_size_ = 0;
+  field1_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+ServerPingRequest::~ServerPingRequest() {
+  // @@protoc_insertion_point(destructor:classic.protocol.v1.d2r_connection.ServerPingRequest)
+  SharedDtor();
+}
+
+void ServerPingRequest::SharedDtor() {
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void ServerPingRequest::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const ServerPingRequest& ServerPingRequest::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#endif
+  return *default_instance_;
+}
+
+ServerPingRequest* ServerPingRequest::default_instance_ = NULL;
+
+ServerPingRequest* ServerPingRequest::New() const {
+  return new ServerPingRequest;
+}
+
+void ServerPingRequest::Clear() {
+  field1_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool ServerPingRequest::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.v1.d2r_connection.ServerPingRequest)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional uint32 field1 = 1;
+      case 1: {
+        if (tag == 8) {
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field1_)));
+          set_has_field1();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.v1.d2r_connection.ServerPingRequest)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.v1.d2r_connection.ServerPingRequest)
+  return false;
+#undef DO_
+}
+
+void ServerPingRequest::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.v1.d2r_connection.ServerPingRequest)
+  // optional uint32 field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(1, this->field1(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.v1.d2r_connection.ServerPingRequest)
+}
+
+int ServerPingRequest::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional uint32 field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field1());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void ServerPingRequest::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const ServerPingRequest*>(&from));
+}
+
+void ServerPingRequest::MergeFrom(const ServerPingRequest& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void ServerPingRequest::CopyFrom(const ServerPingRequest& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool ServerPingRequest::IsInitialized() const {
+
+  return true;
+}
+
+void ServerPingRequest::Swap(ServerPingRequest* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string ServerPingRequest::GetTypeName() const {
+  return "classic.protocol.v1.d2r_connection.ServerPingRequest";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int ServerPingResponse::kField1FieldNumber;
+#endif  // !_MSC_VER
+
+ServerPingResponse::ServerPingResponse()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.v1.d2r_connection.ServerPingResponse)
+}
+
+void ServerPingResponse::InitAsDefaultInstance() {
+}
+
+ServerPingResponse::ServerPingResponse(const ServerPingResponse& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.v1.d2r_connection.ServerPingResponse)
+}
+
+void ServerPingResponse::SharedCtor() {
+  _cached_size_ = 0;
+  field1_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+ServerPingResponse::~ServerPingResponse() {
+  // @@protoc_insertion_point(destructor:classic.protocol.v1.d2r_connection.ServerPingResponse)
+  SharedDtor();
+}
+
+void ServerPingResponse::SharedDtor() {
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void ServerPingResponse::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const ServerPingResponse& ServerPingResponse::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#endif
+  return *default_instance_;
+}
+
+ServerPingResponse* ServerPingResponse::default_instance_ = NULL;
+
+ServerPingResponse* ServerPingResponse::New() const {
+  return new ServerPingResponse;
+}
+
+void ServerPingResponse::Clear() {
+  field1_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool ServerPingResponse::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.v1.d2r_connection.ServerPingResponse)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional uint32 field1 = 1;
+      case 1: {
+        if (tag == 8) {
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field1_)));
+          set_has_field1();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.v1.d2r_connection.ServerPingResponse)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.v1.d2r_connection.ServerPingResponse)
+  return false;
+#undef DO_
+}
+
+void ServerPingResponse::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.v1.d2r_connection.ServerPingResponse)
+  // optional uint32 field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(1, this->field1(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.v1.d2r_connection.ServerPingResponse)
+}
+
+int ServerPingResponse::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional uint32 field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field1());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void ServerPingResponse::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const ServerPingResponse*>(&from));
+}
+
+void ServerPingResponse::MergeFrom(const ServerPingResponse& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void ServerPingResponse::CopyFrom(const ServerPingResponse& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool ServerPingResponse::IsInitialized() const {
+
+  return true;
+}
+
+void ServerPingResponse::Swap(ServerPingResponse* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string ServerPingResponse::GetTypeName() const {
+  return "classic.protocol.v1.d2r_connection.ServerPingResponse";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int ConsoleEntitlementRequest::kField1FieldNumber;
+const int ConsoleEntitlementRequest::kField2FieldNumber;
+const int ConsoleEntitlementRequest::kField3FieldNumber;
+#endif  // !_MSC_VER
+
+ConsoleEntitlementRequest::ConsoleEntitlementRequest()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.v1.d2r_connection.ConsoleEntitlementRequest)
+}
+
+void ConsoleEntitlementRequest::InitAsDefaultInstance() {
+}
+
+ConsoleEntitlementRequest::ConsoleEntitlementRequest(const ConsoleEntitlementRequest& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.v1.d2r_connection.ConsoleEntitlementRequest)
+}
+
+void ConsoleEntitlementRequest::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field2_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field3_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+ConsoleEntitlementRequest::~ConsoleEntitlementRequest() {
+  // @@protoc_insertion_point(destructor:classic.protocol.v1.d2r_connection.ConsoleEntitlementRequest)
+  SharedDtor();
+}
+
+void ConsoleEntitlementRequest::SharedDtor() {
+  if (field2_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field2_;
+  }
+  if (field3_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field3_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void ConsoleEntitlementRequest::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const ConsoleEntitlementRequest& ConsoleEntitlementRequest::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#endif
+  return *default_instance_;
+}
+
+ConsoleEntitlementRequest* ConsoleEntitlementRequest::default_instance_ = NULL;
+
+ConsoleEntitlementRequest* ConsoleEntitlementRequest::New() const {
+  return new ConsoleEntitlementRequest;
+}
+
+void ConsoleEntitlementRequest::Clear() {
+  if (_has_bits_[0 / 32] & 6) {
+    if (has_field2()) {
+      if (field2_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field2_->clear();
+      }
+    }
+    if (has_field3()) {
+      if (field3_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field3_->clear();
+      }
+    }
+  }
+  field1_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool ConsoleEntitlementRequest::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.v1.d2r_connection.ConsoleEntitlementRequest)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // repeated string field1 = 1;
+      case 1: {
+        if (tag == 10) {
+         parse_field1:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->add_field1()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(10)) goto parse_field1;
+        if (input->ExpectTag(18)) goto parse_field2;
+        break;
+      }
+
+      // optional string field2 = 2;
+      case 2: {
+        if (tag == 18) {
+         parse_field2:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field2()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_field3;
+        break;
+      }
+
+      // optional string field3 = 3;
+      case 3: {
+        if (tag == 26) {
+         parse_field3:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field3()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.v1.d2r_connection.ConsoleEntitlementRequest)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.v1.d2r_connection.ConsoleEntitlementRequest)
+  return false;
+#undef DO_
+}
+
+void ConsoleEntitlementRequest::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.v1.d2r_connection.ConsoleEntitlementRequest)
+  // repeated string field1 = 1;
+  for (int i = 0; i < this->field1_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteString(
+      1, this->field1(i), output);
+  }
+
+  // optional string field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      2, this->field2(), output);
+  }
+
+  // optional string field3 = 3;
+  if (has_field3()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      3, this->field3(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.v1.d2r_connection.ConsoleEntitlementRequest)
+}
+
+int ConsoleEntitlementRequest::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[1 / 32] & (0xffu << (1 % 32))) {
+    // optional string field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field2());
+    }
+
+    // optional string field3 = 3;
+    if (has_field3()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field3());
+    }
+
+  }
+  // repeated string field1 = 1;
+  total_size += 1 * this->field1_size();
+  for (int i = 0; i < this->field1_size(); i++) {
+    total_size += ::google::protobuf::internal::WireFormatLite::StringSize(
+      this->field1(i));
+  }
+
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void ConsoleEntitlementRequest::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const ConsoleEntitlementRequest*>(&from));
+}
+
+void ConsoleEntitlementRequest::MergeFrom(const ConsoleEntitlementRequest& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  field1_.MergeFrom(from.field1_);
+  if (from._has_bits_[1 / 32] & (0xffu << (1 % 32))) {
+    if (from.has_field2()) {
+      set_field2(from.field2());
+    }
+    if (from.has_field3()) {
+      set_field3(from.field3());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void ConsoleEntitlementRequest::CopyFrom(const ConsoleEntitlementRequest& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool ConsoleEntitlementRequest::IsInitialized() const {
+
+  return true;
+}
+
+void ConsoleEntitlementRequest::Swap(ConsoleEntitlementRequest* other) {
+  if (other != this) {
+    field1_.Swap(&other->field1_);
+    std::swap(field2_, other->field2_);
+    std::swap(field3_, other->field3_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string ConsoleEntitlementRequest::GetTypeName() const {
+  return "classic.protocol.v1.d2r_connection.ConsoleEntitlementRequest";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int ConsoleEntitlementResponse::kField1FieldNumber;
+#endif  // !_MSC_VER
+
+ConsoleEntitlementResponse::ConsoleEntitlementResponse()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.v1.d2r_connection.ConsoleEntitlementResponse)
+}
+
+void ConsoleEntitlementResponse::InitAsDefaultInstance() {
+}
+
+ConsoleEntitlementResponse::ConsoleEntitlementResponse(const ConsoleEntitlementResponse& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.v1.d2r_connection.ConsoleEntitlementResponse)
+}
+
+void ConsoleEntitlementResponse::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+ConsoleEntitlementResponse::~ConsoleEntitlementResponse() {
+  // @@protoc_insertion_point(destructor:classic.protocol.v1.d2r_connection.ConsoleEntitlementResponse)
+  SharedDtor();
+}
+
+void ConsoleEntitlementResponse::SharedDtor() {
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void ConsoleEntitlementResponse::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const ConsoleEntitlementResponse& ConsoleEntitlementResponse::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#endif
+  return *default_instance_;
+}
+
+ConsoleEntitlementResponse* ConsoleEntitlementResponse::default_instance_ = NULL;
+
+ConsoleEntitlementResponse* ConsoleEntitlementResponse::New() const {
+  return new ConsoleEntitlementResponse;
+}
+
+void ConsoleEntitlementResponse::Clear() {
+  field1_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool ConsoleEntitlementResponse::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.v1.d2r_connection.ConsoleEntitlementResponse)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // repeated string field1 = 1;
+      case 1: {
+        if (tag == 10) {
+         parse_field1:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->add_field1()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(10)) goto parse_field1;
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.v1.d2r_connection.ConsoleEntitlementResponse)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.v1.d2r_connection.ConsoleEntitlementResponse)
+  return false;
+#undef DO_
+}
+
+void ConsoleEntitlementResponse::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.v1.d2r_connection.ConsoleEntitlementResponse)
+  // repeated string field1 = 1;
+  for (int i = 0; i < this->field1_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteString(
+      1, this->field1(i), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.v1.d2r_connection.ConsoleEntitlementResponse)
+}
+
+int ConsoleEntitlementResponse::ByteSize() const {
+  int total_size = 0;
+
+  // repeated string field1 = 1;
+  total_size += 1 * this->field1_size();
+  for (int i = 0; i < this->field1_size(); i++) {
+    total_size += ::google::protobuf::internal::WireFormatLite::StringSize(
+      this->field1(i));
+  }
+
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void ConsoleEntitlementResponse::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const ConsoleEntitlementResponse*>(&from));
+}
+
+void ConsoleEntitlementResponse::MergeFrom(const ConsoleEntitlementResponse& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  field1_.MergeFrom(from.field1_);
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void ConsoleEntitlementResponse::CopyFrom(const ConsoleEntitlementResponse& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool ConsoleEntitlementResponse::IsInitialized() const {
+
+  return true;
+}
+
+void ConsoleEntitlementResponse::Swap(ConsoleEntitlementResponse* other) {
+  if (other != this) {
+    field1_.Swap(&other->field1_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string ConsoleEntitlementResponse::GetTypeName() const {
+  return "classic.protocol.v1.d2r_connection.ConsoleEntitlementResponse";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int LoginRequest::kField1FieldNumber;
+const int LoginRequest::kField2FieldNumber;
+const int LoginRequest::kField3FieldNumber;
+const int LoginRequest::kField4FieldNumber;
+#endif  // !_MSC_VER
+
+LoginRequest::LoginRequest()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.v1.d2r_connection.LoginRequest)
+}
+
+void LoginRequest::InitAsDefaultInstance() {
+}
+
+LoginRequest::LoginRequest(const LoginRequest& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.v1.d2r_connection.LoginRequest)
+}
+
+void LoginRequest::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field2_ = 0u;
+  field3_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field4_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+LoginRequest::~LoginRequest() {
+  // @@protoc_insertion_point(destructor:classic.protocol.v1.d2r_connection.LoginRequest)
+  SharedDtor();
+}
+
+void LoginRequest::SharedDtor() {
+  if (field3_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field3_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+  }
+}
+
+void LoginRequest::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const LoginRequest& LoginRequest::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#endif
+  return *default_instance_;
+}
+
+LoginRequest* LoginRequest::default_instance_ = NULL;
+
+LoginRequest* LoginRequest::New() const {
+  return new LoginRequest;
+}
+
+void LoginRequest::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<LoginRequest*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 14) {
+    ZR_(field2_, field4_);
+    if (has_field3()) {
+      if (field3_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field3_->clear();
+      }
+    }
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  field1_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool LoginRequest::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.v1.d2r_connection.LoginRequest)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // repeated bytes field1 = 1;
+      case 1: {
+        if (tag == 10) {
+         parse_field1:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadBytes(
+                input, this->add_field1()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(10)) goto parse_field1;
+        if (input->ExpectTag(16)) goto parse_field2;
+        break;
+      }
+
+      // optional uint32 field2 = 2;
+      case 2: {
+        if (tag == 16) {
+         parse_field2:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field2_)));
+          set_has_field2();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_field3;
+        break;
+      }
+
+      // optional string field3 = 3;
+      case 3: {
+        if (tag == 26) {
+         parse_field3:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field3()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(32)) goto parse_field4;
+        break;
+      }
+
+      // optional uint32 field4 = 4;
+      case 4: {
+        if (tag == 32) {
+         parse_field4:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &field4_)));
+          set_has_field4();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.v1.d2r_connection.LoginRequest)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.v1.d2r_connection.LoginRequest)
+  return false;
+#undef DO_
+}
+
+void LoginRequest::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.v1.d2r_connection.LoginRequest)
+  // repeated bytes field1 = 1;
+  for (int i = 0; i < this->field1_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteBytes(
+      1, this->field1(i), output);
+  }
+
+  // optional uint32 field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(2, this->field2(), output);
+  }
+
+  // optional string field3 = 3;
+  if (has_field3()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      3, this->field3(), output);
+  }
+
+  // optional uint32 field4 = 4;
+  if (has_field4()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(4, this->field4(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.v1.d2r_connection.LoginRequest)
+}
+
+int LoginRequest::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[1 / 32] & (0xffu << (1 % 32))) {
+    // optional uint32 field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field2());
+    }
+
+    // optional string field3 = 3;
+    if (has_field3()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field3());
+    }
+
+    // optional uint32 field4 = 4;
+    if (has_field4()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field4());
+    }
+
+  }
+  // repeated bytes field1 = 1;
+  total_size += 1 * this->field1_size();
+  for (int i = 0; i < this->field1_size(); i++) {
+    total_size += ::google::protobuf::internal::WireFormatLite::BytesSize(
+      this->field1(i));
+  }
+
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void LoginRequest::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const LoginRequest*>(&from));
+}
+
+void LoginRequest::MergeFrom(const LoginRequest& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  field1_.MergeFrom(from.field1_);
+  if (from._has_bits_[1 / 32] & (0xffu << (1 % 32))) {
+    if (from.has_field2()) {
+      set_field2(from.field2());
+    }
+    if (from.has_field3()) {
+      set_field3(from.field3());
+    }
+    if (from.has_field4()) {
+      set_field4(from.field4());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void LoginRequest::CopyFrom(const LoginRequest& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool LoginRequest::IsInitialized() const {
+
+  return true;
+}
+
+void LoginRequest::Swap(LoginRequest* other) {
+  if (other != this) {
+    field1_.Swap(&other->field1_);
+    std::swap(field2_, other->field2_);
+    std::swap(field3_, other->field3_);
+    std::swap(field4_, other->field4_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string LoginRequest::GetTypeName() const {
+  return "classic.protocol.v1.d2r_connection.LoginRequest";
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int LoginResponse::kField1FieldNumber;
+const int LoginResponse::kField2FieldNumber;
+const int LoginResponse::kField3FieldNumber;
+const int LoginResponse::kField4FieldNumber;
+#endif  // !_MSC_VER
+
+LoginResponse::LoginResponse()
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.v1.d2r_connection.LoginResponse)
+}
+
+void LoginResponse::InitAsDefaultInstance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  field4_ = const_cast< ::classic::protocol::v1::game_version::GameUpdateRequest*>(
+      ::classic::protocol::v1::game_version::GameUpdateRequest::internal_default_instance());
+#else
+  field4_ = const_cast< ::classic::protocol::v1::game_version::GameUpdateRequest*>(&::classic::protocol::v1::game_version::GameUpdateRequest::default_instance());
+#endif
+}
+
+LoginResponse::LoginResponse(const LoginResponse& from)
+  : ::google::protobuf::MessageLite() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:classic.protocol.v1.d2r_connection.LoginResponse)
+}
+
+void LoginResponse::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  field1_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field2_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  field3_ = false;
+  field4_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+LoginResponse::~LoginResponse() {
+  // @@protoc_insertion_point(destructor:classic.protocol.v1.d2r_connection.LoginResponse)
+  SharedDtor();
+}
+
+void LoginResponse::SharedDtor() {
+  if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field1_;
+  }
+  if (field2_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete field2_;
+  }
+  #ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  if (this != &default_instance()) {
+  #else
+  if (this != default_instance_) {
+  #endif
+    delete field4_;
+  }
+}
+
+void LoginResponse::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const LoginResponse& LoginResponse::default_instance() {
+#ifdef GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER
+  protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#else
+  if (default_instance_ == NULL) protobuf_AddDesc_rpc_5fexternal_2fv1_2fd2r_5fconnection_2eproto();
+#endif
+  return *default_instance_;
+}
+
+LoginResponse* LoginResponse::default_instance_ = NULL;
+
+LoginResponse* LoginResponse::New() const {
+  return new LoginResponse;
+}
+
+void LoginResponse::Clear() {
+  if (_has_bits_[0 / 32] & 15) {
+    if (has_field1()) {
+      if (field1_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field1_->clear();
+      }
+    }
+    if (has_field2()) {
+      if (field2_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        field2_->clear();
+      }
+    }
+    field3_ = false;
+    if (has_field4()) {
+      if (field4_ != NULL) field4_->::classic::protocol::v1::game_version::GameUpdateRequest::Clear();
+    }
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->clear();
+}
+
+bool LoginResponse::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  ::google::protobuf::io::StringOutputStream unknown_fields_string(
+      mutable_unknown_fields());
+  ::google::protobuf::io::CodedOutputStream unknown_fields_stream(
+      &unknown_fields_string);
+  // @@protoc_insertion_point(parse_start:classic.protocol.v1.d2r_connection.LoginResponse)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional string field1 = 1;
+      case 1: {
+        if (tag == 10) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field1()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(18)) goto parse_field2;
+        break;
+      }
+
+      // optional string field2 = 2;
+      case 2: {
+        if (tag == 18) {
+         parse_field2:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_field2()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(24)) goto parse_field3;
+        break;
+      }
+
+      // optional bool field3 = 3;
+      case 3: {
+        if (tag == 24) {
+         parse_field3:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
+                 input, &field3_)));
+          set_has_field3();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(34)) goto parse_field4;
+        break;
+      }
+
+      // optional .classic.protocol.v1.game_version.GameUpdateRequest field4 = 4;
+      case 4: {
+        if (tag == 34) {
+         parse_field4:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_field4()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(
+            input, tag, &unknown_fields_stream));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:classic.protocol.v1.d2r_connection.LoginResponse)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:classic.protocol.v1.d2r_connection.LoginResponse)
+  return false;
+#undef DO_
+}
+
+void LoginResponse::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:classic.protocol.v1.d2r_connection.LoginResponse)
+  // optional string field1 = 1;
+  if (has_field1()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      1, this->field1(), output);
+  }
+
+  // optional string field2 = 2;
+  if (has_field2()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      2, this->field2(), output);
+  }
+
+  // optional bool field3 = 3;
+  if (has_field3()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(3, this->field3(), output);
+  }
+
+  // optional .classic.protocol.v1.game_version.GameUpdateRequest field4 = 4;
+  if (has_field4()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessage(
+      4, this->field4(), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   unknown_fields().size());
+  // @@protoc_insertion_point(serialize_end:classic.protocol.v1.d2r_connection.LoginResponse)
+}
+
+int LoginResponse::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional string field1 = 1;
+    if (has_field1()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field1());
+    }
+
+    // optional string field2 = 2;
+    if (has_field2()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->field2());
+    }
+
+    // optional bool field3 = 3;
+    if (has_field3()) {
+      total_size += 1 + 1;
+    }
+
+    // optional .classic.protocol.v1.game_version.GameUpdateRequest field4 = 4;
+    if (has_field4()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->field4());
+    }
+
+  }
+  total_size += unknown_fields().size();
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void LoginResponse::CheckTypeAndMergeFrom(
+    const ::google::protobuf::MessageLite& from) {
+  MergeFrom(*::google::protobuf::down_cast<const LoginResponse*>(&from));
+}
+
+void LoginResponse::MergeFrom(const LoginResponse& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_field1()) {
+      set_field1(from.field1());
+    }
+    if (from.has_field2()) {
+      set_field2(from.field2());
+    }
+    if (from.has_field3()) {
+      set_field3(from.field3());
+    }
+    if (from.has_field4()) {
+      mutable_field4()->::classic::protocol::v1::game_version::GameUpdateRequest::MergeFrom(from.field4());
+    }
+  }
+  mutable_unknown_fields()->append(from.unknown_fields());
+}
+
+void LoginResponse::CopyFrom(const LoginResponse& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool LoginResponse::IsInitialized() const {
+
+  return true;
+}
+
+void LoginResponse::Swap(LoginResponse* other) {
+  if (other != this) {
+    std::swap(field1_, other->field1_);
+    std::swap(field2_, other->field2_);
+    std::swap(field3_, other->field3_);
+    std::swap(field4_, other->field4_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.swap(other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::string LoginResponse::GetTypeName() const {
+  return "classic.protocol.v1.d2r_connection.LoginResponse";
+}
+
+
+// @@protoc_insertion_point(namespace_scope)
+
+}  // namespace d2r_connection
+}  // namespace v1
+}  // namespace protocol
+}  // namespace classic
+
+// @@protoc_insertion_point(global_scope)

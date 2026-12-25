@@ -1,0 +1,110 @@
+// Written back from the program: its lite messages carry no descriptor, so the numbers, types, labels, order and package are
+// what its parsers and writers do, and the field names (and the enums' values' names) are ours. The messages' and enums' names are Blizzard's.
+package classic.protocol.v1.lobby;
+
+import "rpc_external/header.proto";
+option optimize_for = LITE_RUNTIME;
+
+message LobbyAttribute {
+  optional string field1 = 1;
+  optional string field2 = 2;
+}
+
+message LobbyMember {
+  optional uint64 field1 = 1;
+  optional string field2 = 2;
+  optional uint64 field3 = 3;
+  repeated .classic.protocol.v1.lobby.LobbyAttribute field4 = 4;
+  optional bool field5 = 5;
+  optional string field6 = 6;
+  optional uint32 field7 = 7;
+  optional bool field8 = 8;
+  optional uint32 field9 = 9;
+  optional string field10 = 10;
+}
+
+message CreateRequest {
+  repeated .classic.protocol.v1.lobby.LobbyAttribute field1 = 1;
+  optional uint32 field2 = 2;
+}
+
+message CreateResponse {
+  optional uint64 field1 = 1;
+}
+
+message GenericRequest {
+  optional uint64 field1 = 1;
+}
+
+message RejectInviteRequest {
+  optional uint64 field1 = 1;
+  optional string field2 = 2;
+}
+
+message KickFromLobbyRequest {
+  optional uint64 field1 = 1;
+  optional uint64 field2 = 2;
+}
+
+message PromoteToLeaderRequest {
+  optional uint64 field1 = 1;
+  optional uint64 field2 = 2;
+}
+
+message PromotedToLeaderRequest {
+  optional uint64 field1 = 1;
+  optional uint64 field2 = 2;
+}
+
+message ToonInfo {
+  optional string field1 = 1;
+  optional uint64 field2 = 2;
+}
+
+message InviteRequest {
+  optional uint64 field1 = 1;
+  optional uint32 field2 = 2;
+  optional string field3 = 3;
+  optional .classic.protocol.v1.lobby.ToonInfo field4 = 4;
+}
+
+message InviteResponse {
+  optional bool field1 = 1;
+  optional string field2 = 2;
+  optional uint64 field3 = 3;
+}
+
+message NewInviteRequest {
+  optional uint64 field1 = 1;
+  optional .classic.protocol.v1.lobby.LobbyInfo field2 = 2;
+  optional uint32 field3 = 3;
+}
+
+message LobbyInfo {
+  optional uint64 field1 = 1;
+  repeated .classic.protocol.v1.lobby.LobbyMember field2 = 2;
+  repeated .classic.protocol.v1.lobby.LobbyAttribute field3 = 3;
+  optional bool field4 = 4;
+  optional uint32 field5 = 5;
+}
+
+message SetLobbyMetaRequest {
+  optional uint64 field1 = 1;
+  repeated .classic.protocol.v1.lobby.LobbyAttribute field2 = 2;
+}
+
+message SetSelfMetaRequest {
+  optional uint64 field1 = 1;
+  repeated .classic.protocol.v1.lobby.LobbyAttribute field2 = 2;
+}
+
+message SendChatMessageRequest {
+  optional uint64 field1 = 1;
+  optional string field2 = 2;
+}
+
+message ChatMessageRecvRequest {
+  optional uint64 field1 = 1;
+  optional uint64 field2 = 2;
+  optional string field3 = 3;
+}

@@ -1,0 +1,159 @@
+// Written back from the program: its lite messages carry no descriptor, so the numbers, types, labels, order and package are
+// what its parsers and writers do, and the field names (and the enums' values' names) are ours. The messages' and enums' names are Blizzard's.
+package classic.protocol.external.v1.game_management;
+
+import "rpc_external/header.proto";
+option optimize_for = LITE_RUNTIME;
+
+message GameAttribute {
+  optional string field1 = 1;
+  optional string field2 = 2;
+}
+
+message GameSiteLatency {
+  optional string field1 = 1;
+  optional uint32 field2 = 2;
+}
+
+message GameCreateRequest {
+  optional string field2 = 2;
+  optional string field3 = 3;
+  repeated .classic.protocol.external.v1.game_management.GameAttribute field4 = 4;
+  optional string field6 = 6;
+  repeated .classic.protocol.external.v1.game_management.GameSiteLatency field7 = 7;
+  optional uint32 field9 = 9;
+  optional uint32 field10 = 10;
+  optional uint32 field11 = 11;
+  optional string field12 = 12;
+  optional string field13 = 13;
+  optional bool field14 = 14;
+  optional uint32 field15 = 15;
+}
+
+message GameCreateResponse {
+  optional uint32 field1 = 1;
+  optional uint32 field2 = 2;
+  optional string field3 = 3;
+}
+
+message GameJoinRequest {
+  optional uint64 field1 = 1;
+  optional string field2 = 2;
+  optional string field3 = 3;
+  optional string field4 = 4;
+  optional uint32 field5 = 5;
+  optional bool field6 = 6;
+  optional bool field7 = 7;
+  optional uint32 field8 = 8;
+  optional uint32 field9 = 9;
+}
+
+message GameJoinResponse {
+  optional string field1 = 1;
+  optional uint32 field2 = 2;
+  optional bytes field3 = 3;
+  optional uint32 field4 = 4;
+  optional string field5 = 5;
+  optional bool field6 = 6;
+  optional uint32 field7 = 7;
+  optional uint32 field8 = 8;
+  optional uint32 field9 = 9;
+  optional string field10 = 10;
+  optional bool field11 = 11;
+  optional uint32 field12 = 12;
+}
+
+message GameListRequest {
+  optional uint64 field1 = 1;
+  optional uint32 field2 = 2;
+  optional string field3 = 3;
+  optional uint32 field4 = 4;
+  optional uint32 field5 = 5;
+  optional string field6 = 6;
+  optional uint32 field7 = 7;
+  optional uint32 field8 = 8;
+  repeated .classic.protocol.external.v1.game_management.GameSiteLatency field9 = 9;
+  repeated uint32 field10 = 10;
+  optional bool field11 = 11;
+  optional uint32 field12 = 12;
+}
+
+message GameListInfo {
+  optional uint32 field1 = 1;
+  optional uint32 field2 = 2;
+  optional uint32 field3 = 3;
+  optional uint32 field4 = 4;
+  optional string field5 = 5;
+  optional string field6 = 6;
+  optional string field7 = 7;
+  optional string field8 = 8;
+  optional uint32 field9 = 9;
+  optional uint64 field10 = 10;
+  optional uint32 field11 = 11;
+  optional uint64 field12 = 12;
+  optional bool field13 = 13;
+}
+
+message GameListResponse {
+  repeated .classic.protocol.external.v1.game_management.GameListInfo field3 = 3;
+}
+
+message GameDetailRequest {
+  optional string field1 = 1;
+}
+
+message GameDetailPlayer {
+  optional string field1 = 1;
+  optional uint32 field2 = 2;
+  optional uint32 field3 = 3;
+  optional uint64 field4 = 4;
+  optional uint32 field5 = 5;
+  optional uint64 field6 = 6;
+}
+
+message GameDetailResponse {
+  optional string field1 = 1;
+  optional string field2 = 2;
+  optional uint32 field3 = 3;
+  optional uint32 field4 = 4;
+  optional string field5 = 5;
+  optional uint32 field6 = 6;
+  optional uint32 field7 = 7;
+  optional uint32 field8 = 8;
+  repeated .classic.protocol.external.v1.game_management.GameDetailPlayer field9 = 9;
+}
+
+message GameCreateQueueTimeRequest {
+}
+
+message GameCreateQueueTimeResponse {
+  optional uint32 field1 = 1;
+}
+
+message GameMatchmakeRequest {
+  optional uint64 field1 = 1;
+  optional uint32 field2 = 2;
+  optional uint32 field3 = 3;
+  optional uint32 field4 = 4;
+  optional string field5 = 5;
+  optional uint32 field6 = 6;
+  optional uint32 field7 = 7;
+  optional uint32 field8 = 8;
+  optional uint32 field9 = 9;
+  repeated .classic.protocol.external.v1.game_management.GameSiteLatency field10 = 10;
+  optional uint32 field11 = 11;
+}
+
+message GameMatchmakeResponse {
+  optional .classic.protocol.external.v1.game_management.GameListInfo field1 = 1;
+}
+
+message PingTargetRecord {
+  optional string field1 = 1;
+  optional string field2 = 2;
+}
+
+message GameSitePingListResponse {
+  repeated .classic.protocol.external.v1.game_management.PingTargetRecord field1 = 1;
+  repeated string field2 = 2;
+}

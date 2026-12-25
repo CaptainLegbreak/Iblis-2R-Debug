@@ -1,0 +1,89 @@
+// Written back from the program: its lite messages carry no descriptor, so the numbers, types, labels, order and package are
+// what its parsers and writers do, and the field names (and the enums' values' names) are ours. The messages' and enums' names are Blizzard's.
+package classic.protocol.external.v1.character;
+
+import "rpc_external/header.proto";
+option optimize_for = LITE_RUNTIME;
+
+message CreateCharacterRequest {
+  optional string field1 = 1;
+  optional uint32 field2 = 2;
+  optional uint32 field3 = 3;
+  optional uint32 field4 = 4;
+}
+
+message CreateCharacterResponse {
+  optional uint64 field1 = 1;
+}
+
+message DeleteCharacterRequest {
+  optional uint64 field1 = 1;
+  optional uint32 field2 = 2;
+}
+
+message DeleteCharacterResponse {
+  optional uint32 field1 = 1;
+}
+
+message ConvertCharacterRequest {
+  optional uint64 field1 = 1;
+}
+
+message ConvertCharacterResponse {
+}
+
+message SetCharacterNameRequest {
+  optional uint64 field1 = 1;
+  optional string field2 = 2;
+}
+
+message SetCharacterNameResponse {
+}
+
+message ReadCharacterListRequest {
+  optional uint64 field1 = 1;
+}
+
+message CharacterSummary {
+  optional uint64 field1 = 1;
+  optional string field2 = 2;
+  optional bytes field3 = 3;
+}
+
+message ReadCharacterListResponse {
+  optional uint32 field1 = 1;
+  repeated .classic.protocol.external.v1.character.CharacterSummary field2 = 2;
+}
+
+message UseCharacterRequest {
+  optional uint64 field1 = 1;
+}
+
+message UseCharacterResponse {
+}
+
+message ListCharacterTemplatesRequest {
+}
+
+message CharacterTemplateSpec {
+  optional string field1 = 1;
+  optional string field2 = 2;
+  repeated string field3 = 3;
+  optional uint32 field4 = 4;
+}
+
+message ListCharacterTemplatesResponse {
+  repeated .classic.protocol.external.v1.character.CharacterTemplateSpec field1 = 1;
+}
+
+message CharacterTemplateRequest {
+  optional string field1 = 1;
+  optional string field2 = 2;
+}
+
+message CreateCharactersFromTemplatesRequest {
+  repeated .classic.protocol.external.v1.character.CharacterTemplateRequest field1 = 1;
+}
+
+message CreateCharactersFromTemplatesResponse {
+}

@@ -1,0 +1,31 @@
+// Written back from the program: its lite messages carry no descriptor, so the numbers, types, labels, order and package are
+// what its parsers and writers do, and the field names (and the enums' values' names) are ours. The messages' and enums' names are Blizzard's.
+package classic.protocol.external.v1.terror_zones;
+
+import "rpc_external/header.proto";
+option optimize_for = LITE_RUNTIME;
+
+message TerrorZonesEnabled {
+  optional bool field1 = 1;
+  optional bool field2 = 2;
+}
+
+message TerrorZonesEnabledPerDifficulty {
+  optional .classic.protocol.external.v1.terror_zones.TerrorZonesEnabled field1 = 1;
+  optional .classic.protocol.external.v1.terror_zones.TerrorZonesEnabled field2 = 2;
+  optional .classic.protocol.external.v1.terror_zones.TerrorZonesEnabled field3 = 3;
+}
+
+message TerrorZonesEnabledPerGameMode {
+  optional .classic.protocol.external.v1.terror_zones.TerrorZonesEnabledPerDifficulty field1 = 1;
+  optional .classic.protocol.external.v1.terror_zones.TerrorZonesEnabledPerDifficulty field2 = 2;
+}
+
+message TerrorZonesMessageRequest {
+  optional int32 field1 = 1;
+  repeated int32 field2 = 2;
+  repeated int32 field3 = 3;
+  optional bool field4 = 4;
+  optional int32 field5 = 5;
+  optional .classic.protocol.external.v1.terror_zones.TerrorZonesEnabledPerGameMode field6 = 6;
+}
