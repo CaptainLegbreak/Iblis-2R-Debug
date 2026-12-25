@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BD8ED0",
+ "target": "protobuf_AddDesc_network_5fbgs_5fdisconnect_2eproto",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC6620",
+  "0x0000000143BC6640",
+  "0x0000000143BC6850",
+  "0x0000000143BC68A0",
+  "0x0000000143BC6940",
+  "0x0000000143BC6970",
+  "0x0000000143BC6A10",
+  "0x0000000143BD8ED0",
+  "0x0000000143BDA040",
+  "0x0000000143BDA780"
+ ],
+ "imports": {},
+ "source_sha256": "3864bf9392edfefece28870ecc5559091bdd3e0a59fe2d15359cb64535ced7e1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:50:26",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

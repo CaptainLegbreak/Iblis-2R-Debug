@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BED9F0",
+ "target": "protobuf_AssignDesc_game_5fquest_5fupdate_2eproto",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCEBD0",
+  "0x0000000143BCF420",
+  "0x0000000143BED9F0"
+ ],
+ "imports": {},
+ "source_sha256": "9f550d9d994c83f813af223d72ab1f7b70d30100f2d9501532fed801e7dbc0fd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:49:50",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

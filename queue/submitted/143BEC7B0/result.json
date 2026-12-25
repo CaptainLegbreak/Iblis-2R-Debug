@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BEC7B0",
+ "target": "Blizzard::Telemetry::Fenway::Client::GameStarted::InitAsDefaultInstance",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BEC7B0"
+ ],
+ "imports": {},
+ "source_sha256": "c09046f7ce44652cc35e04865e21d9cecb08d5107635d77b4a89f01a160798cd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:49:54",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
