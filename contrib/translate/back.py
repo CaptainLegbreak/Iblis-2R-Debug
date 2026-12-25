@@ -260,7 +260,7 @@ class Writer:
             if fl: e.f += 1
             if d or (sz < e.sz):
                 if d == 0 and key[0] == 'p' : return '*(%s*)&%s' % (INT[sz], s.full(key)), INT[sz], None
-                return '*(%s*)((char*)&%s + %d)' % (INT[sz], s.full(key), d), INT[sz], None
+                T = {4: 'float', 8: 'double'}[sz] if fl and sz in (4, 8) else INT[sz]; return '*(%s*)((char*)&%s + %d)' % (T, s.full(key), d), T, None
             t = e.type(); return s.full(key), t, e
         if a.op == 'g': return s.glob(a.d, sz, fl)
         if a.op == 'at':
@@ -469,6 +469,7 @@ class Writer:
         if q is None: return ('float' if x == 4 else 'double') if n.d == 'f' else {None: 'void', 8: 'void*', 4: 'int', 2: 'unsigned short', 1: 'bool'}[x]
         if q['ret'] and x == 8 and tsize(q['ret']) == 4 and q['ret'] not in ('float',) and n.d != 'f': q['differs'] = 'the caller takes 8 bytes'; q['got'] = 8; return 'void*'
         if q['ret'] and n.x == 1 and s.incmp and tsize(q['ret']) != 1 and q['ret'] not in s.info['enums']: q['differs'] = 'the caller compares one byte'; q['got'] = 1; return 'bool'
+        if q['ret'] and x == 4 and n.f and n.d != 'f' and tsize(q['ret']) == 8 and q['ret'] not in ('double',): q['differs'] = 'the caller keeps 4 bytes'; q['got'] = 4; return 'int'
         if q['ret'] and x == 4 and n.d != 'f' and q['ret'] in ('bool', 'unsigned char', 'char', 'signed char'): q['differs'] = 'the caller takes 4 bytes'; q['got'] = 4; return 'int'
         if q['ret'] and x == 1 and q['ret'] in ('int', 'unsigned int'): q['differs'] = 'the caller takes one byte'; q['got'] = 1; return 'bool'
         if q['ret'] and n.d == 'f' and x and q['ret'] not in ('float', 'double', '__m128'): q['differs'] = 'the result is taken as a %s' % ('float' if x == 4 else 'double'); q['fl'] = True; q['got'] = x; return 'float' if x == 4 else 'double'
@@ -489,6 +490,7 @@ class Writer:
                 if q is None: q = s.imps[nm] = dict(par=[s.argt(x) for x in a], ret=None)
                 R = s.calltype(n); q['ret'] = R if R != 'void' or q['ret'] is None else q['ret']
                 if len(q['par']) != len(a): raise Bail('import called two ways')
+                a = s.widen(a, q['par'])
                 return '%s(%s)' % (nm, ', '.join(s.ex(x, p, 1) for x, p in zip(a, q['par'])))
             # virtual: the function comes from the object's table
             t = f
@@ -498,7 +500,7 @@ class Writer:
                 if v.op == 'ld' and v.sz == 8:
                     ob = v.a[0]
                     if repr(ob) == repr(a[0]): return s.virtual(n, a[0], disp // 8, a[1:])
-            R = s.calltype(n); ps = [s.argt(x) for x in a]
+            R = s.calltype(n); ps = [s.argt(x) for x in a]; a = s.widen(a, ps)
             return '((%s (*)(%s))%s)(%s)' % (R, ', '.join(ps), s.ex(t, 'void*', 15), ', '.join(s.ex(x, p, 1) for x, p in zip(a, ps)))
         s.calltype(n); s.boxargs(q, a); ps = list(q['par'])
         if q['var']: ps += [s.argt(x) for x in a[len(ps):]]
@@ -513,6 +515,7 @@ class Writer:
             if x.op in ('valcopy', 'ilist', 'byval', 'empty') or q['var'] or ps[z] in ('float', 'double') or ps[z].endswith('&') or not w or x.op == 'fc' or s.ty(x) in ('float', 'double'): continue
             if z >= 4 and x.sz in (1, 2, 4, 8) and x.sz != w or z < 4 and w == 4 and x.sz == 8: ps[z] = q['par'][z] = ('void*' if s.ptrish(x) else 'long long') if x.sz == 8 else INT[x.sz]; q['differs2'] = 'the caller passes %d byte%s' % (x.sz, 's' * (x.sz > 1))
         if f.d == s.rd.rva and s.passno == 3 and len(ps) == len(a): ps = [(s.V[('p', z)].type() or p) if ('p', z) in s.V else p for z, p in enumerate(ps)]
+        a = s.widen(a, ps)
         if len(ps) != len(a): raise Bail('%s takes %d arguments, the code passes %d' % (q['name'], len(ps), len(a)))
         q['used'] = 1
         if q.get('mem'):
@@ -528,6 +531,7 @@ class Writer:
         if x.op == 'empty': s.empties = True; return 'Empty'
         if x.op == 'tmp': s.temp = True; return 'Temp'
         if x.op == 'zx' and x.x == 'dr': return INT[x.a[0].sz]
+        if x.op == 'ld' and x.sz == 4 and x.x == 'zx8': return 'unsigned long long'
         t = s.ty(x)
         if x.sz == 16: return '__m128'
         return 'void*' if x.sz == 8 and x.op not in ('fc',) and t not in ('double',) else {1: 'unsigned char', 2: 'unsigned short', 4: 'int'}.get(x.sz, t) if t not in ('float', 'double') else t
@@ -536,8 +540,12 @@ class Writer:
         ps = tuple(s.argt(x) for x in a); R = s.calltype(n); w = c['f'].get(k)
         if w and w[1] != ps: raise Bail('virtual with two prototypes')
         c['f'][k] = (R if not w or w[0] == 'void' else w[0], ps); s.ptr(ob)
+        a = s.widen(a, ps)
         return '((%s*)%s)->vf%d(%s)' % (c['name'], s.ex(ob, None, 15), k, ', '.join(s.ex(x, p, 1) for x, p in zip(a, ps)))
     def ptr(s, n): s.note(n, 'p')
+    def widen(s, a, ps):
+        """an unsigned int handed to a parameter of 8 bytes"""
+        return [N('zx', 8, [x]) if x.op == 'ld' and x.sz == 4 and x.x == 'zx8' and z < len(ps) and tsize(ps[z]) == 8 else x for z, x in enumerate(a)]
     # expressions -----------------------------------------------------------
     PR = {'||': 3, '&&': 4, '|': 5, '^': 6, '&': 7, '==': 8, '<': 9, '<<': 10, '+': 11, '*': 12}
     def cast(s, x, p, f, t, prec):
@@ -579,7 +587,7 @@ class Writer:
             if n.x == 'neg' and n.sz < 4 and not (want and isp(want)): t = '%d' % (n.d - (1 << 8*n.sz)); return '(%s)' % t if prec > 13 else t
             t = s.num(n, want); return '(%s)' % t if prec > 13 and (t[0] in '-(') else t
         if o == 'assign':
-            x = s.stmt(N('=', 0, [n.a[0], n.a[1]])); x = '%s = %s' % (s.full(x[1]), x[2]) if isinstance(x, tuple) else x.rstrip(';'); return s.par(x, 1, max(prec, 2))
+            x = s.stmt(N('=', 0, [n.a[0], n.a[1]])); x = '%s = %s' % (s.full(x[1]), x[2]) if isinstance(x, tuple) else x.rstrip(';'); return s.cast('(%s)' % x, 15, s.ty(n.a[0]), want, prec)
         if o == 'valcopy':
             t = s.valtype(n); v = n.a[0]
             if t == '__m128': return s.ex(v, None, 1)
@@ -775,14 +783,20 @@ class Writer:
             if z.op == 'c': return s.num(const(z.d, z.sz), 'unsigned' if o in '&|^' else None)
             t = s.ty(z)
             if w and (w.startswith('unsigned') != (t.startswith('unsigned') and tsize(t) == n.sz)) and not (w == 'int' and tsize(t) and tsize(t) < 4) : return s.ex(z, None, 14) if t == w else '(%s)%s' % (w, s.ex(z, None, 14))
-            if isp(t): return '(long long)' + s.ex(z, None, 14)
+            if isp(t): return ('(int)' if z.sz == 4 else '') + '(long long)' + s.ex(z, None, 14)
+            if z.sz == 4 and tsize(t) == 8 and z.op == 'call': return '(int)' + s.ex(z, None, 14)
             return s.ex(z, None, q)
-        if o in ('<<', '>>'): r = str(y.d) if y.op == 'c' else s.ex(y.a[0] if y.op in ('tr', 'zx') and y.a[0].sz == 4 else y, None, 11); x_ = side(x, 10)
+        if o in ('<<', '>>'): r = str(y.d) if y.op == 'c' else s.count_(y); x_ = side(x, 10)
         else: x_, r = side(x, p), side(y, p + 1)
         t = '%s %s %s' % (x_, o, r)
         if want and isp(want): return s.par('(%s)(%s)' % (want, t), 14, prec) if n.sz == 8 else s.par('(%s)(long long)(%s)' % (want, t), 14, prec)
         if want and tsize(want) and tsize(want) < n.sz: return s.par('(%s)(%s)' % (want, t), 14, prec)
         return s.par(t, p, prec)
+    def count_(s, y):
+        """how far to shift: the low byte of whatever was worked out"""
+        if y.op in ('tr', 'zx') and y.a[0].sz in (2, 4, 8) and not (y.a[0].sz != 4 and y.a[0].op not in ('ld', 'sx', 'zx')): y = y.a[0]
+        if y.op == 'ld' and y.x == 'sx': s.note(y, 's'); s.note(y, 's')
+        t = s.ty(y); return '(long long)' + s.ex(y, None, 14) if isp(t) else s.ex(y, None, 11)
     def pexpr(s, n, want, prec):
         """pointer arithmetic: the address of a member or an element"""
         if n.op == 'lea':
@@ -837,6 +851,13 @@ class Writer:
             return s.cast('(%s*)%s + %s' % (el, s.ex(b, 'void*', 14), s.idx(i) if i.op in ('sx', 'zx') and i.a[0].op in ('ld', 'call') else '(%s)' % s.idx(i)), 11, el + '*', want or 'void*', prec)
         st = s.struct(k0); st.used = True
         if (st.name, disp) in s.bad: return s.cast('(char*)%s + %d + %s * %d' % (s.ex(b, 'void*', 14), disp, s.ex(i, None, 12), k), 11, 'char*', want or 'void*', prec)
+        I = s.inner.setdefault(k0, {}).setdefault(k, {}); lo = next((o for o in sorted(I) if o <= disp < o + k), None)
+        if lo is not None and lo != disp:   # the address of a member of an element
+            el = s.struct(('el', k0, k, 'in', lo)); el.size = k; el.used = True; e = el.m.get(disp - lo)
+            if not any(o < disp - lo < o + max(z.sz, 1) for o, z in el.m.items()) and (st.name, lo) not in s.bad:
+                if e is None: e = el.m[disp - lo] = Ev(1); e.soft = True
+                st.arr[lo] = el.name; return s.cast('&%sa%02X[%s].%s' % (s.base(b, st), lo, s.idx(i), s.mname(disp - lo, e)), 13, (e.type() or 'char') + '*', want or 'void*', prec)
+        elif lo is None and not any(o < disp + k and disp < o + k for o in I): I[disp] = 1
         el = s.struct(('el', k0, k, 'in', disp)); el.size = k; el.used = True; st.arr[disp] = st.arr.get(disp) or el.name
         return s.cast('&%sa%02X[%s]' % (s.base(b, st), disp, s.idx(i)), 13, st.arr[disp] + '*', want or 'void*', prec)
     def gaddr(s, rva, want, prec):
@@ -930,6 +951,7 @@ class Writer:
         def side(z):
             if z.op == 'c': return s.num(z, w) if not (w and w.startswith('unsigned') and z.d >> 31) else s.num(z, w)
             t = s.ty(z)
+            if tsize(t) == 8 and z.sz == 4 and z.op == 'call' and not isp(t): return '(int)' + s.ex(z, None, 14)
             if isp(t) and z.sz == 4: return '(%s)(long long)%s' % (w or 'int', s.ex(z, None, 14))
             if w and tsize(t) == z.sz and t != w and z.sz >= 4: return '(%s)%s' % (w, s.ex(z, None, 14))
             return s.ex(z, None, q + 1)
@@ -1322,7 +1344,7 @@ class Writer:
     def vdecl(s, key):
         o = s.obj.get(key[1]); w = s.full(key)
         if o[0] == 'st': return '%s %s' % (s.struct(('loc', key[1])).name, w)
-        if o[0] == 'arr': t = s.arrt.get(key, 'char'); return '%s %s[%d]' % (t, w, max(1, o[1] // (tsize(t) or 1)))
+        if o[0] == 'arr': t = s.arrt.get(key, 'char'); return '%s %s[%d]' % (t, w, max(1, (o[1] if s.rd.cookie is not None or tsize(t) not in (1, 2) or not 4 < o[1] <= 16 else 4) // (tsize(t) or 1)))   # without a cookie: four bytes or fewer
         t = s.V[key].type() or 'int'
         if t == 'E8': s.E8 = True
         return '%s %s' % (t, w)

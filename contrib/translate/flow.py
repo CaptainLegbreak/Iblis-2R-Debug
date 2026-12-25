@@ -344,6 +344,21 @@ class Flow:
                         s.subst(z.n, g, vt); c.a[1] = ob; z.a = x.a; del s.it[k:k+2]; s.rd.slots.pop(v, None); s.rd.slots.pop(w, None); go = True; break
                 if go: break
         s.index(); s.count()
+    def sides(s):
+        """`a > (b = *p)`: the side that assigns is worked out first, and `a` is read after it"""
+        s.count(); tg = {y.t for y in s.it if y.t is not None}; k = 1
+        while k < len(s.it):
+            y, x = s.it[k], s.it[k-1]; k += 1
+            if y.k != 'C' or y.n.op != 'cmp' or y.a in tg or x.k != 'S' or x.n.op != '=' or y.n.d[1]: continue
+            l, r = y.n.a; v = slot_of(x.n.a[0]); strip = lambda z: strip(z.a[0]) if z.op in ('zx', 'sx') else z
+            if v is None or v in s.addrs or slot_of(strip(l)) is None or slot_of(strip(l)) == v or strip(l).q < max([z.q for z in walk(r) if z.op in ('ld', 'call')] + [0]): continue
+            w = [z for z in walk(r) if slot_of(z) == v and z.sz == x.n.a[0].sz]
+            if not w: continue
+            a = N('assign', x.n.a[0].sz, [x.n.a[0], x.n.a[1]]); a.q = x.n.a[1].q
+            if w[0] is r: y.n.a[1] = a
+            else: s.subst(r, w[0], a)
+            y.a = x.a; k -= 1; del s.it[k-1]; s.count()
+        s.index()
     def chains(s):
         """a = b = v: the value is put away, stored in b, then in a"""
         s.count(); tg = {y.t for y in s.it if y.t is not None}; k = 0
@@ -388,6 +403,7 @@ class Flow:
                 del s.it[k]; s.rd.slots.pop(v, None); go = True; break
         s.index(); s.count()
     # statements ------------------------------------------------------------
+    def targeted(s): return {y.t for y in s.it if y.t is not None}
     def parse(s, lo, hi, brk, cont, lim=None):
         out = []; k = lo; lim = lim or {}
         endA = s.it[hi].a if hi < len(s.it) else s.rd.END
@@ -435,7 +451,9 @@ class Flow:
             if x.k == 'J':
                 if x.t == brk: out.append(('break',))
                 elif x.t == cont: out.append(('continue',))
-                else: s.gotos.add(x.t); out.append(('goto', x.t))
+                else:   # `goto L;` leaves two jumps to L
+                    s.gotos.add(x.t); out.append(('goto', x.t))
+                    if k + 1 < hi and s.it[k+1].k == 'J' and s.it[k+1].t == x.t and s.it[k+1].a not in s.targeted(): k += 1
                 k += 1; continue
             if x.k == 'C':
                 g = s.group(k, hi)
@@ -452,6 +470,8 @@ class Flow:
                 f = hi if F == endA else s.pos(F); l = s.it[f-1] if f - 1 > m else None
                 if l is not None and l.k == 'R' and l.n is None and l.t is not None and f - 2 > m and s.it[f-2].k in 'RJ' and hi == len(s.it) and not any(y.t == l.a for y in s.it):   # return x; and the jump past the else
                     out.append(('if', neg(c), s.parse(m+1, f-1, brk, cont, lim), s.parse(f, hi, brk, cont, lim))); k = hi; continue
+                if l is not None and l.k == 'J' and l.t > l.a and l.t != brk and l.t != cont and f - 2 > m and s.it[f-2].k == 'J' and s.it[f-2].t == l.t and l.a not in s.targeted() and not (f - 3 > m and s.it[f-3].k == 'J' and s.it[f-3].t == l.t and s.it[f-2].a not in s.targeted()) and l.t in s.ix:
+                    out.append(('if', neg(c), s.parse(m+1, f, brk, cont, lim), None)); k = f; continue   # the goto's own two jumps, no else
                 if l is not None and l.k == 'J' and l.t > l.a and l.t != brk and l.t != cont and (l.t <= endA) and (l.t == endA or l.t in s.ix):
                     e = hi if l.t == endA else s.ix[l.t]
                     out.append(('if', neg(c), s.parse(m+1, f-1, brk, cont, lim), s.parse(f, e, brk, cont, lim))); k = e; continue
@@ -527,6 +547,7 @@ class Flow:
         if s.rd.spill: s.folds('spill'); s.ternaries()
         s.virtuals()
         if s.opt.get('fold'): s.folds(s.opt['fold']); s.ternaries()
+        s.sides()
         s.count(); s.valued = any(x.k == 'R' and x.n is not None and x.t == s.rd.END and x.n.op != 'call' for x in s.it)
         n = len(s.it)
         try: r = s.parse(0, n, None, None)

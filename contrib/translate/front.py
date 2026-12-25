@@ -35,6 +35,7 @@ def tr(n, sz):
         return w
     if n.op in ('zx', 'sx'):
         if n.a[0].sz == sz: return n.a[0]
+        if n.a[0].op == 'ld' and n.op == 'sx' and n.a[0].x is None: n.a[0].x = 'sx'
         if n.a[0].sz > sz: return tr(n.a[0], sz)
     if n.op == 'call' and n.x is None: n.x = sz; n.sz = sz; return n
     return N('tr', sz, [n])
@@ -217,7 +218,8 @@ class Reader:
         if ad.op == 'sl':
             if ad.d < s.fr and ad.d % 8 == 0 and ad.d in s.outargs: s.out[ad.d] = n; return
             s.access(ad.d, op.size, 'store')
-        s.flush(i.address); w = N('=', op.size, [N('ld', op.size, [ad], 'f' if fl else None), n])
+        if not (ad.op == 'sl' and ad.d in s.held and s.pend is not None and s.R.get('rax') is s.pend and i.operands[1].type == X.X86_OP_REG and i.reg_name(i.operands[1].reg) in ('rcx', 'ecx', 'rdx', 'edx')): s.flush(i.address)   # put away while rax still has the call's result
+        w = N('=', op.size, [N('ld', op.size, [ad], 'f' if fl else None), n])
         if n.op == 'ld' and ad.op != 'sl' and ad.op != 'g' and n.q < (ad.a[0] if ad.op == 'at' else ad).q: w.d = 'copy'
         s.emit('S', e, w)
     def find_out(s):
@@ -303,6 +305,8 @@ class Reader:
                 if o[1].type == X.X86_OP_REG and s.R[REG[d][0]] is n: # a copy: a new value to be used
                     q = N(n.op, n.sz, n.a, n.d); q.x = n.x
                     if n.op != 'call': s.R[REG[d][0]] = q
+                    else: s.argcall[REG[d][0]] = n
+                    if n.op == 'ld' and n.sz == 4 and d in ('ecx', 'edx', 'r8d', 'r9d'): q.x = 'zx8'   # worked out in eax first: the parameter is wider
                     if o[0].size == 8 and d in ARG and (n.op == 'ld' and n.sz == 8 or n.op == 'ao'): s.R[d] = N('first', 8, [q])
                     if o[0].size == 8 and d in ('rdx', 'r8', 'r9'):
                         for z in ARG[:ARG.index(d)]:
@@ -359,6 +363,7 @@ class Reader:
                 if repr(x) == repr(y): y = const(0, x.sz)
                 else: x = N('&', x.sz, [x, y]); y = const(0, x.sz)
             elif y.op == 'c' and y.sz != x.sz: y = const(sval(y), x.sz)
+            if m == 'cmp' and o[0].type == X.X86_OP_MEM and o[1].type == X.X86_OP_REG: x.f = True   # the left side stays in memory: written in this order
             s.cmp = (x, y, False); return k + 1
         if m in ('comiss', 'comisd', 'ucomiss', 'ucomisd'):
             s.fall(0)
@@ -476,7 +481,7 @@ class Reader:
         elif o.type == X.X86_OP_MEM and i.reg_name(o.mem.base) == 'rip': q = i.address + i.size + o.mem.disp; f = N('imp', 8, d=q) if s.P.img.imports().get(q) else N('ld', 8, [N('g', 8, d=q)]); ps = None; vararg = False
         else: f = s.val(i, o); ps = None; vararg = False
         a = []
-        def live(r, x): n = s.R.get(r); q = s.F.get(x); fr = n is not None and not n.u and s.argset.get(r) is not False; ff = q is not None and not q.u; return q if ff and not fr else n if fr else None
+        def live(r, x): n = s.R.get(r); q = s.F.get(x); fr = n is not None and (not n.u or n.op == 'call' and s.argcall.get(r) is n); ff = q is not None and not q.u; return q if ff and not fr else n if fr else None
         if ps is not None and not vararg:
             for q, (sz, fl) in enumerate(ps):
                 if q < 4:
@@ -503,5 +508,5 @@ class Reader:
                 q = 4
                 while 8*q in s.out: a.append(s.out[8*q]); q += 1
         if s.pend is not None and not s.pend.u: s.flush(s.at if s.at else i.address)
-        n = N('call', 8, [f] + a, vararg); s.pend = n; s.R = {'rax': n}; s.F = {'xmm0': n}; s.out = {}; s.fresh['rax'] = s.fresh['xmm0'] = len(s.items); s.cmp = None; return k + 1
-    argset = {}
+        n = N('call', 8, [f] + a, vararg); s.pend = n; s.R = {'rax': n}; s.F = {'xmm0': n}; s.out = {}; s.argcall = {}; s.fresh['rax'] = s.fresh['xmm0'] = len(s.items); s.cmp = None; return k + 1
+    argcall = {}
