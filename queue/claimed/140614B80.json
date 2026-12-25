@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140614B80",
+ "chat": "2d-mr5v",
+ "contributor": "Mars",
+ "claimed": "2026-12-25 13:55:56Z",
+ "batch": "2d-mr5v-20261225135556",
+ "size": 555,
+ "name": "MONSTER_SpawnQuillRatMissiles",
+ "file": "Source/D2Client/Unit/Monster.cpp",
+ "via": "va"
+}
