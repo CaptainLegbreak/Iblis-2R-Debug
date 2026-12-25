@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140C656A0",
+ "chat": "2d-9zy1",
+ "contributor": "claude",
+ "claimed": "2026-12-25 13:26:57Z",
+ "batch": "2d-9zy1-20261225052657",
+ "size": 626,
+ "name": "D2GAME_RechargeItem",
+ "file": "Source/D2Game/Items/ItemMode.cpp",
+ "via": "va"
+}
