@@ -1,0 +1,11 @@
+{
+ "va": "0x000000014356E360",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 17:21:00Z",
+ "batch": "2d-cx7a-20261225092100",
+ "size": 236,
+ "name": "sub_000000014356E360",
+ "file": "Source/Packages/tact/src/async_state/async_build_get_size_state.cpp",
+ "via": "va"
+}
