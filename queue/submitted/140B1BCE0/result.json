@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B1BCE0",
+ "target": "ITEMMODSIsMagicProperty",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B1BCE0"
+ ],
+ "imports": {},
+ "source_sha256": "b79d62ca1566de52e1fca5c0b3311c3dbbfff481b686e8f3ce2a3f0f1bf3095a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 21:35:48",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
