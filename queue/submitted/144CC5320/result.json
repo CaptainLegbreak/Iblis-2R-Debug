@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144CC5320",
+ "target": "bgs::protocol::block_list::v1::client::UnsubscribeRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144CC5320",
+  "0x0000000144CC9870"
+ ],
+ "imports": {},
+ "source_sha256": "ddcba8fdfea9a43f69db6b9f6a3efef8da8a022c834f82bc7b48c9cde9ef27e9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:10:45",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
