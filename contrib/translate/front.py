@@ -297,6 +297,7 @@ class Reader:
             if i.mnemonic == 'movss' and op.size == 4: s.fstore = e, ad.d
             if i.operands[1].type == X.X86_OP_REG and i.reg_name(i.operands[1].reg) in ('rdi', 'rsi'): s.spill.add(e)   # a register put away while a struct is copied: no variable
         if not (ad.op == 'sl' and ad.d in s.held and s.pend is not None and s.R.get('rax') is s.pend and i.operands[1].type == X.X86_OP_REG and i.reg_name(i.operands[1].reg) in ('rcx', 'ecx', 'rdx', 'edx')): s.flush(i.address)   # put away while rax still has the call's result
+        if n.op == 'ao' and n.a[0].op == 'sl' and ad.op == 'at' and len(ad.a) == 2 and n.q < min(z.q for z in s.walk(ad.a[1])): n = N('first', 8, [n])   # worked out before the place: `(char*)&t + 64`
         w = N('=', op.size, [N('ld', op.size, [ad], 'f' if fl else None), n])
         if n.op == 'ld' and ad.op != 'sl' and ad.op != 'g' and n.q < (min(z.q for z in s.walk(ad.a[-1])) if ad.op == 'at' and ad.a[0].op == 'sl' else (ad.a[0] if ad.op == 'at' else ad).q): w.d = 'copy'
         s.emit('S', e, w)
@@ -392,7 +393,7 @@ class Reader:
     def step(s, I, k):
         if s.fresh is None: s.fresh = {}
         i = I[k]; m = i.mnemonic; o = i.operands; end = i.address + i.size
-        if m in s.HELD and k and o[-1].type == X.X86_OP_REG and I[k-1].mnemonic in ('mov', 'movss', 'movsd'):
+        if m in s.HELD and k and o[-1].type == X.X86_OP_REG and not (m == 'cmp' and o[0].type == X.X86_OP_MEM) and I[k-1].mnemonic in ('mov', 'movss', 'movsd'):
             # a slot taken into a register where the instruction could read it itself: the compiler's own slot
             p = I[k-1].operands
             if p[1].type == X.X86_OP_MEM and I[k-1].reg_name(p[1].mem.base) == 'rsp' and not p[1].mem.index and p[0].type == X.X86_OP_REG and p[0].reg in [q.reg for q in o if q.type == X.X86_OP_REG] and p[1].mem.disp < s.fr: s.held.add(p[1].mem.disp)
@@ -402,7 +403,7 @@ class Reader:
         if m == 'mov' and k and I[k-1].mnemonic == 'mov' and o[1].type == X.X86_OP_REG and I[k-1].operands[0].type == X.X86_OP_REG and I[k-1].operands[0].size == 4:
             # `p[f()] = (char)(x + 1)` and `(x + 1) / y`: a whole number read back for its low byte, or into another register on its way to eax
             p = I[k-1].operands; r = REG[I[k-1].reg_name(p[0].reg)][0]
-            if p[1].type == X.X86_OP_MEM and I[k-1].reg_name(p[1].mem.base) == 'rsp' and not p[1].mem.index and p[1].mem.disp < s.fr and REG[i.reg_name(o[1].reg)][0] == r and (o[0].type == X.X86_OP_MEM and o[0].size < 4 or o[0].type == X.X86_OP_REG and i.reg_name(o[0].reg) == 'eax'): s.held.add(p[1].mem.disp)
+            if p[1].type == X.X86_OP_MEM and I[k-1].reg_name(p[1].mem.base) == 'rsp' and not p[1].mem.index and p[1].mem.disp < s.fr and REG[i.reg_name(o[1].reg)][0] == r and (o[0].type == X.X86_OP_MEM and o[0].size < 4 or o[0].type == X.X86_OP_REG and i.reg_name(o[0].reg) in ('eax', 'edx', 'r8d', 'r9d')): s.held.add(p[1].mem.disp)
         if m in ('mov', 'movss', 'movsd') and o[0].type == X.X86_OP_MEM and o[1].type == X.X86_OP_REG and i.reg_name(o[0].mem.base) == 'rsp' and not o[0].mem.index and o[0].mem.disp < s.fr and o[0].mem.disp not in s.outargs and i.reg_name(o[1].reg) in ('rcx', 'ecx', 'cx', 'cl', 'rdx', 'edx', 'xmm1'):
             s.held.add(o[0].mem.disp); s.away.add(o[0].mem.disp)   # what the source stores goes through rax; this is a value put away while rax is busy
         if m == 'mov' and o[0].type == o[1].type == X.X86_OP_REG and o[0].size == 8 and k and i.reg_name(o[0].reg) in ('rcx', 'rdx', 'r8', 'r9') and I[k-1].mnemonic == 'mov' and I[k-1].operands[0].type == X.X86_OP_REG and I[k-1].operands[0].reg == o[1].reg and I[k-1].operands[1].type == X.X86_OP_MEM and i.reg_name(I[k-1].operands[1].mem.base) == 'rsp' and not I[k-1].operands[1].mem.index: s.twice.add(I[k-1].operands[1].mem.disp)   # a variable goes to its register in one step
@@ -633,6 +634,10 @@ class Reader:
                     n = s.out.get(8*q)
                     if n is None: raise Bail('stack argument %d missing for %X' % (q + 1, t))
                     a.append(n)   # the caller's own store says how large it is
+            for r_ in ARG[len(ps):] if len(ps) < 4 else ():   # one more than known: a constant nobody else takes
+                n = s.R.get(r_)
+                if n is None or n.u or n.op != 'c': break
+                a.append(s.use(n))
             q = max(len(ps), 4)
             while len(ps) >= 4 and 8*q in s.out: a.append(s.out[8*q]); q += 1
         else:

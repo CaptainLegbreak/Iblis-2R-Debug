@@ -18,13 +18,13 @@ def low(o, most=8):
     return a
 
 
-def solve(slots, end, cookie, most=260, alone=()):
+def solve(slots, end, cookie, most=260, alone=(), inner=()):
     """(cost, [(first slot, slots, size, smallest and largest size possible, group)]), or None"""
     n = len(slots)
     if not n or n > most: return None
     best = None
     for dense in (False, True):
-        r = _solve(slots, end, cookie, dense, alone)
+        r = _solve(slots, end, cookie, dense, alone, inner)
         if r is None: continue
         cost, L = r
         if (sum(x[2] + 7 & ~7 for x in L) > 64) != dense: cost += 1.5
@@ -33,7 +33,7 @@ def solve(slots, end, cookie, most=260, alone=()):
     return best and (best[0], _sizes(best[1], slots, best[2]))
 
 
-def _solve(S, end, cookie, dense, alone=()):
+def _solve(S, end, cookie, dense, alone=(), inner=()):
     n = len(S); T = {}
     for j in range(1, n + 1):
         nx = S[j].o if j < n else end
@@ -42,6 +42,7 @@ def _solve(S, end, cookie, dense, alone=()):
             need = max([x.o - s.o + (x.big or x.z or 1) for x in S[i:j]])
             if not one and not (s.addr or s.big or s.step or s.z): break
             if not one and alone and any(x.o in alone for x in S[i:j]): break   # known to be an object of its own
+            over = one and s.big > room   # larger than its place: what follows belongs to it
             if need > room: 
                 if one: need = room
                 else: continue
@@ -49,8 +50,8 @@ def _solve(S, end, cookie, dense, alone=()):
             if s.big: lo = hi = max(s.big, need)
             elif one and not s.addr and not s.step and s.z: lo = hi = s.z
             elif one and s.z and lo <= s.z: lo = s.z
-            cost = 0
-            if room - hi >= pad: cost += .6   # a hole: something the reader didn't see
+            cost = 4 * (s.o in inner) + 3 * over + .8 * (not one and 0 < s.big < need)   # its address is worked out from that of the object it is in
+            if room - hi >= pad: cost += .6 if room - hi >= 16 or not cookie or nx % 16 else .2   # a hole: something the reader didn't see
             if not one: cost += (.25 if s.addr or s.big else 1.6) + .02 * (j - i) + (.4 if not s.big and all(x.z == s.z and not x.addr for x in S[i:j]) and not s.addr else 0)
             if one and s.z and s.addr and lo > s.z: cost += .5
             if align(lo) > low(s.o): 

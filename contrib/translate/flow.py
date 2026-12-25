@@ -108,6 +108,23 @@ class Flow:
             p.a[z] = N('byval', 8, [N('fnref', 8, d=c.a[0].d)] + A, T); p.a[z].u = True
             s.it[k].a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.count(); k -= 1
         s.index()
+    def ends(s):
+        """`f(a, a + n)`: only pointer arithmetic takes a local's address by way of rax, so this is one past the end of the array, or a place inside an object"""
+        s.rd.inner = set()
+        for y in s.it:
+            if y.k == 'S' and y.n.op == '=' and y.n.a[1].op == 'first' and y.n.a[1].a[0].op == 'ao' and y.n.a[1].a[0].a[0].op == 'sl':
+                b = y.n.a[1].a[0].a[0].d
+                if any(o < b and any(h == 'lea' for _, h in u) for o, u in s.rd.all.items()): s.rd.inner.add(b)
+            for c in walk(y.n) if y.n is not None else ():
+                if c.op != 'call': continue
+                for q, z in enumerate(c.a):
+                    if q == 0 or z.op != 'first' or z.a[0].op != 'ao' or z.a[0].a[0].op != 'sl' or z.a[0].a[0].d >= s.rd.pb: continue
+                    b = z.a[0].a[0].d; p = c.a[q-1]; U = s.rd.all.get(b, [])
+                    if q > 1 and p.op == 'ao' and p.a[0].op == 'sl' and 0 < b - p.a[0].d <= 0x4000:
+                        a = p.a[0].d; z.op = 'end'; z.a = [N('ao', 8, [N('sl', 8, d=a)])]; z.d = b - a; s.rd.big[a] = max(s.rd.big.get(a, 0), b - a)
+                        if len(U) <= 1: s.rd.all.pop(b, None); s.rd.slots.pop(b, None); s.rd.lea.discard(b)
+                        else: U.pop(next((k for k, u in enumerate(U) if u[1] == 'lea'), 0))
+                    elif any(o < b and any(h == 'lea' for _, h in u) for o, u in s.rd.all.items()): s.rd.inner.add(b)
     def guards(s):
         """`a[i] = 0` in a local array of char is checked by the compiler: `if (i >= sizeof(a)) __report_rangecheckfailure();`"""
         k = 0; A = []
@@ -624,7 +641,7 @@ class Flow:
                 if default is None and n >= 2 and y.a in M.values(): default = y.a; ok = True
                 break
             if y.k == 'C' and y.n.op == 'cmp' and isv(y.n.a[0]) and y.n.a[1].op == 'c' and not y.n.d[1]:
-                c = y.n.a[1]; val = c.d - (1 << 8*c.sz) if c.d >> (8*c.sz-1) else c.d; cc = y.n.d[0]
+                c = y.n.a[1]; val = c.d - (1 << 8*c.sz) if c.d >> (8*c.sz-1) and c.sz > 1 else c.d; cc = y.n.d[0]
                 if cc == '==': order.append(val + base); M[val + base] = y.t; tg.add(y.t); n += 1
                 elif cc == 'u>': bound = val; default = y.t; tg.add(y.t); ok = True
                 elif cc in ('>', '<', '>=', '<='): pass
@@ -677,7 +694,7 @@ class Flow:
     def run(s):
         if len(s.it) > 2 and s.it[-1].k == 'R' and s.it[-1].t is None and s.it[-1].n is not None and s.it[-1].n.op == 'c' and s.it[-1].n.d == 0 and s.it[-2].k == 'S' and s.it[-2].n.op == 'do' and s.it[-2].n.a[0].op == 'call' and s.it[-2].n.a[0].a[0].op == 'fn' and s.it[-2].n.a[0].a[0].d in s.rd.P.wassert and any(x.k == 'R' and x.t is not None for x in s.it):
             s.it[-2].n.d = 'zero'; s.it[-2].e = s.it[-1].e; del s.it[-1]   # assert() of a C file: `x || (_wassert(...), 0)`
-        s.guards(); s.index(); s.throws(); s.ilists(); s.byvals(); s.valcopies(); s.aggs(); s.bases(); s.statics(); s.asserts(); s.ternaries(); s.reassert()
+        s.guards(); s.index(); s.throws(); s.ilists(); s.byvals(); s.valcopies(); s.aggs(); s.bases(); s.statics(); s.ends(); s.asserts(); s.ternaries(); s.reassert()
         s.force = set(); s.folds('callee')
         s.count()
         for x in s.it:   # `new T[n]` and `delete[] p` keep the pointer in a slot of their own

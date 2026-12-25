@@ -43,7 +43,10 @@ class Prog(Program):
 Prog.open = lambda s, t: not (lambda e: e and parse_proto(e.get('proto')) not in (None, 'complex'))(RF.get('0x%016X' % (t + BASE)))
 P = Prog(img, FS, site, brief.table_start, None, BASE)
 def ctype(z, f): return ('float' if z == 4 else 'double') if f else {8: 'void*', 4: 'int', 2: 'unsigned short', 1: 'unsigned char'}[z]
+KEYWORD = set('while for if else do switch case default break continue return goto new delete this throw try catch class struct union enum typedef static extern const void int char short long float double bool true false signed unsigned template operator'.split())
 def fname(t):
+    n = fname_(t); return n if n.split('::')[-1] not in KEYWORD else 'sub_%016X' % (t + BASE)
+def fname_(t):
     k = '0x%016X' % (t + BASE); e = RF.get(k); n = NM.get(t + BASE)
     if e and e.get('name') and ('definition' in str(e.get('source')) or not e['name'].startswith('sub_')): return e['name']   # the verified tree's name first
     if n and n['source'] != 'placeholder': return n['name']
