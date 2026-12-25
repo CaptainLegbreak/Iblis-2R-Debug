@@ -13,9 +13,9 @@ bool sub_0000000140558560(D2AssertSite*, const char*, ...);   // 0x0000000140558
         return sub_0000000140558560(&site, message); }() && (__debugbreak(), 0))))
 
 struct D2AssertSite;
+struct Object_1415B01F0;
 struct Object_1415DAAE0;
 struct Widget;
-struct sub_00000001415F2B80_Object;
 struct Object_1440180D0;
 struct Object_1440180D0_1;
 struct Object_1440180D0
@@ -47,7 +47,7 @@ void* sub_00000001406A2C30(void*, void*);   // 0x00000001406A2C30
 void* sub_000000014074ADB0(void*, void*);   // 0x000000014074ADB0
 void* sub_000000014082CE60(void*, void*);   // 0x000000014082CE60
 void* sub_0000000140FC0630(void*, void*);   // 0x0000000140FC0630
-void sub_00000001415B01F0(sub_00000001415F2B80_Object*);   // 0x00000001415B01F0
+void sub_00000001415B01F0(Object_1415B01F0*);   // 0x00000001415B01F0
 void sub_00000001415DAAE0(Object_1415DAAE0*);   // 0x00000001415DAAE0
 void sub_000000014401A0C0(Widget*);   // 0x000000014401A0C0
 void* sub_000000014401C270(void*, void*);   // 0x000000014401C270
@@ -81,5 +81,5 @@ void sub_00000001440180D0(Object_1440180D0* pArg1)
     void* pLocal6 = &pArg1->n168;
     ((Object_1440180D0_1*)sub_000000014401C270(pLocal6, (void*)2))->p00 = pLocal5;
     sub_000000014401A0C0((Widget*)pArg1);
-    sub_00000001415B01F0((sub_00000001415F2B80_Object*)pArg1);
+    sub_00000001415B01F0((Object_1415B01F0*)pArg1);
 }
