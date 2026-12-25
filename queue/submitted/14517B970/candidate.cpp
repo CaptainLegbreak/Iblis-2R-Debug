@@ -19,6 +19,7 @@ struct RefCount_1412FA380
     }
 
     void DecRef();   // 0x0000000140348110
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 };
 
 struct SharedPtr_1412FA380
@@ -33,7 +34,7 @@ struct SharedPtr_1412FA380
     }
 };
 
-extern const char g_000000014164FF38[];
+extern const char g_000000014164FF38[];   // 0x0000000149393900
 
 // The base: its destructor leaves the base vtable.
 struct Base_1412FA380

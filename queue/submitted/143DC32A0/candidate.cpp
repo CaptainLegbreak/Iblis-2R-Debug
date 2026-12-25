@@ -49,10 +49,7 @@ struct sub_0000000143DC32A0_Object
     sub_0000000143DC32A0_String tName;     // 0x08
     void* p30;                             // 0x30
 
-    sub_0000000143DC32A0_Object()
-        : pVtbl(g_0000000141718608), p30(0)
-    {
-    }
+    sub_0000000143DC32A0_Object();   // 0x0000000144C86D80
     // The class's allocation through the default allocator; it returns null on failure.
     void* operator new(unsigned long long nSize) noexcept;   // 0x00000001437D54F0
 };

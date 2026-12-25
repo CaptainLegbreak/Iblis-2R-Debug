@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014517B970",
+ "target": "Object_1412FA380::~Object_1412FA380",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014517B4E0",
+  "0x000000014517B560",
+  "0x000000014517B5A0",
+  "0x000000014517B7B0",
+  "0x000000014517B970"
+ ],
+ "imports": {},
+ "source_sha256": "aa508cb83b7adb85d31948f854c7a0a84bfb8f1917e5ac10d68a5cd6be20c727",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 17:02:25",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud-l4",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Base_1412FA380::~Base_1412FA380+0xd: g_000000014164FF38 has no address marker; the original uses 0x149393900. Declare it with a trailing \"// 0x0000000149393900\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1412FA380: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Base_1412FA380::~Base_1412FA380+0xd: g_000000014164FF38 has no address marker; the original uses 0x149393900. Declare it with a trailing \"// 0x0000000149393900\""
+  }
+ ]
+}
