@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C646C0",
+ "target": "D2GAME_DoKeyCheck",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C646C0",
+  "0x0000000140C73690",
+  "0x0000000140C73E70"
+ ],
+ "imports": {},
+ "source_sha256": "67d795eb0a76aa9e893dafac29a91c2bc16fd6fad33e24e80667eb9a2ff5b90e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:34:47",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
