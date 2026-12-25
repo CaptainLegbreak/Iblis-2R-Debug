@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405382F0",
+ "target": "CursorAnimate",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405382F0"
+ ],
+ "imports": {},
+ "source_sha256": "76a35854b935b85d0307a004f736d839c189b5a2831bdda3c399d97f22880d48",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:19:15",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
