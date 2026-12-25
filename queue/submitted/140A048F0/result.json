@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A048F0",
+ "target": "D2UnitStrc_Alloc",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A048F0"
+ ],
+ "imports": {},
+ "source_sha256": "5196fa24bd7269cc67c9cd3caef3d5442a5b9973ffda491a378bf3ec8bb2fd6c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:02:24",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
