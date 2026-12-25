@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143C211A0",
+ "target": "Blizzard::Telemetry::Fenway::Client::ChangedInputMethod::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143C211A0",
+  "0x0000000143C22CD0",
+  "0x0000000143C22D30",
+  "0x0000000143C22D80",
+  "0x0000000143C22EC0",
+  "0x0000000143C22F10",
+  "0x0000000143C23120",
+  "0x0000000143C235F0",
+  "0x0000000143C23630"
+ ],
+ "imports": {},
+ "source_sha256": "d561665aa188bc66b9491e7dc4ef4a18075ddb792ac219c650b26c315ff5fb2f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 09:38:42",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "2026-12-25 02:11:59Z",
+   "released": "2026-12-25 02:12:56Z",
+   "reason": "bytes EQUAL: protoc's own MergeFrom from Source/Proto. submit.py refuses it only because the message's other MergeFrom overload is already verified and tools/consistency.py compares names without parameter types. The source needs no change; it can be submitted as it is once the check knows overloads.",
+   "compiles": 8,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ]
+}
