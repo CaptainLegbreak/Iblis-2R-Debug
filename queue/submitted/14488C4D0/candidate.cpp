@@ -6,6 +6,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
+struct Object_14488DF90;
 struct Object_14488C4D0;
 struct Object_14488C4D0_1;
 struct Object_14488C4D0_2;
@@ -61,7 +62,7 @@ struct Object_14488C4D0_9
 };
 
 extern char g_0000000148FE176B[];   // 0x0000000148FE176B
-void sub_000000014488DF90(void*, void*);   // 0x000000014488DF90
+void sub_000000014488DF90(Object_14488DF90*, void*);   // 0x000000014488DF90
 void sub_000000014488E020(void*, void*);   // 0x000000014488E020
 void sub_000000014488E090(void*, void*);   // 0x000000014488E090
 void sub_000000014488E2D0(void*, void*);   // 0x000000014488E2D0

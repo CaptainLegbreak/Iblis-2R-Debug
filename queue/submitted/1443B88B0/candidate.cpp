@@ -29,15 +29,15 @@ struct Object_1443B88B0_3
 };
 
 extern char g_00000001443B9110[];   // 0x00000001443B9110
-extern long long g_000000014B8A1198;   // 0x000000014B8A1198
-extern long long g_000000014B8A11A0;   // 0x000000014B8A11A0
-extern long long g_000000014B8A11A8;   // 0x000000014B8A11A8
-extern long long g_000000014B8A11B0;   // 0x000000014B8A11B0
-extern long long g_000000014B8A11B8;   // 0x000000014B8A11B8
-extern long long g_000000014B8A11C0;   // 0x000000014B8A11C0
-extern long long g_000000014B8A11C8;   // 0x000000014B8A11C8
-extern long long g_000000014B8A11D0;   // 0x000000014B8A11D0
-extern long long g_000000014B8A1378;   // 0x000000014B8A1378
+extern void* g_000000014B8A1198;   // 0x000000014B8A1198
+extern void* g_000000014B8A11A0;   // 0x000000014B8A11A0
+extern void* g_000000014B8A11A8;   // 0x000000014B8A11A8
+extern void* g_000000014B8A11B0;   // 0x000000014B8A11B0
+extern void* g_000000014B8A11B8;   // 0x000000014B8A11B8
+extern void* g_000000014B8A11C0;   // 0x000000014B8A11C0
+extern void* g_000000014B8A11C8;   // 0x000000014B8A11C8
+extern void* g_000000014B8A11D0;   // 0x000000014B8A11D0
+extern void* g_000000014B8A1378;   // 0x000000014B8A1378
 void sub_0000000144300FD0(void*, void*, void*, void*, void*, int, void*, int, int, int);   // 0x0000000144300FD0
 void sub_0000000144301060(void*, void*, void*, void*, void*, int, void*, int, int, int);   // 0x0000000144301060
 void sub_00000001443010F0(void*, void*, void*, void*, void*, int, void*, int, int, int);   // 0x00000001443010F0
@@ -76,12 +76,12 @@ void sub_00000001443B88B0(Object_1443B88B0* pArg1, int nArg2, int nArg3, int nAr
     {
         if (pArg1->n0C == 16)
         {
-            ((long long*)(&((Object_1443B88B0_1*)(&pArg1->a20[0]))[0]))[0] = g_000000014B8A1198;
-            ((long long*)(&((Object_1443B88B0_1*)(&pArg1->a20[0]))[0]))[1] = g_000000014B8A11A0;
-            ((long long*)(&((Object_1443B88B0_1*)(&pArg1->a20[0]))[1]))[0] = g_000000014B8A11A8;
-            ((long long*)(&((Object_1443B88B0_1*)(&pArg1->a20[0]))[1]))[1] = g_000000014B8A11B8;
-            ((long long*)(&((Object_1443B88B0_3*)(&pArg1->a20[1]))[0]))[0] = g_000000014B8A11B0;
-            ((long long*)(&((Object_1443B88B0_3*)(&pArg1->a20[1]))[0]))[1] = g_000000014B8A11C0;
+            ((long long*)(&((Object_1443B88B0_1*)(&pArg1->a20[0]))[0]))[0] = (long long)g_000000014B8A1198;
+            ((long long*)(&((Object_1443B88B0_1*)(&pArg1->a20[0]))[0]))[1] = (long long)g_000000014B8A11A0;
+            ((long long*)(&((Object_1443B88B0_1*)(&pArg1->a20[0]))[1]))[0] = (long long)g_000000014B8A11A8;
+            ((long long*)(&((Object_1443B88B0_1*)(&pArg1->a20[0]))[1]))[1] = (long long)g_000000014B8A11B8;
+            ((long long*)(&((Object_1443B88B0_3*)(&pArg1->a20[1]))[0]))[0] = (long long)g_000000014B8A11B0;
+            ((long long*)(&((Object_1443B88B0_3*)(&pArg1->a20[1]))[0]))[1] = (long long)g_000000014B8A11C0;
         }
         else
         {
@@ -89,7 +89,7 @@ void sub_00000001443B88B0(Object_1443B88B0* pArg1, int nArg2, int nArg3, int nAr
             ((long long*)(&((Object_1443B88B0_1*)(&pArg1->a20[0]))[0]))[1] = (long long)sub_00000001443010F0;
             ((long long*)(&((Object_1443B88B0_1*)(&pArg1->a20[0]))[1]))[0] = (long long)sub_0000000144301210;
             ((long long*)(&((Object_1443B88B0_1*)(&pArg1->a20[0]))[1]))[1] = (long long)sub_00000001443010F0;
-            ((long long*)(&((Object_1443B88B0_3*)(&pArg1->a20[1]))[0]))[0] = g_000000014B8A1378;
+            ((long long*)(&((Object_1443B88B0_3*)(&pArg1->a20[1]))[0]))[0] = (long long)g_000000014B8A1378;
             ((long long*)(&((Object_1443B88B0_3*)(&pArg1->a20[1]))[0]))[1] = (long long)sub_0000000144300FD0;
         }
     }
@@ -99,27 +99,27 @@ void sub_00000001443B88B0(Object_1443B88B0* pArg1, int nArg2, int nArg3, int nAr
         {
             ((long long*)(&((Object_1443B88B0_1*)(&pArg1->a20[0]))[0]))[0] = (long long)sub_0000000144301180;
             ((long long*)(&((Object_1443B88B0_1*)(&pArg1->a20[0]))[0]))[1] = (long long)sub_0000000144301060;
-            ((long long*)(&((Object_1443B88B0_1*)(&pArg1->a20[0]))[1]))[0] = g_000000014B8A1378;
+            ((long long*)(&((Object_1443B88B0_1*)(&pArg1->a20[0]))[1]))[0] = (long long)g_000000014B8A1378;
             ((long long*)(&((Object_1443B88B0_1*)(&pArg1->a20[0]))[1]))[1] = (long long)sub_0000000144300FD0;
             ((long long*)(&((Object_1443B88B0_3*)(&pArg1->a20[1]))[0]))[0] = (long long)sub_0000000144301180;
             ((long long*)(&((Object_1443B88B0_3*)(&pArg1->a20[1]))[0]))[1] = (long long)sub_0000000144301060;
         }
         else
         {
-            ((long long*)(&((Object_1443B88B0_1*)(&pArg1->a20[0]))[0]))[0] = g_000000014B8A1378;
+            ((long long*)(&((Object_1443B88B0_1*)(&pArg1->a20[0]))[0]))[0] = (long long)g_000000014B8A1378;
             ((long long*)(&((Object_1443B88B0_1*)(&pArg1->a20[0]))[0]))[1] = (long long)sub_0000000144300FD0;
-            ((long long*)(&((Object_1443B88B0_1*)(&pArg1->a20[0]))[1]))[0] = g_000000014B8A1378;
+            ((long long*)(&((Object_1443B88B0_1*)(&pArg1->a20[0]))[1]))[0] = (long long)g_000000014B8A1378;
             ((long long*)(&((Object_1443B88B0_1*)(&pArg1->a20[0]))[1]))[1] = (long long)sub_0000000144300FD0;
-            ((long long*)(&((Object_1443B88B0_3*)(&pArg1->a20[1]))[0]))[0] = g_000000014B8A1378;
+            ((long long*)(&((Object_1443B88B0_3*)(&pArg1->a20[1]))[0]))[0] = (long long)g_000000014B8A1378;
             ((long long*)(&((Object_1443B88B0_3*)(&pArg1->a20[1]))[0]))[1] = (long long)sub_0000000144300FD0;
         }
     }
     if (pArg1->n08 != 16 || pArg1->n0C != 16)
     {
-        ((long long*)(&((Object_1443B88B0_3*)(&pArg1->a20[1]))[1]))[0] = g_000000014B8A1378;
+        ((long long*)(&((Object_1443B88B0_3*)(&pArg1->a20[1]))[1]))[0] = (long long)g_000000014B8A1378;
         ((long long*)(&((Object_1443B88B0_3*)(&pArg1->a20[1]))[1]))[1] = (long long)sub_0000000144300FD0;
         return;
     }
-    ((long long*)(&((Object_1443B88B0_3*)(&pArg1->a20[1]))[1]))[0] = g_000000014B8A11D0;
-    ((long long*)(&((Object_1443B88B0_3*)(&pArg1->a20[1]))[1]))[1] = g_000000014B8A11C8;
+    ((long long*)(&((Object_1443B88B0_3*)(&pArg1->a20[1]))[1]))[0] = (long long)g_000000014B8A11D0;
+    ((long long*)(&((Object_1443B88B0_3*)(&pArg1->a20[1]))[1]))[1] = (long long)g_000000014B8A11C8;
 }
