@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014046A150",
+ "target": "DLIGHTMAP_BuildOverrideWindow",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014046A150"
+ ],
+ "imports": {},
+ "source_sha256": "ca66fb3b1d8b119756064c4655ef6d641791cb959dadb68267cc9eb136f5e790",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:39:01",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 12:21:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}

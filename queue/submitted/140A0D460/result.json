@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A0D460",
+ "target": "DesecrateGetNextZoneStartTime",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A0D460"
+ ],
+ "imports": {},
+ "source_sha256": "1070450a306611e5f623eb44202d12d0f2cb871049ec55a0bbc4746c18f42a97",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:38:59",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 11:50:04",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 12:16:22",
+   "compiles": 4,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\140A0D460\\candidate.cpp(45): error C2664: 'int sub_0000000140A0E650(__int64 *,__int64)': cannot convert argument 1 from 'Object_140A0D460_1 *' to '__int64 *'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
