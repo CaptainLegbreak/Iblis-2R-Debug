@@ -33489,7 +33489,7 @@
 "text": "bool sub_0000000140488600(void* pArg1, void* pArg2, void* pArg3, unsigned char nArg4);"
 },
 "0x0000000140488860": {
-"name": "Static_149D56C18",
+"name": "sub_0000000149D56C18_Static",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -146091,13 +146091,13 @@
 "text": "void* sub_0000000142A49DD0(void*, void*, void*);"
 },
 "0x0000000142A4A010": {
-"name": "Static_14AFBF540",
+"name": "sub_000000014AFBF540_Static",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
 },
 "0x0000000142A4A210": {
-"name": "~Static_14AFBF540",
+"name": "~sub_000000014AFBF540_Static",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -181935,7 +181935,7 @@
 "text": "void* sub_00000001432D8E00(void*);"
 },
 "0x00000001432D8E20": {
-"name": "Static_14B0797D0",
+"name": "sub_00000001432D8E20",
 "proto": "void*(void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void* sub_00000001432D8E20(void*);"
@@ -181953,7 +181953,7 @@
 "text": "void* sub_00000001432D8F90(void*, unsigned char, unsigned char, int);"
 },
 "0x00000001432D9180": {
-"name": "~Static_14B0797D0",
+"name": "~sub_000000014B0797D0_Static",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null

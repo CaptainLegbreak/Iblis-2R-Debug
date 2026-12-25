@@ -8,11 +8,12 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct SettingGroupVector;
-struct Static_14AFBF540;
-struct Static_14AFBF540
+struct sub_000000014AFBF540_Static;
+struct sub_000000014AFBF540_Static
 {
-    Static_14AFBF540();   // 0x0000000142A4A010
-    ~Static_14AFBF540();   // 0x0000000142A4A210
+    sub_000000014AFBF540_Static();   // 0x0000000142A4A010
+    // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
+    ~sub_000000014AFBF540_Static();   // 0x0000000142A4A210
     void* _unk0x00[3];
 };
 
@@ -21,7 +22,7 @@ void* sub_0000000142A4B7B0(void*);   // 0x0000000142A4B7B0
 // 0x0000000142A48810
 SettingGroupVector* sub_0000000142A48810()
 {
-    static Static_14AFBF540 s_t14AFBF540;
+    static sub_000000014AFBF540_Static s_t14AFBF540;
 #line 12 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Glue\\src\\Settings.cpp"
     D2_ASSERT_TEXT(sub_0000000142A4B7B0(&s_t14AFBF540) <= (void*)111, "allSettings.size() <= MAX_SETTINGS_COUNT");
     return (SettingGroupVector*)(&s_t14AFBF540);

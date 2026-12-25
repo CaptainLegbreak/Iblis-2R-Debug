@@ -30,8 +30,7 @@ struct Widget
     void* p170;                             // 0x170
 };
 
-void* sub_000000014035B680_Arg(void*, void*, void*);   // 0x000000014035B680
-// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
+void* Arg_14035B680(void*, void*, void*);   // 0x000000014035B680
 bool sub_00000001403670A0(void*, void*);   // 0x00000001403670A0
 unsigned long long TIME_GetNanoseconds();   // 0x0000000143794D00
 
@@ -40,11 +39,11 @@ void sub_0000000143F926B0(Widget* pArg1, Object_143F926B0* pArg2)
 {
     Object_143F926B0* pLocal1 = pArg2;
     Object_143F926B0_1 tLocal2;
-    if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal2, (void*)"ShowItemsPanelMessage", (void*)21)))
+    if (sub_00000001403670A0(pLocal1, Arg_14035B680(&tLocal2, (void*)"ShowItemsPanelMessage", (void*)21)))
     {
         Object_143F926B0_2 tLocal3;
         void* pLocal4;
-        if ((pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal3, (void*)"ResetTimerFiltered", (void*)18))))
+        if ((pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, Arg_14035B680(&tLocal3, (void*)"ResetTimerFiltered", (void*)18))))
         {
             void* pLocal5 = (void*)TIME_GetNanoseconds();
             pArg1->p168 = pLocal5;
@@ -53,7 +52,7 @@ void sub_0000000143F926B0(Widget* pArg1, Object_143F926B0* pArg2)
         {
             void* pLocal6 = &pArg2->n88;
             Object_143F926B0_3 tLocal7;
-            if (sub_00000001403670A0(pLocal6, sub_000000014035B680_Arg(&tLocal7, (void*)"ResetTimerUnfiltered", (void*)20)))
+            if (sub_00000001403670A0(pLocal6, Arg_14035B680(&tLocal7, (void*)"ResetTimerUnfiltered", (void*)20)))
             {
                 void* pLocal8 = (void*)TIME_GetNanoseconds();
                 pArg1->p170 = pLocal8;

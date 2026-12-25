@@ -22,7 +22,8 @@ struct Object_143FFB3C0
     unsigned char n88;                      // 0x88
 };
 
-void* Arg_14035B680(void*, void*, void*);   // 0x000000014035B680
+void* sub_000000014035B680_Arg(void*, void*, void*);   // 0x000000014035B680
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 bool sub_00000001403670A0(void*, void*);   // 0x00000001403670A0
 void* sub_0000000140F86460(void*);   // 0x0000000140F86460
 void sub_00000001436ED470(void*);   // 0x00000001436ED470
@@ -37,21 +38,21 @@ void sub_0000000143FFB3C0(void* pArg1, Object_143FFB3C0* pArg2)
 {
     void* pLocal1 = &pArg2->n88;
     Object_143FFB3C0_1 tLocal2;
-    if (sub_00000001403670A0(pLocal1, Arg_14035B680(&tLocal2, (void*)"Accept", (void*)6)))
+    if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal2, (void*)"Accept", (void*)6)))
     {
         sub_0000000143FFB870(pArg1);
         return;
     }
     void* pLocal3 = &pArg2->n88;
     Object_143FFB3C0_2 tLocal4;
-    if (sub_00000001403670A0(pLocal3, Arg_14035B680(&tLocal4, (void*)"Decline", (void*)7)))
+    if (sub_00000001403670A0(pLocal3, sub_000000014035B680_Arg(&tLocal4, (void*)"Decline", (void*)7)))
     {
         sub_0000000143FFBAD0(pArg1);
         return;
     }
     void* pLocal5 = &pArg2->n88;
     Object_143FFB3C0_3 tLocal6;
-    if (sub_00000001403670A0(pLocal5, Arg_14035B680(&tLocal6, (void*)"OpenLink", (void*)8)))
+    if (sub_00000001403670A0(pLocal5, sub_000000014035B680_Arg(&tLocal6, (void*)"OpenLink", (void*)8)))
     {
         sub_000000014370B6C0(1, sub_0000000140F86460(pArg2));
         sub_00000001436ED470(sub_00000001436F0730());

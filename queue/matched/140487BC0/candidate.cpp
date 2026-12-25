@@ -7,11 +7,12 @@
         static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
         return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
 
-struct Static_149D56C18;
-struct Static_149D56C18
+struct sub_0000000149D56C18_Static;
+struct sub_0000000149D56C18_Static
 {
-    Static_149D56C18(void*);   // 0x0000000140488860
-    ~Static_149D56C18();   // 0x00000001404888E0
+    sub_0000000149D56C18_Static(void*);   // 0x0000000140488860
+    // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
+    ~sub_0000000149D56C18_Static();   // 0x00000001404888E0
     void* _unk0x00[5];
 };
 
@@ -25,6 +26,6 @@ void* sub_0000000140487BC0()
 {
 #line 252 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\Video.cpp"
     D2_ASSERT_ARGS(!g_0000000145BF1C0C[0] || sub_00000001415A73B0((void*)"Widget"), "(\"Widget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Widget\")", "\"TypeDesc for base type '\" \"Widget\" \"' not found! Check the registration order?\"", sub_00000001404882F0, "TypeDesc for base type 'Widget' not found! Check the registration order?");
-    static Static_149D56C18 s_t149D56C18(g_0000000149D56BD8);
+    static sub_0000000149D56C18_Static s_t149D56C18(g_0000000149D56BD8);
     return &s_t149D56C18;
 }

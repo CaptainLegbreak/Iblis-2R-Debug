@@ -24,8 +24,7 @@ struct Widget
     void* p88;                              // 0x88
 };
 
-void* sub_000000014035B680_Arg(void*, void*, void*);   // 0x000000014035B680
-// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
+void* Arg_14035B680(void*, void*, void*);   // 0x000000014035B680
 bool sub_00000001403670A0(void*, void*);   // 0x00000001403670A0
 void sub_00000001415B0B50(void*, void*);   // 0x00000001415B0B50
 void* sub_00000001415B6880(void*, void*, int);   // 0x00000001415B6880
@@ -37,7 +36,7 @@ void sub_00000001415B76F0(Widget* pArg1, Object_1415B76F0* pArg2)
     Object_1415B76F0_1 tLocal2;
     Object_1415B76F0_2 tLocal3;
     void* pLocal4;
-    if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal3, (void*)"SystemMessage", (void*)13)) && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal2, (void*)"RenderingToHDChanged", (void*)20))) && pArg1->p88)
+    if (sub_00000001403670A0(pLocal1, Arg_14035B680(&tLocal3, (void*)"SystemMessage", (void*)13)) && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, Arg_14035B680(&tLocal2, (void*)"RenderingToHDChanged", (void*)20))) && pArg1->p88)
     {
         void* pLocal5 = pArg1->p88;
         void* pLocal6;
