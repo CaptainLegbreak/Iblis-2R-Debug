@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415DE0B0",
+ "target": "ButtonLegendWidget::Draw",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415DE0B0"
+ ],
+ "imports": {},
+ "source_sha256": "ea80c86b5c4cc1fee67409cc7b295fe572cf8c6c3cba0a34db0c748356ca9ece",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:28:47",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": []
+}

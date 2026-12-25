@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404F5F90",
+ "target": "Handle_SCMD_PRELOAD_MONSTER",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404F5F90"
+ ],
+ "imports": {},
+ "source_sha256": "9bdcaaef27407b588bbb83e9fd5bfab75ad0fdbb9e4e30b0ca9463a12c6fa557",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:28:53",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": []
+}

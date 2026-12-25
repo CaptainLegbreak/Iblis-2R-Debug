@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001419F3F70",
+ "target": "BITMANIP_ReadSigned",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001419F3F70"
+ ],
+ "imports": {},
+ "source_sha256": "5c5ef5db2ce31a0e23aed2aa92a3ec13848798ab89e024ad5c59cbcff1107d64",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:28:46",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": []
+}
