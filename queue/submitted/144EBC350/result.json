@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144EBC350",
+ "target": "bgs::protocol::Invitation::has_inviter_name",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144EBC350"
+ ],
+ "imports": {},
+ "source_sha256": "4fa3d63cc118e47b4952f036ea32cc8bd4475230550008373c197e9b49429638",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:32:25",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
