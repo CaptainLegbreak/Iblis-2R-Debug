@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BD1BF0",
+ "target": "PLRSAVE_CountInventoryItems",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BD1BF0"
+ ],
+ "imports": {},
+ "source_sha256": "91979f8ec0f3f27a79a1be4b7c0b3e27e0c3b0eb0accb0fccc45cd4650013519",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:52:11",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
