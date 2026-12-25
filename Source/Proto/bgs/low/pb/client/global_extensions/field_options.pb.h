@@ -55,7 +55,7 @@ enum EntityIdRestriction_Kind {
   EntityIdRestriction_Kind_SERVICE = 4,
   EntityIdRestriction_Kind_CHANNEL = 5
 };
-bool EntityIdRestriction_Kind_IsValid(int value);
+bool EntityIdRestriction_Kind_IsValid(int value);   // 0x0000000144E87D60
 const EntityIdRestriction_Kind EntityIdRestriction_Kind_Kind_MIN = EntityIdRestriction_Kind_ANY;
 const EntityIdRestriction_Kind EntityIdRestriction_Kind_Kind_MAX = EntityIdRestriction_Kind_CHANNEL;
 const int EntityIdRestriction_Kind_Kind_ARRAYSIZE = EntityIdRestriction_Kind_Kind_MAX + 1;
@@ -74,7 +74,7 @@ enum LogOption {
   HIDDEN = 1,
   HEX = 2
 };
-bool LogOption_IsValid(int value);
+bool LogOption_IsValid(int value);   // 0x0000000144E87DE0
 const LogOption LogOption_MIN = HIDDEN;
 const LogOption LogOption_MAX = HEX;
 const int LogOption_ARRAYSIZE = LogOption_MAX + 1;
@@ -461,7 +461,7 @@ class RepeatedFieldRestriction : public ::google::protobuf::Message {
   inline void clear_size();
   static const int kSizeFieldNumber = 1;
   inline const ::bgs::protocol::UnsignedIntRange& size() const;
-  ::bgs::protocol::UnsignedIntRange* mutable_size();   // 0x0000000144E932F0
+  ::bgs::protocol::UnsignedIntRange* mutable_size();   // 0x0000000144E97310
   inline ::bgs::protocol::UnsignedIntRange* release_size();
   inline void set_allocated_size(::bgs::protocol::UnsignedIntRange* size);
 
@@ -541,7 +541,7 @@ class RepeatedFieldRestriction : public ::google::protobuf::Message {
   inline void set_has_bytes();
 
   inline bool has_type();
-  void clear_type();
+  void clear_type();   // 0x0000000144E8B7B0
   inline void clear_has_type();
 
   ::google::protobuf::UnknownFieldSet _unknown_fields_;
@@ -909,7 +909,7 @@ class StringFieldRestriction : public ::google::protobuf::Message {
   inline void clear_size();
   static const int kSizeFieldNumber = 1;
   inline const ::bgs::protocol::UnsignedIntRange& size() const;
-  ::bgs::protocol::UnsignedIntRange* mutable_size();   // 0x0000000144E932F0
+  ::bgs::protocol::UnsignedIntRange* mutable_size();   // 0x0000000144E973A0
   inline ::bgs::protocol::UnsignedIntRange* release_size();
   inline void set_allocated_size(::bgs::protocol::UnsignedIntRange* size);
 
