@@ -46,18 +46,18 @@ enum D2C_UnitTypes
     UNIT_TILE
 };
 
-int UNITS_GetXPosition(UNIT* pUnit);   // 0x0000000140391D20
+int UnitGetGameX(UNIT* pUnit);   // 0x0000000140391D20
 
-int UNITS_GetYPosition(UNIT* pUnit);   // 0x0000000140391DF0
+int UnitGetGameY(UNIT* pUnit);   // 0x0000000140391DF0
 
 // Whether two units stand on the same tile.
 // 0x00000001404AE7E0
 int sub_00000001404AE7E0(UNIT* pUnit1, UNIT* pUnit2)
 {
-    int nX1 = UNITS_GetXPosition(pUnit1);
-    int nY1 = UNITS_GetYPosition(pUnit1);
-    int nX2 = UNITS_GetXPosition(pUnit2);
-    int nY2 = UNITS_GetYPosition(pUnit2);
+    int nX1 = UnitGetGameX(pUnit1);
+    int nY1 = UnitGetGameY(pUnit1);
+    int nX2 = UnitGetGameX(pUnit2);
+    int nY2 = UnitGetGameY(pUnit2);
     if (nX1 == nX2 && nY1 == nY2)
         return 1;
     return 0;
