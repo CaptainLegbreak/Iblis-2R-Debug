@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A1A970",
+ "target": "Item_1410733B0_Ctor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A1A970"
+ ],
+ "imports": {},
+ "source_sha256": "898bb13a77d06fa215b1d2946944c1004e13cfe8c8c098a4fdac81ab1597829d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:50:35",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 09:55:23"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141140650",
+ "target": "UpdateFidgetAnimation",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141140650"
+ ],
+ "imports": {},
+ "source_sha256": "60601cccfb8a31497b5294867ae28e7aa752e853032b4c9a3a92850169162b1a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:51:23",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 09:55:23"
+}

@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014174BD00",
+ "target": "sub_000000014174BD00",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014174BD00"
+ ],
+ "imports": {},
+ "source_sha256": "d9c950b5addb7b6f1d49fe5bdd035020fef4bffe86342d930e3ecc52ae8c81c0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:52:32",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "each+0x1f: entt::W4entity::?$basic_view::each is marked 0x14174bd00 but the original uses 0x141794030",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1408A2290: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: each+0x1f: entt::W4entity::?$basic_view::each is marked 0x14174bd00 but the original uses 0x141794030"
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-24 23:28:34Z",
+   "released": "2026-12-24 23:52:00Z",
+   "reason": "target bytes equal (152 B); helper each() basic_view::each() emitted by entt header is compared at 0x141794030 and the marker heuristic maps it to the target's own marker 0x14174BD00 (both share undecorate_base tail 'each'). Tried: plain entt instantiation; cannot add QUAL: marker for mangled non-template overload 151.",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "each+0x1f: entt::W4entity::?$basic_view::each is marked 0x14174bd00 but the original uses 0x141794030"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 09:55:23"
+}
