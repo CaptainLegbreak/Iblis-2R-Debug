@@ -38,9 +38,22 @@ class St:
     def __init__(s, name): s.name = name; s.m = {}; s.used = False; s.size = 0; s.arr = {}
 class Writer:
     def __init__(s, rd, tree, info, opt):
-        s.rd, s.tree, s.info, s.opt = rd, tree, info, opt; s.B = rd.P.BASE; s.V = {}; s.S = {}; s.G = {}; s.decl = {}; s.classes = {}; s.incl = set(); s.sized = set(); s.structs = []; s.self = '%09X' % (rd.rva + s.B); s.rets = []; s.E8 = False; s.locals = {}; s.blobs = set(); s.members = {}; s.boxes = {}; s.boxof = {}; s.boxin = {}; s.empties = False; s.temp = False; s.failtext = s.verify = False; s.ctor = None; s.first = rd.items is not None and any(it.n is not None and it.n.op == 'zero' and it.n.d == 'member' for it in rd.items) and all(it.n is not None and it.n.op == 'ld' and it.n.a[0].op == 'sl' and it.n.a[0].d == rd.pb for it in rd.items if it.k == 'R' and (it.n is not None or it.t is None)); s.argsite = None; s.capture = False; s.values = set(); s.lines = []; s.statics = {}; s.sclass = {}; s.incmp = False; s.cpp17 = opt.get('std17') or rd.cpp17; s.assertmsg = {}
+        s.rd, s.tree, s.info, s.opt = rd, tree, info, opt; s.B = rd.P.BASE; s.V = {}; s.S = {}; s.G = {}; s.decl = {}; s.classes = {}; s.incl = set(); s.sized = set(); s.items_ = set(); s.structs = []; s.self = '%09X' % (rd.rva + s.B); s.rets = []; s.E8 = False; s.locals = {}; s.blobs = set(); s.members = {}; s.boxes = {}; s.boxof = {}; s.boxin = {}; s.empties = False; s.temp = False; s.failtext = s.verify = False; s.ctor = None; s.first = rd.items is not None and any(it.n is not None and it.n.op == 'zero' and it.n.d == 'member' for it in rd.items) and all(it.n is not None and it.n.op == 'ld' and it.n.a[0].op == 'sl' and it.n.a[0].d == rd.pb for it in rd.items if it.k == 'R' and (it.n is not None or it.t is None)); s.argsite = None; s.capture = False; s.values = set(); s.lines = []; s.statics = {}; s.sclass = {}; s.incmp = False; s.cpp17 = opt.get('std17') or rd.cpp17; s.assertmsg = {}
         s.layout()
     # storage ---------------------------------------------------------------
+    def hints(s, rd):
+        """how large the objects are whose address goes to a function: the size most verified sources used there"""
+        C = {}
+        for it in rd.items:
+            for n in walk(it.n) if it.n is not None else ():
+                if n.op != 'call' or n.a[0].op != 'fn': continue
+                T = s.info['sizes'](n.a[0].d)
+                for q, x in enumerate(n.a[1:]):
+                    while x.op in ('first', 'tmp') and x.a: x = x.a[0]
+                    if x.op == 'ao' and x.a[0].op == 'sl' and str(q) in T:
+                        t = T[str(q)]; k = sum(t.values()); c = C.setdefault(x.a[0].d, collections.Counter())
+                        for z, w in t.items(): c[int(z)] += w / k
+        return {o: c.most_common(1)[0][0] for o, c in C.items()}
     def layout(s):
         rd = s.rd; use = {}
         pb = rd.pb; big = {}; pu = {}
@@ -64,7 +77,10 @@ class Writer:
         s.obj = {}; pad = int(s.opt.get('pad', 0)); L = []; end = top - pad; s.guarded = None
         if s.opt.get('frame', 1):
             S = [frame.Slot(o, max([z for z, _ in rd.all.get(o, ())] + [0]), max(len(rd.all.get(o, ())), 1), any(h == 'lea' for _, h in rd.all.get(o, ())), max(rd.big.get(o, 0), big.get(o, 0)), rd.step.get(o, 0)) for o in sorted(set(rd.all) | set(loc)) if o < min(pb, top)]
-            r = frame.solve(S, top, rd.cookie is not None)
+            r = frame.solve(S, top, rd.cookie is not None); H = s.hints(rd) if s.opt.get('sizes', 1) else {}
+            if H and r:   # what other functions handed the same callees
+                S2 = [x._replace(big=H[x.o]) if not x.big and not x.step and x.addr and x.o in H and H[x.o] >= x.z and x.o % min(8, frame.low(x.o)) == 0 else x for x in S]; r2 = frame.solve(S2, top, rd.cookie is not None) if S2 != S else None
+                if r2 and r2[0] <= r[0] + 2.5: r = r2
             if r:
                 s.guarded = set()
                 s.laid = r[0]; R = r[1]
@@ -325,6 +341,11 @@ class Writer:
             s.ev(key, 8)
             if k == sz: s.arrt[key] = T; return '%s[%s]' % (s.full(key), s.idx(i)), T, None
             return '*(%s*)((char*)&%s[0] + %s)' % (T, s.full(key), s.ex(x, 'long long' if isp(s.ty(x)) else None, 12)), T, None
+        L = lambda z: [w.q for w in walk(z) if w.op in ('ld', 'call')]
+        if k == sz and disp == 0 and b.op == 'ld' and (max(L(b)) < min(L(x) or [x.a[0].q if x.op == '*' else 0])):   # the base before the index: an array that is the first member
+            k0 = s.key(b); st = s.struct(k0)
+            if (st.name, 0) not in s.bad and st.arr.get(0, T) == T and not any(o < sz and not e.__dict__.get('soft') for o, e in st.m.items()): st.used = True; st.arr[0] = T; return s.base(b, st) + 'a00[%s]' % s.idx(i), T, None
+            s.items_.add(T); return '((Items_%s*)%s)->a[%s]' % (re.sub(r'\W', '_', T), s.ex(b, 'void*', 15), s.idx(i)), T, None
         if k == sz and disp == 0 and k > 1 or k == 1 and sz == 1 and disp == 0:
             return '((%s*)%s)[%s]' % (T, s.ex(b, 'void*', 15), s.idx(i)), T, None
         if k == sz and disp < 0 and disp % k == 0 and i.op != 'c': return '((%s*)%s)[%s - %d]' % (T, s.ex(b, 'void*', 15), s.idx(i), -disp // k), T, None
@@ -1071,6 +1092,7 @@ class Writer:
             if l.sz < 4 and r.op == 'tr' and r.a[0].op in ('+', '-', '*', '|', '&', '^') and r.a[0].sz == 4 and t != 'E8':
                 a, b = r.a[0].a; a0 = a.a[0] if a.op in ('zx', 'sx') else a; q = [z.q for z in walk(b) if z.op == 'ld']
                 if repr(a0) == repr(l) and q and min(q) < min(z.q for z in walk(a0)): return '%s %s= %s;' % (s.par(x, 13 if x[0] == '*' else 15, 13), r.a[0].op, s.ex(b, None, 1))
+            if l.sz < 4 and r.sz == l.sz and r.op in ('u>>', '<<') and repr(r.a[0]) == repr(l): return '%s %s= %s;' % (s.par(x, 13 if x[0] == '*' else 15, 13), r.op.replace('u', ''), s.count_(r.a[1]))   # only the compound form stays in 16 bits
             if n.d == 'copy' and l.sz in (4, 8): st = s.struct(('blk', l.sz)); st.size = l.sz; st.used = True; y = s.lval(r)[0]; return '*(%s*)&%s = *(%s*)&%s;' % (st.name, s.par(x, 13 if x[0] == '*' else 15, 13), st.name, s.par(y, 13 if y[0] == '*' else 15, 13))
             if r.d == 'inc' and l.sz == 8: s.note(l, 'ix')
             if r.op == '+' and r.d == 'inc' and repr(r.a[0]) == repr(l): return '++%s;' % s.par(x, 13 if x[0] == '*' else 15, 13)
@@ -1404,7 +1426,7 @@ class Writer:
             if e.arr == 0 and '(*)' in (e.type() or ''): T.append('extern %s;   // 0x%016X' % (e.type().replace('(*)', '(*%s)' % n, 1), a + s.B)); continue
             T.append(('extern char %s[];   // 0x%016X' if e.arr else 'extern ' + (e.type() or 'int') + ' %s;   // 0x%016X') % (n, a + s.B))
             if e.diff: T.append('// iblis: differs only its bytes are used here')
-        T += ['struct Size%d { char a[%d]; };' % (z, z) for z in sorted(s.sized)]
+        T += ['struct Size%d { char a[%d]; };' % (z, z) for z in sorted(s.sized)] + ['struct Items_%s { %s a[1]; };' % (re.sub(r'\W', '_', z), z) for z in sorted(s.items_)]
         classes = {}
         for a, d in sorted(s.decl.items()):
             if a == s.rd.rva or d['name'] in s.msgs or d.get('skip') and (d.get('mem') or not d.get('used')): continue

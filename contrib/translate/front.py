@@ -337,6 +337,10 @@ class Reader:
             # a slot taken into a register where the instruction could read it itself: the compiler's own slot
             p = I[k-1].operands
             if p[1].type == X.X86_OP_MEM and I[k-1].reg_name(p[1].mem.base) == 'rsp' and not p[1].mem.index and p[0].type == X.X86_OP_REG and p[0].reg in [q.reg for q in o if q.type == X.X86_OP_REG] and p[1].mem.disp < s.fr: s.held.add(p[1].mem.disp)
+        if m == 'mov' and k and I[k-1].mnemonic == 'mov' and o[1].type == X.X86_OP_REG and I[k-1].operands[0].type == X.X86_OP_REG and I[k-1].operands[0].size == 4:
+            # `p[f()] = (char)(x + 1)` and `(x + 1) / y`: a whole number read back for its low byte, or into another register on its way to eax
+            p = I[k-1].operands; r = REG[I[k-1].reg_name(p[0].reg)][0]
+            if p[1].type == X.X86_OP_MEM and I[k-1].reg_name(p[1].mem.base) == 'rsp' and not p[1].mem.index and p[1].mem.disp < s.fr and REG[i.reg_name(o[1].reg)][0] == r and (o[0].type == X.X86_OP_MEM and o[0].size < 4 or o[0].type == X.X86_OP_REG and i.reg_name(o[0].reg) == 'eax'): s.held.add(p[1].mem.disp)
         if m in ('mov', 'movss', 'movsd') and o[0].type == X.X86_OP_MEM and o[1].type == X.X86_OP_REG and i.reg_name(o[0].mem.base) == 'rsp' and not o[0].mem.index and o[0].mem.disp < s.fr and o[0].mem.disp not in s.outargs and i.reg_name(o[1].reg) in ('rcx', 'ecx', 'cx', 'cl', 'rdx', 'edx', 'xmm1'):
             s.held.add(o[0].mem.disp); s.away.add(o[0].mem.disp)   # what the source stores goes through rax; this is a value put away while rax is busy
         if m in ('mov', 'movabs'):

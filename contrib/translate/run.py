@@ -167,6 +167,11 @@ def thrown(rva):
     return [last]
 Program.throws = '??_7type_info@@6B@' in json.load(open('build/config.json')).get('known_symbols', {})   # the judge can compare what a throw refers to
 INFO = dict(thrown=thrown, known=lambda t: '0x%016X' % (t + BASE) in RF, eh=eh, complex=COMPLEX, gtype=gtype, wide=wide, lib=libname, proto=proto, what=what, data=dname)
+_SIZES = {}
+def sizes(f):
+    if not _SIZES: _SIZES.update(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sizes.json'))) or {'': {}})
+    return _SIZES.get('%09X' % (f + BASE), {})
+INFO['sizes'] = sizes
 INFO['import'] = lambda a: (lambda n: n.split('!')[1] if n and '#' not in n and '?' not in n else None)(img.imports().get(a)); INFO['enums'] = ENUMS
 def translate(rva, slots=False, **opt):
     rd = Reader(P, rva, psig); rd.read(); fl = Flow(rd, opt)
