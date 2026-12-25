@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001444AEB60",
+ "target": "vp9_init_tile_data",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001444AEB60"
+ ],
+ "imports": {},
+ "source_sha256": "eb76b6f67a014d173fa29a36d87e8489038f5bd37f593ffba6460845543cfa37",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:48:08",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

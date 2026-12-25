@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001444F35B0",
+ "target": "write_compressed_header",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001444F35B0"
+ ],
+ "imports": {},
+ "source_sha256": "41476b6d4435016f94f3ca3a7ef94ab23c00031d79015e9c86b876b89c282ca4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:48:10",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

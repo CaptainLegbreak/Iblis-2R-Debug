@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001442F1550",
+ "target": "vp8cx_init_quantizer",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001442F1550"
+ ],
+ "imports": {},
+ "source_sha256": "789c0d43f2ef4fb31fa51c78f5d81c761c007d9811ad85a87be002499f7046e9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:48:06",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

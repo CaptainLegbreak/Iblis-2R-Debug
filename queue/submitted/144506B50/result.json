@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144506B50",
+ "target": "model_rd_for_sb_y_large",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144506B50"
+ ],
+ "imports": {},
+ "source_sha256": "9add268992b4847edf2e6f9069460b05d05d03b6c7250b4787405e364bd61264",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:48:11",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
