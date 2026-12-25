@@ -1,0 +1,10 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+
+void sub_0000000141561370(void*, void*, void*, int, void*);   // 0x0000000141561370
+
+// 0x000000014155F130
+void sub_000000014155F130(void* pArg1, void* pArg2, int nArg3, void* pArg4)
+{
+    sub_0000000141561370(0, pArg1, pArg2, nArg3, pArg4);
+}
