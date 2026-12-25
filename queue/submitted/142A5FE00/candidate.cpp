@@ -1,0 +1,61 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2Assert.h"
+
+bool sub_000000014119E6E0(D2AssertSite*, const char*, ...);   // 0x000000014119E6E0
+#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
+    ((void)((expr) || ([](...) -> bool { \
+        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
+        return sub_000000014119E6E0(&site, message); }() && (__debugbreak(), 0))))
+
+struct Object_1417CE6F0;
+struct Object_1417CE6F0_1;
+struct Object_142A5FE00;
+struct Object_142A5FE00
+{
+    Object_1417CE6F0_1* p00;                // 0x00
+    Object_1417CE6F0** p08;                 // 0x08
+    void* p10;                              // 0x10
+};
+struct Object_1417CE6F0_1
+{
+    char _unk0x00[0x8];
+    void* p08;                              // 0x08
+    unsigned char n10;                      // 0x10
+};
+struct Object_1417CE6F0
+{
+    char _unk0x00[0x4];
+    int n04;                                // 0x04
+};
+
+void* sub_00000001413E3F80(void*);   // 0x00000001413E3F80
+void* sub_00000001417CE6F0(Object_1417CE6F0_1*, int, Object_1417CE6F0*);   // 0x00000001417CE6F0
+void* sub_0000000142A84590(void*, int);   // 0x0000000142A84590
+bool sub_0000000142A8DAE0(void*, int);   // 0x0000000142A8DAE0
+void sub_0000000142A927D0(void*, int);   // 0x0000000142A927D0
+bool sub_0000000142AA3370(void*, int, int, void*, void*);   // 0x0000000142AA3370
+
+// 0x0000000142A5FE00
+void sub_0000000142A5FE00(Object_142A5FE00* pArg1, int nArg2, void* pArg3)
+{
+    Object_1417CE6F0_1* pLocal1 = pArg1->p00;
+    Object_1417CE6F0* pLocal2 = (Object_1417CE6F0*)sub_00000001417CE6F0(pLocal1, nArg2, *pArg1->p08);
+    if ((void*)pLocal2 != (void*)sub_00000001413E3F80(&pArg1->p00->n10))
+    {
+        *pArg1->p08 = pLocal2;
+        int nLocal3 = pLocal2->n04;
+        void* pLocal4 = pArg1->p00->p08;
+#line 118 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Entity\\include\\D2Entity\\merge_context.h"
+        D2_ASSERT_TEXT_MESSAGE(!sub_0000000142A8DAE0(pLocal4, nLocal3), "!m_dst->has<U>(dstEntity)", "Trying to add more than one instance of the same component.");
+        bool bLocal5 = false;
+        void* pLocal6 = pArg1->p00->p08;
+        void* pLocal7 = sub_0000000142A84590(pLocal6, nLocal3);
+        void* pLocal8 = pArg1->p10;
+        bLocal5 = sub_0000000142AA3370(pLocal8, nArg2, nLocal3, pArg3, pLocal7);
+        if (!bLocal5)
+        {
+            void* pLocal9 = pArg1->p00->p08;
+            sub_0000000142A927D0(pLocal9, nLocal3);
+        }
+    }
+}
