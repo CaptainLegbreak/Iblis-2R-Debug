@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014373F47C",
+ "target": "thunk:adjustor:CD_14373F47C::sub_000000014373F6E0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014373F47C"
+ ],
+ "imports": {},
+ "source_sha256": "f22837329b8c792796541815c4f0deca6fd98190891dc2febe0b00163df8f20a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:57:51",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": []
+}
