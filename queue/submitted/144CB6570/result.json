@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144CB6570",
+ "target": "bgs::protocol::TitleIconContentHandle::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144CB6570",
+  "0x0000000144CB78B0"
+ ],
+ "imports": {},
+ "source_sha256": "6097cc27c430aab1d299f942ed54dcfa8089b881695ca6422c3d99088c2b5640",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:09:44",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

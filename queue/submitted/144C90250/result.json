@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C90250",
+ "target": "bgs::protocol::leaderboard::v1::client::Rank::SharedDtor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403357B0",
+  "0x0000000144C90250"
+ ],
+ "imports": {},
+ "source_sha256": "f3f1bd4ebf12192b1f9a460b985eb5fe666e42774b4e7bcb8c2d48d4d1087c59",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:09:37",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
