@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014393CA20",
+ "target": "roundYCA",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001431F1980",
+  "0x00000001431F2190",
+  "0x000000014393CA20",
+  "0x000000014393F160"
+ ],
+ "imports": {},
+ "source_sha256": "230173ce34f2a65d876311b6dec86d52a4233a2640bbbbae6fff8c267c77132f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 18:22:56",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

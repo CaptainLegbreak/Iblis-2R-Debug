@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014393D2D0",
+ "target": "reconstructChromaVert",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001431F1890",
+  "0x00000001431F2190",
+  "0x00000001431F2530",
+  "0x00000001438580E0",
+  "0x000000014393D2D0"
+ ],
+ "imports": {},
+ "source_sha256": "7a4ab745f648ed32e69ce1468b6d96969adaf4b57bf60976d2773ab70a29c125",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 18:22:57",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
