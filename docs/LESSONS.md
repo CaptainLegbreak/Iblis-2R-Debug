@@ -143,6 +143,10 @@ Add to this file when something new explains more than one function. One lesson,
 - `return p != 0;` leaves an int in the temporary (`mov dword ptr [t], 1`), `return p;` as a bool a byte. `a || b` and `!(a && b)` store 0 first, everything else 1 first.
 - `comiss a, b; jbe` is `a > b`; `ucomiss; jp L; jne L` is `==`.
 - A variadic function stores its named parameters last first, then the registers left over first to last.
+- **A function result copied once into its local** (`rep movsb` from a temporary, no cookie): the struct has default member values and no constructor of its own (`union { ... tUnit = {}; ... }; unsigned char nKind = 0;`,
+  the missile link in 0x140C46430). A plain struct gets a cookie as well; one with a declared constructor is built in place, with no copy.
+- **A lambda or `blz::function` in the frame:** the captures come after the function object only when they are declared as pointers. Stand-ins with `char[]` members move to the top of the frame,
+  beside the real buffers. A closure read back with `lea rdx` is a named local; `mov rdx, rax` is a temporary (0x140C451B0 has both kinds of object).
 
 ## Names and layouts to use
 
