@@ -1,0 +1,19 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_1433C7160;
+struct Object_1433C7160
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+};
+
+// 0x00000001433C7160
+void sub_00000001433C7160(void* pArg1, Object_1433C7160* pArg2)
+{
+    if (pArg2)
+    {
+        pArg2->Slot2();
+        pArg2 = nullptr;
+    }
+}
