@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CAF070",
+ "target": "MONSTERUNIQUE_UMod18_ColdEnchanted",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CAF070",
+  "0x0000000140CBCAD0",
+  "0x0000000140CBCCC0"
+ ],
+ "imports": {},
+ "source_sha256": "3fc9e3367b62a46a7f4c1cbb83766b550b32cf10730debe806e1efc36a324f15",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 14:20:14",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 14:21:35"
+}

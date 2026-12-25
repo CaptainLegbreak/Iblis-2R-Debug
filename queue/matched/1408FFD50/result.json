@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408FFD50",
+ "target": "sub_00000001408FFD50",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001408FFD50"
+ ],
+ "imports": {},
+ "source_sha256": "75ae4cbcb0791c3f367e2d866cf322f2cb666ebc93a737b0f387b296748daadd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 06:13:26",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 12:44:33",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\1408FFD50\\candidate.cpp(44): error C2664: 'void *SStrCopySafe(void *,void *,void *)': cannot convert argument 3 from 'int' to 'void *'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 14:21:35"
+}

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CAFFC0",
+ "target": "MONSTERUNIQUE_ApplyElementalDamageStats",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CAFFC0",
+  "0x0000000140CBD430"
+ ],
+ "imports": {},
+ "source_sha256": "0571928b592679d6a50ccc8c9f137104ac568dda920fe9352c83ce5e7fc7f48f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 14:20:06",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 14:21:35"
+}
