@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001416CC760",
+ "target": "D2WinDrawAll",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001416CC760"
+ ],
+ "imports": {},
+ "source_sha256": "eedfb2b98c70da2a4460fecb7f8050c468db4e0a70f38f5c43bc357eb694488d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:50:21",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:06:24"
+}
