@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D91ED0",
+ "target": "OBJECTS_InitFunction02_Urn",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D91ED0"
+ ],
+ "imports": {},
+ "source_sha256": "1a5f192fca417c6e7986e37842ca291ab54ca3195a8d67a262d5f918d80e15f9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 14:10:45",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 14:21:35"
+}
