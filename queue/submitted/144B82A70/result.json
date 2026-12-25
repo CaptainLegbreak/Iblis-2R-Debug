@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144B82A70",
+ "target": "operator()",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144B81960",
+  "0x0000000144B82A70"
+ ],
+ "imports": {},
+ "source_sha256": "06f54eac4fecf4d3d7ddf280c90c78dcf1d09acb41e98b40646058915e64f8f5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:04:17",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
