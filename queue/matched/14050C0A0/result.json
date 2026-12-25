@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014050C0A0",
+ "target": "RosterGetField40",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014050C0A0",
+  "0x000000014050E180",
+  "0x0000000140510650",
+  "0x0000000140510710"
+ ],
+ "imports": {},
+ "source_sha256": "d3e38a462b253ba7b427a7f9eedd7f999c8634f5c7a90263c8af2b5ce8baf19e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 16:13:22",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:22:36Z",
+   "compiles": 2,
+   "distance": 1,
+   "last_problem": "",
+   "best": true,
+   "reason": "written from the Debug code; every instruction is equal. What is left: an address marker, an assert's #line, or a helper's own body (run match.py)."
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:19:28"
+}

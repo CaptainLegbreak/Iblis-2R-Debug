@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404F1CA0",
+ "target": "sub_00000001404F1CA0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404F1CA0"
+ ],
+ "imports": {},
+ "source_sha256": "9f62af43ad08279f41ad89ad613cbdb4a63355098efd0a638fe4367ebcc49e91",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 16:24:13",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "sub_00000001404F1CA0+0xc: sub_000000014050A650 is marked 0x14050a650 but the original uses 0x1404863d0",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1407752C0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: sub_00000001404F1CA0+0xc: sub_000000014050A650 is marked 0x14050a650 but the original uses 0x1404863d0"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:19:28"
+}

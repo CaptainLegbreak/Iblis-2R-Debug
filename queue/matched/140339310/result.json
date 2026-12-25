@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140339310",
+ "target": "sub_0000000140339310",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140339310"
+ ],
+ "imports": {},
+ "source_sha256": "40107681520adcf018bd54be1fb0737f3bc67a5af1d63619e50be425ab0d79d1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 16:43:06",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Record_1401729C0::operator=: ours ends after 222 bytes, but the original continues (next byte 24)",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1401729C0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Record_1401729C0::operator=: ours ends after 222 bytes, but the original continues (next byte 24)"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:19:27"
+}
