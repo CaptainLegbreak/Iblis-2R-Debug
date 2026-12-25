@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F35DB0",
+ "target": "ACT3Q1_StatusFilterCallback",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F35DB0"
+ ],
+ "imports": {},
+ "source_sha256": "78e6728646ae79d032439967e1fa660f06f00d2f6af14f8fd2f2b0d31e4e816d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:40:41",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-25 10:48:19",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}

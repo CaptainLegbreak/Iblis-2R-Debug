@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E88FF0",
+ "target": "D2GAME_SHRINES_Storm",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E88FF0"
+ ],
+ "imports": {},
+ "source_sha256": "f511aeddd6997c5a1d425ffc2fdb641c7ac458779be5c90c6195037d70fba569",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:40:40",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

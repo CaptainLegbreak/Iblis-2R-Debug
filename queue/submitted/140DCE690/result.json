@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DCE690",
+ "target": "PLRSAVE2_ReadStatsEx",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DCE690",
+  "0x0000000140DD68B0"
+ ],
+ "imports": {},
+ "source_sha256": "12c90e0711c89f72f2d6bea359ce5cafcc17c134f1c8c8017c3db483e434bd5c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:40:39",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
