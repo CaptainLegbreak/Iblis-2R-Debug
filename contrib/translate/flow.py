@@ -384,6 +384,104 @@ class Flow:
             for v in gone: s.rd.slots.pop(v, None); s.rd.lea.discard(v)
             s.count(); k = q + 3
         s.index()
+    def returned(s):
+        """g(f(...)) with f handing back an object that has a destructor: f fills it in, g gets what f returns, and the object goes behind the statement"""
+        def at(w): return w.a[0].d if w.op == 'ao' and w.a[0].op == 'sl' else None
+        def cut(k):
+            old = s.it[k].a; new = s.after(k)
+            if new != old and not any(b.a == old for q, b in enumerate(s.it) if q != k):
+                for z in s.it:
+                    if z.t == old: z.t = new
+            del s.it[k]
+        d = len(s.it)
+        while d > 1:
+            d -= 1
+            if d >= len(s.it): continue
+            y = s.it[d]
+            if y.k != 'S' or y.n.op != 'do' or y.n.a[0].op != 'call' or y.n.a[0].a[0].op != 'fn' or len(y.n.a[0].a) != 2 or at(y.n.a[0].a[1]) is None: continue
+            T = at(y.n.a[0].a[1]); tg = {z.t for z in s.it if z.t is not None}; s.count()
+            U = [(i, w) for i, z in enumerate(s.it) if z.n is not None for w in walk(z.n) if w.op == 'sl' and w.d == T]
+            if len(U) not in (2, 3) or U[-1][0] != d: continue
+            u = U[-2][0]; hit = [(p, i) for p in walk(s.it[u].n) if p.op == 'call' for i, w in enumerate(p.a) if i in (1, 2) and at(w) == T]
+            if u >= d or len(hit) != 1 or hit[0][0].a[0].op != 'fn': continue
+            c, i = hit[0]; up = [(p, q) for p in walk(s.it[u].n) for q, w in enumerate(p.a) if w is c and p is not s.it[u].n]
+            if len(up) != 1 or up[0][0].op not in ('call', 'first', 'ld', 'at') or up[0][0].op == 'call' and up[0][1] == 0: continue
+            fl = None
+            if len(U) == 3:
+                x = s.it[U[0][0]]; j = U[0][0] + 1; m = s.it[j]
+                if x.k != 'S' or x.n.op != 'do' or x.n.a[0] is not c or u != j + 1 or s.it[u].a in tg or m.k != 'S' or m.n.op != '=' or m.n.a[1].op != '|' or slot_of(m.n.a[0]) is None or slot_of(m.n.a[1].a[0]) != slot_of(m.n.a[0]) or m.n.a[1].a[1].op != 'c': continue
+                fl = slot_of(m.n.a[0]); bit = m.n.a[1].a[1].d
+                q, m = s.it[d-2], s.it[d-1]; w = q.n.a[0] if q.k == 'C' and q.n.op == 'cmp' else None
+                if w is None or w.op != '&' or slot_of(w.a[0]) != fl or w.a[1].op != 'c' or w.a[1].d != bit or m.k != 'S' or m.n.op != '=' or slot_of(m.n.a[0]) != fl or m.n.a[1].op != '&': continue
+            else:   # what the outer call goes to was put away in front
+                P_ = [p for p in walk(s.it[u].n) if p.op == 'call' and slot_of(p.a[0]) is not None and any(w is c for w in walk(p))]
+                if not P_ or d != u + 1: continue
+                v = slot_of(P_[0].a[0])
+                if len(s.stores.get(v, [])) != 1 or not any(z.k == 'S' and z.n.op == '=' and slot_of(z.n.a[0]) == v for z in s.it[max(0, u-12):u]): continue
+            o = N('obj', 8, c.a[:i] + c.a[i+1:], T); o.x = (c.a[0].d, y.n.a[0].a[0].d, 'back', i - 1); o.u = True; o.q = c.q; up[0][0].a[up[0][1]] = o; s.rd.alone.add(T)
+            for g in ([d, d-1, d-2] if fl is not None else [d]): cut(g)
+            if fl is not None: s.it[u].a = s.it[u-2].a; del s.it[u-2:u]
+            s.rd.slots.pop(T, None); s.rd.lea.discard(T)
+            if fl is not None:
+                F = [(q, w) for q, z in enumerate(s.it) if z.n is not None for w in walk(z.n) if w.op == 'sl' and w.d == fl]
+                if len(F) == 1 and s.it[F[0][0]].k == 'S' and s.it[F[0][0]].n.op == '=' and s.it[F[0][0]].n.a[1].op == 'c': cut(F[0][0]); s.rd.slots.pop(fl, None)
+            d = min(d, len(s.it))
+        s.index(); s.count()
+    def objects(s):
+        """p->f("text"): an object with a destructor made among the arguments (what is called was put away before, or a flag says it exists), and destroyed behind the statement"""
+        def at(w): return w.a[0].d if w.op == 'ao' and w.a[0].op == 'sl' else None
+        def ctor(x):
+            if x.k != 'S' or x.n is None: return None
+            c = x.n.a[0] if x.n.op == 'do' else x.n.a[1] if x.n.op == '=' and slot_of(x.n.a[0]) is not None else None
+            return c if c is not None and c.op == 'call' and c.a[0].op == 'fn' and len(c.a) > 1 and at(c.a[1]) is not None else None
+        k = len(s.it)
+        while k > 0:
+            k -= 1
+            if k >= len(s.it): continue
+            x = s.it[k]; c = ctor(x)
+            if c is None or len(c.a) < 2: continue
+            T = at(c.a[1]); s.count(); tg = {y.t for y in s.it if y.t is not None}
+            U = [(i, w) for i, y in enumerate(s.it) if y.n is not None for w in walk(y.n) if w.op == 'sl' and w.d == T]
+            r = slot_of(x.n.a[0]) if x.n.op == '=' else None
+            if len(U) != (3 if r is None else 2) or U[0][0] != k: continue
+            d = U[-1][0]; y = s.it[d]
+            if d <= k or y.k != 'S' or y.n.op != 'do' or y.n.a[0].op != 'call' or y.n.a[0].a[0].op != 'fn' or len(y.n.a[0].a) != 2 or at(y.n.a[0].a[1]) != T: continue
+            # the flag that says it was made
+            j = k + 1; fl = None
+            if j < len(s.it) and s.it[j].k == 'S' and s.it[j].n.op == '=' and s.it[j].n.a[1].op == '|' and s.it[j].n.a[1].a[1].op == 'c' and slot_of(s.it[j].n.a[0]) is not None and slot_of(s.it[j].n.a[1].a[0]) == slot_of(s.it[j].n.a[0]): fl = (slot_of(s.it[j].n.a[0]), s.it[j].n.a[1].a[1].d); j += 1
+            if j >= len(s.it) or s.it[j].n is None or any(z.a in tg for z in s.it[k+1:j+1]): continue
+            u = s.it[j]; hit = None
+            for p in walk(u.n):
+                if p.op != 'call': continue
+                for i, w in enumerate(p.a):
+                    if i and (r is None and at(w) == T or r is not None and slot_of(w) == r and len(s.loads.get(r, [])) == 1 == len(s.stores.get(r, []))): hit = (p, i)
+            if hit is None or hit[1] >= len(hit[0].a): continue
+            p, i = hit
+            if fl:   # `if (flag & 1) { flag &= ~1; ~T(); }`
+                if d < 2 or s.it[d-2].k != 'C' or s.it[d-1].k != 'S': continue
+                q, m = s.it[d-2], s.it[d-1]; w = q.n.a[0] if q.n.op == 'cmp' else None
+                if w is None or w.op != '&' or slot_of(w.a[0]) != fl[0] or w.a[1].op != 'c' or w.a[1].d != fl[1] or m.n.op != '=' or slot_of(m.n.a[0]) != fl[0] or m.n.a[1].op != '&': continue
+                gone = [d-2, d-1, d]
+            else:
+                f = p.a[0]; v = slot_of(f)   # what is called was put away in front
+                if v is None and f.op == 'ld' and f.a[0].op in ('ld', 'at'): v = slot_of(f.a[0] if f.a[0].op == 'ld' else f.a[0].a[0])
+                if v is None or len(s.stores.get(v, [])) != 1 or not any(z.k == 'S' and z.n.op == '=' and slot_of(z.n.a[0]) == v for z in s.it[max(0, k-12):k]) or slot_of(f) is None and slot_of(f.a[0]) is not None: continue
+                if d != j + 1 and any(ctor(z) is not None or z.k != 'S' or z.n.op != 'do' for z in s.it[j+1:d]): continue
+                gone = [d]
+            o = N('obj', 8, list(c.a[2:]), T); o.x = (c.a[0].d, y.n.a[0].a[0].d, r is None); o.u = True; o.q = c.q; p.a[i] = o; s.rd.alone.add(T); s.rd.cpp17 = True
+            for g in sorted(gone, reverse=True):
+                old = s.it[g].a; new = s.after(g)
+                if new != old and not any(b.a == old for q_, b in enumerate(s.it) if q_ != g):
+                    for z in s.it:
+                        if z.t == old: z.t = new
+                del s.it[g]
+            u.a = x.a; del s.it[k:j]; s.rd.slots.pop(T, None); s.rd.lea.discard(T)
+            if r is not None: s.rd.slots.pop(r, None)
+            if fl:
+                F = [(i, w) for i, z in enumerate(s.it) if z.n is not None for w in walk(z.n) if w.op == 'sl' and w.d == fl[0]]
+                if len(F) == 1 and s.it[F[0][0]].k == 'S' and s.it[F[0][0]].n.op == '=' and s.it[F[0][0]].n.a[1].op == 'c' and F[0][0] + 1 < len(s.it): g = F[0][0]; s.it[g+1].a = s.it[g].a; del s.it[g]; s.rd.slots.pop(fl[0], None)
+            k = min(k, len(s.it))
+        s.index(); s.count()
     def temps(s):
         """g(T(6)): a class made from a constant by reference: the constant is put away first, and the object's constructor runs inside the expression"""
         s.count(); tg = {y.t for y in s.it if y.t is not None}; cnt = {}
@@ -723,7 +821,7 @@ class Flow:
                 if x.k != 'S' or x.n.op != '=': continue
                 v = slot_of(x.n.a[0])
                 if v is None or v in s.addrs or v in s.nofold or len(s.loads.get(v, [])) != 1 or len(s.stores.get(v, [])) != 1: continue
-                if how == 'spill' and x.e not in s.rd.spill or how == 'force' and v not in s.force or how == 'inside' and v not in s.inside or how == 'twice' and (v not in s.rd.twice or not any(z.op == 'call' for z in walk(s.it[k+1].n or N('c', 1, d=0)))): continue
+                if how == 'spill' and x.e not in s.rd.spill or how in ('force', 'only') and v not in s.force or v in s.opt.get('keep', ()) or how == 'inside' and v not in s.inside or how == 'twice' and (v not in s.rd.twice or not any(z.op == 'call' for z in walk(s.it[k+1].n or N('c', 1, d=0)))): continue
                 if how == 'callee':
                     c = next((z for y in s.it[k+1:k+14] if y.n is not None for z in walk(y.n) if z.op == 'call' and (z.a[0] is s.loads[v][0] or z.a[0].op == 'ld' and (z.a[0].a[0] is s.loads[v][0] or z.a[0].a[0].op == 'at' and len(z.a[0].a[0].a) == 1 and z.a[0].a[0].a[0] is s.loads[v][0]))), None)
                     if c is None: continue
@@ -731,7 +829,7 @@ class Flow:
                 while j < len(s.it) and s.it[j].a not in tg:
                     y = s.it[j]
                     if y.n is not None and any(z is l for z in walk(y.n)): ok = True; break
-                    if not (how in ('all', 'callee', 'force') and y.k == 'S' and y.n.op == '=' and slot_of(y.n.a[0]) is not None and slot_of(y.n.a[0]) not in s.addrs and len(s.loads.get(slot_of(y.n.a[0]), [])) == 1): break
+                    if not (how in ('all', 'callee', 'force', 'only') and y.k == 'S' and y.n.op == '=' and slot_of(y.n.a[0]) is not None and slot_of(y.n.a[0]) not in s.addrs and len(s.loads.get(slot_of(y.n.a[0]), [])) == 1): break
                     j += 1
                 if not ok: continue
                 if x.n.a[1].op == 'c' and how == 'args': continue
@@ -740,7 +838,7 @@ class Flow:
                 if how == 'args' and not any(z.op == 'call' and any(w is l for w in z.a[1:]) for z in walk(s.it[j].n)): continue
                 if x.n.a[1].op == 'call' and x.n.a[1].x is None: x.n.a[1].x = l.sz
                 x.n.a[1].f = True
-                if how == 'force' and l.sz == 8 and not any(z.op == 'call' for z in walk(x.n.a[1])) and any(z.op == 'call' and any(w is l for w in z.a[2:]) for z in walk(s.it[j].n)): x.n.a[1] = N('tmp', 8, [x.n.a[1]])
+                if how == 'force' and l.sz == 8 and not s.opt.get('notmp') and not any(z.op == 'call' for z in walk(x.n.a[1])) and any(z.op == 'call' and any(w is l for w in z.a[2:]) for z in walk(s.it[j].n)): x.n.a[1] = N('tmp', 8, [x.n.a[1]])
                 if how == 'force' and x.n.a[1].op in ('+', 'call'): l = next((z for z in walk(s.it[j].n) if z.op == 'first' and z.a[0] is l), l)   # put away while the others were worked out: nothing says it was first
                 if s.it[j].n is l: s.it[j].n = x.n.a[1]
                 else: s.subst(s.it[j].n, l, x.n.a[1])
@@ -958,7 +1056,9 @@ class Flow:
         s.temps()
         if s.opt.get('rets', 1): s.rets()
         s.valcopies(); s.nested(); s.aggs(); s.vectors(); s.bases()
-        s.statics(); s.ends(); s.asserts(); s.ternaries(); s.reassert()
+        s.statics(); s.ends(); s.asserts()
+        if s.opt.get('objects', 1): s.returned(); s.objects(); s.returned()
+        s.ternaries(); s.reassert()
         if s.inside: s.folds('inside')
         s.force = set(); s.folds('callee')
         s.count()
@@ -982,7 +1082,7 @@ class Flow:
         if s.rd.spill: s.folds('spill'); s.ternaries()
         if s.rd.twice and s.opt.get('twice', 1): s.folds('twice')
         s.virtuals()
-        if s.opt.get('only'): s.force = set(s.opt['only']); s.folds('force'); s.ternaries()
+        if s.opt.get('only'): s.force = set(s.opt['only']); s.folds('only'); s.ternaries()
         s.count(); s.rd.foldable = sorted(v for v in s.stores if v not in s.addrs and len(s.stores[v]) == len(s.loads.get(v, [])) == 1 and v < s.rd.pb)
         if s.opt.get('fold'): s.folds(s.opt['fold']); s.ternaries()
         s.sides()
