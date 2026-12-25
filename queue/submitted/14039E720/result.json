@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014039E720",
+ "target": "UnitGetCenterRoom",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014039E720"
+ ],
+ "imports": {},
+ "source_sha256": "249ac1e091a0e1d2076ac2653b98624d730de135cf9249bc92737da6cb81510c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:03:06",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

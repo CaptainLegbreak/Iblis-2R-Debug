@@ -1,0 +1,26 @@
+// The code of 0x000000014040E490 with other addresses and constants; the names are placeholders.
+struct String_140BBDA90;
+struct Object_140387A00;
+struct Object_140387A00_1;
+struct Object_140387A00
+{
+    unsigned char n00;                      // 0x00
+    char _unk0x01[0x57];
+    int n58;                               // 0x58
+};
+struct Object_140387A00_1
+{
+    unsigned char n00;                      // 0x00
+    char _unk0x01[0x57];
+    int n58;                               // 0x58
+};
+
+void sub_0000000140387DE0(String_140BBDA90*, String_140BBDA90 const*);   // 0x0000000140387DE0
+
+// 0x0000000140387A00
+void* sub_0000000140387A00(Object_140387A00* pArg1, Object_140387A00_1* pArg2)
+{
+    sub_0000000140387DE0((String_140BBDA90*)(&pArg1->n00), (String_140BBDA90 const*)(&pArg2->n00));
+    pArg1->n58 = pArg2->n58;
+    return pArg1;
+}

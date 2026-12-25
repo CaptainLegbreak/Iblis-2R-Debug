@@ -1,0 +1,17 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+
+extern float g_000000014AF8A820;   // 0x000000014AF8A820
+extern float g_000000014AF8A824;   // 0x000000014AF8A824
+extern float g_000000014AF8A828;   // 0x000000014AF8A828
+extern float g_000000014AF8A82C;   // 0x000000014AF8A82C
+float sub_0000000141ABF530();   // 0x0000000141ABF530
+
+// 0x00000001402DFF00
+void sub_00000001402DFF00()
+{
+    g_000000014AF8A820 = sub_0000000141ABF530();
+    g_000000014AF8A824 = sub_0000000141ABF530();
+    g_000000014AF8A828 = sub_0000000141ABF530();
+    g_000000014AF8A82C = sub_0000000141ABF530();
+}
