@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000142EAE6D0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 13:08:58Z",
+ "batch": "2d-cx7a-20261225050858",
+ "size": 347,
+ "name": "AnimationTimelineAsset::Create",
+ "file": "Source/D2Render/animation_timeline_asset.cpp",
+ "via": "va"
+}
