@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140728460",
+ "target": "GetGroups",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140728460"
+ ],
+ "imports": {},
+ "source_sha256": "24d812a1650a9b26a4525fe5fdeac8a7df6d9399b7311e6dad75a268ec34b0b4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:44:46",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
