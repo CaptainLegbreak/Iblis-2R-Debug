@@ -3,7 +3,7 @@
 struct Object_1403B7FE0_1;
 struct Object_143CA3800;
 struct Object_143CA3800_1;
-struct Static_14B79CF68;
+struct sub_000000014B79CF68_Static;
 struct Object_143CA3800_1
 {
     unsigned char n00;                      // 0x00
@@ -13,10 +13,11 @@ struct Object_143CA3800
     char _unk0x00[0x10];
     unsigned char n10;                      // 0x10
 };
-struct Static_14B79CF68
+struct sub_000000014B79CF68_Static
 {
-    ~Static_14B79CF68();   // 0x0000000140587B00
-    Static_14B79CF68();   // 0x0000000141034B10
+    ~sub_000000014B79CF68_Static();   // 0x0000000140587B00
+    sub_000000014B79CF68_Static();   // 0x0000000141034B10
+    // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
     void* _unk0x00[3];
 };
 
@@ -33,7 +34,7 @@ void* sub_0000000143CA3800(Object_143CA3800* pArg1)
 {
     if (sub_00000001403C2DA0(&pArg1->n10))
         sub_0000000143CA3510(pArg1);
-    static Static_14B79CF68 s_t14B79CF68;
+    static sub_000000014B79CF68_Static s_t14B79CF68;
     Object_143CA3800_1 tLocal1 = {};
     unsigned char nLocal2 = tLocal1.n00;
     unsigned char nLocal3 = nLocal2;

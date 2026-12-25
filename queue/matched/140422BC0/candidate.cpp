@@ -2,11 +2,12 @@
 
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
-struct Static_149D3DCB0;
+struct sub_0000000149D3DCB0_Static;
 struct UNIT;
-struct Static_149D3DCB0
+struct sub_0000000149D3DCB0_Static
 {
-    Static_149D3DCB0(int);   // 0x00000001404268D0
+    sub_0000000149D3DCB0_Static(int);   // 0x00000001404268D0
+    // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
     void* _unk0x00[313];
 };
 
@@ -19,6 +20,6 @@ int PATH_GetPrecisionX(D2DynamicPathStrc const*);   // 0x0000000140A3EBF0
 // 0x0000000140422BC0
 void* sub_0000000140422BC0()
 {
-    static Static_149D3DCB0 s_t149D3DCB0(sub_000000014039CEC0(sub_0000000140367E00()) ? PATH_GetPrecisionX((D2DynamicPathStrc const*)UNITS_GetSeed(sub_000000014039CEC0(sub_0000000140367E00()))) : (int)sub_00000001404210A0(nullptr));
+    static sub_0000000149D3DCB0_Static s_t149D3DCB0(sub_000000014039CEC0(sub_0000000140367E00()) ? PATH_GetPrecisionX((D2DynamicPathStrc const*)UNITS_GetSeed(sub_000000014039CEC0(sub_0000000140367E00()))) : (int)sub_00000001404210A0(nullptr));
     return &s_t149D3DCB0;
 }

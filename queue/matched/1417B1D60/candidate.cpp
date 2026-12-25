@@ -30,7 +30,8 @@ struct Object_1417B1D60
 };
 
 extern char g_000000014ADD28F0[];   // 0x000000014ADD28F0
-void* Arg_140384160(void*, void*);   // 0x0000000140384160
+void* sub_0000000140384160_Arg(void*, void*);   // 0x0000000140384160
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 bool sub_00000001414991A0(D2AssertSite*, const char*, void* const&);   // 0x00000001414991A0
 bool sub_000000014149B1E0(void*, void*);   // 0x000000014149B1E0
 void* sub_00000001417B9FC0(void*);   // 0x00000001417B9FC0
@@ -41,7 +42,7 @@ void* sub_00000001417BD480(void*, void*, void*);   // 0x00000001417BD480
 void sub_00000001417B1D60(unsigned char* pArg1, void* pArg2)
 {
     Object_1417B1D60 tLocal1;
-    Arg_140384160(&tLocal1, pArg2);
+    sub_0000000140384160_Arg(&tLocal1, pArg2);
     Object_1417B1D60_1 tLocal2;
     sub_00000001417BD480(g_000000014ADD28F0, &tLocal2, &tLocal1);
     Object_1417B1D60_1* pLocal3 = &tLocal2;

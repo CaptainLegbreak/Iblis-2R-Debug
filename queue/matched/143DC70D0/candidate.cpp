@@ -24,7 +24,8 @@ void* sub_0000000140335370(void*);   // 0x0000000140335370
 void* sub_00000001403353E0(void*, void const*, unsigned long long);   // 0x00000001403353E0
 // iblis: differs the result is used here
 void FreeBuffer(Buffer&);   // 0x0000000140335510
-void* Arg_140384160(void*, void*);   // 0x0000000140384160
+void* sub_0000000140384160_Arg(void*, void*);   // 0x0000000140384160
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void sub_00000001408F9CA0(void*);   // 0x00000001408F9CA0
 void* sub_0000000140F44630(void*);   // 0x0000000140F44630
 void sub_0000000143C6ED70(void*, int, unsigned char);   // 0x0000000143C6ED70
@@ -43,7 +44,7 @@ void sub_0000000143DC70D0(void* pArg1)
     void* pLocal6 = sub_0000000140335370(&nLocal5);
     Object_143DC70D0 tLocal7;
     Object_143DC70D0* pLocal8 = &tLocal7;
-    void* pLocal9 = sub_0000000140F44630(Arg_140384160(pLocal8, pLocal4));
+    void* pLocal9 = sub_0000000140F44630(sub_0000000140384160_Arg(pLocal8, pLocal4));
     Buffer tLocal10;
     sub_00000001403353E0(&tLocal10, (void const*)pLocal9, (unsigned long long)pLocal6);
     sub_00000001408F9CA0(&tLocal10);
