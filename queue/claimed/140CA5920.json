@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140CA5920",
+ "chat": "2d-c104",
+ "contributor": "claude",
+ "claimed": "2026-12-25 13:53:58Z",
+ "batch": "2d-c104-20261225135358",
+ "size": 2154,
+ "name": "MONSTERSPAWN_SetupBossMods",
+ "file": "Source/D2Game/Monster/MonsterSpawn.cpp",
+ "via": "filter"
+}
