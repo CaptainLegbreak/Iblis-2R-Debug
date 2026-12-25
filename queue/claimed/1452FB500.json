@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001452FB500",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 12:02:51Z",
+ "batch": "2d-cx7a-20261225040251",
+ "size": 404,
+ "name": "sub_00000001452FB500",
+ "file": "Source/BlizzardLibs/lib/NetworkClient/src/chromium_websocket.cpp",
+ "via": "va"
+}
