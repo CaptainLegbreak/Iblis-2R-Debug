@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A6BD80",
+ "target": "INVENTORY_CanItemsBeExchanged",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A6BD80",
+  "0x0000000140A7BEA0",
+  "0x0000000140A7BEE0",
+  "0x0000000140A7D0A0",
+  "0x0000000140A7DBA0"
+ ],
+ "imports": {},
+ "source_sha256": "d1e63524bc528ccc39a92e9c003eec5a017d87b76c752f07a29addc00d90a131",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:17:15",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}
