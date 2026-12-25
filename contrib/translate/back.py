@@ -40,6 +40,7 @@ class Writer:
     def __init__(s, rd, tree, info, opt):
         s.rd, s.tree, s.info, s.opt = rd, tree, info, opt; s.B = rd.P.BASE; s.V = {}; s.S = {}; s.G = {}; s.aggt = {}; s.decl = {}; s.classes = {}; s.incl = set(); s.sized = set(); s.items_ = set(); s.structs = []; s.self = '%09X' % (rd.rva + s.B); s.rets = []; s.E8 = False; s.locals = {}; s.blobs = set(); s.members = {}; s.boxes = {}; s.boxof = {}; s.boxin = {}; s.empties = False; s.temp = False; s.failtext = s.verify = False; s.ctor = None; s.first = rd.items is not None and any(it.n is not None and it.n.op == 'zero' and it.n.d == 'member' for it in rd.items) and all(it.n is not None and it.n.op == 'ld' and it.n.a[0].op == 'sl' and it.n.a[0].d == rd.pb for it in rd.items if it.k == 'R' and (it.n is not None or it.t is None)); s.argsite = None; s.capture = False; s.values = set(); s.lines = []; s.statics = {}; s.sclass = {}; s.incmp = False; s.cpp17 = opt.get('std17') or rd.cpp17; s.assertmsg = {}
         s.tab = {}; s.tabat = {}; s.tabskip = set(); s.txt = {}
+        s.txtt = {}   # the type of a plain array with its values, char for a text
         if opt.get('table', 1): s.tables(tree)
         s.layout()
     # local arrays of structs with an initializer -----------------------------
@@ -64,6 +65,9 @@ class Writer:
                 b = target(T[j])
                 if b is None or b[0] < R[-1][0] + R[-1][1] or b[0] - R[-1][0] - R[-1][1] >= 8 or not only(b[0]) or len(U.get(b[0], ())) != 1: break
                 R.append(b); j += 1
+            if len(R) > 2 and all(b[0] == a[0] + i * a[1] and b[1:] == a[1:] for i, b in enumerate(R)) and all(x[1].a[1].op in ('c', 'fc') for x in T[k:k + len(R)]) and (len(R) * a[1] >= 8 or s.rd.cookie is not None):   # `unsigned char aBytes[8] = { 137, 80, ... };`
+                t = {1: 'unsigned char', 2: 'unsigned short', 4: 'float' if a[2] else 'int', 8: 'double' if a[2] else 'long long'}[a[1]]
+                s.txt[a[0]] = (len(R) * a[1], '{ %s }' % ', '.join(s.ex(x[1].a[1], t, 1) for x in T[k:k + len(R)])); s.txtt[a[0]] = t; s.tabat[id(T[k][1])] = a[0]; s.tabskip |= {id(x[1]) for x in T[k + 1:k + len(R)]}; k += len(R); continue
             O = [(o - a[0], z, f) for o, z, f in R]; best = None
             for P in range(8, 260, 4):
                 F = [x for x in O if x[0] < P]; n = len(O) // len(F)
@@ -171,7 +175,13 @@ class Writer:
             if r:
                 s.guarded = set()
                 s.laid = r[0]; R = r[1]
-                if rd.cookie is not None and not any(x[5] for x in R) and R[-1][2] > 8: R[-1] = R[-1][:5] + (1,)
+                if rd.cookie is not None and not any(x[5] for x in R) and (R[-1][2] > 8 or R[-1][2] > 4 and S[R[-1][0]].addr): R[-1] = R[-1][:5] + (1,)
+                if rd.cookie is not None:   # the cookie guards no plain variable: such a one belongs to the object in front of it
+                    Q = []
+                    for x in R:
+                        if x[5] and Q and Q[-1][5] == x[5] and x[1] == 1 and S[x[0]].z and not S[x[0]].addr and not S[x[0]].big and not S[x[0]].step: q = Q[-1]; z = S[x[0]].o + x[2] - S[q[0]].o; Q[-1] = (q[0], q[1] + 1, z, z, z, q[5])
+                        else: Q.append(tuple(x))
+                    R = Q
                 for i, k, z, lo, hi, g in R:
                     x = S[i]
                     if g: s.guarded.add(x.o)
@@ -179,10 +189,10 @@ class Writer:
                     if k == 1 and not x.big and not x.step and not x.z and z in (2, 4, 8) and x.o % z: z = frame.low(x.o)   # a variable stands on a multiple of its size
                     if g == 2 and not x.big and not any(y.z for y in S[i:i+k]): s.obj[x.o] = ('arr', z, x.step or 1); continue
                     if x.step and not x.z: s.obj[x.o] = ('arr', z, x.step)
-                    elif k == 1 and not x.big and (z == x.z or not x.z and z in (1, 2, 4, 8)): s.obj[x.o] = ('v', z)
+                    elif k == 1 and not x.big and (z == x.z or not x.z and z in (1, 2, 4, 8)) and not (g and z == 8 and not x.z): s.obj[x.o] = ('v', z)
                     else: s.obj[x.o] = ('st', z)
                 for o, (P, m, F, _) in s.tab.items(): s.obj = {k: v for k, v in s.obj.items() if not o <= k < o + P*m}; s.obj[o] = ('arr', P*m, P)
-                for o, (n_, _) in s.txt.items(): s.obj = {k: v for k, v in s.obj.items() if not o <= k < o + n_}; s.obj[o] = ('arr', n_, 1)
+                for o, (n_, _) in s.txt.items(): s.obj = {k: v for k, v in s.obj.items() if not o <= k < o + n_}; s.obj[o] = ('arr', n_, tsize(s.txtt.get(o, 'char')))
                 s.names = {}; return
         for o in loc:
             if L and o < L[-1][0] + L[-1][1]: continue
@@ -1302,7 +1312,7 @@ class Writer:
                 for l in x.split('\n'): r.append(l if l.startswith('#') else '    ' * (ind + c) + l)
             s.cur = here
             if k == 'e' and id(st[1]) in s.tabskip: continue
-            if k == 'e' and s.tabat.get(id(st[1])) in s.txt: key = ('v', s.tabat[id(st[1])]); s.ev(key, 8); s.arrt[key] = 'char'; r.append((ind, key, s.txt[key[1]][1]))
+            if k == 'e' and s.tabat.get(id(st[1])) in s.txt: key = ('v', s.tabat[id(st[1])]); s.ev(key, 8); s.arrt[key] = s.txtt.get(key[1], 'char'); r.append((ind, key, s.txt[key[1]][1]))
             elif k == 'e' and id(st[1]) in s.tabat: key, v = s.table(s.tabat[id(st[1])]); r.append((ind, key, v))
             elif k == 'e':
                 x = s.stmt(st[1])
@@ -1623,7 +1633,7 @@ class Writer:
         o = s.obj.get(key[1]); w = s.full(key)
         if key[1] in s.txt:
             if o[0] != 'arr': raise Bail('text used in parts')
-            return 'char %s[%d]' % (w, s.txt[key[1]][0])
+            t = s.txtt.get(key[1], 'char'); return '%s %s[%d]' % (t, w, s.txt[key[1]][0] // tsize(t))
         if o[0] == 'st': return '%s %s' % (s.struct(('loc', key[1])).name, w)
         if key[1] in s.tab: return '%s %s[%s]' % (s.tabtype(key[1])[0], w, s.tab[key[1]][1] if len(s.tab[key[1]][2]) == 1 and len(s.tab[key[1]][3]) < s.tab[key[1]][1] else '')
         if o[0] == 'arr': t = s.arrt.get(key, 'char'); return '%s %s[%d]' % (t, w, max(1, (o[1] if s.rd.cookie is not None or tsize(t) not in (1, 2) or not 4 < o[1] <= 16 else 4) // (tsize(t) or 1)))   # without a cookie: four bytes or fewer
