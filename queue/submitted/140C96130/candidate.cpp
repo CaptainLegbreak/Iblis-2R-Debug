@@ -1,0 +1,83 @@
+// iblis: std:c++17
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2Assert.h"
+
+// An assert whose text uses names this unit does not have: the text is given beside the condition.
+#define D2_ASSERT_TEXT(expr, text) \
+    ((void)((expr) || ([](...) -> bool { \
+        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
+        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+
+typedef void (*Fn_140C96130)(void*, void*, bool, int, int);
+struct D2EventTimerStrc;
+struct D2GameStrc;
+struct Object_140C96130;
+struct Object_140C96130
+{
+    char _unk0x00[0x1430];
+    D2EventTimerStrc* p1430;                // 0x1430
+};
+struct D2EventTimerStrc
+{
+    unsigned char n00;                      // 0x00
+    char _unk0x01[0x1];
+    unsigned short nFlags;                  // 0x02
+    int nUnitType;                          // 0x04
+    void* pUnit;                            // 0x08
+    char _unk0x10[0x8];
+    int an18[1];                            // 0x18
+    char _unk0x1C[0xC];
+    D2EventTimerStrc* pNextFreeEventTimer;  // 0x28
+    char _unk0x30[0x18];
+    Fn_140C96130 p48;                       // 0x48
+};
+struct D2GameStrc
+{
+    char _unk0x00[0x170];
+    int dwGameFrame;                        // 0x170
+};
+
+void sub_0000000140C957A0(D2GameStrc*, D2EventTimerStrc*);   // 0x0000000140C957A0
+void sub_0000000140E81050(void*, void*, int);   // 0x0000000140E81050
+
+// 0x0000000140C96130
+void sub_0000000140C96130(D2GameStrc* pArg1, Object_140C96130* pArg2, D2EventTimerStrc* pArg3, int nArg4)
+{
+    pArg2->p1430 = nullptr;
+    if (nArg4 != 0)
+    {
+        while (pArg3)
+        {
+            pArg2->p1430 = pArg3->pNextFreeEventTimer;
+            if (pArg3->nUnitType == pArg1->dwGameFrame)
+            {
+                pArg3->nFlags |= 1;
+#line 610 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
+                D2_ASSERT_TEXT(!(pArg3->nFlags & 2), "!(ptEvent->wFlags & EVENT_UNREGISTERED_FLAG)");
+                if (pArg3->p48)
+                    pArg3->p48(pArg1, pArg3->pUnit, *(bool*)&pArg3->n00, pArg3->an18[0], pArg3->an18[1]);
+                else
+                    sub_0000000140E81050(pArg1, pArg3->pUnit, pArg3->n00);
+                pArg3->nFlags &= -2;
+                sub_0000000140C957A0(pArg1, pArg3);
+            }
+            pArg3 = pArg2->p1430;
+        }
+        return;
+    }
+    while (pArg3)
+    {
+        pArg2->p1430 = pArg3->pNextFreeEventTimer;
+        pArg3->nFlags |= 1;
+#line 636 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
+        D2_ASSERT_TEXT(!(pArg3->nFlags & 2), "!(ptEvent->wFlags & EVENT_UNREGISTERED_FLAG)");
+        if (pArg3->p48)
+            pArg3->p48(pArg1, pArg3->pUnit, *(bool*)&pArg3->n00, pArg3->an18[0], pArg3->an18[1]);
+        else
+            sub_0000000140E81050(pArg1, pArg3->pUnit, pArg3->n00);
+        pArg3->nFlags &= -2;
+        if (pArg3->nFlags & 8)
+            sub_0000000140C957A0(pArg1, pArg3);
+        pArg3 = pArg2->p1430;
+    }
+}

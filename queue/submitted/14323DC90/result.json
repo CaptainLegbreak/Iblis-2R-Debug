@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014323DC90",
+ "target": "sub_000000014323DC90",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014323DC90"
+ ],
+ "imports": {},
+ "source_sha256": "cb32d675c59838c8cb2e3c15782525fedfb25f606e3220c70886b38c05e88268",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:48:57",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-lane12",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "sub_0000000143242F70: ours is 281 bytes, the original is 285 helper sub_000000014323D990: ours is 785 bytes, the original is 762",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14097F530: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: sub_0000000143242F70: ours is 281 bytes, the original is 285 helper sub_000000014323D990: ours is 785 bytes, the original is 762"
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 00:44:23Z",
+   "released": "2026-12-25 01:00:40Z",
+   "reason": "bytes equal on target; helper sub_143242F70 is 281 bytes vs 285 in the original, and helper sub_14323D990 is 785 bytes vs 762 in the original",
+   "compiles": 4,
+   "distance": 1004,
+   "last_problem": "sub_0000000143242F70: ours is 281 bytes, the original is 285"
+  }
+ ]
+}
