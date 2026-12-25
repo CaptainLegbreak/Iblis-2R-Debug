@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BC7330",
+ "target": "sub_0000000143BC7330",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC7330"
+ ],
+ "imports": {},
+ "source_sha256": "82184dc912cbe1c413b5b22678c0ba9608242f80a9f6ee91d07cade89fedde3c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 23:16:28",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 04:12:09Z",
+   "released": "2026-12-25 04:16:54Z",
+   "reason": "candidate starter empty (3 bytes) vs 40/41-byte original; body not built within the four-try limit.",
+   "compiles": 1,
+   "distance": 1037,
+   "last_problem": "sub_0000000143BC7330: ours is 3 bytes, the original is 40",
+   "best": true
+  }
+ ]
+}
