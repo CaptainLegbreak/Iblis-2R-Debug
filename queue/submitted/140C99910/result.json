@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C99910",
+ "target": "UnitGetClient",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C99910"
+ ],
+ "imports": {},
+ "source_sha256": "df7c1684ca28df13b63798edeb94e663092230fec0d0c9786350cd4e93b8d064",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:08:37",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

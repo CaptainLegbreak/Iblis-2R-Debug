@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A6B450",
+ "target": "INVENTORYHasItemTest",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A6B450",
+  "0x0000000140A7C4A0",
+  "0x0000000140A7F300"
+ ],
+ "imports": {},
+ "source_sha256": "100047fa6f97837be85af9c63d772ac95e59cef43344d2ecb1b6a4a075261fa9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:08:10",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

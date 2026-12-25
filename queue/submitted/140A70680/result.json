@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A70680",
+ "target": "INVENTORYGetLinkUnitId",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A70680",
+  "0x0000000140A7E180",
+  "0x0000000140A7F2C0"
+ ],
+ "imports": {},
+ "source_sha256": "80e7f4003092e6c9368757f4cade810fec2d1d45000261427c9ab8cdbf1ce90e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:08:17",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

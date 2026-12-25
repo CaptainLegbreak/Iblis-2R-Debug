@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A46920",
+ "target": "ITEMSGetMaxStack",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A46920",
+  "0x0000000140A63020",
+  "0x0000000140A641A0"
+ ],
+ "imports": {},
+ "source_sha256": "58b3066747b98fcc950ef80702b23e3345bf1917759a16d8e682b5490b7ba831",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:08:10",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

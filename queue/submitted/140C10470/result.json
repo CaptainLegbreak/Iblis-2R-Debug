@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C10470",
+ "target": "sITEMSIsDuplicatable",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C10470"
+ ],
+ "imports": {},
+ "source_sha256": "40ecaf222b9d4b315f4bf66c7887e3b6706347be88e3113c495065f487382baa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:08:29",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

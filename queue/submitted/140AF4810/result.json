@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140AF4810",
+ "target": "MissileLinkIsValid",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140AF4810"
+ ],
+ "imports": {},
+ "source_sha256": "fc81243f8ebe3f4aaa958b954b1b63698afa6c1a703edaadd1a27055ce89635f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:08:25",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E55430",
+ "target": "DataTablesGetNumMonEquip",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E55430"
+ ],
+ "imports": {},
+ "source_sha256": "d5a57d9ed1d21acc3882455b442c143dca9b6b776ce8c184941dd7a541b71232",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:08:44",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
