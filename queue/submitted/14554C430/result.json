@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014554C430",
+ "target": "classic::protocol::v1::network::SendUDPResponse::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014554C430",
+  "0x000000014554FDB0",
+  "0x0000000145550370",
+  "0x00000001455503F0",
+  "0x0000000145550890",
+  "0x0000000145550A70",
+  "0x0000000145550C30"
+ ],
+ "imports": {},
+ "source_sha256": "bdafed58ed9a13358245e1c8113b29105db8fec00d107f587e7458c2cb529ef3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:24:29",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

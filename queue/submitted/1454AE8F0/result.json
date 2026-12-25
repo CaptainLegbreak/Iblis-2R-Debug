@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001454AE8F0",
+ "target": "protobuf_AddDesc_rpc_5fexternal_2fv1_2fgem_5fticket_2eproto",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001454AE8F0"
+ ],
+ "imports": {},
+ "source_sha256": "a7361f281c30bcec6fd3c3dc80ef800ab4ebabf9ac1251b42e4c9092e44ef06a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:24:44",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

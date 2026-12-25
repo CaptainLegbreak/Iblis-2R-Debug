@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014554D690",
+ "target": "classic::protocol::v1::network::EchoServerListResponse::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145262D30",
+  "0x000000014554D690",
+  "0x000000014554FAE0",
+  "0x0000000145550330",
+  "0x0000000145550450",
+  "0x0000000145550710",
+  "0x0000000145550BF0"
+ ],
+ "imports": {},
+ "source_sha256": "2f95f711509f1f1d1e8f1a5dfdef6fe938cf28f5226578f253dc0342f53f4493",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:24:31",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

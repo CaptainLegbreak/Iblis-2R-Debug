@@ -1,0 +1,27 @@
+// iblis: std:c++17
+// classic::protocol::external::v1::cs_report::ReportSource_IsValid, as protoc writes it in cs_report.pb.cc.
+#define IBLIS_PLAIN
+#include "google/protobuf/stubs/common.h"
+#include "rpc_external/v1/cs_report.pb.h"
+#include <algorithm>
+#include "google/protobuf/stubs/once.h"
+#include "google/protobuf/io/coded_stream.h"
+#include "google/protobuf/wire_format_lite_inl.h"
+#include "google/protobuf/io/zero_copy_stream_impl_lite.h"
+#include "google/protobuf/generated_ltcg.h"
+
+// 0x00000001454B9450
+bool classic::protocol::external::v1::cs_report::ReportSource_IsValid(int value) {
+  switch(value) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+      return true;
+    default:
+      return false;
+  }
+}
