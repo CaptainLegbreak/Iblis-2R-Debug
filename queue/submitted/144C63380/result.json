@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C63380",
+ "target": "SendInvitationTarget::InitAsDefaultInstance",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144C63380"
+ ],
+ "imports": {},
+ "source_sha256": "bb22a6863a7e6fb7e94b213fdc9211955628c0c16c8f562ccdcd11ce164b9ac7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:41:59",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
