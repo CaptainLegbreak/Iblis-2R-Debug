@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001403B8CA0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 19:17:04Z",
+ "batch": "2d-cx7a-20261225111704",
+ "size": 2609,
+ "name": "ConsoleUpdateAndDraw",
+ "file": "Source/D2Client/Debug/DebugConsole.cpp",
+ "via": "va"
+}
