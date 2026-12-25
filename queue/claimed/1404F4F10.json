@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001404F4F10",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 21:36:50Z",
+ "batch": "2d-cx7a-20261225133650",
+ "size": 1064,
+ "name": "Handle_SCMD_WARP_XY",
+ "file": "Source/D2Client/Game/SCmd.cpp",
+ "via": "va"
+}
