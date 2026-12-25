@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E79780",
+ "target": "ITEMS_RollSuperiorItem",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E79780"
+ ],
+ "imports": {},
+ "source_sha256": "7c4d657eb3d609ed3fbc58393e1801cf1b03a055e46a3df3a2d32f4f3cad3d1c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:28:05",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

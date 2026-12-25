@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B2B240",
+ "target": "WaypointRecordTestFlag",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B2B240",
+  "0x0000000140B2BB50",
+  "0x0000000140B2BB90",
+  "0x0000000140B2BCD0"
+ ],
+ "imports": {},
+ "source_sha256": "04894b5e97910315559ff3266d32751f38de3788030021a79a2c0aa11ad21f35",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:27:57",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
