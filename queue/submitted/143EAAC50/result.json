@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143EAAC50",
+ "target": "D2CMPLoadProjectRecord",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143EAAC50",
+  "0x0000000143EAB520",
+  "0x0000000143EAB550",
+  "0x0000000143EAB590",
+  "0x0000000143EAB5D0"
+ ],
+ "imports": {},
+ "source_sha256": "2265b1b4e8f3465b15d03d161a766c050b329fca3e9d571821c85aa778171b3a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 10:27:18",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
