@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-25 17:32:40Z",
+  "reason": "contrib/translate: written: COMPILE_ERROR  error C2535: 'Object_140811630::Object_140811630(int)': member fun"
+ }
+]
