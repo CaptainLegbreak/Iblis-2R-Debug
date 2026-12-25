@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409F8660",
+ "target": "UNITS_FreeCollisionPath",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409F8660"
+ ],
+ "imports": {},
+ "source_sha256": "d989bc33a3976e611cd1030e412d592f260c36933b28d8783fc9564588e7955f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:52:48",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}
