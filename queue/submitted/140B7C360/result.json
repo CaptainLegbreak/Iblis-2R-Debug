@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B7C360",
+ "target": "PATH_IDAStar_GetNextNeighborIndex",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B7C360"
+ ],
+ "imports": {},
+ "source_sha256": "5a8df2256eb300c03c8adb13cd7a58d1571510f7ce87786514768e1a495f1f43",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:38:30",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
