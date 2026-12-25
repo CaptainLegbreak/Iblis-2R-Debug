@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001433C6FF0",
+ "target": "sub_00000001433C6FF0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001433C6F80",
+  "0x00000001433C6FF0",
+  "0x00000001433C7050"
+ ],
+ "imports": {},
+ "source_sha256": "cc779c2485991bff020be79c99b3b98866601cd4c60895b24218f79fd472977f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 16:41:41",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "VsscanfSL+0x19: sub_0000000140093340 has no address marker; the original uses 0x1404510c0. Declare it with a trailing \"// 0x00000001404510c0\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1409EDF60: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: VsscanfSL+0x19: sub_0000000140093340 has no address marker; the original uses 0x1404510c0. Declare it with a trailing \"// 0x00000001404510c0\""
+  }
+ ]
+}

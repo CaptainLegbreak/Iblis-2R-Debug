@@ -1,0 +1,75 @@
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_000000014169B820[];
+extern DefaultAllocator g_DefaultAllocator;
+extern IAllocator* g_pAllocator;
+
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
+struct InlineString16_14107D940
+{
+    char* pData;
+    unsigned long long nSize;
+    unsigned long long nCapacity;
+    char aBuffer[16];
+
+    InlineString16_14107D940();   // 0x0000000140339830
+};
+
+struct First_14107D940
+{
+    int nValue;
+    int _pad;
+    InlineString16_14107D940 tText;
+
+    First_14107D940();   // 0x0000000144A3F640
+};
+
+struct Array_14107D940
+{
+    void* pBegin;
+    void* pEnd;
+    void* pCapacity;
+
+    Array_14107D940();   // 0x0000000140335450
+};
+
+struct Record_14107D940
+{
+    First_14107D940 tZero;              // 0x00
+    InlineString16_14107D940 tSecond;   // 0x30
+    Array_14107D940 tItems;             // 0x58
+
+    void* operator new(unsigned long long nSize) noexcept;   // 0x00000001437D54F0
+};
+
+struct Owner_14107D940
+{
+    Record_14107D940* p;
+
+    explicit Owner_14107D940(Record_14107D940* pRecord);   // 0x0000000144892B60
+    ~Owner_14107D940();
+};
+
+// Makes a new empty record on the default allocator.
+// 0x00000001448A2010
+Owner_14107D940 sub_00000001448A2010()
+{
+    return Owner_14107D940(new Record_14107D940());
+}
