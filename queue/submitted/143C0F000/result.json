@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143C0F000",
+ "target": "Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails::SharedDtor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403357B0",
+  "0x0000000143C0F000"
+ ],
+ "imports": {},
+ "source_sha256": "fcf767dd3f38b13be21c0fd665ab9002f7694cbb7781368ece9af577ba322485",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:46:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

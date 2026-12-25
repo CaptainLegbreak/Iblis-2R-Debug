@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143C0CC40",
+ "target": "Blizzard::Telemetry::Fenway::Client::ItemChronicleAdded::ByteSize",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCBA60",
+  "0x0000000143BCDFA0",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BD40B0",
+  "0x0000000143BE5780",
+  "0x0000000143C0CC40",
+  "0x0000000143C0DA30",
+  "0x0000000143C0DA50",
+  "0x0000000143C0DA70",
+  "0x0000000143C0DAD0",
+  "0x0000000143C0DB20",
+  "0x0000000143C0DB70",
+  "0x0000000143C0DBC0",
+  "0x0000000143C0DE90",
+  "0x0000000143C0DEB0"
+ ],
+ "imports": {},
+ "source_sha256": "56287d920b33bc4c59bc7f13894100e8a2c59696d369f883ad26cc44290ddeea",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:46:36",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::friends::v2::client::FriendOfFriend::id: ours is 15 bytes, the original is 70",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141153C80: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::friends::v2::client::FriendOfFriend::id: ours is 15 bytes, the original is 70"
+  }
+ ]
+}
