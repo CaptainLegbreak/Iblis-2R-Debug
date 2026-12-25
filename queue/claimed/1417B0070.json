@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001417B0070",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 19:46:41Z",
+ "batch": "2d-cx7a-20261225114641",
+ "size": 661,
+ "name": "UnitDefinition::PostDeserializationInitialize",
+ "file": "Source/D2Entity/unit.cpp",
+ "via": "va"
+}
