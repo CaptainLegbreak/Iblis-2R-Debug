@@ -302,6 +302,17 @@ class Flow:
         """f(..., x) with x a struct passed by value: its copy is made among the arguments, after the ones to its right"""
         s.count(); tg = {y.t for y in s.it if y.t is not None}; k = 0; more = False
         def at_(x): return x.a[0].d if x.op == 'ao' and x.a[0].op == 'sl' else None
+        big = {y.n.a[0].a[0].d: y.n.a[2].d for y in s.it if y.k == 'S' and y.n.op == 'copy' and y.n.a[2].op == 'c' and y.n.a[0].op == 'ao' and y.n.a[0].a[0].op == 'sl'}; O = sorted(s.rd.all)
+        def raised(v):   # eight bytes lie free in front of it, or of what lies there without a gap: only a parameter's slot is moved up to a multiple of 16
+            while v % 16 == 0:
+                q = max((o for o in O if o < v), default=None)
+                if q is None: return False
+                e = q + big[q] if q in big else q + max(z for z, _ in s.rd.all[q]) if s.rd.all[q] and not any(h != 'load' and h != 'store' for _, h in s.rd.all[q]) else None
+                if e is None or q in big and q % 16: return False
+                if e + 7 & ~7 == v - 8 and e % 16 <= 8: return True
+                if q in big and e + 15 & ~15 == v: v = q
+                else: return False
+            return False
         R = set(); ins = False   # a static table's list is read as a whole later
         for y in s.it:
             ins = (ins or y.k == 'G') and y.k != 'H'
@@ -317,7 +328,7 @@ class Flow:
             if len(hit) != 1: continue
             p, i = hit[0]; q = min(w.q for w in walk(x.n))
             r = s.proto(p.a[0].d)[2] if z == 16 and s.proto and p.a[0].op == 'fn' else None   # the callee's verified prototype says it takes an __m128
-            if not any(w.op in ('ld', 'call') and w.q < q for w in walk(y.n)) and not (r and i <= len(r) and r[i-1] == '__m128') and not (p.a[0].op == 'fn' and (p.a[0].d, i) in s.bv and not (x.n.op == 'copy' and x.e in R)) and x.e not in s.rd.byv and not (x.n.op == 'copy' and (at_(x.n.a[1]) in s.handed or x.n.a[1].op == 'rcall' and x.n.a[1].d[2])) and not (x.n.op == 'copy' and x.n.a[1].op == 'call' and len(x.n.a[1].a) > 1 and x.n.a[1].a[1].op == 'ao' and x.n.a[1].a[1].a[0].op == 'sl' and s.opt.get('callcopy', 1)) and not (z == 16 and any(w.op == 'valcopy' and w.d == 16 for w in p.a[1:])) and not inner: continue
+            if not (x.n.op == 'copy' and 8 < z < 64 and s.opt.get('raised', 1) and x.e not in R and raised(v)) and not any(w.op in ('ld', 'call') and w.q < q for w in walk(y.n)) and not (r and i <= len(r) and r[i-1] == '__m128') and not (p.a[0].op == 'fn' and (p.a[0].d, i) in s.bv and not (x.n.op == 'copy' and x.e in R)) and x.e not in s.rd.byv and not (x.n.op == 'copy' and (at_(x.n.a[1]) in s.handed or x.n.a[1].op == 'rcall' and x.n.a[1].d[2])) and not (x.n.op == 'copy' and x.n.a[1].op == 'call' and len(x.n.a[1].a) > 1 and x.n.a[1].a[1].op == 'ao' and x.n.a[1].a[1].a[0].op == 'sl' and s.opt.get('callcopy', 1)) and not (z == 16 and any(w.op == 'valcopy' and w.d == 16 for w in p.a[1:])) and not inner: continue
             if sum(1 for it in s.it if it.n is not None for w in walk(it.n) if w.op in ('ao', 'sl') and (w.d if w.op == 'sl' else None) == v) != 2: continue
             if x.n.op == 'copy' and x.e in s.rd.byv and p.a[0].op == 'fn' and (p.a[0].d, i) not in s.bv: s.bv.add((p.a[0].d, i)); more = True
             if x.n.op == '=':
