@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001405FB9C0",
+ "chat": "2d-8osc",
+ "contributor": "8osc",
+ "claimed": "2026-12-25 11:31:31Z",
+ "batch": "2d-8osc-20261225033131",
+ "size": 113,
+ "name": "TEXT_FreeTextBox",
+ "file": "Source/D2Client/UI/text.cpp",
+ "via": "va"
+}
