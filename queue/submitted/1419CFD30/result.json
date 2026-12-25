@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001419CFD30",
+ "target": "ReadLocalContainers",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001419CFD30",
+  "0x00000001419D3CC0"
+ ],
+ "imports": {},
+ "source_sha256": "15e02ee6dcacce16113c18cb4857f0230a9f4f3a6ed201dba18a38cec0e2c13d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:26:02",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
