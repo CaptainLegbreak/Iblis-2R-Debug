@@ -459,7 +459,7 @@ class GetChannelResponse : public ::google::protobuf::Message {
   inline void clear_channel();
   static const int kChannelFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::Channel& channel() const;
-  inline ::bgs::protocol::channel::v2::Channel* mutable_channel();
+  ::bgs::protocol::channel::v2::Channel* mutable_channel();   // 0x0000000144C40C40
   inline ::bgs::protocol::channel::v2::Channel* release_channel();
   inline void set_allocated_channel(::bgs::protocol::channel::v2::Channel* channel);
 
@@ -921,7 +921,7 @@ class SubscribeResponse : public ::google::protobuf::Message {
   inline void clear_channel();
   static const int kChannelFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::Channel& channel() const;
-  inline ::bgs::protocol::channel::v2::Channel* mutable_channel();
+  ::bgs::protocol::channel::v2::Channel* mutable_channel();   // 0x0000000144C40CD0
   inline ::bgs::protocol::channel::v2::Channel* release_channel();
   inline void set_allocated_channel(::bgs::protocol::channel::v2::Channel* channel);
 
@@ -2740,7 +2740,7 @@ class GetJoinVoiceTokenResponse : public ::google::protobuf::Message {
   inline void clear_credentials();
   static const int kCredentialsFieldNumber = 2;
   inline const ::bgs::protocol::VoiceCredentials& credentials() const;
-  ::bgs::protocol::VoiceCredentials* mutable_credentials();
+  ::bgs::protocol::VoiceCredentials* mutable_credentials();   // 0x0000000144C41420
   inline ::bgs::protocol::VoiceCredentials* release_credentials();
   inline void set_allocated_credentials(::bgs::protocol::VoiceCredentials* credentials);
 
@@ -4474,12 +4474,14 @@ inline const ::bgs::protocol::channel::v2::Channel& GetChannelResponse::channel(
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.GetChannelResponse.channel)
   return channel_ != NULL ? *channel_ : *default_instance_->channel_;
 }
+#ifndef IBLIS_KEPT_GetChannelResponse_channel
 inline ::bgs::protocol::channel::v2::Channel* GetChannelResponse::mutable_channel() {
   set_has_channel();
   if (channel_ == NULL) channel_ = new ::bgs::protocol::channel::v2::Channel;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.GetChannelResponse.channel)
   return channel_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::Channel* GetChannelResponse::release_channel() {
   clear_has_channel();
   ::bgs::protocol::channel::v2::Channel* temp = channel_;
@@ -4867,12 +4869,14 @@ inline const ::bgs::protocol::channel::v2::Channel& SubscribeResponse::channel()
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.SubscribeResponse.channel)
   return channel_ != NULL ? *channel_ : *default_instance_->channel_;
 }
+#ifndef IBLIS_KEPT_SubscribeResponse_channel
 inline ::bgs::protocol::channel::v2::Channel* SubscribeResponse::mutable_channel() {
   set_has_channel();
   if (channel_ == NULL) channel_ = new ::bgs::protocol::channel::v2::Channel;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.SubscribeResponse.channel)
   return channel_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::Channel* SubscribeResponse::release_channel() {
   clear_has_channel();
   ::bgs::protocol::channel::v2::Channel* temp = channel_;

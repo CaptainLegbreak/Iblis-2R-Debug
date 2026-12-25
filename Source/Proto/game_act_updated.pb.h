@@ -206,7 +206,7 @@ class ActUpdated : public ::google::protobuf::Message {
   inline void clear_act_session_details();
   static const int kActSessionDetailsFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails& act_session_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails* mutable_act_session_details();
+  ::Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails* mutable_act_session_details();   // 0x00000001403980D0
   inline ::Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails* release_act_session_details();
   inline void set_allocated_act_session_details(::Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails* act_session_details);
 

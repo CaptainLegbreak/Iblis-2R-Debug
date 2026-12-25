@@ -599,7 +599,7 @@ class LimitedTimeEventModifier : public ::google::protobuf::Message {
   inline void clear_value_integer_param();
   static const int kValueIntegerParamFieldNumber = 3;
   inline const ::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam& value_integer_param() const;
-  inline ::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam* mutable_value_integer_param();
+  ::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam* mutable_value_integer_param();   // 0x0000000145688FD0
   inline ::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam* release_value_integer_param();
   inline void set_allocated_value_integer_param(::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam* value_integer_param);
 
@@ -857,6 +857,7 @@ inline const ::classic::protocol::common_client::v1::limited_time_event::Limited
   return has_value_integer_param() ? *value_.value_integer_param_
                       : ::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam::default_instance();
 }
+#ifndef IBLIS_KEPT_LimitedTimeEventModifier_value_integer_param
 inline ::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam* LimitedTimeEventModifier::mutable_value_integer_param() {
   if (!has_value_integer_param()) {
     clear_value();
@@ -865,6 +866,7 @@ inline ::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEv
   }
   return value_.value_integer_param_;
 }
+#endif
 inline ::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam* LimitedTimeEventModifier::release_value_integer_param() {
   if (has_value_integer_param()) {
     clear_has_value();

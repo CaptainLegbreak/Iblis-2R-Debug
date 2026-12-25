@@ -100,7 +100,7 @@ class D2RServiceDisconnect : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000143BE0130
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -166,12 +166,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& D2RServiceDisconne
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.D2RServiceDisconnect.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
+#ifndef IBLIS_KEPT_D2RServiceDisconnect_user_data
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* D2RServiceDisconnect::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.D2RServiceDisconnect.user_data)
   return user_data_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* D2RServiceDisconnect::release_user_data() {
   clear_has_user_data();
   ::Blizzard::Telemetry::Fenway::Client::UserData* temp = user_data_;

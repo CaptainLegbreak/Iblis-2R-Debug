@@ -427,7 +427,7 @@ class EmbedInfo : public ::google::protobuf::Message {
   inline void clear_thumbnail();
   static const int kThumbnailFieldNumber = 4;
   inline const ::bgs::protocol::EmbedImage& thumbnail() const;
-  ::bgs::protocol::EmbedImage* mutable_thumbnail();
+  ::bgs::protocol::EmbedImage* mutable_thumbnail();   // 0x0000000144EC5DC0
   inline ::bgs::protocol::EmbedImage* release_thumbnail();
   inline void set_allocated_thumbnail(::bgs::protocol::EmbedImage* thumbnail);
 
@@ -436,7 +436,7 @@ class EmbedInfo : public ::google::protobuf::Message {
   inline void clear_provider();
   static const int kProviderFieldNumber = 5;
   inline const ::bgs::protocol::Provider& provider() const;
-  ::bgs::protocol::Provider* mutable_provider();
+  ::bgs::protocol::Provider* mutable_provider();   // 0x0000000144EC5D30
   inline ::bgs::protocol::Provider* release_provider();
   inline void set_allocated_provider(::bgs::protocol::Provider* provider);
 
@@ -457,7 +457,7 @@ class EmbedInfo : public ::google::protobuf::Message {
   inline void clear_html();
   static const int kHtmlFieldNumber = 8;
   inline const ::bgs::protocol::EmbedHTML& html() const;
-  ::bgs::protocol::EmbedHTML* mutable_html();
+  ::bgs::protocol::EmbedHTML* mutable_html();   // 0x0000000144EC5B80
   inline ::bgs::protocol::EmbedHTML* release_html();
   inline void set_allocated_html(::bgs::protocol::EmbedHTML* html);
 

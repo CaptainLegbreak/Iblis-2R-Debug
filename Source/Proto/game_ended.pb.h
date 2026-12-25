@@ -187,7 +187,7 @@ class GameEnded : public ::google::protobuf::Message {
   inline void clear_game_session_details();
   static const int kGameSessionDetailsFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameEnded_GameSessionDetails& game_session_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::GameEnded_GameSessionDetails* mutable_game_session_details();
+  ::Blizzard::Telemetry::Fenway::Client::GameEnded_GameSessionDetails* mutable_game_session_details();   // 0x0000000143BEA950
   inline ::Blizzard::Telemetry::Fenway::Client::GameEnded_GameSessionDetails* release_game_session_details();
   inline void set_allocated_game_session_details(::Blizzard::Telemetry::Fenway::Client::GameEnded_GameSessionDetails* game_session_details);
 

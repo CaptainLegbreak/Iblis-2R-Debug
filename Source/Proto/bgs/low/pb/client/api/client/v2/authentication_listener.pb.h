@@ -110,7 +110,7 @@ class LogonCompleteNotification : public ::google::protobuf::Message {
   inline void clear_record();
   static const int kRecordFieldNumber = 2;
   inline const ::bgs::protocol::authentication::v2::client::LogonRecord& record() const;
-  ::bgs::protocol::authentication::v2::client::LogonRecord* mutable_record();
+  ::bgs::protocol::authentication::v2::client::LogonRecord* mutable_record();   // 0x0000000144E85C80
   inline ::bgs::protocol::authentication::v2::client::LogonRecord* release_record();
   inline void set_allocated_record(::bgs::protocol::authentication::v2::client::LogonRecord* record);
 
@@ -194,7 +194,7 @@ class LogonQueueUpdateNotification : public ::google::protobuf::Message {
   inline void clear_state();
   static const int kStateFieldNumber = 1;
   inline const ::bgs::protocol::authentication::v2::client::LogonQueueState& state() const;
-  ::bgs::protocol::authentication::v2::client::LogonQueueState* mutable_state();
+  ::bgs::protocol::authentication::v2::client::LogonQueueState* mutable_state();   // 0x0000000144E85DA0
   inline ::bgs::protocol::authentication::v2::client::LogonQueueState* release_state();
   inline void set_allocated_state(::bgs::protocol::authentication::v2::client::LogonQueueState* state);
 

@@ -512,7 +512,7 @@ class SessionId : public ::google::protobuf::Message {
   inline void clear_game_account();
   static const int kGameAccountFieldNumber = 2;
   inline const ::bgs::protocol::account::v2::GameAccountHandle& game_account() const;
-  inline ::bgs::protocol::account::v2::GameAccountHandle* mutable_game_account();
+  ::bgs::protocol::account::v2::GameAccountHandle* mutable_game_account();   // 0x0000000144A456A0
   inline ::bgs::protocol::account::v2::GameAccountHandle* release_game_account();
   inline void set_allocated_game_account(::bgs::protocol::account::v2::GameAccountHandle* game_account);
 
@@ -851,7 +851,7 @@ class SessionState : public ::google::protobuf::Message {
   inline void clear_session_id();
   static const int kSessionIdFieldNumber = 1;
   inline const ::bgs::protocol::session::v2::client::SessionId& session_id() const;
-  ::bgs::protocol::session::v2::client::SessionId* mutable_session_id();
+  ::bgs::protocol::session::v2::client::SessionId* mutable_session_id();   // 0x0000000144E63D50
   inline ::bgs::protocol::session::v2::client::SessionId* release_session_id();
   inline void set_allocated_session_id(::bgs::protocol::session::v2::client::SessionId* session_id);
 
@@ -867,7 +867,7 @@ class SessionState : public ::google::protobuf::Message {
   inline void clear_billing();
   static const int kBillingFieldNumber = 3;
   inline const ::bgs::protocol::session::v2::client::BillingState& billing() const;
-  ::bgs::protocol::session::v2::client::BillingState* mutable_billing();
+  ::bgs::protocol::session::v2::client::BillingState* mutable_billing();   // 0x0000000144E63840
   inline ::bgs::protocol::session::v2::client::BillingState* release_billing();
   inline void set_allocated_billing(::bgs::protocol::session::v2::client::BillingState* billing);
 
@@ -876,7 +876,7 @@ class SessionState : public ::google::protobuf::Message {
   inline void clear_constraint();
   static const int kConstraintFieldNumber = 4;
   inline const ::bgs::protocol::session::v2::client::SessionConstraint& constraint() const;
-  ::bgs::protocol::session::v2::client::SessionConstraint* mutable_constraint();
+  ::bgs::protocol::session::v2::client::SessionConstraint* mutable_constraint();   // 0x0000000144E63960
   inline ::bgs::protocol::session::v2::client::SessionConstraint* release_constraint();
   inline void set_allocated_constraint(::bgs::protocol::session::v2::client::SessionConstraint* constraint);
 
@@ -1982,12 +1982,14 @@ inline const ::bgs::protocol::account::v2::GameAccountHandle& SessionId::game_ac
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v2.client.SessionId.game_account)
   return game_account_ != NULL ? *game_account_ : *default_instance_->game_account_;
 }
+#ifndef IBLIS_KEPT_SessionId_game_account
 inline ::bgs::protocol::account::v2::GameAccountHandle* SessionId::mutable_game_account() {
   set_has_game_account();
   if (game_account_ == NULL) game_account_ = new ::bgs::protocol::account::v2::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v2.client.SessionId.game_account)
   return game_account_;
 }
+#endif
 inline ::bgs::protocol::account::v2::GameAccountHandle* SessionId::release_game_account() {
   clear_has_game_account();
   ::bgs::protocol::account::v2::GameAccountHandle* temp = game_account_;

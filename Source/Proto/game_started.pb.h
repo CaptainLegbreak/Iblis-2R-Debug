@@ -105,7 +105,7 @@ class GameStarted : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000143BED470
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -126,7 +126,7 @@ class GameStarted : public ::google::protobuf::Message {
   inline void clear_inventory_state();
   static const int kInventoryStateFieldNumber = 3;
   inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& inventory_state() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();
+  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x0000000143BED330
   inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* release_inventory_state();
   inline void set_allocated_inventory_state(::Blizzard::Telemetry::Fenway::Client::InventoryState* inventory_state);
 
@@ -135,7 +135,7 @@ class GameStarted : public ::google::protobuf::Message {
   inline void clear_skill_state();
   static const int kSkillStateFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& skill_state() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();
+  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000143BED3C0
   inline ::Blizzard::Telemetry::Fenway::Client::SkillState* release_skill_state();
   inline void set_allocated_skill_state(::Blizzard::Telemetry::Fenway::Client::SkillState* skill_state);
 
@@ -144,7 +144,7 @@ class GameStarted : public ::google::protobuf::Message {
   inline void clear_character_details();
   static const int kCharacterDetailsFieldNumber = 5;
   inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& character_details() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();
+  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x0000000143BED210
   inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* release_character_details();
   inline void set_allocated_character_details(::Blizzard::Telemetry::Fenway::Client::CharacterDetails* character_details);
 
@@ -153,7 +153,7 @@ class GameStarted : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 6;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000143BED2A0
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -212,12 +212,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& GameStarted::user_
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameStarted.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
+#ifndef IBLIS_KEPT_GameStarted_user_data
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* GameStarted::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GameStarted.user_data)
   return user_data_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* GameStarted::release_user_data() {
   clear_has_user_data();
   ::Blizzard::Telemetry::Fenway::Client::UserData* temp = user_data_;
@@ -283,12 +285,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& GameStarted:
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameStarted.inventory_state)
   return inventory_state_ != NULL ? *inventory_state_ : *default_instance_->inventory_state_;
 }
+#ifndef IBLIS_KEPT_GameStarted_inventory_state
 inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* GameStarted::mutable_inventory_state() {
   set_has_inventory_state();
   if (inventory_state_ == NULL) inventory_state_ = new ::Blizzard::Telemetry::Fenway::Client::InventoryState;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GameStarted.inventory_state)
   return inventory_state_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* GameStarted::release_inventory_state() {
   clear_has_inventory_state();
   ::Blizzard::Telemetry::Fenway::Client::InventoryState* temp = inventory_state_;
@@ -324,12 +328,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& GameStarted::ski
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameStarted.skill_state)
   return skill_state_ != NULL ? *skill_state_ : *default_instance_->skill_state_;
 }
+#ifndef IBLIS_KEPT_GameStarted_skill_state
 inline ::Blizzard::Telemetry::Fenway::Client::SkillState* GameStarted::mutable_skill_state() {
   set_has_skill_state();
   if (skill_state_ == NULL) skill_state_ = new ::Blizzard::Telemetry::Fenway::Client::SkillState;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GameStarted.skill_state)
   return skill_state_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::SkillState* GameStarted::release_skill_state() {
   clear_has_skill_state();
   ::Blizzard::Telemetry::Fenway::Client::SkillState* temp = skill_state_;
@@ -365,12 +371,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& GameStarte
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameStarted.character_details)
   return character_details_ != NULL ? *character_details_ : *default_instance_->character_details_;
 }
+#ifndef IBLIS_KEPT_GameStarted_character_details
 inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* GameStarted::mutable_character_details() {
   set_has_character_details();
   if (character_details_ == NULL) character_details_ = new ::Blizzard::Telemetry::Fenway::Client::CharacterDetails;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GameStarted.character_details)
   return character_details_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* GameStarted::release_character_details() {
   clear_has_character_details();
   ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* temp = character_details_;
@@ -406,12 +414,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& GameStarted::ga
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameStarted.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
+#ifndef IBLIS_KEPT_GameStarted_game_context
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* GameStarted::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GameStarted.game_context)
   return game_context_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* GameStarted::release_game_context() {
   clear_has_game_context();
   ::Blizzard::Telemetry::Fenway::Client::GameContext* temp = game_context_;

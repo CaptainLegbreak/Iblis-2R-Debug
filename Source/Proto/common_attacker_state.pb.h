@@ -473,7 +473,7 @@ class AttackerState : public ::google::protobuf::Message {
   inline void clear_unique_bonuses();
   static const int kUniqueBonusesFieldNumber = 8;
   inline const ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState& unique_bonuses() const;
-  ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState* mutable_unique_bonuses();
+  ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState* mutable_unique_bonuses();   // 0x0000000143C51710
   inline ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState* release_unique_bonuses();
   inline void set_allocated_unique_bonuses(::Blizzard::Telemetry::Fenway::Client::UniqueBonusState* unique_bonuses);
 

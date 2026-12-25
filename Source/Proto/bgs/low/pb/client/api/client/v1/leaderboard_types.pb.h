@@ -196,7 +196,7 @@ class Rank : public ::google::protobuf::Message {
   inline void clear_user();
   static const int kUserFieldNumber = 1;
   inline const ::bgs::protocol::account::v2::Identity& user() const;
-  ::bgs::protocol::account::v2::Identity* mutable_user();
+  ::bgs::protocol::account::v2::Identity* mutable_user();   // 0x0000000144C91C70
   inline ::bgs::protocol::account::v2::Identity* release_user();
   inline void set_allocated_user(::bgs::protocol::account::v2::Identity* user);
 
@@ -255,7 +255,7 @@ class Rank : public ::google::protobuf::Message {
   inline void clear_score();
   static const int kScoreFieldNumber = 7;
   inline const ::bgs::protocol::leaderboard::v1::client::Score& score() const;
-  ::bgs::protocol::leaderboard::v1::client::Score* mutable_score();
+  ::bgs::protocol::leaderboard::v1::client::Score* mutable_score();   // 0x0000000144C91B10
   inline ::bgs::protocol::leaderboard::v1::client::Score* release_score();
   inline void set_allocated_score(::bgs::protocol::leaderboard::v1::client::Score* score);
 

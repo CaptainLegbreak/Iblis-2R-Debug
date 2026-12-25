@@ -460,7 +460,7 @@ class SessionIdentifier : public ::google::protobuf::Message {
   inline void clear_game_account();
   static const int kGameAccountFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& game_account() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_game_account();
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_game_account();   // 0x0000000144EB6AE0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_game_account();
   inline void set_allocated_game_account(::bgs::protocol::account::v1::GameAccountHandle* game_account);
 
@@ -845,7 +845,7 @@ class IgrId : public ::google::protobuf::Message {
   inline void clear_game_account();
   static const int kGameAccountFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& game_account() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_game_account();
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_game_account();   // 0x0000000144EB6A40
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_game_account();
   inline void set_allocated_game_account(::bgs::protocol::account::v1::GameAccountHandle* game_account);
 
@@ -1451,12 +1451,14 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& SessionIdentifier:
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.SessionIdentifier.game_account)
   return game_account_ != NULL ? *game_account_ : *default_instance_->game_account_;
 }
+#ifndef IBLIS_KEPT_SessionIdentifier_game_account
 inline ::bgs::protocol::account::v1::GameAccountHandle* SessionIdentifier::mutable_game_account() {
   set_has_game_account();
   if (game_account_ == NULL) game_account_ = new ::bgs::protocol::account::v1::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.SessionIdentifier.game_account)
   return game_account_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* SessionIdentifier::release_game_account() {
   clear_has_game_account();
   ::bgs::protocol::account::v1::GameAccountHandle* temp = game_account_;
@@ -2033,6 +2035,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& IgrId::game_accoun
   return has_game_account() ? *type_.game_account_
                       : ::bgs::protocol::account::v1::GameAccountHandle::default_instance();
 }
+#ifndef IBLIS_KEPT_IgrId_game_account
 inline ::bgs::protocol::account::v1::GameAccountHandle* IgrId::mutable_game_account() {
   if (!has_game_account()) {
     clear_type();
@@ -2041,6 +2044,7 @@ inline ::bgs::protocol::account::v1::GameAccountHandle* IgrId::mutable_game_acco
   }
   return type_.game_account_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* IgrId::release_game_account() {
   if (has_game_account()) {
     clear_has_type();

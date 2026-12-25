@@ -105,7 +105,7 @@ class Whisper : public ::google::protobuf::Message {
   inline void clear_sender_id();
   static const int kSenderIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& sender_id() const;
-  ::bgs::protocol::account::v1::AccountId* mutable_sender_id();
+  ::bgs::protocol::account::v1::AccountId* mutable_sender_id();   // 0x0000000144C56790
   inline ::bgs::protocol::account::v1::AccountId* release_sender_id();
   inline void set_allocated_sender_id(::bgs::protocol::account::v1::AccountId* sender_id);
 
@@ -161,7 +161,7 @@ class Whisper : public ::google::protobuf::Message {
   inline void clear_message_id();
   static const int kMessageIdFieldNumber = 8;
   inline const ::bgs::protocol::MessageId& message_id() const;
-  ::bgs::protocol::MessageId* mutable_message_id();
+  ::bgs::protocol::MessageId* mutable_message_id();   // 0x0000000144C565E0
   inline ::bgs::protocol::MessageId* release_message_id();
   inline void set_allocated_message_id(::bgs::protocol::MessageId* message_id);
 
@@ -258,7 +258,7 @@ class WhisperView : public ::google::protobuf::Message {
   inline void clear_sender_id();
   static const int kSenderIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& sender_id() const;
-  ::bgs::protocol::account::v1::AccountId* mutable_sender_id();
+  ::bgs::protocol::account::v1::AccountId* mutable_sender_id();   // 0x0000000144C56820
   inline ::bgs::protocol::account::v1::AccountId* release_sender_id();
   inline void set_allocated_sender_id(::bgs::protocol::account::v1::AccountId* sender_id);
 
@@ -267,7 +267,7 @@ class WhisperView : public ::google::protobuf::Message {
   inline void clear_view_marker();
   static const int kViewMarkerFieldNumber = 2;
   inline const ::bgs::protocol::ViewMarker& view_marker() const;
-  ::bgs::protocol::ViewMarker* mutable_view_marker();
+  ::bgs::protocol::ViewMarker* mutable_view_marker();   // 0x0000000144C56910
   inline ::bgs::protocol::ViewMarker* release_view_marker();
   inline void set_allocated_view_marker(::bgs::protocol::ViewMarker* view_marker);
 
@@ -366,7 +366,7 @@ class SendOptions : public ::google::protobuf::Message {
   inline void clear_target_id();
   static const int kTargetIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& target_id() const;
-  ::bgs::protocol::account::v1::AccountId* mutable_target_id();
+  ::bgs::protocol::account::v1::AccountId* mutable_target_id();   // 0x0000000144989C10
   inline ::bgs::protocol::account::v1::AccountId* release_target_id();
   inline void set_allocated_target_id(::bgs::protocol::account::v1::AccountId* target_id);
 

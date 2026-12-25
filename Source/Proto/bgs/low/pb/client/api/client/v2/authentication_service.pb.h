@@ -142,7 +142,7 @@ class LogonRequest : public ::google::protobuf::Message {
   inline void clear_logon_options();
   static const int kLogonOptionsFieldNumber = 10;
   inline const ::bgs::protocol::authentication::v2::client::LogonOptions& logon_options() const;
-  ::bgs::protocol::authentication::v2::client::LogonOptions* mutable_logon_options();
+  ::bgs::protocol::authentication::v2::client::LogonOptions* mutable_logon_options();   // 0x0000000144A85BE0
   inline ::bgs::protocol::authentication::v2::client::LogonOptions* release_logon_options();
   inline void set_allocated_logon_options(::bgs::protocol::authentication::v2::client::LogonOptions* logon_options);
 

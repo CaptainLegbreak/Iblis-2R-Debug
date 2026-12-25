@@ -1186,7 +1186,7 @@ class GetSignedSessionStateRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& agent_id() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();   // 0x0000000144BF7520
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::GameAccountHandle* agent_id);
 
@@ -3798,12 +3798,14 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& GetSignedSessionSt
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.GetSignedSessionStateRequest.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
+#ifndef IBLIS_KEPT_GetSignedSessionStateRequest_agent_id
 inline ::bgs::protocol::account::v1::GameAccountHandle* GetSignedSessionStateRequest::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.GetSignedSessionStateRequest.agent_id)
   return agent_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* GetSignedSessionStateRequest::release_agent_id() {
   clear_has_agent_id();
   ::bgs::protocol::account::v1::GameAccountHandle* temp = agent_id_;

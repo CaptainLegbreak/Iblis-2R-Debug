@@ -102,7 +102,7 @@ class ItemPickedUp : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000143E80840
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -111,7 +111,7 @@ class ItemPickedUp : public ::google::protobuf::Message {
   inline void clear_item();
   static const int kItemFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::Item& item() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::Item* mutable_item();
+  ::Blizzard::Telemetry::Fenway::Client::Item* mutable_item();   // 0x0000000145824020
   inline ::Blizzard::Telemetry::Fenway::Client::Item* release_item();
   inline void set_allocated_item(::Blizzard::Telemetry::Fenway::Client::Item* item);
 
@@ -120,7 +120,7 @@ class ItemPickedUp : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 3;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000143E7F250
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -172,12 +172,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& ItemPickedUp::user
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ItemPickedUp.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
+#ifndef IBLIS_KEPT_ItemPickedUp_user_data
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* ItemPickedUp::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.ItemPickedUp.user_data)
   return user_data_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* ItemPickedUp::release_user_data() {
   clear_has_user_data();
   ::Blizzard::Telemetry::Fenway::Client::UserData* temp = user_data_;
@@ -213,12 +215,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::Item& ItemPickedUp::item() c
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ItemPickedUp.item)
   return item_ != NULL ? *item_ : *default_instance_->item_;
 }
+#ifndef IBLIS_KEPT_ItemPickedUp_item
 inline ::Blizzard::Telemetry::Fenway::Client::Item* ItemPickedUp::mutable_item() {
   set_has_item();
   if (item_ == NULL) item_ = new ::Blizzard::Telemetry::Fenway::Client::Item;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.ItemPickedUp.item)
   return item_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::Item* ItemPickedUp::release_item() {
   clear_has_item();
   ::Blizzard::Telemetry::Fenway::Client::Item* temp = item_;
@@ -254,12 +258,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& ItemPickedUp::g
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ItemPickedUp.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
+#ifndef IBLIS_KEPT_ItemPickedUp_game_context
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* ItemPickedUp::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.ItemPickedUp.game_context)
   return game_context_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* ItemPickedUp::release_game_context() {
   clear_has_game_context();
   ::Blizzard::Telemetry::Fenway::Client::GameContext* temp = game_context_;

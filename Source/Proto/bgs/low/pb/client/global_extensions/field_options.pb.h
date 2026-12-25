@@ -285,7 +285,7 @@ class FieldRestriction : public ::google::protobuf::Message {
   inline void clear_signed_();
   static const int kSignedFieldNumber = 1;
   inline const ::bgs::protocol::SignedFieldRestriction& signed_() const;
-  inline ::bgs::protocol::SignedFieldRestriction* mutable_signed_();
+  ::bgs::protocol::SignedFieldRestriction* mutable_signed_();   // 0x0000000144E971D0
   inline ::bgs::protocol::SignedFieldRestriction* release_signed_();
   inline void set_allocated_signed_(::bgs::protocol::SignedFieldRestriction* signed_);
 
@@ -294,7 +294,7 @@ class FieldRestriction : public ::google::protobuf::Message {
   inline void clear_unsigned_();
   static const int kUnsignedFieldNumber = 2;
   inline const ::bgs::protocol::UnsignedFieldRestriction& unsigned_() const;
-  inline ::bgs::protocol::UnsignedFieldRestriction* mutable_unsigned_();
+  ::bgs::protocol::UnsignedFieldRestriction* mutable_unsigned_();   // 0x0000000144E97690
   inline ::bgs::protocol::UnsignedFieldRestriction* release_unsigned_();
   inline void set_allocated_unsigned_(::bgs::protocol::UnsignedFieldRestriction* unsigned_);
 
@@ -303,7 +303,7 @@ class FieldRestriction : public ::google::protobuf::Message {
   inline void clear_float_();
   static const int kFloatFieldNumber = 3;
   inline const ::bgs::protocol::FloatFieldRestriction& float_() const;
-  inline ::bgs::protocol::FloatFieldRestriction* mutable_float_();
+  ::bgs::protocol::FloatFieldRestriction* mutable_float_();   // 0x0000000144E96D10
   inline ::bgs::protocol::FloatFieldRestriction* release_float_();
   inline void set_allocated_float_(::bgs::protocol::FloatFieldRestriction* float_);
 
@@ -312,7 +312,7 @@ class FieldRestriction : public ::google::protobuf::Message {
   inline void clear_string();
   static const int kStringFieldNumber = 4;
   inline const ::bgs::protocol::StringFieldRestriction& string() const;
-  inline ::bgs::protocol::StringFieldRestriction* mutable_string();
+  ::bgs::protocol::StringFieldRestriction* mutable_string();   // 0x0000000144E97430
   inline ::bgs::protocol::StringFieldRestriction* release_string();
   inline void set_allocated_string(::bgs::protocol::StringFieldRestriction* string);
 
@@ -321,7 +321,7 @@ class FieldRestriction : public ::google::protobuf::Message {
   inline void clear_repeated();
   static const int kRepeatedFieldNumber = 5;
   inline const ::bgs::protocol::RepeatedFieldRestriction& repeated() const;
-  inline ::bgs::protocol::RepeatedFieldRestriction* mutable_repeated();
+  ::bgs::protocol::RepeatedFieldRestriction* mutable_repeated();   // 0x0000000144E97130
   inline ::bgs::protocol::RepeatedFieldRestriction* release_repeated();
   inline void set_allocated_repeated(::bgs::protocol::RepeatedFieldRestriction* repeated);
 
@@ -330,7 +330,7 @@ class FieldRestriction : public ::google::protobuf::Message {
   inline void clear_message();
   static const int kMessageFieldNumber = 6;
   inline const ::bgs::protocol::MessageFieldRestriction& message() const;
-  inline ::bgs::protocol::MessageFieldRestriction* mutable_message();
+  ::bgs::protocol::MessageFieldRestriction* mutable_message();   // 0x0000000144E97000
   inline ::bgs::protocol::MessageFieldRestriction* release_message();
   inline void set_allocated_message(::bgs::protocol::MessageFieldRestriction* message);
 
@@ -339,7 +339,7 @@ class FieldRestriction : public ::google::protobuf::Message {
   inline void clear_entity_id();
   static const int kEntityIdFieldNumber = 7;
   inline const ::bgs::protocol::EntityIdRestriction& entity_id() const;
-  inline ::bgs::protocol::EntityIdRestriction* mutable_entity_id();
+  ::bgs::protocol::EntityIdRestriction* mutable_entity_id();   // 0x0000000144E96B70
   inline ::bgs::protocol::EntityIdRestriction* release_entity_id();
   inline void set_allocated_entity_id(::bgs::protocol::EntityIdRestriction* entity_id);
 
@@ -348,7 +348,7 @@ class FieldRestriction : public ::google::protobuf::Message {
   inline void clear_bytes();
   static const int kBytesFieldNumber = 8;
   inline const ::bgs::protocol::StringFieldRestriction& bytes() const;
-  inline ::bgs::protocol::StringFieldRestriction* mutable_bytes();
+  ::bgs::protocol::StringFieldRestriction* mutable_bytes();   // 0x0000000144E96A30
   inline ::bgs::protocol::StringFieldRestriction* release_bytes();
   inline void set_allocated_bytes(::bgs::protocol::StringFieldRestriction* bytes);
 
@@ -477,7 +477,7 @@ class RepeatedFieldRestriction : public ::google::protobuf::Message {
   inline void clear_signed_();
   static const int kSignedFieldNumber = 3;
   inline const ::bgs::protocol::SignedFieldRestriction& signed_() const;
-  inline ::bgs::protocol::SignedFieldRestriction* mutable_signed_();
+  ::bgs::protocol::SignedFieldRestriction* mutable_signed_();   // 0x0000000144E97270
   inline ::bgs::protocol::SignedFieldRestriction* release_signed_();
   inline void set_allocated_signed_(::bgs::protocol::SignedFieldRestriction* signed_);
 
@@ -486,7 +486,7 @@ class RepeatedFieldRestriction : public ::google::protobuf::Message {
   inline void clear_unsigned_();
   static const int kUnsignedFieldNumber = 4;
   inline const ::bgs::protocol::UnsignedFieldRestriction& unsigned_() const;
-  inline ::bgs::protocol::UnsignedFieldRestriction* mutable_unsigned_();
+  ::bgs::protocol::UnsignedFieldRestriction* mutable_unsigned_();   // 0x0000000144E97730
   inline ::bgs::protocol::UnsignedFieldRestriction* release_unsigned_();
   inline void set_allocated_unsigned_(::bgs::protocol::UnsignedFieldRestriction* unsigned_);
 
@@ -495,7 +495,7 @@ class RepeatedFieldRestriction : public ::google::protobuf::Message {
   inline void clear_float_();
   static const int kFloatFieldNumber = 5;
   inline const ::bgs::protocol::FloatFieldRestriction& float_() const;
-  inline ::bgs::protocol::FloatFieldRestriction* mutable_float_();
+  ::bgs::protocol::FloatFieldRestriction* mutable_float_();   // 0x0000000144E96DB0
   inline ::bgs::protocol::FloatFieldRestriction* release_float_();
   inline void set_allocated_float_(::bgs::protocol::FloatFieldRestriction* float_);
 
@@ -504,7 +504,7 @@ class RepeatedFieldRestriction : public ::google::protobuf::Message {
   inline void clear_string();
   static const int kStringFieldNumber = 6;
   inline const ::bgs::protocol::StringFieldRestriction& string() const;
-  inline ::bgs::protocol::StringFieldRestriction* mutable_string();
+  ::bgs::protocol::StringFieldRestriction* mutable_string();   // 0x0000000144E974D0
   inline ::bgs::protocol::StringFieldRestriction* release_string();
   inline void set_allocated_string(::bgs::protocol::StringFieldRestriction* string);
 
@@ -513,7 +513,7 @@ class RepeatedFieldRestriction : public ::google::protobuf::Message {
   inline void clear_entity_id();
   static const int kEntityIdFieldNumber = 7;
   inline const ::bgs::protocol::EntityIdRestriction& entity_id() const;
-  inline ::bgs::protocol::EntityIdRestriction* mutable_entity_id();
+  ::bgs::protocol::EntityIdRestriction* mutable_entity_id();   // 0x0000000144E96C10
   inline ::bgs::protocol::EntityIdRestriction* release_entity_id();
   inline void set_allocated_entity_id(::bgs::protocol::EntityIdRestriction* entity_id);
 
@@ -522,7 +522,7 @@ class RepeatedFieldRestriction : public ::google::protobuf::Message {
   inline void clear_bytes();
   static const int kBytesFieldNumber = 8;
   inline const ::bgs::protocol::StringFieldRestriction& bytes() const;
-  inline ::bgs::protocol::StringFieldRestriction* mutable_bytes();
+  ::bgs::protocol::StringFieldRestriction* mutable_bytes();   // 0x0000000144E96AD0
   inline ::bgs::protocol::StringFieldRestriction* release_bytes();
   inline void set_allocated_bytes(::bgs::protocol::StringFieldRestriction* bytes);
 
@@ -1353,6 +1353,7 @@ inline const ::bgs::protocol::SignedFieldRestriction& FieldRestriction::signed_(
   return has_signed_() ? *type_.signed__
                       : ::bgs::protocol::SignedFieldRestriction::default_instance();
 }
+#ifndef IBLIS_KEPT_FieldRestriction_signed_
 inline ::bgs::protocol::SignedFieldRestriction* FieldRestriction::mutable_signed_() {
   if (!has_signed_()) {
     clear_type();
@@ -1361,6 +1362,7 @@ inline ::bgs::protocol::SignedFieldRestriction* FieldRestriction::mutable_signed
   }
   return type_.signed__;
 }
+#endif
 inline ::bgs::protocol::SignedFieldRestriction* FieldRestriction::release_signed_() {
   if (has_signed_()) {
     clear_has_type();
@@ -1396,6 +1398,7 @@ inline const ::bgs::protocol::UnsignedFieldRestriction& FieldRestriction::unsign
   return has_unsigned_() ? *type_.unsigned__
                       : ::bgs::protocol::UnsignedFieldRestriction::default_instance();
 }
+#ifndef IBLIS_KEPT_FieldRestriction_unsigned_
 inline ::bgs::protocol::UnsignedFieldRestriction* FieldRestriction::mutable_unsigned_() {
   if (!has_unsigned_()) {
     clear_type();
@@ -1404,6 +1407,7 @@ inline ::bgs::protocol::UnsignedFieldRestriction* FieldRestriction::mutable_unsi
   }
   return type_.unsigned__;
 }
+#endif
 inline ::bgs::protocol::UnsignedFieldRestriction* FieldRestriction::release_unsigned_() {
   if (has_unsigned_()) {
     clear_has_type();
@@ -1439,6 +1443,7 @@ inline const ::bgs::protocol::FloatFieldRestriction& FieldRestriction::float_() 
   return has_float_() ? *type_.float__
                       : ::bgs::protocol::FloatFieldRestriction::default_instance();
 }
+#ifndef IBLIS_KEPT_FieldRestriction_float_
 inline ::bgs::protocol::FloatFieldRestriction* FieldRestriction::mutable_float_() {
   if (!has_float_()) {
     clear_type();
@@ -1447,6 +1452,7 @@ inline ::bgs::protocol::FloatFieldRestriction* FieldRestriction::mutable_float_(
   }
   return type_.float__;
 }
+#endif
 inline ::bgs::protocol::FloatFieldRestriction* FieldRestriction::release_float_() {
   if (has_float_()) {
     clear_has_type();
@@ -1482,6 +1488,7 @@ inline const ::bgs::protocol::StringFieldRestriction& FieldRestriction::string()
   return has_string() ? *type_.string_
                       : ::bgs::protocol::StringFieldRestriction::default_instance();
 }
+#ifndef IBLIS_KEPT_FieldRestriction_string
 inline ::bgs::protocol::StringFieldRestriction* FieldRestriction::mutable_string() {
   if (!has_string()) {
     clear_type();
@@ -1490,6 +1497,7 @@ inline ::bgs::protocol::StringFieldRestriction* FieldRestriction::mutable_string
   }
   return type_.string_;
 }
+#endif
 inline ::bgs::protocol::StringFieldRestriction* FieldRestriction::release_string() {
   if (has_string()) {
     clear_has_type();
@@ -1525,6 +1533,7 @@ inline const ::bgs::protocol::RepeatedFieldRestriction& FieldRestriction::repeat
   return has_repeated() ? *type_.repeated_
                       : ::bgs::protocol::RepeatedFieldRestriction::default_instance();
 }
+#ifndef IBLIS_KEPT_FieldRestriction_repeated
 inline ::bgs::protocol::RepeatedFieldRestriction* FieldRestriction::mutable_repeated() {
   if (!has_repeated()) {
     clear_type();
@@ -1533,6 +1542,7 @@ inline ::bgs::protocol::RepeatedFieldRestriction* FieldRestriction::mutable_repe
   }
   return type_.repeated_;
 }
+#endif
 inline ::bgs::protocol::RepeatedFieldRestriction* FieldRestriction::release_repeated() {
   if (has_repeated()) {
     clear_has_type();
@@ -1568,6 +1578,7 @@ inline const ::bgs::protocol::MessageFieldRestriction& FieldRestriction::message
   return has_message() ? *type_.message_
                       : ::bgs::protocol::MessageFieldRestriction::default_instance();
 }
+#ifndef IBLIS_KEPT_FieldRestriction_message
 inline ::bgs::protocol::MessageFieldRestriction* FieldRestriction::mutable_message() {
   if (!has_message()) {
     clear_type();
@@ -1576,6 +1587,7 @@ inline ::bgs::protocol::MessageFieldRestriction* FieldRestriction::mutable_messa
   }
   return type_.message_;
 }
+#endif
 inline ::bgs::protocol::MessageFieldRestriction* FieldRestriction::release_message() {
   if (has_message()) {
     clear_has_type();
@@ -1611,6 +1623,7 @@ inline const ::bgs::protocol::EntityIdRestriction& FieldRestriction::entity_id()
   return has_entity_id() ? *type_.entity_id_
                       : ::bgs::protocol::EntityIdRestriction::default_instance();
 }
+#ifndef IBLIS_KEPT_FieldRestriction_entity_id
 inline ::bgs::protocol::EntityIdRestriction* FieldRestriction::mutable_entity_id() {
   if (!has_entity_id()) {
     clear_type();
@@ -1619,6 +1632,7 @@ inline ::bgs::protocol::EntityIdRestriction* FieldRestriction::mutable_entity_id
   }
   return type_.entity_id_;
 }
+#endif
 inline ::bgs::protocol::EntityIdRestriction* FieldRestriction::release_entity_id() {
   if (has_entity_id()) {
     clear_has_type();
@@ -1654,6 +1668,7 @@ inline const ::bgs::protocol::StringFieldRestriction& FieldRestriction::bytes() 
   return has_bytes() ? *type_.bytes_
                       : ::bgs::protocol::StringFieldRestriction::default_instance();
 }
+#ifndef IBLIS_KEPT_FieldRestriction_bytes
 inline ::bgs::protocol::StringFieldRestriction* FieldRestriction::mutable_bytes() {
   if (!has_bytes()) {
     clear_type();
@@ -1662,6 +1677,7 @@ inline ::bgs::protocol::StringFieldRestriction* FieldRestriction::mutable_bytes(
   }
   return type_.bytes_;
 }
+#endif
 inline ::bgs::protocol::StringFieldRestriction* FieldRestriction::release_bytes() {
   if (has_bytes()) {
     clear_has_type();
@@ -1777,6 +1793,7 @@ inline const ::bgs::protocol::SignedFieldRestriction& RepeatedFieldRestriction::
   return has_signed_() ? *type_.signed__
                       : ::bgs::protocol::SignedFieldRestriction::default_instance();
 }
+#ifndef IBLIS_KEPT_RepeatedFieldRestriction_signed_
 inline ::bgs::protocol::SignedFieldRestriction* RepeatedFieldRestriction::mutable_signed_() {
   if (!has_signed_()) {
     clear_type();
@@ -1785,6 +1802,7 @@ inline ::bgs::protocol::SignedFieldRestriction* RepeatedFieldRestriction::mutabl
   }
   return type_.signed__;
 }
+#endif
 inline ::bgs::protocol::SignedFieldRestriction* RepeatedFieldRestriction::release_signed_() {
   if (has_signed_()) {
     clear_has_type();
@@ -1820,6 +1838,7 @@ inline const ::bgs::protocol::UnsignedFieldRestriction& RepeatedFieldRestriction
   return has_unsigned_() ? *type_.unsigned__
                       : ::bgs::protocol::UnsignedFieldRestriction::default_instance();
 }
+#ifndef IBLIS_KEPT_RepeatedFieldRestriction_unsigned_
 inline ::bgs::protocol::UnsignedFieldRestriction* RepeatedFieldRestriction::mutable_unsigned_() {
   if (!has_unsigned_()) {
     clear_type();
@@ -1828,6 +1847,7 @@ inline ::bgs::protocol::UnsignedFieldRestriction* RepeatedFieldRestriction::muta
   }
   return type_.unsigned__;
 }
+#endif
 inline ::bgs::protocol::UnsignedFieldRestriction* RepeatedFieldRestriction::release_unsigned_() {
   if (has_unsigned_()) {
     clear_has_type();
@@ -1863,6 +1883,7 @@ inline const ::bgs::protocol::FloatFieldRestriction& RepeatedFieldRestriction::f
   return has_float_() ? *type_.float__
                       : ::bgs::protocol::FloatFieldRestriction::default_instance();
 }
+#ifndef IBLIS_KEPT_RepeatedFieldRestriction_float_
 inline ::bgs::protocol::FloatFieldRestriction* RepeatedFieldRestriction::mutable_float_() {
   if (!has_float_()) {
     clear_type();
@@ -1871,6 +1892,7 @@ inline ::bgs::protocol::FloatFieldRestriction* RepeatedFieldRestriction::mutable
   }
   return type_.float__;
 }
+#endif
 inline ::bgs::protocol::FloatFieldRestriction* RepeatedFieldRestriction::release_float_() {
   if (has_float_()) {
     clear_has_type();
@@ -1906,6 +1928,7 @@ inline const ::bgs::protocol::StringFieldRestriction& RepeatedFieldRestriction::
   return has_string() ? *type_.string_
                       : ::bgs::protocol::StringFieldRestriction::default_instance();
 }
+#ifndef IBLIS_KEPT_RepeatedFieldRestriction_string
 inline ::bgs::protocol::StringFieldRestriction* RepeatedFieldRestriction::mutable_string() {
   if (!has_string()) {
     clear_type();
@@ -1914,6 +1937,7 @@ inline ::bgs::protocol::StringFieldRestriction* RepeatedFieldRestriction::mutabl
   }
   return type_.string_;
 }
+#endif
 inline ::bgs::protocol::StringFieldRestriction* RepeatedFieldRestriction::release_string() {
   if (has_string()) {
     clear_has_type();
@@ -1949,6 +1973,7 @@ inline const ::bgs::protocol::EntityIdRestriction& RepeatedFieldRestriction::ent
   return has_entity_id() ? *type_.entity_id_
                       : ::bgs::protocol::EntityIdRestriction::default_instance();
 }
+#ifndef IBLIS_KEPT_RepeatedFieldRestriction_entity_id
 inline ::bgs::protocol::EntityIdRestriction* RepeatedFieldRestriction::mutable_entity_id() {
   if (!has_entity_id()) {
     clear_type();
@@ -1957,6 +1982,7 @@ inline ::bgs::protocol::EntityIdRestriction* RepeatedFieldRestriction::mutable_e
   }
   return type_.entity_id_;
 }
+#endif
 inline ::bgs::protocol::EntityIdRestriction* RepeatedFieldRestriction::release_entity_id() {
   if (has_entity_id()) {
     clear_has_type();
@@ -1992,6 +2018,7 @@ inline const ::bgs::protocol::StringFieldRestriction& RepeatedFieldRestriction::
   return has_bytes() ? *type_.bytes_
                       : ::bgs::protocol::StringFieldRestriction::default_instance();
 }
+#ifndef IBLIS_KEPT_RepeatedFieldRestriction_bytes
 inline ::bgs::protocol::StringFieldRestriction* RepeatedFieldRestriction::mutable_bytes() {
   if (!has_bytes()) {
     clear_type();
@@ -2000,6 +2027,7 @@ inline ::bgs::protocol::StringFieldRestriction* RepeatedFieldRestriction::mutabl
   }
   return type_.bytes_;
 }
+#endif
 inline ::bgs::protocol::StringFieldRestriction* RepeatedFieldRestriction::release_bytes() {
   if (has_bytes()) {
     clear_has_type();

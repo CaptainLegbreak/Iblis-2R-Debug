@@ -266,7 +266,7 @@ class ListChannelsOptions : public ::google::protobuf::Message {
   inline void clear_attribute_filter();
   static const int kAttributeFilterFieldNumber = 7;
   inline const ::bgs::protocol::AttributeFilter& attribute_filter() const;
-  ::bgs::protocol::AttributeFilter* mutable_attribute_filter();
+  ::bgs::protocol::AttributeFilter* mutable_attribute_filter();   // 0x0000000144EA9FA0
   inline ::bgs::protocol::AttributeFilter* release_attribute_filter();
   inline void set_allocated_attribute_filter(::bgs::protocol::AttributeFilter* attribute_filter);
 
@@ -380,7 +380,7 @@ class ChannelDescription : public ::google::protobuf::Message {
   inline void clear_channel_id();
   static const int kChannelIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& channel_id() const;
-  ::bgs::protocol::EntityId* mutable_channel_id();
+  ::bgs::protocol::EntityId* mutable_channel_id();   // 0x0000000144EAA0C0
   inline ::bgs::protocol::EntityId* release_channel_id();
   inline void set_allocated_channel_id(::bgs::protocol::EntityId* channel_id);
 

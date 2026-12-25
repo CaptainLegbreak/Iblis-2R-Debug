@@ -206,7 +206,7 @@ class PlayerActivityChanged : public ::google::protobuf::Message {
   inline void clear_segment_details();
   static const int kSegmentDetailsFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged_SegmentDetails& segment_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged_SegmentDetails* mutable_segment_details();
+  ::Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged_SegmentDetails* mutable_segment_details();   // 0x00000001458317F0
   inline ::Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged_SegmentDetails* release_segment_details();
   inline void set_allocated_segment_details(::Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged_SegmentDetails* segment_details);
 

@@ -691,7 +691,7 @@ class GetAccountStateResponse : public ::google::protobuf::Message {
   inline void clear_state();
   static const int kStateFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountState& state() const;
-  inline ::bgs::protocol::account::v1::AccountState* mutable_state();
+  ::bgs::protocol::account::v1::AccountState* mutable_state();   // 0x0000000144D1B7F0
   inline ::bgs::protocol::account::v1::AccountState* release_state();
   inline void set_allocated_state(::bgs::protocol::account::v1::AccountState* state);
 
@@ -784,7 +784,7 @@ class GetSignedAccountStateRequest : public ::google::protobuf::Message {
   inline void clear_account();
   static const int kAccountFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& account() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_account();
+  ::bgs::protocol::account::v1::AccountId* mutable_account();   // 0x0000000144D1A8C0
   inline ::bgs::protocol::account::v1::AccountId* release_account();
   inline void set_allocated_account(::bgs::protocol::account::v1::AccountId* account);
 
@@ -1066,7 +1066,7 @@ class GetGameAccountStateResponse : public ::google::protobuf::Message {
   inline void clear_state();
   static const int kStateFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountState& state() const;
-  inline ::bgs::protocol::account::v1::GameAccountState* mutable_state();
+  ::bgs::protocol::account::v1::GameAccountState* mutable_state();   // 0x0000000144D1B880
   inline ::bgs::protocol::account::v1::GameAccountState* release_state();
   inline void set_allocated_state(::bgs::protocol::account::v1::GameAccountState* state);
 
@@ -3249,12 +3249,14 @@ inline const ::bgs::protocol::account::v1::AccountState& GetAccountStateResponse
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.GetAccountStateResponse.state)
   return state_ != NULL ? *state_ : *default_instance_->state_;
 }
+#ifndef IBLIS_KEPT_GetAccountStateResponse_state
 inline ::bgs::protocol::account::v1::AccountState* GetAccountStateResponse::mutable_state() {
   set_has_state();
   if (state_ == NULL) state_ = new ::bgs::protocol::account::v1::AccountState;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GetAccountStateResponse.state)
   return state_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountState* GetAccountStateResponse::release_state() {
   clear_has_state();
   ::bgs::protocol::account::v1::AccountState* temp = state_;
@@ -3337,12 +3339,14 @@ inline const ::bgs::protocol::account::v1::AccountId& GetSignedAccountStateReque
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.GetSignedAccountStateRequest.account)
   return account_ != NULL ? *account_ : *default_instance_->account_;
 }
+#ifndef IBLIS_KEPT_GetSignedAccountStateRequest_account
 inline ::bgs::protocol::account::v1::AccountId* GetSignedAccountStateRequest::mutable_account() {
   set_has_account();
   if (account_ == NULL) account_ = new ::bgs::protocol::account::v1::AccountId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GetSignedAccountStateRequest.account)
   return account_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountId* GetSignedAccountStateRequest::release_account() {
   clear_has_account();
   ::bgs::protocol::account::v1::AccountId* temp = account_;
@@ -3638,12 +3642,14 @@ inline const ::bgs::protocol::account::v1::GameAccountState& GetGameAccountState
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.GetGameAccountStateResponse.state)
   return state_ != NULL ? *state_ : *default_instance_->state_;
 }
+#ifndef IBLIS_KEPT_GetGameAccountStateResponse_state
 inline ::bgs::protocol::account::v1::GameAccountState* GetGameAccountStateResponse::mutable_state() {
   set_has_state();
   if (state_ == NULL) state_ = new ::bgs::protocol::account::v1::GameAccountState;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GetGameAccountStateResponse.state)
   return state_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountState* GetGameAccountStateResponse::release_state() {
   clear_has_state();
   ::bgs::protocol::account::v1::GameAccountState* temp = state_;

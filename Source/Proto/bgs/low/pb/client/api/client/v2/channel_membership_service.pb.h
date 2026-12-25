@@ -533,7 +533,7 @@ class ChannelAddedNotification : public ::google::protobuf::Message {
   inline void clear_membership();
   static const int kMembershipFieldNumber = 3;
   inline const ::bgs::protocol::channel::v2::ChannelDescription& membership() const;
-  inline ::bgs::protocol::channel::v2::ChannelDescription* mutable_membership();
+  ::bgs::protocol::channel::v2::ChannelDescription* mutable_membership();   // 0x0000000144C4FCC0
   inline ::bgs::protocol::channel::v2::ChannelDescription* release_membership();
   inline void set_allocated_membership(::bgs::protocol::channel::v2::ChannelDescription* membership);
 
@@ -1229,12 +1229,14 @@ inline const ::bgs::protocol::channel::v2::ChannelDescription& ChannelAddedNotif
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.membership.ChannelAddedNotification.membership)
   return membership_ != NULL ? *membership_ : *default_instance_->membership_;
 }
+#ifndef IBLIS_KEPT_ChannelAddedNotification_membership
 inline ::bgs::protocol::channel::v2::ChannelDescription* ChannelAddedNotification::mutable_membership() {
   set_has_membership();
   if (membership_ == NULL) membership_ = new ::bgs::protocol::channel::v2::ChannelDescription;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.membership.ChannelAddedNotification.membership)
   return membership_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::ChannelDescription* ChannelAddedNotification::release_membership() {
   clear_has_membership();
   ::bgs::protocol::channel::v2::ChannelDescription* temp = membership_;

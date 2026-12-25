@@ -102,7 +102,7 @@ class CharacterDeleted : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000143C1D370
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -111,7 +111,7 @@ class CharacterDeleted : public ::google::protobuf::Message {
   inline void clear_character_details();
   static const int kCharacterDetailsFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& character_details() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();
+  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x0000000140FA1B80
   inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* release_character_details();
   inline void set_allocated_character_details(::Blizzard::Telemetry::Fenway::Client::CharacterDetails* character_details);
 
@@ -120,7 +120,7 @@ class CharacterDeleted : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 3;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000140FA1CA0
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -192,12 +192,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& CharacterDeleted::
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.CharacterDeleted.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
+#ifndef IBLIS_KEPT_CharacterDeleted_user_data
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* CharacterDeleted::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.CharacterDeleted.user_data)
   return user_data_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* CharacterDeleted::release_user_data() {
   clear_has_user_data();
   ::Blizzard::Telemetry::Fenway::Client::UserData* temp = user_data_;
@@ -233,12 +235,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& CharacterD
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.CharacterDeleted.character_details)
   return character_details_ != NULL ? *character_details_ : *default_instance_->character_details_;
 }
+#ifndef IBLIS_KEPT_CharacterDeleted_character_details
 inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* CharacterDeleted::mutable_character_details() {
   set_has_character_details();
   if (character_details_ == NULL) character_details_ = new ::Blizzard::Telemetry::Fenway::Client::CharacterDetails;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.CharacterDeleted.character_details)
   return character_details_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* CharacterDeleted::release_character_details() {
   clear_has_character_details();
   ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* temp = character_details_;
@@ -274,12 +278,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& CharacterDelete
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.CharacterDeleted.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
+#ifndef IBLIS_KEPT_CharacterDeleted_game_context
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* CharacterDeleted::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.CharacterDeleted.game_context)
   return game_context_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* CharacterDeleted::release_game_context() {
   clear_has_game_context();
   ::Blizzard::Telemetry::Fenway::Client::GameContext* temp = game_context_;

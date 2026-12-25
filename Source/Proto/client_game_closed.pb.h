@@ -218,7 +218,7 @@ class GameClientClosed : public ::google::protobuf::Message {
   inline void clear_closing_context();
   static const int kClosingContextFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext& closing_context() const;
-  ::Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext* mutable_closing_context();
+  ::Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext* mutable_closing_context();   // 0x0000000143BCEDB0
   inline ::Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext* release_closing_context();
   inline void set_allocated_closing_context(::Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext* closing_context);
 

@@ -197,7 +197,7 @@ class Variant : public ::google::protobuf::Message {
   inline void clear_entity_id_value();
   static const int kEntityIdValueFieldNumber = 10;
   inline const ::bgs::protocol::EntityId& entity_id_value() const;
-  ::bgs::protocol::EntityId* mutable_entity_id_value();
+  ::bgs::protocol::EntityId* mutable_entity_id_value();   // 0x0000000144AA4520
   inline ::bgs::protocol::EntityId* release_entity_id_value();
   inline void set_allocated_entity_id_value(::bgs::protocol::EntityId* entity_id_value);
 
@@ -314,7 +314,7 @@ class Attribute : public ::google::protobuf::Message {
   inline void clear_value();
   static const int kValueFieldNumber = 2;
   inline const ::bgs::protocol::Variant& value() const;
-  inline ::bgs::protocol::Variant* mutable_value();
+  ::bgs::protocol::Variant* mutable_value();   // 0x0000000144AA4760
   inline ::bgs::protocol::Variant* release_value();
   inline void set_allocated_value(::bgs::protocol::Variant* value);
 
@@ -1006,12 +1006,14 @@ inline const ::bgs::protocol::Variant& Attribute::value() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.Attribute.value)
   return value_ != NULL ? *value_ : *default_instance_->value_;
 }
+#ifndef IBLIS_KEPT_Attribute_value
 inline ::bgs::protocol::Variant* Attribute::mutable_value() {
   set_has_value();
   if (value_ == NULL) value_ = new ::bgs::protocol::Variant;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.Attribute.value)
   return value_;
 }
+#endif
 inline ::bgs::protocol::Variant* Attribute::release_value() {
   clear_has_value();
   ::bgs::protocol::Variant* temp = value_;

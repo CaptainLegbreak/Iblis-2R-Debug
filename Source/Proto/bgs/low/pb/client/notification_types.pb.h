@@ -105,7 +105,7 @@ class Target : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::notification::v1::TargetIdentity& identity() const;
-  ::bgs::protocol::notification::v1::TargetIdentity* mutable_identity();
+  ::bgs::protocol::notification::v1::TargetIdentity* mutable_identity();   // 0x00000001449539F0
   inline ::bgs::protocol::notification::v1::TargetIdentity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::notification::v1::TargetIdentity* identity);
 
@@ -201,7 +201,7 @@ class TargetIdentity : public ::google::protobuf::Message {
   inline void clear_account();
   static const int kAccountFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& account() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_account();
+  ::bgs::protocol::account::v1::AccountId* mutable_account();   // 0x0000000144953890
   inline ::bgs::protocol::account::v1::AccountId* release_account();
   inline void set_allocated_account(::bgs::protocol::account::v1::AccountId* account);
 
@@ -210,7 +210,7 @@ class TargetIdentity : public ::google::protobuf::Message {
   inline void clear_game_account();
   static const int kGameAccountFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& game_account() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_game_account();
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_game_account();   // 0x0000000144953960
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_game_account();
   inline void set_allocated_game_account(::bgs::protocol::account::v1::GameAccountHandle* game_account);
 
@@ -398,7 +398,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_sender_id();
   static const int kSenderIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& sender_id() const;
-  ::bgs::protocol::EntityId* mutable_sender_id();
+  ::bgs::protocol::EntityId* mutable_sender_id();   // 0x0000000144953BA0
   inline ::bgs::protocol::EntityId* release_sender_id();
   inline void set_allocated_sender_id(::bgs::protocol::EntityId* sender_id);
 
@@ -407,7 +407,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_target_id();
   static const int kTargetIdFieldNumber = 2;
   inline const ::bgs::protocol::EntityId& target_id() const;
-  ::bgs::protocol::EntityId* mutable_target_id();
+  ::bgs::protocol::EntityId* mutable_target_id();   // 0x0000000144953E70
   inline ::bgs::protocol::EntityId* release_target_id();
   inline void set_allocated_target_id(::bgs::protocol::EntityId* target_id);
 
@@ -440,7 +440,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_sender_account_id();
   static const int kSenderAccountIdFieldNumber = 5;
   inline const ::bgs::protocol::EntityId& sender_account_id() const;
-  ::bgs::protocol::EntityId* mutable_sender_account_id();
+  ::bgs::protocol::EntityId* mutable_sender_account_id();   // 0x0000000144DA3E10
   inline ::bgs::protocol::EntityId* release_sender_account_id();
   inline void set_allocated_sender_account_id(::bgs::protocol::EntityId* sender_account_id);
 
@@ -449,7 +449,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_target_account_id();
   static const int kTargetAccountIdFieldNumber = 6;
   inline const ::bgs::protocol::EntityId& target_account_id() const;
-  ::bgs::protocol::EntityId* mutable_target_account_id();
+  ::bgs::protocol::EntityId* mutable_target_account_id();   // 0x0000000144953DE0
   inline ::bgs::protocol::EntityId* release_target_account_id();
   inline void set_allocated_target_account_id(::bgs::protocol::EntityId* target_account_id);
 
@@ -673,12 +673,14 @@ inline const ::bgs::protocol::account::v1::AccountId& TargetIdentity::account() 
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v1.TargetIdentity.account)
   return account_ != NULL ? *account_ : *default_instance_->account_;
 }
+#ifndef IBLIS_KEPT_TargetIdentity_account
 inline ::bgs::protocol::account::v1::AccountId* TargetIdentity::mutable_account() {
   set_has_account();
   if (account_ == NULL) account_ = new ::bgs::protocol::account::v1::AccountId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v1.TargetIdentity.account)
   return account_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountId* TargetIdentity::release_account() {
   clear_has_account();
   ::bgs::protocol::account::v1::AccountId* temp = account_;
@@ -714,12 +716,14 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& TargetIdentity::ga
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v1.TargetIdentity.game_account)
   return game_account_ != NULL ? *game_account_ : *default_instance_->game_account_;
 }
+#ifndef IBLIS_KEPT_TargetIdentity_game_account
 inline ::bgs::protocol::account::v1::GameAccountHandle* TargetIdentity::mutable_game_account() {
   set_has_game_account();
   if (game_account_ == NULL) game_account_ = new ::bgs::protocol::account::v1::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v1.TargetIdentity.game_account)
   return game_account_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* TargetIdentity::release_game_account() {
   clear_has_game_account();
   ::bgs::protocol::account::v1::GameAccountHandle* temp = game_account_;

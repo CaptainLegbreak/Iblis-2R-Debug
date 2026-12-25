@@ -176,7 +176,7 @@ class SubscribeResponse : public ::google::protobuf::Message {
   inline void clear_state();
   static const int kStateFieldNumber = 1;
   inline const ::bgs::protocol::recent_players::v1::client::RecentPlayersState& state() const;
-  inline ::bgs::protocol::recent_players::v1::client::RecentPlayersState* mutable_state();
+  ::bgs::protocol::recent_players::v1::client::RecentPlayersState* mutable_state();   // 0x0000000144E140E0
   inline ::bgs::protocol::recent_players::v1::client::RecentPlayersState* release_state();
   inline void set_allocated_state(::bgs::protocol::recent_players::v1::client::RecentPlayersState* state);
 
@@ -395,7 +395,7 @@ class GetStateResponse : public ::google::protobuf::Message {
   inline void clear_state();
   static const int kStateFieldNumber = 1;
   inline const ::bgs::protocol::recent_players::v1::client::RecentPlayersState& state() const;
-  inline ::bgs::protocol::recent_players::v1::client::RecentPlayersState* mutable_state();
+  ::bgs::protocol::recent_players::v1::client::RecentPlayersState* mutable_state();   // 0x0000000144E14050
   inline ::bgs::protocol::recent_players::v1::client::RecentPlayersState* release_state();
   inline void set_allocated_state(::bgs::protocol::recent_players::v1::client::RecentPlayersState* state);
 
@@ -607,12 +607,14 @@ inline const ::bgs::protocol::recent_players::v1::client::RecentPlayersState& Su
   // @@protoc_insertion_point(field_get:bgs.protocol.recent_players.v1.client.SubscribeResponse.state)
   return state_ != NULL ? *state_ : *default_instance_->state_;
 }
+#ifndef IBLIS_KEPT_SubscribeResponse_state
 inline ::bgs::protocol::recent_players::v1::client::RecentPlayersState* SubscribeResponse::mutable_state() {
   set_has_state();
   if (state_ == NULL) state_ = new ::bgs::protocol::recent_players::v1::client::RecentPlayersState;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.recent_players.v1.client.SubscribeResponse.state)
   return state_;
 }
+#endif
 inline ::bgs::protocol::recent_players::v1::client::RecentPlayersState* SubscribeResponse::release_state() {
   clear_has_state();
   ::bgs::protocol::recent_players::v1::client::RecentPlayersState* temp = state_;
@@ -660,12 +662,14 @@ inline const ::bgs::protocol::recent_players::v1::client::RecentPlayersState& Ge
   // @@protoc_insertion_point(field_get:bgs.protocol.recent_players.v1.client.GetStateResponse.state)
   return state_ != NULL ? *state_ : *default_instance_->state_;
 }
+#ifndef IBLIS_KEPT_GetStateResponse_state
 inline ::bgs::protocol::recent_players::v1::client::RecentPlayersState* GetStateResponse::mutable_state() {
   set_has_state();
   if (state_ == NULL) state_ = new ::bgs::protocol::recent_players::v1::client::RecentPlayersState;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.recent_players.v1.client.GetStateResponse.state)
   return state_;
 }
+#endif
 inline ::bgs::protocol::recent_players::v1::client::RecentPlayersState* GetStateResponse::release_state() {
   clear_has_state();
   ::bgs::protocol::recent_players::v1::client::RecentPlayersState* temp = state_;

@@ -102,7 +102,7 @@ class ItemRepaired : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000143C084A0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -111,7 +111,7 @@ class ItemRepaired : public ::google::protobuf::Message {
   inline void clear_item_details();
   static const int kItemDetailsFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::ItemDetails& item_details() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::ItemDetails* mutable_item_details();
+  ::Blizzard::Telemetry::Fenway::Client::ItemDetails* mutable_item_details();   // 0x00000001404CCDE0
   inline ::Blizzard::Telemetry::Fenway::Client::ItemDetails* release_item_details();
   inline void set_allocated_item_details(::Blizzard::Telemetry::Fenway::Client::ItemDetails* item_details);
 
@@ -120,7 +120,7 @@ class ItemRepaired : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 3;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000143C083F0
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -182,12 +182,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& ItemRepaired::user
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ItemRepaired.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
+#ifndef IBLIS_KEPT_ItemRepaired_user_data
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* ItemRepaired::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.ItemRepaired.user_data)
   return user_data_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* ItemRepaired::release_user_data() {
   clear_has_user_data();
   ::Blizzard::Telemetry::Fenway::Client::UserData* temp = user_data_;
@@ -223,12 +225,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::ItemDetails& ItemRepaired::i
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ItemRepaired.item_details)
   return item_details_ != NULL ? *item_details_ : *default_instance_->item_details_;
 }
+#ifndef IBLIS_KEPT_ItemRepaired_item_details
 inline ::Blizzard::Telemetry::Fenway::Client::ItemDetails* ItemRepaired::mutable_item_details() {
   set_has_item_details();
   if (item_details_ == NULL) item_details_ = new ::Blizzard::Telemetry::Fenway::Client::ItemDetails;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.ItemRepaired.item_details)
   return item_details_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::ItemDetails* ItemRepaired::release_item_details() {
   clear_has_item_details();
   ::Blizzard::Telemetry::Fenway::Client::ItemDetails* temp = item_details_;
@@ -264,12 +268,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& ItemRepaired::g
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ItemRepaired.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
+#ifndef IBLIS_KEPT_ItemRepaired_game_context
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* ItemRepaired::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.ItemRepaired.game_context)
   return game_context_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* ItemRepaired::release_game_context() {
   clear_has_game_context();
   ::Blizzard::Telemetry::Fenway::Client::GameContext* temp = game_context_;

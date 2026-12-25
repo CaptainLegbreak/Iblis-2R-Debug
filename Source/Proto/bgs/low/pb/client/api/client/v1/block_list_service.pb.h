@@ -176,7 +176,7 @@ class SubscribeResponse : public ::google::protobuf::Message {
   inline void clear_state();
   static const int kStateFieldNumber = 1;
   inline const ::bgs::protocol::block_list::v1::client::BlockListState& state() const;
-  inline ::bgs::protocol::block_list::v1::client::BlockListState* mutable_state();
+  ::bgs::protocol::block_list::v1::client::BlockListState* mutable_state();   // 0x0000000144CC9EE0
   inline ::bgs::protocol::block_list::v1::client::BlockListState* release_state();
   inline void set_allocated_state(::bgs::protocol::block_list::v1::client::BlockListState* state);
 
@@ -395,7 +395,7 @@ class GetStateResponse : public ::google::protobuf::Message {
   inline void clear_state();
   static const int kStateFieldNumber = 1;
   inline const ::bgs::protocol::block_list::v1::client::BlockListState& state() const;
-  inline ::bgs::protocol::block_list::v1::client::BlockListState* mutable_state();
+  ::bgs::protocol::block_list::v1::client::BlockListState* mutable_state();   // 0x0000000144CC9E50
   inline ::bgs::protocol::block_list::v1::client::BlockListState* release_state();
   inline void set_allocated_state(::bgs::protocol::block_list::v1::client::BlockListState* state);
 
@@ -476,7 +476,7 @@ class BlockPlayerRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 2;
   inline const ::bgs::protocol::block_list::v1::client::BlockPlayerOptions& options() const;
-  ::bgs::protocol::block_list::v1::client::BlockPlayerOptions* mutable_options();
+  ::bgs::protocol::block_list::v1::client::BlockPlayerOptions* mutable_options();   // 0x0000000144821EA0
   inline ::bgs::protocol::block_list::v1::client::BlockPlayerOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::block_list::v1::client::BlockPlayerOptions* options);
 
@@ -557,7 +557,7 @@ class UnblockPlayerRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 2;
   inline const ::bgs::protocol::block_list::v1::client::UnblockPlayerOptions& options() const;
-  ::bgs::protocol::block_list::v1::client::UnblockPlayerOptions* mutable_options();
+  ::bgs::protocol::block_list::v1::client::UnblockPlayerOptions* mutable_options();   // 0x0000000144821F30
   inline ::bgs::protocol::block_list::v1::client::UnblockPlayerOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::block_list::v1::client::UnblockPlayerOptions* options);
 
@@ -607,12 +607,14 @@ inline const ::bgs::protocol::block_list::v1::client::BlockListState& SubscribeR
   // @@protoc_insertion_point(field_get:bgs.protocol.block_list.v1.client.SubscribeResponse.state)
   return state_ != NULL ? *state_ : *default_instance_->state_;
 }
+#ifndef IBLIS_KEPT_SubscribeResponse_state
 inline ::bgs::protocol::block_list::v1::client::BlockListState* SubscribeResponse::mutable_state() {
   set_has_state();
   if (state_ == NULL) state_ = new ::bgs::protocol::block_list::v1::client::BlockListState;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.block_list.v1.client.SubscribeResponse.state)
   return state_;
 }
+#endif
 inline ::bgs::protocol::block_list::v1::client::BlockListState* SubscribeResponse::release_state() {
   clear_has_state();
   ::bgs::protocol::block_list::v1::client::BlockListState* temp = state_;
@@ -660,12 +662,14 @@ inline const ::bgs::protocol::block_list::v1::client::BlockListState& GetStateRe
   // @@protoc_insertion_point(field_get:bgs.protocol.block_list.v1.client.GetStateResponse.state)
   return state_ != NULL ? *state_ : *default_instance_->state_;
 }
+#ifndef IBLIS_KEPT_GetStateResponse_state
 inline ::bgs::protocol::block_list::v1::client::BlockListState* GetStateResponse::mutable_state() {
   set_has_state();
   if (state_ == NULL) state_ = new ::bgs::protocol::block_list::v1::client::BlockListState;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.block_list.v1.client.GetStateResponse.state)
   return state_;
 }
+#endif
 inline ::bgs::protocol::block_list::v1::client::BlockListState* GetStateResponse::release_state() {
   clear_has_state();
   ::bgs::protocol::block_list::v1::client::BlockListState* temp = state_;

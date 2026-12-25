@@ -107,7 +107,7 @@ class Identity : public ::google::protobuf::Message {
   inline void clear_game_account();
   static const int kGameAccountFieldNumber = 2;
   inline const ::bgs::protocol::account::v2::GameAccountHandle& game_account() const;
-  inline ::bgs::protocol::account::v2::GameAccountHandle* mutable_game_account();
+  ::bgs::protocol::account::v2::GameAccountHandle* mutable_game_account();   // 0x0000000144EC8220
   inline ::bgs::protocol::account::v2::GameAccountHandle* release_game_account();
   inline void set_allocated_game_account(::bgs::protocol::account::v2::GameAccountHandle* game_account);
 
@@ -180,12 +180,14 @@ inline const ::bgs::protocol::account::v2::GameAccountHandle& Identity::game_acc
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v2.Identity.game_account)
   return game_account_ != NULL ? *game_account_ : *default_instance_->game_account_;
 }
+#ifndef IBLIS_KEPT_Identity_game_account
 inline ::bgs::protocol::account::v2::GameAccountHandle* Identity::mutable_game_account() {
   set_has_game_account();
   if (game_account_ == NULL) game_account_ = new ::bgs::protocol::account::v2::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v2.Identity.game_account)
   return game_account_;
 }
+#endif
 inline ::bgs::protocol::account::v2::GameAccountHandle* Identity::release_game_account() {
   clear_has_game_account();
   ::bgs::protocol::account::v2::GameAccountHandle* temp = game_account_;

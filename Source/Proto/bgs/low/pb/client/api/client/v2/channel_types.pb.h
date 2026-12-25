@@ -602,7 +602,7 @@ class Member : public ::google::protobuf::Message {
   inline void clear_id();
   static const int kIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& id() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_id();
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_id();   // 0x0000000144BB7A20
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_id();
   inline void set_allocated_id(::bgs::protocol::account::v1::GameAccountHandle* id);
 
@@ -1302,7 +1302,7 @@ class ChannelMessage : public ::google::protobuf::Message {
   inline void clear_author_id();
   static const int kAuthorIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& author_id() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_author_id();
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_author_id();   // 0x0000000144BB73F0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_author_id();
   inline void set_allocated_author_id(::bgs::protocol::account::v1::GameAccountHandle* author_id);
 
@@ -1546,7 +1546,7 @@ class Channel : public ::google::protobuf::Message {
   inline void clear_id();
   static const int kIdFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::ChannelId& id() const;
-  ::bgs::protocol::channel::v2::ChannelId* mutable_id();
+  ::bgs::protocol::channel::v2::ChannelId* mutable_id();   // 0x0000000144BB7900
   inline ::bgs::protocol::channel::v2::ChannelId* release_id();
   inline void set_allocated_id(::bgs::protocol::channel::v2::ChannelId* id);
 
@@ -1628,7 +1628,7 @@ class Channel : public ::google::protobuf::Message {
   inline void clear_public_channel_state();
   static const int kPublicChannelStateFieldNumber = 110;
   inline const ::bgs::protocol::channel::v2::PublicChannelState& public_channel_state() const;
-  inline ::bgs::protocol::channel::v2::PublicChannelState* mutable_public_channel_state();
+  ::bgs::protocol::channel::v2::PublicChannelState* mutable_public_channel_state();   // 0x0000000144BB8050
   inline ::bgs::protocol::channel::v2::PublicChannelState* release_public_channel_state();
   inline void set_allocated_public_channel_state(::bgs::protocol::channel::v2::PublicChannelState* public_channel_state);
 
@@ -1740,7 +1740,7 @@ class ChannelDescription : public ::google::protobuf::Message {
   inline void clear_id();
   static const int kIdFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::ChannelId& id() const;
-  ::bgs::protocol::channel::v2::ChannelId* mutable_id();
+  ::bgs::protocol::channel::v2::ChannelId* mutable_id();   // 0x0000000144BB7990
   inline ::bgs::protocol::channel::v2::ChannelId* release_id();
   inline void set_allocated_id(::bgs::protocol::channel::v2::ChannelId* id);
 
@@ -1796,7 +1796,7 @@ class ChannelDescription : public ::google::protobuf::Message {
   inline void clear_public_channel_state();
   static const int kPublicChannelStateFieldNumber = 110;
   inline const ::bgs::protocol::channel::v2::PublicChannelState& public_channel_state() const;
-  inline ::bgs::protocol::channel::v2::PublicChannelState* mutable_public_channel_state();
+  ::bgs::protocol::channel::v2::PublicChannelState* mutable_public_channel_state();   // 0x0000000144BB8100
   inline ::bgs::protocol::channel::v2::PublicChannelState* release_public_channel_state();
   inline void set_allocated_public_channel_state(::bgs::protocol::channel::v2::PublicChannelState* public_channel_state);
 
@@ -2190,7 +2190,7 @@ class MemberDescription : public ::google::protobuf::Message {
   inline void clear_id();
   static const int kIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& id() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_id();
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_id();   // 0x0000000144BB7AB0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_id();
   inline void set_allocated_id(::bgs::protocol::account::v1::GameAccountHandle* id);
 
@@ -2321,7 +2321,7 @@ class ChannelInvitation : public ::google::protobuf::Message {
   inline void clear_channel();
   static const int kChannelFieldNumber = 4;
   inline const ::bgs::protocol::channel::v2::ChannelDescription& channel() const;
-  inline ::bgs::protocol::channel::v2::ChannelDescription* mutable_channel();
+  ::bgs::protocol::channel::v2::ChannelDescription* mutable_channel();   // 0x0000000144BB75A0
   inline ::bgs::protocol::channel::v2::ChannelDescription* release_channel();
   inline void set_allocated_channel(::bgs::protocol::channel::v2::ChannelDescription* channel);
 
@@ -4785,6 +4785,7 @@ inline const ::bgs::protocol::channel::v2::PublicChannelState& Channel::public_c
   return has_public_channel_state() ? *state_type_.public_channel_state_
                       : ::bgs::protocol::channel::v2::PublicChannelState::default_instance();
 }
+#ifndef IBLIS_KEPT_Channel_public_channel_state
 inline ::bgs::protocol::channel::v2::PublicChannelState* Channel::mutable_public_channel_state() {
   if (!has_public_channel_state()) {
     clear_state_type();
@@ -4793,6 +4794,7 @@ inline ::bgs::protocol::channel::v2::PublicChannelState* Channel::mutable_public
   }
   return state_type_.public_channel_state_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::PublicChannelState* Channel::release_public_channel_state() {
   if (has_public_channel_state()) {
     clear_has_state_type();
@@ -5083,6 +5085,7 @@ inline const ::bgs::protocol::channel::v2::PublicChannelState& ChannelDescriptio
   return has_public_channel_state() ? *state_type_.public_channel_state_
                       : ::bgs::protocol::channel::v2::PublicChannelState::default_instance();
 }
+#ifndef IBLIS_KEPT_ChannelDescription_public_channel_state
 inline ::bgs::protocol::channel::v2::PublicChannelState* ChannelDescription::mutable_public_channel_state() {
   if (!has_public_channel_state()) {
     clear_state_type();
@@ -5091,6 +5094,7 @@ inline ::bgs::protocol::channel::v2::PublicChannelState* ChannelDescription::mut
   }
   return state_type_.public_channel_state_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::PublicChannelState* ChannelDescription::release_public_channel_state() {
   if (has_public_channel_state()) {
     clear_has_state_type();
@@ -5389,12 +5393,14 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& MemberDescription:
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.MemberDescription.id)
   return id_ != NULL ? *id_ : *default_instance_->id_;
 }
+#ifndef IBLIS_KEPT_MemberDescription_id
 inline ::bgs::protocol::account::v1::GameAccountHandle* MemberDescription::mutable_id() {
   set_has_id();
   if (id_ == NULL) id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.MemberDescription.id)
   return id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* MemberDescription::release_id() {
   clear_has_id();
   ::bgs::protocol::account::v1::GameAccountHandle* temp = id_;
@@ -5644,12 +5650,14 @@ inline const ::bgs::protocol::channel::v2::ChannelDescription& ChannelInvitation
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.ChannelInvitation.channel)
   return channel_ != NULL ? *channel_ : *default_instance_->channel_;
 }
+#ifndef IBLIS_KEPT_ChannelInvitation_channel
 inline ::bgs::protocol::channel::v2::ChannelDescription* ChannelInvitation::mutable_channel() {
   set_has_channel();
   if (channel_ == NULL) channel_ = new ::bgs::protocol::channel::v2::ChannelDescription;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.ChannelInvitation.channel)
   return channel_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::ChannelDescription* ChannelInvitation::release_channel() {
   clear_has_channel();
   ::bgs::protocol::channel::v2::ChannelDescription* temp = channel_;

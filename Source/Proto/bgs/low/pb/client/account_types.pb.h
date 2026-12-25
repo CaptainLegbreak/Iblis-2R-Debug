@@ -471,7 +471,7 @@ class AccountReference : public ::google::protobuf::Message {
   inline void clear_handle();
   static const int kHandleFieldNumber = 3;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& handle() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle();
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle();   // 0x0000000144B8B870
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_handle();
   inline void set_allocated_handle(::bgs::protocol::account::v1::GameAccountHandle* handle);
 
@@ -598,7 +598,7 @@ class Identity : public ::google::protobuf::Message {
   inline void clear_account();
   static const int kAccountFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& account() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_account();
+  ::bgs::protocol::account::v1::AccountId* mutable_account();   // 0x0000000143DBBA80
   inline ::bgs::protocol::account::v1::AccountId* release_account();
   inline void set_allocated_account(::bgs::protocol::account::v1::AccountId* account);
 
@@ -607,7 +607,7 @@ class Identity : public ::google::protobuf::Message {
   inline void clear_game_account();
   static const int kGameAccountFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& game_account() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_game_account();
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_game_account();   // 0x0000000143DBBB10
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_game_account();
   inline void set_allocated_game_account(::bgs::protocol::account::v1::GameAccountHandle* game_account);
 
@@ -2960,7 +2960,7 @@ class GameSessionInfo : public ::google::protobuf::Message {
   inline void clear_igr_id();
   static const int kIgrIdFieldNumber = 9;
   inline const ::bgs::protocol::account::v1::IgrId& igr_id() const;
-  ::bgs::protocol::account::v1::IgrId* mutable_igr_id();   // 0x0000000144EB6C00
+  ::bgs::protocol::account::v1::IgrId* mutable_igr_id();   // 0x0000000144B8B920
   inline ::bgs::protocol::account::v1::IgrId* release_igr_id();
   inline void set_allocated_igr_id(::bgs::protocol::account::v1::IgrId* igr_id);
 
@@ -3579,7 +3579,7 @@ class AccountState : public ::google::protobuf::Message {
   inline void clear_account_level_info();
   static const int kAccountLevelInfoFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountLevelInfo& account_level_info() const;
-  inline ::bgs::protocol::account::v1::AccountLevelInfo* mutable_account_level_info();
+  ::bgs::protocol::account::v1::AccountLevelInfo* mutable_account_level_info();   // 0x0000000144B8A650
   inline ::bgs::protocol::account::v1::AccountLevelInfo* release_account_level_info();
   inline void set_allocated_account_level_info(::bgs::protocol::account::v1::AccountLevelInfo* account_level_info);
 
@@ -3588,7 +3588,7 @@ class AccountState : public ::google::protobuf::Message {
   inline void clear_privacy_info();
   static const int kPrivacyInfoFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::PrivacyInfo& privacy_info() const;
-  ::bgs::protocol::account::v1::PrivacyInfo* mutable_privacy_info();
+  ::bgs::protocol::account::v1::PrivacyInfo* mutable_privacy_info();   // 0x0000000144B8BF20
   inline ::bgs::protocol::account::v1::PrivacyInfo* release_privacy_info();
   inline void set_allocated_privacy_info(::bgs::protocol::account::v1::PrivacyInfo* privacy_info);
 
@@ -3597,7 +3597,7 @@ class AccountState : public ::google::protobuf::Message {
   inline void clear_parental_control_info();
   static const int kParentalControlInfoFieldNumber = 3;
   inline const ::bgs::protocol::account::v1::ParentalControlInfo& parental_control_info() const;
-  ::bgs::protocol::account::v1::ParentalControlInfo* mutable_parental_control_info();
+  ::bgs::protocol::account::v1::ParentalControlInfo* mutable_parental_control_info();   // 0x0000000144B8BCA0
   inline ::bgs::protocol::account::v1::ParentalControlInfo* release_parental_control_info();
   inline void set_allocated_parental_control_info(::bgs::protocol::account::v1::ParentalControlInfo* parental_control_info);
 
@@ -3747,7 +3747,7 @@ class AccountStateTagged : public ::google::protobuf::Message {
   inline void clear_account_state();
   static const int kAccountStateFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountState& account_state() const;
-  inline ::bgs::protocol::account::v1::AccountState* mutable_account_state();
+  ::bgs::protocol::account::v1::AccountState* mutable_account_state();   // 0x0000000144B8A770
   inline ::bgs::protocol::account::v1::AccountState* release_account_state();
   inline void set_allocated_account_state(::bgs::protocol::account::v1::AccountState* account_state);
 
@@ -3957,7 +3957,7 @@ class GameAccountStateTagged : public ::google::protobuf::Message {
   inline void clear_game_account_state();
   static const int kGameAccountStateFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountState& game_account_state() const;
-  inline ::bgs::protocol::account::v1::GameAccountState* mutable_game_account_state();
+  ::bgs::protocol::account::v1::GameAccountState* mutable_game_account_state();   // 0x0000000144B8B470
   inline ::bgs::protocol::account::v1::GameAccountState* release_game_account_state();
   inline void set_allocated_game_account_state(::bgs::protocol::account::v1::GameAccountState* game_account_state);
 
@@ -5361,12 +5361,14 @@ inline const ::bgs::protocol::account::v1::AccountId& Identity::account() const 
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.Identity.account)
   return account_ != NULL ? *account_ : *default_instance_->account_;
 }
+#ifndef IBLIS_KEPT_Identity_account
 inline ::bgs::protocol::account::v1::AccountId* Identity::mutable_account() {
   set_has_account();
   if (account_ == NULL) account_ = new ::bgs::protocol::account::v1::AccountId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.Identity.account)
   return account_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountId* Identity::release_account() {
   clear_has_account();
   ::bgs::protocol::account::v1::AccountId* temp = account_;
@@ -5402,12 +5404,14 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& Identity::game_acc
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.Identity.game_account)
   return game_account_ != NULL ? *game_account_ : *default_instance_->game_account_;
 }
+#ifndef IBLIS_KEPT_Identity_game_account
 inline ::bgs::protocol::account::v1::GameAccountHandle* Identity::mutable_game_account() {
   set_has_game_account();
   if (game_account_ == NULL) game_account_ = new ::bgs::protocol::account::v1::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.Identity.game_account)
   return game_account_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* Identity::release_game_account() {
   clear_has_game_account();
   ::bgs::protocol::account::v1::GameAccountHandle* temp = game_account_;
@@ -9200,12 +9204,14 @@ inline const ::bgs::protocol::account::v1::AccountLevelInfo& AccountState::accou
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.AccountState.account_level_info)
   return account_level_info_ != NULL ? *account_level_info_ : *default_instance_->account_level_info_;
 }
+#ifndef IBLIS_KEPT_AccountState_account_level_info
 inline ::bgs::protocol::account::v1::AccountLevelInfo* AccountState::mutable_account_level_info() {
   set_has_account_level_info();
   if (account_level_info_ == NULL) account_level_info_ = new ::bgs::protocol::account::v1::AccountLevelInfo;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountState.account_level_info)
   return account_level_info_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountLevelInfo* AccountState::release_account_level_info() {
   clear_has_account_level_info();
   ::bgs::protocol::account::v1::AccountLevelInfo* temp = account_level_info_;
@@ -9507,12 +9513,14 @@ inline const ::bgs::protocol::account::v1::AccountState& AccountStateTagged::acc
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.AccountStateTagged.account_state)
   return account_state_ != NULL ? *account_state_ : *default_instance_->account_state_;
 }
+#ifndef IBLIS_KEPT_AccountStateTagged_account_state
 inline ::bgs::protocol::account::v1::AccountState* AccountStateTagged::mutable_account_state() {
   set_has_account_state();
   if (account_state_ == NULL) account_state_ = new ::bgs::protocol::account::v1::AccountState;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountStateTagged.account_state)
   return account_state_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountState* AccountStateTagged::release_account_state() {
   clear_has_account_state();
   ::bgs::protocol::account::v1::AccountState* temp = account_state_;
@@ -9769,12 +9777,14 @@ inline const ::bgs::protocol::account::v1::GameAccountState& GameAccountStateTag
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.GameAccountStateTagged.game_account_state)
   return game_account_state_ != NULL ? *game_account_state_ : *default_instance_->game_account_state_;
 }
+#ifndef IBLIS_KEPT_GameAccountStateTagged_game_account_state
 inline ::bgs::protocol::account::v1::GameAccountState* GameAccountStateTagged::mutable_game_account_state() {
   set_has_game_account_state();
   if (game_account_state_ == NULL) game_account_state_ = new ::bgs::protocol::account::v1::GameAccountState;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GameAccountStateTagged.game_account_state)
   return game_account_state_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountState* GameAccountStateTagged::release_game_account_state() {
   clear_has_game_account_state();
   ::bgs::protocol::account::v1::GameAccountState* temp = game_account_state_;

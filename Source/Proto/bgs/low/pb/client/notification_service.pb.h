@@ -102,7 +102,7 @@ class SubscribeRequest : public ::google::protobuf::Message {
   inline void clear_subscription();
   static const int kSubscriptionFieldNumber = 1;
   inline const ::bgs::protocol::notification::v1::Subscription& subscription() const;
-  inline ::bgs::protocol::notification::v1::Subscription* mutable_subscription();
+  ::bgs::protocol::notification::v1::Subscription* mutable_subscription();   // 0x0000000144953C30
   inline ::bgs::protocol::notification::v1::Subscription* release_subscription();
   inline void set_allocated_subscription(::bgs::protocol::notification::v1::Subscription* subscription);
 
@@ -183,7 +183,7 @@ class UnsubscribeRequest : public ::google::protobuf::Message {
   inline void clear_subscription();
   static const int kSubscriptionFieldNumber = 1;
   inline const ::bgs::protocol::notification::v1::Subscription& subscription() const;
-  inline ::bgs::protocol::notification::v1::Subscription* mutable_subscription();
+  ::bgs::protocol::notification::v1::Subscription* mutable_subscription();   // 0x0000000144953CC0
   inline ::bgs::protocol::notification::v1::Subscription* release_subscription();
   inline void set_allocated_subscription(::bgs::protocol::notification::v1::Subscription* subscription);
 
@@ -322,12 +322,14 @@ inline const ::bgs::protocol::notification::v1::Subscription& SubscribeRequest::
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v1.SubscribeRequest.subscription)
   return subscription_ != NULL ? *subscription_ : *default_instance_->subscription_;
 }
+#ifndef IBLIS_KEPT_SubscribeRequest_subscription
 inline ::bgs::protocol::notification::v1::Subscription* SubscribeRequest::mutable_subscription() {
   set_has_subscription();
   if (subscription_ == NULL) subscription_ = new ::bgs::protocol::notification::v1::Subscription;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v1.SubscribeRequest.subscription)
   return subscription_;
 }
+#endif
 inline ::bgs::protocol::notification::v1::Subscription* SubscribeRequest::release_subscription() {
   clear_has_subscription();
   ::bgs::protocol::notification::v1::Subscription* temp = subscription_;
@@ -367,12 +369,14 @@ inline const ::bgs::protocol::notification::v1::Subscription& UnsubscribeRequest
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v1.UnsubscribeRequest.subscription)
   return subscription_ != NULL ? *subscription_ : *default_instance_->subscription_;
 }
+#ifndef IBLIS_KEPT_UnsubscribeRequest_subscription
 inline ::bgs::protocol::notification::v1::Subscription* UnsubscribeRequest::mutable_subscription() {
   set_has_subscription();
   if (subscription_ == NULL) subscription_ = new ::bgs::protocol::notification::v1::Subscription;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v1.UnsubscribeRequest.subscription)
   return subscription_;
 }
+#endif
 inline ::bgs::protocol::notification::v1::Subscription* UnsubscribeRequest::release_subscription() {
   clear_has_subscription();
   ::bgs::protocol::notification::v1::Subscription* temp = subscription_;

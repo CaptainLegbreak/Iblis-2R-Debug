@@ -307,7 +307,7 @@ class SendNotificationOptions : public ::google::protobuf::Message {
   inline void clear_filter();
   static const int kFilterFieldNumber = 3;
   inline const ::bgs::protocol::notification::v2::client::Filter& filter() const;
-  ::bgs::protocol::notification::v2::client::Filter* mutable_filter();
+  ::bgs::protocol::notification::v2::client::Filter* mutable_filter();   // 0x0000000144DAE6A0
   inline ::bgs::protocol::notification::v2::client::Filter* release_filter();
   inline void set_allocated_filter(::bgs::protocol::notification::v2::client::Filter* filter);
 
@@ -419,7 +419,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_sender();
   static const int kSenderFieldNumber = 2;
   inline const ::bgs::protocol::notification::v2::client::UserDescription& sender() const;
-  ::bgs::protocol::notification::v2::client::UserDescription* mutable_sender();
+  ::bgs::protocol::notification::v2::client::UserDescription* mutable_sender();   // 0x0000000144DAE7D0
   inline ::bgs::protocol::notification::v2::client::UserDescription* release_sender();
   inline void set_allocated_sender(::bgs::protocol::notification::v2::client::UserDescription* sender);
 
@@ -428,7 +428,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_target();
   static const int kTargetFieldNumber = 3;
   inline const ::bgs::protocol::notification::v2::client::UserDescription& target() const;
-  ::bgs::protocol::notification::v2::client::UserDescription* mutable_target();
+  ::bgs::protocol::notification::v2::client::UserDescription* mutable_target();   // 0x0000000144DAE860
   inline ::bgs::protocol::notification::v2::client::UserDescription* release_target();
   inline void set_allocated_target(::bgs::protocol::notification::v2::client::UserDescription* target);
 

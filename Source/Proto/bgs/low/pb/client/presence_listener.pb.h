@@ -102,7 +102,7 @@ class SubscribeNotification : public ::google::protobuf::Message {
   inline void clear_subscriber_id();
   static const int kSubscriberIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& subscriber_id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_subscriber_id();
+  ::bgs::protocol::account::v1::AccountId* mutable_subscriber_id();   // 0x0000000144ED1560
   inline ::bgs::protocol::account::v1::AccountId* release_subscriber_id();
   inline void set_allocated_subscriber_id(::bgs::protocol::account::v1::AccountId* subscriber_id);
 
@@ -206,7 +206,7 @@ class StateChangedNotification : public ::google::protobuf::Message {
   inline void clear_subscriber_id();
   static const int kSubscriberIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& subscriber_id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_subscriber_id();
+  ::bgs::protocol::account::v1::AccountId* mutable_subscriber_id();   // 0x0000000144ED14D0
   inline ::bgs::protocol::account::v1::AccountId* release_subscriber_id();
   inline void set_allocated_subscriber_id(::bgs::protocol::account::v1::AccountId* subscriber_id);
 
@@ -275,12 +275,14 @@ inline const ::bgs::protocol::account::v1::AccountId& SubscribeNotification::sub
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.SubscribeNotification.subscriber_id)
   return subscriber_id_ != NULL ? *subscriber_id_ : *default_instance_->subscriber_id_;
 }
+#ifndef IBLIS_KEPT_SubscribeNotification_subscriber_id
 inline ::bgs::protocol::account::v1::AccountId* SubscribeNotification::mutable_subscriber_id() {
   set_has_subscriber_id();
   if (subscriber_id_ == NULL) subscriber_id_ = new ::bgs::protocol::account::v1::AccountId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.presence.v1.SubscribeNotification.subscriber_id)
   return subscriber_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountId* SubscribeNotification::release_subscriber_id() {
   clear_has_subscriber_id();
   ::bgs::protocol::account::v1::AccountId* temp = subscriber_id_;
@@ -374,12 +376,14 @@ inline const ::bgs::protocol::account::v1::AccountId& StateChangedNotification::
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.StateChangedNotification.subscriber_id)
   return subscriber_id_ != NULL ? *subscriber_id_ : *default_instance_->subscriber_id_;
 }
+#ifndef IBLIS_KEPT_StateChangedNotification_subscriber_id
 inline ::bgs::protocol::account::v1::AccountId* StateChangedNotification::mutable_subscriber_id() {
   set_has_subscriber_id();
   if (subscriber_id_ == NULL) subscriber_id_ = new ::bgs::protocol::account::v1::AccountId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.presence.v1.StateChangedNotification.subscriber_id)
   return subscriber_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountId* StateChangedNotification::release_subscriber_id() {
   clear_has_subscriber_id();
   ::bgs::protocol::account::v1::AccountId* temp = subscriber_id_;

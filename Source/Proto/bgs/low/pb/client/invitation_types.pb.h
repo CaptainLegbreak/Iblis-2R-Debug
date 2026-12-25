@@ -151,7 +151,7 @@ class Invitation : public ::google::protobuf::Message {
   inline void clear_inviter_identity();
   static const int kInviterIdentityFieldNumber = 2;
   inline const ::bgs::protocol::Identity& inviter_identity() const;
-  inline ::bgs::protocol::Identity* mutable_inviter_identity();
+  ::bgs::protocol::Identity* mutable_inviter_identity();   // 0x0000000144EBC740
   inline ::bgs::protocol::Identity* release_inviter_identity();
   inline void set_allocated_inviter_identity(::bgs::protocol::Identity* inviter_identity);
 
@@ -160,7 +160,7 @@ class Invitation : public ::google::protobuf::Message {
   inline void clear_invitee_identity();
   static const int kInviteeIdentityFieldNumber = 3;
   inline const ::bgs::protocol::Identity& invitee_identity() const;
-  inline ::bgs::protocol::Identity* mutable_invitee_identity();
+  ::bgs::protocol::Identity* mutable_invitee_identity();   // 0x0000000144EBC620
   inline ::bgs::protocol::Identity* release_invitee_identity();
   inline void set_allocated_invitee_identity(::bgs::protocol::Identity* invitee_identity);
 
@@ -401,12 +401,14 @@ inline const ::bgs::protocol::Identity& Invitation::inviter_identity() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.Invitation.inviter_identity)
   return inviter_identity_ != NULL ? *inviter_identity_ : *default_instance_->inviter_identity_;
 }
+#ifndef IBLIS_KEPT_Invitation_inviter_identity
 inline ::bgs::protocol::Identity* Invitation::mutable_inviter_identity() {
   set_has_inviter_identity();
   if (inviter_identity_ == NULL) inviter_identity_ = new ::bgs::protocol::Identity;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.Invitation.inviter_identity)
   return inviter_identity_;
 }
+#endif
 inline ::bgs::protocol::Identity* Invitation::release_inviter_identity() {
   clear_has_inviter_identity();
   ::bgs::protocol::Identity* temp = inviter_identity_;
@@ -442,12 +444,14 @@ inline const ::bgs::protocol::Identity& Invitation::invitee_identity() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.Invitation.invitee_identity)
   return invitee_identity_ != NULL ? *invitee_identity_ : *default_instance_->invitee_identity_;
 }
+#ifndef IBLIS_KEPT_Invitation_invitee_identity
 inline ::bgs::protocol::Identity* Invitation::mutable_invitee_identity() {
   set_has_invitee_identity();
   if (invitee_identity_ == NULL) invitee_identity_ = new ::bgs::protocol::Identity;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.Invitation.invitee_identity)
   return invitee_identity_;
 }
+#endif
 inline ::bgs::protocol::Identity* Invitation::release_invitee_identity() {
   clear_has_invitee_identity();
   ::bgs::protocol::Identity* temp = invitee_identity_;

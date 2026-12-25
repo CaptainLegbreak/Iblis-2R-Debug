@@ -264,7 +264,7 @@ class GameContext : public ::google::protobuf::Message {
   inline void clear_current_level();
   static const int kCurrentLevelFieldNumber = 9;
   inline const ::Blizzard::Telemetry::Fenway::Client::Level& current_level() const;
-  ::Blizzard::Telemetry::Fenway::Client::Level* mutable_current_level();
+  ::Blizzard::Telemetry::Fenway::Client::Level* mutable_current_level();   // 0x0000000143C18C30
   inline ::Blizzard::Telemetry::Fenway::Client::Level* release_current_level();
   inline void set_allocated_current_level(::Blizzard::Telemetry::Fenway::Client::Level* current_level);
 
