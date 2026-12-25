@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BF3790",
+ "target": "SKILLS_FindNextAuraTarget",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BF3790"
+ ],
+ "imports": {},
+ "source_sha256": "d62868192ee8c67f0663a349df50d8c2f97d0fd6cb3a49282258f69d04940ed9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 09:54:28",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-8osc",
+   "contributor": "8osc",
+   "claimed": "",
+   "released": "2026-12-25 04:10:32",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 09:56:57"
+}

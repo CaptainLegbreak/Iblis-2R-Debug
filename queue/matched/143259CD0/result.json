@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143259CD0",
+ "target": "ps_mask_table_merge_all",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143259CD0"
+ ],
+ "imports": {},
+ "source_sha256": "fcffee1dd015ec8a55ac92c450e9b7ad2bf26b38fb2a4c15f3959057f63a5f24",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:47:25",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 09:56:57"
+}
