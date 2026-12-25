@@ -537,6 +537,7 @@ class Writer:
                 if r[2] is None: r = (r[0], r[1], [s.argt(x) for x in n.a[1:]], False)
                 elif r[4]: r = (r[0], r[1], [s.argt(x) if q >= 4 and (q >= len(r[2]) or x.sz < 8) else r[2][q] for q, x in enumerate(n.a[1:])] if len(n.a) - 1 >= len(r[2]) else r[2], r[3])
                 q = s.decl[f.d] = dict(name=r[0], ret=r[1], par=r[2], var=r[3], got=None, fl=False)
+                if s.info['cpplib'](f.d): q['differs2'] = "a member of the C++ library whose name can't be written here"
                 if f.d in s.info['complex']: q['differs2'] = q['differs3'] = 'structs passed by value are written the way the compiler passes them'
                 if len(n.a) == 2 and n.a[1].op == 'many': q.update(name='operator new[]', par=['unsigned long long'], ret='void*', var=False, differs2='the operator itself, for new T[n]')
                 elif r[0][0] == '@': q['skip'] = 1; q['mem'] = r[0][1:].split('::')
@@ -1100,7 +1101,7 @@ class Writer:
             ps = [('const char*' if x.op == 'ao' and x.a[0].op == 'g' and s.info['what'](x.a[0].d + s.B)[0] == 'str' else 'const Source*') if p in ('void*', 'const void*') and z == 0 else p for z, (p, x) in enumerate(zip(ps, a))]   # the judge tells constructors apart by a name
             for x in H: s.thrown.setdefault(x[0], x)
             K = s.thrownby.setdefault(own[0], {}); K.setdefault(tuple(ps), c.a[0].d + s.B); return 'throw %s(%s);' % (own[0], ', '.join(s.ex(x, p, 1) for x, p in zip(a, ps)))
-        if o == 'brk': s.incl.add('intrin.h'); return '__debugbreak();'
+        if o == 'brk': s.incl.add('intrin.h'); return '(__debugbreak(), 0);' if n.d == 'zero' else '__debugbreak();'
         if o == 'assert': return s.asserted(n)
         if o == 'zero' and n.d == 'member' and s.first and n.a[0].op == 'ld' and slotted(n.a[0]) and s.var(n.a[0].a[0].d) == (('p', 0), 0) and n.a[2].op == 'c' and s.info['self'][0].split('::')[-1].startswith('sub_') and '::' not in s.info['self'][0]:
             # the first member is set up by the constructor's own list: `X::X() : m() {}`
@@ -1250,7 +1251,7 @@ class Writer:
                 x = s.stmt(st[1])
                 if isinstance(x, tuple): r.append((ind, x[1], x[2]))
                 else: put(x)
-            elif k == 'if' and st[3] is None and len(st[2]) == 1 and st[2][0][0] == 'e' and st[2][0][1].op == 'do' and st[2][0][1].d == 'zero':
+            elif k == 'if' and st[3] is None and len(st[2]) == 1 and st[2][0][0] == 'e' and st[2][0][1].op in ('do', 'brk') and st[2][0][1].d == 'zero':
                 from flow import neg
                 put('%s || %s' % (s.cond(neg(st[1]), 3), s.stmt(st[2][0][1])))
             elif k == 'if':

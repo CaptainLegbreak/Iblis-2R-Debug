@@ -364,6 +364,7 @@ class Reader:
         n = s.R.get('rax'); p = s.pend
         if n is not None and n.op == 'c' and n.d == 0 and n.sz == 4 and not n.u and p is not None and not p.u and s.fresh.get('rax') == len(s.items):
             s.pend = None; s.items.append(Item('S', s.at, s.at, N('do', 0, [p], 'zero'))); s.R.pop('rax'); return
+        if n is not None and n.op == 'c' and n.d == 0 and n.sz == 4 and not n.u and s.items and s.items[-1].k == 'B' and s.fresh.get('rax') == len(s.items): s.items[-1].d = 'zero'   # `x || (__debugbreak(), 0)`
         # a zero nobody takes, right after a call: `cond || (f(), 0)`
         n = s.R.get('rax')
         if n is not None and n.op == 'c' and n.d == 0 and n.sz == 4 and not n.u and s.items and s.items[-1].k == 'S' and s.items[-1].n.op == 'do' and s.fresh.get('rax') == len(s.items): s.items[-1].n.d = 'zero'
@@ -390,6 +391,9 @@ class Reader:
             # a slot taken into a register where the instruction could read it itself: the compiler's own slot
             p = I[k-1].operands
             if p[1].type == X.X86_OP_MEM and I[k-1].reg_name(p[1].mem.base) == 'rsp' and not p[1].mem.index and p[0].type == X.X86_OP_REG and p[0].reg in [q.reg for q in o if q.type == X.X86_OP_REG] and p[1].mem.disp < s.fr: s.held.add(p[1].mem.disp)
+        if m == 'mov' and k and I[k-1].mnemonic == 'mov' and o[0].type == o[1].type == I[k-1].operands[0].type == X.X86_OP_REG and o[0].size == 8 and i.reg_name(o[0].reg) in ('rdx', 'r8', 'r9') and i.reg_name(o[1].reg) == 'rcx' and I[k-1].operands[0].reg == o[1].reg:
+            p = I[k-1].operands   # an argument that was worked out before a call for another one
+            if p[1].type == X.X86_OP_MEM and I[k-1].reg_name(p[1].mem.base) == 'rsp' and not p[1].mem.index and p[1].mem.disp < s.fr: s.held.add(p[1].mem.disp)
         if m == 'mov' and k and I[k-1].mnemonic == 'mov' and o[1].type == X.X86_OP_REG and I[k-1].operands[0].type == X.X86_OP_REG and I[k-1].operands[0].size == 4:
             # `p[f()] = (char)(x + 1)` and `(x + 1) / y`: a whole number read back for its low byte, or into another register on its way to eax
             p = I[k-1].operands; r = REG[I[k-1].reg_name(p[0].reg)][0]

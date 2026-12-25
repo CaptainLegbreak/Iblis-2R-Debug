@@ -450,7 +450,7 @@ class Flow:
                 if x.n.a[1].op == 'call' and x.n.a[1].x is None: x.n.a[1].x = l.sz
                 x.n.a[1].f = True
                 if how == 'force' and l.sz == 8 and not any(z.op == 'call' for z in walk(x.n.a[1])) and any(z.op == 'call' and any(w is l for w in z.a[2:]) for z in walk(s.it[j].n)): x.n.a[1] = N('tmp', 8, [x.n.a[1]])
-                if how == 'force' and x.n.a[1].op == '+': l = next((z for z in walk(s.it[j].n) if z.op == 'first' and z.a[0] is l), l)   # put away while the others were worked out: nothing says it was first
+                if how == 'force' and x.n.a[1].op in ('+', 'call'): l = next((z for z in walk(s.it[j].n) if z.op == 'first' and z.a[0] is l), l)   # put away while the others were worked out: nothing says it was first
                 if s.it[j].n is l: s.it[j].n = x.n.a[1]
                 else: s.subst(s.it[j].n, l, x.n.a[1])
                 s.it[k+1].a = x.a
@@ -498,7 +498,7 @@ class Flow:
                 r = s.switch(k, hi, cont, lim) if x.n.op == '=' and slot_of(x.n.a[0]) is not None else None
                 if r: out.append(r[0]); k = r[1]; continue
                 out.append(('e', x.n)); k += 1; continue
-            if x.k == 'B': out.append(('e', N('brk', 0))); k += 1; continue
+            if x.k == 'B': out.append(('e', N('brk', 0, d=x.d))); k += 1; continue
             if x.k == 'R':
                 if x.t is None and x.n is None: k += 1; continue
                 if x.n is None and x.t == brk: out.append(('break',)); k += 1; continue

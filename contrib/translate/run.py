@@ -73,6 +73,9 @@ def proto(t):
             else: r = 'complex'
         else: r = parse_proto(pt, sg)
     n = fname(t)
+    if (t + BASE in LIB) and re.search(r'[?$<~ ]|operator', n):   # a member of the C++ library: a plain name
+        m_ = re.match(r'\?\??\$?([A-Za-z_]\w+)@', LIB[t + BASE]); n = '%s_%09X' % (m_[1] if m_ else 'Library', t + BASE)
+        if r == 'complex': r = None
     if r == 'complex':
         if sg is None and not va and not ('::' in n or '~' in n or 'operator' in n): COMPLEX.add(t); return n, None, None, False, False   # a class handed back: the caller's arguments say the rest
         if sg is not None and not va and '::' in n and '~' not in n and 'operator' not in n and '<' not in n:   # a member that hands back a class: `this`, then where it goes
@@ -95,7 +98,13 @@ def proto(t):
         a = r[1]; v = bool(a) and a[-1] == '...'; return n, r[0], a[:-1] if v else a, v, False
     if va: return n, r[0] if r else None, [ctype(*x) for x in sg], True, False
     return n, None, [ctype(*x) for x in sg], False, True
-CRT = {'qsort': ('void', ['void*', 'unsigned long long', 'unsigned long long', 'QsortCompare*']), '_errno': ('int*', []), 'fclose': ('int', ['void*']), 'strtok': ('char*', ['char*', 'const char*']), 'fwrite': ('unsigned long long', ['const void*', 'unsigned long long', 'unsigned long long', 'void*']), 'fflush': ('int', ['void*']),
+CRT = {'_invalid_parameter': ('void', ['const wchar_t*', 'const wchar_t*', 'const wchar_t*', 'unsigned int', 'unsigned long long']), 'frexp': ('double', ['double', 'int*']), 'log10': ('double', ['double']), 'log2': ('double', ['double']), 'log2f': ('float', ['float']),
+ 'wcscat': ('wchar_t*', ['wchar_t*', 'const wchar_t*']), 'wcscpy': ('wchar_t*', ['wchar_t*', 'const wchar_t*']), 'wcschr': ('wchar_t*', ['const wchar_t*', 'wchar_t']), 'wcsstr': ('wchar_t*', ['const wchar_t*', 'const wchar_t*']), 'ferror': ('int', ['void*']), 'fgetc': ('int', ['void*']),
+ 'ungetc': ('int', ['int', 'void*']), 'isalnum': ('int', ['int']), 'strspn': ('unsigned long long', ['const char*', 'const char*']), '_wcsicmp': ('int', ['const wchar_t*', 'const wchar_t*']), 'modf': ('double', ['double', 'double*']), 'modff': ('float', ['float', 'float*']),
+ '_Mtx_init_in_situ': ('void', ['void*', 'int']), '_Mtx_unlock': ('int', ['void*']), '_Mtx_lock': ('int', ['void*']), '_beginthreadex': ('unsigned long long', ['void*', 'unsigned int', 'void*', 'void*', 'unsigned int', 'unsigned int*']), '_beginthread': ('unsigned long long', ['void*', 'unsigned int', 'void*']),
+ 'localeconv': ('void*', []), '_invoke_watson': ('void', ['const wchar_t*', 'const wchar_t*', 'const wchar_t*', 'unsigned int', 'unsigned long long']), '_fdtest': ('short', ['float*']), '_dtest': ('short', ['double*']), '_read': ('int', ['int', 'void*', 'unsigned int']), 'signal': ('void*', ['int', 'void*']),
+ '_Query_perf_frequency': ('long long', []), '_Query_perf_counter': ('long long', []), '_Xtime_get_ticks': ('long long', []), '_Thrd_detach': ('int', ['long long']), '_Thrd_sleep': ('void', ['const void*']), '_invalid_parameter_noinfo': ('void', []), 'mbstowcs': ('unsigned long long', ['wchar_t*', 'const char*', 'unsigned long long']),
+ '_Cnd_do_broadcast_at_thread_exit': ('void', []), '_setmode': ('int', ['int', 'int']), '_clearfp': ('unsigned int', []), 'qsort': ('void', ['void*', 'unsigned long long', 'unsigned long long', 'QsortCompare*']), '_errno': ('int*', []), 'fclose': ('int', ['void*']), 'strtok': ('char*', ['char*', 'const char*']), 'fwrite': ('unsigned long long', ['const void*', 'unsigned long long', 'unsigned long long', 'void*']), 'fflush': ('int', ['void*']),
  'memchr': ('void*', ['const void*', 'int', 'unsigned long long']), 'log': ('double', ['double']), 'isprint': ('int', ['int']), 'roundf': ('float', ['float']), 'strcspn': ('unsigned long long', ['const char*', 'const char*']), 'fputs': ('int', ['const char*', 'void*']),
  'wcsrchr': ('wchar_t*', ['const wchar_t*', 'wchar_t']), 'ldexp': ('double', ['double', 'int']), 'atanf': ('float', ['float']), '_close': ('int', ['int']), 'lroundf': ('long', ['float']), 'wcscmp': ('int', ['const wchar_t*', 'const wchar_t*']), 'feof': ('int', ['void*']),
  'strpbrk': ('char*', ['const char*', 'const char*']), '__acrt_iob_func': ('void*', ['unsigned int']), 'cbrtf': ('float', ['float']), '_strrev': ('char*', ['char*']), '_wcsnicmp': ('int', ['const wchar_t*', 'const wchar_t*', 'unsigned long long']), '_fileno': ('int', ['void*']),
@@ -112,7 +121,7 @@ def psig(t):
     c = libname(t)
     if c: return [({'float': 4, 'double': 8, 'int': 4, 'unsigned int': 4}.get(x, 8), x in ('float', 'double')) for x in CRT[c][1]], False
     if P.throws and LIB.get(t + BASE) == '_CxxThrowException': return [(8, False), (8, False)], False
-    if t + BASE in LIB: raise Bail('runtime function ' + str(LIB[t + BASE])[:40])
+    if t + BASE in LIB and not str(LIB[t + BASE]).startswith('?'): raise Bail('runtime function ' + str(LIB[t + BASE])[:40])   # a member of the C++ library is declared like any other function
     sg, va = P.signature(t); e = RF.get('0x%016X' % (t + BASE)); r = parse_proto(e.get('proto')) if e else None
     if r and r != 'complex' and r[1] and r[1][-1] == '...': return sg[:0], True
     return sg, va
@@ -171,7 +180,7 @@ _SIZES = {}
 def sizes(f):
     if not _SIZES: _SIZES.update(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sizes.json'))) or {'': {}})
     return _SIZES.get('%09X' % (f + BASE), {})
-INFO['sizes'] = sizes
+INFO['sizes'] = sizes; INFO['cpplib'] = lambda t: t + BASE in LIB and LIB[t + BASE].startswith('?') and bool(re.search(r'[?$<~ ]|operator', fname(t)))
 INFO['import'] = lambda a: (lambda n: n.split('!')[1] if n and '#' not in n and '?' not in n else None)(img.imports().get(a)); INFO['enums'] = ENUMS
 def translate(rva, slots=False, **opt):
     rd = Reader(P, rva, psig); rd.read(); fl = Flow(rd, opt)
