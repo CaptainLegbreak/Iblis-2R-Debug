@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "intrin.h"
 
+struct Object_14033A3B0;
 struct Object_142DF5380;
 struct Object_142E14C80;
 struct Object_1431DEB30;
@@ -129,13 +130,12 @@ struct Object_142E285A0_16
 
 extern char g_0000000149A68E40[];   // 0x0000000149A68E40
 extern unsigned char g_000000014B02242C;   // 0x000000014B02242C
-namespace tracy { 
-float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
-}
+void* ZoneScoped(Object_14033A3B0*, void*, unsigned char);   // 0x000000014033A3B0
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 int sub_0000000141A35D00(void*, void*, int, void*, void*, void*);   // 0x0000000141A35D00
 // iblis: differs the result is used here
 bool sub_0000000141A459A0(void*);   // 0x0000000141A459A0
+// iblis: differs the result is used here
 bool sub_0000000141A7AC00(void*, void*, void*, int, void*, void*, void*);   // 0x0000000141A7AC00
 float sub_0000000141AAEF40(void*);   // 0x0000000141AAEF40
 void* sub_0000000141B9E210(void*, void*);   // 0x0000000141B9E210
@@ -168,7 +168,7 @@ unsigned char sub_0000000142E285A0(Object_142E285A0_2* pArg1, void* pArg2, void*
     Object_142E285A0 tLocal1;
     static int s_t149A68E5C = sub_0000000142D9DE90(sub_0000000141B9E210(&tLocal1, (void*)"PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornStencilPolicy>::_AllocBuffers::106"));
     Object_142E285A0_1 tLocal2;
-    tracy::ZoneScoped(&tLocal2, g_0000000149A68E40, 1);
+    ZoneScoped((Object_14033A3B0*)(&tLocal2), g_0000000149A68E40, 1);
     if (!pArg1->n389)
     {
         void* pLocal3 = &pArg1->n4D8;
@@ -186,7 +186,7 @@ unsigned char sub_0000000142E285A0(Object_142E285A0_2* pArg1, void* pArg2, void*
         }
         do
         {
-            if (!g_000000014B02242C && sub_0000000142E1FCE0(&pArg1->n4D8) != pArg1->n4B4)
+            if (!g_000000014B02242C && pArg1->n4B4 != sub_0000000142E1FCE0(&pArg1->n4D8))
             {
                 switch (sub_0000000141A35D00((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\contrib\\PopcornFX\\source_tree\\Runtime\\pk_render_helpers\\include\\batches\\rh_mesh_batch.inl", (void*)"PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornStencilPolicy>::_AllocBuffers", 105, (void*)"m_TotalParticleCount == m_BB.TotalParticleCount()", (void*)"m_TotalParticleCount == m_BB.TotalParticleCount()", (void*)"m_TotalParticleCount == m_BB.TotalParticleCount()"))
                 {
