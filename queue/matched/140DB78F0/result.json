@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140DB78F0",
+ "target": "sub_0000000140DB78F0_CanTrade",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DB78F0"
+ ],
+ "imports": {},
+ "source_sha256": "e4e00fd9537d7fc56719e97319d6d72363d285a2eabb81f839f38462d994c5aa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 22:50:04",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 22:51:21"
+}
