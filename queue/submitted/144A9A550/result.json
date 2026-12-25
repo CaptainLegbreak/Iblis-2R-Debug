@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144A9A550",
+ "target": "sub_0000000144A9A550",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144A9A550"
+ ],
+ "imports": {},
+ "source_sha256": "ef3ad6719236dd340dfb735d80cb0a4f85f84a9ecf796c606935e40065e03b36",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:12:14",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Array_1410B93E0::~Array_1410B93E0+0xf: sub_000000014005E9D0 has no address marker; the original uses 0x144a9f3f0. Declare it with a trailing \"// 0x0000000144a9f3f0\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1410B93E0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Array_1410B93E0::~Array_1410B93E0+0xf: sub_000000014005E9D0 has no address marker; the original uses 0x144a9f3f0. Declare it with a trailing \"// 0x0000000144a9f3f0\""
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 01:03:37Z",
+   "released": "2026-12-25 01:28:14Z",
+   "reason": "helper ??_DFileStream_1410B93E0@@QEAAXXZ is 41 bytes vs 48 in the original: the class FileStream virtual deleting destructor is 7 bytes short; tried the StreamBuffer/StringBuffer/IosBase/OutStream/StringStream virtual hierarchy with a deleting destructor; target body is equal.",
+   "compiles": 8,
+   "distance": 1007,
+   "last_problem": "??_DFileStream_1410B93E0@@QEAAXXZ: ours is 41 bytes, the original is 48"
+  }
+ ]
+}
