@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014105E7A0",
+ "target": "sub_000000014105E7A0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014105E7A0"
+ ],
+ "imports": {},
+ "source_sha256": "104655a7cbd8c224ec1c6994a8e166d6f73b9f868d0c2ac98916cb6af7648bdc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 15:46:03",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "data ??_C@_1BLE@CIKGFLPD@?$AAs?$AAt?$AAd?$AA?3?$AA?3?$AAv?$AAe?$AAc?$AAt?$AAo?$AAr?$AA?$DM?$AAc?$AAl?$AAa@: 169 byte(s) differ, first at +0x4e: ours 45 00 6e 00 74 00 69 00 / original 65 00 6e 00 74 00 74 00",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1404ED810: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: data ??_C@_1BLE@CIKGFLPD@?$AAs?$AAt?$AAd?$AA?3?$AA?3?$AAv?$AAe?$AAc?$AAt?$AAo?$AAr?$AA?$DM?$AAc?$AAl?$AAa@: 169 byte(s) differ, first at +0x4e: ours 45 00 6e 00 74 00 69 00 / original 65 00 6e 00 74 0"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:26:12"
+}

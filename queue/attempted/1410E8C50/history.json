@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "carry-over",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 22:18:30Z",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "Record_140548680::Record_140548680+0x16: String_14059BEE0::String_14059BEE0 is marked 0x1405d9cc0 but the original uses 0x14052ee80",
+  "best": true,
+  "reason": "carried over from Iblis-2R 0x14059BEE0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Record_140548680::Record_140548680+0x16: String_14059BEE0::String_14059BEE0 is marked 0x1405d9cc0 but the original uses 0x14052ee80"
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "",
+  "released": "2026-12-25 01:26:12",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

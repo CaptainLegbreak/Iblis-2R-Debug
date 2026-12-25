@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412CEA40",
+ "target": "Object_1412CEA40::~Object_1412CEA40",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001412CEA40"
+ ],
+ "imports": {},
+ "source_sha256": "d594dca50f24f6bc0b335b22931fd7f3b39b894f899c8b44ba0110b3a779af7e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 15:56:46",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Object_140533370::~Object_140533370+0x18: String_140533370::~String_140533370 is marked 0x140366ee0 but the original uses 0x140572060",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x140533370: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Object_140533370::~Object_140533370+0x18: String_140533370::~String_140533370 is marked 0x140366ee0 but the original uses 0x140572060"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:26:12"
+}

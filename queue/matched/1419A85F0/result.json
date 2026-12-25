@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001419A85F0",
+ "target": "FileManagerOpenLocale",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140336310",
+  "0x0000000140384160",
+  "0x00000001403B4C10",
+  "0x00000001419A85F0",
+  "0x00000001419A96E0",
+  "0x00000001419B6970"
+ ],
+ "imports": {},
+ "source_sha256": "b2dffcd078e2130b8148152c21222021d591706546a2752985263dab30ddcb05",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 16:59:01",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:22:36Z",
+   "compiles": 2,
+   "distance": 1,
+   "last_problem": "",
+   "best": true,
+   "reason": "written from the Debug code; every instruction is equal. What is left: an address marker, an assert's #line, or a helper's own body (run match.py)."
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:26:12"
+}

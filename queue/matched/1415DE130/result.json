@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001415DE130",
+ "target": "sub_00000001415DE130",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415DE130"
+ ],
+ "imports": {},
+ "source_sha256": "e163426d1ff4ca8bf61525b158947d38a3afd67652d2f6d20a9be765d4faeb3e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 17:14:56",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "legbreak",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "sub_00000001415DE130+0x24: sub_0000000143E2B83E_Unknown has no address marker; the original uses 0x1415b02a0. Declare it with a trailing \"// 0x00000001415b02a0\"",
+   "best": true,
+   "reason": "carried over from Iblis-Resurrected 0x14087B050: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: sub_00000001415DE130+0x24: sub_0000000143E2B83E_Unknown has no address marker; the original uses 0x1415b02a0. Declare it with a trailing \"// 0x00000001415b02a0\""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:26:12"
+}
