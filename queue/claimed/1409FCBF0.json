@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001409FCBF0",
+ "chat": "2d-mr5v",
+ "contributor": "Mars",
+ "claimed": "2026-12-25 12:41:47Z",
+ "batch": "2d-mr5v-20261225124147",
+ "size": 562,
+ "name": "UNITS_GetDefense",
+ "file": "Source/D2Common/Units/Units.cpp",
+ "via": "va"
+}
