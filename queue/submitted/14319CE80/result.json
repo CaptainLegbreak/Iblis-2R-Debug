@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014319CE80",
+ "target": "LaunchCustomTasks",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014319CE80",
+  "0x00000001431A17C0"
+ ],
+ "imports": {},
+ "source_sha256": "5144e381e52611c05084c025c5a98f7361f771d6b27fca2a589112e41b2c7672",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 23:13:57",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
