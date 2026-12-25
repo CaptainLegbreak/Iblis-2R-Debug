@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DC9AA0",
+ "target": "PLRSAVE2_WriteWaypointData",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DC9AA0"
+ ],
+ "imports": {},
+ "source_sha256": "33a6f659af4f7b3a76f2bcf17d445534f931b02ab30fc86a8b207fbbe21dd471",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 14:36:19",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": []
+}
