@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "",
+  "released": "2026-12-25 23:26:02",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the volatile local is a temporary the compiler makes: pLocal2->n28 + f(...) written as one expression gives the same bytes",
+  "reason": "verifier (claude) sent it back: the volatile local is a temporary the compiler makes: pLocal2->n28 + f(...) written as one expression gives the same bytes"
+ }
+]
