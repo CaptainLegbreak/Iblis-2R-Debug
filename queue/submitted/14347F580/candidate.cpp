@@ -58,11 +58,19 @@ struct Interface_14347F580_1
     virtual void vf21();
 };
 
+struct Class_1433D8D80
+{
+    void* operator=(void*);   // 0x00000001433D8D80
+    void* _unk0x00[1];
+};
+struct UnicodeString
+{
+    ~UnicodeString();   // 0x00000001433DA3A0
+    void* _unk0x00[1];
+};
 void* sub_0000000140C5D660(Object_140C5D660*);   // 0x0000000140C5D660
 void* sub_0000000140C5DE70(void*, void*);   // 0x0000000140C5DE70
-void* sub_00000001433D8D80(void*, void*);   // 0x00000001433D8D80
 void* sub_00000001433DA0F0(Object_1433DA0F0*, void*, int, int);   // 0x00000001433DA0F0
-void sub_00000001433DA3A0(void*);   // 0x00000001433DA3A0
 unsigned short sub_00000001433DDA90(void*, int);   // 0x00000001433DDA90
 int Length(Object_1433DE010*);   // 0x00000001433DE010
 char sub_000000014347CC40(int);   // 0x000000014347CC40
@@ -155,10 +163,10 @@ void* sub_000000014347F580(void* pArg1, void* pArg2, void* pArg3, Object_14347F5
         ((Interface_14347F580*)pArg2)->vf2(nLocal2, nLocal8, &tLocal10);
         if (nLocal4)
         {
-            sub_00000001433D8D80(&tLocal11, &tLocal10);
+            ((Class_1433D8D80*)(&tLocal11))->operator=(&tLocal10);
             Object_14347F580_3 tLocal12;
             sub_0000000140C5DE70(&tLocal10, sub_00000001433DA0F0((Object_1433DA0F0*)(&tLocal12), (void*)"na", 2, 0));
-            sub_00000001433DA3A0(&tLocal12);
+            ((UnicodeString*)(&tLocal12))->UnicodeString::~UnicodeString();
         }
     }
     sub_000000014347D480(pArg1, &tLocal10, &tLocal11, (Object_14347D480*)pArg4);
@@ -171,7 +179,7 @@ void* sub_000000014347F580(void* pArg1, void* pArg2, void* pArg3, Object_14347F5
         sub_0000000143481890(pArg3, nLocal8 + (nLocal3 ? 2 : 1));
     }
     void* pLocal1 = pArg1;
-    sub_00000001433DA3A0(&tLocal11);
-    sub_00000001433DA3A0(&tLocal10);
+    ((UnicodeString*)(&tLocal11))->UnicodeString::~UnicodeString();
+    ((UnicodeString*)(&tLocal10))->UnicodeString::~UnicodeString();
     return pLocal1;
 }
