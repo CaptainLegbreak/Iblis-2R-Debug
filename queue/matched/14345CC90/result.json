@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014345CC90",
+ "target": "locale_available_init",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete, ??_ELocale@icu_58@@UEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x000000014033B950",
+  "0x000000014345CC90"
+ ],
+ "imports": {},
+ "source_sha256": "a1956d9ec66b9bd950b757461e27113958a877260a867449dc463c76ed39ea05",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:22:50",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:13:37"
+}

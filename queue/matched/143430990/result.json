@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143430990",
+ "target": "Normalizer2Impl::recompose",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete, icu_58::UVector::size, icu_58::UVector::operator[], icu_58::CanonIterData::CanonIterData, icu_58::CanonIterData::~CanonIterData, icu_58::CanonIterData::addToStartSet"
+ ],
+ "functions_verified": [
+  "0x0000000143401B80",
+  "0x0000000143430990",
+  "0x0000000143433E40",
+  "0x0000000143433EF0",
+  "0x0000000143433F40",
+  "0x0000000143433FF0",
+  "0x0000000143434140",
+  "0x00000001434344D0",
+  "0x0000000143434510",
+  "0x0000000143434930"
+ ],
+ "imports": {},
+ "source_sha256": "4be6905bf15175f0936746c8ca8752ae16487abd8a50a735328174ee90652b94",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:22:43",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:13:37"
+}

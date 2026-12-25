@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014341AE90",
+ "target": "repTextAccess",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x000000014341AE90",
+  "0x000000014341EBA0"
+ ],
+ "imports": {},
+ "source_sha256": "2db8cbfee5a914fc794224dd6741da46b7eb735da4ae26328ce694be3834186d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:31:48",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:13:37"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143414300",
+ "target": "_cmpFold",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143414300"
+ ],
+ "imports": {},
+ "source_sha256": "dde43586546710f4cff19fae6250f01bfdcf074d8e1e8635b550574a63367acb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:44:32",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:13:37"
+}

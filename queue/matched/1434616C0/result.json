@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001434616C0",
+ "target": "RuleBasedBreakIterator::operator==",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x00000001434616C0",
+  "0x0000000143468C70"
+ ],
+ "imports": {},
+ "source_sha256": "e8232840e99b920b294cb80d8b9f3230c019116825dfe908c14b49a624f1052d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:22:52",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:13:37"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143436080",
+ "target": "BackwardUTrie2StringIterator::previous16",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143436080"
+ ],
+ "imports": {},
+ "source_sha256": "d22a4479f7400222895dca00f0af72e2bc43d4cd72e8b4cde07ef729985595a7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:22:46",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:13:37"
+}

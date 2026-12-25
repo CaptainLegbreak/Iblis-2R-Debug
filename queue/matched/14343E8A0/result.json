@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014343E8A0",
+ "target": "UnicodeSet::_toPattern",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete, D$0CI::?$MaybeStackArray::?$MaybeStackArray, D$0CI::?$MaybeStackArray::~?$MaybeStackArray, D$0CI::?$MaybeStackArray::getCapacity, D$0CI::?$MaybeStackArray::getAlias, D$0CI::?$MaybeStackArray::getArrayLimit, D$0CI::?$MaybeStackArray::operator[], D$0CI::?$MaybeStackArray::operator[], D$0CI::?$MaybeStackArray::aliasInstead, D$0CI::?$MaybeStackArray::resize, D$0CI::?$MaybeStackArray::orphanOrClone, D$0CI::?$MaybeStackArray::releaseArray, D$0CI::?$MaybeStackArray::operator==, D$0CI::?$MaybeStackArray::operator!=, D$0CI::?$MaybeStackArray::?$MaybeStackArray, D$0CI::?$MaybeStackArray::operator="
+ ],
+ "functions_verified": [
+  "0x0000000140C614D0",
+  "0x00000001433DDD60",
+  "0x00000001433DDD80",
+  "0x00000001433DE010",
+  "0x00000001433DE310",
+  "0x00000001433DE380",
+  "0x000000014343E8A0",
+  "0x00000001434423D0"
+ ],
+ "imports": {},
+ "source_sha256": "15384d7a326da01fcd070eba3108701c143ed99181050f53a39d6bdf93eb0767",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:22:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:13:37"
+}
