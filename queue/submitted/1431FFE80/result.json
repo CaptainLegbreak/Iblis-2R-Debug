@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001431FFE80",
+ "target": "FT_Get_Advances",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001431FFE80"
+ ],
+ "imports": {},
+ "source_sha256": "05e241824c4c13ff1b98e8691ffc435af31b56d805105533e21faf2ee3459689",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:48",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

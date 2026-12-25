@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143235120",
+ "target": "cff_parse_font_matrix",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143235120"
+ ],
+ "imports": {},
+ "source_sha256": "e3b02010a78ad056fa663ecc4e98619efe88cb9566f971a02b79eefc13131bc6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:48",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

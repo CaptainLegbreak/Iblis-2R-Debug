@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432625E0",
+ "target": "tt_face_get_metrics",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432625E0"
+ ],
+ "imports": {},
+ "source_sha256": "7c58ee406ddd2842bffd1ef8a81c002c4aa683599b27331d5b5128bddcf13841",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

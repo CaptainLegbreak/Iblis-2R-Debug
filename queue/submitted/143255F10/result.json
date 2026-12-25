@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143255F10",
+ "target": "psh_glyph_init",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143255F10"
+ ],
+ "imports": {},
+ "source_sha256": "cb35f25e9300d09a919480e98d19f608120a0417ad33f1951bebde78839e299b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:48",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

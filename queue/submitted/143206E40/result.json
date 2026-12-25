@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143206E40",
+ "target": "ft_add_renderer",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143206E40"
+ ],
+ "imports": {},
+ "source_sha256": "09e59a9e40c800a18bbfb4f7f3962b37aef2269f0328a3ed07ded61c09235c15",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

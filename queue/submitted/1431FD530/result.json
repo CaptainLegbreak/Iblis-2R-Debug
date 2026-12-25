@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001431FD530",
+ "target": "FT_GlyphLoader_CheckPoints",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001431FD530"
+ ],
+ "imports": {},
+ "source_sha256": "a319afeb5ff6dc40d16c6d8af9eadcc54a24a2c4b8bd93f7436aa25fff0a93a0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:48",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

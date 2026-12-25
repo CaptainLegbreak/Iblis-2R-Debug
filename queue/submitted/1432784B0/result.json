@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432784B0",
+ "target": "ft_smooth_render_generic",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432784B0"
+ ],
+ "imports": {},
+ "source_sha256": "b6a963646de8b21484a4f4b03688bd6049174e868a5f1498eb75c82063e647bf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:50",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

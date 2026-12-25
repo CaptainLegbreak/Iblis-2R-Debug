@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432558D0",
+ "target": "psh_glyph_compute_inflections",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432558D0"
+ ],
+ "imports": {},
+ "source_sha256": "3508b10d38272a6f24cfcb78f298357afe1d9c2dd6f4d7399c7b66aafd63747c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:48",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

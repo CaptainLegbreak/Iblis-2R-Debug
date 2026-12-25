@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143268C70",
+ "target": "tt_cmap6_validate",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143268C70"
+ ],
+ "imports": {},
+ "source_sha256": "1ce067b3eccd1188a7b31954f9939f9a015a0eb589628f9fed2adda4e54bf2fa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

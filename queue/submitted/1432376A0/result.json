@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432376A0",
+ "target": "cff_encoding_load",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432376A0"
+ ],
+ "imports": {},
+ "source_sha256": "e199308549429ab11c7f608a382a8a67185bf2128e3bd148c32433b23609d305",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:48",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

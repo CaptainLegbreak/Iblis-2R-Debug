@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143207180",
+ "target": "ft_property_do",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143207180"
+ ],
+ "imports": {},
+ "source_sha256": "a1439d54f12a8da50505bd5843ed183c4459ffaf068cc3a47602863d9d604604",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

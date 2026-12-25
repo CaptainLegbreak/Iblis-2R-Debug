@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143215C70",
+ "target": "TT_Hint_Glyph",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143215C70"
+ ],
+ "imports": {},
+ "source_sha256": "3df55b6c0c9380fc757881382cb3fe8c6f6cb90a89519825eea7feb3147be41f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

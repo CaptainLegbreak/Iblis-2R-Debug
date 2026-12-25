@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014324C340",
+ "target": "cf2_glyphpath_hintPoint",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014324C340"
+ ],
+ "imports": {},
+ "source_sha256": "2688b580ca00a9695f1a0f5b84eb6e28d52bd55bd1f5694e80d5909d7faf32cd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:48",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014325CD60",
+ "target": "tt_face_load_maxp",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014325CD60"
+ ],
+ "imports": {},
+ "source_sha256": "7f5e6e4f2fc4e4f25599d430ecd495d87b6411ea52a56eda9f5f180e76d6dc55",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:48",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

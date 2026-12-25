@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432706E0",
+ "target": "tt_face_load_sbix_image",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432706E0"
+ ],
+ "imports": {},
+ "source_sha256": "4fa45d41939a3a7e71b9db744b4c9c8cf52be94725818f09a5ad25a160f08c28",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432128A0",
+ "target": "TT_Vary_Apply_Glyph_Deltas",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432128A0"
+ ],
+ "imports": {},
+ "source_sha256": "c1e67a34453211a94b72c8988d639392737bd564700710c5eacd35a926af5b8f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

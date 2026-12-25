@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014323BEB0",
+ "target": "PS_Conv_Strtol",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014323BEB0"
+ ],
+ "imports": {},
+ "source_sha256": "dfc86d75b7767f5cf1240eda462b16b2b54505fcd76d9f866aa63bbcf98f4543",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:05:48",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
