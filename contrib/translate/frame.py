@@ -1,8 +1,9 @@
 """The locals of a frame, read back from their places.
 
-/Od puts the locals in this order (measured): up to 8 of them by size, the smallest first, and among equal ones the most used first; more than 8 by uses per byte,
-the most first, and among equal ones the smallest first. 1, 2, 4 and 8 bytes are aligned to themselves, anything larger to 8. Locals nobody uses have no place,
-and the area as a whole is rounded up to 16 bytes. With a stack cookie the arrays and plain structs come behind everything else, in an order of their own.
+/Od puts the locals in this order (measured): while they take up to 64 bytes together, each rounded up to 8, by size, the smallest first, and among equal ones the most
+used first; from there on by uses per byte, the most first, and among equal ones the smallest first. 1, 2, 4 and 8 bytes are aligned to themselves, anything larger to 8. Locals nobody uses have no place,
+and the area as a whole is rounded up to 16 bytes. With a stack cookie there are three groups, one behind the other and each in this order: everything the
+cookie doesn't guard; guarded structs and arrays; arrays of char.
 solve() finds the objects that explain a frame best: which offsets are variables, which are members of one, and how large those are that only pass their address."""
 import collections
 Slot = collections.namedtuple('Slot', 'o z uses addr big step')   # offset, largest direct access, how often, address taken, size when known, stride when indexed
@@ -18,7 +19,7 @@ def low(o, most=8):
 
 
 def solve(slots, end, cookie, most=140):
-    """[(first slot, slots, size, smallest and largest size possible)], or None"""
+    """(cost, [(first slot, slots, size, smallest and largest size possible, group)]), or None"""
     n = len(slots)
     if not n or n > most: return None
     best = None
@@ -26,7 +27,8 @@ def solve(slots, end, cookie, most=140):
         r = _solve(slots, end, cookie, dense)
         if r is None: continue
         cost, L = r
-        if (len(L) > 8) != dense: cost += 1.5
+        if (sum(x[2] + 7 & ~7 for x in L) > 64) != dense: cost += 1.5
+        if cookie and not any(x[5] for x in L): cost += .3
         if best is None or cost < best[0]: best = (cost, L, dense)
     return best and (best[0], _sizes(best[1], slots, best[2]))
 
@@ -55,7 +57,7 @@ def _solve(S, end, cookie, dense):
                 if a >= 4: cost += 3
                 elif not one or a < align(max(s.z, 1)) or lo > a: cost += 6
             u = sum(x.uses for x in S[i:j]); w = None
-            for (pc, pk, pm, ph) in ([(0, None, None, False)] if i == 0 else [(v[0], v[1], k, v[3]) for k, v in T.get(i, {}).items()]):
+            for (pc, pk, pm, ph) in ([(0, None, None, 0)] if i == 0 else [(v[0], v[1], k, v[3]) for k, v in T.get(i, {}).items()]):
                 c, reset = pc + cost, ph
                 if pk is None: m = lo; ok = True
                 elif dense:
@@ -64,7 +66,7 @@ def _solve(S, end, cookie, dense):
                 else: m = max(lo, pk); ok = m <= hi
                 if not ok:
                     m = lo
-                    if cookie and not reset and hi > 4 and (s.addr or s.big or s.step): reset = True
+                    if cookie and reset < 2 and hi > 4 and (s.addr or s.big or s.step) and not (reset == 1 and any(x.z for x in S[i:j])): reset += 1
                     else: c += 2
                 k = u / m if dense else m
                 if w is None or c < w[0] - 1e-9 or abs(c - w[0]) < 1e-9 and (k > w[1] if dense else k < w[1]): w = (c, k, pm, reset, m, lo, hi)
@@ -72,7 +74,7 @@ def _solve(S, end, cookie, dense):
     if n not in T: return None
     i = min(T[n], key=lambda k: T[n][k][0]); cost = T[n][i][0]; L = []; j = n
     while True:
-        w = T[j][i]; L.append((i, j - i, w[4], w[5], w[6])); j = i
+        w = T[j][i]; L.append((i, j - i, w[4], w[5], w[6], w[3])); j = i
         if i == 0: break
         i = w[2]
     return cost, L[::-1]
@@ -81,7 +83,7 @@ def _solve(S, end, cookie, dense):
 def _sizes(L, S, dense):
     """a size for each within what its neighbours allow: the likeliest"""
     out = []; nxt = None
-    for i, k, m, lo, hi in reversed(L):
+    for q, (i, k, m, lo, hi, g) in reversed(list(enumerate(L))):
         u = sum(x.uses for x in S[i:i+k]); top = hi
         if nxt is not None:
             t = int(u / nxt + 1e-6) if dense else nxt
@@ -93,5 +95,5 @@ def _sizes(L, S, dense):
         else:
             c = [x for x in (8, 4, 2, 1) if m <= x <= top and top <= 8]
             z = c[0] if c else next((x for x in range(top, m - 1, -1) if x % 8 == 0), None) or next((x for x in range(top, m - 1, -1) if x % 4 == 0), top)
-        out.append((i, k, z, lo, hi)); nxt = u / z if dense else z
+        out.append((i, k, z, lo, hi, g)); nxt = None if q and L[q-1][5] != g else u / z if dense else z
     return out[::-1]
