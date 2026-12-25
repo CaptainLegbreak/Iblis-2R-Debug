@@ -17,6 +17,7 @@ void* sub_0000000140AD1FB0(void*, int);   // 0x0000000140AD1FB0
 extern "C" char* strncpy(char*, const char*, unsigned long long);
 double sub_0000000143AFA9C0(void*, void*);   // 0x0000000143AFA9C0
 void sub_000000014533D970(void*, void*);   // 0x000000014533D970
+// iblis: differs the class name of a placeholder constructor is not the function's name
 
 // 0x0000000143458960
 double sub_0000000143458960(void* pArg1, Object_143458960_1* pArg2)
