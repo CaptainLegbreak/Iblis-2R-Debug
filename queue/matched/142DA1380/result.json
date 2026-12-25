@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142DA1380",
+ "target": "RunUpdateJobs",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142DA1380"
+ ],
+ "imports": {},
+ "source_sha256": "c61ec9b222631154bc3baf13dc8e2d2689ecbc50bfc1f7a2cc544e564de93b54",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:25:42",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 08:32:14"
+}
