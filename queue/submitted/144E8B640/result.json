@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E8B640",
+ "target": "bgs::protocol::RepeatedFieldRestriction::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144E8B640",
+  "0x0000000144E95B80"
+ ],
+ "imports": {},
+ "source_sha256": "30dec291b4206cebb9a9ac11cfb74c0c0ac0ba92588499c56ba0369406e36cb3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:21:38",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E8F630",
+ "target": "bgs::protocol::EntityIdRestriction::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144E8F630"
+ ],
+ "imports": {},
+ "source_sha256": "7adfed95d5159c2849a2debfbb802b14fb1e1fecc3fccf220aa94a02c7c7d2df",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:21:46",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

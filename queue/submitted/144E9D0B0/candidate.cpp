@@ -1,51 +1,12 @@
-// bgs::protocol::channel::v1::ListChannelsOptions::SerializeWithCachedSizesToArray, as protoc wrote it in channel_types.pb.cc
-// (Source/Proto/README.md; drafted by tools/protogen.py).
-// The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_WRITER __forceinline
-#define IBLIS_KEPT_UInt32
-#define IBLIS_KEPT_String
-#define IBLIS_KEPT_Fixed32
-#define IBLIS_MSG_SIZE __forceinline
-#define IBLIS_MSG_TOARRAY __forceinline
-#define IBLIS_MSG_READ __forceinline
+// iblis: std:c++17
+// bgs::protocol::channel::v1::ListChannelsOptions::SerializeWithCachedSizesToArray, as protoc wrote it in channel_types.pb.cc (Source/Proto/README.md).
+#define IBLIS_PLAIN
+#include "google/protobuf/stubs/common.h"
 #include "bgs/low/pb/client/channel_types.pb.h"
+#include <algorithm>
 #include "google/protobuf/generated_ltcg.h"
-
-namespace google {
-namespace protobuf {
-namespace internal {
-
-template <>
-uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::bgs::protocol::Attribute>(int field_number_arg, const ::bgs::protocol::Attribute& value, uint8* target);   // 0x0000000144EA7EE0
-
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-// attribute_types.pb.cc, inlined here by link-time code generation
-__forceinline ::google::protobuf::uint8* bgs::protocol::AttributeFilter::SerializeWithCachedSizesToArray(
-    ::google::protobuf::uint8* target) const {
-  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.AttributeFilter)
-  // required .bgs.protocol.AttributeFilter.Operation op = 1;
-  if (has_op()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteEnumToArray(
-      1, this->op(), target);
-  }
-
-  // repeated .bgs.protocol.Attribute attribute = 2;
-  for (int i = 0; i < this->attribute_size(); i++) {
-    target = ::google::protobuf::internal::WireFormatLite::
-      WriteMessageNoVirtualToArray(
-        2, this->attribute(i), target);
-  }
-
-  if (!unknown_fields().empty()) {
-    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
-        unknown_fields(), target);
-  }
-  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.AttributeFilter)
-  return target;
-}
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_message_reflection.h"
 
 // 0x0000000144E9D0B0
 ::google::protobuf::uint8* bgs::protocol::channel::v1::ListChannelsOptions::SerializeWithCachedSizesToArray(
