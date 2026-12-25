@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001435CECD0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 12:28:16Z",
+ "batch": "2d-cx7a-20261225042816",
+ "size": 580,
+ "name": "sub_00000001435CECD0",
+ "file": "Source/Packages/tact/src/codec/codec_bcpack.cpp",
+ "via": "va"
+}
