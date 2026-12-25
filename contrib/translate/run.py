@@ -65,6 +65,7 @@ def proto(t):
         if r and len(r[1]) == len(sg) - 1: r = (r[0], ['void*'] + r[1])
         if not r or len(r[1]) != len(sg) or '...' in r[1]: r = ('void*' if 'operator=' in n else None, [ctype(*x) for x in sg])
         return '@' + n, r[0], r[1], False, False
+    if n == 'operator new' and sg: return n, 'void*', ['unsigned long long'] + [ctype(*x) for x in sg[1:]], False, False
     p = n.split('::')
     if r and sg and not va and '...' not in r[1] and len(p) > 1 and len(r[1]) == len(sg) - 1 and (r[0] or p[-1] == p[-2]): return '@' + n, r[0] or 'void*', ['void*'] + r[1], False, False
     if sg is None and not (r and r[1] and False): return n, r[0] if r else None, r[1] if r and '...' not in r[1] else None, False, False

@@ -192,7 +192,7 @@ class Writer:
     def note(s, n, how):
         """how a value is used says what it is"""
         while n.op in ('zx', 'tr') and how in 'su' : return
-        if s.passno == 3 and how in ('s', 'u', 'ix'): return
+        if s.passno == 3: return   # the types are settled: the last pass only writes
         if n.op != 'ld': return
         try: e = s.lval(n)[2]
         except Bail: return
@@ -212,8 +212,8 @@ class Writer:
         if n.op == 'ld' and n.sz == 8:
             x, t, e = s.lval(n)
             if e is not None and not e.fix:
-                e.p += 1
-                if e.st is None: e.st = st
+                if s.passno < 3: e.p += 1
+                if e.st is None and s.passno < 3: e.st = st
                 if e.st is st and (isp(e.type() or '') or s.passno < 3): return x + '->'
                 if e.st is st: return '((%s*)%s)->' % (st.name, x)
             return '((%s*)%s)->' % (st.name, x) if t != st.name + '*' else x + '->'
@@ -385,6 +385,7 @@ class Writer:
         if q is None: return ('float' if x == 4 else 'double') if n.d == 'f' else {None: 'void', 8: 'void*', 4: 'int', 2: 'unsigned short', 1: 'bool'}[x]
         if q['ret'] and x == 8 and tsize(q['ret']) == 4 and q['ret'] not in ('float',) and n.d != 'f': q['differs'] = 'the caller takes 8 bytes'; q['got'] = 8; return 'void*'
         if q['ret'] and n.x == 1 and s.incmp and tsize(q['ret']) != 1 and q['ret'] not in s.info['enums']: q['differs'] = 'the caller compares one byte'; q['got'] = 1; return 'bool'
+        if q['ret'] and n.d == 'f' and x and q['ret'] not in ('float', 'double', '__m128'): q['differs'] = 'the result is taken as a %s' % ('float' if x == 4 else 'double'); q['fl'] = True; q['got'] = x; return 'float' if x == 4 else 'double'
         if q['ret'] and q['ret'].endswith('&'): return q['ret'][:-1].strip() + '*'
         if q['ret'] in s.info['enums']: return INT[s.info['enums'][q['ret']]]
         if q['ret'] and not (q['ret'] == 'void' and x): return q['ret']
@@ -483,6 +484,7 @@ class Writer:
                 t = '%.9g' % f; t = t if '.' in t or 'e' in t else t + '.0'; t += 'f'
             if n.sz == 4 and abs(f) > 3.4028234e38: t = '%s3.402823466e+38f' % ('-' if f < 0 else '')
             return t if f >= 0 or prec < 13 else '(%s)' % t
+        if o == 'ld' and want in ('float', 'double') and tsize(want) == n.sz and s.lval(n)[1] not in ('float', 'double'): return s.par('*(%s*)&%s' % (want, s.lval(n)[0]), 13, prec)
         if o == 'ld': x, t, e = s.lval(n); s.wanted(n, want, e); t = s.lval(n)[1]; return s.cast(x, 13 if x[0] == '*' else 15, t, want, prec)
         if o == 'ao':
             a = n.a[0]
@@ -654,7 +656,7 @@ class Writer:
             return s.cast('&%s.a%02X[%s]' % (s.full(key), d, s.idx(i)), 13, st.arr[d] + '*', want or 'void*', prec)
         if b.op == 'at': raise Bail('address of a local element')
         if k == 1 and n.d == 'ptr' and not disp: return s.cast('&((char*)%s)[%s]' % (s.ex(b, 'void*', 14), s.idx(i)), 13, 'char*', want or 'void*', prec)
-        if k == 1: t = '(char*)%s + %s' % (s.ex(b, 'void*', 14), s.idx(i)); t += ' + %d' % disp if disp else ''; return s.cast(t, 11, 'char*', want or 'void*', prec)
+        if k == 1: t = '(char*)%s + %s' % (s.ex(b, 'void*', 14), s.idx(i) if not (i.op in ('sx', 'zx') and i.a[0].op not in ('ld', 'call', 'c')) else '(%s)' % s.idx(i)); t += ' + %d' % disp if disp else ''; return s.cast(t, 11, 'char*', want or 'void*', prec)
         k0 = s.key(b)
         if disp == 0:
             el = {2: 'short', 4: 'int', 8: 'void*'}.get(k)
@@ -795,6 +797,11 @@ class Writer:
                 if w.startswith('unsigned') and tsize(w) == l.sz: e.u += .3
             if r.op == 'call' and s.calltype(r) in ('float', 'double') and e is not None: e.f += 1
             x, t, e = s.lval(l)
+            local = l.a[0].op == 'sl' and s.var(l.a[0].d)[0][0] == 'v' and s.obj.get(s.var(l.a[0].d)[0][1], ('v',))[0] == 'v'
+            if l.sz in (4, 8) and not local and n.d != 'copy' and r.op not in ('c', 'fc') and s.passno == 3:
+                w = s.ty(r); isf = ('float', 'double')   # one place used both ways: written the way the code does it
+                if t in isf and not fl and w not in isf: T = {8: 'void*', 4: 'int'}[l.sz]; return '*(%s*)&%s = %s;' % (T, s.par(x, 13 if x[0] == '*' else 15, 13), s.ex(r, T, 1))
+                if isp(t) and w in isf: return '*(%s*)&%s = %s;' % (w, s.par(x, 13 if x[0] == '*' else 15, 13), s.ex(r, w, 1))
             if n.d == 'copy' and l.sz in (4, 8): st = s.struct(('blk', l.sz)); st.size = l.sz; st.used = True; y = s.lval(r)[0]; return '*(%s*)&%s = *(%s*)&%s;' % (st.name, s.par(x, 13 if x[0] == '*' else 15, 13), st.name, s.par(y, 13 if y[0] == '*' else 15, 13))
             if r.d == 'inc' and l.sz == 8: s.note(l, 'ix')
             if r.op == '+' and r.d == 'inc' and repr(r.a[0]) == repr(l): return '++%s;' % s.par(x, 13 if x[0] == '*' else 15, 13)
