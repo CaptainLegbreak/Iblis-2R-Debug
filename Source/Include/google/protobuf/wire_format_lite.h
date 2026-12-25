@@ -340,7 +340,7 @@ class LIBPROTOBUF_EXPORT WireFormatLite {
   static inline void WriteEnumNoTag    (int value, output) INL;
 
   // Write fields, including tags.
-  static void WriteInt32   (field_number,  int32 value, output);
+  static void WriteInt32   (field_number,  int32 value, output);   // 0x00000001456E0C30
   static void WriteInt64   (field_number,  int64 value, output);
   static void WriteUInt32  (field_number, uint32 value, output);   // 0x00000001456E0CB0
   static void WriteUInt64  (field_number, uint64 value, output);   // 0x00000001456E0CF0

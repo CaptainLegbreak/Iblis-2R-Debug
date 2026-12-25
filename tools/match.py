@@ -70,6 +70,20 @@ class Comparer:
             return False                # marked inside the template itself
         return any(k != base and k in self._names for k in owners)
 
+    def namesake(self, sym, mark):
+        """True when a function the unit defines got `mark` only because a member of another class has the same bare name
+        (String::swap's for std::swap<int>, a message's size() for RepeatedField<int>::size()): that marker says nothing
+        about this function, whose body is compared as if it had none."""
+        if sym['type'] != 0x20 or not sym['name'].startswith('?'):
+            return False
+        full = mangled_spec(sym['name'], True) if sym['name'].startswith('??$') else undecorate_base(sym['name'])
+        if not full or '::' not in full:
+            return False
+        scope, name = re.sub(r'<.*>', '', full).replace('?$', '').split('::')[-2:]
+        owners = {k.split('::')[-2] for k, v in self.refs.items()
+                  if v == mark and k.startswith('QUAL:') and not k.startswith('QUAL:spec:') and k.split('::')[-1] == name and '::' in k}
+        return bool(owners) and scope not in {re.sub(r'^QUAL:', '', o) for o in owners}
+
     def marker_for(self, sym):
         raw = sym['name']
         # a compiler-made thunk shares its method's undecorated name: it is never marked by that method's marker
@@ -204,7 +218,7 @@ class Comparer:
                 raise Mismatch('%s: %s is marked %#x but the original uses %#x%s'
                                % (where, undecorate_base(name), mark, S, self.misread(S)))
             return
-        if mark is not None and mark != S:
+        if mark is not None and mark != S and not self.namesake(sym, mark):
             raise Mismatch('%s: %s is marked %#x but the original uses %#x%s'
                                % (where, undecorate_base(name), mark, S, self.misread(S)))
         self.place(sym, S, addend, where)
