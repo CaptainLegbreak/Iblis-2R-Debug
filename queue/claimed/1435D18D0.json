@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001435D18D0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 09:57:04Z",
+ "batch": "2d-cx7a-20261225015704",
+ "size": 2454,
+ "name": "sub_00000001435D18D0",
+ "file": "Source/Packages/tact/src/patch/bs_patch_apply.cpp",
+ "via": "va"
+}
