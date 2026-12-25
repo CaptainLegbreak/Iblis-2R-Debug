@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E9B720",
+ "target": "sub_0000000144E9B720",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144E9B720"
+ ],
+ "imports": {},
+ "source_sha256": "536622c81cfcf738cafe493aa78c01f2c5b999d92506afc98f51367b1d080934",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:45:17",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-25 01:28:31Z",
+   "released": "2026-12-25 02:03:12Z",
+   "reason": "protoc's own text: the checker reads MergeFrom(const google::protobuf::Message&) and MergeFrom(const Message&) of channel::v1::Message as one overload, since both types end in Message (tools/common.py, first_parameter), and compares with the other one's address",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "target: bgs::protocol::channel::v1::Message::MergeFrom is marked 0x144e9b870 but the original uses 0x144e9b720"
+  }
+ ]
+}
