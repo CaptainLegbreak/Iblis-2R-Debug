@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436D92C0",
+ "target": "doh2ai",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436D92C0"
+ ],
+ "imports": {},
+ "source_sha256": "2b35f17f3293533b587eb05d34997b72e150623f1aed2cc4f4b9376df8229075",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:42",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

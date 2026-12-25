@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436DDBD0",
+ "target": "Curl_output_aws_sigv4",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436DDBB0",
+  "0x00000001436DDBD0"
+ ],
+ "imports": {},
+ "source_sha256": "f420612ed809a2745cab6e1457b9d9ce323bab2bde3a3b7e00a445f2e87d7cb2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:44",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

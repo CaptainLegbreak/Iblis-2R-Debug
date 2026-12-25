@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143668060",
+ "target": "get_winsock_error",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143668060"
+ ],
+ "imports": {},
+ "source_sha256": "d048c23f2c027c7c06ecee35162d336255fa119d009675c3d4b25b1f1ab18243",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:23",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

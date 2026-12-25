@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436CC2F0",
+ "target": "mqtt_verify_connack",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436CC2F0"
+ ],
+ "imports": {},
+ "source_sha256": "eff3cb689c6d4042643ad4b214b6710843af34bdb38ca8d7b3cd837e757b0bcf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:30",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

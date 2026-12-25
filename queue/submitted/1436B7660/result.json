@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436B7660",
+ "target": "Curl_pgrsTime",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436B7660"
+ ],
+ "imports": {},
+ "source_sha256": "bc48a39ef91c9995a95878b1dc2c2dd86269014ef179502b5471b69f3941c959",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:38",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

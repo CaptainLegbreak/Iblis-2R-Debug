@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014368FF70",
+ "target": "create_conn",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014368FF70"
+ ],
+ "imports": {},
+ "source_sha256": "0288ac1a1e690b0cd4e579ddb6964f34b4c2e09a84cfda440c9dd9cf65771514",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:39",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

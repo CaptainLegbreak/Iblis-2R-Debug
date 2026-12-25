@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436975B0",
+ "target": "Curl_conninfo_local",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436975B0"
+ ],
+ "imports": {},
+ "source_sha256": "f5b3f3309c37159a3aca799acff7757d09a3536d025e6e4f370e61cd56904c37",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:21",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

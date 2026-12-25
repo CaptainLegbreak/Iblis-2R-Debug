@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436870C0",
+ "target": "Curl_pin_peer_pubkey",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436870C0"
+ ],
+ "imports": {},
+ "source_sha256": "5f12e6358f48b3c2de091e6eaf280e011477db23edff867fb1ae434892272e6b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:36",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

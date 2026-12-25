@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014367DF40",
+ "target": "init_thread_sync_data",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014367DF40"
+ ],
+ "imports": {},
+ "source_sha256": "c2d5bc2ab423e282270ce6cee01b40cb5529010b6fea1f94b1e81636a09fabbf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:32",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

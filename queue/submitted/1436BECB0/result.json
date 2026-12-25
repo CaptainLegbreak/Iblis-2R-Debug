@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436BECB0",
+ "target": "Curl_getaddrinfo_ex",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436BECB0"
+ ],
+ "imports": {},
+ "source_sha256": "57d7382c1beeece850e4908072c98b12bfda37c84a20a231d71be994d8bc4092",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:23",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
