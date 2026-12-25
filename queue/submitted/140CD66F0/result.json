@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CD66F0",
+ "target": "Handle_CCMD_REMOVEITEMINVGRID",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CD66F0",
+  "0x0000000140D11940"
+ ],
+ "imports": {},
+ "source_sha256": "a4cc80f83957220fcc603f41437a1448104e9b2e918cab94fc3dfe68077f3a7f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:53:17",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
