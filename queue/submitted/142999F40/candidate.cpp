@@ -1,0 +1,109 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
+
+// 0x0000000142999F40
+void* sub_0000000142999F40(int nArg1)
+{
+    switch (nArg1)
+    {
+    case 0:
+        return (void*)"Text";
+    case 1:
+        return (void*)"TextDisabled";
+    case 2:
+        return (void*)"WindowBg";
+    case 3:
+        return (void*)"ChildBg";
+    case 4:
+        return (void*)"PopupBg";
+    case 5:
+        return (void*)"Border";
+    case 6:
+        return (void*)"BorderShadow";
+    case 7:
+        return (void*)"FrameBg";
+    case 8:
+        return (void*)"FrameBgHovered";
+    case 9:
+        return (void*)"FrameBgActive";
+    case 10:
+        return (void*)"TitleBg";
+    case 11:
+        return (void*)"TitleBgActive";
+    case 12:
+        return (void*)"TitleBgCollapsed";
+    case 13:
+        return (void*)"MenuBarBg";
+    case 14:
+        return (void*)"ScrollbarBg";
+    case 15:
+        return (void*)"ScrollbarGrab";
+    case 16:
+        return (void*)"ScrollbarGrabHovered";
+    case 17:
+        return (void*)"ScrollbarGrabActive";
+    case 18:
+        return (void*)"CheckMark";
+    case 19:
+        return (void*)"SliderGrab";
+    case 20:
+        return (void*)"SliderGrabActive";
+    case 21:
+        return (void*)"Button";
+    case 22:
+        return (void*)"ButtonHovered";
+    case 23:
+        return (void*)"ButtonActive";
+    case 24:
+        return (void*)"Header";
+    case 25:
+        return (void*)"HeaderHovered";
+    case 26:
+        return (void*)"HeaderActive";
+    case 27:
+        return (void*)"Separator";
+    case 28:
+        return (void*)"SeparatorHovered";
+    case 29:
+        return (void*)"SeparatorActive";
+    case 30:
+        return (void*)"ResizeGrip";
+    case 31:
+        return (void*)"ResizeGripHovered";
+    case 32:
+        return (void*)"ResizeGripActive";
+    case 33:
+        return (void*)"Tab";
+    case 34:
+        return (void*)"TabHovered";
+    case 35:
+        return (void*)"TabActive";
+    case 36:
+        return (void*)"TabUnfocused";
+    case 37:
+        return (void*)"TabUnfocusedActive";
+    case 38:
+        return (void*)"PlotLines";
+    case 39:
+        return (void*)"PlotLinesHovered";
+    case 40:
+        return (void*)"PlotHistogram";
+    case 41:
+        return (void*)"PlotHistogramHovered";
+    case 42:
+        return (void*)"TextSelectedBg";
+    case 43:
+        return (void*)"DragDropTarget";
+    case 44:
+        return (void*)"NavHighlight";
+    case 45:
+        return (void*)"NavWindowingHighlight";
+    case 46:
+        return (void*)"NavWindowingDimBg";
+    case 47:
+        return (void*)"ModalWindowDimBg";
+    }
+    (void)(0 || (_wassert((wchar_t const*)"0", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\imgui\\1.77.1\\imgui.cpp", 0x9A1), 0));
+    return (void*)"Unknown";
+}
