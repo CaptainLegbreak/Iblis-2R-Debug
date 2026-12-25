@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001414EBDF0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 13:29:45Z",
+ "batch": "2d-cx7a-20261225052945",
+ "size": 307,
+ "name": "PhysicsClothComponent::Destroy",
+ "file": "Source/D2Physics/D2PhysicsComponents.cpp",
+ "via": "va"
+}
