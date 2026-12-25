@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142F112E0",
+ "target": "sub_0000000142F112E0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142F112E0"
+ ],
+ "imports": {},
+ "source_sha256": "ea96404753979fde2d6b7d3ae30b45e0838b8e18eb11170144a518e097794196",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:54:23",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 04:12:09Z",
+   "released": "2026-12-25 04:16:54Z",
+   "reason": "body 38 bytes vs 40 in original after one constant/expression try; target body not matched.",
+   "compiles": 4,
+   "distance": 1002,
+   "last_problem": "sub_0000000142F112E0: ours is 38 bytes, the original is 40",
+   "best": true
+  }
+ ]
+}
