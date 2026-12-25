@@ -520,6 +520,8 @@ def mangled_spec(raw, qualified=False):
     namespace in front, as an instance marker writes it."""
     m = re.match(r'\?\?\$(\w+)@', raw)
     r = _mangled_type(raw[m.end():]) if m else None
+    if r and r[1].startswith('$0A@@'):
+        r = (r[0], r[1][4:])          # a defaulted `enable_if_t<..., int> = 0` (std::swap<T>)
     if r and r[1].startswith('@'):
         owner = re.match(r'@(\w+)@', r[1])
         return ('%s::' % owner.group(1) if qualified and owner else '') + '%s<%s>' % (m.group(1), r[0])
@@ -552,10 +554,15 @@ def overload_marker(raw, base):
     marked = OVERLOADS.get(base, {})
     if len(marked) < 2 or '@@' not in raw:
         return None
-    # a constructor's or a void member's parameters; other returns are left to the class's one marker
-    m = re.match(r'[A-Z]E[AB][A-Z](?:X|@)(?:XZ$|[AP]E[AB][UV](?:(\d)|(\w+)@))', raw.split('@@', 1)[1])
+    if raw.endswith('@XZ') and '' in marked:
+        return marked['']                             # no parameters at all: `headers()` beside `headers(int)`
+    # the parameters of a constructor, a void member or one that returns its own class (`operator=`); other returns are
+    # left to the class's one marker
+    m = re.match(r'[A-Z]E[AB][A-Z](?:X|@|[AP]E[AB][UV]\d+@)(?:XZ$|[AP]E[AB](?:[UV](?:(\d)|(\w+)@)|(D)))', raw.split('@@', 1)[1])
     if not m:
-        return None
+        return marked['int'] if set(marked) == {'', 'int'} and not raw.endswith('XZ') else None
+    if m.group(3):
+        return marked.get('char')
     if m.group(1):
         return marked.get(base.split('::')[-2])      # a digit refers back to a name already spelled: the class itself
     return marked.get(m.group(2) or '')
