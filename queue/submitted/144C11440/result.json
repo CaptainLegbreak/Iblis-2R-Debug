@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C11440",
+ "target": "bgs::protocol::channel::v2::GetPublicChannelTypesResponse::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144C11440"
+ ],
+ "imports": {},
+ "source_sha256": "b24882410fbf4d88f107174740cbf57142487ef23a5a16c648c833a423645ed2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:04:36",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
