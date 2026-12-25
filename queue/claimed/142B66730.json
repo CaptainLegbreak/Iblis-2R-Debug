@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000142B66730",
+ "chat": "2d-8osc",
+ "contributor": "8osc",
+ "claimed": "2026-12-25 06:19:43Z",
+ "batch": "2d-8osc-20261224221943",
+ "size": 931,
+ "name": "ShaderManager::UnloadShader",
+ "file": "Source/D2Render/shader.cpp",
+ "via": "va"
+}
