@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140CE92F0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 17:34:09Z",
+ "batch": "2d-cx7a-20261225093409",
+ "size": 255,
+ "name": "Handle_CCMD_STOPNPCREQUEST",
+ "file": "Source/D2Game/Player/PlrMsg.cpp",
+ "via": "va"
+}
