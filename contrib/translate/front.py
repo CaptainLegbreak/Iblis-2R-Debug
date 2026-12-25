@@ -72,6 +72,39 @@ def named(order):
         if order == list(range(k - 1, -1, -1)) + list(range(k, 4)): return k
     return None
 
+class Ins:
+    """an instruction as the reader wants it: a frame addressed through rbp looks like one addressed through rsp"""
+    class Op: pass
+    class Mem: pass
+    def __init__(s, i, shift):
+        s.mnemonic, s.address, s.size, s.reg_name, s.raw = i.mnemonic, i.address, i.size, i.reg_name, i; s.operands = []
+        for q in i.operands:
+            o = Ins.Op(); o.type, o.size = q.type, q.size; o.reg = X.X86_REG_RSP if q.type == X.X86_OP_REG and q.reg == X.X86_REG_RBP else q.reg if q.type == X.X86_OP_REG else 0; o.imm = q.imm if q.type == X.X86_OP_IMM else 0
+            if q.type == X.X86_OP_MEM:
+                m = o.mem = Ins.Mem(); m.base, m.index, m.scale, m.disp, m.segment = q.mem.base, q.mem.index, q.mem.scale, q.mem.disp, q.mem.segment
+                if m.base == X.X86_REG_RBP: m.base = X.X86_REG_RSP; m.disp += shift
+            s.operands.append(o)
+        t = i.op_str
+        if 'rbp' in t:
+            def f(z):
+                d = (int(z[3].replace(' ', ''), 16) if z[3] else 0) + shift; return '[rsp%s%s]' % (z[1] or '', ' + 0x%x' % d if d > 9 else ' + %d' % d if d else '')
+            t = re.sub(r'\[rbp( \+ \w+(?:\*\d)?(?= [-+]|\]))?(( [-+] (?:0x)?[0-9a-f]+))?\]', f, t).replace('rbp', 'rsp')
+        s.op_str = t
+def allocas(I):
+    """`_alloca(n)`: n rounded up to 16 with a check of its own, __chkstk, and the new stack top"""
+    k = 0
+    while k + 2 < len(I):
+        k += 1
+        if I[k].mnemonic != 'call' or I[k+1].op_str != 'rsp, rax' or I[k+1].mnemonic != 'sub' or k + 2 >= len(I) or I[k+2].mnemonic != 'lea' or not I[k+2].op_str.split(', ')[1].startswith('[rsp'): continue
+        j = k - 1; r = 'rax'
+        if I[j].mnemonic == 'mov' and I[j].op_str.startswith('rax, r'): r = I[j].op_str.split(', ')[1]; j -= 1
+        if j < 5 or [i.mnemonic for i in I[j-4:j+1]] != ['add', 'cmp', 'ja', 'movabs', 'and'] or not I[j-4].op_str.startswith(r + ', '): continue
+        j -= 5; src = r
+        if I[j].mnemonic != 'mov' or not I[j].op_str.startswith(r + ', '): continue
+        if I[j].operands[1].type == X.X86_OP_REG: src = I[j].op_str.split(', ')[1]
+        else: j += 1
+        x = I[k+2]; x.mnemonic = 'alloca'; x.src = src; x.size = x.address + x.size - I[j].address; x.address = I[j].address; del I[j:k+2]; k = j
+
 class Program:
     def __init__(s, img, funcs, asserts, table_start, imports, BASE):
         s.img, s.funcs, s.assert_of, s.table_start, s.imp, s.BASE = img, funcs, asserts, table_start, imports, BASE; s.sig = {}
@@ -156,7 +189,7 @@ class Program:
         a, e = s.code(rva); ps = {}; push = 0; fr = 0; va = False; order = []
         try: b = s.img.read(a, min(e - a, 6000))
         except ValueError: b = b''
-        body = False; lea = []; hi = {}; I = list(MD.disasm(b, a))
+        body = False; kb = 0; lea = []; hi = {}; I = list(MD.disasm(b, a))
         for i in I:
             m = i.mnemonic; o = i.operands
             if not body:
@@ -171,9 +204,10 @@ class Program:
                 if m == 'call': continue
                 body = True
             pb = fr + 8*push + 8
+            if m == 'lea' and i.op_str.startswith('rbp, [rsp'): kb = o[1].mem.disp; continue
             for q in o:
-                if q.type == X.X86_OP_MEM and i.reg_name(q.mem.base) == 'rsp' and q.mem.disp >= pb + 32:
-                    k = (q.mem.disp - pb) // 8; f = m in ('movss', 'movsd', 'comiss', 'comisd', 'addss', 'mulss', 'subss', 'divss', 'cvtss2sd'); hi.setdefault(k, (8 if m == 'lea' else q.size, f)); lea.append((k, m == 'lea'))
+                if q.type == X.X86_OP_MEM and (i.reg_name(q.mem.base) == 'rsp' and q.mem.disp >= pb + 32 or kb and i.reg_name(q.mem.base) == 'rbp' and q.mem.disp + kb >= pb + 32):
+                    k = (q.mem.disp + (kb if i.reg_name(q.mem.base) == 'rbp' else 0) - pb) // 8; f = m in ('movss', 'movsd', 'comiss', 'comisd', 'addss', 'mulss', 'subss', 'divss', 'cvtss2sd'); hi.setdefault(k, (8 if m == 'lea' else q.size, f)); lea.append((k, m == 'lea'))
         n = max(list(ps) + list(hi) + [-1]) + 1; L = [ps.get(k) or hi.get(k) or (8, False) for k in range(n)]
         if named(order): L = L[:named(order)]; va = True
         elif n > 5 and [m for k, m in lea if k == n - 1] == [True] and len([1 for k in range(4, n - 1) if k in hi]) == n - 5: L = L[:-1]; va = True   # `va_start`: only the address of the first of the rest is taken
@@ -217,6 +251,8 @@ class Reader:
             elif m == 'mov' and i.op_str.startswith('eax, 0x') and I[k+1].mnemonic == 'call' and I[k+2].mnemonic == 'sub': big = o[1].imm; k += 1
             else: break
             k += 1
+        if k < len(I) and I[k].mnemonic == 'lea' and I[k].op_str.startswith('rbp, [rsp'):   # _alloca moves rsp: the frame is addressed through rbp
+            d = I[k].operands[1].mem.disp; I[k+1:] = [Ins(i, d) for i in I[k+1:]]; allocas(I); k += 1; s.rbp = d
         if k + 2 < len(I) and I[k].mnemonic == 'mov' and 'rip' in I[k].op_str and I[k+1].op_str == 'rax, rsp' and I[k+1].mnemonic == 'xor': s.cookie = I[k+2].operands[0].mem.disp; k += 3
         s.fr, s.pb = fr, fr + 8*push + 8; s.start = k; s.named = named(order)
         if s.named: s.params = {q: x for q, x in s.params.items() if q < s.named}
@@ -225,7 +261,7 @@ class Reader:
         if r < 0: s.END = e; s.stop = len(I); return
         j = r
         while j > 0 and I[j-1].mnemonic == 'pop': j -= 1
-        if fr and j > 0 and I[j-1].mnemonic == 'add' and I[j-1].op_str.startswith('rsp'): j -= 1
+        if fr and j > 0 and I[j-1].mnemonic in ('add', 'lea') and I[j-1].op_str.startswith('rsp'): j -= 1
         if s.cookie is not None and I[j-1].mnemonic == 'call': j -= 3
         s.END = I[j].address; s.stop = j
         if any(i.mnemonic == 'ret' for i in I[k:j]): raise Bail('two returns')
@@ -321,7 +357,7 @@ class Reader:
             if i.mnemonic == 'call' and i.operands[0].type == X.X86_OP_IMM:
                 n = max(n, len(s.proto_of(s.img.thunk(i.operands[0].imm))[0] or ()))
         k = 0x20
-        while call and k in w and k not in r and (k < 8*n or n <= 4 or True): s.outargs.add(k); k += 8
+        while call and k in w and k not in r and k < (getattr(s, 'rbp', None) or 1 << 30) and (k < 8*n or n <= 4 or True): s.outargs.add(k); k += 8
         s.nout = n
     def read(s):
         s.frame(); s.find_out(); I = s.I[s.start:s.stop]; T = set(); s.at = I[0].address if I else s.END
@@ -510,6 +546,7 @@ class Reader:
             if s.pend is not None and s.pend.u: s.pend = None
             s.flush(i.address); s.emit('C', end, s.compare(CC[m]), o[0].imm); return k + 1
         if m == 'call': return s.call(I, k)
+        if m == 'alloca': s.setreg(i.reg_name(o[0].reg), N('alloca', 8, [s.reg(i.src)])); s.fresh[REG[i.reg_name(o[0].reg)][0]] = len(s.items); return k + 1
         if m == 'mul' and [z.mnemonic for z in I[k+1:k+3]] == ['mov', 'cmovo'] and s.R.get('rax') is not None and s.R['rax'].op == 'c':
             n = s.val(i, o[0]); s.setreg('rax', N('many', 8, [n], s.R['rax'].d)); return k + 3   # new T[n]: the size, or all ones when it doesn't fit
         if m in ('nop', 'fnop'): return k + 1
