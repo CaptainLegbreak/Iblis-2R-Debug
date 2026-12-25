@@ -46,8 +46,8 @@ struct Object_14503E600_6
     char _unk0x2C[0xC];
 };
 
-void* sub_0000000140335370(void*);   // 0x0000000140335370
-void sub_00000001403353E0(void*, void const*, unsigned long long);   // 0x00000001403353E0
+void* Allocator_143E5C680(void*);   // 0x0000000140335370
+void String_143E5C680(void*, void const*, unsigned long long);   // 0x00000001403353E0
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* D2Value1414FAA90Strc(void*, void*);   // 0x0000000140339790
 void* sub_0000000140387B90(LootFilterString*, void*);   // 0x0000000140387B90
@@ -74,9 +74,9 @@ void* sub_000000014503E600(Object_14503E600_1* pArg1, void* pArg2)
     for (; pLocal3 != pLocal4; pLocal3 = (Object_14503E600_2*)(&pLocal3->n68))
     {
         Object_14503E600_5* pLocal5 = (Object_14503E600_5*)pLocal3;
-        unsigned char nLocal7;
         Object_14503E600_3 tLocal6;
-        sub_00000001403353E0(&tLocal6, (void const*)"Ready", (unsigned long long)sub_0000000140335370(&nLocal7));
+        unsigned char nLocal7;
+        String_143E5C680(&tLocal6, (void const*)"Ready", (unsigned long long)Allocator_143E5C680(&nLocal7));
         if (sub_0000000145043B10(&tLocal1) == (void*)(long long)pArg1->n44)
         {
             sub_0000000140387B90((LootFilterString*)(&tLocal6), (void*)"Failed");

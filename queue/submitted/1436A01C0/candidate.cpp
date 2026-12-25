@@ -31,32 +31,32 @@ extern "C" char* strcpy(char*, const char*);
 // 0x00000001436A01C0
 void* sub_00000001436A01C0()
 {
-    void* pLocal2 = 0;
-    Object_1436A01C0* pLocal3 = (Object_1436A01C0*)"";
-    Object_1436A01C0_1* pLocal4;
-    for (; pLocal3->p00; pLocal3 = (Object_1436A01C0*)(&pLocal3->n08))
+    void* pLocal1 = 0;
+    Object_1436A01C0* pLocal2 = (Object_1436A01C0*)"";
+    Object_1436A01C0_1* pLocal3;
+    for (; pLocal2->p00; pLocal2 = (Object_1436A01C0*)(&pLocal2->n08))
     {
-        pLocal4 = (Object_1436A01C0_1*)pLocal3->p00;
-        if (!sub_000000014369FAA0(pLocal4->p00, g_0000000149ADE3A8))
+        pLocal3 = (Object_1436A01C0_1*)pLocal2->p00;
+        if (!sub_000000014369FAA0((unsigned long long)pLocal3->p00, (unsigned long long)g_0000000149ADE3A8))
         {
-            pLocal2 = (char*)pLocal2 + strlen((const char*)pLocal4->p00) + 2;
+            pLocal1 = (char*)pLocal1 + strlen((const char*)pLocal3->p00) + 2;
         }
     }
-    if (!pLocal2)
+    if (!pLocal1)
     {
         return ((void* (*)(void*))((void*)(*(long long*)g_0000000149ADA088)))(g_0000000149ADE3B8);
     }
-    void* pLocal1 = ((void* (*)(void*))((void*)(*(long long*)g_0000000149ADA070)))(pLocal2);
-    if (pLocal1)
+    void* pLocal4 = ((void* (*)(void*))((void*)(*(long long*)g_0000000149ADA070)))(pLocal1);
+    if (pLocal4)
     {
-        unsigned long long nLocal5 = (unsigned long long)pLocal1;
-        pLocal3 = (Object_1436A01C0*)"";
-        for (; pLocal3->p00; pLocal3 = (Object_1436A01C0*)(&pLocal3->n08))
+        unsigned long long nLocal5 = (unsigned long long)pLocal4;
+        pLocal2 = (Object_1436A01C0*)"";
+        for (; pLocal2->p00; pLocal2 = (Object_1436A01C0*)(&pLocal2->n08))
         {
-            pLocal4 = (Object_1436A01C0_1*)pLocal3->p00;
-            if (!sub_000000014369FAA0(pLocal4->p00, g_0000000149ADE3C8))
+            pLocal3 = (Object_1436A01C0_1*)pLocal2->p00;
+            if (!sub_000000014369FAA0((unsigned long long)pLocal3->p00, (unsigned long long)g_0000000149ADE3C8))
             {
-                strcpy((char*)nLocal5, (const char*)pLocal4->p00);
+                strcpy((char*)nLocal5, (const char*)pLocal3->p00);
                 nLocal5 += strlen((const char*)nLocal5);
                 ((Object_1436A01C0_2*)nLocal5)->n00 = 44;
                 ++nLocal5;
@@ -66,5 +66,5 @@ void* sub_00000001436A01C0()
         }
         ((unsigned char*)((void*)nLocal5))[-2] = 0;
     }
-    return pLocal1;
+    return pLocal4;
 }
