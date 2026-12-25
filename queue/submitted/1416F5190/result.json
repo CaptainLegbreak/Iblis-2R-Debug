@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001416F5190",
+ "target": "D2COMP_LoadItems",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001416F5190"
+ ],
+ "imports": {},
+ "source_sha256": "3d4bbc82f8bb40fe6bf6cc3daadf3ab672ee312b27518b5081e92c7c2bac96c7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:06:10",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
