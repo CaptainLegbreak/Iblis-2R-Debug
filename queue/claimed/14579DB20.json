@@ -1,0 +1,11 @@
+{
+ "va": "0x000000014579DB20",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 17:50:39Z",
+ "batch": "2d-cx7a-20261225095039",
+ "size": 444,
+ "name": "sub_000000014579DB20",
+ "file": "Source/Packages/telemetry-sdk-cpp/src/retry_policy.cpp",
+ "via": "va"
+}
