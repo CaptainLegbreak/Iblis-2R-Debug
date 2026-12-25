@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014158E800",
+ "target": "Shutdown",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014158E800"
+ ],
+ "imports": {},
+ "source_sha256": "504a985a27416ea897e53f44b7ed7e79795ca514a83b92f8d0ef26ced0fac9e4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:01:27",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
