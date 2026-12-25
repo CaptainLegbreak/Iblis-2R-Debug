@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144ED5070",
+ "target": "bgs::protocol::Role::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000143BFDBD0",
+  "0x0000000144ED5070",
+  "0x0000000144ED8C90",
+  "0x0000000144ED9280"
+ ],
+ "imports": {},
+ "source_sha256": "0ddab3081a5a8d090a6dca4fe0634e545252284ab04aa392a40d9b5f58546318",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:19:22",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "UString_1400357E0::?$RepeatedPtrField::Clear+0xf: Clear is marked 0x143bcd5e0 but the original uses 0x141626f90",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14122EA30: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: UString_1400357E0::?$RepeatedPtrField::Clear+0xf: Clear is marked 0x143bcd5e0 but the original uses 0x141626f90"
+  }
+ ]
+}

@@ -1,7 +1,21 @@
-// bgs::protocol::Role::Clear, as protoc wrote it in role_types.pb.cc
-// (Source/Proto/README.md; drafted by tools/protogen.py).
+// iblis: std:c++17
+// bgs::protocol::Role::Clear, as protoc wrote it in role_types.pb.cc.
+#define IBLIS_PLAIN
+#include "google/protobuf/repeated_field.h"
+class String_1400357E0; 
+namespace google {
+namespace protobuf {
+template <> void RepeatedPtrField< ::String_1400357E0>::Clear();   // 0x000000014162D660
+}  // namespace protobuf
+}  // namespace google
+
+#include "google/protobuf/stubs/common.h"
 #include "bgs/low/pb/client/role_types.pb.h"
+#include <algorithm>
 #include "google/protobuf/generated_ltcg.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "bgs/low/pb/client/role_types.ltcg.h"
 
 // 0x0000000144ED5070
 void bgs::protocol::Role::Clear() {
