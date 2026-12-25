@@ -50,7 +50,9 @@
 
 // D2R: built without the compiler's pretty function names: a type's hash is its sequence number (0x14052B6D0 is called for
 // both) and its name is empty
-#ifndef ENTT_STANDARD_CPP
+// The Debug build has the names: a unit whose code uses a type's hash or name defines IBLIS_TYPE_NAMES, and its types carry their real names
+// (0x14109C850).
+#if !defined ENTT_STANDARD_CPP && !defined IBLIS_TYPE_NAMES
 #    define ENTT_STANDARD_CPP
 #endif
 #ifndef ENTT_STANDARD_CPP
