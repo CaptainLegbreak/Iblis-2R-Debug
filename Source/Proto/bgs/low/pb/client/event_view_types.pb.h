@@ -138,7 +138,7 @@ class GetEventOptions : public ::google::protobuf::Message {
   inline void clear_order();
   static const int kOrderFieldNumber = 4;
   inline ::bgs::protocol::EventOrder order() const;
-  inline void set_order(::bgs::protocol::EventOrder value);
+  void set_order(::bgs::protocol::EventOrder value);
 
   // @@protoc_insertion_point(class_scope:bgs.protocol.GetEventOptions)
  private:
@@ -352,6 +352,7 @@ inline ::bgs::protocol::EventOrder GetEventOptions::order() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.GetEventOptions.order)
   return static_cast< ::bgs::protocol::EventOrder >(order_);
 }
+#ifndef IBLIS_KEPT_GetEventOptions_set_order
 inline void GetEventOptions::set_order(::bgs::protocol::EventOrder value) {
 #line 361 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\event_view_types.pb.h"
   assert(::bgs::protocol::EventOrder_IsValid(value));
@@ -359,6 +360,7 @@ inline void GetEventOptions::set_order(::bgs::protocol::EventOrder value) {
   order_ = value;
   // @@protoc_insertion_point(field_set:bgs.protocol.GetEventOptions.order)
 }
+#endif
 
 // -------------------------------------------------------------------
 
