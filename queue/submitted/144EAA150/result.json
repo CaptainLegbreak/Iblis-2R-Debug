@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144EAA150",
+ "target": "bgs::protocol::channel::v1::ChannelState::mutable_channel_type",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144EAA150",
+  "0x0000000144EAAEB0"
+ ],
+ "imports": {},
+ "source_sha256": "654d4ce0e9fdfa7b9ac8566171eb20527c974c20dfec4697032e2f23c0a7d084",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:33:14",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144EA9A80",
+ "target": "bgs::protocol::channel::v1::ChannelState::has_program",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144EA9A80"
+ ],
+ "imports": {},
+ "source_sha256": "01d542dce8c5a932c95615779d53624fb2449cae513c9fc5fcc8b12053970dd8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:33:20",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
