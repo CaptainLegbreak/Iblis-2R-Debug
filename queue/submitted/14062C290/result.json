@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014062C290",
+ "target": "MISSILE_SpawnFragmentRing",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014062C290"
+ ],
+ "imports": {},
+ "source_sha256": "35f92dfbe9f40b3deaaac03087bca0317c2bf468b86b3bef93a3314a92ecd192",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:51:11",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
