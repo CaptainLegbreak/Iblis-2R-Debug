@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001419A8DC0",
+ "target": "FOpenFile",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001419A8DC0"
+ ],
+ "imports": {},
+ "source_sha256": "47cff784f3451c6e3138c3f48e7a0754fc16cea0502a38cc7cadc4bbac0736d3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:50:32",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 03:09:27"
+}
