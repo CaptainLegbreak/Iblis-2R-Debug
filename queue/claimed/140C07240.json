@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140C07240",
+ "chat": "2d-8osc",
+ "contributor": "8osc",
+ "claimed": "2026-12-25 08:54:43Z",
+ "batch": "2d-8osc-20261225005443",
+ "size": 959,
+ "name": "D2GAME_DropItemAtUnit",
+ "file": "Source/D2Game/Items/Items.cpp",
+ "via": "va"
+}
