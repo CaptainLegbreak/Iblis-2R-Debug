@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142D77290",
+ "target": "AreAnyTexturesStreaming",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142D77290"
+ ],
+ "imports": {},
+ "source_sha256": "59b4720feea7d6418ab3ab097a565c5f31ab94f23309b66631d2e1e299701baf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 20:08:10",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
