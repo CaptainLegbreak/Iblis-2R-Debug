@@ -54,7 +54,7 @@ struct Array_140572060
     ~Array_140572060();   // 0x0000000140572060
     void* _unk0x00[1];
 };
-void* sub_000000014033DC20(void*);   // 0x000000014033DC20
+void* c_str(void*);   // 0x000000014033DC20
 void* sub_00000001404109E0(void*, void*, ...);   // 0x00000001404109E0
 void sub_000000014056A5C0(Object_14056A5C0*, void*, unsigned char);   // 0x000000014056A5C0
 void sub_000000014056BEC0(void*, void*, void*);   // 0x000000014056BEC0
@@ -102,7 +102,7 @@ void sub_0000000140569870(Object_140569870_3* pArg1, void* pArg2, void* pArg3)
             sub_00000001404109E0(&tLocal5, (void*)"State#StatsList%d", nLocal4);
             Object_140569870_2 tLocal6;
             sub_00000001405718B0(&tLocal6);
-            sub_000000014056BEC0(sub_000000014033DC20(&tLocal5), &tLocal6, pArg3);
+            sub_000000014056BEC0(c_str(&tLocal5), &tLocal6, pArg3);
             if (!sub_0000000140577BB0(&tLocal6))
             {
                 void* pLocal7 = sub_0000000140571040(&tLocal6);
@@ -131,7 +131,7 @@ void sub_0000000140569870(Object_140569870_3* pArg1, void* pArg2, void* pArg3)
                 Object_140569870_5 tLocal16;
                 int nLocal15 = StatsGetStatsInList(pLocal12, &tLocal16, 1022);
                 void* pLocal17 = sub_0000000140572AB0(&tLocal1, &nLocal11);
-                void* pLocal18 = sub_000000014033DC20(&tLocal13);
+                void* pLocal18 = c_str(&tLocal13);
                 sub_000000014056C070(pLocal18, &tLocal16, nLocal15, pLocal17);
                 ((Array_140572060*)(&tLocal13))->Array_140572060::~Array_140572060();
             }
