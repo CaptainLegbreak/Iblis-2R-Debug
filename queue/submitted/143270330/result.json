@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143270330",
+ "target": "tt_sbit_decoder_load_bitmap",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143270330"
+ ],
+ "imports": {},
+ "source_sha256": "8cd32d0eb454581487ba3dab0bd6d89e5e4423aead866b1dd0fde870bd115074",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 23:43:44",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
