@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "intrin.h"
 
+struct Object_14033A3B0;
 struct Object_142DF5380;
 struct Object_142E14C80;
 struct Object_1431D5710;
@@ -129,13 +130,12 @@ struct Object_142E27D70_16
 
 extern char g_0000000149A68E18[];   // 0x0000000149A68E18
 extern unsigned char g_000000014B022420;   // 0x000000014B022420
-namespace tracy { 
-float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
-}
+void* ZoneScoped(Object_14033A3B0*, void*, unsigned char);   // 0x000000014033A3B0
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 int sub_0000000141A35D00(void*, void*, int, void*, void*, void*);   // 0x0000000141A35D00
 // iblis: differs the result is used here
 bool sub_0000000141A459A0(void*);   // 0x0000000141A459A0
+// iblis: differs the result is used here
 bool sub_0000000141A7AC00(void*, void*, void*, int, void*, void*, void*);   // 0x0000000141A7AC00
 float sub_0000000141AAEF40(void*);   // 0x0000000141AAEF40
 void* sub_0000000141B9E210(void*, void*);   // 0x0000000141B9E210
@@ -168,13 +168,13 @@ unsigned char sub_0000000142E27D70(Object_142E27D70_2* pArg1, void* pArg2, void*
     Object_142E27D70 tLocal1;
     static int s_t149A68E34 = sub_0000000142D9DE90(sub_0000000141B9E210(&tLocal1, (void*)"PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornStandardMeshPolicy>::_AllocBuffers::106"));
     Object_142E27D70_1 tLocal2;
-    tracy::ZoneScoped(&tLocal2, g_0000000149A68E18, 1);
+    ZoneScoped((Object_14033A3B0*)(&tLocal2), g_0000000149A68E18, 1);
     if (!pArg1->n209)
     {
         void* pLocal3 = &pArg1->n358;
         void* pLocal4 = &pArg1->n298;
-        Object_142E27D70_3 tLocal6;
         Object_142E27D70_4 tLocal5;
+        Object_142E27D70_3 tLocal6;
         tLocal6 = *(Object_142E27D70_3*)sub_0000000142DE80E0(pLocal4, &tLocal5);
         bool nLocal7 = !PopcornFX::Drawers::CMesh_CPU::Prepare(pLocal3, &tLocal6);
         sub_0000000142DE1850(&tLocal5);
@@ -186,7 +186,7 @@ unsigned char sub_0000000142E27D70(Object_142E27D70_2* pArg1, void* pArg2, void*
         }
         do
         {
-            if (!g_000000014B022420 && sub_0000000142E1FCE0(&pArg1->n358) != pArg1->n334)
+            if (!g_000000014B022420 && pArg1->n334 != sub_0000000142E1FCE0(&pArg1->n358))
             {
                 switch (sub_0000000141A35D00((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\contrib\\PopcornFX\\source_tree\\Runtime\\pk_render_helpers\\include\\batches\\rh_mesh_batch.inl", (void*)"PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornStandardMeshPolicy>::_AllocBuffers", 105, (void*)"m_TotalParticleCount == m_BB.TotalParticleCount()", (void*)"m_TotalParticleCount == m_BB.TotalParticleCount()", (void*)"m_TotalParticleCount == m_BB.TotalParticleCount()"))
                 {
