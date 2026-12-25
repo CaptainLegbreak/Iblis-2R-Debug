@@ -43,7 +43,9 @@ void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* sub_000000014033DF70(void*);   // 0x000000014033DF70
 void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
 void* sub_0000000145157200(void*, void*);   // 0x0000000145157200
+// iblis: differs this caller does not show the class behind the pointer
 bool sub_0000000145233F60(void*);   // 0x0000000145233F60
+// iblis: differs this caller does not show the class behind the pointer
 void* sub_0000000145250510(void*);   // 0x0000000145250510
 void* sub_0000000145565280(void*);   // 0x0000000145565280
 void sub_00000001455652D0(void*);   // 0x00000001455652D0

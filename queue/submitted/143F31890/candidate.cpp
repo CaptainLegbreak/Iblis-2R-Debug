@@ -13,6 +13,7 @@ struct Object_143F31890
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void VectorDestructorIterator(long long, long long, long long, void(*)(void*));   // 0x000000014033B9D0
 float sub_00000001415B5CC0(void*);   // 0x00000001415B5CC0
+// iblis: differs this caller does not show the class behind the pointer
 void sub_0000000143F31780(void*);   // 0x0000000143F31780
 
 // 0x0000000143F31890

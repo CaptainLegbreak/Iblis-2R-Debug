@@ -15,6 +15,7 @@ extern char g_0000000145CA6960[];   // 0x0000000145CA6960
 bool GetVisible(Object_14038FF10*);   // 0x000000014038FF10
 void* sub_0000000140512880();   // 0x0000000140512880
 float sub_00000001415B5CC0(void*);   // 0x00000001415B5CC0
+// iblis: differs this caller does not show the class behind the pointer
 
 // 0x00000001408AC1D0
 void sub_00000001408AC1D0(Object_14038FF10* pArg1)

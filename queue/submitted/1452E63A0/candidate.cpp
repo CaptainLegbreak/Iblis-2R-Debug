@@ -55,6 +55,7 @@ void sub_0000000145039870(void*, void*, int);   // 0x0000000145039870
 bool sub_00000001451276A0(unsigned int);   // 0x00000001451276A0
 bool sub_0000000145127720();   // 0x0000000145127720
 int sub_0000000145127B20(void*);   // 0x0000000145127B20
+// iblis: differs this caller does not show the class behind the pointer
 void* sub_0000000145127D70(Object_145127D70*, void*, int, void*, int);   // 0x0000000145127D70
 void sub_0000000145127F90(Object_145127F90*);   // 0x0000000145127F90
 float sub_0000000145157E50(void*);   // 0x0000000145157E50
@@ -65,9 +66,11 @@ void* sub_00000001451B75F0(void*);   // 0x00000001451B75F0
 void* sub_00000001451B7670(void*);   // 0x00000001451B7670
 void* sub_00000001451B7760(void*);   // 0x00000001451B7760
 void* sub_00000001451B90D0(void*, void*);   // 0x00000001451B90D0
+// iblis: differs its result is used here
 void sub_00000001451B9250(void*, void*, void*);   // 0x00000001451B9250
 void* sub_00000001451C7790(void*, void*);   // 0x00000001451C7790
 void* sub_00000001451C9770(void*, void*, void*);   // 0x00000001451C9770
+// iblis: differs its result is used here
 bool sub_00000001452E78E0(void*);   // 0x00000001452E78E0
 void* sub_00000001452E7DA0(int, int);   // 0x00000001452E7DA0
 int sub_00000001452E9450(void*);   // 0x00000001452E9450
