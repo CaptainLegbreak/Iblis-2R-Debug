@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 09:47:08Z",
+  "released": "2026-12-25 10:09:07Z",
+  "reason": "compiled 55 bytes; one opcode byte differed at +0x28 (comparison operand order) after five tries.",
+  "compiles": 5,
+  "distance": 1,
+  "last_problem": "sub_0000000140591AC0: 7 byte(s) differ, first at +0x24: ours 40 10 48 39 44 24 20 75 / original 4c 24 20 48 3b 48 10 75",
+  "best": true
+ }
+]
