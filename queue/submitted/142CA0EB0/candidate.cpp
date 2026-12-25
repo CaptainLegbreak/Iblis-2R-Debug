@@ -13,7 +13,8 @@ struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415AEB00* sub_00000001436E8960();   // 0x00000001436E8960
+IAllocator_415AEB00* FOG_GetAllocator();   // 0x00000001436E8960
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 
 // A repeated field's storage: freed through the engine allocator unless the capacity is negative (borrowed storage).
 struct Repeated_140845CF0
@@ -24,7 +25,13 @@ struct Repeated_140845CF0
 };
 
 // The repeated field's inline destructor.
-void DestroyRepeated(Repeated_140845CF0* pRepeated);   // 0x0000000140366EE0
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
+void DestroyRepeated(Repeated_140845CF0* pRepeated);   // 0x000000014033A5D0
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
+void FreeBuffer(Repeated_140845CF0* pRepeated);   // 0x0000000140366EE0
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 
 struct Object_140845CF0
 {
@@ -42,8 +49,7 @@ struct Object_140845CF0
 void sub_0000000142CA0EB0(Object_140845CF0* pThis)
 {
     DestroyRepeated(&pThis->tRepeated228);
-    DestroyRepeated(&pThis->tRepeated170);
-    DestroyRepeated(&pThis->tRepeatedB8);
-    DestroyRepeated(&pThis->tRepeated00);
+    FreeBuffer(&pThis->tRepeated170);
+    FreeBuffer(&pThis->tRepeatedB8);
+    FreeBuffer(&pThis->tRepeated00);
 }
-
