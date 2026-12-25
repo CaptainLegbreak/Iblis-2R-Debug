@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:28:31Z",
+  "released": "2026-12-25 02:03:12Z",
+  "reason": "protoc's own text: the checker reads MergeFrom(const google::protobuf::Message&) and MergeFrom(const Message&) of channel::v1::Message as one overload, since both types end in Message (tools/common.py, first_parameter), and compares with the other one's address",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "target: bgs::protocol::channel::v1::Message::MergeFrom is marked 0x144e9b870 but the original uses 0x144e9b720"
+ }
+]
