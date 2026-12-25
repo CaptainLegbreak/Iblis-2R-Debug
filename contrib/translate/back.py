@@ -19,11 +19,11 @@ def slotted(a):
 class Again(Exception): pass
 class Ev:
     """what is known about one variable, member or global"""
-    def __init__(s, sz): s.sz = sz; s.s = s.u = s.p = s.f = s.b = s.e = 0; s.st = None; s.fix = None; s.arr = 0; s.el = None; s.ix = 0; s.diff = None; s.nof = False; s.sizes = collections.Counter()
+    def __init__(s, sz): s.sz = sz; s.s = s.u = s.p = s.f = s.b = s.e = 0; s.st = None; s.fix = None; s.arr = 0; s.el = None; s.ix = 0; s.diff = None; s.nof = False; s.nb = False; s.sizes = collections.Counter()
     def type(s):
         if s.fix: return s.fix
         if s.f and not s.nof: return 'float' if s.sz == 4 else 'double'
-        if s.sz == 1 and s.b and not s.e and not s.s: return 'bool'
+        if s.sz == 1 and s.b and not s.nb and not s.e and not s.s: return 'bool'
         if s.sz == 1: return 'E8' if s.e else 'char' if s.s > s.u else 'unsigned char'
         if s.sz == 2: return 'short' if s.s > s.u else 'unsigned short'
         if s.sz == 4: return 'unsigned int' if s.u > s.s else 'int'
@@ -174,6 +174,9 @@ class Writer:
                 I = [x for x in S if o <= x.o < o + n_]; S = sorted([x for x in S if x not in I] + [frame.Slot(o, 0, sum(x.uses for x in I), True, n_, 1)])
             one = {it.n.a[0].a[0].d for it in rd.items if it.n is not None and it.n.op == '=' and it.n.a[0].sz == 16 and it.n.a[0].a[0].op == 'sl' and it.n.a[1].op == 'call'} | rd.alone; one = {'alone': one} if one else {}   # a call's __m128 goes straight into a variable, into a member by way of a temporary
             if rd.inner: one['inner'] = rd.inner
+            if rd.cookie is not None and len(S) >= 4 and not any(x.big or x.step or x.addr and x.o >= S[-4].o for x in S) and all(x.z == 4 and x.o == top - 16 + 4*q for q, x in enumerate(S[-4:])) and s.opt.get('rect', 1):   # the cookie stands behind four whole numbers: a rectangle
+                t0 = frame.solve(S, top, True, **one)
+                if t0 and not any(g for i, k, z, lo, hi, g in t0[1] if S[i].addr): S = S[:-4] + [frame.Slot(S[-4].o, 0, sum(x.uses for x in S[-4:]), True, 16, 0)]
             r = frame.solve(S, top, rd.cookie is not None, **one); H = s.hints(rd) if s.opt.get('sizes', 1) else {}
             if H and r:   # what other functions handed the same callees
                 S2 = [x._replace(big=H[x.o]) if not x.big and not x.step and x.addr and x.o in H and H[x.o] >= x.z and not any(y.big and x.o < y.o < x.o + H[x.o] for y in S) else x for x in S]; r2 = frame.solve(S2, top, rd.cookie is not None, **one) if S2 != S else None
@@ -1239,7 +1242,9 @@ class Writer:
     def stmt(s, n):
         o = n.op
         if o == 'do': 
-            c = n.a[0]; return s.callex(c) + ';' if n.d != 'zero' else '(%s, 0);' % s.callex(c)
+            c = n.a[0]
+            if n.d == 'empty': return 'if (%s) {}' % s.cond(N('cmp', 1, [N('zx', 4, [c]), const(0, 4)], ('!=', False)), 0)
+            return s.callex(c) + ';' if n.d != 'zero' else '(%s, 0);' % s.callex(c)
         if o == 'static': return s.static(n)
         if o == 'throw':
             c = n.a[0]; q = s.callee(c); q['skip'] = 1; H = s.info['thrown'](n.d); a = c.a[2:]; own = H[0]; ps = [s.argt(x) for x in a]
@@ -1295,6 +1300,7 @@ class Writer:
             x, t, e = s.lval(l)
             if s.passno < 3 and e is not None and r.sz == 8 and s.ptrish(r): e.p += 1
             if s.passno < 3 and e is not None and l.sz == 1 and l.a[0].op == 'sl' and r.op == 'b2i': e.b += 1
+            if s.passno < 3 and e is not None and l.sz == 1 and l.a[0].op == 'sl' and r.op == 'call' and r.x == 1 and (s.callee(r) or {}).get('ret') in ('unsigned char', 'char', 'signed char'): e.nb = True
             if s.passno < 3 and e is not None and l.sz >= 4 and r.op == 'ld' and not isp(t):
                 w = s.ty(r)
                 if w.startswith('unsigned') and tsize(w) == l.sz: e.u += .3
@@ -1491,6 +1497,9 @@ class Writer:
         if own and own[1] in ('unsigned char', 'char', 'int') and v and all(r[1].sz == 1 and r[1].op == 'b2i' or r[1].op == 'zx' and r[1].a[0].op == 'b2i' and r[1].a[0].sz == 1 or r[1].op == 'c' and r[1].d < 2 and r[1].sz == 1 for r in v) and any(r[1].op != 'c' for r in v): return 'bool'
         if any(r[1] is None and not r[3] for r in R) and v: own = None
         if not v and own and own[1] != 'void': own = None   # nothing is ever returned
+        w = [r[1].a[0] if r[1].op == 'zx' else r[1] for r in v if r[1] is not None]   # `return f(...)` with an unsigned char: as a bool it would be compared with 0
+        w = {s.callee(z)['ret'] for z in w if z.op == 'call' and z.x == 1 and s.callee(z)} if v else set()
+        if w & {'unsigned char', 'char', 'signed char'} and len(w) == 1 and (not own or own[1] == 'bool'): return w.pop()
         if own and own[1]: return own[1]
         if not v: return 'void'
         real = [r for r in v if r[2] != 'call']
@@ -1770,12 +1779,12 @@ class Writer:
         if not bare: return ['    char _unk0x%02X[0x%X];' % (a, b - a)]
         L = []
         while a < b:
-            if s.low8 and a % 4 == 0 and b - a >= 8: n = (b - a) // 4; L.append('    int _unk0x%02X[%d];' % (a, n)); a += 4*n; continue
+            if s.low8 and a % 4 == 0 and b - a >= 8: n = (b - a) // 4; L.append('    int _unk0x%02X[%d];' % (a, n) if n > 48 else '    int %s;' % ', '.join('_unk0x%02X' % (a + 4*q) for q in range(n))); a += 4*n; continue
             if a % 8 == 0 and b - a >= 8: n = (b - a) // 8; L.append('    void* _unk0x%02X[%d];' % (a, n)); a += 8*n; continue
             z = next(z for z in (4, 2, 1) if a % z == 0 and a + z <= b); L.append('    %s _unk0x%02X;' % (INT[z], a)); a += z
         return L
     def stext(s, x):
-        own = [k[1] for k, v in s.S.items() if k[0] == 'loc' and v is x]; guarded = bool(own) and s.rd.cookie is not None and (s.guarded is None or any(o in s.guarded for o in own)); bare = bool(own) and not guarded
+        own = [k[1] for k, v in s.S.items() if k[0] == 'loc' and v is x]; guarded = bool(own) and s.rd.cookie is not None and (s.guarded is None or any(o in s.guarded for o in own)); bare = (bool(own) or s.rd.cookie is None) and not guarded   # without a cookie nothing local holds an array
         if getattr(x, 'based', False):
             if x.arr or any(not e.__dict__.get('soft') for e in x.m.values()) or x.size < 24: raise Bail('base of something else')
             n = x.name; r = x.size - 24

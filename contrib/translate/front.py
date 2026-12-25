@@ -435,6 +435,15 @@ class Reader:
         s.items.append(Item('R', s.at, end, n, t, 'call' if n is not None and n.op == 'call' and n.x is None else None)); s.at = end
     fresh = None
     HELD = {'cmp', 'mul', 'idiv', 'div', 'sub', 'add', 'and', 'or', 'xor', 'imul', 'comiss', 'comisd', 'mulss', 'mulsd', 'addss', 'addsd', 'subss', 'subsd', 'divss', 'divsd', 'ucomiss', 'ucomisd'}
+    def idle(s, I, k):
+        """nothing reads rax from here on before it is filled again"""
+        for i in I[k:k+8]:
+            if i.address in s.targets or i.mnemonic[0] == 'j' or i.mnemonic in ('ret', 'add') and 'rsp' in i.op_str or i.mnemonic == 'ret': return False
+            if i.mnemonic == 'call': return i.operands[0].type == X.X86_OP_IMM
+            r, w = i.regs_access(); f = lambda L: any(i.reg_name(q) in ('rax', 'eax', 'ax', 'al') for q in L)
+            if f(r) and not (i.mnemonic == 'xor' and i.op_str == 'eax, eax'): return False
+            if f(w): return True
+        return False
     def step(s, I, k):
         if s.fresh is None: s.fresh = {}
         i = I[k]; m = i.mnemonic; o = i.operands; end = i.address + i.size
@@ -474,6 +483,8 @@ class Reader:
                             if w is not None and w.op == 'ld' and w.sz == 8 and not w.u and w.q > n.q: s.R[z] = N('first', 8, [w])
                 return k + 1
             s.store(i, o[0], s.val(i, o[1])); return k + 1
+        if m == 'movzx' and i.op_str == 'eax, al' and s.R.get('rax') is not None and s.R['rax'].op == 'call' and s.R['rax'] is s.pend and s.idle(I, k + 1):   # `if (f()) {}`: nothing takes the byte
+            n = s.reg('al'); s.pend = None; s.emit('S', end, N('do', 0, [n], 'empty')); s.R.pop('rax', None); return k + 1
         if m in ('movzx', 'movsx', 'movsxd'):
             n = s.val(i, o[1])
             if m == 'movsxd' and o[1].type == X.X86_OP_REG and n.op == 'ld' and n.sz == 4 and k and I[k-1].mnemonic == 'mov' and i.reg_name(I[k-1].operands[0].reg) == i.reg_name(o[1].reg): n = N('+', 4, [n, const(0, 4)], 'keep')
