@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BF4070",
+ "target": "D2GAME_GetXAndYFromTargetUnit",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BF4070"
+ ],
+ "imports": {},
+ "source_sha256": "fd23b344bef187d52c86fed2d490d5b5824c1732e9e7f46dcc1d2db16abdb81a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:10:45",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

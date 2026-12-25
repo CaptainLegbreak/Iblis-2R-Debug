@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BB4E40",
+ "target": "PLRMSGCHEATS_CheatSeed",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BB4E40"
+ ],
+ "imports": {},
+ "source_sha256": "5b69991d979bdf39c178b8702cb9e70cbe3be693676701d14cf8dd11a096b050",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:10:31",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
