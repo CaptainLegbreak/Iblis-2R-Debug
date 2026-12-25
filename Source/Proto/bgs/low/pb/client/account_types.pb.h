@@ -2960,7 +2960,7 @@ class GameSessionInfo : public ::google::protobuf::Message {
   inline void clear_igr_id();
   static const int kIgrIdFieldNumber = 9;
   inline const ::bgs::protocol::account::v1::IgrId& igr_id() const;
-  ::bgs::protocol::account::v1::IgrId* mutable_igr_id();   // 0x0000000144B8B920
+  ::bgs::protocol::account::v1::IgrId* mutable_igr_id();   // 0x0000000144EB6C00
   inline ::bgs::protocol::account::v1::IgrId* release_igr_id();
   inline void set_allocated_igr_id(::bgs::protocol::account::v1::IgrId* igr_id);
 

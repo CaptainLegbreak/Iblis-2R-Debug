@@ -859,10 +859,18 @@ inline void RepeatedField<Element>::CopyArray(
 
 namespace internal {
 
+// Blizzard's own copy, which their protobuf calls where Google's calls std::copy (0x0000000144B81960 for uint64).
+template <typename Element>
+Element* CopyRange(const Element* first, const Element* last, Element* to) {
+  ptrdiff_t count = last - first;
+  memmove(to, first, count * sizeof(Element));
+  return to + count;
+}
+
 template <typename Element, bool HasTrivialCopy>
 void ElementCopier<Element, HasTrivialCopy>::operator()(
     Element to[], const Element from[], int array_size) {
-  std::copy(from, from + array_size, to);
+  CopyRange(from, from + array_size, to);
 }
 
 template <typename Element>

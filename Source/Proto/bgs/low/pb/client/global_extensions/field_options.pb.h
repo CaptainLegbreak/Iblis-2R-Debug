@@ -365,7 +365,7 @@ class FieldRestriction : public ::google::protobuf::Message {
   inline void set_has_bytes();
 
   inline bool has_type();
-  void clear_type();
+  void clear_type();   // 0x0000000144E8A040
   inline void clear_has_type();
 
   ::google::protobuf::UnknownFieldSet _unknown_fields_;
@@ -627,7 +627,7 @@ class SignedFieldRestriction : public ::google::protobuf::Message {
   inline void clear_limits();
   static const int kLimitsFieldNumber = 1;
   inline const ::bgs::protocol::SignedIntRange& limits() const;
-  ::bgs::protocol::SignedIntRange* mutable_limits();
+  ::bgs::protocol::SignedIntRange* mutable_limits();   // 0x0000000144E96EE0
   inline ::bgs::protocol::SignedIntRange* release_limits();
   inline void set_allocated_limits(::bgs::protocol::SignedIntRange* limits);
 
@@ -721,7 +721,7 @@ class UnsignedFieldRestriction : public ::google::protobuf::Message {
   inline void clear_limits();
   static const int kLimitsFieldNumber = 1;
   inline const ::bgs::protocol::UnsignedIntRange& limits() const;
-  ::bgs::protocol::UnsignedIntRange* mutable_limits();   // 0x0000000144E932F0
+  ::bgs::protocol::UnsignedIntRange* mutable_limits();   // 0x0000000144E96F70
   inline ::bgs::protocol::UnsignedIntRange* release_limits();
   inline void set_allocated_limits(::bgs::protocol::UnsignedIntRange* limits);
 
@@ -815,7 +815,7 @@ class FloatFieldRestriction : public ::google::protobuf::Message {
   inline void clear_limits();
   static const int kLimitsFieldNumber = 1;
   inline const ::bgs::protocol::FloatRange& limits() const;
-  ::bgs::protocol::FloatRange* mutable_limits();
+  ::bgs::protocol::FloatRange* mutable_limits();   // 0x0000000144E96E50
   inline ::bgs::protocol::FloatRange* release_limits();
   inline void set_allocated_limits(::bgs::protocol::FloatRange* limits);
 

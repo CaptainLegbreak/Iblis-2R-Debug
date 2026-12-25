@@ -721,7 +721,7 @@ class ChannelState : public ::google::protobuf::Message {
   ::google::protobuf::uint32 reason_;
   int privacy_level_;
   ::google::protobuf::string* name_;
-  static ::google::protobuf::string* _default_channel_type_;
+  static ::google::protobuf::string* _default_channel_type_;   // 0x000000014B89ABE8
   ::google::protobuf::string* channel_type_;
   ::google::protobuf::uint32 program_;
   bool subscribe_to_presence_;
