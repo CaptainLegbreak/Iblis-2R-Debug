@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014323F0D0",
+ "target": "t1_builder_add_contour",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014323F0D0"
+ ],
+ "imports": {},
+ "source_sha256": "0f49f0cee879b36e965f96d78b6772643b60a666c02d523cf844233bad179773",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:16:19",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
