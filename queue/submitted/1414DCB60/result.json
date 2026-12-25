@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414DCB60",
+ "target": "dmFixture_GetOwnerBody",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001414DCB60"
+ ],
+ "imports": {},
+ "source_sha256": "e6159081e895650d5209ffdde957a8377fe2071a830c12edae556dce4c98e713",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:51:39",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
