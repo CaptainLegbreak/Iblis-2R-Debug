@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145841950",
+ "target": "Blizzard::Telemetry::Fenway::Client::PerformanceDecreaseUpdate::InitAsDefaultInstance",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145841950"
+ ],
+ "imports": {},
+ "source_sha256": "61fefa538c2a0926829c176cd45d96960442d86eaa661af8be035627803f18dd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:28:32",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

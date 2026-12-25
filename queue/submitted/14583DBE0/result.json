@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014583DBE0",
+ "target": "Blizzard::Telemetry::Fenway::Client::UserReportV4::graphics_settings",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014583DBE0"
+ ],
+ "imports": {},
+ "source_sha256": "3f55d9d9debc5014333276190407b95bc059b80a02d9ea2f648771fc7d7e2501",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:28:36",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

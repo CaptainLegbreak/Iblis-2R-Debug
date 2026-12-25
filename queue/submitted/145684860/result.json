@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145684860",
+ "target": "classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifiers_IsValid",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145684860"
+ ],
+ "imports": {},
+ "source_sha256": "eaabdc75b87b16a1bcd1185d840d389a1f02614da826bedcde505c0837cbf11f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:29:13",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
