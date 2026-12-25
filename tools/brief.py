@@ -281,6 +281,19 @@ def call_graph_section(vk):
     return out
 
 
+def zone(va):
+    """What the function's profiler zone says (refs/profiler/zones.csv): its row for the brief, or []."""
+    p = os.path.join(ROOT, 'refs', 'profiler', 'zones.csv')
+    if os.path.exists(p):
+        with open(p, newline='') as f:
+            for r in csv.DictReader(f):
+                if int(r['address'], 16) == va:
+                    return ['| profiler zone | %s, %s line %s%s |' % (
+                        r['function'].replace('|', '/'), r['file'], r['line'],
+                        '; ' + r['prototype or label'].replace('|', '/') if r['prototype or label'] else '')]
+    return []
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('va')
@@ -375,6 +388,7 @@ def main():
            '| file | %s |' % (row.get('file') or 'unknown'), '| module | %s |' % (row.get('module') or 'unknown'),
            '| name source | %s |' % row.get('source', 'placeholder')] + \
           (['| hint | %s |' % row['note'].replace('|', '/')] if row.get('note') else []) + \
+          zone(va) + \
           (['| copies | %d other functions have the same code |' % len(copies()[va_key(va)])] if va_key(va) in copies() else []) + \
           ['', '## Frame', ''] + ['    ' + l for l in unwind_codes(img, va - BASE)] + ['', '## Disassembly', '', '```'] + lines + ['```', '']
     if asserts:

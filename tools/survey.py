@@ -142,7 +142,7 @@ def every_function(img):
 
 
 def paths_of(img, fns):
-    """{start: [paths its code loads, or that the assert record it loads names]}."""
+    """{start: [paths its code loads, or that the assert or profiler record it loads names]}."""
     memo = {}
 
     def text(rva):
@@ -162,6 +162,13 @@ def paths_of(img, fns):
                 return None
             if 0 < l < 100000 and BASE < f < BASE + (1 << 30):
                 s = text(f - BASE)
+            if s is None:       # a profiler zone's record: (name, function, file, line)
+                try:
+                    f, l = struct.unpack('<QI', img.read(t + 16, 12))
+                except (ValueError, struct.error):
+                    return None
+                if 0 < l < 100000 and BASE < f < BASE + (1 << 30):
+                    s = text(f - BASE)
         return s
     out = {}
     for s, (e, h, refs) in fns.items():
