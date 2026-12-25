@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142F76E40",
+ "target": "OmniShadows::ProcessMatricesAndDrawLists",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142F76E40"
+ ],
+ "imports": {},
+ "source_sha256": "d605445abf4b81fedf7e18748e41f2335b97a7775dab8d55b8062b24d9b75fb0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 23:44:47",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 2,
+ "history": []
+}

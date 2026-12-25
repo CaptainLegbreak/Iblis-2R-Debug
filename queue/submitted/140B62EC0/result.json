@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B62EC0",
+ "target": "DRLGOUTDOORS_SpawnOutdoorLevelPreset",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B62EC0",
+  "0x0000000140B65BF0"
+ ],
+ "imports": {},
+ "source_sha256": "62edb2f24b5863ce5c060a9b6c2c8d384a5356448394ffab05f5f65050946883",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 23:44:44",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
