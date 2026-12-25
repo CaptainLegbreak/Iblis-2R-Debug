@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145A1EF40",
+ "target": "Blizzard::Telemetry::Standard::Alert::has_field16",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145A1EF40"
+ ],
+ "imports": {},
+ "source_sha256": "7f314970fcd54fe29a7faa15a80bee6b5b7acb39f2eea8bae3f2e93b77408ef9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:40:52",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
