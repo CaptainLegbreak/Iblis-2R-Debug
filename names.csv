@@ -30079,12 +30079,12 @@ address,name,source,evidence,module,file,note
 0x0000000141963310,sub_0000000141963310,placeholder,,,,
 0x0000000141963420,sub_0000000141963420,placeholder,,,,
 0x0000000141963520,CleanBackupFile,blizzard,its own message,,,CleanBackupFile: deleting %s
-0x0000000141963680,sub_0000000141963680,placeholder,,,,
+0x0000000141963680,CleanBackupFiles,blizzard,profiler zone,,,void __cdecl `anonymous-namespace'::CleanBackupFiles(void)
 0x0000000141963790,sub_0000000141963790,placeholder,,,,
-0x0000000141963850,sub_0000000141963850,placeholder,,,,
+0x0000000141963850,FlushLogs,blizzard,profiler zone,,,void __cdecl `anonymous-namespace'::FlushLogs(void)
 0x0000000141963AE0,sub_0000000141963AE0,placeholder,,,,
 0x0000000141963E90,sub_0000000141963E90,placeholder,,,,
-0x0000000141964210,sub_0000000141964210,placeholder,,,,
+0x0000000141964210,LogThread,blizzard,profiler zone,,,
 0x00000001419644B0,sub_00000001419644B0,placeholder,,,,probably LOGMANAGER_OpenDatedLogFile (paired with the Release build by calls)
 0x0000000141964680,sub_0000000141964680,placeholder,,,,
 0x00000001419647D0,sub_00000001419647D0,placeholder,,,,
