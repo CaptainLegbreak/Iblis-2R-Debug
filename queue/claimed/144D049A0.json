@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000144D049A0",
+ "chat": "2d-mr5v",
+ "contributor": "Mars",
+ "claimed": "2026-12-25 01:12:04Z",
+ "batch": "2d-mr5v-20261225011204",
+ "size": 227,
+ "name": "bgs::protocol::account::v1::GetGameSessionInfoResponse::MergePartialFromCodedStream",
+ "file": "Source/Packages/bgs-sdk/src/low/pb/client/account_service.pb.cc",
+ "via": "va"
+}
