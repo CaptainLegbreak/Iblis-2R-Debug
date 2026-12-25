@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411C5830",
+ "target": "std::_Destroy_range",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001411C5830",
+  "0x00000001411D6330",
+  "0x0000000141225320",
+  "0x00000001413AB4C0"
+ ],
+ "imports": {},
+ "source_sha256": "45696dd40a5b08d4395b1e716d51e42560c1f261f4498157bbb164628c22c457",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 10:07:13",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:11:53"
+}

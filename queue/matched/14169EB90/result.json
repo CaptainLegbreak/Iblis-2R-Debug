@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014169EB90",
+ "target": "D2Array_14169EB90::operator[]",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014169DF10",
+  "0x000000014169EB90",
+  "0x000000014169EC90"
+ ],
+ "imports": {},
+ "source_sha256": "b31bdca56c9361bd18c624f12a3072785118c56de6809bdedfedaf04f2d4fded",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:09:13",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:11:53"
+}

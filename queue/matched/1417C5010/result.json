@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001417C5010",
+ "target": "_Emplace_back",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140335550",
+  "0x00000001417C5010",
+  "0x00000001417C5E90",
+  "0x00000001417C79A0",
+  "0x00000001417C8A30"
+ ],
+ "imports": {},
+ "source_sha256": "f3704501ce185214541b4e9117fcd561ced7843c2ad8b1ea39294934d6553d24",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 10:09:37",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:11:53"
+}
