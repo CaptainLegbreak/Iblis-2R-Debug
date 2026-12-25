@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143C18E70",
+ "target": "Blizzard::Telemetry::Fenway::Client::GameContext::mutable_preset_name",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143C18E70",
+  "0x0000000143C196C0"
+ ],
+ "imports": {},
+ "source_sha256": "c55787578b05233b7242104913348298f92d81f4d75bf6f5f99f9c241ba5b207",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:47:17",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

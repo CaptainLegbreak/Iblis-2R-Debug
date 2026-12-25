@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143C1B560",
+ "target": "protobuf_AddDesc_frontend_5fcharacter_5fdeleted_2eproto",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC6620",
+  "0x0000000143BC6640",
+  "0x0000000143BC6850",
+  "0x0000000143BC68A0",
+  "0x0000000143BC6940",
+  "0x0000000143BC6970",
+  "0x0000000143BC6A10",
+  "0x0000000143C1B560",
+  "0x0000000143C1CAB0",
+  "0x0000000143C1D400"
+ ],
+ "imports": {},
+ "source_sha256": "bd5794247ae5fa836ac0765ab05721fd98921e61c757a9b00298b7cda9aef4c4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:47:13",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
