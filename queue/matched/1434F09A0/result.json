@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001434F09A0",
  "target": "sub_00000001434F09A0",
  "problems": [],
@@ -16,5 +16,7 @@
  "contributor": "Mars",
  "chat": "2d-mr5v",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:52:33"
 }
