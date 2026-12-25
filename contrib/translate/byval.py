@@ -36,7 +36,8 @@ def scan(run):
 
 _T = {}
 def table(base):
-    if not _T: _T[0] = {(int(c, 16) - base, q) for c, a in json.load(open(os.path.join(HERE, 'byval.json'))).items() for q in a}
+    p = os.path.join(HERE, 'byval.json')
+    if not _T: _T[0] = {(int(c, 16) - base, q) for c, a in json.load(open(p)).items() for q in a} if os.path.exists(p) else set()
     return _T[0]
 
 

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 22:03:57Z",
+  "released": "2026-12-25 22:49:39Z",
+  "reason": "offset 0x0000 target 0x48 ours 0x89: target is optimized code (register locals, cmovne/bts, inlined build check) while the project flags force /Od; 6 tries including helper inlining, direct inline body, explicit memset and fixed Debug globals/callees; closest 204 B vs 269 B.",
+  "compiles": 6,
+  "distance": 1060,
+  "last_problem": "sub_0000000143B69BC0: ours is 388 bytes, the original is 269",
+  "best": true
+ }
+]

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140413BF0",
+ "target": "AUTOMAP_RevealAutomapTile",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140413BF0"
+ ],
+ "imports": {},
+ "source_sha256": "781bce6177e24a85b3d5a54c2acdcdc27ee540273e86e6ad2138ebbda8f67eea",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 22:33:28",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 22:39:04"
+}

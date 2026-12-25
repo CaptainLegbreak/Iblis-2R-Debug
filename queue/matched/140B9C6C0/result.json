@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B9C6C0",
+ "target": "GAME_ProcessTelemetryEvents",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B9C6C0"
+ ],
+ "imports": {},
+ "source_sha256": "a6d8fccdec996f52031428c7744f1d4fa25bbd0ee6f24d9f2706a1433cbef7e4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 22:29:07",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 22:30:29"
+}

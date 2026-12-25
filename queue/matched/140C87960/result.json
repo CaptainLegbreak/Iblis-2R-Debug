@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C87960",
+ "target": "CLIENTS_FillCharacterPreviewInfo",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C87960"
+ ],
+ "imports": {},
+ "source_sha256": "cba0bad3f9044d292880068df159ea9aa9dfeccb99b15d04b3088ea6abe152f9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 22:29:16",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 22:30:29"
+}

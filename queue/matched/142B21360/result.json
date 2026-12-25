@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142B21360",
+ "target": "ResourceManager::ReleaseManifest_Internal",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142B21360"
+ ],
+ "imports": {},
+ "source_sha256": "8257433e49bac504dc8dec29fcbbadf9d525cd1eb09d67ca7b28b45490ccc75e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 22:52:40",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 22:56:41"
+}

@@ -170,6 +170,10 @@ Add to this file when something new explains more than one function. One lesson,
 - **`goto` with a single jump means the file is C.** The C compiler makes one jump of it, C++ two. ICU, cJSON, vpx and the like: `// iblis: lang:c` on the first line. C also has no bool: `x == 0` used as a value is an
   int (`mov dword [t], 1`), and `!p ? a : b` fills a temporary where `p == 0 ? a : b` doesn't. `python contrib/translate` tries it (`c`).
 - `p[i].x` works out the index first, `p->a[i]` loads the pointer first.
+- **`mov dword [f], 0` … `or dword [f], 1` … `and dword [f], -2`, then a destructor:** an object made inside a condition, `if (g(String("x")) || h())`. The flag is the compiler's; write the object where it is used.
+- What is called is put away (`mov [t], rax`), an object is built, `lea rdx, [object]`, `call [t]`, its destructor: `p->f({ "text", alloc })`, an argument converted on the spot (C++17). Written `p->f(String("text", alloc))` the
+  constructor's result is stored and loaded once more.
+- An extra `mov rax, [a]; mov [b], rax` in our code nearly always says that the variable we gave slot a is the compiler's own: fold it into its use.
 - `mov dword [t], 1 / jmp / mov dword [t], 0`, then one byte of t read: an int made smaller, `c ? 1 : 0` into an unsigned char, or a plain bool. `(unsigned char)(a == b)` fills one byte.
 - A function pointer kept in a slot, then a small object filled in member by member, then `call [slot]` with its address: `p->f(x, Values{ a, b, c })`. The object by reference when it has more than 8 bytes, else by value.
 - `mov [t], rdi` between two parts of an address, before `rep movsb`: the compiler's own, no variable.
@@ -205,3 +209,5 @@ Add to this file when something new explains more than one function. One lesson,
 - **Alignment**: a named variable of 64 bytes or more stands on a multiple of 16, a temporary on one of 8. A big object at an odd eight is therefore a temporary: passed by value, or the result of a call used at once. A group of
   locals is rounded up to 16 only when it has such a variable, which is why the cookie sometimes stands at an odd eight.
 - **`nop` after a call** in a function with exception tables: from there on an object with a destructor lives. Write the class with its constructor and destructor and leave the calls at the end to the compiler.
+- **0x143B6ECB0 to 0x143B928F0 (357 functions, 102 KB) can't be matched with this project's switches:** a library built with run-time checks (/RTC1). Each saves rdi, needed or not, and most fill their locals with 0xCC (`mov eax, 0xcccccccc; rep stosd`).
+  None of them has been matched. Leave them; whether they are targets is the owner's to say. A few more: 0x14429D730 to 0x14429DDC0, 0x145B596A0 to 0x145B5979A.
