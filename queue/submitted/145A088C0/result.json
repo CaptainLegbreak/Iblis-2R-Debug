@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145A088C0",
+ "target": "Blizzard::Telemetry::IdentityContextExtensions_IdentityInfo::SharedDtor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403357B0",
+  "0x0000000145A088C0"
+ ],
+ "imports": {},
+ "source_sha256": "49e6e97849a27b784b91f0ea04533a711a085b76b167af439cf890c07131278c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:42:24",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

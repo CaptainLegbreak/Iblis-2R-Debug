@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145A129F0",
+ "target": "protobuf_AddDesc_standard_2fmetric_2fmetric_5fset_2eproto",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145A129F0"
+ ],
+ "imports": {},
+ "source_sha256": "6b81ada572ad4f95656056729ede79fed05b844ab6764b518b2bdc96597f72ae",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:42:12",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
