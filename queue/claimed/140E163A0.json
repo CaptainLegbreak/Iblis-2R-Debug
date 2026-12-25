@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140E163A0",
+ "chat": "2d-9zy1",
+ "contributor": "claude",
+ "claimed": "2026-12-25 09:38:03Z",
+ "batch": "2d-9zy1-20261225013803",
+ "size": 75,
+ "name": "ACT5Q5_Callback10_PlayerLeavesGame",
+ "file": "Source/D2Game/Quests/a5q5.cpp",
+ "via": "va"
+}
