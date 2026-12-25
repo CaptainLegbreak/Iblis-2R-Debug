@@ -42,7 +42,7 @@ class RPCMeterConfig;
 
 class RPCMethodConfig : public ::google::protobuf::Message {
  public:
-  RPCMethodConfig();   // 0x0000000144E27CE0
+  RPCMethodConfig();   // 0x0000000144E51F60
   virtual ~RPCMethodConfig();   // 0x0000000144E27D30
 
   RPCMethodConfig(const RPCMethodConfig& from);   // 0x0000000144E27D80
@@ -296,7 +296,7 @@ class RPCMeterConfig : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  RPCMeterConfig* New() const;   // 0x0000000144E29DC0
+  RPCMeterConfig* New() const;   // 0x0000000144A85320
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E29E10
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E29E70
   void CopyFrom(const RPCMeterConfig& from);   // 0x0000000144E29F70
