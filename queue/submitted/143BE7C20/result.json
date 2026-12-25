@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BE7C20",
+ "target": "Blizzard::Telemetry::Fenway::Client::GameEnded_GameSessionDetails::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BE7C20",
+  "0x0000000143BEA6E0",
+  "0x0000000143BEAB20",
+  "0x0000000143BEAC00",
+  "0x0000000143BEAD20",
+  "0x0000000143BEADE0",
+  "0x0000000143BEAF10"
+ ],
+ "imports": {},
+ "source_sha256": "ee127a02bfdb3d680061cea8ae7764ace7c65af38b8554e63bf0e27d310747a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:44:39",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
