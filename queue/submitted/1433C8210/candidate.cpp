@@ -1,0 +1,91 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+// 0x00000001433C8210
+int sub_00000001433C8210(unsigned char nArg1)
+{
+    switch (nArg1)
+    {
+    case 57:
+    case 58:
+    case 59:
+    case 60:
+    case 61:
+    case 62:
+    case 63:
+    case 64:
+    case 65:
+    case 66:
+    case 67:
+    case 68:
+    case 69:
+    case 70:
+    case 71:
+    case 72:
+    case 73:
+    case 74:
+    case 75:
+    case 76:
+    case 77:
+    case 78:
+    case 79:
+    case 80:
+    case 81:
+    case 82:
+    case 95:
+    case 96:
+    case 109:
+    case 110:
+        return 4;
+    case 83:
+    case 84:
+    case 86:
+    case 89:
+    case 97:
+    case 98:
+    case 100:
+    case 103:
+    case 111:
+    case 112:
+    case 114:
+    case 117:
+        return 5;
+    case 85:
+    case 87:
+    case 90:
+    case 99:
+    case 101:
+    case 104:
+    case 113:
+    case 115:
+    case 118:
+        return 6;
+    case 88:
+    case 91:
+    case 102:
+    case 105:
+    case 116:
+    case 119:
+        return 8;
+    case 92:
+    case 93:
+    case 106:
+    case 107:
+    case 120:
+    case 121:
+        return 10;
+    case 94:
+    case 108:
+    case 122:
+        return 12;
+    case 123:
+    case 124:
+    case 125:
+    case 126:
+    case 127:
+    case 128:
+    case 129:
+    case 130:
+        return 4;
+    }
+    return 1;
+}
