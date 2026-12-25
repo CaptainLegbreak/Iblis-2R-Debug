@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140C79810",
+ "chat": "2d-8osc",
+ "contributor": "8osc",
+ "claimed": "2026-12-25 11:51:16Z",
+ "batch": "2d-8osc-20261225035116",
+ "size": 80,
+ "name": "SCMD_SendInteractionTarget",
+ "file": "Source/D2Game/Game/SCmd.cpp",
+ "via": "va"
+}
