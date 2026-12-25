@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142ECB540",
+ "target": "sub_0000000142ECB540",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142ECB540"
+ ],
+ "imports": {},
+ "source_sha256": "5e8c427f0b4f3b9aef68b6f9ec73e479659ecebd81341fb13466bd61db54494a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 17:15:20",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "sub_0000000142ECB540+0x18: FreeBuffer is marked 0x142ecb4d0 but the original uses 0x142ecb370",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x140C5F340: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: sub_0000000142ECB540+0x18: FreeBuffer is marked 0x142ecb4d0 but the original uses 0x142ecb370"
+  }
+ ]
+}
