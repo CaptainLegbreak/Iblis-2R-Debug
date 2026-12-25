@@ -7,6 +7,8 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DynamicPathStrc;
+struct Object_140547730;
+struct Object_140547730_1;
 struct Object_1409FD770;
 struct Object_1409FD770_2;
 struct Record_1400C5F30;
@@ -58,7 +60,7 @@ int sub_00000001403A84D0(unsigned char, int);   // 0x00000001403A84D0
 void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 short sub_00000001403A8E10(unsigned char, int);   // 0x00000001403A8E10
 int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
-void* sub_0000000140547730(void*, void*);   // 0x0000000140547730
+void* sub_0000000140547730(Object_140547730*, Object_140547730_1*);   // 0x0000000140547730
 bool bcIsZeroSafe(float);   // 0x0000000140732870
 int sub_00000001409E86B0(D2DynamicPathStrc*);   // 0x00000001409E86B0
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
@@ -67,11 +69,11 @@ int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 UNIT* UnitGetUpdateUnit(UNIT*);   // 0x00000001409F6000
 int sub_00000001409F9BA0(UNIT*, int, int, int);   // 0x00000001409F9BA0
-int UNITS_IsAnimModeKnockBack(void*, int, int);   // 0x00000001409F9C50
+int sub_00000001409F9C50(void*, int, int);   // 0x00000001409F9C50
 int UNITS_CanAnimModeUseVelocityModifier(void*, int, int, int);   // 0x00000001409F9CB0
 int sub_00000001409F9E00(UNIT*, int, int, int);   // 0x00000001409F9E00
 int UNITS_IsAnimModeGetHit(void*, int, int);   // 0x00000001409F9FC0
-int UNITS_IsAnimModeBlock(void*, int, int);   // 0x00000001409FA020
+int sub_00000001409FA020(void*, int, int);   // 0x00000001409FA020
 int sub_00000001409FA080(UNIT*, int, int);   // 0x00000001409FA080
 void sub_00000001409FD770(void*, int, Object_1409FD770*, Object_1409FD770_2*);   // 0x00000001409FD770
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
@@ -110,7 +112,7 @@ float sub_0000000141420DB0(Object_141420DB0_3* pArg1, int nArg2, int nArg3, unsi
     }
     if (!nArg5)
     {
-        if (UNITS_IsAnimModeKnockBack(pArg1, nArg2, nArg4))
+        if (sub_00000001409F9C50(pArg1, nArg2, nArg4))
         {
             nArg5 = (unsigned short)sub_00000001409F9BA0((UNIT*)pArg1, nArg2, nArg3, nArg4);
         }
@@ -131,17 +133,17 @@ float sub_0000000141420DB0(Object_141420DB0_3* pArg1, int nArg2, int nArg3, unsi
                 int nLocal5 = 100;
                 int nLocal6 = pLocal4->n0C * 100 / 100;
                 int nLocal7 = 1;
-                int nLocal8 = ((Object_141420DB0_2*)sub_0000000140547730(&nLocal7, &nLocal6))->n00;
+                int nLocal8 = ((Object_141420DB0_2*)sub_0000000140547730((Object_140547730*)(&nLocal7), (Object_140547730_1*)(&nLocal6)))->n00;
                 fLocal1 = (float)nArg5 / (float)nLocal8;
             }
             else
             {
-                if (UNITS_IsAnimModeBlock(pArg1, nArg2, nArg4))
+                if (sub_00000001409FA020(pArg1, nArg2, nArg4))
                 {
                     int nLocal9 = 50;
                     int nLocal10 = pLocal4->n0C * 50 / 100;
                     int nLocal11 = 1;
-                    int nLocal12 = ((Object_141420DB0_2*)sub_0000000140547730(&nLocal11, &nLocal10))->n00;
+                    int nLocal12 = ((Object_141420DB0_2*)sub_0000000140547730((Object_140547730*)(&nLocal11), (Object_140547730_1*)(&nLocal10)))->n00;
                     fLocal1 = (float)nArg5 / (float)nLocal12;
                 }
                 else
@@ -151,12 +153,12 @@ float sub_0000000141420DB0(Object_141420DB0_3* pArg1, int nArg2, int nArg3, unsi
                         int nLocal13 = 50;
                         int nLocal14 = pLocal4->n0C * 50 / 100;
                         int nLocal15 = 1;
-                        int nLocal16 = ((Object_141420DB0_2*)sub_0000000140547730(&nLocal15, &nLocal14))->n00;
+                        int nLocal16 = ((Object_141420DB0_2*)sub_0000000140547730((Object_140547730*)(&nLocal15), (Object_140547730_1*)(&nLocal14)))->n00;
                         fLocal1 = (float)nArg5 / (float)nLocal16;
                     }
                     else
                     {
-                        if (UNITS_IsAnimModeKnockBack(pArg1, nArg2, nArg4))
+                        if (sub_00000001409F9C50(pArg1, nArg2, nArg4))
                         {
                             int nLocal17 = sub_00000001409F9BA0((UNIT*)pArg1, nArg2, nArg3, nArg4);
                             fLocal1 = (float)nArg5 / (float)nLocal17;
@@ -183,8 +185,8 @@ float sub_0000000141420DB0(Object_141420DB0_3* pArg1, int nArg2, int nArg3, unsi
                                             nLocal20 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\translation_utils.cpp", 364);
                                             nLocal21 = nArg4 == 15;
                                         }
-                                        int nLocal22;
                                         int nLocal23;
+                                        int nLocal22;
                                         sub_00000001409FD770(pArg1, nLocal20, (Object_1409FD770*)(&nLocal22), (Object_1409FD770_2*)(&nLocal23));
                                         fLocal24 = nLocal21 ? (float)nLocal23 : (float)nLocal22;
                                     }
@@ -210,7 +212,7 @@ float sub_0000000141420DB0(Object_141420DB0_3* pArg1, int nArg2, int nArg3, unsi
                                     int nLocal27 = 100;
                                     int nLocal28 = pLocal4->n0C * 100 / 100;
                                     int nLocal29 = 1;
-                                    int nLocal30 = ((Object_141420DB0_2*)sub_0000000140547730(&nLocal29, &nLocal28))->n00;
+                                    int nLocal30 = ((Object_141420DB0_2*)sub_0000000140547730((Object_140547730*)(&nLocal29), (Object_140547730_1*)(&nLocal28)))->n00;
                                     fLocal1 = (float)nArg5 / (float)nLocal30;
                                 }
                             }
