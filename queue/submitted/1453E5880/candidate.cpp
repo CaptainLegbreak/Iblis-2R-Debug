@@ -9,6 +9,9 @@
 #include "google/protobuf/io/coded_stream_ltcg.h"
 #include "google/protobuf/wire_format_ltcg.h"
 
+int StringSize_Wrapped(const ::google::protobuf::string& value);   // 0x0000000144B83BE0
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
+
 class Object_141339C70 : public ::google::protobuf::MessageLite
 {
 public:
@@ -46,7 +49,7 @@ public:
     inline int field_68_size() const { return field_68_.size(); }
     const ::google::protobuf::string& field_68(int index) const;   // 0x00000001453F6A40
     inline const ::google::protobuf::string& unknown_fields() const { return _unknown_fields_; }
-    static Message_14133B550* default_instance_;
+    static Message_14133B550* default_instance_;   // 0x000000014b89c9c0
     int ByteSize() const;
 private:
     ::google::protobuf::string _unknown_fields_;
@@ -74,7 +77,7 @@ int Message_14133B550::ByteSize() const {
     // optional string
     if (has_field_38()) {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::StringSize(
+        StringSize_Wrapped(
           this->field_38());
     }
 
@@ -130,7 +133,7 @@ int Message_14133B550::ByteSize() const {
     // optional string
     if (has_field_80()) {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::StringSize(
+        StringSize_Wrapped(
           this->field_80());
     }
 
@@ -159,7 +162,7 @@ int Message_14133B550::ByteSize() const {
   // repeated string
   total_size += 1 * this->field_68_size();
   for (int i = 0; i < this->field_68_size(); i++) {
-    total_size += ::google::protobuf::internal::WireFormatLite::StringSize(
+    total_size += StringSize_Wrapped(
       this->field_68(i));
   }
 
