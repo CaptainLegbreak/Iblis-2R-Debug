@@ -11307,7 +11307,7 @@
 "0x0000000146016440": {
 "name": "gdwBitMasks",
 "proto": "unsigned int[]",
-"source": "declarations in 330 unit(s)",
+"source": "declarations in 331 unit(s)",
 "text": "extern unsigned int gdwBitMasks[];"
 },
 "0x00000001460164C0": {
@@ -193085,7 +193085,7 @@
 "0x00000001409F4750": {
 "name": "sub_00000001409F4750",
 "proto": "int(void*)",
-"source": "declarations in 30 unit(s)",
+"source": "declarations in 31 unit(s)",
 "text": "int sub_00000001409F4750(void*);"
 },
 "0x00000001409F4780": {
@@ -193631,7 +193631,7 @@
 "0x00000001409F6480": {
 "name": "UNITS_GetRightSkill",
 "proto": "void*(void*)",
-"source": "declarations in 45 unit(s)",
+"source": "declarations in 46 unit(s)",
 "text": "void* sub_00000001409F6480(void*);"
 },
 "0x00000001409F64E0": {
@@ -245913,13 +245913,13 @@
 "text": "void* sub_0000000140DEC7E0(void*);"
 },
 "0x0000000140DECED0": {
-"name": "sub_0000000140DECED0",
+"name": "begin",
 "proto": "void*(void*)",
 "source": "declarations in 3 unit(s)",
 "text": "void* sub_0000000140DECED0(void*);"
 },
 "0x0000000140DECF40": {
-"name": "sub_0000000140DECF40",
+"name": "end",
 "proto": "void*(void*)",
 "source": "declarations in 3 unit(s)",
 "text": "void* sub_0000000140DECF40(void*);"
@@ -256677,10 +256677,10 @@
 "text": "unsigned char sub_0000000140F026A0(UNIT* pArg1, UNIT* pArg2, unsigned int nArg3, unsigned char nArg4, unsigned char nArg5, unsigned char nArg6, unsigned char* pArg7, unsigned char* pArg8);"
 },
 "0x0000000140F027A0": {
-"name": "sub_0000000140F027A0",
-"proto": "int(void*,void*,void*,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "int sub_0000000140F027A0(void*, void*, void*, void*);"
+"name": "AIPET_SearchCallback",
+"proto": "int(D2GameStrc*,UNIT*,UNIT*,void*)",
+"source": "definition in 0x0000000140F027A0",
+"text": "int AIPET_SearchCallback(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, void* pArg);"
 },
 "0x0000000140F03690": {
 "name": "sub_0000000140F03690",
@@ -256707,10 +256707,10 @@
 "text": "int sub_0000000140F03FE0(int nArg1, Object_140F03FE0* pArg2);"
 },
 "0x0000000140F04050": {
-"name": "sub_0000000140F04050",
-"proto": "void(void*,void*,void*,void*,void*,void*)",
-"source": "declarations in 3 unit(s)",
-"text": "void sub_0000000140F04050(void*, void*, void*, void*, void*, void*);"
+"name": "AIPET_RateSkill",
+"proto": "void(D2GameStrc*,UNIT*,UNIT*,D2PetAiParamsStrc*,D2PetSurroundingsStrc*,D2PetSkillRatingStrc&)",
+"source": "definition in 0x0000000140F04050",
+"text": "void AIPET_RateSkill(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hOwner, D2PetAiParamsStrc* ptParams, D2PetSurroundingsStrc* ptSurroundings, D2PetSkillRatingStrc& outRating);"
 },
 "0x0000000140F05150": {
 "name": "sub_0000000140F05150",
@@ -256895,13 +256895,19 @@
 "0x0000000140F0AA30": {
 "name": "sub_0000000140F0AA30",
 "proto": "int(int)",
-"source": "declarations in 5 unit(s)",
+"source": "declarations in 6 unit(s)",
 "text": "int sub_0000000140F0AA30(int);"
+},
+"0x0000000140F0AA40": {
+"name": "sub_0000000140F0AA40",
+"proto": "int(int)",
+"source": "declarations in 1 unit(s)",
+"text": "int sub_0000000140F0AA40(int);"
 },
 "0x0000000140F0AA50": {
 "name": "sub_0000000140F0AA50",
 "proto": "int(int)",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "int sub_0000000140F0AA50(int);"
 },
 "0x0000000140F0AB60": {
@@ -256921,6 +256927,12 @@
 "proto": "void*(Object_140F0ACC0*,void*,void*)",
 "source": "definition in 0x0000000140F0ACC0",
 "text": "void* sub_0000000140F0ACC0(Object_140F0ACC0* pArg1, void* pArg2, void* pArg3);"
+},
+"0x0000000140F0AD30": {
+"name": "sub_0000000140F0AD30",
+"proto": "D2RecentTargetStrc*(D2RecentTargetStrc*,D2RecentTargetStrc*,D2IsRecentTarget)",
+"source": "declarations in 1 unit(s)",
+"text": "D2RecentTargetStrc* sub_0000000140F0AD30(D2RecentTargetStrc*, D2RecentTargetStrc*, D2IsRecentTarget);"
 },
 "0x0000000140F0ADA0": {
 "name": "sub_0000000140F0ADA0",
@@ -256994,11 +257006,23 @@
 "source": "declarations in 1 unit(s)",
 "text": "void* sub_0000000140F0B470(void*, void*);"
 },
+"0x0000000140F0B490": {
+"name": "D2IsRecentTarget",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x0000000140F0B4F0": {
 "name": "sub_0000000140F0B4F0",
 "proto": "void*(void*,void*,void*,void*,void*,void*,void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void* sub_0000000140F0B4F0(void*, void*, void*, void*, void*, void*, void*);"
+},
+"0x0000000140F0B580": {
+"name": "D2MatchesTarget",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x0000000140F0B5B0": {
 "name": "sub_0000000140F0B5B0",
@@ -257145,7 +257169,7 @@
 "text": "Element_140F0C680& Array_140F0C680::operator[](unsigned long long n);"
 },
 "0x0000000140F0C6F0": {
-"name": "sub_0000000140F0C6F0",
+"name": "operator[]",
 "proto": "void*(void*,void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void* sub_0000000140F0C6F0(void*, void*);"
@@ -257171,7 +257195,7 @@
 "0x0000000140F0C8B0": {
 "name": "sub_0000000140F0C8B0",
 "proto": "unsigned short(unsigned short)",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "unsigned short sub_0000000140F0C8B0(unsigned short);"
 },
 "0x0000000140F0C8C0": {
@@ -257252,6 +257276,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "void* sub_0000000140F0EBC0(void*);"
 },
+"0x0000000140F0EBE0": {
+"name": "begin",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x0000000140F0EC00": {
 "name": "sub_0000000140F0EC00",
 "proto": "void*(void*)",
@@ -257265,7 +257295,7 @@
 "text": "void* sub_0000000140F0EC20(void*);"
 },
 "0x0000000140F0EC40": {
-"name": "sub_0000000140F0EC40",
+"name": "begin",
 "proto": "void*(void*)",
 "source": "declarations in 3 unit(s)",
 "text": "void* sub_0000000140F0EC40(void*);"
@@ -257305,6 +257335,12 @@
 "proto": "void*(void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void* sub_0000000140F0EF30(void*);"
+},
+"0x0000000140F0EF50": {
+"name": "end",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x0000000140F0EF70": {
 "name": "sub_0000000140F0EF70",
