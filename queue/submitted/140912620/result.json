@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140912620",
+ "target": "STATLIST_SetUnitStat",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140912620",
+  "0x000000014091FE60"
+ ],
+ "imports": {},
+ "source_sha256": "6cba5b2078e4cb0df952ffffee8f2f76ace922b7ed7b5fc2f70c4faba0871a8a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:32:34",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
