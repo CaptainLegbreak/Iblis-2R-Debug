@@ -2,6 +2,7 @@
 
 struct Object_143B93EF0;
 struct Object_143B941B0;
+struct Object_143B99DD0;
 struct stbi__context;
 struct Object_143B97E50;
 struct Object_143B97E50_1;
@@ -39,7 +40,7 @@ struct Object_143B97E50_5
 extern char g_0000000148419108[];   // 0x0000000148419108
 void sub_0000000143B941B0(Object_143B941B0*);   // 0x0000000143B941B0
 bool sub_0000000143B99D20(Object_143B93EF0*);   // 0x0000000143B99D20
-int sub_0000000143B99DD0(void*);   // 0x0000000143B99DD0
+int sub_0000000143B99DD0(Object_143B99DD0*);   // 0x0000000143B99DD0
 void stbi__skip(stbi__context*, int);   // 0x0000000143B99E60
 int sub_0000000143B9A0B0(void*);   // 0x0000000143B9A0B0
 int stbi__pic_is4(stbi__context*, char const*);   // 0x0000000143BAA710
@@ -70,7 +71,7 @@ int sub_0000000143B97E50(void* pArg1, Object_143B97E50* pArg2, Object_143B97E50_
     stbi__skip((stbi__context*)pArg1, 88);
     pArg2->n00 = sub_0000000143B9A0B0(pArg1);
     pArg3->n00 = sub_0000000143B9A0B0(pArg1);
-    if (sub_0000000143B99DD0(pArg1))
+    if (sub_0000000143B99DD0((Object_143B99DD0*)pArg1))
     {
         sub_0000000143B941B0((Object_143B941B0*)pArg1);
         return 0;
@@ -97,7 +98,7 @@ int sub_0000000143B97E50(void* pArg1, Object_143B97E50* pArg2, Object_143B97E50_
         pLocal6->n01 = (unsigned char)sub_0000000143B99D20((Object_143B93EF0*)pArg1);
         pLocal6->n02 = (unsigned char)sub_0000000143B99D20((Object_143B93EF0*)pArg1);
         nLocal1 |= pLocal6->n02;
-        if (sub_0000000143B99DD0(pArg1))
+        if (sub_0000000143B99DD0((Object_143B99DD0*)pArg1))
         {
             sub_0000000143B941B0((Object_143B941B0*)pArg1);
             return 0;

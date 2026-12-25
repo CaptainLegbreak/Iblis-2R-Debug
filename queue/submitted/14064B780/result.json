@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014064B780",
+ "target": "ITEM_HandleDropToGround",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014064B780"
+ ],
+ "imports": {},
+ "source_sha256": "eb3d7e1d36dda208818e43d867844e7e95e9dbb1c86f0ce1d2e374242844c0e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:33:24",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
