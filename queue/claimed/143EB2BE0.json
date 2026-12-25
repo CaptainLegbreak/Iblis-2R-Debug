@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000143EB2BE0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 12:18:42Z",
+ "batch": "2d-cx7a-20261225041842",
+ "size": 1118,
+ "name": "CodecDccDecodeCells",
+ "file": "Source/D2CMP/Codec.cpp",
+ "via": "va"
+}
