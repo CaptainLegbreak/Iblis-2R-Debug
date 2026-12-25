@@ -16,6 +16,7 @@ import argparse, collections, json, os, re, shutil, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 from codex_convert import blocks
+from consistency import member_names
 
 BUILTIN = {'int', 'unsigned', 'char', 'short', 'long', 'float', 'double', 'bool', 'void', 'signed', '__int64', '__int32',
            'size_t', 'wchar_t', 'uint8_t', 'uint16_t', 'uint32_t', 'uint64_t', 'int8_t', 'int16_t', 'int32_t', 'int64_t',
@@ -215,10 +216,21 @@ def main():
                 if mm:
                     decl = mm.group(1) + f + ';'
             old = proved[n].get(f)
+            agreed = [o for o, g in member_names().get(n, {}).items() if g == f]
+            if agreed and off != agreed[0]:
+                conflicts.append('%s::%s at 0x%X (0x%s), but that is the name of the member at 0x%X' % (n, f, off, d, agreed[0]))
+                continue
             if old and old[0] != off:
                 conflicts.append('%s::%s at 0x%X (%s) and 0x%X (0x%s)' % (n, f, old[0], old[3], off, d))
                 continue
             proved[n].setdefault(f, (off, size, decl, '0x%016X' % int(d, 16)))
+    # an agreed name (build/member_names.csv) that some unit proves replaces what other units call that member, and what they
+    # wrongly give that name
+    for n, agreed in member_names().items():
+        for off, f in agreed.items():
+            if f in proved.get(n, {}) and proved[n][f][0] == off:
+                for g in [g for g, x in proved[n].items() if g != f and x[0] == off]:
+                    del proved[n][g]
     for name, t in STDINT.items():      # declared below only when something in the header is written with it
         if name not in aliases:
             aliases[name], alias_from[name] = t, None

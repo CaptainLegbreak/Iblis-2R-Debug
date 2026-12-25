@@ -1,0 +1,225 @@
+struct,offset,name,source,note
+D2GameStrc,0x8,wGameID,community,
+D2GameStrc,0xA,szGameName,blizzard,assert text
+D2GameStrc,0x47,szGamePass,community,
+D2GameStrc,0x84,szGameDesc,community,
+D2GameStrc,0x101,nGameType,community,verified functions
+D2GameStrc,0x102,nCreatorLevel,community,
+D2GameStrc,0x103,nLvlDiff,community,
+D2GameStrc,0x104,bDifficultyLevel,blizzard,assert text
+D2GameStrc,0x105,nMaxPlayers,community,
+D2GameStrc,0x106,gameVersion,blizzard,assert text
+D2GameStrc,0x108,bIsLadderGame,community,verified functions
+D2GameStrc,0x110,qwCreatorAccountID,community,
+D2GameStrc,0x118,qwCreationTime,community,
+D2GameStrc,0x120,bTZEnabled,community,
+D2GameStrc,0x124,bItemSpacing,community,
+D2GameStrc,0x128,wVersion,community,
+D2GameStrc,0x12C,dwSeed,community,
+D2GameStrc,0x130,dwSeedInit,community,
+D2GameStrc,0x134,dwSeedForced,community,
+D2GameStrc,0x138,pClientList,community,
+D2GameStrc,0x140,nNumClients,blizzard,assert text
+D2GameStrc,0x144,dwLastUsedUnitGUID,community,
+D2GameStrc,0x15C,dwPlatform,community,
+D2GameStrc,0x160,qwPlatformID,community,
+D2GameStrc,0x170,nFrame,blizzard,assert text
+D2GameStrc,0x174,nFrameRate,community,
+D2GameStrc,0x178,nFramesSinceLastFrameRateUpdate,community,
+D2GameStrc,0x17C,nPreviousUpdateTickCount,community,
+D2GameStrc,0x188,hEvents,blizzard,assert text
+D2GameStrc,0x1A8,rngSeed,community,
+D2GameStrc,0x1D0,drlgSeed,community,
+D2GameStrc,0x1D8,pMonReg,community,
+D2GameStrc,0x21D8,pObjectControl,community,
+D2GameStrc,0x21E0,pQuestControl,community,
+D2GameStrc,0x21E8,pTargetNodes,community,
+D2GameStrc,0x2238,pUnitList,community,
+D2GameStrc,0x3638,pTileList,community,
+D2GameStrc,0x3640,dwUniqueFlags,community,
+D2GameStrc,0x3840,monsterItemPool,community,
+D2GameStrc,0x5658,monRegSeed,community,
+D2GameStrc,0x5668,dwGameFlags,blizzard,assert text
+D2GameStrc,0x5670,hParty,blizzard,assert text
+D2GameStrc,0x5678,uniqueMonsterGenFlags,community,
+D2GameStrc,0x5704,monsterCorpseRing,community,
+D2GameStrc,0x57F4,monsterCorpseRingIndex,community,
+D2GameStrc,0x57F8,emptySinceTick,community,
+D2GameStrc,0x5800,lastCCmdTimer,community,
+D2GameStrc,0x5808,creationTimestamp,community,
+D2GameStrc,0x5810,qwLastSaveTicks,community,
+D2GameStrc,0x5818,cleanupList,community,
+D2GameStrc,0x5830,desecratedZonesData,community,
+D2GameStrc,0x1A5E0,gameState,community,
+D2GameStrc,0x1A5E4,dcloneSpawnState,community,
+D2GameStrc,0x1A5EC,joinDisabled,community,
+D2GameStrc,0x1A5F0,eventFlag133,community,
+D2GameStrc,0x1A5F4,eventFlag134,community,
+D2GameStrc,0x1A5F8,eventFlag135,community,
+D2GameStrc,0x1A5FC,eventFlag136,community,
+D2GameStrc,0x1A600,uberItemCounter,community,
+D2GameStrc,0x1A604,uberBossKilled_709,community,
+D2GameStrc,0x1A608,uberBossKilled_705,community,
+D2GameStrc,0x1A60C,uberBossKilled_704,community,
+D2GameStrc,0x1A610,colossalData,blizzard,assert text
+D2GameStrc,0x1A6E8,bProcessingClientMessage,community,
+D2GameStrc,0x1A6EC,platformSessions,community,
+D2GameStrc,0x1A900,savedActiveItemAuras,blizzard,assert text
+D2GameStrc,0x1AA58,modifiersVec,community,
+D2GameStrc,0x1AA78,pendingActions,community,
+D2GameStrc,0x1AA90,engineBuffer,community,
+D2GameStrc,0x1AAA8,debugDataPtr,community,
+D2GameStrc,0x1AAB0,eventTable,community,
+D2PlayerDataStrc,0x0,szName,community,
+D2PlayerDataStrc,0x40,hQuestRecord,community,accessor
+D2PlayerDataStrc,0x58,pWaypointData,community,accessor
+D2PlayerDataStrc,0x78,dwPortalFlags,community,accessor
+D2PlayerDataStrc,0xA0,nPortalDestLevelId,community,accessor
+D2PlayerDataStrc,0xA4,nPortalSourceId,community,accessor
+D2PlayerDataStrc,0xA8,pPlayerIntro,community,accessor
+D2PlayerDataStrc,0xC0,nIntroCount,community,
+D2PlayerDataStrc,0xC4,nRightSkillId,community,accessor
+D2PlayerDataStrc,0xC8,nLeftSkillId,community,accessor
+D2PlayerDataStrc,0xCC,nRightSkillItemId,community,accessor
+D2PlayerDataStrc,0xD0,nLeftSkillItemId,community,accessor
+D2PlayerDataStrc,0xD4,nSwitchRightSkillId,community,accessor
+D2PlayerDataStrc,0xD8,nSwitchLeftSkillId,community,accessor
+D2PlayerDataStrc,0xDC,nSwitchRightSkillItemId,community,
+D2PlayerDataStrc,0xE0,nSwitchLeftSkillItemId,community,
+D2PlayerDataStrc,0xE8,pItemStateList,community,accessor
+D2PlayerDataStrc,0xF0,pClient,community,accessor
+D2PlayerDataStrc,0x108,pOwnedSubObject,community,accessor
+D2PlayerDataStrc,0x110,nPosHistoryIndex,community,
+D2PlayerDataStrc,0x118,dwLastMoveTick,community,
+D2PlayerDataStrc,0x1C0,dwAntiCheatDestX,community,
+D2PlayerDataStrc,0x1C4,dwAntiCheatDestY,community,
+D2PlayerDataStrc,0x1F4,dwLastSkillCastTick,community,accessor
+D2PlayerDataStrc,0x204,dwSkillSnapRight,community,
+D2PlayerDataStrc,0x208,dwSkillSnapLeft,community,
+D2PlayerDataStrc,0x20C,dwSkillSnapFrame,community,
+D2PlayerDataStrc,0x210,dwSkillSnapRightFrame,community,accessor
+D2PlayerDataStrc,0x214,dwSkillSnapLeftFrame,community,accessor
+D2PlayerDataStrc,0x218,pSnapshotCollection,community,
+D2PlayerDataStrc,0x220,chronicleData,community,
+ItemData,0x0,dwDebugTag,community,
+ItemData,0x4,dwQualityNo,community,accessor
+ItemData,0x8,pSeed,community,accessor
+ItemData,0x14,dwOwnerGUID,community,
+ItemData,0x18,dwModSeed,community,accessor
+ItemData,0x1C,dwCommandFlags,community,accessor
+ItemData,0x20,dwItemFlags,community,accessor
+ItemData,0x24,tGUID,community,
+ItemData,0x34,bHasGUID,community,
+ItemData,0x38,dwActionStamp,community,
+ItemData,0x3C,dwFileIndex,community,
+ItemData,0x40,dwItemLevel,community,
+ItemData,0x48,wItemFormat,community,
+ItemData,0x4A,wRarePrefix,community,
+ItemData,0x4C,wRareSuffix,community,
+ItemData,0x4E,wAutoAffix,community,
+ItemData,0x50,wMagicPrefix,community,
+ItemData,0x56,wMagicSuffix,community,
+ItemData,0x5C,nBodyLoc,community,
+ItemData,0x5D,nInvPage,blizzard,assert text
+ItemData,0x5E,nCellOverlap,community,
+ItemData,0x60,dwSavedBodyLoc,community,
+ItemData,0x64,nItemCell,community,
+ItemData,0x65,nEarLvl,community,
+ItemData,0x66,nInvGfxIdx,community,
+ItemData,0x67,szPlayerName,community,
+ItemData,0xA4,nAdvancedStashStackSize,community,
+ItemData,0xA8,hContainer,blizzard,assert text
+ItemData,0xB0,pPreviousItem,community,
+ItemData,0xB8,pNextItem,community,
+ItemData,0xC0,nNodePos,community,
+ItemData,0xC1,nNodePosOther,community,
+ItemData,0xC4,pPreviousGridItem,community,
+ItemData,0xD0,pNextGridItem,community,
+ItemData,0xD8,pChronicleData,community,
+MissileData,0x4,nClass,community,accessor
+MissileData,0x6,nLightRadius,community,accessor
+MissileData,0x8,nActivateFrame,community,accessor
+MissileData,0xA,nCurrentFrame,community,accessor
+MissileData,0xC,nSkill,community,accessor
+MissileData,0xE,nLevel,community,accessor
+MissileData,0x10,nTotalFrames,community,accessor
+MissileData,0x14,fTotalFramesAccum,community,accessor
+MissileData,0x18,nAnimSpeed,community,accessor
+MissileData,0x1C,fFlags,community,accessor
+MissileData,0x20,nOwnerType,community,accessor
+MissileData,0x24,dwOwnerGUID,community,accessor
+MissileData,0x28,nHomeType,community,accessor
+MissileData,0x2C,dwHomeGUID,community,accessor
+MissileData,0x30,nTargetX,community,accessor
+MissileData,0x34,nTargetY,community,accessor
+MissileData,0x44,pStream,community,
+MonsterData,0x0,dwTreasureClassIndex,community,accessor
+MonsterData,0x8,nComponent,community,
+MonsterData,0x18,wNameSeed,community,accessor
+MonsterData,0x1A,nTypeFlag,community,accessor
+MonsterData,0x1C,dwDurielFlag,community,accessor
+MonsterData,0x20,nMonUmod,community,accessor
+MonsterData,0x2A,wBossHcIdx,community,accessor
+MonsterData,0x2C,nLastAnimMode,community,
+MonsterData,0x30,pAiControl,community,accessor
+MonsterData,0x38,pAiParam,community,accessor
+MonsterData,0x40,dwAiParam,community,accessor
+MonsterData,0x44,dwAiState,community,accessor
+MonsterData,0x48,pMonInteract,community,"accessor; embedded, its address is returned: not a pointer"
+MonsterData,0x4C,pMonInteract2,community,"accessor; embedded, its address is returned: not a pointer"
+MonsterData,0x68,dwTxtLevelNo,community,accessor
+MonsterData,0x70,wSummonerFlag,community,accessor
+ObjectData,0x0,pObjectTxt,community,accessor
+ObjectData,0x8,InteractType,community,accessor
+ObjectData,0x9,nObjectFlags,community,accessor
+ObjectData,0x10,pShrineTxt,community,
+ObjectData,0x18,dwOperateGUID,community,accessor
+ObjectData,0x1C,bPermanent,community,
+ObjectData,0x24,DestRoomX,community,
+ObjectData,0x28,DestRoomY,community,
+ObjectData,0x2C,DestPortalX,community,
+ObjectData,0x30,DestPortalY,community,
+ObjectData,0x34,szOwner,community,
+UNIT,0x0,eType,blizzard,assert text
+UNIT,0x4,nClass,community,accessor
+UNIT,0x8,dwId,blizzard,assert text
+UNIT,0xC,dwMode,community,accessor
+UNIT,0x10,uTypeData,blizzard,assert text
+UNIT,0x18,nAct,community,accessor
+UNIT,0x20,pDrlgAct,community,accessor
+UNIT,0x28,pSeed,community,accessor
+UNIT,0x34,dwGameVersion,community,accessor
+UNIT,0x38,pDynamicPath,community,accessor
+UNIT,0x40,hAnimSequence,blizzard,assert text
+UNIT,0x48,dwSeqMode,community,
+UNIT,0x4C,nSeqCurrentFramePrecise,community,accessor
+UNIT,0x54,dwSeqSpeed,community,
+UNIT,0x5C,dwSeqFrame,community,accessor
+UNIT,0x60,dwFrameCountPrecise,community,
+UNIT,0x64,dwSeqFrameCount,community,accessor
+UNIT,0x68,wAnimSpeed,community,accessor
+UNIT,0x6A,nActionFrame,community,accessor
+UNIT,0x70,pUpdateUnit,community,accessor
+UNIT,0x78,pRoomTileData,community,accessor
+UNIT,0x88,pStatListEx,community,
+UNIT,0x90,pInventory,community,
+UNIT,0x98,lock_critsec,community,accessor
+UNIT,0xA8,pUnitSfxData,community,accessor
+UNIT,0xB4,dwSfxLightIndex,community,accessor
+UNIT,0xC0,pQuestEventList,community,accessor
+UNIT,0xD8,pGame,community,
+UNIT,0xF8,pHoverText,community,accessor
+UNIT,0x100,pMsgFirst,community,accessor
+UNIT,0x110,dwNodeIndex,community,accessor
+UNIT,0x118,dwTickCount,community,accessor
+UNIT,0x124,dwFlags,community,accessor
+UNIT,0x128,dwFlagEx,community,accessor
+UNIT,0x12C,dwCastId,community,accessor
+UNIT,0x138,pTimer,community,accessor
+UNIT,0x148,pEventList,community,
+UNIT,0x150,ptChangedNext,blizzard,assert text
+UNIT,0x158,pListNext,community,
+UNIT,0x160,ptRoomNext,blizzard,assert text
+UNIT,0x180,sizeX,community,accessor
+UNIT,0x184,sizeY,community,accessor
+UNIT,0x1BD,nGameVersion,community,accessor

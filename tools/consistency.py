@@ -337,6 +337,25 @@ def registry():
         return dict(functions={}, data={})
 
 
+_MEMBER_NAMES = {}
+
+
+def member_names():
+    """{struct: {offset: name}} of build/member_names.csv: Blizzard's own member names (assert texts) and the community's that an accessor
+    confirms. Such a name is right whatever earlier units called the member."""
+    p = os.path.join(ROOT, 'build', 'member_names.csv')
+    try:
+        st = os.stat(p)
+    except OSError:
+        return {}
+    if _MEMBER_NAMES.get('key') != (st.st_mtime_ns, st.st_size):
+        out = collections.defaultdict(dict)
+        for r in csv.DictReader(open(p)):
+            out[r['struct']][int(r['offset'], 16)] = r['name']
+        _MEMBER_NAMES.update(key=(st.st_mtime_ns, st.st_size), rows=dict(out))
+    return _MEMBER_NAMES['rows']
+
+
 def members():
     try:
         return json.load(open(os.path.join(ROOT, 'build', 'members.json')))
@@ -487,6 +506,8 @@ def check(src_path, target_va=None, reg=None, probed=None):
         known = members()
         for n, f, off, size, decl in probed:
             mem = known.get(n, {})
+            if member_names().get(n, {}).get(off) == f:
+                continue
             if f in mem and mem[f][0] != off:
                 problems.append('%s::%s sits at 0x%X here but at 0x%X in the verified tree (%s): fix the layout'
                                 % (n, f, off, mem[f][0], mem[f][3]))
