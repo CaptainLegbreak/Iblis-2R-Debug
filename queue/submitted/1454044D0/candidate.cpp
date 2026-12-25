@@ -12,6 +12,9 @@
 #include "google/protobuf/io/coded_stream_ltcg.h"
 #include "google/protobuf/wire_format_ltcg.h"
 
+int BytesSize_Wrapped(const ::google::protobuf::string& value);   // 0x0000000143BCDF00
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
+
 class Message_141351350 : public ::google::protobuf::MessageLite
 {
 public:
@@ -29,6 +32,7 @@ private:
     ::google::protobuf::uint32 field2_;   // 0x40
 };
 
+// 0x00000001453fea40
 // inlined into MessageSizeNoVirtual (no out-of-line copy is known)
 inline int Message_141351350::ByteSize() const
 {
@@ -38,7 +42,7 @@ inline int Message_141351350::ByteSize() const
     // optional bytes field1 = 1;
     if (has_field1()) {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::BytesSize(
+        BytesSize_Wrapped(
           this->field1());
     }
 
@@ -75,12 +79,14 @@ namespace internal {
 template <>
 inline int WireFormatLite::MessageSizeNoVirtual<Message_141351350>(const Message_141351350& value)
 {
-  return MessageSizeNoVirtual_141351350(value);
+  return ::google::protobuf::internal::WireFormatLite::LengthDelimitedSize(value.Message_141351350::ByteSize());
 }
 
 }  // namespace internal
 }  // namespace protobuf
 }  // namespace google
+
+
 
 class Object_14134A110 : public ::google::protobuf::MessageLite
 {
@@ -152,7 +158,7 @@ int Object_14134A110::ByteSize() const
     // optional bytes field3 = 3;
     if (has_field3()) {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::BytesSize(
+        BytesSize_Wrapped(
           this->field3());
     }
 
@@ -173,7 +179,7 @@ int Object_14134A110::ByteSize() const
     // optional bytes field6 = 6;
     if (has_field6()) {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::BytesSize(
+        BytesSize_Wrapped(
           this->field6());
     }
 
