@@ -248,7 +248,7 @@ class GameContext : public ::google::protobuf::Message {
   inline void set_preset_name(const ::google::protobuf::string& value);
   inline void set_preset_name(const char* value);
   inline void set_preset_name(const char* value, size_t size);
-  inline ::google::protobuf::string* mutable_preset_name();
+  ::google::protobuf::string* mutable_preset_name();
   inline ::google::protobuf::string* release_preset_name();
   inline void set_allocated_preset_name(::google::protobuf::string* preset_name);
 
@@ -297,7 +297,7 @@ class GameContext : public ::google::protobuf::Message {
   inline void set_biome_name(const ::google::protobuf::string& value);
   inline void set_biome_name(const char* value);
   inline void set_biome_name(const char* value, size_t size);
-  inline ::google::protobuf::string* mutable_biome_name();
+  ::google::protobuf::string* mutable_biome_name();
   inline ::google::protobuf::string* release_biome_name();
   inline void set_allocated_biome_name(::google::protobuf::string* biome_name);
 
@@ -767,6 +767,7 @@ inline void GameContext::set_preset_name(const char* value, size_t size) {
   preset_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.GameContext.preset_name)
 }
+#ifndef IBLIS_KEPT_GameContext_mutable_preset_name
 inline ::google::protobuf::string* GameContext::mutable_preset_name() {
   set_has_preset_name();
   if (preset_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -775,6 +776,7 @@ inline ::google::protobuf::string* GameContext::mutable_preset_name() {
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GameContext.preset_name)
   return preset_name_;
 }
+#endif
 inline ::google::protobuf::string* GameContext::release_preset_name() {
   clear_has_preset_name();
   if (preset_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -982,6 +984,7 @@ inline void GameContext::set_biome_name(const char* value, size_t size) {
   biome_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.GameContext.biome_name)
 }
+#ifndef IBLIS_KEPT_GameContext_mutable_biome_name
 inline ::google::protobuf::string* GameContext::mutable_biome_name() {
   set_has_biome_name();
   if (biome_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -990,6 +993,7 @@ inline ::google::protobuf::string* GameContext::mutable_biome_name() {
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GameContext.biome_name)
   return biome_name_;
 }
+#endif
 inline ::google::protobuf::string* GameContext::release_biome_name() {
   clear_has_biome_name();
   if (biome_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
