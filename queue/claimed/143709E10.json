@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000143709E10",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 09:58:11Z",
+ "batch": "2d-cx7a-20261225015811",
+ "size": 1972,
+ "name": "OsControllerUpdate",
+ "file": "Source/Storm/Os/src/W32/Controller.cpp",
+ "via": "va"
+}
