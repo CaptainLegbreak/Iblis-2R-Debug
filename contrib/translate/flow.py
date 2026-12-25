@@ -21,6 +21,9 @@ RANGE_CHECK = 0x3A41F50    # __report_rangecheckfailure
 DELETE_ARRAY = 0x37D56D0   # operator delete[]
 def slot_of(n): return n.a[0].d if n.op == 'ld' and n.a[0].op == 'sl' else None
 
+def saved_(s, p, k):
+    """what p calls was put away in front of statement k"""
+    v = slot_of(p.a[0]); return v is not None and len(s.stores.get(v, [])) == 1 and any(z.k == 'S' and z.n.op == '=' and slot_of(z.n.a[0]) == v for z in s.it[max(0, k-12):k])
 class Flow:
     proto = None
     def __init__(s, rd, opt): s.rd, s.opt = rd, opt; s.it = rd.items; s.bv = set(byval.table(rd.P.BASE)) if opt.get('byval', 1) else set(); s.handed = set(); s.img = rd.img; s.gotos = set(); s.comma = 0; s.loads = {}; s.base = rd.P.BASE
@@ -89,6 +92,11 @@ class Flow:
             v = slot_of(x.n.a[0]); T = x.n.a[1].a[0].d
             if v is None or v in s.addrs or len(s.loads.get(v, [])) != 1 or len(s.stores.get(v, [])) != 1: continue
             l = s.loads[v][0]; hit = None
+            if k + 1 < len(s.it) and s.it[k].k == 'S' and s.it[k].n.op == '=' and s.it[k+1].n is not None and s.it[k+1].a not in tg and s.it[k].a not in tg:   # the object is made first and its address kept for the call
+                c = s.it[k].n.a[1]; w = slot_of(s.it[k].n.a[0])
+                if c.op == 'call' and c.a[0].op == 'fn' and len(c.a) > 1 and c.a[1] is l and w is not None and w not in s.addrs and len(s.loads.get(w, [])) == 1 == len(s.stores.get(w, [])):
+                    q = next(((p, z) for p in walk(s.it[k+1].n) if p.op == 'call' for z, b in enumerate(p.a) if z and b is s.loads[w][0]), None)
+                    if q and saved_(s, q[0], k): q[0].a[q[1]] = c; s.it[k+1].a = s.it[k].a; del s.it[k]; s.rd.slots.pop(w, None)
             for j in range(k, min(k + 4, len(s.it))):
                 if s.it[j].n is None or s.it[j].a in tg and j > k: break
                 for p in walk(s.it[j].n):
@@ -328,7 +336,10 @@ class Flow:
             if len(hit) != 1: continue
             p, i = hit[0]; q = min(w.q for w in walk(x.n))
             r = s.proto(p.a[0].d)[2] if z == 16 and s.proto and p.a[0].op == 'fn' else None   # the callee's verified prototype says it takes an __m128
-            if not (x.n.op == 'copy' and 8 < z < 64 and s.opt.get('raised', 1) and x.e not in R and raised(v)) and not any(w.op in ('ld', 'call') and w.q < q for w in walk(y.n)) and not (r and i <= len(r) and r[i-1] == '__m128') and not (p.a[0].op == 'fn' and (p.a[0].d, i) in s.bv and not (x.n.op == 'copy' and x.e in R)) and x.e not in s.rd.byv and not (x.n.op == 'copy' and (at_(x.n.a[1]) in s.handed or x.n.a[1].op == 'rcall' and x.n.a[1].d[2])) and not (x.n.op == 'copy' and x.n.a[1].op == 'call' and len(x.n.a[1].a) > 1 and x.n.a[1].a[1].op == 'ao' and x.n.a[1].a[1].a[0].op == 'sl' and s.opt.get('callcopy', 1)) and not (z == 16 and any(w.op == 'valcopy' and w.d == 16 for w in p.a[1:])) and not inner: continue
+            def early(w, m):   # w was put away in front of the copy: an argument, or what is called, of the same expression
+                u = slot_of(w); return u is not None and u not in s.addrs and len(s.stores.get(u, [])) == 1 == len(s.loads.get(u, [])) and any(e.k == 'S' and e.n.op == '=' and slot_of(e.n.a[0]) == u and (m or e.n.a[1].op == 'ao') and not any(f.a in tg for f in s.it[g+1:k+1]) for g, e in enumerate(s.it[:k-1]) if g >= k - 13)
+            ev = x.n.op == 'copy' and (early(p.a[0], True) or any(early(w, False) for j, w in enumerate(p.a) if j and j != i))
+            if not ev and not (x.n.op == 'copy' and 8 < z < 64 and s.opt.get('raised', 1) and x.e not in R and raised(v)) and not any(w.op in ('ld', 'call') and w.q < q for w in walk(y.n)) and not (r and i <= len(r) and r[i-1] == '__m128') and not (p.a[0].op == 'fn' and (p.a[0].d, i) in s.bv and not (x.n.op == 'copy' and x.e in R)) and x.e not in s.rd.byv and not (x.n.op == 'copy' and (at_(x.n.a[1]) in s.handed or x.n.a[1].op == 'rcall' and x.n.a[1].d[2])) and not (x.n.op == 'copy' and x.n.a[1].op == 'call' and len(x.n.a[1].a) > 1 and x.n.a[1].a[1].op == 'ao' and x.n.a[1].a[1].a[0].op == 'sl' and s.opt.get('callcopy', 1)) and not (z == 16 and any(w.op == 'valcopy' and w.d == 16 for w in p.a[1:])) and not inner: continue
             if sum(1 for it in s.it if it.n is not None for w in walk(it.n) if w.op in ('ao', 'sl') and (w.d if w.op == 'sl' else None) == v) != 2: continue
             if x.n.op == 'copy' and x.e in s.rd.byv and p.a[0].op == 'fn' and (p.a[0].d, i) not in s.bv: s.bv.add((p.a[0].d, i)); more = True
             if x.n.op == '=':
@@ -412,6 +423,19 @@ class Flow:
             for v in gone: s.rd.slots.pop(v, None); s.rd.lea.discard(v)
             s.count(); k = q + 3
         s.index()
+    def joined(s, u, d):
+        """the statements from u to d end with an object's destructor: all of it is one expression, so what is kept between them is the compiler's. True when u is the last one left; the new d"""
+        while d > u + 1:
+            s.count(); tg = {z.t for z in s.it if z.t is not None}; x, y = s.it[u], s.it[u+1]; v = slot_of(x.n.a[0]) if x.k == 'S' and x.n.op == '=' else None
+            if v is None or y.a in tg and y.a != x.a or y.n is None or y.k != 'S' or v in s.addrs or len(s.loads.get(v, [])) != 1 or len(s.stores.get(v, [])) != 1: return None
+            l = s.loads[v][0]; w = x.n.a[1]
+            if not any(z is l for z in walk(y.n)) or l.sz != w.sz: return None
+            if w.op == 'call' and w.x is None: w.x = l.sz
+            w.f = True
+            if y.n is l: y.n = w
+            else: s.subst(y.n, l, w)
+            y.a = x.a; del s.it[u]; s.rd.slots.pop(v, None); d -= 1
+        return d
     def returned(s):
         """g(f(...)) with f handing back an object that has a destructor: f fills it in, g gets what f returns, and the object goes behind the statement"""
         def at(w): return w.a[0].d if w.op == 'ao' and w.a[0].op == 'sl' else None
@@ -462,6 +486,10 @@ class Flow:
             if x.k != 'S' or x.n is None: return None
             c = x.n.a[0] if x.n.op == 'do' else x.n.a[1] if x.n.op == '=' and slot_of(x.n.a[0]) is not None else None
             return c if c is not None and c.op == 'call' and c.a[0].op == 'fn' and len(c.a) > 1 and at(c.a[1]) is not None else None
+        def saved(p, k):   # what is called was put away in front
+            f = p.a[0]; v = slot_of(f)
+            if v is None and f.op == 'ld' and f.a[0].op in ('ld', 'at'): v = slot_of(f.a[0] if f.a[0].op == 'ld' else f.a[0].a[0])
+            return not (v is None or len(s.stores.get(v, [])) != 1 or not any(z.k == 'S' and z.n.op == '=' and slot_of(z.n.a[0]) == v for z in s.it[max(0, k-12):k]) or slot_of(f) is None and slot_of(f.a[0]) is not None)
         k = len(s.it)
         while k > 0:
             k -= 1
@@ -473,6 +501,9 @@ class Flow:
             r = slot_of(x.n.a[0]) if x.n.op == '=' else None
             if len(U) != (3 if r is None else 2) or U[0][0] != k: continue
             d = U[-1][0]; y = s.it[d]
+            if y.k == 'R' and d > k + 1 and y.n is not None and y.n.op == 'call' and y.n.a[0].op == 'fn' and len(y.n.a) == 2 and at(y.n.a[1]) == T:   # the last thing a void function does
+                z = Item('S', y.a, y.e, N('do', 0, [y.n])); y.n = None; s.it.insert(d, z)
+                y = z
             if d <= k or y.k != 'S' or y.n.op != 'do' or y.n.a[0].op != 'call' or y.n.a[0].a[0].op != 'fn' or len(y.n.a[0].a) != 2 or at(y.n.a[0].a[1]) != T: continue
             # the flag that says it was made
             j = k + 1; fl = None
@@ -483,6 +514,17 @@ class Flow:
                 if p.op != 'call': continue
                 for i, w in enumerate(p.a):
                     if i and (r is None and at(w) == T or r is not None and slot_of(w) == r and len(s.loads.get(r, [])) == 1 == len(s.stores.get(r, []))): hit = (p, i)
+            if hit is None and fl is None:   # more is put away between the object and the call: the same expression
+                e = next((q for q in range(j + 1, d + 1) if s.it[q].k == 'S' and s.it[q].n.op == 'do' and s.it[q].n.a[0].op == 'call' and len(s.it[q].n.a[0].a) == 2 and at(s.it[q].n.a[0].a[1]) is not None), d)
+                if e < j + 2 or s.it[e-1].k != 'S' or not any(w.op == 'call' and any(at(z) == T or r is not None and slot_of(z) == r for z in w.a[1:]) for w in walk(s.it[e-1].n)): continue
+                if not any(w.op == 'call' and saved(w, k) for w in walk(s.it[e-1].n)): continue
+                d2 = s.joined(j, e)
+                if d2 is None: continue
+                d -= e - d2; u = s.it[j]
+                for p in walk(u.n):
+                    if p.op != 'call': continue
+                    for i, w in enumerate(p.a):
+                        if i and (r is None and at(w) == T or r is not None and slot_of(w) == r): hit = (p, i)
             if hit is None or hit[1] >= len(hit[0].a): continue
             p, i = hit
             if fl:   # `if (flag & 1) { flag &= ~1; ~T(); }`
@@ -491,10 +533,13 @@ class Flow:
                 if w is None or w.op != '&' or slot_of(w.a[0]) != fl[0] or w.a[1].op != 'c' or w.a[1].d != fl[1] or m.n.op != '=' or slot_of(m.n.a[0]) != fl[0] or m.n.a[1].op != '&': continue
                 gone = [d-2, d-1, d]
             else:
-                f = p.a[0]; v = slot_of(f)   # what is called was put away in front
-                if v is None and f.op == 'ld' and f.a[0].op in ('ld', 'at'): v = slot_of(f.a[0] if f.a[0].op == 'ld' else f.a[0].a[0])
-                if v is None or len(s.stores.get(v, [])) != 1 or not any(z.k == 'S' and z.n.op == '=' and slot_of(z.n.a[0]) == v for z in s.it[max(0, k-12):k]) or slot_of(f) is None and slot_of(f.a[0]) is not None: continue
-                if d != j + 1 and any(ctor(z) is not None or z.k != 'S' or z.n.op != 'do' for z in s.it[j+1:d]): continue
+                if not saved(p, k): continue
+                if u.k == 'C' and d == j + 5 and ''.join(z.k for z in s.it[j+1:d]) == 'SJSS' and u.t == s.it[j+3].a and s.it[j+2].t == s.it[j+4].a and s.it[j+1].n.op == '=' and s.it[j+1].n.a[1].op == 'c': pass   # bool b = !p->f("text")
+                elif d != j + 1 and any(ctor(z) is not None or z.k != 'S' or z.n.op != 'do' for z in s.it[j+1:d]):
+                    e = next((q for q in range(j + 1, d + 1) if s.it[q].k == 'S' and s.it[q].n.op == 'do' and s.it[q].n.a[0].op == 'call' and len(s.it[q].n.a[0].a) == 2 and at(s.it[q].n.a[0].a[1]) is not None), d)   # the first of several destructors
+                    d2 = s.joined(j, e)
+                    if d2 is None: continue
+                    d -= e - d2; u = s.it[j]; y = s.it[d]
                 gone = [d]
             o = N('obj', 8, list(c.a[2:]), T); o.x = (c.a[0].d, y.n.a[0].a[0].d, r is None); o.u = True; o.q = c.q; p.a[i] = o; s.rd.alone.add(T); s.rd.cpp17 = True
             for g in sorted(gone, reverse=True):
@@ -1083,7 +1128,7 @@ class Flow:
         s.ilists()   # again: elements made from objects passed by value
         s.fresh(); s.temps()
         if s.opt.get('rets', 1): s.rets()
-        s.valcopies(); s.nested(); s.aggs(); s.vectors(); s.bases()
+        s.valcopies(); s.byvals(); s.nested(); s.aggs(); s.vectors(); s.bases()
         s.statics(); s.ends(); s.asserts()
         if s.opt.get('objects', 1): s.returned(); s.objects(); s.returned()
         s.ternaries(); s.reassert()
