@@ -1,0 +1,11 @@
+{
+ "va": "0x000000014053EBF0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 13:04:19Z",
+ "batch": "2d-cx7a-20261225050419",
+ "size": 1752,
+ "name": "sGFXLoadCofDataFile",
+ "file": "Source/D2Client/Engine/Gfx.cpp",
+ "via": "va"
+}
