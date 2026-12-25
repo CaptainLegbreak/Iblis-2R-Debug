@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CAA350",
+ "target": "sub_0000000140CAA350",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CAA350"
+ ],
+ "imports": {},
+ "source_sha256": "3e0c732f2451a20ce363e3098efe4a286eb170526a86e841efcd11902020c602",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:14:22",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:26:11"
+}

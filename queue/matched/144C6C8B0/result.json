@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144C6C8B0",
+ "target": "bgs::protocol::friends::v2::client::FriendOfFriend::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144C6C8B0",
+  "0x0000000144C71730",
+  "0x0000000144C718C0",
+  "0x0000000144C71980",
+  "0x0000000144C71C00",
+  "0x0000000144C71CA0",
+  "0x0000000144C71F70",
+  "0x0000000144C72280",
+  "0x0000000144C722C0",
+  "0x0000000144C72B00",
+  "0x0000000144C72E20",
+  "0x0000000144C73170",
+  "0x0000000144C73350",
+  "0x0000000144C73550",
+  "0x0000000144C73610",
+  "0x0000000144C73850",
+  "0x0000000144C73AD0",
+  "0x0000000144C73C90",
+  "0x0000000144C73FF0"
+ ],
+ "imports": {},
+ "source_sha256": "7a91f5ab924eaf9cfefdf02ce269e27b0c2dff5bd842a101a6633ab8f7ca64a9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 02:16:57",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-25 01:48:18Z",
+   "released": "2026-12-25 02:03:12Z",
+   "reason": "the bytes are equal and best.cpp is right: the checker takes the other overload of the same member, verified already, for a second definition by one name. Fixed on branch cx7a-overloads (tools/consistency.py, for the owner to merge); then match and submit best.cpp as it is",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:26:11"
+}

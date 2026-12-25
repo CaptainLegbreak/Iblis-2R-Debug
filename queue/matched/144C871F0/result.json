@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144C871F0",
+ "target": "bgs::protocol::recent_players::v1::client::RecentPlayerOptions::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BE7040",
+  "0x0000000143D17420",
+  "0x0000000143D17AD0",
+  "0x0000000143D19080",
+  "0x0000000143DC4910",
+  "0x0000000143DC4950",
+  "0x00000001448E5250",
+  "0x00000001448E84F0",
+  "0x0000000144925FE0",
+  "0x0000000144BB5490",
+  "0x0000000144C871F0",
+  "0x0000000144C8CFF0",
+  "0x0000000144C8D1C0",
+  "0x0000000144C8D4F0",
+  "0x0000000144C8DA40"
+ ],
+ "imports": {},
+ "source_sha256": "23197dfbbd9456849eea042cdff4ccc67f9df98c02889591bdf2ea50d145d1ea",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 02:16:28",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-25 02:00:20",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:26:11"
+}

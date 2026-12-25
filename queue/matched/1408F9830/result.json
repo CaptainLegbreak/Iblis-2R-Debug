@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408F9830",
+ "target": "CommandDefinition::LoadAndRegister",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001408F9830"
+ ],
+ "imports": {},
+ "source_sha256": "30d1dba5ea82a6f4c06780760eb907f64a127070eed0c1468b3d9a4c50c07179",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:11:05",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "data $SG2797: 39 byte(s) differ, first at +0x1: ours 32 43 6f 6d 6d 61 6e 64 / original 3a 5c 6a 65 6e 6b 69 6e",
+   "best": true,
+   "reason": "carried over from Iblis-Resurrected 0x1402E8600: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: data $SG2797: 39 byte(s) differ, first at +0x1: ours 32 43 6f 6d 6d 61 6e 64 / original 3a 5c 6a 65 6e 6b 69 6e"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:26:11"
+}

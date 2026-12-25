@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144CBA890",
+ "target": "bgs::protocol::resources::v1::GetTitleIconsResponse::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BE7040",
+  "0x0000000144CBA890",
+  "0x0000000144CBB9F0",
+  "0x0000000144CBBC70",
+  "0x0000000144CBBE10",
+  "0x0000000144CBC110",
+  "0x0000000144CBC430",
+  "0x0000000144CBC460",
+  "0x0000000144CBC490",
+  "0x0000000144CBC730",
+  "0x0000000144CBC8A0"
+ ],
+ "imports": {},
+ "source_sha256": "8b095c65ec855400e30b72ac7db2d18da56c58268196d7446ca0bd86ed730f37",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 02:17:54",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-25 02:00:20",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:26:11"
+}
