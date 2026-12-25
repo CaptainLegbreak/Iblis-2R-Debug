@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142CA2090",
+ "target": "Object_142CA2090_5::Object_142CA2090_5",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142CA2090"
+ ],
+ "imports": {},
+ "source_sha256": "95648ed8f81ec7760a87ac8804c642223971445d4c051a993f0b151bd56c8e89",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:06:51",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
