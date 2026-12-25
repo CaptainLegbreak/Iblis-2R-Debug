@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142F73F40",
+ "target": "UpdateMatricesAndDrawLists",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142F73F40"
+ ],
+ "imports": {},
+ "source_sha256": "e34f88f39e5ed903d9c87a4857396faef55898abdaba72b3b94e2b2a57fe1b97",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:08:00",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
