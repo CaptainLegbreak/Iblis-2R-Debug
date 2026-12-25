@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001403708C0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 21:44:55Z",
+ "batch": "2d-cx7a-20261225134455",
+ "size": 1527,
+ "name": "sProcessClientGame",
+ "file": "Source/D2Client/Game/Game.cpp",
+ "via": "va"
+}
