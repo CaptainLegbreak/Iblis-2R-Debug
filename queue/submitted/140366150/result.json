@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140366150",
+ "target": "D2_ReportAssertMessage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140366150"
+ ],
+ "imports": {},
+ "source_sha256": "07cc62ee1b5ff98c5491d71159e37e400f9ca974d19d5152161b6ef2d472cb28",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:37:06",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}
