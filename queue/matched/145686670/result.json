@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145686670",
+ "target": "classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifier::clear_value",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145686670",
+  "0x0000000145689410"
+ ],
+ "imports": {},
+ "source_sha256": "71a21f6f6b571150e6e4b66968cdba202512b861f9d3908f9b5f1ae1475dcda1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:16:53",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:04:32"
+}

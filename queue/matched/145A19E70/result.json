@@ -1,0 +1,62 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145A19E70",
+ "target": "Object_14148F8C0::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::io::?A0x87cf6215::ReadVarint32FromArray, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::?A0x87cf6215::UnknownFieldSet_field_count, google::protobuf::io::?A0x87cf6215::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0x87cf6215::WireFormat_ComputeUnknownFieldsSize"
+ ],
+ "functions_verified": [
+  "0x000000014033EFC0",
+  "0x0000000143BCDFA0",
+  "0x0000000143BD40B0",
+  "0x0000000143BDE1C0",
+  "0x0000000143BF7DE0",
+  "0x00000001456DF160",
+  "0x0000000145A19E70",
+  "0x0000000145A1B240",
+  "0x0000000145A1B260",
+  "0x0000000145A1B280",
+  "0x0000000145A1B2A0",
+  "0x0000000145A1B2C0",
+  "0x0000000145A1B2E0",
+  "0x0000000145A1B330",
+  "0x0000000145A1B380",
+  "0x0000000145A1B3D0",
+  "0x0000000145A1B420",
+  "0x0000000145A1B470",
+  "0x0000000145A1B4C0",
+  "0x0000000145A1B510",
+  "0x0000000145A1B560",
+  "0x0000000145A1B5B0",
+  "0x0000000145A1B600",
+  "0x0000000145A1B910",
+  "0x0000000145A1B930",
+  "0x0000000145A1B950",
+  "0x0000000145A1B970",
+  "0x0000000145A1BDA0"
+ ],
+ "imports": {},
+ "source_sha256": "56890948a667e417a55142bb8a543f3286a8eea56add803493ae6ddeeb94c8ca",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 16:51:47",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud7",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14148F8C0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: "
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:04:32"
+}

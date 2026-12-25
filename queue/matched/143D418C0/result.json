@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143D418C0",
+ "target": "Settings_140BD7B70::operator=",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143D418C0"
+ ],
+ "imports": {},
+ "source_sha256": "46f02e6c2fec5e576e30f3340ec3203e1d8e5e135f9447d17b3ffa0a2a0c68c3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 17:52:20",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-lane21",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Z:\\home\\claude\\iblis-dbg\\work\\_j2\\510\\u143D418C0.cpp(55): error C2761: '=': redeclaration of member is not allowed Z:\\home\\claude\\iblis-dbg\\work\\_j2\\510\\u143D418C0.cpp(113): error C2761: '=': redeclaration of member is not allowed",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x140BD7B70: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Z:\\home\\claude\\iblis-dbg\\work\\_j2\\510\\u143D418C0.cpp(55): error C2761: '=': redeclaration of member is not allowed Z:\\home\\claude\\iblis-dbg\\work\\_j2\\510\\u143D418C0.cpp(113): error C2761: '=': redeclar"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:04:31"
+}

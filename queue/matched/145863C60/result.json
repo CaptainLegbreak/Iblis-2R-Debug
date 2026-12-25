@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145863C60",
+ "problems": [],
+ "source_sha256": "010a85cef7e1e2207eea3ea35d4fe6c37ddda49f305ee6cc0644106330562b49",
+ "build": "unit",
+ "contributor": "claude-cloud7",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x14139B2F0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud7",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14139B2F0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: "
+  }
+ ],
+ "functions_verified": [
+  "0x000000014033EFC0",
+  "0x0000000143BFDFD0",
+  "0x0000000145863C60",
+  "0x0000000145864810",
+  "0x0000000145864830",
+  "0x0000000145864850",
+  "0x00000001458648A0",
+  "0x00000001458648F0",
+  "0x0000000145864940",
+  "0x0000000145864990",
+  "0x00000001458649E0",
+  "0x0000000145864AD0",
+  "0x0000000145864AF0",
+  "0x0000000145864B10"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:04:32",
+ "cl": "19.28.29924"
+}

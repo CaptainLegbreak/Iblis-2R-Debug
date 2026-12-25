@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BE2040",
+ "target": "PLAYER_PlaceCorpse",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BE2040",
+  "0x0000000140BE5080",
+  "0x0000000140BE50C0"
+ ],
+ "imports": {},
+ "source_sha256": "2a747fdc084ba06fc288a009694d94f38dc5bbb5c2e10253b1d2db8566b694ca",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 17:52:40",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "legbreak",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "PLAYER_PlaceCorpse: 1 byte(s) differ, first at +0x188: ours 6e 02 00 00 48 8d 15 00 / original 70 02 00 00 48 8d 15 3d",
+   "best": true,
+   "reason": "carried over from Iblis-Resurrected 0x1404245C0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: PLAYER_PlaceCorpse: 1 byte(s) differ, first at +0x188: ours 6e 02 00 00 48 8d 15 00 / original 70 02 00 00 48 8d 15 3d"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:04:31"
+}

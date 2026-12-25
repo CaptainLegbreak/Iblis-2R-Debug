@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145841720",
+ "target": "Blizzard::Telemetry::Fenway::Client::PerformanceDecreaseUpdate::SharedDtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145841720"
+ ],
+ "imports": {},
+ "source_sha256": "c78a60b502fec229dcbff904a2b87c5113784ac0c36582ddeb3c414d7b2123aa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:09:06",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:04:32"
+}

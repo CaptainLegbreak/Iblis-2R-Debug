@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001452D8520",
+ "target": "sub_00000001452D8520",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001452D8520",
+  "0x00000001452DBC40",
+  "0x00000001452DC310",
+  "0x00000001452DD850"
+ ],
+ "imports": {},
+ "source_sha256": "61cded02fcfe9625f1aff9de810fef81967f2707371adb8ba3dec82c7b34e871",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 17:23:10",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Pair_1412E7D20::Pair_1412E7D20: ours is 68 bytes, the original is 88",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1412E7D20: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Pair_1412E7D20::Pair_1412E7D20: ours is 68 bytes, the original is 88"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:04:31"
+}

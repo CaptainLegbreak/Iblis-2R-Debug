@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145685300",
+ "target": "classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventStatus::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145685300",
+  "0x0000000145688CA0",
+  "0x0000000145688CC0",
+  "0x0000000145688FB0",
+  "0x00000001456890A0",
+  "0x00000001456890E0",
+  "0x00000001456893F0"
+ ],
+ "imports": {},
+ "source_sha256": "3caa2220ff823fdf1c782b04774ac9a9a72f5fc10d20e6435052bee46b771378",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:15:40",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:04:32"
+}

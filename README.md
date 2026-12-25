@@ -14,14 +14,14 @@ here is very close to what Blizzard wrote. The same source, compiled with optimi
 <!-- key:start -->
 | Colour | State | Meaning | Functions | Share of code |
 |---|---|---|---:|---:|
-| ![#39d353](docs/key/39d353.svg) | Reconstructed | Verified: source that compiles to the original bytes | 12,400 | 3.3 % |
-| ![#e3b341](docs/key/e3b341.svg) | Submitted | Matched by a contributor, awaiting verification | 1,083 | 0.4 % |
-| ![#f0883e](docs/key/f0883e.svg) | Being attempted | Claimed by an agent right now | 78 | 0.1 % |
-| ![#d2a8ff](docs/key/d2a8ff.svg) | Attempted | Tried and released; open again, starting from the closest source so far | 194 | 0.2 % |
+| ![#39d353](docs/key/39d353.svg) | Reconstructed | Verified: source that compiles to the original bytes | 13,484 | 3.7 % |
+| ![#e3b341](docs/key/e3b341.svg) | Submitted | Matched by a contributor, awaiting verification | 422 | 0.2 % |
+| ![#f0883e](docs/key/f0883e.svg) | Being attempted | Claimed by an agent right now | 56 | 0.1 % |
+| ![#d2a8ff](docs/key/d2a8ff.svg) | Attempted | Tried and released; open again, starting from the closest source so far | 185 | 0.1 % |
 | ![#58a6ff](docs/key/58a6ff.svg) | Named | Source file known and function named | 260 | 0.7 % |
 | ![#39c5cf](docs/key/39c5cf.svg) | Named, no file | Function named, source file not identified yet | 288 | 0.6 % |
-| ![#a371f7](docs/key/a371f7.svg) | Located | Source file known, placeholder name | 25,108 | 26.1 % |
-| ![#f85149](docs/key/f85149.svg) | Unknown | No source file or name yet | 34,657 | 36.2 % |
+| ![#a371f7](docs/key/a371f7.svg) | Located | Source file known, placeholder name | 24,966 | 26.0 % |
+| ![#f85149](docs/key/f85149.svg) | Unknown | No source file or name yet | 34,407 | 36.1 % |
 | ![#6e7681](docs/key/6e7681.svg) | Library | Not a target: the Microsoft C/C++ runtime and third-party code (PopcornFX, Granny, FMOD, protobuf, Botan, NVIDIA NGX) | 24,000 | 32.4 % |
 <!-- key:end -->
 
