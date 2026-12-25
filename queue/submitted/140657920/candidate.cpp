@@ -1,0 +1,36 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+// iblis: std:c++17
+
+struct Object_1409FC830;
+struct Object_140657920;
+struct Object_140657920_1;
+struct Object_140657920_2;
+struct Object_140657920
+{
+    unsigned char n00;                  // 0x00
+};
+struct Object_140657920_1
+{
+    long long _unk0x00[4];
+};
+struct Object_140657920_2
+{
+    void* p00;                          // 0x00
+};
+
+extern int g_0000000149971900;   // 0x0000000149971900
+void* sub_00000001409FC830(Object_1409FC830*);   // 0x00000001409FC830
+void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
+
+// 0x0000000140657920
+void sub_0000000140657920(void* pArg1)
+{
+    Object_140657920* pLocal1 = (Object_140657920*)sub_00000001409FC830((Object_1409FC830*)pArg1);
+    pLocal1 || (_wassert(L"ptShrineData", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 964), 0);
+    pLocal1->n00 < g_0000000149971900 || (_wassert(L"ptShrineData->bCode < sgnShrineChartSize", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 965), 0);
+    Object_140657920_2* pLocal2 = (Object_140657920_2*)((Object_140657920_1*)(void*)"" + (pLocal1->n00));
+    if (pLocal2->p00)
+    {
+        ((void (*)(void*, void*))pLocal2->p00)(pArg1, pLocal1);
+    }
+}
