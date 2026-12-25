@@ -17,10 +17,10 @@ struct Buffer
 
 extern char g_00000001494ABD36[];   // 0x00000001494ABD36
 extern char g_00000001494ABD37[];   // 0x00000001494ABD37
-void* sub_0000000140335370(void*);   // 0x0000000140335370
-void sub_00000001403353E0(void*, void const*, unsigned long long);   // 0x00000001403353E0
+void* Allocator_143E5C680(void*);   // 0x0000000140335370
+void String_143E5C680(void*, void const*, unsigned long long);   // 0x00000001403353E0
 void FreeBuffer(Buffer&);   // 0x0000000140335510
-void* sub_0000000140339D20(void*, void*);   // 0x0000000140339D20
+void* Lock_143E5C680(void*, void*);   // 0x0000000140339D20
 void* sub_000000014033A950(sub_000000014033A950_Object*);   // 0x000000014033A950
 // iblis: differs the result is used here
 int sub_00000001457E9080(void*, void*);   // 0x00000001457E9080
@@ -29,17 +29,17 @@ int sub_00000001457E9080(void*, void*);   // 0x00000001457E9080
 void* sub_00000001457E8110(Object_1457E8110* pArg1, void* pArg2)
 {
     void* pLocal1;
-    sub_0000000140339D20(&pLocal1, &pArg1->n58);
+    Lock_143E5C680(&pLocal1, &pArg1->n58);
     if (!*(volatile bool*)&pArg1->n2C)
     {
         unsigned char nLocal2;
-        sub_00000001403353E0(pArg2, (void const*)g_00000001494ABD36, (unsigned long long)sub_0000000140335370(&nLocal2));
+        String_143E5C680(pArg2, (void const*)g_00000001494ABD36, (unsigned long long)Allocator_143E5C680(&nLocal2));
         sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal1));
         return pArg2;
     }
     Buffer tLocal3;
     unsigned char nLocal4;
-    sub_00000001403353E0(&tLocal3, (void const*)"ProductType", (unsigned long long)sub_0000000140335370(&nLocal4));
+    String_143E5C680(&tLocal3, (void const*)"ProductType", (unsigned long long)Allocator_143E5C680(&nLocal4));
     int nLocal5 = sub_00000001457E9080(pArg1, &tLocal3);
     FreeBuffer(tLocal3);
     unsigned char nLocal6;
@@ -48,20 +48,20 @@ void* sub_00000001457E8110(Object_1457E8110* pArg1, void* pArg2)
     switch (nLocal5)
     {
     case 1:
-        sub_00000001403353E0(pArg2, (void const*)"workstation", (unsigned long long)sub_0000000140335370(&nLocal8));
+        String_143E5C680(pArg2, (void const*)"workstation", (unsigned long long)Allocator_143E5C680(&nLocal8));
         sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal1));
         return pArg2;
     case 2:
-        sub_00000001403353E0(pArg2, (void const*)"domain-controller", (unsigned long long)sub_0000000140335370(&nLocal7));
+        String_143E5C680(pArg2, (void const*)"domain-controller", (unsigned long long)Allocator_143E5C680(&nLocal7));
         sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal1));
         return pArg2;
     case 3:
-        sub_00000001403353E0(pArg2, (void const*)"server", (unsigned long long)sub_0000000140335370(&nLocal6));
+        String_143E5C680(pArg2, (void const*)"server", (unsigned long long)Allocator_143E5C680(&nLocal6));
         sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal1));
         return pArg2;
     }
     unsigned char nLocal9;
-    sub_00000001403353E0(pArg2, (void const*)g_00000001494ABD37, (unsigned long long)sub_0000000140335370(&nLocal9));
+    String_143E5C680(pArg2, (void const*)g_00000001494ABD37, (unsigned long long)Allocator_143E5C680(&nLocal9));
     sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal1));
     return pArg2;
     return sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal1));

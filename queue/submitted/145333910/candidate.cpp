@@ -16,7 +16,9 @@ int sub_00000001417D5050(void*, ...);   // 0x00000001417D5050
 void sub_00000001453336E0(int);   // 0x00000001453336E0
 void* sub_0000000145333A20();   // 0x0000000145333A20
 int sub_0000000145333F00(void*);   // 0x0000000145333F00
+// iblis: differs the records it takes are written out in this unit
 bool sub_0000000145334890();   // 0x0000000145334890
+// iblis: differs the records it takes are written out in this unit
 void sub_0000000145334AF0(unsigned char, int);   // 0x0000000145334AF0
 void* sub_0000000145335860();   // 0x0000000145335860
 
