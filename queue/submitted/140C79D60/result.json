@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C79D60",
+ "target": "sub_0000000140C79D60",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C79D60"
+ ],
+ "imports": {},
+ "source_sha256": "844c10e36530be0df591e40c92e9d33a5c969131100b89fe327f83fa4b5aea07",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 05:56:56",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 12:40:11",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\140C79D60\\candidate.cpp(21): error C2664: 'void D2GAME_PACKETS_SendPacket(void *,__int64,__int64)': cannot convert argument 2 from 'Object_140C79D60 *' to '__int64'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}

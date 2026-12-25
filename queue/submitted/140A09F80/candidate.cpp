@@ -4,6 +4,7 @@ struct Object_14090D9B0;
 struct Object_140A0A230_1;
 struct Object_140A0AB30;
 struct Object_140A0AB70;
+struct Object_140A0AE50;
 struct Object_140A0B3B0;
 struct Object_140A09F80;
 struct Object_140A09F80_1;
@@ -50,7 +51,7 @@ void* sub_000000014090D9B0(Object_14090D9B0*);   // 0x000000014090D9B0
 unsigned char sub_00000001409A5C40(unsigned char, int);   // 0x00000001409A5C40
 void sub_0000000140A0AB30(Object_140A0AB30*, int);   // 0x0000000140A0AB30
 void sub_0000000140A0AB70(Object_140A0AB70*, int, int);   // 0x0000000140A0AB70
-void sub_0000000140A0AE50(void*, int, int);   // 0x0000000140A0AE50
+void sub_0000000140A0AE50(Object_140A0AE50*, int, int);   // 0x0000000140A0AE50
 void sub_0000000140A0B3B0(Object_140A0B3B0*);   // 0x0000000140A0B3B0
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
@@ -102,6 +103,6 @@ void sub_0000000140A09F80(unsigned char nArg1, void* pArg2, void* pArg3)
     int nLocal10 = nLocal8 >= nLocal9 ? nLocal8 - nLocal9 : nLocal8 + pLocal1->n2C * 360 - nLocal9;
     pLocal1->f08 = (float)nLocal9 + (float)nLocal10 * 0.5f;
     sub_0000000140A0AB70((Object_140A0AB70*)pLocal1, nLocal2, nLocal3);
-    sub_0000000140A0AE50(pLocal1, nLocal2, nLocal3);
+    sub_0000000140A0AE50((Object_140A0AE50*)pLocal1, nLocal2, nLocal3);
     sub_0000000140A0AB30((Object_140A0AB30*)pLocal1, nLocal2);
 }

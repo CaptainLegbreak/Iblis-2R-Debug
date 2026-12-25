@@ -7,7 +7,7 @@ struct Object_14353B730_2;
 struct Object_14353B730
 {
     char _unk0x00[0x30];
-    void* p30;                          // 0x30
+    long long n30;                      // 0x30
     unsigned char n38;                  // 0x38
     char _unk0x39[0x17];
     unsigned int n50;                   // 0x50
@@ -26,11 +26,11 @@ struct Inner_141321170
     ~Inner_141321170();   // 0x0000000143531190
     void* _unk0x00[1];
 };
-void sub_000000014353C0C0(void*, void*);   // 0x000000014353C0C0
+bool sub_000000014353C0C0(void*, void*);   // 0x000000014353C0C0
 void* sub_0000000143540C80(Object_143540C80*, Object_143540C80*, void**, bool(*)(void*,void*));   // 0x0000000143540C80
-void* sub_0000000143541FE0(void*, void*, void*);   // 0x0000000143541FE0
+void* sub_0000000143541FE0(void*, long long, void*);   // 0x0000000143541FE0
 bool sub_0000000143542950(void*, void*);   // 0x0000000143542950
-void sub_0000000143546200(void*, int, void*);   // 0x0000000143546200
+void* sub_0000000143546200(void*, int, void*);   // 0x0000000143546200
 void* sub_0000000143548CD0(void*);   // 0x0000000143548CD0
 void* sub_0000000143548F90(void*);   // 0x0000000143548F90
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
@@ -72,7 +72,7 @@ bool sub_000000014353B730(Object_14353B730* pArg1, void* pArg2)
             }
             int nLocal4 = (int)((long long)((char*)pLocal3 - (char*)sub_0000000143548CD0(&pArg1->n38)) >> 5);
             Object_14353B730_2 tLocal5;
-            sub_0000000143546200(&pArg1->n38, nLocal4, sub_0000000143541FE0(&tLocal5, pArg1->p30, pLocal1));
+            sub_0000000143546200(&pArg1->n38, nLocal4, sub_0000000143541FE0(&tLocal5, pArg1->n30, pLocal1));
             ((Inner_141321170*)(&tLocal5))->Inner_141321170::~Inner_141321170();
             pLocal1 = (char*)pArg2 + nLocal2 + 1;
         }
