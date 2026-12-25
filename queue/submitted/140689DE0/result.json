@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140689DE0",
+ "target": "Vector::clear",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405921D0",
+  "0x000000014066CB60",
+  "0x000000014066D200",
+  "0x0000000140670FB0",
+  "0x000000014067F7F0",
+  "0x0000000140681450",
+  "0x0000000140681680",
+  "0x0000000140681720",
+  "0x0000000140689DE0"
+ ],
+ "imports": {},
+ "source_sha256": "f5add7cd6a7d0c2b59a46a8c1f54dd6e303be78bc2e490dd7d3781a975da344e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 23:27:31",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
