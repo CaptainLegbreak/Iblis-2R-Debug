@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001419B6170",
+ "target": "operator*",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x0000000140678240",
+  "0x0000000140681070",
+  "0x00000001406818A0",
+  "0x00000001406818F0",
+  "0x00000001419AF6F0",
+  "0x00000001419B2D70",
+  "0x00000001419B2E80",
+  "0x00000001419B6170",
+  "0x00000001419C2480",
+  "0x00000001419C3CF0"
+ ],
+ "imports": {},
+ "source_sha256": "0269c4d81e8388a7fdaced7cc81b11008101413c5ed77cfedcbfd8313671ea11",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 15:27:26",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
