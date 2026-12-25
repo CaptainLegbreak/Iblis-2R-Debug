@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144DDE640",
+ "problems": [],
+ "source_sha256": "16a50583ad18deb6db22f08d8fa74701ebc3b7870964566e5e143696224945c2",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411BD210",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::friends::v2::client::AcceptInvitationRequest::Clear+0x56: bgs::protocol::friends::v2::client::AcceptInvitationOptions::Clear is marked 0x143c41f90 but the original uses 0x144c644a0",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411BD210: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::friends::v2::client::AcceptInvitationRequest::Clear+0x56: bgs::protocol::friends::v2::client::AcceptInvitationOptions::Clear is marked 0x143c41f90 but the original uses 0x144c644a0"
+  }
+ ]
+}

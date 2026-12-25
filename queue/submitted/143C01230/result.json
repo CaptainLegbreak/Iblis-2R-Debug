@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143C01230",
+ "problems": [],
+ "source_sha256": "79ffe432b13c32f7c1eae5bb94633ce888a096daf065c9fe515848088912f93c",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1406C7230",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Blizzard::Telemetry::Fenway::Client::ItemTransmogrified::input_items: ours is 39 bytes, the original is 46",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1406C7230: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Blizzard::Telemetry::Fenway::Client::ItemTransmogrified::input_items: ours is 39 bytes, the original is 46"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BEFED0",
+ "problems": [],
+ "source_sha256": "a7608517c24d6c9413da25c5e6d3f2c5875b67f5778700c43a33889136912d5d",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1406B4040",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Blizzard::Telemetry::Fenway::Client::QuestUpdate::stats: ours is 39 bytes, the original is 46",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1406B4040: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Blizzard::Telemetry::Fenway::Client::QuestUpdate::stats: ours is 39 bytes, the original is 46"
+  }
+ ]
+}

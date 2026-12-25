@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144EF4360",
+ "problems": [],
+ "source_sha256": "8714fe58ccb8c78f743eff86b50e3aa7c16644073bfb3123f2cbe6de4817d12c",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x141239A80",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "google::protobuf::internal::WireFormatLite::EnumSize+0xd: google::protobuf::io::CodedOutputStream::VarintSize32SignExtended is marked 0x143bcdfa0 but the original uses 0x143bde200",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141239A80: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: google::protobuf::internal::WireFormatLite::EnumSize+0xd: google::protobuf::io::CodedOutputStream::VarintSize32SignExtended is marked 0x143bcdfa0 but the original uses 0x143bde200"
+  }
+ ]
+}

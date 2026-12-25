@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144FB1700",
+ "problems": [],
+ "source_sha256": "26bc908080a6c94638519e984f1410bb9d9426495c74801169e7e59e415c1b1e",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1407AA610",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:27:26Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Blizzard::Telemetry::FieldOptions::SerializeWithCachedSizesToArray+0x134: google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray is marked 0x1456f9cf0 but the original uses 0x1456f9950",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1407AA610: the function's own code is equal here already; what still differs is something it uses. First problem: Blizzard::Telemetry::FieldOptions::SerializeWithCachedSizesToArray+0x134: google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray is marked 0x1456f9cf0 but the original uses 0x1456f9950"
+  }
+ ]
+}

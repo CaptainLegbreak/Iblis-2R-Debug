@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C2D930",
+ "problems": [],
+ "source_sha256": "158deba0fa179b001f5d8b7082a2e48580feaa2567dc340e4fcda9f5d8824bf9",
+ "build": "unit",
+ "contributor": "claude-cloud",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411719E0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::channel::v2::InvitationRemovedNotification::agent_id+0x27: bgs::protocol::channel::v2::InvitationRemovedNotification::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b898090",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411719E0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::channel::v2::InvitationRemovedNotification::agent_id+0x27: bgs::protocol::channel::v2::InvitationRemovedNotification::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b"
+  }
+ ]
+}

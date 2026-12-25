@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143F76480",
+ "problems": [],
+ "source_sha256": "ac3b5ee332c4717956353185970df2216abb1d39908b4335f5f751bdb0c44085",
+ "build": "unit",
+ "contributor": "claude-cloud",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x140C3E810",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "??_H@YAXPEAX_K1P6APEAX0@Z@Z: ours is 92 bytes, the original is 102",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x140C3E810: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: ??_H@YAXPEAX_K1P6APEAX0@Z@Z: ours is 92 bytes, the original is 102"
+  }
+ ]
+}

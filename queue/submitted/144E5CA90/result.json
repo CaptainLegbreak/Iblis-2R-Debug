@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E5CA90",
+ "problems": [],
+ "source_sha256": "a969447c23d52e0c5c32e84750fab8297458fc7e0632c67ced6bacc3f1b3c98a",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411FCDC0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::session::v2::client::BenefactorState::benefactor_id+0x27: bgs::protocol::session::v2::client::BenefactorState::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b89a578",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411FCDC0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::session::v2::client::BenefactorState::benefactor_id+0x27: bgs::protocol::session::v2::client::BenefactorState::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b89a578"
+  }
+ ]
+}

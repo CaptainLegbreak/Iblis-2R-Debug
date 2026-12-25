@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C87650",
+ "problems": [],
+ "source_sha256": "35dc78980849083307da1e10f06bf1506d107897fa85dda4e88dfb737bfb610c",
+ "build": "unit",
+ "contributor": "claude-cloud",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x141155E40",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::recent_players::v1::client::RecentPlayerOptions::attribute: ours is 39 bytes, the original is 46",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141155E40: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::recent_players::v1::client::RecentPlayerOptions::attribute: ours is 39 bytes, the original is 46"
+  }
+ ]
+}

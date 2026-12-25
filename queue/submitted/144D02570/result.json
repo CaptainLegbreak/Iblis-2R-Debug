@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144D02570",
+ "problems": [],
+ "source_sha256": "6bb4253f55b29fe31689b4a2b79f9bc2f7093277d8dcc79dff0f3877753cd066",
+ "build": "unit",
+ "contributor": "claude-cloud",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x14118F070",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Message_14118F070::field_18+0x27: Message_14118F070::default_instance_ has no address marker; the original uses 0x14b8990f8. Declare it with a trailing \"// 0x000000014b8990f8\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14118F070: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Message_14118F070::field_18+0x27: Message_14118F070::default_instance_ has no address marker; the original uses 0x14b8990f8. Declare it with a trailing \"// 0x000000014b8990f8\""
+  }
+ ]
+}

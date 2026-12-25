@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E8DD60",
+ "problems": [],
+ "source_sha256": "f37cf5bb126080f804e689bf018411db07c418c26d2087aebd02270a88babbc3",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x14120E890",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "WriteMessageNoVirtualToArray+0x30: bgs::protocol::FloatRange::GetCachedSize is marked 0x143bcd860 but the original uses 0x144e950b0",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14120E890: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: WriteMessageNoVirtualToArray+0x30: bgs::protocol::FloatRange::GetCachedSize is marked 0x143bcd860 but the original uses 0x144e950b0"
+  }
+ ]
+}

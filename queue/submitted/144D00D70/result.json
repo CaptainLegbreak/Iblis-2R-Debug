@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144D00D70",
+ "problems": [],
+ "source_sha256": "3dfa294b04a369f057a2b5afe43f083258c634b10bba1d1f4f4b63c1e02f85f2",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x14118DFE0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::account::v1::GetGameAccountStateRequest::account_id+0x27: bgs::protocol::account::v1::GetGameAccountStateRequest::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b8990e8",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14118DFE0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::account::v1::GetGameAccountStateRequest::account_id+0x27: bgs::protocol::account::v1::GetGameAccountStateRequest::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b8990"
+  }
+ ]
+}

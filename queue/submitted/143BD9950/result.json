@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BD9950",
+ "problems": [],
+ "source_sha256": "a2503afc6e8d37b0c57ccca6fe6b8980ec4cb867c1b06590b4dcbebda6e4a82f",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1406AF790",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Blizzard::Telemetry::Fenway::Client::BGSDisconnect::Clear+0xae: google::protobuf::UnknownFieldSet::Clear is marked 0x143c26210 but the original uses 0x143bcd5e0",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1406AF790: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Blizzard::Telemetry::Fenway::Client::BGSDisconnect::Clear+0xae: google::protobuf::UnknownFieldSet::Clear is marked 0x143c26210 but the original uses 0x143bcd5e0"
+  }
+ ]
+}

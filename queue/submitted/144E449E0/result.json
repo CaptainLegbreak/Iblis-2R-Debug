@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E449E0",
+ "problems": [],
+ "source_sha256": "e13e628510034000931b89c4eaab798117f15e5a7fba52adbc22fcf9eb505ce2",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411F2780",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::connection::v1::BindRequest::SerializeWithCachedSizesToArray+0x43: google::protobuf::io::CodedOutputStream::WriteVarint32ToArray is marked 0x143bde2b0 but the original uses 0x143bce1b0",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411F2780: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::connection::v1::BindRequest::SerializeWithCachedSizesToArray+0x43: google::protobuf::io::CodedOutputStream::WriteVarint32ToArray is marked 0x143bde2b0 but the original uses 0x143bce1b0"
+  }
+ ]
+}

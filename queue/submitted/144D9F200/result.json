@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144D9F200",
+ "problems": [],
+ "source_sha256": "222cc10a64ca44e5ca5e76a8fa5fdf58795862a15e6e355098f776ee868fc056",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411D0040",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Get: ours is 320 bytes, the original is 324",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411D0040: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Get: ours is 320 bytes, the original is 324"
+  }
+ ]
+}

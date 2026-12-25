@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144EF1420",
+ "problems": [],
+ "source_sha256": "dfc18676267f90210d56df591affa97252845978193c7e983d806f38fb0c8aec",
+ "build": "unit",
+ "contributor": "claude-cloud-l14",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x14123ACA0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud-l14",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "target: bgs::protocol::BGSMethodOptions::SharedDtor is marked 0x144cfffe0 but the original uses 0x144ef1420",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14123ACA0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: target: bgs::protocol::BGSMethodOptions::SharedDtor is marked 0x144cfffe0 but the original uses 0x144ef1420"
+  }
+ ]
+}

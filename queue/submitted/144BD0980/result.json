@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144BD0980",
+ "problems": [],
+ "source_sha256": "aed6739746affdbaa8725fa979635e697dba6bbdda99695b2a111d79dea4ef42",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x14112EE70",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "UString_1400357E0::?$RepeatedPtrField::Clear+0xf: Clear is marked 0x143bcd5e0 but the original uses 0x141626f90",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14112EE70: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: UString_1400357E0::?$RepeatedPtrField::Clear+0xf: Clear is marked 0x143bcd5e0 but the original uses 0x141626f90"
+  }
+ ]
+}

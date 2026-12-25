@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C62FD0",
+ "problems": [],
+ "source_sha256": "e2fd4c6d75bf3b69b134c84f388eb696cd36fc425af7c4cde703c65aa834cb28",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x14114D4C0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:27:26Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::friends::v2::client::SendInvitationTarget::SerializeWithCachedSizesToArray+0x134: google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray is marked 0x1456f9cf0 but the original uses 0x1456f9950",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14114D4C0: the function's own code is equal here already; what still differs is something it uses. First problem: bgs::protocol::friends::v2::client::SendInvitationTarget::SerializeWithCachedSizesToArray+0x134: google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray is marked 0x1456f9cf0 but the ori"
+  }
+ ]
+}

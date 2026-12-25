@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144B5F030",
+ "problems": [],
+ "source_sha256": "2decad287d53dfd2700bf95e18aa81b1e5f4c00fd6659b339e0910b05c0f9992",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1410FDC20",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:27:26Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::account::v1::GameTimeRemainingInfo::SerializeWithCachedSizesToArray+0xfe: google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray is marked 0x1456f9cf0 but the original uses 0x1456f9950",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1410FDC20: the function's own code is equal here already; what still differs is something it uses. First problem: bgs::protocol::account::v1::GameTimeRemainingInfo::SerializeWithCachedSizesToArray+0xfe: google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray is marked 0x1456f9cf0 but the original us"
+  }
+ ]
+}

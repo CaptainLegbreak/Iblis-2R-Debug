@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144DBD1B0",
+ "problems": [],
+ "source_sha256": "3f0cd750915e3ef499c71910d001c1700c6f6f2146d097066c7cd61aadffffe9",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411D83F0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::0protocol::v1::GetWhisperMessagesResponse::whisper: ours is 39 bytes, the original is 46",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411D83F0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::0protocol::v1::GetWhisperMessagesResponse::whisper: ours is 39 bytes, the original is 46"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C2B730",
+ "problems": [],
+ "source_sha256": "ecffdf45777fded65246115bf7cec27a71ee6abe849214701c49c5101ecbb73b",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411705C0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::channel::v2::TypingIndicatorNotification::agent_id+0x27: bgs::protocol::channel::v2::TypingIndicatorNotification::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b898080",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411705C0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::channel::v2::TypingIndicatorNotification::agent_id+0x27: bgs::protocol::channel::v2::TypingIndicatorNotification::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b8980"
+  }
+ ]
+}

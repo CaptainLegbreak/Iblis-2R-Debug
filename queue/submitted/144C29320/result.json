@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C29320",
+ "problems": [],
+ "source_sha256": "114565faf8685a71ea59b2ac3fdf1398c2f805c972d7c78ac9b53489055b1a13",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x14116EDA0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::channel::v2::PrivacyLevelChangedNotification::agent_id+0x27: bgs::protocol::channel::v2::PrivacyLevelChangedNotification::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b898070",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14116EDA0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::channel::v2::PrivacyLevelChangedNotification::agent_id+0x27: bgs::protocol::channel::v2::PrivacyLevelChangedNotification::default_instance_ is marked 0x14b89b6f0 but the original uses 0"
+  }
+ ]
+}

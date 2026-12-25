@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E57EF0",
+ "problems": [],
+ "source_sha256": "a43f9c929b3cb91bbc499541638492ff91ce29ac3fafd64a205a9485a00a0ea6",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411F9AA0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::session::v2::client::SessionId::Clear+0x56: bgs::protocol::account::v2::GameAccountHandle::Clear is marked 0x144bfbe50 but the original uses 0x144e52560",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411F9AA0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::session::v2::client::SessionId::Clear+0x56: bgs::protocol::account::v2::GameAccountHandle::Clear is marked 0x144bfbe50 but the original uses 0x144e52560"
+  }
+ ]
+}

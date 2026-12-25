@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144EA3880",
+ "problems": [],
+ "source_sha256": "230c9a99c978ebfecb9925c054170d3260bd3417ce4a1b8ca673d68575ad1bee",
+ "build": "unit",
+ "contributor": "freebuff-cloud",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x141219730",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "freebuff-cloud",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "target: bgs::protocol::channel::v1::SubscriberId::Clear is marked 0x143bcd5e0 but the original uses 0x144ea3880",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141219730: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: target: bgs::protocol::channel::v1::SubscriberId::Clear is marked 0x143bcd5e0 but the original uses 0x144ea3880"
+  }
+ ]
+}

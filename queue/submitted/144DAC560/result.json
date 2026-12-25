@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144DAC560",
+ "problems": [],
+ "source_sha256": "b64799df80adb47643b185368cd31b45b8c629df9ace52519350061d44bf4ffe",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411CA1D0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::notification::v2::client::Notification::sender+0x27: bgs::protocol::notification::v2::client::Notification::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b8997f0",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411CA1D0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::notification::v2::client::Notification::sender+0x27: bgs::protocol::notification::v2::client::Notification::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b8997f0"
+  }
+ ]
+}

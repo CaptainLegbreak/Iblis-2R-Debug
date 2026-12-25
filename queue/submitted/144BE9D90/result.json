@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144BE9D90",
+ "problems": [],
+ "source_sha256": "69c0004cc52941fc926d5279959258440b9ed2d2f70692049f5ddd9aef72e6d3",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x14113B320",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::session::v1::SessionDestroyedNotification::identity+0x27: bgs::protocol::session::v1::SessionDestroyedNotification::default_instance_ is marked 0x14b8971a8 but the original uses 0x14b897c68",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14113B320: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::session::v1::SessionDestroyedNotification::identity+0x27: bgs::protocol::session::v1::SessionDestroyedNotification::default_instance_ is marked 0x14b8971a8 but the original uses 0x14b89"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C7C460",
+ "problems": [],
+ "source_sha256": "d6e6961329b89588478ed0054efaaffd272f8c14e7091cbb9f49dcbea3485b2e",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x141149A60",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:27:26Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::authentication::v1::VersionInfo::SerializeWithCachedSizesToArray+0x101: google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray is marked 0x1456f9cf0 but the original uses 0x1456f9950",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141149A60: the function's own code is equal here already; what still differs is something it uses. First problem: bgs::protocol::authentication::v1::VersionInfo::SerializeWithCachedSizesToArray+0x101: google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray is marked 0x1456f9cf0 but the original uses"
+  }
+ ]
+}
