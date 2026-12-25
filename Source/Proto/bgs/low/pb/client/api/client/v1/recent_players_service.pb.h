@@ -557,7 +557,7 @@ class ClearRecentPlayersRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 2;
   inline const ::bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions& options() const;
-  ::bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions* mutable_options();
+  ::bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions* mutable_options();   // 0x0000000144A12480
   inline ::bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions* options);
 
