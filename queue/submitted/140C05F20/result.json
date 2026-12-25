@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C05F20",
+ "target": "GAME_CreateItemEx",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C05F20",
+  "0x0000000140C15B50",
+  "0x0000000140C15D50",
+  "0x0000000140C15D90",
+  "0x0000000140C15F50",
+  "0x0000000140C15FD0",
+  "0x0000000140C16090",
+  "0x0000000140C16290",
+  "0x0000000140C16350"
+ ],
+ "imports": {},
+ "source_sha256": "46996909714e381095609a0c739dca595db1957831ae2116871813bfec7ed5b3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 19:29:18",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
