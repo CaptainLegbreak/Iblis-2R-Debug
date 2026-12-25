@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000143117F20",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 21:06:39Z",
+ "batch": "2d-cx7a-20261225130639",
+ "size": 1313,
+ "name": "GrassForcePass::Render",
+ "file": "Source/D2Render/grass_force_pass.cpp",
+ "via": "va"
+}
