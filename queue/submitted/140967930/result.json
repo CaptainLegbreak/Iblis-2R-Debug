@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140967930",
+ "target": "DATATBLS_UnloadSets_SetItemsTxt",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140967930"
+ ],
+ "imports": {},
+ "source_sha256": "209d03fbad9bd1663c5ca62f2d5d99df738c473d8b0a6c34fb4439e657efeead",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:24:01",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

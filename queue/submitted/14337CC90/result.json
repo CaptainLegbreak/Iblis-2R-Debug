@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014337CC90",
+ "target": "ConstantBufferView",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014337CC90"
+ ],
+ "imports": {},
+ "source_sha256": "444040b19703b1886da7d841bbdf1181f9c84e4897d5e0558ec9438e06f72750",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:24:53",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

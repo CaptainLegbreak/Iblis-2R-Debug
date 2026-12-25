@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A4AE40",
+ "target": "ITEMS_HasUsedCharges",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A4AE40"
+ ],
+ "imports": {},
+ "source_sha256": "3e4f4979f8c5f230b2ecda2062da044aee20d2f13cdd9f18050908fb41ef515b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:24:06",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

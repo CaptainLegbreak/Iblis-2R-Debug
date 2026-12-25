@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409D6B20",
+ "target": "SKILLS_GetMinPhysDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409D6B20"
+ ],
+ "imports": {},
+ "source_sha256": "f32dc4a0c30033144130f520573ee77e783592068d8a2c6896efb5c67d74ff78",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:24:04",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404C0B10",
+ "target": "NPCMENU_ResetHandlers",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404C0B10"
+ ],
+ "imports": {},
+ "source_sha256": "ecebfb7420ee1e3731c205f2cc03998844e63b0b22319abb943316f2cbf3eac6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:23:58",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

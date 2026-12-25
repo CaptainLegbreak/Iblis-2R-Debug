@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414A01D0",
+ "target": "RayCastMouseClosestEntity",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001414A01D0"
+ ],
+ "imports": {},
+ "source_sha256": "40e32bfd2298a3a8240133c0718c41f8535ac59c3e72450a8c2a45291da3084a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:24:27",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
