@@ -4,10 +4,13 @@
 
 struct UNIT;
 
-int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
-int sub_0000000140916170(UNIT* pItem);   // 0x0000000140916170
-extern UNIT* g_0000000149E8DDE0;   // 0x0000000149E8DDE0
-extern UNIT* g_0000000149E8DDE8;   // 0x0000000149E8DDE8
+int StatsGetCurrentStat(UNIT* pUnit, int nStatId, int nLayer);   // 0x0000000140912380
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
+int StatsGetCurrentMaxDurability(UNIT* pItem);   // 0x0000000140916170
+extern UNIT* player;   // 0x0000000149E8DDE0
+extern UNIT* item;   // 0x0000000149E8DDE8
+enum { STATS_GOLD = 0xe, STATS_DURABILITY = 0x48 };
+#define StatsGetCurrentStat(u, s) StatsGetCurrentStat((u), (s), 0)
 
 // 0x00000001407B30E0
 void sub_00000001407B30E0(void* pTest)
