@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140D772D0",
+ "chat": "2d-8osc",
+ "contributor": "8osc",
+ "claimed": "2026-12-25 09:20:02Z",
+ "batch": "2d-8osc-20261225012002",
+ "size": 275,
+ "name": "PLAYERPETS_GetPetInfoFromPetGUID",
+ "file": "Source/D2Game/Player/PlayerPets.cpp",
+ "via": "va"
+}
