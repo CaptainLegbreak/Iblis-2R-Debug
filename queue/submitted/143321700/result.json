@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143321700",
+ "target": "Texture",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143321700"
+ ],
+ "imports": {},
+ "source_sha256": "2df917f29f9e100c522ed83b0cb2d5753449beb344f953b4bb9fe6f13de3128a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:39:44",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
