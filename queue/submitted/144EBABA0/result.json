@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144EBABA0",
+ "target": "bgs::protocol::InvitationParams::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000144EBABA0",
+  "0x0000000144EBC210",
+  "0x0000000144EBC880"
+ ],
+ "imports": {},
+ "source_sha256": "7e9a91cfa387971f8347183b2eb826fd9eed83af5e81246886763d0be2c8a4ec",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:26:14",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

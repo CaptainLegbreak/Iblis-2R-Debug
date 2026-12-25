@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144EBB0D0",
+ "target": "bgs::protocol::InvitationParams::SerializeWithCachedSizesToArray",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000144EBB0D0",
+  "0x0000000144EBC060",
+  "0x0000000144EBC120",
+  "0x0000000144EBC210",
+  "0x0000000144EBC3E0",
+  "0x0000000144EBCF30"
+ ],
+ "imports": {},
+ "source_sha256": "41f20863fdd9be179160108254f1f2c97634be440d3b806df9f4e70acbe70084",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:26:21",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
