@@ -353,7 +353,9 @@ class Reader:
             if sy not in ('<<', 'u>>', '>>') and y.op == 'c' and y.sz != x.sz: y = const(sval(y), x.sz)
             if m == 'add' and len(o) == 2 and o[1].type == X.X86_OP_IMM and o[1].imm < 0 and y.op == 'c': y.x = 'addneg'   # an unsigned constant is added as it is
             if sy == '+' and x is y: y = const(2, x.sz); sy = '*'   # add rax, rax: one load, doubled
-            n = s.fold(N(sy, x.sz, [x, y], 'twice' if sy == '*' and m == 'add' else None), len(o) == 2 and o[1].type == X.X86_OP_MEM)
+            n = N(sy, x.sz, [x, y], 'twice' if sy == '*' and m == 'add' else None)
+            if m == 'add' and len(o) == 2 and o[0].type == o[1].type == X.X86_OP_REG and i.reg_name(o[0].reg) == 'rcx' and i.reg_name(o[1].reg) == 'rax' and k + 1 < len(I) and I[k+1].mnemonic == 'mov' and I[k+1].op_str == 'rax, rcx': n.x = 'rcx'   # the address of an element's first member
+            n = s.fold(n, len(o) == 2 and o[1].type == X.X86_OP_MEM)
             if o[0].type == X.X86_OP_MEM: s.flush(i.address); ad = s.addr(i, o[0]); s.emit('S', end, N('=', o[0].size, [N('ld', o[0].size, [ad]), n]))
             else:
                 d = i.reg_name(o[0].reg)
@@ -415,6 +417,7 @@ class Reader:
         return N('cmp', 1, s.cmp[:2], (c, s.cmp[2]))
     def fold(s, n, mem=False):
         x, y = n.a
+        if n.op == '+' and n.sz == 8 and n.d is None and x.op in ('ld', 'call') and y.op in ('sx', '*', '<<') and n.x == 'rcx' and (y.op != 'sx'): n.d = 'first'
         if n.op == '+' and n.sz == 8 and n.d is None and x.op == 'ld' and y.op in ('zx', 'sx', '*', '<<'): n.d = 'ptr'
         if n.op == '+' and n.sz == 8 and n.d is None and y.op == 'ld' and mem and x.op in ('zx', 'sx', '*', '<<'): return N('+', 8, [y, x], 'plus')
         if y.op == 'c' and x.op == 'c' and n.op in ('+', '-', '&', '|', '<<') and not (n.op == '<<' and x.d): return const({'+': x.d + y.d, '-': x.d - y.d, '&': x.d & y.d, '|': x.d | y.d, '<<': 0}[n.op], n.sz)
@@ -483,6 +486,10 @@ class Reader:
                 if r[2]: r = tuple(r) + (s.P.reporter(t),)
                 s.pend = None; s.emit('A', end, None, None, r); s.R = {'rax': N('as', 1)}; return k + 1
             lb = s.P.lib.get(t, '')
+            if lb == '_CxxThrowException' and s.P.throws:
+                x, y = s.reg('rcx'), s.reg('rdx'); s.flush(I[k-1].address)
+                if x.op != 'ao' or x.a[0].op != 'sl' or y.op != 'ao' or y.a[0].op != 'g': raise Bail('throw of something else')
+                s.emit('S', end, N('throw', 0, [x], y.a[0].d)); s.R = {}; s.F = {}; s.out = {}; return k + 1
             if lb == '_Init_thread_footer': s.flush(I[k-1].address); s.emit('H', end); s.R = {}; s.F = {}; return k + 1
             if lb == 'atexit':
                 x = s.reg('rcx'); s.flush(I[k-1].address); d = None

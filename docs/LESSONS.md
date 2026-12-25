@@ -161,3 +161,19 @@ Add to this file when something new explains more than one function. One lesson,
   `hParty`, `nNumClients`. They outrank `refs/structs`.
 - **Blizzard's library types.** `refs/w3r/types/` has the real declarations of `blz`, `bc`, `prism`, `protobuf`, `tact`, `casc`, `stdext` and `telemetry` classes (from Warcraft
   III's Debug symbols), and `refs/w3r/signatures.csv` the signatures of 3,002 functions. `String_1400357E0` is `blz::string`; a 0x18-byte `{pointer, size, capacity}` is `blz::vector`.
+
+## What a difference of one or two instructions says (2026-12-25, measured with this compiler)
+
+- `goto L;` leaves **two** jumps to L; with an `else` behind it there are three. One jump alone is the end of a block.
+- `if (a > (b = *p))`: the side that assigns is worked out first, so `a` is read after it (`cmp ecx, eax` with `a` in ecx).
+- `cmp [mem], eax` with a call's result in eax: the member is on the left, `p->x < f()`.
+- `find(begin(), end(), x) != end()` in C++17 works out `end()` on the right before it calls `find`: three slots, all the compiler's own.
+- `mov eax, [x]; ...; mov edx, eax` for a plain unsigned: the parameter is 8 bytes wide.
+- `or ecx, eax; mov eax, ecx` with the value worked out before the old contents are read: a member with a width (`p->b = v`).
+- `add eax, -0Dh`: an unsigned constant is added (`x + 0xFFFFFFF3`). `x - 13` gives `sub`.
+- `lea rax, [rcx+rax*8+8]` with the index read first: `&p[i] + 1`. `mov rcx, [p]; add rcx, rax; mov rax, rcx`: `&p[i].first`.
+- `xor eax, eax; test eax, eax; jne`: a constant at the end of an `||`, as `assert(0)` leaves it in C (`false || (_wassert(...), 0)`); `if (true)` gives `cmp eax, 1; je`.
+- `lea rax, [object+10h]; ...; mov rcx, rax`: the object's second base (`stream << "text"` on a std::stringstream).
+- `lea rax, [end]; mov r8, rax` and a constructor of std::initializer_list: `{ a, b, c }`.
+- A value stored to a slot from rcx, edx or xmm1 is one the compiler puts away itself; what the source assigns goes through rax or xmm0.
+- An array of more than four chars gets a stack cookie. Without a cookie it was smaller.

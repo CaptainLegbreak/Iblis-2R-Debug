@@ -72,6 +72,7 @@ class Writer:
                 for i, k, z, lo, hi, g in R:
                     x = S[i]
                     if g: s.guarded.add(x.o)
+                    if k == 1 and not x.big and not x.step and not x.z and z in (2, 4, 8) and x.o % z: z = frame.low(x.o)   # a variable stands on a multiple of its size
                     if g == 2 and not x.big and not any(y.z for y in S[i:i+k]): s.obj[x.o] = ('arr', z, x.step or 1); continue
                     if x.step and not x.z: s.obj[x.o] = ('arr', z, x.step)
                     elif k == 1 and not x.big and (z == x.z or not x.z and z in (1, 2, 4, 8)): s.obj[x.o] = ('v', z)
@@ -174,7 +175,7 @@ class Writer:
         raise Bail('type of ' + o)
     def ptrish(s, n):
         if n.op in ('ao', 'lea', 'fn', 'first', 'base2'): return True
-        if n.op == '+' and n.d in ('ptr', 'plus'): return True
+        if n.op == '+' and n.d in ('ptr', 'plus', 'first'): return True
         if n.op == 'ld': return n.sz == 8 and isp(s.lval(n)[1])
         if n.op == 'call': return isp(s.calltype(n))
         if n.op in ('+', '-') and n.sz == 8: return s.ptrish(n.a[0])
@@ -499,7 +500,7 @@ class Writer:
                 if v.op == 'at' and len(v.a) == 1: disp = v.d[1]; v = v.a[0]
                 if v.op == 'ld' and v.sz == 8:
                     ob = v.a[0]
-                    if repr(ob) == repr(a[0]): return s.virtual(n, a[0], disp // 8, a[1:])
+                    if repr(ob) == repr(a[0]) or a[0].op in ('lea', 'ao') and repr(ob) == repr(a[0].a[0]) or a[0].op == '+' and a[0].a[1].op == 'c' and ob.op == 'at' and len(ob.a) == 1 and ob.d == (1, a[0].a[1].d) and repr(ob.a[0]) == repr(a[0].a[0]): return s.virtual(n, a[0], disp // 8, a[1:])
             R = s.calltype(n); ps = [s.argt(x) for x in a]; a = s.widen(a, ps)
             return '((%s (*)(%s))%s)(%s)' % (R, ', '.join(ps), s.ex(t, 'void*', 15), ', '.join(s.ex(x, p, 1) for x, p in zip(a, ps)))
         s.calltype(n); s.boxargs(q, a); ps = list(q['par'])
@@ -615,6 +616,7 @@ class Writer:
             return t if f >= 0 or prec < 13 else '(%s)' % t
         if o == 'ld' and want in ('float', 'double') and tsize(want) == n.sz and s.lval(n)[1] in ('float', 'double'): return s.par(s.lval(n)[0], 13 if s.lval(n)[0][0] == '*' else 15, prec)
         if o == 'ld' and want in ('float', 'double') and tsize(want) == n.sz and s.load(n)[1] not in ('float', 'double'): return s.par('*(%s*)&%s' % (want, s.lval(n)[0]), 13, prec)
+        if o == 'ld' and want == 'bool' and n.sz == 1 and s.passno == 3 and s.lval(n)[1] in ('unsigned char', 'char'): x = s.lval(n)[0]; return s.par('*(bool*)&%s' % s.par(x, 13 if x[0] == '*' else 15, 13), 13, prec)
         if o == 'ld': x, t, e = s.lval(n); s.wanted(n, want, e); x, t, e = s.load(n); return s.cast(x, 13 if x[0] == '*' else 15, t, want, prec)
         if o == 'ao':
             a = n.a[0]
@@ -847,10 +849,14 @@ class Writer:
         if k == 1 and i.op == 'c' and disp and b.op in ('ld', 'call') and (s.struct(s.key(b)).name, disp) not in s.bad: st = s.struct(s.key(b)); st.used = True; st.arr.setdefault(disp, 'char'); return s.cast('&%sa%02X[%s]' % (s.base(b, st), disp, s.idx(i)), 13, st.arr[disp] + '*', want or 'void*', prec)
         if k == 1: t = '(char*)%s + %s' % (s.ex(b, 'void*', 14), s.idx(i) if not (i.op in ('sx', 'zx') and i.a[0].op not in ('ld', 'call', 'c')) else '(%s)' % s.idx(i)); t += ' + %d' % disp if disp else ''; return s.cast(t, 11, 'char*', want or 'void*', prec)
         k0 = s.key(b)
-        if n.op == 'lea' and disp and disp % k == 0 and 1 <= disp // k <= 4 and k >= 4 and any(z.op in ('ld', 'call') for z in walk(i)) and min(z.q for z in walk(i) if z.op in ('ld', 'call')) < min(z.q for z in walk(b)):   # `&p[i] + 1`: the element after
-            st = s.struct(('el', k0, k)); st.size = k; st.used = True; return s.cast('&((%s*)%s)[%s] + %d' % (st.name, s.ex(b, 'void*', 14), s.idx(i), disp // k), 11, st.name + '*', want or 'void*', prec)
+        if n.op == 'lea' and disp and disp % k == 0 and -4 <= disp // k <= 4 and k >= 4 and any(z.op in ('ld', 'call') for z in walk(i)) and min(z.q for z in walk(i) if z.op in ('ld', 'call')) < min(z.q for z in walk(b)):   # `&p[i] + 1`: the element after
+            st = s.struct(('el', k0, k)); st.size = k; st.used = True; return s.cast('&((%s*)%s)[%s] %s %d' % (st.name, s.ex(b, 'void*', 14), s.idx(i), '+' if disp > 0 else '-', abs(disp // k)), 11, st.name + '*', want or 'void*', prec)
         if disp == 0:
             el = {2: 'short', 4: 'int', 8: 'void*'}.get(k)
+            if n.d == 'first' and k > 1:
+                st = s.struct(('el', k0, k)); st.size = k; st.used = True; e = st.m.get(0)
+                if e is None: e = st.m[0] = Ev(1); e.soft = True
+                return s.cast('&((%s*)%s)[%s].%s' % (st.name, s.ex(b, 'void*', 14), s.idx(i), s.mname(0, e)), 13, (e.type() or 'char') + '*', want or 'void*', prec)
             if not el: st = s.struct(('el', k0, k)); st.size = k; st.used = True; el = st.name
             if n.d == 'ptr' or i.op == 'c' or i.op == 'sx' and i.a[0].d == 'keep' or n.op == 'lea' and s.opt.get('elem'): return s.cast('&((%s*)%s)[%s]' % (el, s.ex(b, 'void*', 14), s.idx(i)), 13, el + '*', want or 'void*', prec)
             return s.cast('(%s*)%s + %s' % (el, s.ex(b, 'void*', 14), s.idx(i) if i.op in ('sx', 'zx') and i.a[0].op in ('ld', 'call') else '(%s)' % s.idx(i)), 11, el + '*', want or 'void*', prec)
@@ -977,6 +983,12 @@ class Writer:
         if o == 'do': 
             c = n.a[0]; return s.callex(c) + ';' if n.d != 'zero' else '(%s, 0);' % s.callex(c)
         if o == 'static': return s.static(n)
+        if o == 'throw':
+            c = n.a[0]; q = s.callee(c); q['skip'] = 1; H = s.info['thrown'](n.d); a = c.a[2:]; own = H[0]; ps = [s.argt(x) for x in a]
+            r = s.info['proto'](c.a[0].d); ps = list(r[2][1:]) if r[2] and len(r[2]) == len(a) + 1 else ps
+            ps = [('const char*' if x.op == 'ao' and x.a[0].op == 'g' and s.info['what'](x.a[0].d + s.B)[0] == 'str' else 'const Source*') if p in ('void*', 'const void*') and z == 0 else p for z, (p, x) in enumerate(zip(ps, a))]   # the judge tells constructors apart by a name
+            for x in H: s.thrown.setdefault(x[0], x)
+            K = s.thrownby.setdefault(own[0], {}); K.setdefault(tuple(ps), c.a[0].d + s.B); return 'throw %s(%s);' % (own[0], ', '.join(s.ex(x, p, 1) for x, p in zip(a, ps)))
         if o == 'brk': s.incl.add('intrin.h'); return '__debugbreak();'
         if o == 'assert': return s.asserted(n)
         if o == 'zero' and n.d == 'member' and s.first and n.a[0].op == 'ld' and slotted(n.a[0]) and s.var(n.a[0].a[0].d) == (('p', 0), 0) and n.a[2].op == 'c' and s.info['self'][0].split('::')[-1].startswith('sub_') and '::' not in s.info['self'][0]:
@@ -1181,7 +1193,7 @@ class Writer:
                 s.V, s.S, s.G, s.decl, s.classes, s.incl, s.E8, s.names, s.fixed = {}, {}, {}, {}, {}, set(), False, {}, {}
         raise Bail('members overlap')
     def write_(s):
-        s.boxes = {}; s.boxin = {}; s.E16 = False; s.bitset = set(); s.rename = {}; s.uses = {}; s.touched = set(); s.arrt = {}; s.inner = {}; s.usesassert = False; s.msgs = {}; s.imps = {}
+        s.boxes = {}; s.boxin = {}; s.thrown = {}; s.thrownby = {}; s.E16 = False; s.bitset = set(); s.rename = {}; s.uses = {}; s.touched = set(); s.arrt = {}; s.inner = {}; s.usesassert = False; s.msgs = {}; s.imps = {}
         nP = max(list(s.rd.params) + [k[1] for k in map(lambda o: s.var(o)[0], [o for o in s.rd.slots if o >= s.rd.pb])] + [-1]) + 1; s.nP = nP
         for q in range(nP):
             if q in s.rd.params: e = s.ev(('p', q), s.rd.params[q][0]); e.f += s.rd.params[q][1]
@@ -1331,6 +1343,7 @@ class Writer:
             T += ['};']
         T.append('')
         for L in s.sclass.values(): T += L
+        if s.thrown: T += s.throwtext()
         G = {}
         for a, q in s.members.items(): G.setdefault(tuple(q['cls']), []).append((a, q))
         for c, M in G.items():
@@ -1368,6 +1381,25 @@ class Writer:
         t = s.V[key].type() or 'int'
         if t == 'E8': s.E8 = True
         return '%s %s' % (t, w)
+    def throwtext(s):
+        """the classes a throw names, as its own table describes them: bases, sizes, copy constructors and the destructor"""
+        L = ['struct Source;'] if any('Source' in p for K in s.thrownby.values() for q in K for p in q) else []; done = {}
+        def put(x):
+            nm, size, copy, dtor, bases, inner = x
+            if nm in done: return
+            for b in bases: put(b)
+            p = nm.split('::'); done[nm] = 1
+            if nm == 'std::string':
+                L.extend(['namespace std', '{', 'template <class T> struct char_traits;', 'template <class T> class allocator;', 'template <class C, class T, class A> class basic_string', '{', 'public:', '    basic_string(const basic_string&);', '    ~basic_string();', '    void* m_pProxy;', '    char m_sBuffer[16];', '    unsigned __int64 m_nSize;', '    unsigned __int64 m_nReserved;', '};', 'typedef basic_string<char, char_traits<char>, allocator<char>> string;', '}']); return
+            L.extend(['namespace %s' % q + ' {' for q in p[:-1]] + ['class %s%s' % (p[-1], ' : ' + ', '.join('public ' + b[0] for b in bases) if bases else ''), '{', 'public:'])
+            for ps, f in s.thrownby.get(nm, {}).items(): L.append('    %s(%s);   // 0x%016X' % (p[-1], ', '.join(ps), f))
+            if copy: L.append('    %s(const %s&);   // 0x%016X' % (p[-1], p[-1], copy + s.B))
+            L.append('    virtual ~%s() noexcept;' % p[-1] + ('   // 0x%016X' % (dtor + s.B) if dtor else ''))
+            r = size - sum(b[1] for b in bases) - (0 if bases else 8)
+            if r: L.append('    %s _unk[%d];' % (('void*', r // 8) if s.rd.cookie is None or any(b[0] == 'std::string' for b in bases) or inner else ('char', r)))
+            L.extend(['};'] + ['}'] * (len(p) - 1))
+        for x in list(s.thrown.values()): put(x)
+        return L
     def gap(s, a, b, bare):
         """members nobody names; a local the stack cookie doesn't guard has no array but one of pointers"""
         if not bare: return ['    char _unk0x%02X[0x%X];' % (a, b - a)]

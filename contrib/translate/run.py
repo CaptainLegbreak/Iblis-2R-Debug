@@ -111,6 +111,7 @@ def psig(t):
     if LIB.get(t + BASE) in ('_Init_thread_header', '_Init_thread_footer', 'atexit'): return [(8, False)], False
     c = libname(t)
     if c: return [({'float': 4, 'double': 8, 'int': 4, 'unsigned int': 4}.get(x, 8), x in ('float', 'double')) for x in CRT[c][1]], False
+    if P.throws and LIB.get(t + BASE) == '_CxxThrowException': return [(8, False), (8, False)], False
     if t + BASE in LIB: raise Bail('runtime function ' + str(LIB[t + BASE])[:40])
     sg, va = P.signature(t); e = RF.get('0x%016X' % (t + BASE)); r = parse_proto(e.get('proto')) if e else None
     if r and r != 'complex' and r[1] and r[1][-1] == '...': return sg[:0], True
@@ -144,14 +145,34 @@ def gtype(rva):
 class _Wassert:
     def __contains__(s, t): return fname(t) == '_wassert' or LIB.get(t + BASE) == '_wassert'
 Program.wassert = _Wassert()
-INFO = dict(known=lambda t: '0x%016X' % (t + BASE) in RF, eh=eh, complex=COMPLEX, gtype=gtype, wide=wide, lib=libname, proto=proto, what=what, data=dname)
+def thrown(rva):
+    """[(class, size, copy constructor, destructor, [bases], ...)] of what a throw names"""
+    u = lambda r: struct.unpack('<I', img.read(r, 4))[0]
+    def cls(td):
+        b = img.read(td + 16, 200); n = b[:b.index(0)].decode('latin1')
+        if n == '.?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@': return 'std::string'
+        m = re.fullmatch(r'\.\?A[VU]((?:\w+@)+)@', n)
+        if not m: raise Bail('throw of ' + n[:40])
+        return '::'.join(reversed(m[1][:-1].split('@')))
+    d = u(rva + 4); c = u(rva + 12); C = []
+    for k in range(u(c)):
+        t = u(c + 4 + 4 * k); C.append((cls(u(t + 4)), struct.unpack('<i', img.read(t + 8, 4))[0], u(t + 20), img.thunk(u(t + 24)) if u(t + 24) else 0))
+    chain = [x for x in C if x[1] == 0]; side = [x for x in C if x[1]]; last = None
+    if any(x[0] != 'std::string' for x in side) or len(side) > 1 or len(chain) < 1: raise Bail('throw with other bases')
+    for i, x in enumerate(reversed(chain)):
+        b = [last] if last else []
+        if i == 1 and side: b = [('std::string', side[0][2], side[0][3], 0, [], 0)] + b
+        last = (x[0], x[2], x[3], img.thunk(d) if x is chain[0] and d else 0, b, bool(side) and i >= 1)
+    return [last]
+Program.throws = '??_7type_info@@6B@' in json.load(open('build/config.json')).get('known_symbols', {})   # the judge can compare what a throw refers to
+INFO = dict(thrown=thrown, known=lambda t: '0x%016X' % (t + BASE) in RF, eh=eh, complex=COMPLEX, gtype=gtype, wide=wide, lib=libname, proto=proto, what=what, data=dname)
 INFO['import'] = lambda a: (lambda n: n.split('!')[1] if n and '#' not in n and '?' not in n else None)(img.imports().get(a)); INFO['enums'] = ENUMS
-def translate(rva, **opt):
+def translate(rva, slots=False, **opt):
     rd = Reader(P, rva, psig); rd.read(); fl = Flow(rd, opt)
     try: tree = fl.run()
     except Bail as e:
         if 'several steps' not in str(e): raise
         import tables
-        rd = Reader(P, rva, psig); rd.read(); return tables.text(rd, dict(INFO, self=selfinfo(rva)))
+        rd = Reader(P, rva, psig); rd.read(); t = tables.text(rd, dict(INFO, self=selfinfo(rva))); return (t, []) if slots else t
     h = img.handler(rva)
-    w = Writer(rd, tree, dict(INFO, self=selfinfo(rva)), opt); return w.write()
+    w = Writer(rd, tree, dict(INFO, self=selfinfo(rva)), opt); t = w.write(); return (t, rd.foldable) if slots else t

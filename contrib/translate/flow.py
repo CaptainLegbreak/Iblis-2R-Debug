@@ -105,6 +105,17 @@ class Flow:
             p.a[z] = N('byval', 8, [N('fnref', 8, d=c.a[0].d)] + A, T); p.a[z].u = True
             s.it[k].a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.count(); k -= 1
         s.index()
+    def throws(s):
+        """throw X(...): the object is made in a slot of its own and handed to the runtime"""
+        k = 1
+        while k < len(s.it):
+            y, x = s.it[k], s.it[k-1]; k += 1
+            if y.k != 'S' or y.n.op != 'throw' or len(y.n.a) != 1 or y.n.a[0].op != 'ao': continue
+            c = x.n.a[0] if x.k == 'S' and x.n.op == 'do' else None; v = y.n.a[0].a[0].d
+            if c is None or c.op != 'call' or c.a[0].op != 'fn' or len(c.a) < 2 or repr(c.a[1]) != repr(y.n.a[0]) or any(z.t == y.a for z in s.it): raise Bail('throw of something else')
+            y.n = N('throw', 0, [c], y.n.d); y.n.x = v; y.a = x.a; k -= 1; del s.it[k-1]
+            if sum(1 for it in s.it if it.n is not None for w in walk(it.n) if w.op == 'sl' and w.d == v) == 1: s.rd.slots.pop(v, None); s.rd.lea.discard(v)
+        s.index()
     def valcopies(s):
         """f(..., x) with x a struct passed by value: its copy is made among the arguments, after the ones to its right"""
         s.count(); tg = {y.t for y in s.it if y.t is not None}; k = 0
@@ -359,6 +370,19 @@ class Flow:
             else: s.subst(r, w[0], a)
             y.a = x.a; k -= 1; del s.it[k-1]; s.count()
         s.index()
+    def early(s):
+        """`find(begin(), end(), x) != end()` as C++17 works it out: both sides' arguments before the call"""
+        s.count(); F = set()
+        for it in s.it:
+            if it.n is None: continue
+            for w in walk(it.n):
+                if w.op != 'cmp' or w.d[1] or w.a[0].op != 'call': continue
+                y = [z.q for z in walk(w.a[1]) if z.op == 'call']
+                if not y or min(y) > w.a[0].q: continue
+                for z in w.a[0].a[1:]:
+                    v = slot_of(z)
+                    if v is not None and v not in s.addrs and len(s.loads.get(v, [])) == len(s.stores.get(v, [])) == 1: F.add(v)
+        if F: s.force = F; s.folds('force'); s.rd.cpp17 = True
     def chains(s):
         """a = b = v: the value is put away, stored in b, then in a"""
         s.count(); tg = {y.t for y in s.it if y.t is not None}; k = 0
@@ -540,12 +564,15 @@ class Flow:
     def run(s):
         if len(s.it) > 2 and s.it[-1].k == 'R' and s.it[-1].t is None and s.it[-1].n is not None and s.it[-1].n.op == 'c' and s.it[-1].n.d == 0 and s.it[-2].k == 'S' and s.it[-2].n.op == 'do' and s.it[-2].n.a[0].op == 'call' and s.it[-2].n.a[0].a[0].op == 'fn' and s.it[-2].n.a[0].a[0].d in s.rd.P.wassert and any(x.k == 'R' and x.t is not None for x in s.it):
             s.it[-2].n.d = 'zero'; s.it[-2].e = s.it[-1].e; del s.it[-1]   # assert() of a C file: `x || (_wassert(...), 0)`
-        s.index(); s.ilists(); s.byvals(); s.valcopies(); s.bases(); s.statics(); s.asserts(); s.ternaries(); s.reassert()
+        s.index(); s.throws(); s.ilists(); s.byvals(); s.valcopies(); s.bases(); s.statics(); s.asserts(); s.ternaries(); s.reassert()
         s.force = set(); s.folds('callee')
         if s.force: s.folds('force')
         if s.rd.held: s.chains(); s.force = set(s.rd.held); s.folds('force')
+        s.early()
         if s.rd.spill: s.folds('spill'); s.ternaries()
         s.virtuals()
+        if s.opt.get('only'): s.force = set(s.opt['only']); s.folds('force'); s.ternaries()
+        s.count(); s.rd.foldable = sorted(v for v in s.stores if v not in s.addrs and len(s.stores[v]) == len(s.loads.get(v, [])) == 1 and v < s.rd.pb)
         if s.opt.get('fold'): s.folds(s.opt['fold']); s.ternaries()
         s.sides()
         s.count(); s.valued = any(x.k == 'R' and x.n is not None and x.t == s.rd.END and x.n.op != 'call' for x in s.it)
