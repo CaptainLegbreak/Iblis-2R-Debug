@@ -1,0 +1,11 @@
+{
+ "va": "0x000000014319D3B0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 20:35:56Z",
+ "batch": "2d-cx7a-20261225123556",
+ "size": 4696,
+ "name": "PopcornLightPolicy::DoEmitDrawCall",
+ "file": "Source/D2Render/popcorn_light.cpp",
+ "via": "va"
+}

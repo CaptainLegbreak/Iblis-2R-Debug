@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143495150",
+ "target": "UnicodeSet::closeOver",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x00000001433DDCB0",
+  "0x00000001433DDD60",
+  "0x00000001433DDD80",
+  "0x00000001433DE010",
+  "0x00000001433FEE50",
+  "0x00000001434422B0",
+  "0x0000000143442300",
+  "0x0000000143495150",
+  "0x0000000143495DB0"
+ ],
+ "imports": {},
+ "source_sha256": "791feb0e028f329f3085bbb6e6fb89e3d461c37ac152a69e4f04031dcd126d3d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:34:56",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

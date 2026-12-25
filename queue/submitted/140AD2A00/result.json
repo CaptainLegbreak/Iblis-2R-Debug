@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140AD2A00",
+ "target": "PATH_Knockback_Server",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140AD2A00"
+ ],
+ "imports": {},
+ "source_sha256": "4aed1ddf3964f75f57c441c9f8f8dc9dbbaeb3dccf3adc283d65d541a5c5e4a2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:34:54",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
