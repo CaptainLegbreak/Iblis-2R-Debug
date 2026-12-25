@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000145170660",
+ "chat": "2d-8osc",
+ "contributor": "8osc",
+ "claimed": "2026-12-25 02:39:42Z",
+ "batch": "2d-8osc-20261224183942",
+ "size": 230,
+ "name": "sub_0000000145170660",
+ "file": "Source/BlizzardLibs/lib/NetworkClient/src/tcp_socket.cpp",
+ "via": "va"
+}
