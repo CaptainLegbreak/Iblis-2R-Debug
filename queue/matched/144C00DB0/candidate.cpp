@@ -31,7 +31,7 @@ void Object_141114B10::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
   // optional int32 field_30 = 1;
   if (has_field_30()) {
-    ::google::protobuf::internal::WireFormatLite::WriteInt32(
+    ::google::protobuf::internal::WireFormatLite::WriteEnum(
       1, this->field_30(), output);
   }
 

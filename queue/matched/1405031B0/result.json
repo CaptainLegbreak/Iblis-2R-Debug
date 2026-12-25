@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405031B0",
+ "target": "SortHeap_140177AA0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405031B0"
+ ],
+ "imports": {},
+ "source_sha256": "33ca0bff8f99c93be5dd796f63cf04352572f530828e830fddf35b6af3dcc8e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:32:51",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 03:53:42"
+}

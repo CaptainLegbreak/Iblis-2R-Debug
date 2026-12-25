@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AF0030",
+ "target": "sub_0000000140AF0030",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140AF0030",
+  "0x0000000140AFE8A0",
+  "0x0000000140AFEBE0"
+ ],
+ "imports": {},
+ "source_sha256": "818208005d86f860c058897eef6e9b153daf608ee7d35acdeb8c5096a487b028",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:27:37",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 03:08:59Z",
+   "released": "2026-12-25 03:26:59Z",
+   "reason": "target is 189 bytes vs 193 in the original after adding the local pointer (4 bytes short) and the assert lambda reference is outside the image; target body not matched.",
+   "compiles": 7,
+   "distance": 1004,
+   "last_problem": "<lambda_1625d1f7917c25d65d19aa8b51ef118a>::operator() would sit at 0x128d02514, outside the image: the code that refers to it differs before this point, usually an earlier difference in block order",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 03:53:43"
+}

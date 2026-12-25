@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140502F40",
+ "target": "MakeHeap_140177AA0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140502F40"
+ ],
+ "imports": {},
+ "source_sha256": "d370c92c4ca7698f41a8bda59212410b47ac532ae4ff964d84ccbe6e1f5ece50",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:27:42",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 03:53:42"
+}

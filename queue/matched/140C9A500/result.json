@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C9A500",
+ "target": "SUNIT_AttachSound",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C9A500",
+  "0x0000000140CA2DC0"
+ ],
+ "imports": {},
+ "source_sha256": "3165f51b33fd736b24e1f078ff020c728f9a0871bd58df1dd2da4480d778cd01",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:38:27",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 03:53:43"
+}

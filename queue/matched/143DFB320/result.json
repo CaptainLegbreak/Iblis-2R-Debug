@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143DFB320",
+ "target": "classic::protocol::external::v1::game_management::GameCreateRequest::set_field12",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143DFB320",
+  "0x0000000143DFB510"
+ ],
+ "imports": {},
+ "source_sha256": "4026500ff683c27219877fba609207a6db39d618e4933a3ac5eeb38624faf064",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:40:43",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 03:53:43"
+}

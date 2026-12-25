@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014122D710",
+ "target": "sub_000000014122D710",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014122D710"
+ ],
+ "imports": {},
+ "source_sha256": "060d4432e9409055f23a2a48f08cee7b6f69a8f9f7908fd84f18339a00042e84",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:30:38",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "traverse: ours is 497 bytes, the original is 632",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1408A27E0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: traverse: ours is 497 bytes, the original is 632"
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 00:44:23Z",
+   "released": "2026-12-25 01:00:32Z",
+   "reason": "bytes equal on target; helper traverse is 497 bytes vs 632 in the original (135 bytes smaller); no named callee mismatch",
+   "compiles": 3,
+   "distance": 1135,
+   "last_problem": "traverse: ours is 497 bytes, the original is 632"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 03:53:43"
+}
