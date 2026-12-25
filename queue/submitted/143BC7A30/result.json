@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BC7A30",
+ "target": "Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::GameClientClosed_ClosingContext",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC7A30",
+  "0x0000000143BCD380",
+  "0x0000000143BCD3C0",
+  "0x0000000143BCD490",
+  "0x0000000143BCD4E0",
+  "0x0000000143BCD530",
+  "0x0000000143BCD8A0",
+  "0x0000000143BCD9F0",
+  "0x0000000145690FC0",
+  "0x00000001456D60F0",
+  "0x00000001456DAE80"
+ ],
+ "imports": {},
+ "source_sha256": "deb0e7002048c896e8be7c81aa1e73d3f7576ea9ee09dc70a4f5c6c47c1f3897",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:42:44",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
