@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143170670",
+ "target": "PopcornBatchKey::Configure",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143170670",
+  "0x0000000143177710",
+  "0x0000000143177980",
+  "0x0000000143179670",
+  "0x0000000143179E70"
+ ],
+ "imports": {},
+ "source_sha256": "f40178ffc338250506e3c8c530a1ac1da658c7ca9c2ceddffa7155ac8dd62126",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:21:49",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
