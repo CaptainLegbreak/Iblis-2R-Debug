@@ -18,6 +18,7 @@ struct Object_145044F80_2
 };
 
 void* _ProxyPtr(void*, void*, void*);   // 0x0000000140590760
+// iblis: differs this caller does not show the class behind the pointer
 void sub_0000000140590EC0(Object_140590EC0*);   // 0x0000000140590EC0
 void sub_0000000140592340(void**);   // 0x0000000140592340
 void* _ProxyAl(void*, void*);   // 0x0000000140883AD0

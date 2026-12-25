@@ -44,18 +44,22 @@ extern char g_000000014B079D28[];   // 0x000000014B079D28
 void sub_000000014342BCD0(Object_14342BCD0*);   // 0x000000014342BCD0
 void sub_000000014342BD30(Object_14342BD30*);   // 0x000000014342BD30
 void* sub_00000001434536F0();   // 0x00000001434536F0
+// iblis: differs the class name of a placeholder constructor is not the function's name
 char sub_0000000143468F30(int);   // 0x0000000143468F30
+// iblis: differs the class name of a placeholder constructor is not the function's name
 void sub_000000014346CE60(void*);   // 0x000000014346CE60
 void* sub_000000014346CFD0(char*, void*, int*);   // 0x000000014346CFD0
 void* sub_000000014346D4A0(void*, void*, unsigned char*, char*, unsigned char*, int*);   // 0x000000014346D4A0
 bool sub_000000014346D6F0(Object_14346D6F0**, void*, int, char, void*, int*);   // 0x000000014346D6F0
 unsigned char sub_000000014346D940(Object_14346D940**, int*);   // 0x000000014346D940
 char sub_0000000143471AB0(int);   // 0x0000000143471AB0
+// iblis: differs the class name of a placeholder constructor is not the function's name
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 extern "C" int strcmp(const char*, const char*);
 extern "C" char* strcpy(char*, const char*);
 extern "C" char* strncpy(char*, const char*, unsigned long long);
 void sub_000000014533D970(void*, void*);   // 0x000000014533D970
+// iblis: differs the class name of a placeholder constructor is not the function's name
 
 // 0x000000014346D9E0
 void* sub_000000014346D9E0(void* pArg1, void* pArg2, int nArg3, Object_14346D9E0* pArg4)
