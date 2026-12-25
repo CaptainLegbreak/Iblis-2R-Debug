@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 03:28:41Z",
+  "released": "2026-12-25 03:41:13Z",
+  "reason": "target is 106 bytes vs 133 in the original (27 bytes short); starting body did not match.",
+  "compiles": 1,
+  "distance": 1027,
+  "last_problem": "UNITS_GetAnimOrSeqMode: ours is 106 bytes, the original is 133",
+  "best": true
+ }
+]

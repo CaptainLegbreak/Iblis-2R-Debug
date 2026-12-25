@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 03:28:41Z",
+  "released": "2026-12-25 03:41:13Z",
+  "reason": "target is 176 bytes vs 167 in the original (9 bytes long) after switching inline helpers to calls 0x0000000140391D20, 0x0000000140391DF0 and 0x000000014041DF40; target body not matched.",
+  "compiles": 3,
+  "distance": 1009,
+  "last_problem": "sub_00000001409A27E0: ours is 176 bytes, the original is 167",
+  "best": true
+ }
+]

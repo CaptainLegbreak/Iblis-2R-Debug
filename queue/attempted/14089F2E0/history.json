@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 03:28:41Z",
+  "released": "2026-12-25 03:41:13Z",
+  "reason": "compile error remains: assert macro needs ptSkill, ver and DataTablesGetNumStates; not rewritten further in this batch.",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp(155): error C2065: 'ptSkill': undeclared identifier"
+ }
+]
