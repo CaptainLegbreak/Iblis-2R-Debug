@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E5E4C0",
+ "target": "protobuf_RegisterTypes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): bgs::protocol::session::v2::client::protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_5ftypes_2eproto"
+ ],
+ "functions_verified": [
+  "0x0000000143BC6620",
+  "0x0000000143BC6640",
+  "0x0000000143BC6850",
+  "0x0000000143BC68A0",
+  "0x0000000143BC6940",
+  "0x0000000143BC6970",
+  "0x0000000143BC6A10",
+  "0x0000000144E5E4C0",
+  "0x0000000144E640F0"
+ ],
+ "imports": {},
+ "source_sha256": "3b7ac072f58bb122ebb5d28f4b16d21364eb8129751144ca5f568ef241a0d47b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:35:28",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
