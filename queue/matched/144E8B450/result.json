@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E8B450",
+ "problems": [],
+ "source_sha256": "476992a95592962a7f10b2b6b1678f9d02ae79da165f983d4c3370a59cc07ced",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x14120CFC0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::RepeatedFieldRestriction::unsigned_+0x2b: bgs::protocol::UnsignedFieldRestriction::default_instance is marked 0x144e8bc50 but the original uses 0x144e8c8a0",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14120CFC0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::RepeatedFieldRestriction::unsigned_+0x2b: bgs::protocol::UnsignedFieldRestriction::default_instance is marked 0x144e8bc50 but the original uses 0x144e8c8a0"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000144E8B450",
+  "0x0000000144E95AF0",
+  "0x0000000144E95C30",
+  "0x0000000144E95ED0",
+  "0x0000000144E95F80",
+  "0x0000000144E96070",
+  "0x0000000144E96160",
+  "0x0000000144E96570",
+  "0x0000000144E965C0",
+  "0x0000000144E966B0",
+  "0x0000000144E96780",
+  "0x0000000144E96820",
+  "0x0000000144E98270",
+  "0x0000000144E98310",
+  "0x0000000144E98430",
+  "0x0000000144E984B0",
+  "0x0000000144E984D0",
+  "0x0000000144E98590",
+  "0x0000000144E98670"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21",
+ "cl": "19.28.29924"
+}

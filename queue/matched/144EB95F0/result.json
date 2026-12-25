@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144EB95F0",
+ "target": "bgs::protocol::Invitation::IsInitialized",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144EB95F0",
+  "0x0000000144EBC260",
+  "0x0000000144EBC300",
+  "0x0000000144EBC400",
+  "0x0000000144EBC480"
+ ],
+ "imports": {},
+ "source_sha256": "80d876c7906f000f90bbc56a08e7bab900f5fdc561e6c0290d3284bf1d6b9e25",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:26:19",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21"
+}

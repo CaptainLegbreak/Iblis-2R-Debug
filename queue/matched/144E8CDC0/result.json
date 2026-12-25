@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E8CDC0",
+ "problems": [],
+ "source_sha256": "8351048eb04d70f7d11b0ac64e7e9de95779efb22437bf41f2a54b4e9419fa2c",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x14120E250",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Message_14120E250::field_18+0x27: Message_14120E250::default_instance_ has no address marker; the original uses 0x14b89a9f8. Declare it with a trailing \"// 0x000000014b89a9f8\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14120E250: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Message_14120E250::field_18+0x27: Message_14120E250::default_instance_ has no address marker; the original uses 0x14b89a9f8. Declare it with a trailing \"// 0x000000014b89a9f8\""
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000144B92360",
+  "0x0000000144E8CDC0",
+  "0x0000000144E92B70",
+  "0x0000000144E95E20",
+  "0x0000000144E962A0",
+  "0x0000000144E96950",
+  "0x0000000144E985F0",
+  "0x0000000144EFCC50",
+  "0x0000000144EFF3A0",
+  "0x0000000144EFF490",
+  "0x0000000144EFF580",
+  "0x0000000144EFF970"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21",
+ "cl": "19.28.29924"
+}

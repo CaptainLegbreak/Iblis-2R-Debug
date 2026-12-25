@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E6AF40",
+ "problems": [],
+ "source_sha256": "d9b989778579787400d093876d99b6cc01a5f6dc215f7e9f3959cf84344d5723",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x141205020",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::account::v2::VGameAccountHandle::?$RepeatedPtrField::Clear+0xf: Clear is marked 0x143bcd5e0 but the original uses 0x144e6d720",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141205020: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::account::v2::VGameAccountHandle::?$RepeatedPtrField::Clear+0xf: Clear is marked 0x143bcd5e0 but the original uses 0x144e6d720"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000144A7EEB0",
+  "0x0000000144E6AF40",
+  "0x0000000144E6D720",
+  "0x0000000144E6DD70",
+  "0x0000000144E6DDA0",
+  "0x0000000144E6E2A0",
+  "0x0000000144E6E480",
+  "0x0000000144E6E570",
+  "0x0000000144E6EAF0"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21",
+ "cl": "19.28.29924"
+}

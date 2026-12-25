@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E6B740",
+ "problems": [],
+ "source_sha256": "c5c04bc7f3f565943f0c520efe34842c4ef4512f72eb29fbbfe694a75dcd8fdb",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x141205710",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::authentication::v2::client::LogonRecord::game_account: ours is 39 bytes, the original is 46",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141205710: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::authentication::v2::client::LogonRecord::game_account: ours is 39 bytes, the original is 46"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BE7040",
+  "0x0000000144A7EEB0",
+  "0x0000000144E6B740",
+  "0x0000000144E6D820",
+  "0x0000000144E6DE30",
+  "0x0000000144E6DF50",
+  "0x0000000144E6DFD0",
+  "0x0000000144E6E080",
+  "0x0000000144E6E0E0",
+  "0x0000000144E6E120",
+  "0x0000000144E6E150",
+  "0x0000000144E6E170",
+  "0x0000000144E6E2A0",
+  "0x0000000144E6E390",
+  "0x0000000144E6E480",
+  "0x0000000144E6E570",
+  "0x0000000144E6EC30",
+  "0x0000000144E6F190",
+  "0x0000000144E6F1F0"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21",
+ "cl": "19.28.29924"
+}

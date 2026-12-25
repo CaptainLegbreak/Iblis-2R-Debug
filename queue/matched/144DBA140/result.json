@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144DBA140",
+ "problems": [],
+ "source_sha256": "b4a60bf94ac7e03d0b4305c0c860a703d3113c5a3bc623e20db89f77aaa75575",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411D6620",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::whisper::v1::SetTypingIndicatorRequest::agent_id+0x27: bgs::protocol::whisper::v1::SetTypingIndicatorRequest::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b899a08",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411D6620: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::whisper::v1::SetTypingIndicatorRequest::agent_id+0x27: bgs::protocol::whisper::v1::SetTypingIndicatorRequest::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b899a08"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCDAE0",
+  "0x0000000143BCE030",
+  "0x0000000143BCE0F0",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BDE230",
+  "0x0000000143BDE260",
+  "0x0000000144DBA140",
+  "0x0000000144DC0FD0",
+  "0x0000000144DC11D0",
+  "0x0000000144DC1310",
+  "0x0000000144DC14A0",
+  "0x0000000144DC1720",
+  "0x0000000144DC1DB0",
+  "0x0000000144DC1ED0",
+  "0x00000001456DF130",
+  "0x00000001456DFFD0"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:20",
+ "cl": "19.28.29924"
+}

@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144EF5990",
+ "problems": [],
+ "source_sha256": "25a43b792fdc297ed93baa14340743b5c393df0b596b3bf94f2bd80bf0c9e301",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x14123A1E0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:27:26Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::SDKServiceOptions::SerializeWithCachedSizesToArray+0xd0: google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray is marked 0x1456f9cf0 but the original uses 0x1456f9950",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14123A1E0: the function's own code is equal here already; what still differs is something it uses. First problem: bgs::protocol::SDKServiceOptions::SerializeWithCachedSizesToArray+0xd0: google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray is marked 0x1456f9cf0 but the original uses 0x1456f9950"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000144EF5990",
+  "0x0000000144EF68D0",
+  "0x0000000144EF6970",
+  "0x0000000144EF6AB0",
+  "0x0000000144EF6B50",
+  "0x0000000144EF6D80",
+  "0x0000000144EF74D0",
+  "0x0000000144EF74F0"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21",
+ "cl": "19.28.29924"
+}

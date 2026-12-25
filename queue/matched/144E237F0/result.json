@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E237F0",
+ "problems": [],
+ "source_sha256": "80b6beec688935fb45e54a2f4d8edf8ac744ce0548f1ab9fa94f52e59fd11628",
+ "build": "unit",
+ "contributor": "claude-cloud",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411E17B0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::channel::v2::server::MemberRoleChangedNotification::agent_id+0x27: bgs::protocol::channel::v2::server::MemberRoleChangedNotification::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b89a0a8",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411E17B0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::channel::v2::server::MemberRoleChangedNotification::agent_id+0x27: bgs::protocol::channel::v2::server::MemberRoleChangedNotification::default_instance_ is marked 0x14b89b6f0 but the ori"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BE7040",
+  "0x0000000144A17F10",
+  "0x0000000144A18400",
+  "0x0000000144A1C450",
+  "0x0000000144A1FA10",
+  "0x0000000144E237F0",
+  "0x0000000144E26330",
+  "0x0000000144E26470",
+  "0x0000000144E26510",
+  "0x0000000144E26630",
+  "0x0000000144E267E0",
+  "0x0000000144E269C0",
+  "0x0000000144E27680"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21",
+ "cl": "19.28.29924"
+}

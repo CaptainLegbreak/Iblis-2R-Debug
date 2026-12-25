@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144ECFC20",
+ "problems": [],
+ "source_sha256": "acd4edcc8c8418c660bb6a14d3af3893cb334806073317f336a499a41f78f3c8",
+ "build": "unit",
+ "contributor": "claude-cloud",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x14122A2C0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::presence::v1::StateChangedNotification::subscriber_id+0x27: bgs::protocol::presence::v1::StateChangedNotification::default_instance_ is marked 0x14b897228 but the original uses 0x14b89b140",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14122A2C0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::presence::v1::StateChangedNotification::subscriber_id+0x27: bgs::protocol::presence::v1::StateChangedNotification::default_instance_ is marked 0x14b897228 but the original uses 0x14b89b"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCDAE0",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BE7040",
+  "0x0000000144862A70",
+  "0x0000000144B85A80",
+  "0x0000000144B85AB0",
+  "0x0000000144BB5960",
+  "0x0000000144ECFC20",
+  "0x0000000144ED0B10",
+  "0x0000000144ED0FB0",
+  "0x0000000144ED11E0",
+  "0x0000000144ED1390",
+  "0x0000000144ED1430",
+  "0x0000000144ED17E0",
+  "0x0000000144ED1860",
+  "0x0000000144ED18C0",
+  "0x0000000144ED1980",
+  "0x0000000144ED19C0",
+  "0x00000001456E0CB0"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21",
+ "cl": "19.28.29924"
+}

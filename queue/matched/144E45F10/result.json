@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E45F10",
+ "problems": [],
+ "source_sha256": "a02ea554ae2932f880589da34b80ccc52b9f4217d564930f615f2dd03d24f1f1",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411F39F0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::connection::v1::EchoRequest::forward+0x27: bgs::protocol::connection::v1::EchoRequest::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b89a338",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411F39F0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::connection::v1::EchoRequest::forward+0x27: bgs::protocol::connection::v1::EchoRequest::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b89a338"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000144A39080",
+  "0x0000000144E45F10",
+  "0x0000000144E4E760",
+  "0x0000000144E4E7C0",
+  "0x0000000144E4EB50",
+  "0x0000000144E4EBA0",
+  "0x0000000144E4ECE0",
+  "0x0000000144E4ED30",
+  "0x0000000144E4EF60",
+  "0x0000000144E50930"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21",
+ "cl": "19.28.29924"
+}

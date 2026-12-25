@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E8E910",
+ "problems": [],
+ "source_sha256": "7b068998f0bd0fce1aadb0a843ff4f0e89485234c234a4712baa91839ffec3a4",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x14120EF70",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::StringFieldRestriction::exclude: ours is 39 bytes, the original is 46",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14120EF70: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::StringFieldRestriction::exclude: ours is 39 bytes, the original is 46"
+  }
+ ],
+ "functions_verified": [
+  "0x000000014162A000",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BE7040",
+  "0x0000000143C22540",
+  "0x0000000143C22BA0",
+  "0x0000000143C235D0",
+  "0x0000000144E8E910",
+  "0x0000000144E95D10",
+  "0x0000000144E95DF0",
+  "0x0000000144E96610",
+  "0x0000000144E98370",
+  "0x0000000144E985D0"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21",
+ "cl": "19.28.29924"
+}

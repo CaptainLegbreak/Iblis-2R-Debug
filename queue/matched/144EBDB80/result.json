@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144EBDB80",
+ "problems": [],
+ "source_sha256": "476f72ac39bf638eeb4743c6ffd5bd7bfa3dd70f39a80e88fcbe736d14fdc54f",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x141222790",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "target: bgs::protocol::VoiceCredentials::Clear is marked 0x143bcd5e0 but the original uses 0x144ebdb80",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141222790: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: target: bgs::protocol::VoiceCredentials::Clear is marked 0x143bcd5e0 but the original uses 0x144ebdb80"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000144EBDB80",
+  "0x0000000144EBEE80",
+  "0x0000000144EBEED0",
+  "0x0000000144EBEF20",
+  "0x0000000144EBF020"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21",
+ "cl": "19.28.29924"
+}

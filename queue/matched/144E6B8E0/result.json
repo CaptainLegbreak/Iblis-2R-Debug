@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E6B8E0",
+ "target": "bgs::protocol::authentication::v2::client::LogonRecord::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC6620",
+  "0x0000000143BC6640",
+  "0x0000000143BC6850",
+  "0x0000000143BC68A0",
+  "0x0000000143BC6940",
+  "0x0000000143BC6970",
+  "0x0000000143BC6A10",
+  "0x0000000143BCD9C0",
+  "0x0000000144E6B8E0"
+ ],
+ "imports": {},
+ "source_sha256": "3ef38fcd89a29772fbc26d9755124c60bec1f4594b6f262884c5136fc8e6ebba",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:20:41",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21"
+}

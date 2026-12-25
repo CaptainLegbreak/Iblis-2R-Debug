@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001450CE8D0",
+ "target": "Service_1412953E0::~Service_1412953E0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001450CE8D0",
+  "0x0000000145104010"
+ ],
+ "imports": {},
+ "source_sha256": "4f06d2a749185577d6132d6c4e2008aa7df6f28c62b8c26e759bf4b2fba2fba2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 15:32:01",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "data ??_7Service_1412953E0@@6B@+0x8: Service_1412953E0::GetName has no address marker; the original uses 0x145110660. Declare it with a trailing \"// 0x0000000145110660\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1412953E0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: data ??_7Service_1412953E0@@6B@+0x8: Service_1412953E0::GetName has no address marker; the original uses 0x145110660. Declare it with a trailing \"// 0x0000000145110660\""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21"
+}

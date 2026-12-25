@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144EC2C30",
+ "problems": [],
+ "source_sha256": "7e2ae684d0e657f7c739527ad57ec45a75da8f8b2b56c67c479fed90c0e62e02",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1412256D0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "target: bgs::protocol::EmbedInfo::Clear is marked 0x143bcd5e0 but the original uses 0x144ec2c30",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1412256D0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: target: bgs::protocol::EmbedInfo::Clear is marked 0x143bcd5e0 but the original uses 0x144ec2c30"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000144EC0660",
+  "0x0000000144EC12E0",
+  "0x0000000144EC1DA0",
+  "0x0000000144EC2C30",
+  "0x0000000144EC5560",
+  "0x0000000144EC55B0",
+  "0x0000000144EC56A0",
+  "0x0000000144EC56F0",
+  "0x0000000144EC5740",
+  "0x0000000144EC5790",
+  "0x0000000144EC57E0",
+  "0x0000000144EC5830",
+  "0x0000000144EC5880",
+  "0x0000000144EC58D0",
+  "0x0000000144EC5F70",
+  "0x0000000144EC5F90",
+  "0x0000000144EC5FB0",
+  "0x0000000144EC5FD0"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21",
+ "cl": "19.28.29924"
+}

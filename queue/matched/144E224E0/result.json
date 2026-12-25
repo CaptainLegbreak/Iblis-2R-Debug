@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E224E0",
+ "problems": [],
+ "source_sha256": "db34ede7c5106b819c6cd7f6228dec67be15c656d89905320174a003a4dc7cf3",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411E0B90",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::channel::v2::VMemberStateAssignment::?$RepeatedPtrField::Clear+0xf: Clear is marked 0x143bcd5e0 but the original uses 0x144e25450",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411E0B90: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::channel::v2::VMemberStateAssignment::?$RepeatedPtrField::Clear+0xf: Clear is marked 0x143bcd5e0 but the original uses 0x144e25450"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000144E224E0",
+  "0x0000000144E25450",
+  "0x0000000144E25BA0",
+  "0x0000000144E25EA0",
+  "0x0000000144E25ED0",
+  "0x0000000144E26830",
+  "0x0000000144E26A10",
+  "0x0000000144E27270"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21",
+ "cl": "19.28.29924"
+}

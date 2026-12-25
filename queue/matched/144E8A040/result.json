@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E8A040",
+ "target": "bgs::protocol::FieldRestriction::clear_type",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144E8A040",
+  "0x0000000144E98490"
+ ],
+ "imports": {},
+ "source_sha256": "c1672f5d2cf25330ca599afdf20189368afd9d65bb1a1fe5da8a39f26ba20d8f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:35:41",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21"
+}

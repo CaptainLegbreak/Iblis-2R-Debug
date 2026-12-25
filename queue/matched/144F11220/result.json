@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144F11220",
+ "target": "sub_0000000144F11220",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144F11220"
+ ],
+ "imports": {},
+ "source_sha256": "b05f33874351fe0e7fdc619a066d7b968895aa2de4ae7cd4d17caee9b58f044e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 16:09:28",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Record_1412439B0::~Record_1412439B0+0x2b: Holder_1412439B0::~Holder_1412439B0 is marked 0x144f0abc0 but the original uses 0x144f0d350",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1412439B0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Record_1412439B0::~Record_1412439B0+0x2b: Holder_1412439B0::~Holder_1412439B0 is marked 0x144f0abc0 but the original uses 0x144f0d350"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21"
+}

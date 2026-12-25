@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E83440",
+ "target": "bgs::protocol::authentication::v2::client::LogonQueueUpdateNotification::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144E83440",
+  "0x0000000144E85B10",
+  "0x0000000144E85DA0",
+  "0x0000000144E85E70",
+  "0x0000000144E860A0",
+  "0x0000000144E862F0",
+  "0x0000000144E86390"
+ ],
+ "imports": {},
+ "source_sha256": "201d6fbca25f6aa59bb1af239bee4e490c9bce014e6880c0b86ae22ce62d0916",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:21:12",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21"
+}

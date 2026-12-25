@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E9BDB0",
+ "target": "bgs::protocol::channel::v1::Message::SerializeWithCachedSizesToArray",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BE7040",
+  "0x000000014494A050",
+  "0x000000014494C020",
+  "0x0000000144AA4B40",
+  "0x0000000144BBF5A0",
+  "0x0000000144E9BDB0",
+  "0x0000000144EA9100",
+  "0x0000000144EA9200",
+  "0x0000000144EABAF0"
+ ],
+ "imports": {},
+ "source_sha256": "309746b72fa799b34fc94f498d73f579df0a580513eab30aff2e22491678a111",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:28:12",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21"
+}

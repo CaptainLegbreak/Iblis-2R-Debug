@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E8DA10",
+ "target": "bgs::protocol::FloatFieldRestriction::ByteSize",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000144E8DA10",
+  "0x0000000144E92A20",
+  "0x0000000144E95D90",
+  "0x0000000144E96200",
+  "0x0000000144E96890",
+  "0x0000000144E982D0",
+  "0x0000000144E98550"
+ ],
+ "imports": {},
+ "source_sha256": "4d900e1a4baaca825579388c2195c4f721ba587547af324c2e23569d9d2e4da7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:21:41",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21"
+}

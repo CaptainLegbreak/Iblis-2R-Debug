@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144DDDCA0",
+ "target": "bgs::protocol::friends::v2::client::RevokeAllInvitationsRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144DDDCA0",
+  "0x0000000144DE8750",
+  "0x0000000144DE9020"
+ ],
+ "imports": {},
+ "source_sha256": "d62ea8dc761e8cad4d18e955287457034385e5ab733657719618e3ded2dc38d7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:39:35",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21"
+}

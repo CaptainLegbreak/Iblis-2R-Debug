@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E33CD0",
+ "problems": [],
+ "source_sha256": "02499499c01300e7c83e8a909cb9e834ff0c108a807c6a0756a11a199e64620b",
+ "build": "unit",
+ "contributor": "claude-cloud-l2",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411EB670",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud-l2",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Get: ours is 320 bytes, the original is 324",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411EB670: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Get: ours is 320 bytes, the original is 324"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BE7040",
+  "0x0000000144ADCB80",
+  "0x0000000144B0C8E0",
+  "0x0000000144E33CD0",
+  "0x0000000144E37E20",
+  "0x0000000144E37EA0",
+  "0x0000000144E381A0",
+  "0x0000000144E384E0",
+  "0x0000000144E38FA0",
+  "0x0000000144E39690",
+  "0x0000000144E396F0",
+  "0x0000000144E39C30",
+  "0x0000000144E39D00",
+  "0x0000000144E3B5A0"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21",
+ "cl": "19.28.29924"
+}

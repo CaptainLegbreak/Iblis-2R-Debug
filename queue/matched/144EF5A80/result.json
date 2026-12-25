@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144EF5A80",
+ "target": "bgs::protocol::SDKServiceOptions::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144EF5A80"
+ ],
+ "imports": {},
+ "source_sha256": "cac80028c9cb43584c3614d6b1bcca50a0be4bd11cb0af8bbd465d0ecf088363",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:17:04",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21"
+}

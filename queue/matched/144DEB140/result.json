@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144DEB140",
+ "target": "bgs::protocol::friends::v2::client::FriendRemovedNotification::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144DEB140",
+  "0x0000000144DF2A70",
+  "0x0000000144DF2DB0",
+  "0x0000000144DF3090",
+  "0x0000000144DF31C0",
+  "0x0000000144DF3380",
+  "0x0000000144DF3520"
+ ],
+ "imports": {},
+ "source_sha256": "2329c390524b176a9b7eac4c432a674cde45bbe9473d3ddc086f9a44c97d93b6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:36:01",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21"
+}

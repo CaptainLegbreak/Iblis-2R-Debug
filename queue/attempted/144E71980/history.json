@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "carry-over",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 22:18:30Z",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "bgs::protocol::authentication::v2::client::LogonRequest::logon_options+0x27: bgs::protocol::authentication::v2::client::LogonRequest::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b89a7f8",
+  "best": true,
+  "reason": "carried over from Iblis-2R 0x141202630: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::authentication::v2::client::LogonRequest::logon_options+0x27: bgs::protocol::authentication::v2::client::LogonRequest::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14"
+ },
+ {
+  "chat": "2d-9zy1",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-25 02:00:21",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

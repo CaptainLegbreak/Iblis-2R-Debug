@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144EFA110",
+ "target": "bgs::protocol::challenge::v1::ChallengeExternalResult::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144EFA110",
+  "0x0000000144EFB200",
+  "0x0000000144EFB340",
+  "0x0000000144EFB5F0",
+  "0x0000000144EFB610",
+  "0x0000000144EFB680",
+  "0x0000000144EFB6A0",
+  "0x0000000144EFB7A0",
+  "0x0000000144EFB7E0",
+  "0x0000000144EFBA30",
+  "0x0000000144EFBB00"
+ ],
+ "imports": {},
+ "source_sha256": "37e03cda945081307b7b7c22760e6b04a417845b7acf2fd9b0e849b93c649ee7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:16:57",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21"
+}

@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144DB8F90",
+ "target": "bgs::protocol::whisper::v1::SendWhisperResponse::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014498CAB0",
+  "0x0000000144DB8F90",
+  "0x0000000144DC17C0",
+  "0x0000000144DC19D0",
+  "0x0000000144DC1EB0"
+ ],
+ "imports": {},
+ "source_sha256": "f9d5978cb238556c8af4936457d1ee4b7bf26dd2312af0255d29239a5a23a6d1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:37:10",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:20"
+}

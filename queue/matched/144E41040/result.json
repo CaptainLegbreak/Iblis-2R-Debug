@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E41040",
+ "target": "bgs::protocol::connection::v1::ConnectionMeteringContentHandles::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144E41040",
+  "0x0000000144E4FA50",
+  "0x0000000144E508D0"
+ ],
+ "imports": {},
+ "source_sha256": "46fa806637293f44cc06a2bc45398a61957915707073b1abc47087292bf58666",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:31:25",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21"
+}

@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E27E40",
+ "target": "bgs::protocol::config::RPCMethodConfig::Swap",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404415F0",
+  "0x00000001404421C0",
+  "0x000000014068D9B0",
+  "0x000000014068D9C0",
+  "0x0000000140867AA0",
+  "0x0000000140867AD0",
+  "0x0000000143BCCB00",
+  "0x0000000143BCCB10",
+  "0x0000000143BCCCF0",
+  "0x0000000143BCCD60",
+  "0x0000000143BCDF50",
+  "0x0000000144E27E40"
+ ],
+ "imports": {},
+ "source_sha256": "9f11d54a60ed502f3d9acfd573fc3e454d14dbbdfa2d9c035f43ea8e6ba079ac",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:16:57",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21"
+}

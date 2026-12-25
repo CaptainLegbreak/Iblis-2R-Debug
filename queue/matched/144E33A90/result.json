@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E33A90",
+ "target": "bgs::protocol::Header::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000144CB02D0",
+  "0x0000000144E33A90",
+  "0x0000000144E39E30",
+  "0x0000000144E39E80",
+  "0x0000000144E3A100",
+  "0x0000000144E3A920"
+ ],
+ "imports": {},
+ "source_sha256": "00a1bd335d1b1d4efa690ac7714589128d769884dee9a2c1030be32f1b2be1d1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:31:30",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21"
+}

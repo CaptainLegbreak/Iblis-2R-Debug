@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144EA09D0",
+ "target": "bgs::protocol::channel::v1::ChannelState::SharedDtor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403357B0",
+  "0x0000000144EA09D0"
+ ],
+ "imports": {},
+ "source_sha256": "4874e3a1e0f3d098d9feb05542eb1ffdabff89607669d02cf9e098ce0b41466d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:34:34",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21"
+}

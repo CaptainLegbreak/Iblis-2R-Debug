@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144DAAE10",
+ "target": "bgs::protocol::notification::v2::client::SendNotificationOptions::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000144DAAE10",
+  "0x0000000144DAE3E0",
+  "0x0000000144DAE650",
+  "0x0000000144DAEA50"
+ ],
+ "imports": {},
+ "source_sha256": "77a1308667722dfb9d2bd3d58eda54ab4f7b7facc86bb33d465fd401d92a04bb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:38:03",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:20"
+}

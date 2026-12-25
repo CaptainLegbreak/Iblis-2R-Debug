@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E208A0",
+ "problems": [],
+ "source_sha256": "fd7c9bcbc9b9f8741f3c25baf7b006ab4d484b50b743012f957a89f0949bd956",
+ "build": "unit",
+ "contributor": "claude-cloud",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411DF8E0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::channel::v2::server::MemberAddedNotification::agent_id+0x27: bgs::protocol::channel::v2::server::MemberAddedNotification::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b89a090",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411DF8E0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::channel::v2::server::MemberAddedNotification::agent_id+0x27: bgs::protocol::channel::v2::server::MemberAddedNotification::default_instance_ is marked 0x14b89b6f0 but the original uses 0"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BE7040",
+  "0x0000000144944D80",
+  "0x0000000144A1F4A0",
+  "0x0000000144BB23D0",
+  "0x0000000144BB3E20",
+  "0x0000000144BB5050",
+  "0x0000000144E208A0",
+  "0x0000000144E26270",
+  "0x0000000144E265D0",
+  "0x0000000144E26740",
+  "0x0000000144E26920",
+  "0x0000000144E26AB0",
+  "0x0000000144E27640"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21",
+ "cl": "19.28.29924"
+}

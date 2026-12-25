@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144EC7370",
+ "target": "bgs::protocol::account::v2::Identity::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144EC7370",
+  "0x0000000144EC8070"
+ ],
+ "imports": {},
+ "source_sha256": "0fcdcb8bbf3a5e787b2d65f5b67033c5982887b9240c9f35f0e21ad5e6a773ec",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:19:37",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21"
+}

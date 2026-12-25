@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144DD5D90",
+ "target": "bgs::protocol::friends::v2::client::GetSentInvitationsRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001449FE8B0",
+  "0x00000001449FEA90",
+  "0x0000000144DD5D90",
+  "0x0000000144DE7BC0",
+  "0x0000000144DE7E40",
+  "0x0000000144DE8690",
+  "0x0000000144DE8F60"
+ ],
+ "imports": {},
+ "source_sha256": "74346c0fc4691cc63853e9deea37b10549b5f0a2d21764287980ffe1c636c40b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:15:26",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21"
+}

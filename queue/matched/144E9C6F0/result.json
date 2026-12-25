@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E9C6F0",
+ "problems": [],
+ "source_sha256": "98ebe4c0c0cc362f0b99117083b8db378afa579b0d23127c8293a7cd3806a3d9",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x141214270",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::channel::v1::ListChannelsOptions::Clear+0xdc: bgs::protocol::AttributeFilter::Clear is marked 0x143bcd5e0 but the original uses 0x144bbda00",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141214270: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::channel::v1::ListChannelsOptions::Clear+0xdc: bgs::protocol::AttributeFilter::Clear is marked 0x143bcd5e0 but the original uses 0x144bbda00"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000144948D80",
+  "0x000000014494C020",
+  "0x0000000144951150",
+  "0x0000000144AA3650",
+  "0x0000000144BBDA00",
+  "0x0000000144BBFA00",
+  "0x0000000144E9C6F0",
+  "0x0000000144EA9440",
+  "0x0000000144EA95D0",
+  "0x0000000144EA9940",
+  "0x0000000144EAA830"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21",
+ "cl": "19.28.29924"
+}

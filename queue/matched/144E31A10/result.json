@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E31A10",
+ "target": "bgs::protocol::ErrorInfo::ByteSize",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCDFA0",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BD40B0",
+  "0x0000000144E31A10",
+  "0x0000000144E38B90",
+  "0x0000000144E39FC0",
+  "0x0000000144E3A010",
+  "0x0000000144E3A240",
+  "0x0000000144E3A290",
+  "0x0000000144E3A360",
+  "0x0000000144E3A9C0",
+  "0x0000000144E3AB10",
+  "0x0000000144E3B5E0",
+  "0x0000000144E3B620"
+ ],
+ "imports": {},
+ "source_sha256": "36ca68f5d5fc5e3e9f97c587e3829ebc5ac234fb12d0494b880da5ab99d35abd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:17:28",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::ErrorInfo::object_address+0x27: bgs::protocol::ErrorInfo::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b89a1d8",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411E7AF0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::ErrorInfo::object_address+0x27: bgs::protocol::ErrorInfo::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b89a1d8"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21"
+}

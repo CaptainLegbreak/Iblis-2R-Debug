@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E713B0",
+ "problems": [],
+ "source_sha256": "87af078e747cb2bd2a65df83d699c9f8277270f533ace638c5030c81265d768b",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1412027E0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::authentication::v2::client::LogonRequest::logon_options+0x27: bgs::protocol::authentication::v2::client::LogonRequest::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b89a7f8",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1412027E0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::authentication::v2::client::LogonRequest::logon_options+0x27: bgs::protocol::authentication::v2::client::LogonRequest::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCDFA0",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BD40B0",
+  "0x0000000144E713B0",
+  "0x0000000144E748C0",
+  "0x0000000144E74CE0",
+  "0x0000000144E74D20",
+  "0x0000000144E74E10",
+  "0x0000000144E74E60",
+  "0x0000000144E74EB0",
+  "0x0000000144E74F50",
+  "0x0000000144E74FA0",
+  "0x0000000144E74FC0",
+  "0x0000000144E752E0",
+  "0x0000000144E75440",
+  "0x0000000144E754A0",
+  "0x00000001456DF160"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21",
+ "cl": "19.28.29924"
+}

@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144EF5580",
+ "problems": [],
+ "source_sha256": "5a1cf9e36984d9903a94c7db26c563e7b94175a67fbf0a3f72df450815a9523a",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x141239EB0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "target: bgs::protocol::SDKServiceOptions::Clear is marked 0x143bcd5e0 but the original uses 0x144ef5580",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141239EB0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: target: bgs::protocol::SDKServiceOptions::Clear is marked 0x143bcd5e0 but the original uses 0x144ef5580"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000144EF5580",
+  "0x0000000144EF6D60"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:00:21",
+ "cl": "19.28.29924"
+}
