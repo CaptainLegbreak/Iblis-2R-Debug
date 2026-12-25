@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E1E600",
+ "target": "SKILLS_SrvDo017_ChargedBolt_BoltSentry",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E1E600",
+  "0x0000000140E24770",
+  "0x0000000140E24970"
+ ],
+ "imports": {},
+ "source_sha256": "a473788fda5c47dbc977acc17d29fa694aa84585532f08f265aeb379d4a42da8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:51:07",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
