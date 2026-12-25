@@ -96,7 +96,32 @@ class Flow:
                         if z and c.op == 'call' and len(c.a) > 1 and c.a[1] is l and c.a[0].op == 'fn': hit = (j, p, z, c); break
                     if hit: break
                 if hit or not (s.it[j].k == 'S' and (s.it[j].n.op == 'zero' or s.it[j].n.op == '=' and s.it[j].n.a[1].op == 'ao')): break
-            if not hit: continue
+            if not hit:   # the other arguments are worked out first: values put away, and copies that are handed on by reference
+                W = {}
+                for j in range(k, min(k + 16, len(s.it))):
+                    y = s.it[j]
+                    if y.n is None or j > k and y.a in tg: break
+                    q = next(((p, z, c) for p in walk(y.n) if p.op == 'call' for z, c in enumerate(p.a) if z and c.op == 'call' and len(c.a) > 1 and c.a[1] is l and c.a[0].op == 'fn'), None)
+                    if q is not None: hit = (j,) + q; break
+                    w = slot_of(y.n.a[0]) if y.k == 'S' and y.n.op == '=' else None
+                    if w is None or w in W or len(s.stores.get(w, [])) != 1 or w in s.addrs and w in s.loads: break
+                    W[w] = y.n.a[1]
+                if not hit or not W: continue
+                j, p, z, c = hit; got = set()
+                def put(n, top):
+                    for i, w in enumerate(n.a):
+                        if top and i < 2: continue
+                        v_ = slot_of(w); a_ = w.a[0].d if w.op == 'ao' and w.a[0].op == 'sl' else None
+                        if v_ in W and len(s.loads.get(v_, [])) == 1 and w.op == 'ld' and v_ not in s.addrs:
+                            n.a[i] = W[v_]; got.add(v_)
+                            if W[v_].op == 'ld' and W[v_].sz == 8: n.a[i] = N('valcopy', 8, [N('ao', 8, [W[v_].a[0]]) if W[v_].a[0].op in ('sl', 'g') else W[v_].a[0]], 8); n.a[i].u = True   # a struct of 8 bytes
+                        elif top and a_ in W and a_ not in s.loads and sum(1 for it in s.it if it.n is not None for r in walk(it.n) if r.op == 'sl' and r.d == a_) == 2: n.a[i] = N('ref', 8, [W[a_]]); got.add(a_)
+                        elif w.op not in ('sl',): put(w, False)
+                C_ = N(c.op, c.sz, list(c.a), c.d); put(C_, True)
+                if got != set(W): continue
+                c = C_; del s.it[k:j]; j = k
+                for w in W: s.rd.slots.pop(w, None); s.rd.lea.discard(w)
+                hit = (j, p, z, c)
             j, p, z, c = hit; A = c.a[2:]
             for q, w in enumerate(A):   # an empty object handed to the constructor
                 e = slot_of(w)
