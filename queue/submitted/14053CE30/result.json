@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014053CE30",
+ "target": "GFX_HitTestUnitGfx",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014053CE30"
+ ],
+ "imports": {},
+ "source_sha256": "3f88a61bcbcbbc1c887717c397c85be3e77dbd1d5e0fdf3f434efe060fabfb9e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:17:49",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

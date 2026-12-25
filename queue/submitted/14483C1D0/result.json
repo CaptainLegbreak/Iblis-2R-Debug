@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014483C1D0",
+ "target": "LocaleChanged",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014483C1D0"
+ ],
+ "imports": {},
+ "source_sha256": "2e18a4bbffc6e5dd9330b4423be312382d831742ae42fea2d0e966a27777e23c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:17:58",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
