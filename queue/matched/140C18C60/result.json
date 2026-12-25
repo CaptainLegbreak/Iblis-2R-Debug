@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C18C60",
+ "target": "MONSTERMODE_ApplyStatRegen",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C18C60"
+ ],
+ "imports": {},
+ "source_sha256": "12e12f95621aa00becff314b25193ddc3628ec2a44004a110dd0521594e5bf34",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 14:08:17",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 14:09:30"
+}

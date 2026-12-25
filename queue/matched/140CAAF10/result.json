@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CAAF10",
+ "target": "MONSTERUNIQUE_ExecuteUModModeStartCallbacks",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CAAF10"
+ ],
+ "imports": {},
+ "source_sha256": "25088e13be8fc7102155d7592316d3e0cc922d777101bcb8be1e5b54380ab45d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 14:08:00",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 14:09:30"
+}

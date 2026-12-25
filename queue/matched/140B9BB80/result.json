@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B9BB80",
+ "target": "GAME_DeleteInactiveItems",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B9BB80"
+ ],
+ "imports": {},
+ "source_sha256": "3c60caab72b74579cf71a0170386b7624f8f8d07f55a6e0336ed1beae72e3119",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 05:58:23",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 14:09:30"
+}
