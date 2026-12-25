@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014089F2E0",
+ "target": "sub_000000014089F2E0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014089F2E0",
+  "0x00000001408A0E50",
+  "0x00000001408A0E90"
+ ],
+ "imports": {},
+ "source_sha256": "0c60cb6dad3064c4661bf7511e5c7c613db513438f3621bdafae8d30b1b4ceed",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 23:51:38",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 03:28:41Z",
+   "released": "2026-12-25 03:41:13Z",
+   "reason": "compile error remains: assert macro needs ptSkill, ver and DataTablesGetNumStates; not rewritten further in this batch.",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp(155): error C2065: 'ptSkill': undeclared identifier"
+  }
+ ]
+}
