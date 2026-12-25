@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406E8AE0",
+ "target": "_Make_iterator",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140678240",
+  "0x0000000140681070",
+  "0x00000001406818F0",
+  "0x00000001406D6140",
+  "0x00000001406E2690",
+  "0x00000001406E2750",
+  "0x00000001406E8AE0"
+ ],
+ "imports": {},
+ "source_sha256": "1df374d2cb014e57ae3e3470b0d541394dcaab835c8af3ba8f479a009d2e9fe3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:02:30",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
