@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001448C5690",
+ "target": "SetChannelAttributes",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001448C5690"
+ ],
+ "imports": {},
+ "source_sha256": "8bd76c4812fb35a481f5418e9db8db4d740c71d1b0f52eff0a9e03b9f4438f7f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:01:44",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

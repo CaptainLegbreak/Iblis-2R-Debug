@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B41FD0",
+ "target": "DRLGPRESET_MovePresetUnitsToRoom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B41FD0",
+  "0x0000000140B4A5D0",
+  "0x0000000140B4A710"
+ ],
+ "imports": {},
+ "source_sha256": "07989d15c399634cf5025a528d7a8a5f3cfea697c3daaca29bb386979eb60850",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:56:59",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

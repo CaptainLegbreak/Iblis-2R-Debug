@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C90F40",
+ "target": "LEVEL_UpdateQueuedUnitsInAllActs",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C90F40",
+  "0x0000000140C93640"
+ ],
+ "imports": {},
+ "source_sha256": "6481f32dab41738bacac4e3dc19eca70f48d5bb23419c3fc3d0dec8661c97c89",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:09:44",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

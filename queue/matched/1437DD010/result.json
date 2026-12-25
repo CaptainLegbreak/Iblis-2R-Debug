@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001437DD010",
+ "target": "SStrVPrintf",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437DD010",
+  "0x00000001437E11C0",
+  "0x00000001437E1580",
+  "0x00000001437E1B80"
+ ],
+ "imports": {},
+ "source_sha256": "3a305f9e0aa6a9b63ce9a21801e2093b26eba761c862c9267b0e2a4d6c69c87f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 07:29:56",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404FA190",
+ "target": "Handle_SCMD_SERVERVER",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404FA190"
+ ],
+ "imports": {},
+ "source_sha256": "6d4fba172f14aa80fc09c1670c51e15153083cecb2d6daa165ce6c1cc375ad52",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:12:56",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

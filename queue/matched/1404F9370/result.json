@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404F9370",
+ "target": "Handle_SCMD_CREATEMISSILE",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404F9370",
+  "0x0000000140505E10"
+ ],
+ "imports": {},
+ "source_sha256": "b2b950256c20c11f8bb914246c6ae1e302d1c09c9d35f711b6f80657e2cdaa98",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:12:56",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414C43C0",
+ "target": "sub_00000001414C43C0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001414C43C0"
+ ],
+ "imports": {},
+ "source_sha256": "5c06bfdc3a60b046b73bb848f4794c9a3630f4d1abed4f2dfd4027a212d7d42c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 07:57:11",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 11:58:55",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\1414C43C0\\candidate.cpp(32): error C2440: 'initializing': cannot convert from 'void *' to 'D2Element *'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 12:16:23",
+   "compiles": 6,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\1414C43C0\\candidate.cpp(32): error C2440: 'initializing': cannot convert from 'void *' to 'D2Element *'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

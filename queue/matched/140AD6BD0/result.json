@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AD6BD0",
+ "target": "PATH_TraceSegment",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140AD6BD0",
+  "0x0000000140ADA640"
+ ],
+ "imports": {},
+ "source_sha256": "3b384e85fbb09fb40af408c9dd75c356513ca80d2e02409d052e51348088e99b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:12:50",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410AB3A0",
+ "target": "UpdateSpecialTiles",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001410AB3A0"
+ ],
+ "imports": {},
+ "source_sha256": "a506403ff042c2f425b50ceae8f6f316711aaa317455ed2f872d7d5a8dd732e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 15:13:17",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

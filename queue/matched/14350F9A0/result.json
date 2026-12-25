@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014350F9A0",
+ "target": "SCompCompress",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014350F9A0",
+  "0x0000000143512600",
+  "0x0000000143513A00",
+  "0x0000000143513C50",
+  "0x0000000143513C90"
+ ],
+ "imports": {},
+ "source_sha256": "f48a13348c86c9d1a5ccf930f51358a3b818d75a74129019c0f4a6104496e29d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 07:57:08",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

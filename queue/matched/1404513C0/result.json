@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404513C0",
+ "target": "AutomapFadeAllOpacity",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404513C0",
+  "0x0000000145B5E690"
+ ],
+ "imports": {},
+ "source_sha256": "4ea3d70cca333a09cb7f39410d622777c57d219d9460f4823d0473a448976fa0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 07:57:16",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}
