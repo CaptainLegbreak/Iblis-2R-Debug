@@ -459,14 +459,14 @@ class AttackerState : public ::google::protobuf::Message {
   inline void clear_attacker_type();
   static const int kAttackerTypeFieldNumber = 6;
   inline ::Blizzard::Telemetry::Fenway::Client::AttackerState_AttackerType attacker_type() const;
-  inline void set_attacker_type(::Blizzard::Telemetry::Fenway::Client::AttackerState_AttackerType value);
+  void set_attacker_type(::Blizzard::Telemetry::Fenway::Client::AttackerState_AttackerType value);
 
   // optional .Blizzard.Telemetry.Fenway.Client.AttackerState.ChampionBonus champion_bonus = 7;
   inline bool has_champion_bonus() const;
   inline void clear_champion_bonus();
   static const int kChampionBonusFieldNumber = 7;
   inline ::Blizzard::Telemetry::Fenway::Client::AttackerState_ChampionBonus champion_bonus() const;
-  inline void set_champion_bonus(::Blizzard::Telemetry::Fenway::Client::AttackerState_ChampionBonus value);
+  void set_champion_bonus(::Blizzard::Telemetry::Fenway::Client::AttackerState_ChampionBonus value);
 
   // optional .Blizzard.Telemetry.Fenway.Client.UniqueBonusState unique_bonuses = 8;
   inline bool has_unique_bonuses() const;
@@ -1070,6 +1070,7 @@ inline ::Blizzard::Telemetry::Fenway::Client::AttackerState_AttackerType Attacke
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.AttackerState.attacker_type)
   return static_cast< ::Blizzard::Telemetry::Fenway::Client::AttackerState_AttackerType >(attacker_type_);
 }
+#ifndef IBLIS_KEPT_AttackerState_set_attacker_type
 inline void AttackerState::set_attacker_type(::Blizzard::Telemetry::Fenway::Client::AttackerState_AttackerType value) {
 #line 1075 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\protobuf\\D2Proto\\common_attacker_state.pb.h"
   assert(::Blizzard::Telemetry::Fenway::Client::AttackerState_AttackerType_IsValid(value));
@@ -1077,6 +1078,7 @@ inline void AttackerState::set_attacker_type(::Blizzard::Telemetry::Fenway::Clie
   attacker_type_ = value;
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.AttackerState.attacker_type)
 }
+#endif
 
 // optional .Blizzard.Telemetry.Fenway.Client.AttackerState.ChampionBonus champion_bonus = 7;
 inline bool AttackerState::has_champion_bonus() const {
@@ -1096,6 +1098,7 @@ inline ::Blizzard::Telemetry::Fenway::Client::AttackerState_ChampionBonus Attack
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.AttackerState.champion_bonus)
   return static_cast< ::Blizzard::Telemetry::Fenway::Client::AttackerState_ChampionBonus >(champion_bonus_);
 }
+#ifndef IBLIS_KEPT_AttackerState_set_champion_bonus
 inline void AttackerState::set_champion_bonus(::Blizzard::Telemetry::Fenway::Client::AttackerState_ChampionBonus value) {
 #line 1100 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\protobuf\\D2Proto\\common_attacker_state.pb.h"
   assert(::Blizzard::Telemetry::Fenway::Client::AttackerState_ChampionBonus_IsValid(value));
@@ -1103,6 +1106,7 @@ inline void AttackerState::set_champion_bonus(::Blizzard::Telemetry::Fenway::Cli
   champion_bonus_ = value;
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.AttackerState.champion_bonus)
 }
+#endif
 
 // optional .Blizzard.Telemetry.Fenway.Client.UniqueBonusState unique_bonuses = 8;
 inline bool AttackerState::has_unique_bonuses() const {

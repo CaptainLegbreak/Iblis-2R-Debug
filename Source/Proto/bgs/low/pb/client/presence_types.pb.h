@@ -460,7 +460,7 @@ class FieldOperation : public ::google::protobuf::Message {
   inline void clear_operation();
   static const int kOperationFieldNumber = 2;
   inline ::bgs::protocol::presence::v1::FieldOperation_OperationType operation() const;
-  inline void set_operation(::bgs::protocol::presence::v1::FieldOperation_OperationType value);
+  void set_operation(::bgs::protocol::presence::v1::FieldOperation_OperationType value);
 
   // @@protoc_insertion_point(class_scope:bgs.protocol.presence.v1.FieldOperation)
  private:
@@ -1018,6 +1018,7 @@ inline ::bgs::protocol::presence::v1::FieldOperation_OperationType FieldOperatio
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.FieldOperation.operation)
   return static_cast< ::bgs::protocol::presence::v1::FieldOperation_OperationType >(operation_);
 }
+#ifndef IBLIS_KEPT_FieldOperation_set_operation
 inline void FieldOperation::set_operation(::bgs::protocol::presence::v1::FieldOperation_OperationType value) {
 #line 1021 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\presence_types.pb.h"
   assert(::bgs::protocol::presence::v1::FieldOperation_OperationType_IsValid(value));
@@ -1025,6 +1026,7 @@ inline void FieldOperation::set_operation(::bgs::protocol::presence::v1::FieldOp
   operation_ = value;
   // @@protoc_insertion_point(field_set:bgs.protocol.presence.v1.FieldOperation.operation)
 }
+#endif
 
 // -------------------------------------------------------------------
 

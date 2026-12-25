@@ -265,7 +265,7 @@ class ConnectRequest : public ::google::protobuf::Message {
   inline void clear_metering_level();
   static const int kMeteringLevelFieldNumber = 4;
   inline ::bgs::protocol::connection::v1::MeteringLevel metering_level() const;
-  inline void set_metering_level(::bgs::protocol::connection::v1::MeteringLevel value);
+  void set_metering_level(::bgs::protocol::connection::v1::MeteringLevel value);
 
   // optional .bgs.protocol.connection.v1.ClientSdkVersionInfo client_sdk_info = 5;
   inline bool has_client_sdk_info() const;
@@ -1635,6 +1635,7 @@ inline ::bgs::protocol::connection::v1::MeteringLevel ConnectRequest::metering_l
   // @@protoc_insertion_point(field_get:bgs.protocol.connection.v1.ConnectRequest.metering_level)
   return static_cast< ::bgs::protocol::connection::v1::MeteringLevel >(metering_level_);
 }
+#ifndef IBLIS_KEPT_ConnectRequest_set_metering_level
 inline void ConnectRequest::set_metering_level(::bgs::protocol::connection::v1::MeteringLevel value) {
 #line 1634 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\connection_service.pb.h"
   assert(::bgs::protocol::connection::v1::MeteringLevel_IsValid(value));
@@ -1642,6 +1643,7 @@ inline void ConnectRequest::set_metering_level(::bgs::protocol::connection::v1::
   metering_level_ = value;
   // @@protoc_insertion_point(field_set:bgs.protocol.connection.v1.ConnectRequest.metering_level)
 }
+#endif
 
 // optional .bgs.protocol.connection.v1.ClientSdkVersionInfo client_sdk_info = 5;
 inline bool ConnectRequest::has_client_sdk_info() const {

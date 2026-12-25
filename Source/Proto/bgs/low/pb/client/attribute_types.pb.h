@@ -134,7 +134,7 @@ class Variant : public ::google::protobuf::Message {
   inline bool has_float_value() const;
   inline void clear_float_value();
   static const int kFloatValueFieldNumber = 4;
-  inline double float_value() const;
+  double float_value() const;
   inline void set_float_value(double value);
 
   // optional string string_value = 5;
@@ -525,10 +525,12 @@ inline void Variant::clear_float_value() {
   float_value_ = 0;
   clear_has_float_value();
 }
+#ifndef IBLIS_KEPT_Variant_float_value
 inline double Variant::float_value() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.Variant.float_value)
   return float_value_;
 }
+#endif
 inline void Variant::set_float_value(double value) {
   set_has_float_value();
   float_value_ = value;

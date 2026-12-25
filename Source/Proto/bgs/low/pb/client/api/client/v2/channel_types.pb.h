@@ -1627,7 +1627,7 @@ class Channel : public ::google::protobuf::Message {
   inline bool has_public_channel_state() const;
   inline void clear_public_channel_state();
   static const int kPublicChannelStateFieldNumber = 110;
-  inline const ::bgs::protocol::channel::v2::PublicChannelState& public_channel_state() const;
+  const ::bgs::protocol::channel::v2::PublicChannelState& public_channel_state() const;
   ::bgs::protocol::channel::v2::PublicChannelState* mutable_public_channel_state();   // 0x0000000144BB8050
   inline ::bgs::protocol::channel::v2::PublicChannelState* release_public_channel_state();
   inline void set_allocated_public_channel_state(::bgs::protocol::channel::v2::PublicChannelState* public_channel_state);
@@ -1792,10 +1792,10 @@ class ChannelDescription : public ::google::protobuf::Message {
   inline void set_member_count(::google::protobuf::uint32 value);
 
   // optional .bgs.protocol.channel.v2.PublicChannelState public_channel_state = 110;
-  inline bool has_public_channel_state() const;
+  bool has_public_channel_state() const;
   inline void clear_public_channel_state();
   static const int kPublicChannelStateFieldNumber = 110;
-  inline const ::bgs::protocol::channel::v2::PublicChannelState& public_channel_state() const;
+  const ::bgs::protocol::channel::v2::PublicChannelState& public_channel_state() const;
   ::bgs::protocol::channel::v2::PublicChannelState* mutable_public_channel_state();   // 0x0000000144BB8100
   inline ::bgs::protocol::channel::v2::PublicChannelState* release_public_channel_state();
   inline void set_allocated_public_channel_state(::bgs::protocol::channel::v2::PublicChannelState* public_channel_state);
@@ -4785,10 +4785,12 @@ inline void Channel::clear_public_channel_state() {
     clear_has_state_type();
   }
 }
+#ifndef IBLIS_KEPT_Channel_public_channel_state
 inline const ::bgs::protocol::channel::v2::PublicChannelState& Channel::public_channel_state() const {
   return has_public_channel_state() ? *state_type_.public_channel_state_
                       : ::bgs::protocol::channel::v2::PublicChannelState::default_instance();
 }
+#endif
 #ifndef IBLIS_KEPT_Channel_public_channel_state
 inline ::bgs::protocol::channel::v2::PublicChannelState* Channel::mutable_public_channel_state() {
   if (!has_public_channel_state()) {
@@ -5075,9 +5077,11 @@ inline void ChannelDescription::set_member_count(::google::protobuf::uint32 valu
 }
 
 // optional .bgs.protocol.channel.v2.PublicChannelState public_channel_state = 110;
+#ifndef IBLIS_KEPT_ChannelDescription_has_public_channel_state
 inline bool ChannelDescription::has_public_channel_state() const {
   return state_type_case() == kPublicChannelState;
 }
+#endif
 inline void ChannelDescription::set_has_public_channel_state() {
   _oneof_case_[0] = kPublicChannelState;
 }
@@ -5087,10 +5091,12 @@ inline void ChannelDescription::clear_public_channel_state() {
     clear_has_state_type();
   }
 }
+#ifndef IBLIS_KEPT_ChannelDescription_public_channel_state
 inline const ::bgs::protocol::channel::v2::PublicChannelState& ChannelDescription::public_channel_state() const {
   return has_public_channel_state() ? *state_type_.public_channel_state_
                       : ::bgs::protocol::channel::v2::PublicChannelState::default_instance();
 }
+#endif
 #ifndef IBLIS_KEPT_ChannelDescription_public_channel_state
 inline ::bgs::protocol::channel::v2::PublicChannelState* ChannelDescription::mutable_public_channel_state() {
   if (!has_public_channel_state()) {

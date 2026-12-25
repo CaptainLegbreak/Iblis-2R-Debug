@@ -1219,7 +1219,7 @@ class SetPrivacyLevelRequest : public ::google::protobuf::Message {
   inline void clear_privacy_level();
   static const int kPrivacyLevelFieldNumber = 3;
   inline ::bgs::protocol::channel::v2::PrivacyLevel privacy_level() const;
-  inline void set_privacy_level(::bgs::protocol::channel::v2::PrivacyLevel value);
+  void set_privacy_level(::bgs::protocol::channel::v2::PrivacyLevel value);
 
   // @@protoc_insertion_point(class_scope:bgs.protocol.channel.v2.SetPrivacyLevelRequest)
  private:
@@ -1427,7 +1427,7 @@ class SetTypingIndicatorRequest : public ::google::protobuf::Message {
   inline void clear_action();
   static const int kActionFieldNumber = 3;
   inline ::bgs::protocol::TypingIndicator action() const;
-  inline void set_action(::bgs::protocol::TypingIndicator value);
+  void set_action(::bgs::protocol::TypingIndicator value);
 
   // @@protoc_insertion_point(class_scope:bgs.protocol.channel.v2.SetTypingIndicatorRequest)
  private:
@@ -5208,6 +5208,7 @@ inline ::bgs::protocol::channel::v2::PrivacyLevel SetPrivacyLevelRequest::privac
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.SetPrivacyLevelRequest.privacy_level)
   return static_cast< ::bgs::protocol::channel::v2::PrivacyLevel >(privacy_level_);
 }
+#ifndef IBLIS_KEPT_SetPrivacyLevelRequest_set_privacy_level
 inline void SetPrivacyLevelRequest::set_privacy_level(::bgs::protocol::channel::v2::PrivacyLevel value) {
 #line 5189 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\api\\client\\v2\\channel_service.pb.h"
   assert(::bgs::protocol::channel::v2::PrivacyLevel_IsValid(value));
@@ -5215,6 +5216,7 @@ inline void SetPrivacyLevelRequest::set_privacy_level(::bgs::protocol::channel::
   privacy_level_ = value;
   // @@protoc_insertion_point(field_set:bgs.protocol.channel.v2.SetPrivacyLevelRequest.privacy_level)
 }
+#endif
 
 // -------------------------------------------------------------------
 
@@ -5457,6 +5459,7 @@ inline ::bgs::protocol::TypingIndicator SetTypingIndicatorRequest::action() cons
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.SetTypingIndicatorRequest.action)
   return static_cast< ::bgs::protocol::TypingIndicator >(action_);
 }
+#ifndef IBLIS_KEPT_SetTypingIndicatorRequest_set_action
 inline void SetTypingIndicatorRequest::set_action(::bgs::protocol::TypingIndicator value) {
 #line 5427 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\api\\client\\v2\\channel_service.pb.h"
   assert(::bgs::protocol::TypingIndicator_IsValid(value));
@@ -5464,6 +5467,7 @@ inline void SetTypingIndicatorRequest::set_action(::bgs::protocol::TypingIndicat
   action_ = value;
   // @@protoc_insertion_point(field_set:bgs.protocol.channel.v2.SetTypingIndicatorRequest.action)
 }
+#endif
 
 // -------------------------------------------------------------------
 

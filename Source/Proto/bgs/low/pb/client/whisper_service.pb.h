@@ -548,7 +548,7 @@ class SetTypingIndicatorRequest : public ::google::protobuf::Message {
   inline void clear_action();
   static const int kActionFieldNumber = 3;
   inline ::bgs::protocol::TypingIndicator action() const;
-  inline void set_action(::bgs::protocol::TypingIndicator value);
+  void set_action(::bgs::protocol::TypingIndicator value);
 
   // @@protoc_insertion_point(class_scope:bgs.protocol.whisper.v1.SetTypingIndicatorRequest)
  private:
@@ -1334,6 +1334,7 @@ inline ::bgs::protocol::TypingIndicator SetTypingIndicatorRequest::action() cons
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.SetTypingIndicatorRequest.action)
   return static_cast< ::bgs::protocol::TypingIndicator >(action_);
 }
+#ifndef IBLIS_KEPT_SetTypingIndicatorRequest_set_action
 inline void SetTypingIndicatorRequest::set_action(::bgs::protocol::TypingIndicator value) {
 #line 1327 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\whisper_service.pb.h"
   assert(::bgs::protocol::TypingIndicator_IsValid(value));
@@ -1341,6 +1342,7 @@ inline void SetTypingIndicatorRequest::set_action(::bgs::protocol::TypingIndicat
   action_ = value;
   // @@protoc_insertion_point(field_set:bgs.protocol.whisper.v1.SetTypingIndicatorRequest.action)
 }
+#endif
 
 // -------------------------------------------------------------------
 

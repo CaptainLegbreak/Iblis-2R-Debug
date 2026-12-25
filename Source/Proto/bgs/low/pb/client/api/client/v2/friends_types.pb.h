@@ -150,14 +150,14 @@ class SendInvitationTarget : public ::google::protobuf::Message {
   inline void set_allocated_name(::google::protobuf::string* name);
 
   // optional uint64 account_id = 10;
-  inline bool has_account_id() const;
+  bool has_account_id() const;
   inline void clear_account_id();
   static const int kAccountIdFieldNumber = 10;
   inline ::google::protobuf::uint64 account_id() const;
   inline void set_account_id(::google::protobuf::uint64 value);
 
   // optional string email = 11;
-  inline bool has_email() const;
+  bool has_email() const;
   inline void clear_email();
   static const int kEmailFieldNumber = 11;
   inline const ::google::protobuf::string& email() const;
@@ -169,7 +169,7 @@ class SendInvitationTarget : public ::google::protobuf::Message {
   inline void set_allocated_email(::google::protobuf::string* email);
 
   // optional string battle_tag = 12;
-  inline bool has_battle_tag() const;
+  bool has_battle_tag() const;
   inline void clear_battle_tag();
   static const int kBattleTagFieldNumber = 12;
   inline const ::google::protobuf::string& battle_tag() const;
@@ -181,7 +181,7 @@ class SendInvitationTarget : public ::google::protobuf::Message {
   inline void set_allocated_battle_tag(::google::protobuf::string* battle_tag);
 
   // optional string phone_number = 13;
-  inline bool has_phone_number() const;
+  bool has_phone_number() const;
   inline void clear_phone_number();
   static const int kPhoneNumberFieldNumber = 13;
   inline const ::google::protobuf::string& phone_number() const;
@@ -1575,9 +1575,11 @@ inline void SendInvitationTarget::set_allocated_name(::google::protobuf::string*
 }
 
 // optional uint64 account_id = 10;
+#ifndef IBLIS_KEPT_SendInvitationTarget_has_account_id
 inline bool SendInvitationTarget::has_account_id() const {
   return type_case() == kAccountId;
 }
+#endif
 inline void SendInvitationTarget::set_has_account_id() {
   _oneof_case_[0] = kAccountId;
 }
@@ -1602,9 +1604,11 @@ inline void SendInvitationTarget::set_account_id(::google::protobuf::uint64 valu
 }
 
 // optional string email = 11;
+#ifndef IBLIS_KEPT_SendInvitationTarget_has_email
 inline bool SendInvitationTarget::has_email() const {
   return type_case() == kEmail;
 }
+#endif
 inline void SendInvitationTarget::set_has_email() {
   _oneof_case_[0] = kEmail;
 }
@@ -1672,9 +1676,11 @@ inline void SendInvitationTarget::set_allocated_email(::google::protobuf::string
 }
 
 // optional string battle_tag = 12;
+#ifndef IBLIS_KEPT_SendInvitationTarget_has_battle_tag
 inline bool SendInvitationTarget::has_battle_tag() const {
   return type_case() == kBattleTag;
 }
+#endif
 inline void SendInvitationTarget::set_has_battle_tag() {
   _oneof_case_[0] = kBattleTag;
 }
@@ -1744,9 +1750,11 @@ inline void SendInvitationTarget::set_allocated_battle_tag(::google::protobuf::s
 }
 
 // optional string phone_number = 13;
+#ifndef IBLIS_KEPT_SendInvitationTarget_has_phone_number
 inline bool SendInvitationTarget::has_phone_number() const {
   return type_case() == kPhoneNumber;
 }
+#endif
 inline void SendInvitationTarget::set_has_phone_number() {
   _oneof_case_[0] = kPhoneNumber;
 }
