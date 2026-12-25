@@ -432,7 +432,7 @@ class LogonResult : public ::google::protobuf::Message {
   inline void set_geoip_country(const ::google::protobuf::string& value);
   inline void set_geoip_country(const char* value);
   inline void set_geoip_country(const char* value, size_t size);
-  inline ::google::protobuf::string* mutable_geoip_country();
+  ::google::protobuf::string* mutable_geoip_country();
   inline ::google::protobuf::string* release_geoip_country();
   inline void set_allocated_geoip_country(::google::protobuf::string* geoip_country);
 
@@ -2409,6 +2409,7 @@ inline void LogonResult::set_geoip_country(const char* value, size_t size) {
   geoip_country_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.authentication.v1.LogonResult.geoip_country)
 }
+#ifndef IBLIS_KEPT_LogonResult_mutable_geoip_country
 inline ::google::protobuf::string* LogonResult::mutable_geoip_country() {
   set_has_geoip_country();
   if (geoip_country_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -2417,6 +2418,7 @@ inline ::google::protobuf::string* LogonResult::mutable_geoip_country() {
   // @@protoc_insertion_point(field_mutable:bgs.protocol.authentication.v1.LogonResult.geoip_country)
   return geoip_country_;
 }
+#endif
 inline ::google::protobuf::string* LogonResult::release_geoip_country() {
   clear_has_geoip_country();
   if (geoip_country_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
