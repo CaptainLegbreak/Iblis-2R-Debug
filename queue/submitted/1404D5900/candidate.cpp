@@ -12,7 +12,7 @@ struct Static_1403D3CA0
     ~Static_1403D3CA0();   // 0x00000001403D4E00
     void* _unk0x00[1];
 };
-void* sub_000000014033DC20(void*);   // 0x000000014033DC20
+void* c_str(void*);   // 0x000000014033DC20
 int sub_0000000140367E00();   // 0x0000000140367E00
 void* sub_00000001404109E0(void*, void*, ...);   // 0x00000001404109E0
 unsigned short CmdTblGetCmd(int, int);   // 0x00000001404D4F60
@@ -56,5 +56,5 @@ void* sub_00000001404D5900(int nArg1, int nArg2, unsigned char nArg3)
             sub_00000001404109E0(&s_t149D603B0, (void*)"%s+%s", pLocal7, pLocal6);
         }
     }
-    return sub_000000014033DC20(&s_t149D603B0);
+    return c_str(&s_t149D603B0);
 }
