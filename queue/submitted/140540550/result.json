@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140540550",
+ "target": "GFX_LoadObjectGfx",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140540550",
+  "0x0000000140548150",
+  "0x0000000140549680"
+ ],
+ "imports": {},
+ "source_sha256": "ecf634f0bcb3dd0b5ed401f812baff185d25446a45d4d2dcf5d021b72ebf7a1f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 23:19:23",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

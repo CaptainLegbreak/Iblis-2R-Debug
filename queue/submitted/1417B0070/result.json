@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001417B0070",
+ "target": "UnitDefinition::PostDeserializationInitialize",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001417B0070",
+  "0x00000001417B8450",
+  "0x00000001417B85B0",
+  "0x00000001417BA4D0",
+  "0x00000001417BA960"
+ ],
+ "imports": {},
+ "source_sha256": "442db14e0de731ecf11b040613a1ac998e524b06f3f35c62be6448476d60d6df",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 23:19:29",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
