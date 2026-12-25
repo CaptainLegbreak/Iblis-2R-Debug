@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C7D790",
+ "target": "ClientSend_D2SRVSYS_ERROR",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C7D790"
+ ],
+ "imports": {},
+ "source_sha256": "ecd847ef34d8aa70d89f08f7b4ad1eb6a7bc62472a7573a6c989599e9d089029",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 04:14:08",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
