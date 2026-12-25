@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-25 20:16:38Z",
+  "released": "2026-12-25 22:11:12Z",
+  "reason": "the pet's main decision (AiPet.cpp): reads clearly, but it goes through about 25 blz::vector / std::function-like template helpers (140F0BA90 .. 140F0C180) with temporaries kept alive by a flag word at [rsp+50]. Declare those classes with constructor, destructor and copy at their own addresses. Its helpers AIPET_RateSkill 140F04050, AIPET_SearchCallback 140F027A0 and AIPET_MoveToTarget 140F00380 are matched and show the structs",
+  "compiles": 10,
+  "distance": 3145,
+  "last_problem": "sub_0000000140F05E70: ours is 3 bytes, the original is 2148",
+  "best": true
+ }
+]
