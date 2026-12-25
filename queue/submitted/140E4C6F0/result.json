@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E4C6F0",
+ "target": "SKILLS_SrvDo053_ApplyAreaDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E4C6F0"
+ ],
+ "imports": {},
+ "source_sha256": "3cc57a0543b0fefd425fdeb720cd5d8e64dfa52a165a416e71517456ed03a4a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 07:18:20",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": []
+}
