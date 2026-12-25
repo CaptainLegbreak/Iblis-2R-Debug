@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "2026-12-25 02:02:19Z",
+  "released": "2026-12-25 02:03:05Z",
+  "reason": "generated protobuf source: match.py --scratch was EQUAL, the final match or submit refused it; see the logged problem",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "Destroy+0x45: google::protobuf::internal::StringTypeHandlerBase::Delete has no address marker; the original uses 0x143bc4cc0. Declare it with a trailing \"// 0x0000000143bc4cc0\""
+ }
+]
