@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144DA1490",
+ "target": "bgs::protocol::notification::v1::Notification::InitAsDefaultInstance",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144DA1490"
+ ],
+ "imports": {},
+ "source_sha256": "0fc2f6a9e6997f570319009731e8a18a542747384fcf58a36888db9a39c5c288",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:36:53",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
