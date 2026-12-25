@@ -1,0 +1,73 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_14100C750;
+struct Object_14100C750_1;
+struct Object_14100C750_2;
+struct Object_14100C750_3;
+struct Object_14100C750_3
+{
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+};
+struct Object_14100C750_2
+{
+    void* p00;                              // 0x00
+    void* _unk0x08[1];
+    int n10;                                // 0x10
+    int n14;                                // 0x14
+};
+struct Object_14100C750_1
+{
+    void* _unk0x00[3];
+};
+struct Object_14100C750
+{
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+    float f08;                              // 0x08
+    float f0C;                              // 0x0C
+    int n10;                                // 0x10
+    float f14;                              // 0x14
+    float f18;                              // 0x18
+    float f1C;                              // 0x1C
+    float f20;                              // 0x20
+    int n24;                                // 0x24
+};
+
+extern void* g_000000014A96B5D0[];   // 0x000000014A96B5D0
+extern void* g_000000014A96B790[];   // 0x000000014A96B790
+void* sub_0000000140FFCEB0();   // 0x0000000140FFCEB0
+void* sub_0000000141008790(void*, void*, int);   // 0x0000000141008790
+void sub_0000000142EF65C0(void*, void*);   // 0x0000000142EF65C0
+void sub_0000000142EF6AD0(void*, int, void*, void*, int, int);   // 0x0000000142EF6AD0
+void sub_0000000142EF6F00(void*, void*);   // 0x0000000142EF6F00
+
+// 0x000000014100C750
+void sub_000000014100C750(float fArg1, float fArg2, float fArg3, float fArg4, int nArg5, int nArg6)
+{
+    Object_14100C750 tLocal1;
+    tLocal1.f00 = fArg1;
+    tLocal1.f04 = fArg2;
+    tLocal1.f08 = 0.5f;
+    tLocal1.f0C = 1.0f;
+    tLocal1.n10 = nArg5;
+    tLocal1.f14 = fArg3;
+    tLocal1.f18 = fArg4;
+    tLocal1.f1C = 0.5f;
+    tLocal1.f20 = 1.0f;
+    tLocal1.n24 = nArg5;
+    void* pLocal2 = sub_0000000140FFCEB0();
+    Object_14100C750_1 tLocal3;
+    Object_14100C750_2 tLocal4;
+    tLocal4 = *(Object_14100C750_2*)sub_0000000141008790(&tLocal3, &tLocal1, 40);
+    sub_0000000142EF6AD0(pLocal2, 0, g_000000014A96B790[1], tLocal4.p00, tLocal4.n10, tLocal4.n14);
+    sub_0000000142EF65C0(pLocal2, g_000000014A96B5D0[nArg6]);
+    Object_14100C750_3 tLocal5;
+    tLocal5.n0C = 0;
+    tLocal5.n04 = 1;
+    tLocal5.n00 = 2;
+    tLocal5.n08 = 0;
+    sub_0000000142EF6F00(pLocal2, &tLocal5);
+}
