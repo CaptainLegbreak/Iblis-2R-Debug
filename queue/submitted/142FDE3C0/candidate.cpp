@@ -1,0 +1,8 @@
+#include <xmmintrin.h>
+void* sub_0000000141CF0A30(void* p);   // 0x0000000141CF0A30
+__m128 sub_000000014187F1E0(void* p);   // 0x000000014187F1E0
+// 0x0000000142FDE3C0
+__m128 sub_0000000142FDE3C0(void* p)
+{
+    return sub_000000014187F1E0(sub_0000000141CF0A30(p));
+}
