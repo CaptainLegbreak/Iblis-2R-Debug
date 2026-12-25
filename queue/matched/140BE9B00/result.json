@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BE9B00",
+ "target": "sRestoreWeapon",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BE9B00",
+  "0x0000000140BEE8A0"
+ ],
+ "imports": {},
+ "source_sha256": "65f9ee9a3a6b61dc04279d059d1212218f565a88ce927bf47cae9d406849fd80",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:18:56",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 19:22:56"
+}
