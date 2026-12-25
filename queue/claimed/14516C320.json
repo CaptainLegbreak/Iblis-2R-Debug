@@ -1,0 +1,11 @@
+{
+ "va": "0x000000014516C320",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 21:46:06Z",
+ "batch": "2d-cx7a-20261225134606",
+ "size": 547,
+ "name": "sub_000000014516C320",
+ "file": "Source/BlizzardLibs/lib/NetworkClient/src/tcp_socket.cpp",
+ "via": "va"
+}
