@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001409EA270",
+ "chat": "2d-mr5v",
+ "contributor": "Mars",
+ "claimed": "2026-12-25 11:38:17Z",
+ "batch": "2d-mr5v-20261225113817",
+ "size": 76,
+ "name": "PATH_ComputeSquaredDistance",
+ "file": "Source/D2Common/Path/Path.cpp",
+ "via": "va"
+}
