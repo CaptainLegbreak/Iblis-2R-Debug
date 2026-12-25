@@ -12,7 +12,11 @@ struct Held_1412CCED0
 };
 
 // The tagged slot's inline destructor: destroys the held object (inline or on the heap), then resets the slot.
-void DestroyHeld(Tagged14005F1C0* pTagged);   // 0x0000000144F0ABF0
+void FreeBuffer(Tagged14005F1C0* pTagged);   // 0x0000000140335510
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
+void FreeBuffer_144F0ABF0(Tagged14005F1C0* pTagged);   // 0x0000000144F0ABF0
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 
 struct IAllocator_415AEB00
 {
@@ -21,8 +25,9 @@ struct IAllocator_415AEB00
     virtual void Slot2();
     virtual void Slot3();
     virtual void Free(void* pMemory);
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 };
-IAllocator_415AEB00* sub_00000001436E8960();   // 0x00000001436E8960
+IAllocator_415AEB00* FOG_GetAllocator();   // 0x00000001436E8960
 
 // A repeated field's storage: freed through the engine allocator unless the capacity is negative (borrowed storage).
 struct Repeated_1412CCED0
@@ -31,9 +36,12 @@ struct Repeated_1412CCED0
     long long nSize;           // 0x08
     long long nCapacity;       // 0x10
 };
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 
 // The repeated field's inline destructor.
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 void DestroyRepeated(Repeated_1412CCED0* pRepeated);   // 0x0000000144F0ABC0
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 
 struct Object_1412CCED0
 {
@@ -57,12 +65,11 @@ struct Object_1412CCED0
 // 0x0000000144F0AC20
 void sub_0000000144F0AC20(Object_1412CCED0* pThis)
 {
-    DestroyHeld(&pThis->tTaggedF8);
-    DestroyHeld(&pThis->tTaggedD0);
-    DestroyHeld(&pThis->tTaggedA8);
-    DestroyHeld(&pThis->tTagged80);
-    DestroyHeld(&pThis->tTagged58);
-    DestroyHeld(&pThis->tTagged30);
+    FreeBuffer(&pThis->tTaggedF8);
+    FreeBuffer(&pThis->tTaggedD0);
+    FreeBuffer(&pThis->tTaggedA8);
+    FreeBuffer(&pThis->tTagged80);
+    FreeBuffer(&pThis->tTagged58);
+    FreeBuffer_144F0ABF0(&pThis->tTagged30);
     DestroyRepeated(&pThis->tRepeated08);
 }
-
