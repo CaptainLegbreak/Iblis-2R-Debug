@@ -25,6 +25,8 @@ Add to this file when something new explains more than one function. One lesson,
 
 ## Calls and types
 
+- Two copies of a class returned by value (`rep movsb` twice, then its address stored): C++14's `X t = f(); const X& r = t;` or, in C++17, `const X& r = f();`.
+- Two equal jumps in a row to the same place outside an `if`: `if (!Check()) { goto Next; }`, a plain `goto` in braces. The second is the end of the block.
 - **Every argument of a call stored in the frame first**, the last one too, before any register is loaded: the unit is C++17 (`// iblis: std:c++17`). In C++14 the argument
   evaluated last goes straight to its register. Write the calls nested, as in the source; named locals never give this order.
 - `f(x).nMember` where `f` returns a class by value: a copy (`rep movsb`) before the member is read means that the class has default member initializers (`int n04 = 0;`)
