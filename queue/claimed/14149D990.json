@@ -1,0 +1,11 @@
+{
+ "va": "0x000000014149D990",
+ "chat": "2d-8osc",
+ "contributor": "8osc",
+ "claimed": "2026-12-25 09:07:19Z",
+ "batch": "2d-8osc-20261225010719",
+ "size": 659,
+ "name": "D2PhysicsManager::KickEarlySimulationJobs",
+ "file": "Source/D2Physics/D2Physics.cpp",
+ "via": "va"
+}
