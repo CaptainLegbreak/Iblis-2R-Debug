@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001409D4120",
  "target": "SKILLS_RefreshSkill",
  "problems": [],
@@ -18,5 +18,7 @@
  "contributor": "Mars",
  "chat": "2d-mr5v",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:56:58"
 }
