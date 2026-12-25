@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001435B89F0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 10:15:35Z",
+ "batch": "2d-cx7a-20261225021535",
+ "size": 1075,
+ "name": "sub_00000001435B89F0",
+ "file": "Source/Packages/tact/src/async_state/async_batch_make_resident_state.cpp",
+ "via": "va"
+}
