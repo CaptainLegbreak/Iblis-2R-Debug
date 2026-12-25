@@ -1,16 +1,12 @@
 // iblis: std:c++17
-// bgs::protocol::account::v1::GetGameSessionInfoResponse::MergePartialFromCodedStream, as protoc wrote it in account_service.pb.cc
-// (Source/Proto/README.md; drafted by tools/protogen.py).
-// The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_READ
-#define IBLIS_POP_LIMIT __forceinline
-#define IBLIS_KEPT_GetGameSessionInfoResponse_session_info
-#define IBLIS_MSG_SIZE __forceinline
-#define IBLIS_MSG_TOARRAY __forceinline
-#define IBLIS_MSG_READ __forceinline
+// bgs::protocol::account::v1::GetGameSessionInfoResponse::MergePartialFromCodedStream, as protoc wrote it in account_service.pb.cc (Source/Proto/README.md).
+#define IBLIS_PLAIN
+#include "google/protobuf/stubs/common.h"
 #include "bgs/low/pb/client/account_service.pb.h"
+#include <algorithm>
 #include "google/protobuf/generated_ltcg.h"
-#include "bgs/low/pb/client/account_service.ltcg.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_message_reflection.h"
 
 // 0x0000000144D049A0
 bool bgs::protocol::account::v1::GetGameSessionInfoResponse::MergePartialFromCodedStream(

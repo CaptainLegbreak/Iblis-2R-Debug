@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144CFDDE0",
+ "target": "bgs::protocol::account::v1::GetAccountStateRequest::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144CFDDE0"
+ ],
+ "imports": {},
+ "source_sha256": "58ee9ab1fffb51b06ac78762becd7066f5e0ff813cd710c4f24e80d48ef70d09",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:12:23",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
