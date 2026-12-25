@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D8CA10",
+ "target": "MONSTERPLACE_PopulateRoom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D8CA10"
+ ],
+ "imports": {},
+ "source_sha256": "fb3e50201bab7dfb075a8b80685a2e1af4a214ae7bee999f98043e10ead741b7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 14:20:45",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

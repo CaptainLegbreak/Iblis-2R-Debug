@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C179E0",
+ "target": "MonsterGetTreasureClassIndex",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C179E0",
+  "0x0000000140C1D7E0",
+  "0x0000000140C1D9A0"
+ ],
+ "imports": {},
+ "source_sha256": "5ecf0851d4a5846ffff3a7659bc363cfde0a0d9ffe0a550328ff9fda6e0dc3a9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 14:20:16",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

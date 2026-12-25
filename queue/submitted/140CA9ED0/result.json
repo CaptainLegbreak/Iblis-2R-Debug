@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CA9ED0",
+ "target": "MONSTERUNIQUE_ExecuteUModMissileCallbacks",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CA9ED0"
+ ],
+ "imports": {},
+ "source_sha256": "c2957aee6842bfa5bfc6d7af9c93cc046104e6b55f64f23a860fcc8c2e791f39",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 14:20:08",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CB1AE0",
+ "target": "MONSTERUNIQUE_AddMinionMissileDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CB1AE0"
+ ],
+ "imports": {},
+ "source_sha256": "090437fc5fd897b8b24bbf424ece9cdfb24a5968ff641ea6f51ba4e877dc8dfc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 14:20:34",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

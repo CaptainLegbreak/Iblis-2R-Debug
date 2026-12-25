@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CA9870",
+ "target": "MONSTERUNIQUE_MakeUnique",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CA9870",
+  "0x0000000140CBCB10"
+ ],
+ "imports": {},
+ "source_sha256": "75a549c23574b4564413df0fa734ee2026d739df18e21a67e9d2d247802c01cd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 14:20:31",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

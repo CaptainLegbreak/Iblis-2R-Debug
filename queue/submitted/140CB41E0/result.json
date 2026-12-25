@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CB41E0",
+ "target": "MONSTERUNIQUE_ExecuteUModCallbacks",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CB41E0",
+  "0x0000000140CBAAF0",
+  "0x0000000140CBAC80",
+  "0x0000000140CBC6A0",
+  "0x0000000140CBCE60"
+ ],
+ "imports": {},
+ "source_sha256": "23abdcb1d39a0403b00e219a0f981197452df8365eef0820218670d2d8656ac0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 14:20:41",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
