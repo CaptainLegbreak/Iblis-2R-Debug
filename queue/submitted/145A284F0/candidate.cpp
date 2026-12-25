@@ -10,6 +10,11 @@
 #include "google/protobuf/io/coded_stream_ltcg.h"
 #include "google/protobuf/wire_format_ltcg.h"
 
+int UInt64Size_Wrapped(::google::protobuf::uint64 value);   // 0x0000000143BF7DE0
+
+int BytesSize_Wrapped(const ::google::protobuf::string& value);   // 0x0000000143BCDF00
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
+
 class Object_14149D310 : public ::google::protobuf::MessageLite
 {
 public:
@@ -57,28 +62,28 @@ int Object_14149D310::ByteSize() const
     // optional bytes field1 = 1;
     if (has_field1()) {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::BytesSize(
+        BytesSize_Wrapped(
           this->field1());
     }
 
     // optional bytes field2 = 2;
     if (has_field2()) {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::BytesSize(
+        BytesSize_Wrapped(
           this->field2());
     }
 
     // optional bytes field3 = 3;
     if (has_field3()) {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::BytesSize(
+        BytesSize_Wrapped(
           this->field3());
     }
 
     // optional bytes field4 = 4;
     if (has_field4()) {
       total_size += 2 +
-        ::google::protobuf::internal::WireFormatLite::BytesSize(
+        BytesSize_Wrapped(
           this->field4());
     }
 
@@ -99,7 +104,7 @@ int Object_14149D310::ByteSize() const
     // optional bytes field7 = 7;
     if (has_field7()) {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::BytesSize(
+        BytesSize_Wrapped(
           this->field7());
     }
 
@@ -115,7 +120,7 @@ int Object_14149D310::ByteSize() const
     // optional uint64 field9 = 9;
     if (has_field9()) {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+        UInt64Size_Wrapped(
           this->field9());
     }
 
