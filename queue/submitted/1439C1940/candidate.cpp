@@ -1,0 +1,21 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+extern float g_000000014B0E7C74;   // 0x000000014B0E7C74
+extern float g_000000014B0E7C78;   // 0x000000014B0E7C78
+extern float g_000000014B0E7C7C;   // 0x000000014B0E7C7C
+extern float g_000000014B0E7C80;   // 0x000000014B0E7C80
+extern float g_000000014B0E7C84;   // 0x000000014B0E7C84
+extern float g_000000014B0E7C88;   // 0x000000014B0E7C88
+extern float g_000000014B0E7C8C;   // 0x000000014B0E7C8C
+
+// 0x00000001439C1940
+void sub_00000001439C1940(float fArg1, float fArg2, float fArg3, float fArg4)
+{
+    g_000000014B0E7C74 = fArg1;
+    g_000000014B0E7C78 = fArg2;
+    g_000000014B0E7C7C = fArg3;
+    g_000000014B0E7C80 = fArg4;
+    g_000000014B0E7C84 = g_000000014B0E7C74 + g_000000014B0E7C7C;
+    g_000000014B0E7C88 = g_000000014B0E7C78 + g_000000014B0E7C84;
+    g_000000014B0E7C8C = fArg3 / fArg4;
+}
