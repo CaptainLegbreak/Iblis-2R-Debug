@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142C9EB00",
+ "target": "~Owner_1407E4300",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142C9EB00"
+ ],
+ "imports": {},
+ "source_sha256": "83dfb3cfe1476752f340b0c1f80d4413552040eabe5ff2637bf6afb01b607277",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 16:24:20",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-lane12",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Map_1407E4300::~Map_1407E4300+0xf: sub_000000014011F900 has no address marker; the original uses 0x142c9c3d0. Declare it with a trailing \"// 0x0000000142c9c3d0\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1407E4300: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Map_1407E4300::~Map_1407E4300+0xf: sub_000000014011F900 has no address marker; the original uses 0x142c9c3d0. Declare it with a trailing \"// 0x0000000142c9c3d0\""
+  }
+ ]
+}
