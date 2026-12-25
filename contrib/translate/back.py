@@ -95,8 +95,12 @@ class Writer:
             for n in walk(it.n) if it.n is not None else ():
                 if n.op != 'call' or n.a[0].op != 'fn': continue
                 T = s.info['sizes'](n.a[0].d)
+                try: P = s.info['proto'](n.a[0].d)[2] or ()
+                except Bail: P = ()
                 for q, x in enumerate(n.a[1:]):
                     while x.op in ('first', 'tmp') and x.a: x = x.a[0]
+                    m = re.fullmatch(r'([\w ]+?)\s*\(&\)\[(\w+)\]', P[q]) if q < len(P) else None   # `char(&)[10]` says it all
+                    if m and x.op == 'ao' and x.a[0].op == 'sl' and tsize(m[1]): C.setdefault(x.a[0].d, collections.Counter())[int(m[2], 0) * tsize(m[1])] += 100
                     if x.op == 'ao' and x.a[0].op == 'sl' and str(q) in T:
                         t = T[str(q)]; k = sum(t.values()); c = C.setdefault(x.a[0].d, collections.Counter())
                         for z, w in t.items(): c[int(z)] += w / k
@@ -128,7 +132,7 @@ class Writer:
                 I = [x for x in S if o <= x.o < o + P*m]; S = sorted([x for x in S if x not in I] + [frame.Slot(o, 0, sum(x.uses for x in I), True, P*m, 0)])
             r = frame.solve(S, top, rd.cookie is not None); H = s.hints(rd) if s.opt.get('sizes', 1) else {}
             if H and r:   # what other functions handed the same callees
-                S2 = [x._replace(big=H[x.o]) if not x.big and not x.step and x.addr and x.o in H and H[x.o] >= x.z and x.o % min(8, frame.low(x.o)) == 0 else x for x in S]; r2 = frame.solve(S2, top, rd.cookie is not None) if S2 != S else None
+                S2 = [x._replace(big=H[x.o]) if not x.big and not x.step and x.addr and x.o in H and H[x.o] >= x.z and not any(y.big and x.o < y.o < x.o + H[x.o] for y in S) else x for x in S]; r2 = frame.solve(S2, top, rd.cookie is not None) if S2 != S else None
                 if r2 and r2[0] <= r[0] + 2.5: r = r2
             if r:
                 s.guarded = set()
@@ -394,6 +398,7 @@ class Writer:
                 for (r, z, f), a, b_ in zip(F, N, T_):
                     if r == d and z == sz and k == P: return '%s[%s].%s' % (s.full(key), s.idx(i), a), b_, None
                 raise Bail('table used in parts')
+            if k == sz and disp: s.arrt[key] = T; return '%s[%s %s %d]' % (s.full(key), s.idx(i), '-' if disp < 0 else '+', abs(disp) // k), T, None
             if k == sz: s.arrt[key] = T; return '%s[%s]' % (s.full(key), s.idx(i)), T, None
             return '*(%s*)((char*)&%s[0] + %s)' % (T, s.full(key), s.ex(x, 'long long' if isp(s.ty(x)) else None, 12)), T, None
         L = lambda z: [w.q for w in walk(z) if w.op in ('ld', 'call')]

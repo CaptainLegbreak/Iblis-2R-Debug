@@ -16,6 +16,7 @@ def neg(c):
 def walk(n):
     yield n
     for x in n.a: yield from walk(x)
+RANGE_CHECK = 0x3A41F50    # __report_rangecheckfailure
 DELETE_ARRAY = 0x37D56D0   # operator delete[]
 def slot_of(n): return n.a[0].d if n.op == 'ld' and n.a[0].op == 'sl' else None
 
@@ -107,6 +108,24 @@ class Flow:
             p.a[z] = N('byval', 8, [N('fnref', 8, d=c.a[0].d)] + A, T); p.a[z].u = True
             s.it[k].a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.count(); k -= 1
         s.index()
+    def guards(s):
+        """`a[i] = 0` in a local array of char is checked by the compiler: `if (i >= sizeof(a)) __report_rangecheckfailure();`"""
+        k = 0; A = []
+        while k + 4 < len(s.it):
+            x, c, j, d, y = s.it[k:k+5]; k += 1
+            if [z.k for z in (x, c, j, d)] != ['S', 'C', 'J', 'S'] or x.n.op != '=' or d.n.op != 'do' or d.n.a[0].op != 'call' or d.n.a[0].a[0].op != 'fn' or d.n.a[0].a[0].d != RANGE_CHECK: continue
+            v = slot_of(x.n.a[0]); l = c.n.a[0] if c.n.op == 'cmp' else None
+            if v is None or l is None or slot_of(l) != v or c.n.a[1].op != 'c' or c.t != d.a or j.t != y.a: continue
+            w = [z for z in walk(y.n) if z.op == 'at' and len(z.a) == 2 and z.a[0].op == 'sl' and slot_of(z.a[1]) == v and z.d[0] == 1] if y.n is not None else []
+            if len(w) != 1: raise Bail('range check of something else')
+            w[0].a[1] = x.n.a[1]; o = w[0].a[0].d + w[0].d[1]; s.rd.big[o] = max(s.rd.big.get(o, 0), c.n.a[1].d)
+            A.append((o, c.n.a[1].d)); y.a = x.a; k -= 1; del s.it[k:k+4]; s.rd.slots.pop(v, None)
+        for y in s.it if A else ():   # `a[n - 3]` starts three before the array
+            for z in walk(y.n) if y.n is not None else ():
+                if z.op != 'at' or len(z.a) != 2 or z.a[0].op != 'sl' or any(o <= z.a[0].d < o + n for o, n in A): continue
+                w = min((o - z.a[0].d, o) for o, n in A if o > z.a[0].d) if any(o > z.a[0].d for o, n in A) else None
+                if w and w[0] <= 32 and all(h == 'index' for _, h in s.rd.all.get(z.a[0].d, ())):
+                    s.rd.all.pop(z.a[0].d, None); s.rd.slots.pop(z.a[0].d, None); s.rd.step.pop(z.a[0].d, None); z.d = (z.d[0], z.d[1] - w[0]); z.a[0] = N('sl', 8, d=w[1])
     def throws(s):
         """throw X(...): the object is made in a slot of its own and handed to the runtime"""
         k = 1
@@ -635,7 +654,7 @@ class Flow:
     def run(s):
         if len(s.it) > 2 and s.it[-1].k == 'R' and s.it[-1].t is None and s.it[-1].n is not None and s.it[-1].n.op == 'c' and s.it[-1].n.d == 0 and s.it[-2].k == 'S' and s.it[-2].n.op == 'do' and s.it[-2].n.a[0].op == 'call' and s.it[-2].n.a[0].a[0].op == 'fn' and s.it[-2].n.a[0].a[0].d in s.rd.P.wassert and any(x.k == 'R' and x.t is not None for x in s.it):
             s.it[-2].n.d = 'zero'; s.it[-2].e = s.it[-1].e; del s.it[-1]   # assert() of a C file: `x || (_wassert(...), 0)`
-        s.index(); s.throws(); s.ilists(); s.byvals(); s.valcopies(); s.aggs(); s.bases(); s.statics(); s.asserts(); s.ternaries(); s.reassert()
+        s.guards(); s.index(); s.throws(); s.ilists(); s.byvals(); s.valcopies(); s.aggs(); s.bases(); s.statics(); s.asserts(); s.ternaries(); s.reassert()
         s.force = set(); s.folds('callee')
         s.count()
         for x in s.it:   # `new T[n]` and `delete[] p` keep the pointer in a slot of their own
