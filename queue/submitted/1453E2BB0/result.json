@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453E2BB0",
+ "target": "classic::protocol::v1::d2r_connection::OfflineCookies::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453E2BB0",
+  "0x00000001453F9130",
+  "0x00000001453FB1F0"
+ ],
+ "imports": {},
+ "source_sha256": "4269c0de10a3328b859c8b6bf87da853ca826c6b02a7e3421727afb0698bffc7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:35:17",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
