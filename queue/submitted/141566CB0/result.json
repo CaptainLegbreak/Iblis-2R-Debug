@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141566CB0",
+ "target": "D2SoundSampleResume",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141566CB0",
+  "0x0000000141577DA0"
+ ],
+ "imports": {},
+ "source_sha256": "b3892007739dbf41657004144f4824d83e1c1fff704e3c34f7272b9c5aaf07f1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:37:46",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
