@@ -28,6 +28,11 @@ Add to this file when something new explains more than one function. One lesson,
 - `movzx eax, al` after a call: the function returns `bool` or an `unsigned char`. No `movzx` before `test eax, eax`: it returns `int`.
 - A file name and a line number passed to an ordinary function: a macro over `UnitGetClassIdEx(h, __FILE__, __LINE__)`. Put the `#line` in front.
 - A virtual call that stores the function's address in the frame first is C++17 (`// iblis: std:c++17`); one that ends in `call [rax + n]` is C++14.
+- **UI messages** (`sub_0000000140355A80`, two copies of 0x88 bytes each): `Message("PanelManager"_id, "ClosePanel"_id).To("Overlay")->Broadcast()`.
+  `0x14035B680` is the literal's operator (text, length) and gives the 0x88 byte class back by value; the caller copies it once more because
+  `Message` has a destructor (C++17). Arguments evaluated from the left mean braces: `Message m{"A"_id, "B"_id};`.
+- Two ints stored at an address that is 4 but not 8 aligned and loaded as eight bytes are a temporary, `Point{9, 0}`, passed by value; a named
+  local would be 8 aligned.
 - **A constant index waiting in the frame** (`mov eax, 1` / `imul rax, rax, 3` / `mov [tmp], rax`, a call, `mov rcx, [tmp]`) is not a local. It is
   `f(...)->ip[3]` written directly among the arguments of a call with many arguments, in a C++17 unit; C++14 doesn't save it. The dwords stored
   before the call (`player`, the four address bytes) are the compiler's own copies too. This is the whole `PlrMsg.cpp` `LogWritePrefixedLine`
@@ -67,6 +72,9 @@ Add to this file when something new explains more than one function. One lesson,
 - An assert with a message calls the second reporter (`D2_ReportAssertMessage`); the brief prints the message.
   Its record holds the message as it is written in the source, quotes included, and several copies of the reporter exist: use the one the lambda calls
   (0x1415BA670 has a macro to copy).
+- **An assert used as a condition**: `int3`, then `xor eax, eax` / `test eax, eax` / `je`. The program writes `if (BC_VERIFY(panel)) ...` or
+  `if (!BC_VERIFY(panel)) return;`: the macro is an expression, `((expr) || (Report(&site) && (__debugbreak(), 0)))`. `je` after the zero: the
+  body follows; `jne`: it is negated. The statement form (`(void)`) ends at `int3`.
 
 ## Libraries and the runtime
 
