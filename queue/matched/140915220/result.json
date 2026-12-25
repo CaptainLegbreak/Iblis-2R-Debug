@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140915220",
+ "target": "StatListAddStat",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140915220"
+ ],
+ "imports": {},
+ "source_sha256": "a38af914a32abb51aa9569c7d628d3d3be7e6d516b2d9404486da837c1b677d3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 20:05:17",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:12:45"
+}

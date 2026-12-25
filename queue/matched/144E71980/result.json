@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E71980",
+ "target": "SerializeWithCachedSizesToArray",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144E71980"
+ ],
+ "imports": {},
+ "source_sha256": "30ad2fbcad0880483a4a8f31ee1f0b5273fe09e9c2d2b1c08243f6b0609ef4fc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 20:04:22",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::authentication::v2::client::LogonRequest::logon_options+0x27: bgs::protocol::authentication::v2::client::LogonRequest::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b89a7f8",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141202630: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::authentication::v2::client::LogonRequest::logon_options+0x27: bgs::protocol::authentication::v2::client::LogonRequest::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14"
+  },
+  {
+   "chat": "2d-9zy1",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-25 02:00:21",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:12:45"
+}

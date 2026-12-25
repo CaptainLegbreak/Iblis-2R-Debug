@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142F9BB40",
+ "target": "sub_0000000142F9BB40",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142F9BB40"
+ ],
+ "imports": {},
+ "source_sha256": "b32672cb6bd5779e8c0417b2882660d26fb97edbd141134605aa75f242274d58",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 20:07:45",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Z:\\home\\claude\\iblis-dbg\\Source\\Include\\entt\\entity\\registry.hpp(129): error C2352: 'entt::type_seq<Component0_1408EFB90,void>::value': illegal call of non-static member function Z:\\home\\claude\\iblis-dbg\\Source\\Include\\entt\\entity\\registry.hpp(129): error C2737: 'index': const object must be initial",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1408EFB90: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Z:\\home\\claude\\iblis-dbg\\Source\\Include\\entt\\entity\\registry.hpp(129): error C2352: 'entt::type_seq<Component0_1408EFB90,void>::value': illegal call of non-static member function Z:\\home\\claude\\iblis-"
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 02:49:19Z",
+   "released": "2026-12-25 03:05:52Z",
+   "reason": "helper type_seq::value marker flip between 0x14107f6d0 and 0x141413b10; tried all components unmarked, all marked at the target address, and one component marked; two marker tries used; target body equal.",
+   "compiles": 8,
+   "distance": null,
+   "last_problem": "assure+0xa: UExcluded4_1408EFB90::?$type_seq::value is marked 0x14107f6d0 but the original uses 0x141413b10"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:12:45"
+}
