@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E9BCF0",
+ "target": "bgs::protocol::channel::v1::Message::SerializeWithCachedSizes",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BE7040",
+  "0x000000014494A050",
+  "0x000000014494C020",
+  "0x0000000144AA4B40",
+  "0x0000000144BBF5A0",
+  "0x0000000144E9BCF0",
+  "0x0000000144EA9100",
+  "0x0000000144EA9200",
+  "0x0000000144EABAF0"
+ ],
+ "imports": {},
+ "source_sha256": "f962e01f30ba9dfb1302a81e6a04e0f4ce6f669a8be386bf530983f36c467505",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 18:05:23",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

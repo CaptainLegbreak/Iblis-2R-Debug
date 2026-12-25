@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E96DB0",
+ "target": "bgs::protocol::RepeatedFieldRestriction::mutable_float_",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144E96160",
+  "0x0000000144E96DB0",
+  "0x0000000144E97AB0",
+  "0x0000000144E984B0"
+ ],
+ "imports": {},
+ "source_sha256": "b65291c161d2d569b8c91745ebb42d7ad9e57196ec1827bdc33d77aa53236ba7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 18:05:27",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
