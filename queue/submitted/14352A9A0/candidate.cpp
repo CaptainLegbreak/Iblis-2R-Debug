@@ -56,7 +56,7 @@ unsigned char sub_000000014352D120(void**, Object_14352D120_1*);   // 0x00000001
 void sub_000000014352DE90(void*, void*);   // 0x000000014352DE90
 void* sub_000000014352E870(void*, void*, int);   // 0x000000014352E870
 void* sub_000000014352E980(void*, void*, int);   // 0x000000014352E980
-void* sub_000000014352EA00(void*, void*, int, void*, void*, void*, void*);   // 0x000000014352EA00
+void* sub_000000014352EA00(void*, void*, int, void**, void**, void**, void**);   // 0x000000014352EA00
 void sub_000000014352FB70(void*, void*);   // 0x000000014352FB70
 void* sub_000000014352FEB0(void*, void*);   // 0x000000014352FEB0
 void sub_00000001435308C0(void*);   // 0x00000001435308C0
@@ -76,8 +76,8 @@ void* sub_000000014352A9A0(Object_14352A9A0_3* pArg1, Object_14352A9A0_2* pArg2)
         pArg2 = (Object_14352A9A0_2*)(&nLocal5);
     }
     Object_14352A9A0_4* pLocal6 = (Object_14352A9A0_4*)sub_000000014352E870(sub_0000000143537330(), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\instance.cpp", 126);
-    Object_14352A9A0 tLocal7;
     Object_14352A9A0_1 tLocal8;
+    Object_14352A9A0 tLocal7;
     sub_000000014352FB70(&tLocal7, sub_000000014352FEB0(&tLocal8, &pLocal6));
     pArg2->n00 = (E8)sub_000000014352D120((void**)pLocal6, (Object_14352D120_1*)pArg1);
     if (pArg2->n00 != E8())
@@ -100,7 +100,7 @@ void* sub_000000014352A9A0(Object_14352A9A0_3* pArg1, Object_14352A9A0_2* pArg2)
     }
     else
     {
-        pLocal6->pA00 = sub_000000014352EA00(sub_0000000143537330(), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\instance.cpp", 151, &((Object_14352A9A0_5*)(&pArg1->p110))->n00, &pArg1->n118, &pArg1->n120, &pArg1->n128);
+        pLocal6->pA00 = sub_000000014352EA00(sub_0000000143537330(), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\instance.cpp", 151, (void**)(&((Object_14352A9A0_5*)(&pArg1->p110))->n00), (void**)(&pArg1->n118), (void**)(&pArg1->n120), (void**)(&pArg1->n128));
     }
     switch (pArg1->n00)
     {
