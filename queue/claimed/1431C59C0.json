@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001431C59C0",
+ "chat": "2d-mr5v",
+ "contributor": "Mars",
+ "claimed": "2026-12-25 15:15:58Z",
+ "batch": "2d-mr5v-20261225151558",
+ "size": 185,
+ "name": "PopcornUberBatchKey::Prepare",
+ "file": "Source/D2Render/popcorn_uber.cpp",
+ "via": "va"
+}

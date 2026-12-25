@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000143115070",
+ "chat": "2d-mr5v",
+ "contributor": "Mars",
+ "claimed": "2026-12-25 15:15:58Z",
+ "batch": "2d-mr5v-20261225151558",
+ "size": 111,
+ "name": "GlobalAttenuationRenderPass::Render",
+ "file": "Source/D2Render/global_attenuation_pass.cpp",
+ "via": "va"
+}
