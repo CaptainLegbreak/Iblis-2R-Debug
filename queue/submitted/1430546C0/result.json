@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001430546C0",
+ "target": "std::_Copy_unchecked",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001430546C0"
+ ],
+ "imports": {},
+ "source_sha256": "d27faf63f1dedc4a1b859cd766678fdf9e4a0cb9806e5157ffdda67d80b85d14",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 10:29:12",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
