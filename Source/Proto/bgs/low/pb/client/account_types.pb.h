@@ -1401,7 +1401,7 @@ class SubscriberReference : public ::google::protobuf::Message {
   inline void clear_entity_id();
   static const int kEntityIdFieldNumber = 2;
   inline const ::bgs::protocol::EntityId& entity_id() const;
-  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x0000000144CE3360
+  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x0000000144B8B190
   inline ::bgs::protocol::EntityId* release_entity_id();
   inline void set_allocated_entity_id(::bgs::protocol::EntityId* entity_id);
 
