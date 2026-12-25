@@ -65,7 +65,7 @@ class Writer:
                 b = target(T[j])
                 if b is None or b[0] < R[-1][0] + R[-1][1] or b[0] - R[-1][0] - R[-1][1] >= 8 or not only(b[0]) or len(U.get(b[0], ())) != 1: break
                 R.append(b); j += 1
-            if len(R) > 2 and all(b[0] == a[0] + i * a[1] and b[1:] == a[1:] for i, b in enumerate(R)) and all(x[1].a[1].op in ('c', 'fc') for x in T[k:k + len(R)]) and (len(R) * a[1] >= 8 or s.rd.cookie is not None):   # `unsigned char aBytes[8] = { 137, 80, ... };`
+            if len(R) > 2 and all(b[0] == a[0] + i * a[1] and b[1:] == a[1:] for i, b in enumerate(R)) and all(x[1].a[1].op in ('c', 'fc') for x in T[k:k + len(R)]) and (len(R) * a[1] >= 8 or s.rd.cookie is not None) and not any(z == a[1] for z, _ in U.get(a[0] + len(R) * a[1], ())):   # `unsigned char aBytes[8] = { 137, 80, ... };`
                 t = {1: 'unsigned char', 2: 'unsigned short', 4: 'float' if a[2] else 'int', 8: 'double' if a[2] else 'long long'}[a[1]]
                 s.txt[a[0]] = (len(R) * a[1], '{ %s }' % ', '.join(s.ex(x[1].a[1], t, 1) for x in T[k:k + len(R)])); s.txtt[a[0]] = t; s.tabat[id(T[k][1])] = a[0]; s.tabskip |= {id(x[1]) for x in T[k + 1:k + len(R)]}; k += len(R); continue
             O = [(o - a[0], z, f) for o, z, f in R]; best = None

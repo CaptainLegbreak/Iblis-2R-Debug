@@ -399,7 +399,7 @@ class Flow:
                 if y.k == 'C' and y.t in (x.d, x.e, s.after(q)): c = x.n.a[0]; x.n.a[0] = N('&&', 1, [neg(y.n), c]) if y.t == x.d else N('||', 1, [y.n, c]); x.a = y.a; del s.it[q-1]; q -= 1; continue
                 if y.k == 'S' and y.n.op == '=':
                     v = slot_of(y.n.a[0])
-                    if v is not None and v not in s.addrs and len(s.loads.get(v, [])) == len(s.stores.get(v, [])) == 1 and any(w is s.loads[v][0] for w in walk(x.n)):
+                    if v is not None and not any(slot_of(it.n.a[1].a[0] if it.n.a[1].op == 'first' else it.n.a[1]) is not None for it in s.it if it.k == 'S' and it.n.op == '=' and slot_of(it.n.a[0]) == v) and v not in s.addrs and len(s.loads.get(v, [])) == len(s.stores.get(v, [])) == 1 and any(w is s.loads[v][0] for w in walk(x.n)):
                         s.subst(x.n, s.loads[v][0], y.n.a[1]); x.a = y.a; del s.it[q-1]; s.rd.slots.pop(v, None); q -= 1; continue
             q += 1
         s.index(); s.count()
@@ -717,10 +717,14 @@ class Flow:
                 if z.op != 'call': continue
                 for w in z.a[1:]:
                     v = slot_of(w.a[0]) if w.op == 'first' else None
-                    if v is not None and v not in s.addrs and len(s.loads.get(v, [])) == len(s.stores.get(v, [])) == 1 and any(u.op == 'call' and u.q < w.a[0].q for y in z.a[1:] if y is not w for u in walk(y)): s.force.add(v)
+                    if v is not None and not any(slot_of(it.n.a[1].a[0] if it.n.a[1].op == 'first' else it.n.a[1]) is not None for it in s.it if it.k == 'S' and it.n.op == '=' and slot_of(it.n.a[0]) == v) and v not in s.addrs and len(s.loads.get(v, [])) == len(s.stores.get(v, [])) == 1 and any(u.op == 'call' and u.q < w.a[0].q for y in z.a[1:] if y is not w for u in walk(y)): s.force.add(v)
         if s.force: s.folds('force')
         if s.rd.held: s.chains(); s.force = set(s.rd.held); s.folds('force')
-        s.early()
+        s.early(); s.count()
+        for k in range(len(s.it) - 1):   # `f(a, b ? c : d)`: a is put away while the other is chosen, which a variable of its own would be once more
+            x, y = s.it[k], s.it[k+1]; v = slot_of(x.n.a[0]) if x.k == 'S' and x.n.op == '=' else None
+            if v is None or y.n is None or v in s.addrs or len(s.loads.get(v, [])) != 1 or len(s.stores.get(v, [])) != 1: continue
+            if any(z.op == 'call' and any(w is s.loads[v][0] and any(u.op in ('?', 'b2i') for q in z.a[1:i] for u in walk(q)) for i, w in enumerate(z.a) if i) for z in walk(y.n)): s.rd.spill.add(x.e)
         if s.rd.spill: s.folds('spill'); s.ternaries()
         if s.rd.twice and s.opt.get('twice', 1): s.folds('twice')
         s.virtuals()
