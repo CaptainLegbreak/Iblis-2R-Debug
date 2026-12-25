@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143341710",
+ "target": "Allocate",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143341710"
+ ],
+ "imports": {},
+ "source_sha256": "71d5f472ff43b3f0fc755d52d6fd9002abb0b61bc9ac47c34d5787a906318432",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:08:50",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
