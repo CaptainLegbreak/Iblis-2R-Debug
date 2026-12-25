@@ -1,5 +1,6 @@
 # Notes
 
+- 2026-12-25 14:13 Pacific, 2d-c104 (verifier): the owner accepts `volatile` on a local whole number when the original loads it into a register on its own before using it (`mov ecx,[x]; imul eax,ecx` where plain code gives `imul eax,[x]`) **and** ordinary code was tried first (operand order, casts, const, a reference, a struct). Example: 0x1415B7610. Say in NOTES.md what you tried.
 - 2026-12-25 13:20, 2d-cx7a: the translator learned initialised local arrays and texts, lists in braces, objects passed by value whose arguments come first, asserts that report members or several names, checks whose value
   is used (their `#line` was lost before), and temporaries' frames; docs/LESSONS.md ends with the signs. D2Common/DataTbls: 6 open functions left, each with its reason. Known and not done yet: functions with exception tables
   need their locals as classes with destructors (`nop` after a call; about 110 open), and `T(6)` handed to a function by reference (about 90, most of them at 140FCxxxx to 140FDxxxx).
