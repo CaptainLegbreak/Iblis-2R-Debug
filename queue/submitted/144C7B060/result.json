@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C7B060",
+ "target": "bgs::protocol::authentication::v1::ServerStateChangeRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144C7B060",
+  "0x0000000144C82010"
+ ],
+ "imports": {},
+ "source_sha256": "1093c2ef985b02e6272f845d1a13a8265bf1f9018120bfa7bce56f4c3ca5ed95",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:08:35",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
