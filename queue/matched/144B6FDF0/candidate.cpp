@@ -1,12 +1,12 @@
-// Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged_SegmentDetails::Clear, as protoc wrote it in game_player_activity_changed.pb.cc
+// bgs::protocol::account::v1::RestrictionStatus::Clear, as protoc wrote it in account_types.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "game_player_activity_changed.pb.h"
+#include "bgs/low/pb/client/account_types.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000144B6FDF0
-void Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged_SegmentDetails::Clear() {
+void bgs::protocol::account::v1::RestrictionStatus::Clear() {
 #define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
-  &reinterpret_cast<PlayerActivityChanged_SegmentDetails*>(16)->f) - \
+  &reinterpret_cast<RestrictionStatus*>(16)->f) - \
    reinterpret_cast<char*>(16))
 
 #define ZR_(first, last) do {                              \
@@ -15,7 +15,7 @@ void Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged_SegmentDetails::
     ::memset(&first, 0, n);                                \
   } while (0)
 
-  ZR_(duration_ms_, idle_);
+  ZR_(expiration_us_, active_);
 
 #undef OFFSET_OF_FIELD_
 #undef ZR_

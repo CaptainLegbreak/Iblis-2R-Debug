@@ -1,10 +1,7 @@
-// Blizzard::Telemetry::Fenway::Client::AccessibilitySettings::IsInitialized, as protoc wrote it in settings_game_accessibility.pb.cc
-// (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "settings_game_accessibility.pb.h"
-#include "google/protobuf/generated_ltcg.h"
+// A message without required fields: IsInitialized as protoc writes it. Which message it belongs to is not known yet.
 
 // 0x0000000140448930
-bool Blizzard::Telemetry::Fenway::Client::AccessibilitySettings::IsInitialized() const {
-
-  return true;
+bool sub_0000000140448930(void* pThis)
+{
+    return true;
 }

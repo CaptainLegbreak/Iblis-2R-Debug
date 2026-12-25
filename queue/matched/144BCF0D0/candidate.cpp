@@ -1,14 +1,12 @@
-// Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated_KeybindingCommand::Clear, as protoc wrote it in client_keybindings_updated.pb.cc
+// bgs::protocol::leaderboard::v1::client::GetRanksByEntityRangeRequest::Clear, as protoc wrote it in leaderboard_service.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-// The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_LOCAL
-#include "client_keybindings_updated.pb.h"
+#include "bgs/low/pb/client/api/client/v1/leaderboard_service.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000144BCF0D0
-void Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated_KeybindingCommand::Clear() {
+void bgs::protocol::leaderboard::v1::client::GetRanksByEntityRangeRequest::Clear() {
 #define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
-  &reinterpret_cast<KeybindingsUpdated_KeybindingCommand*>(16)->f) - \
+  &reinterpret_cast<GetRanksByEntityRangeRequest*>(16)->f) - \
    reinterpret_cast<char*>(16))
 
 #define ZR_(first, last) do {                              \
@@ -18,15 +16,15 @@ void Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated_KeybindingCommand::
   } while (0)
 
   if (_has_bits_[0 / 32] & 15) {
-    ZR_(old_value_, new_value_);
-    if (has_command_name()) {
-      if (command_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        command_name_->clear();
+    ZR_(ranks_above_, ranks_below_);
+    if (has_leaderboard_id()) {
+      if (leaderboard_id_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        leaderboard_id_->clear();
       }
     }
-    if (has_command_type()) {
-      if (command_type_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        command_type_->clear();
+    if (has_entity_id()) {
+      if (entity_id_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        entity_id_->clear();
       }
     }
   }

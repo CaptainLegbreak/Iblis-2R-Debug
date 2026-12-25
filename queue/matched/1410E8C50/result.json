@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410E8C50",
+ "target": "sub_00000001410E8C50",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001410E8C50"
+ ],
+ "imports": {},
+ "source_sha256": "59956555e7af8a036d38b2a831a445d79b80ad98e451878d26bd2bf8de9632a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:06:35",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Record_140548680::Record_140548680+0x16: String_14059BEE0::String_14059BEE0 is marked 0x1405d9cc0 but the original uses 0x14052ee80",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14059BEE0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Record_140548680::Record_140548680+0x16: String_14059BEE0::String_14059BEE0 is marked 0x1405d9cc0 but the original uses 0x14052ee80"
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "",
+   "released": "2026-12-25 01:26:12",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:10:24"
+}

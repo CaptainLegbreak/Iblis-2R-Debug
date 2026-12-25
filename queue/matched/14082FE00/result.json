@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014082FE00",
+ "target": "sub_000000014082FE00",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014082FAA0",
+  "0x000000014082FE00"
+ ],
+ "imports": {},
+ "source_sha256": "0bd76dbb489630ed1df86d598a5b9bf381e05511e455cf7616bed83dd52b5bef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:05:27",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp(187): error C2653: 'OnlineServices': is not a class or namespace name D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp(187): error C3861: 'IsFullySignedIn': identifier not f",
+   "best": true,
+   "reason": "carried over from Iblis-Resurrected 0x140270A20: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp(187): error C2653: 'OnlineServices': is not a class or namespace name D:\\jenkins\\workspace\\diablo2_pipeline\\Sour"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:10:24"
+}
