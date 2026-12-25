@@ -274,7 +274,7 @@ class Reader:
         """what is in rax or xmm0 at the end, if nothing used it"""
         n = None
         r = s.R.get('rax'); f = s.F.get('xmm0')
-        if s.pend is not None and not s.pend.u and (r is s.pend or r is None): n = s.pend; s.pend = None; s.items.append(Item('R', s.at, end, n, t, 'call')); s.at = end; return
+        if s.pend is not None and not s.pend.u and (r is s.pend or r is None) and not (f is not None and not f.u and f is not s.pend and f.q > s.pend.q): n = s.pend; s.pend = None; s.items.append(Item('R', s.at, end, n, t, 'call')); s.at = end; return
         if s.pend is not None and not s.pend.u:
             k = len(s.items); p = s.pend; s.pend = None; s.items.append(Item('S', s.at, s.at, N('do', 0, [p])))
             for z in ('rax', 'xmm0'):
@@ -316,8 +316,9 @@ class Reader:
         if m in ('add', 'sub', 'and', 'or', 'xor', 'shl', 'sal', 'shr', 'sar', 'imul', 'bts', 'btr'):
             if m == 'imul' and len(o) == 1: raise Bail('one operand imul')
             sy = {'add':'+','sub':'-','and':'&','or':'|','xor':'^','shl':'<<','sal':'<<','shr':'u>>','sar':'>>','imul':'*'}.get(m)
-            if not sy: raise Bail(m)
-            if len(o) == 3: x, y = s.val(i, o[1]), s.val(i, o[2])
+            if m in ('bts', 'btr') and o[1].type == X.X86_OP_IMM: x = s.val(i, o[0]); b = 1 << o[1].imm; y = const(b if m == 'bts' else ~b & ((1 << 8*x.sz) - 1), x.sz); sy = '|' if m == 'bts' else '&'
+            elif not sy: raise Bail(m)
+            elif len(o) == 3: x, y = s.val(i, o[1]), s.val(i, o[2])
             else:
                 x = s.val(i, o[0]); y = s.val(i, o[1]) if len(o) > 1 else const(1, 1)
             if sy not in ('<<', 'u>>', '>>') and y.op == 'c' and y.sz != x.sz: y = const(sval(y), x.sz)
@@ -477,7 +478,7 @@ class Reader:
                 else:
                     n = s.out.get(8*q)
                     if n is None: raise Bail('stack argument %d missing for %X' % (q + 1, t))
-                    a.append(n if n.sz <= sz else tr(n, sz))
+                    a.append(n if n.sz <= sz or n.sz == 4 else tr(n, sz))
             q = max(len(ps), 4)
             while len(ps) >= 4 and s.P.open(t) and 8*q in s.out: a.append(s.out[8*q]); q += 1
         else:

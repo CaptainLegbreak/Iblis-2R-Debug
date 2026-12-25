@@ -48,13 +48,16 @@ def fname(t):
     if e and e.get('name') and ('definition' in str(e.get('source')) or not e['name'].startswith('sub_')): return e['name']   # the verified tree's name first
     if n and n['source'] != 'placeholder': return n['name']
     return e['name'] if e and e.get('name') else 'sub_%016X' % (t + BASE)
+COMPLEX = set()
 def proto(t):
     c = libname(t)
     if c: return c, CRT[c][0], list(CRT[c][1]), False, False
     k = '0x%016X' % (t + BASE); e = RF.get(k); sg, va = P.signature(t); r = None
     if e: r = parse_proto(e.get('proto'), sg)
-    if r == 'complex': raise Bail('complex prototype ' + str(e.get('proto'))[:60])
     n = fname(t)
+    if r == 'complex':
+        if sg is None or va or '::' in n or '~' in n or 'operator' in n: raise Bail('complex prototype ' + str(e.get('proto'))[:60])
+        COMPLEX.add(t); r = None
     if '<' in n or re.search(r'operator \W?\w+\W*$', n) and not re.search(r'operator (new|delete)$', n): raise Bail('special name ' + n[:30])
     if ('~' in n or 'operator' in n) and not re.search(r'operator (new|delete)$', n):
         if va or sg is None: raise Bail('special name ' + n[:30])
@@ -69,7 +72,11 @@ def proto(t):
         a = r[1]; v = bool(a) and a[-1] == '...'; return n, r[0], a[:-1] if v else a, v, False
     if va: return n, r[0] if r else None, [ctype(*x) for x in sg], True, False
     return n, None, [ctype(*x) for x in sg], False, True
-CRT = {'memcpy': ('void*', ['void*', 'const void*', 'unsigned long long']), 'memmove': ('void*', ['void*', 'const void*', 'unsigned long long']), 'memset': ('void*', ['void*', 'int', 'unsigned long long']), 'memcmp': ('int', ['const void*', 'const void*', 'unsigned long long']),
+CRT = {'_errno': ('int*', []), 'fclose': ('int', ['void*']), 'strtok': ('char*', ['char*', 'const char*']), 'fwrite': ('unsigned long long', ['const void*', 'unsigned long long', 'unsigned long long', 'void*']), 'fflush': ('int', ['void*']),
+ 'memchr': ('void*', ['const void*', 'int', 'unsigned long long']), 'log': ('double', ['double']), 'isprint': ('int', ['int']), 'roundf': ('float', ['float']), 'strcspn': ('unsigned long long', ['const char*', 'const char*']), 'fputs': ('int', ['const char*', 'void*']),
+ 'wcsrchr': ('wchar_t*', ['const wchar_t*', 'wchar_t']), 'ldexp': ('double', ['double', 'int']), 'atanf': ('float', ['float']), '_close': ('int', ['int']), 'lroundf': ('long', ['float']), 'wcscmp': ('int', ['const wchar_t*', 'const wchar_t*']), 'feof': ('int', ['void*']),
+ 'strpbrk': ('char*', ['const char*', 'const char*']), '__acrt_iob_func': ('void*', ['unsigned int']), 'cbrtf': ('float', ['float']), '_strrev': ('char*', ['char*']), '_wcsnicmp': ('int', ['const wchar_t*', 'const wchar_t*', 'unsigned long long']), '_fileno': ('int', ['void*']),
+ 'memcpy': ('void*', ['void*', 'const void*', 'unsigned long long']), 'memmove': ('void*', ['void*', 'const void*', 'unsigned long long']), 'memset': ('void*', ['void*', 'int', 'unsigned long long']), 'memcmp': ('int', ['const void*', 'const void*', 'unsigned long long']),
  'strlen': ('unsigned long long', ['const char*']), 'strcmp': ('int', ['const char*', 'const char*']), 'strncmp': ('int', ['const char*', 'const char*', 'unsigned long long']), 'strcpy': ('char*', ['char*', 'const char*']), 'strncpy': ('char*', ['char*', 'const char*', 'unsigned long long']), 'strcat': ('char*', ['char*', 'const char*']), 'strchr': ('char*', ['const char*', 'int']), 'strstr': ('char*', ['const char*', 'const char*']), 'strrchr': ('char*', ['const char*', 'int']),
  'wcslen': ('unsigned long long', ['const wchar_t*']), 'free': ('void', ['void*']), 'malloc': ('void*', ['unsigned long long']), 'atoi': ('int', ['const char*']), 'atof': ('double', ['const char*']), 'abs': ('int', ['int']), 'tolower': ('int', ['int']), 'toupper': ('int', ['int']), 'isalpha': ('int', ['int']), 'isdigit': ('int', ['int']), 'isspace': ('int', ['int']), 'rand': ('int', []), 'srand': ('void', ['unsigned int']), 'exit': ('void', ['int']), 'abort': ('void', []),
  'sqrt': ('double', ['double']), 'sin': ('double', ['double']), 'cos': ('double', ['double']), 'pow': ('double', ['double', 'double']), 'floor': ('double', ['double']), 'ceil': ('double', ['double']), 'sqrtf': ('float', ['float']), 'sinf': ('float', ['float']), 'cosf': ('float', ['float']), 'tanf': ('float', ['float']), 'powf': ('float', ['float', 'float']), 'floorf': ('float', ['float']), 'ceilf': ('float', ['float']), 'fmodf': ('float', ['float', 'float']), 'atan2f': ('float', ['float', 'float']), 'acosf': ('float', ['float']), 'asinf': ('float', ['float']), 'fabsf': ('float', ['float']), 'expf': ('float', ['float']), 'logf': ('float', ['float']), '_stricmp': ('int', ['const char*', 'const char*']), '_strnicmp': ('int', ['const char*', 'const char*', 'unsigned long long'])}
@@ -111,7 +118,7 @@ def wide(t):
 def gtype(rva):
     e = RD.get('0x%016X' % (rva + BASE)); t = (e or {}).get('proto') or None
     return t.replace(' *', '*') if t else None
-INFO = dict(gtype=gtype, wide=wide, lib=libname, proto=proto, what=what, data=dname)
+INFO = dict(complex=COMPLEX, gtype=gtype, wide=wide, lib=libname, proto=proto, what=what, data=dname)
 INFO['import'] = lambda a: (lambda n: n.split('!')[1] if n and '#' not in n and '?' not in n else None)(img.imports().get(a)); INFO['enums'] = ENUMS
 def translate(rva, **opt):
     rd = Reader(P, rva, psig); rd.read(); fl = Flow(rd, opt); tree = fl.run()

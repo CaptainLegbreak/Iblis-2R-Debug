@@ -113,6 +113,16 @@ class Flow:
             zero = s.it[z:q]; k = z
             while k > 0 and s.it[k-1].k == 'C' and s.it[k-1].t in (L, s.it[z].a) or k > 0 and s.it[k-1].k == 'C' and any(s.it[k-1].t == y.a for y in s.it[k:z]): k -= 1
             if s.after(q+2) != L and L == s.rd.END and q + 4 == len(s.it) and s.it[q+3].k == 'R' and s.it[q+3].t is None and s.it[q+3].n is not None and s.it[q+3].n.op == 'c' and s.it[q+3].n.d == 0: del s.it[q+3]; s.index()
+            w = s.it[q+3] if q + 3 < len(s.it) else None
+            if s.after(q+2) != L and w is not None and w.k == 'C' and w.t == L and w.n.op == 'cmp' and w.n.a[0].op == w.n.a[1].op == 'c':
+                # `if (!BC_VERIFY(x))`: the value of the whole check is tested
+                ok = s.after(q+3); k = z
+                while k > 0 and s.it[k-1].k == 'C' and (s.it[k-1].t in (ok, s.it[z].a) or any(s.it[k-1].t == y.a for y in s.it[k:z])): k -= 1
+                c = s.reduce([(y.a, y.n, y.t) for y in s.it[k:z]], s.it[z].a) if k < z else N('false', 1)
+                if c is None: raise Bail('assert condition')
+                for y in zero:
+                    if y.n.op == 'zero' and y.n.a[0].op == 'ao': s.rd.lea.discard(y.n.a[0].a[0].d); s.rd.slots.pop(y.n.a[0].a[0].d, None)
+                s.it[k:q+4] = [Item('C', s.it[k].a, w.e, N('!', 1, [N('verify', 1, [c], x.d)]), L)]; s.index(); q = k + 1; continue
             if s.after(q+2) != L: raise Bail('assert whose value is used')
             c = s.reduce([(y.a, y.n, y.t) for y in s.it[k:z]], s.it[z].a) if k < z else N('false', 1)
             if c is None: raise Bail('assert condition')
@@ -273,6 +283,7 @@ class Flow:
                 r = s.switch(k, hi, cont, lim) if x.n.op == '=' and slot_of(x.n.a[0]) is not None else None
                 if r: out.append(r[0]); k = r[1]; continue
                 out.append(('e', x.n)); k += 1; continue
+            if x.k == 'B': out.append(('e', N('brk', 0))); k += 1; continue
             if x.k == 'R':
                 if x.t is None and x.n is None: k += 1; continue
                 if x.n is None and x.t == brk: out.append(('break',)); k += 1; continue
