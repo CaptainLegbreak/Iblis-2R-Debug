@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014327B100",
+ "target": "ft_bitmap_assure_buffer",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014327B100"
+ ],
+ "imports": {},
+ "source_sha256": "c3d5bc92db082d7838aac685f9e7bdbb435b4e1c500347ad04e6d64e8f06b5a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:06:32",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

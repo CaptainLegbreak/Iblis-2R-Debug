@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143216ED0",
+ "target": "load_truetype_glyph",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143216ED0"
+ ],
+ "imports": {},
+ "source_sha256": "8f12139973bd67a2453ab92ec2266a3e2735737445380772c63c097e6bb9202e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:06:31",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
