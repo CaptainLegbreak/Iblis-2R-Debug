@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014524F640",
  "target": "Object_1412EC470::~Object_1412EC470",
  "problems": [],
@@ -28,5 +28,7 @@
    "best": true,
    "reason": "carried over from Iblis-2R 0x1412EC470: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: HashMap_1412EC470::~HashMap_1412EC470+0xf: sub_0000000144E511D0 is marked 0x144e511d0 but the original uses 0x14524ece0"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 18:05:23"
 }
