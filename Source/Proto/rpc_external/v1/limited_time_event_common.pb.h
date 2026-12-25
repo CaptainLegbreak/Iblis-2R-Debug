@@ -412,7 +412,7 @@ enum LimitedTimeEventModifiers {
   STAT_PASSIVE_DMG_PIERCE = 366,
   STAT_HERALDTIER = 367
 };
-bool LimitedTimeEventModifiers_IsValid(int value);
+bool LimitedTimeEventModifiers_IsValid(int value);   // 0x0000000145684860
 const LimitedTimeEventModifiers LimitedTimeEventModifiers_MIN = STATS_STRENGTH;
 const LimitedTimeEventModifiers LimitedTimeEventModifiers_MAX = STAT_HERALDTIER;
 const int LimitedTimeEventModifiers_ARRAYSIZE = LimitedTimeEventModifiers_MAX + 1;
@@ -612,7 +612,7 @@ class LimitedTimeEventModifier : public ::google::protobuf::Message {
   inline void set_has_value_integer_param();
 
   inline bool has_value();
-  void clear_value();
+  void clear_value();   // 0x0000000145686670
   inline void clear_has_value();
 
   ::google::protobuf::UnknownFieldSet _unknown_fields_;
@@ -666,7 +666,7 @@ class LimitedTimeEventIntegerParam : public ::google::protobuf::Message {
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001456869C0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145686A20
   void CopyFrom(const LimitedTimeEventIntegerParam& from);   // 0x0000000145686B20
-  void MergeFrom(const LimitedTimeEventIntegerParam& from);   // 0x0000000145688350
+  void MergeFrom(const LimitedTimeEventIntegerParam& from);   // 0x0000000145686B70
   void Clear();   // 0x0000000145686CE0
   bool IsInitialized() const;   // 0x0000000145686D60
 

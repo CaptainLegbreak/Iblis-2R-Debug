@@ -168,7 +168,7 @@ class PlayerActivityChanged : public ::google::protobuf::Message {
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x000000014582F400
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014582F460
   void CopyFrom(const PlayerActivityChanged& from);   // 0x000000014582F560
-  void MergeFrom(const PlayerActivityChanged& from);   // 0x0000000143BE5590
+  void MergeFrom(const PlayerActivityChanged& from);   // 0x000000014582F5B0
   void Clear();   // 0x000000014582F8C0
   bool IsInitialized() const;   // 0x000000014582FA30
 
@@ -197,7 +197,7 @@ class PlayerActivityChanged : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000143C02750
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000143E80A80
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -227,7 +227,7 @@ class PlayerActivityChanged : public ::google::protobuf::Message {
   inline void clear_inventory_state();
   static const int kInventoryStateFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& inventory_state() const;
-  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x0000000143BF1920
+  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x0000000143E7FB70
   inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* release_inventory_state();
   inline void set_allocated_inventory_state(::Blizzard::Telemetry::Fenway::Client::InventoryState* inventory_state);
 
@@ -236,7 +236,7 @@ class PlayerActivityChanged : public ::google::protobuf::Message {
   inline void clear_skill_state();
   static const int kSkillStateFieldNumber = 5;
   inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& skill_state() const;
-  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000143BF19B0
+  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000143E7FFF0
   inline ::Blizzard::Telemetry::Fenway::Client::SkillState* release_skill_state();
   inline void set_allocated_skill_state(::Blizzard::Telemetry::Fenway::Client::SkillState* skill_state);
 
@@ -245,7 +245,7 @@ class PlayerActivityChanged : public ::google::protobuf::Message {
   inline void clear_character_details();
   static const int kCharacterDetailsFieldNumber = 6;
   inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& character_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x0000000143BF1800
+  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x0000000143E7EB90
   inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* release_character_details();
   inline void set_allocated_character_details(::Blizzard::Telemetry::Fenway::Client::CharacterDetails* character_details);
 
@@ -254,7 +254,7 @@ class PlayerActivityChanged : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 7;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000143E7EEF0
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000143E7F490
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 

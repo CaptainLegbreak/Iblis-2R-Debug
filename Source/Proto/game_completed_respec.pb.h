@@ -163,7 +163,7 @@ class CompletedRespec : public ::google::protobuf::Message {
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001458293B0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145829410
   void CopyFrom(const CompletedRespec& from);   // 0x0000000145829510
-  void MergeFrom(const CompletedRespec& from);   // 0x0000000143BE5590
+  void MergeFrom(const CompletedRespec& from);   // 0x0000000145829560
   void Clear();   // 0x0000000145829870
   bool IsInitialized() const;   // 0x00000001458299E0
 
@@ -192,7 +192,7 @@ class CompletedRespec : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000143C02750
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000143E804E0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
