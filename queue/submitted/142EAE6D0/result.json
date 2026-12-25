@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142EAE6D0",
+ "target": "AnimationTimelineAsset::Create",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142EAE6D0",
+  "0x0000000142EB1240"
+ ],
+ "imports": {},
+ "source_sha256": "2274199b16fee147aead9ebbf89aff9f6b8382b4e3acb24862d5ea476eec5a32",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:15:51",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

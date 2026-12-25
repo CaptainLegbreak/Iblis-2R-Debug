@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405E5BD0",
+ "target": "TargetingController::LookupSkillTarget",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405E5BD0"
+ ],
+ "imports": {},
+ "source_sha256": "9c72db56b3ee879ad8d33f0b3f6d2a8b7755013387f0f2c219b642699eb79c36",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:15:51",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
