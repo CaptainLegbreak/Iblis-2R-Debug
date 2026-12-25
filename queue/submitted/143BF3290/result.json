@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BF3290",
+ "target": "Blizzard::Telemetry::Fenway::Client::LoadingScreenUpdated::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BF3290"
+ ],
+ "imports": {},
+ "source_sha256": "204071e16ed02a39973f0709953faed17a5997fa436973d61817fcdd319109e9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:45:26",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

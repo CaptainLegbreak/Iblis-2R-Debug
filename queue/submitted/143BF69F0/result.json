@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BF69F0",
+ "target": "Blizzard::Telemetry::Fenway::Client::PlayerDied::SharedDtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BF69F0"
+ ],
+ "imports": {},
+ "source_sha256": "fdde8a7710cd955674660ba7e195f57dfde9de9f99fd51fce86c0f056cd2dea9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:45:45",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BEE150",
+ "target": "Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BEE150",
+  "0x0000000143BF1140"
+ ],
+ "imports": {},
+ "source_sha256": "bb36ae0d2d6d1bb90783aef02ee22945b0f614ccc1c6625642c85fd2a47be6f5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:45:11",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
