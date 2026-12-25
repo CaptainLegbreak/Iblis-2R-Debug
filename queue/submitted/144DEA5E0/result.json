@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144DEA5E0",
+ "target": "bgs::protocol::friends::v2::client::FriendAddedNotification::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144DEA5E0",
+  "0x0000000144DF2A50",
+  "0x0000000144DF2D60",
+  "0x0000000144DF3070",
+  "0x0000000144DF3180",
+  "0x0000000144DF3340",
+  "0x0000000144DF3500"
+ ],
+ "imports": {},
+ "source_sha256": "aeaf54a91e65ee49e1526889acf004975a85ac0477d2ae76ecd913da0079d70a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:36:03",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
