@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141080AE0",
+ "target": "DrawDebugTools",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141080AE0"
+ ],
+ "imports": {},
+ "source_sha256": "ec315104260126dadd4a96c4bc49c5f34d373904a109cea911983b8f90124b78",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:42:24",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
