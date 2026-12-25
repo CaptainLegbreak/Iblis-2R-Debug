@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000142D6CCA0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 21:57:29Z",
+ "batch": "2d-cx7a-20261225135729",
+ "size": 4296,
+ "name": "BinCache::Update",
+ "file": "Source/D2Render/terrain.cpp",
+ "via": "va"
+}
