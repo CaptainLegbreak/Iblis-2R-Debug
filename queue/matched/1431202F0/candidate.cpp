@@ -25,7 +25,7 @@ struct Object_1431202F0
 int sub_0000000143120000(unsigned char);   // 0x0000000143120000
 
 // 0x00000001431202F0
-void* sub_00000001431202F0(Object_1431202F0* pArg1, Object_1431202F0_1* pArg2, Object_1431202F0_2* pArg3)
+void* bcGe(Object_1431202F0* pArg1, Object_1431202F0_1* pArg2, Object_1431202F0_2* pArg3)
 {
     Object_1431202F0 tLocal1;
     tLocal1.n00 = sub_0000000143120000(pArg2->n00 >= pArg3->n00 ? true : false);

@@ -12,7 +12,7 @@ struct Object_1404D25F0
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 int sub_0000000140367E00();   // 0x0000000140367E00
-UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
+UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void sub_00000001404D2300(int);   // 0x00000001404D2300
 void* sub_00000001404D2760(int);   // 0x00000001404D2760
 void* sub_00000001409D4850(void*);   // 0x00000001409D4850
@@ -23,7 +23,7 @@ D2SkillStrc* UNITS_GetStartSkill(UNIT*);   // 0x00000001409F63C0
 // 0x00000001404D25F0
 void sub_00000001404D25F0()
 {
-    UNIT* pLocal1 = sub_000000014039CEC0(sub_0000000140367E00());
+    UNIT* pLocal1 = UnitGetControl(sub_0000000140367E00());
     for (D2SkillStrc* pLocal2 = UNITS_GetStartSkill(pLocal1); pLocal2; pLocal2 = (D2SkillStrc*)sub_00000001409D4850(pLocal2))
     {
         Object_1404D25F0* pLocal3 = (Object_1404D25F0*)sub_00000001409D5A20(pLocal2);

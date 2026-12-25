@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145A05300",
+ "target": "Blizzard::Telemetry::Context_LocationInfo::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145A05300",
+  "0x0000000145A0E490",
+  "0x0000000145A0E4E0",
+  "0x0000000145A0E7B0",
+  "0x0000000145A0E8F0",
+  "0x0000000145A10020"
+ ],
+ "imports": {},
+ "source_sha256": "3c1a635a3b6f55dc86eb1d25cd50478b77e180820b77c500ff52e2bd74129db6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:43:24",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:09:21"
+}

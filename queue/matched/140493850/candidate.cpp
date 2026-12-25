@@ -15,7 +15,7 @@ extern int g_0000000149D5B9AC;   // 0x0000000149D5B9AC
 extern int g_0000000149D5B9BC;   // 0x0000000149D5B9BC
 extern int g_0000000149D5B9CC;   // 0x0000000149D5B9CC
 int sub_0000000140367E00();   // 0x0000000140367E00
-UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
+UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 int sub_0000000140491050(void*, int, int);   // 0x0000000140491050
 int sub_00000001404933B0(int);   // 0x00000001404933B0
 void sub_0000000140493590();   // 0x0000000140493590
@@ -31,7 +31,7 @@ void sub_0000000140493850(int eState)
     if (g_0000000149D5B9AC != 0 && eState != 2)
         return;
     g_0000000149D5B9CC = eState;
-    UNIT* hCtrlUnit = sub_000000014039CEC0(sub_0000000140367E00());
+    UNIT* hCtrlUnit = UnitGetControl(sub_0000000140367E00());
 #line 319 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Env.cpp"
     D2_ASSERT(hCtrlUnit);
     D2SeedStrc* pLocal1 = UNITS_GetSeed(hCtrlUnit);

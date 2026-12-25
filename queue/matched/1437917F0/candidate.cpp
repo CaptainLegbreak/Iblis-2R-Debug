@@ -1,12 +1,12 @@
-// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+// Written from the disassembly by a translator (chat 2d-8osc).
 
 extern int g_000000014826FEB8;   // 0x000000014826FEB8
-int sub_00000001432C7A90(int);   // 0x00000001432C7A90
+int bcWin32Result(int);   // 0x00000001432C7A90
 extern "C" __declspec(dllimport) int GetLastError();
 extern "C" __declspec(dllimport) int ReadFile(void*, void*, int, void*, void*);
 
 // 0x00000001437917F0
-int sub_00000001437917F0(void** pArg1, void* pArg2, int nArg3, int* pArg4)
+int bcReadFile(void** pArg1, void* pArg2, int nArg3, int* pArg4)
 {
     int nLocal1;
     if (!ReadFile(*pArg1, pArg2, nArg3, &nLocal1, nullptr))
@@ -21,7 +21,7 @@ int sub_00000001437917F0(void** pArg1, void* pArg2, int nArg3, int* pArg4)
         }
         else
         {
-            int nLocal5 = sub_00000001432C7A90(nLocal2);
+            int nLocal5 = bcWin32Result(nLocal2);
             nLocal3 = nLocal5;
         }
         return nLocal3;

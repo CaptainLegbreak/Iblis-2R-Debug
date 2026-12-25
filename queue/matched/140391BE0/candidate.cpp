@@ -15,8 +15,8 @@ struct UNIT
     void* p38;                              // 0x38
 };
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_00000001409E9A00(void*);   // 0x00000001409E9A00
 int sub_00000001409E9A50(void*);   // 0x00000001409E9A50
 
@@ -31,8 +31,8 @@ void sub_0000000140391BE0(UNIT* hUnit, Object_140391BE0* pArg2)
     case 2:
     case 4:
     case 5:
-        pArg2->f00 = (float)(unsigned int)UNITS_GetXPosition(hUnit);
-        pArg2->f04 = (float)(unsigned int)UNITS_GetYPosition(hUnit);
+        pArg2->f00 = (float)(unsigned int)UnitGetGameX(hUnit);
+        pArg2->f04 = (float)(unsigned int)UnitGetGameY(hUnit);
         return;
     }
     if (pLocal1->p38)

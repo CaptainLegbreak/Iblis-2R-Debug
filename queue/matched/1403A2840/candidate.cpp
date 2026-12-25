@@ -11,15 +11,15 @@ struct Object_1403A2840
     int n158;                               // 0x158
 };
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void sub_00000001409D1500(void*, void*);   // 0x00000001409D1500
 
 // 0x00000001403A2840
 int sub_00000001403A2840(UNIT* pArg1, Object_1403A2840* pArg2, int nArg3, int nArg4)
 {
-    int nLocal1 = UNITS_GetXPosition(pArg1);
-    int nLocal2 = UNITS_GetYPosition(pArg1);
+    int nLocal1 = UnitGetGameX(pArg1);
+    int nLocal2 = UnitGetGameY(pArg1);
     sub_00000001409D1500(&nLocal1, &nLocal2);
     int nLocal3 = nLocal1 + pArg2->n14C;
     int nLocal4 = nLocal2 + pArg2->n150;

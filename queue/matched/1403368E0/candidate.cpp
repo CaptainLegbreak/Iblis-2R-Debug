@@ -6,10 +6,10 @@ struct D2ClientGlobalsStrc
     unsigned char n1E62;                    // 0x1E62
 };
 
-D2ClientGlobalsStrc* sub_00000001403341C0();   // 0x00000001403341C0
+D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 
 // 0x00000001403368E0
 bool sub_00000001403368E0()
 {
-    return sub_00000001403341C0()->n1E62 == 0;
+    return GetGlobalInitParams()->n1E62 == 0;
 }

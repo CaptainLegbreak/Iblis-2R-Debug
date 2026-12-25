@@ -6,10 +6,10 @@ struct D2ClientGlobalsStrc
     unsigned short wFlags65C;                        // +0x65C
 };
 
-D2ClientGlobalsStrc* sub_00000001403341C0_GetClientGlobals();   // 0x00000001403341C0
+D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 
 // 0x0000000140348640
 void sub_0000000140348640()
 {
-    sub_00000001403341C0_GetClientGlobals()->wFlags65C |= 8;
+    GetGlobalInitParams()->wFlags65C |= 8;
 }

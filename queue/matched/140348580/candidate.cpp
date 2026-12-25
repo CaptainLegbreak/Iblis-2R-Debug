@@ -7,12 +7,12 @@ struct D2ClientGlobalsStrc
     unsigned char n9EA;                     // 0x9EA
 };
 
-D2ClientGlobalsStrc* sub_00000001403341C0();   // 0x00000001403341C0
+D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 
 // 0x0000000140348580
 void* sub_0000000140348580()
 {
-    if (strlen((const char*)(&sub_00000001403341C0()->n9EA)) >= 1)
-        return &sub_00000001403341C0()->n9EA;
+    if (strlen((const char*)(&GetGlobalInitParams()->n9EA)) >= 1)
+        return &GetGlobalInitParams()->n9EA;
     return nullptr;
 }

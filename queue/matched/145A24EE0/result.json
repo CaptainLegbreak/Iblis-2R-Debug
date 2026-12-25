@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145A24EE0",
+ "target": "Blizzard::Telemetry::Standard::Attribution::Purchase::SharedDtor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403357B0",
+  "0x0000000145A24EE0"
+ ],
+ "imports": {},
+ "source_sha256": "c0bdfd6b4fe1ae0cf8b9730ceb107f1c2defc8be308d774cc84057fdeb408fc7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:39:57",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:09:21"
+}

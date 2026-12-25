@@ -1,4 +1,4 @@
-// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+// Written from the disassembly by a translator (chat 2d-8osc).
 
 struct Object_143782350;
 struct Object_143782350_1;
@@ -18,7 +18,7 @@ extern "C" __declspec(dllimport) void* RtlLookupFunctionEntry(void*, void*, int)
 extern "C" __declspec(dllimport) void RtlVirtualUnwind(int, void*, void*, void*, void*, void*, void*, void*);
 
 // 0x0000000143782350
-void* sub_0000000143782350(Object_143782350* pArg1)
+void* _bcWalkStack(Object_143782350* pArg1)
 {
     void** pLocal1 = (void**)(&pArg1->nF8);
     void*** pLocal2 = (void***)(&pArg1->n98);

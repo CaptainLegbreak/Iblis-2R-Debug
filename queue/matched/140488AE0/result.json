@@ -8,5 +8,22 @@
  "verifier": "claude",
  "cl": "19.28.29924",
  "ported": "Iblis-Resurrected 0x1400F24C0",
- "verified": "2026-12-24 22:27:26"
+ "verified": "2026-12-24 22:27:26",
+ "functions_verified": [
+  "0x0000000140488AE0"
+ ],
+ "imports": {},
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-9zy1",
+   "verified": "2026-12-25 06:09:20",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x0000000140488AE0"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

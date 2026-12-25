@@ -25,7 +25,7 @@ struct Object_143120400
 int sub_0000000143120000(unsigned char);   // 0x0000000143120000
 
 // 0x0000000143120400
-void* sub_0000000143120400(Object_143120400* pArg1, Object_143120400_1* pArg2, Object_143120400_2* pArg3)
+void* bcLe(Object_143120400* pArg1, Object_143120400_1* pArg2, Object_143120400_2* pArg3)
 {
     Object_143120400 tLocal1;
     tLocal1.n00 = sub_0000000143120000(pArg2->n00 <= pArg3->n00 ? true : false);

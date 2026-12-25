@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145A14600",
+ "target": "Blizzard::Telemetry::Standard::Metric::MetricSet::MetricSet",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD3C0",
+  "0x0000000143BCD530",
+  "0x0000000143BE62A0",
+  "0x0000000145690FC0",
+  "0x0000000145A14600",
+  "0x0000000145A167C0",
+  "0x0000000145A167F0",
+  "0x0000000145A16890",
+  "0x0000000145A16B10"
+ ],
+ "imports": {},
+ "source_sha256": "3ccc5ee612b6c1a724923a39d6c895bb70029528752f0c1b82cd660b13a788e4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:42:04",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:09:21"
+}

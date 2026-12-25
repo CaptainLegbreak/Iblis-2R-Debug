@@ -7,10 +7,10 @@ struct D2ClientGlobalsStrc
     unsigned char nB5A;                     // 0xB5A
 };
 
-D2ClientGlobalsStrc* sub_00000001403341C0();   // 0x00000001403341C0
+D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 
 // 0x0000000140336820
 bool sub_0000000140336820()
 {
-    return Byte(sub_00000001403341C0()->nB5A) != Byte(0) ? true : false;
+    return Byte(GetGlobalInitParams()->nB5A) != Byte(0) ? true : false;
 }

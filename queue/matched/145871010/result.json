@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145871010",
+ "target": "Blizzard::Telemetry::Fenway::D2RServices::NetworkTurnRate::NetworkTurnRate",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD3C0",
+  "0x0000000143BCD530",
+  "0x0000000143BE62A0",
+  "0x0000000145690FC0",
+  "0x0000000145871010",
+  "0x0000000145872E90",
+  "0x0000000145872F60",
+  "0x00000001458730C0"
+ ],
+ "imports": {},
+ "source_sha256": "edb3ecc5b725d5d35a00b43eb75a9b2a87cf30955f1625cc3ff1abddea84b139",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:44:56",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:09:21"
+}

@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145A2C0A0",
+ "target": "Blizzard::Telemetry::Standard::Network::TcpQualitySample_Metric::SerializeWithCachedSizes",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033EFC0",
+  "0x0000000140362620",
+  "0x0000000145A2C0A0",
+  "0x0000000145A2E7D0",
+  "0x0000000145A2E8D0",
+  "0x0000000145A2E9C0",
+  "0x0000000145A2EAB0",
+  "0x0000000145A2EC90",
+  "0x0000000145A2ED30",
+  "0x0000000145A2ED90",
+  "0x0000000145A2F890",
+  "0x0000000145A2F930"
+ ],
+ "imports": {},
+ "source_sha256": "11d4413f769f0e4b4dac2dec49e5fdda0f4ba24ec11c39bcb58c181911fc9ec5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:39:45",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:09:21"
+}

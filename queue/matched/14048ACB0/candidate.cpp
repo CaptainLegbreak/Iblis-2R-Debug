@@ -3,9 +3,9 @@
 struct ROOM;
 struct UNIT;
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
-void* sub_000000014039E720();   // 0x000000014039E720
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
+void* UnitGetCenterRoom();   // 0x000000014039E720
 unsigned short COLLISION_CheckMask(ROOM*, int, int, int);   // 0x0000000140A35560
 void* sub_0000000140A366E0(void*, void*, int, int, int, int);   // 0x0000000140A366E0
 
@@ -16,15 +16,15 @@ void* sub_000000014048ACB0(UNIT* pArg1, int* pArg2, int* pArg3)
     int nLocal2;
     if (pArg1)
     {
-        nLocal2 = UNITS_GetXPosition(pArg1);
-        nLocal1 = UNITS_GetYPosition(pArg1);
+        nLocal2 = UnitGetGameX(pArg1);
+        nLocal1 = UnitGetGameY(pArg1);
     }
     else
     {
         nLocal2 = *pArg2;
         nLocal1 = *pArg3;
     }
-    ROOM* pLocal3 = (ROOM*)sub_000000014039E720();
+    ROOM* pLocal3 = (ROOM*)UnitGetCenterRoom();
     if (!pLocal3)
         return pArg1;
     if (COLLISION_CheckMask(pLocal3, nLocal2, nLocal1, 1))

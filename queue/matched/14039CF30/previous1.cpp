@@ -1,0 +1,23 @@
+// CUnit.cpp: true when the player is missing or dead (mode 17).
+
+struct UNIT
+{
+    int dwUnitType;                                  // +0x00
+    int dwClassId;                                   // +0x04
+    int dwUnitId;                                    // +0x08
+    int dwAnimMode;                                  // +0x0C
+};
+
+UNIT* sub_000000014039CEC0(int nPlayerId);   // 0x000000014039CEC0
+
+// 0x000000014039CF30
+bool sub_000000014039CF30(int nPlayerId)
+{
+    UNIT* pPlayer = sub_000000014039CEC0(nPlayerId);
+    if (!pPlayer || pPlayer->dwAnimMode == 17)
+    {
+        return true;
+    }
+
+    return false;
+}

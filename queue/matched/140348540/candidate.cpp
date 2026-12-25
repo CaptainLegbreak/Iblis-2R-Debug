@@ -7,12 +7,12 @@ struct D2ClientGlobalsStrc
     unsigned char n45;                      // 0x45
 };
 
-D2ClientGlobalsStrc* sub_00000001403341C0();   // 0x00000001403341C0
+D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 
 // 0x0000000140348540
 void* sub_0000000140348540()
 {
-    if (strlen((const char*)(&sub_00000001403341C0()->n45)) >= 1)
-        return &sub_00000001403341C0()->n45;
+    if (strlen((const char*)(&GetGlobalInitParams()->n45)) >= 1)
+        return &GetGlobalInitParams()->n45;
     return nullptr;
 }

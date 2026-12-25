@@ -11,7 +11,7 @@ struct Object_1404B4450
 };
 
 extern int g_0000000149D5E224;   // 0x0000000149D5E224
-int sub_00000001403690F0();   // 0x00000001403690F0
+int GameGetFrameCount();   // 0x00000001403690F0
 int sub_00000001404B2EF0(void*);   // 0x00000001404B2EF0
 void* sub_00000001404B3060(void*);   // 0x00000001404B3060
 int sub_00000001404B3810(void*);   // 0x00000001404B3810
@@ -29,7 +29,7 @@ void sub_00000001404B4450(void* pArg1, int nArg2)
         Object_1404B4450* pLocal3 = (Object_1404B4450*)sub_00000001404B3060(pArg1);
         if (!pLocal3)
             return;
-        int nLocal4 = sub_00000001403690F0();
+        int nLocal4 = GameGetFrameCount();
         if (nArg2 == 8)
             nLocal2 = pLocal3->n44;
         if (nArg2 == 9)
@@ -44,6 +44,6 @@ void sub_00000001404B4450(void* pArg1, int nArg2)
     if (nLocal2 == 0)
         return;
     sub_0000000140601530(nLocal2, pArg1, 0, 0, 0);
-    sub_00000001404B3860(pArg1, sub_00000001403690F0());
-    g_0000000149D5E224 = sub_00000001403690F0();
+    sub_00000001404B3860(pArg1, GameGetFrameCount());
+    g_0000000149D5E224 = GameGetFrameCount();
 }

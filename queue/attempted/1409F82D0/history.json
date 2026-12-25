@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "carry-over",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 22:22:36Z",
+  "compiles": 2,
+  "distance": 1,
+  "last_problem": "",
+  "best": true,
+  "reason": "written from the Debug code; every instruction is equal. What is left: an address marker, an assert's #line, or a helper's own body (run match.py)."
+ },
+ {
+  "chat": "2d-8osc",
+  "contributor": "8osc",
+  "claimed": "",
+  "released": "2026-12-25 06:09:20",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

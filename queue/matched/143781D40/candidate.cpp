@@ -7,7 +7,7 @@ extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int 
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringW(const wchar_t* lpOutputString);
 
 // 0x0000000143781D40
-void sub_0000000143781D40(const char* szText)
+void bcOutputDebugString(const char* szText)
 {
     int nLength = (int)strlen(szText);
     if (nLength > 0x3FF)

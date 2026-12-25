@@ -1,0 +1,63 @@
+struct D2DynamicPathStrc { unsigned short wOffsetX,wPosX,wOffsetY,wPosY; };
+
+enum D2C_UnitTypes
+{
+    UNIT_PLAYER = 0,
+    UNIT_MONSTER = 1,
+    UNIT_OBJECT = 2,
+    UNIT_MISSILE = 3,
+    UNIT_ITEM = 4,
+    UNIT_TILE = 5,
+};
+
+struct D2CoordStrc
+{
+    int nX;
+    int nY;
+};
+
+struct D2StaticPathStrc
+{
+    void* pRoom;                                       // +0x00
+    int nTargetX;                                      // +0x08
+    int nTargetY;                                      // +0x0C
+    D2CoordStrc tGameCoords;                           // +0x10
+};
+
+struct UNIT
+{
+    int dwUnitType;                                    // +0x00
+    unsigned char pad0004[0x38 - 0x04];
+    union
+    {
+        D2DynamicPathStrc* pDynamicPath;               // +0x38
+        D2StaticPathStrc* pStaticPath;                 // +0x38
+    };
+};
+
+inline int PATH_GetXPosition(D2DynamicPathStrc* hPath) {return hPath->wPosX;}
+inline int PATH_GetYPosition(D2DynamicPathStrc* hPath) {return hPath->wPosY;}
+
+int UNITS_GetXPosition(UNIT* pUnit);   // 0x0000000140391D20
+
+int UNITS_GetYPosition(UNIT* pUnit);   // 0x0000000140391DF0
+
+struct UnitEvent_140112FC0
+{
+    int nX;                 // 0x00
+    int nPad04;
+    int nY;                 // 0x08
+    char aRest[0x2C];       // 0x0C
+};
+
+void sub_0000000140611CB0(int nEvent, UNIT* pUnit, void* pArg, int nValue);   // 0x0000000140611CB0
+
+// Raises unit event 7 at the unit's position.
+// 0x00000001404AE700
+void sub_00000001404AE700(UNIT* pUnit)
+{
+    UnitEvent_140112FC0 tEvent = {};
+    tEvent.nX = UNITS_GetXPosition(pUnit);
+    tEvent.nY = UNITS_GetYPosition(pUnit);
+    sub_0000000140611CB0(7, pUnit, &tEvent, 0);
+}

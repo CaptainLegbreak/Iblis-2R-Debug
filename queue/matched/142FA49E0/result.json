@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142FA49E0",
+ "target": "AddInfluence",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142FA49E0"
+ ],
+ "imports": {},
+ "source_sha256": "4f2ff2afa022c1e1756652aaa2ad741ce80a53ab2955bcb2f7e12d3f7a391e6f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:45:12",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:09:21"
+}

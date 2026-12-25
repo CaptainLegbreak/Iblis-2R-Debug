@@ -28,12 +28,12 @@ float sub_000000014036A8A0(sub_0000000140383FB0_Arg);   // 0x000000014036A8A0
 // iblis: differs its verified types are not declared in this unit
 int sub_0000000140381040(void*, void*, ...);   // 0x0000000140381040
 int UnitIsInTown(void*);   // 0x0000000140391EC0
-UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
+UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 
 // 0x00000001403734B0
 bool sub_00000001403734B0(int nArg1, Object_1403734B0* pArg2)
 {
-    UNIT* pLocal1 = sub_000000014039CEC0(sub_0000000140367E00());
+    UNIT* pLocal1 = UnitGetControl(sub_0000000140367E00());
     bool bLocal2 = false;
     if (pLocal1 && !UnitIsInTown(pLocal1))
     {

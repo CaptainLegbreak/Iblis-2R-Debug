@@ -13,13 +13,13 @@ struct D2ClientGlobalsStrc
     char _unk0xEEB[0xF7D];
 };
 
-D2ClientGlobalsStrc* sub_00000001403341C0();   // 0x00000001403341C0
+D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 
 // 0x00000001403366C0
 bool sub_00000001403366C0()
 {
     D2ClientGlobalsStrc tLocal1;
-    tLocal1 = *sub_00000001403341C0();
+    tLocal1 = *GetGlobalInitParams();
     bool bLocal2 = tLocal1.nEE7 || tLocal1.nEE9 || tLocal1.nEEA;
     bLocal2 = bLocal2 || tLocal1.nC9E;
     return bLocal2;

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142B7B430",
+ "target": "UpdateFrustumCulling",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142B7B430",
+  "0x0000000142CAE450"
+ ],
+ "imports": {},
+ "source_sha256": "43c9dd49168cf731c00c3dd29a81d3c15c1a01df6a8a0141dbfc791f0ce541f0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:22:10",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:09:21"
+}

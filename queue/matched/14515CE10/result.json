@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014515CE10",
+ "target": "Blizzard::Telemetry::Context::mutable_field1",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014515CE10",
+  "0x000000014515D990"
+ ],
+ "imports": {},
+ "source_sha256": "a0769554d79072a8ed4299affe84ac34344db55111f4eab711d6b1e34d2be978",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:47:14",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:09:21"
+}

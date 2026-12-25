@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145A19390",
+ "target": "protobuf_AddDesc_standard_2fnetwork_2fdisconnect_2eproto",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145A19390"
+ ],
+ "imports": {},
+ "source_sha256": "a23f2ec9ec7740f2564d15c6f787ff7380c4a800b364548d0d5cba6fb7dc06c2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:41:11",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:09:21"
+}

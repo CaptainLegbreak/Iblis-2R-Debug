@@ -27,7 +27,7 @@ void* sub_0000000140476C20(Object_140476C20*);   // 0x0000000140476C20
 void sub_0000000140477470(void*);   // 0x0000000140477470
 void* sub_0000000140479AC0(void*);   // 0x0000000140479AC0
 bool sub_00000001406F3B50(void*, void*);   // 0x00000001406F3B50
-void* sub_0000000141999A30(void*, void*, unsigned char);   // 0x0000000141999A30
+void* GetSaveFile(void*, void*, unsigned char);   // 0x0000000141999A30
 void* sub_00000001419FA7D0(void*);   // 0x00000001419FA7D0
 
 // 0x00000001404790B0
@@ -35,7 +35,7 @@ void sub_00000001404790B0(Object_1404790B0* pArg1, void* pArg2)
 {
     Buffer tLocal1;
     sub_000000014046EDA0(&tLocal1, pArg1->p08);
-    void* pLocal2 = sub_0000000141999A30(pArg2, sub_000000014033DC20(&tLocal1), 1);
+    void* pLocal2 = GetSaveFile(pArg2, sub_000000014033DC20(&tLocal1), 1);
     if (!pLocal2)
     {
         FreeBuffer(tLocal1);

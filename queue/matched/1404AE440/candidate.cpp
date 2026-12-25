@@ -21,8 +21,8 @@ struct Object_1404AE440
     char _unk0x2C[0xC];
 };
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
 void sub_0000000140611CB0(int, UNIT*, void*, int);   // 0x0000000140611CB0
 int sub_00000001409E96E0(Object_1409E96E0*);   // 0x00000001409E96E0
@@ -33,8 +33,8 @@ D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 // 0x00000001404AE440
 void sub_00000001404AE440(UNIT* pArg1, unsigned char nArg2, int nArg3, int nArg4)
 {
-    int nLocal1 = UNITS_GetXPosition(pArg1);
-    int nLocal2 = UNITS_GetYPosition(pArg1);
+    int nLocal1 = UnitGetGameX(pArg1);
+    int nLocal2 = UnitGetGameY(pArg1);
     int nLocal3 = nArg2;
     int nLocal4 = nArg2;
     D2SeedStrc* pLocal5 = UNITS_GetSeed(pArg1);

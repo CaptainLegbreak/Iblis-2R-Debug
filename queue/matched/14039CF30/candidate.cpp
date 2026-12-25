@@ -8,12 +8,12 @@ struct UNIT
     int dwAnimMode;                                  // +0x0C
 };
 
-UNIT* sub_000000014039CEC0(int nPlayerId);   // 0x000000014039CEC0
+UNIT* UnitGetControl(int nPlayerId);   // 0x000000014039CEC0
 
 // 0x000000014039CF30
 bool sub_000000014039CF30(int nPlayerId)
 {
-    UNIT* pPlayer = sub_000000014039CEC0(nPlayerId);
+    UNIT* pPlayer = UnitGetControl(nPlayerId);
     if (!pPlayer || pPlayer->dwAnimMode == 17)
     {
         return true;

@@ -38,9 +38,9 @@ struct UNIT
 inline int PATH_GetXPosition(D2DynamicPathStrc* hPath) {return hPath->wPosX;}
 inline int PATH_GetYPosition(D2DynamicPathStrc* hPath) {return hPath->wPosY;}
 
-int UNITS_GetXPosition(UNIT* pUnit);   // 0x0000000140391D20
+int UnitGetGameX(UNIT* pUnit);   // 0x0000000140391D20
 
-int UNITS_GetYPosition(UNIT* pUnit);   // 0x0000000140391DF0
+int UnitGetGameY(UNIT* pUnit);   // 0x0000000140391DF0
 
 struct UnitEvent_140112FC0
 {
@@ -57,7 +57,7 @@ void sub_0000000140611CB0(int nEvent, UNIT* pUnit, void* pArg, int nValue);   //
 void sub_00000001404AE700(UNIT* pUnit)
 {
     UnitEvent_140112FC0 tEvent = {};
-    tEvent.nX = UNITS_GetXPosition(pUnit);
-    tEvent.nY = UNITS_GetYPosition(pUnit);
+    tEvent.nX = UnitGetGameX(pUnit);
+    tEvent.nY = UnitGetGameY(pUnit);
     sub_0000000140611CB0(7, pUnit, &tEvent, 0);
 }
