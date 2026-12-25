@@ -1,0 +1,17 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_142E76EA0;
+struct Object_142E76EA0
+{
+    char _unk0x00[0x10];
+    void* p10;                              // 0x10
+};
+
+void* sub_0000000142E76D10(void*);   // 0x0000000142E76D10
+
+// 0x0000000142E76EA0
+void* sub_0000000142E76EA0(void* pArg1)
+{
+    Object_142E76EA0* pLocal1 = (Object_142E76EA0*)sub_0000000142E76D10(pArg1);
+    return pLocal1->p10;
+}
