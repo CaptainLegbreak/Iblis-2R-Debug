@@ -1,4 +1,6 @@
-void sub_0000000143AB1430(void* p);   // 0x0000000143AB1430
+void operator delete(void* pMemory);   // 0x00000001437d55f0
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
+void free(void* p);   // 0x0000000143AB1430
 
 typedef unsigned int SizeType;
 
@@ -6,7 +8,7 @@ typedef unsigned int SizeType;
 struct CrtAllocator_1410BEAC0
 {
     static const bool kNeedFree = true;
-    static void Free(void* ptr) { sub_0000000143AB1430(ptr); }
+    static void Free(void* ptr) { free(ptr); }
 };
 
 // rapidjson 1.1 GenericValue<UTF8<>, CrtAllocator> with 48-bit pointers
