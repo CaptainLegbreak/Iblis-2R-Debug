@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BE1D40",
+ "target": "PLAYER_SetUniqueIdInPlayerData",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BE1D40",
+  "0x0000000140BE4D00",
+  "0x0000000140BE5140"
+ ],
+ "imports": {},
+ "source_sha256": "fd6072876a517f5daa14dc5de303d13d22c9c8803b4eb19a069e7c1e950d1b72",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:02:30",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

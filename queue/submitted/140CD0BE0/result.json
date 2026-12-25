@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CD0BE0",
+ "target": "Handle_CCMD_ATTACKSKILLID",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CD0BE0"
+ ],
+ "imports": {},
+ "source_sha256": "6485bd8990f68615cb280c6898dd6bc433c148e7874299552dd0c7d31e47bcaa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:02:30",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
