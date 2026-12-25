@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014500A380",
+ "target": "sub_000000014500A380",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014500A380"
+ ],
+ "imports": {},
+ "source_sha256": "7a4c86c18491d3b1def89151e66dd738ffb0f3e099355ff82ab410e87cf1c1d6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:26:19",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
