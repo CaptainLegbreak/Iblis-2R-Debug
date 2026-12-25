@@ -1,0 +1,17 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_1432DEBC0;
+struct Object_1432DEBC0
+{
+    char _unk0x00[0x18];
+    unsigned char n18;                      // 0x18
+};
+
+void sub_00000001432E9C60(void*, void*);   // 0x00000001432E9C60
+
+// 0x00000001432DEBC0
+void sub_00000001432DEBC0(void* pArg1, Object_1432DEBC0* pArg2, void* pArg3)
+{
+    Object_1432DEBC0* pLocal1 = pArg2;
+    sub_00000001432E9C60(&pLocal1->n18, pArg3);
+}
