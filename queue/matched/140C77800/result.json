@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C77800",
+ "target": "SCMD_SendUnitLifeAndPositionUpdate",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C77800",
+  "0x0000000140C81AB0"
+ ],
+ "imports": {},
+ "source_sha256": "328edbb51be80b6f11994c0932a5f546abc610bb2f753b0514af6c41cb7781a7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:31:39",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:38:14"
+}
