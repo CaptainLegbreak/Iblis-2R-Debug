@@ -24,7 +24,8 @@ struct Object_140F6EFB0
 
 void* sub_000000014033DC20(void*);   // 0x000000014033DC20
 void* sub_0000000140363840(void*);   // 0x0000000140363840
-void* Arg_140384160(void*, void*);   // 0x0000000140384160
+void* sub_0000000140384160_Arg(void*, void*);   // 0x0000000140384160
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void* sub_000000014069D660(void*, void*);   // 0x000000014069D660
 void* sub_000000014074ADF0(void*, void*);   // 0x000000014074ADF0
 void* sub_000000014158F760(void*);   // 0x000000014158F760
@@ -44,7 +45,7 @@ void sub_0000000140F6EFB0(void* pArg1, void* pArg2)
             if (pLocal4 && sub_0000000140363840(pArg2) > nullptr)
             {
                 Object_140F6EFB0_1 tLocal5;
-                Arg_140384160(&tLocal5, sub_000000014033DC20(pArg2));
+                sub_0000000140384160_Arg(&tLocal5, sub_000000014033DC20(pArg2));
                 sub_00000001415D8460(pLocal4, &tLocal5);
                 nLocal3 = 1;
             }

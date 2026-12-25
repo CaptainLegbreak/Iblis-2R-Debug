@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144EF2970",
+ "target": "bgs::protocol::BGSMethodOptions::set_client_identity_routing",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144EF2970",
+  "0x0000000144EF2DD0"
+ ],
+ "imports": {},
+ "source_sha256": "152fe1a519c5d660c49afe50a6ffe983e8045ba1d1eb1b9655f5268f5fee9089",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:30:19",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:47:14"
+}

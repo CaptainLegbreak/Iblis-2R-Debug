@@ -2,16 +2,17 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 
-struct Arg_140476AE0;
+struct sub_0000000140476AE0_Arg;
 struct Object_1419C8830;
 struct Object_1419C8830_1;
 struct Object_1419C8830_2;
 struct sub_000000014033A950_Object;
 struct sub_00000001419998F0_SaveContainer;
-struct Arg_140476AE0
+struct sub_0000000140476AE0_Arg
 {
-    Arg_140476AE0(void*);   // 0x0000000140476AE0
-    Arg_140476AE0(const Arg_140476AE0&);
+    sub_0000000140476AE0_Arg(void*);   // 0x0000000140476AE0
+    // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
+    sub_0000000140476AE0_Arg(const sub_0000000140476AE0_Arg&);
     char _unk0x00[0x18];
 };
 struct Object_1419C8830_2
@@ -40,7 +41,7 @@ void sub_00000001403D4C90(void*);   // 0x00000001403D4C90
 void* sub_00000001403DC300(void*);   // 0x00000001403DC300
 void sub_00000001419998F0(sub_00000001419998F0_SaveContainer*, int);   // 0x00000001419998F0
 void* sub_0000000141999910(void*, void*, unsigned char);   // 0x0000000141999910
-void sub_0000000141999CF0(void*, Arg_140476AE0, unsigned char);   // 0x0000000141999CF0
+void sub_0000000141999CF0(void*, sub_0000000140476AE0_Arg, unsigned char);   // 0x0000000141999CF0
 // iblis: differs the caller makes a copy of the object: it is passed by value
 void* sub_00000001419C6D80();   // 0x00000001419C6D80
 int sub_00000001419FA850(void*, void*, int);   // 0x00000001419FA850
@@ -65,7 +66,7 @@ void sub_00000001419C8830(Object_1419C8830_2* pArg1, sub_00000001419998F0_SaveCo
     void* pLocal7 = (void*)strlen((const char*)pLocal6);
     sub_00000001419FA850(pLocal1, pLocal6, (int)pLocal7);
     if (*pArg1->p00 == 1)
-        sub_0000000141999CF0(pArg2, Arg_140476AE0(pArg1->p08), 1);
+        sub_0000000141999CF0(pArg2, sub_0000000140476AE0_Arg(pArg1->p08), 1);
     sub_00000001403D4C90(&tLocal3);
     sub_00000001403D4C60(&tLocal2);
 }

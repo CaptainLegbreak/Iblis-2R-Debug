@@ -41,7 +41,8 @@ struct Object_140356B90
 };
 
 void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
-void* Arg_140384160(void*, void*);   // 0x0000000140384160
+void* sub_0000000140384160_Arg(void*, void*);   // 0x0000000140384160
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void* sub_0000000140385CB0(void*);   // 0x0000000140385CB0
 void sub_00000001403FE9E0(void*, void*);   // 0x00000001403FE9E0
 void* sub_0000000140F44630(void*);   // 0x0000000140F44630
@@ -54,10 +55,10 @@ void sub_00000001403FDF90(Object_1403FDF90_3* pArg1)
     sub_0000000140385CB0(&tLocal1);
     Object_1403FDF90 tLocal2;
     Object_1403FDF90* pLocal3 = &tLocal2;
-    void* pLocal4 = sub_0000000140F44630(Arg_140384160(pLocal3, (void*)"strOk"));
+    void* pLocal4 = sub_0000000140F44630(sub_0000000140384160_Arg(pLocal3, (void*)"strOk"));
     Object_1403FDF90_1 tLocal5;
     Object_1403FDF90_1* pLocal6 = &tLocal5;
-    void* pLocal7 = sub_0000000140F44630(Arg_140384160(pLocal6, (void*)"strcantconnectserver"));
+    void* pLocal7 = sub_0000000140F44630(sub_0000000140384160_Arg(pLocal6, (void*)"strcantconnectserver"));
     sub_0000000141590370(pLocal7, pLocal4, &tLocal1, 0);
     sub_0000000140356B90(&tLocal1);
     Object_1403FDF90_2 tLocal8;

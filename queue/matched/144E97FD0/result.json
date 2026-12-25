@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E97FD0",
+ "target": "bgs::protocol::BGSFieldOptions::set_log",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144E97BE0",
+  "0x0000000144E97FD0"
+ ],
+ "imports": {},
+ "source_sha256": "0c5cda4cbe2a89ba501ed4c4fc70a0657d6a5f7ede2b5ed9987153f58e1bf117",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:33:36",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:47:14"
+}

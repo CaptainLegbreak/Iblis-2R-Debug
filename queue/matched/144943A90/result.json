@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144943A90",
+ "target": "bgs::protocol::channel::v2::SetTypingIndicatorRequest::set_action",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144943A90",
+  "0x0000000144943BF0"
+ ],
+ "imports": {},
+ "source_sha256": "6ed55399434d7ddd9877e595be8e3122818dd5a2fd26a3ce67013937745c94d2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:44:43",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:47:14"
+}

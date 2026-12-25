@@ -27,7 +27,8 @@ struct Object_140723420
 };
 
 bool sub_0000000140336790();   // 0x0000000140336790
-void* Arg_14035B680(void*, void*, void*);   // 0x000000014035B680
+void* sub_000000014035B680_Arg(void*, void*, void*);   // 0x000000014035B680
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 bool sub_00000001403670A0(void*, void*);   // 0x00000001403670A0
 void* sub_0000000140699530(void*);   // 0x0000000140699530
 bool sub_0000000140726220(void*);   // 0x0000000140726220
@@ -43,12 +44,12 @@ void sub_0000000140723420(D2UIWidgetStrc* pArg1, Object_140723420_1* pArg2)
     unsigned char nLocal1 = 0;
     Object_140723420 tLocal2;
     Object_140723420_1* pLocal3;
-    if (sub_0000000140336790() && (pLocal3 = pArg2, sub_00000001403670A0(pLocal3, Arg_14035B680(&tLocal2, (void*)"InputMessage", (void*)12))) && !sub_000000014158EA50())
+    if (sub_0000000140336790() && (pLocal3 = pArg2, sub_00000001403670A0(pLocal3, sub_000000014035B680_Arg(&tLocal2, (void*)"InputMessage", (void*)12))) && !sub_000000014158EA50())
     {
         Object_140723420_2* pLocal4 = (Object_140723420_2*)sub_0000000140699530(pArg2);
         Object_140723420_3 tLocal5;
         void* pLocal6;
-        if (sub_00000001415E72F0(pArg1) && (pLocal6 = &pArg2->n88, sub_00000001403670A0(pLocal6, Arg_14035B680(&tLocal5, (void*)"ControllerActionBegin", (void*)21))) && pLocal4->n10 == 4 && pLocal4->n19 && sub_0000000140726220(pArg1))
+        if (sub_00000001415E72F0(pArg1) && (pLocal6 = &pArg2->n88, sub_00000001403670A0(pLocal6, sub_000000014035B680_Arg(&tLocal5, (void*)"ControllerActionBegin", (void*)21))) && pLocal4->n10 == 4 && pLocal4->n19 && sub_0000000140726220(pArg1))
         {
             sub_00000001407262E0(pArg1);
             nLocal1 = 1;

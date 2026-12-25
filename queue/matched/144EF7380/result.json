@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144EF7380",
+ "target": "bgs::protocol::BGSServiceOptions::set_type",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144EF7110",
+  "0x0000000144EF7380"
+ ],
+ "imports": {},
+ "source_sha256": "661e1ec5372ec4982858c4ac1f9550c66cbf76c7f566f8c18937fe82cb7f0fce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:30:12",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:47:14"
+}

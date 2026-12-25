@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144B8BDC0",
+ "target": "bgs::protocol::account::v1::AccountLevelInfo::mutable_phone_number",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144B8BDC0",
+  "0x0000000144B900C0"
+ ],
+ "imports": {},
+ "source_sha256": "fb34805d617490632a25bd6ff616d285b8c64d9455a998c4940c1182f8e7f313",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:43:21",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:47:14"
+}

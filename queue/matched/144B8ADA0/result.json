@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144B8ADA0",
+ "target": "bgs::protocol::account::v1::AccountInfo::mutable_country",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144B8ADA0",
+  "0x0000000144B8E960"
+ ],
+ "imports": {},
+ "source_sha256": "7e56e053ec221bf300aaedc7baf5a0c3b0688c3866a08ad56ca3daeef9a0dd76",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:43:25",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:47:14"
+}

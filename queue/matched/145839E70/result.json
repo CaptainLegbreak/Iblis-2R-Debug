@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145839E70",
+ "target": "protobuf_AddDesc_user_5freport_5fV4_2eproto",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC6620",
+  "0x0000000143BC6640",
+  "0x0000000143BC6850",
+  "0x0000000143BC68A0",
+  "0x0000000143BC6940",
+  "0x0000000143BC6970",
+  "0x0000000143BC6A10",
+  "0x0000000145839E70",
+  "0x000000014583CBE0",
+  "0x000000014583E2A0"
+ ],
+ "imports": {},
+ "source_sha256": "2dc13436977fd5adcc3bb3b5db98a741b30704b8311784bad68bb2f41d4855b3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:28:43",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:47:14"
+}

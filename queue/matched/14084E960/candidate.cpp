@@ -1,12 +1,13 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Arg_140384160;
+struct sub_0000000140384160_Arg;
 struct Object_14084E960;
-struct Arg_140384160
+struct sub_0000000140384160_Arg
 {
-    Arg_140384160(void*);   // 0x0000000140384160
-    Arg_140384160(const Arg_140384160&);
+    sub_0000000140384160_Arg(void*);   // 0x0000000140384160
+    // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
+    sub_0000000140384160_Arg(const sub_0000000140384160_Arg&);
     char _unk0x00[0x10];
 };
 struct Object_14084E960
@@ -18,7 +19,7 @@ void* sub_000000014040D240(void*, void*);   // 0x000000014040D240
 int sub_000000014084E5C0(void*, int, unsigned char);   // 0x000000014084E5C0
 int sub_000000014084E620(void*, int, int, unsigned char);   // 0x000000014084E620
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
-void* sub_0000000140F44630(Arg_140384160);   // 0x0000000140F44630
+void* sub_0000000140F44630(sub_0000000140384160_Arg);   // 0x0000000140F44630
 // iblis: differs the caller makes a copy of the object: it is passed by value
 
 // 0x000000014084E960
@@ -39,6 +40,6 @@ void sub_000000014084E960(void* pArg1, unsigned short nArg2, int nArg3, unsigned
             sub_000000014040D240(pArg1, sub_0000000140F44550(0x10AB));
         else
             sub_000000014040D240(pArg1, sub_0000000140F44550(0x10AC));
-        sub_000000014040D240(pArg1, sub_0000000140F44630(Arg_140384160((void*)"newline")));
+        sub_000000014040D240(pArg1, sub_0000000140F44630(sub_0000000140384160_Arg((void*)"newline")));
     }
 }

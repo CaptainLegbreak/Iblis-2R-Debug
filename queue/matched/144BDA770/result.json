@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144BDA770",
+ "target": "protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fsession_5fservice_2eproto",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144BDA770"
+ ],
+ "imports": {},
+ "source_sha256": "568b5106466b78bf65c5a22a0c976d61a0d2bd3a2bd8c23f385867fa21e64eb1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:41:11",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:47:14"
+}

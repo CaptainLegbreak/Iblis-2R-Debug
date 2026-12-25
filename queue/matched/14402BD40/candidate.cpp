@@ -1,17 +1,18 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Arg_140384160;
+struct sub_0000000140384160_Arg;
 struct Buffer;
 struct D2ButtonWidgetStrc;
 struct Object_140356B90;
 struct Object_14402BD40;
 struct Object_14402BD40_1;
 struct Object_14402BD40_2;
-struct Arg_140384160
+struct sub_0000000140384160_Arg
 {
-    Arg_140384160(void*);   // 0x0000000140384160
-    Arg_140384160(const Arg_140384160&);
+    sub_0000000140384160_Arg(void*);   // 0x0000000140384160
+    // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
+    sub_0000000140384160_Arg(const sub_0000000140384160_Arg&);
     char _unk0x00[0x10];
 };
 struct Object_14402BD40_2
@@ -67,7 +68,7 @@ void* InlineString16(void*);   // 0x0000000140339830
 void* sub_000000014033DC20(void*);   // 0x000000014033DC20
 void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
 void* sub_0000000140385CB0(void*);   // 0x0000000140385CB0
-void* sub_0000000140F44630(Arg_140384160);   // 0x0000000140F44630
+void* sub_0000000140F44630(sub_0000000140384160_Arg);   // 0x0000000140F44630
 // iblis: differs the caller makes a copy of the object: it is passed by value
 void sub_0000000141590370(void*, void*, void*, unsigned char);   // 0x0000000141590370
 void sub_00000001415DAB10(D2ButtonWidgetStrc*);   // 0x00000001415DAB10
@@ -86,7 +87,7 @@ void sub_000000014402BD40(Object_14402BD40* pArg1, void* pArg2)
     {
         Object_140356B90 tLocal3;
         sub_0000000140385CB0(&tLocal3);
-        sub_0000000141590370(sub_000000014033DC20(&tLocal1), sub_0000000140F44630(Arg_140384160((void*)"strOk")), &tLocal3, 0);
+        sub_0000000141590370(sub_000000014033DC20(&tLocal1), sub_0000000140F44630(sub_0000000140384160_Arg((void*)"strOk")), &tLocal3, 0);
         sub_0000000140356B90(&tLocal3);
         pArg1->p08->p2A0->Slot24(true);
         sub_00000001415DAB10(pArg1->p08->p2A8);

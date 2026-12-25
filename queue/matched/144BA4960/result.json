@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144BA4960",
+ "target": "ChannelDescription::InitAsDefaultInstance",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144BA4960"
+ ],
+ "imports": {},
+ "source_sha256": "f7dd6de1a9de47058b34a31de8ea7b9a4c278a2ce4b2596650d93094c90cf9ea",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:43:10",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:47:14"
+}

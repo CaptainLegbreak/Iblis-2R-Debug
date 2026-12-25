@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014583D940",
+ "target": "Blizzard::Telemetry::Fenway::Client::UserReportV4::automap_settings",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014583D940"
+ ],
+ "imports": {},
+ "source_sha256": "cbb54be3748199708a4e7526f13689c215393569a384b42089f6b62fc664f886",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:28:40",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:47:14"
+}

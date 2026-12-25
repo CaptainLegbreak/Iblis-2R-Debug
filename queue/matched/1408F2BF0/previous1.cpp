@@ -1,0 +1,53 @@
+// iblis: std:c++17
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Arg_14035B680;
+struct Object_140356B90;
+struct Object_1408F2BF0;
+struct UISystem;
+struct Arg_14035B680
+{
+    Arg_14035B680(void*, void*);   // 0x000000014035B680
+    char _unk0x00[0x88];
+};
+struct Object_1408F2BF0
+{
+    char _unk0x00[0x170];
+    void* p170;                             // 0x170
+};
+struct Object_140356B90
+{
+    char _unk0x00[0x120];
+};
+struct UISystem
+{
+    void Broadcast();   // 0x000000014158E890
+};
+
+void* sub_0000000140355A80(void*, Arg_14035B680, Arg_14035B680);   // 0x0000000140355A80
+// iblis: differs its verified types are not declared in this unit
+void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
+void* sub_0000000140390D80(void*, void*);   // 0x0000000140390D80
+void sub_00000001404035E0(int, unsigned char);   // 0x00000001404035E0
+bool sub_000000014158F0B0();   // 0x000000014158F0B0
+void* sub_000000014158F760(void*);   // 0x000000014158F760
+void OnClosed(void*);   // 0x00000001415B0680
+void sub_00000001416039B0(void*, unsigned char);   // 0x00000001416039B0
+
+// 0x00000001408F2BF0
+void sub_00000001408F2BF0(Object_1408F2BF0* pArg1)
+{
+    if (sub_000000014158F0B0())
+        sub_00000001404035E0(23, 0);
+    void* pLocal1 = sub_000000014158F760((void*)"FriendsListPanel");
+    if (pLocal1)
+    {
+        Object_140356B90 tLocal2;
+        void* pLocal3 = sub_0000000140355A80(&tLocal2, Arg_14035B680((void*)"PanelManager", (void*)12), Arg_14035B680((void*)"ClosePanel", (void*)10));
+        ((UISystem*)sub_0000000140390D80(pLocal3, (void*)"FriendsListPanel"))->Broadcast();
+        sub_0000000140356B90(&tLocal2);
+    }
+    void* pLocal4 = pArg1->p170;
+    sub_00000001416039B0(pLocal4, 1);
+    OnClosed(pArg1);
+}

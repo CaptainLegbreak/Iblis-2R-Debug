@@ -29,7 +29,8 @@ struct Object_143FD1200
 };
 
 extern char g_00000001489D8510[];   // 0x00000001489D8510
-void* Arg_140384160(void*, void*);   // 0x0000000140384160
+void* sub_0000000140384160_Arg(void*, void*);   // 0x0000000140384160
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void* sub_0000000140387BE0(void*, void*);   // 0x0000000140387BE0
 void* sub_00000001404D02D0(void*);   // 0x00000001404D02D0
 void* sub_0000000140F44630(void*);   // 0x0000000140F44630
@@ -46,7 +47,7 @@ void* sub_0000000143FCC4E0(Object_143FD1200* pArg1, Object_143FCC4E0* pArg2)
     Object_143FCC4E0_1 tLocal1;
     Object_143FCC4E0_1* pLocal2 = &tLocal1;
     Object_143FCC4E0_2 tLocal3;
-    Arg_140384160(&tLocal3, sub_00000001404D02D0(sub_0000000140F44630(Arg_140384160(pLocal2, &pArg1->p10->n02))));
+    sub_0000000140384160_Arg(&tLocal3, sub_00000001404D02D0(sub_0000000140F44630(sub_0000000140384160_Arg(pLocal2, &pArg1->p10->n02))));
     sub_0000000140387BE0(&pArg1->n18, sub_0000000140387BE0(&pArg1->n18, &tLocal3));
     pArg1->n08 = 0;
     return pArg1;

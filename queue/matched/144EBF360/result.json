@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144EBF360",
+ "target": "bgs::protocol::VoiceCredentials::set_mute_reason",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144EBF1F0",
+  "0x0000000144EBF360"
+ ],
+ "imports": {},
+ "source_sha256": "ccd1a48c30e81d8c8b437f75f49034688611600885362ec6859f5cb2828f22ac",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:32:18",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:47:14"
+}

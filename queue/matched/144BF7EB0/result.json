@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144BF7EB0",
+ "target": "bgs::protocol::session::v1::CreateSessionRequest::mutable_mac_address",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144BF7EB0",
+  "0x0000000144BF9A80"
+ ],
+ "imports": {},
+ "source_sha256": "a6c1527e9867e28f00ac3104d99f9589f34b1bf2107a1f46ca150a9e086ce27c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:41:09",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:47:14"
+}

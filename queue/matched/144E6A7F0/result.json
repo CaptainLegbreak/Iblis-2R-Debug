@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E6A7F0",
+ "target": "LogonOptions::InitAsDefaultInstance",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144E6A7F0"
+ ],
+ "imports": {},
+ "source_sha256": "491b5f35473b4ea487160c18808eba42d8dfc1e6e93e51ea8553101895acbfcf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:41:57",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:47:14"
+}

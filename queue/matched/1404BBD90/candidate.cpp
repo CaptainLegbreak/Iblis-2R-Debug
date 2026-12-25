@@ -31,7 +31,8 @@ struct Object_140356B90
 extern int g_0000000149D5F8BC;   // 0x0000000149D5F8BC
 extern unsigned short g_0000000149D5F8C4;   // 0x0000000149D5F8C4
 void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
-void* Arg_140384160(void*, void*);   // 0x0000000140384160
+void* sub_0000000140384160_Arg(void*, void*);   // 0x0000000140384160
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void* sub_0000000140385CB0(void*);   // 0x0000000140385CB0
 void sub_0000000140481F00(unsigned char, int, int);   // 0x0000000140481F00
 unsigned char sub_00000001404BB820(unsigned char);   // 0x00000001404BB820
@@ -57,10 +58,10 @@ bool sub_00000001404BBD90(unsigned char nArg1)
         sub_0000000140385CB0(&tLocal3);
         Object_1404BBD90_2 tLocal4;
         Object_1404BBD90_2* pLocal5 = &tLocal4;
-        void* pLocal6 = sub_0000000140F44630(Arg_140384160(pLocal5, (void*)"strOk"));
+        void* pLocal6 = sub_0000000140F44630(sub_0000000140384160_Arg(pLocal5, (void*)"strOk"));
         Object_1404BBD90_3 tLocal7;
         Object_1404BBD90_3* pLocal8 = &tLocal7;
-        void* pLocal9 = sub_0000000140F44630(Arg_140384160(pLocal8, (void*)"DataNotDownloaded"));
+        void* pLocal9 = sub_0000000140F44630(sub_0000000140384160_Arg(pLocal8, (void*)"DataNotDownloaded"));
         sub_0000000141590370(pLocal9, pLocal6, &tLocal3, 0);
         sub_0000000140356B90(&tLocal3);
     }

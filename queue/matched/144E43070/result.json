@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E43070",
+ "target": "bgs::protocol::connection::v1::ConnectResponse::InitAsDefaultInstance",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144E43070"
+ ],
+ "imports": {},
+ "source_sha256": "118b1ee9d3089ae034c0cdede68a7c37379e1fb3363174cbda7714497f6518b2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:35:35",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:47:14"
+}

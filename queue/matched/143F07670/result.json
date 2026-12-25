@@ -17,5 +17,18 @@
  "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-25 04:05:02"
+ "verified": "2026-12-25 04:05:02",
+ "reworks": [
+  {
+   "contributor": "8osc",
+   "chat": "2d-8osc",
+   "verified": "2026-12-25 04:47:13",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x0000000143F07670"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }
