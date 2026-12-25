@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143EB06B0",
+ "target": "CodecReadHeader",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143EB06B0",
+  "0x0000000143EB4A60",
+  "0x0000000143EB4BA0"
+ ],
+ "imports": {},
+ "source_sha256": "cd99e1a2b18a2cab036a00b2afea8276e6166cb5ad9c7c6cfbd9378e5ce4fa39",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:48:47",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
