@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-25 17:35:09Z",
   "reason": "contrib/translate: not translated: movq"
+ },
+ {
+  "chat": "2d-9zy1",
+  "contributor": "claude",
+  "time": "2026-12-25 19:57:05Z",
+  "reason": "translated, but its names disagree with the verified tree by now"
  }
 ]
