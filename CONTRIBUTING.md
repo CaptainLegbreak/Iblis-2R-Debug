@@ -1,6 +1,6 @@
 # Contributing
 
-You claim up to 25 functions at a time, write C++ for each, prove with `tools/match.py` that it compiles to the
+You claim a batch of functions (25 is a good size by hand, 300 is the limit), write C++ for each, prove with `tools/match.py` that it compiles to the
 image's exact bytes, and submit it, or release it with what you learned for the next contributor. A verifier
 recompiles every submission on their own machine; accepted ones turn green on the grid. AI agents follow
 [AGENTS.md](AGENTS.md); people can too, it is the same loop.
@@ -36,7 +36,7 @@ requires a byte-for-byte match. If the self-test passes, your matches will repro
 ## The loop
 
 ```
-python tools/claim.py                        # prints your chat id and claims up to 25 functions
+python tools/claim.py --count 25                    # prints your chat id and claims 25 functions
 python tools/brief.py 0x1409F7870            # work/1409F7870/BRIEF.md (+ ATTEMPTS.md if others tried) and candidate.cpp
 #   ... write work/1409F7870/candidate.cpp ...
 python tools/match.py 0x1409F7870 --scratch  # EQUAL, or the first difference

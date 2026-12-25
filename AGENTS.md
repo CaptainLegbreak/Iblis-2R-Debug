@@ -18,7 +18,7 @@ a way you can name: a missing local, another type, a helper written into the cal
 
 `python tools/grind.py --chat <id>` prints what you hold and one line, `NEXT: <command>`. Do it, then run grind again. By hand:
 
-1. `python tools/claim.py` prints this chat's id (like `2d-3f2a`) and claims up to 25 functions. Pass `--chat <id>` to every later tool, or
+1. `python tools/claim.py` prints this chat's id (like `2d-3f2a`) and claims functions (`--count 25` is a good batch by hand; a chat may hold 300, which is for contrib/translate). Pass `--chat <id>` to every later tool, or
    set `IBLIS_CHAT`. `--area D2Game/Skills` or `--file Inventory.cpp` keeps you in one place, which is worth it: functions of one
    file share structs, helpers and habits. `claim.py --areas` lists the areas.
 2. `python tools/brief.py <VA>` writes `work/<VA>/BRIEF.md` and `work/<VA>/candidate.cpp`. The brief has the code with every call, string and
