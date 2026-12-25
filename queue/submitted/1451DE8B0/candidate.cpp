@@ -6,6 +6,7 @@ extern "C" __declspec(dllimport) void __stdcall DeleteFileW(void*);
 struct Buffer;
 struct Object_1403C48E0_1;
 struct Object_1431F3670;
+struct Object_1451E10A0;
 struct Object_1451E2B30;
 struct Object_1451DE8B0;
 struct Object_1451DE8B0_1;
@@ -51,7 +52,7 @@ struct Interface_1451DE8B0
     virtual bool vf4();
 };
 
-void* sub_0000000140335370(void*);   // 0x0000000140335370
+void* Allocator_143E5C680(void*);   // 0x0000000140335370
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* sub_000000014033DF70(void*);   // 0x000000014033DF70
 void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
@@ -65,7 +66,7 @@ void* sub_00000001451DFD80(void*, void*, void*, void*, void*);   // 0x0000000145
 int sub_00000001451E0C20(void*);   // 0x00000001451E0C20
 void* sub_00000001451E0E40(void*, void*);   // 0x00000001451E0E40
 void sub_00000001451E0FE0(void*, int);   // 0x00000001451E0FE0
-void* sub_00000001451E10A0(void*, void*);   // 0x00000001451E10A0
+void* sub_00000001451E10A0(void**, Object_1451E10A0**);   // 0x00000001451E10A0
 void* sub_00000001451E1120(void*);   // 0x00000001451E1120
 bool sub_00000001451E13F0(void*, void*);   // 0x00000001451E13F0
 void* sub_00000001451E1570(void*);   // 0x00000001451E1570
@@ -115,13 +116,13 @@ void sub_00000001451DE8B0(void* pArg1, int nArg2, void* pArg3)
     if (sub_00000001451E28C0(&tLocal7))
     {
         unsigned short nLocal9;
-        void* pLocal8 = sub_0000000140335370(&nLocal9);
+        void* pLocal8 = Allocator_143E5C680(&nLocal9);
         void* pLocal11;
         void* pLocal10 = &pLocal11;
         void* pLocal12 = sub_00000001451E1120(pLocal10);
         void* pLocal14;
         void* pLocal13 = &pLocal14;
-        void* pLocal15 = sub_00000001451E10A0(pLocal13, &tLocal7);
+        void* pLocal15 = sub_00000001451E10A0((void**)pLocal13, (Object_1451E10A0**)(&tLocal7));
         Object_1451DE8B0_3 tLocal16;
         sub_00000001451DFD80(&tLocal16, pLocal15, pLocal12, pLocal8, 0);
         Object_1451DE8B0_4 tLocal17;
