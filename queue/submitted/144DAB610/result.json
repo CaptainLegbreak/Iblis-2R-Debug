@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144DAB610",
+ "target": "bgs::protocol::notification::v2::client::SendNotificationOptions::SharedDtor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403357B0",
+  "0x0000000144DAB610"
+ ],
+ "imports": {},
+ "source_sha256": "ead6938c528a91b5493ac92d2a9363a2172127b8ef29ab8f05df4ffb3b2dc478",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:14:47",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
