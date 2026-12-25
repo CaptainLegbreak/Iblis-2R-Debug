@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C65FE0",
+ "target": "bgs::protocol::friends::v2::client::ReceivedInvitation::ReceivedInvitation",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD380",
+  "0x0000000143BCD3C0",
+  "0x0000000143BCD4E0",
+  "0x0000000143BCD530",
+  "0x0000000143BCD9F0",
+  "0x0000000143BE62A0",
+  "0x0000000143D82A30",
+  "0x0000000144C65FE0",
+  "0x0000000144C70F20",
+  "0x0000000144C71240",
+  "0x0000000145690FC0",
+  "0x00000001456D60F0",
+  "0x00000001456DAE80"
+ ],
+ "imports": {},
+ "source_sha256": "9f8ba27ce5cbb8a6128648fa5310cd33720d6d6bd1475f46d9c39404c232de7f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:38:19",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
