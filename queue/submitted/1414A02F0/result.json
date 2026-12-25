@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414A02F0",
+ "target": "RayCast",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001414A02F0",
+  "0x00000001414C93B0"
+ ],
+ "imports": {},
+ "source_sha256": "e36682be10b1d62de111404c9dc333aa41ac9f17cb071ec258125b7324c276ef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 02:13:11",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
