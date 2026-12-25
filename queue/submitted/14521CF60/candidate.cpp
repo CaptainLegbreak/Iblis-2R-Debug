@@ -2,6 +2,8 @@
 
 struct Buffer;
 struct Object_145175A90;
+struct Object_145186D60;
+struct Object_145187F00_1;
 struct Object_14521CF60;
 struct Object_14521CF60_1;
 struct Object_14521CF60_2;
@@ -49,15 +51,17 @@ struct Buffer
 extern char g_00000001493ABDF0[];   // 0x00000001493ABDF0
 extern char g_00000001493ABEA0[];   // 0x00000001493ABEA0
 void* sub_0000000140335370(void*);   // 0x0000000140335370
+// iblis: differs the class name of a placeholder constructor is not the function's name
 void sub_00000001403353E0(void*, void const*, unsigned long long);   // 0x00000001403353E0
-// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
+// iblis: differs the class name of a placeholder constructor is not the function's name
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* sub_00000001450084D0(void*);   // 0x00000001450084D0
 void sub_000000014500F570(void*);   // 0x000000014500F570
 void* sub_0000000145175A90(Object_145175A90*, void*, void*, void*, void*);   // 0x0000000145175A90
-void sub_0000000145186050(void*, void*, void*, void*);   // 0x0000000145186050
-int sub_0000000145186D60(void*, void*, void*);   // 0x0000000145186D60
-void sub_0000000145209400(void*, void*);   // 0x0000000145209400
+void* sub_0000000145186050(Object_145187F00_1*, void*, void*, void*);   // 0x0000000145186050
+int sub_0000000145186D60(Object_145186D60*, void*, void*);   // 0x0000000145186D60
+void AddListener(void*, void*);   // 0x0000000145209400
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void* sub_000000014521FBE0(void*, unsigned char);   // 0x000000014521FBE0
 void* sub_0000000145223530(void*);   // 0x0000000145223530
 void* sub_0000000145225010(void*);   // 0x0000000145225010
@@ -86,7 +90,7 @@ void* sub_000000014521CF60(Object_14521CF60* pArg1, void* pArg2, void* pArg3, vo
     void* pLocal3 = sub_00000001452264D0(&pArg1->n38);
     void* pLocal4 = pArg1->p30;
     sub_0000000145175A90(pLocal2, pLocal4, pArg6, pLocal3, pArg7);
-    void* pLocal5 = &pArg1->nA0;
+    Object_145187F00_1* pLocal5 = (Object_145187F00_1*)(&pArg1->nA0);
     sub_0000000145186050(pLocal5, pArg1->p30, pArg6, &pArg1->n48);
     sub_00000001452251F0(&pArg1->n288);
     pArg1->n2C0 = 0;
@@ -96,11 +100,11 @@ void* sub_000000014521CF60(Object_14521CF60* pArg1, void* pArg2, void* pArg3, vo
     sub_00000001452250B0(&pArg1->n308);
     sub_0000000145225010(&pArg1->n328);
     void* pLocal6 = pArg1->p28;
-    sub_0000000145209400(pLocal6, pArg1 ? &pArg1->p08 : nullptr);
+    AddListener(pLocal6, pArg1 ? &pArg1->p08 : nullptr);
     Object_14521CF60_1 tLocal7 = {};
     Object_14521CF60_2 tLocal8;
     sub_000000014521FBE0(&tLocal8, tLocal7.n00);
-    void* pLocal9 = &pArg1->nA0;
+    Object_145186D60* pLocal9 = (Object_145186D60*)(&pArg1->nA0);
     Buffer tLocal10;
     unsigned char nLocal11;
     sub_00000001403353E0(&tLocal10, (void const*)"health/check", (unsigned long long)sub_0000000140335370(&nLocal11));
