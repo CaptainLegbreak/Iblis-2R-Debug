@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E79510",
+ "target": "ITEMS_RollTemperedItemAffix",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E79510"
+ ],
+ "imports": {},
+ "source_sha256": "465e1fbff2a85271fa535267435d4f1023247d1f736e0962c1d3f37f599c07f2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:46:27",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:58:54"
+}
