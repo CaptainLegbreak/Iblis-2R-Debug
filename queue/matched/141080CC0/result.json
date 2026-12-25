@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141080CC0",
+ "target": "RenderTick",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141080CC0"
+ ],
+ "imports": {},
+ "source_sha256": "49ec07bed28c7be5428cb136a6e9dd97084d390b83b4d0936d8f7dbaac744edf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:06:14",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 03:12:00"
+}

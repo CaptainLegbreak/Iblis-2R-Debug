@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141623130",
+ "target": "UnloadPanel",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141623130"
+ ],
+ "imports": {},
+ "source_sha256": "2c3e19d27905e8b7c8c5f890561ebf2f82ec75cc5fd2e256b6f83b749a49fdef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:06:31",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 03:12:00"
+}
