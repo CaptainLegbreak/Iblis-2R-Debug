@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014112E0A0",
+ "target": "Vector::pop_back",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001410D1930",
+  "0x00000001410E3EC0",
+  "0x000000014111AE60",
+  "0x000000014111B030",
+  "0x000000014111B790",
+  "0x000000014112E0A0"
+ ],
+ "imports": {},
+ "source_sha256": "6c3d3ab32a866a969e86685113e16e2e22e7bba25a1995fcc14446e66c998bb1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 23:37:04",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
