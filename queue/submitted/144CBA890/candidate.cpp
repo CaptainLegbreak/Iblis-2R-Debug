@@ -1,21 +1,21 @@
 // iblis: std:c++17
-// bgs::protocol::resources::v1::GetTitleIconsResponse::MergeFrom, as protoc wrote it in resource_service.pb.cc.
+// bgs::protocol::resources::v1::GetTitleIconsResponse::MergeFrom, as protoc wrote it in resource_service.pb.cc (Source/Proto/README.md).
 #define IBLIS_PLAIN
-#include "google/protobuf/repeated_field.h"
-namespace bgs { namespace protocol { class TitleIconContentHandle; }}
-namespace google {
-namespace protobuf {
-template <> void RepeatedPtrField< ::bgs::protocol::TitleIconContentHandle>::MergeFrom(const RepeatedPtrField< ::bgs::protocol::TitleIconContentHandle>& other);   // 0x0000000144CBC460
-}  // namespace protobuf
-}  // namespace google
-
 #include "google/protobuf/stubs/common.h"
 #include "bgs/low/pb/client/resource_service.pb.h"
 #include <algorithm>
 #include "google/protobuf/generated_ltcg.h"
 #include "google/protobuf/reflection_ops.h"
 #include "google/protobuf/generated_message_reflection.h"
-#include "bgs/low/pb/client/resource_service.ltcg.h"
+
+namespace google {
+namespace protobuf {
+namespace internal {
+typedef GenericTypeHandler< ::bgs::protocol::TitleIconContentHandle> ElementHandler;
+template <> void RepeatedPtrFieldBase:: MergeFrom<ElementHandler>(const RepeatedPtrFieldBase& other);   // 0x0000000144CBBE10
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
 // 0x0000000144CBA890
 void bgs::protocol::resources::v1::GetTitleIconsResponse::MergeFrom(const GetTitleIconsResponse& from) {

@@ -1,21 +1,21 @@
 // iblis: std:c++17
-// bgs::protocol::presence::v1::QueryRequest::MergeFrom, as protoc wrote it in presence_service.pb.cc.
+// bgs::protocol::presence::v1::QueryRequest::MergeFrom, as protoc wrote it in presence_service.pb.cc (Source/Proto/README.md).
 #define IBLIS_PLAIN
-#include "google/protobuf/repeated_field.h"
-namespace bgs { namespace protocol { namespace presence { namespace v1 { class FieldKey; }}}}
-namespace google {
-namespace protobuf {
-template <> void RepeatedPtrField< ::bgs::protocol::presence::v1::FieldKey>::MergeFrom(const RepeatedPtrField< ::bgs::protocol::presence::v1::FieldKey>& other);   // 0x0000000144CE1EE0
-}  // namespace protobuf
-}  // namespace google
-
 #include "google/protobuf/stubs/common.h"
 #include "bgs/low/pb/client/presence_service.pb.h"
 #include <algorithm>
 #include "google/protobuf/generated_ltcg.h"
 #include "google/protobuf/reflection_ops.h"
 #include "google/protobuf/generated_message_reflection.h"
-#include "bgs/low/pb/client/presence_service.ltcg.h"
+
+namespace google {
+namespace protobuf {
+namespace internal {
+typedef GenericTypeHandler< ::bgs::protocol::presence::v1::FieldKey> ElementHandler;
+template <> void RepeatedPtrFieldBase:: MergeFrom<ElementHandler>(const RepeatedPtrFieldBase& other);   // 0x0000000144CE0A70
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
 // 0x0000000144CD8CA0
 void bgs::protocol::presence::v1::QueryRequest::MergeFrom(const QueryRequest& from) {
