@@ -22,7 +22,7 @@ bool sub_0000000140F296F0(D2QuestDataStrc* pQuestData)
 {
     if (!pQuestData->fState && pQuestData->bNotIntro == 1)
     {
-        QUESTS_StateDebug(pQuestData, 1, __FILE__, __LINE__);
+        QUESTS_StateDebug(pQuestData, 1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q2.cpp", 116);
     }
 
     return true;
