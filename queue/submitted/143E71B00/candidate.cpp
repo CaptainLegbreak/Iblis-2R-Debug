@@ -1,0 +1,48 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_143E71B00;
+struct Object_143E71B00_1;
+struct sub_000000014033A950_Object;
+struct Object_143E71B00_1
+{
+    char _unk0x00[0x90];
+};
+struct Object_143E71B00
+{
+    char _unk0x00[0x8];
+    unsigned char n08;                      // 0x08
+    char _unk0x09[0xA7];
+    void* pB0;                              // 0xB0
+    void* pB8;                              // 0xB8
+    unsigned char nC0;                      // 0xC0
+    char _unk0xC1[0x7];
+    unsigned char nC8;                      // 0xC8
+};
+struct sub_000000014033A950_Object
+{
+    void* _unk0x00[2];
+};
+
+void* sub_0000000140339D20(void*, void*);   // 0x0000000140339D20
+void sub_000000014033A950(sub_000000014033A950_Object*);   // 0x000000014033A950
+void sub_0000000143E73AD0(void*);   // 0x0000000143E73AD0
+void* sub_0000000143E7C340(void*);   // 0x0000000143E7C340
+void* sub_0000000143E7D240(void*);   // 0x0000000143E7D240
+
+// 0x0000000143E71B00
+void sub_0000000143E71B00(Object_143E71B00* pArg1)
+{
+    sub_000000014033A950_Object tLocal1;
+    sub_0000000140339D20(&tLocal1, &pArg1->nC0);
+    pArg1->pB0 = nullptr;
+    pArg1->pB8 = nullptr;
+    pArg1->nC8 = 0;
+    void* pLocal2 = &pArg1->n08;
+    Object_143E71B00_1* pLocal3 = (Object_143E71B00_1*)sub_0000000143E7C340(pLocal2);
+    for (Object_143E71B00_1* pLocal4 = (Object_143E71B00_1*)sub_0000000143E7D240(pLocal2); pLocal3 != pLocal4; ++pLocal3)
+    {
+        Object_143E71B00_1* pLocal5 = pLocal3;
+        sub_0000000143E73AD0(pLocal5);
+    }
+    sub_000000014033A950(&tLocal1);
+}
