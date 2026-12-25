@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140469250",
+ "chat": "2d-mr5v",
+ "contributor": "Mars",
+ "claimed": "2026-12-25 13:41:55Z",
+ "batch": "2d-mr5v-20261225134155",
+ "size": 366,
+ "name": "SCMD_GetRoomLight",
+ "file": "Source/D2Client/Draw/dLightMap.cpp",
+ "via": "va"
+}

@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140614990",
+ "chat": "2d-mr5v",
+ "contributor": "Mars",
+ "claimed": "2026-12-25 13:41:55Z",
+ "batch": "2d-mr5v-20261225134155",
+ "size": 362,
+ "name": "MONSTER_CheckMonsterFacing",
+ "file": "Source/D2Client/Unit/Monster.cpp",
+ "via": "va"
+}
