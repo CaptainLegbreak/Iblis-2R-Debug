@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EB5990",
+ "target": "AIBAAL_RollRangedAiParam",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EB5990"
+ ],
+ "imports": {},
+ "source_sha256": "ecc6bf034a2cc5cd6f118904312fcf0bc4026c1f1f68666f82a16b0628ac8b27",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:49:08",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 19:50:22"
+}
