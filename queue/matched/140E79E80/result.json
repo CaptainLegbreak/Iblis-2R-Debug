@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E79E80",
+ "target": "SKILLITEM_PercentWithMinimum",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E79E80"
+ ],
+ "imports": {},
+ "source_sha256": "4965336cdf2d293c485b847d7b414e877bf4b8e2adc1cc9dd1deb841a3d925b7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:43:15",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 09:52:03"
+}

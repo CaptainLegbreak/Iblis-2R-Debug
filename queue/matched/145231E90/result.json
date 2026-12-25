@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145231E90",
+ "target": "IsWhiteListedInFirewall",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145231E90"
+ ],
+ "imports": {},
+ "source_sha256": "bdc1d317d3e2c6f5e91c3f28b25bef2728e7012301db23359bfc7fb2806ae0d7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:27:18",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 09:52:04"
+}

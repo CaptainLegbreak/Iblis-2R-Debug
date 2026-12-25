@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142EB5F40",
+ "target": "GetBoneTransformAtTime",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142EB5F40"
+ ],
+ "imports": {},
+ "source_sha256": "a5afaacd4190cdc9ebcc1d82531906f17ee72655ca8ff7e6ed32212a2e5fe3c8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:44:55",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 09:52:03"
+}
