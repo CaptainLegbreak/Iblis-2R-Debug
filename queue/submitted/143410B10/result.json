@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143410B10",
+ "target": "isPrecededBySoftDotted",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143410B10"
+ ],
+ "imports": {},
+ "source_sha256": "5ca0acf248730a401cfa5886c6e3820e20626311379bb5e0fa5f7d1d128b70e8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:31:44",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

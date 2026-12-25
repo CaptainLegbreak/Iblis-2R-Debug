@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001434544C0",
+ "target": "uloc_getKeywordValue_58",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001434544C0"
+ ],
+ "imports": {},
+ "source_sha256": "f6f6bbe2d3f38b4d3cb084cfe1238ffaa49da1924c8604ecea181664be2d106e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:31:51",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

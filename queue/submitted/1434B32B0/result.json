@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001434B32B0",
+ "target": "swapFormatVersion3",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001434B32B0"
+ ],
+ "imports": {},
+ "source_sha256": "e31a09d3f9c2d289d29557058b1edc290cebf9f904ff409b235d5c0bade9aa7f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:31:57",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

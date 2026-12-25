@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143433B00",
+ "target": "ReorderingBuffer::append",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete, icu_58::ReorderingBuffer::append, icu_58::Normalizer2Impl::getNorm16, icu_58::Normalizer2Impl::getCCFromYesOrMaybe, icu_58::UVector::size, icu_58::UVector::operator[], icu_58::CanonIterData::CanonIterData, icu_58::CanonIterData::~CanonIterData, icu_58::CanonIterData::addToStartSet"
+ ],
+ "functions_verified": [
+  "0x0000000143433B00",
+  "0x0000000143433BD0"
+ ],
+ "imports": {},
+ "source_sha256": "153f73ec3fab732ff0263aceb98852d8d42bd679035b3f08a6fae5acafc1b890",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:31:51",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
