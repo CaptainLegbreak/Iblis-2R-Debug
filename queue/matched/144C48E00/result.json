@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144C48E00",
+ "target": "bgs::protocol::channel::v2::membership::ChannelAddedNotification::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::size, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::io::?A0x453d64c5::ReadVarint32FromArray, google::protobuf::?A0x453d64c5::UnknownFieldSet_field_count, google::protobuf::io::?A0x453d64c5::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0x453d64c5::WireFormat_ComputeUnknownFieldsSize, google::protobuf::io::?A0x453d64c5::CodedOutputStream_WriteVarint32FallbackToArray, google::protobuf::io::?A0x453d64c5::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0x453d64c5::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0x453d64c5::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0x453d64c5::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0x453d64c5::Inline_WriteFixed64ToArray, google::protobuf::internal::?A0x453d64c5::Inline_WriteDoubleToArray, google::protobuf::internal::?A0x453d64c5::Inline_WriteBoolToArray, google::protobuf::internal::?A0x453d64c5::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0x453d64c5::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0x453d64c5::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0x453d64c5::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0x453d64c5::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0x453d64c5::WireFormatLite_WriteFixed64ToArray, google::protobuf::internal::?A0x453d64c5::WireFormatLite_WriteDoubleToArray"
+ ],
+ "functions_verified": [
+  "0x000000014493CC20",
+  "0x0000000144C48E00",
+  "0x0000000144C4F090",
+  "0x0000000144C4F330",
+  "0x0000000144C4F600",
+  "0x0000000144C4F790",
+  "0x0000000144C4F8D0",
+  "0x0000000144C4FCC0",
+  "0x0000000144C4FE70",
+  "0x0000000144C500B0",
+  "0x0000000144C50200",
+  "0x0000000144C50400",
+  "0x0000000144C50540",
+  "0x0000000144C507C0",
+  "0x0000000144C50940"
+ ],
+ "imports": {},
+ "source_sha256": "c0e166896e322781c26aa5b4c11e69e92320e0b7e2580c7085e069860d688a71",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 18:16:02",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-25 01:48:18Z",
+   "released": "2026-12-25 02:03:12Z",
+   "reason": "the bytes are equal and best.cpp is right: the checker takes the other overload of the same member, verified already, for a second definition by one name. Fixed on branch cx7a-overloads (tools/consistency.py, for the owner to merge); then match and submit best.cpp as it is",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 18:23:47"
+}

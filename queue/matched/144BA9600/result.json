@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144BA9600",
+ "target": "bgs::protocol::channel::v2::SendSuggestionOptions::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::size, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::io::?A0x8d194d35::ReadVarint32FromArray, google::protobuf::?A0x8d194d35::UnknownFieldSet_field_count, google::protobuf::io::?A0x8d194d35::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0x8d194d35::WireFormat_ComputeUnknownFieldsSize, google::protobuf::io::?A0x8d194d35::CodedOutputStream_WriteVarint32FallbackToArray, google::protobuf::io::?A0x8d194d35::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0x8d194d35::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0x8d194d35::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0x8d194d35::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0x8d194d35::Inline_WriteFixed64ToArray, google::protobuf::internal::?A0x8d194d35::Inline_WriteDoubleToArray, google::protobuf::internal::?A0x8d194d35::Inline_WriteBoolToArray, google::protobuf::internal::?A0x8d194d35::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0x8d194d35::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0x8d194d35::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0x8d194d35::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0x8d194d35::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0x8d194d35::WireFormatLite_WriteFixed64ToArray, google::protobuf::internal::?A0x8d194d35::WireFormatLite_WriteDoubleToArray"
+ ],
+ "functions_verified": [
+  "0x0000000144BA9600",
+  "0x0000000144BB5C70",
+  "0x0000000144BB60B0",
+  "0x0000000144BB62B0",
+  "0x0000000144BB6440",
+  "0x0000000144BB6F10",
+  "0x0000000144BB8810",
+  "0x0000000144BBA2B0",
+  "0x0000000144BBA690"
+ ],
+ "imports": {},
+ "source_sha256": "b89a6539edacd73fbf771c2f7811c0f46da9a026c5b6967f3c5c767860ed538b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 18:13:53",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 18:23:47"
+}

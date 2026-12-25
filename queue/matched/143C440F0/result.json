@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143C440F0",
+ "target": "Blizzard::Telemetry::Fenway::Client::SkillState::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::size, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::io::?A0x5dda4cfc::ReadVarint32FromArray, google::protobuf::?A0x5dda4cfc::UnknownFieldSet_field_count, google::protobuf::io::?A0x5dda4cfc::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0x5dda4cfc::WireFormat_ComputeUnknownFieldsSize, google::protobuf::io::?A0x5dda4cfc::CodedOutputStream_WriteVarint32FallbackToArray, google::protobuf::io::?A0x5dda4cfc::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0x5dda4cfc::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0x5dda4cfc::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0x5dda4cfc::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0x5dda4cfc::Inline_WriteFixed64ToArray, google::protobuf::internal::?A0x5dda4cfc::Inline_WriteDoubleToArray, google::protobuf::internal::?A0x5dda4cfc::Inline_WriteBoolToArray, google::protobuf::internal::?A0x5dda4cfc::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0x5dda4cfc::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0x5dda4cfc::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0x5dda4cfc::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0x5dda4cfc::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0x5dda4cfc::WireFormatLite_WriteFixed64ToArray, google::protobuf::internal::?A0x5dda4cfc::WireFormatLite_WriteDoubleToArray"
+ ],
+ "functions_verified": [
+  "0x0000000143BE7040",
+  "0x0000000143C440F0",
+  "0x0000000143C451E0",
+  "0x0000000143C453E0",
+  "0x0000000143C45580",
+  "0x0000000143C45880",
+  "0x0000000143C45B00",
+  "0x0000000143C45B30",
+  "0x0000000143C45B60",
+  "0x0000000143C45CB0",
+  "0x0000000143C45D00",
+  "0x0000000143C45E50",
+  "0x0000000143C45F20",
+  "0x0000000143C45F60",
+  "0x0000000143C460D0",
+  "0x0000000143C46110",
+  "0x0000000143C461F0",
+  "0x0000000143C46210",
+  "0x0000000143C462E0"
+ ],
+ "imports": {},
+ "source_sha256": "c186117c7ed7e5e3f21c9e740bd481725c4dec97a1083099a1abab5673257654",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 18:13:31",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "2026-12-25 02:11:59Z",
+   "released": "2026-12-25 02:12:56Z",
+   "reason": "bytes EQUAL: protoc's own MergeFrom from Source/Proto. submit.py refuses it only because the message's other MergeFrom overload is already verified and tools/consistency.py compares names without parameter types. The source needs no change; it can be submitted as it is once the check knows overloads.",
+   "compiles": 4,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 18:23:47"
+}
