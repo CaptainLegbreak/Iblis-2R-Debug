@@ -32,9 +32,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_settings_5fgame_5faudio_2eproto();
-void protobuf_AssignDesc_settings_5fgame_5faudio_2eproto();
-void protobuf_ShutdownFile_settings_5fgame_5faudio_2eproto();
+void  protobuf_AddDesc_settings_5fgame_5faudio_2eproto();   // 0x0000000143C29B90
+void protobuf_AssignDesc_settings_5fgame_5faudio_2eproto();   // 0x0000000143C29D60
+void protobuf_ShutdownFile_settings_5fgame_5faudio_2eproto();   // 0x0000000143C29F60
 
 class AudioSettings;
 
@@ -309,7 +309,7 @@ class AudioSettings : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_settings_5fgame_5faudio_2eproto();
   friend void protobuf_ShutdownFile_settings_5fgame_5faudio_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C2C460
   static AudioSettings* default_instance_;   // 0x000000014B12AE90
 };
 // ===================================================================

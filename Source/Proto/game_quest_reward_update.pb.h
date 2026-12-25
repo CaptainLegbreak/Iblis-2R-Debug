@@ -39,9 +39,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_game_5fquest_5freward_5fupdate_2eproto();
-void protobuf_AssignDesc_game_5fquest_5freward_5fupdate_2eproto();
-void protobuf_ShutdownFile_game_5fquest_5freward_5fupdate_2eproto();
+void  protobuf_AddDesc_game_5fquest_5freward_5fupdate_2eproto();   // 0x0000000145831C00
+void protobuf_AssignDesc_game_5fquest_5freward_5fupdate_2eproto();   // 0x0000000145831E30
+void protobuf_ShutdownFile_game_5fquest_5freward_5fupdate_2eproto();   // 0x0000000145832120
 
 class QuestRewardUpdate;
 class QuestRewardUpdate_QuestRewardDetails;
@@ -172,7 +172,7 @@ class QuestRewardUpdate_QuestRewardDetails : public ::google::protobuf::Message 
   friend void protobuf_AssignDesc_game_5fquest_5freward_5fupdate_2eproto();
   friend void protobuf_ShutdownFile_game_5fquest_5freward_5fupdate_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x00000001458332B0
   static QuestRewardUpdate_QuestRewardDetails* default_instance_;   // 0x000000014B89EE70
 };
 // -------------------------------------------------------------------
@@ -328,7 +328,7 @@ class QuestRewardUpdate : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_game_5fquest_5freward_5fupdate_2eproto();
   friend void protobuf_ShutdownFile_game_5fquest_5freward_5fupdate_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000145834820
   static QuestRewardUpdate* default_instance_;   // 0x000000014B89EE78
 };
 // ===================================================================

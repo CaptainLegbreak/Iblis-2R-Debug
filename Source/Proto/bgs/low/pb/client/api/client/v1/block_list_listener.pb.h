@@ -35,9 +35,9 @@ namespace v1 {
 namespace client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_5flist_5flistener_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_5flist_5flistener_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_5flist_5flistener_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_5flist_5flistener_2eproto();   // 0x0000000144EC9870
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_5flist_5flistener_2eproto();   // 0x0000000144EC9A90
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_5flist_5flistener_2eproto();   // 0x0000000144EC9D80
 
 class BlockedPlayerAddedNotification;
 class BlockedPlayerRemovedNotification;
@@ -131,7 +131,7 @@ class BlockedPlayerAddedNotification : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_5flist_5flistener_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_5flist_5flistener_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144ECA9F0
   static BlockedPlayerAddedNotification* default_instance_;   // 0x000000014B89B040
 };
 // -------------------------------------------------------------------
@@ -223,7 +223,7 @@ class BlockedPlayerRemovedNotification : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_5flist_5flistener_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_5flist_5flistener_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144ECB550
   static BlockedPlayerRemovedNotification* default_instance_;   // 0x000000014B89B048
 };
 // ===================================================================

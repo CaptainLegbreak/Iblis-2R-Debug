@@ -293,7 +293,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto() {
   GameSessionInfo::default_instance_ = new GameSessionInfo();
   GameSessionLocation::default_instance_ = new GameSessionLocation();
   IgrId::default_instance_ = new IgrId();
-  IgrId_default_oneof_instance_ = new IgrIdOneofInstance;
+  IgrId_default_oneof_instance_ = new IgrIdOneofInstance();
   SessionOptions::default_instance_->InitAsDefaultInstance();
   SessionState::default_instance_->InitAsDefaultInstance();
   SessionIdentifier::default_instance_->InitAsDefaultInstance();

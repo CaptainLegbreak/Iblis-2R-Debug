@@ -36,9 +36,9 @@ namespace presence {
 namespace v1 {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();   // 0x0000000144BBFD40
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();   // 0x0000000144BC0160
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();   // 0x0000000144BC0880
 
 class RichPresenceLocalizationKey;
 class FieldKey;
@@ -162,7 +162,7 @@ class RichPresenceLocalizationKey : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144BC18D0
   static RichPresenceLocalizationKey* default_instance_;   // 0x000000014B897970
 };
 // -------------------------------------------------------------------
@@ -271,7 +271,7 @@ class FieldKey : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144BC2680
   static FieldKey* default_instance_;   // 0x000000014B897978
 };
 // -------------------------------------------------------------------
@@ -364,7 +364,7 @@ class Field : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144BC32F0
   static Field* default_instance_;   // 0x000000014B897980
 };
 // -------------------------------------------------------------------
@@ -479,7 +479,7 @@ class FieldOperation : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144BC3F20
   static FieldOperation* default_instance_;   // 0x000000014B897988
 };
 // -------------------------------------------------------------------
@@ -573,7 +573,7 @@ class PresenceState : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144BC4B80
   static PresenceState* default_instance_;   // 0x000000014B897990
 };
 // -------------------------------------------------------------------
@@ -661,7 +661,7 @@ class ChannelState : public ::google::protobuf::Message {
 
   static const int kPresenceFieldNumber = 101;
   static ::google::protobuf::internal::ExtensionIdentifier< ::bgs::protocol::channel::v1::ChannelState,
-      ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::presence::v1::ChannelState >, 11, false >
+      ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::presence::v1::ChannelState >, 11, false >*
     presence;
   // @@protoc_insertion_point(class_scope:bgs.protocol.presence.v1.ChannelState)
  private:
@@ -681,7 +681,7 @@ class ChannelState : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144BC5940
   static ChannelState* default_instance_;   // 0x000000014B8979A0
 };
 // ===================================================================

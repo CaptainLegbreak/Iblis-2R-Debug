@@ -191,6 +191,11 @@ void protobuf_ShutdownFile_telemetry_5fextensions_2eproto() {
   delete FieldOptions_reflection_;
   delete LogFieldOptions::default_instance_;
   delete LogFieldOptions_reflection_;
+  delete TelemetryFileOptions;
+  delete TelemetryMessageOptions;
+  delete TelemetryLogMessageOptions;
+  delete TelemetryFieldOptions;
+  delete TelemetryLogFieldOptions;
 }
 
 void protobuf_AddDesc_telemetry_5fextensions_2eproto() {
@@ -255,6 +260,11 @@ void protobuf_AddDesc_telemetry_5fextensions_2eproto() {
     &::google::protobuf::FieldOptions::default_instance(),
     77001, 11, false, false,
     &::Blizzard::Telemetry::LogFieldOptions::default_instance());
+  TelemetryFileOptions = new ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::FileOptions, ::google::protobuf::internal::MessageTypeTraits< ::Blizzard::Telemetry::FileOptions >, 11, false >(kTelemetryFileOptionsFieldNumber, ::Blizzard::Telemetry::FileOptions::default_instance());
+  TelemetryMessageOptions = new ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::MessageOptions, ::google::protobuf::internal::MessageTypeTraits< ::Blizzard::Telemetry::MessageOptions >, 11, false >(kTelemetryMessageOptionsFieldNumber, ::Blizzard::Telemetry::MessageOptions::default_instance());
+  TelemetryLogMessageOptions = new ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::MessageOptions, ::google::protobuf::internal::MessageTypeTraits< ::Blizzard::Telemetry::LogMessageOptions >, 11, false >(kTelemetryLogMessageOptionsFieldNumber, ::Blizzard::Telemetry::LogMessageOptions::default_instance());
+  TelemetryFieldOptions = new ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::FieldOptions, ::google::protobuf::internal::MessageTypeTraits< ::Blizzard::Telemetry::FieldOptions >, 11, false >(kTelemetryFieldOptionsFieldNumber, ::Blizzard::Telemetry::FieldOptions::default_instance());
+  TelemetryLogFieldOptions = new ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::FieldOptions, ::google::protobuf::internal::MessageTypeTraits< ::Blizzard::Telemetry::LogFieldOptions >, 11, false >(kTelemetryLogFieldOptionsFieldNumber, ::Blizzard::Telemetry::LogFieldOptions::default_instance());
   FileOptions::default_instance_->InitAsDefaultInstance();
   MessageOptions::default_instance_->InitAsDefaultInstance();
   LogMessageOptions::default_instance_->InitAsDefaultInstance();
@@ -1942,20 +1952,20 @@ void LogFieldOptions::Swap(LogFieldOptions* other) {
 }
 
 ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::FileOptions,
-    ::google::protobuf::internal::MessageTypeTraits< ::Blizzard::Telemetry::FileOptions >, 11, false >
-  TelemetryFileOptions(kTelemetryFileOptionsFieldNumber, ::Blizzard::Telemetry::FileOptions::default_instance());
+    ::google::protobuf::internal::MessageTypeTraits< ::Blizzard::Telemetry::FileOptions >, 11, false >*
+  TelemetryFileOptions = NULL;
 ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::MessageOptions,
-    ::google::protobuf::internal::MessageTypeTraits< ::Blizzard::Telemetry::MessageOptions >, 11, false >
-  TelemetryMessageOptions(kTelemetryMessageOptionsFieldNumber, ::Blizzard::Telemetry::MessageOptions::default_instance());
+    ::google::protobuf::internal::MessageTypeTraits< ::Blizzard::Telemetry::MessageOptions >, 11, false >*
+  TelemetryMessageOptions = NULL;
 ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::MessageOptions,
-    ::google::protobuf::internal::MessageTypeTraits< ::Blizzard::Telemetry::LogMessageOptions >, 11, false >
-  TelemetryLogMessageOptions(kTelemetryLogMessageOptionsFieldNumber, ::Blizzard::Telemetry::LogMessageOptions::default_instance());
+    ::google::protobuf::internal::MessageTypeTraits< ::Blizzard::Telemetry::LogMessageOptions >, 11, false >*
+  TelemetryLogMessageOptions = NULL;
 ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::FieldOptions,
-    ::google::protobuf::internal::MessageTypeTraits< ::Blizzard::Telemetry::FieldOptions >, 11, false >
-  TelemetryFieldOptions(kTelemetryFieldOptionsFieldNumber, ::Blizzard::Telemetry::FieldOptions::default_instance());
+    ::google::protobuf::internal::MessageTypeTraits< ::Blizzard::Telemetry::FieldOptions >, 11, false >*
+  TelemetryFieldOptions = NULL;
 ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::FieldOptions,
-    ::google::protobuf::internal::MessageTypeTraits< ::Blizzard::Telemetry::LogFieldOptions >, 11, false >
-  TelemetryLogFieldOptions(kTelemetryLogFieldOptionsFieldNumber, ::Blizzard::Telemetry::LogFieldOptions::default_instance());
+    ::google::protobuf::internal::MessageTypeTraits< ::Blizzard::Telemetry::LogFieldOptions >, 11, false >*
+  TelemetryLogFieldOptions = NULL;
 
 // @@protoc_insertion_point(namespace_scope)
 

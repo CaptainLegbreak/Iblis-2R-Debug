@@ -32,9 +32,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_common_5fstat_5fentry_2eproto();
-void protobuf_AssignDesc_common_5fstat_5fentry_2eproto();
-void protobuf_ShutdownFile_common_5fstat_5fentry_2eproto();
+void  protobuf_AddDesc_common_5fstat_5fentry_2eproto();   // 0x0000000143C4A920
+void protobuf_AssignDesc_common_5fstat_5fentry_2eproto();   // 0x0000000143C4AAF0
+void protobuf_ShutdownFile_common_5fstat_5fentry_2eproto();   // 0x0000000143C4ACF0
 
 class StatEntry;
 
@@ -139,7 +139,7 @@ class StatEntry : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_common_5fstat_5fentry_2eproto();
   friend void protobuf_ShutdownFile_common_5fstat_5fentry_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C4BAA0
   static StatEntry* default_instance_;   // 0x000000014B12B248
 };
 // ===================================================================

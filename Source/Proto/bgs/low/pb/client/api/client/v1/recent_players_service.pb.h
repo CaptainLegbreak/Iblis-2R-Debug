@@ -35,9 +35,9 @@ namespace v1 {
 namespace client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5fservice_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5fservice_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5fservice_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5fservice_2eproto();   // 0x0000000144E0D090
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5fservice_2eproto();   // 0x0000000144E0D440
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5fservice_2eproto();   // 0x0000000144E0DC60
 
 class SubscribeRequest;
 class SubscribeResponse;
@@ -113,7 +113,7 @@ class SubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E0E880
   static SubscribeRequest* default_instance_;   // 0x000000014B899F30
 };
 // -------------------------------------------------------------------
@@ -194,7 +194,7 @@ class SubscribeResponse : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E0F270
   static SubscribeResponse* default_instance_;   // 0x000000014B899F38
 };
 // -------------------------------------------------------------------
@@ -263,7 +263,7 @@ class UnsubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E0FA40
   static UnsubscribeRequest* default_instance_;   // 0x000000014B899F40
 };
 // -------------------------------------------------------------------
@@ -332,7 +332,7 @@ class GetStateRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E101F0
   static GetStateRequest* default_instance_;   // 0x000000014B899F48
 };
 // -------------------------------------------------------------------
@@ -413,7 +413,7 @@ class GetStateResponse : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E10BE0
   static GetStateResponse* default_instance_;   // 0x000000014B899F50
 };
 // -------------------------------------------------------------------
@@ -494,7 +494,7 @@ class AddRecentPlayersRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E115F0
   static AddRecentPlayersRequest* default_instance_;   // 0x000000014B899F58
 };
 // -------------------------------------------------------------------
@@ -575,7 +575,7 @@ class ClearRecentPlayersRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E12000
   static ClearRecentPlayersRequest* default_instance_;   // 0x000000014B899F60
 };
 // ===================================================================

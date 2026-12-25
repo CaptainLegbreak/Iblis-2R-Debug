@@ -35,9 +35,9 @@ namespace v2 {
 namespace client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_5futilities_5fservice_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_5futilities_5fservice_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_5futilities_5fservice_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_5futilities_5fservice_2eproto();   // 0x0000000144C02600
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_5futilities_5fservice_2eproto();   // 0x0000000144C028B0
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_5futilities_5fservice_2eproto();   // 0x0000000144C02DB0
 
 class ProcessTaskRequest;
 class ProcessTaskResponse;
@@ -136,7 +136,7 @@ class ProcessTaskRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_5futilities_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_5futilities_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C03BF0
   static ProcessTaskRequest* default_instance_;   // 0x000000014B897FB0
 };
 // -------------------------------------------------------------------
@@ -218,7 +218,7 @@ class ProcessTaskResponse : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_5futilities_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_5futilities_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C045C0
   static ProcessTaskResponse* default_instance_;   // 0x000000014B897FB8
 };
 // -------------------------------------------------------------------
@@ -302,7 +302,7 @@ class GetAllValuesForAttributeRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_5futilities_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_5futilities_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C04FD0
   static GetAllValuesForAttributeRequest* default_instance_;   // 0x000000014B897FC0
 };
 // -------------------------------------------------------------------
@@ -384,7 +384,7 @@ class GetAllValuesForAttributeResponse : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_5futilities_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_5futilities_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C059A0
   static GetAllValuesForAttributeResponse* default_instance_;   // 0x000000014B897FC8
 };
 // ===================================================================

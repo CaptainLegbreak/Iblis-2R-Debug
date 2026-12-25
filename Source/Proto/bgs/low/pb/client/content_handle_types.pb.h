@@ -30,9 +30,9 @@ namespace bgs {
 namespace protocol {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fcontent_5fhandle_5ftypes_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fcontent_5fhandle_5ftypes_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fcontent_5fhandle_5ftypes_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fcontent_5fhandle_5ftypes_2eproto();   // 0x0000000144CB4D80
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fcontent_5fhandle_5ftypes_2eproto();   // 0x0000000144CB4F90
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fcontent_5fhandle_5ftypes_2eproto();   // 0x0000000144CB5280
 
 class ContentHandle;
 class TitleIconContentHandle;
@@ -153,7 +153,7 @@ class ContentHandle : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fcontent_5fhandle_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fcontent_5fhandle_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144CB6280
   static ContentHandle* default_instance_;   // 0x000000014B898BE8
 };
 // -------------------------------------------------------------------
@@ -244,7 +244,7 @@ class TitleIconContentHandle : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fcontent_5fhandle_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fcontent_5fhandle_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144CB6E40
   static TitleIconContentHandle* default_instance_;   // 0x000000014B898BF0
 };
 // ===================================================================

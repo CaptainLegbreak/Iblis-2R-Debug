@@ -29,9 +29,9 @@ namespace bgs {
 namespace protocol {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2fregister_5fmethod_5ftypes_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2fregister_5fmethod_5ftypes_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2fregister_5fmethod_5ftypes_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2fregister_5fmethod_5ftypes_2eproto();   // 0x0000000144EFFDD0
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2fregister_5fmethod_5ftypes_2eproto();   // 0x0000000144EFFF50
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2fregister_5fmethod_5ftypes_2eproto();   // 0x0000000144F00060
 
 
 enum ClientRegisterMethodType {

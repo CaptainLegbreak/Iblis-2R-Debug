@@ -30,9 +30,9 @@ namespace bgs {
 namespace protocol {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frange_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frange_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frange_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frange_2eproto();   // 0x0000000144EFBDF0
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frange_2eproto();   // 0x0000000144EFC050
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frange_2eproto();   // 0x0000000144EFC450
 
 class UnsignedIntRange;
 class SignedIntRange;
@@ -124,7 +124,7 @@ class UnsignedIntRange : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frange_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frange_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144EFD100
   static UnsignedIntRange* default_instance_;   // 0x000000014B89B918
 };
 // -------------------------------------------------------------------
@@ -213,7 +213,7 @@ class SignedIntRange : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frange_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frange_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144EFDBF0
   static SignedIntRange* default_instance_;   // 0x000000014B89B920
 };
 // -------------------------------------------------------------------
@@ -302,7 +302,7 @@ class FloatRange : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frange_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frange_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144EFE6C0
   static FloatRange* default_instance_;   // 0x000000014B89B928
 };
 // ===================================================================

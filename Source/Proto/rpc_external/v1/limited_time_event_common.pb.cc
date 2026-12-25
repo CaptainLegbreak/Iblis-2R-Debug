@@ -450,7 +450,7 @@ void protobuf_AddDesc_rpc_5fexternal_2fv1_2flimited_5ftime_5fevent_5fcommon_2epr
     "rpc_external/v1/limited_time_event_common.proto", &protobuf_RegisterTypes);
   LimitedTimeEventStatus::default_instance_ = new LimitedTimeEventStatus();
   LimitedTimeEventModifier::default_instance_ = new LimitedTimeEventModifier();
-  LimitedTimeEventModifier_default_oneof_instance_ = new LimitedTimeEventModifierOneofInstance;
+  LimitedTimeEventModifier_default_oneof_instance_ = new LimitedTimeEventModifierOneofInstance();
   LimitedTimeEventIntegerParam::default_instance_ = new LimitedTimeEventIntegerParam();
   LimitedTimeEventStatus::default_instance_->InitAsDefaultInstance();
   LimitedTimeEventModifier::default_instance_->InitAsDefaultInstance();

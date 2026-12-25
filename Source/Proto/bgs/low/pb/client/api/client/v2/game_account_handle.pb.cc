@@ -98,9 +98,9 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_5faccou
     "\n9bgs/low/pb/client/api/client/v2/game_a"
     "ccount_handle.proto\022\027bgs.protocol.accoun"
     "t.v2\032!bgs/low/pb/client/rpc_types.proto\""
-    "t\n\021GameAccountHandle\022\024\n\002id\030\001 \001(\004B\010\212\371+\004\022\002"
-    "\020\000\022\032\n\010title_id\030\002 \001(\rB\010\212\371+\004\022\002\020\000\022%\n\006region"
-    "\030\003 \001(\rB\025\212\371+\006\022\004\n\002\010\001\212\371+\007\022\005\n\003\020\377\001:\006\202\371+\002\010\001", 237);
+    "l\n\021GameAccountHandle\022\024\n\002id\030\001 \001(\004B\010\212\371+\004\022\002"
+    "\020\000\022\032\n\010title_id\030\002 \001(\rB\010\212\371+\004\022\002\020\000\022\035\n\006region"
+    "\030\003 \001(\rB\r\212\371+\t\022\007\n\005\010\001\020\377\001:\006\202\371+\002\010\001", 229);
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedFile(
     "bgs/low/pb/client/api/client/v2/game_account_handle.proto", &protobuf_RegisterTypes);
   GameAccountHandle::default_instance_ = new GameAccountHandle();

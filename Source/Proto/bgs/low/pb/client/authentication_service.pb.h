@@ -34,9 +34,9 @@ namespace authentication {
 namespace v1 {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();   // 0x0000000144C74150
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();   // 0x0000000144C74620
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();   // 0x0000000144C75150
 
 class LogonRequest;
 class LogonResult;
@@ -295,7 +295,7 @@ class LogonRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C77A00
   static LogonRequest* default_instance_;   // 0x000000014B898900
 };
 // -------------------------------------------------------------------
@@ -507,7 +507,7 @@ class LogonResult : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C79760
   static LogonResult* default_instance_;   // 0x000000014B898908
 };
 // -------------------------------------------------------------------
@@ -586,7 +586,7 @@ class LogonUpdateRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C7A110
   static LogonUpdateRequest* default_instance_;   // 0x000000014B898910
 };
 // -------------------------------------------------------------------
@@ -685,7 +685,7 @@ class LogonQueueUpdateRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C7AD70
   static LogonQueueUpdateRequest* default_instance_;   // 0x000000014B898918
 };
 // -------------------------------------------------------------------
@@ -774,7 +774,7 @@ class ServerStateChangeRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C7B880
   static ServerStateChangeRequest* default_instance_;   // 0x000000014B898920
 };
 // -------------------------------------------------------------------
@@ -888,7 +888,7 @@ class VersionInfo : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C7C6D0
   static VersionInfo* default_instance_;   // 0x000000014B898928
 };
 // -------------------------------------------------------------------
@@ -969,7 +969,7 @@ class VersionInfoNotification : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C7D0C0
   static VersionInfoNotification* default_instance_;   // 0x000000014B898930
 };
 // -------------------------------------------------------------------
@@ -1048,7 +1048,7 @@ class GenerateWebCredentialsRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C7DA40
   static GenerateWebCredentialsRequest* default_instance_;   // 0x000000014B898938
 };
 // -------------------------------------------------------------------
@@ -1132,7 +1132,7 @@ class GenerateWebCredentialsResponse : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C7E400
   static GenerateWebCredentialsResponse* default_instance_;   // 0x000000014B898940
 };
 // -------------------------------------------------------------------
@@ -1216,7 +1216,7 @@ class VerifyWebCredentialsRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fauthentication_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C7EDC0
   static VerifyWebCredentialsRequest* default_instance_;   // 0x000000014B898948
 };
 // ===================================================================

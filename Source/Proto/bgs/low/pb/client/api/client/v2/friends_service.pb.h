@@ -35,9 +35,9 @@ namespace v2 {
 namespace client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();   // 0x0000000144DD20E0
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();   // 0x0000000144DD28E0
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();   // 0x0000000144DD3D30
 
 class SubscribeRequest;
 class UnsubscribeRequest;
@@ -125,7 +125,7 @@ class SubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DD51C0
   static SubscribeRequest* default_instance_;   // 0x000000014B899B88
 };
 // -------------------------------------------------------------------
@@ -194,7 +194,7 @@ class UnsubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DD5970
   static UnsubscribeRequest* default_instance_;   // 0x000000014B899B90
 };
 // -------------------------------------------------------------------
@@ -273,7 +273,7 @@ class GetSentInvitationsRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DD62E0
   static GetSentInvitationsRequest* default_instance_;   // 0x000000014B899B98
 };
 // -------------------------------------------------------------------
@@ -365,7 +365,7 @@ class GetSentInvitationsResponse : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DD6E50
   static GetSentInvitationsResponse* default_instance_;   // 0x000000014B899BA0
 };
 // -------------------------------------------------------------------
@@ -444,7 +444,7 @@ class GetReceivedInvitationsRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DD77C0
   static GetReceivedInvitationsRequest* default_instance_;   // 0x000000014B899BA8
 };
 // -------------------------------------------------------------------
@@ -536,7 +536,7 @@ class GetReceivedInvitationsResponse : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DD8330
   static GetReceivedInvitationsResponse* default_instance_;   // 0x000000014B899BB0
 };
 // -------------------------------------------------------------------
@@ -627,7 +627,7 @@ class GetFriendsRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DD8EA0
   static GetFriendsRequest* default_instance_;   // 0x000000014B899BB8
 };
 // -------------------------------------------------------------------
@@ -719,7 +719,7 @@ class GetFriendsResponse : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DD9A30
   static GetFriendsResponse* default_instance_;   // 0x000000014B899BC0
 };
 // -------------------------------------------------------------------
@@ -798,7 +798,7 @@ class IsFriendRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DDA3A0
   static IsFriendRequest* default_instance_;   // 0x000000014B899BC8
 };
 // -------------------------------------------------------------------
@@ -877,7 +877,7 @@ class IsFriendResponse : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DDAD00
   static IsFriendResponse* default_instance_;   // 0x000000014B899BD0
 };
 // -------------------------------------------------------------------
@@ -966,7 +966,7 @@ class ViewFriendsRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DDB7F0
   static ViewFriendsRequest* default_instance_;   // 0x000000014B899BD8
 };
 // -------------------------------------------------------------------
@@ -1058,7 +1058,7 @@ class ViewFriendsResponse : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DDC360
   static ViewFriendsResponse* default_instance_;   // 0x000000014B899BE0
 };
 // -------------------------------------------------------------------
@@ -1151,7 +1151,7 @@ class SendInvitationRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DDCF30
   static SendInvitationRequest* default_instance_;   // 0x000000014B899BE8
 };
 // -------------------------------------------------------------------
@@ -1230,7 +1230,7 @@ class RevokeInvitationRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DDD8C0
   static RevokeInvitationRequest* default_instance_;   // 0x000000014B899BF0
 };
 // -------------------------------------------------------------------
@@ -1299,7 +1299,7 @@ class RevokeAllInvitationsRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DDE070
   static RevokeAllInvitationsRequest* default_instance_;   // 0x000000014B899BF8
 };
 // -------------------------------------------------------------------
@@ -1390,7 +1390,7 @@ class AcceptInvitationRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DDEBE0
   static AcceptInvitationRequest* default_instance_;   // 0x000000014B899C00
 };
 // -------------------------------------------------------------------
@@ -1469,7 +1469,7 @@ class IgnoreInvitationRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DDF570
   static IgnoreInvitationRequest* default_instance_;   // 0x000000014B899C08
 };
 // -------------------------------------------------------------------
@@ -1548,7 +1548,7 @@ class RemoveFriendRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DDFEE0
   static RemoveFriendRequest* default_instance_;   // 0x000000014B899C10
 };
 // -------------------------------------------------------------------
@@ -1639,7 +1639,7 @@ class UpdateFriendStateRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DE0A50
   static UpdateFriendStateRequest* default_instance_;   // 0x000000014B899C18
 };
 // ===================================================================

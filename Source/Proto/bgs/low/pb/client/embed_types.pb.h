@@ -30,9 +30,9 @@ namespace bgs {
 namespace protocol {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fembed_5ftypes_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fembed_5ftypes_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fembed_5ftypes_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fembed_5ftypes_2eproto();   // 0x0000000144EBF640
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fembed_5ftypes_2eproto();   // 0x0000000144EBF8F0
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fembed_5ftypes_2eproto();   // 0x0000000144EBFDF0
 
 class EmbedImage;
 class Provider;
@@ -140,7 +140,7 @@ class EmbedImage : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fembed_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fembed_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144EC0D80
   static EmbedImage* default_instance_;   // 0x000000014B89AEF8
 };
 // -------------------------------------------------------------------
@@ -224,7 +224,7 @@ class Provider : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fembed_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fembed_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144EC1790
   static Provider* default_instance_;   // 0x000000014B89AF00
 };
 // -------------------------------------------------------------------
@@ -328,7 +328,7 @@ class EmbedHTML : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fembed_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fembed_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144EC24C0
   static EmbedHTML* default_instance_;   // 0x000000014B89AF08
 };
 // -------------------------------------------------------------------
@@ -493,7 +493,7 @@ class EmbedInfo : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fembed_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fembed_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144EC3AF0
   static EmbedInfo* default_instance_;   // 0x000000014B89AF10
 };
 // ===================================================================

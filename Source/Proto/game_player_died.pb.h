@@ -40,9 +40,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_game_5fplayer_5fdied_2eproto();
-void protobuf_AssignDesc_game_5fplayer_5fdied_2eproto();
-void protobuf_ShutdownFile_game_5fplayer_5fdied_2eproto();
+void  protobuf_AddDesc_game_5fplayer_5fdied_2eproto();   // 0x0000000143BF4300
+void protobuf_AssignDesc_game_5fplayer_5fdied_2eproto();   // 0x0000000143BF4540
+void protobuf_ShutdownFile_game_5fplayer_5fdied_2eproto();   // 0x0000000143BF4830
 
 class PlayerDied;
 class PlayerDied_PlayerDeathDetails;
@@ -143,7 +143,7 @@ class PlayerDied_PlayerDeathDetails : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_game_5fplayer_5fdied_2eproto();
   friend void protobuf_ShutdownFile_game_5fplayer_5fdied_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143BF5570
   static PlayerDied_PlayerDeathDetails* default_instance_;   // 0x000000014B12A8D0
 };
 // -------------------------------------------------------------------
@@ -311,7 +311,7 @@ class PlayerDied : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_game_5fplayer_5fdied_2eproto();
   friend void protobuf_ShutdownFile_game_5fplayer_5fdied_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143BF6CD0
   static PlayerDied* default_instance_;   // 0x000000014B12A8D8
 };
 // ===================================================================

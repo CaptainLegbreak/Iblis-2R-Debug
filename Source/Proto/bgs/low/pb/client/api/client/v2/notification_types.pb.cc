@@ -186,24 +186,23 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification
     "ion\022\034\n\naccount_id\030\001 \001(\004B\010\212\371+\004\022\002\020\000\"b\n\006Fil"
     "ter\022\022\n\010title_id\030\001 \001(\rH\000\022<\n\006handle\030\002 \001(\0132"
     "*.bgs.protocol.account.v1.GameAccountHan"
-    "dleH\000B\006\n\004type\"\317\001\n\027SendNotificationOption"
-    "s\022#\n\004type\030\001 \001(\tB\025\212\371+\006\"\004\n\002\010\001\212\371+\007\"\005\n\003\020\200\004\022#"
-    "\n\021target_account_id\030\002 \001(\004B\010\212\371+\004\022\002\020\000\022;\n\006f"
-    "ilter\030\003 \001(\0132+.bgs.protocol.notification."
-    "v2.client.Filter\022-\n\tattribute\030\004 \003(\0132\032.bg"
-    "s.protocol.v2.Attribute\"\210\002\n\014Notification"
-    "\022#\n\004type\030\001 \001(\tB\025\212\371+\006\"\004\n\002\010\001\212\371+\007\"\005\n\003\020\200\004\022D\n"
-    "\006sender\030\002 \001(\01324.bgs.protocol.notificatio"
-    "n.v2.client.UserDescription\022D\n\006target\030\003 "
-    "\001(\01324.bgs.protocol.notification.v2.clien"
-    "t.UserDescription\022-\n\tattribute\030\004 \003(\0132\032.b"
-    "gs.protocol.v2.Attribute\022\030\n\020creation_tim"
-    "e_ms\030\005 \001(\004", 850);
+    "dleH\000B\006\n\004type\"\307\001\n\027SendNotificationOption"
+    "s\022\033\n\004type\030\001 \001(\tB\r\212\371+\t\"\007\n\005\010\001\020\200\004\022#\n\021target"
+    "_account_id\030\002 \001(\004B\010\212\371+\004\022\002\020\000\022;\n\006filter\030\003 "
+    "\001(\0132+.bgs.protocol.notification.v2.clien"
+    "t.Filter\022-\n\tattribute\030\004 \003(\0132\032.bgs.protoc"
+    "ol.v2.Attribute\"\200\002\n\014Notification\022\033\n\004type"
+    "\030\001 \001(\tB\r\212\371+\t\"\007\n\005\010\001\020\200\004\022D\n\006sender\030\002 \001(\01324."
+    "bgs.protocol.notification.v2.client.User"
+    "Description\022D\n\006target\030\003 \001(\01324.bgs.protoc"
+    "ol.notification.v2.client.UserDescriptio"
+    "n\022-\n\tattribute\030\004 \003(\0132\032.bgs.protocol.v2.A"
+    "ttribute\022\030\n\020creation_time_ms\030\005 \001(\004", 834);
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedFile(
     "bgs/low/pb/client/api/client/v2/notification_types.proto", &protobuf_RegisterTypes);
   UserDescription::default_instance_ = new UserDescription();
   Filter::default_instance_ = new Filter();
-  Filter_default_oneof_instance_ = new FilterOneofInstance;
+  Filter_default_oneof_instance_ = new FilterOneofInstance();
   SendNotificationOptions::default_instance_ = new SendNotificationOptions();
   Notification::default_instance_ = new Notification();
   UserDescription::default_instance_->InitAsDefaultInstance();

@@ -35,9 +35,9 @@ namespace v1 {
 namespace client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();   // 0x0000000144C853F0
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();   // 0x0000000144C85750
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();   // 0x0000000144C85E60
 
 class AddRecentPlayersOptions;
 class RecentPlayerOptions;
@@ -135,7 +135,7 @@ class AddRecentPlayersOptions : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C86D70
   static AddRecentPlayersOptions* default_instance_;   // 0x000000014B898A48
 };
 // -------------------------------------------------------------------
@@ -227,7 +227,7 @@ class RecentPlayerOptions : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C878D0
   static RecentPlayerOptions* default_instance_;   // 0x000000014B898A50
 };
 // -------------------------------------------------------------------
@@ -306,7 +306,7 @@ class ClearRecentPlayersOptions : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C88230
   static ClearRecentPlayersOptions* default_instance_;   // 0x000000014B898A58
 };
 // -------------------------------------------------------------------
@@ -385,7 +385,7 @@ class RecentPlayerRemovedAssignment : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C88BA0
   static RecentPlayerRemovedAssignment* default_instance_;   // 0x000000014B898A60
 };
 // -------------------------------------------------------------------
@@ -517,7 +517,7 @@ class RecentPlayer : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C89CA0
   static RecentPlayer* default_instance_;   // 0x000000014B898A68
 };
 // -------------------------------------------------------------------
@@ -599,7 +599,7 @@ class RecentPlayersState : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C8A670
   static RecentPlayersState* default_instance_;   // 0x000000014B898A70
 };
 // ===================================================================

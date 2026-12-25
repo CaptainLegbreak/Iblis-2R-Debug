@@ -35,9 +35,9 @@ namespace presence {
 namespace v1 {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();   // 0x0000000144CD43C0
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();   // 0x0000000144CD4830
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();   // 0x0000000144CD5250
 
 class SubscribeRequest;
 class UnsubscribeRequest;
@@ -175,7 +175,7 @@ class SubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144CD6A10
   static SubscribeRequest* default_instance_;   // 0x000000014B898EE0
 };
 // -------------------------------------------------------------------
@@ -278,7 +278,7 @@ class UnsubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144CD77F0
   static UnsubscribeRequest* default_instance_;   // 0x000000014B898EE8
 };
 // -------------------------------------------------------------------
@@ -394,7 +394,7 @@ class UpdateRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144CD87F0
   static UpdateRequest* default_instance_;   // 0x000000014B898EF0
 };
 // -------------------------------------------------------------------
@@ -500,7 +500,7 @@ class QueryRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144CD96A0
   static QueryRequest* default_instance_;   // 0x000000014B898EF8
 };
 // -------------------------------------------------------------------
@@ -582,7 +582,7 @@ class QueryResponse : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144CDA0C0
   static QueryResponse* default_instance_;   // 0x000000014B898F00
 };
 // -------------------------------------------------------------------
@@ -712,7 +712,7 @@ class BatchSubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144CDB2D0
   static BatchSubscribeRequest* default_instance_;   // 0x000000014B898F08
 };
 // -------------------------------------------------------------------
@@ -803,7 +803,7 @@ class SubscribeResult : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144CDBEB0
   static SubscribeResult* default_instance_;   // 0x000000014B898F10
 };
 // -------------------------------------------------------------------
@@ -885,7 +885,7 @@ class BatchSubscribeResponse : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144CDC8D0
   static BatchSubscribeResponse* default_instance_;   // 0x000000014B898F18
 };
 // -------------------------------------------------------------------
@@ -989,7 +989,7 @@ class BatchUnsubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144CDD6A0
   static BatchUnsubscribeRequest* default_instance_;   // 0x000000014B898F20
 };
 // ===================================================================

@@ -36,9 +36,9 @@ namespace connection {
 namespace v1 {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();   // 0x0000000144E3D170
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();   // 0x0000000144E3D6F0
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();   // 0x0000000144E3E430
 
 class ClientSdkVersionInfo;
 class ConnectRequest;
@@ -177,7 +177,7 @@ class ClientSdkVersionInfo : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E3FA70
   static ClientSdkVersionInfo* default_instance_;   // 0x000000014B89A300
 };
 // -------------------------------------------------------------------
@@ -302,7 +302,7 @@ class ConnectRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E40BB0
   static ConnectRequest* default_instance_;   // 0x000000014B89A308
 };
 // -------------------------------------------------------------------
@@ -384,7 +384,7 @@ class ConnectionMeteringContentHandles : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E415E0
   static ConnectionMeteringContentHandles* default_instance_;   // 0x000000014B89A310
 };
 // -------------------------------------------------------------------
@@ -568,7 +568,7 @@ class ConnectResponse : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E43070
   static ConnectResponse* default_instance_;   // 0x000000014B89A318
 };
 // -------------------------------------------------------------------
@@ -657,7 +657,7 @@ class BoundService : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E43BC0
   static BoundService* default_instance_;   // 0x000000014B89A320
 };
 // -------------------------------------------------------------------
@@ -779,7 +779,7 @@ class BindRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E44C80
   static BindRequest* default_instance_;   // 0x000000014B89A328
 };
 // -------------------------------------------------------------------
@@ -862,7 +862,7 @@ class BindResponse : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E45700
   static BindResponse* default_instance_;   // 0x000000014B89A330
 };
 // -------------------------------------------------------------------
@@ -993,7 +993,7 @@ class EchoRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E467C0
   static EchoRequest* default_instance_;   // 0x000000014B89A338
 };
 // -------------------------------------------------------------------
@@ -1087,7 +1087,7 @@ class EchoResponse : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E47320
   static EchoResponse* default_instance_;   // 0x000000014B89A340
 };
 // -------------------------------------------------------------------
@@ -1166,7 +1166,7 @@ class DisconnectRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E47CB0
   static DisconnectRequest* default_instance_;   // 0x000000014B89A348
 };
 // -------------------------------------------------------------------
@@ -1260,7 +1260,7 @@ class DisconnectNotification : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E48870
   static DisconnectNotification* default_instance_;   // 0x000000014B89A350
 };
 // -------------------------------------------------------------------
@@ -1329,7 +1329,7 @@ class EncryptRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fconnection_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E49020
   static EncryptRequest* default_instance_;   // 0x000000014B89A358
 };
 // ===================================================================

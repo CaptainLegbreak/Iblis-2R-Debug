@@ -34,9 +34,9 @@ namespace resources {
 namespace v1 {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fresource_5fservice_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fresource_5fservice_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fresource_5fservice_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fresource_5fservice_2eproto();   // 0x0000000144CB8220
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fresource_5fservice_2eproto();   // 0x0000000144CB8480
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fresource_5fservice_2eproto();   // 0x0000000144CB8880
 
 class ContentHandleRequest;
 class GetTitleIconsRequest;
@@ -138,7 +138,7 @@ class ContentHandleRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fresource_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fresource_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144CB9680
   static ContentHandleRequest* default_instance_;   // 0x000000014B898C50
 };
 // -------------------------------------------------------------------
@@ -241,7 +241,7 @@ class GetTitleIconsRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fresource_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fresource_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144CBA430
   static GetTitleIconsRequest* default_instance_;   // 0x000000014B898C58
 };
 // -------------------------------------------------------------------
@@ -323,7 +323,7 @@ class GetTitleIconsResponse : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fresource_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fresource_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144CBAE30
   static GetTitleIconsResponse* default_instance_;   // 0x000000014B898C60
 };
 // ===================================================================

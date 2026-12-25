@@ -37,9 +37,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_client_5floading_5fscreen_5fupdated_2eproto();
-void protobuf_AssignDesc_client_5floading_5fscreen_5fupdated_2eproto();
-void protobuf_ShutdownFile_client_5floading_5fscreen_5fupdated_2eproto();
+void  protobuf_AddDesc_client_5floading_5fscreen_5fupdated_2eproto();   // 0x0000000143BF1F70
+void protobuf_AssignDesc_client_5floading_5fscreen_5fupdated_2eproto();   // 0x0000000143BF2150
+void protobuf_ShutdownFile_client_5floading_5fscreen_5fupdated_2eproto();   // 0x0000000143BF2350
 
 class LoadingScreenUpdated;
 
@@ -167,7 +167,7 @@ class LoadingScreenUpdated : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_client_5floading_5fscreen_5fupdated_2eproto();
   friend void protobuf_ShutdownFile_client_5floading_5fscreen_5fupdated_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143BF34E0
   static LoadingScreenUpdated* default_instance_;   // 0x000000014B12A888
 };
 // ===================================================================

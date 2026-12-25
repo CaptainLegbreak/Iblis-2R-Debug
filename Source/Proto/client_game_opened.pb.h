@@ -45,9 +45,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_client_5fgame_5fopened_2eproto();
-void protobuf_AssignDesc_client_5fgame_5fopened_2eproto();
-void protobuf_ShutdownFile_client_5fgame_5fopened_2eproto();
+void  protobuf_AddDesc_client_5fgame_5fopened_2eproto();   // 0x0000000143BCFB10
+void protobuf_AssignDesc_client_5fgame_5fopened_2eproto();   // 0x0000000143BCFD60
+void protobuf_ShutdownFile_client_5fgame_5fopened_2eproto();   // 0x0000000143BD0050
 
 class GameClientOpened;
 class GameClientOpened_OpeningContext;
@@ -128,7 +128,7 @@ class GameClientOpened_OpeningContext : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_client_5fgame_5fopened_2eproto();
   friend void protobuf_ShutdownFile_client_5fgame_5fopened_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143BD0AD0
   static GameClientOpened_OpeningContext* default_instance_;   // 0x000000014B12A4C8
 };
 // -------------------------------------------------------------------
@@ -375,7 +375,7 @@ class GameClientOpened : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_client_5fgame_5fopened_2eproto();
   friend void protobuf_ShutdownFile_client_5fgame_5fopened_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143BD2EF0
   static GameClientOpened* default_instance_;   // 0x000000014B12A4D0
 };
 // ===================================================================

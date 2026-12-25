@@ -34,7 +34,7 @@ namespace bgs {
 namespace protocol {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_5ftypes_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_5ftypes_2eproto();   // 0x0000000144E2CE00
 void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2frpc_5ftypes_2eproto();
 void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2frpc_5ftypes_2eproto();
 

@@ -35,9 +35,9 @@ namespace presence {
 namespace v1 {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_5flistener_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5flistener_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5flistener_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_5flistener_2eproto();   // 0x0000000144ECDDB0
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5flistener_2eproto();   // 0x0000000144ECDFD0
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5flistener_2eproto();   // 0x0000000144ECE2C0
 
 class SubscribeNotification;
 class StateChangedNotification;
@@ -143,7 +143,7 @@ class SubscribeNotification : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5flistener_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5flistener_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144ECF190
   static SubscribeNotification* default_instance_;   // 0x000000014B89B138
 };
 // -------------------------------------------------------------------
@@ -247,7 +247,7 @@ class StateChangedNotification : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fpresence_5flistener_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5flistener_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144ECFF70
   static StateChangedNotification* default_instance_;   // 0x000000014B89B140
 };
 // ===================================================================

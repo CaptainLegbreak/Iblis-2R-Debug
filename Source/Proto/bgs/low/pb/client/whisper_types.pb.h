@@ -37,9 +37,9 @@ namespace whisper {
 namespace v1 {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5ftypes_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5ftypes_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5ftypes_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5ftypes_2eproto();   // 0x0000000144C50A60
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5ftypes_2eproto();   // 0x0000000144C50CD0
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5ftypes_2eproto();   // 0x0000000144C510D0
 
 class Whisper;
 class WhisperView;
@@ -195,7 +195,7 @@ class Whisper : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C527A0
   static Whisper* default_instance_;   // 0x000000014B8985F0
 };
 // -------------------------------------------------------------------
@@ -303,7 +303,7 @@ class WhisperView : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C53620
   static WhisperView* default_instance_;   // 0x000000014B8985F8
 };
 // -------------------------------------------------------------------
@@ -399,7 +399,7 @@ class SendOptions : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C542B0
   static SendOptions* default_instance_;   // 0x000000014B898600
 };
 // ===================================================================

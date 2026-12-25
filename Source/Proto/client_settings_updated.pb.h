@@ -34,9 +34,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_client_5fsettings_5fupdated_2eproto();
-void protobuf_AssignDesc_client_5fsettings_5fupdated_2eproto();
-void protobuf_ShutdownFile_client_5fsettings_5fupdated_2eproto();
+void  protobuf_AddDesc_client_5fsettings_5fupdated_2eproto();   // 0x0000000143BD5850
+void protobuf_AssignDesc_client_5fsettings_5fupdated_2eproto();   // 0x0000000143BD5A70
+void protobuf_ShutdownFile_client_5fsettings_5fupdated_2eproto();   // 0x0000000143BD5D60
 
 class SettingsUpdated;
 class SettingsUpdated_SettingOption;
@@ -162,7 +162,7 @@ class SettingsUpdated_SettingOption : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_client_5fsettings_5fupdated_2eproto();
   friend void protobuf_ShutdownFile_client_5fsettings_5fupdated_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143BD6E20
   static SettingsUpdated_SettingOption* default_instance_;   // 0x000000014B12A530
 };
 // -------------------------------------------------------------------
@@ -257,7 +257,7 @@ class SettingsUpdated : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_client_5fsettings_5fupdated_2eproto();
   friend void protobuf_ShutdownFile_client_5fsettings_5fupdated_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143BD79F0
   static SettingsUpdated* default_instance_;   // 0x000000014B12A538
 };
 // ===================================================================

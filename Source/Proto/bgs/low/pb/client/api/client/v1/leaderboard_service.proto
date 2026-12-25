@@ -8,9 +8,9 @@ import "bgs/low/pb/client/rpc_types.proto";
 option cc_generic_services = false;
 
 message GetRanksRequest {
-  optional string leaderboard_id = 1 [(bgs.protocol.valid).string.size.min = 1, (bgs.protocol.valid).string.size.max = 2048];
+  optional string leaderboard_id = 1 [(bgs.protocol.valid).string.size = { min: 1 max: 2048 }];
   optional uint64 continuation = 2;
-  optional uint32 count = 3 [default = 10, (bgs.protocol.valid).unsigned.limits.min = 1, (bgs.protocol.valid).unsigned.limits.max = 200];
+  optional uint32 count = 3 [default = 10, (bgs.protocol.valid).unsigned.limits = { min: 1 max: 200 }];
 }
 
 message GetRanksResponse {
@@ -20,8 +20,8 @@ message GetRanksResponse {
 }
 
 message GetRanksByPositionRequest {
-  optional string leaderboard_id = 1 [(bgs.protocol.valid).string.size.min = 1, (bgs.protocol.valid).string.size.max = 2048];
-  repeated uint64 positions = 2 [packed = true, (bgs.protocol.valid).repeated.size.min = 1, (bgs.protocol.valid).repeated.size.max = 200];
+  optional string leaderboard_id = 1 [(bgs.protocol.valid).string.size = { min: 1 max: 2048 }];
+  repeated uint64 positions = 2 [packed = true, (bgs.protocol.valid).repeated.size = { min: 1 max: 200 }];
 }
 
 message GetRanksByPositionResponse {
@@ -29,7 +29,7 @@ message GetRanksByPositionResponse {
 }
 
 message GetRanksByPositionRangeRequest {
-  optional string leaderboard_id = 1 [(bgs.protocol.valid).string.size.min = 1, (bgs.protocol.valid).string.size.max = 2048];
+  optional string leaderboard_id = 1 [(bgs.protocol.valid).string.size = { min: 1 max: 2048 }];
   optional uint64 start_position = 2;
   optional uint64 end_position = 3;
 }
@@ -40,10 +40,10 @@ message GetRanksByPositionRangeResponse {
 }
 
 message GetRanksByEntityRangeRequest {
-  optional string leaderboard_id = 1 [(bgs.protocol.valid).string.size.min = 1, (bgs.protocol.valid).string.size.max = 2048];
-  optional string entity_id = 2 [(bgs.protocol.valid).string.size.min = 1, (bgs.protocol.valid).string.size.max = 100];
-  optional uint32 ranks_above = 3 [(bgs.protocol.valid).unsigned.limits.min = 0, (bgs.protocol.valid).unsigned.limits.max = 100];
-  optional uint32 ranks_below = 4 [(bgs.protocol.valid).unsigned.limits.min = 0, (bgs.protocol.valid).unsigned.limits.max = 100];
+  optional string leaderboard_id = 1 [(bgs.protocol.valid).string.size = { min: 1 max: 2048 }];
+  optional string entity_id = 2 [(bgs.protocol.valid).string.size = { min: 1 max: 100 }];
+  optional uint32 ranks_above = 3 [(bgs.protocol.valid).unsigned.limits = { min: 0 max: 100 }];
+  optional uint32 ranks_below = 4 [(bgs.protocol.valid).unsigned.limits = { min: 0 max: 100 }];
 }
 
 message GetRanksByEntityRangeResponse {
@@ -51,8 +51,8 @@ message GetRanksByEntityRangeResponse {
 }
 
 message GetRanksByEntityIdsRequest {
-  optional string leaderboard_id = 1 [(bgs.protocol.valid).string.size.min = 1, (bgs.protocol.valid).string.size.max = 2048];
-  repeated string entity_ids = 2 [(bgs.protocol.valid).repeated.size.min = 1, (bgs.protocol.valid).repeated.size.max = 200];
+  optional string leaderboard_id = 1 [(bgs.protocol.valid).string.size = { min: 1 max: 2048 }];
+  repeated string entity_ids = 2 [(bgs.protocol.valid).repeated.size = { min: 1 max: 200 }];
 }
 
 message GetRanksByEntityIdsResponse {
@@ -60,7 +60,7 @@ message GetRanksByEntityIdsResponse {
 }
 
 message GetRanksByClubIdRequest {
-  optional string leaderboard_id = 1 [(bgs.protocol.valid).string.size.min = 1, (bgs.protocol.valid).string.size.max = 2048];
+  optional string leaderboard_id = 1 [(bgs.protocol.valid).string.size = { min: 1 max: 2048 }];
   optional uint64 club_id = 2 [(bgs.protocol.valid).unsigned.exclude = 0];
   optional uint64 continuation = 3;
 }

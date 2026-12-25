@@ -32,9 +32,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_settings_5fgame_5faccessibility_2eproto();
-void protobuf_AssignDesc_settings_5fgame_5faccessibility_2eproto();
-void protobuf_ShutdownFile_settings_5fgame_5faccessibility_2eproto();
+void  protobuf_AddDesc_settings_5fgame_5faccessibility_2eproto();   // 0x0000000143C27D80
+void protobuf_AssignDesc_settings_5fgame_5faccessibility_2eproto();   // 0x0000000143C27F50
+void protobuf_ShutdownFile_settings_5fgame_5faccessibility_2eproto();   // 0x0000000143C28150
 
 class AccessibilitySettings;
 
@@ -154,7 +154,7 @@ class AccessibilitySettings : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_settings_5fgame_5faccessibility_2eproto();
   friend void protobuf_ShutdownFile_settings_5fgame_5faccessibility_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C290B0
   static AccessibilitySettings* default_instance_;   // 0x000000014B12AE48
 };
 // ===================================================================

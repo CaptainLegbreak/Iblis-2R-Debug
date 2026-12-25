@@ -130,15 +130,15 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_
     "board_types.proto\022\"bgs.protocol.leaderbo"
     "ard.v1.client\0323bgs/low/pb/client/api/cli"
     "ent/v2/account_types.proto\032!bgs/low/pb/c"
-    "lient/rpc_types.proto\":\n\005Score\022\"\n\004type\030\001"
-    " \001(\tB\024\212\371+\006\"\004\n\002\010\001\212\371+\006\"\004\n\002\020(\022\r\n\005value\030\002 \001("
-    "\001\"\206\002\n\004Rank\022/\n\004user\030\001 \001(\0132!.bgs.protocol."
-    "account.v2.Identity\022\026\n\016leaderboard_id\030\002 "
-    "\001(\t\022\021\n\tentity_id\030\003 \001(\t\022\032\n\nbattle_tag\030\004 \001"
-    "(\tB\006\202\371+\002\010\001\022\030\n\020creation_time_ms\030\005 \001(\004\022\020\n\010"
-    "position\030\006 \001(\004\0228\n\005score\030\007 \001(\0132).bgs.prot"
-    "ocol.leaderboard.v1.client.Score\022\017\n\007payl"
-    "oad\030\010 \001(\014\022\017\n\007version\030\t \001(\004", 506);
+    "lient/rpc_types.proto\"2\n\005Score\022\032\n\004type\030\001"
+    " \001(\tB\014\212\371+\010\"\006\n\004\010\001\020(\022\r\n\005value\030\002 \001(\001\"\206\002\n\004Ra"
+    "nk\022/\n\004user\030\001 \001(\0132!.bgs.protocol.account."
+    "v2.Identity\022\026\n\016leaderboard_id\030\002 \001(\t\022\021\n\te"
+    "ntity_id\030\003 \001(\t\022\032\n\nbattle_tag\030\004 \001(\tB\006\202\371+\002"
+    "\010\001\022\030\n\020creation_time_ms\030\005 \001(\004\022\020\n\010position"
+    "\030\006 \001(\004\0228\n\005score\030\007 \001(\0132).bgs.protocol.lea"
+    "derboard.v1.client.Score\022\017\n\007payload\030\010 \001("
+    "\014\022\017\n\007version\030\t \001(\004", 498);
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedFile(
     "bgs/low/pb/client/api/client/v1/leaderboard_types.proto", &protobuf_RegisterTypes);
   Score::default_instance_ = new Score();

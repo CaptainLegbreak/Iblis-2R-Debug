@@ -34,9 +34,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_network_5fd2rservices_5flogin_5fattempt_2eproto();
-void protobuf_AssignDesc_network_5fd2rservices_5flogin_5fattempt_2eproto();
-void protobuf_ShutdownFile_network_5fd2rservices_5flogin_5fattempt_2eproto();
+void  protobuf_AddDesc_network_5fd2rservices_5flogin_5fattempt_2eproto();   // 0x0000000143BE03B0
+void protobuf_AssignDesc_network_5fd2rservices_5flogin_5fattempt_2eproto();   // 0x0000000143BE0580
+void protobuf_ShutdownFile_network_5fd2rservices_5flogin_5fattempt_2eproto();   // 0x0000000143BE0780
 
 class D2RServicesLoginAttempt;
 
@@ -148,7 +148,7 @@ class D2RServicesLoginAttempt : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_network_5fd2rservices_5flogin_5fattempt_2eproto();
   friend void protobuf_ShutdownFile_network_5fd2rservices_5flogin_5fattempt_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143BE1640
   static D2RServicesLoginAttempt* default_instance_;   // 0x000000014B12A6C0
 };
 // ===================================================================

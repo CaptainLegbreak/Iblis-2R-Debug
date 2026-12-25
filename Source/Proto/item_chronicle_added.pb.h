@@ -35,9 +35,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_item_5fchronicle_5fadded_2eproto();
-void protobuf_AssignDesc_item_5fchronicle_5fadded_2eproto();
-void protobuf_ShutdownFile_item_5fchronicle_5fadded_2eproto();
+void  protobuf_AddDesc_item_5fchronicle_5fadded_2eproto();   // 0x0000000143C0C060
+void protobuf_AssignDesc_item_5fchronicle_5fadded_2eproto();   // 0x0000000143C0C240
+void protobuf_ShutdownFile_item_5fchronicle_5fadded_2eproto();   // 0x0000000143C0C440
 
 class ItemChronicleAdded;
 
@@ -156,7 +156,7 @@ class ItemChronicleAdded : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_item_5fchronicle_5fadded_2eproto();
   friend void protobuf_ShutdownFile_item_5fchronicle_5fadded_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C0D410
   static ItemChronicleAdded* default_instance_;   // 0x000000014B12AB10
 };
 // ===================================================================

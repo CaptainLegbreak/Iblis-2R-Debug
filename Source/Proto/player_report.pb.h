@@ -35,9 +35,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_player_5freport_2eproto();
-void protobuf_AssignDesc_player_5freport_2eproto();
-void protobuf_ShutdownFile_player_5freport_2eproto();
+void  protobuf_AddDesc_player_5freport_2eproto();   // 0x0000000143C23690
+void protobuf_AssignDesc_player_5freport_2eproto();   // 0x0000000143C23870
+void protobuf_ShutdownFile_player_5freport_2eproto();   // 0x0000000143C23A70
 
 class PlayerReport;
 
@@ -161,7 +161,7 @@ class PlayerReport : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_player_5freport_2eproto();
   friend void protobuf_ShutdownFile_player_5freport_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C24B00
   static PlayerReport* default_instance_;   // 0x000000014B12ADB8
 };
 // ===================================================================

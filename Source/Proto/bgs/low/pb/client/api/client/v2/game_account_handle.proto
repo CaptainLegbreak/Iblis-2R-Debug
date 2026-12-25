@@ -8,5 +8,5 @@ message GameAccountHandle {
   option (bgs.protocol.message_options).custom_select_shard = true;
   optional uint64 id = 1 [(bgs.protocol.valid).unsigned.exclude = 0];
   optional uint32 title_id = 2 [(bgs.protocol.valid).unsigned.exclude = 0];
-  optional uint32 region = 3 [(bgs.protocol.valid).unsigned.limits.min = 1, (bgs.protocol.valid).unsigned.limits.max = 255];
+  optional uint32 region = 3 [(bgs.protocol.valid).unsigned.limits = { min: 1 max: 255 }];
 }

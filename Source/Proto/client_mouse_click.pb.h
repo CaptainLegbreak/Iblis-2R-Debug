@@ -35,9 +35,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_client_5fmouse_5fclick_2eproto();
-void protobuf_AssignDesc_client_5fmouse_5fclick_2eproto();
-void protobuf_ShutdownFile_client_5fmouse_5fclick_2eproto();
+void  protobuf_AddDesc_client_5fmouse_5fclick_2eproto();   // 0x0000000143C1D630
+void protobuf_AssignDesc_client_5fmouse_5fclick_2eproto();   // 0x0000000143C1D800
+void protobuf_ShutdownFile_client_5fmouse_5fclick_2eproto();   // 0x0000000143C1DA10
 
 class MouseClick;
 
@@ -212,7 +212,7 @@ class MouseClick : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_client_5fmouse_5fclick_2eproto();
   friend void protobuf_ShutdownFile_client_5fmouse_5fclick_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C1EC20
   static MouseClick* default_instance_;   // 0x000000014B12AD00
 };
 // ===================================================================

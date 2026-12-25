@@ -6,13 +6,13 @@ import "bgs/low/pb/client/rpc_types.proto";
 import public "bgs/low/pb/client/api/client/v2/attribute_types.proto";
 
 message AddRecentPlayersOptions {
-  repeated .bgs.protocol.recent_players.v1.client.RecentPlayerOptions recent_player = 2 [(bgs.protocol.valid).repeated.size.min = 1, (bgs.protocol.valid).repeated.size.max = 20];
+  repeated .bgs.protocol.recent_players.v1.client.RecentPlayerOptions recent_player = 2 [(bgs.protocol.valid).repeated.size = { min: 1 max: 20 }];
   optional fixed32 program = 3;
 }
 
 message RecentPlayerOptions {
   optional uint64 account_id = 1 [(bgs.protocol.valid).unsigned.exclude = 0];
-  repeated .bgs.protocol.v2.Attribute attribute = 5 [(bgs.protocol.valid).repeated.size.min = 0, (bgs.protocol.valid).repeated.size.max = 20];
+  repeated .bgs.protocol.v2.Attribute attribute = 5 [(bgs.protocol.valid).repeated.size = { min: 0 max: 20 }];
 }
 
 message ClearRecentPlayersOptions {

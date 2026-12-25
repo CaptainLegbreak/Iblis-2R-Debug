@@ -30,9 +30,9 @@ namespace bgs {
 namespace protocol {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frole_5ftypes_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2frole_5ftypes_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2frole_5ftypes_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frole_5ftypes_2eproto();   // 0x0000000144ED41C0
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2frole_5ftypes_2eproto();   // 0x0000000144ED43D0
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2frole_5ftypes_2eproto();   // 0x0000000144ED46C0
 
 class Role;
 class RoleState;
@@ -217,7 +217,7 @@ class Role : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2frole_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2frole_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144ED6220
   static Role* default_instance_;   // 0x000000014B89B290
 };
 // -------------------------------------------------------------------
@@ -387,7 +387,7 @@ class RoleState : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2frole_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2frole_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144ED7B30
   static RoleState* default_instance_;   // 0x000000014B89B298
 };
 // ===================================================================

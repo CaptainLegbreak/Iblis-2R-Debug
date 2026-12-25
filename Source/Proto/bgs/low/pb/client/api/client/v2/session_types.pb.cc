@@ -391,22 +391,22 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_5fty
     "\001(\010\022\020\n\010igr_paid\030\004 \001(\010\"|\n\020SessionVariable"
     "s\022\032\n\022creation_timeout_s\030\001 \001(\r\022)\n!recomme"
     "nded_mark_alive_interval_s\030\002 \001(\r\022!\n\031max_"
-    "mark_alive_interval_s\030\003 \001(\r\"E\n\nSessionKe"
-    "y\022!\n\003key\030\001 \001(\014B\024\212\371+\006B\004\n\002\010\001\212\371+\006B\004\n\002\020@\022\024\n\014"
-    "expiration_s\030\002 \001(\004*\305\001\n\026SessionRestrictio"
-    "nType\022(\n$SESSION_RESTRICTION_TYPE_UNSPEC"
-    "IFIED\020\000\022-\n)SESSION_RESTRICTION_TYPE_PARE"
-    "NTAL_CONTROL\020\001\022/\n+SESSION_RESTRICTION_TY"
-    "PE_GOVERNMENT_CONTROL\020\002\022!\n\035SESSION_RESTR"
-    "ICTION_TYPE_CAIS\020\003*\315\002\n\037SessionDestructio"
-    "nStatusDetails\022\021\n\rACCOUNT_MUTED\020\001\022\026\n\022BAT"
-    "TLE_TAG_CHANGED\020\002\022\027\n\023BNET_ACCOUNT_BANNED"
-    "\020\003\022\035\n\031BNET_ACCOUNT_FLAG_CHANGED\020\004\022\023\n\017COU"
-    "NTRY_CHANGED\020\005\022\024\n\020CURRENCY_CHANGED\020\006\022\031\n\025"
-    "GAME_ACCOUNT_UNLINKED\020\007\022\030\n\024LEGAL_REGION_"
-    "CHANGED\020\010\022\030\n\024LEGAL_LOCALE_CHANGED\020\t\022\023\n\017L"
-    "ICENSE_CHANGED\020\n\022\020\n\014NAME_CHANGED\020\013\022\022\n\016OP"
-    "T_IN_CHANGED\020\014\022\022\n\016REGION_CHANGED\020\rB\003\200\001\000", 2119);
+    "mark_alive_interval_s\030\003 \001(\r\"=\n\nSessionKe"
+    "y\022\031\n\003key\030\001 \001(\014B\014\212\371+\010B\006\n\004\010\001\020@\022\024\n\014expirati"
+    "on_s\030\002 \001(\004*\305\001\n\026SessionRestrictionType\022(\n"
+    "$SESSION_RESTRICTION_TYPE_UNSPECIFIED\020\000\022"
+    "-\n)SESSION_RESTRICTION_TYPE_PARENTAL_CON"
+    "TROL\020\001\022/\n+SESSION_RESTRICTION_TYPE_GOVER"
+    "NMENT_CONTROL\020\002\022!\n\035SESSION_RESTRICTION_T"
+    "YPE_CAIS\020\003*\315\002\n\037SessionDestructionStatusD"
+    "etails\022\021\n\rACCOUNT_MUTED\020\001\022\026\n\022BATTLE_TAG_"
+    "CHANGED\020\002\022\027\n\023BNET_ACCOUNT_BANNED\020\003\022\035\n\031BN"
+    "ET_ACCOUNT_FLAG_CHANGED\020\004\022\023\n\017COUNTRY_CHA"
+    "NGED\020\005\022\024\n\020CURRENCY_CHANGED\020\006\022\031\n\025GAME_ACC"
+    "OUNT_UNLINKED\020\007\022\030\n\024LEGAL_REGION_CHANGED\020"
+    "\010\022\030\n\024LEGAL_LOCALE_CHANGED\020\t\022\023\n\017LICENSE_C"
+    "HANGED\020\n\022\020\n\014NAME_CHANGED\020\013\022\022\n\016OPT_IN_CHA"
+    "NGED\020\014\022\022\n\016REGION_CHANGED\020\rB\003\200\001\000", 2111);
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedFile(
     "bgs/low/pb/client/api/client/v2/session_types.proto", &protobuf_RegisterTypes);
   CreateOptions::default_instance_ = new CreateOptions();
@@ -417,7 +417,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_5fty
   SessionConstraint::default_instance_ = new SessionConstraint();
   SessionState::default_instance_ = new SessionState();
   BenefactorId::default_instance_ = new BenefactorId();
-  BenefactorId_default_oneof_instance_ = new BenefactorIdOneofInstance;
+  BenefactorId_default_oneof_instance_ = new BenefactorIdOneofInstance();
   BenefactorState::default_instance_ = new BenefactorState();
   SessionVariables::default_instance_ = new SessionVariables();
   SessionKey::default_instance_ = new SessionKey();

@@ -39,9 +39,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_game_5fcompleted_5frespec_2eproto();
-void protobuf_AssignDesc_game_5fcompleted_5frespec_2eproto();
-void protobuf_ShutdownFile_game_5fcompleted_5frespec_2eproto();
+void  protobuf_AddDesc_game_5fcompleted_5frespec_2eproto();   // 0x0000000145828020
+void protobuf_AssignDesc_game_5fcompleted_5frespec_2eproto();   // 0x0000000145828250
+void protobuf_ShutdownFile_game_5fcompleted_5frespec_2eproto();   // 0x0000000145828540
 
 class CompletedRespec;
 class CompletedRespec_RespecDetails;
@@ -127,7 +127,7 @@ class CompletedRespec_RespecDetails : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_game_5fcompleted_5frespec_2eproto();
   friend void protobuf_ShutdownFile_game_5fcompleted_5frespec_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000145829060
   static CompletedRespec_RespecDetails* default_instance_;   // 0x000000014B89ED58
 };
 // -------------------------------------------------------------------
@@ -283,7 +283,7 @@ class CompletedRespec : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_game_5fcompleted_5frespec_2eproto();
   friend void protobuf_ShutdownFile_game_5fcompleted_5frespec_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x000000014582A5D0
   static CompletedRespec* default_instance_;   // 0x000000014B89ED60
 };
 // ===================================================================

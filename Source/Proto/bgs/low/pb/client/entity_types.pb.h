@@ -32,9 +32,9 @@ namespace bgs {
 namespace protocol {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_5ftypes_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fentity_5ftypes_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fentity_5ftypes_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_5ftypes_2eproto();   // 0x0000000144BFB280
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fentity_5ftypes_2eproto();   // 0x0000000144BFB4A0
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fentity_5ftypes_2eproto();   // 0x0000000144BFB790
 
 class EntityId;
 class Identity;
@@ -125,7 +125,7 @@ class EntityId : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fentity_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fentity_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144BFC390
   static EntityId* default_instance_;   // 0x000000014B897E88
 };
 // -------------------------------------------------------------------
@@ -218,7 +218,7 @@ class Identity : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fentity_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fentity_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144BFCFE0
   static Identity* default_instance_;   // 0x000000014B897E90
 };
 // ===================================================================

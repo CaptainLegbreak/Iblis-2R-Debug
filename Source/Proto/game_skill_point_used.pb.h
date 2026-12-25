@@ -39,9 +39,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_game_5fskill_5fpoint_5fused_2eproto();
-void protobuf_AssignDesc_game_5fskill_5fpoint_5fused_2eproto();
-void protobuf_ShutdownFile_game_5fskill_5fpoint_5fused_2eproto();
+void  protobuf_AddDesc_game_5fskill_5fpoint_5fused_2eproto();   // 0x00000001458362F0
+void protobuf_AssignDesc_game_5fskill_5fpoint_5fused_2eproto();   // 0x0000000145836520
+void protobuf_ShutdownFile_game_5fskill_5fpoint_5fused_2eproto();   // 0x0000000145836810
 
 class SkillPointUsed;
 class SkillPointUsed_SkillUpdateDetails;
@@ -124,7 +124,7 @@ class SkillPointUsed_SkillUpdateDetails : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_game_5fskill_5fpoint_5fused_2eproto();
   friend void protobuf_ShutdownFile_game_5fskill_5fpoint_5fused_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000145837310
   static SkillPointUsed_SkillUpdateDetails* default_instance_;   // 0x000000014B89EED8
 };
 // -------------------------------------------------------------------
@@ -280,7 +280,7 @@ class SkillPointUsed : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_game_5fskill_5fpoint_5fused_2eproto();
   friend void protobuf_ShutdownFile_game_5fskill_5fpoint_5fused_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x00000001458388A0
   static SkillPointUsed* default_instance_;   // 0x000000014B89EEE0
 };
 // ===================================================================

@@ -18,14 +18,14 @@ message Filter {
 }
 
 message SendNotificationOptions {
-  optional string type = 1 [(bgs.protocol.valid).string.size.min = 1, (bgs.protocol.valid).string.size.max = 512];
+  optional string type = 1 [(bgs.protocol.valid).string.size = { min: 1 max: 512 }];
   optional uint64 target_account_id = 2 [(bgs.protocol.valid).unsigned.exclude = 0];
   optional .bgs.protocol.notification.v2.client.Filter filter = 3;
   repeated .bgs.protocol.v2.Attribute attribute = 4;
 }
 
 message Notification {
-  optional string type = 1 [(bgs.protocol.valid).string.size.min = 1, (bgs.protocol.valid).string.size.max = 512];
+  optional string type = 1 [(bgs.protocol.valid).string.size = { min: 1 max: 512 }];
   optional .bgs.protocol.notification.v2.client.UserDescription sender = 2;
   optional .bgs.protocol.notification.v2.client.UserDescription target = 3;
   repeated .bgs.protocol.v2.Attribute attribute = 4;

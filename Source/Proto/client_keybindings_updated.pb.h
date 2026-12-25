@@ -34,9 +34,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_client_5fkeybindings_5fupdated_2eproto();
-void protobuf_AssignDesc_client_5fkeybindings_5fupdated_2eproto();
-void protobuf_ShutdownFile_client_5fkeybindings_5fupdated_2eproto();
+void  protobuf_AddDesc_client_5fkeybindings_5fupdated_2eproto();   // 0x0000000143C08680
+void protobuf_AssignDesc_client_5fkeybindings_5fupdated_2eproto();   // 0x0000000143C088A0
+void protobuf_ShutdownFile_client_5fkeybindings_5fupdated_2eproto();   // 0x0000000143C08B90
 
 class KeybindingsUpdated;
 class KeybindingsUpdated_KeybindingCommand;
@@ -157,7 +157,7 @@ class KeybindingsUpdated_KeybindingCommand : public ::google::protobuf::Message 
   friend void protobuf_AssignDesc_client_5fkeybindings_5fupdated_2eproto();
   friend void protobuf_ShutdownFile_client_5fkeybindings_5fupdated_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C09BE0
   static KeybindingsUpdated_KeybindingCommand* default_instance_;   // 0x000000014B12AAA8
 };
 // -------------------------------------------------------------------
@@ -253,7 +253,7 @@ class KeybindingsUpdated : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_client_5fkeybindings_5fupdated_2eproto();
   friend void protobuf_ShutdownFile_client_5fkeybindings_5fupdated_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C0A7C0
   static KeybindingsUpdated* default_instance_;   // 0x000000014B12AAB0
 };
 // ===================================================================

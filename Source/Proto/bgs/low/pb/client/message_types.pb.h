@@ -31,9 +31,9 @@ namespace bgs {
 namespace protocol {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fmessage_5ftypes_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fmessage_5ftypes_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fmessage_5ftypes_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fmessage_5ftypes_2eproto();   // 0x0000000144D7F290
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fmessage_5ftypes_2eproto();   // 0x0000000144D7F460
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fmessage_5ftypes_2eproto();   // 0x0000000144D7F670
 
 class MessageId;
 
@@ -142,7 +142,7 @@ class MessageId : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fmessage_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fmessage_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144D80240
   static MessageId* default_instance_;   // 0x000000014B8995D8
 };
 // ===================================================================

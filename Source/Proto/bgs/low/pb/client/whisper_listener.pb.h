@@ -36,9 +36,9 @@ namespace whisper {
 namespace v1 {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();   // 0x0000000144C56F70
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();   // 0x0000000144C572D0
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();   // 0x0000000144C579E0
 
 class WhisperNotification;
 class WhisperEchoNotification;
@@ -152,7 +152,7 @@ class WhisperNotification : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C58C10
   static WhisperNotification* default_instance_;   // 0x000000014B898670
 };
 // -------------------------------------------------------------------
@@ -245,7 +245,7 @@ class WhisperEchoNotification : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C59880
   static WhisperEchoNotification* default_instance_;   // 0x000000014B898678
 };
 // -------------------------------------------------------------------
@@ -348,7 +348,7 @@ class TypingIndicatorNotification : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C5A690
   static TypingIndicatorNotification* default_instance_;   // 0x000000014B898680
 };
 // -------------------------------------------------------------------
@@ -451,7 +451,7 @@ class AdvanceViewTimeNotification : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C5B450
   static AdvanceViewTimeNotification* default_instance_;   // 0x000000014B898688
 };
 // -------------------------------------------------------------------
@@ -544,7 +544,7 @@ class WhisperUpdatedNotification : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C5C0C0
   static WhisperUpdatedNotification* default_instance_;   // 0x000000014B898690
 };
 // -------------------------------------------------------------------
@@ -647,7 +647,7 @@ class AdvanceClearTimeNotification : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144C5CE80
   static AdvanceClearTimeNotification* default_instance_;   // 0x000000014B898698
 };
 // ===================================================================

@@ -209,7 +209,7 @@ class LIBPROTOBUF_EXPORT Descriptor {
   int nested_type_count() const;
   // Gets a nested type by index, where 0 <= index < nested_type_count().
   // These are returned in the order they were defined in the .proto file.
-  const Descriptor* nested_type(int index) const;
+  const Descriptor* nested_type(int index) const;   // 0x0000000143BCF420
 
   // Looks up a nested type by name.  Returns NULL if no such nested type
   // exists.
@@ -221,7 +221,7 @@ class LIBPROTOBUF_EXPORT Descriptor {
   int enum_type_count() const;
   // Gets an enum type by index, where 0 <= index < enum_type_count().
   // These are returned in the order they were defined in the .proto file.
-  const EnumDescriptor* enum_type(int index) const;
+  const EnumDescriptor* enum_type(int index) const;   // 0x0000000143BFE930
 
   // Looks up an enum type by name.  Returns NULL if no such enum type exists.
   const EnumDescriptor* FindEnumTypeByName(const string& name) const;
@@ -1023,14 +1023,14 @@ class LIBPROTOBUF_EXPORT FileDescriptor {
   int message_type_count() const;
   // Gets a top-level message type, where 0 <= index < message_type_count().
   // These are returned in the order they were defined in the .proto file.
-  const Descriptor* message_type(int index) const;
+  const Descriptor* message_type(int index) const;   // 0x0000000143BCEBD0
 
   // Number of top-level enum types defined in this file.  (This does not
   // include nested types.)
   int enum_type_count() const;
   // Gets a top-level enum type, where 0 <= index < enum_type_count().
   // These are returned in the order they were defined in the .proto file.
-  const EnumDescriptor* enum_type(int index) const;
+  const EnumDescriptor* enum_type(int index) const;   // 0x0000000143BDE340
 
   // Number of services defined in this file.
   int service_count() const;
@@ -1201,11 +1201,11 @@ class LIBPROTOBUF_EXPORT DescriptorPool {
   // Get a pointer to the generated pool.  Generated protocol message classes
   // which are compiled into the binary will allocate their descriptors in
   // this pool.  Do not add your own descriptors to this pool.
-  static const DescriptorPool* generated_pool();
+  static const DescriptorPool* generated_pool();   // 0x0000000145698E30
 
   // Find a FileDescriptor in the pool by file name.  Returns NULL if not
   // found.
-  const FileDescriptor* FindFileByName(const string& name) const;
+  const FileDescriptor* FindFileByName(const string& name) const;   // 0x0000000145698E50
 
   // Find the FileDescriptor in the pool which defines the given symbol.
   // If any of the Find*ByName() methods below would succeed, then this is
@@ -1357,7 +1357,7 @@ class LIBPROTOBUF_EXPORT DescriptorPool {
   // generated_pool.  Do NOT call this in your own code!  filename must be a
   // permanent string (e.g. a string literal).
   static void InternalAddGeneratedFile(
-      const void* encoded_file_descriptor, int size);
+      const void* encoded_file_descriptor, int size);   // 0x0000000145699EA0
 
 
   // For internal use only:  Gets a non-const pointer to the generated pool.

@@ -32,9 +32,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_settings_5fgame_5fui_2eproto();
-void protobuf_AssignDesc_settings_5fgame_5fui_2eproto();
-void protobuf_ShutdownFile_settings_5fgame_5fui_2eproto();
+void  protobuf_AddDesc_settings_5fgame_5fui_2eproto();   // 0x0000000143C3B5D0
+void protobuf_AssignDesc_settings_5fgame_5fui_2eproto();   // 0x0000000143C3B7A0
+void protobuf_ShutdownFile_settings_5fgame_5fui_2eproto();   // 0x0000000143C3B9A0
 
 class UISettings;
 
@@ -144,7 +144,7 @@ class UISettings : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_settings_5fgame_5fui_2eproto();
   friend void protobuf_ShutdownFile_settings_5fgame_5fui_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C3C7A0
   static UISettings* default_instance_;   // 0x000000014B12B040
 };
 // ===================================================================

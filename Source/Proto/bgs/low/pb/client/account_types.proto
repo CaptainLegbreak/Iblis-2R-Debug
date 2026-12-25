@@ -31,7 +31,7 @@ message GameAccountHandle {
   option (bgs.protocol.message_options).custom_select_shard = true;
   required fixed32 id = 1 [(bgs.protocol.valid).unsigned.exclude = 0];
   required fixed32 program = 2 [(bgs.protocol.valid).unsigned.exclude = 0];
-  required uint32 region = 3 [(bgs.protocol.valid).unsigned.limits.min = 1, (bgs.protocol.valid).unsigned.limits.max = 255];
+  required uint32 region = 3 [(bgs.protocol.valid).unsigned.limits = { min: 1 max: 255 }];
 }
 
 message AccountReference {

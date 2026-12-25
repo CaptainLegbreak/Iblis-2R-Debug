@@ -39,9 +39,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_game_5fboss_5fkilled_2eproto();
-void protobuf_AssignDesc_game_5fboss_5fkilled_2eproto();
-void protobuf_ShutdownFile_game_5fboss_5fkilled_2eproto();
+void  protobuf_AddDesc_game_5fboss_5fkilled_2eproto();   // 0x0000000143C0DF10
+void protobuf_AssignDesc_game_5fboss_5fkilled_2eproto();   // 0x0000000143C0E140
+void protobuf_ShutdownFile_game_5fboss_5fkilled_2eproto();   // 0x0000000143C0E430
 
 class BossKilled;
 class BossKilled_BossDetails;
@@ -137,7 +137,7 @@ class BossKilled_BossDetails : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_game_5fboss_5fkilled_2eproto();
   friend void protobuf_ShutdownFile_game_5fboss_5fkilled_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C0F0E0
   static BossKilled_BossDetails* default_instance_;   // 0x000000014B12AB58
 };
 // -------------------------------------------------------------------
@@ -293,7 +293,7 @@ class BossKilled : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_game_5fboss_5fkilled_2eproto();
   friend void protobuf_ShutdownFile_game_5fboss_5fkilled_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C10650
   static BossKilled* default_instance_;   // 0x000000014B12AB60
 };
 // ===================================================================

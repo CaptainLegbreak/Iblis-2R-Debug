@@ -33,9 +33,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_common_5finventory_5fstate_2eproto();
-void protobuf_AssignDesc_common_5finventory_5fstate_2eproto();
-void protobuf_ShutdownFile_common_5finventory_5fstate_2eproto();
+void  protobuf_AddDesc_common_5finventory_5fstate_2eproto();   // 0x0000000143C46300
+void protobuf_AssignDesc_common_5finventory_5fstate_2eproto();   // 0x0000000143C46510
+void protobuf_ShutdownFile_common_5finventory_5fstate_2eproto();   // 0x0000000143C46850
 
 class Item;
 class InventoryState;
@@ -342,7 +342,7 @@ class Item : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_common_5finventory_5fstate_2eproto();
   friend void protobuf_ShutdownFile_common_5finventory_5fstate_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C47C00
   static Item* default_instance_;   // 0x000000014B12B1C8
 };
 // -------------------------------------------------------------------
@@ -454,7 +454,7 @@ class InventoryState : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_common_5finventory_5fstate_2eproto();
   friend void protobuf_ShutdownFile_common_5finventory_5fstate_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C48A40
   static InventoryState* default_instance_;   // 0x000000014B12B1D0
 };
 // ===================================================================

@@ -6,7 +6,7 @@ import "bgs/low/pb/client/api/client/v2/account_types.proto";
 import "bgs/low/pb/client/rpc_types.proto";
 
 message Score {
-  optional string type = 1 [(bgs.protocol.valid).string.size.min = 1, (bgs.protocol.valid).string.size.max = 40];
+  optional string type = 1 [(bgs.protocol.valid).string.size = { min: 1 max: 40 }];
   optional double value = 2;
 }
 

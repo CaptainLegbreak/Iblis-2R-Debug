@@ -39,9 +39,9 @@ namespace channel {
 namespace v1 {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();   // 0x0000000144E99E20
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();   // 0x0000000144E9A310
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();   // 0x0000000144E9AD50
 
 class Message;
 class ListChannelsOptions;
@@ -156,7 +156,7 @@ class Message : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E9BF60
   static Message* default_instance_;   // 0x000000014B89ABC8
 };
 // -------------------------------------------------------------------
@@ -317,7 +317,7 @@ class ListChannelsOptions : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E9D4B0
   static ListChannelsOptions* default_instance_;   // 0x000000014B89ABD0
 };
 // -------------------------------------------------------------------
@@ -420,7 +420,7 @@ class ChannelDescription : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E9E290
   static ChannelDescription* default_instance_;   // 0x000000014B89ABD8
 };
 // -------------------------------------------------------------------
@@ -514,7 +514,7 @@ class ChannelInfo : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144E9EF10
   static ChannelInfo* default_instance_;   // 0x000000014B89ABE0
 };
 // -------------------------------------------------------------------
@@ -729,7 +729,7 @@ class ChannelState : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144EA0B10
   static ChannelState* default_instance_;   // 0x000000014B89ABF0
 };
 // -------------------------------------------------------------------
@@ -813,7 +813,7 @@ class MemberAccountInfo : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144EA1520
   static MemberAccountInfo* default_instance_;   // 0x000000014B89ABF8
 };
 // -------------------------------------------------------------------
@@ -931,7 +931,7 @@ class MemberState : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144EA2580
   static MemberState* default_instance_;   // 0x000000014B89AC00
 };
 // -------------------------------------------------------------------
@@ -1024,7 +1024,7 @@ class Member : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144EA3210
   static Member* default_instance_;   // 0x000000014B89AC08
 };
 // -------------------------------------------------------------------
@@ -1129,7 +1129,7 @@ class SubscriberId : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fchannel_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144EA40A0
   static SubscriberId* default_instance_;   // 0x000000014B89AC10
 };
 // ===================================================================

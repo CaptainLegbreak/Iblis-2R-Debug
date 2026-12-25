@@ -454,7 +454,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_5fty
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedFile(
     "bgs/low/pb/client/api/client/v2/friends_types.proto", &protobuf_RegisterTypes);
   SendInvitationTarget::default_instance_ = new SendInvitationTarget();
-  SendInvitationTarget_default_oneof_instance_ = new SendInvitationTargetOneofInstance;
+  SendInvitationTarget_default_oneof_instance_ = new SendInvitationTargetOneofInstance();
   SendInvitationOptions::default_instance_ = new SendInvitationOptions();
   AcceptInvitationOptions::default_instance_ = new AcceptInvitationOptions();
   GetFriendsOptions::default_instance_ = new GetFriendsOptions();

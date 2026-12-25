@@ -32,9 +32,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_common_5fskill_5fstate_2eproto();
-void protobuf_AssignDesc_common_5fskill_5fstate_2eproto();
-void protobuf_ShutdownFile_common_5fskill_5fstate_2eproto();
+void  protobuf_AddDesc_common_5fskill_5fstate_2eproto();   // 0x0000000143C42950
+void protobuf_AssignDesc_common_5fskill_5fstate_2eproto();   // 0x0000000143C42B60
+void protobuf_ShutdownFile_common_5fskill_5fstate_2eproto();   // 0x0000000143C42E50
 
 class Skill;
 class SkillState;
@@ -140,7 +140,7 @@ class Skill : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_common_5fskill_5fstate_2eproto();
   friend void protobuf_ShutdownFile_common_5fskill_5fstate_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C43C60
   static Skill* default_instance_;   // 0x000000014B12B160
 };
 // -------------------------------------------------------------------
@@ -242,7 +242,7 @@ class SkillState : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_common_5fskill_5fstate_2eproto();
   friend void protobuf_ShutdownFile_common_5fskill_5fstate_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C44950
   static SkillState* default_instance_;   // 0x000000014B12B168
 };
 // ===================================================================

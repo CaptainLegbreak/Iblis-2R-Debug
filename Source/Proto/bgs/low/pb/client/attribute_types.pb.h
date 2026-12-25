@@ -32,9 +32,9 @@ namespace bgs {
 namespace protocol {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fattribute_5ftypes_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fattribute_5ftypes_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fattribute_5ftypes_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fattribute_5ftypes_2eproto();   // 0x0000000144BBA710
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fattribute_5ftypes_2eproto();   // 0x0000000144BBA970
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fattribute_5ftypes_2eproto();   // 0x0000000144BBAD80
 
 class Variant;
 class Attribute;
@@ -239,7 +239,7 @@ class Variant : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fattribute_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fattribute_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144BBC750
   static Variant* default_instance_;   // 0x000000014B8978E8
 };
 // -------------------------------------------------------------------
@@ -335,7 +335,7 @@ class Attribute : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fattribute_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fattribute_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144BBD3F0
   static Attribute* default_instance_;   // 0x000000014B8978F0
 };
 // -------------------------------------------------------------------
@@ -453,7 +453,7 @@ class AttributeFilter : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fattribute_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fattribute_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144BBE000
   static AttributeFilter* default_instance_;   // 0x000000014B8978F8
 };
 // ===================================================================

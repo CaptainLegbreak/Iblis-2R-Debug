@@ -32,9 +32,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_settings_5fsystem_5fmemory_2eproto();
-void protobuf_AssignDesc_settings_5fsystem_5fmemory_2eproto();
-void protobuf_ShutdownFile_settings_5fsystem_5fmemory_2eproto();
+void  protobuf_AddDesc_settings_5fsystem_5fmemory_2eproto();   // 0x0000000143C415D0
+void protobuf_AssignDesc_settings_5fsystem_5fmemory_2eproto();   // 0x0000000143C417A0
+void protobuf_ShutdownFile_settings_5fsystem_5fmemory_2eproto();   // 0x0000000143C419A0
 
 class MemoryDetails;
 
@@ -114,7 +114,7 @@ class MemoryDetails : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_settings_5fsystem_5fmemory_2eproto();
   friend void protobuf_ShutdownFile_settings_5fsystem_5fmemory_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C42390
   static MemoryDetails* default_instance_;   // 0x000000014B12B118
 };
 // ===================================================================

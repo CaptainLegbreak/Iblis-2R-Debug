@@ -34,9 +34,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_frontend_5flobby_5factivity_5fchanged_2eproto();
-void protobuf_AssignDesc_frontend_5flobby_5factivity_5fchanged_2eproto();
-void protobuf_ShutdownFile_frontend_5flobby_5factivity_5fchanged_2eproto();
+void  protobuf_AddDesc_frontend_5flobby_5factivity_5fchanged_2eproto();   // 0x00000001458186B0
+void protobuf_AssignDesc_frontend_5flobby_5factivity_5fchanged_2eproto();   // 0x0000000145818880
+void protobuf_ShutdownFile_frontend_5flobby_5factivity_5fchanged_2eproto();   // 0x0000000145818A80
 
 class LobbyActivityChanged;
 
@@ -128,7 +128,7 @@ class LobbyActivityChanged : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_frontend_5flobby_5factivity_5fchanged_2eproto();
   friend void protobuf_ShutdownFile_frontend_5flobby_5factivity_5fchanged_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000145819680
   static LobbyActivityChanged* default_instance_;   // 0x000000014B89EAD0
 };
 // ===================================================================

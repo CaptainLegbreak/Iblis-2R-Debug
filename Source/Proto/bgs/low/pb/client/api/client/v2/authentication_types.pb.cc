@@ -180,7 +180,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthenticati
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedFile(
     "bgs/low/pb/client/api/client/v2/authentication_types.proto", &protobuf_RegisterTypes);
   LogonOptions::default_instance_ = new LogonOptions();
-  LogonOptions_default_oneof_instance_ = new LogonOptionsOneofInstance;
+  LogonOptions_default_oneof_instance_ = new LogonOptionsOneofInstance();
   LogonRecord::default_instance_ = new LogonRecord();
   LogonQueueState::default_instance_ = new LogonQueueState();
   LogonOptions::default_instance_->InitAsDefaultInstance();

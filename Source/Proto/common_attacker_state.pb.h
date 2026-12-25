@@ -36,9 +36,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_common_5fattacker_5fstate_2eproto();
-void protobuf_AssignDesc_common_5fattacker_5fstate_2eproto();
-void protobuf_ShutdownFile_common_5fattacker_5fstate_2eproto();
+void  protobuf_AddDesc_common_5fattacker_5fstate_2eproto();   // 0x0000000143C4C430
+void protobuf_AssignDesc_common_5fattacker_5fstate_2eproto();   // 0x0000000143C4C650
+void protobuf_ShutdownFile_common_5fattacker_5fstate_2eproto();   // 0x0000000143C4C970
 
 class UniqueBonusState;
 class AttackerState;
@@ -288,7 +288,7 @@ class UniqueBonusState : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_common_5fattacker_5fstate_2eproto();
   friend void protobuf_ShutdownFile_common_5fattacker_5fstate_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C4E450
   static UniqueBonusState* default_instance_;   // 0x000000014B12B290
 };
 // -------------------------------------------------------------------
@@ -510,7 +510,7 @@ class AttackerState : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_common_5fattacker_5fstate_2eproto();
   friend void protobuf_ShutdownFile_common_5fattacker_5fstate_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C4FB40
   static AttackerState* default_instance_;   // 0x000000014B12B298
 };
 // ===================================================================

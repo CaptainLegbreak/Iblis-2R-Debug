@@ -34,9 +34,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_network_5fbgs_5flogin_5fattempt_2eproto();
-void protobuf_AssignDesc_network_5fbgs_5flogin_5fattempt_2eproto();
-void protobuf_ShutdownFile_network_5fbgs_5flogin_5fattempt_2eproto();
+void  protobuf_AddDesc_network_5fbgs_5flogin_5fattempt_2eproto();   // 0x0000000143BDA970
+void protobuf_AssignDesc_network_5fbgs_5flogin_5fattempt_2eproto();   // 0x0000000143BDAB40
+void protobuf_ShutdownFile_network_5fbgs_5flogin_5fattempt_2eproto();   // 0x0000000143BDAD40
 
 class BGSLoginAttempt;
 
@@ -148,7 +148,7 @@ class BGSLoginAttempt : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_network_5fbgs_5flogin_5fattempt_2eproto();
   friend void protobuf_ShutdownFile_network_5fbgs_5flogin_5fattempt_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143BDBC00
   static BGSLoginAttempt* default_instance_;   // 0x000000014B12A5E0
 };
 // ===================================================================

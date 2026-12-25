@@ -36,9 +36,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_item_5fsocketed_2eproto();
-void protobuf_AssignDesc_item_5fsocketed_2eproto();
-void protobuf_ShutdownFile_item_5fsocketed_2eproto();
+void  protobuf_AddDesc_item_5fsocketed_2eproto();   // 0x00000001458241C0
+void protobuf_AssignDesc_item_5fsocketed_2eproto();   // 0x00000001458243A0
+void protobuf_ShutdownFile_item_5fsocketed_2eproto();   // 0x00000001458245A0
 
 class ItemSocketed;
 
@@ -144,7 +144,7 @@ class ItemSocketed : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_item_5fsocketed_2eproto();
   friend void protobuf_ShutdownFile_item_5fsocketed_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x00000001458253E0
   static ItemSocketed* default_instance_;   // 0x000000014B89ECC8
 };
 // ===================================================================

@@ -39,9 +39,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_game_5fplayer_5factivity_5fchanged_2eproto();
-void protobuf_AssignDesc_game_5fplayer_5factivity_5fchanged_2eproto();
-void protobuf_ShutdownFile_game_5fplayer_5factivity_5fchanged_2eproto();
+void  protobuf_AddDesc_game_5fplayer_5factivity_5fchanged_2eproto();   // 0x000000014582DFB0
+void protobuf_AssignDesc_game_5fplayer_5factivity_5fchanged_2eproto();   // 0x000000014582E1E0
+void protobuf_ShutdownFile_game_5fplayer_5factivity_5fchanged_2eproto();   // 0x000000014582E4D0
 
 class PlayerActivityChanged;
 class PlayerActivityChanged_SegmentDetails;
@@ -132,7 +132,7 @@ class PlayerActivityChanged_SegmentDetails : public ::google::protobuf::Message 
   friend void protobuf_AssignDesc_game_5fplayer_5factivity_5fchanged_2eproto();
   friend void protobuf_ShutdownFile_game_5fplayer_5factivity_5fchanged_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x000000014582F0B0
   static PlayerActivityChanged_SegmentDetails* default_instance_;   // 0x000000014B89EE08
 };
 // -------------------------------------------------------------------
@@ -288,7 +288,7 @@ class PlayerActivityChanged : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_game_5fplayer_5factivity_5fchanged_2eproto();
   friend void protobuf_ShutdownFile_game_5fplayer_5factivity_5fchanged_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000145830620
   static PlayerActivityChanged* default_instance_;   // 0x000000014B89EE10
 };
 // ===================================================================

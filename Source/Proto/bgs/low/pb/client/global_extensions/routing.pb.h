@@ -29,9 +29,9 @@ namespace bgs {
 namespace protocol {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frouting_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frouting_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frouting_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frouting_2eproto();   // 0x0000000144EFF990
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frouting_2eproto();   // 0x0000000144EFFB10
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frouting_2eproto();   // 0x0000000144EFFC20
 
 
 enum ClientIdentityRoutingType {

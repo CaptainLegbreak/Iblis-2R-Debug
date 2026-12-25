@@ -314,6 +314,8 @@ void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2ffield
   delete EntityIdRestriction_reflection_;
   delete MessageFieldRestriction::default_instance_;
   delete MessageFieldRestriction_reflection_;
+  delete field_options;
+  delete valid;
 }
 
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2ffield_5foptions_2eproto() {
@@ -381,9 +383,9 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2ffield_5fop
     "bgs/low/pb/client/global_extensions/field_options.proto", &protobuf_RegisterTypes);
   BGSFieldOptions::default_instance_ = new BGSFieldOptions();
   FieldRestriction::default_instance_ = new FieldRestriction();
-  FieldRestriction_default_oneof_instance_ = new FieldRestrictionOneofInstance;
+  FieldRestriction_default_oneof_instance_ = new FieldRestrictionOneofInstance();
   RepeatedFieldRestriction::default_instance_ = new RepeatedFieldRestriction();
-  RepeatedFieldRestriction_default_oneof_instance_ = new RepeatedFieldRestrictionOneofInstance;
+  RepeatedFieldRestriction_default_oneof_instance_ = new RepeatedFieldRestrictionOneofInstance();
   SignedFieldRestriction::default_instance_ = new SignedFieldRestriction();
   UnsignedFieldRestriction::default_instance_ = new UnsignedFieldRestriction();
   FloatFieldRestriction::default_instance_ = new FloatFieldRestriction();
@@ -398,6 +400,8 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2ffield_5fop
     &::google::protobuf::FieldOptions::default_instance(),
     90001, 11, false, false,
     &::bgs::protocol::FieldRestriction::default_instance());
+  field_options = new ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::FieldOptions, ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::BGSFieldOptions >, 11, false >(kFieldOptionsFieldNumber, ::bgs::protocol::BGSFieldOptions::default_instance());
+  valid = new ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::FieldOptions, ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::FieldRestriction >, 11, false >(kValidFieldNumber, ::bgs::protocol::FieldRestriction::default_instance());
   BGSFieldOptions::default_instance_->InitAsDefaultInstance();
   FieldRestriction::default_instance_->InitAsDefaultInstance();
   RepeatedFieldRestriction::default_instance_->InitAsDefaultInstance();
@@ -3543,11 +3547,11 @@ void MessageFieldRestriction::Swap(MessageFieldRestriction* other) {
 }
 
 ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::FieldOptions,
-    ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::BGSFieldOptions >, 11, false >
-  field_options(kFieldOptionsFieldNumber, ::bgs::protocol::BGSFieldOptions::default_instance());
+    ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::BGSFieldOptions >, 11, false >*
+  field_options = NULL;
 ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::FieldOptions,
-    ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::FieldRestriction >, 11, false >
-  valid(kValidFieldNumber, ::bgs::protocol::FieldRestriction::default_instance());
+    ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::FieldRestriction >, 11, false >*
+  valid = NULL;
 
 // @@protoc_insertion_point(namespace_scope)
 

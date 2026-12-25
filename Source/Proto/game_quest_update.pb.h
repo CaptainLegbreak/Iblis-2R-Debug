@@ -39,9 +39,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_game_5fquest_5fupdate_2eproto();
-void protobuf_AssignDesc_game_5fquest_5fupdate_2eproto();
-void protobuf_ShutdownFile_game_5fquest_5fupdate_2eproto();
+void  protobuf_AddDesc_game_5fquest_5fupdate_2eproto();   // 0x0000000143BED7C0
+void protobuf_AssignDesc_game_5fquest_5fupdate_2eproto();   // 0x0000000143BED9F0
+void protobuf_ShutdownFile_game_5fquest_5fupdate_2eproto();   // 0x0000000143BEDCE0
 
 class QuestUpdate;
 class QuestUpdate_QuestProgressDetails;
@@ -172,7 +172,7 @@ class QuestUpdate_QuestProgressDetails : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_game_5fquest_5fupdate_2eproto();
   friend void protobuf_ShutdownFile_game_5fquest_5fupdate_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143BEEE40
   static QuestUpdate_QuestProgressDetails* default_instance_;   // 0x000000014B12A820
 };
 // -------------------------------------------------------------------
@@ -328,7 +328,7 @@ class QuestUpdate : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_game_5fquest_5fupdate_2eproto();
   friend void protobuf_ShutdownFile_game_5fquest_5fupdate_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143BF03B0
   static QuestUpdate* default_instance_;   // 0x000000014B12A828
 };
 // ===================================================================

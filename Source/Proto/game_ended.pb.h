@@ -39,9 +39,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_game_5fended_2eproto();
-void protobuf_AssignDesc_game_5fended_2eproto();
-void protobuf_ShutdownFile_game_5fended_2eproto();
+void  protobuf_AddDesc_game_5fended_2eproto();   // 0x0000000143BE71D0
+void protobuf_AssignDesc_game_5fended_2eproto();   // 0x0000000143BE7400
+void protobuf_ShutdownFile_game_5fended_2eproto();   // 0x0000000143BE76F0
 
 class GameEnded;
 class GameEnded_GameSessionDetails;
@@ -122,7 +122,7 @@ class GameEnded_GameSessionDetails : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_game_5fended_2eproto();
   friend void protobuf_ShutdownFile_game_5fended_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143BE8170
   static GameEnded_GameSessionDetails* default_instance_;   // 0x000000014B12A770
 };
 // -------------------------------------------------------------------
@@ -278,7 +278,7 @@ class GameEnded : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_game_5fended_2eproto();
   friend void protobuf_ShutdownFile_game_5fended_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143BE96E0
   static GameEnded* default_instance_;   // 0x000000014B12A778
 };
 // ===================================================================

@@ -32,9 +32,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_common_5fgame_5fcontext_2eproto();
-void protobuf_AssignDesc_common_5fgame_5fcontext_2eproto();
-void protobuf_ShutdownFile_common_5fgame_5fcontext_2eproto();
+void  protobuf_AddDesc_common_5fgame_5fcontext_2eproto();   // 0x0000000143C14470
+void protobuf_AssignDesc_common_5fgame_5fcontext_2eproto();   // 0x0000000143C14680
+void protobuf_ShutdownFile_common_5fgame_5fcontext_2eproto();   // 0x0000000143C14970
 
 class Level;
 class GameContext;
@@ -130,7 +130,7 @@ class Level : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_common_5fgame_5fcontext_2eproto();
   friend void protobuf_ShutdownFile_common_5fgame_5fcontext_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C15620
   static Level* default_instance_;   // 0x000000014B12AC08
 };
 // -------------------------------------------------------------------
@@ -361,7 +361,7 @@ class GameContext : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_common_5fgame_5fcontext_2eproto();
   friend void protobuf_ShutdownFile_common_5fgame_5fcontext_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C17500
   static GameContext* default_instance_;   // 0x000000014B12AC10
 };
 // ===================================================================

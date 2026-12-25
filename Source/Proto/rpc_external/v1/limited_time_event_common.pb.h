@@ -34,9 +34,9 @@ namespace v1 {
 namespace limited_time_event {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_rpc_5fexternal_2fv1_2flimited_5ftime_5fevent_5fcommon_2eproto();
-void protobuf_AssignDesc_rpc_5fexternal_2fv1_2flimited_5ftime_5fevent_5fcommon_2eproto();
-void protobuf_ShutdownFile_rpc_5fexternal_2fv1_2flimited_5ftime_5fevent_5fcommon_2eproto();
+void  protobuf_AddDesc_rpc_5fexternal_2fv1_2flimited_5ftime_5fevent_5fcommon_2eproto();   // 0x0000000145683EF0
+void protobuf_AssignDesc_rpc_5fexternal_2fv1_2flimited_5ftime_5fevent_5fcommon_2eproto();   // 0x00000001456841A0
+void protobuf_ShutdownFile_rpc_5fexternal_2fv1_2flimited_5ftime_5fevent_5fcommon_2eproto();   // 0x0000000145684670
 
 class LimitedTimeEventStatus;
 class LimitedTimeEventModifier;
@@ -516,7 +516,7 @@ class LimitedTimeEventStatus : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_rpc_5fexternal_2fv1_2flimited_5ftime_5fevent_5fcommon_2eproto();
   friend void protobuf_ShutdownFile_rpc_5fexternal_2fv1_2flimited_5ftime_5fevent_5fcommon_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x00000001456859F0
   static LimitedTimeEventStatus* default_instance_;   // 0x000000014B89CFD0
 };
 // -------------------------------------------------------------------
@@ -585,7 +585,7 @@ class LimitedTimeEventModifier : public ::google::protobuf::Message {
   inline void clear_modifier();
   static const int kModifierFieldNumber = 1;
   inline ::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifiers modifier() const;
-  inline void set_modifier(::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifiers value);
+  void set_modifier(::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifiers value);
 
   // optional int64 value_integer = 2;
   inline bool has_value_integer() const;
@@ -598,7 +598,7 @@ class LimitedTimeEventModifier : public ::google::protobuf::Message {
   inline bool has_value_integer_param() const;
   inline void clear_value_integer_param();
   static const int kValueIntegerParamFieldNumber = 3;
-  inline const ::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam& value_integer_param() const;
+  const ::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam& value_integer_param() const;
   ::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam* mutable_value_integer_param();   // 0x0000000145688FD0
   inline ::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam* release_value_integer_param();
   inline void set_allocated_value_integer_param(::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam* value_integer_param);
@@ -630,7 +630,7 @@ class LimitedTimeEventModifier : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_rpc_5fexternal_2fv1_2flimited_5ftime_5fevent_5fcommon_2eproto();
   friend void protobuf_ShutdownFile_rpc_5fexternal_2fv1_2flimited_5ftime_5fevent_5fcommon_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000145686700
   static LimitedTimeEventModifier* default_instance_;   // 0x000000014B89CFD8
 };
 // -------------------------------------------------------------------
@@ -719,7 +719,7 @@ class LimitedTimeEventIntegerParam : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_rpc_5fexternal_2fv1_2flimited_5ftime_5fevent_5fcommon_2eproto();
   friend void protobuf_ShutdownFile_rpc_5fexternal_2fv1_2flimited_5ftime_5fevent_5fcommon_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000145687220
   static LimitedTimeEventIntegerParam* default_instance_;   // 0x000000014B89CFE0
 };
 // ===================================================================
@@ -805,6 +805,7 @@ inline ::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEv
   // @@protoc_insertion_point(field_get:classic.protocol.common_client.v1.limited_time_event.LimitedTimeEventModifier.modifier)
   return static_cast< ::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifiers >(modifier_);
 }
+#ifndef IBLIS_KEPT_LimitedTimeEventModifier_set_modifier
 inline void LimitedTimeEventModifier::set_modifier(::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifiers value) {
 #line 814 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\pb_rpc_external\\rpc_external\\v1\\limited_time_event_common.pb.h"
   assert(::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifiers_IsValid(value));
@@ -812,6 +813,7 @@ inline void LimitedTimeEventModifier::set_modifier(::classic::protocol::common_c
   modifier_ = value;
   // @@protoc_insertion_point(field_set:classic.protocol.common_client.v1.limited_time_event.LimitedTimeEventModifier.modifier)
 }
+#endif
 
 // optional int64 value_integer = 2;
 inline bool LimitedTimeEventModifier::has_value_integer() const {
@@ -853,10 +855,12 @@ inline void LimitedTimeEventModifier::clear_value_integer_param() {
     clear_has_value();
   }
 }
+#ifndef IBLIS_KEPT_LimitedTimeEventModifier_value_integer_param
 inline const ::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam& LimitedTimeEventModifier::value_integer_param() const {
   return has_value_integer_param() ? *value_.value_integer_param_
                       : ::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam::default_instance();
 }
+#endif
 #ifndef IBLIS_KEPT_LimitedTimeEventModifier_value_integer_param
 inline ::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam* LimitedTimeEventModifier::mutable_value_integer_param() {
   if (!has_value_integer_param()) {

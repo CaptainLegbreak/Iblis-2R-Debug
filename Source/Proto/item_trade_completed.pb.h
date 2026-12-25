@@ -36,9 +36,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_item_5ftrade_5fcompleted_2eproto();
-void protobuf_AssignDesc_item_5ftrade_5fcompleted_2eproto();
-void protobuf_ShutdownFile_item_5ftrade_5fcompleted_2eproto();
+void  protobuf_AddDesc_item_5ftrade_5fcompleted_2eproto();   // 0x0000000145825D00
+void protobuf_AssignDesc_item_5ftrade_5fcompleted_2eproto();   // 0x0000000145825EE0
+void protobuf_ShutdownFile_item_5ftrade_5fcompleted_2eproto();   // 0x00000001458260E0
 
 class TradeTransactionCompleted;
 
@@ -178,7 +178,7 @@ class TradeTransactionCompleted : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_item_5ftrade_5fcompleted_2eproto();
   friend void protobuf_ShutdownFile_item_5ftrade_5fcompleted_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000145827430
   static TradeTransactionCompleted* default_instance_;   // 0x000000014B89ED10
 };
 // ===================================================================

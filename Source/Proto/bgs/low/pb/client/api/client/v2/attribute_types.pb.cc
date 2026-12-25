@@ -172,7 +172,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fattribute_5f
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedFile(
     "bgs/low/pb/client/api/client/v2/attribute_types.proto", &protobuf_RegisterTypes);
   Variant::default_instance_ = new Variant();
-  Variant_default_oneof_instance_ = new VariantOneofInstance;
+  Variant_default_oneof_instance_ = new VariantOneofInstance();
   Attribute::default_instance_ = new Attribute();
   AttributeFilter::default_instance_ = new AttributeFilter();
   Variant::default_instance_->InitAsDefaultInstance();

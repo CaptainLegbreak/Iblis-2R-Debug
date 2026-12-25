@@ -33,9 +33,9 @@ namespace challenge {
 namespace v1 {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchallenge_5fservice_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fchallenge_5fservice_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fchallenge_5fservice_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchallenge_5fservice_2eproto();   // 0x0000000144EF88A0
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fchallenge_5fservice_2eproto();   // 0x0000000144EF8AC0
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fchallenge_5fservice_2eproto();   // 0x0000000144EF8DB0
 
 class ChallengeExternalRequest;
 class ChallengeExternalResult;
@@ -151,7 +151,7 @@ class ChallengeExternalRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fchallenge_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fchallenge_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144EF9CD0
   static ChallengeExternalRequest* default_instance_;   // 0x000000014B89B880
 };
 // -------------------------------------------------------------------
@@ -245,7 +245,7 @@ class ChallengeExternalResult : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fchallenge_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fchallenge_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144EFA850
   static ChallengeExternalResult* default_instance_;   // 0x000000014B89B888
 };
 // ===================================================================

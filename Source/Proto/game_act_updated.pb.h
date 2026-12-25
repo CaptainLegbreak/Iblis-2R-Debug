@@ -39,9 +39,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_game_5fact_5fupdated_2eproto();
-void protobuf_AssignDesc_game_5fact_5fupdated_2eproto();
-void protobuf_ShutdownFile_game_5fact_5fupdated_2eproto();
+void  protobuf_AddDesc_game_5fact_5fupdated_2eproto();   // 0x0000000143BE20E0
+void protobuf_AssignDesc_game_5fact_5fupdated_2eproto();   // 0x0000000143BE2310
+void protobuf_ShutdownFile_game_5fact_5fupdated_2eproto();   // 0x0000000143BE2600
 
 class ActUpdated;
 class ActUpdated_ActSessionDetails;
@@ -132,7 +132,7 @@ class ActUpdated_ActSessionDetails : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_game_5fact_5fupdated_2eproto();
   friend void protobuf_ShutdownFile_game_5fact_5fupdated_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143BE31E0
   static ActUpdated_ActSessionDetails* default_instance_;   // 0x000000014B12A708
 };
 // -------------------------------------------------------------------
@@ -288,7 +288,7 @@ class ActUpdated : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_game_5fact_5fupdated_2eproto();
   friend void protobuf_ShutdownFile_game_5fact_5fupdated_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143BE4750
   static ActUpdated* default_instance_;   // 0x000000014B12A710
 };
 // ===================================================================

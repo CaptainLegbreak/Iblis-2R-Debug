@@ -39,9 +39,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_game_5flevel_5flandmark_5freached_2eproto();
-void protobuf_AssignDesc_game_5flevel_5flandmark_5freached_2eproto();
-void protobuf_ShutdownFile_game_5flevel_5flandmark_5freached_2eproto();
+void  protobuf_AddDesc_game_5flevel_5flandmark_5freached_2eproto();   // 0x000000014582BB90
+void protobuf_AssignDesc_game_5flevel_5flandmark_5freached_2eproto();   // 0x000000014582BD80
+void protobuf_ShutdownFile_game_5flevel_5flandmark_5freached_2eproto();   // 0x000000014582BF80
 
 class LevelLandmarkReached;
 
@@ -184,7 +184,7 @@ class LevelLandmarkReached : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_game_5flevel_5flandmark_5freached_2eproto();
   friend void protobuf_ShutdownFile_game_5flevel_5flandmark_5freached_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x000000014582D3B0
   static LevelLandmarkReached* default_instance_;   // 0x000000014B89EDC0
 };
 // ===================================================================

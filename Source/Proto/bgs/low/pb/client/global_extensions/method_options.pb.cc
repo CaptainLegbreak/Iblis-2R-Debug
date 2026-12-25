@@ -95,6 +95,7 @@ void protobuf_RegisterTypes(const ::google::protobuf::string&) {
 void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2fmethod_5foptions_2eproto() {
   delete BGSMethodOptions::default_instance_;
   delete BGSMethodOptions_reflection_;
+  delete method_options;
 }
 
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2fmethod_5foptions_2eproto() {
@@ -135,6 +136,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2fmethod_5fo
     &::google::protobuf::MethodOptions::default_instance(),
     90000, 11, false, false,
     &::bgs::protocol::BGSMethodOptions::default_instance());
+  method_options = new ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::MethodOptions, ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::BGSMethodOptions >, 11, false >(kMethodOptionsFieldNumber, ::bgs::protocol::BGSMethodOptions::default_instance());
   BGSMethodOptions::default_instance_->InitAsDefaultInstance();
   ::google::protobuf::internal::OnShutdown(&protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2fmethod_5foptions_2eproto);
 }
@@ -907,8 +909,8 @@ void BGSMethodOptions::Swap(BGSMethodOptions* other) {
 }
 
 ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::MethodOptions,
-    ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::BGSMethodOptions >, 11, false >
-  method_options(kMethodOptionsFieldNumber, ::bgs::protocol::BGSMethodOptions::default_instance());
+    ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::BGSMethodOptions >, 11, false >*
+  method_options = NULL;
 
 // @@protoc_insertion_point(namespace_scope)
 

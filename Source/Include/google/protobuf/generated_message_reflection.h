@@ -134,7 +134,7 @@ class LIBPROTOBUF_EXPORT GeneratedMessageReflection : public Reflection {
                              int extensions_offset,
                              const DescriptorPool* pool,
                              MessageFactory* factory,
-                             int object_size);
+                             int object_size);   // 0x00000001456E2410
 
   // Similar with the construction above. Call this construction if the
   // message has oneof definition.

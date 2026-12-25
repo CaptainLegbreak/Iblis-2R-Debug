@@ -34,9 +34,9 @@ namespace notification {
 namespace v1 {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fnotification_5fservice_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fnotification_5fservice_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fnotification_5fservice_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fnotification_5fservice_2eproto();   // 0x0000000144DA48D0
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fnotification_5fservice_2eproto();   // 0x0000000144DA4B30
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fnotification_5fservice_2eproto();   // 0x0000000144DA4F30
 
 class SubscribeRequest;
 class UnsubscribeRequest;
@@ -120,7 +120,7 @@ class SubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fnotification_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fnotification_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DA5B30
   static SubscribeRequest* default_instance_;   // 0x000000014B899758
 };
 // -------------------------------------------------------------------
@@ -201,7 +201,7 @@ class UnsubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fnotification_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fnotification_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DA6590
   static UnsubscribeRequest* default_instance_;   // 0x000000014B899760
 };
 // -------------------------------------------------------------------
@@ -294,7 +294,7 @@ class PublishRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fnotification_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fnotification_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DA7200
   static PublishRequest* default_instance_;   // 0x000000014B899768
 };
 // ===================================================================

@@ -38,9 +38,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_performance_5fdecrease_5fupdate_2eproto();
-void protobuf_AssignDesc_performance_5fdecrease_5fupdate_2eproto();
-void protobuf_ShutdownFile_performance_5fdecrease_5fupdate_2eproto();
+void  protobuf_AddDesc_performance_5fdecrease_5fupdate_2eproto();   // 0x000000014583E670
+void protobuf_AssignDesc_performance_5fdecrease_5fupdate_2eproto();   // 0x000000014583E860
+void protobuf_ShutdownFile_performance_5fdecrease_5fupdate_2eproto();   // 0x000000014583EA60
 
 class PerformanceDecreaseUpdate;
 
@@ -380,7 +380,7 @@ class PerformanceDecreaseUpdate : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_performance_5fdecrease_5fupdate_2eproto();
   friend void protobuf_ShutdownFile_performance_5fdecrease_5fupdate_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000145841950
   static PerformanceDecreaseUpdate* default_instance_;   // 0x000000014B89EF88
 };
 // ===================================================================

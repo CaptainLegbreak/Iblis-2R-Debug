@@ -47,9 +47,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_user_5freport_5fV4_2eproto();
-void protobuf_AssignDesc_user_5freport_5fV4_2eproto();
-void protobuf_ShutdownFile_user_5freport_5fV4_2eproto();
+void  protobuf_AddDesc_user_5freport_5fV4_2eproto();   // 0x0000000145839E70
+void protobuf_AssignDesc_user_5freport_5fV4_2eproto();   // 0x000000014583A080
+void protobuf_ShutdownFile_user_5freport_5fV4_2eproto();   // 0x000000014583A280
 
 class UserReportV4;
 
@@ -229,7 +229,7 @@ class UserReportV4 : public ::google::protobuf::Message {
   inline bool has_automap_settings() const;
   inline void clear_automap_settings();
   static const int kAutomapSettingsFieldNumber = 13;
-  inline const ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings& automap_settings() const;
+  const ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings& automap_settings() const;
   ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings* mutable_automap_settings();   // 0x0000000143E7E9D0
   inline ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings* release_automap_settings();
   inline void set_allocated_automap_settings(::Blizzard::Telemetry::Fenway::Client::AutoMapSettings* automap_settings);
@@ -238,7 +238,7 @@ class UserReportV4 : public ::google::protobuf::Message {
   inline bool has_gameplay_settings() const;
   inline void clear_gameplay_settings();
   static const int kGameplaySettingsFieldNumber = 14;
-  inline const ::Blizzard::Telemetry::Fenway::Client::GameplaySettings& gameplay_settings() const;
+  const ::Blizzard::Telemetry::Fenway::Client::GameplaySettings& gameplay_settings() const;
   ::Blizzard::Telemetry::Fenway::Client::GameplaySettings* mutable_gameplay_settings();   // 0x0000000143E7F760
   inline ::Blizzard::Telemetry::Fenway::Client::GameplaySettings* release_gameplay_settings();
   inline void set_allocated_gameplay_settings(::Blizzard::Telemetry::Fenway::Client::GameplaySettings* gameplay_settings);
@@ -247,7 +247,7 @@ class UserReportV4 : public ::google::protobuf::Message {
   inline bool has_graphics_settings() const;
   inline void clear_graphics_settings();
   static const int kGraphicsSettingsFieldNumber = 15;
-  inline const ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings& graphics_settings() const;
+  const ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings& graphics_settings() const;
   ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* mutable_graphics_settings();   // 0x0000000143E7F9B0
   inline ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* release_graphics_settings();
   inline void set_allocated_graphics_settings(::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* graphics_settings);
@@ -256,7 +256,7 @@ class UserReportV4 : public ::google::protobuf::Message {
   inline bool has_ui_settings() const;
   inline void clear_ui_settings();
   static const int kUiSettingsFieldNumber = 16;
-  inline const ::Blizzard::Telemetry::Fenway::Client::UISettings& ui_settings() const;
+  const ::Blizzard::Telemetry::Fenway::Client::UISettings& ui_settings() const;
   ::Blizzard::Telemetry::Fenway::Client::UISettings* mutable_ui_settings();   // 0x0000000143E803B0
   inline ::Blizzard::Telemetry::Fenway::Client::UISettings* release_ui_settings();
   inline void set_allocated_ui_settings(::Blizzard::Telemetry::Fenway::Client::UISettings* ui_settings);
@@ -318,7 +318,7 @@ class UserReportV4 : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_user_5freport_5fV4_2eproto();
   friend void protobuf_ShutdownFile_user_5freport_5fV4_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x000000014583CB00
   static UserReportV4* default_instance_;   // 0x000000014B89EF40
 };
 // ===================================================================
@@ -911,10 +911,12 @@ inline void UserReportV4::clear_automap_settings() {
   if (automap_settings_ != NULL) automap_settings_->::Blizzard::Telemetry::Fenway::Client::AutoMapSettings::Clear();
   clear_has_automap_settings();
 }
+#ifndef IBLIS_KEPT_UserReportV4_automap_settings
 inline const ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings& UserReportV4::automap_settings() const {
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.UserReportV4.automap_settings)
   return automap_settings_ != NULL ? *automap_settings_ : *default_instance_->automap_settings_;
 }
+#endif
 #ifndef IBLIS_KEPT_UserReportV4_automap_settings   // retail also has this accessor at 0x0000000140C071A0
 inline ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings* UserReportV4::mutable_automap_settings() {
   set_has_automap_settings();
@@ -954,10 +956,12 @@ inline void UserReportV4::clear_gameplay_settings() {
   if (gameplay_settings_ != NULL) gameplay_settings_->::Blizzard::Telemetry::Fenway::Client::GameplaySettings::Clear();
   clear_has_gameplay_settings();
 }
+#ifndef IBLIS_KEPT_UserReportV4_gameplay_settings
 inline const ::Blizzard::Telemetry::Fenway::Client::GameplaySettings& UserReportV4::gameplay_settings() const {
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.UserReportV4.gameplay_settings)
   return gameplay_settings_ != NULL ? *gameplay_settings_ : *default_instance_->gameplay_settings_;
 }
+#endif
 #ifndef IBLIS_KEPT_UserReportV4_gameplay_settings   // retail also has this accessor at 0x0000000140C07240
 inline ::Blizzard::Telemetry::Fenway::Client::GameplaySettings* UserReportV4::mutable_gameplay_settings() {
   set_has_gameplay_settings();
@@ -997,10 +1001,12 @@ inline void UserReportV4::clear_graphics_settings() {
   if (graphics_settings_ != NULL) graphics_settings_->::Blizzard::Telemetry::Fenway::Client::GraphicsSettings::Clear();
   clear_has_graphics_settings();
 }
+#ifndef IBLIS_KEPT_UserReportV4_graphics_settings
 inline const ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings& UserReportV4::graphics_settings() const {
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.UserReportV4.graphics_settings)
   return graphics_settings_ != NULL ? *graphics_settings_ : *default_instance_->graphics_settings_;
 }
+#endif
 #ifndef IBLIS_KEPT_UserReportV4_graphics_settings   // retail also has this accessor at 0x0000000140C072E0
 inline ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* UserReportV4::mutable_graphics_settings() {
   set_has_graphics_settings();
@@ -1040,10 +1046,12 @@ inline void UserReportV4::clear_ui_settings() {
   if (ui_settings_ != NULL) ui_settings_->::Blizzard::Telemetry::Fenway::Client::UISettings::Clear();
   clear_has_ui_settings();
 }
+#ifndef IBLIS_KEPT_UserReportV4_ui_settings
 inline const ::Blizzard::Telemetry::Fenway::Client::UISettings& UserReportV4::ui_settings() const {
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.UserReportV4.ui_settings)
   return ui_settings_ != NULL ? *ui_settings_ : *default_instance_->ui_settings_;
 }
+#endif
 #ifndef IBLIS_KEPT_UserReportV4_ui_settings   // retail also has this accessor at 0x0000000140C073B0
 inline ::Blizzard::Telemetry::Fenway::Client::UISettings* UserReportV4::mutable_ui_settings() {
   set_has_ui_settings();

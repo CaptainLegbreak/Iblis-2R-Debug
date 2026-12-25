@@ -34,9 +34,9 @@ namespace session {
 namespace v1 {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();   // 0x0000000144EABB30
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();   // 0x0000000144EABEE0
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();   // 0x0000000144EAC700
 
 class SessionOptions;
 class SessionState;
@@ -182,7 +182,7 @@ class SessionOptions : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144EAD680
   static SessionOptions* default_instance_;   // 0x000000014B89AD08
 };
 // -------------------------------------------------------------------
@@ -397,7 +397,7 @@ class SessionState : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144EAF420
   static SessionState* default_instance_;   // 0x000000014B89AD10
 };
 // -------------------------------------------------------------------
@@ -503,7 +503,7 @@ class SessionIdentifier : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144EB0210
   static SessionIdentifier* default_instance_;   // 0x000000014B89AD18
 };
 // -------------------------------------------------------------------
@@ -666,7 +666,7 @@ class GameSessionInfo : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144EB17C0
   static GameSessionInfo* default_instance_;   // 0x000000014B89AD20
 };
 // -------------------------------------------------------------------
@@ -775,7 +775,7 @@ class GameSessionLocation : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144EB25A0
   static GameSessionLocation* default_instance_;   // 0x000000014B89AD28
 };
 // -------------------------------------------------------------------
@@ -894,7 +894,7 @@ class IgrId : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144EB32D0
   static IgrId* default_instance_;   // 0x000000014B89AD30
 };
 // ===================================================================

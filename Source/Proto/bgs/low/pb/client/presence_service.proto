@@ -12,8 +12,8 @@ message SubscribeRequest {
   optional .bgs.protocol.EntityId agent_id = 1 [(bgs.protocol.field_options).client_instance_key = true];
   required .bgs.protocol.EntityId entity_id = 2;
   required uint64 object_id = 3;
-  repeated fixed32 program = 4 [(bgs.protocol.valid).repeated.size.min = 0, (bgs.protocol.valid).repeated.size.max = 100];
-  repeated .bgs.protocol.presence.v1.FieldKey key = 6 [(bgs.protocol.valid).repeated.size.min = 0, (bgs.protocol.valid).repeated.size.max = 500];
+  repeated fixed32 program = 4 [(bgs.protocol.valid).repeated.size = { min: 0 max: 100 }];
+  repeated .bgs.protocol.presence.v1.FieldKey key = 6 [(bgs.protocol.valid).repeated.size = { min: 0 max: 500 }];
 }
 
 message UnsubscribeRequest {
@@ -31,7 +31,7 @@ message UpdateRequest {
 
 message QueryRequest {
   required .bgs.protocol.EntityId entity_id = 1;
-  repeated .bgs.protocol.presence.v1.FieldKey key = 2 [(bgs.protocol.valid).repeated.size.min = 0, (bgs.protocol.valid).repeated.size.max = 100];
+  repeated .bgs.protocol.presence.v1.FieldKey key = 2 [(bgs.protocol.valid).repeated.size = { min: 0 max: 100 }];
   optional .bgs.protocol.EntityId agent_id = 3 [(bgs.protocol.field_options).client_instance_key = true];
 }
 
@@ -41,9 +41,9 @@ message QueryResponse {
 
 message BatchSubscribeRequest {
   optional .bgs.protocol.EntityId agent_id = 1 [(bgs.protocol.field_options).client_instance_key = true];
-  repeated .bgs.protocol.EntityId entity_id = 2 [(bgs.protocol.valid).repeated.size.min = 1, (bgs.protocol.valid).repeated.size.max = 250];
-  repeated fixed32 program = 3 [(bgs.protocol.valid).repeated.size.min = 0, (bgs.protocol.valid).repeated.size.max = 100];
-  repeated .bgs.protocol.presence.v1.FieldKey key = 4 [(bgs.protocol.valid).repeated.size.min = 0, (bgs.protocol.valid).repeated.size.max = 500];
+  repeated .bgs.protocol.EntityId entity_id = 2 [(bgs.protocol.valid).repeated.size = { min: 1 max: 250 }];
+  repeated fixed32 program = 3 [(bgs.protocol.valid).repeated.size = { min: 0 max: 100 }];
+  repeated .bgs.protocol.presence.v1.FieldKey key = 4 [(bgs.protocol.valid).repeated.size = { min: 0 max: 500 }];
   optional uint64 object_id = 5;
 }
 
@@ -58,7 +58,7 @@ message BatchSubscribeResponse {
 
 message BatchUnsubscribeRequest {
   optional .bgs.protocol.EntityId agent_id = 1 [(bgs.protocol.field_options).client_instance_key = true];
-  repeated .bgs.protocol.EntityId entity_id = 2 [(bgs.protocol.valid).repeated.size.min = 1, (bgs.protocol.valid).repeated.size.max = 250];
+  repeated .bgs.protocol.EntityId entity_id = 2 [(bgs.protocol.valid).repeated.size = { min: 1 max: 250 }];
   optional uint64 object_id = 3;
 }
 

@@ -759,7 +759,7 @@ class LIBPROTOBUF_EXPORT MessageFactory {
   // any shared data.
   //
   // This factory is a singleton.  The caller must not delete the object.
-  static MessageFactory* generated_factory();
+  static MessageFactory* generated_factory();   // 0x00000001456D6E30
 
   // For internal use only:  Registers a .proto file at static initialization
   // time, to be placed in generated_factory.  The first time GetPrototype()
@@ -770,13 +770,13 @@ class LIBPROTOBUF_EXPORT MessageFactory {
   // built lazily, so we can't register types by their descriptor until we
   // know that the descriptor exists.  |filename| must be a permanent string.
   static void InternalRegisterGeneratedFile(
-      const char* filename, void (*register_messages)(const string&));
+      const char* filename, void (*register_messages)(const string&));   // 0x00000001456D6E50
 
   // For internal use only:  Registers a message type.  Called only by the
   // functions which are registered with InternalRegisterGeneratedFile(),
   // above.
   static void InternalRegisterGeneratedMessage(const Descriptor* descriptor,
-                                               const Message* prototype);
+                                               const Message* prototype);   // 0x00000001456D6E90
 
 
  private:

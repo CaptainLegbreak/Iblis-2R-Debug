@@ -100,6 +100,6 @@ message SessionVariables {
 }
 
 message SessionKey {
-  optional bytes key = 1 [(bgs.protocol.valid).bytes.size.min = 1, (bgs.protocol.valid).bytes.size.max = 64];
+  optional bytes key = 1 [(bgs.protocol.valid).bytes.size = { min: 1 max: 64 }];
   optional uint64 expiration_s = 2;
 }

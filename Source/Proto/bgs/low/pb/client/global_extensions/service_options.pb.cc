@@ -117,6 +117,8 @@ void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2fservi
   delete BGSServiceOptions_reflection_;
   delete SDKServiceOptions::default_instance_;
   delete SDKServiceOptions_reflection_;
+  delete service_options;
+  delete sdk_service_options;
 }
 
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2fservice_5foptions_2eproto() {
@@ -158,6 +160,8 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2fservice_5f
     &::google::protobuf::ServiceOptions::default_instance(),
     90001, 11, false, false,
     &::bgs::protocol::SDKServiceOptions::default_instance());
+  service_options = new ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::ServiceOptions, ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::BGSServiceOptions >, 11, false >(kServiceOptionsFieldNumber, ::bgs::protocol::BGSServiceOptions::default_instance());
+  sdk_service_options = new ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::ServiceOptions, ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::SDKServiceOptions >, 11, false >(kSdkServiceOptionsFieldNumber, ::bgs::protocol::SDKServiceOptions::default_instance());
   BGSServiceOptions::default_instance_->InitAsDefaultInstance();
   SDKServiceOptions::default_instance_->InitAsDefaultInstance();
   ::google::protobuf::internal::OnShutdown(&protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2fservice_5foptions_2eproto);
@@ -1004,11 +1008,11 @@ void SDKServiceOptions::Swap(SDKServiceOptions* other) {
 }
 
 ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::ServiceOptions,
-    ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::BGSServiceOptions >, 11, false >
-  service_options(kServiceOptionsFieldNumber, ::bgs::protocol::BGSServiceOptions::default_instance());
+    ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::BGSServiceOptions >, 11, false >*
+  service_options = NULL;
 ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::ServiceOptions,
-    ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::SDKServiceOptions >, 11, false >
-  sdk_service_options(kSdkServiceOptionsFieldNumber, ::bgs::protocol::SDKServiceOptions::default_instance());
+    ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::SDKServiceOptions >, 11, false >*
+  sdk_service_options = NULL;
 
 // @@protoc_insertion_point(namespace_scope)
 

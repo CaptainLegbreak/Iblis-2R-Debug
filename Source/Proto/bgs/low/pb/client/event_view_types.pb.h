@@ -31,9 +31,9 @@ namespace bgs {
 namespace protocol {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fevent_5fview_5ftypes_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fevent_5fview_5ftypes_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fevent_5fview_5ftypes_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fevent_5fview_5ftypes_2eproto();   // 0x0000000144DB1C00
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fevent_5fview_5ftypes_2eproto();   // 0x0000000144DB1E10
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fevent_5fview_5ftypes_2eproto();   // 0x0000000144DB2120
 
 class GetEventOptions;
 class ViewMarker;
@@ -163,7 +163,7 @@ class GetEventOptions : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fevent_5fview_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fevent_5fview_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DB3060
   static GetEventOptions* default_instance_;   // 0x000000014B899970
 };
 // -------------------------------------------------------------------
@@ -252,7 +252,7 @@ class ViewMarker : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fevent_5fview_5ftypes_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fevent_5fview_5ftypes_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DB3B50
   static ViewMarker* default_instance_;   // 0x000000014B899978
 };
 // ===================================================================

@@ -34,9 +34,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_network_5fbgs_5fdisconnect_2eproto();
-void protobuf_AssignDesc_network_5fbgs_5fdisconnect_2eproto();
-void protobuf_ShutdownFile_network_5fbgs_5fdisconnect_2eproto();
+void  protobuf_AddDesc_network_5fbgs_5fdisconnect_2eproto();   // 0x0000000143BD8ED0
+void protobuf_AssignDesc_network_5fbgs_5fdisconnect_2eproto();   // 0x0000000143BD90A0
+void protobuf_ShutdownFile_network_5fbgs_5fdisconnect_2eproto();   // 0x0000000143BD92A0
 
 class BGSDisconnect;
 
@@ -138,7 +138,7 @@ class BGSDisconnect : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_network_5fbgs_5fdisconnect_2eproto();
   friend void protobuf_ShutdownFile_network_5fbgs_5fdisconnect_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143BDA010
   static BGSDisconnect* default_instance_;   // 0x000000014B12A598
 };
 // ===================================================================

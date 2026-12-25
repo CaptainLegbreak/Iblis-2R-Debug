@@ -36,9 +36,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_item_5ftransmogrified_2eproto();
-void protobuf_AssignDesc_item_5ftransmogrified_2eproto();
-void protobuf_ShutdownFile_item_5ftransmogrified_2eproto();
+void  protobuf_AddDesc_item_5ftransmogrified_2eproto();   // 0x0000000143C00250
+void protobuf_AssignDesc_item_5ftransmogrified_2eproto();   // 0x0000000143C00430
+void protobuf_ShutdownFile_item_5ftransmogrified_2eproto();   // 0x0000000143C00630
 
 class ItemTransmogrified;
 
@@ -157,7 +157,7 @@ class ItemTransmogrified : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_item_5ftransmogrified_2eproto();
   friend void protobuf_ShutdownFile_item_5ftransmogrified_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C01670
   static ItemTransmogrified* default_instance_;   // 0x000000014B12A988
 };
 // ===================================================================

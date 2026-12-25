@@ -36,9 +36,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_item_5frepaired_2eproto();
-void protobuf_AssignDesc_item_5frepaired_2eproto();
-void protobuf_ShutdownFile_item_5frepaired_2eproto();
+void  protobuf_AddDesc_item_5frepaired_2eproto();   // 0x0000000143C06850
+void protobuf_AssignDesc_item_5frepaired_2eproto();   // 0x0000000143C06A30
+void protobuf_ShutdownFile_item_5frepaired_2eproto();   // 0x0000000143C06C30
 
 class ItemRepaired;
 
@@ -154,7 +154,7 @@ class ItemRepaired : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_item_5frepaired_2eproto();
   friend void protobuf_ShutdownFile_item_5frepaired_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C07BC0
   static ItemRepaired* default_instance_;   // 0x000000014B12AA60
 };
 // ===================================================================

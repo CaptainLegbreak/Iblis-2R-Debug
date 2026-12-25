@@ -205,6 +205,7 @@ void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto() 
   delete PresenceState_reflection_;
   delete ChannelState::default_instance_;
   delete ChannelState_reflection_;
+  delete ChannelState::presence;
 }
 
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto() {
@@ -250,6 +251,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_5ftypes_2eproto() {
   FieldOperation::default_instance_ = new FieldOperation();
   PresenceState::default_instance_ = new PresenceState();
   ChannelState::default_instance_ = new ChannelState();
+  ChannelState::presence = new ::google::protobuf::internal::ExtensionIdentifier< ::bgs::protocol::channel::v1::ChannelState, ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::presence::v1::ChannelState >, 11, false >(ChannelState::kPresenceFieldNumber, ::bgs::protocol::presence::v1::ChannelState::default_instance());
   RichPresenceLocalizationKey::default_instance_->InitAsDefaultInstance();
   FieldKey::default_instance_->InitAsDefaultInstance();
   Field::default_instance_->InitAsDefaultInstance();
@@ -1791,8 +1793,8 @@ const int ChannelState::kHealingFieldNumber;
 const int ChannelState::kPresenceFieldNumber;
 #endif
 ::google::protobuf::internal::ExtensionIdentifier< ::bgs::protocol::channel::v1::ChannelState,
-    ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::presence::v1::ChannelState >, 11, false >
-  ChannelState::presence(kPresenceFieldNumber, ::bgs::protocol::presence::v1::ChannelState::default_instance());
+    ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::presence::v1::ChannelState >, 11, false >*
+  ChannelState::presence = NULL;
 IBLIS_CTOR ChannelState::ChannelState()
   : ::google::protobuf::Message() {
   SharedCtor();

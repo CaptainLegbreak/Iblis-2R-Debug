@@ -36,9 +36,9 @@ namespace Fenway {
 namespace Client {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_frontend_5fcharacter_5fconverted_2eproto();
-void protobuf_AssignDesc_frontend_5fcharacter_5fconverted_2eproto();
-void protobuf_ShutdownFile_frontend_5fcharacter_5fconverted_2eproto();
+void  protobuf_AddDesc_frontend_5fcharacter_5fconverted_2eproto();   // 0x0000000143C19A20
+void protobuf_AssignDesc_frontend_5fcharacter_5fconverted_2eproto();   // 0x0000000143C19C00
+void protobuf_ShutdownFile_frontend_5fcharacter_5fconverted_2eproto();   // 0x0000000143C19E00
 
 class CharacterConverted;
 
@@ -144,7 +144,7 @@ class CharacterConverted : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_frontend_5fcharacter_5fconverted_2eproto();
   friend void protobuf_ShutdownFile_frontend_5fcharacter_5fconverted_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000143C1AC40
   static CharacterConverted* default_instance_;   // 0x000000014B12AC70
 };
 // ===================================================================

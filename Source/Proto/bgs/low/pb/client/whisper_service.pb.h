@@ -37,9 +37,9 @@ namespace whisper {
 namespace v1 {
 
 // Internal implementation detail -- do not call these.
-void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
-void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
-void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
+void  protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();   // 0x0000000144DB49C0
+void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();   // 0x0000000144DB4E90
+void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();   // 0x0000000144DB59C0
 
 class SubscribeRequest;
 class SubscribeResponse;
@@ -130,7 +130,7 @@ class SubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DB6A80
   static SubscribeRequest* default_instance_;   // 0x000000014B8999E0
 };
 // -------------------------------------------------------------------
@@ -212,7 +212,7 @@ class SubscribeResponse : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DB74A0
   static SubscribeResponse* default_instance_;   // 0x000000014B8999E8
 };
 // -------------------------------------------------------------------
@@ -293,7 +293,7 @@ class UnsubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DB7EE0
   static UnsubscribeRequest* default_instance_;   // 0x000000014B8999F0
 };
 // -------------------------------------------------------------------
@@ -386,7 +386,7 @@ class SendWhisperRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DB8B50
   static SendWhisperRequest* default_instance_;   // 0x000000014B8999F8
 };
 // -------------------------------------------------------------------
@@ -467,7 +467,7 @@ class SendWhisperResponse : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DB95B0
   static SendWhisperResponse* default_instance_;   // 0x000000014B899A00
 };
 // -------------------------------------------------------------------
@@ -570,7 +570,7 @@ class SetTypingIndicatorRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DBA3C0
   static SetTypingIndicatorRequest* default_instance_;   // 0x000000014B899A08
 };
 // -------------------------------------------------------------------
@@ -663,7 +663,7 @@ class AdvanceViewTimeRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DBB030
   static AdvanceViewTimeRequest* default_instance_;   // 0x000000014B899A10
 };
 // -------------------------------------------------------------------
@@ -756,7 +756,7 @@ class AdvanceClearTimeRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DBBCA0
   static AdvanceClearTimeRequest* default_instance_;   // 0x000000014B899A18
 };
 // -------------------------------------------------------------------
@@ -861,7 +861,7 @@ class GetWhisperMessagesRequest : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DBCAF0
   static GetWhisperMessagesRequest* default_instance_;   // 0x000000014B899A20
 };
 // -------------------------------------------------------------------
@@ -953,7 +953,7 @@ class GetWhisperMessagesResponse : public ::google::protobuf::Message {
   friend void protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5fservice_2eproto();
 
-  void InitAsDefaultInstance();
+  void InitAsDefaultInstance();   // 0x0000000144DBD6C0
   static GetWhisperMessagesResponse* default_instance_;   // 0x000000014B899A28
 };
 // ===================================================================
