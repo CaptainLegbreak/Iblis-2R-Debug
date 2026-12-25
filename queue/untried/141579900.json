@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-25 13:07:17Z",
+  "reason": "contrib/translate: written: COMPILE_ERROR  error C2664: 'void *sub_0000000141579900(Object_141579900_1 *,void"
+ }
+]

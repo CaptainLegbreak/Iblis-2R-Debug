@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B1EB70",
+ "target": "ITEMMODS_AssignDamagePercent",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B1EB70",
+  "0x0000000140B27EC0",
+  "0x0000000140B290C0"
+ ],
+ "imports": {},
+ "source_sha256": "f1833e02171e83257ce2153b9666d9356fd46626aa2f5eac62ed77d3c055c603",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:11:13",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
