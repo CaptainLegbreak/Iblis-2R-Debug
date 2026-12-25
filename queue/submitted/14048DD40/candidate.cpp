@@ -62,5 +62,5 @@ void VIEW_SetViewRects(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5)
         pLocal1->n14 -= 45;
         pLocal1->n1C += 30;
     }
-    sub_000000014048E1E0(pArg1);
+    sub_000000014048E1E0((int*)pArg1);
 }

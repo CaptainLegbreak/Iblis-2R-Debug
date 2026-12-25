@@ -82,7 +82,7 @@ void sub_00000001413890A0(Object_1413890A0_2* pArg1, int nArg2, Object_1413890A0
                     if (pLocal10)
                     {
                         void* pLocal11 = pLocal10->p00;
-                        sub_000000014106FB20(pLocal11, 512, (unsigned char)nLocal2);
+                        sub_000000014106FB20((int*)pLocal11, 512, (unsigned char)nLocal2);
                     }
                 }
                 pArg3->n01 = (unsigned char)nLocal2;
