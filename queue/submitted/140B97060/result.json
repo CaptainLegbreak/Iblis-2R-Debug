@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B97060",
+ "target": "GAME_CreateNewEmptyGame",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B97060",
+  "0x0000000140BA43B0",
+  "0x0000000140BA4430",
+  "0x0000000140BA44B0",
+  "0x0000000140BA46E0"
+ ],
+ "imports": {},
+ "source_sha256": "0f8a380deb465ce78801cf4ec1bc66323091a42b836b7c127cfc57c923f52503",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 22:38:35",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
