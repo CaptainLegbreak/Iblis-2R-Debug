@@ -88,7 +88,7 @@ int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void sub_00000001409F4940(void*, int);   // 0x00000001409F4940
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
-void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
+int UNITS_ChangeAnimMode(void*, int);   // 0x00000001409F82D0
 void sub_00000001409F8860(UNIT*, int);   // 0x00000001409F8860
 int sub_00000001409F8DC0(UNIT*, unsigned char, int);   // 0x00000001409F8DC0
 int sub_0000000140A000F0(UNIT*);   // 0x0000000140A000F0
@@ -129,8 +129,8 @@ void sub_0000000140E00810(void*);   // 0x0000000140E00810
 // 0x0000000140DF2860
 int sub_0000000140DF2860(Object_140DF2860_1* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7, unsigned short nArg8, unsigned int nArg9, unsigned char nArg10, unsigned char nArg11)
 {
-    void* pLocal12;
     Object_140DF2860 tLocal11;
+    void* pLocal12;
     sub_0000000140DFE5A0(&tLocal11, sub_0000000140DFEAA0(&pLocal12, &pArg2));
     if (!pArg3)
     {
@@ -154,10 +154,10 @@ int sub_0000000140DF2860(Object_140DF2860_1* pArg1, void* pArg2, void* pArg3, in
         return nLocal3;
     }
     void* pLocal16 = SUNIT_GetServerUnit((Object_140C9ED20*)pArg1, 4, nArg4);
-    int nLocal17;
-    void* pLocal20;
     void* pLocal18;
     int nLocal19;
+    int nLocal17;
+    void* pLocal20;
     if (!pLocal16 || !sub_0000000140A48CF0((UNIT*)pLocal16) || (nLocal17 = UnitGetClassEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 730), pLocal18 = sub_0000000140BC9360((Object_140BC9360_1*)pArg1, pArg2), nLocal19 = pArg1->n104, pLocal20 = pArg2, sub_0000000140A45C20(pLocal20, pLocal16, nLocal19, pLocal18, nLocal17, 1) != nArg9) || nArg9 <= 0)
     {
         int nLocal4 = 2;
@@ -308,7 +308,7 @@ int sub_0000000140DF2860(Object_140DF2860_1* pArg1, void* pArg2, void* pArg3, in
     sub_0000000140C0A740(pArg1, (UNIT*)pArg2, nArg9);
     if (sub_00000001404C8C10(&tLocal25))
     {
-        UNITS_ChangeAnimMode((UNIT*)pLocal16, 0);
+        UNITS_ChangeAnimMode(pLocal16, 0);
         sub_0000000140A3F3F0((UNIT*)pLocal16, 0);
         ItemSetFlags((UNIT*)pLocal16, 16, 1);
         sub_00000001409127B0((UNIT*)pLocal16, 72, StatsGetCurrentMaxDurability(pLocal16), 0);
