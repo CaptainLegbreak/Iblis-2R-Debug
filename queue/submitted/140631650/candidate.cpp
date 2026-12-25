@@ -1,0 +1,57 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct D2DynamicPathStrc;
+struct Record_1400C5F30;
+struct UNIT;
+struct Record_1400C5F30
+{
+    char _unk0x00[0x15D];
+    unsigned char n15D;                     // 0x15D
+};
+
+void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
+Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
+void* sub_00000001404AA3B0(void*, void*);   // 0x00000001404AA3B0
+void sub_0000000140619750(void*);   // 0x0000000140619750
+void sub_000000014061C6E0(void*, float);   // 0x000000014061C6E0
+int sub_00000001409E7B60(void*, void*, int, int);   // 0x00000001409E7B60
+void sub_00000001409E9160(void*, void*);   // 0x00000001409E9160
+unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
+void sub_0000000140AF0910(void*);   // 0x0000000140AF0910
+int sub_0000000140AF0A60(UNIT*);   // 0x0000000140AF0A60
+int sub_0000000140AF1860(void*);   // 0x0000000140AF1860
+
+// 0x0000000140631650
+void sub_0000000140631650(UNIT* pArg1, float fArg2)
+{
+    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
+    Record_1400C5F30* pLocal2 = sub_00000001403A81B0(nLocal1, UNITS_GetUnitClassId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1DA9));
+    if (!pLocal2)
+    {
+        sub_0000000140619750(pArg1);
+        return;
+    }
+    if (pArg1 && sub_0000000140AF1860(pArg1) & 4)
+    {
+        D2DynamicPathStrc* pLocal3 = sub_00000001409F41F0(pArg1);
+        if (pLocal3)
+        {
+            void* pLocal4 = sub_000000014039A770(pArg1);
+            if (pLocal4)
+            {
+                int nLocal5 = pLocal2 ? pLocal2->n15D : 1;
+                int nLocal6 = 1;
+                int nLocal7 = *(int*)sub_00000001404AA3B0(&nLocal6, &nLocal5);
+                if (!(sub_0000000140AF0A60(pArg1) % nLocal7))
+                {
+                    sub_00000001409E9160(pLocal3, pLocal4);
+                    sub_00000001409E7B60(pLocal3, pArg1, 0, 1);
+                }
+            }
+        }
+    }
+    sub_0000000140AF0910(pArg1);
+    sub_000000014061C6E0(pArg1, fArg2);
+}
