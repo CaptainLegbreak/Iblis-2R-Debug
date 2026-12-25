@@ -144,9 +144,10 @@ class Writer:
                 I = [x for x in S if o <= x.o < o + P*m]; S = sorted([x for x in S if x not in I] + [frame.Slot(o, 0, sum(x.uses for x in I), True, P*m, 0)])
             for o, (n_, _) in s.txt.items():
                 I = [x for x in S if o <= x.o < o + n_]; S = sorted([x for x in S if x not in I] + [frame.Slot(o, 0, sum(x.uses for x in I), True, n_, 1)])
-            r = frame.solve(S, top, rd.cookie is not None); H = s.hints(rd) if s.opt.get('sizes', 1) else {}
+            one = {it.n.a[0].a[0].d for it in rd.items if it.n is not None and it.n.op == '=' and it.n.a[0].sz == 16 and it.n.a[0].a[0].op == 'sl' and it.n.a[1].op == 'call'} | rd.alone; one = {'alone': one} if one else {}   # a call's __m128 goes straight into a variable, into a member by way of a temporary
+            r = frame.solve(S, top, rd.cookie is not None, **one); H = s.hints(rd) if s.opt.get('sizes', 1) else {}
             if H and r:   # what other functions handed the same callees
-                S2 = [x._replace(big=H[x.o]) if not x.big and not x.step and x.addr and x.o in H and H[x.o] >= x.z and x.o % min(8, frame.low(x.o)) == 0 else x for x in S]; r2 = frame.solve(S2, top, rd.cookie is not None) if S2 != S else None
+                S2 = [x._replace(big=H[x.o]) if not x.big and not x.step and x.addr and x.o in H and H[x.o] >= x.z and x.o % min(8, frame.low(x.o)) == 0 else x for x in S]; r2 = frame.solve(S2, top, rd.cookie is not None, **one) if S2 != S else None
                 if r2 and r2[0] <= r[0] + 2.5: r = r2
             if r:
                 s.guarded = set()
@@ -573,7 +574,7 @@ class Writer:
         if q['ret'] and n.x == 1 and s.incmp and tsize(q['ret']) != 1 and q['ret'] not in s.info['enums']: q['differs'] = 'the caller compares one byte'; q['got'] = 1; return 'bool'
         if q['ret'] and x == 4 and n.f and n.d != 'f' and tsize(q['ret']) == 8 and q['ret'] not in ('double',): q['differs'] = 'the caller keeps 4 bytes'; q['got'] = 4; return 'int'
         if q['ret'] and x == 4 and n.d != 'f' and q['ret'] in ('bool', 'unsigned char', 'char', 'signed char'): q['differs'] = 'the caller takes 4 bytes'; q['got'] = 4; return 'int'
-        if q['ret'] and x == 1 and q['ret'] in ('int', 'unsigned int'): q['differs'] = 'the caller takes one byte'; q['got'] = 1; return 'bool'
+        if q['ret'] and x == 1 and (q['ret'] in ('int', 'unsigned int') or tsize(q['ret']) == 8 and q['got'] != 8 and q['ret'] != 'double'): q['differs'] = 'the caller takes one byte'; q['got'] = 1; return 'bool'
         if q['ret'] and n.d == 'f' and x and q['ret'] not in ('float', 'double', '__m128'): q['differs'] = 'the result is taken as a %s' % ('float' if x == 4 else 'double'); q['fl'] = True; q['got'] = x; return 'float' if x == 4 else 'double'
         if q['ret'] and q['ret'].endswith('&'): return q['ret'][:-1].strip() + '*'
         if q['ret'] in s.info['enums']: return INT[s.info['enums'][q['ret']]]

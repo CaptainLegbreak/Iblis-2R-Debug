@@ -18,13 +18,13 @@ def low(o, most=8):
     return a
 
 
-def solve(slots, end, cookie, most=140):
+def solve(slots, end, cookie, most=260, alone=()):
     """(cost, [(first slot, slots, size, smallest and largest size possible, group)]), or None"""
     n = len(slots)
     if not n or n > most: return None
     best = None
     for dense in (False, True):
-        r = _solve(slots, end, cookie, dense)
+        r = _solve(slots, end, cookie, dense, alone)
         if r is None: continue
         cost, L = r
         if (sum(x[2] + 7 & ~7 for x in L) > 64) != dense: cost += 1.5
@@ -33,7 +33,7 @@ def solve(slots, end, cookie, most=140):
     return best and (best[0], _sizes(best[1], slots, best[2]))
 
 
-def _solve(S, end, cookie, dense):
+def _solve(S, end, cookie, dense, alone=()):
     n = len(S); T = {}
     for j in range(1, n + 1):
         nx = S[j].o if j < n else end
@@ -41,6 +41,7 @@ def _solve(S, end, cookie, dense):
             s = S[i]; one = j == i + 1; room = nx - s.o
             need = max([x.o - s.o + (x.big or x.z or 1) for x in S[i:j]])
             if not one and not (s.addr or s.big or s.step or s.z): break
+            if not one and alone and any(x.o in alone for x in S[i:j]): break   # known to be an object of its own
             if need > room: 
                 if one: need = room
                 else: continue
