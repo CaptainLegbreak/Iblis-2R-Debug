@@ -28,6 +28,10 @@ Add to this file when something new explains more than one function. One lesson,
 - `movzx eax, al` after a call: the function returns `bool` or an `unsigned char`. No `movzx` before `test eax, eax`: it returns `int`.
 - A file name and a line number passed to an ordinary function: a macro over `UnitGetClassIdEx(h, __FILE__, __LINE__)`. Put the `#line` in front.
 - A virtual call that stores the function's address in the frame first is C++17 (`// iblis: std:c++17`); one that ends in `call [rax + n]` is C++14.
+- **A constant index waiting in the frame** (`mov eax, 1` / `imul rax, rax, 3` / `mov [tmp], rax`, a call, `mov rcx, [tmp]`) is not a local. It is
+  `f(...)->ip[3]` written directly among the arguments of a call with many arguments, in a C++17 unit; C++14 doesn't save it. The dwords stored
+  before the call (`player`, the four address bytes) are the compiler's own copies too. This is the whole `PlrMsg.cpp` `LogWritePrefixedLine`
+  family: one statement, `if (config->Slot10(Id("GUID"))) LOGMANAGER_LogWritePrefixedLine("MSGC", ..., UnitGetClient(u)->ip[0], ...)`.
 - `x = *p` loads the target's address first, then the value. The value first, then the target's address: a struct is copied (`struct Handle { void* p; }`), whatever
   its size (0x1436FEB90).
 - Parameters stored last to first and then the rest of the four registers first to last (`rdx, rcx, r8, r9`): the function ends in `...` (0x140367BA0).
