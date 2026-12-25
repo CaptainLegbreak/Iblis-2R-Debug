@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140DA0B20",
+ "chat": "2d-9zy1",
+ "contributor": "claude",
+ "claimed": "2026-12-25 08:26:21Z",
+ "batch": "2d-9zy1-20261225002621",
+ "size": 88,
+ "name": "QUESTS_QuickRemovePlayerGUID",
+ "file": "Source/D2Game/Quests/Quests.cpp",
+ "via": "va"
+}
