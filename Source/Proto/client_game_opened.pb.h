@@ -306,14 +306,14 @@ class GameClientOpened : public ::google::protobuf::Message {
   inline void set_allocated_ui_settings(::Blizzard::Telemetry::Fenway::Client::UISettings* ui_settings);
 
   // optional uint32 total_offline_characters = 14;
-  inline bool has_total_offline_characters() const;
+  bool has_total_offline_characters() const;
   inline void clear_total_offline_characters();
   static const int kTotalOfflineCharactersFieldNumber = 14;
   inline ::google::protobuf::uint32 total_offline_characters() const;
   inline void set_total_offline_characters(::google::protobuf::uint32 value);
 
   // optional uint32 total_online_characters = 15;
-  inline bool has_total_online_characters() const;
+  bool has_total_online_characters() const;
   inline void clear_total_online_characters();
   static const int kTotalOnlineCharactersFieldNumber = 15;
   inline ::google::protobuf::uint32 total_online_characters() const;
@@ -973,9 +973,11 @@ inline void GameClientOpened::set_allocated_ui_settings(::Blizzard::Telemetry::F
 }
 
 // optional uint32 total_offline_characters = 14;
+#ifndef IBLIS_KEPT_GameClientOpened_has_total_offline_characters
 inline bool GameClientOpened::has_total_offline_characters() const {
   return (_has_bits_[0] & 0x00002000u) != 0;
 }
+#endif
 inline void GameClientOpened::set_has_total_offline_characters() {
   _has_bits_[0] |= 0x00002000u;
 }
@@ -997,9 +999,11 @@ inline void GameClientOpened::set_total_offline_characters(::google::protobuf::u
 }
 
 // optional uint32 total_online_characters = 15;
+#ifndef IBLIS_KEPT_GameClientOpened_has_total_online_characters
 inline bool GameClientOpened::has_total_online_characters() const {
   return (_has_bits_[0] & 0x00004000u) != 0;
 }
+#endif
 inline void GameClientOpened::set_has_total_online_characters() {
   _has_bits_[0] |= 0x00004000u;
 }
