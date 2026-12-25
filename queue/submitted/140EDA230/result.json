@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EDA230",
+ "target": "sub_0000000140EDA230",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EDA230"
+ ],
+ "imports": {},
+ "source_sha256": "655d7e76b43019d13434ac122c54c276ddd45195bbcadb157901e1266ed5923d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 23:54:46",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
