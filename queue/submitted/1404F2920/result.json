@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404F2920",
+ "target": "Handle_SCMD_ENDACT",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404F2920"
+ ],
+ "imports": {},
+ "source_sha256": "09990657aa69b603e4180f80ac8b09679210c679901e28c85c104ff7126a269e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:03:45",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
