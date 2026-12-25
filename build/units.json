@@ -16524,7 +16524,7 @@
     {
      "va": "0x0000000143E928B0",
      "length": 2315,
-     "name": "sub_0000000143E928B0"
+     "name": "D2CMPSpriteValidate"
     },
     {
      "va": "0x0000000143E931D0",
@@ -16684,7 +16684,7 @@
     {
      "va": "0x0000000143E98480",
      "length": 778,
-     "name": "sub_0000000143E98480"
+     "name": "D2CMPSpriteLoadConvertedEntry"
     },
     {
      "va": "0x0000000143E98790",
@@ -21455,7 +21455,7 @@
     {
      "va": "0x0000000140468C10",
      "length": 247,
-     "name": "sub_0000000140468C10"
+     "name": "DLIGHTMAP_ReleaseLight"
     },
     {
      "va": "0x0000000140468D10",
@@ -21500,7 +21500,7 @@
     {
      "va": "0x0000000140469250",
      "length": 366,
-     "name": "sub_0000000140469250"
+     "name": "SCMD_GetRoomLight"
     },
     {
      "va": "0x00000001404693D0",
@@ -21908,7 +21908,7 @@
     {
      "va": "0x000000014053BAC0",
      "length": 115,
-     "name": "sub_000000014053BAC0"
+     "name": "GFX_FillGfxEntries"
     },
     {
      "va": "0x000000014053BB40",
@@ -21933,7 +21933,7 @@
     {
      "va": "0x000000014053C230",
      "length": 308,
-     "name": "sub_000000014053C230"
+     "name": "AUTOMAP_RemoveUnitOverlay"
     },
     {
      "va": "0x000000014053C370",
@@ -21948,7 +21948,7 @@
     {
      "va": "0x000000014053C910",
      "length": 135,
-     "name": "sub_000000014053C910"
+     "name": "GFX_HasOverlay"
     },
     {
      "va": "0x000000014053C9A0",
@@ -21963,12 +21963,12 @@
     {
      "va": "0x000000014053CB60",
      "length": 706,
-     "name": "sub_000000014053CB60"
+     "name": "GFX_GetUnitCelOffsets"
     },
     {
      "va": "0x000000014053CE30",
      "length": 761,
-     "name": "sub_000000014053CE30"
+     "name": "GFX_HitTestUnitGfx"
     },
     {
      "va": "0x000000014053D130",
@@ -22028,7 +22028,7 @@
     {
      "va": "0x000000014053E2E0",
      "length": 281,
-     "name": "sub_000000014053E2E0"
+     "name": "GFX_GetConvertedUnitMode"
     },
     {
      "va": "0x000000014053E400",
@@ -22118,7 +22118,7 @@
     {
      "va": "0x0000000140540550",
      "length": 521,
-     "name": "sub_0000000140540550"
+     "name": "GFX_LoadObjectGfx"
     },
     {
      "va": "0x0000000140540760",
@@ -22153,7 +22153,7 @@
     {
      "va": "0x0000000140541640",
      "length": 176,
-     "name": "sub_0000000140541640"
+     "name": "GFX_FreeOverlays"
     },
     {
      "va": "0x0000000140541700",
@@ -22193,12 +22193,12 @@
     {
      "va": "0x00000001405425B0",
      "length": 714,
-     "name": "sub_00000001405425B0"
+     "name": "GFX_GetHealthBarOffset"
     },
     {
      "va": "0x0000000140542880",
      "length": 1737,
-     "name": "sub_0000000140542880"
+     "name": "GFX_DrawUnitHealthBar"
     },
     {
      "va": "0x0000000140542F50",
@@ -22500,12 +22500,12 @@
     {
      "va": "0x00000001405F4200",
      "length": 93,
-     "name": "sub_00000001405F4200"
+     "name": "GFXUTIL_GetGfxEntryByte"
     },
     {
      "va": "0x00000001405F4270",
      "length": 100,
-     "name": "sub_00000001405F4270"
+     "name": "GFXUTIL_SetGfxEntryByte"
     },
     {
      "va": "0x00000001405F42E0",
@@ -22515,7 +22515,7 @@
     {
      "va": "0x00000001405F44B0",
      "length": 279,
-     "name": "sub_00000001405F44B0"
+     "name": "GFXUTIL_GetLayerInfo"
     },
     {
      "va": "0x00000001405F45D0",
@@ -25639,7 +25639,7 @@
     {
      "va": "0x0000000140369D20",
      "length": 223,
-     "name": "sub_0000000140369D20"
+     "name": "GAME_ShowLoadingMessage"
     },
     {
      "va": "0x0000000140369E10",
@@ -26119,7 +26119,7 @@
     {
      "va": "0x0000000140371BB0",
      "length": 181,
-     "name": "sub_0000000140371BB0"
+     "name": "GAME_GetLevelBlankScreen"
     },
     {
      "va": "0x0000000140371C70",
@@ -27549,7 +27549,7 @@
     {
      "va": "0x000000014050BB80",
      "length": 290,
-     "name": "sub_000000014050BB80"
+     "name": "ROSTER_ToggleHostile"
     },
     {
      "va": "0x000000014050BCB0",
@@ -27579,12 +27579,12 @@
     {
      "va": "0x000000014050BE60",
      "length": 92,
-     "name": "sub_000000014050BE60"
+     "name": "ROSTER_GetPosition"
     },
     {
      "va": "0x000000014050BED0",
      "length": 41,
-     "name": "sub_000000014050BED0"
+     "name": "ROSTER_GetLevelId"
     },
     {
      "va": "0x000000014050BF00",
@@ -27594,7 +27594,7 @@
     {
      "va": "0x000000014050BF60",
      "length": 276,
-     "name": "sub_000000014050BF60"
+     "name": "ROSTER_GetUnitName"
     },
     {
      "va": "0x000000014050C080",
@@ -27684,7 +27684,7 @@
     {
      "va": "0x000000014050CD00",
      "length": 79,
-     "name": "sub_000000014050CD00"
+     "name": "ROSTER_IsMaleClass"
     },
     {
      "va": "0x000000014050CD60",
@@ -27694,7 +27694,7 @@
     {
      "va": "0x000000014050CDA0",
      "length": 101,
-     "name": "sub_000000014050CDA0"
+     "name": "ROSTER_GetOtherPartyLife"
     },
     {
      "va": "0x000000014050CE10",
@@ -28113,12 +28113,12 @@
     {
      "va": "0x00000001404F27A0",
      "length": 138,
-     "name": "sub_00000001404F27A0"
+     "name": "SCMD_GetPlayerActNo"
     },
     {
      "va": "0x00000001404F2830",
      "length": 137,
-     "name": "sub_00000001404F2830"
+     "name": "SCMD_GetUnitActNo"
     },
     {
      "va": "0x00000001404F28C0",
@@ -29110,7 +29110,7 @@
     {
      "va": "0x0000000140489440",
      "length": 1259,
-     "name": "sub_0000000140489440"
+     "name": "SELECT_SetHoverUnit"
     },
     {
      "va": "0x0000000140489940",
@@ -29120,7 +29120,7 @@
     {
      "va": "0x0000000140489A20",
      "length": 214,
-     "name": "sub_0000000140489A20"
+     "name": "SELECT_AdjustCursorPerspective"
     },
     {
      "va": "0x0000000140489B00",
@@ -29130,12 +29130,12 @@
     {
      "va": "0x0000000140489C20",
      "length": 269,
-     "name": "sub_0000000140489C20"
+     "name": "SELECT_CheckDoorSideA"
     },
     {
      "va": "0x0000000140489D40",
      "length": 265,
-     "name": "sub_0000000140489D40"
+     "name": "SELECT_CheckDoorSideB"
     },
     {
      "va": "0x0000000140489E50",
@@ -29165,7 +29165,7 @@
     {
      "va": "0x000000014048AA40",
      "length": 60,
-     "name": "sub_000000014048AA40"
+     "name": "SELECT_IsMonsterUnit"
     },
     {
      "va": "0x000000014048AA90",
@@ -30006,7 +30006,7 @@
     {
      "va": "0x0000000140703050",
      "length": 723,
-     "name": "sub_0000000140703050"
+     "name": "SKILLS_ScanArea"
     },
     {
      "va": "0x0000000140703330",
@@ -30016,7 +30016,7 @@
     {
      "va": "0x0000000140703380",
      "length": 216,
-     "name": "sub_0000000140703380"
+     "name": "SKILLS_DoUsedSkill"
     },
     {
      "va": "0x0000000140703460",
@@ -30026,7 +30026,7 @@
     {
      "va": "0x00000001407034E0",
      "length": 1690,
-     "name": "sub_00000001407034E0"
+     "name": "SKILLS_DoClientSkill"
     },
     {
      "va": "0x0000000140703B80",
@@ -30066,7 +30066,7 @@
     {
      "va": "0x0000000140704750",
      "length": 220,
-     "name": "sub_0000000140704750"
+     "name": "SKILLS_RaiseTargetUnitEvent"
     },
     {
      "va": "0x0000000140704840",
@@ -30146,7 +30146,7 @@
     {
      "va": "0x00000001407065A0",
      "length": 249,
-     "name": "sub_00000001407065A0"
+     "name": "SKILLS_ScanFindUnit"
     },
     {
      "va": "0x00000001407066A0",
@@ -30206,7 +30206,7 @@
     {
      "va": "0x0000000140707790",
      "length": 495,
-     "name": "sub_0000000140707790"
+     "name": "SKILLS_CanThrow"
     },
     {
      "va": "0x0000000140707990",
@@ -30266,17 +30266,17 @@
     {
      "va": "0x00000001407086F0",
      "length": 261,
-     "name": "sub_00000001407086F0"
+     "name": "SKILLS_IsPointNearRoom"
     },
     {
      "va": "0x0000000140708800",
      "length": 51,
-     "name": "sub_0000000140708800"
+     "name": "SKILLS_ScanCountCallback"
     },
     {
      "va": "0x0000000140708840",
      "length": 178,
-     "name": "sub_0000000140708840"
+     "name": "SKILLS_ScanFindCallback"
     },
     {
      "va": "0x0000000140708900",
@@ -30291,7 +30291,7 @@
     {
      "va": "0x00000001407089E0",
      "length": 266,
-     "name": "sub_00000001407089E0"
+     "name": "SKILLS_CheckPetTarget"
     },
     {
      "va": "0x0000000140708B10",
@@ -30629,7 +30629,7 @@
     {
      "va": "0x00000001408AAD50",
      "length": 256,
-     "name": "sub_00000001408AAD50"
+     "name": "SKILLSEMON_CreateMissileRequest"
     },
     {
      "va": "0x00000001408AAE60",
@@ -30666,7 +30666,7 @@
     {
      "va": "0x000000014071E350",
      "length": 302,
-     "name": "sub_000000014071E350"
+     "name": "SKILLSMON_RepeatOnTarget"
     },
     {
      "va": "0x000000014071E490",
@@ -30691,7 +30691,7 @@
     {
      "va": "0x000000014071EC80",
      "length": 512,
-     "name": "sub_000000014071EC80"
+     "name": "SKILLSMON_StreamAtTarget"
     },
     {
      "va": "0x000000014071EE90",
@@ -30758,7 +30758,7 @@
     {
      "va": "0x000000014089B040",
      "length": 232,
-     "name": "sub_000000014089B040"
+     "name": "SKILLSNEC_CheckNecromancerSkill"
     },
     {
      "va": "0x000000014089B130",
@@ -30811,11 +30811,6 @@
      "va": "0x000000014072DC30",
      "length": 64,
      "name": "sub_000000014072DC30"
-    },
-    {
-     "va": "0x000000014072DC80",
-     "length": 126,
-     "name": "sub_000000014072DC80"
     },
     {
      "va": "0x000000014072DD10",
@@ -31442,7 +31437,7 @@
     {
      "va": "0x0000000140601530",
      "length": 1101,
-     "name": "sub_0000000140601530"
+     "name": "SOUNDINST_PlaySound"
     },
     {
      "va": "0x0000000140601990",
@@ -31472,7 +31467,7 @@
     {
      "va": "0x0000000140601CB0",
      "length": 55,
-     "name": "sub_0000000140601CB0"
+     "name": "SOUNDINST_SetValue"
     },
     {
      "va": "0x0000000140601CF0",
@@ -31697,7 +31692,7 @@
     {
      "va": "0x0000000140605CF0",
      "length": 247,
-     "name": "sub_0000000140605CF0"
+     "name": "SOUNDINST_FindGroupSound"
     },
     {
      "va": "0x0000000140605DF0",
@@ -32126,7 +32121,7 @@
     {
      "va": "0x00000001404D7250",
      "length": 20,
-     "name": "sub_00000001404D7250"
+     "name": "CMDTBL_Phrase1A"
     },
     {
      "va": "0x00000001404D7270",
@@ -32156,7 +32151,7 @@
     {
      "va": "0x00000001404D7310",
      "length": 20,
-     "name": "sub_00000001404D7310"
+     "name": "CMDTBL_Phrase20"
     },
     {
      "va": "0x00000001404D7330",
@@ -33683,7 +33678,7 @@
     {
      "va": "0x000000014084E620",
      "length": 100,
-     "name": "sub_000000014084E620"
+     "name": "SKILLDESC_FormatSignedDecimal"
     },
     {
      "va": "0x000000014084E690",
@@ -33743,12 +33738,12 @@
     {
      "va": "0x000000014084F080",
      "length": 333,
-     "name": "sub_000000014084F080"
+     "name": "SKILLDESC_AppendScaledValue"
     },
     {
      "va": "0x000000014084F1E0",
      "length": 197,
-     "name": "sub_000000014084F1E0"
+     "name": "SKILLDESC_AppendLabelDecimal"
     },
     {
      "va": "0x000000014084F2B0",
@@ -34088,7 +34083,7 @@
     {
      "va": "0x00000001408581F0",
      "length": 446,
-     "name": "sub_00000001408581F0"
+     "name": "SKILLDESC_AddPhysDamage"
     },
     {
      "va": "0x00000001408583C0",
@@ -38545,12 +38540,12 @@
     {
      "va": "0x0000000140413E40",
      "length": 144,
-     "name": "sub_0000000140413E40"
+     "name": "AUTOMAP_AddAutomapCell"
     },
     {
      "va": "0x0000000140413EE0",
      "length": 319,
-     "name": "sub_0000000140413EE0"
+     "name": "AUTOMAP_AddUnitAutomapCell"
     },
     {
      "va": "0x0000000140414030",
@@ -38984,7 +38979,7 @@
     {
      "va": "0x00000001405E09A0",
      "length": 10926,
-     "name": "sub_00000001405E09A0"
+     "name": "CHAT_HandleChatCommand"
     },
     {
      "va": "0x00000001405E3460",
@@ -39645,7 +39640,7 @@
     {
      "va": "0x00000001404BDD30",
      "length": 304,
-     "name": "sub_00000001404BDD30"
+     "name": "NPCMENU_RunNpcQuestHandlers"
     },
     {
      "va": "0x00000001404BDE70",
@@ -40453,7 +40448,7 @@
     {
      "va": "0x00000001405FB9C0",
      "length": 113,
-     "name": "sub_00000001405FB9C0"
+     "name": "TEXT_FreeTextBox"
     },
     {
      "va": "0x00000001405FBA40",
@@ -40483,7 +40478,7 @@
     {
      "va": "0x00000001405FBF10",
      "length": 901,
-     "name": "sub_00000001405FBF10"
+     "name": "TEXT_PlaceHoverRect"
     },
     {
      "va": "0x00000001405FC2A0",
@@ -41659,7 +41654,7 @@
     {
      "va": "0x000000014039AB60",
      "length": 123,
-     "name": "sub_000000014039AB60"
+     "name": "CUNIT_AllocClientUnit"
     },
     {
      "va": "0x000000014039ABF0",
@@ -41854,7 +41849,7 @@
     {
      "va": "0x000000014039D460",
      "length": 2232,
-     "name": "sub_000000014039D460"
+     "name": "CUNIT_IsUnitSelectable"
     },
     {
      "va": "0x000000014039DD20",
@@ -41899,7 +41894,7 @@
     {
      "va": "0x000000014039EB60",
      "length": 81,
-     "name": "sub_000000014039EB60"
+     "name": "CUNIT_SetPacketList"
     },
     {
      "va": "0x000000014039EBC0",
@@ -41964,7 +41959,7 @@
     {
      "va": "0x000000014039F580",
      "length": 78,
-     "name": "sub_000000014039F580"
+     "name": "CUNIT_SetStartLight"
     },
     {
      "va": "0x000000014039F5E0",
@@ -41974,12 +41969,12 @@
     {
      "va": "0x000000014039F770",
      "length": 158,
-     "name": "sub_000000014039F770"
+     "name": "CUNIT_SetOverlayWithSound"
     },
     {
      "va": "0x000000014039F820",
      "length": 846,
-     "name": "sub_000000014039F820"
+     "name": "CUNIT_IsHostileTo"
     },
     {
      "va": "0x000000014039FB80",
@@ -41989,12 +41984,12 @@
     {
      "va": "0x000000014039FDF0",
      "length": 667,
-     "name": "sub_000000014039FDF0"
+     "name": "CUNIT_IsTargetBlocked"
     },
     {
      "va": "0x00000001403A00A0",
      "length": 53,
-     "name": "sub_00000001403A00A0"
+     "name": "CUNIT_GetPlayerPartyId"
     },
     {
      "va": "0x00000001403A00E0",
@@ -42004,7 +41999,7 @@
     {
      "va": "0x00000001403A01F0",
      "length": 159,
-     "name": "sub_00000001403A01F0"
+     "name": "CUNIT_SetPathTargetToTargetUnit"
     },
     {
      "va": "0x00000001403A02A0",
@@ -42024,7 +42019,7 @@
     {
      "va": "0x00000001403A0440",
      "length": 640,
-     "name": "sub_00000001403A0440"
+     "name": "CUNIT_FreeUnit"
     },
     {
      "va": "0x00000001403A06D0",
@@ -42074,7 +42069,7 @@
     {
      "va": "0x00000001403A1430",
      "length": 200,
-     "name": "sub_00000001403A1430"
+     "name": "CUNIT_FindUnitInTable"
     },
     {
      "va": "0x00000001403A1500",
@@ -42084,7 +42079,7 @@
     {
      "va": "0x00000001403A16F0",
      "length": 220,
-     "name": "sub_00000001403A16F0"
+     "name": "CUNIT_RemoveUnitFromTable"
     },
     {
      "va": "0x00000001403A17E0",
@@ -42099,12 +42094,12 @@
     {
      "va": "0x00000001403A18F0",
      "length": 313,
-     "name": "sub_00000001403A18F0"
+     "name": "CUNIT_InsertUnit"
     },
     {
      "va": "0x00000001403A1A30",
      "length": 1116,
-     "name": "sub_00000001403A1A30"
+     "name": "CUNIT_InitUnit"
     },
     {
      "va": "0x00000001403A1EA0",
@@ -42114,7 +42109,7 @@
     {
      "va": "0x00000001403A22B0",
      "length": 136,
-     "name": "sub_00000001403A22B0"
+     "name": "CUNIT_SpawnPresetUnitInRoom"
     },
     {
      "va": "0x00000001403A2340",
@@ -42149,7 +42144,7 @@
     {
      "va": "0x00000001403A2920",
      "length": 824,
-     "name": "sub_00000001403A2920"
+     "name": "CUNIT_GetUnitSelectRect"
     },
     {
      "va": "0x00000001403A2C60",
@@ -42326,7 +42321,7 @@
     {
      "va": "0x000000014064A530",
      "length": 142,
-     "name": "sub_000000014064A530"
+     "name": "ITEM_ReleaseItemUnit"
     },
     {
      "va": "0x000000014064A5D0",
@@ -42441,7 +42436,7 @@
     {
      "va": "0x000000014064E050",
      "length": 442,
-     "name": "sub_000000014064E050"
+     "name": "ITEM_HandleItemToCursor"
     },
     {
      "va": "0x000000014064E210",
@@ -42526,7 +42521,7 @@
     {
      "va": "0x0000000140650850",
      "length": 162,
-     "name": "sub_0000000140650850"
+     "name": "ITEM_ClearUninterruptableState"
     },
     {
      "va": "0x0000000140650900",
@@ -42561,12 +42556,12 @@
     {
      "va": "0x0000000140650F10",
      "length": 1130,
-     "name": "sub_0000000140650F10"
+     "name": "ITEM_ApplyItemStats"
     },
     {
      "va": "0x0000000140651380",
      "length": 193,
-     "name": "sub_0000000140651380"
+     "name": "ITEM_PlaceItem"
     },
     {
      "va": "0x0000000140651450",
@@ -42576,7 +42571,7 @@
     {
      "va": "0x0000000140651570",
      "length": 351,
-     "name": "sub_0000000140651570"
+     "name": "ITEM_CreateWorldItem"
     },
     {
      "va": "0x00000001406516E0",
@@ -42636,12 +42631,12 @@
     {
      "va": "0x0000000140652930",
      "length": 1006,
-     "name": "sub_0000000140652930"
+     "name": "ITEM_PlaceItemAt"
     },
     {
      "va": "0x0000000140652D60",
      "length": 79,
-     "name": "sub_0000000140652D60"
+     "name": "ITEM_StoreHandWeaponClass"
     },
     {
      "va": "0x0000000140652DC0",
@@ -42651,12 +42646,12 @@
     {
      "va": "0x0000000140652E60",
      "length": 728,
-     "name": "sub_0000000140652E60"
+     "name": "ITEM_HandleItemToBody"
     },
     {
      "va": "0x0000000140653140",
      "length": 909,
-     "name": "sub_0000000140653140"
+     "name": "ITEM_HandleItemFromBody"
     },
     {
      "va": "0x00000001406534E0",
@@ -42723,7 +42718,7 @@
     {
      "va": "0x000000014061A220",
      "length": 508,
-     "name": "sub_000000014061A220"
+     "name": "MISSILE_SubmitOffsetRequest"
     },
     {
      "va": "0x000000014061A430",
@@ -42788,7 +42783,7 @@
     {
      "va": "0x000000014061C2E0",
      "length": 672,
-     "name": "sub_000000014061C2E0"
+     "name": "MISSILE_CltDoMissile"
     },
     {
      "va": "0x000000014061C590",
@@ -42798,7 +42793,7 @@
     {
      "va": "0x000000014061C6E0",
      "length": 1584,
-     "name": "sub_000000014061C6E0"
+     "name": "MISSILE_CltDoCommon"
     },
     {
      "va": "0x000000014061CD20",
@@ -42823,7 +42818,7 @@
     {
      "va": "0x000000014061D420",
      "length": 245,
-     "name": "sub_000000014061D420"
+     "name": "MISSILE_CltDoOnScreen"
     },
     {
      "va": "0x000000014061D520",
@@ -42833,7 +42828,7 @@
     {
      "va": "0x000000014061D6A0",
      "length": 320,
-     "name": "sub_000000014061D6A0"
+     "name": "MISSILE_CltDoFollowUp"
     },
     {
      "va": "0x000000014061D7F0",
@@ -42843,32 +42838,32 @@
     {
      "va": "0x000000014061DA60",
      "length": 232,
-     "name": "sub_000000014061DA60"
+     "name": "MISSILE_CltDoParamCall"
     },
     {
      "va": "0x000000014061DB50",
      "length": 465,
-     "name": "sub_000000014061DB50"
+     "name": "MISSILE_CltDoSubLoop"
     },
     {
      "va": "0x000000014061DD30",
      "length": 1128,
-     "name": "sub_000000014061DD30"
+     "name": "MISSILE_CltDoRandomTrail"
     },
     {
      "va": "0x000000014061E1A0",
      "length": 430,
-     "name": "sub_000000014061E1A0"
+     "name": "MISSILE_CltDoSeekTarget"
     },
     {
      "va": "0x000000014061E360",
      "length": 578,
-     "name": "sub_000000014061E360"
+     "name": "MISSILE_CltDoTimedSubMissile"
     },
     {
      "va": "0x000000014061E5B0",
      "length": 1435,
-     "name": "sub_000000014061E5B0"
+     "name": "MISSILE_CltDoLightGrow"
     },
     {
      "va": "0x000000014061EB60",
@@ -42883,7 +42878,7 @@
     {
      "va": "0x000000014061EED0",
      "length": 605,
-     "name": "sub_000000014061EED0"
+     "name": "MISSILE_CltDoRangeSpawn"
     },
     {
      "va": "0x000000014061F140",
@@ -42903,52 +42898,52 @@
     {
      "va": "0x000000014061F2B0",
      "length": 370,
-     "name": "sub_000000014061F2B0"
+     "name": "MISSILE_CltDoTiming"
     },
     {
      "va": "0x000000014061F430",
      "length": 987,
-     "name": "sub_000000014061F430"
+     "name": "MISSILE_CltDoTimedRequests"
     },
     {
      "va": "0x000000014061F820",
      "length": 589,
-     "name": "sub_000000014061F820"
+     "name": "MISSILE_ClientMissileDo"
     },
     {
      "va": "0x000000014061FA80",
      "length": 741,
-     "name": "sub_000000014061FA80"
+     "name": "MISSILE_CltDoHoming"
     },
     {
      "va": "0x000000014061FD70",
      "length": 1291,
-     "name": "sub_000000014061FD70"
+     "name": "MISSILE_CltDoHomingSubMissile"
     },
     {
      "va": "0x0000000140620290",
      "length": 588,
-     "name": "sub_0000000140620290"
+     "name": "MISSILE_CltDoRandomSubMissile"
     },
     {
      "va": "0x00000001406204F0",
      "length": 488,
-     "name": "sub_00000001406204F0"
+     "name": "MISSILE_CltDoBurst"
     },
     {
      "va": "0x00000001406206E0",
      "length": 703,
-     "name": "sub_00000001406206E0"
+     "name": "MISSILE_CltDoCopySubMissile"
     },
     {
      "va": "0x00000001406209B0",
      "length": 656,
-     "name": "sub_00000001406209B0"
+     "name": "MISSILE_CltDoRing"
     },
     {
      "va": "0x0000000140620C50",
      "length": 557,
-     "name": "sub_0000000140620C50"
+     "name": "MISSILE_CltDoPeriodicRetarget"
     },
     {
      "va": "0x0000000140620E90",
@@ -42958,17 +42953,17 @@
     {
      "va": "0x0000000140620EF0",
      "length": 776,
-     "name": "sub_0000000140620EF0"
+     "name": "MISSILE_CltDoDelayedSpawn"
     },
     {
      "va": "0x0000000140621200",
      "length": 979,
-     "name": "sub_0000000140621200"
+     "name": "MISSILE_CltDoWeave"
     },
     {
      "va": "0x00000001406215E0",
      "length": 66,
-     "name": "sub_00000001406215E0"
+     "name": "MISSILE_CltDoFrameFloor"
     },
     {
      "va": "0x0000000140621630",
@@ -42978,12 +42973,12 @@
     {
      "va": "0x0000000140621750",
      "length": 1509,
-     "name": "sub_0000000140621750"
+     "name": "MISSILE_CltDoObjectSpawn"
     },
     {
      "va": "0x0000000140621D40",
      "length": 820,
-     "name": "sub_0000000140621D40"
+     "name": "MISSILE_CltDoPickSubMissile"
     },
     {
      "va": "0x0000000140622080",
@@ -42993,17 +42988,17 @@
     {
      "va": "0x0000000140622240",
      "length": 878,
-     "name": "sub_0000000140622240"
+     "name": "MISSILE_CltDoSubMissileTimers"
     },
     {
      "va": "0x00000001406225C0",
      "length": 907,
-     "name": "sub_00000001406225C0"
+     "name": "MISSILE_CltDoTurn"
     },
     {
      "va": "0x0000000140622960",
      "length": 566,
-     "name": "sub_0000000140622960"
+     "name": "MISSILE_CltDoOwnerQuad"
     },
     {
      "va": "0x0000000140622BA0",
@@ -43033,12 +43028,12 @@
     {
      "va": "0x0000000140623680",
      "length": 751,
-     "name": "sub_0000000140623680"
+     "name": "MISSILE_CltDoSubMissiles"
     },
     {
      "va": "0x0000000140623980",
      "length": 688,
-     "name": "sub_0000000140623980"
+     "name": "MISSILE_CltDoScatterSub"
     },
     {
      "va": "0x0000000140623C40",
@@ -43048,32 +43043,32 @@
     {
      "va": "0x0000000140623CE0",
      "length": 661,
-     "name": "sub_0000000140623CE0"
+     "name": "MISSILE_CltDoOwnerSkill"
     },
     {
      "va": "0x0000000140623F80",
      "length": 243,
-     "name": "sub_0000000140623F80"
+     "name": "MISSILE_CltDoParamCallSub"
     },
     {
      "va": "0x0000000140624080",
      "length": 798,
-     "name": "sub_0000000140624080"
+     "name": "MISSILE_CltDoPerpendicular"
     },
     {
      "va": "0x00000001406243B0",
      "length": 432,
-     "name": "sub_00000001406243B0"
+     "name": "MISSILE_CltDoPathSubMissile"
     },
     {
      "va": "0x0000000140624570",
      "length": 214,
-     "name": "sub_0000000140624570"
+     "name": "MISSILE_CltDoProgSound"
     },
     {
      "va": "0x0000000140624650",
      "length": 1167,
-     "name": "sub_0000000140624650"
+     "name": "MISSILE_CltDoSeededSpawn"
     },
     {
      "va": "0x0000000140624AF0",
@@ -43083,27 +43078,27 @@
     {
      "va": "0x0000000140624BD0",
      "length": 267,
-     "name": "sub_0000000140624BD0"
+     "name": "MISSILE_CltDoPeriodicSub"
     },
     {
      "va": "0x0000000140624CF0",
      "length": 1001,
-     "name": "sub_0000000140624CF0"
+     "name": "MISSILE_CltDoVolcano"
     },
     {
      "va": "0x00000001406250E0",
      "length": 1003,
-     "name": "sub_00000001406250E0"
+     "name": "MISSILE_CltDoTimedBurst"
     },
     {
      "va": "0x00000001406254E0",
      "length": 583,
-     "name": "sub_00000001406254E0"
+     "name": "MISSILE_CltDoMirrorPair"
     },
     {
      "va": "0x0000000140625730",
      "length": 381,
-     "name": "sub_0000000140625730"
+     "name": "MISSILE_CltDoOwnerSubMissile"
     },
     {
      "va": "0x00000001406258C0",
@@ -43113,12 +43108,12 @@
     {
      "va": "0x0000000140625B60",
      "length": 617,
-     "name": "sub_0000000140625B60"
+     "name": "MISSILE_CltDoOwnerTarget"
     },
     {
      "va": "0x0000000140625DD0",
      "length": 720,
-     "name": "sub_0000000140625DD0"
+     "name": "MISSILE_CltDoZigZag"
     },
     {
      "va": "0x00000001406260B0",
@@ -43368,7 +43363,7 @@
     {
      "va": "0x000000014062B790",
      "length": 501,
-     "name": "sub_000000014062B790"
+     "name": "MISSILE_CltHitFollowUp"
     },
     {
      "va": "0x000000014062B990",
@@ -43383,7 +43378,7 @@
     {
      "va": "0x000000014062BB40",
      "length": 121,
-     "name": "sub_000000014062BB40"
+     "name": "MISSILE_CltDoTimedSound"
     },
     {
      "va": "0x000000014062BBC0",
@@ -43393,7 +43388,7 @@
     {
      "va": "0x000000014062BCC0",
      "length": 64,
-     "name": "sub_000000014062BCC0"
+     "name": "MISSILE_CltDoAnimSpeedSteps"
     },
     {
      "va": "0x000000014062BD10",
@@ -43403,12 +43398,12 @@
     {
      "va": "0x000000014062BEB0",
      "length": 184,
-     "name": "sub_000000014062BEB0"
+     "name": "MISSILE_CltDoOffsetMissileTimer"
     },
     {
      "va": "0x000000014062BF70",
      "length": 71,
-     "name": "sub_000000014062BF70"
+     "name": "MISSILE_CltDoClearFrameWithOwner"
     },
     {
      "va": "0x000000014062BFC0",
@@ -43518,7 +43513,7 @@
     {
      "va": "0x000000014062EF90",
      "length": 196,
-     "name": "sub_000000014062EF90"
+     "name": "MISSILE_CltDoRotateTarget"
     },
     {
      "va": "0x000000014062F060",
@@ -43819,7 +43814,7 @@
     {
      "va": "0x0000000140693180",
      "length": 60,
-     "name": "sub_0000000140693180"
+     "name": "MONUNIQUE_ClearDurielFlag"
     },
     {
      "va": "0x00000001406931D0",
@@ -43829,7 +43824,7 @@
     {
      "va": "0x0000000140693250",
      "length": 501,
-     "name": "sub_0000000140693250"
+     "name": "NPCMENU_StateOverlayBurst"
     },
     {
      "va": "0x0000000140693450",
@@ -43896,7 +43891,7 @@
     {
      "va": "0x000000014060F900",
      "length": 495,
-     "name": "sub_000000014060F900"
+     "name": "MONSTER_SetMonsterLight"
     },
     {
      "va": "0x000000014060FB00",
@@ -44180,7 +44175,7 @@
     {
      "va": "0x00000001406573D0",
      "length": 119,
-     "name": "sub_00000001406573D0"
+     "name": "OBJECT_ReleaseObjectUnit"
     },
     {
      "va": "0x0000000140657450",
@@ -44220,7 +44215,7 @@
     {
      "va": "0x00000001406579E0",
      "length": 234,
-     "name": "sub_00000001406579E0"
+     "name": "OBJECT_UpdateObjectLight"
     },
     {
      "va": "0x0000000140657AD0",
@@ -44280,7 +44275,7 @@
     {
      "va": "0x0000000140659120",
      "length": 286,
-     "name": "sub_0000000140659120"
+     "name": "OBJECT_InitShrineOverlays"
     },
     {
      "va": "0x0000000140659250",
@@ -44402,7 +44397,7 @@
     {
      "va": "0x00000001404A0140",
      "length": 270,
-     "name": "sub_00000001404A0140"
+     "name": "PLAYER_IsInAuraRange"
     },
     {
      "va": "0x00000001404A0260",
@@ -44457,7 +44452,7 @@
     {
      "va": "0x00000001404A1040",
      "length": 476,
-     "name": "sub_00000001404A1040"
+     "name": "PLAYER_FreeClientPlayer"
     },
     {
      "va": "0x00000001404A1230",
@@ -44557,7 +44552,7 @@
     {
      "va": "0x00000001404A3AF0",
      "length": 101,
-     "name": "sub_00000001404A3AF0"
+     "name": "PLAYER_RequestSkillString"
     },
     {
      "va": "0x00000001404A3B60",
@@ -44577,7 +44572,7 @@
     {
      "va": "0x00000001404A3E00",
      "length": 303,
-     "name": "sub_00000001404A3E00"
+     "name": "PLAYER_ReleaseUsedSkill"
     },
     {
      "va": "0x00000001404A3F70",
@@ -44617,7 +44612,7 @@
     {
      "va": "0x00000001404A5120",
      "length": 116,
-     "name": "sub_00000001404A5120"
+     "name": "PLAYER_IsPendingMode"
     },
     {
      "va": "0x00000001404A51A0",
@@ -44804,7 +44799,7 @@
     {
      "va": "0x000000014070C850",
      "length": 694,
-     "name": "sub_000000014070C850"
+     "name": "PLRSKILLS_BeginState"
     },
     {
      "va": "0x000000014070CB10",
@@ -44814,12 +44809,12 @@
     {
      "va": "0x000000014070CE40",
      "length": 497,
-     "name": "sub_000000014070CE40"
+     "name": "PLRSKILLS_SetStateStat"
     },
     {
      "va": "0x000000014070D040",
      "length": 651,
-     "name": "sub_000000014070D040"
+     "name": "PLRSKILLS_StartClientState"
     },
     {
      "va": "0x000000014070D2E0",
@@ -44849,7 +44844,7 @@
     {
      "va": "0x000000014070D740",
      "length": 628,
-     "name": "sub_000000014070D740"
+     "name": "PLRSKILLS_StatePrgOverlayLevel"
     },
     {
      "va": "0x000000014070D9C0",
@@ -44944,7 +44939,7 @@
     {
      "va": "0x000000014070F210",
      "length": 86,
-     "name": "sub_000000014070F210"
+     "name": "PLRSKILLS_StateResetGfxMotion"
     },
     {
      "va": "0x000000014070F270",
@@ -44969,7 +44964,7 @@
     {
      "va": "0x000000014070FA40",
      "length": 288,
-     "name": "sub_000000014070FA40"
+     "name": "PLRSKILLS_StateOverlayRanges"
     },
     {
      "va": "0x000000014070FB70",
@@ -45088,7 +45083,7 @@
     {
      "va": "0x000000014049B7B0",
      "length": 2025,
-     "name": "sub_000000014049B7B0"
+     "name": "UNITMODE_DoUnitAction"
     },
     {
      "va": "0x000000014049BFA0",
@@ -45210,7 +45205,7 @@
     {
      "va": "0x00000001404B2DA0",
      "length": 125,
-     "name": "sub_00000001404B2DA0"
+     "name": "UNITSND_GetUnitSndClassId"
     },
     {
      "va": "0x00000001404B2E30",
@@ -45220,12 +45215,12 @@
     {
      "va": "0x00000001404B2EF0",
      "length": 125,
-     "name": "sub_00000001404B2EF0"
+     "name": "UNITSND_GetUnitSndType"
     },
     {
      "va": "0x00000001404B2F80",
      "length": 125,
-     "name": "sub_00000001404B2F80"
+     "name": "UNITSND_GetUnitSndMode"
     }
    ]
   },
@@ -46018,7 +46013,7 @@
     {
      "va": "0x0000000140924CB0",
      "length": 248,
-     "name": "sub_0000000140924CB0"
+     "name": "DATATBLS_GetCurrentLevelFromExp"
     },
     {
      "va": "0x0000000140924DB0",
@@ -46123,7 +46118,7 @@
     {
      "va": "0x00000001409305E0",
      "length": 275,
-     "name": "sub_00000001409305E0"
+     "name": "DATATBLS_BuildStateListByFlag"
     },
     {
      "va": "0x0000000140930700",
@@ -46950,7 +46945,7 @@
     {
      "va": "0x0000000140964C20",
      "length": 83,
-     "name": "sub_0000000140964C20"
+     "name": "DATATBLS_UnloadUniqueItemsTxt"
     },
     {
      "va": "0x0000000140964C80",
@@ -46960,7 +46955,7 @@
     {
      "va": "0x0000000140967930",
      "length": 138,
-     "name": "sub_0000000140967930"
+     "name": "DATATBLS_UnloadSets_SetItemsTxt"
     },
     {
      "va": "0x00000001409679C0",
@@ -47907,7 +47902,7 @@
     {
      "va": "0x00000001409AF830",
      "length": 155,
-     "name": "sub_00000001409AF830"
+     "name": "DATATBLS_GetLevelDefRecord"
     },
     {
      "va": "0x00000001409AF8E0",
@@ -47917,7 +47912,7 @@
     {
      "va": "0x00000001409AF930",
      "length": 197,
-     "name": "sub_00000001409AF930"
+     "name": "DATATBLS_GetLvlPrestTxtRecord"
     },
     {
      "va": "0x00000001409AFA00",
@@ -48716,7 +48711,7 @@
     {
      "va": "0x0000000140A8ECC0",
      "length": 107,
-     "name": "sub_0000000140A8ECC0"
+     "name": "DATATBLS_GetSuperUniquesTxtRecord"
     },
     {
      "va": "0x0000000140A8ED40",
@@ -49857,7 +49852,7 @@
     {
      "va": "0x0000000140B18F20",
      "length": 336,
-     "name": "sub_0000000140B18F20"
+     "name": "DATATBLS_GetSeqRecordFromUnit"
     }
    ]
   },
@@ -50395,7 +50390,7 @@
     {
      "va": "0x00000001409A63B0",
      "length": 202,
-     "name": "sub_00000001409A63B0"
+     "name": "DRLG_GetNumberOfPopulatedRoomsInLevel"
     },
     {
      "va": "0x00000001409A6480",
@@ -50440,7 +50435,7 @@
     {
      "va": "0x00000001409A6F10",
      "length": 179,
-     "name": "sub_00000001409A6F10"
+     "name": "DRLG_GetDirectionFromCoordinates"
     },
     {
      "va": "0x00000001409A6FD0",
@@ -50455,7 +50450,7 @@
     {
      "va": "0x00000001409A7220",
      "length": 334,
-     "name": "sub_00000001409A7220"
+     "name": "DRLG_SetLevelPositionAndSize"
     },
     {
      "va": "0x00000001409A7380",
@@ -50485,7 +50480,7 @@
     {
      "va": "0x00000001409A7AA0",
      "length": 399,
-     "name": "sub_00000001409A7AA0"
+     "name": "DRLG_GetMinAndMaxCoordinatesFromLevel"
     },
     {
      "va": "0x00000001409A7C40",
@@ -51067,7 +51062,7 @@
     {
      "va": "0x0000000140B8B750",
      "length": 517,
-     "name": "sub_0000000140B8B750"
+     "name": "DRLGOUTSIEGE_PlaceCaves"
     },
     {
      "va": "0x0000000140B8B960",
@@ -51171,7 +51166,7 @@
     {
      "va": "0x0000000140B63BC0",
      "length": 748,
-     "name": "sub_0000000140B63BC0"
+     "name": "DRLGOUTDOORS_SpawnAct12Shrines"
     },
     {
      "va": "0x0000000140B63EC0",
@@ -51186,7 +51181,7 @@
     {
      "va": "0x0000000140B64150",
      "length": 225,
-     "name": "sub_0000000140B64150"
+     "name": "DRLGOUTDOORS_GetPresetIndexFromGridCell"
     },
     {
      "va": "0x0000000140B64240",
@@ -51338,7 +51333,7 @@
     {
      "va": "0x0000000140B41FD0",
      "length": 571,
-     "name": "sub_0000000140B41FD0"
+     "name": "DRLGPRESET_MovePresetUnitsToRoom"
     },
     {
      "va": "0x0000000140B42220",
@@ -51525,7 +51520,7 @@
     {
      "va": "0x000000014090B810",
      "length": 113,
-     "name": "sub_000000014090B810"
+     "name": "DUNGEON_GetWallTilesFromRoom"
     },
     {
      "va": "0x000000014090B890",
@@ -51540,12 +51535,12 @@
     {
      "va": "0x000000014090B9C0",
      "length": 31,
-     "name": "sub_000000014090B9C0"
+     "name": "DUNGEON_GetTileDataFromAct"
     },
     {
      "va": "0x000000014090B9F0",
      "length": 134,
-     "name": "sub_000000014090B9F0"
+     "name": "DUNGEON_GetRoomCoordinates"
     },
     {
      "va": "0x000000014090BA80",
@@ -51720,7 +51715,7 @@
     {
      "va": "0x000000014090CE40",
      "length": 110,
-     "name": "sub_000000014090CE40"
+     "name": "DUNGEON_SetRoomUnitsActive"
     },
     {
      "va": "0x000000014090CEC0",
@@ -51800,7 +51795,7 @@
     {
      "va": "0x000000014090D570",
      "length": 81,
-     "name": "sub_000000014090D570"
+     "name": "DUNGEON_UpdateWarpRoomSelect"
     },
     {
      "va": "0x000000014090D5D0",
@@ -52319,7 +52314,7 @@
     {
      "va": "0x0000000140A6B630",
      "length": 877,
-     "name": "sub_0000000140A6B630"
+     "name": "INVENTORY_GetFreePosition"
     },
     {
      "va": "0x0000000140A6B9B0",
@@ -52419,7 +52414,7 @@
     {
      "va": "0x0000000140A6DD10",
      "length": 210,
-     "name": "sub_0000000140A6DD10"
+     "name": "INVENTORY_PlaceItemInBeltSlot"
     },
     {
      "va": "0x0000000140A6DDF0",
@@ -52494,7 +52489,7 @@
     {
      "va": "0x0000000140A6F700",
      "length": 158,
-     "name": "sub_0000000140A6F700"
+     "name": "INVENTORY_GetItemCount"
     },
     {
      "va": "0x0000000140A6F7B0",
@@ -52644,7 +52639,7 @@
     {
      "va": "0x0000000140A72430",
      "length": 159,
-     "name": "sub_0000000140A72430"
+     "name": "INVENTORY_UnitIsItem"
     },
     {
      "va": "0x0000000140A724E0",
@@ -52946,7 +52941,7 @@
     {
      "va": "0x0000000140B1ABE0",
      "length": 74,
-     "name": "sub_0000000140B1ABE0"
+     "name": "ITEMMODS_DecodeChanceSkill"
     },
     {
      "va": "0x0000000140B1AC30",
@@ -52991,7 +52986,7 @@
     {
      "va": "0x0000000140B1B7D0",
      "length": 432,
-     "name": "sub_0000000140B1B7D0"
+     "name": "ITEMMODS_CanItemHaveMagicAffix"
     },
     {
      "va": "0x0000000140B1B990",
@@ -53106,7 +53101,7 @@
     {
      "va": "0x0000000140B1D5A0",
      "length": 396,
-     "name": "sub_0000000140B1D5A0"
+     "name": "ITEMMODS_ShiftStatValue"
     },
     {
      "va": "0x0000000140B1D740",
@@ -53226,7 +53221,7 @@
     {
      "va": "0x0000000140B203E0",
      "length": 558,
-     "name": "sub_0000000140B203E0"
+     "name": "ITEMMODS_DispatchPropertyAssign"
     },
     {
      "va": "0x0000000140B20650",
@@ -53608,12 +53603,12 @@
     {
      "va": "0x0000000140A40E20",
      "length": 559,
-     "name": "sub_0000000140A40E20"
+     "name": "ITEMS_CheckItemTypeIdByItemId"
     },
     {
      "va": "0x0000000140A41060",
      "length": 309,
-     "name": "sub_0000000140A41060"
+     "name": "ITEMS_CheckType"
     },
     {
      "va": "0x0000000140A411A0",
@@ -53638,7 +53633,7 @@
     {
      "va": "0x0000000140A41670",
      "length": 278,
-     "name": "sub_0000000140A41670"
+     "name": "ITEMS_GetClassOfClassSpecificItem"
     },
     {
      "va": "0x0000000140A41790",
@@ -53693,7 +53688,7 @@
     {
      "va": "0x0000000140A42040",
      "length": 270,
-     "name": "sub_0000000140A42040"
+     "name": "ITEMS_GetDimensions"
     },
     {
      "va": "0x0000000140A42160",
@@ -53708,7 +53703,7 @@
     {
      "va": "0x0000000140A42290",
      "length": 145,
-     "name": "sub_0000000140A42290"
+     "name": "ITEMS_CheckIfThrowable"
     },
     {
      "va": "0x0000000140A42330",
@@ -53918,12 +53913,12 @@
     {
      "va": "0x0000000140A44FB0",
      "length": 158,
-     "name": "sub_0000000140A44FB0"
+     "name": "ITEMS_CheckWeaponIfTwoHanded"
     },
     {
      "va": "0x0000000140A45060",
      "length": 220,
-     "name": "sub_0000000140A45060"
+     "name": "ITEMS_CheckIfStackable"
     },
     {
      "va": "0x0000000140A45150",
@@ -53948,7 +53943,7 @@
     {
      "va": "0x0000000140A452A0",
      "length": 114,
-     "name": "sub_0000000140A452A0"
+     "name": "ITEMS_CheckWeaponClassByItemId"
     },
     {
      "va": "0x0000000140A45320",
@@ -54028,7 +54023,7 @@
     {
      "va": "0x0000000140A45D40",
      "length": 340,
-     "name": "sub_0000000140A45D40"
+     "name": "ITEMS_IsRepairable"
     },
     {
      "va": "0x0000000140A45EA0",
@@ -54038,7 +54033,7 @@
     {
      "va": "0x0000000140A45EE0",
      "length": 145,
-     "name": "sub_0000000140A45EE0"
+     "name": "ITEMS_GetAmmoType"
     },
     {
      "va": "0x0000000140A45F80",
@@ -54053,7 +54048,7 @@
     {
      "va": "0x0000000140A46140",
      "length": 171,
-     "name": "sub_0000000140A46140"
+     "name": "ITEMS_GetReload"
     },
     {
      "va": "0x0000000140A46200",
@@ -54063,12 +54058,12 @@
     {
      "va": "0x0000000140A462C0",
      "length": 191,
-     "name": "sub_0000000140A462C0"
+     "name": "ITEMS_GetStorePage"
     },
     {
      "va": "0x0000000140A46390",
      "length": 171,
-     "name": "sub_0000000140A46390"
+     "name": "ITEMS_GetVarInvGfxCount"
     },
     {
      "va": "0x0000000140A46450",
@@ -54083,17 +54078,17 @@
     {
      "va": "0x0000000140A46670",
      "length": 171,
-     "name": "sub_0000000140A46670"
+     "name": "ITEMS_CanBeRare"
     },
     {
      "va": "0x0000000140A46730",
      "length": 171,
-     "name": "sub_0000000140A46730"
+     "name": "ITEMS_CanBeMagic"
     },
     {
      "va": "0x0000000140A467F0",
      "length": 177,
-     "name": "sub_0000000140A467F0"
+     "name": "ITEMS_CanBeNormal"
     },
     {
      "va": "0x0000000140A468B0",
@@ -54123,7 +54118,7 @@
     {
      "va": "0x0000000140A46BB0",
      "length": 176,
-     "name": "sub_0000000140A46BB0"
+     "name": "ITEMS_GetSpawnStack"
     },
     {
      "va": "0x0000000140A46C70",
@@ -54158,7 +54153,7 @@
     {
      "va": "0x0000000140A472D0",
      "length": 107,
-     "name": "sub_0000000140A472D0"
+     "name": "ITEMS_CheckIfSocketableByItemId"
     },
     {
      "va": "0x0000000140A47350",
@@ -54173,17 +54168,17 @@
     {
      "va": "0x0000000140A47580",
      "length": 203,
-     "name": "sub_0000000140A47580"
+     "name": "ITEMS_GetStaffMods"
     },
     {
      "va": "0x0000000140A47660",
      "length": 107,
-     "name": "sub_0000000140A47660"
+     "name": "ITEMS_GetAllowedGemSocketsFromItemId"
     },
     {
      "va": "0x0000000140A476E0",
      "length": 388,
-     "name": "sub_0000000140A476E0"
+     "name": "ITEMS_GetMaxSockets"
     },
     {
      "va": "0x0000000140A47870",
@@ -54198,12 +54193,12 @@
     {
      "va": "0x0000000140A479B0",
      "length": 760,
-     "name": "sub_0000000140A479B0"
+     "name": "ITEMS_AddSockets"
     },
     {
      "va": "0x0000000140A47CB0",
      "length": 404,
-     "name": "sub_0000000140A47CB0"
+     "name": "ITEMS_SetSockets"
     },
     {
      "va": "0x0000000140A47E50",
@@ -54253,7 +54248,7 @@
     {
      "va": "0x0000000140A485B0",
      "length": 1040,
-     "name": "sub_0000000140A485B0"
+     "name": "ITEMS_GetRunesTxtRecordFromItem"
     },
     {
      "va": "0x0000000140A489D0",
@@ -54303,7 +54298,7 @@
     {
      "va": "0x0000000140A49020",
      "length": 2474,
-     "name": "sub_0000000140A49020"
+     "name": "ITEMS_GetColor"
     },
     {
      "va": "0x0000000140A499D0",
@@ -54343,12 +54338,12 @@
     {
      "va": "0x0000000140A4A1A0",
      "length": 128,
-     "name": "sub_0000000140A4A1A0"
+     "name": "ITEMS_CanItemBeUsedForThrowSkill"
     },
     {
      "va": "0x0000000140A4A230",
      "length": 630,
-     "name": "sub_0000000140A4A230"
+     "name": "ITEMS_GetSetItemsMask"
     },
     {
      "va": "0x0000000140A4A4B0",
@@ -54438,7 +54433,7 @@
     {
      "va": "0x0000000140A4B6B0",
      "length": 649,
-     "name": "sub_0000000140A4B6B0"
+     "name": "ITEMS_DecodeItemFromBitstream"
     },
     {
      "va": "0x0000000140A4B940",
@@ -54578,7 +54573,7 @@
     {
      "va": "0x0000000140A50780",
      "length": 47,
-     "name": "sub_0000000140A50780"
+     "name": "ITEMS_ReadBits"
     },
     {
      "va": "0x0000000140A507C0",
@@ -54623,7 +54618,7 @@
     {
      "va": "0x0000000140A516D0",
      "length": 828,
-     "name": "sub_0000000140A516D0"
+     "name": "ITEMS_ReadStatFromItemBitstream"
     },
     {
      "va": "0x0000000140A51AA0",
@@ -54673,7 +54668,7 @@
     {
      "va": "0x0000000140A58180",
      "length": 997,
-     "name": "sub_0000000140A58180"
+     "name": "ITEMS_SerializeItem"
     },
     {
      "va": "0x0000000140A58570",
@@ -55139,7 +55134,7 @@
     {
      "va": "0x0000000140B7C360",
      "length": 152,
-     "name": "sub_0000000140B7C360"
+     "name": "PATH_IDAStar_GetNextNeighborIndex"
     },
     {
      "va": "0x0000000140B7C400",
@@ -55231,7 +55226,7 @@
     {
      "va": "0x00000001409E97E0",
      "length": 42,
-     "name": "sub_00000001409E97E0"
+     "name": "PATH_SetDist"
     },
     {
      "va": "0x00000001409E9810",
@@ -55286,7 +55281,7 @@
     {
      "va": "0x00000001409E9C70",
      "length": 119,
-     "name": "sub_00000001409E9C70"
+     "name": "PATH_GetCollidedWithMask"
     },
     {
      "va": "0x00000001409E9CF0",
@@ -56109,7 +56104,7 @@
     {
      "va": "0x00000001409D4850",
      "length": 92,
-     "name": "sub_00000001409D4850"
+     "name": "SKILLS_GetNextSkill"
     },
     {
      "va": "0x00000001409D48C0",
@@ -56159,7 +56154,7 @@
     {
      "va": "0x00000001409D4BD0",
      "length": 640,
-     "name": "sub_00000001409D4BD0"
+     "name": "SKILLS_AddSkill"
     },
     {
      "va": "0x00000001409D4E60",
@@ -56169,7 +56164,7 @@
     {
      "va": "0x00000001409D4EB0",
      "length": 448,
-     "name": "sub_00000001409D4EB0"
+     "name": "SKILLS_AssignSkill"
     },
     {
      "va": "0x00000001409D5080",
@@ -56214,7 +56209,7 @@
     {
      "va": "0x00000001409D56A0",
      "length": 518,
-     "name": "sub_00000001409D56A0"
+     "name": "SKILLS_GetUseState"
     },
     {
      "va": "0x00000001409D58B0",
@@ -56349,12 +56344,12 @@
     {
      "va": "0x00000001409D6B20",
      "length": 534,
-     "name": "sub_00000001409D6B20"
+     "name": "SKILLS_GetMinPhysDamage"
     },
     {
      "va": "0x00000001409D6D40",
      "length": 531,
-     "name": "sub_00000001409D6D40"
+     "name": "SKILLS_GetMaxPhysDamage"
     },
     {
      "va": "0x00000001409D6F60",
@@ -56384,7 +56379,7 @@
     {
      "va": "0x00000001409D7680",
      "length": 91,
-     "name": "sub_00000001409D7680"
+     "name": "SKILLS_GetClassIdFromSkillId"
     },
     {
      "va": "0x00000001409D76F0",
@@ -56474,7 +56469,7 @@
     {
      "va": "0x00000001409D8850",
      "length": 192,
-     "name": "sub_00000001409D8850"
+     "name": "SKILLS_GetShiftedManaCosts"
     },
     {
      "va": "0x00000001409D8920",
@@ -56579,7 +56574,7 @@
     {
      "va": "0x00000001409D9FA0",
      "length": 264,
-     "name": "sub_00000001409D9FA0"
+     "name": "SKILLS_RemoveTransformStatesFromShapeshiftedUnit"
     },
     {
      "va": "0x00000001409DA110",
@@ -56604,12 +56599,12 @@
     {
      "va": "0x00000001409DA400",
      "length": 330,
-     "name": "sub_00000001409DA400"
+     "name": "SKILLS_GetClassSkillId"
     },
     {
      "va": "0x00000001409DA550",
      "length": 157,
-     "name": "sub_00000001409DA550"
+     "name": "SKILLS_GetPlayerSkillCount"
     },
     {
      "va": "0x00000001409DA600",
@@ -56704,7 +56699,7 @@
     {
      "va": "0x00000001409DDB30",
      "length": 292,
-     "name": "sub_00000001409DDB30"
+     "name": "SKILLS_GetHighestLevelSkillFromSkillId"
     },
     {
      "va": "0x00000001409DDC60",
@@ -56809,7 +56804,7 @@
     {
      "va": "0x00000001409DFCC0",
      "length": 109,
-     "name": "sub_00000001409DFCC0"
+     "name": "SKILLS_IsPointOutsideTown"
     },
     {
      "va": "0x00000001409E2C60",
@@ -58529,12 +58524,12 @@
     {
      "va": "0x00000001409F6C50",
      "length": 180,
-     "name": "sub_00000001409F6C50"
+     "name": "UNITS_SetXForStaticUnit"
     },
     {
      "va": "0x00000001409F6D10",
      "length": 146,
-     "name": "sub_00000001409F6D10"
+     "name": "UNITS_GetPrecisionY"
     },
     {
      "va": "0x00000001409F6DB0",
@@ -58589,7 +58584,7 @@
     {
      "va": "0x00000001409F7770",
      "length": 242,
-     "name": "sub_00000001409F7770"
+     "name": "UNITS_GetClientCoords"
     },
     {
      "va": "0x00000001409F7870",
@@ -58734,12 +58729,12 @@
     {
      "va": "0x00000001409F9160",
      "length": 122,
-     "name": "sub_00000001409F9160"
+     "name": "UNITS_SetAnimationFrame"
     },
     {
      "va": "0x00000001409F91E0",
      "length": 928,
-     "name": "sub_00000001409F91E0"
+     "name": "UNITS_StopSequence"
     },
     {
      "va": "0x00000001409F9590",
@@ -58749,7 +58744,7 @@
     {
      "va": "0x00000001409F97A0",
      "length": 218,
-     "name": "sub_00000001409F97A0"
+     "name": "UNITS_UpdateFrame"
     },
     {
      "va": "0x00000001409F9880",
@@ -58789,7 +58784,7 @@
     {
      "va": "0x00000001409F9F50",
      "length": 104,
-     "name": "sub_00000001409F9F50"
+     "name": "UNITS_AnimModeAllowsAnimSpeed"
     },
     {
      "va": "0x00000001409F9FC0",
@@ -58824,7 +58819,7 @@
     {
      "va": "0x00000001409FB5D0",
      "length": 150,
-     "name": "sub_00000001409FB5D0"
+     "name": "UNITS_GetFrameMetrics"
     },
     {
      "va": "0x00000001409FB670",
@@ -58944,7 +58939,7 @@
     {
      "va": "0x00000001409FC770",
      "length": 179,
-     "name": "sub_00000001409FC770"
+     "name": "UNITS_SetAnimData"
     },
     {
      "va": "0x00000001409FC830",
@@ -59079,12 +59074,12 @@
     {
      "va": "0x00000001409FE570",
      "length": 202,
-     "name": "sub_00000001409FE570"
+     "name": "UNITS_TestCollisionByCoordinates"
     },
     {
      "va": "0x00000001409FE640",
      "length": 168,
-     "name": "sub_00000001409FE640"
+     "name": "UNITS_GetHitClass"
     },
     {
      "va": "0x00000001409FE6F0",
@@ -59094,47 +59089,47 @@
     {
      "va": "0x00000001409FE730",
      "length": 267,
-     "name": "sub_00000001409FE730"
+     "name": "UNITS_GetItemComponentId"
     },
     {
      "va": "0x00000001409FE850",
      "length": 165,
-     "name": "sub_00000001409FE850"
+     "name": "UNITS_InitRightSkill"
     },
     {
      "va": "0x00000001409FE900",
      "length": 165,
-     "name": "sub_00000001409FE900"
+     "name": "UNITS_InitLeftSkill"
     },
     {
      "va": "0x00000001409FE9B0",
      "length": 202,
-     "name": "sub_00000001409FE9B0"
+     "name": "UNITS_InitSwitchRightSkill"
     },
     {
      "va": "0x00000001409FEA80",
      "length": 202,
-     "name": "sub_00000001409FEA80"
+     "name": "UNITS_InitSwitchLeftSkill"
     },
     {
      "va": "0x00000001409FEB50",
      "length": 160,
-     "name": "sub_00000001409FEB50"
+     "name": "UNITS_GetRightSkillData"
     },
     {
      "va": "0x00000001409FEC00",
      "length": 160,
-     "name": "sub_00000001409FEC00"
+     "name": "UNITS_GetLeftSkillData"
     },
     {
      "va": "0x00000001409FECB0",
      "length": 190,
-     "name": "sub_00000001409FECB0"
+     "name": "UNITS_GetSwitchRightSkillDataResetRightSkill"
     },
     {
      "va": "0x00000001409FED80",
      "length": 216,
-     "name": "sub_00000001409FED80"
+     "name": "UNITS_GetSwitchLeftSkillDataResetLeftSkill"
     },
     {
      "va": "0x00000001409FEE60",
@@ -59149,7 +59144,7 @@
     {
      "va": "0x00000001409FEFC0",
      "length": 131,
-     "name": "sub_00000001409FEFC0"
+     "name": "UNITS_SetWeaponGUID"
     },
     {
      "va": "0x00000001409FF050",
@@ -59174,7 +59169,7 @@
     {
      "va": "0x00000001409FF260",
      "length": 83,
-     "name": "sub_00000001409FF260"
+     "name": "UNITS_SetTimerArg"
     },
     {
      "va": "0x00000001409FF2C0",
@@ -59224,7 +59219,7 @@
     {
      "va": "0x00000001409FF8A0",
      "length": 152,
-     "name": "sub_00000001409FF8A0"
+     "name": "UNITS_GetObjectTxtRecordFromObject"
     },
     {
      "va": "0x00000001409FF940",
@@ -59244,7 +59239,7 @@
     {
      "va": "0x00000001409FFC40",
      "length": 337,
-     "name": "sub_00000001409FFC40"
+     "name": "UNITS_SetOverlay"
     },
     {
      "va": "0x00000001409FFDA0",
@@ -59269,7 +59264,7 @@
     {
      "va": "0x0000000140A000F0",
      "length": 46,
-     "name": "sub_0000000140A000F0"
+     "name": "UNITS_GetInventoryGoldLimit"
     },
     {
      "va": "0x0000000140A00130",
@@ -59284,7 +59279,7 @@
     {
      "va": "0x0000000140A001D0",
      "length": 412,
-     "name": "sub_0000000140A001D0"
+     "name": "UNITS_MergeDualWieldWeaponStatLists"
     },
     {
      "va": "0x0000000140A00380",
@@ -59304,7 +59299,7 @@
     {
      "va": "0x0000000140A00530",
      "length": 184,
-     "name": "sub_0000000140A00530"
+     "name": "UNITS_UpdateSequenceFrame"
     },
     {
      "va": "0x0000000140A005F0",
@@ -59314,7 +59309,7 @@
     {
      "va": "0x0000000140A00690",
      "length": 85,
-     "name": "sub_0000000140A00690"
+     "name": "UNITS_GetMonModeAnimModulator"
     },
     {
      "va": "0x0000000140A006F0",
@@ -59324,7 +59319,7 @@
     {
      "va": "0x0000000140A00730",
      "length": 160,
-     "name": "sub_0000000140A00730"
+     "name": "UNITS_GetAnimStatBasePercentage"
     },
     {
      "va": "0x0000000140A007E0",
@@ -59349,7 +59344,7 @@
     {
      "va": "0x0000000140A00CE0",
      "length": 477,
-     "name": "sub_0000000140A00CE0"
+     "name": "UNITS_TestCollision"
     },
     {
      "va": "0x0000000140A044F0",
@@ -62044,7 +62039,7 @@
     {
      "va": "0x0000000140CC4A70",
      "length": 357,
-     "name": "sub_0000000140CC4A70"
+     "name": "AIGENERAL_FreeMinionList"
     },
     {
      "va": "0x0000000140CC4BE0",
@@ -62129,7 +62124,7 @@
     {
      "va": "0x0000000140CC5580",
      "length": 184,
-     "name": "sub_0000000140CC5580"
+     "name": "AIGENERAL_GetAiCommandFromParam"
     },
     {
      "va": "0x0000000140CC5640",
@@ -63911,7 +63906,7 @@
     {
      "va": "0x0000000140EEF830",
      "length": 135,
-     "name": "sub_0000000140EEF830"
+     "name": "AITHINK_InitializeRaven"
     },
     {
      "va": "0x0000000140EEF8C0",
@@ -63966,42 +63961,42 @@
     {
      "va": "0x0000000140EF2100",
      "length": 147,
-     "name": "sub_0000000140EF2100"
+     "name": "AITHINK_Fn133_Ancient"
     },
     {
      "va": "0x0000000140EF21C0",
      "length": 1706,
-     "name": "sub_0000000140EF21C0"
+     "name": "AITHINK_Fn134_BaalThrone"
     },
     {
      "va": "0x0000000140EF2870",
      "length": 686,
-     "name": "sub_0000000140EF2870"
+     "name": "AITHINK_Fn138_BaalToStairs"
     },
     {
      "va": "0x0000000140EF2B30",
      "length": 709,
-     "name": "sub_0000000140EF2B30"
+     "name": "AITHINK_Fn136_BaalTaunt"
     },
     {
      "va": "0x0000000140EF2E00",
      "length": 596,
-     "name": "sub_0000000140EF2E00"
+     "name": "AITHINK_Fn139_BaalTentacle"
     },
     {
      "va": "0x0000000140EF3060",
      "length": 490,
-     "name": "sub_0000000140EF3060"
+     "name": "AITHINK_Fn141_BaalMinion"
     },
     {
      "va": "0x0000000140EF3250",
      "length": 515,
-     "name": "sub_0000000140EF3250"
+     "name": "AITHINK_Fn137_PutridDefiler"
     },
     {
      "va": "0x0000000140EF3460",
      "length": 1423,
-     "name": "sub_0000000140EF3460"
+     "name": "AIBAAL_GetTargetScore"
     },
     {
      "va": "0x0000000140EF3A00",
@@ -64021,7 +64016,7 @@
     {
      "va": "0x0000000140EF5820",
      "length": 631,
-     "name": "sub_0000000140EF5820"
+     "name": "AITHINK_AssasinSentryHasLostTarget"
     },
     {
      "va": "0x0000000140EF5AA0",
@@ -64036,12 +64031,12 @@
     {
      "va": "0x0000000140EF5EB0",
      "length": 1012,
-     "name": "sub_0000000140EF5EB0"
+     "name": "AITHINK_ShadowWarriorCheckUseSkill"
     },
     {
      "va": "0x0000000140EF62B0",
      "length": 154,
-     "name": "sub_0000000140EF62B0"
+     "name": "AITHINK_GetShadowWarriorSkillLevel"
     },
     {
      "va": "0x0000000140EF6350",
@@ -64051,7 +64046,7 @@
     {
      "va": "0x0000000140EF6430",
      "length": 361,
-     "name": "sub_0000000140EF6430"
+     "name": "AITHINK_IsTargetKillableByShadowMaster"
     },
     {
      "va": "0x0000000140EF65A0",
@@ -64066,7 +64061,7 @@
     {
      "va": "0x0000000140EF68E0",
      "length": 394,
-     "name": "sub_0000000140EF68E0"
+     "name": "AITHINK_UseShadowMasterSkill"
     },
     {
      "va": "0x0000000140EF6A70",
@@ -64111,7 +64106,7 @@
     {
      "va": "0x0000000140EF8B70",
      "length": 119,
-     "name": "sub_0000000140EF8B70"
+     "name": "AITHINK_BaalThroneSetAiParamFlag"
     },
     {
      "va": "0x0000000140EF8BF0",
@@ -64138,7 +64133,7 @@
     {
      "va": "0x0000000140E8ED50",
      "length": 134,
-     "name": "sub_0000000140E8ED50"
+     "name": "AIUTIL_SetOwnerGUIDAndType"
     },
     {
      "va": "0x0000000140E8EDE0",
@@ -64173,7 +64168,7 @@
     {
      "va": "0x0000000140E8F3A0",
      "length": 433,
-     "name": "sub_0000000140E8F3A0"
+     "name": "AIUTIL_SelectAiTargetWithCollisionCheck"
     },
     {
      "va": "0x0000000140E8F560",
@@ -64213,17 +64208,17 @@
     {
      "va": "0x0000000140E90570",
      "length": 42,
-     "name": "sub_0000000140E90570"
+     "name": "AIUTIL_CheckAiControlFlag"
     },
     {
      "va": "0x0000000140E905A0",
      "length": 84,
-     "name": "sub_0000000140E905A0"
+     "name": "AIUTIL_ToggleAiControlFlag"
     },
     {
      "va": "0x0000000140E90600",
      "length": 53,
-     "name": "sub_0000000140E90600"
+     "name": "AIUTIL_HasClearMissilePath"
     },
     {
      "va": "0x0000000140E90660",
@@ -64238,7 +64233,7 @@
     {
      "va": "0x0000000140E90760",
      "length": 351,
-     "name": "sub_0000000140E90760"
+     "name": "AIUTIL_CanSelectHostileTarget"
     },
     {
      "va": "0x0000000140E908D0",
@@ -64263,57 +64258,57 @@
     {
      "va": "0x0000000140E910F0",
      "length": 116,
-     "name": "sub_0000000140E910F0"
+     "name": "AIUTIL_IsHostileTarget"
     },
     {
      "va": "0x0000000140E91170",
      "length": 511,
-     "name": "sub_0000000140E91170"
+     "name": "AIUTIL_TargetCallback_SelectHostileTarget"
     },
     {
      "va": "0x0000000140E91380",
      "length": 243,
-     "name": "sub_0000000140E91380"
+     "name": "AIUTIL_TargetCallback_SelectEligibleHostileTarget"
     },
     {
      "va": "0x0000000140E91480",
      "length": 214,
-     "name": "sub_0000000140E91480"
+     "name": "AIUTIL_TargetCallback_SelectHighThreatTarget"
     },
     {
      "va": "0x0000000140E91560",
      "length": 205,
-     "name": "sub_0000000140E91560"
+     "name": "AIUTIL_TargetCallback_SelectHighThreatTargetWithClearApproach"
     },
     {
      "va": "0x0000000140E91640",
      "length": 144,
-     "name": "sub_0000000140E91640"
+     "name": "AIUTIL_TargetCallback_FindClosestClosedDoor"
     },
     {
      "va": "0x0000000140E916E0",
      "length": 209,
-     "name": "sub_0000000140E916E0"
+     "name": "AIUTIL_TargetCallback_CountDeadMinions"
     },
     {
      "va": "0x0000000140E917C0",
      "length": 160,
-     "name": "sub_0000000140E917C0"
+     "name": "AIUTIL_TargetCallback_CountLivingMonstersOfClass"
     },
     {
      "va": "0x0000000140E91870",
      "length": 274,
-     "name": "sub_0000000140E91870"
+     "name": "AIUTIL_FindTargetInAdjacentRooms"
     },
     {
      "va": "0x0000000140E91990",
      "length": 339,
-     "name": "sub_0000000140E91990"
+     "name": "AIUTIL_FindPlayerTargetInAdjacentRooms"
     },
     {
      "va": "0x0000000140E91AF0",
      "length": 415,
-     "name": "sub_0000000140E91AF0"
+     "name": "AIUTIL_FindTargetInAdjacentActiveRooms"
     },
     {
      "va": "0x0000000140E91CA0",
@@ -64983,7 +64978,7 @@
     {
      "va": "0x0000000140C840B0",
      "length": 96,
-     "name": "sub_0000000140C840B0"
+     "name": "CLIENTS_SetPlayerUnitAlive"
     },
     {
      "va": "0x0000000140C84120",
@@ -65390,7 +65385,7 @@
     {
      "va": "0x0000000140C96D70",
      "length": 463,
-     "name": "sub_0000000140C96D70"
+     "name": "EVENT_InsertInfiniteTimer"
     },
     {
      "va": "0x0000000140C97B70",
@@ -65807,12 +65802,12 @@
     {
      "va": "0x0000000140B9B6E0",
      "length": 93,
-     "name": "sub_0000000140B9B6E0"
+     "name": "GAME_CompressRoomUnits"
     },
     {
      "va": "0x0000000140B9B750",
      "length": 79,
-     "name": "sub_0000000140B9B750"
+     "name": "GAME_PopulateRoom"
     },
     {
      "va": "0x0000000140B9B7B0",
@@ -65822,17 +65817,17 @@
     {
      "va": "0x0000000140B9B960",
      "length": 333,
-     "name": "sub_0000000140B9B960"
+     "name": "GAME_RemoveUntilableRooms"
     },
     {
      "va": "0x0000000140B9BAC0",
      "length": 175,
-     "name": "sub_0000000140B9BAC0"
+     "name": "GAME_FreeInactiveRooms"
     },
     {
      "va": "0x0000000140B9BB80",
      "length": 114,
-     "name": "sub_0000000140B9BB80"
+     "name": "GAME_DeleteInactiveItems"
     },
     {
      "va": "0x0000000140B9BC10",
@@ -65847,7 +65842,7 @@
     {
      "va": "0x0000000140B9C500",
      "length": 435,
-     "name": "sub_0000000140B9C500"
+     "name": "GAME_UpdateEnvironment"
     },
     {
      "va": "0x0000000140B9C6C0",
@@ -66189,7 +66184,7 @@
     {
      "va": "0x0000000140C90F40",
      "length": 384,
-     "name": "sub_0000000140C90F40"
+     "name": "LEVEL_UpdateQueuedUnitsInAllActs"
     },
     {
      "va": "0x0000000140C910D0",
@@ -66351,7 +66346,7 @@
     {
      "va": "0x0000000140C77800",
      "length": 458,
-     "name": "sub_0000000140C77800"
+     "name": "SCMD_SendUnitLifeAndPositionUpdate"
     },
     {
      "va": "0x0000000140C779D0",
@@ -66372,11 +66367,6 @@
      "va": "0x0000000140C77B60",
      "length": 40,
      "name": "sub_0000000140C77B60"
-    },
-    {
-     "va": "0x0000000140C77B90",
-     "length": 64,
-     "name": "sub_0000000140C77B90"
     },
     {
      "va": "0x0000000140C77BE0",
@@ -66479,6 +66469,11 @@
      "name": "sub_0000000140C78DF0"
     },
     {
+     "va": "0x0000000140C78E20",
+     "length": 64,
+     "name": "SCMD_SendPacket0x5D"
+    },
+    {
      "va": "0x0000000140C78E70",
      "length": 40,
      "name": "sub_0000000140C78E70"
@@ -66506,27 +66501,27 @@
     {
      "va": "0x0000000140C79240",
      "length": 266,
-     "name": "sub_0000000140C79240"
+     "name": "D2GAME_PACKETS_SendPacket0x21_UpdateSkills"
     },
     {
      "va": "0x0000000140C79350",
      "length": 214,
-     "name": "sub_0000000140C79350"
+     "name": "D2GAME_PACKETS_SendPacket0x22"
     },
     {
      "va": "0x0000000140C79430",
      "length": 126,
-     "name": "sub_0000000140C79430"
+     "name": "D2GAME_PACKETS_SendPacket0x23"
     },
     {
      "va": "0x0000000140C794C0",
      "length": 532,
-     "name": "sub_0000000140C794C0"
+     "name": "SCMD_SendSkillList"
     },
     {
      "va": "0x0000000140C796E0",
      "length": 115,
-     "name": "sub_0000000140C796E0"
+     "name": "SCMD_SendSkillTabBonus"
     },
     {
      "va": "0x0000000140C79760",
@@ -66536,7 +66531,7 @@
     {
      "va": "0x0000000140C79810",
      "length": 80,
-     "name": "sub_0000000140C79810"
+     "name": "SCMD_SendInteractionTarget"
     },
     {
      "va": "0x0000000140C79870",
@@ -66551,7 +66546,7 @@
     {
      "va": "0x0000000140C799D0",
      "length": 231,
-     "name": "sub_0000000140C799D0"
+     "name": "D2GAME_SendP0x9C_ItemAction_AddOrRemoveFromShop"
     },
     {
      "va": "0x0000000140C79AC0",
@@ -66661,7 +66656,7 @@
     {
      "va": "0x0000000140C7A9D0",
      "length": 95,
-     "name": "sub_0000000140C7A9D0"
+     "name": "SCMD_SendPlayerRelationshipCallback"
     },
     {
      "va": "0x0000000140C7AA40",
@@ -66781,7 +66776,7 @@
     {
      "va": "0x0000000140C7C750",
      "length": 55,
-     "name": "sub_0000000140C7C750"
+     "name": "D2GAME_SendP0x9C_ItemAction_AddToGround"
     },
     {
      "va": "0x0000000140C7C790",
@@ -66826,7 +66821,7 @@
     {
      "va": "0x0000000140C7CB30",
      "length": 83,
-     "name": "sub_0000000140C7CB30"
+     "name": "D2GAME_SendP0x9D_ItemAction_Equip"
     },
     {
      "va": "0x0000000140C7CB90",
@@ -66921,7 +66916,7 @@
     {
      "va": "0x0000000140C7D3F0",
      "length": 68,
-     "name": "sub_0000000140C7D3F0"
+     "name": "D2GAME_SendP0x9C_ItemAction_ToCursor"
     },
     {
      "va": "0x0000000140C7D440",
@@ -67016,12 +67011,12 @@
     {
      "va": "0x0000000140C7DFA0",
      "length": 501,
-     "name": "sub_0000000140C7DFA0"
+     "name": "D2GAME_SendPacket0x9C"
     },
     {
      "va": "0x0000000140C7E1A0",
      "length": 561,
-     "name": "sub_0000000140C7E1A0"
+     "name": "D2GAME_SendPacket0x9D"
     },
     {
      "va": "0x0000000140C7E430",
@@ -67155,12 +67150,12 @@
     {
      "va": "0x0000000140C62AE0",
      "length": 137,
-     "name": "sub_0000000140C62AE0"
+     "name": "ITEMMODE_SendGroundItemToClient"
     },
     {
      "va": "0x0000000140C62B70",
      "length": 48,
-     "name": "sub_0000000140C62B70"
+     "name": "ITEMMODE_SendUpdatedGroundItemToClient"
     },
     {
      "va": "0x0000000140C62BB0",
@@ -67220,7 +67215,7 @@
     {
      "va": "0x0000000140C64670",
      "length": 59,
-     "name": "sub_0000000140C64670"
+     "name": "ITEMMODE_UpdateItemStatListExpiration"
     },
     {
      "va": "0x0000000140C646C0",
@@ -67270,7 +67265,7 @@
     {
      "va": "0x0000000140C65320",
      "length": 88,
-     "name": "sub_0000000140C65320"
+     "name": "D2GAME_UpdatePlayerItems"
     },
     {
      "va": "0x0000000140C65380",
@@ -67325,7 +67320,7 @@
     {
      "va": "0x0000000140C67340",
      "length": 1519,
-     "name": "sub_0000000140C67340"
+     "name": "ITEMMODE_EquipCursorItem"
     },
     {
      "va": "0x0000000140C67940",
@@ -67565,7 +67560,7 @@
     {
      "va": "0x0000000140C6D490",
      "length": 227,
-     "name": "sub_0000000140C6D490"
+     "name": "ITEMMODE_AddScrollToFillableBook"
     },
     {
      "va": "0x0000000140C6D580",
@@ -67575,7 +67570,7 @@
     {
      "va": "0x0000000140C6D730",
      "length": 200,
-     "name": "sub_0000000140C6D730"
+     "name": "ITEMMODE_PickupStackable"
     },
     {
      "va": "0x0000000140C6D800",
@@ -67585,7 +67580,7 @@
     {
      "va": "0x0000000140C6D880",
      "length": 216,
-     "name": "sub_0000000140C6D880"
+     "name": "ITEMMODE_UpdateEquippedItemStats"
     },
     {
      "va": "0x0000000140C6D960",
@@ -67817,7 +67812,7 @@
     {
      "va": "0x0000000140C05510",
      "length": 2560,
-     "name": "sub_0000000140C05510"
+     "name": "D2GAME_InitItemStats"
     },
     {
      "va": "0x0000000140C05F20",
@@ -67832,17 +67827,17 @@
     {
      "va": "0x0000000140C07050",
      "length": 480,
-     "name": "sub_0000000140C07050"
+     "name": "D2GAME_CreateItemUnit"
     },
     {
      "va": "0x0000000140C07240",
      "length": 959,
-     "name": "sub_0000000140C07240"
+     "name": "D2GAME_DropItemAtUnit"
     },
     {
      "va": "0x0000000140C07610",
      "length": 819,
-     "name": "sub_0000000140C07610"
+     "name": "ITEMS_DropRandomItemNearCoordinates"
     },
     {
      "va": "0x0000000140C07950",
@@ -67987,7 +67982,7 @@
     {
      "va": "0x0000000140C0A4C0",
      "length": 619,
-     "name": "sub_0000000140C0A4C0"
+     "name": "ITEMS_DropGoldPiles"
     },
     {
      "va": "0x0000000140C0A740",
@@ -68167,7 +68162,7 @@
     {
      "va": "0x0000000140C10400",
      "length": 99,
-     "name": "sub_0000000140C10400"
+     "name": "ITEMS_RollVarInvGfx"
     },
     {
      "va": "0x0000000140C10470",
@@ -68304,7 +68299,7 @@
     {
      "va": "0x0000000140E795C0",
      "length": 331,
-     "name": "sub_0000000140E795C0"
+     "name": "ITEMS_FindBookRecordIndex"
     },
     {
      "va": "0x0000000140E79720",
@@ -68364,12 +68359,12 @@
     {
      "va": "0x0000000140E7B930",
      "length": 566,
-     "name": "sub_0000000140E7B930"
+     "name": "SKILLITEM_RollRareAffixLegacy"
     },
     {
      "va": "0x0000000140E7BB70",
      "length": 581,
-     "name": "sub_0000000140E7BB70"
+     "name": "SKILLITEM_RollRareAffix"
     },
     {
      "va": "0x0000000140E7BDC0",
@@ -68451,7 +68446,7 @@
     {
      "va": "0x0000000140C2FB30",
      "length": 2073,
-     "name": "sub_0000000140C2FB30"
+     "name": "MISSMODE_SrvDmgHitHandler"
     },
     {
      "va": "0x0000000140C30350",
@@ -68466,7 +68461,7 @@
     {
      "va": "0x0000000140C305C0",
      "length": 1311,
-     "name": "sub_0000000140C305C0"
+     "name": "MISSMODE_SetDamageFlags"
     },
     {
      "va": "0x0000000140C30AF0",
@@ -68546,7 +68541,7 @@
     {
      "va": "0x0000000140C31D80",
      "length": 196,
-     "name": "sub_0000000140C31D80"
+     "name": "MISSMODE_ApplyDamageFlagsAndTargetAc"
     },
     {
      "va": "0x0000000140C31E50",
@@ -68941,7 +68936,7 @@
     {
      "va": "0x0000000140C3D470",
      "length": 503,
-     "name": "sub_0000000140C3D470"
+     "name": "MISSMODE_SrvHit21_BattleCry"
     },
     {
      "va": "0x0000000140C3D670",
@@ -68986,7 +68981,7 @@
     {
      "va": "0x0000000140C3E780",
      "length": 606,
-     "name": "sub_0000000140C3E780"
+     "name": "MISSMODE_SrvHit05_CreateRadialSubmissiles"
     },
     {
      "va": "0x0000000140C3E9F0",
@@ -69326,12 +69321,12 @@
     {
      "va": "0x0000000140C460E0",
      "length": 112,
-     "name": "sub_0000000140C460E0"
+     "name": "MISSMODE_IsUnitTypeValidForMissileMode"
     },
     {
      "va": "0x0000000140C46160",
      "length": 214,
-     "name": "sub_0000000140C46160"
+     "name": "MISSMODE_GetPierceFlags"
     },
     {
      "va": "0x0000000140C46240",
@@ -69523,7 +69518,7 @@
     {
      "va": "0x0000000140DDB8E0",
      "length": 3754,
-     "name": "sub_0000000140DDB8E0"
+     "name": "MISSILES_CreateMissileFromParams"
     },
     {
      "va": "0x0000000140DDC790",
@@ -69553,7 +69548,7 @@
     {
      "va": "0x0000000140DDCFA0",
      "length": 202,
-     "name": "sub_0000000140DDCFA0"
+     "name": "MISSILES_ApplyMissileDamage"
     },
     {
      "va": "0x0000000140DDD070",
@@ -69660,12 +69655,12 @@
     {
      "va": "0x0000000140E04420",
      "length": 445,
-     "name": "sub_0000000140E04420"
+     "name": "MONSTER_ResetMonsterModesInLevel"
     },
     {
      "va": "0x0000000140E045F0",
      "length": 511,
-     "name": "sub_0000000140E045F0"
+     "name": "MONSTERAI_CreateAndEquipItem"
     },
     {
      "va": "0x0000000140E04800",
@@ -69695,7 +69690,7 @@
     {
      "va": "0x0000000140E05920",
      "length": 62,
-     "name": "sub_0000000140E05920"
+     "name": "MONSTER_GetExperienceBonus"
     },
     {
      "va": "0x0000000140E06420",
@@ -69712,7 +69707,7 @@
     {
      "va": "0x0000000140E068B0",
      "length": 1484,
-     "name": "sub_0000000140E068B0"
+     "name": "MONSTERAI_AssignHireling"
     },
     {
      "va": "0x0000000140E06E90",
@@ -69722,7 +69717,7 @@
     {
      "va": "0x0000000140E07820",
      "length": 945,
-     "name": "sub_0000000140E07820"
+     "name": "MONSTERAI_SendMercStats"
     },
     {
      "va": "0x0000000140E07BE0",
@@ -69737,7 +69732,7 @@
     {
      "va": "0x0000000140E07DF0",
      "length": 642,
-     "name": "sub_0000000140E07DF0"
+     "name": "MONSTERAI_CloseNpcInteractions"
     },
     {
      "va": "0x0000000140E08080",
@@ -69796,7 +69791,7 @@
     {
      "va": "0x0000000140C16DB0",
      "length": 388,
-     "name": "sub_0000000140C16DB0"
+     "name": "MONSTERMODE_GetModeChangeInfo"
     },
     {
      "va": "0x0000000140C16F40",
@@ -69841,7 +69836,7 @@
     {
      "va": "0x0000000140C17DE0",
      "length": 442,
-     "name": "sub_0000000140C17DE0"
+     "name": "MONSTERMODE_TryDropTreasure"
     },
     {
      "va": "0x0000000140C17FA0",
@@ -70051,7 +70046,7 @@
     {
      "va": "0x0000000140C1B690",
      "length": 81,
-     "name": "sub_0000000140C1B690"
+     "name": "MONSTERMODE_StartSequence"
     },
     {
      "va": "0x0000000140C1B6F0",
@@ -70081,7 +70076,7 @@
     {
      "va": "0x0000000140C1BF50",
      "length": 39,
-     "name": "sub_0000000140C1BF50"
+     "name": "MONSTERMODE_EventClearTargetOverride"
     },
     {
      "va": "0x0000000140C1BF80",
@@ -70172,7 +70167,7 @@
     {
      "va": "0x0000000140D8A250",
      "length": 104,
-     "name": "sub_0000000140D8A250"
+     "name": "MONSTERREGION_UndoMonsterKill"
     },
     {
      "va": "0x0000000140D8A2C0",
@@ -70423,17 +70418,17 @@
     {
      "va": "0x0000000140CA9D20",
      "length": 265,
-     "name": "sub_0000000140CA9D20"
+     "name": "D2GAME_BOSSES_AssignUMod"
     },
     {
      "va": "0x0000000140CA9E30",
      "length": 59,
-     "name": "sub_0000000140CA9E30"
+     "name": "MONSTERUNIQUE_ExecuteUModSuccessfulHitCallbacks"
     },
     {
      "va": "0x0000000140CA9E80",
      "length": 59,
-     "name": "sub_0000000140CA9E80"
+     "name": "MONSTERUNIQUE_ExecuteUModDamagedCallbacks"
     },
     {
      "va": "0x0000000140CA9ED0",
@@ -70498,12 +70493,12 @@
     {
      "va": "0x0000000140CAAF10",
      "length": 56,
-     "name": "sub_0000000140CAAF10"
+     "name": "MONSTERUNIQUE_ExecuteUModModeStartCallbacks"
     },
     {
      "va": "0x0000000140CAAF50",
      "length": 59,
-     "name": "sub_0000000140CAAF50"
+     "name": "MONSTERUNIQUE_ExecuteUModModeChangeCallbacks"
     },
     {
      "va": "0x0000000140CAAFA0",
@@ -70768,7 +70763,7 @@
     {
      "va": "0x0000000140CB0EA0",
      "length": 988,
-     "name": "sub_0000000140CB0EA0"
+     "name": "MONSTERUNIQUE_CastCorpseExplode2"
     },
     {
      "va": "0x0000000140CB1290",
@@ -70803,12 +70798,12 @@
     {
      "va": "0x0000000140CB1900",
      "length": 126,
-     "name": "sub_0000000140CB1900"
+     "name": "MONSTERUNIQUE_MinionCallback_KillMinion"
     },
     {
      "va": "0x0000000140CB1990",
      "length": 316,
-     "name": "sub_0000000140CB1990"
+     "name": "MONSTERUNIQUE_KillMinions"
     },
     {
      "va": "0x0000000140CB1AE0",
@@ -71147,7 +71142,7 @@
     {
      "va": "0x0000000140E81E00",
      "length": 1083,
-     "name": "sub_0000000140E81E00"
+     "name": "OBJMODE_DropFromChestTCWithQuality"
     },
     {
      "va": "0x0000000140E823E0",
@@ -71197,12 +71192,12 @@
     {
      "va": "0x0000000140E82D80",
      "length": 85,
-     "name": "sub_0000000140E82D80"
+     "name": "OBJMODE_ResetShrine"
     },
     {
      "va": "0x0000000140E82DE0",
      "length": 204,
-     "name": "sub_0000000140E82DE0"
+     "name": "OBJMODE_RegenerateWell"
     },
     {
      "va": "0x0000000140E82EC0",
@@ -71422,7 +71417,7 @@
     {
      "va": "0x0000000140E88510",
      "length": 144,
-     "name": "sub_0000000140E88510"
+     "name": "OBJMODE_ApplyShrineCurse"
     },
     {
      "va": "0x0000000140E885B0",
@@ -71432,7 +71427,7 @@
     {
      "va": "0x0000000140E88650",
      "length": 141,
-     "name": "sub_0000000140E88650"
+     "name": "D2GAME_SHRINES_FillMana"
     },
     {
      "va": "0x0000000140E886F0",
@@ -71502,12 +71497,12 @@
     {
      "va": "0x0000000140E89F70",
      "length": 292,
-     "name": "sub_0000000140E89F70"
+     "name": "D2GAME_SHRINES_CombatBoost"
     },
     {
      "va": "0x0000000140E8A0A0",
      "length": 388,
-     "name": "sub_0000000140E8A0A0"
+     "name": "D2GAME_SHRINES_Stamina"
     },
     {
      "va": "0x0000000140E8A230",
@@ -71624,7 +71619,7 @@
     {
      "va": "0x0000000140D8FA10",
      "length": 29,
-     "name": "sub_0000000140D8FA10"
+     "name": "OBJECTS_GetRegenerateMax"
     },
     {
      "va": "0x0000000140D8FA40",
@@ -71699,7 +71694,7 @@
     {
      "va": "0x0000000140D91B50",
      "length": 513,
-     "name": "sub_0000000140D91B50"
+     "name": "OBJECTS_InitFunction01_Shrine"
     },
     {
      "va": "0x0000000140D91D60",
@@ -71754,17 +71749,17 @@
     {
      "va": "0x0000000140D928B0",
      "length": 33,
-     "name": "sub_0000000140D928B0"
+     "name": "OBJECTS_InitFunction08_Torch"
     },
     {
      "va": "0x0000000140D92910",
      "length": 33,
-     "name": "sub_0000000140D92910"
+     "name": "OBJECTS_SetOperatingMode"
     },
     {
      "va": "0x0000000140D92950",
      "length": 72,
-     "name": "sub_0000000140D92950"
+     "name": "OBJECTS_InitFunction34_HellBrazierFire"
     },
     {
      "va": "0x0000000140D929A0",
@@ -71936,7 +71931,7 @@
     {
      "va": "0x0000000140D99D20",
      "length": 39,
-     "name": "sub_0000000140D99D20"
+     "name": "OBJRGN_GetObjectControlFromGame"
     },
     {
      "va": "0x0000000140D99D50",
@@ -72100,7 +72095,7 @@
     {
      "va": "0x0000000140BE14F0",
      "length": 269,
-     "name": "sub_0000000140BE14F0"
+     "name": "PLAYER_Create"
     },
     {
      "va": "0x0000000140BE1610",
@@ -72220,7 +72215,7 @@
     {
      "va": "0x0000000140BE2AE0",
      "length": 618,
-     "name": "sub_0000000140BE2AE0"
+     "name": "PLAYER_ApplyWeaponStatsForSkill"
     },
     {
      "va": "0x0000000140BE2D50",
@@ -72432,7 +72427,7 @@
     {
      "va": "0x0000000140D78B10",
      "length": 437,
-     "name": "sub_0000000140D78B10"
+     "name": "PLAYERPETS_KillPet"
     },
     {
      "va": "0x0000000140D78CD0",
@@ -72457,7 +72452,7 @@
     {
      "va": "0x0000000140D79100",
      "length": 960,
-     "name": "sub_0000000140D79100"
+     "name": "PLAYERPETS_ClearPetList"
     },
     {
      "va": "0x0000000140D794D0",
@@ -72517,7 +72512,7 @@
     {
      "va": "0x0000000140D7A690",
      "length": 482,
-     "name": "sub_0000000140D7A690"
+     "name": "PLAYERPETS_RelocatePet"
     },
     {
      "va": "0x0000000140D7A880",
@@ -72776,11 +72771,6 @@
      "name": "sub_0000000140BE7C70"
     },
     {
-     "va": "0x0000000140BE7D00",
-     "length": 149,
-     "name": "sub_0000000140BE7D00"
-    },
-    {
      "va": "0x0000000140BE7DA0",
      "length": 536,
      "name": "sub_0000000140BE7DA0"
@@ -72788,7 +72778,7 @@
     {
      "va": "0x0000000140BE7FC0",
      "length": 66,
-     "name": "sub_0000000140BE7FC0"
+     "name": "PLRMODE_IsEndAnimDue"
     },
     {
      "va": "0x0000000140BE8010",
@@ -72808,7 +72798,7 @@
     {
      "va": "0x0000000140BE8840",
      "length": 26,
-     "name": "sub_0000000140BE8840"
+     "name": "PLRMODE_ModeCheck_Death"
     },
     {
      "va": "0x0000000140BE8880",
@@ -72853,7 +72843,7 @@
     {
      "va": "0x0000000140BE9480",
      "length": 155,
-     "name": "sub_0000000140BE9480"
+     "name": "PLRMODE_IsOtherPlayerOrMinion"
     },
     {
      "va": "0x0000000140BE9530",
@@ -73045,7 +73035,7 @@
     {
      "va": "0x0000000140CCB940",
      "length": 161,
-     "name": "sub_0000000140CCB940"
+     "name": "PLRMSG_SendUnitBaseStats"
     },
     {
      "va": "0x0000000140CCB9F0",
@@ -73110,7 +73100,7 @@
     {
      "va": "0x0000000140CCC050",
      "length": 147,
-     "name": "sub_0000000140CCC050"
+     "name": "PLRMSG_CheckSameAct"
     },
     {
      "va": "0x0000000140CCC0F0",
@@ -77539,7 +77529,7 @@
     {
      "va": "0x0000000140BD0A40",
      "length": 820,
-     "name": "sub_0000000140BD0A40"
+     "name": "PLRSAVE_CreateAndPlaceLegacyCorpseItem"
     },
     {
      "va": "0x0000000140BD0D80",
@@ -77639,7 +77629,7 @@
     {
      "va": "0x0000000140BD45B0",
      "length": 485,
-     "name": "sub_0000000140BD45B0"
+     "name": "PLRSAVE_ReadLegacyQuests"
     },
     {
      "va": "0x0000000140BD47A0",
@@ -77831,7 +77821,7 @@
     {
      "va": "0x0000000140DC8960",
      "length": 496,
-     "name": "sub_0000000140DC8960"
+     "name": "PLRSAVE2_GetItemIndex"
     },
     {
      "va": "0x0000000140DC8B60",
@@ -77886,7 +77876,7 @@
     {
      "va": "0x0000000140DCA8C0",
      "length": 503,
-     "name": "sub_0000000140DCA8C0"
+     "name": "PLRSAVE2_WriteCorpsesSection"
     },
     {
      "va": "0x0000000140DCAAC0",
@@ -78111,7 +78101,7 @@
     {
      "va": "0x0000000140DD15C0",
      "length": 443,
-     "name": "sub_0000000140DD15C0"
+     "name": "PLRSAVE2_GetItemGUIDFromIndex"
     },
     {
      "va": "0x0000000140DD1790",
@@ -78248,7 +78238,7 @@
     {
      "va": "0x0000000140DB53D0",
      "length": 109,
-     "name": "sub_0000000140DB53D0"
+     "name": "PLRTRADE_CountCubeItems"
     },
     {
      "va": "0x0000000140DB5450",
@@ -78258,12 +78248,12 @@
     {
      "va": "0x0000000140DB6A40",
      "length": 213,
-     "name": "sub_0000000140DB6A40"
+     "name": "PLRTRADE_CheckCubeInputs"
     },
     {
      "va": "0x0000000140DB6B20",
      "length": 600,
-     "name": "sub_0000000140DB6B20"
+     "name": "PLRTRADE_RollRandomItemClassOfSameType"
     },
     {
      "va": "0x0000000140DB6D80",
@@ -78593,7 +78583,7 @@
     {
      "va": "0x0000000140DC3960",
      "length": 123,
-     "name": "sub_0000000140DC3960"
+     "name": "PLRTRADE_IterateCallback_SendInventoryReset"
     },
     {
      "va": "0x0000000140DC3A40",
@@ -78685,7 +78675,7 @@
     {
      "va": "0x0000000140D9B9B0",
      "length": 154,
-     "name": "sub_0000000140D9B9B0"
+     "name": "QUESTS_SetGoldenBirdSpawn"
     },
     {
      "va": "0x0000000140D9BA50",
@@ -78885,7 +78875,7 @@
     {
      "va": "0x0000000140D9F560",
      "length": 246,
-     "name": "sub_0000000140D9F560"
+     "name": "QUESTS_InitScrollTextChain"
     },
     {
      "va": "0x0000000140D9F660",
@@ -78920,7 +78910,7 @@
     {
      "va": "0x0000000140D9FF00",
      "length": 1068,
-     "name": "sub_0000000140D9FF00"
+     "name": "QUESTS_CreateItem"
     },
     {
      "va": "0x0000000140DA0340",
@@ -78975,7 +78965,7 @@
     {
      "va": "0x0000000140DA0AC0",
      "length": 85,
-     "name": "sub_0000000140DA0AC0"
+     "name": "QUESTS_CheckPlayerGUID"
     },
     {
      "va": "0x0000000140DA0B20",
@@ -78985,12 +78975,12 @@
     {
      "va": "0x0000000140DA0B80",
      "length": 178,
-     "name": "sub_0000000140DA0B80"
+     "name": "QUESTS_RemovePlayerGUID"
     },
     {
      "va": "0x0000000140DA0C40",
      "length": 762,
-     "name": "sub_0000000140DA0C40"
+     "name": "QUESTS_GetFreePosition"
     },
     {
      "va": "0x0000000140DA0F40",
@@ -79005,7 +78995,7 @@
     {
      "va": "0x0000000140DA1040",
      "length": 99,
-     "name": "sub_0000000140DA1040"
+     "name": "QUESTS_GetGlobalSeed"
     },
     {
      "va": "0x0000000140DA10B0",
@@ -79137,7 +79127,7 @@
     {
      "va": "0x0000000140EB32D0",
      "length": 525,
-     "name": "sub_0000000140EB32D0"
+     "name": "QUESTSFX_SpawnCompellingOrbMissile"
     },
     {
      "va": "0x0000000140EB34F0",
@@ -79167,7 +79157,7 @@
     {
      "va": "0x0000000140EB38F0",
      "length": 892,
-     "name": "sub_0000000140EB38F0"
+     "name": "QUESTSFX_MainHandler"
     }
    ]
   },
@@ -79295,7 +79285,7 @@
     {
      "va": "0x0000000140F16370",
      "length": 75,
-     "name": "sub_0000000140F16370"
+     "name": "ACT1Q2_Callback10_PlayerLeavesGame"
     },
     {
      "va": "0x0000000140F163D0",
@@ -79335,7 +79325,7 @@
     {
      "va": "0x0000000140F16BC0",
      "length": 161,
-     "name": "sub_0000000140F16BC0"
+     "name": "ACT1Q2_ActiveFilterCallback"
     },
     {
      "va": "0x0000000140F16C70",
@@ -79387,7 +79377,7 @@
     {
      "va": "0x0000000140F17690",
      "length": 340,
-     "name": "sub_0000000140F17690"
+     "name": "ACT1Q3_Callback03_ChangedLevel"
     },
     {
      "va": "0x0000000140F177F0",
@@ -79397,7 +79387,7 @@
     {
      "va": "0x0000000140F17910",
      "length": 168,
-     "name": "sub_0000000140F17910"
+     "name": "ACT1Q3_Callback04_ItemPickedUp"
     },
     {
      "va": "0x0000000140F179C0",
@@ -79412,7 +79402,7 @@
     {
      "va": "0x0000000140F17B50",
      "length": 181,
-     "name": "sub_0000000140F17B50"
+     "name": "ACT1Q3_Callback09_PlayerDroppedWithQuestItem"
     },
     {
      "va": "0x0000000140F17C10",
@@ -79554,7 +79544,7 @@
     {
      "va": "0x0000000140F13680",
      "length": 95,
-     "name": "sub_0000000140F13680"
+     "name": "ACT1Q4_RemovePlayerGUID"
     },
     {
      "va": "0x0000000140F136F0",
@@ -80048,7 +80038,7 @@
     {
      "va": "0x0000000140E9F7C0",
      "length": 221,
-     "name": "sub_0000000140E9F7C0"
+     "name": "ACT2Q2_UnitIterate_DetermineHoradricScrollDropCount"
     },
     {
      "va": "0x0000000140EA6080",
@@ -80100,7 +80090,7 @@
     {
      "va": "0x0000000140EA7690",
      "length": 230,
-     "name": "sub_0000000140EA7690"
+     "name": "ACT2Q3_ApplyDarkness"
     },
     {
      "va": "0x0000000140EA7780",
@@ -80242,7 +80232,7 @@
     {
      "va": "0x0000000140EA9660",
      "length": 160,
-     "name": "sub_0000000140EA9660"
+     "name": "ACT2Q4_OpenPalace"
     },
     {
      "va": "0x0000000140EA9710",
@@ -80257,7 +80247,7 @@
     {
      "va": "0x0000000140EA9CE0",
      "length": 120,
-     "name": "sub_0000000140EA9CE0"
+     "name": "ACT2Q4_UnitIterate_SetCompletionFlag"
     },
     {
      "va": "0x0000000140EA9D60",
@@ -80272,7 +80262,7 @@
     {
      "va": "0x0000000140EA9FE0",
      "length": 79,
-     "name": "sub_0000000140EA9FE0"
+     "name": "ACT2Q4_RunSeqFilter"
     },
     {
      "va": "0x0000000140EAA040",
@@ -80287,7 +80277,7 @@
     {
      "va": "0x0000000140EAA300",
      "length": 166,
-     "name": "sub_0000000140EAA300"
+     "name": "ACT2Q4_IsGuardMoving"
     },
     {
      "va": "0x0000000140EAA3B0",
@@ -80530,7 +80520,7 @@
     {
      "va": "0x0000000140EAE1D0",
      "length": 219,
-     "name": "sub_0000000140EAE1D0"
+     "name": "ACT2Q8_Callback00_NpcActivate"
     }
    ]
   },
@@ -80787,7 +80777,7 @@
     {
      "va": "0x0000000140F33B70",
      "length": 98,
-     "name": "sub_0000000140F33B70"
+     "name": "ACT3Q4_CheckGoldenBirdBoss"
     },
     {
      "va": "0x0000000140F39BA0",
@@ -81082,12 +81072,12 @@
     {
      "va": "0x0000000140F28B90",
      "length": 502,
-     "name": "sub_0000000140F28B90"
+     "name": "ACT4Q1_SpawnIzualGhost"
     },
     {
      "va": "0x0000000140F28D90",
      "length": 490,
-     "name": "sub_0000000140F28D90"
+     "name": "ACT4Q1_UnitIterate_SetRewardPending"
     },
     {
      "va": "0x0000000140F28F80",
@@ -81179,7 +81169,7 @@
     {
      "va": "0x0000000140F2A310",
      "length": 710,
-     "name": "sub_0000000140F2A310"
+     "name": "ACT4Q2_SpawnDiablo"
     },
     {
      "va": "0x0000000140F2A5E0",
@@ -81219,7 +81209,7 @@
     {
      "va": "0x0000000140F2ABC0",
      "length": 131,
-     "name": "sub_0000000140F2ABC0"
+     "name": "ACT4Q2_Callback14_PlayerJoinedGame"
     },
     {
      "va": "0x0000000140F2AC50",
@@ -81454,7 +81444,7 @@
     {
      "va": "0x0000000140E101D0",
      "length": 499,
-     "name": "sub_0000000140E101D0"
+     "name": "ACT5Q2_Callback00_NpcActivate"
     },
     {
      "va": "0x0000000140E103D0",
@@ -81479,7 +81469,7 @@
     {
      "va": "0x0000000140E10730",
      "length": 133,
-     "name": "sub_0000000140E10730"
+     "name": "ACT5Q2_GetWussieGroupIndex"
     },
     {
      "va": "0x0000000140E107C0",
@@ -82004,7 +81994,7 @@
     {
      "va": "0x0000000140E35E90",
      "length": 823,
-     "name": "sub_0000000140E35E90"
+     "name": "SKILLS_SrvDo064_Sacrifice"
     },
     {
      "va": "0x0000000140E361D0",
@@ -82107,6 +82097,11 @@
      "name": "sub_0000000140E3B570"
     },
     {
+     "va": "0x0000000140E3B5D0",
+     "length": 126,
+     "name": "SKILLS_GetSequenceEventFrame"
+    },
+    {
      "va": "0x0000000140E3B660",
      "length": 376,
      "name": "sub_0000000140E3B660"
@@ -82119,7 +82114,7 @@
     {
      "va": "0x0000000140E3BB00",
      "length": 306,
-     "name": "sub_0000000140E3BB00"
+     "name": "SKILLS_CanConvertTarget"
     },
     {
      "va": "0x0000000140E3BC40",
@@ -82146,7 +82141,7 @@
     {
      "va": "0x0000000140E25570",
      "length": 820,
-     "name": "sub_0000000140E25570"
+     "name": "SKILLS_SrvSt08_Strafe"
     },
     {
      "va": "0x0000000140E258B0",
@@ -82238,7 +82233,7 @@
     {
      "va": "0x0000000140E47680",
      "length": 814,
-     "name": "sub_0000000140E47680"
+     "name": "SKILLS_EquipMonsterFromTable"
     },
     {
      "va": "0x0000000140E479C0",
@@ -82253,7 +82248,7 @@
     {
      "va": "0x0000000140E47DC0",
      "length": 692,
-     "name": "sub_0000000140E47DC0"
+     "name": "SKILLS_GetProgressiveSkillMissileId"
     },
     {
      "va": "0x0000000140E48080",
@@ -82268,17 +82263,17 @@
     {
      "va": "0x0000000140E48170",
      "length": 1022,
-     "name": "sub_0000000140E48170"
+     "name": "SKILLS_SrvDo033_PsychicHammer"
     },
     {
      "va": "0x0000000140E48580",
      "length": 960,
-     "name": "sub_0000000140E48580"
+     "name": "SKILLS_SrvDo034_TigerStrike_CobraStrike_RoyalStrike"
     },
     {
      "va": "0x0000000140E48950",
      "length": 438,
-     "name": "sub_0000000140E48950"
+     "name": "SKILLS_SrvDo035_FistsOfFire_ClawsOfThunder_BladesOfIce"
     },
     {
      "va": "0x0000000140E48B10",
@@ -82408,12 +82403,12 @@
     {
      "va": "0x0000000140E4CEF0",
      "length": 460,
-     "name": "sub_0000000140E4CEF0"
+     "name": "SKILLS_ApplyProgressiveLeechAndElementalDamage"
     },
     {
      "va": "0x0000000140E4D0D0",
      "length": 2332,
-     "name": "sub_0000000140E4D0D0"
+     "name": "SKILLS_ReleaseProgressiveCharges"
     },
     {
      "va": "0x0000000140E4DA40",
@@ -82685,7 +82680,7 @@
     {
      "va": "0x0000000140E42770",
      "length": 817,
-     "name": "sub_0000000140E42770"
+     "name": "SKILLS_RollFrenzyDamage"
     },
     {
      "va": "0x0000000140E42AB0",
@@ -82705,12 +82700,12 @@
     {
      "va": "0x0000000140E42EE0",
      "length": 1052,
-     "name": "sub_0000000140E42EE0"
+     "name": "SKILLS_ApplyFrenzyStats"
     },
     {
      "va": "0x0000000140E43310",
      "length": 146,
-     "name": "sub_0000000140E43310"
+     "name": "SKILLS_CurseStateCallback_Whirlwind"
     },
     {
      "va": "0x0000000140E433B0",
@@ -82730,22 +82725,22 @@
     {
      "va": "0x0000000140E438D0",
      "length": 683,
-     "name": "sub_0000000140E438D0"
+     "name": "SKILLS_RemoveWhirlwindStats"
     },
     {
      "va": "0x0000000140E43B90",
      "length": 1224,
-     "name": "sub_0000000140E43B90"
+     "name": "SKILLS_FindLeapTargetPosition"
     },
     {
      "va": "0x0000000140E44060",
      "length": 221,
-     "name": "sub_0000000140E44060"
+     "name": "SKILLS_StartMonsterLeapAttack"
     },
     {
      "va": "0x0000000140E44150",
      "length": 198,
-     "name": "sub_0000000140E44150"
+     "name": "SKILLS_CanLeapToPosition"
     },
     {
      "va": "0x0000000140E44220",
@@ -82755,17 +82750,17 @@
     {
      "va": "0x0000000140E44280",
      "length": 451,
-     "name": "sub_0000000140E44280"
+     "name": "SKILLS_ApplySandLeaperKnockback"
     },
     {
      "va": "0x0000000140E44450",
      "length": 1123,
-     "name": "sub_0000000140E44450"
+     "name": "SKILLS_Leap"
     },
     {
      "va": "0x0000000140E448C0",
      "length": 353,
-     "name": "sub_0000000140E448C0"
+     "name": "SKILLS_FindLeapAttackTarget"
     },
     {
      "va": "0x0000000140E44A30",
@@ -82780,7 +82775,7 @@
     {
      "va": "0x0000000140E44E90",
      "length": 1063,
-     "name": "sub_0000000140E44E90"
+     "name": "SKILLS_ApplyLeapAttackDamage"
     }
    ]
   },
@@ -83515,7 +83510,7 @@
     {
      "va": "0x0000000140E5E130",
      "length": 784,
-     "name": "sub_0000000140E5E130"
+     "name": "SKILLS_SrvDo091_Nest_EvilHutSpawner"
     },
     {
      "va": "0x0000000140E5E450",
@@ -83565,7 +83560,7 @@
     {
      "va": "0x0000000140E5F450",
      "length": 703,
-     "name": "sub_0000000140E5F450"
+     "name": "SKILLS_SrvDo096_ZakarumHeal_Bestow"
     },
     {
      "va": "0x0000000140E5F720",
@@ -83625,12 +83620,12 @@
     {
      "va": "0x0000000140E61560",
      "length": 356,
-     "name": "sub_0000000140E61560"
+     "name": "SKILLS_SrvDo106_ArcaneTower"
     },
     {
      "va": "0x0000000140E616D0",
      "length": 570,
-     "name": "sub_0000000140E616D0"
+     "name": "SKILLS_SrvSt55_Mosquito"
     },
     {
      "va": "0x0000000140E61910",
@@ -83680,12 +83675,12 @@
     {
      "va": "0x0000000140E634A0",
      "length": 624,
-     "name": "sub_0000000140E634A0"
+     "name": "SKILLS_UpdateInfernoAnimationParameters"
     },
     {
      "va": "0x0000000140E63720",
      "length": 217,
-     "name": "sub_0000000140E63720"
+     "name": "SKILLS_ScheduleInfernoEndAnim"
     },
     {
      "va": "0x0000000140E63800",
@@ -83717,17 +83712,17 @@
     {
      "va": "0x0000000140E2A610",
      "length": 2488,
-     "name": "sub_0000000140E2A610"
+     "name": "D2GAME_SetSummonPassiveStats"
     },
     {
      "va": "0x0000000140E2AFD0",
      "length": 363,
-     "name": "sub_0000000140E2AFD0"
+     "name": "SKILLS_SetSummonResistance"
     },
     {
      "va": "0x0000000140E2B150",
      "length": 723,
-     "name": "sub_0000000140E2B150"
+     "name": "D2GAME_SKILLS_SetSummonBaseStats"
     },
     {
      "va": "0x0000000140E2B430",
@@ -84024,12 +84019,12 @@
     {
      "va": "0x0000000140E20250",
      "length": 445,
-     "name": "sub_0000000140E20250"
+     "name": "SKILLS_SrvDo026_ChainLightning"
     },
     {
      "va": "0x0000000140E20420",
      "length": 606,
-     "name": "sub_0000000140E20420"
+     "name": "SKILLS_SrvDo151_CreateMissileAtTargetOffset"
     },
     {
      "va": "0x0000000140E20690",
@@ -84039,7 +84034,7 @@
     {
      "va": "0x0000000140E207A0",
      "length": 358,
-     "name": "sub_0000000140E207A0"
+     "name": "SKILLS_SrvDo028_Meteor_Blizzard_Eruption_BaalTaunt_Catapult"
     },
     {
      "va": "0x0000000140E20910",
@@ -84109,7 +84104,7 @@
     {
      "va": "0x0000000140E22FA0",
      "length": 204,
-     "name": "sub_0000000140E22FA0"
+     "name": "SKILLS_CreateThunderStormBolt"
     }
    ]
   },
@@ -84433,7 +84428,7 @@
     {
      "va": "0x0000000140BEF0B0",
      "length": 871,
-     "name": "sub_0000000140BEF0B0"
+     "name": "D2GAME_AssignSkill"
     },
     {
      "va": "0x0000000140BEF420",
@@ -84448,12 +84443,12 @@
     {
      "va": "0x0000000140BEF6F0",
      "length": 960,
-     "name": "sub_0000000140BEF6F0"
+     "name": "SKILLS_StartUsedSkill"
     },
     {
      "va": "0x0000000140BEFAC0",
      "length": 198,
-     "name": "sub_0000000140BEFAC0"
+     "name": "SKILLS_ExecuteUsedSkill"
     },
     {
      "va": "0x0000000140BEFB90",
@@ -84483,7 +84478,7 @@
     {
      "va": "0x0000000140BF07A0",
      "length": 1431,
-     "name": "sub_0000000140BF07A0"
+     "name": "SKILLS_ApplyStateEffect"
     },
     {
      "va": "0x0000000140BF0D40",
@@ -84493,17 +84488,17 @@
     {
      "va": "0x0000000140BF0E50",
      "length": 639,
-     "name": "sub_0000000140BF0E50"
+     "name": "SKILLS_CreateMissileAtOffset"
     },
     {
      "va": "0x0000000140BF10E0",
      "length": 344,
-     "name": "sub_0000000140BF10E0"
+     "name": "D2GAME_CreateMissile"
     },
     {
      "va": "0x0000000140BF1240",
      "length": 398,
-     "name": "sub_0000000140BF1240"
+     "name": "SKILLS_CreateMissileFromOrigin"
     },
     {
      "va": "0x0000000140BF13E0",
@@ -84538,12 +84533,12 @@
     {
      "va": "0x0000000140BF1EA0",
      "length": 221,
-     "name": "sub_0000000140BF1EA0"
+     "name": "D2GAME_RollPhysicalDamage"
     },
     {
      "va": "0x0000000140BF1F90",
      "length": 350,
-     "name": "sub_0000000140BF1F90"
+     "name": "D2GAME_RollElementalDamage"
     },
     {
      "va": "0x0000000140BF2100",
@@ -84623,7 +84618,7 @@
     {
      "va": "0x0000000140BF3790",
      "length": 284,
-     "name": "sub_0000000140BF3790"
+     "name": "SKILLS_FindNextAuraTarget"
     },
     {
      "va": "0x0000000140BF38C0",
@@ -84688,7 +84683,7 @@
     {
      "va": "0x0000000140BF45A0",
      "length": 493,
-     "name": "sub_0000000140BF45A0"
+     "name": "SKILLS_FindCorpseNearTarget"
     },
     {
      "va": "0x0000000140BF47A0",
@@ -84758,12 +84753,12 @@
     {
      "va": "0x0000000140BF59E0",
      "length": 2504,
-     "name": "sub_0000000140BF59E0"
+     "name": "SKILLS_ExecuteSkill"
     },
     {
      "va": "0x0000000140BF63B0",
      "length": 208,
-     "name": "sub_0000000140BF63B0"
+     "name": "SKILLS_IsActiveSkill"
     },
     {
      "va": "0x0000000140BF6490",
@@ -84773,7 +84768,7 @@
     {
      "va": "0x0000000140BF6530",
      "length": 377,
-     "name": "sub_0000000140BF6530"
+     "name": "SKILLS_HasManaOrChargesForUsedSkill"
     },
     {
      "va": "0x0000000140BF66B0",
@@ -84843,7 +84838,7 @@
     {
      "va": "0x0000000140BF7980",
      "length": 820,
-     "name": "sub_0000000140BF7980"
+     "name": "SKILLS_AddElementalDamage"
     },
     {
      "va": "0x0000000140BF7CC0",
@@ -84903,7 +84898,7 @@
     {
      "va": "0x0000000140BF8DB0",
      "length": 2000,
-     "name": "sub_0000000140BF8DB0"
+     "name": "SKILLS_CheckAuraTarget"
     },
     {
      "va": "0x0000000140BF96A0",
@@ -85215,12 +85210,12 @@
     {
      "va": "0x0000000140D86CF0",
      "length": 453,
-     "name": "sub_0000000140D86CF0"
+     "name": "PARTY_LeaveParty"
     },
     {
      "va": "0x0000000140D86EC0",
      "length": 114,
-     "name": "sub_0000000140D86EC0"
+     "name": "PARTY_GetPartyMemberCount"
     },
     {
      "va": "0x0000000140D86F40",
@@ -85270,7 +85265,7 @@
     {
      "va": "0x0000000140D87990",
      "length": 156,
-     "name": "sub_0000000140D87990"
+     "name": "PARTY_FindParty"
     },
     {
      "va": "0x0000000140D87A40",
@@ -85307,7 +85302,7 @@
     {
      "va": "0x0000000140D88C10",
      "length": 241,
-     "name": "sub_0000000140D88C10"
+     "name": "PLAYERLIST_IterateCallback_FreePlayerList"
     },
     {
      "va": "0x0000000140D88D10",
@@ -85394,7 +85389,7 @@
     {
      "va": "0x0000000140C9A590",
      "length": 964,
-     "name": "sub_0000000140C9A590"
+     "name": "SUNIT_SynchronizeRoomClients"
     },
     {
      "va": "0x0000000140C9A960",
@@ -85414,12 +85409,12 @@
     {
      "va": "0x0000000140C9B210",
      "length": 175,
-     "name": "sub_0000000140C9B210"
+     "name": "SUNIT_UpdateUnitPath"
     },
     {
      "va": "0x0000000140C9B2D0",
      "length": 114,
-     "name": "sub_0000000140C9B2D0"
+     "name": "SUNIT_SetCombatMode"
     },
     {
      "va": "0x0000000140C9B350",
@@ -85479,7 +85474,7 @@
     {
      "va": "0x0000000140C9BF50",
      "length": 77,
-     "name": "sub_0000000140C9BF50"
+     "name": "SUNIT_ResetRecurringModeChangeEvent"
     },
     {
      "va": "0x0000000140C9BFB0",
@@ -85579,7 +85574,7 @@
     {
      "va": "0x0000000140C9DA60",
      "length": 233,
-     "name": "sub_0000000140C9DA60"
+     "name": "SUNIT_CanPetBeTargetedBySkill"
     },
     {
      "va": "0x0000000140C9DB50",
@@ -85619,7 +85614,7 @@
     {
      "va": "0x0000000140C9E540",
      "length": 551,
-     "name": "sub_0000000140C9E540"
+     "name": "SUNIT_SetAlignment"
     },
     {
      "va": "0x0000000140C9E770",
@@ -85726,12 +85721,12 @@
     {
      "va": "0x0000000140C1E060",
      "length": 1373,
-     "name": "sub_0000000140C1E060"
+     "name": "SUNITDMG_IsHitSuccessful"
     },
     {
      "va": "0x0000000140C1E5D0",
      "length": 425,
-     "name": "sub_0000000140C1E5D0"
+     "name": "SUNITDMG_AllocCombat"
     },
     {
      "va": "0x0000000140C1E780",
@@ -85741,7 +85736,7 @@
     {
      "va": "0x0000000140C1EC00",
      "length": 704,
-     "name": "sub_0000000140C1EC00"
+     "name": "SUNITDMG_GetResultFlags"
     },
     {
      "va": "0x0000000140C1EED0",
@@ -85751,7 +85746,7 @@
     {
      "va": "0x0000000140C1F650",
      "length": 834,
-     "name": "sub_0000000140C1F650"
+     "name": "SUNITDMG_KillMonster"
     },
     {
      "va": "0x0000000140C1F9A0",
@@ -85766,27 +85761,27 @@
     {
      "va": "0x0000000140C21650",
      "length": 4296,
-     "name": "sub_0000000140C21650"
+     "name": "SUNITDMG_FillDamageValues"
     },
     {
      "va": "0x0000000140C22720",
      "length": 269,
-     "name": "sub_0000000140C22720"
+     "name": "SUNITDMG_GetDamageFromUnits"
     },
     {
      "va": "0x0000000140C22840",
      "length": 1076,
-     "name": "sub_0000000140C22840"
+     "name": "SUNITDMG_ApplyDamageBonuses"
     },
     {
      "va": "0x0000000140C22C80",
      "length": 289,
-     "name": "sub_0000000140C22C80"
+     "name": "SUNITDMG_FreeAttackerCombatList"
     },
     {
      "va": "0x0000000140C22DB0",
      "length": 317,
-     "name": "sub_0000000140C22DB0"
+     "name": "SUNITDMG_FreeAttackerDefenderCombatList"
     },
     {
      "va": "0x0000000140C22F00",
@@ -85801,7 +85796,7 @@
     {
      "va": "0x0000000140C231B0",
      "length": 880,
-     "name": "sub_0000000140C231B0"
+     "name": "SUNITDMG_SetMissileDamageFlagsForNearbyUnits"
     },
     {
      "va": "0x0000000140C23530",
@@ -85886,7 +85881,7 @@
     {
      "va": "0x0000000140C24290",
      "length": 246,
-     "name": "sub_0000000140C24290"
+     "name": "SUNITDMG_RollDamageValueInRange"
     },
     {
      "va": "0x0000000140C24390",
@@ -86046,7 +86041,7 @@
     {
      "va": "0x0000000140C27BF0",
      "length": 231,
-     "name": "sub_0000000140C27BF0"
+     "name": "SUNITDMG_OpenBarricadeObject"
     },
     {
      "va": "0x0000000140C27CE0",
@@ -86111,7 +86106,7 @@
     {
      "va": "0x0000000140C29270",
      "length": 309,
-     "name": "sub_0000000140C29270"
+     "name": "SUNITDMG_ComputeExperienceGain"
     },
     {
      "va": "0x0000000140C293B0",
@@ -86126,12 +86121,12 @@
     {
      "va": "0x0000000140C29730",
      "length": 611,
-     "name": "sub_0000000140C29730"
+     "name": "SUNITDMG_DistributePartyExperience"
     },
     {
      "va": "0x0000000140C299A0",
      "length": 264,
-     "name": "sub_0000000140C299A0"
+     "name": "SUNITDMG_GetExperienceOwner"
     },
     {
      "va": "0x0000000140C29AB0",
@@ -86213,7 +86208,7 @@
     {
      "va": "0x0000000140E760B0",
      "length": 348,
-     "name": "sub_0000000140E760B0"
+     "name": "SUNITEVENT_Unregister"
     },
     {
      "va": "0x0000000140E76220",
@@ -86255,7 +86250,7 @@
     {
      "va": "0x0000000140D82490",
      "length": 1873,
-     "name": "sub_0000000140D82490"
+     "name": "SUNITINACTIVE_CompressInactiveMonster"
     },
     {
      "va": "0x0000000140D82BF0",
@@ -86270,7 +86265,7 @@
     {
      "va": "0x0000000140D83020",
      "length": 277,
-     "name": "sub_0000000140D83020"
+     "name": "SUNITINACTIVE_DeleteInactiveMonsterNode"
     },
     {
      "va": "0x0000000140D83140",
@@ -86305,7 +86300,7 @@
     {
      "va": "0x0000000140D83910",
      "length": 1180,
-     "name": "sub_0000000140D83910"
+     "name": "SUNITINACTIVE_CompressInactiveUnit"
     },
     {
      "va": "0x0000000140D83DC0",
@@ -86372,7 +86367,7 @@
     {
      "va": "0x0000000140DED050",
      "length": 2886,
-     "name": "sub_0000000140DED050"
+     "name": "SUNITMSG_SendUnitToClient"
     },
     {
      "va": "0x0000000140DEDBA0",
@@ -86432,12 +86427,12 @@
     {
      "va": "0x0000000140DEE410",
      "length": 130,
-     "name": "sub_0000000140DEE410"
+     "name": "D2GAME_SUNITMSG_FreeUnitMessages"
     },
     {
      "va": "0x0000000140DEE4A0",
      "length": 1801,
-     "name": "sub_0000000140DEE4A0"
+     "name": "SUNITMSG_SendQueuedMessages"
     },
     {
      "va": "0x0000000140DEEBB0",
@@ -86477,7 +86472,7 @@
     {
      "va": "0x0000000140DF05E0",
      "length": 123,
-     "name": "sub_0000000140DF05E0"
+     "name": "SUNITMSG_AppendUnitMessage"
     },
     {
      "va": "0x0000000140DF1520",
@@ -86544,12 +86539,12 @@
     {
      "va": "0x0000000140DF7E30",
      "length": 1548,
-     "name": "sub_0000000140DF7E30"
+     "name": "D2GAME_NPC_AssignMercenary"
     },
     {
      "va": "0x0000000140DF8450",
      "length": 1088,
-     "name": "sub_0000000140DF8450"
+     "name": "D2GAME_MERCS_Create"
     },
     {
      "va": "0x0000000140DF88A0",
@@ -86559,7 +86554,7 @@
     {
      "va": "0x0000000140DF8910",
      "length": 549,
-     "name": "sub_0000000140DF8910"
+     "name": "D2GAME_NPC_IsItemInNpcInventory"
     },
     {
      "va": "0x0000000140DF8B40",
@@ -86639,7 +86634,7 @@
     {
      "va": "0x0000000140DFADF0",
      "length": 258,
-     "name": "sub_0000000140DFADF0"
+     "name": "SUNITNPC_DecreaseSkillQuantity"
     },
     {
      "va": "0x0000000140DFAF00",
@@ -86781,7 +86776,7 @@
     {
      "va": "0x0000000140D7E8D0",
      "length": 227,
-     "name": "sub_0000000140D7E8D0"
+     "name": "SUNITPROXY_GetNpcRecordFromClassId"
     },
     {
      "va": "0x0000000140D7E9C0",
@@ -137137,7 +137132,7 @@
     {
      "va": "0x00000001419F4510",
      "length": 536,
-     "name": "sub_00000001419F4510"
+     "name": "BITMANIP_ReadBits"
     }
    ]
   },

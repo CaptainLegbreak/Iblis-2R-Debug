@@ -33,13 +33,14 @@ All 46,903 solved sources of Iblis-2R (Release) and Iblis-Resurrected (ReleaseAs
 
 ## Iblis-Codex (2026-12-25)
 
-`build/codex_pairs.json` pairs 3,001 functions with their 1.14d version in [Iblis-Codex](https://github.com/CaptainLegbreak/Iblis-Codex); the brief shows that source and
+`build/codex_pairs.json` pairs 3,536 functions with their 1.14d version in [Iblis-Codex](https://github.com/CaptainLegbreak/Iblis-Codex); the brief shows that source and
 `tools/codex_convert.py` converts it. Neither build moves functions inside a source file, so each file was lined up with its 1.14d version in order, the way one compares two
 texts: by size, constants, strings, the distances between assert lines, and which paired functions a function calls or is called by.
 
-- **high** (2,341): several runs with different weights agree. Of 266 the older projects had paired in the same file, 261 are the same, and most of the other five are wrong there.
-- **medium** (660): about 85 in 100 are right. A hint.
-- Names from high pairs are in `names.csv` with the evidence `codex, file order`. They are D2MOO's or Codex's names, so a real one from an assert, zone or message wins.
+- **high** (3,072): several runs with different weights agree, or the order of calls inside a sure pair gives it and the file is the same. Of 263 the older projects had
+  paired in the same file, 256 are the same; in a test with 500 known pairs hidden, the call order gave 47 of 47 back right.
+- **medium** (464): about 85 in 100 are right. A hint.
+- Names from high pairs are in `names.csv` with the evidence `codex, file order` or `codex, call order`. They are D2MOO's or Codex's names, so a real one from an assert, zone or message wins.
 - `tools/codex_pairs.py` is the older method, made for Release: don't run it over this table.
 
 ## Limits
