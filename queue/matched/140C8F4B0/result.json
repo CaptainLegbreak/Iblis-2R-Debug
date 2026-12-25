@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C8F4B0",
+ "target": "LEVEL_WarpUnit",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C8F4B0",
+  "0x0000000140C93900",
+  "0x0000000140C93DD0"
+ ],
+ "imports": {},
+ "source_sha256": "b815412eb8f396c00029c397b8fc1b6f0921031603cc95a7be11c0bdd69d668c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 12:23:59",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:31:01"
+}

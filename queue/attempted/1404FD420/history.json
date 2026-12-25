@@ -1,0 +1,22 @@
+[
+ {
+  "chat": "2d-9zy1",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-25 12:16:22",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "",
+  "released": "2026-12-25 12:31:01",
+  "compiles": 6,
+  "distance": null,
+  "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\1404FD420\\candidate.cpp(98): error C2664: 'int sub_00000001404FD3D0(int *)': cannot convert argument 1 from 'void *' to 'int *'",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

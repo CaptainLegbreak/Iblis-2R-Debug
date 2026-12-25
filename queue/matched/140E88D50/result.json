@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E88D50",
+ "target": "D2GAME_SHRINES_Gem",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E88D50",
+  "0x0000000140E8E470",
+  "0x0000000140E8E730"
+ ],
+ "imports": {},
+ "source_sha256": "c1f178130545e0debce4cf5f54993a8e314e8c5eb03d124f750fd096d8609348",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:24:06",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:31:01"
+}

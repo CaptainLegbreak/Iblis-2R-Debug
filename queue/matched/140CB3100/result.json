@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CB3100",
+ "target": "MONSTERUNIQUE_KillUnitOrRemovePet",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CB3100"
+ ],
+ "imports": {},
+ "source_sha256": "56aafb2da3320a923bc8c1b9934eb4a62d6249734d7264e2f5f2ef91911dc090",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:24:01",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:31:01"
+}

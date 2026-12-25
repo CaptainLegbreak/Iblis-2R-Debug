@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E162A0",
+ "target": "ACT5Q5_UnitIterate_SetPrimaryGoalDone",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E162A0"
+ ],
+ "imports": {},
+ "source_sha256": "d0d6dcc0c0c85028ae0062a5b646eeb51ac0a9b02523247b9ca9e26d1c0494fc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:24:05",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-25 11:58:54",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:31:01"
+}
