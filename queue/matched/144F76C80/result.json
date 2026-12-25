@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144F76C80",
+ "target": "get_framesize",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144F76C80"
+ ],
+ "imports": {},
+ "source_sha256": "b3ec2897fef1aecf2ab7793d265280bc11866d314fdcf614d0ed20616ee22f66",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:42:32",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:50:43"
+}

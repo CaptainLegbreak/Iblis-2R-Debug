@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403A01F0",
+ "target": "CUNIT_SetPathTargetToTargetUnit",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403A01F0"
+ ],
+ "imports": {},
+ "source_sha256": "4bed1af501aaf3ff0269f21e785257330d382e4b1fb27542d81b4c42cb273b6d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:42:27",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:50:42"
+}
