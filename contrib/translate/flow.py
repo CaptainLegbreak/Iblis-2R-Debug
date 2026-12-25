@@ -105,6 +105,46 @@ class Flow:
             p.a[z] = N('byval', 8, [N('fnref', 8, d=c.a[0].d)] + A, T); p.a[z].u = True
             s.it[k].a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.count(); k -= 1
         s.index()
+    def ilists(s):
+        """f(..., { a, b, c }): the elements are built in a row, then std::initializer_list(first, last) is copied for the call"""
+        def at(x): return x.a[0].d if x.op == 'ao' and x.a[0].op == 'sl' else None
+        s.count(); tg = {y.t for y in s.it if y.t is not None}; k = 0
+        while k < len(s.it) - 1:
+            y = s.it[k]; k += 1
+            if y.k != 'S' or y.n.op != 'copy' or y.n.a[2].d != 16 or y.n.a[1].op != 'call' or len(y.n.a[1].a) != 4 or at(y.n.a[0]) is None: continue
+            c = y.n.a[1]; o, e = at(c.a[2]), c.a[3]; e = at(e.a[0] if e.op == 'first' else e); r = at(c.a[1])
+            if None in (o, e, r) or e <= o: continue
+            L = []; T = {}; j = k - 2; first = None
+            while j >= 0 and first is None:   # backwards to the element at the start
+                n = s.it[j].n
+                if s.it[j].k != 'S' or s.it[j + 1].a in tg: break
+                m = n.a[0] if n.op == 'do' and n.a[0].op == 'call' and n.a[0].a[0].op == 'fn' and len(n.a[0].a) > 1 else None
+                if m is not None and at(m.a[1]) is not None and o <= at(m.a[1]) < e: L.append((at(m.a[1]), m)); first = j if at(m.a[1]) == o else None
+                elif n.op == '=' and slot_of(n.a[0]) is not None and o <= slot_of(n.a[0]) < e: L.append((slot_of(n.a[0]), n)); first = j if slot_of(n.a[0]) == o else None
+                elif n.op == '=' and slot_of(n.a[0]) is not None: T[slot_of(n.a[0])] = n.a[1]
+                else: break
+                j -= 1
+            if first is None: continue
+            L.reverse(); st = (e - o) // len(L)
+            if [z[0] for z in L] != [o + i * st for i in range(len(L))] or st * len(L) != e - o or len({z[1].op for z in L}) != 1: continue
+            obj = L[0][1].op == 'call'
+            if obj:
+                while first > 0 and s.it[first].a not in tg and s.it[first-1].k == 'S' and s.it[first-1].n.op == '=' and slot_of(s.it[first-1].n.a[0]) in {at(w) for z in L for w in z[1].a[2:]}: first -= 1; T[slot_of(s.it[first].n.a[0])] = s.it[first].n.a[1]
+                for _, m in L:
+                    for i, w in enumerate(m.a):
+                        if i > 1 and at(w) in T: m.a[i] = N('ref', 8, [T.pop(at(w))])
+            if T or not obj and any(z[1].a[0].sz != st for z in L): continue
+            x = s.it[k]; t = at(y.n.a[0]); de = None
+            if x.n is None or x.a in tg or y.a in tg: continue
+            hit = [(p, i) for p in walk(x.n) if p.op == 'call' for i, w in enumerate(p.a) if at(w) == t]
+            if len(hit) != 1: continue
+            if k + 1 < len(s.it) and s.it[k+1].k == 'S' and s.it[k+1].n.op == 'do' and s.it[k+1].n.a[0].op == 'call' and len(s.it[k+1].n.a[0].a) == 5 and at(s.it[k+1].n.a[0].a[1]) == o and s.it[k+1].n.a[0].a[2].d == st and s.it[k+1].n.a[0].a[4].op == 'ao' and s.it[k+1].n.a[0].a[4].a[0].op == 'g': de = s.rd.P.img.thunk(s.it[k+1].n.a[0].a[4].a[0].d); del s.it[k+1]
+            p, i = hit[0]; gone = {w.a[0].d for z in range(first, k) for w in walk(s.it[z].n) if w.op in ('ld', 'ao') and w.a[0].op == 'sl'}
+            p.a[i] = N('ilist', 8, [z[1] if obj else z[1].a[1] for z in L], (st, de, obj)); p.a[i].u = True
+            x.a = s.it[first].a; del s.it[first:k]; s.count(); k = first
+            for v in gone:
+                if v not in s.addrs and v not in s.loads and v not in s.stores: s.rd.slots.pop(v, None); s.rd.lea.discard(v)
+        s.index()
     def static_list(s, B, dt):
         """static X s_a[] = { X(...), X(...) }, or a container made from an initializer list of objects"""
         def made(n): return n.a[0] if n.op == 'do' and n.a[0].op == 'call' and n.a[0].a[0].op == 'fn' and len(n.a[0].a) > 1 and n.a[0].a[1].op == 'ao' else None
@@ -441,7 +481,7 @@ class Flow:
     def run(s):
         if len(s.it) > 2 and s.it[-1].k == 'R' and s.it[-1].t is None and s.it[-1].n is not None and s.it[-1].n.op == 'c' and s.it[-1].n.d == 0 and s.it[-2].k == 'S' and s.it[-2].n.op == 'do' and s.it[-2].n.a[0].op == 'call' and s.it[-2].n.a[0].a[0].op == 'fn' and s.it[-2].n.a[0].a[0].d in s.rd.P.wassert and any(x.k == 'R' and x.t is not None for x in s.it):
             s.it[-2].n.d = 'zero'; s.it[-2].e = s.it[-1].e; del s.it[-1]   # assert() of a C file: `x || (_wassert(...), 0)`
-        s.index(); s.byvals(); s.statics(); s.asserts(); s.ternaries(); s.reassert()
+        s.index(); s.ilists(); s.byvals(); s.statics(); s.asserts(); s.ternaries(); s.reassert()
         s.force = set(); s.folds('callee')
         if s.force: s.folds('force')
         if s.rd.held: s.force = set(s.rd.held); s.folds('force')
