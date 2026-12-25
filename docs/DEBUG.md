@@ -31,6 +31,17 @@ All 46,903 solved sources of Iblis-2R (Release) and Iblis-Resurrected (ReleaseAs
 - 4,681 more have a known counterpart here with another form. Their sources, with the addresses moved, are in `refs/release/`.
 - Names carried over only where the code was the same. A pairing by calls alone is a hint in the `note` column.
 
+## Iblis-Codex (2026-12-25)
+
+`build/codex_pairs.json` pairs 3,001 functions with their 1.14d version in [Iblis-Codex](https://github.com/CaptainLegbreak/Iblis-Codex); the brief shows that source and
+`tools/codex_convert.py` converts it. Neither build moves functions inside a source file, so each file was lined up with its 1.14d version in order, the way one compares two
+texts: by size, constants, strings, the distances between assert lines, and which paired functions a function calls or is called by.
+
+- **high** (2,341): several runs with different weights agree. Of 266 the older projects had paired in the same file, 261 are the same, and most of the other five are wrong there.
+- **medium** (660): about 85 in 100 are right. A hint.
+- Names from high pairs are in `names.csv` with the evidence `codex, file order`. They are D2MOO's or Codex's names, so a real one from an assert, zone or message wins.
+- `tools/codex_pairs.py` is the older method, made for Release: don't run it over this table.
+
 ## Limits
 
 - A Debug match says nothing about the order or register choice of the optimized builds. In a trial of 15 functions, 13 sources that matched Debug also matched ReleaseAssert byte for byte.
