@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E82790",
+ "target": "OBJMODE_ObjectTimer_Light",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E82790"
+ ],
+ "imports": {},
+ "source_sha256": "d620366a82099028f71c74a0c157f733e7975d5ee6dacc9ae035b18cc8e9ffef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:10:24",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:12:21"
+}

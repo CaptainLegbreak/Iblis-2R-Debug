@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E87AE0",
+ "target": "OBJECTS_OperateFunction_StartThree",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E87AE0",
+  "0x0000000140E8E430"
+ ],
+ "imports": {},
+ "source_sha256": "f543b92a7c290ee71300989986ced9ea3f5a5e187c904ec978147c6aefafa6fa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:09:47",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:12:21"
+}

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E84BA0",
+ "target": "OBJECTS_OperateFunction_ExplodingBarrel",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E84BA0",
+  "0x0000000140E8E530"
+ ],
+ "imports": {},
+ "source_sha256": "41a45a85bd1c969b49815e7c5bba086f43fbb5056341ccc1c4806f1f50fc4f31",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:10:27",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:12:21"
+}

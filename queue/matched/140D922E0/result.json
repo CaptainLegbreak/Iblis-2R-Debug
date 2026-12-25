@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D922E0",
+ "target": "OBJECTS_InitFunction12_PermanentPortal",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D922E0"
+ ],
+ "imports": {},
+ "source_sha256": "80b8104be84d390f1b1d9482fa316c44de906a1247a89113f881a4bbf9064229",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:09:29",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:12:21"
+}

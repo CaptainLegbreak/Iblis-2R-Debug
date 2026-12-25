@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E832A0",
+ "target": "D2GAME_SpikeTraps",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E832A0"
+ ],
+ "imports": {},
+ "source_sha256": "f0c354169a9b9b8ac8d3ca8be66653c50abae3a6158b27790c632e0621b90a31",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:10:50",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:12:21"
+}

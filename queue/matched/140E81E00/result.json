@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E81E00",
+ "target": "OBJMODE_DropFromChestTCWithQuality",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E81E00",
+  "0x0000000140E8E120",
+  "0x0000000140E8E330",
+  "0x0000000140E8E8B0"
+ ],
+ "imports": {},
+ "source_sha256": "e79e52e9d2be4af42fa93695ab9ce25c516a7111ad9ff6533c85eab88091f9a4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:09:44",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:12:21"
+}
