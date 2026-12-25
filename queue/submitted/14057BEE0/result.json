@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014057BEE0",
+ "target": "QuestUpdateFX",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014057BEE0"
+ ],
+ "imports": {},
+ "source_sha256": "9ca1c3ef223c7b52fced521082029b213ef67e090d8ff99e44ab2523815e7c57",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:21:14",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 3,
+ "history": []
+}
