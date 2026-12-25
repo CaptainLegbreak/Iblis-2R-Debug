@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140B9C6C0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 20:13:19Z",
+ "batch": "2d-cx7a-20261225121319",
+ "size": 276,
+ "name": "GAME_ProcessTelemetryEvents",
+ "file": "Source/D2Game/Game/Game.cpp",
+ "via": "va"
+}
