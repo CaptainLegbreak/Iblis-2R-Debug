@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "",
+  "released": "2026-12-25 12:21:16",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\1433D4E00\\candidate.cpp(31): error C2664: 'bool sub_00000001433D7760(unsigned int *,unsigned int *,unsigned int *)': cannot convert argument 1 from 'int *' to 'unsigned int *'",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

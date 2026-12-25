@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014158F640",
+ "target": "DrawBlackSidebars",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014158F640"
+ ],
+ "imports": {},
+ "source_sha256": "ab667ac75b58033d6e1f824d2731bf2f0ab1e1ee0fc0eebaa0fb722831a3cc56",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:15:59",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:21:16"
+}

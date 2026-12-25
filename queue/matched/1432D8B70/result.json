@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001432D8B70",
+ "target": "Vector_1432D8B70::Vector_1432D8B70",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432D8B70"
+ ],
+ "imports": {},
+ "source_sha256": "369b7c43c504f00c684a0c85b6c5c89b02744ad1d175b291209be5d1a24f4ea7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:09:18",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:21:16"
+}
