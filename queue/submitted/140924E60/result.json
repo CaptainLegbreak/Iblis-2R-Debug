@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140924E60",
+ "target": "DATATBLS_GetDifficultyLevelsTxtRecord",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140924E60"
+ ],
+ "imports": {},
+ "source_sha256": "4b98111575b85718ccc3c5e1f6a472e4099dc15ce7f98dd221d57f9e0b25ea9b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:51:36",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
