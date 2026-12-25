@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001453F79A0",
+ "target": "classic::protocol::v1::d2r_connection::AuthSessionRequest::has_field13",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453F79A0"
+ ],
+ "imports": {},
+ "source_sha256": "13f3c0e1d79f99391237ea30cbbc73673bc2da97806a54bde2f584670d2b0de9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:31:27",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

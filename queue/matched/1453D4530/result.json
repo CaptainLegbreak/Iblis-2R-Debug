@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001453D4530",
+ "target": "classic::protocol::v1::leaderboard::LeaderboardId::SharedDtor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403357B0",
+  "0x00000001453D4530"
+ ],
+ "imports": {},
+ "source_sha256": "0de5f0e1a16bf06700ffbed88a5e14e6699c95b2e570544504fb4061214533d7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:36:58",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

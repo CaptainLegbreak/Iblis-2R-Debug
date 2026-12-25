@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001453FCCC0",
+ "target": "classic::protocol::external::v1::limited_time_event::SetLimitedTimeEventStatusRequest::mutable_field1",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453FCCC0",
+  "0x00000001453FCD90"
+ ],
+ "imports": {},
+ "source_sha256": "cfe7ad3958e040c134a7c757697f5e7fbd294c7675db14cfb2d5df71d4ee3619",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:29:28",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

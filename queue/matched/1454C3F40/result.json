@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001454C3F40",
+ "target": "classic::protocol::external::v1::friend_info::FriendInfoResponse::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001454C3F40",
+  "0x00000001454C5880",
+  "0x00000001454C58D0",
+  "0x00000001454C5920",
+  "0x00000001454C5BE0"
+ ],
+ "imports": {},
+ "source_sha256": "05374974c6d3afce4e2d3137d94570a6da8bfe14db9e4eea12f6876300e974b0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:22:34",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

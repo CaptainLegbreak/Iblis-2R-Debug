@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145536730",
+ "target": "classic::protocol::v1::webapi::WebApiRequest::~WebApiRequest",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD530",
+  "0x0000000145223050",
+  "0x000000014522A2C0",
+  "0x0000000145536730",
+  "0x00000001455388C0",
+  "0x0000000145538EF0",
+  "0x0000000145538F60",
+  "0x0000000145539050",
+  "0x0000000145690FC0"
+ ],
+ "imports": {},
+ "source_sha256": "0f8253e348984bc5b60400a22ca7cf17261a2c3302d4e4e437567132e70d8d12",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:31:16",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

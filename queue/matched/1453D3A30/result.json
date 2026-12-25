@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001453D3A30",
+ "target": "classic::protocol::v1::leaderboard::SeasonInfo::SerializeWithCachedSizes",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033EFC0",
+  "0x0000000140362620",
+  "0x0000000143CDCD20",
+  "0x0000000143CDD150",
+  "0x0000000143CDDA30",
+  "0x0000000143CDE170",
+  "0x00000001453D3A30",
+  "0x00000001453DA640",
+  "0x00000001453DA6E0",
+  "0x00000001453DA870",
+  "0x00000001453DA8C0",
+  "0x00000001453DB950"
+ ],
+ "imports": {},
+ "source_sha256": "bce40097c3118ef00a9512e302dda7b1c9a206e9a0d72293809df7442ddd6ad8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:37:52",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

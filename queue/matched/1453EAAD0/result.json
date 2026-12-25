@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001453EAAD0",
+ "target": "classic::protocol::v1::d2r_connection::CookieUpdateRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145219190",
+  "0x00000001453EAAD0",
+  "0x00000001453F7310",
+  "0x00000001453F84E0",
+  "0x00000001453F9090",
+  "0x00000001453FA090",
+  "0x00000001453FB150"
+ ],
+ "imports": {},
+ "source_sha256": "ff33230c7cf7e8a4b39df85f07132630d3aac089897a086fd6e3b28ae6f6a6ab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:32:53",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

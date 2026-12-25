@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001453D69C0",
+ "target": "classic::protocol::v1::leaderboard::SetSeasonInfoRequest::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453D69C0",
+  "0x00000001453DAE60"
+ ],
+ "imports": {},
+ "source_sha256": "04173a7d97ea155c89b4a079f96ac8a6b9bd306e09e41a00ed6bc1c21bad38ab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:36:38",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

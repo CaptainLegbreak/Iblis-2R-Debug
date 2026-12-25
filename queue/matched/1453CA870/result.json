@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001453CA870",
+ "target": "classic::protocol::external::v1::generic_resource::SourceData::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC6620",
+  "0x0000000143BC6640",
+  "0x0000000143BC6850",
+  "0x0000000143BC68A0",
+  "0x0000000143BC6940",
+  "0x0000000143BC6970",
+  "0x0000000143BC6A10",
+  "0x0000000143BCD9C0",
+  "0x00000001453CA870"
+ ],
+ "imports": {},
+ "source_sha256": "99e7f2d264b3d4d3781514f2b172da576c7543f09b3ab81c275250289e542faa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:39:21",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:02"
+}

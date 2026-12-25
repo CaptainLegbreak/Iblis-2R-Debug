@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001454D1340",
+ "target": "classic::protocol::external::v1::http_proxy::PerformResponse::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001454D1340",
+  "0x00000001454D2D70",
+  "0x00000001454D3290"
+ ],
+ "imports": {},
+ "source_sha256": "b5c34efba875bfaa9c04d10f5f01a342209d91c5daf8b418555eebeefaae8f49",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:21:51",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

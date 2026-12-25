@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001453C6B10",
+ "target": "classic::protocol::ErrorInfo::SerializeWithCachedSizes",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033EFC0",
+  "0x0000000140362620",
+  "0x00000001453C6B10",
+  "0x00000001453C9980"
+ ],
+ "imports": {},
+ "source_sha256": "0c5c1fc0746cbfe4ff167b2f53dc2931e82925110d6cd68a0cfa1578a8ba9b64",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:40:19",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:02"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001453C9760",
+ "target": "classic::protocol::Header::has_field6",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453C9760"
+ ],
+ "imports": {},
+ "source_sha256": "ff89eb44997082662d28ba69b3c1563de7ba2aaf39547213cffe36c0eefae740",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:39:38",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:02"
+}

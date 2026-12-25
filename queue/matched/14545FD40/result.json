@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014545FD40",
+ "target": "classic::protocol::external::v1::character::CharacterTemplateSpec::~CharacterTemplateSpec",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014162A000",
+  "0x0000000143BCD530",
+  "0x0000000143C224C0",
+  "0x0000000143C22AE0",
+  "0x000000014545FD40",
+  "0x0000000145466FD0",
+  "0x0000000145467870",
+  "0x0000000145690FC0"
+ ],
+ "imports": {},
+ "source_sha256": "e374dd6899f7299da89749fae0c13ebf3676b9db08a252fa791fd068e7871c89",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:25:27",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

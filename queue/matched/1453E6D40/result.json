@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001453E6D40",
+ "target": "classic::protocol::v1::d2r_connection::OnlineStats::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453E6D40",
+  "0x00000001453F9150"
+ ],
+ "imports": {},
+ "source_sha256": "1c92fd65cb304c46391b8d27d0dd1b1f442d4c40b4e91aeb61c517ba1c8a0883",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:34:03",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

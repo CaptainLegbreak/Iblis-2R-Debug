@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001453E0770",
+ "target": "classic::protocol::external::v1::terror_zones::TerrorZonesEnabledPerGameMode::mutable_field2",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453E0770",
+  "0x00000001453E0B10"
+ ],
+ "imports": {},
+ "source_sha256": "f60a25061e7320ce4e7b26230f1dac7f3aaf236eddf516f155cffa81afb45218",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:35:27",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001453D6850",
+ "target": "classic::protocol::v1::leaderboard::SetSeasonInfoRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143CDCB90",
+  "0x00000001453D6850",
+  "0x00000001453DA5F0",
+  "0x00000001453DAE60",
+  "0x00000001453DB0D0",
+  "0x00000001453DB1D0",
+  "0x00000001453DB970"
+ ],
+ "imports": {},
+ "source_sha256": "646870e8dd20bdf45fa4dcd719ebe75bc00841d711b52ae6ae24c56387d28932",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:36:40",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

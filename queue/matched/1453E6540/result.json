@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001453E6540",
+ "target": "classic::protocol::v1::d2r_connection::AuthSessionRequest::SharedDtor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403357B0",
+  "0x00000001453E6540"
+ ],
+ "imports": {},
+ "source_sha256": "1799fc28cef5612aca42b60bb41393db23136e1c69521534819d18e640510080",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:34:07",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

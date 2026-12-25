@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001453CCC00",
+ "target": "classic::protocol::external::v1::generic_resource::GenericResourceResponse::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453CCC00",
+  "0x00000001453D10D0",
+  "0x00000001453D1740"
+ ],
+ "imports": {},
+ "source_sha256": "79d50306544eecc74ace265252dea2772051dfbaa22a506786f755c8990a5cec",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:38:22",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

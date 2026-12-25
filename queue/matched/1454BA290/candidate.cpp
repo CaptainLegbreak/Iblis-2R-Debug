@@ -47,7 +47,7 @@ private:
 // 0x00000001454BA290
 void Message_141362130::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
-  // optional UInt32 field1 = 1;
+  // optional UEnum field1 = 1;
   if (has_field1()) {
     ::google::protobuf::internal::WireFormatLite::WriteUInt32(
       1, this->field1(), output);
@@ -59,15 +59,15 @@ void Message_141362130::SerializeWithCachedSizes(
       2, this->field2(), output);
   }
 
-  // optional Int32 field3 = 3;
+  // optional Enum field3 = 3;
   if (has_field3()) {
-    ::google::protobuf::internal::WireFormatLite::WriteInt32(
+    ::google::protobuf::internal::WireFormatLite::WriteEnum(
       3, this->field3(), output);
   }
 
-  // optional Int32 field4 = 4;
+  // optional Enum field4 = 4;
   if (has_field4()) {
-    ::google::protobuf::internal::WireFormatLite::WriteInt32(
+    ::google::protobuf::internal::WireFormatLite::WriteEnum(
       4, this->field4(), output);
   }
 

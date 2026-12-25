@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001453D63C0",
+ "target": "classic::protocol::v1::leaderboard::GetServerTimeResponse::SerializeWithCachedSizes",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033EFC0",
+  "0x0000000140362620",
+  "0x0000000143CDCE60",
+  "0x0000000143CDD170",
+  "0x00000001453D63C0",
+  "0x00000001453DB8F0"
+ ],
+ "imports": {},
+ "source_sha256": "37d222368d4ef3f21243c839fd284ddfe2624ed26a588b86e7ae6387d932e241",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:36:43",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

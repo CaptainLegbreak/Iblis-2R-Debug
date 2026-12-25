@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014545CF00",
+ "target": "classic::protocol::external::v1::character::ReadCharacterListRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143DF2D30",
+  "0x0000000143DF2D70",
+  "0x000000014545CF00",
+  "0x0000000145467DF0",
+  "0x0000000145468160",
+  "0x0000000145468CA0",
+  "0x0000000145469750"
+ ],
+ "imports": {},
+ "source_sha256": "443605c478729b5b5c95d6a1669efeab86faca724cd8e5a38943d367681bd32d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:25:44",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

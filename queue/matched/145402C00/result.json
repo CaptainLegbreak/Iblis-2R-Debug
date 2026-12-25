@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145402C00",
+ "target": "classic::protocol::external::v1::game_management::GameJoinResponse::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145402C00",
+  "0x0000000145416A20",
+  "0x0000000145416AC0",
+  "0x0000000145416B10",
+  "0x0000000145417330",
+  "0x0000000145418C40"
+ ],
+ "imports": {},
+ "source_sha256": "45faf0d46cc845422f6dc429c510fbe04d70446410747313cb88e3eaf5577e0c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:28:15",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

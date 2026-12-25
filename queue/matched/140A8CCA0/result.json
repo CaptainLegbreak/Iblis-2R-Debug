@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A8CCA0",
+ "target": "DATATBLS_GetHirelingTxtByNameId",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A8CCA0"
+ ],
+ "imports": {},
+ "source_sha256": "78a714e01bd79d302f0d29762594737ef93b44fde9d589a0a29824ec46da99f2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:48:50",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:02"
+}

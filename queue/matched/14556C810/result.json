@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014556C810",
+ "target": "classic::protocol::v1::setting::ApplySettingRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014526AD20",
+  "0x000000014526B3D0",
+  "0x000000014556C810",
+  "0x000000014556D6A0",
+  "0x000000014556D740",
+  "0x000000014556D900",
+  "0x000000014556DA80",
+  "0x000000014556DAC0",
+  "0x000000014556DB00",
+  "0x000000014556DC60",
+  "0x000000014556DDC0"
+ ],
+ "imports": {},
+ "source_sha256": "de558840a50c140eca41e6e5cf675c0b16da67e4cc41d6d6264d8f295f0df365",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:19:22",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

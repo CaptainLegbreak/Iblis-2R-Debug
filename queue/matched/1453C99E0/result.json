@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001453C99E0",
+ "target": "protobuf_AddDesc_rpc_5fexternal_2fv1_2fgeneric_5fresource_2eproto",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453C99E0"
+ ],
+ "imports": {},
+ "source_sha256": "5078df88d8c2c933f098e58fefec877f35861ad007bf4b96f4df4dde1781a183",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:39:34",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:02"
+}

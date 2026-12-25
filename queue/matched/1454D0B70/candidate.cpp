@@ -56,9 +56,9 @@ private:
 // 0x00000001454D0B70
 void Message_141367070::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
-  // optional Int32 field1 = 1;
+  // optional Enum field1 = 1;
   if (has_field1()) {
-    ::google::protobuf::internal::WireFormatLite::WriteInt32(
+    ::google::protobuf::internal::WireFormatLite::WriteEnum(
       1, this->field1(), output);
   }
 

@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001454D11A0",
+ "target": "classic::protocol::external::v1::http_proxy::PerformResponse::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143E1E160",
+  "0x0000000143E1E540",
+  "0x00000001454D11A0",
+  "0x00000001454D2D70",
+  "0x00000001454D2DC0",
+  "0x00000001454D3290",
+  "0x00000001454D33D0",
+  "0x00000001454D3480",
+  "0x00000001454D34C0",
+  "0x00000001454D3500",
+  "0x00000001454D35A0"
+ ],
+ "imports": {},
+ "source_sha256": "b983658cc897ff280fb192a9d12ed0e2d8724ab8948fda12a8a6b9641ad63e8d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:21:53",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

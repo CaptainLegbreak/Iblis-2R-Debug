@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001453EFAA0",
+ "target": "classic::protocol::v1::d2r_connection::LoginResponse::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC6620",
+  "0x0000000143BC6640",
+  "0x0000000143BC6850",
+  "0x0000000143BC68A0",
+  "0x0000000143BC6940",
+  "0x0000000143BC6970",
+  "0x0000000143BC6A10",
+  "0x0000000143BCD9C0",
+  "0x00000001453EFAA0"
+ ],
+ "imports": {},
+ "source_sha256": "52297890d92ed419f820aca8a9a70da5962c349af44902d9099af1c97ac03dc8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:31:34",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

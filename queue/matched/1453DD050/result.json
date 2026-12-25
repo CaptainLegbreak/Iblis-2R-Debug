@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001453DD050",
+ "target": "classic::protocol::external::v1::terror_zones::TerrorZonesEnabledPerDifficulty::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453DD050"
+ ],
+ "imports": {},
+ "source_sha256": "842cbfa742d38cfad4bd7485f23bdf825b0e3ca1b0fe6686ee254a8947f1ae26",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:36:24",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001453DD530",
+ "target": "classic::protocol::external::v1::terror_zones::TerrorZonesEnabledPerGameMode::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143CE6240",
+  "0x0000000143CE6540",
+  "0x00000001453DD530",
+  "0x00000001453E0160",
+  "0x00000001453E0390",
+  "0x00000001453E0510",
+  "0x00000001453E0770",
+  "0x00000001453E0840",
+  "0x00000001453E0950",
+  "0x00000001453E0B10",
+  "0x00000001453E0D50"
+ ],
+ "imports": {},
+ "source_sha256": "8eb3abc0af041c063569c07c78fd7a247b662e41912021c4063f68911f178104",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:35:48",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001455642C0",
+ "target": "classic::protocol::v1::game_proxy::NatPacket::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001455642C0"
+ ],
+ "imports": {},
+ "source_sha256": "cb981138e29e801e170dbb8cfadce5374018f5484a702fecfef65ce8b396bf14",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:20:28",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

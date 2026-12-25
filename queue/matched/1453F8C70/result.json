@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001453F8C70",
+ "target": "classic::protocol::v1::d2r_connection::SessionUpdateRequest::mutable_field2",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453F8C70",
+  "0x00000001453FA550"
+ ],
+ "imports": {},
+ "source_sha256": "8442ad6ed8ff5d65fe7d0fbd725517ca414862653eb9e209998f09b6a72d0178",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:29:34",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

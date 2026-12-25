@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014531D2A0",
+ "target": "classic::protocol::v1::game_proxy::UDPPacket::set_field12",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014531CE60",
+  "0x000000014531D2A0"
+ ],
+ "imports": {},
+ "source_sha256": "04344dfbdd6f9866d866b55a6b83ec001b308204bc5b60ce9d653c49d8802e11",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:40:26",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:02"
+}

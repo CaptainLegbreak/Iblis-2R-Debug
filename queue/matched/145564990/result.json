@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145564990",
+ "target": "classic::protocol::v1::game_proxy::AddressInfo::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145564990",
+  "0x000000014556B2F0"
+ ],
+ "imports": {},
+ "source_sha256": "27e834d4e8f2f0811c1b40c38f132b8fbdf7e46b0a3aa7d0ea5867daa1cfefd7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:20:24",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}

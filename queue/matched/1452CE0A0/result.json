@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001452CE0A0",
+ "target": "classic::protocol::v1::lobby::LobbyMember::has_field10",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001452CE0A0"
+ ],
+ "imports": {},
+ "source_sha256": "840cbb2a0eb3d803ea5991428a1f598571733eb49ee75ffc2575f5dafafe8172",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:40:30",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:02"
+}

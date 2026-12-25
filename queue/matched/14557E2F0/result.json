@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014557E2F0",
+ "target": "classic::protocol::v1::game_version::GameUpdateRequest::SerializeWithCachedSizes",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033EFC0",
+  "0x0000000140362620",
+  "0x00000001452ABBC0",
+  "0x00000001452AC780",
+  "0x000000014557E2F0",
+  "0x000000014557EB90",
+  "0x000000014557EBE0",
+  "0x000000014557EF50"
+ ],
+ "imports": {},
+ "source_sha256": "fb28808c53e824766550bcbea0d1f0fd0c990083b432cc8b2fb457d1c85880ea",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:19:13",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:05:03"
+}
