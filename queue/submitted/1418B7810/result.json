@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001418B7810",
+ "target": "sub_00000001418B7810",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001418B7810",
+  "0x00000001418BD2E0",
+  "0x00000001418BD3E0"
+ ],
+ "imports": {},
+ "source_sha256": "4e0976bb49b233d275730a6437c4f736e1fa43a775a38e71c92a10b917301482",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 05:43:16",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 12:31:02",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\Domino\\9e4db11\\source\\dynamics\\mesh_contact.cpp(879): error C2664: 'void *sub_0000000140547790(float *,float *)': cannot convert argument 1 from 'unsigned char *' to 'float *'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}

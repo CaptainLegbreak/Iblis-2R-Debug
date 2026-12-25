@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404206B0",
+ "target": "sub_00000001404206B0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404206B0"
+ ],
+ "imports": {},
+ "source_sha256": "0a8e9249cf6d0cff5da15596be84547494792bde5c9f0b0635aaa45aa632c261",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 05:43:16",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 12:16:22",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\1404206B0\\candidate.cpp(49): error C2664: 'void *sub_000000014041AF30(short *,short *,short *,unsigned char)': cannot convert argument 1 from 'unsigned char *' to 'short *'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
