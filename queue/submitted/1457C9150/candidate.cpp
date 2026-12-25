@@ -1,0 +1,25 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+extern void* g_00000001494A5210;   // 0x00000001494A5210
+extern void* g_00000001494A5228;   // 0x00000001494A5228
+extern void* g_00000001494A5240;   // 0x00000001494A5240
+extern void* g_00000001494A5258;   // 0x00000001494A5258
+extern void* g_00000001494A5280;   // 0x00000001494A5280
+extern void* g_00000001494A52C0;   // 0x00000001494A52C0
+extern void* g_00000001494A5300;   // 0x00000001494A5300
+extern void* g_00000001494A5318;   // 0x00000001494A5318
+void sub_00000001457C9A00(void*, void*, unsigned char);   // 0x00000001457C9A00
+void* sub_00000001457C9BB0(void*, void*, void*);   // 0x00000001457C9BB0
+
+// 0x00000001457C9150
+void* sub_00000001457C9150(void* pArg1)
+{
+    sub_00000001457C9BB0(pArg1, g_00000001494A5228, (void*)"0.13.9");
+    sub_00000001457C9BB0(pArg1, g_00000001494A5240, (void*)"3.11.4");
+    sub_00000001457C9A00(pArg1, g_00000001494A5210, 0);
+    sub_00000001457C9A00(pArg1, g_00000001494A5258, 0);
+    sub_00000001457C9BB0(pArg1, g_00000001494A52C0, (void*)"1.0.1");
+    sub_00000001457C9BB0(pArg1, g_00000001494A5280, (void*)"2.6.0.31");
+    sub_00000001457C9BB0(pArg1, g_00000001494A5300, (void*)"7.75.0.1");
+    return sub_00000001457C9BB0(pArg1, g_00000001494A5318, (void*)"1.2.11.2");
+}
