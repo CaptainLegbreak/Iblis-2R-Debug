@@ -42,7 +42,8 @@ void* sub_0000000143426040(void*, int, void*);   // 0x0000000143426040
 bool sub_0000000143426640();   // 0x0000000143426640
 void* sub_0000000143426C80(void*, void*, void*);   // 0x0000000143426C80
 char sub_0000000143426E50(int);   // 0x0000000143426E50
-void sub_000000014347B890(void*, void*, int, void*, void*);   // 0x000000014347B890
+void* sub_000000014347B890(void*, void*, int, void*, void*);   // 0x000000014347B890
+// iblis: differs the result is used here
 void sub_000000014347CA60(Object_14347CA60*, void*, void*);   // 0x000000014347CA60
 
 // 0x0000000143425EB0
