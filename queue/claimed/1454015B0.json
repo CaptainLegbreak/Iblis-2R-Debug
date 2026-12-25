@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001454015B0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 03:27:22Z",
+ "batch": "2d-cx7a-20261224192722",
+ "size": 734,
+ "name": "sub_00000001454015B0",
+ "file": "Source/Generated/pb_rpc_external/rpc_external/v1/game_management.pb.cc",
+ "via": "va"
+}
