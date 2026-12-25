@@ -1,0 +1,292 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+void* sub_000000014066F4B0(void*);   // 0x000000014066F4B0
+void* sub_000000014066F690(void*);   // 0x000000014066F690
+void* Assure(void*);   // 0x00000001406D6B40
+void* sub_00000001406D6EC0(void*);   // 0x00000001406D6EC0
+void* sub_00000001406D7170(void*);   // 0x00000001406D7170
+void* sub_00000001406D7420(void*);   // 0x00000001406D7420
+void* sub_00000001406D7600(void*);   // 0x00000001406D7600
+void* sub_0000000141016680(void*);   // 0x0000000141016680
+void* sub_0000000141016A00(void*);   // 0x0000000141016A00
+void* sub_0000000141052A50(void*);   // 0x0000000141052A50
+void* sub_0000000141052C30(void*);   // 0x0000000141052C30
+void* sub_0000000141052E10(void*);   // 0x0000000141052E10
+void* sub_0000000141052FF0(void*);   // 0x0000000141052FF0
+void* sub_00000001410531D0(void*);   // 0x00000001410531D0
+void* sub_00000001410533B0(void*);   // 0x00000001410533B0
+void* sub_0000000141053590(void*);   // 0x0000000141053590
+void* sub_0000000141053770(void*);   // 0x0000000141053770
+void* sub_0000000141053950(void*);   // 0x0000000141053950
+void* sub_0000000141053B30(void*);   // 0x0000000141053B30
+void* sub_0000000141053D10(void*);   // 0x0000000141053D10
+void* sub_0000000141053EF0(void*);   // 0x0000000141053EF0
+void* sub_00000001410540D0(void*);   // 0x00000001410540D0
+void* sub_00000001410DB750(void*);   // 0x00000001410DB750
+void* sub_00000001410DBA00(void*);   // 0x00000001410DBA00
+void* sub_00000001410DBCB0(void*);   // 0x00000001410DBCB0
+void* sub_00000001410DBE90(void*);   // 0x00000001410DBE90
+void* sub_00000001410DC210(void*);   // 0x00000001410DC210
+void* sub_00000001410DC3F0(void*);   // 0x00000001410DC3F0
+void* sub_00000001410DC5D0(void*);   // 0x00000001410DC5D0
+void* sub_00000001410DCA20(void*);   // 0x00000001410DCA20
+void* sub_00000001410DD090(void*);   // 0x00000001410DD090
+void* sub_00000001410DD270(void*);   // 0x00000001410DD270
+void* sub_00000001410DD6C0(void*);   // 0x00000001410DD6C0
+void* sub_00000001410DD8A0(void*);   // 0x00000001410DD8A0
+void* sub_00000001411E87C0(void*);   // 0x00000001411E87C0
+void* sub_00000001411E89A0(void*);   // 0x00000001411E89A0
+void* sub_00000001411E8B80(void*);   // 0x00000001411E8B80
+void* sub_00000001411E8E30(void*);   // 0x00000001411E8E30
+void* sub_00000001411E9010(void*);   // 0x00000001411E9010
+void* sub_00000001411E91F0(void*);   // 0x00000001411E91F0
+void* sub_00000001411E93D0(void*);   // 0x00000001411E93D0
+void* sub_00000001411E95B0(void*);   // 0x00000001411E95B0
+void* sub_00000001411E9790(void*);   // 0x00000001411E9790
+void* sub_00000001411E9970(void*);   // 0x00000001411E9970
+void* sub_00000001411E9B50(void*);   // 0x00000001411E9B50
+void* sub_00000001411E9D30(void*);   // 0x00000001411E9D30
+void* sub_00000001411E9FE0(void*);   // 0x00000001411E9FE0
+void* sub_00000001411EA1C0(void*);   // 0x00000001411EA1C0
+void* sub_00000001411EA3A0(void*);   // 0x00000001411EA3A0
+void* sub_00000001411EA580(void*);   // 0x00000001411EA580
+void* sub_00000001411EA760(void*);   // 0x00000001411EA760
+void* sub_00000001411EA940(void*);   // 0x00000001411EA940
+void* sub_00000001411EAB20(void*);   // 0x00000001411EAB20
+void* sub_00000001411EADD0(void*);   // 0x00000001411EADD0
+void* sub_00000001411EAFB0(void*);   // 0x00000001411EAFB0
+void* sub_00000001411EB190(void*);   // 0x00000001411EB190
+void* sub_00000001411EB440(void*);   // 0x00000001411EB440
+void* sub_00000001411EB6F0(void*);   // 0x00000001411EB6F0
+void* sub_00000001411EB8D0(void*);   // 0x00000001411EB8D0
+void* sub_00000001411EBB80(void*);   // 0x00000001411EBB80
+void* sub_00000001411EBD60(void*);   // 0x00000001411EBD60
+void* sub_00000001411EBF40(void*);   // 0x00000001411EBF40
+void* sub_00000001411EC120(void*);   // 0x00000001411EC120
+void* sub_00000001411EC3D0(void*);   // 0x00000001411EC3D0
+void* sub_00000001411EC680(void*);   // 0x00000001411EC680
+void* sub_00000001411EC860(void*);   // 0x00000001411EC860
+void* sub_00000001411ECB10(void*);   // 0x00000001411ECB10
+void* sub_00000001411ECCF0(void*);   // 0x00000001411ECCF0
+void* sub_00000001411ECED0(void*);   // 0x00000001411ECED0
+void* sub_00000001411ED180(void*);   // 0x00000001411ED180
+void* sub_00000001411ED360(void*);   // 0x00000001411ED360
+void* sub_00000001411ED540(void*);   // 0x00000001411ED540
+void* sub_00000001411ED720(void*);   // 0x00000001411ED720
+void* sub_00000001411ED900(void*);   // 0x00000001411ED900
+void* sub_00000001411EDBB0(void*);   // 0x00000001411EDBB0
+void* sub_00000001411EDD90(void*);   // 0x00000001411EDD90
+void* sub_00000001411EDF70(void*);   // 0x00000001411EDF70
+void* sub_00000001411EE220(void*);   // 0x00000001411EE220
+void* sub_00000001411EE400(void*);   // 0x00000001411EE400
+void* sub_00000001411EE5E0(void*);   // 0x00000001411EE5E0
+void* sub_00000001411EE7C0(void*);   // 0x00000001411EE7C0
+void* sub_00000001411EE9A0(void*);   // 0x00000001411EE9A0
+void* sub_00000001411EEB80(void*);   // 0x00000001411EEB80
+void* sub_00000001411EEE30(void*);   // 0x00000001411EEE30
+void* sub_00000001411EF010(void*);   // 0x00000001411EF010
+void* sub_00000001411EF1F0(void*);   // 0x00000001411EF1F0
+void* sub_00000001411EF3D0(void*);   // 0x00000001411EF3D0
+void* sub_00000001411EF5B0(void*);   // 0x00000001411EF5B0
+void* sub_00000001411EF790(void*);   // 0x00000001411EF790
+void* sub_00000001411EF970(void*);   // 0x00000001411EF970
+void* sub_00000001411EFCF0(void*);   // 0x00000001411EFCF0
+void* sub_00000001411EFED0(void*);   // 0x00000001411EFED0
+void* sub_00000001411F00B0(void*);   // 0x00000001411F00B0
+void* sub_00000001411F0290(void*);   // 0x00000001411F0290
+void* sub_00000001411F0540(void*);   // 0x00000001411F0540
+void* sub_00000001411F0720(void*);   // 0x00000001411F0720
+void* sub_00000001411F09D0(void*);   // 0x00000001411F09D0
+void* sub_00000001411F0BB0(void*);   // 0x00000001411F0BB0
+void* sub_00000001411F0D90(void*);   // 0x00000001411F0D90
+void* sub_00000001411F0F70(void*);   // 0x00000001411F0F70
+void* sub_00000001411F1150(void*);   // 0x00000001411F1150
+void* sub_00000001411F15E0(void*);   // 0x00000001411F15E0
+void* sub_00000001411F17C0(void*);   // 0x00000001411F17C0
+void* sub_00000001411F1D20(void*);   // 0x00000001411F1D20
+void* sub_00000001411F21B0(void*);   // 0x00000001411F21B0
+void* sub_00000001411F2390(void*);   // 0x00000001411F2390
+void* sub_00000001411F2570(void*);   // 0x00000001411F2570
+void* sub_00000001411F2750(void*);   // 0x00000001411F2750
+void* sub_00000001411F2930(void*);   // 0x00000001411F2930
+void* sub_00000001411F2B10(void*);   // 0x00000001411F2B10
+void* sub_00000001411F2CF0(void*);   // 0x00000001411F2CF0
+void* sub_00000001411F2ED0(void*);   // 0x00000001411F2ED0
+void* sub_00000001411F30B0(void*);   // 0x00000001411F30B0
+void* sub_00000001411F3290(void*);   // 0x00000001411F3290
+void* sub_00000001411F3470(void*);   // 0x00000001411F3470
+void* sub_00000001411F3650(void*);   // 0x00000001411F3650
+void* sub_00000001411F3830(void*);   // 0x00000001411F3830
+void* sub_00000001411F3A10(void*);   // 0x00000001411F3A10
+void* sub_00000001411F3CC0(void*);   // 0x00000001411F3CC0
+void* sub_00000001411F3EA0(void*);   // 0x00000001411F3EA0
+void* sub_00000001411F4150(void*);   // 0x00000001411F4150
+void* sub_00000001411F4400(void*);   // 0x00000001411F4400
+void* sub_00000001411F46B0(void*);   // 0x00000001411F46B0
+void* sub_00000001411F4890(void*);   // 0x00000001411F4890
+void* sub_00000001411F4A70(void*);   // 0x00000001411F4A70
+void* sub_00000001411F4D20(void*);   // 0x00000001411F4D20
+void* sub_00000001411F4FD0(void*);   // 0x00000001411F4FD0
+void* sub_00000001411F51B0(void*);   // 0x00000001411F51B0
+void* sub_00000001411F5390(void*);   // 0x00000001411F5390
+void* sub_00000001411F5570(void*);   // 0x00000001411F5570
+void* sub_00000001411F5A00(void*);   // 0x00000001411F5A00
+void* sub_00000001411F5BE0(void*);   // 0x00000001411F5BE0
+void* sub_00000001411F5DC0(void*);   // 0x00000001411F5DC0
+void* sub_00000001411F5FA0(void*);   // 0x00000001411F5FA0
+void* sub_00000001411F6180(void*);   // 0x00000001411F6180
+void* sub_00000001411F6360(void*);   // 0x00000001411F6360
+void* sub_00000001411F6540(void*);   // 0x00000001411F6540
+void* sub_00000001411F6720(void*);   // 0x00000001411F6720
+void* sub_00000001411F6900(void*);   // 0x00000001411F6900
+void* sub_00000001411F6BB0(void*);   // 0x00000001411F6BB0
+void* sub_00000001411F6E60(void*);   // 0x00000001411F6E60
+void* sub_0000000141318180(void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*);   // 0x0000000141318180
+
+// 0x00000001412E4F50
+void* sub_00000001412E4F50(void* pArg1, void* pArg2, unsigned char nArg3)
+{
+    void* pLocal1 = sub_00000001411EDD90(pArg1);
+    void* pLocal2 = sub_0000000141016A00(pArg1);
+    void* pLocal3 = sub_00000001411EDF70(pArg1);
+    void* pLocal4 = sub_00000001411EE220(pArg1);
+    void* pLocal5 = sub_00000001406D6EC0(pArg1);
+    void* pLocal6 = sub_00000001406D7170(pArg1);
+    void* pLocal7 = sub_00000001411EE400(pArg1);
+    void* pLocal8 = sub_00000001411EE5E0(pArg1);
+    void* pLocal9 = sub_00000001411EE7C0(pArg1);
+    void* pLocal10 = sub_0000000141052A50(pArg1);
+    void* pLocal11 = sub_00000001411F6180(pArg1);
+    void* pLocal12 = sub_00000001410DC210(pArg1);
+    void* pLocal13 = sub_00000001411EE9A0(pArg1);
+    void* pLocal14 = sub_00000001411EEB80(pArg1);
+    void* pLocal15 = sub_00000001411EEE30(pArg1);
+    void* pLocal16 = sub_00000001411EF010(pArg1);
+    void* pLocal17 = sub_00000001411EF1F0(pArg1);
+    void* pLocal18 = sub_00000001411EF3D0(pArg1);
+    void* pLocal19 = sub_00000001411F6360(pArg1);
+    void* pLocal20 = sub_00000001410DC3F0(pArg1);
+    void* pLocal21 = sub_00000001411EF5B0(pArg1);
+    void* pLocal22 = sub_00000001411EF790(pArg1);
+    void* pLocal23 = sub_00000001411EF970(pArg1);
+    void* pLocal24 = sub_00000001411EFCF0(pArg1);
+    void* pLocal25 = sub_00000001411F6540(pArg1);
+    void* pLocal26 = sub_00000001411EFED0(pArg1);
+    void* pLocal27 = sub_0000000141053950(pArg1);
+    void* pLocal28 = sub_0000000141052C30(pArg1);
+    void* pLocal29 = sub_00000001411F6720(pArg1);
+    void* pLocal30 = sub_00000001411F00B0(pArg1);
+    void* pLocal31 = sub_00000001410DC5D0(pArg1);
+    void* pLocal32 = sub_0000000141053B30(pArg1);
+    void* pLocal33 = sub_00000001411F0290(pArg1);
+    void* pLocal34 = sub_000000014066F4B0(pArg1);
+    void* pLocal35 = sub_00000001411F0540(pArg1);
+    void* pLocal36 = sub_00000001411F0720(pArg1);
+    void* pLocal37 = sub_000000014066F690(pArg1);
+    void* pLocal38 = sub_00000001411F09D0(pArg1);
+    void* pLocal39 = sub_0000000141052E10(pArg1);
+    void* pLocal40 = sub_00000001411F0BB0(pArg1);
+    void* pLocal41 = sub_00000001411F0D90(pArg1);
+    void* pLocal42 = sub_0000000141052FF0(pArg1);
+    void* pLocal43 = sub_00000001411F0F70(pArg1);
+    void* pLocal44 = sub_00000001411F6900(pArg1);
+    void* pLocal45 = sub_00000001411F1150(pArg1);
+    void* pLocal46 = sub_00000001411F15E0(pArg1);
+    void* pLocal47 = sub_00000001411F6BB0(pArg1);
+    void* pLocal48 = sub_00000001411F17C0(pArg1);
+    void* pLocal49 = sub_00000001410DCA20(pArg1);
+    void* pLocal50 = sub_00000001411F2390(pArg1);
+    void* pLocal51 = sub_0000000141053D10(pArg1);
+    void* pLocal52 = sub_00000001411F2570(pArg1);
+    void* pLocal53 = sub_00000001411F1D20(pArg1);
+    void* pLocal54 = sub_00000001411F21B0(pArg1);
+    void* pLocal55 = sub_00000001411F2750(pArg1);
+    void* pLocal56 = sub_0000000141016680(pArg1);
+    void* pLocal57 = sub_00000001411F2930(pArg1);
+    void* pLocal58 = sub_00000001411F2B10(pArg1);
+    void* pLocal59 = sub_00000001410DD090(pArg1);
+    void* pLocal60 = sub_00000001410DD270(pArg1);
+    void* pLocal61 = sub_00000001411F2CF0(pArg1);
+    void* pLocal62 = sub_00000001411F2ED0(pArg1);
+    void* pLocal63 = sub_00000001406D7420(pArg1);
+    void* pLocal64 = sub_00000001410531D0(pArg1);
+    void* pLocal65 = sub_00000001411F30B0(pArg1);
+    void* pLocal66 = sub_00000001411F3290(pArg1);
+    void* pLocal67 = sub_00000001411F3470(pArg1);
+    void* pLocal68 = sub_00000001411F3650(pArg1);
+    void* pLocal69 = sub_00000001411F3830(pArg1);
+    void* pLocal70 = sub_00000001411F3A10(pArg1);
+    void* pLocal71 = sub_00000001406D7600(pArg1);
+    void* pLocal72 = sub_00000001410533B0(pArg1);
+    void* pLocal73 = sub_00000001411F3CC0(pArg1);
+    void* pLocal74 = sub_0000000141053EF0(pArg1);
+    void* pLocal75 = sub_00000001411F3EA0(pArg1);
+    void* pLocal76 = sub_0000000141053590(pArg1);
+    void* pLocal77 = sub_00000001411F4150(pArg1);
+    void* pLocal78 = sub_00000001411F6E60(pArg1);
+    void* pLocal79 = sub_00000001411F4400(pArg1);
+    void* pLocal80 = sub_00000001411F46B0(pArg1);
+    void* pLocal81 = sub_00000001411F4890(pArg1);
+    void* pLocal82 = sub_00000001411F4A70(pArg1);
+    void* pLocal83 = sub_00000001410540D0(pArg1);
+    void* pLocal84 = sub_00000001411F4D20(pArg1);
+    void* pLocal85 = sub_0000000141053770(pArg1);
+    void* pLocal86 = sub_00000001411F4FD0(pArg1);
+    void* pLocal87 = sub_00000001411F51B0(pArg1);
+    void* pLocal88 = sub_00000001411E8B80(pArg1);
+    void* pLocal89 = sub_00000001411ED900(pArg1);
+    void* pLocal90 = sub_00000001411F5390(pArg1);
+    void* pLocal91 = sub_00000001411F5570(pArg1);
+    void* pLocal92 = sub_00000001411F5BE0(pArg1);
+    void* pLocal93 = sub_00000001411F5A00(pArg1);
+    void* pLocal94 = sub_00000001411F5DC0(pArg1);
+    void* pLocal95 = sub_00000001410DD6C0(pArg1);
+    void* pLocal96 = sub_00000001410DD8A0(pArg1);
+    void* pLocal97 = sub_00000001411F5FA0(pArg1);
+    void* pLocal98 = sub_00000001411EC680(pArg1);
+    void* pLocal99 = sub_00000001411EB8D0(pArg1);
+    void* pLocal100 = sub_00000001411E8E30(pArg1);
+    void* pLocal101 = sub_00000001411EBB80(pArg1);
+    void* pLocal102 = Assure(pArg1);
+    void* pLocal103 = sub_00000001411EAFB0(pArg1);
+    void* pLocal104 = sub_00000001411E9B50(pArg1);
+    void* pLocal105 = sub_00000001411ED540(pArg1);
+    void* pLocal106 = sub_00000001411EA1C0(pArg1);
+    void* pLocal107 = sub_00000001411E9D30(pArg1);
+    void* pLocal108 = sub_00000001410DB750(pArg1);
+    void* pLocal109 = sub_00000001411EA760(pArg1);
+    void* pLocal110 = sub_00000001411EDBB0(pArg1);
+    void* pLocal111 = sub_00000001411E93D0(pArg1);
+    void* pLocal112 = sub_00000001411E9970(pArg1);
+    void* pLocal113 = sub_00000001411EA3A0(pArg1);
+    void* pLocal114 = sub_00000001411EADD0(pArg1);
+    void* pLocal115 = sub_00000001411ECB10(pArg1);
+    void* pLocal116 = sub_00000001411EC120(pArg1);
+    void* pLocal117 = sub_00000001411EBD60(pArg1);
+    void* pLocal118 = sub_00000001411EAB20(pArg1);
+    void* pLocal119 = sub_00000001411ECCF0(pArg1);
+    void* pLocal120 = sub_00000001411E91F0(pArg1);
+    void* pLocal121 = sub_00000001411E9FE0(pArg1);
+    void* pLocal122 = sub_00000001411EB6F0(pArg1);
+    void* pLocal123 = sub_00000001411E87C0(pArg1);
+    void* pLocal124 = sub_00000001411ED720(pArg1);
+    void* pLocal125 = sub_00000001411ECED0(pArg1);
+    void* pLocal126 = sub_00000001411EC3D0(pArg1);
+    void* pLocal127 = sub_00000001410DBA00(pArg1);
+    void* pLocal128 = sub_00000001411E95B0(pArg1);
+    void* pLocal129 = sub_00000001411E89A0(pArg1);
+    void* pLocal130 = sub_00000001411E9010(pArg1);
+    void* pLocal131 = sub_00000001411EBF40(pArg1);
+    void* pLocal132 = sub_00000001411EB440(pArg1);
+    void* pLocal133 = sub_00000001411ED360(pArg1);
+    void* pLocal134 = sub_00000001410DBCB0(pArg1);
+    void* pLocal135 = sub_00000001411ED180(pArg1);
+    void* pLocal136 = sub_00000001411EB190(pArg1);
+    void* pLocal137 = sub_00000001411E9790(pArg1);
+    void* pLocal138 = sub_00000001411EC860(pArg1);
+    void* pLocal139 = sub_00000001410DBE90(pArg1);
+    void* pLocal140 = sub_00000001411EA940(pArg1);
+    void* pLocal141 = sub_00000001411EA580(pArg1);
+    sub_0000000141318180(pArg2, pLocal1, pLocal2, pLocal3, pLocal4, pLocal5, pLocal6, pLocal7, pLocal8, pLocal9, pLocal10, pLocal11, pLocal12, pLocal13, pLocal14, pLocal15, pLocal16, pLocal17, pLocal18, pLocal19, pLocal20, pLocal21, pLocal22, pLocal23, pLocal24, pLocal25, pLocal26, pLocal27, pLocal28, pLocal29, pLocal30, pLocal31, pLocal32, pLocal33, pLocal34, pLocal35, pLocal36, pLocal37, pLocal38, pLocal39, pLocal40, pLocal41, pLocal42, pLocal43, pLocal44, pLocal45, pLocal46, pLocal47, pLocal48, pLocal49, pLocal50, pLocal51, pLocal52, pLocal53, pLocal54, pLocal55, pLocal56, pLocal57, pLocal58, pLocal59, pLocal60, pLocal61, pLocal62, pLocal63, pLocal64, pLocal65, pLocal66, pLocal67, pLocal68, pLocal69, pLocal70, pLocal71, pLocal72, pLocal73, pLocal74, pLocal75, pLocal76, pLocal77, pLocal78, pLocal79, pLocal80, pLocal81, pLocal82, pLocal83, pLocal84, pLocal85, pLocal86, pLocal87, pLocal88, pLocal89, pLocal90, pLocal91, pLocal92, pLocal93, pLocal94, pLocal95, pLocal96, pLocal97, pLocal98, pLocal99, pLocal100, pLocal101, pLocal102, pLocal103, pLocal104, pLocal105, pLocal106, pLocal107, pLocal108, pLocal109, pLocal110, pLocal111, pLocal112, pLocal113, pLocal114, pLocal115, pLocal116, pLocal117, pLocal118, pLocal119, pLocal120, pLocal121, pLocal122, pLocal123, pLocal124, pLocal125, pLocal126, pLocal127, pLocal128, pLocal129, pLocal130, pLocal131, pLocal132, pLocal133, pLocal134, pLocal135, pLocal136, pLocal137, pLocal138, pLocal139, pLocal140, pLocal141);
+    return pArg2;
+}
