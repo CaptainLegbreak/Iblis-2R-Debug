@@ -12,7 +12,8 @@ struct Held_140079380
 };
 
 // The tagged slot's inline destructor: destroys the held object (inline or on the heap), then resets the slot.
-void DestroyHeld(Tagged14005F1C0* pTagged);   // 0x00000001403B62A0
+void DestroyHeld(Tagged14005F1C0* pTagged);   // 0x00000001403B6270
+void DestroyHeld_62A0(Tagged14005F1C0* pTagged);   // 0x00000001403B62A0
 
 struct IAllocator_415AEB00
 {
@@ -22,7 +23,8 @@ struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415AEB00* sub_00000001436E8960();   // 0x00000001436E8960
+IAllocator_415AEB00* FOG_GetAllocator();   // 0x00000001436E8960
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 
 // A repeated field's storage: freed through the engine allocator unless the capacity is negative (borrowed storage).
 struct Repeated_140079380
@@ -33,7 +35,9 @@ struct Repeated_140079380
 };
 
 // The repeated field's inline destructor.
-void DestroyRepeated(Repeated_140079380* pRepeated);   // 0x0000000140335510
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
+void FreeBuffer(Repeated_140079380* pRepeated);   // 0x0000000140335510
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 
 struct Object_140079380
 {
@@ -51,8 +55,7 @@ struct Object_140079380
 void sub_00000001403B6300(Object_140079380* pThis)
 {
     DestroyHeld(&pThis->tTagged78);
-    DestroyHeld(&pThis->tTagged50);
-    DestroyRepeated(&pThis->tRepeated28);
-    DestroyRepeated(&pThis->tRepeated00);
+    DestroyHeld_62A0(&pThis->tTagged50);
+    FreeBuffer(&pThis->tRepeated28);
+    FreeBuffer(&pThis->tRepeated00);
 }
-
