@@ -562780,9 +562780,9 @@
 },
 "0x0000000143598840": {
 "name": "sub_0000000143598840",
-"proto": "bool(void*,unsigned char)",
-"source": "declarations in 2 unit(s)",
-"text": "bool sub_0000000143598840(void*, unsigned char);"
+"proto": "bool(Object_143598840_1*,unsigned char)",
+"source": "definition in 0x0000000143598840",
+"text": "bool sub_0000000143598840(Object_143598840_1* pArg1, unsigned char nArg2);"
 },
 "0x00000001435989F0": {
 "name": "sub_00000001435989F0",
