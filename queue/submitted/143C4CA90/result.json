@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143C4CA90",
+ "target": "Blizzard::Telemetry::Fenway::Client::AttackerState_AttackerType_IsValid",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143C4CA90"
+ ],
+ "imports": {},
+ "source_sha256": "bb49600e9083b3567a00badff7d43d6817b245264992ef4f5bc6c700b0f68010",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:44:57",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143C519B0",
+ "target": "Blizzard::Telemetry::Fenway::Client::AttackerState::set_champion_bonus",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143C519B0",
+  "0x0000000143C51C60"
+ ],
+ "imports": {},
+ "source_sha256": "1339573871a0b2dcc9fd62490fc44448cb3bd773226821fb5c69b7829fdcdaeb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:44:53",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

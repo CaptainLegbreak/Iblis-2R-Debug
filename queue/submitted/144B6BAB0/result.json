@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144B6BAB0",
+ "target": "IgrId::InitAsDefaultInstance",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144B6BAB0"
+ ],
+ "imports": {},
+ "source_sha256": "0069a14ddf2337e7c1e36fc1dabfb78169189341ed45ab2be204ee45a72720ab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:44:14",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

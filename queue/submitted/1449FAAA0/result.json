@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001449FAAA0",
+ "target": "bgs::protocol::friends::v2::client::SendInvitationTarget::has_email",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001449FAAA0",
+  "0x0000000144A003D0"
+ ],
+ "imports": {},
+ "source_sha256": "ee88c460bc10556cc71882f2fd4fb514723127b7f7984215a48ff87cd02e330a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:44:33",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

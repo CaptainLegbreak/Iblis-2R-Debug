@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014483BC00",
+ "target": "bgs::protocol::presence::v1::FieldOperation::set_operation",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014483BBC0",
+  "0x000000014483BC00"
+ ],
+ "imports": {},
+ "source_sha256": "bd007439b71ee57aa35ec7c79df6ce2fe23f55dfc5c7efbdd202c62f02d39cf7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:44:47",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
