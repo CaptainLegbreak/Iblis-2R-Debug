@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A74310",
+ "target": "sInventoryGetGrid",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A74310",
+  "0x0000000140A7BAA0",
+  "0x0000000140A7BFA0",
+  "0x0000000140A7EF40",
+  "0x0000000140A7F5C0"
+ ],
+ "imports": {},
+ "source_sha256": "9706352fdb002f1cb6c8ebb93a4808bb83a3ccf00611fb51d1e59f212e03439e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:32:07",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
