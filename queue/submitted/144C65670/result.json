@@ -1,0 +1,45 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C65670",
+ "target": "bgs::protocol::friends::v2::client::UserDescription::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143D9FAF0",
+  "0x0000000143D9FBD0",
+  "0x0000000143D9FE50",
+  "0x0000000144C65670",
+  "0x0000000144C718E0",
+  "0x0000000144C719D0",
+  "0x0000000144C71C50",
+  "0x0000000144C72C40",
+  "0x0000000144C72D30",
+  "0x0000000144C72ED0",
+  "0x0000000144C73220",
+  "0x0000000144C732D0",
+  "0x0000000144C73390",
+  "0x0000000144C73590",
+  "0x0000000144C74130"
+ ],
+ "imports": {},
+ "source_sha256": "e78bd7e7ecfa54d36eba8188e9785d36f908b1cd3fe001e24ce737320d1a9fee",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 02:16:34",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-25 01:48:18Z",
+   "released": "2026-12-25 02:03:12Z",
+   "reason": "the bytes are equal and best.cpp is right: the checker takes the other overload of the same member, verified already, for a second definition by one name. Fixed on branch cx7a-overloads (tools/consistency.py, for the owner to merge); then match and submit best.cpp as it is",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ]
+}

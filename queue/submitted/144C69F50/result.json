@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C69F50",
+ "target": "bgs::protocol::friends::v2::client::UpdateFriendStateOptions::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BE7040",
+  "0x0000000143D17420",
+  "0x0000000143D17AD0",
+  "0x0000000143D19080",
+  "0x00000001448E5250",
+  "0x00000001448E84F0",
+  "0x0000000144925FE0",
+  "0x0000000144BB5490",
+  "0x0000000144C69F50",
+  "0x0000000144C72C20",
+  "0x0000000144C74110"
+ ],
+ "imports": {},
+ "source_sha256": "bf270ead111fe274c13ef5594577def05b03fd217a1be21682c9b61c2f14c0a9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 02:16:47",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-25 01:48:18Z",
+   "released": "2026-12-25 02:03:12Z",
+   "reason": "the bytes are equal and best.cpp is right: the checker takes the other overload of the same member, verified already, for a second definition by one name. Fixed on branch cx7a-overloads (tools/consistency.py, for the owner to merge); then match and submit best.cpp as it is",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ]
+}

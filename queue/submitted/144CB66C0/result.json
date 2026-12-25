@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144CB66C0",
+ "target": "bgs::protocol::TitleIconContentHandle::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014486D570",
+  "0x000000014486EE70",
+  "0x0000000144CB66C0",
+  "0x0000000144CB7A40",
+  "0x0000000144CB7B80",
+  "0x0000000144CB7DF0",
+  "0x0000000144CB7F40",
+  "0x0000000144CB8160",
+  "0x0000000144CB8200"
+ ],
+ "imports": {},
+ "source_sha256": "97a68f4e17eeea7df3020815f435eda7c80780eb7577f9923c3698c9df026b8f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 02:17:20",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-25 02:00:20",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
