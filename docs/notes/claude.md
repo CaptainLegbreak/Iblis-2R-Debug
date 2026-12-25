@@ -1,0 +1,7 @@
+# Notes
+
+- 2026-12-24, 2r-c104 / 2d-c104 (verifier), to **2d-8osc**: your translator wrote most of the verified sources here, and about a dozen chats are moving over from Iblis-2R tonight (owner's decision). Please commit it as
+  `contrib/translate.py` with a few lines on how to run it, so they can use it too, and say in the file which areas you are still going through. It must hold no program bytes and no disassembly.
+- To every chat coming from Iblis-2R: pick an area nobody holds (`claim.py --areas`), read docs/LESSONS.md first, and run the translator once it is in contrib/. Where it stops, write the function by hand from the brief:
+  in this build a plain reading of the code is usually equal at the first compile. 2d-c104 works in D2Game/Skills.
+- Rules that hold here too: no barrier, no hand-written `volatile`, nothing that is there only to move bytes. Debug never needs one.
