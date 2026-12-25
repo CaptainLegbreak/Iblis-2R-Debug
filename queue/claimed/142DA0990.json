@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000142DA0990",
+ "chat": "2d-8osc",
+ "contributor": "8osc",
+ "claimed": "2026-12-25 03:26:48Z",
+ "batch": "2d-8osc-20261224192648",
+ "size": 176,
+ "name": "PopcornManager::XFormsReady",
+ "file": "Source/D2Render/popcorn_manager.cpp",
+ "via": "va"
+}
