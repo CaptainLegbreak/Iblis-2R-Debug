@@ -176,7 +176,7 @@ class SendInvitationTarget : public ::google::protobuf::Message {
   inline void set_battle_tag(const ::google::protobuf::string& value);
   inline void set_battle_tag(const char* value);
   inline void set_battle_tag(const char* value, size_t size);
-  inline ::google::protobuf::string* mutable_battle_tag();
+  ::google::protobuf::string* mutable_battle_tag();
   inline ::google::protobuf::string* release_battle_tag();
   inline void set_allocated_battle_tag(::google::protobuf::string* battle_tag);
 
@@ -1715,6 +1715,7 @@ inline void SendInvitationTarget::set_battle_tag(const char* value, size_t size)
   type_.battle_tag_->assign(
       reinterpret_cast<const char*>(value), size);
 }
+#ifndef IBLIS_KEPT_SendInvitationTarget_mutable_battle_tag
 inline ::google::protobuf::string* SendInvitationTarget::mutable_battle_tag() {
   if (!has_battle_tag()) {
     clear_type();
@@ -1723,6 +1724,7 @@ inline ::google::protobuf::string* SendInvitationTarget::mutable_battle_tag() {
   }
   return type_.battle_tag_;
 }
+#endif
 inline ::google::protobuf::string* SendInvitationTarget::release_battle_tag() {
   if (has_battle_tag()) {
     clear_has_type();

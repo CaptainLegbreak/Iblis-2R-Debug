@@ -3458,7 +3458,7 @@ class PrivacyLevelChangedNotification : public ::google::protobuf::Message {
   inline void clear_privacy_level();
   static const int kPrivacyLevelFieldNumber = 4;
   inline ::bgs::protocol::channel::v2::PrivacyLevel privacy_level() const;
-  inline void set_privacy_level(::bgs::protocol::channel::v2::PrivacyLevel value);
+  void set_privacy_level(::bgs::protocol::channel::v2::PrivacyLevel value);
 
   // @@protoc_insertion_point(class_scope:bgs.protocol.channel.v2.PrivacyLevelChangedNotification)
  private:
@@ -3951,7 +3951,7 @@ class InvitationRemovedNotification : public ::google::protobuf::Message {
   inline void clear_reason();
   static const int kReasonFieldNumber = 5;
   inline ::bgs::protocol::InvitationRemovedReason reason() const;
-  inline void set_reason(::bgs::protocol::InvitationRemovedReason value);
+  void set_reason(::bgs::protocol::InvitationRemovedReason value);
 
   // @@protoc_insertion_point(class_scope:bgs.protocol.channel.v2.InvitationRemovedNotification)
  private:
@@ -8004,6 +8004,7 @@ inline ::bgs::protocol::channel::v2::PrivacyLevel PrivacyLevelChangedNotificatio
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.PrivacyLevelChangedNotification.privacy_level)
   return static_cast< ::bgs::protocol::channel::v2::PrivacyLevel >(privacy_level_);
 }
+#ifndef IBLIS_KEPT_PrivacyLevelChangedNotification_set_privacy_level
 inline void PrivacyLevelChangedNotification::set_privacy_level(::bgs::protocol::channel::v2::PrivacyLevel value) {
 #line 7899 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\api\\client\\v2\\channel_service.pb.h"
   assert(::bgs::protocol::channel::v2::PrivacyLevel_IsValid(value));
@@ -8011,6 +8012,7 @@ inline void PrivacyLevelChangedNotification::set_privacy_level(::bgs::protocol::
   privacy_level_ = value;
   // @@protoc_insertion_point(field_set:bgs.protocol.channel.v2.PrivacyLevelChangedNotification.privacy_level)
 }
+#endif
 
 // -------------------------------------------------------------------
 
@@ -8765,6 +8767,7 @@ inline ::bgs::protocol::InvitationRemovedReason InvitationRemovedNotification::r
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.InvitationRemovedNotification.reason)
   return static_cast< ::bgs::protocol::InvitationRemovedReason >(reason_);
 }
+#ifndef IBLIS_KEPT_InvitationRemovedNotification_set_reason
 inline void InvitationRemovedNotification::set_reason(::bgs::protocol::InvitationRemovedReason value) {
 #line 8628 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\api\\client\\v2\\channel_service.pb.h"
   assert(::bgs::protocol::InvitationRemovedReason_IsValid(value));
@@ -8772,6 +8775,7 @@ inline void InvitationRemovedNotification::set_reason(::bgs::protocol::Invitatio
   reason_ = value;
   // @@protoc_insertion_point(field_set:bgs.protocol.channel.v2.InvitationRemovedNotification.reason)
 }
+#endif
 
 // -------------------------------------------------------------------
 
