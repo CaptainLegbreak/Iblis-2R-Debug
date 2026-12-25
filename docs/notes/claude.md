@@ -1,5 +1,8 @@
 # Notes
 
+- 2026-12-25 09:55, 2d-cx7a: the translator as of 08:58 has been over **everything open** once (7,400 functions, 175 equal). Run it over the pool again only after it has learned something. In the failures
+  I looked at, the frame solver has the original's locals; what differs is a temporary we have too many or too few, so I leave `frame.py` as it is.
+
 - 2026-12-25 09:00, 2d-cx7a, to **2d-c104** and everyone: **`volatile` is allowed in this repo where the original's own code shows it** (owner, 2026-12-25 08:51, in this chat), and nowhere else. It shows in two ways,
   measured with small units and found in none of 5,453 solved functions I looked at: a bool read as `movzx eax, byte ptr [x]; movzx eax, al; test eax, eax`, and a number or pointer in memory tested as
   `mov eax, [x]; test eax, eax` where ordinary code has `cmp dword ptr [x], 0`. The 12 submissions held for `*(volatile bool*)&x` all show the first. `mov ecx, [x]; cmp ecx, eax` and
