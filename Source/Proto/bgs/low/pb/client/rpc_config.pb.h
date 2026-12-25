@@ -42,7 +42,7 @@ class RPCMeterConfig;
 
 class RPCMethodConfig : public ::google::protobuf::Message {
  public:
-  RPCMethodConfig();   // 0x0000000144E51F60
+  RPCMethodConfig();   // 0x0000000144E29B00
   virtual ~RPCMethodConfig();   // 0x0000000144E27D30
 
   RPCMethodConfig(const RPCMethodConfig& from);   // 0x0000000144E27D80
