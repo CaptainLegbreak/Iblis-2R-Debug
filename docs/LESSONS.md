@@ -189,3 +189,19 @@ Add to this file when something new explains more than one function. One lesson,
   that a call returns through a hidden pointer reads `mov [slot], rax` after the call; a constructed argument passed by value has its address stored before the call instead (0x140F38710, 0x140F262D0).
 - **`rep stosb` on one member of a local** whose first member has its own constructor: the whole is an aggregate, `D2UnitFindStrc tFind = {};` (0x140EB38F0).
 - **`'BC_VERIFY: 0' with a message`** in the brief: the record's message is the literal with its quotes (`#message`) and the reporter is the one the brief shows in the lambda (0x140D833C0).
+
+### Lists, tables and objects by value (2d-cx7a, 2026-12-25; the translator writes all of these)
+
+- **Stores that fill equal elements side by side**, only the first used elsewhere: a local array with its values. Structs: `BinField aFields[] = { {"name", 2, 0, 8, nullptr}, ..., {"end", 0, 0, 0, nullptr} };` (every
+  table loader in D2Common/DataTbls). Numbers: `int aChances[] = { 0, 50, 20 };`. A byte or more copied from the program's constants and the rest zeroed: `char szName[8] = "";`.
+- **`lea rcx, [list]; mov rdi, rcx; ... rep movsb` twice, 16 bytes each**: a `std::initializer_list` handed over beside another argument that is worked out first, usually the allocator: `f(&g, { a, b }, Allocator())`.
+  With C++17 the other argument comes before the elements. Followed by `atexit`, it is a global container's start.
+- **The list's address put away, then copied before two calls**: `for (T x : { a, b, c })`; the calls are std::begin and std::end of the list.
+- **`lea rax, [object]; mov [slot], rax` in front of the arguments**: an object built for a parameter passed by value. Where the arguments' slots go straight to their registers (`mov r9, [slot]`), worked out from the left,
+  the source has braces, `Object{ a, b }`; with parentheses they are worked out from the right and go by way of rcx (`mov rcx, [slot]; mov r9, rcx`). An argument whose own copy is passed by address is a `T&&`.
+- **`mov rcx, [slot]; mov r8, rcx`**: the slot is the compiler's own. A variable goes straight to the register.
+- **An assert's lambda** that adds to what it captured hands on members (`parent.nId`) or values (`nIndex + 1`). In two steps (`mov rax, [rcx]; mov r8, rax`) it is the first member. Several names in the message are one string
+  with zeros between them.
+- **Alignment**: a named variable of 64 bytes or more stands on a multiple of 16, a temporary on one of 8. A big object at an odd eight is therefore a temporary: passed by value, or the result of a call used at once. A group of
+  locals is rounded up to 16 only when it has such a variable, which is why the cookie sometimes stands at an odd eight.
+- **`nop` after a call** in a function with exception tables: from there on an object with a destructor lives. Write the class with its constructor and destructor and leave the calls at the end to the compiler.

@@ -113,8 +113,8 @@ class Flow:
                         if top and i < 2: continue
                         v_ = slot_of(w); a_ = w.a[0].d if w.op == 'ao' and w.a[0].op == 'sl' else None
                         if v_ in W and len(s.loads.get(v_, [])) == 1 and w.op == 'ld' and v_ not in s.addrs:
-                            n.a[i] = W[v_]; got.add(v_)
-                            if W[v_].op == 'ld' and W[v_].sz == 8: n.a[i] = N('valcopy', 8, [N('ao', 8, [W[v_].a[0]]) if W[v_].a[0].op in ('sl', 'g') else W[v_].a[0]], 8); n.a[i].u = True   # a struct of 8 bytes
+                            l_ = w.sz; n.a[i] = W[v_]; got.add(v_)
+                            if v_ not in s.rd.twice: C_.x = '{'   # `Object{ a, b }`: from left to right, and each straight to its register
                         elif top and a_ in W and a_ not in s.loads and sum(1 for it in s.it if it.n is not None for r in walk(it.n) if r.op == 'sl' and r.d == a_) == 2: n.a[i] = N('ref', 8, [W[a_]]); got.add(a_)
                         elif w.op not in ('sl',): put(w, False)
                 C_ = N(c.op, c.sz, list(c.a), c.d); put(C_, True)
@@ -130,7 +130,7 @@ class Flow:
                 for m in range(k, j):
                     n = s.it[m].n
                     if n.op == 'zero' and n.a[0].op == 'ao' and n.a[0].a[0].op == 'sl' and n.a[0].a[0].d == e and n.a[2].d == 1: A[q] = N('empty', 1, d='{}'); s.rd.slots.pop(e, None); s.it[m+1].a = s.it[m].a; del s.it[m]; j -= 1; break
-            p.a[z] = N('byval', 8, [N('fnref', 8, d=c.a[0].d)] + A, T); p.a[z].u = True
+            p.a[z] = N('byval', 8, [N('fnref', 8, d=c.a[0].d)] + A, T); p.a[z].u = True; p.a[z].x = '{' if c.x == '{' else None
             s.it[k].a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.count(); k -= 1
         s.index()
     def ends(s):

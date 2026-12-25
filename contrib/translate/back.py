@@ -536,6 +536,7 @@ class Writer:
         f = x.a[0].d; c = s.boxof.get(f, 'Object_%X' % (f + s.B)); A = x.a[1:]; r = s.info['proto'](f); ps = [s.argt(w) for w in A] if r[2] is None or len(r[2]) != len(A) + 1 else list(r[2][1:])
         for q, w in enumerate(A):
             if w.op == 'ref': ps[q] = s.reft(w.a[0]) + '&&'
+            if w.op in ('valcopy', 'agg', 'byval', 'ilist', 'tmp'): ps[q] = s.argt(w)
             if w.op == 'empty': ps[q] = 'Empty' if len(s.boxof) == 0 else 'Empty_%X' % (f + s.B); s.empties = True
         o = max((z for z in s.obj if z <= x.d), default=None); z = s.obj[o][1] if o == x.d else 8
         s.boxin.setdefault(c, {})[f] = ps; L = ['struct %s;' % t for q in s.boxin[c].values() for t in q if t.startswith('Empty_')]
@@ -773,8 +774,8 @@ class Writer:
         if o == 'listend': s.incl.add('initializer_list'); return s.cast('std::%s(list%X)' % (n.d[1], n.d[0]), 15, 'const void*', want or 'void*', prec)
         if o == 'ilist': t, L = s.ilist(n); return 'std::initializer_list<%s>{ %s }' % (t, ', '.join(L))
         if o == 'empty': s.empties = True; return (want if want and want.startswith('Empty_') else 'Empty') + n.d
-        if o == 'byval': c, ps = s.boxed(n); return '%s(%s)' % (c, ', '.join(s.ex(x, p, 1) if x.op != 'ref' else ('+' if x.a[0].op == 'ld' and tsize(p[:-2]) >= 4 else '(%s)' % p[:-2]) + s.ex(x.a[0], p[:-2], 15) for x, p in zip(n.a[1:], ps)))
         if o == 'tmp': s.temp = True; return 'Temp{ %s }' % s.ex(n.a[0], 'void*', 0)
+        if o == 'byval': c, ps = s.boxed(n); return ('%s{ %s }' if n.x == '{' else '%s(%s)') % (c, ', '.join(s.ex(x, p, 1) if x.op != 'ref' else ('+' if x.a[0].op == 'ld' and tsize(p[:-2]) >= 4 else '(%s)' % p[:-2]) + s.ex(x.a[0], p[:-2], 15) for x, p in zip(n.a[1:], ps)))
         if o == 'sse': return '%s(%s)' % (n.d, ', '.join(s.ex(x, None, 1) for x in n.a))
         if o == 'fc':
             f = n.d; t = repr(f); 
@@ -1594,6 +1595,7 @@ class Writer:
         fw |= set(re.findall(r'\b[A-Za-z_]\w*\b', s.selfret)) - set('void const unsigned signed char short int long float double bool __int64 wchar_t struct __m128 E8'.split())
         mine = {x.name for x in sts}
         for x in sorted(fw - mine - {'QsortCompare', '__m128', '__m128i', 'std', 'initializer_list'} - {z for z in s.boxes if z[0] == 'E'}): T.append('struct %s;' % x if x not in s.info['enums'] else 'enum %s : %s;' % (x, INT[s.info['enums'][x]]))
+        for x in s.aggt.values(): T.append('struct %s;' % x)
         for x in sts: T.append('struct %s;' % x.name)
         done = set()
         def put(x):
