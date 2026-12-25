@@ -6,7 +6,8 @@ struct sub_0000000143F90990_Object;
 bool sub_000000014158F0B0();   // 0x000000014158F0B0
 void sub_0000000143F90AC0(sub_0000000143F90990_Object* pObject);   // 0x0000000143F90AC0
 void sub_0000000143F90E30(sub_0000000143F90990_Object* pObject);   // 0x0000000143F90E30
-void sub_00000001414FC9AB_Unknown(sub_0000000143F90990_Object* pObject);
+void sub_00000001414FC9AB_Unknown(sub_0000000143F90990_Object* pObject);   // 0x00000001415B02A0
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 
 // 0x0000000143F90990
 void sub_0000000143F90990(sub_0000000143F90990_Object* pObject)
