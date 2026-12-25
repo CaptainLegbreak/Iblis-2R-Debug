@@ -48,12 +48,6 @@ class Item:
     def __init__(s, k, a, e, n=None, t=None, d=None): s.k, s.a, s.e, s.n, s.t, s.d = k, a, e, n, t, d
     def __repr__(s): return '%X-%X %s %r%s' % (s.a, s.e, s.k, s.n, ' ->%X' % s.t if s.t else '')
 
-def named(order):
-    """a variadic function stores its named parameters last first, like any other, and the rest first to last: how many are named"""
-    for k in (1, 2, 3):
-        if order == list(range(k - 1, -1, -1)) + list(range(k, 4)): return k
-    return None
-
 class Program:
     def __init__(s, img, funcs, asserts, table_start, imports, BASE):
         s.img, s.funcs, s.assert_of, s.table_start, s.imp, s.BASE = img, funcs, asserts, table_start, imports, BASE; s.sig = {}
@@ -101,8 +95,8 @@ class Program:
             for q in o:
                 if q.type == X.X86_OP_MEM and i.reg_name(q.mem.base) == 'rsp' and q.mem.disp >= pb + 32:
                     k = (q.mem.disp - pb) // 8; f = m in ('movss', 'movsd', 'comiss', 'comisd', 'addss', 'mulss', 'subss', 'divss', 'cvtss2sd'); hi.setdefault(k, (8 if m == 'lea' else q.size, f))
+        if order and order == sorted(order) and len(order) > 1 and 3 in ps and len(ps) == 4 and I and all(ps[k][0] == 8 for k in order): va = order[0] == 0 and order != sorted(order, reverse=True)
         n = max(list(ps) + list(hi) + [-1]) + 1; L = [ps.get(k) or hi.get(k) or (8, False) for k in range(n)]
-        if named(order): L = L[:named(order)]; va = True
         if not ps and not hi and I:
             seen = set()
             for i in I[:40]:
@@ -119,7 +113,7 @@ class Program:
 
 class Reader:
     def __init__(s, P, rva, proto_of):
-        s.P, s.rva, s.proto_of = P, rva, proto_of; s.img = P.img; s.items = []; s.R = {}; s.F = {}; s.cmp = None; s.used = set(); s.out = {}; s.slots = {}; s.lea = set(); s.pend = None; s.flags = set(); s.zero = {}
+        s.P, s.rva, s.proto_of = P, rva, proto_of; s.img = P.img; s.items = []; s.R = {}; s.F = {}; s.cmp = None; s.used = set(); s.out = {}; s.slots = {}; s.spill = set(); s.lea = set(); s.pend = None; s.flags = set(); s.zero = {}
     def access(s, off, sz, how): s.slots.setdefault(off, []).append((sz, how))
     # frame ---------------------------------------------------------------
     def frame(s):
@@ -127,7 +121,7 @@ class Reader:
         if t: e = t - s.P.BASE if t > s.P.BASE else t
         b = s.img.read(a, e - a); I = list(MD.disasm(b, a)); s.I = I
         if not I or I[-1].address + I[-1].size < e - 16: raise Bail('disassembly stops early')
-        push = 0; fr = 0; k = 0; s.params = {}; big = 0; s.cookie = None; order = []
+        push = 0; fr = 0; k = 0; s.params = {}; big = 0; s.cookie = None; order = []; s.var = None
         while k < len(I):
             i = I[k]; m = i.mnemonic; o = i.operands
             if m == 'push': push += 1
@@ -143,8 +137,9 @@ class Reader:
             else: break
             k += 1
         if k + 2 < len(I) and I[k].mnemonic == 'mov' and 'rip' in I[k].op_str and I[k+1].op_str == 'rax, rsp' and I[k+1].mnemonic == 'xor': s.cookie = I[k+2].operands[0].mem.disp; k += 3
-        s.fr, s.pb = fr, fr + 8*push + 8; s.start = k; s.named = named(order)
-        if s.named: s.params = {q: x for q, x in s.params.items() if q < s.named}
+        s.fr, s.pb = fr, fr + 8*push + 8; s.start = k
+        if len(order) == 4 and order[-1] == 3 and all(s.params[z][0] == 8 for z in range(order[0] + 1, 4)):
+            s.var = order[0] + 1; s.params = {z: w for z, w in s.params.items() if z < s.var}
         r = len(I) - 1
         while r >= 0 and I[r].mnemonic != 'ret': r -= 1
         if r < 0: s.END = e; s.stop = len(I); return
@@ -241,8 +236,10 @@ class Reader:
             i = I[k]
             if i.address in T:
                 s.fall(i.address); s.flush(i.address); s.R = {}; s.F = {}; s.cmp = None; s.at = i.address
+            if i.mnemonic == 'mov' and k + 11 < len(I) and I[k+1].op_str == 'eax, eax' and 'gs:[0x58]' in I[k+3].op_str and I[k+9].mnemonic == 'call':
+                c = I[k+6]; s.flush(i.address); s.at = i.address; s.emit('G', I[k+11].address + I[k+11].size, None, None, (c.address + c.size + c.operands[0].mem.disp, I[k+7].operands[0].imm)); s.R = {}; s.F = {}; s.cmp = None; k += 12; continue
             k = s.step(I, k)
-        s.ret(s.END, None); s.all = sorted(s.slots)
+        s.ret(s.END, None)
         return s.items
     def fall(s, a):
         n = s.R.get('rax'); p = s.pend
@@ -282,12 +279,12 @@ class Reader:
                 return k + 1
             s.store(i, o[0], s.val(i, o[1])); return k + 1
         if m in ('movzx', 'movsx', 'movsxd'):
-            n = s.val(i, o[1]); d = i.reg_name(o[0].reg); s.setreg(d, (zx if m == 'movzx' else sx)(n, o[0].size)); s.direct = getattr(s, 'direct', None) or {}; s.direct[REG[d][0]] = n if m == 'movzx' and n.sz < 4 and o[1].type == X.X86_OP_MEM else None; s.fresh[REG[d][0]] = len(s.items); return k + 1
+            n = s.val(i, o[1]); d = i.reg_name(o[0].reg); w = (zx if m == 'movzx' else sx)(n, o[0].size); w.x = 'dr' if w is not n and o[1].type == X.X86_OP_MEM and d in ('ecx', 'edx', 'r8d', 'r9d') else w.x; s.setreg(d, w); s.fresh[REG[d][0]] = len(s.items); return k + 1
         if m == 'lea':
             d = i.reg_name(o[0].reg); ad = s.addr(i, o[1])
             if ad.op == 'sl': s.lea.add(ad.d); s.access(ad.d, 0, 'lea')
             if o[0].size == 4 and ad.op == 'at' and len(ad.a) == 2:
-                p, q = (tr(z, 4) for z in ad.a); sc, dp = ad.d; n = N('*', 4, [p, const(sc + 1, 4)]) if i.reg_name(o[1].mem.base) == i.reg_name(o[1].mem.index) else N('+', 4, [p, N('*', 4, [q, const(sc, 4)]) if sc > 1 else q]); n = N('+', 4, [n, const(dp, 4)]) if dp else n; s.setreg(d, n)
+                p, q = (tr(z, 4) for z in ad.a); sc, dp = ad.d; n = N('+', 4, [p, N('*', 4, [q, const(sc, 4)]) if sc > 1 else q]); n = N('+', 4, [n, const(dp, 4)]) if dp else n; s.setreg(d, n)
             else: s.setreg(d, N('ao', 8, [ad]) if ad.op in ('sl', 'g') else tr(N('lea', 8, [ad]), o[0].size))
             s.fresh[REG[d][0]] = len(s.items); return k + 1
         if m in ('xor', 'sub') and len(o) == 2 and o[0].type == o[1].type == X.X86_OP_REG and o[0].reg == o[1].reg:
@@ -302,17 +299,19 @@ class Reader:
             else:
                 x = s.val(i, o[0]); y = s.val(i, o[1]) if len(o) > 1 else const(1, 1)
             if sy not in ('<<', 'u>>', '>>') and y.op == 'c' and y.sz != x.sz: y = const(sval(y), x.sz)
-            if sy == '+' and x is y: y = const(2, x.sz); sy = '*'   # add rax, rax: one load, doubled
-            n = s.fold(N(sy, x.sz, [x, y], 'twice' if sy == '*' and m == 'add' else None), len(o) == 2 and o[1].type == X.X86_OP_MEM)
+            n = s.fold(N(sy, x.sz, [x, y]), len(o) == 2 and o[1].type == X.X86_OP_MEM)
             if o[0].type == X.X86_OP_MEM: s.flush(i.address); ad = s.addr(i, o[0]); s.emit('S', end, N('=', o[0].size, [N('ld', o[0].size, [ad]), n]))
-            else: d = i.reg_name(o[0].reg); s.setreg(d, n); s.fresh[REG[d][0]] = len(s.items)
+            else:
+                d = i.reg_name(o[0].reg)
+                if m in ('add', 'sub') and d in ('rcx', 'rdx') and o[1].type == X.X86_OP_IMM and k and I[k-1].mnemonic == 'mov' and I[k-1].op_str.startswith(d + ', qword ptr [rsp + 0x') and s.items and s.items[-1].e == I[k-1].address: s.spill.add(I[k-1].address)
+                s.setreg(d, n); s.fresh[REG[d][0]] = len(s.items)
             s.cmp = None; return k + 1
         if m in ('inc', 'dec', 'neg', 'not'):
             x = s.val(i, o[0]); n = N('+', x.sz, [x, const(1, x.sz)], 'inc') if m == 'inc' else N('-', x.sz, [x, const(1, x.sz)], 'inc') if m == 'dec' else N(m, x.sz, [x])
             if o[0].type == X.X86_OP_MEM: s.flush(i.address); s.emit('S', end, N('=', o[0].size, [N('ld', o[0].size, [s.addr(i, o[0])]), n]))
             else: d = i.reg_name(o[0].reg); s.setreg(d, n); s.fresh[REG[d][0]] = len(s.items)
             return k + 1
-        if m == 'cdqe': s.setreg('rax', sx(s.reg('eax'), 8)); s.fresh['rax'] = len(s.items); return k + 1
+        if m == 'cdqe': w = s.reg('eax'); w = N('+', 4, [w, const(0, 4)], 'keep') if w.op == 'ld' and w.sz == 4 else w; s.setreg('rax', sx(w, 8)); s.fresh['rax'] = len(s.items); return k + 1
         if m in ('cdq', 'cqo'): z = 4 if m == 'cdq' else 8; s.setreg('edx' if z == 4 else 'rdx', N('sgn', z, [s.reg('eax' if z == 4 else 'rax')])); return k + 1
         if m == 'cwde': s.setreg('eax', sx(s.reg('ax'), 4)); return k + 1
         if m in ('idiv', 'div'):
@@ -332,7 +331,7 @@ class Reader:
         if m.startswith('set'):
             c = CC.get('j' + m[3:]); 
             if not c or not s.cmp: raise Bail(m)
-            s.setreg(i.reg_name(o[0].reg), N('cmp', 1, s.cmp[:2], (c, s.cmp[2]))); s.fresh[REG[i.reg_name(o[0].reg)][0]] = len(s.items); return k + 1
+            s.setreg(i.reg_name(o[0].reg), s.compare(c)); s.fresh[REG[i.reg_name(o[0].reg)][0]] = len(s.items); return k + 1
         if m == 'jmp':
             if o[0].type != X.X86_OP_IMM: return s.table(I, k)
             t = o[0].imm
@@ -344,7 +343,7 @@ class Reader:
         if m in CC:
             if not s.cmp: raise Bail('jump without a comparison')
             if s.pend is not None and s.pend.u: s.pend = None
-            s.flush(i.address); s.emit('C', end, N('cmp', 1, s.cmp[:2], (CC[m], s.cmp[2])), o[0].imm); return k + 1
+            s.flush(i.address); s.emit('C', end, s.compare(CC[m]), o[0].imm); return k + 1
         if m == 'call': return s.call(I, k)
         if m in ('nop', 'fnop'): return k + 1
         if m == 'int3': s.flush(i.address); s.emit('B', end); return k + 1
@@ -355,6 +354,10 @@ class Reader:
             if s.pend is not None and s.pend.u: s.pend = None
             s.flush(i.address); s.emit('S', end, n); return k + 1
         return s.floats(I, k)
+    def compare(s, c):
+        """floats: below and not above also mean "not a number", so the source says the opposite and negates"""
+        if s.cmp[2] and c in ('u<', 'u<='): return N('!', 1, [N('cmp', 1, s.cmp[:2], ('u>=' if c == 'u<' else 'u>', s.cmp[2]))])
+        return N('cmp', 1, s.cmp[:2], (c, s.cmp[2]))
     def fold(s, n, mem=False):
         x, y = n.a
         if n.op == '+' and n.sz == 8 and n.d is None and x.op == 'ld' and y.op in ('zx', 'sx', '*', '<<'): n.d = 'ptr'
@@ -424,6 +427,16 @@ class Reader:
             if r:
                 if r[2]: r = tuple(r) + (s.P.reporter(t),)
                 s.pend = None; s.emit('A', end, None, None, r); s.R = {'rax': N('as', 1)}; return k + 1
+            lb = s.P.lib.get(t, '')
+            if lb == '_Init_thread_footer': s.flush(I[k-1].address); s.emit('H', end); s.R = {}; s.F = {}; return k + 1
+            if lb == 'atexit':
+                x = s.reg('rcx'); s.flush(I[k-1].address); d = None
+                if x.op == 'ao' and x.a[0].op == 'g':
+                    z0, z1 = s.P.code(s.img.thunk(x.a[0].d))
+                    for z in MD.disasm(s.img.read(z0, z1 - z0), z0):
+                        if z.mnemonic == 'call' and z.operands[0].type == X.X86_OP_IMM: d = s.img.thunk(z.operands[0].imm)
+                if d is None: raise Bail('atexit of something')
+                s.emit('S', end, N('atexit', 0, d=d)); s.R = {}; return k + 1
             ps, vararg = s.proto_of(t); f = N('fn', 8, d=t)
         elif o.type == X.X86_OP_MEM and i.reg_name(o.mem.base) == 'rip': q = i.address + i.size + o.mem.disp; f = N('imp', 8, d=q) if s.P.img.imports().get(q) else N('ld', 8, [N('g', 8, d=q)]); ps = None; vararg = False
         else: f = s.val(i, o); ps = None; vararg = False
@@ -446,8 +459,6 @@ class Reader:
             for q in range(4):
                 n = live(ARG[q], 'xmm%d' % q)
                 if n is None: break
-                w = (getattr(s, 'direct', None) or {}).get(ARG[q])   # loaded straight into the register: the parameter is that small
-                if w is not None and n.op == 'zx' and n.sz == 4 and n.a[0] is w: n.u = True; n = w
                 a.append(s.use(n))
             if len(a) == 4:
                 q = 4

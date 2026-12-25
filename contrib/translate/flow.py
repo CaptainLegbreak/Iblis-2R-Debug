@@ -6,7 +6,7 @@ def neg(c):
     if c.op == 'cmp':
         cc = c.d[0]
         if c.d[1]:  # floats: keep a plain negation, NaN matters
-            return N('cmp', 1, c.a, (NEG[cc], c.d[1])) if cc in ('==', '!=', 'u<=', 'u<', 'u>', 'u>=') else N('!', 1, [c])
+            return N('cmp', 1, c.a, (NEG[cc], c.d[1])) if cc in ('==', '!=') else N('!', 1, [c])
         return N('cmp', 1, c.a, (NEG[cc], c.d[1])) if cc in NEG else N('!', 1, [c])
     if c.op == '!': return c.a[0]
     if c.op == '&&': return N('||', 1, [neg(x) for x in c.a])
@@ -20,7 +20,7 @@ def slot_of(n): return n.a[0].d if n.op == 'ld' and n.a[0].op == 'sl' else None
 
 class Flow:
     def __init__(s, rd, opt): s.rd, s.opt = rd, opt; s.it = rd.items; s.img = rd.img; s.gotos = set(); s.comma = 0; s.loads = {}; s.base = rd.P.BASE
-    def index(s): s.ix = {}; [s.ix.setdefault(x.a, k) for k, x in reversed(list(enumerate(s.it)))]
+    def index(s): s.ix = {}; [s.ix.setdefault(x.a, k) for k, x in enumerate(s.it)]
     def count(s):
         s.loads = {}; s.stores = {}; s.addrs = set()
         def rec(n, lhs=False):
@@ -32,7 +32,7 @@ class Flow:
             if x.n is not None: rec(x.n)
             if x.k == 'T': s.loads.setdefault(x.d[0], []).append(x)
     def pos(s, a):
-        if a not in s.ix: raise Bail('no statement starts at a label')
+        if a not in s.ix: raise Bail('no statement starts at a label', '%X' % a)
         return s.ix[a]
     def after(s, k): return s.it[k+1].a if k + 1 < len(s.it) else s.rd.END
     # conditions ------------------------------------------------------------
@@ -58,7 +58,12 @@ class Flow:
             m += 1
         return best
     def reduce(s, L, B):
-        L = list(L)
+        L = list(L); q = 0
+        while q < len(L) - 1:   # equality of floats takes two jumps
+            c1, c2 = L[q][1], L[q+1][1]
+            if c1.op == c2.op == 'cmp' and c1.d[0] == 'p' and c2.d[0] in ('==', '!=') and c2.d[1] and repr(c1.a) == repr(c2.a): L[q:q+2] = [(L[q][0], c2, L[q+1][2])]
+            q += 1
+        if len(L) == 1: return L[0][1]
         while len(L) > 1:
             done = False; tg = {}
             for a, c, t in L: tg[t] = tg.get(t, 0) + 1
@@ -71,6 +76,30 @@ class Flow:
             if not done: return None
         return L[0][1]
     # rewrites --------------------------------------------------------------
+    def statics(s):
+        q = 0
+        while q < len(s.it):
+            if s.it[q].k != 'G': q += 1; continue
+            g, end = s.it[q].d; r = q
+            while r < len(s.it) and s.it[r].k != 'H': r += 1
+            if r == len(s.it) or s.it[r].e != end: raise Bail('static with another shape')
+            B = s.it[q+1:r]; dt = None
+            if B and B[-1].k == 'S' and B[-1].n.op == 'atexit': dt = B.pop().n.d
+            s.count(); z = 0
+            while len(B) > 1 and z < len(B) - 1:
+                y = B[z]; v = slot_of(y.n.a[0]) if y.k == 'S' and y.n.op == '=' else None
+                if v is not None and v not in s.addrs and len(s.loads.get(v, [])) == len(s.stores.get(v, [])) == 1 and any(any(w is s.loads[v][0] for w in walk(q2.n)) for q2 in B[z+1:] if q2.n is not None):
+                    for q2 in B[z+1:]:
+                        if q2.n is not None: s.subst(q2.n, s.loads[v][0], y.n.a[1])
+                    del B[z]; s.rd.slots.pop(v, None); continue
+                z += 1
+            if len(B) != 1 or B[0].k != 'S': raise Bail('static set in several steps')
+            n = B[0].n
+            if n.op == '=' and n.a[0].op == 'ld' and n.a[0].a[0].op == 'g' and dt is None: o = n.a[0].a[0].d; w = n.a[1]
+            elif n.op == 'do' and n.a[0].op == 'call' and n.a[0].a[0].op == 'fn' and len(n.a[0].a) > 1 and n.a[0].a[1].op == 'ao' and n.a[0].a[1].a[0].op == 'g': o = n.a[0].a[1].a[0].d; w = n.a[0]
+            else: raise Bail('static of another kind')
+            s.it[q:r+1] = [Item('S', s.it[q].a, end, N('static', 0, [w], (o, dt, n.op)))]; q += 1
+        s.index()
     def asserts(s):
         q = 0
         while q < len(s.it):
@@ -83,12 +112,27 @@ class Flow:
             if z == q: z = q
             zero = s.it[z:q]; k = z
             while k > 0 and s.it[k-1].k == 'C' and s.it[k-1].t in (L, s.it[z].a) or k > 0 and s.it[k-1].k == 'C' and any(s.it[k-1].t == y.a for y in s.it[k:z]): k -= 1
+            if s.after(q+2) != L and L == s.rd.END and q + 4 == len(s.it) and s.it[q+3].k == 'R' and s.it[q+3].t is None and s.it[q+3].n is not None and s.it[q+3].n.op == 'c' and s.it[q+3].n.d == 0: del s.it[q+3]; s.index()
             if s.after(q+2) != L: raise Bail('assert whose value is used')
             c = s.reduce([(y.a, y.n, y.t) for y in s.it[k:z]], s.it[z].a) if k < z else N('false', 1)
             if c is None: raise Bail('assert condition')
             for y in zero:
                 if y.n.op == 'zero': s.rd.lea.discard(y.n.a[0].a[0].d if y.n.a[0].op == 'ao' else None); s.rd.slots.pop(y.n.a[0].a[0].d if y.n.a[0].op == 'ao' else None, None)
-            s.it[k:q+3] = [Item('S', s.it[k].a, s.it[q+2].e, N('assert', 0, [c], x.d))]; q = k + 1
+            s.it[k:q+3] = [Item('S', s.it[k].a, s.it[q+2].e, N('assert', 0, [c], x.d), None, s.it[z].a)]; q = k + 1
+    def reassert(s):
+        """conditions in front of an assert that jump into it, with the compiler's own slots between them"""
+        q = 0
+        while q < len(s.it):
+            x = s.it[q]
+            if x.k == 'S' and x.n.op == 'assert' and x.d is not None and any(y.t is not None and x.a < y.t <= x.d and y.k == 'C' and y.a < x.a for y in s.it[max(0, q-12):q]):
+                s.count(); y = s.it[q-1]
+                if y.k == 'C' and y.t in (x.d, x.e, s.after(q)): c = x.n.a[0]; x.n.a[0] = N('&&', 1, [neg(y.n), c]) if y.t == x.d else N('||', 1, [y.n, c]); x.a = y.a; del s.it[q-1]; q -= 1; continue
+                if y.k == 'S' and y.n.op == '=':
+                    v = slot_of(y.n.a[0])
+                    if v is not None and v not in s.addrs and len(s.loads.get(v, [])) == len(s.stores.get(v, [])) == 1 and any(w is s.loads[v][0] for w in walk(x.n)):
+                        s.subst(x.n, s.loads[v][0], y.n.a[1]); x.a = y.a; del s.it[q-1]; s.rd.slots.pop(v, None); q -= 1; continue
+            q += 1
+        s.index(); s.count()
     def ternaries(s):
         go = True
         while go:
@@ -112,10 +156,10 @@ class Flow:
                 m, a, b, u, v = g; best = None
                 c = s.reduce([(y.a, y.n, y.t) for y in s.it[k:m+1]], a.a)
                 if c is None: continue
-                if any(y.t is not None and s.it[k].a < y.t <= a.a and not (s.it[k].a <= y.a <= s.it[m].a) for y in s.it): continue
+                if any(y.t is not None and s.it[k].a < y.t <= b.a and not (s.it[k].a <= y.a <= s.it[m].a) for y in s.it): continue
                 x, y = a.n.a[1], b.n.a[1]; c = neg(c); z = a.n.a[0].sz
                 if z == 4 and x.op == y.op == 'c' and x.d == 1 and y.d == 0: r = N('b2i', s.loads[v][0].sz, [c])
-                elif z == 4 and x.op == y.op == 'c' and x.d == 0 and y.d == 1 and c.op in ('&&', '||'): r = N('b2i', s.loads[v][0].sz, [neg(c)])   # a || b, or !(a && b)
+                elif z == 4 and s.loads[v][0].sz == 1 and x.op == y.op == 'c' and x.d < 2 and y.d < 2: r = N('?', 1, [c, x, y])
                 elif z == 4 and s.loads[v][0].sz == 1 and all(w.op in ('b2i', 'c', '?') for w in (x, y)): r = N('?', 1, [c, tr(x, 1) if x.op == 'c' else x, tr(y, 1) if y.op == 'c' else y])
                 elif s.loads[v][0].sz != z: continue
                 else: r = N('?', z, [c, x, y])
@@ -129,26 +173,6 @@ class Flow:
             if x is old: n.a[q] = new; return True
             if s.subst(x, old, new): return True
         return False
-    def virtuals(s):
-        """object->f(expression): the compiler keeps the object and its table while it works out the arguments"""
-        go = True
-        while go:
-            go = False; s.index(); s.count(); tg = {y.t for y in s.it if y.t is not None}
-            for k in range(len(s.it) - 2):
-                x, y, z = s.it[k:k+3]
-                if x.k != 'S' or y.k != 'S' or x.n.op != '=' or y.n.op != '=' or z.n is None or y.a in tg or z.a in tg: continue
-                v, w = slot_of(x.n.a[0]), slot_of(y.n.a[0])
-                if v is None or w is None or any(q in s.addrs or len(s.loads.get(q, [])) != 1 or len(s.stores.get(q, [])) != 1 for q in (v, w)): continue
-                ob, vt = x.n.a[1], y.n.a[1]
-                if not (vt.op == 'ld' and vt.sz == 8 and ob.sz == 8 and repr(vt.a[0]) == repr(ob)): continue
-                for c in walk(z.n):
-                    if c.op != 'call' or len(c.a) < 2 or c.a[0].op != 'ld': continue
-                    g = c.a[0].a[0]; g = g.a[0] if g.op == 'at' and len(g.a) == 1 else g
-                    f = c.a[1]; f = f.a[0] if f.op == 'first' else f
-                    if g is s.loads[w][0] and f is s.loads[v][0]:
-                        s.subst(z.n, g, vt); c.a[1] = ob; z.a = x.a; del s.it[k:k+2]; s.rd.slots.pop(v, None); s.rd.slots.pop(w, None); go = True; break
-                if go: break
-        s.index(); s.count()
     def folds(s, how):
         """a slot stored once and read once in the next statement is the compiler's own (how: 'all', 'args')"""
         go = True
@@ -159,6 +183,7 @@ class Flow:
                 if x.k != 'S' or x.n.op != '=': continue
                 v = slot_of(x.n.a[0])
                 if v is None or v in s.addrs or len(s.loads.get(v, [])) != 1 or len(s.stores.get(v, [])) != 1: continue
+                if how == 'spill' and x.e not in s.rd.spill: continue
                 l = s.loads[v][0]; j = k + 1; ok = False
                 while j < len(s.it) and s.it[j].a not in tg:
                     y = s.it[j]
@@ -166,7 +191,7 @@ class Flow:
                     if not (how == 'all' and y.k == 'S' and y.n.op == '=' and slot_of(y.n.a[0]) is not None and slot_of(y.n.a[0]) not in s.addrs and len(s.loads.get(slot_of(y.n.a[0]), [])) == 1): break
                     j += 1
                 if not ok: continue
-                if x.n.a[1].op == 'c' and how != 'all': continue
+                if x.n.a[1].op == 'c' and how == 'args': continue
                 if l.sz != x.n.a[1].sz: continue
                 if how == 'args' and not any(z.op == 'call' and any(w is l for w in z.a[1:]) for z in walk(s.it[j].n)): continue
                 if x.n.a[1].op == 'call' and x.n.a[1].x is None: x.n.a[1].x = l.sz
@@ -240,6 +265,8 @@ class Flow:
                 if l is not None and l.k == 'J' and l.t > l.a and l.t != brk and l.t != cont and (l.t <= endA) and (l.t == endA or l.t in s.ix):
                     e = hi if l.t == endA else s.ix[l.t]
                     out.append(('if', neg(c), s.parse(m+1, f-1, brk, cont, lim), s.parse(f, e, brk, cont, lim))); k = e; continue
+                if l is not None and l.k == 'R' and l.n is None and l.t == s.rd.END == endA and f < hi and s.valued:
+                    out.append(('if', neg(c), s.parse(m+1, f-1, brk, cont, lim), s.parse(f, hi, brk, cont, lim))); k = hi; continue
                 out.append(('if', neg(c), s.parse(m+1, f, brk, cont, lim), None)); k = f; continue
             raise Bail('item ' + x.k)
         return out
@@ -269,6 +296,8 @@ class Flow:
                     t = struct.unpack('<I', s.img.read(y.d[1] + 4*j, 4))[0]
                     if t != default: M[q + base] = t; tg.add(t)
                 d += 1; ok = True; n += 1; uns = y.d[3]; break
+            if y.k == 'R' and y.n is None and n and y.t == s.rd.END:
+                default = y.t if default is None else default; tg.add(y.t); d += 1; ok = True; break
             if y.k == 'J' and n: 
                 default = y.t if default is None else default; tg.add(y.t); d += 1; ok = True
                 if d < hi and s.it[d].k == 'C' and isv(s.it[d].n.a[0]) and s.it[d].a not in M.values(): continue
@@ -279,7 +308,7 @@ class Flow:
         T = sorted(set(M.values()) | {default}); endA = s.it[hi].a if hi < len(s.it) else s.rd.END; top = T[-1]
         if d < hi and s.it[d].a != T[0]: return None
         js = [z.t for z in s.it[d:hi] if z.k == 'J' and z.t > z.a and z.t >= top and z.a < max(top, z.a)]
-        cand = [z.t for z in s.it[d:hi] if z.k == 'J' and z.t >= top and z.a >= T[0] and z.a < top]
+        cand = [z.t for z in s.it[d:hi] if (z.k == 'J' or z.k == 'R' and z.t == s.rd.END == endA) and z.t >= top and z.a >= T[0] and z.a < top]
         L = max(set(cand), key=cand.count) if cand else default if default == top else None
         if L is None:
             cand = [z.t for z in s.it[d:hi] if z.k == 'J' and z.t > top]
@@ -293,10 +322,10 @@ class Flow:
         extra = sorted(c for c in M if M[c] == L)
         return ('switch', x.n.a[1], cases, v, extra, x.n.a[0].sz, uns), e
     def run(s):
-        s.index(); s.asserts(); s.ternaries()
-        s.virtuals()
+        s.index(); s.statics(); s.asserts(); s.ternaries(); s.reassert()
+        if s.rd.spill: s.folds('spill'); s.ternaries()
         if s.opt.get('fold'): s.folds(s.opt['fold']); s.ternaries()
-        s.count()
+        s.count(); s.valued = any(x.k == 'R' and x.n is not None and x.t == s.rd.END and x.n.op != 'call' for x in s.it)
         n = len(s.it)
         try: r = s.parse(0, n, None, None)
         except Bail as e:
