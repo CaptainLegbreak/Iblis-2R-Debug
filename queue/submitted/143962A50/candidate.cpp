@@ -270,7 +270,8 @@ string operator+(const char* const _Left, const string& _Right);
 bool operator==(const string& _Left, const string& _Right);
 bool operator==(const string& _Left, const char* const _Right);
 bool operator!=(const string& _Left, const string& _Right);   // 0x0000000143932800
-bool operator!=(const string& _Left, const char* const _Right);   // 0x0000000143932800
+bool operator!=(basic_string const<char, char_traits<char>, allocator<char>>&, basic_string const<char, char_traits<char>, allocator<char>>&);   // 0x0000000143932800
+// iblis: differs the object is seen here through a placeholder type of this unit
 bool operator<(const string& _Left, const string& _Right);
 }
 
@@ -10498,18 +10499,18 @@ readPixelData (InputStreamMutex *streamData,
         ifd->nextLineBufferMinY = minY - ifd->linesInBuffer;
 }
 
-class LineBufferTask : public Task
+class LineBufferTask_143962A50 : public Task
 {
   public:
 
-    LineBufferTask (TaskGroup *group,
+    LineBufferTask_143962A50 (TaskGroup *group,
                     ScanLineInputFile::Data *ifd,
 		    LineBuffer *lineBuffer,
                     int scanLineMin,
 		    int scanLineMax,
                     OptimizationMode optimizationMode);
 
-    virtual ~LineBufferTask ();
+    virtual ~LineBufferTask_143962A50 ();
 
     virtual void		execute ();
 
@@ -10522,7 +10523,7 @@ class LineBufferTask : public Task
     OptimizationMode            _optimizationMode;
 };
 
-LineBufferTask::LineBufferTask
+LineBufferTask_143962A50::LineBufferTask_143962A50
     (TaskGroup *group,
      ScanLineInputFile::Data *ifd,
      LineBuffer *lineBuffer,
@@ -10539,14 +10540,14 @@ LineBufferTask::LineBufferTask
 
 }
 
-LineBufferTask::~LineBufferTask ()
+LineBufferTask_143962A50::~LineBufferTask_143962A50 ()
 {
 
     _lineBuffer->post ();
 }
 
 // 0x0000000143962A50
-void LineBufferTask::execute()
+void LineBufferTask_143962A50::execute()
 {
     try
     {
@@ -10998,7 +10999,7 @@ newLineBufferTask (TaskGroup *group,
      }
      else
      {
-         retTask = new LineBufferTask (group, ifd, lineBuffer,
+         retTask = new LineBufferTask_143962A50 (group, ifd, lineBuffer,
                                        scanLineMin, scanLineMax,
                                        optimizationMode);
      }

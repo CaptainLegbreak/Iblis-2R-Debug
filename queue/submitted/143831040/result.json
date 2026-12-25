@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143831040",
+ "target": "sputc",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, std::DH::?$_Char_traits::copy, std::DH::?$_Narrow_char_traits::eq, std::DH::?$_Narrow_char_traits::to_char_type, std::DH::?$_Narrow_char_traits::eq_int_type, std::DH::?$_Narrow_char_traits::eof, std::_Crt_new_delete::operator new, std::_Crt_new_delete::operator new, std::_Crt_new_delete::operator delete, std::locale::locale, std::locale::locale, std::locale::~locale, std::locale::operator=, ??_Glocale@std@@QEAAPEAXI@Z, swap, std::D::DU?$char_traits::?$basic_streambuf::?$basic_streambuf, std::D::DU?$char_traits::?$basic_streambuf::?$basic_streambuf, std::D::DU?$char_traits::?$basic_streambuf::?$basic_streambuf, std::D::DU?$char_traits::?$basic_streambuf::operator=, std::D::DU?$char_traits::?$basic_streambuf::swap, std::D::DU?$char_traits::?$basic_streambuf::~?$basic_streambuf, std::D::DU?$char_traits::?$basic_streambuf::pubseekoff, std::D::DU?$char_traits::?$basic_streambuf::pubseekoff, std::D::DU?$char_traits::?$basic_streambuf::pubseekpos, std::D::DU?$char_traits::?$basic_streambuf::pubseekpos, std::D::DU?$char_traits::?$basic_streambuf::pubsetbuf, std::D::DU?$char_traits::?$basic_streambuf::pubimbue, std::D::DU?$char_traits::?$basic_streambuf::getloc, std::D::DU?$char_traits::?$basic_streambuf::in_avail, std::D::DU?$char_traits::?$basic_streambuf::pubsync, std::D::DU?$char_traits::?$basic_streambuf::sbumpc, std::D::DU?$char_traits::?$basic_streambuf::sgetc, std::D::DU?$char_traits::?$basic_streambuf::sgetn, std::D::DU?$char_traits::?$basic_streambuf::snextc, std::D::DU?$char_traits::?$basic_streambuf::sputbackc, std::D::DU?$char_traits::?$basic_streambuf::stossc, std::D::DU?$char_traits::?$basic_streambuf::sungetc, std::D::DU?$char_traits::?$basic_streambuf::sputn, std::D::DU?$char_traits::?$basic_streambuf::_Lock, std::D::DU?$char_traits::?$basic_streambuf::_Unlock, std::D::DU?$char_traits::?$basic_streambuf::eback, std::D::DU?$char_traits::?$basic_streambuf::gptr, std::D::DU?$char_traits::?$basic_streambuf::pbase, std::D::DU?$char_traits::?$basic_streambuf::pptr, std::D::DU?$char_traits::?$basic_streambuf::egptr, std::D::DU?$char_traits::?$basic_streambuf::gbump, std::D::DU?$char_traits::?$basic_streambuf::setg, std::D::DU?$char_traits::?$basic_streambuf::epptr, std::D::DU?$char_traits::?$basic_streambuf::_Gndec, std::D::DU?$char_traits::?$basic_streambuf::_Gninc, std::D::DU?$char_traits::?$basic_streambuf::_Gnpreinc, std::D::DU?$char_traits::?$basic_streambuf::_Gnavail, std::D::DU?$char_traits::?$basic_streambuf::pbump, std::D::DU?$char_traits::?$basic_streambuf::setp, std::D::DU?$char_traits::?$basic_streambuf::setp, std::D::DU?$char_traits::?$basic_streambuf::_Init, std::D::DU?$char_traits::?$basic_streambuf::_Init, std::D::DU?$char_traits::?$basic_streambuf::overflow, std::D::DU?$char_traits::?$basic_streambuf::pbackfail, std::D::DU?$char_traits::?$basic_streambuf::showmanyc, std::D::DU?$char_traits::?$basic_streambuf::underflow, std::D::DU?$char_traits::?$basic_streambuf::uflow, std::D::DU?$char_traits::?$basic_streambuf::xsgetn, std::D::DU?$char_traits::?$basic_streambuf::xsputn, std::D::DU?$char_traits::?$basic_streambuf::seekoff, std::D::DU?$char_traits::?$basic_streambuf::seekpos, std::D::DU?$char_traits::?$basic_streambuf::setbuf, std::D::DU?$char_traits::?$basic_streambuf::sync, std::D::DU?$char_traits::?$basic_streambuf::imbue, ??_G?$basic_streambuf@DU?$char_traits@D@std@@@std@@UEAAPEAXI@Z, U_Mbstatet::?$fpos::?$fpos, addressof, addressof, move"
+ ],
+ "functions_verified": [
+  "0x000000014088C920",
+  "0x0000000143831040"
+ ],
+ "imports": {},
+ "source_sha256": "a3e7eea7ad4231ba4e5aa09513c1ae356d97fb58305d27263a38313c90007a3c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:24:16",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
