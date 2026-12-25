@@ -8,6 +8,10 @@ struct Object_141982310_2;
 struct Object_141982310_3;
 struct Object_141982310_4;
 struct Object_141982310_5;
+struct D2FlagStrc
+{
+    unsigned char n00;                  // 0x00
+};
 struct Object_141982310
 {
     unsigned char n00;                  // 0x00
@@ -48,7 +52,7 @@ void* sub_0000000141982440(Object_141982440*, Object_141982440_1*);   // 0x00000
 // 0x0000000141982310
 void* sub_0000000141982310(Object_141982310* pArg1, Object_141982310_1* pArg2)
 {
-    pArg1->n00 = *(volatile bool*)&pArg2->n00;
+    *(D2FlagStrc*)pArg1 = *(D2FlagStrc*)pArg2;
     sub_0000000141982440((Object_141982440*)(&pArg1->n01), (Object_141982440_1*)(&pArg2->n01));
     unsigned long long nLocal1 = 0;
     for (; nLocal1 < 128; ++nLocal1)
