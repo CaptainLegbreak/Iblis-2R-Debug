@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-25 22:38:59Z",
+  "released": "2026-12-25 23:24:07Z",
+  "reason": "the inner object (256 bytes, made by 140BC0E40) is a real lambda that copies the outer lambda's captures at +0, 8, C, 10, 18, E0, E8, EC, F0: their addresses are evaluated first to last, a constructor call written by hand gives last to first",
+  "compiles": 9,
+  "distance": 1011,
+  "last_problem": "sub_0000000140BC2BD0_RunWindow: ours is 390 bytes, the original is 379",
+  "best": true
+ }
+]

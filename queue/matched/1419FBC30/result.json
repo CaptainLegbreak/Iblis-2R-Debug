@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001419FBC30",
+ "target": "DATAARRAYS_GetEntry",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001419FBC30",
+  "0x00000001419FC140",
+  "0x00000001419FC2D0",
+  "0x00000001419FC460"
+ ],
+ "imports": {},
+ "source_sha256": "80d2aa0afeb1dc1db064bfb5d3a79bc21907ea8bd8edc62bb2c09bcff54eb152",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 23:19:30",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 23:22:00"
+}
