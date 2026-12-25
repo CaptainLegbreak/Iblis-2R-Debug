@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453EB6E0",
+ "target": "classic::protocol::v1::d2r_connection::SessionDestroyedRequest::SerializeWithCachedSizes",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033EFC0",
+  "0x0000000140362620",
+  "0x000000014521A590",
+  "0x00000001453EB6E0",
+  "0x00000001453F73B0",
+  "0x00000001453FB270"
+ ],
+ "imports": {},
+ "source_sha256": "e48636eaab621f7884768f13464092142bcf489505c09d2b2d5b643a05fc0c88",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:32:43",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

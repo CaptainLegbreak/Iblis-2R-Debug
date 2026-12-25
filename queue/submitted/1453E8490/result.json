@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453E8490",
+ "target": "classic::protocol::v1::d2r_connection::FlagInfo::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC6620",
+  "0x0000000143BC6640",
+  "0x0000000143BC6850",
+  "0x0000000143BC68A0",
+  "0x0000000143BC6940",
+  "0x0000000143BC6970",
+  "0x0000000143BC6A10",
+  "0x0000000143BCD9C0",
+  "0x00000001453E8490"
+ ],
+ "imports": {},
+ "source_sha256": "246a7a88c0a52dcb550a48a9fd5e23070ef0ad158698dc66f24a72b051a6327b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:33:13",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

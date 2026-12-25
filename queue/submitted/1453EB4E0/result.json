@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453EB4E0",
+ "target": "classic::protocol::v1::d2r_connection::SessionDestroyedRequest::ByteSize",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033EFC0",
+  "0x0000000143BCDFA0",
+  "0x0000000143BD40B0",
+  "0x000000014521A590",
+  "0x00000001453EB4E0",
+  "0x00000001453F73B0",
+  "0x00000001453FB270"
+ ],
+ "imports": {},
+ "source_sha256": "fa95c133481befae81c21c529325ee41ff605fe37704812560fb56c6fd4464fb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:32:45",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

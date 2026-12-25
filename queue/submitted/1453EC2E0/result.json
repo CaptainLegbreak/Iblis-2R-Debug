@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453EC2E0",
+ "target": "classic::protocol::v1::d2r_connection::ServerPingRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014521AE10",
+  "0x00000001453EC2E0",
+  "0x00000001453F78B0",
+  "0x00000001453F9170",
+  "0x00000001453FA350",
+  "0x00000001453FA810",
+  "0x00000001453FB230"
+ ],
+ "imports": {},
+ "source_sha256": "403f605f0449fe5c3235964d3e184b684cbe066e1b0a0a2fffcdb9380c9075b8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:32:38",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
