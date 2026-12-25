@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408A7690",
+ "target": "bcVecSet",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001408A7690"
+ ],
+ "imports": {},
+ "source_sha256": "72437d7f155f07ed781e4f1de7719d622af2192d65e25e9690c802bf0ba5b814",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 21:41:09",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
