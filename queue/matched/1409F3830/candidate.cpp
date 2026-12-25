@@ -8,7 +8,7 @@ struct UNIT
 };
 
 // 0x00000001409F3830
-unsigned char UNITS_GetDataSet(const UNIT* hUnit)
+unsigned char UnitGetGameVersion(const UNIT* hUnit)
 {
 #line 88 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(hUnit);

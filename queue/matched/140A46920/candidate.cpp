@@ -16,7 +16,7 @@ int UNITS_GetUnitClassId(void*, void*, int);   // 0x00000001409F3E10
 int sub_0000000140A468B0(unsigned char, int);   // 0x0000000140A468B0
 
 // 0x0000000140A46920
-int ItemsGetMaxStack(UNIT* hItem)
+int ITEMSGetMaxStack(UNIT* hItem)
 {
 #line 3806 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     D2_ASSERT(hItem);

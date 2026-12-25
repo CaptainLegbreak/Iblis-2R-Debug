@@ -16,7 +16,7 @@ int sub_00000001409DF3A0(void*, void*, unsigned char);   // 0x00000001409DF3A0
 unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
 
 // 0x00000001409D5AE0
-int sub_00000001409D5AE0(UNIT* hUnit, Object_1409D5AE0* pArg2, int nArg3, unsigned char nArg4)
+int SkillsGetLevel(UNIT* hUnit, Object_1409D5AE0* pArg2, int nArg3, unsigned char nArg4)
 {
 #line 2585 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp"
     D2_ASSERT(hUnit);

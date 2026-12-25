@@ -10,7 +10,7 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned int UNITS_GetUnitMode(UNIT const*);   // 0x00000001409F3EF0
 
 // 0x00000001409F67C0
-int sub_00000001409F67C0(UNIT* hUnit)
+int UnitIsDead(UNIT* hUnit)
 {
 #line 6367 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(hUnit);

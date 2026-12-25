@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409F5510",
+ "target": "UnitGetSeqCurrentFrame",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409F5510",
+  "0x0000000140A06AB0"
+ ],
+ "imports": {},
+ "source_sha256": "53a90d4071337b277378917057ca5dcc1ce3f45a58a1c2eef3a0984efcb0d49c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:38:29",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:02:36"
+}

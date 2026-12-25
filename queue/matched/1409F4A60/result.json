@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409F4A60",
+ "target": "UnitGetQuestEventList",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409F4A60",
+  "0x0000000140A09430"
+ ],
+ "imports": {},
+ "source_sha256": "65577f113969d280675500835801413daab034f2652548103c5a24e6052ee4e3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:15:25",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:02:36"
+}

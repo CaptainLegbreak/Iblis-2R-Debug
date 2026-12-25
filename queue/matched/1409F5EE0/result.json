@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409F5EE0",
+ "target": "UnitGetNodeIndex",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409F5EE0",
+  "0x0000000140A07970"
+ ],
+ "imports": {},
+ "source_sha256": "7795d5c3284f64ba260e6fda34cadc5626b840945968598dc66d4ff4c2260663",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:15:38",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:02:36"
+}

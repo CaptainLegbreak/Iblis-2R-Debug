@@ -12,7 +12,7 @@ D2DataTablesStrc const* DATATBLS_GetDataTables(unsigned char);   // 0x0000000140
 int sub_0000000140A8C910(void*);   // 0x0000000140A8C910
 
 // 0x0000000140A82890
-int sub_0000000140A82890(unsigned char nArg1)
+int DataTablesGetNumObjects(unsigned char nArg1)
 {
     Object_140A82890* pLocal1 = (Object_140A82890*)DATATBLS_GetDataTables(nArg1);
     return sub_0000000140A8C910(&pLocal1->n1528);

@@ -13,7 +13,7 @@ D2DataTablesStrc const* DATATBLS_GetDataTables(unsigned char);   // 0x0000000140
 void* sub_0000000140AD1E10(void*);   // 0x0000000140AD1E10
 
 // 0x0000000140E55430
-int sub_0000000140E55430(unsigned char nArg1)
+int DataTablesGetNumMonEquip(unsigned char nArg1)
 {
     return sub_0000000140382210(sub_0000000140AD1E10(&((Object_140E55430*)DATATBLS_GetDataTables(nArg1))->n1290));
 }

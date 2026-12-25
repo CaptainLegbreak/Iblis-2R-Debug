@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E03CA0",
+ "target": "MonsterSetSummonerFlag",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E03CA0"
+ ],
+ "imports": {},
+ "source_sha256": "ecf8ddbb85b7c69523f823d5f92e4f85589c2bfc5afba65c20db664ceece69d5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:38:37",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:02:36"
+}

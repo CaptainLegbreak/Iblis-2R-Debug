@@ -25,7 +25,7 @@ void sub_0000000140A0E4D0(void*, char const*, ...);   // 0x0000000140A0E4D0
 void* sub_0000000140A0F100(void*, void*);   // 0x0000000140A0F100
 
 // 0x0000000140A0F910
-void* sub_0000000140A0F910(unsigned char nArg1, int nArg2)
+void* sGetDefaults(unsigned char nArg1, int nArg2)
 {
     if (nArg2 < 0 && nArg2 > 2)
         return nullptr;

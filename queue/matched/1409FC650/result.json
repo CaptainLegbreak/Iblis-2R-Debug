@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409FC650",
+ "target": "UnitSetPortalFlags",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409FC650",
+  "0x0000000140A06B70",
+  "0x0000000140A08730"
+ ],
+ "imports": {},
+ "source_sha256": "a3e7f06c89d5162747c6cdfbcdbaa6bc1b4cf6e5b0fc75b34da7f1e719124584",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:15:43",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:02:36"
+}

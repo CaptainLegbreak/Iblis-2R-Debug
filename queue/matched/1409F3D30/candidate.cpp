@@ -10,7 +10,7 @@ struct UNIT
 void DebugTrace(const char* szFormat, ...);   // 0x0000000141962F20
 
 // 0x00000001409F3D30
-int UNITS_GetUnitId(UNIT* hUnit, const char* szFile, int nLine)
+int UnitGetIdEx(UNIT* hUnit, const char* szFile, int nLine)
 {
     if (!hUnit)
     {

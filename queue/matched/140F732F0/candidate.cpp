@@ -27,7 +27,7 @@ bool sub_0000000143C5C820(void*, void*);   // 0x0000000143C5C820
 void sub_0000000143C64B70();   // 0x0000000143C64B70
 
 // 0x0000000140F732F0
-void sub_0000000140F732F0(void* pArg1, void* pArg2)
+void OnlineCreateGameCallback(void* pArg1, void* pArg2)
 {
     Buffer tLocal1;
     InlineString16(&tLocal1);

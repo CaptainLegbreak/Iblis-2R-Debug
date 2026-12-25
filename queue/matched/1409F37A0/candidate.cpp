@@ -11,7 +11,7 @@ struct UNIT
     D2PlayerDataStrc* pMonsterData;
 };
 // 0x00000001409F37A0
-D2PlayerDataStrc* UNITS_GetPlayerData(UNIT* ptUnit)
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT* ptUnit)
 {
     UNIT* pUnit = ptUnit;
 #line 4664 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"

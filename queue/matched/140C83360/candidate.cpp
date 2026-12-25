@@ -1,4 +1,4 @@
-// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+// Written from the disassembly by a translator (chat 2d-8osc).
 
 struct Object_140C83360;
 struct Object_140C83360
@@ -8,7 +8,7 @@ struct Object_140C83360
 };
 
 // 0x0000000140C83360
-int sub_0000000140C83360(Object_140C83360* pArg1, unsigned short nArg2)
+int ClientTestFlag(Object_140C83360* pArg1, unsigned short nArg2)
 {
     Object_140C83360* pLocal1 = pArg1;
     return pLocal1->n0E & nArg2;

@@ -1,4 +1,4 @@
-// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+// Written from the disassembly by a translator (chat 2d-8osc).
 
 enum class Byte : unsigned char {};
 struct Object_140AF4810;
@@ -9,7 +9,7 @@ struct Object_140AF4810
 };
 
 // 0x0000000140AF4810
-bool sub_0000000140AF4810(Object_140AF4810* pArg1)
+bool MissileLinkIsValid(Object_140AF4810* pArg1)
 {
     return Byte(pArg1->n08) != Byte(0);
 }

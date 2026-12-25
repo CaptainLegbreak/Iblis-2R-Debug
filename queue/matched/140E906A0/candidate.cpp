@@ -15,7 +15,7 @@ int UNITS_GetUnitClassId(void*, void*, int);   // 0x00000001409F3E10
 // iblis: differs the function keeps 3 parameters
 
 // 0x0000000140E906A0
-int sub_0000000140E906A0(UNIT* pArg1, int nArg2)
+int AiHasSkill(UNIT* pArg1, int nArg2)
 {
     if (!pArg1 || UnitGetType(pArg1) != 1)
         return 0;

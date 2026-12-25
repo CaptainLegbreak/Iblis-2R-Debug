@@ -35,7 +35,7 @@ unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
 void* sub_0000000140D78CD0(unsigned char, void*, int);   // 0x0000000140D78CD0
 
 // 0x0000000140D78830
-bool sub_0000000140D78830(UNIT* pArg1, int nArg2, int nArg3, unsigned char nArg4)
+bool PlayerPetsIsPetOfType(UNIT* pArg1, int nArg2, int nArg3, unsigned char nArg4)
 {
     D2PlayerDataStrc* pLocal1 = UNITS_GetPlayerData(pArg1);
     if (!pLocal1)

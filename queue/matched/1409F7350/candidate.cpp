@@ -34,7 +34,7 @@ unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
 int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
 
 // 0x00000001409F7350
-int sub_00000001409F7350(UNIT* pArg1)
+int UnitCalculateSizeY(UNIT* pArg1)
 {
     UNIT* ptUnit = pArg1;
 #line 1814 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"

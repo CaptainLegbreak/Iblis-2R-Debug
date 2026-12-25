@@ -16,7 +16,7 @@ void* sub_0000000140A0EF10(void*, int);   // 0x0000000140A0EF10
 void* sub_0000000140A19810(void*, void*);   // 0x0000000140A19810
 
 // 0x0000000140A0F500
-void* sub_0000000140A0F500(Object_1403853E0* pArg1, Object_140A0F500* pArg2, void* pArg3)
+void* sDesecrateGetCurrentZoneBreakStartTime(Object_1403853E0* pArg1, Object_140A0F500* pArg2, void* pArg3)
 {
     if (pArg2->n14 <= 0)
     {

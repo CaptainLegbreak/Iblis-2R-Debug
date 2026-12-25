@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409F5CC0",
+ "target": "UnitGetActionFrame",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409F5CC0",
+  "0x0000000140A07FF0"
+ ],
+ "imports": {},
+ "source_sha256": "7911f993c0d2d396fe00d42a08057e7daf2030ea99988aedc95675a8b86b1ca6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:15:38",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:02:36"
+}

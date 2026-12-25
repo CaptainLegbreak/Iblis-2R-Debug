@@ -8,7 +8,7 @@ struct UNIT
 };
 
 // 0x00000001409F3EF0
-unsigned int UNITS_GetUnitMode(const UNIT* hUnit)
+unsigned int UnitGetMode(const UNIT* hUnit)
 {
 #line 330 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(hUnit);

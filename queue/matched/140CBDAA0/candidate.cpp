@@ -13,7 +13,7 @@ D2DataTablesStrc const* DATATBLS_GetDataTables(unsigned char);   // 0x0000000140
 void* sub_0000000140AD1ED0(void*);   // 0x0000000140AD1ED0
 
 // 0x0000000140CBDAA0
-int sub_0000000140CBDAA0(unsigned char nArg1)
+int DataTablesGetMonsterUniqueCount(unsigned char nArg1)
 {
     return sub_0000000140382210(sub_0000000140AD1ED0(&((Object_140CBDAA0*)DATATBLS_GetDataTables(nArg1))->n1448));
 }

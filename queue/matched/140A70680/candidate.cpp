@@ -1,4 +1,4 @@
-// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+// Written from the disassembly by a translator (chat 2d-8osc).
 #include "D2Assert.h"
 
 enum
@@ -14,7 +14,7 @@ struct Object_140A70680
 };
 
 // 0x0000000140A70680
-int sub_0000000140A70680(Object_140A70680* hInventory)
+int INVENTORYGetLinkUnitId(Object_140A70680* hInventory)
 {
 #line 4114 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
     D2_ASSERT(hInventory);

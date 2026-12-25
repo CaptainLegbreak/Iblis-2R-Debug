@@ -14,6 +14,7 @@ struct Object_14084F8B0
 void* Arg_140384160(void*, void*);   // 0x0000000140384160
 void* sub_000000014040D240(void*, void*);   // 0x000000014040D240
 int sub_000000014084E700(void*, int, int, unsigned char, unsigned char);   // 0x000000014084E700
+// iblis: differs its result is used here
 void sub_000000014084F680(void*, unsigned short, unsigned short, int, unsigned char);   // 0x000000014084F680
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
 void* sub_0000000140F44630(void*);   // 0x0000000140F44630
