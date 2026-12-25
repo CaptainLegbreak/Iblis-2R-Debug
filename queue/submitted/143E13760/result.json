@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143E13760",
+ "target": "OnNetworkNewTCPConnectionSuccess",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143E13760"
+ ],
+ "imports": {},
+ "source_sha256": "0b0e818ebc9a894b06cd3a7a7ff9f20b797d0a62835114500010b942e0dd0741",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:32:02",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
