@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140A9CEE0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 18:41:35Z",
+ "batch": "2d-cx7a-20261225104135",
+ "size": 5803,
+ "name": "DATATBLS_LoadMonPropTxt",
+ "file": "Source/D2Common/DataTbls/MonsterTbls.cpp",
+ "via": "va"
+}

@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001409679C0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 18:41:35Z",
+ "batch": "2d-cx7a-20261225104135",
+ "size": 1266,
+ "name": "DATATBLS_LoadQualityItemsTxt",
+ "file": "Source/D2Common/DataTbls/ItemTbls.cpp",
+ "via": "va"
+}
