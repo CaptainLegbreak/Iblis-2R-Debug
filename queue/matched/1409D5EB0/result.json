@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409D5EB0",
+ "target": "SKILLS_GetSkillMode",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409D5EB0",
+  "0x00000001409E4B30"
+ ],
+ "imports": {},
+ "source_sha256": "62af2c9213335dec29e27adbd5ade19dc34c23af6ac385f21c43b00bff7dc6f9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:08:37",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:48"
+}

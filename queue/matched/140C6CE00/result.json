@@ -30,5 +30,20 @@
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-25 09:47:53"
+ "verified": "2026-12-25 09:47:53",
+ "reworks": [
+  {
+   "contributor": "8osc",
+   "chat": "2d-8osc",
+   "verified": "2026-12-25 10:25:49",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x0000000140C6CE00",
+    "0x0000000140C74510",
+    "0x0000000140C74850"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EADC70",
+ "target": "ACT2Q7_Callback02_NpcDeactivate",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EADC70"
+ ],
+ "imports": {},
+ "source_sha256": "da8fe89758c0a1109bafe6728c5ff0f7d26af4da64177c311cb97aeec78160a0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:17:53",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:49"
+}

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C7CE70",
+ "target": "D2GAME_SendP0x9C_ItemAction_SwapInContainer",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C7CE70",
+  "0x0000000140C811C0"
+ ],
+ "imports": {},
+ "source_sha256": "f27abec83d21d921cdf00cc2b7649ba118a5c1dc212e9de1b040b4d6fb973194",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:17:45",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:49"
+}

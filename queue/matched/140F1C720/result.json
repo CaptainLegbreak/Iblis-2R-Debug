@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F1C720",
+ "target": "ACT1Q5_UnitIterate_SetPrimaryGoalDoneForPartyMembers",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F1C720"
+ ],
+ "imports": {},
+ "source_sha256": "c91a66531b66cb367f95ff3ed1442804b7a94f66ea78dd466efced39fdb3e6a7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:12:51",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:49"
+}

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C84260",
+ "target": "ClientClearSaveData",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C84260",
+  "0x0000000140C8C990"
+ ],
+ "imports": {},
+ "source_sha256": "5f4934b925c125ec78c8589c87266ad25c66d609f6c508e59f0247673cee1ba4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:17:37",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:49"
+}

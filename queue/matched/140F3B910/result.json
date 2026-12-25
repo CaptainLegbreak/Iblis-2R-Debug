@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F3B910",
+ "target": "ACT3Q5_UnitIterate_UpdateQuestStateAfterMonsterKill",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F3B910",
+  "0x0000000140F43A90"
+ ],
+ "imports": {},
+ "source_sha256": "d60fe1700b7172dcacc058be7a9b5b8c3fa0f40b3f69fdd2c5b6c0f93136a7c9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:08:57",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:49"
+}

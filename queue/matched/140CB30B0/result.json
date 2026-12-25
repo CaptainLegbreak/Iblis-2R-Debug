@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CB30B0",
+ "target": "MONSTERUNIQUE_ApplyShatterState",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CB30B0"
+ ],
+ "imports": {},
+ "source_sha256": "bb24da91f6882f3a21ca24b411c8785bf61f8c21c446ddd3c0543e3082520418",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:38",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:49"
+}

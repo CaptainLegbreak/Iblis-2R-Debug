@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C9B810",
+ "target": "UnitGetEventList",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C9B810",
+  "0x0000000140CA3640"
+ ],
+ "imports": {},
+ "source_sha256": "9bfc196ba778f2764d1e99d3a1481a8017e7df78b00001ff72f1391b51b701d3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:17:31",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:49"
+}

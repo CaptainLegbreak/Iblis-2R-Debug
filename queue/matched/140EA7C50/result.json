@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EA7C50",
+ "target": "ACT2Q3_Callback10_PlayerLeavesGame",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EA7C50"
+ ],
+ "imports": {},
+ "source_sha256": "1e856123c2547fd64402f27de8e96f62a52a971389785c10a2de85fa2fc036c8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:43",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:49"
+}

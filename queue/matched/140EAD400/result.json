@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EAD400",
+ "target": "ACT2Q6_Callback14_PlayerJoinedGame",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EAD400"
+ ],
+ "imports": {},
+ "source_sha256": "0daa41570bb43f38ea5f4f8bb5a0d703a83424dbde9706c3cfe0b3f52599cdeb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:19:30",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:49"
+}

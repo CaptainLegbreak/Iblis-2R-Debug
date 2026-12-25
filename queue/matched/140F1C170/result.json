@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F1C170",
+ "target": "ACT1Q5_FinishCountessQuest",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F1C170"
+ ],
+ "imports": {},
+ "source_sha256": "8d6fffec5c9bb2c5fc0116aec11bc722d1ca9f22004f100cc2513f292232e565",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:19:30",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:49"
+}

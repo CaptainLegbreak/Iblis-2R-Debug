@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E882C0",
+ "target": "OBJMODE_IsLivingPlayerOrMonster",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E882C0"
+ ],
+ "imports": {},
+ "source_sha256": "1540a14b04a010f8231623de42c727910d296a0eca26d85cd3747d53a97fb0a3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:41",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:49"
+}

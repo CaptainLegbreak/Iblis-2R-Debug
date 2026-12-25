@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F13680",
+ "target": "ACT1Q4_RemovePlayerGUID",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F13680"
+ ],
+ "imports": {},
+ "source_sha256": "96bd532ca16cf02c9fa52a81aa36dd603b6c5ddd1034e39fc8ba26410b086ffa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:19:23",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:49"
+}

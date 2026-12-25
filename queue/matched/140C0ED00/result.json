@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C0ED00",
+ "target": "ITEMS_AssignSpecialPropertiesForFormat",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C0ED00"
+ ],
+ "imports": {},
+ "source_sha256": "10327491374efd4ebc47cfa294fb7983d36df113f1a8d6382a51d949f25264ac",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:40",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:48"
+}

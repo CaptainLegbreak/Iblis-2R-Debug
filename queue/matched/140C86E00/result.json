@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C86E00",
+ "target": "ClientGetRoom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C86E00",
+  "0x0000000140C8D5C0"
+ ],
+ "imports": {},
+ "source_sha256": "30c6aca5d1e35b2d48714e69216116406403057ffba6e49e4ecc0ed61acc92e0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:54",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:49"
+}

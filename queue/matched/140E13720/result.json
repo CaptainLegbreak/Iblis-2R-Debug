@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E13720",
+ "target": "ACT5Q3_UnitIterate_CheckForDefrostPotion",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E13720"
+ ],
+ "imports": {},
+ "source_sha256": "8f78c2dc5851063f3c47b84de1aa19fa148929f0488df8f2b1a49e429aec1591",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:17:42",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:49"
+}

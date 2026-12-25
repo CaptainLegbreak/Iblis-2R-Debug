@@ -26,6 +26,7 @@ void* sub_00000001405780A0(void*);   // 0x00000001405780A0
 void* sub_000000014070BFD0(void*, void*);   // 0x000000014070BFD0
 D2DataTablesStrc const* DATATBLS_GetDataTables(unsigned char);   // 0x0000000140924590
 void sub_0000000140959EF0(void*, void*);   // 0x0000000140959EF0
+// iblis: differs this caller does not show the class behind the pointer
 void sub_000000014095B030(void*, void*);   // 0x000000014095B030
 
 // 0x00000001409305E0

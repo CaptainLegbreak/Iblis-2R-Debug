@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EAB7A0",
+ "target": "ACT2Q6_UnitIterate_UpdateQuestStateFlags",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EAB7A0"
+ ],
+ "imports": {},
+ "source_sha256": "350d2a1172533aa91e8d2a1bec6583319c690cc0f227a793830d4605c0d52770",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:19:28",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:49"
+}

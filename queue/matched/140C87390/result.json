@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C87390",
+ "target": "ClientGetHasShareData",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C87390",
+  "0x0000000140C8C550"
+ ],
+ "imports": {},
+ "source_sha256": "07a448f6a38387f96cf081b7fa28e84ac540b67f94ab1db25f20dc22cefa527f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:36",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:49"
+}

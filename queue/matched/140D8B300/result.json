@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D8B300",
+ "target": "D2MonsterRegionStrc_ctor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D8B300"
+ ],
+ "imports": {},
+ "source_sha256": "a483e9153a44b89a8ce6fe2a7717e7e2bf2db992d38cc128af4ad8d1b3f90080",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:58",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:49"
+}

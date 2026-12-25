@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140624CF0",
+ "target": "MISSILE_CltDoVolcano",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140624CF0"
+ ],
+ "imports": {},
+ "source_sha256": "363a264cbda3029771b95a310887eb203a3c1fefffe32f6cf7ca0d5c71676d90",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 02:17:15",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:48"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D89290",
+ "target": "PLAYERLIST_SetHostileDelay",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D89290"
+ ],
+ "imports": {},
+ "source_sha256": "e8861dfd4ba8da1bc5a924eef0d991343a8fc2a2e1378a13ec53a23004e9e046",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:15:02",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:49"
+}

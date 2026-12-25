@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C7ABA0",
+ "target": "D2GAME_SendPacket0x8E_CorpseAssign_ToAllPlayers",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C7ABA0"
+ ],
+ "imports": {},
+ "source_sha256": "eaf0ed7ff222333324af1ee6beba10a4cef0cce81820a25a005cb8eb3229fd57",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:14:47",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:49"
+}

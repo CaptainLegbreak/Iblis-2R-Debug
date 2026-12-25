@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409AF180",
+ "target": "DATATBLS_GetLevelsTxtRecord",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409AF180",
+  "0x00000001409C74A0"
+ ],
+ "imports": {},
+ "source_sha256": "11e480da32c9026606200bea27746001ea52820845cbef73b09f9ec2ff6509e5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:13:00",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:48"
+}

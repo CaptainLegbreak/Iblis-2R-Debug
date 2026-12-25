@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409F7C40",
+ "target": "UNITS_SetTargetUnitForPlayerOrMonster",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409F7C40",
+  "0x0000000140A071F0",
+  "0x0000000140A08AB0"
+ ],
+ "imports": {},
+ "source_sha256": "af8d742b647340ecae457a32c165eb845604ceaef1dc52a9c3c5db0db0f728e4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:16:36",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:48"
+}

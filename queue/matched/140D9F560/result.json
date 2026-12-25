@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D9F560",
+ "target": "QUESTS_InitScrollTextChain",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D9F560"
+ ],
+ "imports": {},
+ "source_sha256": "3b33f5a2be2814bfbbf65d88139122b04a84303efc84e4d0441e59669b5f93f5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:19:27",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 03:28:41Z",
+   "released": "2026-12-25 03:41:13Z",
+   "reason": "target is 191 bytes vs 246 in the original (55 bytes short); starting body did not match.",
+   "compiles": 1,
+   "distance": 1055,
+   "last_problem": "QUESTS_InitScrollTextChain: ours is 191 bytes, the original is 246",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:49"
+}

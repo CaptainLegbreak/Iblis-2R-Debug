@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E10730",
+ "target": "ACT5Q2_GetWussieGroupIndex",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E10730"
+ ],
+ "imports": {},
+ "source_sha256": "3727105389fbe85c2a594b48a6cadf7942e2ddae621082dd2a44c76eec23a49a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:17:38",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:49"
+}

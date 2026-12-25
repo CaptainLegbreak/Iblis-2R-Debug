@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C7C790",
+ "target": "D2GAME_SendP0x9C_ItemAction_GroundToCursor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C7C790",
+  "0x0000000140C80F80"
+ ],
+ "imports": {},
+ "source_sha256": "8ff5cf8a3a26ee97d7b38b49df6141a6c6c162f5b21d3fb8e604e3e46f3491ce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:17:41",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:25:49"
+}
