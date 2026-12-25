@@ -4153,7 +4153,7 @@ class IgrId : public ::google::protobuf::Message {
   inline bool has_game_account() const PROTOBUF_DEPRECATED;
   inline void clear_game_account() PROTOBUF_DEPRECATED;
   static const int kGameAccountFieldNumber = 1;
-  inline const ::bgs::protocol::account::v1::GameAccountHandle& game_account() const PROTOBUF_DEPRECATED;
+  const ::bgs::protocol::account::v1::GameAccountHandle& game_account() const PROTOBUF_DEPRECATED;
   ::bgs::protocol::account::v1::GameAccountHandle* mutable_game_account() PROTOBUF_DEPRECATED;   // 0x0000000144B8B340
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_game_account() PROTOBUF_DEPRECATED;
   inline void set_allocated_game_account(::bgs::protocol::account::v1::GameAccountHandle* game_account) PROTOBUF_DEPRECATED;
@@ -9982,7 +9982,7 @@ inline void IgrId::clear_game_account() {
     clear_has_type();
   }
 }
-#ifndef IBLIS_KEPT_IgrId_game_account
+#ifndef IBLIS_KEPT_IgrId_game_account_get
 inline const ::bgs::protocol::account::v1::GameAccountHandle& IgrId::game_account() const {
   return has_game_account() ? *type_.game_account_
                       : ::bgs::protocol::account::v1::GameAccountHandle::default_instance();
