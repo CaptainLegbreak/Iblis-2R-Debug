@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145339DD0",
+ "target": "wait_for_daemon",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145339DD0"
+ ],
+ "imports": {},
+ "source_sha256": "5170fd2c34cc170319dd83a57e5c3fe2fcb3f7a3677b2667e7671edb7419f4c2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 21:28:36",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014533A1A0",
+ "target": "ConnectToServer",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014533A1A0"
+ ],
+ "imports": {},
+ "source_sha256": "c9b52e9ea49e094b4dfae3512992f1b6a1e81946b3fdf6e3278272e288484b99",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 21:28:37",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
