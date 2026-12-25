@@ -183,7 +183,7 @@ struct Object_142F177E0_27
 
 extern int g_000000014ADD2A18;   // 0x000000014ADD2A18
 bool sub_000000014033AD30(int*);   // 0x000000014033AD30
-void* sub_000000014033DC20(void*);   // 0x000000014033DC20
+void* c_str(void*);   // 0x000000014033DC20
 void* sub_0000000140350EC0(void*, void*);   // 0x0000000140350EC0
 void* sub_0000000140354060(Object_140354060*, void*, void*, void*);   // 0x0000000140354060
 void sub_0000000140355D20(Object_140355D20*);   // 0x0000000140355D20
@@ -217,7 +217,7 @@ void* sub_0000000142F30F10(void*, Object_140354240_1*, float, void*);   // 0x000
 void* sub_00000001437905E0(void*);   // 0x00000001437905E0
 void sub_0000000143790650(void*);   // 0x0000000143790650
 int sub_0000000143791140(void*, void*, int, int);   // 0x0000000143791140
-int bcWriteFile(void*, void*, int, void*);   // 0x0000000143791970
+int sub_0000000143791970(void**, void*, int, int*);   // 0x0000000143791970
 extern "C" unsigned long long strlen(const char*);
 
 // 0x0000000142F177E0
@@ -303,7 +303,7 @@ void sub_0000000142F177E0(Object_142F177E0_2* pArg1)
     void* pLocal59 = sub_00000001403DBAB0((Object_1403DBAB0*)(&tLocal3));
     Object_142F177E0_13 tLocal61;
     void* pLocal60 = &tLocal61;
-    void* pLocal62 = sub_0000000140350EC0(pLocal60, sub_000000014033DC20(&pArg1->n138468));
+    void* pLocal62 = sub_0000000140350EC0(pLocal60, c_str(&pArg1->n138468));
     Object_142F177E0_14 tLocal64;
     void* pLocal63 = &tLocal64;
     void* pLocal65 = sub_0000000142F2C380((Object_142F2C380*)pLocal63, (void*)"visualDataOverridePath");
@@ -372,7 +372,7 @@ void sub_0000000142F177E0(Object_142F177E0_2* pArg1)
     void* pLocal113 = sub_00000001403DC300((Object_1403DC300*)(&tLocal111));
     void* pLocal114 = (void*)strlen((const char*)pLocal113);
     int nLocal116;
-    int nLocal115 = bcWriteFile(&pLocal1, pLocal113, *(int*)((char*)&pLocal114 + 0), &nLocal116);
+    int nLocal115 = sub_0000000143791970(&pLocal1, pLocal113, *(int*)((char*)&pLocal114 + 0), &nLocal116);
     sub_00000001403D4C90(&tLocal112);
     sub_00000001403D4C60(&tLocal111);
     sub_0000000140355DA0(&tLocal96);
