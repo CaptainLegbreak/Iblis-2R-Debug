@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000144E30320",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 01:30:46Z",
+ "batch": "2d-cx7a-20261224173046",
+ "size": 382,
+ "name": "sub_0000000144E30320",
+ "file": "Source/Packages/bgs-sdk/src/low/pb/client/rpc_types.pb.cc",
+ "via": "va"
+}
