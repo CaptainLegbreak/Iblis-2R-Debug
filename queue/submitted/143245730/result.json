@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143245730",
+ "target": "cf2_glyphpath_moveTo",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143245730"
+ ],
+ "imports": {},
+ "source_sha256": "d547908b9fbec7270768f45c621887f76d5e15869946821aefcb22380c33c9ac",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:50:26",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
