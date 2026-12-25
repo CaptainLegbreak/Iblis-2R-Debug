@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144B52130",
+ "target": "bgs::protocol::account::v1::GameAccountFieldTags::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000144B52130",
+  "0x0000000144B8C560"
+ ],
+ "imports": {},
+ "source_sha256": "0126f978371135e2ddea82f91191956c498be889c9399a7cc7049e50f32d09cc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:52:04",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144B4F610",
+ "target": "bgs::protocol::account::v1::ProgramTag::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144B4F610",
+  "0x0000000144B89540",
+  "0x0000000144B89C70",
+  "0x0000000144B8C7C0",
+  "0x0000000144B8CDE0",
+  "0x0000000144B903C0",
+  "0x0000000144B90940",
+  "0x0000000144B91B50",
+  "0x0000000144B92080",
+  "0x0000000144B92560",
+  "0x0000000144B92A40"
+ ],
+ "imports": {},
+ "source_sha256": "f38d2f79c2d2133b28d37c9e096c370d0a456b55e1fbf15898a481a00ccb234e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:51:34",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
