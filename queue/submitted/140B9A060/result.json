@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B9A060",
+ "target": "GAME_GameTick",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B9A060"
+ ],
+ "imports": {},
+ "source_sha256": "bf82ea6569a20b5ae4279821d0cb17977450c33287cc4b009a17326a3797978d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 22:29:05",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
