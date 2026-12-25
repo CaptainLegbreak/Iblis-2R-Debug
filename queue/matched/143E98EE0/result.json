@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143E98EE0",
+ "target": "SpriteCachePurge",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143E98EE0"
+ ],
+ "imports": {},
+ "source_sha256": "a414ef2016d53b8dddf8d09737675a5c428803d9eb5e907c2194fed698bc3070",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:23:34",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 09:47:54"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014070F270",
+ "target": "PLRSKILLS_StateClearMotion",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014070F270"
+ ],
+ "imports": {},
+ "source_sha256": "2701f24ec27e1c15a0629ed973c094e8a37faf804da32f3d27e9508170b5dc17",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:37:36",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 09:47:53"
+}

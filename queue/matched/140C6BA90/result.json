@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C6BA90",
+ "target": "AdvancedStashGetItem",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C6BA90",
+  "0x0000000140C73F70"
+ ],
+ "imports": {},
+ "source_sha256": "0e45dbe0bf4d65bfe1e7d31ea4ab6826046841f344e043ec6c15040238c4681d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:28:32",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 09:47:53"
+}

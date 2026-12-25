@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014039F770",
+ "target": "CUNIT_SetOverlayWithSound",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014039F770"
+ ],
+ "imports": {},
+ "source_sha256": "8d89ca81d2f03526b4ba18af323934db1aa439b4dad0c33a4bdb1ae188251415",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:26:15",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 09:47:53"
+}

@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014088C940",
+ "target": "uflow",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x0000000140888C30",
+  "0x000000014088AEB0",
+  "0x000000014088AF40",
+  "0x000000014088C920",
+  "0x000000014088C940"
+ ],
+ "imports": {},
+ "source_sha256": "b3c2ac38fd5c04fed9e73dfc68e7cd85e4c96179c0cf38f7ca003193086e42fd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:12:49",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 09:47:53"
+}

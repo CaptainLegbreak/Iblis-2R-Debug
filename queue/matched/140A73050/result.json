@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A73050",
+ "target": "ItemGetInvDataEx",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A73050",
+  "0x0000000140A7B9E0",
+  "0x0000000140A7C7E0",
+  "0x0000000140A7DF60"
+ ],
+ "imports": {},
+ "source_sha256": "4c92ad0dd6a8b7d9969441fccc885067f6d6028a77f8dd5cd90a0d4d0fad655c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:22:04",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 09:47:53"
+}

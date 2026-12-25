@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D86EC0",
+ "target": "PARTY_GetPartyMemberCount",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D86EC0"
+ ],
+ "imports": {},
+ "source_sha256": "c90e5704599312f174929ee0376d1749d760164838fb8cbf6bcba08ad519f3ec",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:30:09",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 09:47:53"
+}
