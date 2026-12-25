@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014046A780",
+ "target": "DLIGHTMAP_AddBlendedAreaLight",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014046A780"
+ ],
+ "imports": {},
+ "source_sha256": "28ce1aba82b3b6f155bfddeb2d2b5a770cbc471188e6e296c8eedbbfeb8240a7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:48:51",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-8osc",
+   "contributor": "8osc",
+   "claimed": "",
+   "released": "2026-12-25 07:09:35",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
