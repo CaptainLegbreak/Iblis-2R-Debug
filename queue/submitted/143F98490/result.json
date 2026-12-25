@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143F98490",
+ "target": "VideoDecoder::DecodeYCbCrBuffer420",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143F98490",
+  "0x0000000143F9A830",
+  "0x0000000143F9AA40"
+ ],
+ "imports": {},
+ "source_sha256": "ed043acfc4a952941cca2ea2e3cec9fdcb8f7b8a7ffa983954d6d82895402dc7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 15:56:55",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
