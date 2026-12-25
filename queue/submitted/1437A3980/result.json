@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437A3980",
+ "target": "_bcRdRand",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437A3980"
+ ],
+ "imports": {},
+ "source_sha256": "aba3a177d2a5066cd98351558457077790d7f363e10aa7b2d1a1b9b33f586b9f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:08:54",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CE7180",
+ "target": "Handle_CCMD_STATCHANGE",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CE7180",
+  "0x0000000140D1B4F0"
+ ],
+ "imports": {},
+ "source_sha256": "940ae2f93bb750ac39dc85cac9b5cdb2cc400d36a5f8a4fb15d953898e03c6ce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:08:58",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": []
+}
