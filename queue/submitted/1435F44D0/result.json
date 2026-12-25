@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001435F44D0",
+ "target": "sub_00000001435F44D0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001435F44D0",
+  "0x00000001435FBEA0"
+ ],
+ "imports": {},
+ "source_sha256": "ede27fd1dd563167c69e00544caf54ea494c3ec0e983cc2b10b86219ce096acd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 07:04:49",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 12:35:20",
+   "compiles": 4,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\1435F44D0\\candidate.cpp(115): error C2664: 'bool sub_00000001435FCC30(void **)': cannot convert argument 1 from 'Object_1435F44D0_3 *' to 'void **'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
