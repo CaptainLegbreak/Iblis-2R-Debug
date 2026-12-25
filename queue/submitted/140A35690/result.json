@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A35690",
+ "target": "COLLISION_CheckMaskWithSizeXY",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A35690"
+ ],
+ "imports": {},
+ "source_sha256": "9fadde2016e4f2fcbfa43a3d25079d20723329e0ff2df2e650d7d2b3fc7bb892",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:37:00",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
