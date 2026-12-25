@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014041C860",
+ "target": "D2ElementVector_14041C860::operator=",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014041C860"
+ ],
+ "imports": {},
+ "source_sha256": "5edaae2a75f8914af2f241e1514b33a4726bfbdc98d86fa2106b1f8bd9f28c88",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:23:17",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
