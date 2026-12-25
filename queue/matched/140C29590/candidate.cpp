@@ -21,13 +21,13 @@ struct Object_140C29590
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
-int sub_00000001409F67C0(UNIT*);   // 0x00000001409F67C0
+int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 
 // 0x0000000140C29590
 void sub_0000000140C29590(void* pArg1, UNIT* pArg2, Object_140C29590* pArg3)
 {
     Object_140C29590* pnPartyExp = pArg3;
-    if (sub_00000001409F67C0(pArg2))
+    if (UnitIsDead(pArg2))
         return;
     UNIT* pLocal1 = pnPartyExp->p00;
     if (pLocal1)

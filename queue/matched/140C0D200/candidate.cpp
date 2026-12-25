@@ -16,14 +16,14 @@ struct D2ItemsTxt
 
 void sub_00000001409127B0(void*, int, int, unsigned short);   // 0x00000001409127B0
 D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 
 // 0x0000000140C0D200
 void sub_0000000140C0D200(UNIT* pArg1)
 {
-    int nLocal1 = UNITS_GetUnitClassId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 473);
-    unsigned char nLocal2 = UNITS_GetDataSet((UNIT const*)pArg1);
+    int nLocal1 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 473);
+    unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     D2ItemsTxt* ptItemStats = DATATBLS_GetItemsTxtRecord(nLocal2, nLocal1);
 #line 474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
     D2_ASSERT(ptItemStats);

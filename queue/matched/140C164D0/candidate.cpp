@@ -26,7 +26,7 @@ void* sub_0000000140C14C80(void*);   // 0x0000000140C14C80
 void* sub_0000000140C14CA0(void*);   // 0x0000000140C14CA0
 void* sub_0000000140C14CC0(void*);   // 0x0000000140C14CC0
 void* sub_0000000140C14CE0(void*);   // 0x0000000140C14CE0
-D2ClientStrc* sub_0000000140C99910(UNIT*);   // 0x0000000140C99910
+D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 
 // 0x0000000140C164D0
 void sub_0000000140C164D0(void* pArg1, void* pArg2, UNIT* ptUnit, void* pArg4)
@@ -46,7 +46,7 @@ void sub_0000000140C164D0(void* pArg1, void* pArg2, UNIT* ptUnit, void* pArg4)
     D2_ASSERT(chronPtr);
     if (chronPtr && sub_0000000140B2F0F0(chronPtr, *pLocal6))
         return;
-    D2ClientStrc* pLocal7 = sub_0000000140C99910(ptUnit);
+    D2ClientStrc* pLocal7 = UnitGetClient(ptUnit);
     (*pLocal5)[*pLocal3] = pLocal7->p18;
     ++*pLocal3;
 }

@@ -22,7 +22,7 @@ struct Object_140C29110
 };
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void* sub_0000000140A8CB10(unsigned char, int, int, int);   // 0x0000000140A8CB10
 int sub_0000000140B007E0(int, int);   // 0x0000000140B007E0
 void* sub_0000000140CC44A0(void*);   // 0x0000000140CC44A0
@@ -39,7 +39,7 @@ int sub_0000000140C29110(Object_140C29110_2* pArg1, UNIT* pArg2, int nArg3, unsi
         UNIT* pLocal1 = (UNIT*)sub_0000000140CC44A0(pArg2);
         if (!pLocal1 || UnitGetType(pLocal1))
             return 0;
-        Object_140C29110* pLocal2 = (Object_140C29110*)sub_0000000140D772D0(pLocal1, UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 0xFFE));
+        Object_140C29110* pLocal2 = (Object_140C29110*)sub_0000000140D772D0(pLocal1, UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 0xFFE));
         if (!pLocal2)
             return 0;
         int nLocal3 = pLocal2->n08;

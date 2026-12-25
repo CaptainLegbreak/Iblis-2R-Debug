@@ -38,7 +38,7 @@ int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int sub_0000000140A65920(void*);   // 0x0000000140A65920
@@ -51,7 +51,7 @@ UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 // 0x0000000140C34A40
 int sub_0000000140C34A40(D2GameStrc* pArg1, UNIT* pArg2)
 {
-    int nLocal1 = UNITS_GetUnitClassId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x6C0);
+    int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x6C0);
     unsigned char nLocal2 = pArg1->nDataSet;
     Record_1400C5F30* pLocal3 = sub_00000001403A81B0(nLocal2, nLocal1);
     if (!pLocal3 && pLocal3->an3A[0] < 0)

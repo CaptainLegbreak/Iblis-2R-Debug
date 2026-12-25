@@ -12,9 +12,9 @@ void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
 void* sub_0000000140912C50(void*, int);   // 0x0000000140912C50
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
 int sub_0000000140914E60(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E60
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
-void sub_00000001409FA190(void*, void*, int);   // 0x00000001409FA190
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
+void UnitUpdateAnimRateAndVel(void*, void*, int);   // 0x00000001409FA190
 
 // 0x0000000140C18320
 void sub_0000000140C18320(UNIT* pArg1, Object_140C18320* pArg2)
@@ -25,12 +25,12 @@ void sub_0000000140C18320(UNIT* pArg1, Object_140C18320* pArg2)
         void* pLocal2 = sub_0000000140912C50(pArg1, 0x4000);
         if (!pLocal2)
         {
-            pLocal2 = sub_0000000140914660(0x4004, 0, 1, UNITS_GetUnitId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp", 237));
+            pLocal2 = sub_0000000140914660(0x4004, 0, 1, UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp", 237));
             if (!pLocal2)
                 return;
             sub_0000000140911120(pArg1, pLocal2, 1);
         }
-        sub_0000000140914E60(UNITS_GetDataSet((UNIT const*)pArg1), pLocal2, 67, nLocal1, 0);
-        sub_00000001409FA190(pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp", 247);
+        sub_0000000140914E60(UnitGetGameVersion((UNIT const*)pArg1), pLocal2, 67, nLocal1, 0);
+        UnitUpdateAnimRateAndVel(pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp", 247);
     }
 }

@@ -10,7 +10,7 @@ void sub_00000001409D4120(void*, int, unsigned char);   // 0x00000001409D4120
 void* sub_00000001409D4850(void*);   // 0x00000001409D4850
 void* sub_00000001409D48C0(void*);   // 0x00000001409D48C0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2SkillListStrc* UNITS_GetSkillList(UNIT*);   // 0x00000001409F5D10
 
 // 0x0000000140BF32A0
@@ -25,7 +25,7 @@ void sub_0000000140BF32A0(UNIT* pArg1)
     while (pLocal1)
     {
         int nLocal2 = sub_00000001409D54B0(pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 0x1395);
-        int nLocal3 = sub_00000001409D40C0(UNITS_GetDataSet((UNIT const*)pArg1), nLocal2);
+        int nLocal3 = sub_00000001409D40C0(UnitGetGameVersion((UNIT const*)pArg1), nLocal2);
         if (nLocal3 > 0)
         {
             STATES_ToggleState(pArg1, nLocal3, 1);

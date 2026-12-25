@@ -9,7 +9,7 @@ struct Object_140C0EB80
     int n50;                                // 0x50
 };
 
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void sub_0000000140A3FD80(UNIT*, short, int);   // 0x0000000140A3FD80
 void sub_0000000140A40250(UNIT*, int, int);   // 0x0000000140A40250
 void ITEMS_SetItemRow(UNIT*, int);   // 0x0000000140A409E0
@@ -27,14 +27,14 @@ void sub_0000000140C0EB80(void* pArg1, UNIT* pArg2, Object_140C0EB80* pArg3)
     {
         int nLocal1 = pArg3->n50;
         if (pArg3->p00)
-            nLocal1 = UNITS_GetUnitClassId(pArg3->p00, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0x487);
+            nLocal1 = UnitGetClassEx(pArg3->p00, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0x487);
         ITEMS_SetItemRow(pArg2, nLocal1);
     }
     if (ITEMSIsA(pArg2, 7))
     {
         int nLocal2 = pArg3->n50;
         if (pArg3->p00)
-            nLocal2 = UNITS_GetUnitClassId(pArg3->p00, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0x48E);
+            nLocal2 = UnitGetClassEx(pArg3->p00, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0x48E);
         ITEMS_SetItemRow(pArg2, nLocal2);
         sub_0000000140A40250(pArg2, 0x10000, 1);
     }

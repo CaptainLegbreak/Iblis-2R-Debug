@@ -30,7 +30,7 @@ struct Object_140C32E40
     unsigned char n106;                     // 0x106
 };
 
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 bool sub_0000000140AF3C80(unsigned char, int);   // 0x0000000140AF3C80
 
 // 0x0000000140C32E40
@@ -38,7 +38,7 @@ void sub_0000000140C32E40(Object_140C32E40* pArg1, UNIT* pArg2, void* pArg3, Obj
 {
     if (!pArg2)
         return;
-    int nLocal1 = UNITS_GetUnitClassId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 802);
+    int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 802);
     unsigned char nLocal2 = pArg1->n106;
     switch (sub_0000000140AF3C80(nLocal2, nLocal1))
     {

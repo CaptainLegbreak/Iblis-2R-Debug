@@ -20,7 +20,7 @@ void sub_0000000140912830(UNIT*, int, int, unsigned short);   // 0x0000000140912
 int sub_00000001409DA400(unsigned char, int, int);   // 0x00000001409DA400
 int sub_00000001409DA550(unsigned char, int);   // 0x00000001409DA550
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140BEFB90(unsigned char, void*, unsigned int);   // 0x0000000140BEFB90
 
 // 0x0000000140BF2100
@@ -28,7 +28,7 @@ void sub_0000000140BF2100(Object_140BF2100* pArg1, UNIT* pArg2)
 {
     if (!pArg2 || UnitGetType(pArg2))
         return;
-    int nLocal1 = UNITS_GetUnitClassId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 0x126E);
+    int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 0x126E);
     int nLocal2 = sub_00000001409DA550(pArg1->n106, nLocal1);
     for (int nLocal3 = 0; nLocal3 < nLocal2; ++nLocal3)
     {

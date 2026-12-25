@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413B2670",
+ "target": "Vector::_Change_array",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405921D0",
+  "0x00000001411C4740",
+  "0x00000001411D5FC0",
+  "0x0000000141224B30",
+  "0x00000001413AAC00",
+  "0x00000001413B2670",
+  "0x00000001413B5110",
+  "0x00000001413B6430",
+  "0x00000001413B6D40",
+  "0x00000001413DFF00",
+  "0x00000001413DFF60"
+ ],
+ "imports": {},
+ "source_sha256": "070aa055ef4552bb5da983a86c114f72eb30bfcc6bc3a5e479345a0e12d2a0f2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 23:32:06",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 07:35:05"
+}

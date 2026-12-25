@@ -21,7 +21,7 @@ struct Object_140C32D60
     unsigned char n106;                     // 0x106
 };
 
-int UNITS_GetUnitClassId(void*, void*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(void*, void*, int);   // 0x00000001409F3E10
 // iblis: differs the function keeps 3 parameters
 bool sub_0000000140AF3C80(unsigned char, int);   // 0x0000000140AF3C80
 
@@ -30,7 +30,7 @@ void sub_0000000140C32D60(Object_140C32D60* pArg1, void* pArg2, void* pArg3, Obj
 {
     if (!pArg2)
         return;
-    int nLocal1 = UNITS_GetUnitClassId(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 768);
+    int nLocal1 = UnitGetClassEx(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 768);
     unsigned char nLocal2 = pArg1->n106;
     switch (Byte(sub_0000000140AF3C80(nLocal2, nLocal1)))
     {
