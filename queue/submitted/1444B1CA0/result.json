@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001444B1CA0",
+ "target": "set_low_temp_var_flag",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001444B1CA0"
+ ],
+ "imports": {},
+ "source_sha256": "43c55283454c9e274abe8c6f1906b1dcafff8345d21f547d31bfe5f7f03c3b03",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:30",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

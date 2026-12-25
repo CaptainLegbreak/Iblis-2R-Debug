@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001444CC9F0",
+ "target": "vp9_lookahead_init",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001444CC9F0"
+ ],
+ "imports": {},
+ "source_sha256": "8b087e5ecfa6d67dfab34661a74ab2e1c6d74e61bd55a3edd7b515b437517f27",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:23",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001443A38A0",
+ "target": "vpx_quantize_b_sse2",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001443A38A0"
+ ],
+ "imports": {},
+ "source_sha256": "cfb289030937ef142964d52c4a6a2edb957fe00be30b730d5b109acdc474af67",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:08",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

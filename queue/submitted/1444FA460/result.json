@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001444FA460",
+ "target": "vp9_choose_segmap_coding_method",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001444FA460"
+ ],
+ "imports": {},
+ "source_sha256": "3941038417af6677b71ee132681bc26c740de08a08f1d86131d5ac22968983b6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:29",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

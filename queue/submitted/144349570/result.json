@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144349570",
+ "target": "vpx_get8x8var_sse2",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144349570"
+ ],
+ "imports": {},
+ "source_sha256": "404c786f8e1bd5b110c18b2c756ad800566318f9cdae833ec36cfa3bf31b2990",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:04",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

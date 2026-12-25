@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144457EC0",
+ "target": "vp9_pattern_search",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144457EC0"
+ ],
+ "imports": {},
+ "source_sha256": "756f9dd0aa91cfd790cf5785b0008e358d46180da5cf2ad03902d4f93f6b57fe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:22",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001444260A0",
+ "target": "vp9_init_dsmotion_compensation",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001444260A0"
+ ],
+ "imports": {},
+ "source_sha256": "1e74c41ea8c32e65329f62324b72343f607d6010560d3e985a84a4d69c5e6b57",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:18",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

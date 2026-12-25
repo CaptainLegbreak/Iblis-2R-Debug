@@ -595,6 +595,8 @@ class Writer:
                 if s.info['cpplib'](f.d): q['differs2'] = "a member of the C++ library whose name can't be written here"
                 if f.d in s.info['complex']: q['differs2'] = q['differs3'] = 'structs passed by value are written the way the compiler passes them'
                 if len(n.a) == 2 and n.a[1].op == 'many': q.update(name='operator new[]', par=['unsigned long long'], ret='void*', var=False, differs2='the operator itself, for new T[n]')
+                elif r[0] == 'operator new' and len(n.a) == 2: q['differs2'] = 'the operator itself'
+                elif s.info['known'](f.d) and s.info['oddproto'](f.d): q['differs2'] = s.info['oddproto'](f.d)
                 elif r[0][0] == '@': q['skip'] = 1; q['mem'] = r[0][1:].split('::')
             return q
         return None

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014447E760",
+ "target": "upsample_1_to_2_ssse3",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014447E760"
+ ],
+ "imports": {},
+ "source_sha256": "013bf5b94c7cce2afa53cab28da710a5b48fcc07dffde6a0b56a537f31aa12f8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:17",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

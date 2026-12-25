@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001416B3130",
+ "target": "Draw_1416B3130",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001416B3130"
+ ],
+ "imports": {},
+ "source_sha256": "e1cb093f52575f70700a21d31f2b410de60c1b36eb656b7888c9a36fbe0c27f8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:25:10",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 19:38:00"
+}

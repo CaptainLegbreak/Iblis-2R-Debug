@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014446E940",
+ "target": "vp9_scale_and_extend_frame_c",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014446E940"
+ ],
+ "imports": {},
+ "source_sha256": "684665a6955cc42380853d0fec56865c86497391a6da2de5b2b4c603782ea175",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:15",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

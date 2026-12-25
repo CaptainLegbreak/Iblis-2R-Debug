@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001443459E0",
+ "target": "k_madd_epi32",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001443459E0"
+ ],
+ "imports": {},
+ "source_sha256": "6a6d449c61440f53a9f251a2c3868fd82b7ab9b607ee33d626f1a58873d4ea3b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:06",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

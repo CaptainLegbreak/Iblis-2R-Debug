@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014433B670",
+ "target": "k_packs_epi64",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014433B670"
+ ],
+ "imports": {},
+ "source_sha256": "4f3b5ba94af852e1eb2f186fa739f30b3050a3f9aa5461506ae73f92d55f6fe9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:06",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

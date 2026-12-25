@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144304710",
+ "target": "vpx_filter_block1d8_v8_intrin_ssse3",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144304710"
+ ],
+ "imports": {},
+ "source_sha256": "24e6d84d837b2a96e2897e1b867330fe2ec6d894e40ac7384b267dec7e20949c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:06",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
