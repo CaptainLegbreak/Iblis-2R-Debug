@@ -6,18 +6,21 @@ struct UNIT;
 struct ROOM;
 struct D2InventoryStrc;
 
-ROOM* UNITS_GetRoom(UNIT* pUnit);   // 0x00000001409F7870
+ROOM* UnitGetRoom(UNIT* pUnit);   // 0x00000001409F7870
 UNIT* UNITFINDS_FindUnitInNeighboredRooms(ROOM* hRoom, int nUnitType, int nClassId);   // 0x0000000140AE5EE0
-UNIT* INVENTORY_GetCursorItem(const D2InventoryStrc* pInventory);   // 0x0000000140A6D450
-int sub_0000000140A6B450(D2InventoryStrc* pInventory, UNIT* pItem);   // 0x0000000140A6B450
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
+UNIT* INVENTORYGetHandItem(void* pInventory);   // 0x0000000140A6D450
+int INVENTORYHasItemTest(void* pInventory, void* pItem);   // 0x0000000140A6B450
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 extern UNIT* g_0000000149E8DDE0;   // 0x0000000149E8DDE0
-extern UNIT* g_0000000149E8DDE8;   // 0x0000000149E8DDE8
-extern D2InventoryStrc* g_0000000149E8DE08;   // 0x0000000149E8DE08
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
+extern UNIT* item;   // 0x0000000149E8DDE8
+extern D2InventoryStrc* inventory;   // 0x0000000149E8DE08
 
 // 0x00000001407B0C20
 void sub_00000001407B0C20(void* pTest)
 {
-    g_0000000149E8DDE8 = UNITFINDS_FindUnitInNeighboredRooms(UNITS_GetRoom(g_0000000149E8DDE0), 4, 306);
+    item = UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(g_0000000149E8DDE0), 4, 306);
 #line 90 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
     D2_ASSERT(item);
 #line 91 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
