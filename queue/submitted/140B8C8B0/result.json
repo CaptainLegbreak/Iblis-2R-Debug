@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B8C8B0",
+ "target": "DRLGOUTSIEGE_PlacePrisonAtCell",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B8C8B0"
+ ],
+ "imports": {},
+ "source_sha256": "4e377bb45613903d27991aa5275beff602fac7a01d8c7b01b9bb8e88ad546bb9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:32:58",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
