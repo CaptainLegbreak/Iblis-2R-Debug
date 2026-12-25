@@ -10,6 +10,7 @@ struct Object_1434A6030;
 struct Object_1434A6140;
 struct Object_1434A6140_1;
 struct Object_1434A6350;
+struct UnicodeString;
 struct Object_143472DC0;
 struct Object_143472DC0_1;
 struct Object_143472DC0_2;
@@ -32,17 +33,25 @@ struct Object_143472DC0_3
     long long _unk0x00[8];
 };
 
+struct Class_1433D8D80
+{
+    void* operator=(void*);   // 0x00000001433D8D80
+    void* _unk0x00[1];
+};
+struct UnicodeString
+{
+    ~UnicodeString();   // 0x00000001433DA3A0
+    void* _unk0x00[1];
+};
 void* operator new(unsigned long long);   // 0x00000001433D7BB0
 // iblis: differs the operator itself
-void* sub_00000001433D8D80(void*, void*);   // 0x00000001433D8D80
 void* sub_00000001433DA2E0(Object_1433DA2E0*, void*, int, int);   // 0x00000001433DA2E0
-void sub_00000001433DA3A0(void*);   // 0x00000001433DA3A0
 int Length(Object_1433DE010*);   // 0x00000001433DE010
 int sub_00000001433FEE50(void*);   // 0x00000001433FEE50
 bool sub_0000000143451AD0(void*, int, int, void*, int, int);   // 0x0000000143451AD0
 char sub_0000000143471B00(int);   // 0x0000000143471B00
 void* sub_0000000143471E10(Object_143471E10_2*, void*, void*, void*, void*);   // 0x0000000143471E10
-void* sub_00000001434736F0(void*);   // 0x00000001434736F0
+UnicodeString* newUnicodeStringArray(unsigned long long);   // 0x00000001434736F0
 void sub_0000000143473EE0(void*, void*);   // 0x0000000143473EE0
 void sub_0000000143473F10(void*, void*);   // 0x0000000143473F10
 void* sub_0000000143473F40(void*, void*);   // 0x0000000143473F40
@@ -89,7 +98,7 @@ void* sub_0000000143472DC0(Object_143472DC0_1* pArg1, void* pArg2, Object_143472
     int nLocal11 = 0;
     int nLocal12 = 0;
     int nLocal13 = sub_00000001433FEE50(&pArg1->n08);
-    void* pLocal14 = sub_00000001434736F0((void*)(long long)nLocal13);
+    void* pLocal14 = newUnicodeStringArray((long long)nLocal13);
     void* pLocal15;
     sub_0000000143473EE0(&pLocal15, pLocal14);
     void* pLocal16;
@@ -107,7 +116,7 @@ void* sub_0000000143472DC0(Object_143472DC0_1* pArg1, void* pArg2, Object_143472
         void* pLocal22 = sub_0000000143475100(pLocal21, nLocal20);
         if (pLocal22)
         {
-            sub_00000001433D8D80(sub_0000000143474760((Object_143474760**)(&pLocal15), (void*)(long long)nLocal19), pLocal22);
+            ((Class_1433D8D80*)sub_0000000143474760((Object_143474760**)(&pLocal15), (void*)(long long)nLocal19))->operator=(pLocal22);
         }
         else
         {
@@ -167,7 +176,7 @@ void* sub_0000000143472DC0(Object_143472DC0_1* pArg1, void* pArg2, Object_143472
                 ++nLocal11;
                 ((Object_143472DC0_2*)sub_0000000143474780(&pLocal16, (void*)(long long)nLocal23))->n00 = 3;
             }
-            sub_00000001433DA3A0(&tLocal30);
+            ((UnicodeString*)(&tLocal30))->UnicodeString::~UnicodeString();
         }
     }
     int nLocal32 = 0;
