@@ -14,14 +14,14 @@ here is very close to what Blizzard wrote. The same source, compiled with optimi
 <!-- key:start -->
 | Colour | State | Meaning | Functions | Share of code |
 |---|---|---|---:|---:|
-| ![#39d353](docs/key/39d353.svg) | Reconstructed | Verified: source that compiles to the original bytes | 32,009 | 21.3 % |
-| ![#e3b341](docs/key/e3b341.svg) | Submitted | Matched by a contributor, awaiting verification | 28 | 0.0 % |
-| ![#f0883e](docs/key/f0883e.svg) | Being attempted | Claimed by an agent right now | 44 | 0.0 % |
-| ![#d2a8ff](docs/key/d2a8ff.svg) | Attempted | Tried and released; open again, starting from the closest source so far | 497 | 0.4 % |
-| ![#58a6ff](docs/key/58a6ff.svg) | Named | Source file known and function named | 789 | 1.7 % |
+| ![#39d353](docs/key/39d353.svg) | Reconstructed | Verified: source that compiles to the original bytes | 32,068 | 21.4 % |
+| ![#e3b341](docs/key/e3b341.svg) | Submitted | Matched by a contributor, awaiting verification | 26 | 0.0 % |
+| ![#f0883e](docs/key/f0883e.svg) | Being attempted | Claimed by an agent right now | 43 | 0.0 % |
+| ![#d2a8ff](docs/key/d2a8ff.svg) | Attempted | Tried and released; open again, starting from the closest source so far | 500 | 0.4 % |
+| ![#58a6ff](docs/key/58a6ff.svg) | Named | Source file known and function named | 788 | 1.7 % |
 | ![#39c5cf](docs/key/39c5cf.svg) | Named, no file | Function named, source file not identified yet | 289 | 0.2 % |
-| ![#a371f7](docs/key/a371f7.svg) | Located | Source file known, placeholder name | 16,687 | 17.0 % |
-| ![#f85149](docs/key/f85149.svg) | Unknown | No source file or name yet | 23,725 | 26.9 % |
+| ![#a371f7](docs/key/a371f7.svg) | Located | Source file known, placeholder name | 16,661 | 17.0 % |
+| ![#f85149](docs/key/f85149.svg) | Unknown | No source file or name yet | 23,693 | 26.8 % |
 | ![#6e7681](docs/key/6e7681.svg) | Library | Not a target: the Microsoft C/C++ runtime and third-party code (PopcornFX, Granny, FMOD, protobuf, Botan, NVIDIA NGX) | 24,000 | 32.4 % |
 <!-- key:end -->
 
