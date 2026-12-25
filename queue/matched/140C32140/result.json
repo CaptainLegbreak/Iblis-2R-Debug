@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C32140",
+ "target": "MISSMODE_SetDamageList",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C32140"
+ ],
+ "imports": {},
+ "source_sha256": "f015f891f806b4cad39cecb19d60ff7b8b1516847b5253655fad095c538284d9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 11:17:24",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:24:41"
+}

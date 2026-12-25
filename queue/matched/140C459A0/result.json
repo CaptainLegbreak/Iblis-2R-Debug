@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C459A0",
+ "target": "MISSMODE_SrvDo_PulseDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C459A0"
+ ],
+ "imports": {},
+ "source_sha256": "d45fb460b619c1fb9f22d3721e558de5fab589bb265458d9c032748fc553d5fc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 11:10:13",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:24:41"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140403220",
+ "target": "UIDraw",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140403220"
+ ],
+ "imports": {},
+ "source_sha256": "703600ee90c971529442c3e958ba2c50aad85bb8f1310b3723eee512dd903dec",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:59:11",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:24:40"
+}

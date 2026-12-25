@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C41000",
+ "target": "MISSMODE_SrvHit56_ArmageddonControl",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C41000"
+ ],
+ "imports": {},
+ "source_sha256": "92a4dc8ebd4786381f575807052424c6544dc574b4c8019247854afc6ce1f5ed",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 10:57:42",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:24:41"
+}

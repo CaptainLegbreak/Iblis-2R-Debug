@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C3FC80",
+ "target": "MISSMODE_SrvHit43_HealingVortex",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C3FC80"
+ ],
+ "imports": {},
+ "source_sha256": "57f83ebfe3be1a0754333daca20c661f9a4c05cb04a53c986c2f5fed5edcc6e3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 10:57:53",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:24:41"
+}

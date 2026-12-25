@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014039F450",
+ "target": "CUNIT_TickDrawDelay",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014039F450"
+ ],
+ "imports": {},
+ "source_sha256": "2b767a71cf0401c4e843f020243fa02b81b981de7e7546666ac908cf0efa1510",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:12:48",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:24:40"
+}
