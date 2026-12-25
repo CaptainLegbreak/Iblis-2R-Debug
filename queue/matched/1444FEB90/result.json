@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001444FEB90",
+ "target": "vp9_encode_tiles_mt",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001444FEB90"
+ ],
+ "imports": {},
+ "source_sha256": "08d4cf6f3d5bde7666779bc270d162a39072020f6d2328bce117b67832fa60f0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:03:14",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:05:50"
+}

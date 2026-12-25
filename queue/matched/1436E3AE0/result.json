@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001436E3AE0",
+ "target": "getASN1Element",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436E3AE0"
+ ],
+ "imports": {},
+ "source_sha256": "f148d5c428d81fb7545ad1f3d203f54f886776d93ed5db4df34a74b3fea775d0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:45",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:05:50"
+}

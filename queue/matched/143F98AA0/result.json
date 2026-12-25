@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143F98AA0",
+ "target": "DecodeYCbCrBuffer420A",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143F98AA0",
+  "0x0000000143F9A900",
+  "0x0000000143F9A940",
+  "0x0000000143F9A980",
+  "0x0000000143F9AA00",
+  "0x0000000143F9B1D0"
+ ],
+ "imports": {},
+ "source_sha256": "e761e8c2fb95c5d83b8c8e60a782b363305c9829373a9fa12d444fc25f429a76",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:03:36",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:05:50"
+}

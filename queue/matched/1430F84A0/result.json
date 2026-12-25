@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001430F84A0",
+ "target": "RenderBaseColor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001430F84A0"
+ ],
+ "imports": {},
+ "source_sha256": "32c1bcf1808cbfed1b88a979270285eecfebc2e7120c741300052fae59240bfc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:56:29",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:05:50"
+}
