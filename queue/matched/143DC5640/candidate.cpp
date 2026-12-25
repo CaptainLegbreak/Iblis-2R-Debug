@@ -1,14 +1,15 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Arg_140384160;
+struct sub_0000000140384160_Arg;
 struct Buffer;
 struct Object_143DC5640;
 struct sub_0000000143CA1600_Record;
-struct Arg_140384160
+struct sub_0000000140384160_Arg
 {
-    Arg_140384160(void*);   // 0x0000000140384160
-    Arg_140384160(const Arg_140384160&);
+    sub_0000000140384160_Arg(void*);   // 0x0000000140384160
+    // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
+    sub_0000000140384160_Arg(const sub_0000000140384160_Arg&);
     char _unk0x00[0x10];
 };
 struct Object_143DC5640
@@ -31,7 +32,7 @@ void* InlineString16(void*);   // 0x0000000140339830
 void* sub_000000014033DC20(void*);   // 0x000000014033DC20
 void* sub_00000001404109E0(void*, void*, ...);   // 0x00000001404109E0
 void sub_00000001408F9CA0(void*);   // 0x00000001408F9CA0
-void* sub_0000000140F44630(Arg_140384160);   // 0x0000000140F44630
+void* sub_0000000140F44630(sub_0000000140384160_Arg);   // 0x0000000140F44630
 // iblis: differs the caller makes a copy of the object: it is passed by value
 float sub_0000000143C59450(void*);   // 0x0000000143C59450
 void* sub_0000000143C6AC70(void*);   // 0x0000000143C6AC70
@@ -60,7 +61,7 @@ void sub_0000000143DC5640(void* pArg1)
         {
             Buffer tLocal5;
             InlineString16(&tLocal5);
-            sub_00000001404109E0(&tLocal5, sub_0000000140F44630(Arg_140384160(g_0000000149C7E688)), sub_000000014033DC20(&tLocal1));
+            sub_00000001404109E0(&tLocal5, sub_0000000140F44630(sub_0000000140384160_Arg(g_0000000149C7E688)), sub_000000014033DC20(&tLocal1));
             sub_00000001408F9CA0(&tLocal5);
             FreeBuffer(tLocal5);
         }

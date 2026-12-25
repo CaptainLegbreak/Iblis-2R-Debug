@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144CE1DD0",
+ "target": "CodedInputStream::GetDirectBufferPointerInline",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144CE1DD0"
+ ],
+ "imports": {},
+ "source_sha256": "4bedd52faebde3ef2b52e472867ef332a91ea316c1a19772adc1429d2a327e0f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:01:15",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:06:02"
+}

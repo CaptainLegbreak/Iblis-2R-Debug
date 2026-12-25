@@ -3,7 +3,7 @@
 struct Object_14042C6E0;
 struct Object_14042C6E0_1;
 struct Object_14044F180;
-struct Static_149D3F4F0;
+struct sub_0000000149D3F4F0_Static;
 struct Object_14042C6E0_1
 {
     unsigned char n00;                      // 0x00
@@ -12,10 +12,11 @@ struct Object_14042C6E0
 {
     void* _unk0x00[6];
 };
-struct Static_149D3F4F0
+struct sub_0000000149D3F4F0_Static
 {
-    Static_149D3F4F0(void*, void*);   // 0x00000001404446B0
-    ~Static_149D3F4F0();   // 0x00000001404462C0
+    sub_0000000149D3F4F0_Static(void*, void*);   // 0x00000001404446B0
+    // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
+    ~sub_0000000149D3F4F0_Static();   // 0x00000001404462C0
     void* _unk0x00[20];
 };
 
@@ -26,7 +27,7 @@ void sub_000000014044F180(Object_14044F180*, void*);   // 0x000000014044F180
 // 0x000000014042C6E0
 void* sub_000000014042C6E0()
 {
-    static Static_149D3F4F0 s_t149D3F4F0((void*)"Screen Resolution (Windowed)", (void*)sub_000000014042E270);
+    static sub_0000000149D3F4F0_Static s_t149D3F4F0((void*)"Screen Resolution (Windowed)", (void*)sub_000000014042E270);
     Object_14042C6E0 tLocal1;
     Object_14042C6E0* pLocal2 = &tLocal1;
     Object_14042C6E0_1 tLocal3 = {};

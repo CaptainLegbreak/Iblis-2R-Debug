@@ -19,7 +19,7 @@ void* sub_0000000140910C90(void*);   // 0x0000000140910C90
 void DebugTrace(char const*, ...);   // 0x0000000141962F20
 
 // 0x000000014090B890
-void* sub_000000014090B890(Object_14090B890* pArg1, int* pArg2)
+void* DungeonGetRoomFloorTiles(Object_14090B890* pArg1, int* pArg2)
 {
     Object_14090B890* pLocal1 = pArg1;
     if (!pLocal1 || !pLocal1->p08)

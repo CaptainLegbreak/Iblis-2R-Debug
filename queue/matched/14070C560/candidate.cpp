@@ -25,7 +25,7 @@ void* sub_000000014039A190(void*);   // 0x000000014039A190
 D2DataTablesStrc const* DATATBLS_GetDataTables(unsigned char);   // 0x0000000140924590
 
 // 0x000000014070C560
-int sub_000000014070C560(unsigned char nArg1, int nArg2)
+int DataTablesGetSkillMax(unsigned char nArg1, int nArg2)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DATATBLS_GetDataTables(nArg1);
 #line 1039 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"

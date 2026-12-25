@@ -39,7 +39,8 @@ struct D2DataTablesStrc
     unsigned char n1688;                    // 0x1688
 };
 
-void* Arg_140384160(void*, void*);   // 0x0000000140384160
+void* sub_0000000140384160_Arg(void*, void*);   // 0x0000000140384160
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 D2DataTablesStrc const* DATATBLS_GetDataTables(unsigned char);   // 0x0000000140924590
 void sub_00000001409480B0(void*);   // 0x00000001409480B0
 void* sub_000000014097B4A0(void*, unsigned char, void*, void*);   // 0x000000014097B4A0
@@ -73,6 +74,6 @@ void sub_0000000140968EB0(unsigned char nArg1)
         Object_140968EB0_2* pLocal7 = pLocal5;
         Object_140968EB0_3 tLocal8;
         Object_140968EB0_3* pLocal9 = &tLocal8;
-        pLocal7->n20 = sub_0000000140F449C0(Arg_140384160(pLocal9, &pLocal7->n00));
+        pLocal7->n20 = sub_0000000140F449C0(sub_0000000140384160_Arg(pLocal9, &pLocal7->n00));
     }
 }

@@ -1,14 +1,15 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Arg_140384160;
+struct sub_0000000140384160_Arg;
 struct Buffer;
 struct Object_143F540B0;
 struct Object_143F540B0_1;
-struct Arg_140384160
+struct sub_0000000140384160_Arg
 {
-    Arg_140384160(void*);   // 0x0000000140384160
-    Arg_140384160(const Arg_140384160&);
+    sub_0000000140384160_Arg(void*);   // 0x0000000140384160
+    // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
+    sub_0000000140384160_Arg(const sub_0000000140384160_Arg&);
     char _unk0x00[0x10];
 };
 struct Object_143F540B0_1
@@ -36,7 +37,7 @@ void* D2Value1414FAA90Strc(void*, void*);   // 0x0000000140339790
 void* sub_000000014033DA40(void*, void*, ...);   // 0x000000014033DA40
 bool sub_00000001404D5820(int, int);   // 0x00000001404D5820
 void* sub_00000001404D5900(int, int, unsigned char);   // 0x00000001404D5900
-void* sub_0000000140F44630(Arg_140384160);   // 0x0000000140F44630
+void* sub_0000000140F44630(sub_0000000140384160_Arg);   // 0x0000000140F44630
 // iblis: differs the caller makes a copy of the object: it is passed by value
 
 // 0x0000000143F540B0
@@ -47,7 +48,7 @@ void* sub_0000000143F540B0(Object_143F540B0* pArg1, void* pArg2)
     int nLocal2 = g_00000001489C7E00[pArg1->nB88].n08;
     if (nLocal2 != 69)
     {
-        void* pLocal3 = sub_0000000140F44630(Arg_140384160((void*)"minipanelspecial"));
+        void* pLocal3 = sub_0000000140F44630(sub_0000000140384160_Arg((void*)"minipanelspecial"));
         if (sub_00000001404D5820(nLocal2, 1))
             sub_000000014033DA40(&tLocal1, pLocal3, sub_00000001404D5900(nLocal2, 1, 0));
         if (sub_00000001404D5820(nLocal2, 0))

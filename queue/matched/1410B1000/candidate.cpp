@@ -1,14 +1,15 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Arg_140354F20;
+struct sub_0000000140354F20_Arg;
 struct Buffer;
 struct Object_141119E80;
 struct Object_142FE6240;
-struct Arg_140354F20
+struct sub_0000000140354F20_Arg
 {
-    Arg_140354F20(void*, void*);   // 0x0000000140354F20
-    Arg_140354F20(const Arg_140354F20&);
+    sub_0000000140354F20_Arg(void*, void*);   // 0x0000000140354F20
+    // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
+    sub_0000000140354F20_Arg(const sub_0000000140354F20_Arg&);
     char _unk0x00[0xB8];
 };
 struct Buffer
@@ -24,7 +25,7 @@ void* sub_0000000140335370(void*);   // 0x0000000140335370
 void* sub_00000001403353E0(void*, void const*, unsigned long long);   // 0x00000001403353E0
 // iblis: differs the result is used here
 void FreeBuffer(Buffer&);   // 0x0000000140335510
-void* sub_000000014106DA60(void*, Arg_140354F20);   // 0x000000014106DA60
+void* sub_000000014106DA60(void*, sub_0000000140354F20_Arg);   // 0x000000014106DA60
 // iblis: differs the caller makes a copy of the object: it is passed by value
 void* sub_00000001410CBBE0(void*, void*, void*, int);   // 0x00000001410CBBE0
 void sub_000000014110AC50(void*);   // 0x000000014110AC50
@@ -54,7 +55,7 @@ void sub_00000001410B1000(void** pArg1, int nArg2)
     {
         unsigned char nLocal10;
         unsigned char nLocal11;
-        sub_0000000142FE6240((Object_142FE6240*)sub_000000014110FCE0(&pLocal9), sub_000000014106DA60(&nLocal10, Arg_140354F20(pLocal2, sub_0000000140335370(&nLocal11))), nLocal7);
+        sub_0000000142FE6240((Object_142FE6240*)sub_000000014110FCE0(&pLocal9), sub_000000014106DA60(&nLocal10, sub_0000000140354F20_Arg(pLocal2, sub_0000000140335370(&nLocal11))), nLocal7);
     }
     sub_000000014110AC50(&pLocal9);
 }

@@ -2,15 +2,15 @@
 #include <intrin.h>
 
 struct Object_14383C030;
-struct Static_14B0E6180;
+struct sub_000000014B0E6180_Static;
 struct Object_14383C030
 {
     void* _unk0x00[3];
 };
-struct Static_14B0E6180
+struct sub_000000014B0E6180_Static
 {
-    Static_14B0E6180();   // 0x0000000143858C90
-    ~Static_14B0E6180();   // 0x0000000143858CD0
+    sub_000000014B0E6180_Static();   // 0x0000000143858C90
+    ~sub_000000014B0E6180_Static();   // 0x0000000143858CD0
     void* _unk0x00[1];
 };
 
@@ -23,7 +23,7 @@ void sub_000000014383DA70(void*);   // 0x000000014383DA70
 // 0x000000014383C030
 void* sub_000000014383C030()
 {
-    static Static_14B0E6180 s_t14B0E6180;
+    static sub_000000014B0E6180_Static s_t14B0E6180;
     Object_14383C030 tLocal1;
     sub_000000014383D810(&tLocal1, &s_t14B0E6180, 1);
     if (!g_000000014B0E61C0)

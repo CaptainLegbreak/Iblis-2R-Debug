@@ -25,7 +25,7 @@ int sub_00000001409E8C20(void* pPath);   // 0x00000001409E8C20
 // iblis: differs its definition returns int: no movzx follows the call
 
 // 0x0000000140391D20
-int UNITS_GetXPosition(UNIT* hUnit)
+int UnitGetGameX(UNIT* hUnit)
 {
 #line 1706 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     D2_ASSERT(hUnit);

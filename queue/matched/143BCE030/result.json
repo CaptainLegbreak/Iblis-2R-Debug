@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BCE030",
+ "target": "CodedOutputStream::WriteTagToArray",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCE030"
+ ],
+ "imports": {},
+ "source_sha256": "48ada19d8d54251a167a347e0ee45ddab9c8c7f4f76eb4113033535337a4a578",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:00:51",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:06:02"
+}

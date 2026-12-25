@@ -18,7 +18,8 @@ struct Object_1406924B0
 
 void* sub_000000014033DC20(void*);   // 0x000000014033DC20
 bool sub_0000000140362310(char*);   // 0x0000000140362310
-void* Arg_140384160(void*, void*);   // 0x0000000140384160
+void* sub_0000000140384160_Arg(void*, void*);   // 0x0000000140384160
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void* sub_00000001403BE0C0(void*, void*);   // 0x00000001403BE0C0
 void* sub_0000000140406AD0(void*);   // 0x0000000140406AD0
 void* sub_0000000140406C30(char*, int);   // 0x0000000140406C30
@@ -38,7 +39,7 @@ bool sub_00000001406924B0(void* pArg1, void* pArg2)
         Object_1406924B0 tLocal1;
         Object_1406924B0* pLocal2 = &tLocal1;
         Object_1406924B0_1 tLocal3;
-        sub_000000014040D2A0(&tLocal3, sub_00000001404D02D0(sub_0000000140F44630(Arg_140384160(pLocal2, pArg2))));
+        sub_000000014040D2A0(&tLocal3, sub_00000001404D02D0(sub_0000000140F44630(sub_0000000140384160_Arg(pLocal2, pArg2))));
         sub_0000000140406C30((char*)(&tLocal3), 0);
         sub_00000001403BE0C0(pArg1, &tLocal3);
         Object_1406924B0_2 tLocal4;

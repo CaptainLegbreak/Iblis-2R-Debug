@@ -1,4 +1,4 @@
-// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+// Written from the disassembly by a translator (chat 2d-8osc).
 
 struct Object_14050DE90;
 struct Unit_00000001400E7DA0;
@@ -20,7 +20,7 @@ Unit_00000001400E7DA0* FindUnit(int);   // 0x000000014050E180
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 
 // 0x000000014050DE90
-void sub_000000014050DE90(int nArg1, int nArg2, int nArg3)
+void RosterLinkTownPortal(int nArg1, int nArg2, int nArg3)
 {
     Unit_00000001400E7DA0* pLocal1 = FindUnit(nArg1);
     if (pLocal1)

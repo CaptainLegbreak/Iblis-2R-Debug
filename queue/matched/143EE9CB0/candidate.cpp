@@ -24,7 +24,8 @@ struct Object_143EE9CB0
     unsigned char n2D9;                     // 0x2D9
 };
 
-void* Arg_140384160(void*, void*);   // 0x0000000140384160
+void* sub_0000000140384160_Arg(void*, void*);   // 0x0000000140384160
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void* sub_0000000140F44630(void*);   // 0x0000000140F44630
 void* sub_0000000140FB3720(void*);   // 0x0000000140FB3720
 void sub_00000001415D8460(void*, void*);   // 0x00000001415D8460
@@ -40,16 +41,16 @@ void sub_0000000143EE9CB0(Object_143EE9CB0* pArg1)
         {
             Object_143EE9CB0_1 tLocal3;
             Object_143EE9CB0_1* pLocal4 = &tLocal3;
-            pLocal2 = sub_0000000140F44630(Arg_140384160(pLocal4, (void*)"CloseRewardsButton"));
+            pLocal2 = sub_0000000140F44630(sub_0000000140384160_Arg(pLocal4, (void*)"CloseRewardsButton"));
         }
         else
         {
             Object_143EE9CB0_2 tLocal5;
             Object_143EE9CB0_2* pLocal6 = &tLocal5;
-            pLocal2 = sub_0000000140F44630(Arg_140384160(pLocal6, (void*)"ViewRewardsButton"));
+            pLocal2 = sub_0000000140F44630(sub_0000000140384160_Arg(pLocal6, (void*)"ViewRewardsButton"));
         }
         Object_143EE9CB0_3 tLocal7;
-        Arg_140384160(&tLocal7, pLocal2);
+        sub_0000000140384160_Arg(&tLocal7, pLocal2);
         sub_00000001415D8460(pLocal1, &tLocal7);
     }
 }

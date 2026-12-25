@@ -11,7 +11,8 @@ struct Object_14084F2B0
     char _unk0x00[0x20];
 };
 
-void* Arg_140384160(void*, void*);   // 0x0000000140384160
+void* sub_0000000140384160_Arg(void*, void*);   // 0x0000000140384160
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void* sub_000000014040D240(void*, void*);   // 0x000000014040D240
 int sub_000000014084E5C0(void*, int, unsigned char);   // 0x000000014084E5C0
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
@@ -28,6 +29,6 @@ void sub_000000014084F2B0(void* pArg1, unsigned short nArg2, int nArg3, unsigned
         sub_000000014040D240(pArg1, sub_0000000140F44550(nArg2));
         Object_14084F2B0_1 tLocal2;
         Object_14084F2B0_1* pLocal3 = &tLocal2;
-        sub_000000014040D240(pArg1, sub_0000000140F44630(Arg_140384160(pLocal3, (void*)"newline")));
+        sub_000000014040D240(pArg1, sub_0000000140F44630(sub_0000000140384160_Arg(pLocal3, (void*)"newline")));
     }
 }

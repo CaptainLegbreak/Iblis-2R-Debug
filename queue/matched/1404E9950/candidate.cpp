@@ -13,7 +13,7 @@ void* sub_00000001404E9990(void*);   // 0x00000001404E9990
 D2DataTablesStrc const* DATATBLS_GetDataTables(unsigned char);   // 0x0000000140924590
 
 // 0x00000001404E9950
-int sub_00000001404E9950(unsigned char nArg1)
+int DataTablesGetDrlgPresets(unsigned char nArg1)
 {
     return sub_0000000140382210(sub_00000001404E9990(&((Object_1404E9950*)DATATBLS_GetDataTables(nArg1))->n14B8));
 }

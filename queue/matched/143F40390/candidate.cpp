@@ -45,7 +45,8 @@ struct Object_143F40390
     int n10;                                // 0x10
 };
 
-void* Arg_14035B680(void*, void*, void*);   // 0x000000014035B680
+void* sub_000000014035B680_Arg(void*, void*, void*);   // 0x000000014035B680
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 bool sub_00000001403670A0(void*, void*);   // 0x00000001403670A0
 void* sub_0000000140699530(void*);   // 0x0000000140699530
 bool sub_000000014158EA50();   // 0x000000014158EA50
@@ -59,7 +60,7 @@ void sub_0000000143F40390(Object_143F40390_3* pArg1, Object_143F40390_1* pArg2)
     unsigned char nLocal2 = 0;
     Object_143F40390_2 tLocal3;
     void* pLocal4;
-    if (!sub_000000014158EA50() && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, Arg_14035B680(&tLocal3, (void*)"ControllerActionBegin", (void*)21))))
+    if (!sub_000000014158EA50() && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal3, (void*)"ControllerActionBegin", (void*)21))))
     {
         if (pLocal1->n10 == 0)
         {

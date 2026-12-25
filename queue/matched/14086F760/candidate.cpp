@@ -2,7 +2,7 @@
 
 struct D2DataTablesStrc;
 struct Object_14086F760;
-struct Static_149E8F130;
+struct sub_0000000149E8F130_Static;
 struct Object_14086F760
 {
     char _unk0x00;
@@ -14,10 +14,11 @@ struct D2DataTablesStrc
     char _unk0x1121[0x15DF];
     unsigned char n2700;                    // 0x2700
 };
-struct Static_149E8F130
+struct sub_0000000149E8F130_Static
 {
-    Static_149E8F130();   // 0x0000000140873900
-    ~Static_149E8F130();   // 0x0000000140873BC0
+    sub_0000000149E8F130_Static();   // 0x0000000140873900
+    // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
+    ~sub_0000000149E8F130_Static();   // 0x0000000140873BC0
     void* _unk0x00[80];
 };
 
@@ -28,7 +29,7 @@ D2DataTablesStrc const* DATATBLS_GetDataTables(unsigned char);   // 0x0000000140
 void sub_000000014086F760(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DATATBLS_GetDataTables(nArg1);
-    static Static_149E8F130 s_t149E8F130;
+    static sub_0000000149E8F130_Static s_t149E8F130;
     Object_14086F760 tLocal2 = {};
     sub_0000000140871150(&pLocal1->n2700, (void*)"Missiles", &s_t149E8F130, &pLocal1->n1120, &tLocal2);
 }

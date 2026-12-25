@@ -8,7 +8,7 @@ struct D2ClientGlobalsStrc
 extern D2ClientGlobalsStrc g_0000000149D28C20;   // 0x0000000149D28C20
 
 // 0x00000001403341C0
-D2ClientGlobalsStrc* sub_00000001403341C0_GetClientGlobals()
+D2ClientGlobalsStrc* GetGlobalInitParams()
 {
     return &g_0000000149D28C20;
 }

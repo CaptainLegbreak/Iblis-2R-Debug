@@ -1,14 +1,15 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Arg_140383FB0;
+struct sub_0000000140383FB0_Arg;
 struct Object_1403734B0;
 struct Object_1403734B0_1;
 struct UNIT;
-struct Arg_140383FB0
+struct sub_0000000140383FB0_Arg
 {
-    Arg_140383FB0(void*, void*);   // 0x0000000140383FB0
-    Arg_140383FB0(const Arg_140383FB0&);
+    sub_0000000140383FB0_Arg(void*, void*);   // 0x0000000140383FB0
+    // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
+    sub_0000000140383FB0_Arg(const sub_0000000140383FB0_Arg&);
     char _unk0x00[0x120];
 };
 struct Object_1403734B0_1
@@ -23,7 +24,7 @@ struct Object_1403734B0
 
 void* sub_0000000140335370(void*);   // 0x0000000140335370
 int sub_0000000140367E00();   // 0x0000000140367E00
-float sub_000000014036A8A0(Arg_140383FB0);   // 0x000000014036A8A0
+float sub_000000014036A8A0(sub_0000000140383FB0_Arg);   // 0x000000014036A8A0
 // iblis: differs its verified types are not declared in this unit
 int sub_0000000140381040(void*, void*, ...);   // 0x0000000140381040
 int UnitIsInTown(void*);   // 0x0000000140391EC0
@@ -43,7 +44,7 @@ bool sub_00000001403734B0(int nArg1, Object_1403734B0* pArg2)
         else
             sub_0000000140381040(&tLocal4, (void*)"monster player unique %i", nLocal3);
         unsigned char nLocal5;
-        sub_000000014036A8A0(Arg_140383FB0(&tLocal4, sub_0000000140335370(&nLocal5)));
+        sub_000000014036A8A0(sub_0000000140383FB0_Arg(&tLocal4, sub_0000000140335370(&nLocal5)));
         bLocal2 = true;
     }
     return bLocal2;

@@ -18,7 +18,7 @@ struct TerrorZoneUniquePtr
 extern TerrorZoneUniquePtr<D2TerrorZoneTableStrc> g_0000000149D2C138;   // 0x0000000149D2C138
 
 // 0x00000001403690F0
-int sub_00000001403690F0()
+int GameGetFrameCount()
 {
     return g_0000000149D2C138->n14;
 }

@@ -20,7 +20,8 @@ extern int g_0000000149E8DDFC;   // 0x0000000149E8DDFC
 void* sub_0000000140335370(void*);   // 0x0000000140335370
 float sub_000000014036A8A0(void*);   // 0x000000014036A8A0
 // iblis: differs its verified types are not declared in this unit
-void* Arg_140383FB0(void*, void*, void*);   // 0x0000000140383FB0
+void* sub_0000000140383FB0_Arg(void*, void*, void*);   // 0x0000000140383FB0
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
 int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140488590(void*, void*, ...);   // 0x0000000140488590
@@ -46,5 +47,5 @@ void sub_00000001407B6D00(void* pArg1)
     Object_1407B6D00_1 tLocal5;
     Object_1407B6D00_1* pLocal6 = &tLocal5;
     unsigned char nLocal7;
-    sub_000000014036A8A0(Arg_140383FB0(pLocal6, &tLocal4, sub_0000000140335370(&nLocal7)));
+    sub_000000014036A8A0(sub_0000000140383FB0_Arg(pLocal6, &tLocal4, sub_0000000140335370(&nLocal7)));
 }
