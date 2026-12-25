@@ -8,8 +8,8 @@
 
 enum class E8 : unsigned char {};
 struct Object_14352CA50;
+struct Object_1435718F0;
 struct Object_143572420;
-enum tactResult : unsigned char;
 struct Object_143571650;
 struct Object_143571650_1;
 struct Object_143571650_2;
@@ -60,9 +60,9 @@ unsigned char sub_000000014352CA50(Object_14352CA50*, void*, void*);   // 0x0000
 void sub_0000000143530F40(void*);   // 0x0000000143530F40
 bool sub_00000001435314D0(void*, void*);   // 0x00000001435314D0
 void* sub_0000000143533010(void*, void*);   // 0x0000000143533010
-char const* tactResultString(tactResult);   // 0x0000000143533950
+void* tactResultString(unsigned char);   // 0x0000000143533950
 bool sub_000000014355C920(void*, void*);   // 0x000000014355C920
-bool sub_00000001435718F0(void*);   // 0x00000001435718F0
+bool sub_00000001435718F0(Object_1435718F0*);   // 0x00000001435718F0
 void* sub_0000000143572420(Object_143572420*, void*);   // 0x0000000143572420
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 
@@ -80,7 +80,7 @@ void sub_0000000143571650(void* pArg1, void* pArg2, void* pArg3)
     pLocal1->nD0 = (E8)sub_000000014352CA50((Object_14352CA50*)pArg2, pArg3, 0);
     if (pLocal1->nD0 != E8() && pLocal1->nD0 != (E8)2 && true)
     {
-        LogWrite("tact", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\async_state\\async_build_update_state.cpp", 612, "Make batch resident failed. Error(%u) : %s", (unsigned char)pLocal1->nD0, (void*)tactResultString((tactResult)(unsigned char)pLocal1->nD0));
+        LogWrite("tact", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\async_state\\async_build_update_state.cpp", 612, "Make batch resident failed. Error(%u) : %s", (unsigned char)pLocal1->nD0, tactResultString((unsigned char)pLocal1->nD0));
     }
     if (pLocal1->nD0 == E8())
     {
@@ -99,7 +99,7 @@ void sub_0000000143571650(void* pArg1, void* pArg2, void* pArg3)
     }
     if (pLocal1->n90 == -1)
     {
-        if (sub_00000001435718F0(pLocal1))
+        if (sub_00000001435718F0((Object_1435718F0*)pLocal1))
         {
             ((Object_14356F880*)pLocal1)->sub_000000014356F880(2);
         }

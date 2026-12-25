@@ -51,12 +51,11 @@ struct Object_140ECB150_4
     char _unk0x38[0x38];
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the object is seen here through a placeholder type of this unit
+int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int sub_00000001409136A0(UNIT*);   // 0x00000001409136A0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-bool sub_00000001409F8CE0(void*);   // 0x00000001409F8CE0
+unsigned char sub_00000001409F8CE0(UNIT*);   // 0x00000001409F8CE0
 int sub_0000000140A8D450(unsigned char, int, int*, int*);   // 0x0000000140A8D450
 int sub_0000000140ADEB60(unsigned char, int, int);   // 0x0000000140ADEB60
 int sub_0000000140ADECE0(unsigned char, short);   // 0x0000000140ADECE0
@@ -83,7 +82,7 @@ void sub_0000000140ECB150(Object_140ECB150_1* pArg1, void* pArg2, Object_140ECB1
     int nLocal10 = sub_0000000140ADECE0(pArg1->n106, 301);
     unsigned char nLocal11 = pArg1->n106;
     int nLocal12 = sub_0000000140ADEB60(nLocal11, nLocal10, nLocal9);
-    if (pLocal5->n44 < (short)pLocal4->a90[nLocal6] && sub_0000000140491090(pLocal3, 100) < (short)pLocal4->a9C[nLocal6])
+    if (pLocal5->n44 < (short)pLocal4->a90[(unsigned int)nLocal6] && sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < (short)pLocal4->a9C[(unsigned int)nLocal6])
     {
         bool nLocal13 = 0;
         if (!sub_00000001409136A0((UNIT*)pArg2))
@@ -93,13 +92,13 @@ void sub_0000000140ECB150(Object_140ECB150_1* pArg1, void* pArg2, Object_140ECB1
             tLocal14.n28 = nLocal12;
             tLocal14.n34 = 0;
             sub_0000000140E8E9D0(pArg1, pArg2, &tLocal14, 0, 10);
-            nLocal13 = tLocal14.n34 < (short)pLocal4->a96[nLocal6];
+            nLocal13 = tLocal14.n34 < (short)pLocal4->a96[(unsigned int)nLocal6];
         }
         else
         {
-            if (sub_00000001409F8CE0(pArg2))
+            if (sub_00000001409F8CE0((UNIT*)pArg2))
             {
-                nLocal13 = sub_0000000140ECE3C0(pArg1, pArg2, (short)pLocal4->a96[nLocal6]);
+                nLocal13 = sub_0000000140ECE3C0(pArg1, pArg2, (short)pLocal4->a96[(unsigned int)nLocal6]);
             }
         }
         if (nLocal13 && sub_0000000140ECF4B0(pArg1, pArg2, pLocal2, pLocal4))
@@ -110,20 +109,20 @@ void sub_0000000140ECB150(Object_140ECB150_1* pArg1, void* pArg2, Object_140ECB1
     }
     if (nLocal1)
     {
-        if (sub_0000000140491090(pLocal3, 100) < (short)pLocal4->aA2[nLocal6])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < (short)pLocal4->aA2[(unsigned int)nLocal6])
         {
             sub_0000000140CC9740((D2GameStrc*)pArg1, (UNIT*)pArg2, 4, (UNIT*)pLocal2);
             return;
         }
-        sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, (short)pLocal4->aB4[nLocal6]);
+        sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, (short)pLocal4->aB4[(unsigned int)nLocal6]);
         return;
     }
-    if (pLocal5->n44 >= (short)pLocal4->a90[nLocal6] || sub_0000000140491090(pLocal3, 100) < (short)pLocal4->aA8[nLocal6])
+    if (pLocal5->n44 >= (short)pLocal4->a90[(unsigned int)nLocal6] || sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < (short)pLocal4->aA8[(unsigned int)nLocal6])
     {
         sub_0000000140CC8380((D2GameStrc*)pArg1, (UNIT*)pArg2, (UNIT*)pLocal2, 7);
         return;
     }
-    if (sub_0000000140491090(pLocal3, 100) < (short)pLocal4->aAE[nLocal6])
+    if (sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < (short)pLocal4->aAE[(unsigned int)nLocal6])
     {
         sub_0000000140CC84A0(pArg1, pArg2, pLocal2, 4, 0);
         return;
