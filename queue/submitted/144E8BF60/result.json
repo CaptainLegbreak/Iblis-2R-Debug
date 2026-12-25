@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E8BF60",
+ "target": "bgs::protocol::SignedFieldRestriction::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144E8BF60",
+  "0x0000000144E94000",
+  "0x0000000144E94510",
+  "0x0000000144E94CC0",
+  "0x0000000144E95350",
+  "0x0000000144E96250",
+  "0x0000000144E968F0",
+  "0x0000000144E96EE0",
+  "0x0000000144E97630",
+  "0x0000000144E97B60",
+  "0x0000000144E985B0"
+ ],
+ "imports": {},
+ "source_sha256": "f645d2a75d03d5d6a25771581d24b3fc9c6f60a9ca084bd26bc2b27e1495d98b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:34:39",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
