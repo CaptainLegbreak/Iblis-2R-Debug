@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144F64F50",
+ "target": "_pcre_ord2utf",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144F64F50"
+ ],
+ "imports": {},
+ "source_sha256": "6948f3ee1b576424e3032173770f36a0bea25266269144ce2be90012cb578f37",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:10:17",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
