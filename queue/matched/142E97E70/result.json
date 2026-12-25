@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142E97E70",
+ "target": "Vector::_Emplace_back_with_unused_capacity",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140335550",
+  "0x00000001411D60F0",
+  "0x00000001413B65E0",
+  "0x00000001413B7250",
+  "0x00000001413B9AB0",
+  "0x0000000142E97E70",
+  "0x0000000142E9B9D0"
+ ],
+ "imports": {},
+ "source_sha256": "6ee052111c136cc86708796493df266e8c23a22951de716f6ab916923e1ec14d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:05:03",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 08:08:32"
+}
