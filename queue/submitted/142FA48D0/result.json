@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142FA48D0",
+ "target": "DebugDrawBounds",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142FA48D0"
+ ],
+ "imports": {},
+ "source_sha256": "99ae7401f35fbb09c314b2731a2857e0e7144231134584cfb08edff9936e141f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:50:33",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
