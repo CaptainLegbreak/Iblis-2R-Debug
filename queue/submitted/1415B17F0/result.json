@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415B17F0",
+ "target": "FindDescendant",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415B17F0"
+ ],
+ "imports": {},
+ "source_sha256": "a2f841fd17048864c11fae5048fe162d66ee739e05c9ce4c562fa5ea45a1f0cb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:15:45",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

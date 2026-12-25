@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141623130",
+ "target": "UnloadPanel",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141623130"
+ ],
+ "imports": {},
+ "source_sha256": "e9ee1863e273c78e9c9e322610ed6305409d0fe5cf91219fa72054e56d7cbf77",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 22:15:51",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
