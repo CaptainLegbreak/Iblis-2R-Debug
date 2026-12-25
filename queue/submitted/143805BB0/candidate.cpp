@@ -1,0 +1,42 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+typedef void (*Fn_143805BB0)(void*, void*);
+struct Object_143805BB0;
+struct Object_143805BB0_1;
+struct Object_143805BB0_1
+{
+    Object_143805BB0* p00;                  // 0x00
+    char _unk0x08[0x10];
+    void* p18;                              // 0x18
+    void* p20;                              // 0x20
+    void* p28;                              // 0x28
+};
+struct Object_143805BB0
+{
+    char _unk0x00[0x30];
+    Object_143805BB0_1* p30;                // 0x30
+    char _unk0x38[0x8];
+    Fn_143805BB0 p40;                       // 0x40
+    void* p48;                              // 0x48
+};
+
+// 0x0000000143805BB0
+int sub_0000000143805BB0(Object_143805BB0* pArg1)
+{
+    if (!pArg1)
+        return -2;
+    Object_143805BB0_1* pLocal1 = pArg1->p30;
+    if (!pLocal1)
+        return -2;
+    if (pLocal1->p00 != pArg1)
+        return -2;
+    if (pLocal1->p18)
+        pArg1->p40(pArg1->p48, pLocal1->p18);
+    if (pLocal1->p20)
+        pArg1->p40(pArg1->p48, pLocal1->p20);
+    if (pLocal1->p28)
+        pArg1->p40(pArg1->p48, pLocal1->p28);
+    pArg1->p40(pArg1->p48, pArg1->p30);
+    pArg1->p30 = nullptr;
+    return 0;
+}
