@@ -1,0 +1,18 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_140F0BD90;
+struct Object_140F0BD90
+{
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    void* p08;                              // 0x08
+};
+
+// 0x0000000140F0BD90
+void* sub_0000000140F0BD90(Object_140F0BD90* pArg1)
+{
+    pArg1->n00 = 0;
+    pArg1->n04 = 0;
+    pArg1->p08 = nullptr;
+    return pArg1;
+}
