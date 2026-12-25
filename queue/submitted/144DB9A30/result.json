@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144DB9A30",
+ "target": "bgs::protocol::whisper::v1::SetTypingIndicatorRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001449898B0",
+  "0x0000000144989CA0",
+  "0x000000014498BAF0",
+  "0x000000014498BC90",
+  "0x000000014498BD90",
+  "0x000000014498C050",
+  "0x0000000144DB9A30",
+  "0x0000000144DC0FD0",
+  "0x0000000144DC11D0",
+  "0x0000000144DC1310",
+  "0x0000000144DC14A0",
+  "0x0000000144DC1720",
+  "0x0000000144DC19F0",
+  "0x0000000144DC1DB0",
+  "0x0000000144DC1ED0"
+ ],
+ "imports": {},
+ "source_sha256": "87cf47144408b1a7d3f8956c366b9251b5066f223ea926eda43549a9e6c4a8b7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:37:08",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144DBB490",
+ "target": "bgs::protocol::whisper::v1::AdvanceClearTimeRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144DBB490",
+  "0x0000000144DC1050",
+  "0x0000000144DC1360",
+  "0x0000000144DC1630",
+  "0x0000000144DC1810",
+  "0x0000000144DC18A0",
+  "0x0000000144DC1930",
+  "0x0000000144DC1BD0",
+  "0x0000000144DC1C50",
+  "0x0000000144DC1CF0",
+  "0x0000000144DC1E10"
+ ],
+ "imports": {},
+ "source_sha256": "a714ee1ac0e60af6d35974e173b7ebbe529875f014851870c06cade27c4c540d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:37:05",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
