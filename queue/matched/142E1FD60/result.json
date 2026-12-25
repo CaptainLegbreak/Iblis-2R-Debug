@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142E1FD60",
+ "target": "TryPopJob",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142DEA6A0",
+  "0x0000000142DEB100",
+  "0x0000000142DECDF0",
+  "0x0000000142E1FD60"
+ ],
+ "imports": {},
+ "source_sha256": "bf2654a87e346e7daaa95e0354ec1327f1d2bed4a2e0e0af4e7cf590c999824b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 12:33:21",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:40:11"
+}

@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144DC18A0",
+ "target": "sub_0000000144DC18A0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144DC18A0"
+ ],
+ "imports": {},
+ "source_sha256": "5ac4c5393cd0557961dfe7bca357e37fd2974c65538fa6ccbca366f3f37f3ab2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:22:45",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "target: bgs::protocol::whisper::v1::GetWhisperMessagesRequest::mutable_target_id is marked 0x144989b80 but the original uses 0x144dc18a0",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14109B970: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: target: bgs::protocol::whisper::v1::GetWhisperMessagesRequest::mutable_target_id is marked 0x144989b80 but the original uses 0x144dc18a0"
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "",
+   "released": "2026-12-25 02:00:21",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "target: bgs::protocol::whisper::v1::Whisper::mutable_recipient_id is marked 0x144c56670 but the original uses 0x144dc18a0",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:40:12"
+}

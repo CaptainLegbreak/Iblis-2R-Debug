@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C27CE0",
+ "target": "SUNITDMG_GetHitClass",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C27CE0"
+ ],
+ "imports": {},
+ "source_sha256": "6c8e9aa28d5cca9abe9c62089226bfbc9a6f4ea08bd397d5417b7a48dbd47761",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:32:09",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:40:11"
+}

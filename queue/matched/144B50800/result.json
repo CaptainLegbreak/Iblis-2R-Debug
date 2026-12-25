@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144B50800",
+ "target": "sub_0000000144B50800",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144B50800"
+ ],
+ "imports": {},
+ "source_sha256": "54484c11345f37d739a8e67c99d3845eabb6b9e21ee33d92352e598791e0fcf6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:16:21",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 01:53:01",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Destroy+0x45: bgs::protocol::account::v1::VRegionTag::?$GenericTypeHandler::Delete is marked 0x143bc4cc0 but the original uses 0x144b84220",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:40:12"
+}

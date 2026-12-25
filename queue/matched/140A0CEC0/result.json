@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A0CEC0",
+ "target": "DesecrateGetCurrentScheduledZone",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A0CEC0"
+ ],
+ "imports": {},
+ "source_sha256": "8d84384aa74af5ad69b098925e65c60865d4f8ee7d1c2ce567956d5c8fb3ba13",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:34:46",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:40:11"
+}
