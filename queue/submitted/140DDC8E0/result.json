@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DDC8E0",
+ "target": "MISSILES_SyncToClient",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DDC8E0",
+  "0x0000000140DDDBF0",
+  "0x0000000140DDDE90"
+ ],
+ "imports": {},
+ "source_sha256": "9d78959d30ad6e704e9f6b5d57e86f2b286662c47e70c1da09bdb494ee74f6ce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 10:58:54",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": []
+}
