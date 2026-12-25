@@ -1,0 +1,11 @@
+{
+ "va": "0x000000014580D430",
+ "chat": "2d-8osc",
+ "contributor": "8osc",
+ "claimed": "2026-12-25 09:59:41Z",
+ "batch": "2d-8osc-20261225015941",
+ "size": 157,
+ "name": "sub_000000014580D430",
+ "file": "Source/Packages/telemetry-sdk-cpp/src/http/curl/handle_wrapper.curl.cpp",
+ "via": "va"
+}
