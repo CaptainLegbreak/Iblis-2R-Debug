@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014057C130",
+ "target": "VIEW_StartTimedBox",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014057C130"
+ ],
+ "imports": {},
+ "source_sha256": "7b1e843e19143040c6d744fcafff1fbf140f334ef1669b09c92ffc75dc67e51f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:08:00",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
