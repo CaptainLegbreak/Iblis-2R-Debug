@@ -12,7 +12,7 @@ struct D2QueuedMsgBuffer
 };
 struct D2QueuedMsg
 {
-    void* ap00[3];                          // 0x00
+    int an00[6];                            // 0x00
 
     D2QueuedMsg(D2QueuedMsg&& tOther);   // 0x0000000140385260
     ~D2QueuedMsg();   // 0x0000000140386ED0
@@ -28,7 +28,7 @@ struct D2LocalMsgBuffer
 };
 struct D2LocalMsg
 {
-    void* ap00[4];                          // 0x00
+    int an00[8];                            // 0x00
 
     ~D2LocalMsg();   // 0x0000000140386EF0
     explicit operator bool() const;   // 0x0000000140388860
@@ -50,15 +50,18 @@ struct D2MsgServerStrc
     virtual D2QueuedMsg GetClientMessage(unsigned long long& nPosition);
 };
 D2MsgServerStrc* sub_0000000140FC3E80();   // 0x0000000140FC3E80
+// iblis: differs the server object whose virtual functions are called here
 bool sub_0000000143C64FF0();   // 0x0000000143C64FF0
 void sub_0000000143C65090(D2QueuedMsg tMessage);   // 0x0000000143C65090
 void sub_0000000143C65030(D2QueuedMsg tMessage);   // 0x0000000143C65030
+// iblis: differs the message is handed over by value: its move constructor and destructor run here
 D2LocalMsg sub_0000000143C65190();   // 0x0000000143C65190
 D2LocalMsg sub_0000000143C65150();   // 0x0000000143C65150
+// iblis: differs the message it returns has the operators and the destructor called here
 void sub_0000000140DA6B90();   // 0x0000000140DA6B90
 struct D2MessageCallback
 {
-    void* ap00[5];                          // 0x00
+    int an00[10];                           // 0x00
 
     D2MessageCallback(decltype(nullptr));   // 0x0000000140BA2040
     ~D2MessageCallback();   // 0x0000000140BA3010
