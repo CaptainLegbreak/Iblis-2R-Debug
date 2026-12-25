@@ -147,6 +147,8 @@ Add to this file when something new explains more than one function. One lesson,
   the missile link in 0x140C46430). A plain struct gets a cookie as well; one with a declared constructor is built in place, with no copy.
 - **A lambda or `blz::function` in the frame:** the captures come after the function object only when they are declared as pointers. Stand-ins with `char[]` members move to the top of the frame,
   beside the real buffers. A closure read back with `lea rdx` is a named local; `mov rdx, rax` is a temporary (0x140C451B0 has both kinds of object).
+- **A `volatile` variable** reads as `movzx eax, byte ptr [x]; movzx eax, al; test eax, eax` (a bool) or `mov eax, [x]; test eax, eax` (anything else); an ordinary one as a single `movzx` or
+  `cmp dword ptr [x], 0`. Only then write `volatile` (owner, 2026-12-25). `mov ecx, [t]; cmp ecx, eax` after a call is a temporary: one side was worked out first, as in `a + b == f()`.
 
 ## Names and layouts to use
 
