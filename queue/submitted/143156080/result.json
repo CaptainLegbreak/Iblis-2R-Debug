@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143156080",
+ "target": "SimInterfaceCallback_AllocateLight",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143156080"
+ ],
+ "imports": {},
+ "source_sha256": "1d00eeee88bc2445bcb668e2e5df2be5e5b8a060564092d75933e24fe13bbc1f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:39:02",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
