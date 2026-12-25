@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143C46A00",
+ "target": "Blizzard::Telemetry::Fenway::Client::Item_Container_IsValid",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143C46A00"
+ ],
+ "imports": {},
+ "source_sha256": "cbe7e1b3a117a4155f7c2974c27cabd46bab595e327985d4cba633cd0015582b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:45:53",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
