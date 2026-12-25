@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E43C70",
+ "target": "bgs::protocol::connection::v1::BindRequest::~BindRequest",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD4E0",
+  "0x0000000143BCD530",
+  "0x0000000143BCD9F0",
+  "0x0000000143BFD690",
+  "0x0000000144E43C70",
+  "0x0000000144E4C690",
+  "0x0000000144E4D580",
+  "0x0000000144E4D910",
+  "0x0000000144E4D950",
+  "0x0000000144E4DDF0",
+  "0x0000000144E4DF00",
+  "0x0000000145690FC0",
+  "0x00000001456D60F0"
+ ],
+ "imports": {},
+ "source_sha256": "dcaf9d147674d4478838c0ed0ea22fccc02810a7d2b1465136a8d5112ac5d12c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:18:51",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
