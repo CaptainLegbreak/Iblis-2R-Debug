@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014039D460",
+ "target": "CUNIT_IsUnitSelectable",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014039D460"
+ ],
+ "imports": {},
+ "source_sha256": "0881daf4ef4b38efa3cb4cd736e4458f6a92d38957003268d66d748d40f14085",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 22:46:30",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
