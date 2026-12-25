@@ -3,6 +3,8 @@
 struct Object_1404AAC70;
 struct Object_1404AAC70_1;
 struct Object_1415C0300;
+struct Object_1415C38D0_1;
+struct Object_1415C38D0_2;
 struct Object_1415BC0A0;
 struct Object_1415BC0A0_1;
 struct Object_1415BC0A0_2;
@@ -52,14 +54,14 @@ void* D2Value1414FAA90Strc(void*, void*);   // 0x0000000140339790
 float sub_0000000140356AD0(void*);   // 0x0000000140356AD0
 void* sub_00000001404AAC70(Object_1404AAC70*, Object_1404AAC70_1*);   // 0x00000001404AAC70
 void sub_00000001415BBA50(void*, void*);   // 0x00000001415BBA50
-bool sub_00000001415BE420(void*, void*);   // 0x00000001415BE420
+bool sub_00000001415BE420(void*, int*);   // 0x00000001415BE420
 void* sub_00000001415C0300(Object_1415C0300*, void*, void*, void*);   // 0x00000001415C0300
 void* sub_00000001415C2C70(void*, void*);   // 0x00000001415C2C70
 void* sub_00000001415C2CC0(void*, void*);   // 0x00000001415C2CC0
 bool sub_00000001415C2E50(void*, void*);   // 0x00000001415C2E50
 void* sub_00000001415C3250(void*);   // 0x00000001415C3250
 void sub_00000001415C3720(void*, void*, int);   // 0x00000001415C3720
-void sub_00000001415C38D0(void*, void*, int);   // 0x00000001415C38D0
+void* sub_00000001415C38D0(Object_1415C38D0_1*, Object_1415C38D0_2*, int);   // 0x00000001415C38D0
 void* sub_00000001415C50F0(void*);   // 0x00000001415C50F0
 void* sub_00000001415C51F0(void*, void*);   // 0x00000001415C51F0
 void* sub_00000001415C77A0(void*, void*);   // 0x00000001415C77A0
@@ -70,7 +72,7 @@ bool sub_0000000143C63400(void*, void*);   // 0x0000000143C63400
 // 0x00000001415BC0A0
 float sub_00000001415BC0A0(Object_1415BC0A0* pArg1, unsigned char nArg2)
 {
-    if (!sub_00000001415BE420(pArg1, &pArg1->nC3AC0) && sub_00000001415CB720(&pArg1->nC3A90) > (void*)1)
+    if (!sub_00000001415BE420(pArg1, (int*)(&pArg1->nC3AC0)) && sub_00000001415CB720(&pArg1->nC3A90) > (void*)1)
     {
         Object_1415BC0A0_1 tLocal1;
         sub_00000001404AAC70((Object_1404AAC70*)(&tLocal1), (Object_1404AAC70_1*)(&pArg1->nC3AC0));
@@ -97,7 +99,7 @@ float sub_00000001415BC0A0(Object_1415BC0A0* pArg1, unsigned char nArg2)
                 if (sub_00000001415C2E50(&pLocal9, sub_00000001415C77A0(pLocal10, &pLocal11)))
                 {
                     void* pLocal12;
-                    sub_00000001415C38D0(&pLocal9, &pLocal12, 0);
+                    sub_00000001415C38D0((Object_1415C38D0_1*)(&pLocal9), (Object_1415C38D0_2*)(&pLocal12), 0);
                     tLocal1.n30 = ((Object_1415BC0A0_4*)sub_00000001415C3250(&pLocal9))->n00;
                     D2Value1414FAA90Strc(&tLocal13, &((Object_1415BC0A0_4*)sub_00000001415C3250(&pLocal9))->n08);
                     sub_00000001415C2C70(&tLocal1, &tLocal1.n30);

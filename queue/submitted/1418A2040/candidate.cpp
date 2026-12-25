@@ -8,6 +8,9 @@
 
 struct Object_141825080;
 struct Object_141833380;
+struct Object_14183F870_1;
+struct Object_14183F870_2;
+struct Object_1418B7750;
 struct Object_1419344E0;
 struct Object_1418A2040;
 struct Object_1418A2040_1;
@@ -151,24 +154,30 @@ struct Object_1418A4F40
     int sub_00000001418A4F40();   // 0x00000001418A4F40
     void* _unk0x00[1];
 };
+struct Object_141825260
+{
+    void* sub_0000000141825260(int);   // 0x0000000141825260
+    void* _unk0x00[1];
+};
 struct Object_1418A4C70
 {
     int sub_00000001418A4C70();   // 0x00000001418A4C70
     void* _unk0x00[1];
 };
+struct Object_1418A4580
+{
+    void* sub_00000001418A4580(int);   // 0x00000001418A4580
+    void* _unk0x00[1];
+};
 void* sub_00000001404ED230(float*, float*, float*);   // 0x00000001404ED230
-void* sub_0000000140547790(void*, void*);   // 0x0000000140547790
+void* sub_0000000140547790(float*, float*);   // 0x0000000140547790
 void* sub_0000000141825080(Object_141825080*, int);   // 0x0000000141825080
-void* sub_0000000141825260(void*, int);   // 0x0000000141825260
-// iblis: differs the object is seen here through a placeholder type of this unit
 void* sub_000000014182F610(void*, int);   // 0x000000014182F610
 void* sub_000000014182F700(void*, int);   // 0x000000014182F700
 int sub_000000014182FC60(void*);   // 0x000000014182FC60
 int sub_0000000141833380(Object_141833380*, int*);   // 0x0000000141833380
-float sub_000000014183F870(void*, void*);   // 0x000000014183F870
-void* sub_00000001418A4580(void*, int);   // 0x00000001418A4580
-// iblis: differs the object is seen here through a placeholder type of this unit
-void sub_00000001418B7750(void*);   // 0x00000001418B7750
+float sub_000000014183F870(Object_14183F870_1*, Object_14183F870_2*);   // 0x000000014183F870
+void sub_00000001418B7750(Object_1418B7750*);   // 0x00000001418B7750
 void sub_00000001419344E0(Object_1419344E0*, char, char);   // 0x00000001419344E0
 extern "C" float sqrtf(float);
 
@@ -199,8 +208,8 @@ bool sub_00000001418A2040(Object_1418A2040* pArg1, Object_1418A2040_2* pArg2, in
     float fLocal9 = pLocal2->f50 + pLocal4->f50;
     pArg1->f44 = ((Object_1418A2040_5*)sub_00000001404ED230(&fLocal9, &fLocal8, &fLocal7))->f00;
     float fLocal10 = sqrtf(pLocal2->f54 * pLocal4->f54);
-    float fLocal11 = sub_000000014183F870(pLocal4, pArg2);
-    float fLocal12 = sub_000000014183F870(pLocal2, pArg2);
+    float fLocal11 = sub_000000014183F870((Object_14183F870_1*)pLocal4, (Object_14183F870_2*)pArg2);
+    float fLocal12 = sub_000000014183F870((Object_14183F870_1*)pLocal2, (Object_14183F870_2*)pArg2);
     float fLocal13 = ((Object_1418A2040_6*)sub_0000000140547790(&fLocal12, &fLocal11))->f00;
     pArg1->f48 = fLocal10 * fLocal13;
     char nLocal14 = (char)pLocal2->n98;
@@ -256,7 +265,7 @@ bool sub_00000001418A2040(Object_1418A2040* pArg1, Object_1418A2040_2* pArg2, in
             return false;
         }
         void* pLocal22 = &pArg2->n6E8;
-        sub_00000001418B7750(sub_0000000141825260(pLocal22, pArg1->n3C));
+        sub_00000001418B7750((Object_1418B7750*)((Object_141825260*)pLocal22)->sub_0000000141825260(pArg1->n3C));
     }
     else
     {
@@ -267,7 +276,7 @@ bool sub_00000001418A2040(Object_1418A2040* pArg1, Object_1418A2040_2* pArg2, in
             return false;
         }
         void* pLocal23 = &pArg2->n6D0;
-        void* pLocal24 = sub_00000001418A4580(pLocal23, pArg1->n3C);
+        void* pLocal24 = ((Object_1418A4580*)pLocal23)->sub_00000001418A4580(pArg1->n3C);
         sub_00000001419344E0((Object_1419344E0*)pLocal24, nLocal5, nLocal6);
     }
     Object_1418A2040_9* pLocal25 = (Object_1418A2040_9*)(&pArg1->a14[0]);

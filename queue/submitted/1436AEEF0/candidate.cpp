@@ -84,7 +84,7 @@ void* sub_0000000143680410(void*);   // 0x0000000143680410
 int sub_0000000143680560(void*);   // 0x0000000143680560
 void sub_0000000143694BA0(Object_143694BA0*, void*, ...);   // 0x0000000143694BA0
 void* sub_00000001436A4010(Object_1436A4010_1*, void*);   // 0x00000001436A4010
-bool sub_00000001436AC350(void*, void*, void*);   // 0x00000001436AC350
+bool sub_00000001436AC350(unsigned long long, void*, void*);   // 0x00000001436AC350
 bool sub_00000001436B4600(Object_1436B4600*, Object_1436B4600_1*);   // 0x00000001436B4600
 int sub_00000001436DA1D0(void*, void*, void*, void*);   // 0x00000001436DA1D0
 
@@ -147,7 +147,7 @@ int sub_00000001436AEEF0(Object_1436AEEF0* pArg1, Object_1436AEEF0_5* pArg2, int
     void* pLocal4 = sub_00000001436A4010((Object_1436A4010_1*)pArg1, g_0000000149ADFB00);
     if (pLocal4)
     {
-        pArg1->n1CE = (unsigned char)sub_00000001436AC350(pLocal4, g_0000000149ADFB20, g_0000000149ADFB18);
+        pArg1->n1CE = (unsigned char)sub_00000001436AC350((unsigned long long)pLocal4, g_0000000149ADFB20, g_0000000149ADFB18);
     }
     else
     {
