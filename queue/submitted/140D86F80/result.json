@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D86F80",
+ "target": "PARTY_AddLivingMemberLevelCallback",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D86F80"
+ ],
+ "imports": {},
+ "source_sha256": "493e86d1547d0d59e765208b1dc9b8a1e9b96fc5e48058987375c33aaec9bf7e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:12:56",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

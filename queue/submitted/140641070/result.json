@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140641070",
+ "target": "sub_0000000140641070_AddEquipmentCode",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140641070"
+ ],
+ "imports": {},
+ "source_sha256": "ef963fbb2224c132e0d86403ee61f6bea6068f0952ba739969583dea5ef0a95d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:12:40",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
