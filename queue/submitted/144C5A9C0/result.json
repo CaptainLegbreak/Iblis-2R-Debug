@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C5A9C0",
+ "target": "bgs::protocol::whisper::v1::AdvanceViewTimeNotification::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144C5A9C0",
+  "0x0000000144C5E950"
+ ],
+ "imports": {},
+ "source_sha256": "4abb58858d655c079a93d78b1991cc1abe453ff9ad527fb9355b9d0effc31813",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:38:00",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

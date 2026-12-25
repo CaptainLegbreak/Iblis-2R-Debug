@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144BC2570",
+ "target": "bgs::protocol::presence::v1::FieldKey::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144BC2570"
+ ],
+ "imports": {},
+ "source_sha256": "08041c6dc8f5a6bb5929ba6c3a1bbcb4f65993f2845147a88cb53b7784bf44cc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:37:27",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

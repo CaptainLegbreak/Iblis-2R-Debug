@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C64B80",
+ "target": "bgs::protocol::friends::v2::client::GetFriendsOptions::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144C64B80",
+  "0x0000000144C70BF0"
+ ],
+ "imports": {},
+ "source_sha256": "268663de0f3cca27fb4608b919bb2d96424ef9c511bdc580acce04b17f89aa73",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:38:06",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
