@@ -3,6 +3,7 @@
 
 struct Buffer;
 struct Object_143C62DC0;
+struct Object_143CBF810;
 struct Object_143CBFE50;
 struct Object_143CC3240;
 struct Object_145272840;
@@ -43,11 +44,11 @@ struct Object_145272840_3
 };
 struct Object_145272840_4
 {
-    void* _unk0x00[5];
+    unsigned char n00;                  // 0x00
 };
 struct Object_145272840_5
 {
-    unsigned char n00;                  // 0x00
+    void* _unk0x00[5];
 };
 struct Interface_145272840
 {
@@ -62,8 +63,7 @@ void String_143E5C680(void*, void const*, unsigned long long);   // 0x0000000140
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* String_000000014005D040(void*, void*);   // 0x00000001403B6390
 void* sub_0000000143C62DC0(Object_143C62DC0*, void*);   // 0x0000000143C62DC0
-void* sub_0000000143CBF810(void*, void*, void*);   // 0x0000000143CBF810
-// iblis: differs the object is seen here through a placeholder type of this unit
+void* sub_0000000143CBF810(Object_143CBF810**, Object_143CBF810*, void*);   // 0x0000000143CBF810
 void sub_0000000143CBFE50(Object_143CBFE50**);   // 0x0000000143CBFE50
 void* sub_0000000143CC3240(Object_143CC3240*);   // 0x0000000143CC3240
 void* sub_00000001451B5070(void*, int, int);   // 0x00000001451B5070
@@ -73,10 +73,10 @@ void sub_00000001452749D0(void*, unsigned char);   // 0x00000001452749D0
 
 namespace LocalProtocolV1Impl {
 // 0x0000000145272840
-void SetAttributes(Object_145272840* pArg1, void* pArg2, void* pArg3)
+void SetAttributes(Object_145272840* pArg1, void* pArg2, long long nArg3)
 {
     void* pLocal1;
-    sub_0000000143CBF810(&pLocal1, pArg1->p10, (void*)"LocalProtocolV1Impl::SetAttributes");
+    sub_0000000143CBF810((Object_143CBF810**)(&pLocal1), (Object_143CBF810*)pArg1->p10, (void*)"LocalProtocolV1Impl::SetAttributes");
     if (!pArg1->n120)
     {
         void* pLocal2 = &pArg1->p70;
@@ -86,19 +86,19 @@ void SetAttributes(Object_145272840* pArg1, void* pArg2, void* pArg3)
         return;
     }
     Object_145272840_2 tLocal5;
-    void* pLocal4 = sub_0000000145273070(&tLocal5, pArg2, pArg3);
+    void* pLocal4 = sub_0000000145273070(&tLocal5, pArg2, nArg3);
     void* pLocal6 = &pArg1->n100;
-    char nLocal8;
+    unsigned char nLocal8;
     Object_145272840_3 tLocal7;
     String_143E5C680(&tLocal7, (void const*)"attributes", (unsigned long long)Allocator_143E5C680(&nLocal8));
     String_000000014005D040(sub_0000000143C62DC0((Object_143C62DC0*)pLocal6, &tLocal7), pLocal4);
     FreeBuffer(*(Buffer*)(&tLocal7));
     FreeBuffer(*(Buffer*)(&tLocal5));
-    Object_145272840_5 tLocal10 = {};
-    Object_145272840_4 tLocal9;
-    sub_00000001452749D0(&tLocal9, tLocal10.n00);
-    ((Interface_145272840*)pArg1->p18)->vf3(pArg1->p128, pArg1->p08, &pArg1->nA8, &tLocal9);
-    sub_00000001451ECEF0(&tLocal9);
+    Object_145272840_4 tLocal9 = {};
+    Object_145272840_5 tLocal10;
+    sub_00000001452749D0(&tLocal10, tLocal9.n00);
+    ((Interface_145272840*)pArg1->p18)->vf3(pArg1->p128, pArg1->p08, &pArg1->nA8, &tLocal10);
+    sub_00000001451ECEF0(&tLocal10);
     sub_0000000143CBFE50((Object_143CBFE50**)(&pLocal1));
 }
 }
