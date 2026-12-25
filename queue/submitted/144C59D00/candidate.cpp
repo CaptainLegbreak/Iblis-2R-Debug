@@ -1,13 +1,10 @@
 // iblis: std:c++17
-// bgs::protocol::whisper::v1::TypingIndicatorNotification::MergeFrom, as protoc wrote it in whisper_listener.pb.cc.
-#define IBLIS_PLAIN
-#include "google/protobuf/stubs/common.h"
+// bgs::protocol::whisper::v1::TypingIndicatorNotification::MergeFrom, as protoc wrote it in whisper_listener.pb.cc
+// (Source/Proto/README.md).
 #include "bgs/low/pb/client/whisper_listener.pb.h"
-#include <algorithm>
 #include "google/protobuf/generated_ltcg.h"
-#include "google/protobuf/reflection_ops.h"
-#include "google/protobuf/generated_message_reflection.h"
-#include "bgs/low/pb/client/whisper_listener.ltcg.h"
+
+extern "C" void __cdecl _wassert(const wchar_t*, const wchar_t*, unsigned);   // 0x0000000143A72220
 
 // 0x0000000144C59D00
 void bgs::protocol::whisper::v1::TypingIndicatorNotification::MergeFrom(const TypingIndicatorNotification& from) {

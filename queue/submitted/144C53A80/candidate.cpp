@@ -1,13 +1,8 @@
 // iblis: std:c++17
-// bgs::protocol::whisper::v1::SendOptions::MergeFrom, as protoc wrote it in whisper_types.pb.cc.
-#define IBLIS_PLAIN
-#include "google/protobuf/stubs/common.h"
+// bgs::protocol::whisper::v1::SendOptions::MergeFrom, as protoc wrote it in whisper_types.pb.cc
+// (Source/Proto/README.md).
 #include "bgs/low/pb/client/whisper_types.pb.h"
-#include <algorithm>
 #include "google/protobuf/generated_ltcg.h"
-#include "google/protobuf/reflection_ops.h"
-#include "google/protobuf/generated_message_reflection.h"
-#include "bgs/low/pb/client/whisper_types.ltcg.h"
 
 // 0x0000000144C53A80
 void bgs::protocol::whisper::v1::SendOptions::MergeFrom(const SendOptions& from) {
