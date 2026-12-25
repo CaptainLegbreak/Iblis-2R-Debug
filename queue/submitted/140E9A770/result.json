@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E9A770",
+ "target": "sub_0000000140E9A770",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E9A770"
+ ],
+ "imports": {},
+ "source_sha256": "1774196eef10a99a8b44d5b7fe5b030e70360da4de25b0001e7dfda8755d03e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:36:39",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
