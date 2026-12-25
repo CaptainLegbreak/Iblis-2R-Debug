@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141963520",
+ "target": "CleanBackupFile",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141963520"
+ ],
+ "imports": {},
+ "source_sha256": "924587297c24e14125b3121cc208fa04e1b5ef3af872b963f157780a4ada2ccb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:48:19",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

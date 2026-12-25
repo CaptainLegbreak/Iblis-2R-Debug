@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001419868E0",
+ "target": "AsyncOpCallback",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001419868E0"
+ ],
+ "imports": {},
+ "source_sha256": "86e27a4de4d50a23ecc096326215e65c2123064b0e254d86b81e2487533de3f8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:48:20",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

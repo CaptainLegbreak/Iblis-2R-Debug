@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014298B660",
+ "target": "ImVector_14298B660::operator[]",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014298B660"
+ ],
+ "imports": {},
+ "source_sha256": "ede0cc12f895191e9a977c3e55b258b62dc100f645f5a406a8cc6d618b28fb39",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:48:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

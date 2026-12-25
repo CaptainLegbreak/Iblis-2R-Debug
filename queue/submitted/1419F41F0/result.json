@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001419F41F0",
+ "target": "BITMANIP_WriteCode",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001419F41F0"
+ ],
+ "imports": {},
+ "source_sha256": "dac3ebf9c1d82d9bbb7719abc03a966a21449056cba7f983aa903fcc1f6d421a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:48:40",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
