@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E67DB0",
+ "target": "SKILLITEM_EventFunc16_CrushingBlow",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E67DB0"
+ ],
+ "imports": {},
+ "source_sha256": "0117d86e4f0641aec0329e7a9a5d41c22adff78d189122c92e582a859d79b511",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:43:29",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

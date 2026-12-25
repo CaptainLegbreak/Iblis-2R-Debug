@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E50230",
+ "target": "SKILLS_AllocDragonTalonCombat",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E50230"
+ ],
+ "imports": {},
+ "source_sha256": "a0de717a00d6ee90149b04128e4fe65abd532db5a1dd654dff5277edbc49d80f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:43:48",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

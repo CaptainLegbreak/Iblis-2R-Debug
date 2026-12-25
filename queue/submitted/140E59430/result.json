@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E59430",
+ "target": "SKILLS_AllocTransformSkillCombat",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E59430"
+ ],
+ "imports": {},
+ "source_sha256": "b61fbc3bdd8b447acc6a8877cea580c621d2e0c8b78b96a546e919e9329513e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:43:27",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

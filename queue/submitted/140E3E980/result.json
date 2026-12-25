@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E3E980",
+ "target": "SKILLS_SrvSt33_FindPotion_GrimWard",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E3E980"
+ ],
+ "imports": {},
+ "source_sha256": "0d021588e3dda654986482358450082b287dd125c958ecf9e057ea9aefd702e0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:43:44",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

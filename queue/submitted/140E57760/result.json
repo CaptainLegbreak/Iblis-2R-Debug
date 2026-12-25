@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E57760",
+ "target": "SKILLS_SrvSt58_FireClaws",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E57760"
+ ],
+ "imports": {},
+ "source_sha256": "0f7e3e50e17a65188e5c1420bfe5f7b14a771cc29d46ede29edfdd35314dde9a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:43:37",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

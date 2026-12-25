@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E3BCD0",
+ "target": "SKILLS_AuraCallback_HolyFreeze",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E3BCD0"
+ ],
+ "imports": {},
+ "source_sha256": "89886fab2cd774a7713a3e30b4006fa35062b441ca41542b4d2d20de99d3111b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 08:43:25",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
