@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014104D9E0",
+ "target": "std::_Destroy_range",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014104D9E0",
+  "0x00000001410503F0",
+  "0x0000000141058630",
+  "0x000000014106EDE0"
+ ],
+ "imports": {},
+ "source_sha256": "05431c2e8cb7e182b8ce652c67cee4b7de93b49f81892006070dc292afa9a4c5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:25:07",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
