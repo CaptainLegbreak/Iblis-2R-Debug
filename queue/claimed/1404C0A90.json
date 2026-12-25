@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001404C0A90",
+ "chat": "2d-k7m3",
+ "contributor": "2d-k7m3",
+ "claimed": "2026-12-25 12:17:47Z",
+ "batch": "2d-k7m3-20261225041747",
+ "size": 120,
+ "name": "NPCMENU_SetIdentifyEntry",
+ "file": "Source/D2Client/UI/npcmenu.cpp",
+ "via": "filter"
+}
