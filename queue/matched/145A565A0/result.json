@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145A565A0",
+ "target": "std::uninitialized_copy",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145A55320",
+  "0x0000000145A553A0",
+  "0x0000000145A55D00",
+  "0x0000000145A55D40",
+  "0x0000000145A55D80",
+  "0x0000000145A56080",
+  "0x0000000145A56180",
+  "0x0000000145A56550",
+  "0x0000000145A565A0"
+ ],
+ "imports": {},
+ "source_sha256": "c25dd0e9efb4fe9d7e057183b66c7b72a4db70790b4ef80c94addf55eeef1745",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:59:38",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 09:01:37"
+}

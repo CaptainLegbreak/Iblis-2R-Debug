@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E36870",
+ "target": "SKILLS_SrvDo065_BasicAura",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E36870",
+  "0x0000000140E3DB80",
+  "0x0000000140E3DC40"
+ ],
+ "imports": {},
+ "source_sha256": "458b1184d83b229e52ddd2207f6e20fcd09be3f31738b92af7fbd4cc948c9ba1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 09:00:41",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 09:01:37"
+}
