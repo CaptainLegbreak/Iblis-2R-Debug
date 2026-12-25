@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141140F90",
+ "target": "UpdateUnitTerrainLayerIndexCache",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141140F90"
+ ],
+ "imports": {},
+ "source_sha256": "cb2ada4d52c451d3f191f1c2d8a1edd55b00dda56f29660178c33e8432cc213c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:09:07",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}
