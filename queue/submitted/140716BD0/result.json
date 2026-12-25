@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140716BD0",
+ "target": "dInitWallDraw",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140716BD0"
+ ],
+ "imports": {},
+ "source_sha256": "fa2a0ee54d630fdd13bb963a555c15559d6a10b762a90d460dc191210c66dfc0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:06:03",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
