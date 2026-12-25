@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145418730",
+ "target": "classic::protocol::external::v1::game_management::GameMatchmakeResponse::mutable_field1",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145418730",
+  "0x000000014541A440"
+ ],
+ "imports": {},
+ "source_sha256": "8e9aaa903701c04174c4317fa22354d8dfb5e29024e0fbbbd5511c0115e65b55",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:26:32",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014540CA30",
+ "target": "classic::protocol::external::v1::game_management::PingTargetRecord::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001452E5AC0",
+  "0x00000001452E5C10",
+  "0x000000014540CA30",
+  "0x00000001454175B0",
+  "0x0000000145417600",
+  "0x0000000145418D40",
+  "0x000000014541A580",
+  "0x000000014541A5C0",
+  "0x000000014541ACB0",
+  "0x000000014541AD60",
+  "0x000000014541B340"
+ ],
+ "imports": {},
+ "source_sha256": "810fb1012f6da682d14b58be03cf289ce5194035e8ef23f00dac892489dee2d7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:26:36",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

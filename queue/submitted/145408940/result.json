@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145408940",
+ "target": "classic::protocol::external::v1::game_management::GameDetailResponse::~GameDetailResponse",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD530",
+  "0x0000000145408940",
+  "0x0000000145412550",
+  "0x0000000145413C60",
+  "0x0000000145414500",
+  "0x00000001454147B0",
+  "0x0000000145414DA0",
+  "0x0000000145415130",
+  "0x0000000145690FC0"
+ ],
+ "imports": {},
+ "source_sha256": "1d1e3c6fce8d169feb46f8bc05fb38763cad61d4b13747f9b594cb4498d44fc6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:26:55",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
