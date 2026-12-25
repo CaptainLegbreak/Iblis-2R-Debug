@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410A6FC0",
+ "target": "ProcessClusterSubstituted",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001410A6FC0"
+ ],
+ "imports": {},
+ "source_sha256": "831647da0efbef6d1fa2eb48994d64e2c42f6f088e9a7f67993a7dd26c8ac7b2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:25:06",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
