@@ -1,0 +1,111 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+extern char g_000000014AF849E0[];   // 0x000000014AF849E0
+extern char g_000000014AF84CE0[];   // 0x000000014AF84CE0
+extern char g_000000014AF8BE60[];   // 0x000000014AF8BE60
+extern int g_000000014AF8BE70;   // 0x000000014AF8BE70
+extern void* g_000000014AF8BE78;   // 0x000000014AF8BE78
+extern char g_000000014AF8BE80[];   // 0x000000014AF8BE80
+extern char g_000000014AF8BE90[];   // 0x000000014AF8BE90
+extern int g_000000014AF8BEA0;   // 0x000000014AF8BEA0
+extern void* g_000000014AF8BEA8;   // 0x000000014AF8BEA8
+extern char g_000000014AF8BEB0[];   // 0x000000014AF8BEB0
+extern char g_000000014AF8BEC0[];   // 0x000000014AF8BEC0
+extern int g_000000014AF8BED0;   // 0x000000014AF8BED0
+extern void* g_000000014AF8BED8;   // 0x000000014AF8BED8
+extern char g_000000014AF8BEE0[];   // 0x000000014AF8BEE0
+extern char g_000000014AF8BEF0[];   // 0x000000014AF8BEF0
+extern int g_000000014AF8BF00;   // 0x000000014AF8BF00
+extern void* g_000000014AF8BF08;   // 0x000000014AF8BF08
+extern char g_000000014AF8BF10[];   // 0x000000014AF8BF10
+extern char g_000000014AF8BF20[];   // 0x000000014AF8BF20
+extern int g_000000014AF8BF30;   // 0x000000014AF8BF30
+extern void* g_000000014AF8BF38;   // 0x000000014AF8BF38
+extern char g_000000014AF8BF40[];   // 0x000000014AF8BF40
+extern char g_000000014AF8BF50[];   // 0x000000014AF8BF50
+extern int g_000000014AF8BF60;   // 0x000000014AF8BF60
+extern void* g_000000014AF8BF68;   // 0x000000014AF8BF68
+extern char g_000000014AF8BF70[];   // 0x000000014AF8BF70
+extern char g_000000014AF8BF80[];   // 0x000000014AF8BF80
+extern int g_000000014AF8BF90;   // 0x000000014AF8BF90
+extern void* g_000000014AF8BF98;   // 0x000000014AF8BF98
+extern char g_000000014AF8BFA0[];   // 0x000000014AF8BFA0
+extern char g_000000014AF8BFB0[];   // 0x000000014AF8BFB0
+extern int g_000000014AF8BFC0;   // 0x000000014AF8BFC0
+extern void* g_000000014AF8BFC8;   // 0x000000014AF8BFC8
+extern char g_000000014AF8BFD0[];   // 0x000000014AF8BFD0
+extern char g_000000014AF8BFE0[];   // 0x000000014AF8BFE0
+extern int g_000000014AF8BFF0;   // 0x000000014AF8BFF0
+extern void* g_000000014AF8BFF8;   // 0x000000014AF8BFF8
+extern char g_000000014AF8C000[];   // 0x000000014AF8C000
+extern char g_000000014AF8C010[];   // 0x000000014AF8C010
+extern int g_000000014AF8C020;   // 0x000000014AF8C020
+extern void* g_000000014AF8C028;   // 0x000000014AF8C028
+extern char g_000000014AF8C030[];   // 0x000000014AF8C030
+extern char g_000000014AF8C040[];   // 0x000000014AF8C040
+extern int g_000000014AF8C050;   // 0x000000014AF8C050
+extern void* g_000000014AF8C058;   // 0x000000014AF8C058
+extern char g_000000014AF8C060[];   // 0x000000014AF8C060
+void* sub_0000000141A6E840(void*, void*);   // 0x0000000141A6E840
+void* sub_0000000141A6E940(void*, void*);   // 0x0000000141A6E940
+void* sub_0000000141A6E980(void*, void*);   // 0x0000000141A6E980
+void* sub_0000000141AB66E0(void*, void*);   // 0x0000000141AB66E0
+void* sub_0000000141AB6770(void*, void*);   // 0x0000000141AB6770
+void* sub_0000000141AB68F0(void*, void*);   // 0x0000000141AB68F0
+void* sub_0000000141AB6970(void*, void*);   // 0x0000000141AB6970
+void* sub_0000000141AB69B0(void*, void*);   // 0x0000000141AB69B0
+void* sub_0000000141AB6A70(void*, void*);   // 0x0000000141AB6A70
+void* sub_0000000141F31130(void*, void*);   // 0x0000000141F31130
+void* sub_0000000141F311B0(void*, void*);   // 0x0000000141F311B0
+void* sub_0000000141F311F0(void*, void*);   // 0x0000000141F311F0
+void* sub_0000000141F31230(void*, void*);   // 0x0000000141F31230
+void* sub_000000014229DDC0(void*, void*);   // 0x000000014229DDC0
+
+// 0x00000001402E24F0
+void* sub_00000001402E24F0()
+{
+    sub_0000000141A6E840(g_000000014AF8BE60, (void*)"position");
+    g_000000014AF8BE70 = 0xC0000071;
+    g_000000014AF8BE78 = g_000000014AF849E0;
+    sub_0000000141AB68F0(g_000000014AF8BE80, (void*)"Returns the position of the parent effect instance");
+    sub_0000000141A6E840(g_000000014AF8BE90, (void*)"velocity");
+    g_000000014AF8BEA0 = 0xC0000061;
+    g_000000014AF8BEA8 = g_000000014AF849E0;
+    sub_0000000141AB68F0(g_000000014AF8BEB0, (void*)"Returns the velocity of the parent effect instance");
+    sub_0000000141A6E840(g_000000014AF8BEC0, (void*)"axisSide");
+    g_000000014AF8BED0 = 0xC0000021;
+    g_000000014AF8BED8 = g_000000014AF84CE0;
+    sub_0000000141F31230(g_000000014AF8BEE0, (void*)"Returns the side axis of the parent effect instance (left / right)");
+    sub_0000000141A6E980(g_000000014AF8BEF0, (void*)"axisVertical");
+    g_000000014AF8BF00 = 0xC0000021;
+    g_000000014AF8BF08 = g_000000014AF84CE0;
+    sub_0000000141AB69B0(g_000000014AF8BF10, (void*)"Returns the vertical axis of the parent effect instance (down / up)");
+    sub_0000000141AB6770(g_000000014AF8BF20, (void*)"axisDepth");
+    g_000000014AF8BF30 = 0xC0000021;
+    g_000000014AF8BF38 = g_000000014AF84CE0;
+    sub_0000000141AB6A70(g_000000014AF8BF40, (void*)"Returns the depth axis of the parent effect instance (backward / forward)");
+    sub_0000000141A6E840(g_000000014AF8BF50, (void*)"axisLeft");
+    g_000000014AF8BF60 = 0xC0000021;
+    g_000000014AF8BF68 = g_000000014AF84CE0;
+    sub_000000014229DDC0(g_000000014AF8BF70, (void*)"Returns the left axis direction of the parent effect instance");
+    sub_0000000141AB6770(g_000000014AF8BF80, (void*)"axisRight");
+    g_000000014AF8BF90 = 0xC0000021;
+    g_000000014AF8BF98 = g_000000014AF84CE0;
+    sub_0000000141F311B0(g_000000014AF8BFA0, (void*)"Returns the right axis direction of the parent effect instance");
+    sub_0000000141A6E840(g_000000014AF8BFB0, (void*)"axisDown");
+    g_000000014AF8BFC0 = 0xC0000021;
+    g_000000014AF8BFC8 = g_000000014AF84CE0;
+    sub_000000014229DDC0(g_000000014AF8BFD0, (void*)"Returns the down axis direction of the parent effect instance");
+    sub_0000000141AB66E0(g_000000014AF8BFE0, (void*)"axisUp");
+    g_000000014AF8BFF0 = 0xC0000021;
+    g_000000014AF8BFF8 = g_000000014AF84CE0;
+    sub_0000000141F31130(g_000000014AF8C000, (void*)"Returns the up axis direction of the parent effect instance");
+    sub_0000000141A6E980(g_000000014AF8C010, (void*)"axisBackward");
+    g_000000014AF8C020 = 0xC0000021;
+    g_000000014AF8C028 = g_000000014AF84CE0;
+    sub_0000000141AB6970(g_000000014AF8C030, (void*)"Returns the backward axis direction of the parent effect instance");
+    sub_0000000141A6E940(g_000000014AF8C040, (void*)"axisForward");
+    g_000000014AF8C050 = 0xC0000021;
+    g_000000014AF8C058 = g_000000014AF84CE0;
+    return sub_0000000141F311F0(g_000000014AF8C060, (void*)"Returns the forward axis direction of the parent effect instance");
+}
