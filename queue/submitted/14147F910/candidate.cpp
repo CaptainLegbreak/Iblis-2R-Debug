@@ -14,6 +14,7 @@ bool sub_00000001408C1AD0(D2AssertSite*, const char*, ...);   // 0x00000001408C1
 
 struct D2AssertSite;
 struct Object_140680A10;
+struct Object_14113DD30_2;
 struct UNIT;
 struct Object_14147F910;
 struct Object_14147F910_1;
@@ -67,7 +68,7 @@ struct SharedRef_140679190
 };
 extern char g_000000014AAD6130[];   // 0x000000014AAD6130
 extern char g_000000014AAD6250[];   // 0x000000014AAD6250
-void* sub_000000014033DC20(void*);   // 0x000000014033DC20
+void* c_str(void*);   // 0x000000014033DC20
 bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
 UNIT* UnitGetEnemy(void*);   // 0x000000014039EF70
 long long sub_000000014040F3F0(char*);   // 0x000000014040F3F0
@@ -84,7 +85,7 @@ int sub_00000001409FDE50(UNIT*, UNIT*, int, int*);   // 0x00000001409FDE50
 int sub_00000001409FE640(UNIT*);   // 0x00000001409FE640
 int sub_0000000140AEF070(void*);   // 0x0000000140AEF070
 void* sub_000000014107FCD0();   // 0x000000014107FCD0
-void* sub_000000014113DD30(void*, void*, void*, unsigned char, unsigned char);   // 0x000000014113DD30
+void* sub_000000014113DD30(void*, void*, Object_14113DD30_2*, unsigned char, unsigned char);   // 0x000000014113DD30
 bool sub_000000014147FDC0(int, int, int, int, void*, int, void*, void*);   // 0x000000014147FDC0
 void* sub_00000001414806A0(UNIT*);   // 0x00000001414806A0
 bool sub_0000000141481410(UNIT*);   // 0x0000000141481410
@@ -118,7 +119,7 @@ void sub_000000014147F910(int nArg1, Object_14147F910_1* pArg2, Object_14147F910
             {
                 void* pLocal6 = (void*)sub_000000014040F3F0((char*)sub_000000014107FCD0());
                 Object_14147F910_2 tLocal7;
-                sub_000000014113DD30(pLocal6, &tLocal7, pLocal4, 1, 0);
+                sub_000000014113DD30(pLocal6, &tLocal7, (Object_14113DD30_2*)pLocal4, 1, 0);
                 if (sub_000000014067AF70(&tLocal7))
                 {
                     int nLocal8 = sub_0000000140680A10((Object_140680A10*)sub_000000014067B010(&tLocal7));
@@ -126,7 +127,7 @@ void sub_000000014147F910(int nArg1, Object_14147F910_1* pArg2, Object_14147F910
                     Object_14147F910_4* pLocal10 = (Object_14147F910_4*)sub_000000014148CF30(pLocal9, nLocal8);
                     void* pLocal11 = sub_00000001414806A0((UNIT*)attackerUnit);
                     Object_14147F910_3 tLocal12;
-                    sub_000000014113DD30(pLocal6, &tLocal12, pLocal11, 1, 0);
+                    sub_000000014113DD30(pLocal6, &tLocal12, (Object_14113DD30_2*)pLocal11, 1, 0);
                     int nLocal13 = sub_000000014067AF70(&tLocal12) ? sub_0000000140680A10((Object_140680A10*)sub_000000014067B010(&tLocal12)) : sub_000000014066A710((void*)"");
                     int nLocal14 = sub_00000001409FE640((UNIT*)attackerUnit);
                     int nLocal15 = sub_0000000141481810((UNIT*)pLocal4);
@@ -147,7 +148,7 @@ void sub_000000014147F910(int nArg1, Object_14147F910_1* pArg2, Object_14147F910
                     if (!bcIsStrNullOrEmpty((char*)pLocal18) && nLocal23)
                     {
                         void* pLocal25 = sub_0000000142B78350();
-                        void* pLocal26 = sub_000000014033DC20(&tLocal22);
+                        void* pLocal26 = c_str(&tLocal22);
                         void* pLocal27 = pLocal18;
                         sub_0000000142B833C0(pLocal25, pLocal27, &tLocal24, nLocal8, pLocal26, 1);
                         pArg2->n00 = nLocal2;

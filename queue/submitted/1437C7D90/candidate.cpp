@@ -9,6 +9,8 @@
 
 struct Object_1437C7780;
 struct Object_1437C7780_2;
+struct Object_1437C9770;
+struct Object_1437C9770_1;
 struct Object_1437C7D90;
 struct Object_1437C7D90_1;
 struct Object_1437C7D90_2;
@@ -25,6 +27,11 @@ struct Object_1437C7D90_12;
 struct Object_1437C7D90_13;
 struct Object_1437C7D90
 {
+    char _unk0x00[0x48];
+    void* p48;                          // 0x48
+};
+struct Object_1437C7D90_1
+{
     void* p00;                          // 0x00
     void* p08;                          // 0x08
     void* p10;                          // 0x10
@@ -36,11 +43,6 @@ struct Object_1437C7D90
     void* p38;                          // 0x38
     unsigned long long n40;             // 0x40
     void* _unk0x48[1];
-};
-struct Object_1437C7D90_1
-{
-    char _unk0x00[0x48];
-    void* p48;                          // 0x48
 };
 struct Object_1437C7D90_2
 {
@@ -99,16 +101,17 @@ struct Interface_1437C7D90
     virtual void* vf1(void*, int);
 };
 
-bool bcIsWhitespace(int);   // 0x00000001405E4840
+bool sub_00000001405E4840(int);   // 0x00000001405E4840
 void* sub_0000000143776500(unsigned long long, char);   // 0x0000000143776500
-void* sub_0000000143776950(void*, void*);   // 0x0000000143776950
+unsigned long long sub_0000000143776950(void*, unsigned long long);   // 0x0000000143776950
 int sub_00000001437B8940(void*, void*, int, void*);   // 0x00000001437B8940
 void* sub_00000001437C7780(Object_1437C7780*, Object_1437C7780_2*, void*, void*, void*, int, void*, void*, void*);   // 0x00000001437C7780
 void sub_00000001437C7CF0(void*);   // 0x00000001437C7CF0
-void sub_00000001437C9770(void*, void*);   // 0x00000001437C9770
-void* sub_00000001437C9AD0(void*, void*, void*, void*);   // 0x00000001437C9AD0
-bool sub_00000001437C9DB0(unsigned char);   // 0x00000001437C9DB0
+void sub_00000001437C9770(Object_1437C9770*, Object_1437C9770_1*);   // 0x00000001437C9770
+void* sub_00000001437C9AD0(void*, unsigned long long, void*, unsigned long long);   // 0x00000001437C9AD0
+bool sub_00000001437C9DB0(char);   // 0x00000001437C9DB0
 bool sub_00000001437C9EA0(void*, void*);   // 0x00000001437C9EA0
+// iblis: differs the result is used here
 bool sub_00000001437C9FD0(void*, void*);   // 0x00000001437C9FD0
 bool sub_00000001437CA100(void*, void*);   // 0x00000001437CA100
 bool sub_00000001437CA230(void*, void*);   // 0x00000001437CA230
@@ -117,11 +120,11 @@ void* sub_00000001437CB290(void*);   // 0x00000001437CB290
 extern "C" unsigned long long strlen(const char*);
 
 // 0x00000001437C7D90
-bool sub_00000001437C7D90(Object_1437C7D90_1* pArg1, unsigned long long nArg2)
+bool sub_00000001437C7D90(Object_1437C7D90* pArg1, unsigned long long nArg2)
 {
-    Object_1437C7D90 tLocal1;
+    Object_1437C7D90_1 tLocal1;
     sub_00000001437C7780((Object_1437C7780*)(&tLocal1), (Object_1437C7780_2*)pArg1->p48, 0, 0, 0, 0, 0, 0, 0);
-    while (((Object_1437C7D90_2*)nArg2)->n00 && bcIsWhitespace(((Object_1437C7D90_2*)nArg2)->n00))
+    while (((Object_1437C7D90_2*)nArg2)->n00 && sub_00000001405E4840(((Object_1437C7D90_2*)nArg2)->n00))
     {
         ++nArg2;
     }
@@ -132,7 +135,7 @@ bool sub_00000001437C7D90(Object_1437C7D90_1* pArg1, unsigned long long nArg2)
     unsigned long long nLocal4 = (unsigned long long)tLocal1.p38;
     unsigned long long nLocal5 = 0;
     nLocal5 = 0;
-    for (; sub_00000001437C9DB0((unsigned char)((Object_1437C7D90_4*)(nLocal3 + nLocal5))->n00); ++nLocal5)
+    for (; sub_00000001437C9DB0(((Object_1437C7D90_4*)(nLocal3 + nLocal5))->n00); ++nLocal5)
     {
         ((Object_1437C7D90_5*)(nLocal4 + nLocal5))->n00 = (unsigned char)((Object_1437C7D90_4*)(nLocal3 + nLocal5))->n00;
     }
@@ -158,7 +161,7 @@ bool sub_00000001437C7D90(Object_1437C7D90_1* pArg1, unsigned long long nArg2)
             if (sub_00000001437C9EA0((void*)nLocal3, (void*)nLocal8))
             {
                 void* pLocal9 = (void*)nLocal8;
-                unsigned long long nLocal10 = (unsigned long long)sub_00000001437C9AD0((void*)nLocal4, pLocal9, (void*)nLocal3, (void*)nLocal8);
+                unsigned long long nLocal10 = (unsigned long long)sub_00000001437C9AD0((void*)nLocal4, (unsigned long long)pLocal9, (void*)nLocal3, nLocal8);
                 if (nLocal10 == -1)
                 {
                     unsigned char nLocal11 = 0;
@@ -179,7 +182,7 @@ bool sub_00000001437C7D90(Object_1437C7D90_1* pArg1, unsigned long long nArg2)
                 ++nLocal3;
                 unsigned long long nLocal13 = (unsigned long long)((char*)pLocal12 - nLocal3);
                 void* pLocal14 = (void*)nLocal13;
-                unsigned long long nLocal15 = (unsigned long long)sub_00000001437C9AD0((void*)nLocal4, pLocal14, (void*)nLocal3, (void*)nLocal13);
+                unsigned long long nLocal15 = (unsigned long long)sub_00000001437C9AD0((void*)nLocal4, (unsigned long long)pLocal14, (void*)nLocal3, nLocal13);
                 if (nLocal15 == -1)
                 {
                     unsigned char nLocal16 = 0;
@@ -194,7 +197,7 @@ bool sub_00000001437C7D90(Object_1437C7D90_1* pArg1, unsigned long long nArg2)
         }
         else
         {
-            void* pLocal17 = sub_0000000143776950((void*)nLocal3, (void*)":/?");
+            void* pLocal17 = (void*)sub_0000000143776950((void*)nLocal3, (unsigned long long)":/?");
             unsigned char nLocal18 = 0;
             if (tLocal1.p00 && ((Object_1437C7D90_9*)(nLocal3 + (long long)pLocal17))->n00 != 58)
             {
@@ -213,7 +216,7 @@ bool sub_00000001437C7D90(Object_1437C7D90_1* pArg1, unsigned long long nArg2)
             if ((!tLocal1.p00 || nLocal6) && !nLocal18 && pLocal17 > (void*)0 && sub_00000001437C9FD0((void*)nLocal3, pLocal17))
             {
                 void* pLocal22 = pLocal17;
-                unsigned long long nLocal23 = (unsigned long long)sub_00000001437C9AD0((void*)nLocal4, pLocal22, (void*)nLocal3, pLocal17);
+                unsigned long long nLocal23 = (unsigned long long)sub_00000001437C9AD0((void*)nLocal4, (unsigned long long)pLocal22, (void*)nLocal3, (unsigned long long)pLocal17);
                 if (nLocal23 == -1)
                 {
                     unsigned char nLocal24 = 0;
@@ -250,7 +253,7 @@ bool sub_00000001437C7D90(Object_1437C7D90_1* pArg1, unsigned long long nArg2)
             }
         }
     }
-    unsigned long long nLocal29 = (unsigned long long)sub_0000000143776950((void*)nLocal3, (void*)"?#");
+    unsigned long long nLocal29 = sub_0000000143776950((void*)nLocal3, (unsigned long long)"?#");
     if (nLocal29 > 0)
     {
         while (((Object_1437C7D90_6*)nLocal3)->n00 == 47)
@@ -264,8 +267,8 @@ bool sub_00000001437C7D90(Object_1437C7D90_1* pArg1, unsigned long long nArg2)
             sub_00000001437C7CF0(&tLocal1);
             return *(bool*)&nLocal30;
         }
-        void* pLocal31 = (void*)nLocal29;
-        unsigned long long nLocal32 = (unsigned long long)sub_00000001437C9AD0((void*)nLocal4, pLocal31, (void*)nLocal3, (void*)nLocal29);
+        unsigned long long nLocal31 = nLocal29;
+        unsigned long long nLocal32 = (unsigned long long)sub_00000001437C9AD0((void*)nLocal4, nLocal31, (void*)nLocal3, nLocal29);
         if (nLocal32 == -1)
         {
             unsigned char nLocal33 = 0;
@@ -280,7 +283,7 @@ bool sub_00000001437C7D90(Object_1437C7D90_1* pArg1, unsigned long long nArg2)
     if ((char)((unsigned char*)((void*)nLocal3))[0] == 63)
     {
         ++nLocal3;
-        void* pLocal34 = sub_0000000143776950((void*)nLocal3, (void*)"#");
+        void* pLocal34 = (void*)sub_0000000143776950((void*)nLocal3, (unsigned long long)"#");
         if (!sub_00000001437CA230((void*)nLocal3, pLocal34))
         {
             unsigned char nLocal35 = 0;
@@ -288,7 +291,7 @@ bool sub_00000001437C7D90(Object_1437C7D90_1* pArg1, unsigned long long nArg2)
             return *(bool*)&nLocal35;
         }
         void* pLocal36 = pLocal34;
-        unsigned long long nLocal37 = (unsigned long long)sub_00000001437C9AD0((void*)nLocal4, pLocal36, (void*)nLocal3, pLocal34);
+        unsigned long long nLocal37 = (unsigned long long)sub_00000001437C9AD0((void*)nLocal4, (unsigned long long)pLocal36, (void*)nLocal3, (unsigned long long)pLocal34);
         if (nLocal37 == -1)
         {
             unsigned char nLocal38 = 0;
@@ -311,7 +314,7 @@ bool sub_00000001437C7D90(Object_1437C7D90_1* pArg1, unsigned long long nArg2)
             return *(bool*)&nLocal40;
         }
         void* pLocal41 = pLocal39;
-        unsigned long long nLocal42 = (unsigned long long)sub_00000001437C9AD0((void*)nLocal4, pLocal41, (void*)nLocal3, pLocal39);
+        unsigned long long nLocal42 = (unsigned long long)sub_00000001437C9AD0((void*)nLocal4, (unsigned long long)pLocal41, (void*)nLocal3, (unsigned long long)pLocal39);
         if (nLocal42 == -1)
         {
             unsigned char nLocal43 = 0;
@@ -325,7 +328,7 @@ bool sub_00000001437C7D90(Object_1437C7D90_1* pArg1, unsigned long long nArg2)
     }
 #line 601 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\url.cpp"
     D2_ASSERT_TEXT(!(char)((unsigned char*)((void*)nLocal3))[0], "p[0] == 0");
-    sub_00000001437C9770(pArg1, sub_00000001437CB290(&tLocal1));
+    sub_00000001437C9770((Object_1437C9770*)pArg1, (Object_1437C9770_1*)sub_00000001437CB290(&tLocal1));
     unsigned char nLocal44 = 1;
     sub_00000001437C7CF0(&tLocal1);
     return *(bool*)&nLocal44;
