@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E84940",
+ "target": "OBJECTS_OperateFunction_Barrel",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E84940",
+  "0x0000000140E8E7F0",
+  "0x0000000140E8E8F0"
+ ],
+ "imports": {},
+ "source_sha256": "2e71d5af4d429b1ba35dd6bdc5597a06254a5d00dcbac82df485bfdf02e7cb62",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:10:13",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E83990",
+ "target": "OBJECTS_OperateFunction30_ExplodingChest",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E83990",
+  "0x0000000140E8E0E0"
+ ],
+ "imports": {},
+ "source_sha256": "f9aa7bea28e8376b71b058a6e727868fd631304c96b494e8be3db256877b2d87",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:09:35",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

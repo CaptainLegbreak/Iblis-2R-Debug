@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D92F00",
+ "target": "OBJECTS_InitFunction_OpenAndCheck",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D92F00"
+ ],
+ "imports": {},
+ "source_sha256": "4c98741053cce9e8b4616a2df6d7e3cdddddf3d5748e8ea2afeba0fbf62fa46b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:09:50",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

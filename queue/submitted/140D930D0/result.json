@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D930D0",
+ "target": "OBJECTS_SpawnTomb",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D930D0",
+  "0x0000000140D976D0",
+  "0x0000000140D979A0",
+  "0x0000000145B623A0"
+ ],
+ "imports": {},
+ "source_sha256": "bc3847c06cec331375f871e05f1f6dd9ba93a13998dee6cd8fde04437148b1af",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:10:30",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E86EA0",
+ "target": "OBJECTS_OperateFunction_WarpPortal",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E86EA0"
+ ],
+ "imports": {},
+ "source_sha256": "b37699a3933ba809937e2f7295e0067edf6bdf49a5dc3af7d98563cb3706b7fb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:11:11",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

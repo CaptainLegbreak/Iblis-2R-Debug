@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D99AC0",
+ "target": "OBJECTS_InitFunction17_Waypoint",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D99AC0"
+ ],
+ "imports": {},
+ "source_sha256": "4211891707d97c6492fc85b1f4710baa93d2b81730e5d4abdc2930e4eb7cb60a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:09:55",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

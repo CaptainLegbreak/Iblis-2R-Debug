@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E86DA0",
+ "target": "OBJECTS_OperateFunction_Open",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E86DA0",
+  "0x0000000140E8E930"
+ ],
+ "imports": {},
+ "source_sha256": "791e901b7084480e402e728318dcbce4952ca96119829b8af978074ef93d2c62",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:10:53",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
