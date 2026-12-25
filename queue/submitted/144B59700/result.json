@@ -1,0 +1,53 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144B59700",
+ "target": "bgs::protocol::account::v1::PrivacyInfo::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144B59700",
+  "0x0000000144B86780",
+  "0x0000000144B87DB0",
+  "0x0000000144B88580",
+  "0x0000000144B889E0",
+  "0x0000000144B88A80",
+  "0x0000000144B88EE0",
+  "0x0000000144B8A100",
+  "0x0000000144B8A2C0",
+  "0x0000000144B8A300",
+  "0x0000000144B8C7A0",
+  "0x0000000144B8C9A0",
+  "0x0000000144B8E1F0",
+  "0x0000000144B8F0C0",
+  "0x0000000144B8F700",
+  "0x0000000144B8FA80",
+  "0x0000000144B8FB00",
+  "0x0000000144B8FE80",
+  "0x0000000144B90E90",
+  "0x0000000144B91210",
+  "0x0000000144B91290",
+  "0x0000000144B91600",
+  "0x0000000144B92A20"
+ ],
+ "imports": {},
+ "source_sha256": "c5b1beb75e05c42c0eec741822229db1f2a77001e8ab98e7ccf3f69169ff76ef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 09:36:50",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "2026-12-25 02:13:04Z",
+   "released": "2026-12-25 02:14:27Z",
+   "reason": "bytes EQUAL: protoc's own MergeFrom from Source/Proto. submit.py refuses it only because the message's other MergeFrom overload is already verified and tools/consistency.py compares names without parameter types. The source needs no change; it can be submitted as it is once the check knows overloads.",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  }
+ ]
+}
