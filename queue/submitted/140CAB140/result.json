@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CAB140",
+ "target": "sub_0000000140CAB140",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CAB140"
+ ],
+ "imports": {},
+ "source_sha256": "c4bbf16aa4bd771f4ea64e4e55a81f6c546b81f3fd8453f9a5d42000d4f6076f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 17:28:24",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}
