@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144BA6CD0",
+ "target": "bgs::protocol::channel::v2::SendInvitationOptions::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144BA6CD0"
+ ],
+ "imports": {},
+ "source_sha256": "fcda5ad0d881dfa7907738690a27511453e9280f13c308d7eb3ec69357753754",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:00:56",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
