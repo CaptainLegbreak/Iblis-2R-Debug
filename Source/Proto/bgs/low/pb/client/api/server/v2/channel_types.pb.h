@@ -129,7 +129,7 @@ class CreateChannelServerOptions : public ::google::protobuf::Message {
   inline void clear_privacy_level();
   static const int kPrivacyLevelFieldNumber = 3;
   inline ::bgs::protocol::channel::v2::PrivacyLevel privacy_level() const;
-  inline void set_privacy_level(::bgs::protocol::channel::v2::PrivacyLevel value);
+  void set_privacy_level(::bgs::protocol::channel::v2::PrivacyLevel value);
 
   // repeated .bgs.protocol.v2.Attribute attribute = 4;
   inline int attribute_size() const;
@@ -267,7 +267,7 @@ class ChannelStateOptions : public ::google::protobuf::Message {
   inline void clear_privacy_level();
   static const int kPrivacyLevelFieldNumber = 2;
   inline ::bgs::protocol::channel::v2::PrivacyLevel privacy_level() const;
-  inline void set_privacy_level(::bgs::protocol::channel::v2::PrivacyLevel value);
+  void set_privacy_level(::bgs::protocol::channel::v2::PrivacyLevel value);
 
   // @@protoc_insertion_point(class_scope:bgs.protocol.channel.v2.ChannelStateOptions)
  private:
@@ -371,7 +371,7 @@ class ChannelStateAssignment : public ::google::protobuf::Message {
   inline void clear_privacy_level();
   static const int kPrivacyLevelFieldNumber = 3;
   inline ::bgs::protocol::channel::v2::PrivacyLevel privacy_level() const;
-  inline void set_privacy_level(::bgs::protocol::channel::v2::PrivacyLevel value);
+  void set_privacy_level(::bgs::protocol::channel::v2::PrivacyLevel value);
 
   // @@protoc_insertion_point(class_scope:bgs.protocol.channel.v2.ChannelStateAssignment)
  private:
@@ -819,6 +819,7 @@ inline ::bgs::protocol::channel::v2::PrivacyLevel CreateChannelServerOptions::pr
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.CreateChannelServerOptions.privacy_level)
   return static_cast< ::bgs::protocol::channel::v2::PrivacyLevel >(privacy_level_);
 }
+#ifndef IBLIS_KEPT_CreateChannelServerOptions_set_privacy_level
 inline void CreateChannelServerOptions::set_privacy_level(::bgs::protocol::channel::v2::PrivacyLevel value) {
 #line 826 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\api\\server\\v2\\channel_types.pb.h"
   assert(::bgs::protocol::channel::v2::PrivacyLevel_IsValid(value));
@@ -826,6 +827,7 @@ inline void CreateChannelServerOptions::set_privacy_level(::bgs::protocol::chann
   privacy_level_ = value;
   // @@protoc_insertion_point(field_set:bgs.protocol.channel.v2.CreateChannelServerOptions.privacy_level)
 }
+#endif
 
 // repeated .bgs.protocol.v2.Attribute attribute = 4;
 inline int CreateChannelServerOptions::attribute_size() const {
@@ -1015,6 +1017,7 @@ inline ::bgs::protocol::channel::v2::PrivacyLevel ChannelStateOptions::privacy_l
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.ChannelStateOptions.privacy_level)
   return static_cast< ::bgs::protocol::channel::v2::PrivacyLevel >(privacy_level_);
 }
+#ifndef IBLIS_KEPT_ChannelStateOptions_set_privacy_level
 inline void ChannelStateOptions::set_privacy_level(::bgs::protocol::channel::v2::PrivacyLevel value) {
 #line 1021 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\api\\server\\v2\\channel_types.pb.h"
   assert(::bgs::protocol::channel::v2::PrivacyLevel_IsValid(value));
@@ -1022,6 +1025,7 @@ inline void ChannelStateOptions::set_privacy_level(::bgs::protocol::channel::v2:
   privacy_level_ = value;
   // @@protoc_insertion_point(field_set:bgs.protocol.channel.v2.ChannelStateOptions.privacy_level)
 }
+#endif
 
 // -------------------------------------------------------------------
 
@@ -1151,6 +1155,7 @@ inline ::bgs::protocol::channel::v2::PrivacyLevel ChannelStateAssignment::privac
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.ChannelStateAssignment.privacy_level)
   return static_cast< ::bgs::protocol::channel::v2::PrivacyLevel >(privacy_level_);
 }
+#ifndef IBLIS_KEPT_ChannelStateAssignment_set_privacy_level
 inline void ChannelStateAssignment::set_privacy_level(::bgs::protocol::channel::v2::PrivacyLevel value) {
 #line 1156 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\api\\server\\v2\\channel_types.pb.h"
   assert(::bgs::protocol::channel::v2::PrivacyLevel_IsValid(value));
@@ -1158,6 +1163,7 @@ inline void ChannelStateAssignment::set_privacy_level(::bgs::protocol::channel::
   privacy_level_ = value;
   // @@protoc_insertion_point(field_set:bgs.protocol.channel.v2.ChannelStateAssignment.privacy_level)
 }
+#endif
 
 // -------------------------------------------------------------------
 

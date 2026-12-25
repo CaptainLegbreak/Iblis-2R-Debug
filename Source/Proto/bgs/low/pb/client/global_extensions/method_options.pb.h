@@ -106,7 +106,7 @@ class BGSMethodOptions : public ::google::protobuf::Message {
   inline void clear_client_identity_routing();
   static const int kClientIdentityRoutingFieldNumber = 2;
   inline ::bgs::protocol::ClientIdentityRoutingType client_identity_routing() const;
-  inline void set_client_identity_routing(::bgs::protocol::ClientIdentityRoutingType value);
+  void set_client_identity_routing(::bgs::protocol::ClientIdentityRoutingType value);
 
   // optional bool enable_fanout = 3;
   inline bool has_enable_fanout() const;
@@ -184,7 +184,7 @@ class BGSMethodOptions : public ::google::protobuf::Message {
   inline void clear_client_register_type();
   static const int kClientRegisterTypeFieldNumber = 11;
   inline ::bgs::protocol::ClientRegisterMethodType client_register_type() const;
-  inline void set_client_register_type(::bgs::protocol::ClientRegisterMethodType value);
+  void set_client_register_type(::bgs::protocol::ClientRegisterMethodType value);
 
   // optional string forward_key_proto_file = 12;
   inline bool has_forward_key_proto_file() const;
@@ -316,6 +316,7 @@ inline ::bgs::protocol::ClientIdentityRoutingType BGSMethodOptions::client_ident
   // @@protoc_insertion_point(field_get:bgs.protocol.BGSMethodOptions.client_identity_routing)
   return static_cast< ::bgs::protocol::ClientIdentityRoutingType >(client_identity_routing_);
 }
+#ifndef IBLIS_KEPT_BGSMethodOptions_set_client_identity_routing
 inline void BGSMethodOptions::set_client_identity_routing(::bgs::protocol::ClientIdentityRoutingType value) {
 #line 325 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\global_extensions\\method_options.pb.h"
   assert(::bgs::protocol::ClientIdentityRoutingType_IsValid(value));
@@ -323,6 +324,7 @@ inline void BGSMethodOptions::set_client_identity_routing(::bgs::protocol::Clien
   client_identity_routing_ = value;
   // @@protoc_insertion_point(field_set:bgs.protocol.BGSMethodOptions.client_identity_routing)
 }
+#endif
 
 // optional bool enable_fanout = 3;
 inline bool BGSMethodOptions::has_enable_fanout() const {
@@ -690,6 +692,7 @@ inline ::bgs::protocol::ClientRegisterMethodType BGSMethodOptions::client_regist
   // @@protoc_insertion_point(field_get:bgs.protocol.BGSMethodOptions.client_register_type)
   return static_cast< ::bgs::protocol::ClientRegisterMethodType >(client_register_type_);
 }
+#ifndef IBLIS_KEPT_BGSMethodOptions_set_client_register_type
 inline void BGSMethodOptions::set_client_register_type(::bgs::protocol::ClientRegisterMethodType value) {
 #line 698 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\global_extensions\\method_options.pb.h"
   assert(::bgs::protocol::ClientRegisterMethodType_IsValid(value));
@@ -697,6 +700,7 @@ inline void BGSMethodOptions::set_client_register_type(::bgs::protocol::ClientRe
   client_register_type_ = value;
   // @@protoc_insertion_point(field_set:bgs.protocol.BGSMethodOptions.client_register_type)
 }
+#endif
 
 // optional string forward_key_proto_file = 12;
 inline bool BGSMethodOptions::has_forward_key_proto_file() const {

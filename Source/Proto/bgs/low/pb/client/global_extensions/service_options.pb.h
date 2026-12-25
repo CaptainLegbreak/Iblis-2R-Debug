@@ -184,7 +184,7 @@ class BGSServiceOptions : public ::google::protobuf::Message {
   inline void clear_type();
   static const int kTypeFieldNumber = 7;
   inline ::bgs::protocol::BGSServiceOptions_ServiceType type() const;
-  inline void set_type(::bgs::protocol::BGSServiceOptions_ServiceType value);
+  void set_type(::bgs::protocol::BGSServiceOptions_ServiceType value);
 
   // optional string api_type = 8;
   inline bool has_api_type() const;
@@ -572,6 +572,7 @@ inline ::bgs::protocol::BGSServiceOptions_ServiceType BGSServiceOptions::type() 
   // @@protoc_insertion_point(field_get:bgs.protocol.BGSServiceOptions.type)
   return static_cast< ::bgs::protocol::BGSServiceOptions_ServiceType >(type_);
 }
+#ifndef IBLIS_KEPT_BGSServiceOptions_set_type
 inline void BGSServiceOptions::set_type(::bgs::protocol::BGSServiceOptions_ServiceType value) {
 #line 581 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\global_extensions\\service_options.pb.h"
   assert(::bgs::protocol::BGSServiceOptions_ServiceType_IsValid(value));
@@ -579,6 +580,7 @@ inline void BGSServiceOptions::set_type(::bgs::protocol::BGSServiceOptions_Servi
   type_ = value;
   // @@protoc_insertion_point(field_set:bgs.protocol.BGSServiceOptions.type)
 }
+#endif
 
 // optional string api_type = 8;
 inline bool BGSServiceOptions::has_api_type() const {
