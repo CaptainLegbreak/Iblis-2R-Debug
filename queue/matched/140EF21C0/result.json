@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EF21C0",
+ "target": "AITHINK_Fn134_BaalThrone",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EF21C0"
+ ],
+ "imports": {},
+ "source_sha256": "8a3e2e22f3398c1800f2b7f09bd3c744fe38654f1cb6d13cfd1789709c63f449",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 05:51:24",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:55:53"
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B5E2A0",
+ "target": "DRLGMAZE_PlaceAct5BaalStuff",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B5E2A0"
+ ],
+ "imports": {},
+ "source_sha256": "2f787ba8e1d65804488091f0fd08b4dafad96e6499fd74d66c4dab799ea682f2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:58:29",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

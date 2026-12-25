@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B5D1A0",
+ "target": "DRLGMAZE_PlaceAct1CaveStuff",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B5D1A0"
+ ],
+ "imports": {},
+ "source_sha256": "9dc58eb9ea14485c96e1777e5761f8ba76d4c4330d2a972f77725163c3cde34f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:54:30",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:56:26"
+}

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C7C140",
+ "target": "D2GAME_PACKETS_SendPacket0xAE",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C7C140",
+  "0x0000000140C81B70"
+ ],
+ "imports": {},
+ "source_sha256": "5634e16dbd48875d4c859be194e00eeabd96c2275f7027ff0a68ef808e91a13d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:13:24",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:55:53"
+}

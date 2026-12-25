@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140336040",
+ "target": "sub_0000000140336040",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140336040"
+ ],
+ "imports": {},
+ "source_sha256": "2af37a48c5f2b8eb604cde81e783d6a6d895c3154f2fa8fb18156782a6408940",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 05:00:34",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 12:21:16",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\140336040\\candidate.cpp(23): error C2664: 'void *sub_0000000140336210(void *,void *,unsigned __int64)': cannot convert argument 3 from 'unsigned char *' to 'unsigned __int64'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:55:53"
+}

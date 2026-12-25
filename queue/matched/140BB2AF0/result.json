@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BB2AF0",
+ "target": "Offsets",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BB2AF0"
+ ],
+ "imports": {},
+ "source_sha256": "a62806e7a25d3848ffe8acc8806c12ff32c3562c390ede698e98000a31820884",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:07:29",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:55:53"
+}

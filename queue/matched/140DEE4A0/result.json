@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140DEE4A0",
+ "target": "SUNITMSG_SendQueuedMessages",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DEE4A0"
+ ],
+ "imports": {},
+ "source_sha256": "c1281cceaf3d945569874170d1d04e274cff6951eb6c64d6de0c4676842507ca",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 04:49:21",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:55:53"
+}

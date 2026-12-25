@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001434DB3A0",
+ "target": "sub_00000001434DB3A0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001434DB3A0"
+ ],
+ "imports": {},
+ "source_sha256": "d37b909e502437be04256974838a28f5e3bb92967c21343070e1ee696c9d543c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 05:38:36",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 09:13:54Z",
+   "released": "2026-12-25 09:33:00Z",
+   "reason": "compiled 37 bytes vs 41; call argument reload and trailing nop shape did not match.",
+   "compiles": 2,
+   "distance": 1004,
+   "last_problem": "sub_00000001434DB3A0: ours is 37 bytes, the original is 41",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:55:53"
+}

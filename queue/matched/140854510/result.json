@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140854510",
+ "target": "SKILLDESC_DrawOtherHandDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140854510"
+ ],
+ "imports": {},
+ "source_sha256": "4595ddc036aa583fbd71c9a2315782e74a2fa2577e53f6ab7fae89b81ca6ea6e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:44:05",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:55:53"
+}

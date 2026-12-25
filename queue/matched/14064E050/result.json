@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014064E050",
+ "target": "ITEM_HandleItemToCursor",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014064E050"
+ ],
+ "imports": {},
+ "source_sha256": "81d04f526c643e739f8dc50278d04d2e7b083b22761cc6d1127fd35ac1c55549",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:09:30",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:55:53"
+}
