@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000144BE1260",
+ "chat": "2d-mr5v",
+ "contributor": "Mars",
+ "claimed": "2026-12-25 00:37:16Z",
+ "batch": "2d-mr5v-20261225003716",
+ "size": 251,
+ "name": "bgs::protocol::session::v1::GetSessionStateByBenefactorResponse::SerializeWithCachedSizesToArray",
+ "file": "Source/Packages/bgs-sdk/src/low/pb/client/session_service.pb.cc",
+ "via": "va"
+}
