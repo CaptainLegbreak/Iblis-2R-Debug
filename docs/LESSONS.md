@@ -39,6 +39,9 @@ Add to this file when something new explains more than one function. One lesson,
 - `new T()` clears the whole object first (`rep stosb`) and then runs the constructor; `new T` doesn't clear.
 - Two calls where you expect one (`operator new`, then a constructor through a slot): placement `new` in a small helper template of its own.
 
+- **A member function called on a member, with an argument** (`return attribute_.Get(index);`): `lea`/`add` to a slot first, then the arguments, is C++17. Without
+  `// iblis: std:c++17` the function comes out 7 to 12 bytes shorter. 356 of the sources in `refs/release/` were equal with that line added and nothing else (0x144B56420): try it first.
+
 ## Helpers
 
 - **Take a helper's real body from the program.** Blizzard's accessors check for null and return something particular: `UnitGetType` returns 6 for no
@@ -65,6 +68,8 @@ Add to this file when something new explains more than one function. One lesson,
 
 - A string passed as an argument without pooling is `$SG...` in our object; only its text is compared.
 - The program is linked with the debug runtime (`/MTd`): `std` containers check their iterators and call `_CrtDbgReport`. Include the real header and that code comes out by itself.
+- Release merged `StringSize` with `BytesSize` and `WriteStringToArray` with `WriteBytesToArray`; Debug keeps them apart, so a call to the wrong one means the
+  field's type is the other one.
 - Google's protobuf keeps its `GOOGLE_DCHECK`s here. The headers in `Source/Include/google` still have parts written for the Release build; when one of
   their helpers differs, declare it with the address the comparison names.
 - **A generated accessor (`mutable_x`)** needs only itself: `set_has_x();`, the `new`, the return. Take the Release bodies of the member's constructor and destructor out and put
