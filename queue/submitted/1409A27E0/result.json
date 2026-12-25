@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409A27E0",
+ "target": "sub_00000001409A27E0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409A27E0"
+ ],
+ "imports": {},
+ "source_sha256": "fe0dde472bb2e49590dd1df63a83e54883effe26d4b4f8fd8134ec0eb884f5bd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:34:22",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 03:28:41Z",
+   "released": "2026-12-25 03:41:13Z",
+   "reason": "target is 176 bytes vs 167 in the original (9 bytes long) after switching inline helpers to calls 0x0000000140391D20, 0x0000000140391DF0 and 0x000000014041DF40; target body not matched.",
+   "compiles": 3,
+   "distance": 1009,
+   "last_problem": "sub_00000001409A27E0: ours is 176 bytes, the original is 167",
+   "best": true
+  }
+ ]
+}
