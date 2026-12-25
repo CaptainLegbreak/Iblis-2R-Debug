@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405FB430",
+ "target": "TEXT_CopyTextLine",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405FB430"
+ ],
+ "imports": {},
+ "source_sha256": "2d7a2256728e14e7d1db5ce6a60b4d13bc8a8d8ae826056930b29306ee93dbfd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:51:20",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
