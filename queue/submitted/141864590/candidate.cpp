@@ -7,6 +7,10 @@ struct Object_1418004F0;
 struct Object_1418004F0_1;
 struct Object_141801700;
 struct Object_141801700_1;
+struct Object_14183FFC0;
+struct Object_14183FFC0_1;
+struct Object_14183FFC0_2;
+struct Object_14183FFC0_3;
 struct Object_141864590;
 struct Object_141864590_1;
 struct Object_141864590_2;
@@ -43,7 +47,7 @@ __m128 sub_0000000141123A60(float);   // 0x0000000141123A60
 __m128 sub_00000001414DCC20(void*, void*);   // 0x00000001414DCC20
 __m128 bcSplat(Object_1418004F0*, Object_1418004F0_1*);   // 0x00000001418004F0
 void* sub_0000000141801700(Object_141801700*, Object_141801700_1*);   // 0x0000000141801700
-float sub_000000014183FFC0(void*, void*, void*, void*, void*, float);   // 0x000000014183FFC0
+float sub_000000014183FFC0(Object_14183FFC0*, Object_14183FFC0_1*, Object_14183FFC0_3*, void*, Object_14183FFC0_2*, float);   // 0x000000014183FFC0
 void* sub_0000000141848950(void*, int);   // 0x0000000141848950
 
 // 0x0000000141864590
@@ -59,7 +63,7 @@ float sub_0000000141864590(Object_141864590_1* pArg1, Object_141864590_2* pArg2,
         void* pLocal5 = sub_0000000141848950(pLocal4, nLocal2);
         __m128 nLocal6 = pArg4->n00;
         __m128 nLocal8;
-        float fLocal7 = sub_000000014183FFC0(pLocal5, pArg2, &nLocal8, &pArg1->n10, &nLocal6, fArg5);
+        float fLocal7 = sub_000000014183FFC0((Object_14183FFC0*)pLocal5, (Object_14183FFC0_1*)pArg2, (Object_14183FFC0_3*)(&nLocal8), &pArg1->n10, (Object_14183FFC0_2*)(&nLocal6), fArg5);
         fLocal1 += fLocal7;
         __m128 nLocal9 = nLocal8;
         __m128 nLocal10 = sub_0000000141123A60(fLocal7);

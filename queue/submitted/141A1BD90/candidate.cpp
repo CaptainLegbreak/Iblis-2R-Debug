@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_141A160C0;
+struct Object_141A1BC30;
+struct Object_141A34950;
 struct Object_141A1BD90;
 struct Object_141A1BD90_1;
 struct Object_141A1BD90
@@ -22,9 +24,9 @@ struct Object_141A1BD90_1
 
 int sub_0000000141A160C0(Object_141A160C0*, long long, void*, double*);   // 0x0000000141A160C0
 int sub_0000000141A164F0(void*, long long*, long long, long long*, long long*);   // 0x0000000141A164F0
-bool sub_0000000141A1BC30(void*, void*, void*, unsigned char, void*);   // 0x0000000141A1BC30
+bool sub_0000000141A1BC30(void*, long long, void*, unsigned char, Object_141A1BC30*);   // 0x0000000141A1BC30
 void sub_0000000141A343A0(void*, void*);   // 0x0000000141A343A0
-void* sub_0000000141A34950(void*);   // 0x0000000141A34950
+void* sub_0000000141A34950(Object_141A34950*);   // 0x0000000141A34950
 void sub_0000000141A34AE0(void*);   // 0x0000000141A34AE0
 void* sub_0000000141A34E60(void*);   // 0x0000000141A34E60
 void* sub_0000000141A35B50(void*);   // 0x0000000141A35B50
@@ -40,7 +42,7 @@ bool sub_0000000141A1BD90(void* pArg1, void* pArg2, unsigned long long nArg3, Ob
     }
     void* pLocal1 = operator new(40);
     void* pLocal2;
-    sub_0000000141A343A0(&pLocal2, pLocal1 ? sub_0000000141A34950(pLocal1) : 0);
+    sub_0000000141A343A0(&pLocal2, pLocal1 ? sub_0000000141A34950((Object_141A34950*)pLocal1) : 0);
     if (!sub_0000000141A35B50(&pLocal2))
     {
         unsigned char nLocal3 = 0;
@@ -141,7 +143,7 @@ bool sub_0000000141A1BD90(void* pArg1, void* pArg2, unsigned long long nArg3, Ob
                     return *(bool*)&nLocal22;
                 }
                 }
-                unsigned char nLocal23 = (unsigned char)sub_0000000141A1BC30(pArg1, (void*)nLocal5, (void*)nLocal7, (unsigned char)nLocal20, pLocal21);
+                unsigned char nLocal23 = (unsigned char)sub_0000000141A1BC30(pArg1, nLocal5, (void*)nLocal7, (unsigned char)nLocal20, (Object_141A1BC30*)pLocal21);
                 if (!nLocal23)
                 {
                     unsigned char nLocal24 = 0;

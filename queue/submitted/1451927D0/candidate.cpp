@@ -23,8 +23,8 @@ struct Object_1451927D0_2
 };
 
 extern char gszEmptyAssertText[];   // 0x0000000145B8E87C
-void* sub_0000000140335370(void*);   // 0x0000000140335370
-void sub_00000001403353E0(void*, void const*, unsigned long long);   // 0x00000001403353E0
+void* Allocator_143E5C680(void*);   // 0x0000000140335370
+void String_143E5C680(void*, void const*, unsigned long long);   // 0x00000001403353E0
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 bool sub_00000001403BD260(void*, void*);   // 0x00000001403BD260
 void* Erase(void*, void*);   // 0x00000001403BFE60
@@ -38,9 +38,9 @@ void* sub_00000001451A2C20(void*);   // 0x00000001451A2C20
 // 0x00000001451927D0
 void* sub_00000001451927D0(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
-    Object_1451927D0 tLocal1;
     int nLocal2;
-    sub_00000001403353E0(&tLocal1, gszEmptyAssertText, (unsigned long long)sub_0000000140335370(&nLocal2));
+    Object_1451927D0 tLocal1;
+    String_143E5C680(&tLocal1, gszEmptyAssertText, (unsigned long long)Allocator_143E5C680(&nLocal2));
     Object_1451927D0_1 tLocal3;
     sub_00000001450C2600(pArg1, sub_0000000145198450(&tLocal3, pArg2, pArg3), 0, &tLocal1);
     FreeBuffer(*(Buffer*)(&tLocal3));
