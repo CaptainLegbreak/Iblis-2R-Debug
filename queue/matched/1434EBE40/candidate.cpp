@@ -25,7 +25,7 @@ void* sub_00000001434FBCA0(void*);   // 0x00000001434FBCA0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 
 // 0x00000001434EBE40
-int sub_00000001434EBE40(void* pArg1)
+int SFileGetFileCrc(void* pArg1)
 {
     if (0 != 1)
         LogWrite((char const*)"SFileTraceFileInternal", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0xFBA, (char const*)"SFileGetFileCrc()");

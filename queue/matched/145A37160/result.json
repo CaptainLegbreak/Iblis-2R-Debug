@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145A37160",
+ "target": "Blizzard::Telemetry::Envelope::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC6620",
+  "0x0000000143BC6640",
+  "0x0000000143BC6850",
+  "0x0000000143BC68A0",
+  "0x0000000143BC6940",
+  "0x0000000143BC6970",
+  "0x0000000143BC6A10",
+  "0x0000000143BCD9C0",
+  "0x0000000145A37160"
+ ],
+ "imports": {},
+ "source_sha256": "f8c2e08e1c696e1e9225f033486a78be333d6ff198d872b53be0d0d718545ebf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:38:07",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 21:46:00"
+}

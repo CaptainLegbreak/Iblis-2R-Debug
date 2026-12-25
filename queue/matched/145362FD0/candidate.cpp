@@ -13,7 +13,7 @@ void* sub_00000001453664B0(void*);   // 0x00000001453664B0
 extern "C" __declspec(dllimport) int CertAddCertificateContextToStore(void*, void*, int, int);
 
 // 0x0000000145362FD0
-unsigned char sub_0000000145362FD0(void** pArg1, void* pArg2, void* pArg3)
+unsigned char AddTrustCertificatesToCertStore(void** pArg1, void* pArg2, void* pArg3)
 {
     void* pLocal1 = pArg3;
     Object_145362FD0* pLocal2 = (Object_145362FD0*)sub_00000001453663F0(pLocal1);

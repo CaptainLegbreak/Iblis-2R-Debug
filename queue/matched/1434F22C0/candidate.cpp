@@ -1,7 +1,7 @@
 // Names a disk read error code.
 
 // 0x00000001434F22C0
-const char* sub_00000001434F22C0(int nError)
+const char* ReadFileUnbuffered(int nError)
 {
     switch (nError)
     {

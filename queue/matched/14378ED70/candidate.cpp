@@ -1,7 +1,7 @@
-// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+// Written from the disassembly by a translator (chat 2d-8osc).
 
 // 0x000000014378ED70
-void* sub_000000014378ED70(char* pArg1)
+void* bcGetExtension(char* pArg1)
 {
     char* pLocal1 = pArg1;
     char* pLocal2 = nullptr;

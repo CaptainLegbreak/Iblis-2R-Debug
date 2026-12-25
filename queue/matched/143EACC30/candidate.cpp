@@ -1,4 +1,4 @@
-// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+// Written from the disassembly by a translator (chat 2d-8osc).
 #include "D2Assert.h"
 
 struct Object_143EACC30;
@@ -19,7 +19,7 @@ struct Object_143EACC30
 };
 
 // 0x0000000143EACC30
-int sub_0000000143EACC30(Object_143EACC30* pCelContext)
+int ValidCelContext(Object_143EACC30* pCelContext)
 {
 #line 797 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2CMP\\src\\CelCmp.cpp"
     D2_ASSERT(pCelContext);

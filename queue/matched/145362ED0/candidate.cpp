@@ -14,7 +14,7 @@ extern "C" __declspec(dllimport) int CertAddCertificateContextToStore(void*, voi
 extern "C" __declspec(dllimport) void* CertGetIssuerCertificateFromStore(void*, void*, int, void*);
 
 // 0x0000000145362ED0
-unsigned char sub_0000000145362ED0(void** pArg1, void* pArg2, Object_145362ED0* pArg3)
+unsigned char AddServerCertificatesToCertStore(void** pArg1, void* pArg2, Object_145362ED0* pArg3)
 {
     int nLocal1 = 0;
     void* pLocal2 = CertGetIssuerCertificateFromStore(pArg3->p20, pArg3, 0, &nLocal1);

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145A34A30",
+ "target": "Blizzard::Telemetry::Standard::Network::UdpQualitySample::mutable_field115",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145A34A30",
+  "0x0000000145A35480"
+ ],
+ "imports": {},
+ "source_sha256": "7035d709d4a1fa13f2a43b6a9bf2f96356d04d40fe6c1607942f29bb3c94f120",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:38:22",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 21:46:00"
+}
