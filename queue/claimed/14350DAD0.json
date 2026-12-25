@@ -1,0 +1,11 @@
+{
+ "va": "0x000000014350DAD0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 17:27:53Z",
+ "batch": "2d-cx7a-20261225092753",
+ "size": 1850,
+ "name": "ImaAdpcmDecompress",
+ "file": "Source/Storm/Archive/src/MPQ/SComp.cpp",
+ "via": "va"
+}
