@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145833100",
+ "target": "Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC6620",
+  "0x0000000143BC6640",
+  "0x0000000143BC6850",
+  "0x0000000143BC68A0",
+  "0x0000000143BC6940",
+  "0x0000000143BC6970",
+  "0x0000000143BC6A10",
+  "0x0000000143BCD9C0",
+  "0x0000000145833100"
+ ],
+ "imports": {},
+ "source_sha256": "32c7bbee800042423b06180b31c665bdad6cef3b46849a5951c9a15b09235578",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:10:08",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

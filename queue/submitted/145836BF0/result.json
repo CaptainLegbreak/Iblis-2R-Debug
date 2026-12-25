@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145836BF0",
+ "target": "Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDetails::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145836BF0",
+  "0x00000001458394B0"
+ ],
+ "imports": {},
+ "source_sha256": "d6d22d056abb1cac6a25a335835d4449a74fec1b87e350753db03bcad0132a2c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:10:06",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

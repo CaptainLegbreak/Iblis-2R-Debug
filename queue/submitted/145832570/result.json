@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145832570",
+ "target": "Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145832570",
+  "0x00000001458355C0"
+ ],
+ "imports": {},
+ "source_sha256": "80ec68efff53f0ee3d8b5db42ee20c6574daaa3a624d06698a3dfbdff4165016",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:10:09",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

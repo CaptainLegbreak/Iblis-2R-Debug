@@ -1,0 +1,35 @@
+// iblis: std:c++17
+// Blizzard::Telemetry::Fenway::Client::UserReportV4::Swap, as protoc wrote it in user_report_V4.pb.cc.
+#define IBLIS_PLAIN
+#include "google/protobuf/stubs/common.h"
+#include "user_report_V4.pb.h"
+#include <algorithm>
+#include "google/protobuf/generated_ltcg.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "user_report_V4.ltcg.h"
+
+// 0x000000014583A4B0
+void Blizzard::Telemetry::Fenway::Client::UserReportV4::Swap(UserReportV4* other) {
+  if (other != this) {
+    std::swap(category_, other->category_);
+    std::swap(description_, other->description_);
+    std::swap(user_data_, other->user_data_);
+    std::swap(character_details_, other->character_details_);
+    std::swap(game_context_, other->game_context_);
+    std::swap(skill_state_, other->skill_state_);
+    stats_.Swap(&other->stats_);
+    std::swap(cpu_details_, other->cpu_details_);
+    std::swap(gpu_details_, other->gpu_details_);
+    std::swap(memory_details_, other->memory_details_);
+    std::swap(accessibility_settings_, other->accessibility_settings_);
+    std::swap(audio_settings_, other->audio_settings_);
+    std::swap(automap_settings_, other->automap_settings_);
+    std::swap(gameplay_settings_, other->gameplay_settings_);
+    std::swap(graphics_settings_, other->graphics_settings_);
+    std::swap(ui_settings_, other->ui_settings_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.Swap(&other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}

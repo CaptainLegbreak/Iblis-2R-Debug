@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014582C3A0",
+ "target": "Blizzard::Telemetry::Fenway::Client::LevelLandmarkReached::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014582C3A0",
+  "0x000000014582DA80"
+ ],
+ "imports": {},
+ "source_sha256": "65bda50e27296b9324892a44a7987bc71b1b160d044676aab9cb9f230b9d5b70",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:10:16",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145827290",
+ "target": "Blizzard::Telemetry::Fenway::Client::TradeTransactionCompleted::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145827290"
+ ],
+ "imports": {},
+ "source_sha256": "80ddce21e2f0b5f93e38fd11fd925bd10af4600dfe88aa6fcfa2b38731e9d8f2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:10:24",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
