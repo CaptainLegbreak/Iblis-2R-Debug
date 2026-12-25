@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453642F0",
+ "target": "VerifyWithCertStore",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453642F0"
+ ],
+ "imports": {},
+ "source_sha256": "a2e409879f4e49ca8d3ef4263951e0bdd1d4c3bf4c0343f3ae23703e56c33025",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:12:06",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
