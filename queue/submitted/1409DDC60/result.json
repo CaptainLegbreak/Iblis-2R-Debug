@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409DDC60",
+ "target": "sSkillsRemoveSkill",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409DDC60",
+  "0x00000001409E5030",
+  "0x00000001409E5310",
+  "0x00000001409E5790"
+ ],
+ "imports": {},
+ "source_sha256": "58a2a52536e520f68bcdbc1ad08d9245f6651c2ee48f7992ae41ff136622f938",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:08:27",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}
