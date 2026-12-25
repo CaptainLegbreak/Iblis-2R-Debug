@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001419A8F70",
+ "target": "FReadFile",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001419A8F70"
+ ],
+ "imports": {},
+ "source_sha256": "9aeef0df575002a1e65c7120df39cc432359814eb984f9fbeb839f18d6bd03fb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 18:58:24",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
