@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405F3F90",
+ "target": "GFXUTIL_GetLayerOrder",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405F3F90"
+ ],
+ "imports": {},
+ "source_sha256": "ff033c3ac0845d7801fd96b36c294e754bbf5772b847581656d63f1fce38fa22",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:57:43",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:01:29"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001415B1AB0",
+ "target": "DeleteChildren",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415B1AB0"
+ ],
+ "imports": {},
+ "source_sha256": "f924c6704c90b9e4171da94de0740a4a053f2f85567aea69554ff78382abb253",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:57:42",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:01:29"
+}

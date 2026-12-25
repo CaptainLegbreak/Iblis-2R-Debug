@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CC0CC0",
+ "target": "AITHINK_TryOpenNearbyDoor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CC0CC0"
+ ],
+ "imports": {},
+ "source_sha256": "b579d6dd65532e5325655a1e00d47b9445c4574a0a3b9126f868c69bec69a8e6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:57:25",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:01:29"
+}
