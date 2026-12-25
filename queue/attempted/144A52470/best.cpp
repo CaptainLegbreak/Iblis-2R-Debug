@@ -1,8 +1,10 @@
-// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Buffer
+struct Buffer;
+struct Object_144A52470;
+struct Object_144A52470
 {
-    char _unk0x00[0x28];
+    long long _unk0x00[5];
 };
 
 void* sub_0000000140335370(void*);   // 0x0000000140335370
@@ -11,12 +13,12 @@ void FreeBuffer(Buffer&);   // 0x0000000140335510
 bool sub_0000000144AFF4C0(void*);   // 0x0000000144AFF4C0
 
 // 0x0000000144A52470
-bool sub_0000000144A52470(void* pArg1)
+unsigned char sub_0000000144A52470(void* pArg1)
 {
-    Buffer tLocal1;
+    Object_144A52470 tLocal1;
     unsigned char nLocal2;
-    sub_00000001403353E0(&tLocal1, (void const*)pArg1, (unsigned long long)sub_0000000140335370(&nLocal2));
-    bool bLocal3 = sub_0000000144AFF4C0(&tLocal1);
-    FreeBuffer(tLocal1);
-    return bLocal3;
+    sub_00000001403353E0(&tLocal1, pArg1, (unsigned long long)sub_0000000140335370(&nLocal2));
+    unsigned char nLocal3 = (unsigned char)sub_0000000144AFF4C0(&tLocal1);
+    FreeBuffer(*(Buffer*)(&tLocal1));
+    return (unsigned char)nLocal3;
 }

@@ -64,6 +64,7 @@ bool sub_00000001404B6740(void*);   // 0x00000001404B6740
 void* sub_00000001404BA630();   // 0x00000001404BA630
 int RoomGetLevelID(void*);   // 0x000000014090C630
 void* sub_000000014090C7F0(void*);   // 0x000000014090C7F0
+// iblis: differs the caller takes 8 bytes
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_000000014107FCD0();   // 0x000000014107FCD0
 void* sub_00000001410A5710(void*, void*, UNIT*, unsigned char);   // 0x00000001410A5710

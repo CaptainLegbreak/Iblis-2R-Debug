@@ -40,11 +40,11 @@ struct Object_14488E2D0_2
 };
 struct Object_14488E2D0_3
 {
-    void* p00;                          // 0x00
+    long long _unk0x00[5];
 };
 struct Object_14488E2D0_4
 {
-    long long _unk0x00[5];
+    void* p00;                          // 0x00
 };
 struct Object_14488E2D0_5
 {
@@ -57,11 +57,11 @@ struct Object_14488E2D0_6
 };
 struct Object_14488E2D0_7
 {
-    void* p00;                          // 0x00
+    long long _unk0x00[5];
 };
 struct Object_14488E2D0_8
 {
-    long long _unk0x00[5];
+    void* p00;                          // 0x00
 };
 struct Object_14488E2D0_9
 {
@@ -118,11 +118,11 @@ void sub_000000014488E2D0(Object_14488E2D0* pArg1, void* pArg2)
                 sub_000000014488DD60(pArg1, 6);
                 Object_14488E2D0_2* pLocal1 = (Object_14488E2D0_2*)sub_00000001448A96E0(&pArg1->n48);
                 void* pLocal2 = pLocal1->p00->p18;
-                void* pLocal3;
-                Object_14488E2D0_4 tLocal4;
-                sub_0000000144895710(&tLocal4, ((Object_14488E2D0_3*)sub_00000001448A3420(&pLocal3, pArg1))->p00);
-                ((void (*)(void*, void*))pLocal2)(pLocal1, &tLocal4);
-                sub_0000000143C593A0(&tLocal4);
+                Object_14488E2D0_3 tLocal3;
+                void* pLocal4;
+                sub_0000000144895710(&tLocal3, ((Object_14488E2D0_4*)sub_00000001448A3420(&pLocal4, pArg1))->p00);
+                ((void (*)(void*, void*))pLocal2)(pLocal1, &tLocal3);
+                sub_0000000143C593A0(&tLocal3);
                 return;
             }
             else
@@ -139,11 +139,11 @@ void sub_000000014488E2D0(Object_14488E2D0* pArg1, void* pArg2)
                         sub_000000014488DD60(pArg1, 6);
                         Object_14488E2D0_6* pLocal5 = (Object_14488E2D0_6*)sub_00000001448A96E0(&pArg1->n48);
                         void* pLocal6 = pLocal5->p00->p18;
-                        Object_14488E2D0_8 tLocal8;
-                        void* pLocal7;
-                        sub_0000000144894B00(&tLocal8, ((Object_14488E2D0_7*)sub_00000001448A26C0(&pLocal7, pArg1))->p00);
-                        ((void (*)(void*, void*))pLocal6)(pLocal5, &tLocal8);
-                        sub_0000000143C593A0(&tLocal8);
+                        void* pLocal8;
+                        Object_14488E2D0_7 tLocal7;
+                        sub_0000000144894B00(&tLocal7, ((Object_14488E2D0_8*)sub_00000001448A26C0(&pLocal8, pArg1))->p00);
+                        ((void (*)(void*, void*))pLocal6)(pLocal5, &tLocal7);
+                        sub_0000000143C593A0(&tLocal7);
                         return;
                     }
                     else
