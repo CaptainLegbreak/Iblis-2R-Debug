@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014501DC90",
+ "target": "thunk:vdtor:bgs::protocol::FloatRange",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014501DC90"
+ ],
+ "imports": {},
+ "source_sha256": "585970ebfcd7f68c4a90c0c487b6414bf04138d30967e7dd106b3f518e841308",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:21:44",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
