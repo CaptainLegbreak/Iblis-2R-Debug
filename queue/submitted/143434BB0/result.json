@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143434BB0",
+ "target": "ucln_common_registerCleanup_58",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143424F60",
+  "0x0000000143424FD0",
+  "0x0000000143434BB0"
+ ],
+ "imports": {},
+ "source_sha256": "504fa126f520248d3729954960c8516f18ef3fea812e1841dd34dbfff75af20b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:37:44",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
