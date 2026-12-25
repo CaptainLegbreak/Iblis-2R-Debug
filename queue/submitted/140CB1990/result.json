@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CB1990",
+ "target": "MONSTERUNIQUE_KillMinions",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CB1990"
+ ],
+ "imports": {},
+ "source_sha256": "32d1dcb09d18406889b1d0627d0f0cddf98b40ac7bf2b7bed6b4cdbd4b351597",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:39:11",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 3,
+ "history": []
+}
