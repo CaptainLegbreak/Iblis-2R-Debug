@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409D1BD0",
+ "target": "SKILLS_GetPassiveState",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409D1BD0",
+  "0x00000001409D3F00"
+ ],
+ "imports": {},
+ "source_sha256": "dc563c9190ec79049981d5984f844fc3c2b3855fba14783359bfd8424449c2b3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:03:21",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

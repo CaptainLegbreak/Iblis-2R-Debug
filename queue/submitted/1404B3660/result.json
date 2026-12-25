@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404B3660",
+ "target": "SUNIT_GetClientFromPlayer",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404B3660"
+ ],
+ "imports": {},
+ "source_sha256": "3c230d28bff35032e9bbc68ee7f569b87312bd6de426fa2ccf5878a22ae9d2a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:59:30",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140469B90",
+ "target": "DLIGHTMAP_AddGridLight",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140469B90"
+ ],
+ "imports": {},
+ "source_sha256": "6591e14177b3cf54382f3f7dd174faa93bdfb7269548dd16f26b87fb3e2f6743",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:02:57",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

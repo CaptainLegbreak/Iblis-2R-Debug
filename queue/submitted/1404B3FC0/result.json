@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404B3FC0",
+ "target": "UNITSND_GetObjectModeSound",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404B3FC0"
+ ],
+ "imports": {},
+ "source_sha256": "2b8b99e257a30302ed1e252ae4b409c33955ad00309ffd7a449c93df7ddbf0ec",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:02:23",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

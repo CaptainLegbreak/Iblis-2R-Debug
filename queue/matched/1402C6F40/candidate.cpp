@@ -1,0 +1,25 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+extern char g_0000000145EC0B10[];   // 0x0000000145EC0B10
+extern unsigned char g_000000014AAC3818;   // 0x000000014AAC3818
+extern unsigned char g_000000014AAC3819;   // 0x000000014AAC3819
+extern int g_000000014AAC381C;   // 0x000000014AAC381C
+extern void* g_000000014AAC3820;   // 0x000000014AAC3820
+extern int g_000000014AAC3828;   // 0x000000014AAC3828
+extern void* g_000000014AAC3830;   // 0x000000014AAC3830
+extern int g_000000014AAC3838;   // 0x000000014AAC3838
+extern char g_000000014AAC3840[];   // 0x000000014AAC3840
+void* sub_0000000141430210(void*, void*);   // 0x0000000141430210
+
+// 0x00000001402C6F40
+void* sub_00000001402C6F40()
+{
+    g_000000014AAC3818 = 4;
+    g_000000014AAC3819 = 0;
+    g_000000014AAC381C = 0;
+    g_000000014AAC3820 = g_0000000145EC0B10;
+    g_000000014AAC3828 = 656;
+    g_000000014AAC3830 = nullptr;
+    g_000000014AAC3838 = 0;
+    return sub_0000000141430210(g_000000014AAC3840, (void*)"Dx50_2d_paletted_vs_main");
+}

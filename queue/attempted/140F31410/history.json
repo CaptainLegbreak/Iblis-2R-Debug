@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "2026-12-25 12:04:29Z",
+  "released": "2026-12-25 12:06:04Z",
+  "reason": "transplanted from a verified function of the same shape; the final match or submit refused it, see the logged problem",
+  "compiles": 1,
+  "distance": 4,
+  "last_problem": "sub_0000000140F31410: 4 byte(s) differ, first at +0x105: ours 10 00 00 00 00 4c 8d 0d / original 0c 00 00 00 00 4c 8d 0d",
+  "best": true
  }
 ]

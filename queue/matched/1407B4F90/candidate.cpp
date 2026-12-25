@@ -1,0 +1,27 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+#include "D2Assert.h"
+
+#define D2_ASSERT_TEXT(expr, text) \
+    ((void)((expr) || ([](...) -> bool { \
+        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
+        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+
+struct D2InventoryStrc;
+struct Object_140A6D450;
+struct UNIT;
+
+extern UNIT* item;   // 0x0000000149E8DDE8
+extern int g_0000000149E8DDF8;   // 0x0000000149E8DDF8
+extern D2InventoryStrc* inventory;   // 0x0000000149E8DE08
+void* UnitGetFromId(int, int);   // 0x000000014039C750
+void sub_0000000140481EC0(unsigned char, int);   // 0x0000000140481EC0
+void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+
+// 0x00000001407B4F90
+void sub_00000001407B4F90(void* pArg1)
+{
+    item = (UNIT*)UnitGetFromId(g_0000000149E8DDF8, 4);
+#line 84 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
+    D2_ASSERT_TEXT(INVENTORYGetHandItem((Object_140A6D450*)inventory) == item, "INVENTORYGetHandItem(inventory) == item");
+    sub_0000000140481EC0(23, g_0000000149E8DDF8);
+}

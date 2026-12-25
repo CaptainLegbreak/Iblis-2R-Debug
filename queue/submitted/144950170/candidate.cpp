@@ -1,0 +1,20 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_144950170;
+struct Object_144950170
+{
+    unsigned char n00;                      // 0x00
+};
+
+void sub_0000000140C8D7C0(void*, int);   // 0x0000000140C8D7C0
+bool sub_000000014481AE30(void*);   // 0x000000014481AE30
+
+// 0x0000000144950170
+void sub_0000000144950170(Object_144950170* pArg1, int* pArg2)
+{
+    if (sub_000000014481AE30(&pArg1->n00))
+    {
+        Object_144950170* pLocal1 = pArg1;
+        sub_0000000140C8D7C0(pLocal1, *pArg2);
+    }
+}

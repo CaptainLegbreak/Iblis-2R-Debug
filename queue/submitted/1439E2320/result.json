@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001439E2320",
+ "target": "FunctionImpl_1408DEB10",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001439E2320"
+ ],
+ "imports": {},
+ "source_sha256": "acbd50d28276e192142a80fe33b7a62d0e33a04eef26aa882d79bf33bbf82f5a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:58:21",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}

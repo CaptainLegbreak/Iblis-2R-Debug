@@ -1,0 +1,24 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+
+extern bool g_000000014A890FE9;   // 0x000000014A890FE9
+extern unsigned char g_000000014A890FEA;   // 0x000000014A890FEA
+extern char g_000000014A891070[];   // 0x000000014A891070
+bool sub_0000000140F521E0();   // 0x0000000140F521E0
+void sub_0000000140F548A0();   // 0x0000000140F548A0
+void* sub_0000000140F67BF0(void*, void*);   // 0x0000000140F67BF0
+void sub_0000000143C5CA50();   // 0x0000000143C5CA50
+void* sub_0000000143C5CB10();   // 0x0000000143C5CB10
+
+// 0x0000000140F51F30
+void sub_0000000140F51F30()
+{
+    if (!sub_0000000140F521E0())
+    {
+        sub_0000000140F67BF0(g_000000014A891070, sub_0000000143C5CB10());
+        sub_0000000140F548A0();
+        g_000000014A890FEA = 0;
+        g_000000014A890FE9 = 1;
+    }
+    sub_0000000143C5CA50();
+}

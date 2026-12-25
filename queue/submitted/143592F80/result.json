@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143592F80",
+ "target": "OnStreamDone",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143592F80"
+ ],
+ "imports": {},
+ "source_sha256": "ed8686024802d36539bec24ef1068285fd4930b3d13caeef51ed3f9531647899",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:45:06",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

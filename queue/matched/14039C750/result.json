@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014039C750",
+ "target": "sub_000000014039C750",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014039C750"
+ ],
+ "imports": {},
+ "source_sha256": "0a8ab53178a8445280f248ec17b5bca985e8866eba5d7647d2e53a3771865602",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:54:08",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 03:28:41Z",
+   "released": "2026-12-25 03:41:13Z",
+   "reason": "body was 74 bytes vs 76 in the original (2 bytes short); one call/table change tried per Job2, then a local-pointer try gave 63 bytes vs 76; no body rewrite; target body not matched.",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_000000014039C750_FindUnit: ours is 63 bytes, the original is 76",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:06:24"
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143E12DA0",
+ "target": "StartTCPForwarding",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143E12DA0"
+ ],
+ "imports": {},
+ "source_sha256": "9155fa06adb70e0269e50a9f7509bd77b94e997c118fe57deaa16925217ff185",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 11:58:10",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

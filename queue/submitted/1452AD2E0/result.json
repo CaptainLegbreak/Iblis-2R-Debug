@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001452AD2E0",
+ "target": "D2GameLeave",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001452AD2E0"
+ ],
+ "imports": {},
+ "source_sha256": "c3730580f827213cab822d397ad5e47ac73d004665b8a5e04f6166c5a8563ad7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 12:01:43",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

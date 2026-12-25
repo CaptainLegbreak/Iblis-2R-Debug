@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C8BE80",
+ "target": "D2ElementVector_140C8BE80::operator=",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C8BE80"
+ ],
+ "imports": {},
+ "source_sha256": "42038101faeb6c48336276923540874a61f78965ec163239d72f2205f809b2c2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:42:26",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "2026-12-25 10:26:18Z",
+   "released": "2026-12-25 10:27:24Z",
+   "reason": "transplanted from a verified function of the same shape; the final match or submit refused it, see the logged problem",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:58:54"
+}

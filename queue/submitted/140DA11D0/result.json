@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DA11D0",
+ "target": "QUESTS_NPCActivateSpeeches",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DA11D0"
+ ],
+ "imports": {},
+ "source_sha256": "15c6d785dea5a6fb50bf79c6f3194874659edd81260745ed5e18402505c9e04f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:04:48",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

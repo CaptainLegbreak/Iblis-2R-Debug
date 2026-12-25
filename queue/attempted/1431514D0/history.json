@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "",
+  "released": "2026-12-25 12:06:25",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\1431514D0\\candidate.cpp(22): error C2664: 'void VectorConstructorIterator(__int64,__int64,__int64,void (__cdecl *)(void *))': cannot convert argument 1 from 'unsigned char *' to '__int64'",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

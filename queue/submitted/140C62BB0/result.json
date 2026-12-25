@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C62BB0",
+ "target": "D2GAME_ITEMS_UpdateTransferredProperties",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C62BB0",
+  "0x0000000140C73270",
+  "0x0000000140C732B0"
+ ],
+ "imports": {},
+ "source_sha256": "b949f00ebfd2db3842fd8f7c75657238ea7f9a7773789b53ba06b0d10fe42e01",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:04:50",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143E5D0E0",
+ "target": "Manager_143E5D0E0::sub_0000000143E5D0E0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143E4D230",
+  "0x0000000143E50280",
+  "0x0000000143E5D0E0"
+ ],
+ "imports": {},
+ "source_sha256": "839166c8f6416ce5b94e7f7baa837a094e246223a57200f337f5d34bdf1dff95",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 11:58:17",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

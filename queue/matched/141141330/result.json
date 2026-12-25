@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141141330",
+ "target": "UpdateFootprintVfxEntities",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141141330"
+ ],
+ "imports": {},
+ "source_sha256": "aacb0becfd9090a2e3c90381be17fe86166cb8a5faf386773c06cf1567fa872a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:49:05",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:06:24"
+}

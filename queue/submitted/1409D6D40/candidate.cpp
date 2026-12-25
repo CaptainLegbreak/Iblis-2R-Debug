@@ -29,7 +29,7 @@ int sub_00000001409DFA30(int, UNIT*, int, int);   // 0x00000001409DFA30
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 void* Weapon(UNIT*);   // 0x00000001409FD420
 int sub_0000000140A704A0(void*, void*, unsigned char);   // 0x0000000140A704A0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, void*, unsigned int, int, int);   // 0x0000000140AE7590
 
 // 0x00000001409D6D40
 int SKILLS_GetMaxPhysDamage(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, int nArg5)

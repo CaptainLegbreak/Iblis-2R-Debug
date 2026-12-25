@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AF3AD0",
+ "target": "MISSILE_GetMaxElemDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140AF3AD0",
+  "0x0000000140AFDD80"
+ ],
+ "imports": {},
+ "source_sha256": "f186636b5a9712b67b63ad98780f96be545c2f5459e3dae52ac36bb5292ef39c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:38:58",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:50:04"
+}

@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143E134B0",
+ "target": "OnNetworkStartUDPServerError",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143E134B0",
+  "0x0000000143E13C70"
+ ],
+ "imports": {},
+ "source_sha256": "8c012047b8276475b97091473cc337a27ba234e641fe06b1f18eb0e9c5845998",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:02:16",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143E13680",
+ "target": "OnNetworkStartTCPServerError",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143E13680"
+ ],
+ "imports": {},
+ "source_sha256": "f41b1be565a65d4bd2a7f9e1b7b4fd92cd7fdd51b952f7351ed63004a700a229",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 11:58:11",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

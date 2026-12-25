@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C166B0",
+ "target": "DataTablesGetNumItems",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C166B0"
+ ],
+ "imports": {},
+ "source_sha256": "a7b9d50bc95d5641ef57cbf02f8fb707269733e7eaaa1f3dc46c759edfd859d2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:04:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

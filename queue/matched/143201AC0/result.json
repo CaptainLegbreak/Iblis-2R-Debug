@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143201AC0",
+ "target": "FT_Stream_GetULong",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143201AC0"
+ ],
+ "imports": {},
+ "source_sha256": "790a24e73444f68d27cfac7b9508a551c8185d41a78a952833945bbeb2e64dae",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:51:19",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:06:25"
+}

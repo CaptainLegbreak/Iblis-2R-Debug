@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C0F6B0",
+ "target": "ITEMMODE_AssignItemQualityAndProperties",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C0F6B0",
+  "0x0000000140C15640",
+  "0x0000000140C158D0"
+ ],
+ "imports": {},
+ "source_sha256": "7f34c9cdc468feeae01275486b25a40de6d7dca039431af1d9d955c692264fc3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:04:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

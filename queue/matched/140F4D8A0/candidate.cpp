@@ -1,0 +1,20 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+void* sub_0000000140396840(void*);   // 0x0000000140396840
+void* sub_0000000140397EB0(void*);   // 0x0000000140397EB0
+int sub_00000001405E4370(void*, void*);   // 0x00000001405E4370
+// iblis: differs this caller does not show the class behind the pointer
+
+// 0x0000000140F4D8A0
+void* sub_0000000140F4D8A0(void* pArg1)
+{
+    long long nLocal1 = 0;
+    void* pLocal2 = sub_0000000140397EB0(pArg1);
+    void* pLocal3 = sub_0000000140396840(pArg1);
+    while (pLocal2 > nullptr)
+    {
+        sub_00000001405E4370(&pLocal3, &pLocal2);
+        ++nLocal1;
+    }
+    return (void*)nLocal1;
+}

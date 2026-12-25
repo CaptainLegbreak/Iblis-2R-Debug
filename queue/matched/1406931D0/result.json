@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406931D0",
+ "target": "MONUNIQUE_AssignTeleportSkill",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406931D0"
+ ],
+ "imports": {},
+ "source_sha256": "16475999d43b1e1c7ca22cbe72a1a59d943346927a8078c6f61a05187c73d412",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:38:39",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:50:04"
+}

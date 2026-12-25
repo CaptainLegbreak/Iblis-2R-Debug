@@ -1,0 +1,8 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+// 0x00000001406C6F10
+void* sub_00000001406C6F10(long long* pArg1, long long* pArg2)
+{
+    long long* pLocal1 = *pArg1 > *pArg2 ? pArg1 : pArg2;
+    return pLocal1;
+}

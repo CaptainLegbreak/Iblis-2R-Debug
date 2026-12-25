@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140511260",
+ "target": "RosterPetsHasPets",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140511260"
+ ],
+ "imports": {},
+ "source_sha256": "b5c63516dc2605e6d26acd9c48717b605c5bed8e3373bf14d376154569d50c53",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:56:36",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:06:24"
+}

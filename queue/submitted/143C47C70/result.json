@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143C47C70",
+ "target": "sub_0000000143C47C70",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143C47C70"
+ ],
+ "imports": {},
+ "source_sha256": "eba4c196b96ede37c0d2ec5b7055687af444cb2248d3ee1a46c9adc5d0759388",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:46:40",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 01:44:19",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Destroy+0x45: Blizzard::Telemetry::Fenway::Client::VItem::?$GenericTypeHandler::Delete is marked 0x143bc4cc0 but the original uses 0x143c49d00",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}

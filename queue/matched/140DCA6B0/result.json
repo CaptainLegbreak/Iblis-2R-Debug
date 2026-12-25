@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140DCA6B0",
+ "target": "PLRSAVE2_WriteSkillSection",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DCA6B0"
+ ],
+ "imports": {},
+ "source_sha256": "1d3e40c0b2f9d233ae7d9d468aab056957bfe81f51719e6b0f20cbfaac10e855",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:42:33",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:58:54"
+}

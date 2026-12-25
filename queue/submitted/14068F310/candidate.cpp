@@ -1,0 +1,21 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_14068F310;
+struct Object_14068F310
+{
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+};
+
+// 0x000000014068F310
+void sub_000000014068F310(Object_14068F310* pArg1)
+{
+    if (pArg1->n04 == pArg1->n08)
+    {
+        pArg1->n08 = pArg1->n00;
+        pArg1->n04 = pArg1->n08;
+        return;
+    }
+    pArg1->n00 = pArg1->n08;
+}

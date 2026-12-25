@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142F04180",
+ "target": "StartReadyCPUTasks",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142F04180"
+ ],
+ "imports": {},
+ "source_sha256": "15e4b7b1eb2aa683994e9d390f33da4dfd33238f96584a3c54ee30fa32eb23c3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:53:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:06:25"
+}

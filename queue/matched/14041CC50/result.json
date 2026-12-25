@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014041CC50",
+ "target": "Vector_14041CC50::operator[]",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014041BA60",
+  "0x000000014041CC50",
+  "0x000000014041D2E0"
+ ],
+ "imports": {},
+ "source_sha256": "aab1395222b1b1836d737bb21963c8bbb825fd8e131bace8fd2aa1e6e77be19d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:37:04",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:50:03"
+}
