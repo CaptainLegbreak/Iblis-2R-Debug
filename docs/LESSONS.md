@@ -86,6 +86,19 @@ Add to this file when something new explains more than one function. One lesson,
 - `x_.Get(i)` stores the object before the arguments, 7 bytes longer than C++14's code: the unit is C++17.
 - `RepeatedPtrField<T>::Clear+0xF: Clear is marked ...` (or `MergeFrom`) wants the address of `RepeatedPtrField<T>::Clear` itself, as an explicit specialization declared before the
   message's header (0x144BA0EE0). It is not a wrong address on the message's own `Clear`.
+- **A generated file is worked as a whole**, not function by function: compile the `.pb.cc`, walk each function beside the program from its virtual tables, and every symbol gets
+  its address on the way. What differs then names the one thing wrong in the text (an import, an option, a line), and every other function is only cut out of it. All 129 files with
+  a descriptor and the 28 of `rpc_external`/`rpc_local` compile to equal code now.
+- **Set-up functions** (`protobuf_AddDesc_*`): Blizzard's protoc writes `GOOGLE_CHECK(...IsStartupProtobufLibraryStarted());` and `GOOGLE_CHECK(!...IsStartupProtobufLibraryComplete());`
+  before `GOOGLE_PROTOBUF_VERIFY_VERSION`, creates a oneof's defaults with `new XOneofInstance()` (zeroed), and keeps each extension as a pointer it creates here and deletes in
+  `protobuf_ShutdownFile_*`. A descriptor whose length is off by a few bytes has its option written as `(valid).x.size = { min: 1 max: 255 }`, not as two options.
+- **No address on an inline member in a header**: a member of another class with the same name and no address of its own takes it. Put the address in the unit instead, in a
+  `friend` declaration inside a small struct or on an explicit specialization.
+- **Overloads are told apart by the first parameter only.** Two of one class that begin the same (`GeneratedMessageReflection` with and without a oneof, `String(text, length, allocator)`)
+  can't both be marked: eleven set-up functions wait for that, bodies equal.
+- `kMinRepeatedFieldAllocationSize: 4 byte(s) differ, first at +0x4` is the padding behind the constant, not the constant: include the generated headers the original file has.
+- A header's inline function that the program kept: `#define IBLIS_KEPT_<Class>_<Function>` before the include takes it out of the header; write it in the unit. A template's instance
+  is one line, `template void google::protobuf::RepeatedField<int>::Add(const int& value);`.
 
 ## Names and layouts to use
 
