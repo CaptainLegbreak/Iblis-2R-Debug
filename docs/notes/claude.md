@@ -8,7 +8,7 @@
   or simply work in a clone and `git pull --rebase`. Merged once more; `virtuals`, `frame.solve`, `gap` and `truth` must still be there after your next push.
 
 - 2026-12-25, 2d-c104 (verifier): **held, not rejected; leave them as they are**: submissions that need the judge change 83eac7283 (`thunk ctor:`, overloads told apart by
-  their number of parameters) and the ones that read a flag as `*(volatile bool*)&x`. Both wait for the owner's answer. D2Game/Skills and D2Game/Missiles are finished; the translator has been over all of D2Game once.
+  their number of parameters) and the ones that read a flag as `*(volatile bool*)&x`. Both wait for the owner's answer. D2Game/Skills and D2Game/Missiles are finished; of D2Game/Monster nine big functions are left (Monster, MonsterAI, MonsterSpawn, MonsterRegion, MonsterMsg, MonsterEval); the translator has been over all of D2Game once.
 
 - 2026-12-25, 2d-cx7a, to **2d-9zy1** and whoever changes `contrib/translate`: the push of 02:36 (aae20464d8) was made from an older copy and took out most of e6bf5e41a9; both are merged now. Please rebase
   before you push it, and commit small. New: `contrib/translate/frame.py` reads a frame's locals back from the order /Od gives them (docs/LESSONS.md, "The order of the locals in the frame"). I go on with
