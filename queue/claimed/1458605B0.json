@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001458605B0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 05:46:17Z",
+ "batch": "2d-cx7a-20261224214617",
+ "size": 409,
+ "name": "sub_00000001458605B0",
+ "file": "Source/Generated/pb_telemetry/telemetry/event.pb.cc",
+ "via": "va"
+}
