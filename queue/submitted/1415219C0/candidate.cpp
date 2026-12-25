@@ -5,9 +5,10 @@
 struct Value_1405C6C10;
 struct Type_1405C6C10;
 void sub_00000001415325B0(Type_1405C6C10& tInstance, Value_1405C6C10* tValue);   // 0x00000001415325B0
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 
-template<> entt::internal::meta_type_node* entt::internal::meta_node<Value_1405C6C10*>::resolve() noexcept;
-template<> Value_1405C6C10* const* entt::meta_any::try_cast<Value_1405C6C10* const>();
+template<> entt::internal::meta_type_node* entt::internal::meta_node<Value_1405C6C10*>::resolve() noexcept;   // 0x000000014153e140
+template<> Value_1405C6C10* const* entt::meta_any::try_cast<Value_1405C6C10* const>();   // 0x0000000141524c30
 template<> Type_1405C6C10* entt::meta_any::try_cast<Type_1405C6C10>();   // 0x0000000141525530
 
 // 0x00000001415219C0
