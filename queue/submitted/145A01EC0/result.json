@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145A01EC0",
+ "target": "Blizzard::Telemetry::Context_ProgramInfo_SdkInfo::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001457A3980",
+  "0x00000001457A3D00",
+  "0x00000001457A3F80",
+  "0x00000001457A3FC0",
+  "0x00000001457A4A00",
+  "0x00000001457F7270",
+  "0x0000000145A01EC0",
+  "0x0000000145A0E620",
+  "0x0000000145A0EA30",
+  "0x0000000145A0EAD0",
+  "0x0000000145A10060",
+  "0x0000000145A10DF0",
+  "0x0000000145A11420",
+  "0x0000000145A11670",
+  "0x0000000145A117B0"
+ ],
+ "imports": {},
+ "source_sha256": "91515190be3efbc96f3db6526d82c75ae37a9cad3e5d631a563702c0fa114168",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:43:44",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

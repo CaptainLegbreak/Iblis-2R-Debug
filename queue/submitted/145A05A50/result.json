@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145A05A50",
+ "target": "Blizzard::Telemetry::Context_LocationInfo::SharedDtor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403357B0",
+  "0x0000000145A05A50"
+ ],
+ "imports": {},
+ "source_sha256": "71331df79bc9126e9034de837c52b8ce300959bff3e0c52f6d11962260fd1eeb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:43:17",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
