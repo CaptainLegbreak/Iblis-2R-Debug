@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140ADCFD0",
+ "target": "MONSTERS_GetHirelingAct",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140ADCFD0"
+ ],
+ "imports": {},
+ "source_sha256": "6ecd1fb1edad44195ec1d421207478ffc62c1572826b25e14fc5b6dd949548be",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:20:24",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}
