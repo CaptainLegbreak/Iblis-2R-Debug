@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140924C10",
+ "target": "DATATBLS_GetMaxLevel",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140924C10"
+ ],
+ "imports": {},
+ "source_sha256": "c9769c71253a08d918109381274654884f999916b2de109e260a3983325f5a90",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:30:25",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
