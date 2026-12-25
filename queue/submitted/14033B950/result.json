@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014033B950",
+ "target": "VectorConstructorIterator",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033B950"
+ ],
+ "imports": {},
+ "source_sha256": "be4faa2bb51d4bca96d2ad4f7be68d814e4c1fb0f3a4a433e5767e017fa37c76",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 03:27:28",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
