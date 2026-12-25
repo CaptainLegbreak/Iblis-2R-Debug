@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014048F120",
+ "target": "VIEW_DrawSummitBackdrop",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014048F120"
+ ],
+ "imports": {},
+ "source_sha256": "00f4e34d61089f8109d5a9443cdf6836386361df8b85a9b1ef02c7c457f1fa46",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 12:42:04",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

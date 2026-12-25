@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140415990",
+ "target": "AUTOMAP_RevealRoomObjects",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140415990"
+ ],
+ "imports": {},
+ "source_sha256": "6ac91d471a4f70051b0f5d8e1a4e158d7086cf99120689a0a7e359b7538a5ce2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:42:03",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
