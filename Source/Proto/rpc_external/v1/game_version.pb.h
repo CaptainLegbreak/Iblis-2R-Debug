@@ -140,7 +140,7 @@ class SetGameVersionRequest : public ::google::protobuf::MessageLite {
 class GameUpdateRequest : public ::google::protobuf::MessageLite {
  public:
   GameUpdateRequest();   // 0x000000014557DB60
-  virtual ~GameUpdateRequest();
+  virtual ~GameUpdateRequest();   // 0x000000014557DBB0
 
   GameUpdateRequest(const GameUpdateRequest& from);   // 0x000000014557DC00
 
@@ -189,8 +189,8 @@ class GameUpdateRequest : public ::google::protobuf::MessageLite {
   int GetCachedSize() const { return _cached_size_; }
   private:
   void SharedCtor();   // 0x000000014557E3B0
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedDtor();   // 0x000000014557E410
+  void SetCachedSize(int size) const;   // 0x000000014557E470
   public:
   ::google::protobuf::string GetTypeName() const;   // 0x000000014557E490
 

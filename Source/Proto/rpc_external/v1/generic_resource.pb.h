@@ -162,7 +162,7 @@ class SourceData : public ::google::protobuf::MessageLite {
 class GenericResourceRequest : public ::google::protobuf::MessageLite {
  public:
   GenericResourceRequest();   // 0x00000001453CA990
-  virtual ~GenericResourceRequest();
+  virtual ~GenericResourceRequest();   // 0x00000001453CAA00
 
   GenericResourceRequest(const GenericResourceRequest& from);   // 0x00000001453CAA70
 
@@ -211,8 +211,8 @@ class GenericResourceRequest : public ::google::protobuf::MessageLite {
   int GetCachedSize() const { return _cached_size_; }
   private:
   void SharedCtor();   // 0x00000001453CB2D0
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedDtor();   // 0x00000001453CB310
+  void SetCachedSize(int size) const;   // 0x00000001453CB330
   public:
   ::google::protobuf::string GetTypeName() const;   // 0x00000001453CB350
 

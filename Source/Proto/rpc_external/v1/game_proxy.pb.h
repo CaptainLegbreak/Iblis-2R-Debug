@@ -636,7 +636,7 @@ class UDPPacket : public ::google::protobuf::MessageLite {
 class Packet : public ::google::protobuf::MessageLite {
  public:
   Packet();   // 0x0000000145566400
-  virtual ~Packet();
+  virtual ~Packet();   // 0x0000000145566450
 
   Packet(const Packet& from);   // 0x00000001455664A0
 
@@ -685,8 +685,8 @@ class Packet : public ::google::protobuf::MessageLite {
   int GetCachedSize() const { return _cached_size_; }
   private:
   void SharedCtor();   // 0x0000000145566C80
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedDtor();   // 0x0000000145566CE0
+  void SetCachedSize(int size) const;   // 0x0000000145566D90
   public:
   ::google::protobuf::string GetTypeName() const;   // 0x0000000145566DB0
 

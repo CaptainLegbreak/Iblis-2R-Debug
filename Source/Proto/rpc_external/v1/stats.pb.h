@@ -45,7 +45,7 @@ class PushStatRequest;
 class GetAuroraProfileByToonRequest : public ::google::protobuf::MessageLite {
  public:
   GetAuroraProfileByToonRequest();   // 0x000000014568D740
-  virtual ~GetAuroraProfileByToonRequest();
+  virtual ~GetAuroraProfileByToonRequest();   // 0x000000014568D790
 
   GetAuroraProfileByToonRequest(const GetAuroraProfileByToonRequest& from);   // 0x000000014568D7E0
 
@@ -94,8 +94,8 @@ class GetAuroraProfileByToonRequest : public ::google::protobuf::MessageLite {
   int GetCachedSize() const { return _cached_size_; }
   private:
   void SharedCtor();   // 0x000000014568DFB0
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedDtor();   // 0x000000014568E010
+  void SetCachedSize(int size) const;   // 0x000000014568E070
   public:
   ::google::protobuf::string GetTypeName() const;   // 0x000000014568E090
 
@@ -247,7 +247,7 @@ class GetStatResponse : public ::google::protobuf::MessageLite {
 class PushStatRequest : public ::google::protobuf::MessageLite {
  public:
   PushStatRequest();   // 0x000000014568E920
-  virtual ~PushStatRequest();
+  virtual ~PushStatRequest();   // 0x000000014568E970
 
   PushStatRequest(const PushStatRequest& from);   // 0x000000014568E9C0
 
@@ -296,8 +296,8 @@ class PushStatRequest : public ::google::protobuf::MessageLite {
   int GetCachedSize() const { return _cached_size_; }
   private:
   void SharedCtor();   // 0x000000014568F1A0
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedDtor();   // 0x000000014568F200
+  void SetCachedSize(int size) const;   // 0x000000014568F2B0
   public:
   ::google::protobuf::string GetTypeName() const;   // 0x000000014568F2D0
 

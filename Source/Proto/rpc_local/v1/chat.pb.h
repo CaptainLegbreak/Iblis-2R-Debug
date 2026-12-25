@@ -44,7 +44,7 @@ class ChatMessage;
 class ChatMessage : public ::google::protobuf::MessageLite {
  public:
   ChatMessage();   // 0x000000014584EE00
-  virtual ~ChatMessage();
+  virtual ~ChatMessage();   // 0x000000014584EE50
 
   ChatMessage(const ChatMessage& from);   // 0x000000014584EEA0
 
@@ -93,8 +93,8 @@ class ChatMessage : public ::google::protobuf::MessageLite {
   int GetCachedSize() const { return _cached_size_; }
   private:
   void SharedCtor();   // 0x000000014584F680
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedDtor();   // 0x000000014584F6E0
+  void SetCachedSize(int size) const;   // 0x000000014584F790
   public:
   ::google::protobuf::string GetTypeName() const;   // 0x000000014584F7B0
 

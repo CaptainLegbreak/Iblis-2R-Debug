@@ -48,7 +48,7 @@ class EchoServerListResponse;
 class UDPTestRequest : public ::google::protobuf::MessageLite {
  public:
   UDPTestRequest();   // 0x000000014554A360
-  virtual ~UDPTestRequest();
+  virtual ~UDPTestRequest();   // 0x000000014554A3B0
 
   UDPTestRequest(const UDPTestRequest& from);   // 0x000000014554A400
 
@@ -97,8 +97,8 @@ class UDPTestRequest : public ::google::protobuf::MessageLite {
   int GetCachedSize() const { return _cached_size_; }
   private:
   void SharedCtor();   // 0x000000014554ACA0
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedDtor();   // 0x000000014554AD00
+  void SetCachedSize(int size) const;   // 0x000000014554AD20
   public:
   ::google::protobuf::string GetTypeName() const;   // 0x000000014554AD40
 

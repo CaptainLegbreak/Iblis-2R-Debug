@@ -155,7 +155,7 @@ class Attribute : public ::google::protobuf::MessageLite {
 class WebApiRequest : public ::google::protobuf::MessageLite {
  public:
   WebApiRequest();   // 0x00000001455366C0
-  virtual ~WebApiRequest();
+  virtual ~WebApiRequest();   // 0x0000000145536730
 
   WebApiRequest(const WebApiRequest& from);   // 0x00000001455367A0
 
@@ -204,8 +204,8 @@ class WebApiRequest : public ::google::protobuf::MessageLite {
   int GetCachedSize() const { return _cached_size_; }
   private:
   void SharedCtor();   // 0x00000001455372E0
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedDtor();   // 0x0000000145537340
+  void SetCachedSize(int size) const;   // 0x00000001455373F0
   public:
   ::google::protobuf::string GetTypeName() const;   // 0x0000000145537410
 

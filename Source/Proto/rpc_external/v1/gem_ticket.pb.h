@@ -45,7 +45,7 @@ class GemTicketResponse;
 class GemTicketRequest : public ::google::protobuf::MessageLite {
  public:
   GemTicketRequest();   // 0x00000001454AEB80
-  virtual ~GemTicketRequest();
+  virtual ~GemTicketRequest();   // 0x00000001454AEBD0
 
   GemTicketRequest(const GemTicketRequest& from);   // 0x00000001454AEC20
 
@@ -94,8 +94,8 @@ class GemTicketRequest : public ::google::protobuf::MessageLite {
   int GetCachedSize() const { return _cached_size_; }
   private:
   void SharedCtor();   // 0x00000001454AF0D0
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedDtor();   // 0x00000001454AF110
+  void SetCachedSize(int size) const;   // 0x00000001454AF130
   public:
   ::google::protobuf::string GetTypeName() const;   // 0x00000001454AF150
 

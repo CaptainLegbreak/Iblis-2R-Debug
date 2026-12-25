@@ -43,7 +43,7 @@ class PacketRequest;
 class PacketRequest : public ::google::protobuf::MessageLite {
  public:
   PacketRequest();   // 0x000000014562A360
-  virtual ~PacketRequest();
+  virtual ~PacketRequest();   // 0x000000014562A3C0
 
   PacketRequest(const PacketRequest& from);   // 0x000000014562A420
 
@@ -92,8 +92,8 @@ class PacketRequest : public ::google::protobuf::MessageLite {
   int GetCachedSize() const { return _cached_size_; }
   private:
   void SharedCtor();   // 0x000000014562AAA0
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedDtor();   // 0x000000014562AAE0
+  void SetCachedSize(int size) const;   // 0x000000014562AB00
   public:
   ::google::protobuf::string GetTypeName() const;   // 0x000000014562AB20
 

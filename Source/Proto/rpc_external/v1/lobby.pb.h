@@ -370,7 +370,7 @@ class LobbyMember : public ::google::protobuf::MessageLite {
 class CreateRequest : public ::google::protobuf::MessageLite {
  public:
   CreateRequest();   // 0x00000001455983C0
-  virtual ~CreateRequest();
+  virtual ~CreateRequest();   // 0x0000000145598420
 
   CreateRequest(const CreateRequest& from);   // 0x0000000145598480
 
@@ -419,8 +419,8 @@ class CreateRequest : public ::google::protobuf::MessageLite {
   int GetCachedSize() const { return _cached_size_; }
   private:
   void SharedCtor();   // 0x0000000145598C70
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedDtor();   // 0x0000000145598CC0
+  void SetCachedSize(int size) const;   // 0x0000000145598CE0
   public:
   ::google::protobuf::string GetTypeName() const;   // 0x0000000145598D00
 
@@ -565,7 +565,7 @@ class CreateResponse : public ::google::protobuf::MessageLite {
 class GenericRequest : public ::google::protobuf::MessageLite {
  public:
   GenericRequest();   // 0x0000000145599520
-  virtual ~GenericRequest();
+  virtual ~GenericRequest();   // 0x0000000145599570
 
   GenericRequest(const GenericRequest& from);   // 0x00000001455995C0
 
@@ -614,8 +614,8 @@ class GenericRequest : public ::google::protobuf::MessageLite {
   int GetCachedSize() const { return _cached_size_; }
   private:
   void SharedCtor();   // 0x0000000145599C10
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedDtor();   // 0x0000000145599C60
+  void SetCachedSize(int size) const;   // 0x0000000145599C80
   public:
   ::google::protobuf::string GetTypeName() const;   // 0x0000000145599CA0
 
@@ -656,7 +656,7 @@ class GenericRequest : public ::google::protobuf::MessageLite {
 class RejectInviteRequest : public ::google::protobuf::MessageLite {
  public:
   RejectInviteRequest();   // 0x0000000145599CF0
-  virtual ~RejectInviteRequest();
+  virtual ~RejectInviteRequest();   // 0x0000000145599D40
 
   RejectInviteRequest(const RejectInviteRequest& from);   // 0x0000000145599D90
 
@@ -705,8 +705,8 @@ class RejectInviteRequest : public ::google::protobuf::MessageLite {
   int GetCachedSize() const { return _cached_size_; }
   private:
   void SharedCtor();   // 0x000000014559A530
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedDtor();   // 0x000000014559A590
+  void SetCachedSize(int size) const;   // 0x000000014559A5F0
   public:
   ::google::protobuf::string GetTypeName() const;   // 0x000000014559A610
 
@@ -1171,7 +1171,7 @@ class ToonInfo : public ::google::protobuf::MessageLite {
 class InviteRequest : public ::google::protobuf::MessageLite {
  public:
   InviteRequest();   // 0x000000014559CB70
-  virtual ~InviteRequest();
+  virtual ~InviteRequest();   // 0x000000014559CBC0
 
   InviteRequest(const InviteRequest& from);   // 0x000000014559CC10
 
@@ -1220,8 +1220,8 @@ class InviteRequest : public ::google::protobuf::MessageLite {
   int GetCachedSize() const { return _cached_size_; }
   private:
   void SharedCtor();   // 0x000000014559D610
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedDtor();   // 0x000000014559D690
+  void SetCachedSize(int size) const;   // 0x000000014559D740
   public:
   ::google::protobuf::string GetTypeName() const;   // 0x000000014559D760
 

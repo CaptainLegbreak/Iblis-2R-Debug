@@ -45,7 +45,7 @@ class FriendInfoResponse;
 class FriendInfoRequest : public ::google::protobuf::MessageLite {
  public:
   FriendInfoRequest();   // 0x00000001454C3050
-  virtual ~FriendInfoRequest();
+  virtual ~FriendInfoRequest();   // 0x00000001454C30A0
 
   FriendInfoRequest(const FriendInfoRequest& from);   // 0x00000001454C30F0
 
@@ -94,8 +94,8 @@ class FriendInfoRequest : public ::google::protobuf::MessageLite {
   int GetCachedSize() const { return _cached_size_; }
   private:
   void SharedCtor();   // 0x00000001454C3740
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedDtor();   // 0x00000001454C3790
+  void SetCachedSize(int size) const;   // 0x00000001454C37B0
   public:
   ::google::protobuf::string GetTypeName() const;   // 0x00000001454C37D0
 

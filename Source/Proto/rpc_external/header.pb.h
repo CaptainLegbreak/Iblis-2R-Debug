@@ -205,7 +205,7 @@ class ProcessId : public ::google::protobuf::MessageLite {
 class Empty : public ::google::protobuf::MessageLite {
  public:
   Empty();   // 0x00000001453C7260
-  virtual ~Empty();
+  virtual ~Empty();   // 0x00000001453C72B0
 
   Empty(const Empty& from);   // 0x00000001453C7300
 
@@ -254,8 +254,8 @@ class Empty : public ::google::protobuf::MessageLite {
   int GetCachedSize() const { return _cached_size_; }
   private:
   void SharedCtor();   // 0x00000001453C77B0
-  void SharedDtor();
-  void SetCachedSize(int size) const;
+  void SharedDtor();   // 0x00000001453C77F0
+  void SetCachedSize(int size) const;   // 0x00000001453C7810
   public:
   ::google::protobuf::string GetTypeName() const;   // 0x00000001453C7830
 
