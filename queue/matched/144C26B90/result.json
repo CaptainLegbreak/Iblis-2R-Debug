@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144C26B90",
+ "target": "bgs::protocol::channel::v2::MemberRoleChangedNotification::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000144A18400",
+  "0x0000000144C26B90",
+  "0x0000000144C395F0",
+  "0x0000000144C3C3C0",
+  "0x0000000144C3C410",
+  "0x0000000144C3E940",
+  "0x0000000144C3F480",
+  "0x0000000144C40150",
+  "0x0000000144C42050"
+ ],
+ "imports": {},
+ "source_sha256": "0128e646032ac4349d0de0816c53269f3e80151f27f6471c6ef3a5a85acb9ba0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 02:07:39",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:09:20"
+}

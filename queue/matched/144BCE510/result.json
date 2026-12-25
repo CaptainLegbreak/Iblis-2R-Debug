@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144BCE510",
+ "target": "bgs::protocol::leaderboard::v1::client::GetRanksByPositionRangeResponse::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000143CD2B50",
+  "0x0000000144BCE510",
+  "0x0000000144BD6130",
+  "0x0000000144BD6A50",
+  "0x0000000144BD6A80",
+  "0x0000000144BD7BA0"
+ ],
+ "imports": {},
+ "source_sha256": "dec9f94aedeb94a677b217f61c2c824d40ed505ada67525ab95f10767c54866d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 02:06:07",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:09:20"
+}

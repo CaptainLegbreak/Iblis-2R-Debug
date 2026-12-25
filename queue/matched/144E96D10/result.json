@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E96D10",
+ "target": "bgs::protocol::FieldRestriction::mutable_float_",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144E96110",
+  "0x0000000144E96D10",
+  "0x0000000144E97A80",
+  "0x0000000144E98490"
+ ],
+ "imports": {},
+ "source_sha256": "2f5cd160b3535676d5200ab801ad0b029132f9538c62434956787166fb15b5ca",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 18:05:29",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:09:20"
+}
