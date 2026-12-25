@@ -136,10 +136,16 @@ def what(va):
     return 'data', t
 def dname(va):
     e = RD.get('0x%016X' % va); return e['name'] if e and e.get('name') and '::' not in e['name'] else 'g_%016X' % va
+NAMESAKES = {e['name']: k for k, e in RF.items() if e.get('name') and '::' not in e['name']}
+def oddproto(rva):
+    """why a verified prototype isn't used as it stands"""
+    q = str((RF.get('0x%016X' % (rva + BASE)) or {}).get('proto') or '')
+    return 'a constructor, called with its object' if q.startswith('()') else 'the caller goes on after it' if q.startswith('[[noreturn') else None
 def selfinfo(rva):
     k = '0x%016X' % (rva + BASE); e = RF.get(k); n = NM.get(rva + BASE); nm = e['name'] if e and e.get('name') and not e['name'].startswith('sub_') else n['name'] if n and n['source'] != 'placeholder' else (e or {}).get('name') or 'sub_%016X' % (rva + BASE)
     if e and str(e.get('source')) == 'declarations in 0 unit(s)' and ('~' in nm or nm.startswith('operator')) and '::' not in nm: nm = 'sub_%016X' % (rva + BASE); e = None   # nobody says what it belongs to
     if '<' in nm or '~' in nm or 'operator' in nm or '`' in nm: raise Bail('special name')
+    if '::' not in nm and NAMESAKES.get(nm, k) != k: nm = 'sub_%016X_%s' % (rva + BASE, nm)   # another function has the name already
     r = parse_proto((e or {}).get('proto')) if e else None
     return nm, r[0] if r and r != 'complex' and not re.search(r'^\W*$', r[0]) else None
 def wide(t):
@@ -175,7 +181,7 @@ def thrown(rva):
         last = (x[0], x[2], x[3], img.thunk(d) if x is chain[0] and d else 0, b, bool(side) and i >= 1)
     return [last]
 Program.throws = '??_7type_info@@6B@' in json.load(open('build/config.json')).get('known_symbols', {})   # the judge can compare what a throw refers to
-INFO = dict(thrown=thrown, known=lambda t: '0x%016X' % (t + BASE) in RF, eh=eh, complex=COMPLEX, gtype=gtype, wide=wide, lib=libname, proto=proto, what=what, data=dname)
+INFO = dict(oddproto=oddproto, thrown=thrown, known=lambda t: '0x%016X' % (t + BASE) in RF, eh=eh, complex=COMPLEX, gtype=gtype, wide=wide, lib=libname, proto=proto, what=what, data=dname)
 _SIZES = {}
 def sizes(f):
     if not _SIZES: _SIZES.update(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sizes.json'))) or {'': {}})
