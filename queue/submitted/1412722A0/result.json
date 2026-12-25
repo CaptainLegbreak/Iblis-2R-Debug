@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412722A0",
+ "target": "sub_00000001412722A0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001412722A0"
+ ],
+ "imports": {},
+ "source_sha256": "2ebaa664af1b024e2b6017f8ba922f5ea65fbe551b86e307e7a72dea09bc4847",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:54:11",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "try_cast+0x22: UType_140828DA0::?$meta_node::resolve has no address marker; the original uses 0x1413fd8a0. Declare it with a trailing \"// 0x00000001413fd8a0\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x140828DA0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: try_cast+0x22: UType_140828DA0::?$meta_node::resolve has no address marker; the original uses 0x1413fd8a0. Declare it with a trailing \"// 0x00000001413fd8a0\""
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 02:23:11Z",
+   "released": "2026-12-25 02:46:48Z",
+   "reason": "helper cast calls try_cast marked 0x14128c700 but the original uses 0x14128bce0; tried const and non-const member try_cast declarations; marker assignment flips between the setter call and the cast helper; target body equal.",
+   "compiles": 10,
+   "distance": null,
+   "last_problem": "cast+0x14: try_cast is marked 0x14128c700 but the original uses 0x14128bce0"
+  }
+ ]
+}
