@@ -376,11 +376,12 @@ typedef struct compiler_common {
 
 extern pcre_uchar then_trap_opcode[1];   // 0x0000000149CE8276
 #define ensure_abuf sub_0000000144F79550
-void* sub_0000000144F79550(struct sljit_compiler *compiler, sljit_uw size);   // 0x0000000144F79550
+void* sub_0000000144F79550(struct sljit_compiler *compiler, sljit_uw size);   // 0x0000000144F6E740
 sljit_s32 sub_0000000144F6BFC0(struct sljit_compiler *compiler, sljit_s32 op, sljit_s32 dst, sljit_sw dstw, sljit_s32 src, sljit_sw srcw);   // 0x0000000144F6BFC0
 sljit_s32 sub_0000000144F6C990(struct sljit_compiler *compiler, sljit_s32 op, sljit_s32 dst, sljit_sw dstw, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x0000000144F6C990
-#define get_framesize sub_0000000144F76C80
-int sub_0000000144F76C80(compiler_common *common, pcre_uchar *cc, pcre_uchar *ccend, BOOL recursive, BOOL *needs_control_head);   // 0x0000000144F76C80
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
+#define get_framesize get_framesize
+int get_framesize(compiler_common *common, pcre_uchar *cc, pcre_uchar *ccend, BOOL recursive, BOOL *needs_control_head);   // 0x0000000144F76C80
 void init_frame(compiler_common *common, pcre_uchar *cc, pcre_uchar *ccend, int stackpos, int stacktop, BOOL recursive);   // 0x0000000144F771A0
 #define allocate_stack sub_0000000144F79830
 void sub_0000000144F79830(compiler_common *common, int size);   // 0x0000000144F79830
