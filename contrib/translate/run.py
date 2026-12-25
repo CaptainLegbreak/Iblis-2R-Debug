@@ -25,6 +25,7 @@ def splitargs(t):
     return [x.strip() for x in o + [c] if x.strip() and x.strip() != 'void']
 ENUMS = {}
 def parse_proto(p, sizes=None):
+    if p and p[0] == '(': p = 'void ' + p   # a constructor
     m = re.fullmatch(r'([\w\s\*&:]+?)\s*\((.*)\)', p or '', re.S)
     if not m: return None
     r, a = m[1].strip(), splitargs(m[2])
@@ -44,7 +45,7 @@ P = Prog(img, FS, site, brief.table_start, None, BASE)
 def ctype(z, f): return ('float' if z == 4 else 'double') if f else {8: 'void*', 4: 'int', 2: 'unsigned short', 1: 'unsigned char'}[z]
 def fname(t):
     k = '0x%016X' % (t + BASE); e = RF.get(k); n = NM.get(t + BASE)
-    if e and e.get('name') and ('definition' in str(e.get('source')) or not e['name'].startswith('sub_')): return e['name']   # the verified tree's name first
+    if e and 'definition' in str(e.get('source')): return e['name']
     if n and n['source'] != 'placeholder': return n['name']
     return e['name'] if e and e.get('name') else 'sub_%016X' % (t + BASE)
 def proto(t):
@@ -61,10 +62,12 @@ def proto(t):
         if r and len(r[1]) == len(sg) - 1: r = (r[0], ['void*'] + r[1])
         if not r or len(r[1]) != len(sg) or '...' in r[1]: r = ('void*' if 'operator=' in n else None, [ctype(*x) for x in sg])
         return '@' + n, r[0], r[1], False, False
+    p = n.split('::')
+    if r and sg and not va and '...' not in r[1] and len(p) > 1 and len(r[1]) == len(sg) - 1 and (r[0] or p[-1] == p[-2]): return '@' + n, r[0] or 'void*', ['void*'] + r[1], False, False
     if sg is None and not (r and r[1] and False): return n, r[0] if r else None, r[1] if r and '...' not in r[1] else None, False, False
     if r and (len(r[1]) == len(sg) or r[1] and r[1][-1] == '...'):
         a = r[1]; v = bool(a) and a[-1] == '...'; return n, r[0], a[:-1] if v else a, v, False
-    if va: return n, r[0] if r else None, [ctype(*x) for x in sg], True, False
+    if va: raise Bail('variable arguments')
     return n, None, [ctype(*x) for x in sg], False, True
 CRT = {'memcpy': ('void*', ['void*', 'const void*', 'unsigned long long']), 'memmove': ('void*', ['void*', 'const void*', 'unsigned long long']), 'memset': ('void*', ['void*', 'int', 'unsigned long long']), 'memcmp': ('int', ['const void*', 'const void*', 'unsigned long long']),
  'strlen': ('unsigned long long', ['const char*']), 'strcmp': ('int', ['const char*', 'const char*']), 'strncmp': ('int', ['const char*', 'const char*', 'unsigned long long']), 'strcpy': ('char*', ['char*', 'const char*']), 'strncpy': ('char*', ['char*', 'const char*', 'unsigned long long']), 'strcat': ('char*', ['char*', 'const char*']), 'strchr': ('char*', ['const char*', 'int']), 'strstr': ('char*', ['const char*', 'const char*']), 'strrchr': ('char*', ['const char*', 'int']),
@@ -94,7 +97,7 @@ def what(va):
 def dname(va):
     e = RD.get('0x%016X' % va); return e['name'] if e and e.get('name') and '::' not in e['name'] else 'g_%016X' % va
 def selfinfo(rva):
-    k = '0x%016X' % (rva + BASE); e = RF.get(k); n = NM.get(rva + BASE); nm = e['name'] if e and e.get('name') and not e['name'].startswith('sub_') else n['name'] if n and n['source'] != 'placeholder' else (e or {}).get('name') or 'sub_%016X' % (rva + BASE)
+    k = '0x%016X' % (rva + BASE); e = RF.get(k); n = NM.get(rva + BASE); nm = n['name'] if n and n['source'] != 'placeholder' else (e or {}).get('name') or 'sub_%016X' % (rva + BASE)
     if '<' in nm or '~' in nm or 'operator' in nm or '`' in nm: raise Bail('special name')
     r = parse_proto((e or {}).get('proto')) if e else None
     return nm, r[0] if r and r != 'complex' and not re.search(r'^\W*$', r[0]) else None
