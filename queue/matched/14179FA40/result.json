@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014179FA40",
+ "target": "SceneDefinition::PostDeserializationInitialize",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014179FA40"
+ ],
+ "imports": {},
+ "source_sha256": "7ca79c3bc74f2d382b5a97c45bd563e0ba3dc54754f8a6926804382321148b61",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 12:59:33",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:20:05"
+}

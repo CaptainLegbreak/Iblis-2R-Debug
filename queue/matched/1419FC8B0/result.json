@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001419FC8B0",
+ "target": "RumbleManager::Update",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001419FC8B0"
+ ],
+ "imports": {},
+ "source_sha256": "448b90ddf004ae0df8f5eab6d3c76408ff9feb0408d3cd5a585217e67cda3663",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:59:37",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:20:05"
+}

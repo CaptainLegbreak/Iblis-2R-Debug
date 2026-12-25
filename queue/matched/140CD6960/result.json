@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CD6960",
+ "target": "Handle_CCMD_INSERTITEMBODY",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CD6960",
+  "0x0000000140D36980"
+ ],
+ "imports": {},
+ "source_sha256": "98a85a26833b0394ec1a6ff3dea679439eb1d39ebb57c6a5c4ab43168a0663ce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:18:02",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:20:05"
+}

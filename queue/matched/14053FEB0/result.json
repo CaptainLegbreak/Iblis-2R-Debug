@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014053FEB0",
+ "target": "GFX_LoadGfxNode",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014053FEB0"
+ ],
+ "imports": {},
+ "source_sha256": "305dfdaea445ba55fbe187208ec6f5f3991dd687d223ef0713001f24b9ab17cb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:34:52",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:20:05"
+}
