@@ -1,0 +1,18 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_14101D360;
+
+void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
+void* sub_000000014327DCC0(void*, void*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
+void sub_00000001433C5EC0(void*, void*, void*, void*, void*, void*);   // 0x00000001433C5EC0
+
+// 0x00000001433C5A50
+void* sub_00000001433C5A50(void* pArg1, void* pArg2, int nArg3, int nArg4, void* pArg5, void* pArg6, void* pArg7, void* pArg8)
+{
+    if (0)
+        sub_00000001433C5EC0(&nArg3, &nArg4, &pArg5, &pArg6, &pArg7, &pArg8);
+    void* pLocal1;
+    Object_14101D360* pLocal2 = (Object_14101D360*)(&pLocal1);
+    sub_000000014327DCC0(pArg1, pArg2, 2, (void*)"pm_dx12::BundleCmdList::GeneratePatch", *(void**)sub_000000014101D360(pLocal2, 1), (void*)"Unsupported API");
+    return pArg2;
+}
