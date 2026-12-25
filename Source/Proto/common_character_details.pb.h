@@ -202,7 +202,7 @@ inline const ::google::protobuf::string& CharacterDetails::character_id() const 
 inline void CharacterDetails::set_character_id(const ::google::protobuf::string& value) {
   set_has_character_id();
   if (character_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    character_id_ = ::google::protobuf::internal::NewString();
+    character_id_ = new ::google::protobuf::string;
   }
   character_id_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.CharacterDetails.character_id)
@@ -210,7 +210,7 @@ inline void CharacterDetails::set_character_id(const ::google::protobuf::string&
 inline void CharacterDetails::set_character_id(const char* value) {
   set_has_character_id();
   if (character_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    character_id_ = ::google::protobuf::internal::NewString();
+    character_id_ = new ::google::protobuf::string;
   }
   character_id_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.CharacterDetails.character_id)
@@ -218,7 +218,7 @@ inline void CharacterDetails::set_character_id(const char* value) {
 inline void CharacterDetails::set_character_id(const char* value, size_t size) {
   set_has_character_id();
   if (character_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    character_id_ = ::google::protobuf::internal::NewString();
+    character_id_ = new ::google::protobuf::string;
   }
   character_id_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.CharacterDetails.character_id)
@@ -226,7 +226,7 @@ inline void CharacterDetails::set_character_id(const char* value, size_t size) {
 inline ::google::protobuf::string* CharacterDetails::mutable_character_id() {
   set_has_character_id();
   if (character_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    character_id_ = ::google::protobuf::internal::NewString();
+    character_id_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.CharacterDetails.character_id)
   return character_id_;
@@ -278,7 +278,7 @@ inline const ::google::protobuf::string& CharacterDetails::character_class() con
 inline void CharacterDetails::set_character_class(const ::google::protobuf::string& value) {
   set_has_character_class();
   if (character_class_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    character_class_ = ::google::protobuf::internal::NewString();
+    character_class_ = new ::google::protobuf::string;
   }
   character_class_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.CharacterDetails.character_class)
@@ -286,7 +286,7 @@ inline void CharacterDetails::set_character_class(const ::google::protobuf::stri
 inline void CharacterDetails::set_character_class(const char* value) {
   set_has_character_class();
   if (character_class_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    character_class_ = ::google::protobuf::internal::NewString();
+    character_class_ = new ::google::protobuf::string;
   }
   character_class_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.CharacterDetails.character_class)
@@ -294,7 +294,7 @@ inline void CharacterDetails::set_character_class(const char* value) {
 inline void CharacterDetails::set_character_class(const char* value, size_t size) {
   set_has_character_class();
   if (character_class_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    character_class_ = ::google::protobuf::internal::NewString();
+    character_class_ = new ::google::protobuf::string;
   }
   character_class_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.CharacterDetails.character_class)
@@ -302,7 +302,7 @@ inline void CharacterDetails::set_character_class(const char* value, size_t size
 inline ::google::protobuf::string* CharacterDetails::mutable_character_class() {
   set_has_character_class();
   if (character_class_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    character_class_ = ::google::protobuf::internal::NewString();
+    character_class_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.CharacterDetails.character_class)
   return character_class_;
@@ -402,7 +402,7 @@ inline const ::google::protobuf::string& CharacterDetails::character_name() cons
 inline void CharacterDetails::set_character_name(const ::google::protobuf::string& value) {
   set_has_character_name();
   if (character_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    character_name_ = ::google::protobuf::internal::NewString();
+    character_name_ = new ::google::protobuf::string;
   }
   character_name_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.CharacterDetails.character_name)
@@ -410,7 +410,7 @@ inline void CharacterDetails::set_character_name(const ::google::protobuf::strin
 inline void CharacterDetails::set_character_name(const char* value) {
   set_has_character_name();
   if (character_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    character_name_ = ::google::protobuf::internal::NewString();
+    character_name_ = new ::google::protobuf::string;
   }
   character_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.CharacterDetails.character_name)
@@ -418,7 +418,7 @@ inline void CharacterDetails::set_character_name(const char* value) {
 inline void CharacterDetails::set_character_name(const char* value, size_t size) {
   set_has_character_name();
   if (character_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    character_name_ = ::google::protobuf::internal::NewString();
+    character_name_ = new ::google::protobuf::string;
   }
   character_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.CharacterDetails.character_name)
@@ -426,7 +426,7 @@ inline void CharacterDetails::set_character_name(const char* value, size_t size)
 inline ::google::protobuf::string* CharacterDetails::mutable_character_name() {
   set_has_character_name();
   if (character_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    character_name_ = ::google::protobuf::internal::NewString();
+    character_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.CharacterDetails.character_name)
   return character_name_;

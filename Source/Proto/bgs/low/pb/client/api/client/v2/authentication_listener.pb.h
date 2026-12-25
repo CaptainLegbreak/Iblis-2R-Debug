@@ -477,7 +477,7 @@ inline const ::google::protobuf::string& ExternalChallengeNotification::request_
 inline void ExternalChallengeNotification::set_request_token(const ::google::protobuf::string& value) {
   set_has_request_token();
   if (request_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    request_token_ = ::google::protobuf::internal::NewString();
+    request_token_ = new ::google::protobuf::string;
   }
   request_token_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.authentication.v2.client.ExternalChallengeNotification.request_token)
@@ -485,7 +485,7 @@ inline void ExternalChallengeNotification::set_request_token(const ::google::pro
 inline void ExternalChallengeNotification::set_request_token(const char* value) {
   set_has_request_token();
   if (request_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    request_token_ = ::google::protobuf::internal::NewString();
+    request_token_ = new ::google::protobuf::string;
   }
   request_token_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.authentication.v2.client.ExternalChallengeNotification.request_token)
@@ -493,7 +493,7 @@ inline void ExternalChallengeNotification::set_request_token(const char* value) 
 inline void ExternalChallengeNotification::set_request_token(const char* value, size_t size) {
   set_has_request_token();
   if (request_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    request_token_ = ::google::protobuf::internal::NewString();
+    request_token_ = new ::google::protobuf::string;
   }
   request_token_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.authentication.v2.client.ExternalChallengeNotification.request_token)
@@ -501,7 +501,7 @@ inline void ExternalChallengeNotification::set_request_token(const char* value, 
 inline ::google::protobuf::string* ExternalChallengeNotification::mutable_request_token() {
   set_has_request_token();
   if (request_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    request_token_ = ::google::protobuf::internal::NewString();
+    request_token_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.authentication.v2.client.ExternalChallengeNotification.request_token)
   return request_token_;
@@ -553,7 +553,7 @@ inline const ::google::protobuf::string& ExternalChallengeNotification::payload_
 inline void ExternalChallengeNotification::set_payload_type(const ::google::protobuf::string& value) {
   set_has_payload_type();
   if (payload_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_type_ = ::google::protobuf::internal::NewString();
+    payload_type_ = new ::google::protobuf::string;
   }
   payload_type_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.authentication.v2.client.ExternalChallengeNotification.payload_type)
@@ -561,7 +561,7 @@ inline void ExternalChallengeNotification::set_payload_type(const ::google::prot
 inline void ExternalChallengeNotification::set_payload_type(const char* value) {
   set_has_payload_type();
   if (payload_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_type_ = ::google::protobuf::internal::NewString();
+    payload_type_ = new ::google::protobuf::string;
   }
   payload_type_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.authentication.v2.client.ExternalChallengeNotification.payload_type)
@@ -569,7 +569,7 @@ inline void ExternalChallengeNotification::set_payload_type(const char* value) {
 inline void ExternalChallengeNotification::set_payload_type(const char* value, size_t size) {
   set_has_payload_type();
   if (payload_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_type_ = ::google::protobuf::internal::NewString();
+    payload_type_ = new ::google::protobuf::string;
   }
   payload_type_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.authentication.v2.client.ExternalChallengeNotification.payload_type)
@@ -577,7 +577,7 @@ inline void ExternalChallengeNotification::set_payload_type(const char* value, s
 inline ::google::protobuf::string* ExternalChallengeNotification::mutable_payload_type() {
   set_has_payload_type();
   if (payload_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_type_ = ::google::protobuf::internal::NewString();
+    payload_type_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.authentication.v2.client.ExternalChallengeNotification.payload_type)
   return payload_type_;
@@ -629,7 +629,7 @@ inline const ::google::protobuf::string& ExternalChallengeNotification::payload(
 inline void ExternalChallengeNotification::set_payload(const ::google::protobuf::string& value) {
   set_has_payload();
   if (payload_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_ = ::google::protobuf::internal::NewString();
+    payload_ = new ::google::protobuf::string;
   }
   payload_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.authentication.v2.client.ExternalChallengeNotification.payload)
@@ -637,7 +637,7 @@ inline void ExternalChallengeNotification::set_payload(const ::google::protobuf:
 inline void ExternalChallengeNotification::set_payload(const char* value) {
   set_has_payload();
   if (payload_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_ = ::google::protobuf::internal::NewString();
+    payload_ = new ::google::protobuf::string;
   }
   payload_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.authentication.v2.client.ExternalChallengeNotification.payload)
@@ -645,7 +645,7 @@ inline void ExternalChallengeNotification::set_payload(const char* value) {
 inline void ExternalChallengeNotification::set_payload(const void* value, size_t size) {
   set_has_payload();
   if (payload_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_ = ::google::protobuf::internal::NewString();
+    payload_ = new ::google::protobuf::string;
   }
   payload_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.authentication.v2.client.ExternalChallengeNotification.payload)
@@ -653,7 +653,7 @@ inline void ExternalChallengeNotification::set_payload(const void* value, size_t
 inline ::google::protobuf::string* ExternalChallengeNotification::mutable_payload() {
   set_has_payload();
   if (payload_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_ = ::google::protobuf::internal::NewString();
+    payload_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.authentication.v2.client.ExternalChallengeNotification.payload)
   return payload_;

@@ -434,7 +434,7 @@ class GetFriendsOptions : public ::google::protobuf::Message {
   void Clear();   // 0x0000000144C64E10
   bool IsInitialized() const;   // 0x0000000144C64E60
 
-  int ByteSize() const;   // 0x0000000144E8FCE0
+  int ByteSize() const;   // 0x0000000144C64E70
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144C64F10
   void SerializeWithCachedSizes(
@@ -1521,7 +1521,7 @@ inline const ::google::protobuf::string& SendInvitationTarget::name() const {
 inline void SendInvitationTarget::set_name(const ::google::protobuf::string& value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.friends.v2.client.SendInvitationTarget.name)
@@ -1529,7 +1529,7 @@ inline void SendInvitationTarget::set_name(const ::google::protobuf::string& val
 inline void SendInvitationTarget::set_name(const char* value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.friends.v2.client.SendInvitationTarget.name)
@@ -1537,7 +1537,7 @@ inline void SendInvitationTarget::set_name(const char* value) {
 inline void SendInvitationTarget::set_name(const char* value, size_t size) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.friends.v2.client.SendInvitationTarget.name)
@@ -1545,7 +1545,7 @@ inline void SendInvitationTarget::set_name(const char* value, size_t size) {
 inline ::google::protobuf::string* SendInvitationTarget::mutable_name() {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.friends.v2.client.SendInvitationTarget.name)
   return name_;
@@ -1624,7 +1624,7 @@ inline void SendInvitationTarget::set_email(const ::google::protobuf::string& va
   if (!has_email()) {
     clear_type();
     set_has_email();
-    type_.email_ = ::google::protobuf::internal::NewString();
+    type_.email_ = new ::google::protobuf::string;
   }
   type_.email_->assign(value);
 }
@@ -1632,7 +1632,7 @@ inline void SendInvitationTarget::set_email(const char* value) {
   if (!has_email()) {
     clear_type();
     set_has_email();
-    type_.email_ = ::google::protobuf::internal::NewString();
+    type_.email_ = new ::google::protobuf::string;
   }
   type_.email_->assign(value);
 }
@@ -1640,7 +1640,7 @@ inline void SendInvitationTarget::set_email(const char* value, size_t size) {
   if (!has_email()) {
     clear_type();
     set_has_email();
-    type_.email_ = ::google::protobuf::internal::NewString();
+    type_.email_ = new ::google::protobuf::string;
   }
   type_.email_->assign(
       reinterpret_cast<const char*>(value), size);
@@ -1649,7 +1649,7 @@ inline ::google::protobuf::string* SendInvitationTarget::mutable_email() {
   if (!has_email()) {
     clear_type();
     set_has_email();
-    type_.email_ = ::google::protobuf::internal::NewString();
+    type_.email_ = new ::google::protobuf::string;
   }
   return type_.email_;
 }
@@ -1694,7 +1694,7 @@ inline void SendInvitationTarget::set_battle_tag(const ::google::protobuf::strin
   if (!has_battle_tag()) {
     clear_type();
     set_has_battle_tag();
-    type_.battle_tag_ = ::google::protobuf::internal::NewString();
+    type_.battle_tag_ = new ::google::protobuf::string;
   }
   type_.battle_tag_->assign(value);
 }
@@ -1702,7 +1702,7 @@ inline void SendInvitationTarget::set_battle_tag(const char* value) {
   if (!has_battle_tag()) {
     clear_type();
     set_has_battle_tag();
-    type_.battle_tag_ = ::google::protobuf::internal::NewString();
+    type_.battle_tag_ = new ::google::protobuf::string;
   }
   type_.battle_tag_->assign(value);
 }
@@ -1710,7 +1710,7 @@ inline void SendInvitationTarget::set_battle_tag(const char* value, size_t size)
   if (!has_battle_tag()) {
     clear_type();
     set_has_battle_tag();
-    type_.battle_tag_ = ::google::protobuf::internal::NewString();
+    type_.battle_tag_ = new ::google::protobuf::string;
   }
   type_.battle_tag_->assign(
       reinterpret_cast<const char*>(value), size);
@@ -1719,7 +1719,7 @@ inline ::google::protobuf::string* SendInvitationTarget::mutable_battle_tag() {
   if (!has_battle_tag()) {
     clear_type();
     set_has_battle_tag();
-    type_.battle_tag_ = ::google::protobuf::internal::NewString();
+    type_.battle_tag_ = new ::google::protobuf::string;
   }
   return type_.battle_tag_;
 }
@@ -1764,7 +1764,7 @@ inline void SendInvitationTarget::set_phone_number(const ::google::protobuf::str
   if (!has_phone_number()) {
     clear_type();
     set_has_phone_number();
-    type_.phone_number_ = ::google::protobuf::internal::NewString();
+    type_.phone_number_ = new ::google::protobuf::string;
   }
   type_.phone_number_->assign(value);
 }
@@ -1772,7 +1772,7 @@ inline void SendInvitationTarget::set_phone_number(const char* value) {
   if (!has_phone_number()) {
     clear_type();
     set_has_phone_number();
-    type_.phone_number_ = ::google::protobuf::internal::NewString();
+    type_.phone_number_ = new ::google::protobuf::string;
   }
   type_.phone_number_->assign(value);
 }
@@ -1780,7 +1780,7 @@ inline void SendInvitationTarget::set_phone_number(const char* value, size_t siz
   if (!has_phone_number()) {
     clear_type();
     set_has_phone_number();
-    type_.phone_number_ = ::google::protobuf::internal::NewString();
+    type_.phone_number_ = new ::google::protobuf::string;
   }
   type_.phone_number_->assign(
       reinterpret_cast<const char*>(value), size);
@@ -1789,7 +1789,7 @@ inline ::google::protobuf::string* SendInvitationTarget::mutable_phone_number() 
   if (!has_phone_number()) {
     clear_type();
     set_has_phone_number();
-    type_.phone_number_ = ::google::protobuf::internal::NewString();
+    type_.phone_number_ = new ::google::protobuf::string;
   }
   return type_.phone_number_;
 }
@@ -1985,7 +1985,7 @@ inline const ::google::protobuf::string& UserDescription::battle_tag() const {
 inline void UserDescription::set_battle_tag(const ::google::protobuf::string& value) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.friends.v2.client.UserDescription.battle_tag)
@@ -1993,7 +1993,7 @@ inline void UserDescription::set_battle_tag(const ::google::protobuf::string& va
 inline void UserDescription::set_battle_tag(const char* value) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.friends.v2.client.UserDescription.battle_tag)
@@ -2001,7 +2001,7 @@ inline void UserDescription::set_battle_tag(const char* value) {
 inline void UserDescription::set_battle_tag(const char* value, size_t size) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.friends.v2.client.UserDescription.battle_tag)
@@ -2009,7 +2009,7 @@ inline void UserDescription::set_battle_tag(const char* value, size_t size) {
 inline ::google::protobuf::string* UserDescription::mutable_battle_tag() {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.friends.v2.client.UserDescription.battle_tag)
   return battle_tag_;
@@ -2061,7 +2061,7 @@ inline const ::google::protobuf::string& UserDescription::full_name() const {
 inline void UserDescription::set_full_name(const ::google::protobuf::string& value) {
   set_has_full_name();
   if (full_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    full_name_ = ::google::protobuf::internal::NewString();
+    full_name_ = new ::google::protobuf::string;
   }
   full_name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.friends.v2.client.UserDescription.full_name)
@@ -2069,7 +2069,7 @@ inline void UserDescription::set_full_name(const ::google::protobuf::string& val
 inline void UserDescription::set_full_name(const char* value) {
   set_has_full_name();
   if (full_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    full_name_ = ::google::protobuf::internal::NewString();
+    full_name_ = new ::google::protobuf::string;
   }
   full_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.friends.v2.client.UserDescription.full_name)
@@ -2077,7 +2077,7 @@ inline void UserDescription::set_full_name(const char* value) {
 inline void UserDescription::set_full_name(const char* value, size_t size) {
   set_has_full_name();
   if (full_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    full_name_ = ::google::protobuf::internal::NewString();
+    full_name_ = new ::google::protobuf::string;
   }
   full_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.friends.v2.client.UserDescription.full_name)
@@ -2085,7 +2085,7 @@ inline void UserDescription::set_full_name(const char* value, size_t size) {
 inline ::google::protobuf::string* UserDescription::mutable_full_name() {
   set_has_full_name();
   if (full_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    full_name_ = ::google::protobuf::internal::NewString();
+    full_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.friends.v2.client.UserDescription.full_name)
   return full_name_;
@@ -2405,7 +2405,7 @@ inline const ::google::protobuf::string& SentInvitation::target_name() const {
 inline void SentInvitation::set_target_name(const ::google::protobuf::string& value) {
   set_has_target_name();
   if (target_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    target_name_ = ::google::protobuf::internal::NewString();
+    target_name_ = new ::google::protobuf::string;
   }
   target_name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.friends.v2.client.SentInvitation.target_name)
@@ -2413,7 +2413,7 @@ inline void SentInvitation::set_target_name(const ::google::protobuf::string& va
 inline void SentInvitation::set_target_name(const char* value) {
   set_has_target_name();
   if (target_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    target_name_ = ::google::protobuf::internal::NewString();
+    target_name_ = new ::google::protobuf::string;
   }
   target_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.friends.v2.client.SentInvitation.target_name)
@@ -2421,7 +2421,7 @@ inline void SentInvitation::set_target_name(const char* value) {
 inline void SentInvitation::set_target_name(const char* value, size_t size) {
   set_has_target_name();
   if (target_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    target_name_ = ::google::protobuf::internal::NewString();
+    target_name_ = new ::google::protobuf::string;
   }
   target_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.friends.v2.client.SentInvitation.target_name)
@@ -2429,7 +2429,7 @@ inline void SentInvitation::set_target_name(const char* value, size_t size) {
 inline ::google::protobuf::string* SentInvitation::mutable_target_name() {
   set_has_target_name();
   if (target_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    target_name_ = ::google::protobuf::internal::NewString();
+    target_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.friends.v2.client.SentInvitation.target_name)
   return target_name_;
@@ -2749,7 +2749,7 @@ inline const ::google::protobuf::string& Friend::battle_tag() const {
 inline void Friend::set_battle_tag(const ::google::protobuf::string& value) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.friends.v2.client.Friend.battle_tag)
@@ -2757,7 +2757,7 @@ inline void Friend::set_battle_tag(const ::google::protobuf::string& value) {
 inline void Friend::set_battle_tag(const char* value) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.friends.v2.client.Friend.battle_tag)
@@ -2765,7 +2765,7 @@ inline void Friend::set_battle_tag(const char* value) {
 inline void Friend::set_battle_tag(const char* value, size_t size) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.friends.v2.client.Friend.battle_tag)
@@ -2773,7 +2773,7 @@ inline void Friend::set_battle_tag(const char* value, size_t size) {
 inline ::google::protobuf::string* Friend::mutable_battle_tag() {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.friends.v2.client.Friend.battle_tag)
   return battle_tag_;
@@ -2825,7 +2825,7 @@ inline const ::google::protobuf::string& Friend::full_name() const {
 inline void Friend::set_full_name(const ::google::protobuf::string& value) {
   set_has_full_name();
   if (full_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    full_name_ = ::google::protobuf::internal::NewString();
+    full_name_ = new ::google::protobuf::string;
   }
   full_name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.friends.v2.client.Friend.full_name)
@@ -2833,7 +2833,7 @@ inline void Friend::set_full_name(const ::google::protobuf::string& value) {
 inline void Friend::set_full_name(const char* value) {
   set_has_full_name();
   if (full_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    full_name_ = ::google::protobuf::internal::NewString();
+    full_name_ = new ::google::protobuf::string;
   }
   full_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.friends.v2.client.Friend.full_name)
@@ -2841,7 +2841,7 @@ inline void Friend::set_full_name(const char* value) {
 inline void Friend::set_full_name(const char* value, size_t size) {
   set_has_full_name();
   if (full_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    full_name_ = ::google::protobuf::internal::NewString();
+    full_name_ = new ::google::protobuf::string;
   }
   full_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.friends.v2.client.Friend.full_name)
@@ -2849,7 +2849,7 @@ inline void Friend::set_full_name(const char* value, size_t size) {
 inline ::google::protobuf::string* Friend::mutable_full_name() {
   set_has_full_name();
   if (full_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    full_name_ = ::google::protobuf::internal::NewString();
+    full_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.friends.v2.client.Friend.full_name)
   return full_name_;
@@ -3089,7 +3089,7 @@ inline const ::google::protobuf::string& FriendOfFriend::full_name() const {
 inline void FriendOfFriend::set_full_name(const ::google::protobuf::string& value) {
   set_has_full_name();
   if (full_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    full_name_ = ::google::protobuf::internal::NewString();
+    full_name_ = new ::google::protobuf::string;
   }
   full_name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.friends.v2.client.FriendOfFriend.full_name)
@@ -3097,7 +3097,7 @@ inline void FriendOfFriend::set_full_name(const ::google::protobuf::string& valu
 inline void FriendOfFriend::set_full_name(const char* value) {
   set_has_full_name();
   if (full_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    full_name_ = ::google::protobuf::internal::NewString();
+    full_name_ = new ::google::protobuf::string;
   }
   full_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.friends.v2.client.FriendOfFriend.full_name)
@@ -3105,7 +3105,7 @@ inline void FriendOfFriend::set_full_name(const char* value) {
 inline void FriendOfFriend::set_full_name(const char* value, size_t size) {
   set_has_full_name();
   if (full_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    full_name_ = ::google::protobuf::internal::NewString();
+    full_name_ = new ::google::protobuf::string;
   }
   full_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.friends.v2.client.FriendOfFriend.full_name)
@@ -3113,7 +3113,7 @@ inline void FriendOfFriend::set_full_name(const char* value, size_t size) {
 inline ::google::protobuf::string* FriendOfFriend::mutable_full_name() {
   set_has_full_name();
   if (full_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    full_name_ = ::google::protobuf::internal::NewString();
+    full_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.friends.v2.client.FriendOfFriend.full_name)
   return full_name_;
@@ -3165,7 +3165,7 @@ inline const ::google::protobuf::string& FriendOfFriend::battle_tag() const {
 inline void FriendOfFriend::set_battle_tag(const ::google::protobuf::string& value) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.friends.v2.client.FriendOfFriend.battle_tag)
@@ -3173,7 +3173,7 @@ inline void FriendOfFriend::set_battle_tag(const ::google::protobuf::string& val
 inline void FriendOfFriend::set_battle_tag(const char* value) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.friends.v2.client.FriendOfFriend.battle_tag)
@@ -3181,7 +3181,7 @@ inline void FriendOfFriend::set_battle_tag(const char* value) {
 inline void FriendOfFriend::set_battle_tag(const char* value, size_t size) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.friends.v2.client.FriendOfFriend.battle_tag)
@@ -3189,7 +3189,7 @@ inline void FriendOfFriend::set_battle_tag(const char* value, size_t size) {
 inline ::google::protobuf::string* FriendOfFriend::mutable_battle_tag() {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.friends.v2.client.FriendOfFriend.battle_tag)
   return battle_tag_;

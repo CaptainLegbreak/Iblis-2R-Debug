@@ -1347,7 +1347,7 @@ inline const ::google::protobuf::string& CreateOptions::mac_address() const {
 inline void CreateOptions::set_mac_address(const ::google::protobuf::string& value) {
   set_has_mac_address();
   if (mac_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    mac_address_ = ::google::protobuf::internal::NewString();
+    mac_address_ = new ::google::protobuf::string;
   }
   mac_address_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.session.v2.client.CreateOptions.mac_address)
@@ -1355,7 +1355,7 @@ inline void CreateOptions::set_mac_address(const ::google::protobuf::string& val
 inline void CreateOptions::set_mac_address(const char* value) {
   set_has_mac_address();
   if (mac_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    mac_address_ = ::google::protobuf::internal::NewString();
+    mac_address_ = new ::google::protobuf::string;
   }
   mac_address_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.session.v2.client.CreateOptions.mac_address)
@@ -1363,7 +1363,7 @@ inline void CreateOptions::set_mac_address(const char* value) {
 inline void CreateOptions::set_mac_address(const char* value, size_t size) {
   set_has_mac_address();
   if (mac_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    mac_address_ = ::google::protobuf::internal::NewString();
+    mac_address_ = new ::google::protobuf::string;
   }
   mac_address_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.session.v2.client.CreateOptions.mac_address)
@@ -1371,7 +1371,7 @@ inline void CreateOptions::set_mac_address(const char* value, size_t size) {
 inline ::google::protobuf::string* CreateOptions::mutable_mac_address() {
   set_has_mac_address();
   if (mac_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    mac_address_ = ::google::protobuf::internal::NewString();
+    mac_address_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v2.client.CreateOptions.mac_address)
   return mac_address_;
@@ -1479,7 +1479,7 @@ inline const ::google::protobuf::string& RestoreOptions::client_address() const 
 inline void RestoreOptions::set_client_address(const ::google::protobuf::string& value) {
   set_has_client_address();
   if (client_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_address_ = ::google::protobuf::internal::NewString();
+    client_address_ = new ::google::protobuf::string;
   }
   client_address_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.session.v2.client.RestoreOptions.client_address)
@@ -1487,7 +1487,7 @@ inline void RestoreOptions::set_client_address(const ::google::protobuf::string&
 inline void RestoreOptions::set_client_address(const char* value) {
   set_has_client_address();
   if (client_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_address_ = ::google::protobuf::internal::NewString();
+    client_address_ = new ::google::protobuf::string;
   }
   client_address_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.session.v2.client.RestoreOptions.client_address)
@@ -1495,7 +1495,7 @@ inline void RestoreOptions::set_client_address(const char* value) {
 inline void RestoreOptions::set_client_address(const char* value, size_t size) {
   set_has_client_address();
   if (client_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_address_ = ::google::protobuf::internal::NewString();
+    client_address_ = new ::google::protobuf::string;
   }
   client_address_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.session.v2.client.RestoreOptions.client_address)
@@ -1503,7 +1503,7 @@ inline void RestoreOptions::set_client_address(const char* value, size_t size) {
 inline ::google::protobuf::string* RestoreOptions::mutable_client_address() {
   set_has_client_address();
   if (client_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_address_ = ::google::protobuf::internal::NewString();
+    client_address_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v2.client.RestoreOptions.client_address)
   return client_address_;
@@ -1555,7 +1555,7 @@ inline const ::google::protobuf::string& RestoreOptions::mac_address() const {
 inline void RestoreOptions::set_mac_address(const ::google::protobuf::string& value) {
   set_has_mac_address();
   if (mac_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    mac_address_ = ::google::protobuf::internal::NewString();
+    mac_address_ = new ::google::protobuf::string;
   }
   mac_address_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.session.v2.client.RestoreOptions.mac_address)
@@ -1563,7 +1563,7 @@ inline void RestoreOptions::set_mac_address(const ::google::protobuf::string& va
 inline void RestoreOptions::set_mac_address(const char* value) {
   set_has_mac_address();
   if (mac_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    mac_address_ = ::google::protobuf::internal::NewString();
+    mac_address_ = new ::google::protobuf::string;
   }
   mac_address_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.session.v2.client.RestoreOptions.mac_address)
@@ -1571,7 +1571,7 @@ inline void RestoreOptions::set_mac_address(const char* value) {
 inline void RestoreOptions::set_mac_address(const char* value, size_t size) {
   set_has_mac_address();
   if (mac_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    mac_address_ = ::google::protobuf::internal::NewString();
+    mac_address_ = new ::google::protobuf::string;
   }
   mac_address_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.session.v2.client.RestoreOptions.mac_address)
@@ -1579,7 +1579,7 @@ inline void RestoreOptions::set_mac_address(const char* value, size_t size) {
 inline ::google::protobuf::string* RestoreOptions::mutable_mac_address() {
   set_has_mac_address();
   if (mac_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    mac_address_ = ::google::protobuf::internal::NewString();
+    mac_address_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v2.client.RestoreOptions.mac_address)
   return mac_address_;
@@ -1631,7 +1631,7 @@ inline const ::google::protobuf::string& RestoreOptions::platform() const {
 inline void RestoreOptions::set_platform(const ::google::protobuf::string& value) {
   set_has_platform();
   if (platform_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    platform_ = ::google::protobuf::internal::NewString();
+    platform_ = new ::google::protobuf::string;
   }
   platform_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.session.v2.client.RestoreOptions.platform)
@@ -1639,7 +1639,7 @@ inline void RestoreOptions::set_platform(const ::google::protobuf::string& value
 inline void RestoreOptions::set_platform(const char* value) {
   set_has_platform();
   if (platform_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    platform_ = ::google::protobuf::internal::NewString();
+    platform_ = new ::google::protobuf::string;
   }
   platform_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.session.v2.client.RestoreOptions.platform)
@@ -1647,7 +1647,7 @@ inline void RestoreOptions::set_platform(const char* value) {
 inline void RestoreOptions::set_platform(const char* value, size_t size) {
   set_has_platform();
   if (platform_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    platform_ = ::google::protobuf::internal::NewString();
+    platform_ = new ::google::protobuf::string;
   }
   platform_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.session.v2.client.RestoreOptions.platform)
@@ -1655,7 +1655,7 @@ inline void RestoreOptions::set_platform(const char* value, size_t size) {
 inline ::google::protobuf::string* RestoreOptions::mutable_platform() {
   set_has_platform();
   if (platform_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    platform_ = ::google::protobuf::internal::NewString();
+    platform_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v2.client.RestoreOptions.platform)
   return platform_;
@@ -1707,7 +1707,7 @@ inline const ::google::protobuf::string& RestoreOptions::locale() const {
 inline void RestoreOptions::set_locale(const ::google::protobuf::string& value) {
   set_has_locale();
   if (locale_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    locale_ = ::google::protobuf::internal::NewString();
+    locale_ = new ::google::protobuf::string;
   }
   locale_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.session.v2.client.RestoreOptions.locale)
@@ -1715,7 +1715,7 @@ inline void RestoreOptions::set_locale(const ::google::protobuf::string& value) 
 inline void RestoreOptions::set_locale(const char* value) {
   set_has_locale();
   if (locale_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    locale_ = ::google::protobuf::internal::NewString();
+    locale_ = new ::google::protobuf::string;
   }
   locale_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.session.v2.client.RestoreOptions.locale)
@@ -1723,7 +1723,7 @@ inline void RestoreOptions::set_locale(const char* value) {
 inline void RestoreOptions::set_locale(const char* value, size_t size) {
   set_has_locale();
   if (locale_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    locale_ = ::google::protobuf::internal::NewString();
+    locale_ = new ::google::protobuf::string;
   }
   locale_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.session.v2.client.RestoreOptions.locale)
@@ -1731,7 +1731,7 @@ inline void RestoreOptions::set_locale(const char* value, size_t size) {
 inline ::google::protobuf::string* RestoreOptions::mutable_locale() {
   set_has_locale();
   if (locale_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    locale_ = ::google::protobuf::internal::NewString();
+    locale_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v2.client.RestoreOptions.locale)
   return locale_;
@@ -1807,7 +1807,7 @@ inline const ::google::protobuf::string& RestoreOptions::user_agent() const {
 inline void RestoreOptions::set_user_agent(const ::google::protobuf::string& value) {
   set_has_user_agent();
   if (user_agent_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    user_agent_ = ::google::protobuf::internal::NewString();
+    user_agent_ = new ::google::protobuf::string;
   }
   user_agent_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.session.v2.client.RestoreOptions.user_agent)
@@ -1815,7 +1815,7 @@ inline void RestoreOptions::set_user_agent(const ::google::protobuf::string& val
 inline void RestoreOptions::set_user_agent(const char* value) {
   set_has_user_agent();
   if (user_agent_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    user_agent_ = ::google::protobuf::internal::NewString();
+    user_agent_ = new ::google::protobuf::string;
   }
   user_agent_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.session.v2.client.RestoreOptions.user_agent)
@@ -1823,7 +1823,7 @@ inline void RestoreOptions::set_user_agent(const char* value) {
 inline void RestoreOptions::set_user_agent(const char* value, size_t size) {
   set_has_user_agent();
   if (user_agent_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    user_agent_ = ::google::protobuf::internal::NewString();
+    user_agent_ = new ::google::protobuf::string;
   }
   user_agent_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.session.v2.client.RestoreOptions.user_agent)
@@ -1831,7 +1831,7 @@ inline void RestoreOptions::set_user_agent(const char* value, size_t size) {
 inline ::google::protobuf::string* RestoreOptions::mutable_user_agent() {
   set_has_user_agent();
   if (user_agent_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    user_agent_ = ::google::protobuf::internal::NewString();
+    user_agent_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v2.client.RestoreOptions.user_agent)
   return user_agent_;
@@ -1883,7 +1883,7 @@ inline const ::google::protobuf::string& RestoreOptions::auth_platform() const {
 inline void RestoreOptions::set_auth_platform(const ::google::protobuf::string& value) {
   set_has_auth_platform();
   if (auth_platform_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    auth_platform_ = ::google::protobuf::internal::NewString();
+    auth_platform_ = new ::google::protobuf::string;
   }
   auth_platform_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.session.v2.client.RestoreOptions.auth_platform)
@@ -1891,7 +1891,7 @@ inline void RestoreOptions::set_auth_platform(const ::google::protobuf::string& 
 inline void RestoreOptions::set_auth_platform(const char* value) {
   set_has_auth_platform();
   if (auth_platform_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    auth_platform_ = ::google::protobuf::internal::NewString();
+    auth_platform_ = new ::google::protobuf::string;
   }
   auth_platform_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.session.v2.client.RestoreOptions.auth_platform)
@@ -1899,7 +1899,7 @@ inline void RestoreOptions::set_auth_platform(const char* value) {
 inline void RestoreOptions::set_auth_platform(const char* value, size_t size) {
   set_has_auth_platform();
   if (auth_platform_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    auth_platform_ = ::google::protobuf::internal::NewString();
+    auth_platform_ = new ::google::protobuf::string;
   }
   auth_platform_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.session.v2.client.RestoreOptions.auth_platform)
@@ -1907,7 +1907,7 @@ inline void RestoreOptions::set_auth_platform(const char* value, size_t size) {
 inline ::google::protobuf::string* RestoreOptions::mutable_auth_platform() {
   set_has_auth_platform();
   if (auth_platform_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    auth_platform_ = ::google::protobuf::internal::NewString();
+    auth_platform_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v2.client.RestoreOptions.auth_platform)
   return auth_platform_;
@@ -2028,7 +2028,7 @@ inline const ::google::protobuf::string& SessionId::instance_id() const {
 inline void SessionId::set_instance_id(const ::google::protobuf::string& value) {
   set_has_instance_id();
   if (instance_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    instance_id_ = ::google::protobuf::internal::NewString();
+    instance_id_ = new ::google::protobuf::string;
   }
   instance_id_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.session.v2.client.SessionId.instance_id)
@@ -2036,7 +2036,7 @@ inline void SessionId::set_instance_id(const ::google::protobuf::string& value) 
 inline void SessionId::set_instance_id(const char* value) {
   set_has_instance_id();
   if (instance_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    instance_id_ = ::google::protobuf::internal::NewString();
+    instance_id_ = new ::google::protobuf::string;
   }
   instance_id_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.session.v2.client.SessionId.instance_id)
@@ -2044,7 +2044,7 @@ inline void SessionId::set_instance_id(const char* value) {
 inline void SessionId::set_instance_id(const char* value, size_t size) {
   set_has_instance_id();
   if (instance_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    instance_id_ = ::google::protobuf::internal::NewString();
+    instance_id_ = new ::google::protobuf::string;
   }
   instance_id_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.session.v2.client.SessionId.instance_id)
@@ -2052,7 +2052,7 @@ inline void SessionId::set_instance_id(const char* value, size_t size) {
 inline ::google::protobuf::string* SessionId::mutable_instance_id() {
   set_has_instance_id();
   if (instance_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    instance_id_ = ::google::protobuf::internal::NewString();
+    instance_id_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v2.client.SessionId.instance_id)
   return instance_id_;
@@ -2532,7 +2532,7 @@ inline void BenefactorId::set_uuid(const ::google::protobuf::string& value) {
   if (!has_uuid()) {
     clear_type();
     set_has_uuid();
-    type_.uuid_ = ::google::protobuf::internal::NewString();
+    type_.uuid_ = new ::google::protobuf::string;
   }
   type_.uuid_->assign(value);
 }
@@ -2540,7 +2540,7 @@ inline void BenefactorId::set_uuid(const char* value) {
   if (!has_uuid()) {
     clear_type();
     set_has_uuid();
-    type_.uuid_ = ::google::protobuf::internal::NewString();
+    type_.uuid_ = new ::google::protobuf::string;
   }
   type_.uuid_->assign(value);
 }
@@ -2548,7 +2548,7 @@ inline void BenefactorId::set_uuid(const char* value, size_t size) {
   if (!has_uuid()) {
     clear_type();
     set_has_uuid();
-    type_.uuid_ = ::google::protobuf::internal::NewString();
+    type_.uuid_ = new ::google::protobuf::string;
   }
   type_.uuid_->assign(
       reinterpret_cast<const char*>(value), size);
@@ -2557,7 +2557,7 @@ inline ::google::protobuf::string* BenefactorId::mutable_uuid() {
   if (!has_uuid()) {
     clear_type();
     set_has_uuid();
-    type_.uuid_ = ::google::protobuf::internal::NewString();
+    type_.uuid_ = new ::google::protobuf::string;
   }
   return type_.uuid_;
 }
@@ -2837,7 +2837,7 @@ inline const ::google::protobuf::string& SessionKey::key() const {
 inline void SessionKey::set_key(const ::google::protobuf::string& value) {
   set_has_key();
   if (key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    key_ = ::google::protobuf::internal::NewString();
+    key_ = new ::google::protobuf::string;
   }
   key_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.session.v2.client.SessionKey.key)
@@ -2845,7 +2845,7 @@ inline void SessionKey::set_key(const ::google::protobuf::string& value) {
 inline void SessionKey::set_key(const char* value) {
   set_has_key();
   if (key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    key_ = ::google::protobuf::internal::NewString();
+    key_ = new ::google::protobuf::string;
   }
   key_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.session.v2.client.SessionKey.key)
@@ -2853,7 +2853,7 @@ inline void SessionKey::set_key(const char* value) {
 inline void SessionKey::set_key(const void* value, size_t size) {
   set_has_key();
   if (key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    key_ = ::google::protobuf::internal::NewString();
+    key_ = new ::google::protobuf::string;
   }
   key_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.session.v2.client.SessionKey.key)
@@ -2861,7 +2861,7 @@ inline void SessionKey::set_key(const void* value, size_t size) {
 inline ::google::protobuf::string* SessionKey::mutable_key() {
   set_has_key();
   if (key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    key_ = ::google::protobuf::internal::NewString();
+    key_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v2.client.SessionKey.key)
   return key_;

@@ -1278,7 +1278,7 @@ inline const ::google::protobuf::string& BGSFieldOptions::realized_enum() const 
 inline void BGSFieldOptions::set_realized_enum(const ::google::protobuf::string& value) {
   set_has_realized_enum();
   if (realized_enum_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    realized_enum_ = ::google::protobuf::internal::NewString();
+    realized_enum_ = new ::google::protobuf::string;
   }
   realized_enum_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.BGSFieldOptions.realized_enum)
@@ -1286,7 +1286,7 @@ inline void BGSFieldOptions::set_realized_enum(const ::google::protobuf::string&
 inline void BGSFieldOptions::set_realized_enum(const char* value) {
   set_has_realized_enum();
   if (realized_enum_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    realized_enum_ = ::google::protobuf::internal::NewString();
+    realized_enum_ = new ::google::protobuf::string;
   }
   realized_enum_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.BGSFieldOptions.realized_enum)
@@ -1294,7 +1294,7 @@ inline void BGSFieldOptions::set_realized_enum(const char* value) {
 inline void BGSFieldOptions::set_realized_enum(const char* value, size_t size) {
   set_has_realized_enum();
   if (realized_enum_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    realized_enum_ = ::google::protobuf::internal::NewString();
+    realized_enum_ = new ::google::protobuf::string;
   }
   realized_enum_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.BGSFieldOptions.realized_enum)
@@ -1302,7 +1302,7 @@ inline void BGSFieldOptions::set_realized_enum(const char* value, size_t size) {
 inline ::google::protobuf::string* BGSFieldOptions::mutable_realized_enum() {
   set_has_realized_enum();
   if (realized_enum_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    realized_enum_ = ::google::protobuf::internal::NewString();
+    realized_enum_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.BGSFieldOptions.realized_enum)
   return realized_enum_;

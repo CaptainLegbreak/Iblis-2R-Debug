@@ -3385,7 +3385,7 @@ inline const ::google::protobuf::string& GetSignedAccountStateResponse::token() 
 inline void GetSignedAccountStateResponse::set_token(const ::google::protobuf::string& value) {
   set_has_token();
   if (token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    token_ = ::google::protobuf::internal::NewString();
+    token_ = new ::google::protobuf::string;
   }
   token_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.GetSignedAccountStateResponse.token)
@@ -3393,7 +3393,7 @@ inline void GetSignedAccountStateResponse::set_token(const ::google::protobuf::s
 inline void GetSignedAccountStateResponse::set_token(const char* value) {
   set_has_token();
   if (token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    token_ = ::google::protobuf::internal::NewString();
+    token_ = new ::google::protobuf::string;
   }
   token_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.GetSignedAccountStateResponse.token)
@@ -3401,7 +3401,7 @@ inline void GetSignedAccountStateResponse::set_token(const char* value) {
 inline void GetSignedAccountStateResponse::set_token(const char* value, size_t size) {
   set_has_token();
   if (token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    token_ = ::google::protobuf::internal::NewString();
+    token_ = new ::google::protobuf::string;
   }
   token_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.GetSignedAccountStateResponse.token)
@@ -3409,7 +3409,7 @@ inline void GetSignedAccountStateResponse::set_token(const char* value, size_t s
 inline ::google::protobuf::string* GetSignedAccountStateResponse::mutable_token() {
   set_has_token();
   if (token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    token_ = ::google::protobuf::internal::NewString();
+    token_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GetSignedAccountStateResponse.token)
   return token_;
@@ -4106,7 +4106,7 @@ inline const ::google::protobuf::string& GetGameTimeRemainingInfoRequest::benefa
 inline void GetGameTimeRemainingInfoRequest::set_benefactor_id(const ::google::protobuf::string& value) {
   set_has_benefactor_id();
   if (benefactor_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    benefactor_id_ = ::google::protobuf::internal::NewString();
+    benefactor_id_ = new ::google::protobuf::string;
   }
   benefactor_id_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.GetGameTimeRemainingInfoRequest.benefactor_id)
@@ -4114,7 +4114,7 @@ inline void GetGameTimeRemainingInfoRequest::set_benefactor_id(const ::google::p
 inline void GetGameTimeRemainingInfoRequest::set_benefactor_id(const char* value) {
   set_has_benefactor_id();
   if (benefactor_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    benefactor_id_ = ::google::protobuf::internal::NewString();
+    benefactor_id_ = new ::google::protobuf::string;
   }
   benefactor_id_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.GetGameTimeRemainingInfoRequest.benefactor_id)
@@ -4122,7 +4122,7 @@ inline void GetGameTimeRemainingInfoRequest::set_benefactor_id(const char* value
 inline void GetGameTimeRemainingInfoRequest::set_benefactor_id(const char* value, size_t size) {
   set_has_benefactor_id();
   if (benefactor_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    benefactor_id_ = ::google::protobuf::internal::NewString();
+    benefactor_id_ = new ::google::protobuf::string;
   }
   benefactor_id_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.GetGameTimeRemainingInfoRequest.benefactor_id)
@@ -4130,7 +4130,7 @@ inline void GetGameTimeRemainingInfoRequest::set_benefactor_id(const char* value
 inline ::google::protobuf::string* GetGameTimeRemainingInfoRequest::mutable_benefactor_id() {
   set_has_benefactor_id();
   if (benefactor_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    benefactor_id_ = ::google::protobuf::internal::NewString();
+    benefactor_id_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GetGameTimeRemainingInfoRequest.benefactor_id)
   return benefactor_id_;

@@ -197,7 +197,7 @@ inline const ::google::protobuf::string& CpuDetails::vendor() const {
 inline void CpuDetails::set_vendor(const ::google::protobuf::string& value) {
   set_has_vendor();
   if (vendor_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    vendor_ = ::google::protobuf::internal::NewString();
+    vendor_ = new ::google::protobuf::string;
   }
   vendor_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.CpuDetails.vendor)
@@ -205,7 +205,7 @@ inline void CpuDetails::set_vendor(const ::google::protobuf::string& value) {
 inline void CpuDetails::set_vendor(const char* value) {
   set_has_vendor();
   if (vendor_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    vendor_ = ::google::protobuf::internal::NewString();
+    vendor_ = new ::google::protobuf::string;
   }
   vendor_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.CpuDetails.vendor)
@@ -213,7 +213,7 @@ inline void CpuDetails::set_vendor(const char* value) {
 inline void CpuDetails::set_vendor(const char* value, size_t size) {
   set_has_vendor();
   if (vendor_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    vendor_ = ::google::protobuf::internal::NewString();
+    vendor_ = new ::google::protobuf::string;
   }
   vendor_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.CpuDetails.vendor)
@@ -221,7 +221,7 @@ inline void CpuDetails::set_vendor(const char* value, size_t size) {
 inline ::google::protobuf::string* CpuDetails::mutable_vendor() {
   set_has_vendor();
   if (vendor_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    vendor_ = ::google::protobuf::internal::NewString();
+    vendor_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.CpuDetails.vendor)
   return vendor_;
@@ -273,7 +273,7 @@ inline const ::google::protobuf::string& CpuDetails::brand() const {
 inline void CpuDetails::set_brand(const ::google::protobuf::string& value) {
   set_has_brand();
   if (brand_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    brand_ = ::google::protobuf::internal::NewString();
+    brand_ = new ::google::protobuf::string;
   }
   brand_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.CpuDetails.brand)
@@ -281,7 +281,7 @@ inline void CpuDetails::set_brand(const ::google::protobuf::string& value) {
 inline void CpuDetails::set_brand(const char* value) {
   set_has_brand();
   if (brand_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    brand_ = ::google::protobuf::internal::NewString();
+    brand_ = new ::google::protobuf::string;
   }
   brand_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.CpuDetails.brand)
@@ -289,7 +289,7 @@ inline void CpuDetails::set_brand(const char* value) {
 inline void CpuDetails::set_brand(const char* value, size_t size) {
   set_has_brand();
   if (brand_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    brand_ = ::google::protobuf::internal::NewString();
+    brand_ = new ::google::protobuf::string;
   }
   brand_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.CpuDetails.brand)
@@ -297,7 +297,7 @@ inline void CpuDetails::set_brand(const char* value, size_t size) {
 inline ::google::protobuf::string* CpuDetails::mutable_brand() {
   set_has_brand();
   if (brand_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    brand_ = ::google::protobuf::internal::NewString();
+    brand_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.CpuDetails.brand)
   return brand_;

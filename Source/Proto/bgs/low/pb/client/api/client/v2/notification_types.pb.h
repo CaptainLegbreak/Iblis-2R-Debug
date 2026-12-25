@@ -621,7 +621,7 @@ inline const ::google::protobuf::string& SendNotificationOptions::type() const {
 inline void SendNotificationOptions::set_type(const ::google::protobuf::string& value) {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   type_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.notification.v2.client.SendNotificationOptions.type)
@@ -629,7 +629,7 @@ inline void SendNotificationOptions::set_type(const ::google::protobuf::string& 
 inline void SendNotificationOptions::set_type(const char* value) {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   type_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.notification.v2.client.SendNotificationOptions.type)
@@ -637,7 +637,7 @@ inline void SendNotificationOptions::set_type(const char* value) {
 inline void SendNotificationOptions::set_type(const char* value, size_t size) {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   type_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.notification.v2.client.SendNotificationOptions.type)
@@ -645,7 +645,7 @@ inline void SendNotificationOptions::set_type(const char* value, size_t size) {
 inline ::google::protobuf::string* SendNotificationOptions::mutable_type() {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v2.client.SendNotificationOptions.type)
   return type_;
@@ -798,7 +798,7 @@ inline const ::google::protobuf::string& Notification::type() const {
 inline void Notification::set_type(const ::google::protobuf::string& value) {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   type_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.notification.v2.client.Notification.type)
@@ -806,7 +806,7 @@ inline void Notification::set_type(const ::google::protobuf::string& value) {
 inline void Notification::set_type(const char* value) {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   type_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.notification.v2.client.Notification.type)
@@ -814,7 +814,7 @@ inline void Notification::set_type(const char* value) {
 inline void Notification::set_type(const char* value, size_t size) {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   type_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.notification.v2.client.Notification.type)
@@ -822,7 +822,7 @@ inline void Notification::set_type(const char* value, size_t size) {
 inline ::google::protobuf::string* Notification::mutable_type() {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v2.client.Notification.type)
   return type_;

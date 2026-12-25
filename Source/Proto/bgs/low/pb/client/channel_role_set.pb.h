@@ -1041,7 +1041,7 @@ inline const ::google::protobuf::string& ChannelRoleSet::name() const {
 inline void ChannelRoleSet::set_name(const ::google::protobuf::string& value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.channel.ChannelRoleSet.name)
@@ -1049,7 +1049,7 @@ inline void ChannelRoleSet::set_name(const ::google::protobuf::string& value) {
 inline void ChannelRoleSet::set_name(const char* value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.channel.ChannelRoleSet.name)
@@ -1057,7 +1057,7 @@ inline void ChannelRoleSet::set_name(const char* value) {
 inline void ChannelRoleSet::set_name(const char* value, size_t size) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.channel.ChannelRoleSet.name)
@@ -1065,7 +1065,7 @@ inline void ChannelRoleSet::set_name(const char* value, size_t size) {
 inline ::google::protobuf::string* ChannelRoleSet::mutable_name() {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.ChannelRoleSet.name)
   return name_;

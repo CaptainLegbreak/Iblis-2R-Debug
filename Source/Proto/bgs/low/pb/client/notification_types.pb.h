@@ -598,7 +598,7 @@ inline const ::google::protobuf::string& Target::type() const {
 inline void Target::set_type(const ::google::protobuf::string& value) {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   type_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.notification.v1.Target.type)
@@ -606,7 +606,7 @@ inline void Target::set_type(const ::google::protobuf::string& value) {
 inline void Target::set_type(const char* value) {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   type_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.notification.v1.Target.type)
@@ -614,7 +614,7 @@ inline void Target::set_type(const char* value) {
 inline void Target::set_type(const char* value, size_t size) {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   type_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.notification.v1.Target.type)
@@ -622,7 +622,7 @@ inline void Target::set_type(const char* value, size_t size) {
 inline ::google::protobuf::string* Target::mutable_type() {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v1.Target.type)
   return type_;
@@ -951,7 +951,7 @@ inline const ::google::protobuf::string& Notification::type() const {
 inline void Notification::set_type(const ::google::protobuf::string& value) {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   type_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.notification.v1.Notification.type)
@@ -959,7 +959,7 @@ inline void Notification::set_type(const ::google::protobuf::string& value) {
 inline void Notification::set_type(const char* value) {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   type_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.notification.v1.Notification.type)
@@ -967,7 +967,7 @@ inline void Notification::set_type(const char* value) {
 inline void Notification::set_type(const char* value, size_t size) {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   type_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.notification.v1.Notification.type)
@@ -975,7 +975,7 @@ inline void Notification::set_type(const char* value, size_t size) {
 inline ::google::protobuf::string* Notification::mutable_type() {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v1.Notification.type)
   return type_;
@@ -1143,7 +1143,7 @@ inline const ::google::protobuf::string& Notification::sender_battle_tag() const
 inline void Notification::set_sender_battle_tag(const ::google::protobuf::string& value) {
   set_has_sender_battle_tag();
   if (sender_battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    sender_battle_tag_ = ::google::protobuf::internal::NewString();
+    sender_battle_tag_ = new ::google::protobuf::string;
   }
   sender_battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.notification.v1.Notification.sender_battle_tag)
@@ -1151,7 +1151,7 @@ inline void Notification::set_sender_battle_tag(const ::google::protobuf::string
 inline void Notification::set_sender_battle_tag(const char* value) {
   set_has_sender_battle_tag();
   if (sender_battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    sender_battle_tag_ = ::google::protobuf::internal::NewString();
+    sender_battle_tag_ = new ::google::protobuf::string;
   }
   sender_battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.notification.v1.Notification.sender_battle_tag)
@@ -1159,7 +1159,7 @@ inline void Notification::set_sender_battle_tag(const char* value) {
 inline void Notification::set_sender_battle_tag(const char* value, size_t size) {
   set_has_sender_battle_tag();
   if (sender_battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    sender_battle_tag_ = ::google::protobuf::internal::NewString();
+    sender_battle_tag_ = new ::google::protobuf::string;
   }
   sender_battle_tag_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.notification.v1.Notification.sender_battle_tag)
@@ -1167,7 +1167,7 @@ inline void Notification::set_sender_battle_tag(const char* value, size_t size) 
 inline ::google::protobuf::string* Notification::mutable_sender_battle_tag() {
   set_has_sender_battle_tag();
   if (sender_battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    sender_battle_tag_ = ::google::protobuf::internal::NewString();
+    sender_battle_tag_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v1.Notification.sender_battle_tag)
   return sender_battle_tag_;
@@ -1219,7 +1219,7 @@ inline const ::google::protobuf::string& Notification::target_battle_tag() const
 inline void Notification::set_target_battle_tag(const ::google::protobuf::string& value) {
   set_has_target_battle_tag();
   if (target_battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    target_battle_tag_ = ::google::protobuf::internal::NewString();
+    target_battle_tag_ = new ::google::protobuf::string;
   }
   target_battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.notification.v1.Notification.target_battle_tag)
@@ -1227,7 +1227,7 @@ inline void Notification::set_target_battle_tag(const ::google::protobuf::string
 inline void Notification::set_target_battle_tag(const char* value) {
   set_has_target_battle_tag();
   if (target_battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    target_battle_tag_ = ::google::protobuf::internal::NewString();
+    target_battle_tag_ = new ::google::protobuf::string;
   }
   target_battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.notification.v1.Notification.target_battle_tag)
@@ -1235,7 +1235,7 @@ inline void Notification::set_target_battle_tag(const char* value) {
 inline void Notification::set_target_battle_tag(const char* value, size_t size) {
   set_has_target_battle_tag();
   if (target_battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    target_battle_tag_ = ::google::protobuf::internal::NewString();
+    target_battle_tag_ = new ::google::protobuf::string;
   }
   target_battle_tag_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.notification.v1.Notification.target_battle_tag)
@@ -1243,7 +1243,7 @@ inline void Notification::set_target_battle_tag(const char* value, size_t size) 
 inline ::google::protobuf::string* Notification::mutable_target_battle_tag() {
   set_has_target_battle_tag();
   if (target_battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    target_battle_tag_ = ::google::protobuf::internal::NewString();
+    target_battle_tag_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v1.Notification.target_battle_tag)
   return target_battle_tag_;

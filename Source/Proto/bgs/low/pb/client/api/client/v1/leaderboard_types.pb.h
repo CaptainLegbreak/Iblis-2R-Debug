@@ -349,7 +349,7 @@ inline const ::google::protobuf::string& Score::type() const {
 inline void Score::set_type(const ::google::protobuf::string& value) {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   type_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.leaderboard.v1.client.Score.type)
@@ -357,7 +357,7 @@ inline void Score::set_type(const ::google::protobuf::string& value) {
 inline void Score::set_type(const char* value) {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   type_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.leaderboard.v1.client.Score.type)
@@ -365,7 +365,7 @@ inline void Score::set_type(const char* value) {
 inline void Score::set_type(const char* value, size_t size) {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   type_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.leaderboard.v1.client.Score.type)
@@ -373,7 +373,7 @@ inline void Score::set_type(const char* value, size_t size) {
 inline ::google::protobuf::string* Score::mutable_type() {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.leaderboard.v1.client.Score.type)
   return type_;
@@ -496,7 +496,7 @@ inline const ::google::protobuf::string& Rank::leaderboard_id() const {
 inline void Rank::set_leaderboard_id(const ::google::protobuf::string& value) {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   leaderboard_id_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.leaderboard.v1.client.Rank.leaderboard_id)
@@ -504,7 +504,7 @@ inline void Rank::set_leaderboard_id(const ::google::protobuf::string& value) {
 inline void Rank::set_leaderboard_id(const char* value) {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   leaderboard_id_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.leaderboard.v1.client.Rank.leaderboard_id)
@@ -512,7 +512,7 @@ inline void Rank::set_leaderboard_id(const char* value) {
 inline void Rank::set_leaderboard_id(const char* value, size_t size) {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   leaderboard_id_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.leaderboard.v1.client.Rank.leaderboard_id)
@@ -520,7 +520,7 @@ inline void Rank::set_leaderboard_id(const char* value, size_t size) {
 inline ::google::protobuf::string* Rank::mutable_leaderboard_id() {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.leaderboard.v1.client.Rank.leaderboard_id)
   return leaderboard_id_;
@@ -572,7 +572,7 @@ inline const ::google::protobuf::string& Rank::entity_id() const {
 inline void Rank::set_entity_id(const ::google::protobuf::string& value) {
   set_has_entity_id();
   if (entity_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    entity_id_ = ::google::protobuf::internal::NewString();
+    entity_id_ = new ::google::protobuf::string;
   }
   entity_id_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.leaderboard.v1.client.Rank.entity_id)
@@ -580,7 +580,7 @@ inline void Rank::set_entity_id(const ::google::protobuf::string& value) {
 inline void Rank::set_entity_id(const char* value) {
   set_has_entity_id();
   if (entity_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    entity_id_ = ::google::protobuf::internal::NewString();
+    entity_id_ = new ::google::protobuf::string;
   }
   entity_id_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.leaderboard.v1.client.Rank.entity_id)
@@ -588,7 +588,7 @@ inline void Rank::set_entity_id(const char* value) {
 inline void Rank::set_entity_id(const char* value, size_t size) {
   set_has_entity_id();
   if (entity_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    entity_id_ = ::google::protobuf::internal::NewString();
+    entity_id_ = new ::google::protobuf::string;
   }
   entity_id_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.leaderboard.v1.client.Rank.entity_id)
@@ -596,7 +596,7 @@ inline void Rank::set_entity_id(const char* value, size_t size) {
 inline ::google::protobuf::string* Rank::mutable_entity_id() {
   set_has_entity_id();
   if (entity_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    entity_id_ = ::google::protobuf::internal::NewString();
+    entity_id_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.leaderboard.v1.client.Rank.entity_id)
   return entity_id_;
@@ -648,7 +648,7 @@ inline const ::google::protobuf::string& Rank::battle_tag() const {
 inline void Rank::set_battle_tag(const ::google::protobuf::string& value) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.leaderboard.v1.client.Rank.battle_tag)
@@ -656,7 +656,7 @@ inline void Rank::set_battle_tag(const ::google::protobuf::string& value) {
 inline void Rank::set_battle_tag(const char* value) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.leaderboard.v1.client.Rank.battle_tag)
@@ -664,7 +664,7 @@ inline void Rank::set_battle_tag(const char* value) {
 inline void Rank::set_battle_tag(const char* value, size_t size) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.leaderboard.v1.client.Rank.battle_tag)
@@ -672,7 +672,7 @@ inline void Rank::set_battle_tag(const char* value, size_t size) {
 inline ::google::protobuf::string* Rank::mutable_battle_tag() {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.leaderboard.v1.client.Rank.battle_tag)
   return battle_tag_;
@@ -815,7 +815,7 @@ inline const ::google::protobuf::string& Rank::payload() const {
 inline void Rank::set_payload(const ::google::protobuf::string& value) {
   set_has_payload();
   if (payload_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_ = ::google::protobuf::internal::NewString();
+    payload_ = new ::google::protobuf::string;
   }
   payload_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.leaderboard.v1.client.Rank.payload)
@@ -823,7 +823,7 @@ inline void Rank::set_payload(const ::google::protobuf::string& value) {
 inline void Rank::set_payload(const char* value) {
   set_has_payload();
   if (payload_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_ = ::google::protobuf::internal::NewString();
+    payload_ = new ::google::protobuf::string;
   }
   payload_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.leaderboard.v1.client.Rank.payload)
@@ -831,7 +831,7 @@ inline void Rank::set_payload(const char* value) {
 inline void Rank::set_payload(const void* value, size_t size) {
   set_has_payload();
   if (payload_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_ = ::google::protobuf::internal::NewString();
+    payload_ = new ::google::protobuf::string;
   }
   payload_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.leaderboard.v1.client.Rank.payload)
@@ -839,7 +839,7 @@ inline void Rank::set_payload(const void* value, size_t size) {
 inline ::google::protobuf::string* Rank::mutable_payload() {
   set_has_payload();
   if (payload_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_ = ::google::protobuf::internal::NewString();
+    payload_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.leaderboard.v1.client.Rank.payload)
   return payload_;

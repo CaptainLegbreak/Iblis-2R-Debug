@@ -305,7 +305,7 @@ inline const ::google::protobuf::string& ChangedInputMethod_InputMethodUsage::ne
 inline void ChangedInputMethod_InputMethodUsage::set_new_input_method(const ::google::protobuf::string& value) {
   set_has_new_input_method();
   if (new_input_method_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    new_input_method_ = ::google::protobuf::internal::NewString();
+    new_input_method_ = new ::google::protobuf::string;
   }
   new_input_method_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.ChangedInputMethod.InputMethodUsage.new_input_method)
@@ -313,7 +313,7 @@ inline void ChangedInputMethod_InputMethodUsage::set_new_input_method(const ::go
 inline void ChangedInputMethod_InputMethodUsage::set_new_input_method(const char* value) {
   set_has_new_input_method();
   if (new_input_method_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    new_input_method_ = ::google::protobuf::internal::NewString();
+    new_input_method_ = new ::google::protobuf::string;
   }
   new_input_method_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.ChangedInputMethod.InputMethodUsage.new_input_method)
@@ -321,7 +321,7 @@ inline void ChangedInputMethod_InputMethodUsage::set_new_input_method(const char
 inline void ChangedInputMethod_InputMethodUsage::set_new_input_method(const char* value, size_t size) {
   set_has_new_input_method();
   if (new_input_method_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    new_input_method_ = ::google::protobuf::internal::NewString();
+    new_input_method_ = new ::google::protobuf::string;
   }
   new_input_method_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.ChangedInputMethod.InputMethodUsage.new_input_method)
@@ -329,7 +329,7 @@ inline void ChangedInputMethod_InputMethodUsage::set_new_input_method(const char
 inline ::google::protobuf::string* ChangedInputMethod_InputMethodUsage::mutable_new_input_method() {
   set_has_new_input_method();
   if (new_input_method_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    new_input_method_ = ::google::protobuf::internal::NewString();
+    new_input_method_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.ChangedInputMethod.InputMethodUsage.new_input_method)
   return new_input_method_;
@@ -381,7 +381,7 @@ inline const ::google::protobuf::string& ChangedInputMethod_InputMethodUsage::pr
 inline void ChangedInputMethod_InputMethodUsage::set_previous_input_method(const ::google::protobuf::string& value) {
   set_has_previous_input_method();
   if (previous_input_method_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    previous_input_method_ = ::google::protobuf::internal::NewString();
+    previous_input_method_ = new ::google::protobuf::string;
   }
   previous_input_method_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.ChangedInputMethod.InputMethodUsage.previous_input_method)
@@ -389,7 +389,7 @@ inline void ChangedInputMethod_InputMethodUsage::set_previous_input_method(const
 inline void ChangedInputMethod_InputMethodUsage::set_previous_input_method(const char* value) {
   set_has_previous_input_method();
   if (previous_input_method_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    previous_input_method_ = ::google::protobuf::internal::NewString();
+    previous_input_method_ = new ::google::protobuf::string;
   }
   previous_input_method_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.ChangedInputMethod.InputMethodUsage.previous_input_method)
@@ -397,7 +397,7 @@ inline void ChangedInputMethod_InputMethodUsage::set_previous_input_method(const
 inline void ChangedInputMethod_InputMethodUsage::set_previous_input_method(const char* value, size_t size) {
   set_has_previous_input_method();
   if (previous_input_method_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    previous_input_method_ = ::google::protobuf::internal::NewString();
+    previous_input_method_ = new ::google::protobuf::string;
   }
   previous_input_method_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.ChangedInputMethod.InputMethodUsage.previous_input_method)
@@ -405,7 +405,7 @@ inline void ChangedInputMethod_InputMethodUsage::set_previous_input_method(const
 inline ::google::protobuf::string* ChangedInputMethod_InputMethodUsage::mutable_previous_input_method() {
   set_has_previous_input_method();
   if (previous_input_method_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    previous_input_method_ = ::google::protobuf::internal::NewString();
+    previous_input_method_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.ChangedInputMethod.InputMethodUsage.previous_input_method)
   return previous_input_method_;

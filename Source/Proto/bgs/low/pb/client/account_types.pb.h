@@ -1252,7 +1252,7 @@ class GameAccountFieldOptions : public ::google::protobuf::Message {
   void Clear();   // 0x0000000144B54140
   bool IsInitialized() const;   // 0x0000000144B541E0
 
-  int ByteSize() const;   // 0x0000000144B658C0
+  int ByteSize() const;   // 0x0000000144B541F0
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144B54300
   void SerializeWithCachedSizes(
@@ -4712,12 +4712,12 @@ class RestrictionStatus : public ::google::protobuf::Message {
   void Clear();   // 0x0000000144B6FDF0
   bool IsInitialized() const;   // 0x0000000144B6FE70
 
-  int ByteSize() const;   // 0x0000000144E59FB0
+  int ByteSize() const;   // 0x0000000144B6FE80
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144B6FF50
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144B700B0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144E5A290
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144B70160
   int GetCachedSize() const { return _cached_size_; }   // 0x0000000144B84BB0
   private:
   void SharedCtor();   // 0x0000000144B70220
@@ -5067,7 +5067,7 @@ inline const ::google::protobuf::string& AccountReference::email() const {
 inline void AccountReference::set_email(const ::google::protobuf::string& value) {
   set_has_email();
   if (email_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    email_ = ::google::protobuf::internal::NewString();
+    email_ = new ::google::protobuf::string;
   }
   email_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.AccountReference.email)
@@ -5075,7 +5075,7 @@ inline void AccountReference::set_email(const ::google::protobuf::string& value)
 inline void AccountReference::set_email(const char* value) {
   set_has_email();
   if (email_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    email_ = ::google::protobuf::internal::NewString();
+    email_ = new ::google::protobuf::string;
   }
   email_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.AccountReference.email)
@@ -5083,7 +5083,7 @@ inline void AccountReference::set_email(const char* value) {
 inline void AccountReference::set_email(const char* value, size_t size) {
   set_has_email();
   if (email_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    email_ = ::google::protobuf::internal::NewString();
+    email_ = new ::google::protobuf::string;
   }
   email_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.AccountReference.email)
@@ -5091,7 +5091,7 @@ inline void AccountReference::set_email(const char* value, size_t size) {
 inline ::google::protobuf::string* AccountReference::mutable_email() {
   set_has_email();
   if (email_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    email_ = ::google::protobuf::internal::NewString();
+    email_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountReference.email)
   return email_;
@@ -5186,7 +5186,7 @@ inline const ::google::protobuf::string& AccountReference::battle_tag() const {
 inline void AccountReference::set_battle_tag(const ::google::protobuf::string& value) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.AccountReference.battle_tag)
@@ -5194,7 +5194,7 @@ inline void AccountReference::set_battle_tag(const ::google::protobuf::string& v
 inline void AccountReference::set_battle_tag(const char* value) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.AccountReference.battle_tag)
@@ -5202,7 +5202,7 @@ inline void AccountReference::set_battle_tag(const char* value) {
 inline void AccountReference::set_battle_tag(const char* value, size_t size) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.AccountReference.battle_tag)
@@ -5210,7 +5210,7 @@ inline void AccountReference::set_battle_tag(const char* value, size_t size) {
 inline ::google::protobuf::string* AccountReference::mutable_battle_tag() {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountReference.battle_tag)
   return battle_tag_;
@@ -5262,7 +5262,7 @@ inline const ::google::protobuf::string& AccountReference::phone_number() const 
 inline void AccountReference::set_phone_number(const ::google::protobuf::string& value) {
   set_has_phone_number();
   if (phone_number_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    phone_number_ = ::google::protobuf::internal::NewString();
+    phone_number_ = new ::google::protobuf::string;
   }
   phone_number_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.AccountReference.phone_number)
@@ -5270,7 +5270,7 @@ inline void AccountReference::set_phone_number(const ::google::protobuf::string&
 inline void AccountReference::set_phone_number(const char* value) {
   set_has_phone_number();
   if (phone_number_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    phone_number_ = ::google::protobuf::internal::NewString();
+    phone_number_ = new ::google::protobuf::string;
   }
   phone_number_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.AccountReference.phone_number)
@@ -5278,7 +5278,7 @@ inline void AccountReference::set_phone_number(const char* value) {
 inline void AccountReference::set_phone_number(const char* value, size_t size) {
   set_has_phone_number();
   if (phone_number_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    phone_number_ = ::google::protobuf::internal::NewString();
+    phone_number_ = new ::google::protobuf::string;
   }
   phone_number_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.AccountReference.phone_number)
@@ -5286,7 +5286,7 @@ inline void AccountReference::set_phone_number(const char* value, size_t size) {
 inline ::google::protobuf::string* AccountReference::mutable_phone_number() {
   set_has_phone_number();
   if (phone_number_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    phone_number_ = ::google::protobuf::internal::NewString();
+    phone_number_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountReference.phone_number)
   return phone_number_;
@@ -6521,7 +6521,7 @@ inline const ::google::protobuf::string& AccountLevelInfo::country() const {
 inline void AccountLevelInfo::set_country(const ::google::protobuf::string& value) {
   set_has_country();
   if (country_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    country_ = ::google::protobuf::internal::NewString();
+    country_ = new ::google::protobuf::string;
   }
   country_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.AccountLevelInfo.country)
@@ -6529,7 +6529,7 @@ inline void AccountLevelInfo::set_country(const ::google::protobuf::string& valu
 inline void AccountLevelInfo::set_country(const char* value) {
   set_has_country();
   if (country_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    country_ = ::google::protobuf::internal::NewString();
+    country_ = new ::google::protobuf::string;
   }
   country_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.AccountLevelInfo.country)
@@ -6537,7 +6537,7 @@ inline void AccountLevelInfo::set_country(const char* value) {
 inline void AccountLevelInfo::set_country(const char* value, size_t size) {
   set_has_country();
   if (country_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    country_ = ::google::protobuf::internal::NewString();
+    country_ = new ::google::protobuf::string;
   }
   country_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.AccountLevelInfo.country)
@@ -6545,7 +6545,7 @@ inline void AccountLevelInfo::set_country(const char* value, size_t size) {
 inline ::google::protobuf::string* AccountLevelInfo::mutable_country() {
   set_has_country();
   if (country_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    country_ = ::google::protobuf::internal::NewString();
+    country_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountLevelInfo.country)
   return country_;
@@ -6621,7 +6621,7 @@ inline const ::google::protobuf::string& AccountLevelInfo::full_name() const {
 inline void AccountLevelInfo::set_full_name(const ::google::protobuf::string& value) {
   set_has_full_name();
   if (full_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    full_name_ = ::google::protobuf::internal::NewString();
+    full_name_ = new ::google::protobuf::string;
   }
   full_name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.AccountLevelInfo.full_name)
@@ -6629,7 +6629,7 @@ inline void AccountLevelInfo::set_full_name(const ::google::protobuf::string& va
 inline void AccountLevelInfo::set_full_name(const char* value) {
   set_has_full_name();
   if (full_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    full_name_ = ::google::protobuf::internal::NewString();
+    full_name_ = new ::google::protobuf::string;
   }
   full_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.AccountLevelInfo.full_name)
@@ -6637,7 +6637,7 @@ inline void AccountLevelInfo::set_full_name(const char* value) {
 inline void AccountLevelInfo::set_full_name(const char* value, size_t size) {
   set_has_full_name();
   if (full_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    full_name_ = ::google::protobuf::internal::NewString();
+    full_name_ = new ::google::protobuf::string;
   }
   full_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.AccountLevelInfo.full_name)
@@ -6645,7 +6645,7 @@ inline void AccountLevelInfo::set_full_name(const char* value, size_t size) {
 inline ::google::protobuf::string* AccountLevelInfo::mutable_full_name() {
   set_has_full_name();
   if (full_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    full_name_ = ::google::protobuf::internal::NewString();
+    full_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountLevelInfo.full_name)
   return full_name_;
@@ -6697,7 +6697,7 @@ inline const ::google::protobuf::string& AccountLevelInfo::battle_tag() const {
 inline void AccountLevelInfo::set_battle_tag(const ::google::protobuf::string& value) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.AccountLevelInfo.battle_tag)
@@ -6705,7 +6705,7 @@ inline void AccountLevelInfo::set_battle_tag(const ::google::protobuf::string& v
 inline void AccountLevelInfo::set_battle_tag(const char* value) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.AccountLevelInfo.battle_tag)
@@ -6713,7 +6713,7 @@ inline void AccountLevelInfo::set_battle_tag(const char* value) {
 inline void AccountLevelInfo::set_battle_tag(const char* value, size_t size) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.AccountLevelInfo.battle_tag)
@@ -6721,7 +6721,7 @@ inline void AccountLevelInfo::set_battle_tag(const char* value, size_t size) {
 inline ::google::protobuf::string* AccountLevelInfo::mutable_battle_tag() {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountLevelInfo.battle_tag)
   return battle_tag_;
@@ -6870,7 +6870,7 @@ inline const ::google::protobuf::string& AccountLevelInfo::email() const {
 inline void AccountLevelInfo::set_email(const ::google::protobuf::string& value) {
   set_has_email();
   if (email_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    email_ = ::google::protobuf::internal::NewString();
+    email_ = new ::google::protobuf::string;
   }
   email_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.AccountLevelInfo.email)
@@ -6878,7 +6878,7 @@ inline void AccountLevelInfo::set_email(const ::google::protobuf::string& value)
 inline void AccountLevelInfo::set_email(const char* value) {
   set_has_email();
   if (email_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    email_ = ::google::protobuf::internal::NewString();
+    email_ = new ::google::protobuf::string;
   }
   email_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.AccountLevelInfo.email)
@@ -6886,7 +6886,7 @@ inline void AccountLevelInfo::set_email(const char* value) {
 inline void AccountLevelInfo::set_email(const char* value, size_t size) {
   set_has_email();
   if (email_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    email_ = ::google::protobuf::internal::NewString();
+    email_ = new ::google::protobuf::string;
   }
   email_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.AccountLevelInfo.email)
@@ -6894,7 +6894,7 @@ inline void AccountLevelInfo::set_email(const char* value, size_t size) {
 inline ::google::protobuf::string* AccountLevelInfo::mutable_email() {
   set_has_email();
   if (email_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    email_ = ::google::protobuf::internal::NewString();
+    email_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountLevelInfo.email)
   return email_;
@@ -7042,7 +7042,7 @@ inline const ::google::protobuf::string& AccountLevelInfo::phone_number() const 
 inline void AccountLevelInfo::set_phone_number(const ::google::protobuf::string& value) {
   set_has_phone_number();
   if (phone_number_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    phone_number_ = ::google::protobuf::internal::NewString();
+    phone_number_ = new ::google::protobuf::string;
   }
   phone_number_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.AccountLevelInfo.phone_number)
@@ -7050,7 +7050,7 @@ inline void AccountLevelInfo::set_phone_number(const ::google::protobuf::string&
 inline void AccountLevelInfo::set_phone_number(const char* value) {
   set_has_phone_number();
   if (phone_number_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    phone_number_ = ::google::protobuf::internal::NewString();
+    phone_number_ = new ::google::protobuf::string;
   }
   phone_number_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.AccountLevelInfo.phone_number)
@@ -7058,7 +7058,7 @@ inline void AccountLevelInfo::set_phone_number(const char* value) {
 inline void AccountLevelInfo::set_phone_number(const char* value, size_t size) {
   set_has_phone_number();
   if (phone_number_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    phone_number_ = ::google::protobuf::internal::NewString();
+    phone_number_ = new ::google::protobuf::string;
   }
   phone_number_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.AccountLevelInfo.phone_number)
@@ -7066,7 +7066,7 @@ inline void AccountLevelInfo::set_phone_number(const char* value, size_t size) {
 inline ::google::protobuf::string* AccountLevelInfo::mutable_phone_number() {
   set_has_phone_number();
   if (phone_number_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    phone_number_ = ::google::protobuf::internal::NewString();
+    phone_number_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountLevelInfo.phone_number)
   return phone_number_;
@@ -7118,7 +7118,7 @@ inline const ::google::protobuf::string& AccountLevelInfo::birthdate() const {
 inline void AccountLevelInfo::set_birthdate(const ::google::protobuf::string& value) {
   set_has_birthdate();
   if (birthdate_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    birthdate_ = ::google::protobuf::internal::NewString();
+    birthdate_ = new ::google::protobuf::string;
   }
   birthdate_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.AccountLevelInfo.birthdate)
@@ -7126,7 +7126,7 @@ inline void AccountLevelInfo::set_birthdate(const ::google::protobuf::string& va
 inline void AccountLevelInfo::set_birthdate(const char* value) {
   set_has_birthdate();
   if (birthdate_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    birthdate_ = ::google::protobuf::internal::NewString();
+    birthdate_ = new ::google::protobuf::string;
   }
   birthdate_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.AccountLevelInfo.birthdate)
@@ -7134,7 +7134,7 @@ inline void AccountLevelInfo::set_birthdate(const char* value) {
 inline void AccountLevelInfo::set_birthdate(const char* value, size_t size) {
   set_has_birthdate();
   if (birthdate_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    birthdate_ = ::google::protobuf::internal::NewString();
+    birthdate_ = new ::google::protobuf::string;
   }
   birthdate_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.AccountLevelInfo.birthdate)
@@ -7142,7 +7142,7 @@ inline void AccountLevelInfo::set_birthdate(const char* value, size_t size) {
 inline ::google::protobuf::string* AccountLevelInfo::mutable_birthdate() {
   set_has_birthdate();
   if (birthdate_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    birthdate_ = ::google::protobuf::internal::NewString();
+    birthdate_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountLevelInfo.birthdate)
   return birthdate_;
@@ -7390,7 +7390,7 @@ inline const ::google::protobuf::string& ParentalControlInfo::timezone() const {
 inline void ParentalControlInfo::set_timezone(const ::google::protobuf::string& value) {
   set_has_timezone();
   if (timezone_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    timezone_ = ::google::protobuf::internal::NewString();
+    timezone_ = new ::google::protobuf::string;
   }
   timezone_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.ParentalControlInfo.timezone)
@@ -7398,7 +7398,7 @@ inline void ParentalControlInfo::set_timezone(const ::google::protobuf::string& 
 inline void ParentalControlInfo::set_timezone(const char* value) {
   set_has_timezone();
   if (timezone_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    timezone_ = ::google::protobuf::internal::NewString();
+    timezone_ = new ::google::protobuf::string;
   }
   timezone_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.ParentalControlInfo.timezone)
@@ -7406,7 +7406,7 @@ inline void ParentalControlInfo::set_timezone(const char* value) {
 inline void ParentalControlInfo::set_timezone(const char* value, size_t size) {
   set_has_timezone();
   if (timezone_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    timezone_ = ::google::protobuf::internal::NewString();
+    timezone_ = new ::google::protobuf::string;
   }
   timezone_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.ParentalControlInfo.timezone)
@@ -7414,7 +7414,7 @@ inline void ParentalControlInfo::set_timezone(const char* value, size_t size) {
 inline ::google::protobuf::string* ParentalControlInfo::mutable_timezone() {
   set_has_timezone();
   if (timezone_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    timezone_ = ::google::protobuf::internal::NewString();
+    timezone_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.ParentalControlInfo.timezone)
   return timezone_;
@@ -7674,7 +7674,7 @@ inline const ::google::protobuf::string& PlayScheduleRestriction::timezone() con
 inline void PlayScheduleRestriction::set_timezone(const ::google::protobuf::string& value) {
   set_has_timezone();
   if (timezone_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    timezone_ = ::google::protobuf::internal::NewString();
+    timezone_ = new ::google::protobuf::string;
   }
   timezone_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.PlayScheduleRestriction.timezone)
@@ -7682,7 +7682,7 @@ inline void PlayScheduleRestriction::set_timezone(const ::google::protobuf::stri
 inline void PlayScheduleRestriction::set_timezone(const char* value) {
   set_has_timezone();
   if (timezone_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    timezone_ = ::google::protobuf::internal::NewString();
+    timezone_ = new ::google::protobuf::string;
   }
   timezone_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.PlayScheduleRestriction.timezone)
@@ -7690,7 +7690,7 @@ inline void PlayScheduleRestriction::set_timezone(const char* value) {
 inline void PlayScheduleRestriction::set_timezone(const char* value, size_t size) {
   set_has_timezone();
   if (timezone_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    timezone_ = ::google::protobuf::internal::NewString();
+    timezone_ = new ::google::protobuf::string;
   }
   timezone_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.PlayScheduleRestriction.timezone)
@@ -7698,7 +7698,7 @@ inline void PlayScheduleRestriction::set_timezone(const char* value, size_t size
 inline ::google::protobuf::string* PlayScheduleRestriction::mutable_timezone() {
   set_has_timezone();
   if (timezone_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    timezone_ = ::google::protobuf::internal::NewString();
+    timezone_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.PlayScheduleRestriction.timezone)
   return timezone_;
@@ -7850,7 +7850,7 @@ inline const ::google::protobuf::string& GameLevelInfo::name() const {
 inline void GameLevelInfo::set_name(const ::google::protobuf::string& value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.GameLevelInfo.name)
@@ -7858,7 +7858,7 @@ inline void GameLevelInfo::set_name(const ::google::protobuf::string& value) {
 inline void GameLevelInfo::set_name(const char* value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.GameLevelInfo.name)
@@ -7866,7 +7866,7 @@ inline void GameLevelInfo::set_name(const char* value) {
 inline void GameLevelInfo::set_name(const char* value, size_t size) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.GameLevelInfo.name)
@@ -7874,7 +7874,7 @@ inline void GameLevelInfo::set_name(const char* value, size_t size) {
 inline ::google::protobuf::string* GameLevelInfo::mutable_name() {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GameLevelInfo.name)
   return name_;
@@ -8380,7 +8380,7 @@ inline const ::google::protobuf::string& RAFInfo::raf_info() const {
 inline void RAFInfo::set_raf_info(const ::google::protobuf::string& value) {
   set_has_raf_info();
   if (raf_info_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    raf_info_ = ::google::protobuf::internal::NewString();
+    raf_info_ = new ::google::protobuf::string;
   }
   raf_info_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.RAFInfo.raf_info)
@@ -8388,7 +8388,7 @@ inline void RAFInfo::set_raf_info(const ::google::protobuf::string& value) {
 inline void RAFInfo::set_raf_info(const char* value) {
   set_has_raf_info();
   if (raf_info_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    raf_info_ = ::google::protobuf::internal::NewString();
+    raf_info_ = new ::google::protobuf::string;
   }
   raf_info_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.RAFInfo.raf_info)
@@ -8396,7 +8396,7 @@ inline void RAFInfo::set_raf_info(const char* value) {
 inline void RAFInfo::set_raf_info(const void* value, size_t size) {
   set_has_raf_info();
   if (raf_info_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    raf_info_ = ::google::protobuf::internal::NewString();
+    raf_info_ = new ::google::protobuf::string;
   }
   raf_info_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.RAFInfo.raf_info)
@@ -8404,7 +8404,7 @@ inline void RAFInfo::set_raf_info(const void* value, size_t size) {
 inline ::google::protobuf::string* RAFInfo::mutable_raf_info() {
   set_has_raf_info();
   if (raf_info_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    raf_info_ = ::google::protobuf::internal::NewString();
+    raf_info_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.RAFInfo.raf_info)
   return raf_info_;
@@ -8765,7 +8765,7 @@ inline const ::google::protobuf::string& GameSessionLocation::ip_address() const
 inline void GameSessionLocation::set_ip_address(const ::google::protobuf::string& value) {
   set_has_ip_address();
   if (ip_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    ip_address_ = ::google::protobuf::internal::NewString();
+    ip_address_ = new ::google::protobuf::string;
   }
   ip_address_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.GameSessionLocation.ip_address)
@@ -8773,7 +8773,7 @@ inline void GameSessionLocation::set_ip_address(const ::google::protobuf::string
 inline void GameSessionLocation::set_ip_address(const char* value) {
   set_has_ip_address();
   if (ip_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    ip_address_ = ::google::protobuf::internal::NewString();
+    ip_address_ = new ::google::protobuf::string;
   }
   ip_address_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.GameSessionLocation.ip_address)
@@ -8781,7 +8781,7 @@ inline void GameSessionLocation::set_ip_address(const char* value) {
 inline void GameSessionLocation::set_ip_address(const char* value, size_t size) {
   set_has_ip_address();
   if (ip_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    ip_address_ = ::google::protobuf::internal::NewString();
+    ip_address_ = new ::google::protobuf::string;
   }
   ip_address_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.GameSessionLocation.ip_address)
@@ -8789,7 +8789,7 @@ inline void GameSessionLocation::set_ip_address(const char* value, size_t size) 
 inline ::google::protobuf::string* GameSessionLocation::mutable_ip_address() {
   set_has_ip_address();
   if (ip_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    ip_address_ = ::google::protobuf::internal::NewString();
+    ip_address_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GameSessionLocation.ip_address)
   return ip_address_;
@@ -8865,7 +8865,7 @@ inline const ::google::protobuf::string& GameSessionLocation::city() const {
 inline void GameSessionLocation::set_city(const ::google::protobuf::string& value) {
   set_has_city();
   if (city_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    city_ = ::google::protobuf::internal::NewString();
+    city_ = new ::google::protobuf::string;
   }
   city_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.GameSessionLocation.city)
@@ -8873,7 +8873,7 @@ inline void GameSessionLocation::set_city(const ::google::protobuf::string& valu
 inline void GameSessionLocation::set_city(const char* value) {
   set_has_city();
   if (city_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    city_ = ::google::protobuf::internal::NewString();
+    city_ = new ::google::protobuf::string;
   }
   city_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.GameSessionLocation.city)
@@ -8881,7 +8881,7 @@ inline void GameSessionLocation::set_city(const char* value) {
 inline void GameSessionLocation::set_city(const char* value, size_t size) {
   set_has_city();
   if (city_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    city_ = ::google::protobuf::internal::NewString();
+    city_ = new ::google::protobuf::string;
   }
   city_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.GameSessionLocation.city)
@@ -8889,7 +8889,7 @@ inline void GameSessionLocation::set_city(const char* value, size_t size) {
 inline ::google::protobuf::string* GameSessionLocation::mutable_city() {
   set_has_city();
   if (city_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    city_ = ::google::protobuf::internal::NewString();
+    city_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GameSessionLocation.city)
   return city_;
@@ -9858,7 +9858,7 @@ inline const ::google::protobuf::string& AuthorizedData::data() const {
 inline void AuthorizedData::set_data(const ::google::protobuf::string& value) {
   set_has_data();
   if (data_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    data_ = ::google::protobuf::internal::NewString();
+    data_ = new ::google::protobuf::string;
   }
   data_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.AuthorizedData.data)
@@ -9866,7 +9866,7 @@ inline void AuthorizedData::set_data(const ::google::protobuf::string& value) {
 inline void AuthorizedData::set_data(const char* value) {
   set_has_data();
   if (data_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    data_ = ::google::protobuf::internal::NewString();
+    data_ = new ::google::protobuf::string;
   }
   data_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.AuthorizedData.data)
@@ -9874,7 +9874,7 @@ inline void AuthorizedData::set_data(const char* value) {
 inline void AuthorizedData::set_data(const char* value, size_t size) {
   set_has_data();
   if (data_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    data_ = ::google::protobuf::internal::NewString();
+    data_ = new ::google::protobuf::string;
   }
   data_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.AuthorizedData.data)
@@ -9882,7 +9882,7 @@ inline void AuthorizedData::set_data(const char* value, size_t size) {
 inline ::google::protobuf::string* AuthorizedData::mutable_data() {
   set_has_data();
   if (data_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    data_ = ::google::protobuf::internal::NewString();
+    data_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AuthorizedData.data)
   return data_;
@@ -10038,7 +10038,7 @@ inline void IgrId::set_uuid(const ::google::protobuf::string& value) {
   if (!has_uuid()) {
     clear_type();
     set_has_uuid();
-    type_.uuid_ = ::google::protobuf::internal::NewString();
+    type_.uuid_ = new ::google::protobuf::string;
   }
   type_.uuid_->assign(value);
 }
@@ -10046,7 +10046,7 @@ inline void IgrId::set_uuid(const char* value) {
   if (!has_uuid()) {
     clear_type();
     set_has_uuid();
-    type_.uuid_ = ::google::protobuf::internal::NewString();
+    type_.uuid_ = new ::google::protobuf::string;
   }
   type_.uuid_->assign(value);
 }
@@ -10054,7 +10054,7 @@ inline void IgrId::set_uuid(const char* value, size_t size) {
   if (!has_uuid()) {
     clear_type();
     set_has_uuid();
-    type_.uuid_ = ::google::protobuf::internal::NewString();
+    type_.uuid_ = new ::google::protobuf::string;
   }
   type_.uuid_->assign(
       reinterpret_cast<const char*>(value), size);
@@ -10063,7 +10063,7 @@ inline ::google::protobuf::string* IgrId::mutable_uuid() {
   if (!has_uuid()) {
     clear_type();
     set_has_uuid();
-    type_.uuid_ = ::google::protobuf::internal::NewString();
+    type_.uuid_ = new ::google::protobuf::string;
   }
   return type_.uuid_;
 }
@@ -10121,7 +10121,7 @@ inline const ::google::protobuf::string& IgrAddress::client_address() const {
 inline void IgrAddress::set_client_address(const ::google::protobuf::string& value) {
   set_has_client_address();
   if (client_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_address_ = ::google::protobuf::internal::NewString();
+    client_address_ = new ::google::protobuf::string;
   }
   client_address_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.IgrAddress.client_address)
@@ -10129,7 +10129,7 @@ inline void IgrAddress::set_client_address(const ::google::protobuf::string& val
 inline void IgrAddress::set_client_address(const char* value) {
   set_has_client_address();
   if (client_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_address_ = ::google::protobuf::internal::NewString();
+    client_address_ = new ::google::protobuf::string;
   }
   client_address_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.IgrAddress.client_address)
@@ -10137,7 +10137,7 @@ inline void IgrAddress::set_client_address(const char* value) {
 inline void IgrAddress::set_client_address(const char* value, size_t size) {
   set_has_client_address();
   if (client_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_address_ = ::google::protobuf::internal::NewString();
+    client_address_ = new ::google::protobuf::string;
   }
   client_address_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.IgrAddress.client_address)
@@ -10145,7 +10145,7 @@ inline void IgrAddress::set_client_address(const char* value, size_t size) {
 inline ::google::protobuf::string* IgrAddress::mutable_client_address() {
   set_has_client_address();
   if (client_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_address_ = ::google::protobuf::internal::NewString();
+    client_address_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.IgrAddress.client_address)
   return client_address_;
@@ -10325,7 +10325,7 @@ inline const ::google::protobuf::string& AccountInfo::battle_tag() const {
 inline void AccountInfo::set_battle_tag(const ::google::protobuf::string& value) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.AccountInfo.battle_tag)
@@ -10333,7 +10333,7 @@ inline void AccountInfo::set_battle_tag(const ::google::protobuf::string& value)
 inline void AccountInfo::set_battle_tag(const char* value) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.AccountInfo.battle_tag)
@@ -10341,7 +10341,7 @@ inline void AccountInfo::set_battle_tag(const char* value) {
 inline void AccountInfo::set_battle_tag(const char* value, size_t size) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.AccountInfo.battle_tag)
@@ -10349,7 +10349,7 @@ inline void AccountInfo::set_battle_tag(const char* value, size_t size) {
 inline ::google::protobuf::string* AccountInfo::mutable_battle_tag() {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountInfo.battle_tag)
   return battle_tag_;
@@ -10401,7 +10401,7 @@ inline const ::google::protobuf::string& AccountInfo::email() const {
 inline void AccountInfo::set_email(const ::google::protobuf::string& value) {
   set_has_email();
   if (email_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    email_ = ::google::protobuf::internal::NewString();
+    email_ = new ::google::protobuf::string;
   }
   email_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.AccountInfo.email)
@@ -10409,7 +10409,7 @@ inline void AccountInfo::set_email(const ::google::protobuf::string& value) {
 inline void AccountInfo::set_email(const char* value) {
   set_has_email();
   if (email_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    email_ = ::google::protobuf::internal::NewString();
+    email_ = new ::google::protobuf::string;
   }
   email_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.AccountInfo.email)
@@ -10417,7 +10417,7 @@ inline void AccountInfo::set_email(const char* value) {
 inline void AccountInfo::set_email(const char* value, size_t size) {
   set_has_email();
   if (email_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    email_ = ::google::protobuf::internal::NewString();
+    email_ = new ::google::protobuf::string;
   }
   email_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.AccountInfo.email)
@@ -10425,7 +10425,7 @@ inline void AccountInfo::set_email(const char* value, size_t size) {
 inline ::google::protobuf::string* AccountInfo::mutable_email() {
   set_has_email();
   if (email_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    email_ = ::google::protobuf::internal::NewString();
+    email_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountInfo.email)
   return email_;
@@ -10477,7 +10477,7 @@ inline const ::google::protobuf::string& AccountInfo::phone_number() const {
 inline void AccountInfo::set_phone_number(const ::google::protobuf::string& value) {
   set_has_phone_number();
   if (phone_number_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    phone_number_ = ::google::protobuf::internal::NewString();
+    phone_number_ = new ::google::protobuf::string;
   }
   phone_number_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.AccountInfo.phone_number)
@@ -10485,7 +10485,7 @@ inline void AccountInfo::set_phone_number(const ::google::protobuf::string& valu
 inline void AccountInfo::set_phone_number(const char* value) {
   set_has_phone_number();
   if (phone_number_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    phone_number_ = ::google::protobuf::internal::NewString();
+    phone_number_ = new ::google::protobuf::string;
   }
   phone_number_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.AccountInfo.phone_number)
@@ -10493,7 +10493,7 @@ inline void AccountInfo::set_phone_number(const char* value) {
 inline void AccountInfo::set_phone_number(const char* value, size_t size) {
   set_has_phone_number();
   if (phone_number_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    phone_number_ = ::google::protobuf::internal::NewString();
+    phone_number_ = new ::google::protobuf::string;
   }
   phone_number_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.AccountInfo.phone_number)
@@ -10501,7 +10501,7 @@ inline void AccountInfo::set_phone_number(const char* value, size_t size) {
 inline ::google::protobuf::string* AccountInfo::mutable_phone_number() {
   set_has_phone_number();
   if (phone_number_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    phone_number_ = ::google::protobuf::internal::NewString();
+    phone_number_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountInfo.phone_number)
   return phone_number_;
@@ -10553,7 +10553,7 @@ inline const ::google::protobuf::string& AccountInfo::full_name() const {
 inline void AccountInfo::set_full_name(const ::google::protobuf::string& value) {
   set_has_full_name();
   if (full_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    full_name_ = ::google::protobuf::internal::NewString();
+    full_name_ = new ::google::protobuf::string;
   }
   full_name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.AccountInfo.full_name)
@@ -10561,7 +10561,7 @@ inline void AccountInfo::set_full_name(const ::google::protobuf::string& value) 
 inline void AccountInfo::set_full_name(const char* value) {
   set_has_full_name();
   if (full_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    full_name_ = ::google::protobuf::internal::NewString();
+    full_name_ = new ::google::protobuf::string;
   }
   full_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.AccountInfo.full_name)
@@ -10569,7 +10569,7 @@ inline void AccountInfo::set_full_name(const char* value) {
 inline void AccountInfo::set_full_name(const char* value, size_t size) {
   set_has_full_name();
   if (full_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    full_name_ = ::google::protobuf::internal::NewString();
+    full_name_ = new ::google::protobuf::string;
   }
   full_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.AccountInfo.full_name)
@@ -10577,7 +10577,7 @@ inline void AccountInfo::set_full_name(const char* value, size_t size) {
 inline ::google::protobuf::string* AccountInfo::mutable_full_name() {
   set_has_full_name();
   if (full_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    full_name_ = ::google::protobuf::internal::NewString();
+    full_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountInfo.full_name)
   return full_name_;
@@ -10629,7 +10629,7 @@ inline const ::google::protobuf::string& AccountInfo::birthdate() const {
 inline void AccountInfo::set_birthdate(const ::google::protobuf::string& value) {
   set_has_birthdate();
   if (birthdate_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    birthdate_ = ::google::protobuf::internal::NewString();
+    birthdate_ = new ::google::protobuf::string;
   }
   birthdate_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.AccountInfo.birthdate)
@@ -10637,7 +10637,7 @@ inline void AccountInfo::set_birthdate(const ::google::protobuf::string& value) 
 inline void AccountInfo::set_birthdate(const char* value) {
   set_has_birthdate();
   if (birthdate_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    birthdate_ = ::google::protobuf::internal::NewString();
+    birthdate_ = new ::google::protobuf::string;
   }
   birthdate_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.AccountInfo.birthdate)
@@ -10645,7 +10645,7 @@ inline void AccountInfo::set_birthdate(const char* value) {
 inline void AccountInfo::set_birthdate(const char* value, size_t size) {
   set_has_birthdate();
   if (birthdate_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    birthdate_ = ::google::protobuf::internal::NewString();
+    birthdate_ = new ::google::protobuf::string;
   }
   birthdate_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.AccountInfo.birthdate)
@@ -10653,7 +10653,7 @@ inline void AccountInfo::set_birthdate(const char* value, size_t size) {
 inline ::google::protobuf::string* AccountInfo::mutable_birthdate() {
   set_has_birthdate();
   if (birthdate_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    birthdate_ = ::google::protobuf::internal::NewString();
+    birthdate_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountInfo.birthdate)
   return birthdate_;
@@ -10705,7 +10705,7 @@ inline const ::google::protobuf::string& AccountInfo::country() const {
 inline void AccountInfo::set_country(const ::google::protobuf::string& value) {
   set_has_country();
   if (country_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    country_ = ::google::protobuf::internal::NewString();
+    country_ = new ::google::protobuf::string;
   }
   country_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.AccountInfo.country)
@@ -10713,7 +10713,7 @@ inline void AccountInfo::set_country(const ::google::protobuf::string& value) {
 inline void AccountInfo::set_country(const char* value) {
   set_has_country();
   if (country_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    country_ = ::google::protobuf::internal::NewString();
+    country_ = new ::google::protobuf::string;
   }
   country_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.AccountInfo.country)
@@ -10721,7 +10721,7 @@ inline void AccountInfo::set_country(const char* value) {
 inline void AccountInfo::set_country(const char* value, size_t size) {
   set_has_country();
   if (country_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    country_ = ::google::protobuf::internal::NewString();
+    country_ = new ::google::protobuf::string;
   }
   country_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.AccountInfo.country)
@@ -10729,7 +10729,7 @@ inline void AccountInfo::set_country(const char* value, size_t size) {
 inline ::google::protobuf::string* AccountInfo::mutable_country() {
   set_has_country();
   if (country_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    country_ = ::google::protobuf::internal::NewString();
+    country_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountInfo.country)
   return country_;
@@ -10781,7 +10781,7 @@ inline const ::google::protobuf::string& AccountInfo::default_currency() const {
 inline void AccountInfo::set_default_currency(const ::google::protobuf::string& value) {
   set_has_default_currency();
   if (default_currency_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    default_currency_ = ::google::protobuf::internal::NewString();
+    default_currency_ = new ::google::protobuf::string;
   }
   default_currency_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.account.v1.AccountInfo.default_currency)
@@ -10789,7 +10789,7 @@ inline void AccountInfo::set_default_currency(const ::google::protobuf::string& 
 inline void AccountInfo::set_default_currency(const char* value) {
   set_has_default_currency();
   if (default_currency_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    default_currency_ = ::google::protobuf::internal::NewString();
+    default_currency_ = new ::google::protobuf::string;
   }
   default_currency_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.account.v1.AccountInfo.default_currency)
@@ -10797,7 +10797,7 @@ inline void AccountInfo::set_default_currency(const char* value) {
 inline void AccountInfo::set_default_currency(const char* value, size_t size) {
   set_has_default_currency();
   if (default_currency_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    default_currency_ = ::google::protobuf::internal::NewString();
+    default_currency_ = new ::google::protobuf::string;
   }
   default_currency_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.account.v1.AccountInfo.default_currency)
@@ -10805,7 +10805,7 @@ inline void AccountInfo::set_default_currency(const char* value, size_t size) {
 inline ::google::protobuf::string* AccountInfo::mutable_default_currency() {
   set_has_default_currency();
   if (default_currency_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    default_currency_ = ::google::protobuf::internal::NewString();
+    default_currency_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountInfo.default_currency)
   return default_currency_;

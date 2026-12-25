@@ -325,7 +325,7 @@ inline const ::google::protobuf::string& ContentHandle::hash() const {
 inline void ContentHandle::set_hash(const ::google::protobuf::string& value) {
   set_has_hash();
   if (hash_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    hash_ = ::google::protobuf::internal::NewString();
+    hash_ = new ::google::protobuf::string;
   }
   hash_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.ContentHandle.hash)
@@ -333,7 +333,7 @@ inline void ContentHandle::set_hash(const ::google::protobuf::string& value) {
 inline void ContentHandle::set_hash(const char* value) {
   set_has_hash();
   if (hash_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    hash_ = ::google::protobuf::internal::NewString();
+    hash_ = new ::google::protobuf::string;
   }
   hash_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.ContentHandle.hash)
@@ -341,7 +341,7 @@ inline void ContentHandle::set_hash(const char* value) {
 inline void ContentHandle::set_hash(const void* value, size_t size) {
   set_has_hash();
   if (hash_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    hash_ = ::google::protobuf::internal::NewString();
+    hash_ = new ::google::protobuf::string;
   }
   hash_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.ContentHandle.hash)
@@ -349,7 +349,7 @@ inline void ContentHandle::set_hash(const void* value, size_t size) {
 inline ::google::protobuf::string* ContentHandle::mutable_hash() {
   set_has_hash();
   if (hash_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    hash_ = ::google::protobuf::internal::NewString();
+    hash_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.ContentHandle.hash)
   return hash_;
@@ -401,7 +401,7 @@ inline const ::google::protobuf::string& ContentHandle::proto_url() const {
 inline void ContentHandle::set_proto_url(const ::google::protobuf::string& value) {
   set_has_proto_url();
   if (proto_url_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    proto_url_ = ::google::protobuf::internal::NewString();
+    proto_url_ = new ::google::protobuf::string;
   }
   proto_url_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.ContentHandle.proto_url)
@@ -409,7 +409,7 @@ inline void ContentHandle::set_proto_url(const ::google::protobuf::string& value
 inline void ContentHandle::set_proto_url(const char* value) {
   set_has_proto_url();
   if (proto_url_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    proto_url_ = ::google::protobuf::internal::NewString();
+    proto_url_ = new ::google::protobuf::string;
   }
   proto_url_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.ContentHandle.proto_url)
@@ -417,7 +417,7 @@ inline void ContentHandle::set_proto_url(const char* value) {
 inline void ContentHandle::set_proto_url(const char* value, size_t size) {
   set_has_proto_url();
   if (proto_url_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    proto_url_ = ::google::protobuf::internal::NewString();
+    proto_url_ = new ::google::protobuf::string;
   }
   proto_url_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.ContentHandle.proto_url)
@@ -425,7 +425,7 @@ inline void ContentHandle::set_proto_url(const char* value, size_t size) {
 inline ::google::protobuf::string* ContentHandle::mutable_proto_url() {
   set_has_proto_url();
   if (proto_url_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    proto_url_ = ::google::protobuf::internal::NewString();
+    proto_url_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.ContentHandle.proto_url)
   return proto_url_;

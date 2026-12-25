@@ -531,7 +531,7 @@ inline const ::google::protobuf::string& BlockedPlayer::battle_tag() const {
 inline void BlockedPlayer::set_battle_tag(const ::google::protobuf::string& value) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.block_list.v1.client.BlockedPlayer.battle_tag)
@@ -539,7 +539,7 @@ inline void BlockedPlayer::set_battle_tag(const ::google::protobuf::string& valu
 inline void BlockedPlayer::set_battle_tag(const char* value) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.block_list.v1.client.BlockedPlayer.battle_tag)
@@ -547,7 +547,7 @@ inline void BlockedPlayer::set_battle_tag(const char* value) {
 inline void BlockedPlayer::set_battle_tag(const char* value, size_t size) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.block_list.v1.client.BlockedPlayer.battle_tag)
@@ -555,7 +555,7 @@ inline void BlockedPlayer::set_battle_tag(const char* value, size_t size) {
 inline ::google::protobuf::string* BlockedPlayer::mutable_battle_tag() {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.block_list.v1.client.BlockedPlayer.battle_tag)
   return battle_tag_;

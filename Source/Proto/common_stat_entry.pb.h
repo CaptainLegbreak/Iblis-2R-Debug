@@ -196,7 +196,7 @@ inline const ::google::protobuf::string& StatEntry::name() const {
 inline void StatEntry::set_name(const ::google::protobuf::string& value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.StatEntry.name)
@@ -204,7 +204,7 @@ inline void StatEntry::set_name(const ::google::protobuf::string& value) {
 inline void StatEntry::set_name(const char* value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.StatEntry.name)
@@ -212,7 +212,7 @@ inline void StatEntry::set_name(const char* value) {
 inline void StatEntry::set_name(const char* value, size_t size) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.StatEntry.name)
@@ -220,7 +220,7 @@ inline void StatEntry::set_name(const char* value, size_t size) {
 inline ::google::protobuf::string* StatEntry::mutable_name() {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.StatEntry.name)
   return name_;

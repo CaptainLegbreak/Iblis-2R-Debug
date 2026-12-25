@@ -202,7 +202,7 @@ inline const ::google::protobuf::string& OnlineGameCreationSettings::difficulty(
 inline void OnlineGameCreationSettings::set_difficulty(const ::google::protobuf::string& value) {
   set_has_difficulty();
   if (difficulty_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    difficulty_ = ::google::protobuf::internal::NewString();
+    difficulty_ = new ::google::protobuf::string;
   }
   difficulty_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.OnlineGameCreationSettings.difficulty)
@@ -210,7 +210,7 @@ inline void OnlineGameCreationSettings::set_difficulty(const ::google::protobuf:
 inline void OnlineGameCreationSettings::set_difficulty(const char* value) {
   set_has_difficulty();
   if (difficulty_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    difficulty_ = ::google::protobuf::internal::NewString();
+    difficulty_ = new ::google::protobuf::string;
   }
   difficulty_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.OnlineGameCreationSettings.difficulty)
@@ -218,7 +218,7 @@ inline void OnlineGameCreationSettings::set_difficulty(const char* value) {
 inline void OnlineGameCreationSettings::set_difficulty(const char* value, size_t size) {
   set_has_difficulty();
   if (difficulty_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    difficulty_ = ::google::protobuf::internal::NewString();
+    difficulty_ = new ::google::protobuf::string;
   }
   difficulty_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.OnlineGameCreationSettings.difficulty)
@@ -226,7 +226,7 @@ inline void OnlineGameCreationSettings::set_difficulty(const char* value, size_t
 inline ::google::protobuf::string* OnlineGameCreationSettings::mutable_difficulty() {
   set_has_difficulty();
   if (difficulty_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    difficulty_ = ::google::protobuf::internal::NewString();
+    difficulty_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.OnlineGameCreationSettings.difficulty)
   return difficulty_;

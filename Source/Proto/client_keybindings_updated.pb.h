@@ -286,7 +286,7 @@ inline const ::google::protobuf::string& KeybindingsUpdated_KeybindingCommand::c
 inline void KeybindingsUpdated_KeybindingCommand::set_command_name(const ::google::protobuf::string& value) {
   set_has_command_name();
   if (command_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    command_name_ = ::google::protobuf::internal::NewString();
+    command_name_ = new ::google::protobuf::string;
   }
   command_name_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.KeybindingsUpdated.KeybindingCommand.command_name)
@@ -294,7 +294,7 @@ inline void KeybindingsUpdated_KeybindingCommand::set_command_name(const ::googl
 inline void KeybindingsUpdated_KeybindingCommand::set_command_name(const char* value) {
   set_has_command_name();
   if (command_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    command_name_ = ::google::protobuf::internal::NewString();
+    command_name_ = new ::google::protobuf::string;
   }
   command_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.KeybindingsUpdated.KeybindingCommand.command_name)
@@ -302,7 +302,7 @@ inline void KeybindingsUpdated_KeybindingCommand::set_command_name(const char* v
 inline void KeybindingsUpdated_KeybindingCommand::set_command_name(const char* value, size_t size) {
   set_has_command_name();
   if (command_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    command_name_ = ::google::protobuf::internal::NewString();
+    command_name_ = new ::google::protobuf::string;
   }
   command_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.KeybindingsUpdated.KeybindingCommand.command_name)
@@ -310,7 +310,7 @@ inline void KeybindingsUpdated_KeybindingCommand::set_command_name(const char* v
 inline ::google::protobuf::string* KeybindingsUpdated_KeybindingCommand::mutable_command_name() {
   set_has_command_name();
   if (command_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    command_name_ = ::google::protobuf::internal::NewString();
+    command_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.KeybindingsUpdated.KeybindingCommand.command_name)
   return command_name_;
@@ -362,7 +362,7 @@ inline const ::google::protobuf::string& KeybindingsUpdated_KeybindingCommand::c
 inline void KeybindingsUpdated_KeybindingCommand::set_command_type(const ::google::protobuf::string& value) {
   set_has_command_type();
   if (command_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    command_type_ = ::google::protobuf::internal::NewString();
+    command_type_ = new ::google::protobuf::string;
   }
   command_type_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.KeybindingsUpdated.KeybindingCommand.command_type)
@@ -370,7 +370,7 @@ inline void KeybindingsUpdated_KeybindingCommand::set_command_type(const ::googl
 inline void KeybindingsUpdated_KeybindingCommand::set_command_type(const char* value) {
   set_has_command_type();
   if (command_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    command_type_ = ::google::protobuf::internal::NewString();
+    command_type_ = new ::google::protobuf::string;
   }
   command_type_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.KeybindingsUpdated.KeybindingCommand.command_type)
@@ -378,7 +378,7 @@ inline void KeybindingsUpdated_KeybindingCommand::set_command_type(const char* v
 inline void KeybindingsUpdated_KeybindingCommand::set_command_type(const char* value, size_t size) {
   set_has_command_type();
   if (command_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    command_type_ = ::google::protobuf::internal::NewString();
+    command_type_ = new ::google::protobuf::string;
   }
   command_type_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.KeybindingsUpdated.KeybindingCommand.command_type)
@@ -386,7 +386,7 @@ inline void KeybindingsUpdated_KeybindingCommand::set_command_type(const char* v
 inline ::google::protobuf::string* KeybindingsUpdated_KeybindingCommand::mutable_command_type() {
   set_has_command_type();
   if (command_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    command_type_ = ::google::protobuf::internal::NewString();
+    command_type_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.KeybindingsUpdated.KeybindingCommand.command_type)
   return command_type_;

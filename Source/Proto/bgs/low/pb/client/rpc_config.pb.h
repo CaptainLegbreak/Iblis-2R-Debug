@@ -42,7 +42,7 @@ class RPCMeterConfig;
 
 class RPCMethodConfig : public ::google::protobuf::Message {
  public:
-  RPCMethodConfig();   // 0x0000000144E29B00
+  RPCMethodConfig();   // 0x0000000144E27CE0
   virtual ~RPCMethodConfig();   // 0x0000000144E27D30
 
   RPCMethodConfig(const RPCMethodConfig& from);   // 0x0000000144E27D80
@@ -296,7 +296,7 @@ class RPCMeterConfig : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  RPCMeterConfig* New() const;   // 0x0000000144A85320
+  RPCMeterConfig* New() const;   // 0x0000000144E29DC0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E29E10
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E29E70
   void CopyFrom(const RPCMeterConfig& from);   // 0x0000000144E29F70
@@ -419,7 +419,7 @@ inline const ::google::protobuf::string& RPCMethodConfig::service_name() const {
 inline void RPCMethodConfig::set_service_name(const ::google::protobuf::string& value) {
   set_has_service_name();
   if (service_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    service_name_ = ::google::protobuf::internal::NewString();
+    service_name_ = new ::google::protobuf::string;
   }
   service_name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.config.RPCMethodConfig.service_name)
@@ -427,7 +427,7 @@ inline void RPCMethodConfig::set_service_name(const ::google::protobuf::string& 
 inline void RPCMethodConfig::set_service_name(const char* value) {
   set_has_service_name();
   if (service_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    service_name_ = ::google::protobuf::internal::NewString();
+    service_name_ = new ::google::protobuf::string;
   }
   service_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.config.RPCMethodConfig.service_name)
@@ -435,7 +435,7 @@ inline void RPCMethodConfig::set_service_name(const char* value) {
 inline void RPCMethodConfig::set_service_name(const char* value, size_t size) {
   set_has_service_name();
   if (service_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    service_name_ = ::google::protobuf::internal::NewString();
+    service_name_ = new ::google::protobuf::string;
   }
   service_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.config.RPCMethodConfig.service_name)
@@ -443,7 +443,7 @@ inline void RPCMethodConfig::set_service_name(const char* value, size_t size) {
 inline ::google::protobuf::string* RPCMethodConfig::mutable_service_name() {
   set_has_service_name();
   if (service_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    service_name_ = ::google::protobuf::internal::NewString();
+    service_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.config.RPCMethodConfig.service_name)
   return service_name_;
@@ -495,7 +495,7 @@ inline const ::google::protobuf::string& RPCMethodConfig::method_name() const {
 inline void RPCMethodConfig::set_method_name(const ::google::protobuf::string& value) {
   set_has_method_name();
   if (method_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    method_name_ = ::google::protobuf::internal::NewString();
+    method_name_ = new ::google::protobuf::string;
   }
   method_name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.config.RPCMethodConfig.method_name)
@@ -503,7 +503,7 @@ inline void RPCMethodConfig::set_method_name(const ::google::protobuf::string& v
 inline void RPCMethodConfig::set_method_name(const char* value) {
   set_has_method_name();
   if (method_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    method_name_ = ::google::protobuf::internal::NewString();
+    method_name_ = new ::google::protobuf::string;
   }
   method_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.config.RPCMethodConfig.method_name)
@@ -511,7 +511,7 @@ inline void RPCMethodConfig::set_method_name(const char* value) {
 inline void RPCMethodConfig::set_method_name(const char* value, size_t size) {
   set_has_method_name();
   if (method_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    method_name_ = ::google::protobuf::internal::NewString();
+    method_name_ = new ::google::protobuf::string;
   }
   method_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.config.RPCMethodConfig.method_name)
@@ -519,7 +519,7 @@ inline void RPCMethodConfig::set_method_name(const char* value, size_t size) {
 inline ::google::protobuf::string* RPCMethodConfig::mutable_method_name() {
   set_has_method_name();
   if (method_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    method_name_ = ::google::protobuf::internal::NewString();
+    method_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.config.RPCMethodConfig.method_name)
   return method_name_;

@@ -81,7 +81,7 @@ class Level : public ::google::protobuf::Message {
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000143C151C0
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C15370
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144E48670
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C15420
   int GetCachedSize() const { return _cached_size_; }   // 0x0000000143C184C0
   private:
   void SharedCtor();   // 0x0000000143C154E0
@@ -418,7 +418,7 @@ inline const ::google::protobuf::string& Level::name() const {
 inline void Level::set_name(const ::google::protobuf::string& value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.Level.name)
@@ -426,7 +426,7 @@ inline void Level::set_name(const ::google::protobuf::string& value) {
 inline void Level::set_name(const char* value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.Level.name)
@@ -434,7 +434,7 @@ inline void Level::set_name(const char* value) {
 inline void Level::set_name(const char* value, size_t size) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.Level.name)
@@ -442,7 +442,7 @@ inline void Level::set_name(const char* value, size_t size) {
 inline ::google::protobuf::string* Level::mutable_name() {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.Level.name)
   return name_;
@@ -498,7 +498,7 @@ inline const ::google::protobuf::string& GameContext::game_type() const {
 inline void GameContext::set_game_type(const ::google::protobuf::string& value) {
   set_has_game_type();
   if (game_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    game_type_ = ::google::protobuf::internal::NewString();
+    game_type_ = new ::google::protobuf::string;
   }
   game_type_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.GameContext.game_type)
@@ -506,7 +506,7 @@ inline void GameContext::set_game_type(const ::google::protobuf::string& value) 
 inline void GameContext::set_game_type(const char* value) {
   set_has_game_type();
   if (game_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    game_type_ = ::google::protobuf::internal::NewString();
+    game_type_ = new ::google::protobuf::string;
   }
   game_type_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.GameContext.game_type)
@@ -514,7 +514,7 @@ inline void GameContext::set_game_type(const char* value) {
 inline void GameContext::set_game_type(const char* value, size_t size) {
   set_has_game_type();
   if (game_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    game_type_ = ::google::protobuf::internal::NewString();
+    game_type_ = new ::google::protobuf::string;
   }
   game_type_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.GameContext.game_type)
@@ -522,7 +522,7 @@ inline void GameContext::set_game_type(const char* value, size_t size) {
 inline ::google::protobuf::string* GameContext::mutable_game_type() {
   set_has_game_type();
   if (game_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    game_type_ = ::google::protobuf::internal::NewString();
+    game_type_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GameContext.game_type)
   return game_type_;
@@ -574,7 +574,7 @@ inline const ::google::protobuf::string& GameContext::game_difficulty() const {
 inline void GameContext::set_game_difficulty(const ::google::protobuf::string& value) {
   set_has_game_difficulty();
   if (game_difficulty_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    game_difficulty_ = ::google::protobuf::internal::NewString();
+    game_difficulty_ = new ::google::protobuf::string;
   }
   game_difficulty_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.GameContext.game_difficulty)
@@ -582,7 +582,7 @@ inline void GameContext::set_game_difficulty(const ::google::protobuf::string& v
 inline void GameContext::set_game_difficulty(const char* value) {
   set_has_game_difficulty();
   if (game_difficulty_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    game_difficulty_ = ::google::protobuf::internal::NewString();
+    game_difficulty_ = new ::google::protobuf::string;
   }
   game_difficulty_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.GameContext.game_difficulty)
@@ -590,7 +590,7 @@ inline void GameContext::set_game_difficulty(const char* value) {
 inline void GameContext::set_game_difficulty(const char* value, size_t size) {
   set_has_game_difficulty();
   if (game_difficulty_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    game_difficulty_ = ::google::protobuf::internal::NewString();
+    game_difficulty_ = new ::google::protobuf::string;
   }
   game_difficulty_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.GameContext.game_difficulty)
@@ -598,7 +598,7 @@ inline void GameContext::set_game_difficulty(const char* value, size_t size) {
 inline ::google::protobuf::string* GameContext::mutable_game_difficulty() {
   set_has_game_difficulty();
   if (game_difficulty_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    game_difficulty_ = ::google::protobuf::internal::NewString();
+    game_difficulty_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GameContext.game_difficulty)
   return game_difficulty_;
@@ -746,7 +746,7 @@ inline const ::google::protobuf::string& GameContext::preset_name() const {
 inline void GameContext::set_preset_name(const ::google::protobuf::string& value) {
   set_has_preset_name();
   if (preset_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    preset_name_ = ::google::protobuf::internal::NewString();
+    preset_name_ = new ::google::protobuf::string;
   }
   preset_name_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.GameContext.preset_name)
@@ -754,7 +754,7 @@ inline void GameContext::set_preset_name(const ::google::protobuf::string& value
 inline void GameContext::set_preset_name(const char* value) {
   set_has_preset_name();
   if (preset_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    preset_name_ = ::google::protobuf::internal::NewString();
+    preset_name_ = new ::google::protobuf::string;
   }
   preset_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.GameContext.preset_name)
@@ -762,7 +762,7 @@ inline void GameContext::set_preset_name(const char* value) {
 inline void GameContext::set_preset_name(const char* value, size_t size) {
   set_has_preset_name();
   if (preset_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    preset_name_ = ::google::protobuf::internal::NewString();
+    preset_name_ = new ::google::protobuf::string;
   }
   preset_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.GameContext.preset_name)
@@ -770,7 +770,7 @@ inline void GameContext::set_preset_name(const char* value, size_t size) {
 inline ::google::protobuf::string* GameContext::mutable_preset_name() {
   set_has_preset_name();
   if (preset_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    preset_name_ = ::google::protobuf::internal::NewString();
+    preset_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GameContext.preset_name)
   return preset_name_;
@@ -961,7 +961,7 @@ inline const ::google::protobuf::string& GameContext::biome_name() const {
 inline void GameContext::set_biome_name(const ::google::protobuf::string& value) {
   set_has_biome_name();
   if (biome_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    biome_name_ = ::google::protobuf::internal::NewString();
+    biome_name_ = new ::google::protobuf::string;
   }
   biome_name_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.GameContext.biome_name)
@@ -969,7 +969,7 @@ inline void GameContext::set_biome_name(const ::google::protobuf::string& value)
 inline void GameContext::set_biome_name(const char* value) {
   set_has_biome_name();
   if (biome_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    biome_name_ = ::google::protobuf::internal::NewString();
+    biome_name_ = new ::google::protobuf::string;
   }
   biome_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.GameContext.biome_name)
@@ -977,7 +977,7 @@ inline void GameContext::set_biome_name(const char* value) {
 inline void GameContext::set_biome_name(const char* value, size_t size) {
   set_has_biome_name();
   if (biome_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    biome_name_ = ::google::protobuf::internal::NewString();
+    biome_name_ = new ::google::protobuf::string;
   }
   biome_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.GameContext.biome_name)
@@ -985,7 +985,7 @@ inline void GameContext::set_biome_name(const char* value, size_t size) {
 inline ::google::protobuf::string* GameContext::mutable_biome_name() {
   set_has_biome_name();
   if (biome_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    biome_name_ = ::google::protobuf::internal::NewString();
+    biome_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GameContext.biome_name)
   return biome_name_;

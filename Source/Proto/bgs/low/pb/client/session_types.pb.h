@@ -1022,7 +1022,7 @@ inline const ::google::protobuf::string& SessionState::client_address() const {
 inline void SessionState::set_client_address(const ::google::protobuf::string& value) {
   set_has_client_address();
   if (client_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_address_ = ::google::protobuf::internal::NewString();
+    client_address_ = new ::google::protobuf::string;
   }
   client_address_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.session.v1.SessionState.client_address)
@@ -1030,7 +1030,7 @@ inline void SessionState::set_client_address(const ::google::protobuf::string& v
 inline void SessionState::set_client_address(const char* value) {
   set_has_client_address();
   if (client_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_address_ = ::google::protobuf::internal::NewString();
+    client_address_ = new ::google::protobuf::string;
   }
   client_address_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.session.v1.SessionState.client_address)
@@ -1038,7 +1038,7 @@ inline void SessionState::set_client_address(const char* value) {
 inline void SessionState::set_client_address(const char* value, size_t size) {
   set_has_client_address();
   if (client_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_address_ = ::google::protobuf::internal::NewString();
+    client_address_ = new ::google::protobuf::string;
   }
   client_address_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.session.v1.SessionState.client_address)
@@ -1046,7 +1046,7 @@ inline void SessionState::set_client_address(const char* value, size_t size) {
 inline ::google::protobuf::string* SessionState::mutable_client_address() {
   set_has_client_address();
   if (client_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_address_ = ::google::protobuf::internal::NewString();
+    client_address_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.SessionState.client_address)
   return client_address_;
@@ -1352,7 +1352,7 @@ inline const ::google::protobuf::string& SessionState::mac_address() const {
 inline void SessionState::set_mac_address(const ::google::protobuf::string& value) {
   set_has_mac_address();
   if (mac_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    mac_address_ = ::google::protobuf::internal::NewString();
+    mac_address_ = new ::google::protobuf::string;
   }
   mac_address_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.session.v1.SessionState.mac_address)
@@ -1360,7 +1360,7 @@ inline void SessionState::set_mac_address(const ::google::protobuf::string& valu
 inline void SessionState::set_mac_address(const char* value) {
   set_has_mac_address();
   if (mac_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    mac_address_ = ::google::protobuf::internal::NewString();
+    mac_address_ = new ::google::protobuf::string;
   }
   mac_address_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.session.v1.SessionState.mac_address)
@@ -1368,7 +1368,7 @@ inline void SessionState::set_mac_address(const char* value) {
 inline void SessionState::set_mac_address(const char* value, size_t size) {
   set_has_mac_address();
   if (mac_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    mac_address_ = ::google::protobuf::internal::NewString();
+    mac_address_ = new ::google::protobuf::string;
   }
   mac_address_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.session.v1.SessionState.mac_address)
@@ -1376,7 +1376,7 @@ inline void SessionState::set_mac_address(const char* value, size_t size) {
 inline ::google::protobuf::string* SessionState::mutable_mac_address() {
   set_has_mac_address();
   if (mac_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    mac_address_ = ::google::protobuf::internal::NewString();
+    mac_address_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.SessionState.mac_address)
   return mac_address_;
@@ -1497,7 +1497,7 @@ inline const ::google::protobuf::string& SessionIdentifier::session_id() const {
 inline void SessionIdentifier::set_session_id(const ::google::protobuf::string& value) {
   set_has_session_id();
   if (session_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    session_id_ = ::google::protobuf::internal::NewString();
+    session_id_ = new ::google::protobuf::string;
   }
   session_id_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.session.v1.SessionIdentifier.session_id)
@@ -1505,7 +1505,7 @@ inline void SessionIdentifier::set_session_id(const ::google::protobuf::string& 
 inline void SessionIdentifier::set_session_id(const char* value) {
   set_has_session_id();
   if (session_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    session_id_ = ::google::protobuf::internal::NewString();
+    session_id_ = new ::google::protobuf::string;
   }
   session_id_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.session.v1.SessionIdentifier.session_id)
@@ -1513,7 +1513,7 @@ inline void SessionIdentifier::set_session_id(const char* value) {
 inline void SessionIdentifier::set_session_id(const char* value, size_t size) {
   set_has_session_id();
   if (session_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    session_id_ = ::google::protobuf::internal::NewString();
+    session_id_ = new ::google::protobuf::string;
   }
   session_id_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.session.v1.SessionIdentifier.session_id)
@@ -1521,7 +1521,7 @@ inline void SessionIdentifier::set_session_id(const char* value, size_t size) {
 inline ::google::protobuf::string* SessionIdentifier::mutable_session_id() {
   set_has_session_id();
   if (session_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    session_id_ = ::google::protobuf::internal::NewString();
+    session_id_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.SessionIdentifier.session_id)
   return session_id_;
@@ -1859,7 +1859,7 @@ inline const ::google::protobuf::string& GameSessionLocation::ip_address() const
 inline void GameSessionLocation::set_ip_address(const ::google::protobuf::string& value) {
   set_has_ip_address();
   if (ip_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    ip_address_ = ::google::protobuf::internal::NewString();
+    ip_address_ = new ::google::protobuf::string;
   }
   ip_address_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.session.v1.GameSessionLocation.ip_address)
@@ -1867,7 +1867,7 @@ inline void GameSessionLocation::set_ip_address(const ::google::protobuf::string
 inline void GameSessionLocation::set_ip_address(const char* value) {
   set_has_ip_address();
   if (ip_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    ip_address_ = ::google::protobuf::internal::NewString();
+    ip_address_ = new ::google::protobuf::string;
   }
   ip_address_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.session.v1.GameSessionLocation.ip_address)
@@ -1875,7 +1875,7 @@ inline void GameSessionLocation::set_ip_address(const char* value) {
 inline void GameSessionLocation::set_ip_address(const char* value, size_t size) {
   set_has_ip_address();
   if (ip_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    ip_address_ = ::google::protobuf::internal::NewString();
+    ip_address_ = new ::google::protobuf::string;
   }
   ip_address_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.session.v1.GameSessionLocation.ip_address)
@@ -1883,7 +1883,7 @@ inline void GameSessionLocation::set_ip_address(const char* value, size_t size) 
 inline ::google::protobuf::string* GameSessionLocation::mutable_ip_address() {
   set_has_ip_address();
   if (ip_address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    ip_address_ = ::google::protobuf::internal::NewString();
+    ip_address_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.GameSessionLocation.ip_address)
   return ip_address_;
@@ -1959,7 +1959,7 @@ inline const ::google::protobuf::string& GameSessionLocation::city() const {
 inline void GameSessionLocation::set_city(const ::google::protobuf::string& value) {
   set_has_city();
   if (city_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    city_ = ::google::protobuf::internal::NewString();
+    city_ = new ::google::protobuf::string;
   }
   city_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.session.v1.GameSessionLocation.city)
@@ -1967,7 +1967,7 @@ inline void GameSessionLocation::set_city(const ::google::protobuf::string& valu
 inline void GameSessionLocation::set_city(const char* value) {
   set_has_city();
   if (city_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    city_ = ::google::protobuf::internal::NewString();
+    city_ = new ::google::protobuf::string;
   }
   city_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.session.v1.GameSessionLocation.city)
@@ -1975,7 +1975,7 @@ inline void GameSessionLocation::set_city(const char* value) {
 inline void GameSessionLocation::set_city(const char* value, size_t size) {
   set_has_city();
   if (city_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    city_ = ::google::protobuf::internal::NewString();
+    city_ = new ::google::protobuf::string;
   }
   city_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.session.v1.GameSessionLocation.city)
@@ -1983,7 +1983,7 @@ inline void GameSessionLocation::set_city(const char* value, size_t size) {
 inline ::google::protobuf::string* GameSessionLocation::mutable_city() {
   set_has_city();
   if (city_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    city_ = ::google::protobuf::internal::NewString();
+    city_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.GameSessionLocation.city)
   return city_;
@@ -2109,7 +2109,7 @@ inline void IgrId::set_uuid(const ::google::protobuf::string& value) {
   if (!has_uuid()) {
     clear_type();
     set_has_uuid();
-    type_.uuid_ = ::google::protobuf::internal::NewString();
+    type_.uuid_ = new ::google::protobuf::string;
   }
   type_.uuid_->assign(value);
 }
@@ -2117,7 +2117,7 @@ inline void IgrId::set_uuid(const char* value) {
   if (!has_uuid()) {
     clear_type();
     set_has_uuid();
-    type_.uuid_ = ::google::protobuf::internal::NewString();
+    type_.uuid_ = new ::google::protobuf::string;
   }
   type_.uuid_->assign(value);
 }
@@ -2125,7 +2125,7 @@ inline void IgrId::set_uuid(const char* value, size_t size) {
   if (!has_uuid()) {
     clear_type();
     set_has_uuid();
-    type_.uuid_ = ::google::protobuf::internal::NewString();
+    type_.uuid_ = new ::google::protobuf::string;
   }
   type_.uuid_->assign(
       reinterpret_cast<const char*>(value), size);
@@ -2134,7 +2134,7 @@ inline ::google::protobuf::string* IgrId::mutable_uuid() {
   if (!has_uuid()) {
     clear_type();
     set_has_uuid();
-    type_.uuid_ = ::google::protobuf::internal::NewString();
+    type_.uuid_ = new ::google::protobuf::string;
   }
   return type_.uuid_;
 }

@@ -377,7 +377,7 @@ inline const ::google::protobuf::string& BGSServiceOptions::descriptor_name() co
 inline void BGSServiceOptions::set_descriptor_name(const ::google::protobuf::string& value) {
   set_has_descriptor_name();
   if (descriptor_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    descriptor_name_ = ::google::protobuf::internal::NewString();
+    descriptor_name_ = new ::google::protobuf::string;
   }
   descriptor_name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.BGSServiceOptions.descriptor_name)
@@ -385,7 +385,7 @@ inline void BGSServiceOptions::set_descriptor_name(const ::google::protobuf::str
 inline void BGSServiceOptions::set_descriptor_name(const char* value) {
   set_has_descriptor_name();
   if (descriptor_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    descriptor_name_ = ::google::protobuf::internal::NewString();
+    descriptor_name_ = new ::google::protobuf::string;
   }
   descriptor_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.BGSServiceOptions.descriptor_name)
@@ -393,7 +393,7 @@ inline void BGSServiceOptions::set_descriptor_name(const char* value) {
 inline void BGSServiceOptions::set_descriptor_name(const char* value, size_t size) {
   set_has_descriptor_name();
   if (descriptor_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    descriptor_name_ = ::google::protobuf::internal::NewString();
+    descriptor_name_ = new ::google::protobuf::string;
   }
   descriptor_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.BGSServiceOptions.descriptor_name)
@@ -401,7 +401,7 @@ inline void BGSServiceOptions::set_descriptor_name(const char* value, size_t siz
 inline ::google::protobuf::string* BGSServiceOptions::mutable_descriptor_name() {
   set_has_descriptor_name();
   if (descriptor_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    descriptor_name_ = ::google::protobuf::internal::NewString();
+    descriptor_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.BGSServiceOptions.descriptor_name)
   return descriptor_name_;
@@ -477,7 +477,7 @@ inline const ::google::protobuf::string& BGSServiceOptions::shard_name() const {
 inline void BGSServiceOptions::set_shard_name(const ::google::protobuf::string& value) {
   set_has_shard_name();
   if (shard_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    shard_name_ = ::google::protobuf::internal::NewString();
+    shard_name_ = new ::google::protobuf::string;
   }
   shard_name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.BGSServiceOptions.shard_name)
@@ -485,7 +485,7 @@ inline void BGSServiceOptions::set_shard_name(const ::google::protobuf::string& 
 inline void BGSServiceOptions::set_shard_name(const char* value) {
   set_has_shard_name();
   if (shard_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    shard_name_ = ::google::protobuf::internal::NewString();
+    shard_name_ = new ::google::protobuf::string;
   }
   shard_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.BGSServiceOptions.shard_name)
@@ -493,7 +493,7 @@ inline void BGSServiceOptions::set_shard_name(const char* value) {
 inline void BGSServiceOptions::set_shard_name(const char* value, size_t size) {
   set_has_shard_name();
   if (shard_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    shard_name_ = ::google::protobuf::internal::NewString();
+    shard_name_ = new ::google::protobuf::string;
   }
   shard_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.BGSServiceOptions.shard_name)
@@ -501,7 +501,7 @@ inline void BGSServiceOptions::set_shard_name(const char* value, size_t size) {
 inline ::google::protobuf::string* BGSServiceOptions::mutable_shard_name() {
   set_has_shard_name();
   if (shard_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    shard_name_ = ::google::protobuf::internal::NewString();
+    shard_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.BGSServiceOptions.shard_name)
   return shard_name_;
@@ -602,7 +602,7 @@ inline const ::google::protobuf::string& BGSServiceOptions::api_type() const {
 inline void BGSServiceOptions::set_api_type(const ::google::protobuf::string& value) {
   set_has_api_type();
   if (api_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    api_type_ = ::google::protobuf::internal::NewString();
+    api_type_ = new ::google::protobuf::string;
   }
   api_type_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.BGSServiceOptions.api_type)
@@ -610,7 +610,7 @@ inline void BGSServiceOptions::set_api_type(const ::google::protobuf::string& va
 inline void BGSServiceOptions::set_api_type(const char* value) {
   set_has_api_type();
   if (api_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    api_type_ = ::google::protobuf::internal::NewString();
+    api_type_ = new ::google::protobuf::string;
   }
   api_type_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.BGSServiceOptions.api_type)
@@ -618,7 +618,7 @@ inline void BGSServiceOptions::set_api_type(const char* value) {
 inline void BGSServiceOptions::set_api_type(const char* value, size_t size) {
   set_has_api_type();
   if (api_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    api_type_ = ::google::protobuf::internal::NewString();
+    api_type_ = new ::google::protobuf::string;
   }
   api_type_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.BGSServiceOptions.api_type)
@@ -626,7 +626,7 @@ inline void BGSServiceOptions::set_api_type(const char* value, size_t size) {
 inline ::google::protobuf::string* BGSServiceOptions::mutable_api_type() {
   set_has_api_type();
   if (api_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    api_type_ = ::google::protobuf::internal::NewString();
+    api_type_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.BGSServiceOptions.api_type)
   return api_type_;

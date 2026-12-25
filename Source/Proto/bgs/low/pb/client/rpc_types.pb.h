@@ -89,7 +89,7 @@ class NO_RESPONSE : public ::google::protobuf::Message {
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144E2E5F0
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144E2E680
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144CC4540
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144E2E6D0
   int GetCachedSize() const { return _cached_size_; }   // 0x0000000144E397A0
   private:
   void SharedCtor();   // 0x0000000144E2E730
@@ -1008,7 +1008,7 @@ inline const ::google::protobuf::string& Address::address() const {
 inline void Address::set_address(const ::google::protobuf::string& value) {
   set_has_address();
   if (address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    address_ = ::google::protobuf::internal::NewString();
+    address_ = new ::google::protobuf::string;
   }
   address_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.Address.address)
@@ -1016,7 +1016,7 @@ inline void Address::set_address(const ::google::protobuf::string& value) {
 inline void Address::set_address(const char* value) {
   set_has_address();
   if (address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    address_ = ::google::protobuf::internal::NewString();
+    address_ = new ::google::protobuf::string;
   }
   address_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.Address.address)
@@ -1024,7 +1024,7 @@ inline void Address::set_address(const char* value) {
 inline void Address::set_address(const char* value, size_t size) {
   set_has_address();
   if (address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    address_ = ::google::protobuf::internal::NewString();
+    address_ = new ::google::protobuf::string;
   }
   address_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.Address.address)
@@ -1032,7 +1032,7 @@ inline void Address::set_address(const char* value, size_t size) {
 inline ::google::protobuf::string* Address::mutable_address() {
   set_has_address();
   if (address_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    address_ = ::google::protobuf::internal::NewString();
+    address_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.Address.address)
   return address_;
@@ -1358,7 +1358,7 @@ inline const ::google::protobuf::string& FanoutTarget::client_id() const {
 inline void FanoutTarget::set_client_id(const ::google::protobuf::string& value) {
   set_has_client_id();
   if (client_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_id_ = ::google::protobuf::internal::NewString();
+    client_id_ = new ::google::protobuf::string;
   }
   client_id_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.FanoutTarget.client_id)
@@ -1366,7 +1366,7 @@ inline void FanoutTarget::set_client_id(const ::google::protobuf::string& value)
 inline void FanoutTarget::set_client_id(const char* value) {
   set_has_client_id();
   if (client_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_id_ = ::google::protobuf::internal::NewString();
+    client_id_ = new ::google::protobuf::string;
   }
   client_id_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.FanoutTarget.client_id)
@@ -1374,7 +1374,7 @@ inline void FanoutTarget::set_client_id(const char* value) {
 inline void FanoutTarget::set_client_id(const char* value, size_t size) {
   set_has_client_id();
   if (client_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_id_ = ::google::protobuf::internal::NewString();
+    client_id_ = new ::google::protobuf::string;
   }
   client_id_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.FanoutTarget.client_id)
@@ -1382,7 +1382,7 @@ inline void FanoutTarget::set_client_id(const char* value, size_t size) {
 inline ::google::protobuf::string* FanoutTarget::mutable_client_id() {
   set_has_client_id();
   if (client_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_id_ = ::google::protobuf::internal::NewString();
+    client_id_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.FanoutTarget.client_id)
   return client_id_;
@@ -1434,7 +1434,7 @@ inline const ::google::protobuf::string& FanoutTarget::key() const {
 inline void FanoutTarget::set_key(const ::google::protobuf::string& value) {
   set_has_key();
   if (key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    key_ = ::google::protobuf::internal::NewString();
+    key_ = new ::google::protobuf::string;
   }
   key_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.FanoutTarget.key)
@@ -1442,7 +1442,7 @@ inline void FanoutTarget::set_key(const ::google::protobuf::string& value) {
 inline void FanoutTarget::set_key(const char* value) {
   set_has_key();
   if (key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    key_ = ::google::protobuf::internal::NewString();
+    key_ = new ::google::protobuf::string;
   }
   key_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.FanoutTarget.key)
@@ -1450,7 +1450,7 @@ inline void FanoutTarget::set_key(const char* value) {
 inline void FanoutTarget::set_key(const void* value, size_t size) {
   set_has_key();
   if (key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    key_ = ::google::protobuf::internal::NewString();
+    key_ = new ::google::protobuf::string;
   }
   key_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.FanoutTarget.key)
@@ -1458,7 +1458,7 @@ inline void FanoutTarget::set_key(const void* value, size_t size) {
 inline ::google::protobuf::string* FanoutTarget::mutable_key() {
   set_has_key();
   if (key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    key_ = ::google::protobuf::internal::NewString();
+    key_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.FanoutTarget.key)
   return key_;
@@ -1814,7 +1814,7 @@ inline const ::google::protobuf::string& Header::client_id() const {
 inline void Header::set_client_id(const ::google::protobuf::string& value) {
   set_has_client_id();
   if (client_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_id_ = ::google::protobuf::internal::NewString();
+    client_id_ = new ::google::protobuf::string;
   }
   client_id_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.Header.client_id)
@@ -1822,7 +1822,7 @@ inline void Header::set_client_id(const ::google::protobuf::string& value) {
 inline void Header::set_client_id(const char* value) {
   set_has_client_id();
   if (client_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_id_ = ::google::protobuf::internal::NewString();
+    client_id_ = new ::google::protobuf::string;
   }
   client_id_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.Header.client_id)
@@ -1830,7 +1830,7 @@ inline void Header::set_client_id(const char* value) {
 inline void Header::set_client_id(const char* value, size_t size) {
   set_has_client_id();
   if (client_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_id_ = ::google::protobuf::internal::NewString();
+    client_id_ = new ::google::protobuf::string;
   }
   client_id_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.Header.client_id)
@@ -1838,7 +1838,7 @@ inline void Header::set_client_id(const char* value, size_t size) {
 inline ::google::protobuf::string* Header::mutable_client_id() {
   set_has_client_id();
   if (client_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_id_ = ::google::protobuf::internal::NewString();
+    client_id_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.Header.client_id)
   return client_id_;
@@ -1974,7 +1974,7 @@ inline const ::google::protobuf::string& Header::client_record() const {
 inline void Header::set_client_record(const ::google::protobuf::string& value) {
   set_has_client_record();
   if (client_record_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_record_ = ::google::protobuf::internal::NewString();
+    client_record_ = new ::google::protobuf::string;
   }
   client_record_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.Header.client_record)
@@ -1982,7 +1982,7 @@ inline void Header::set_client_record(const ::google::protobuf::string& value) {
 inline void Header::set_client_record(const char* value) {
   set_has_client_record();
   if (client_record_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_record_ = ::google::protobuf::internal::NewString();
+    client_record_ = new ::google::protobuf::string;
   }
   client_record_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.Header.client_record)
@@ -1990,7 +1990,7 @@ inline void Header::set_client_record(const char* value) {
 inline void Header::set_client_record(const void* value, size_t size) {
   set_has_client_record();
   if (client_record_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_record_ = ::google::protobuf::internal::NewString();
+    client_record_ = new ::google::protobuf::string;
   }
   client_record_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.Header.client_record)
@@ -1998,7 +1998,7 @@ inline void Header::set_client_record(const void* value, size_t size) {
 inline ::google::protobuf::string* Header::mutable_client_record() {
   set_has_client_record();
   if (client_record_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    client_record_ = ::google::protobuf::internal::NewString();
+    client_record_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.Header.client_record)
   return client_record_;
@@ -2050,7 +2050,7 @@ inline const ::google::protobuf::string& Header::original_sender() const {
 inline void Header::set_original_sender(const ::google::protobuf::string& value) {
   set_has_original_sender();
   if (original_sender_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    original_sender_ = ::google::protobuf::internal::NewString();
+    original_sender_ = new ::google::protobuf::string;
   }
   original_sender_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.Header.original_sender)
@@ -2058,7 +2058,7 @@ inline void Header::set_original_sender(const ::google::protobuf::string& value)
 inline void Header::set_original_sender(const char* value) {
   set_has_original_sender();
   if (original_sender_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    original_sender_ = ::google::protobuf::internal::NewString();
+    original_sender_ = new ::google::protobuf::string;
   }
   original_sender_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.Header.original_sender)
@@ -2066,7 +2066,7 @@ inline void Header::set_original_sender(const char* value) {
 inline void Header::set_original_sender(const void* value, size_t size) {
   set_has_original_sender();
   if (original_sender_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    original_sender_ = ::google::protobuf::internal::NewString();
+    original_sender_ = new ::google::protobuf::string;
   }
   original_sender_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.Header.original_sender)
@@ -2074,7 +2074,7 @@ inline void Header::set_original_sender(const void* value, size_t size) {
 inline ::google::protobuf::string* Header::mutable_original_sender() {
   set_has_original_sender();
   if (original_sender_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    original_sender_ = ::google::protobuf::internal::NewString();
+    original_sender_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.Header.original_sender)
   return original_sender_;
@@ -2174,7 +2174,7 @@ inline const ::google::protobuf::string& Header::error_reason() const {
 inline void Header::set_error_reason(const ::google::protobuf::string& value) {
   set_has_error_reason();
   if (error_reason_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    error_reason_ = ::google::protobuf::internal::NewString();
+    error_reason_ = new ::google::protobuf::string;
   }
   error_reason_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.Header.error_reason)
@@ -2182,7 +2182,7 @@ inline void Header::set_error_reason(const ::google::protobuf::string& value) {
 inline void Header::set_error_reason(const char* value) {
   set_has_error_reason();
   if (error_reason_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    error_reason_ = ::google::protobuf::internal::NewString();
+    error_reason_ = new ::google::protobuf::string;
   }
   error_reason_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.Header.error_reason)
@@ -2190,7 +2190,7 @@ inline void Header::set_error_reason(const char* value) {
 inline void Header::set_error_reason(const char* value, size_t size) {
   set_has_error_reason();
   if (error_reason_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    error_reason_ = ::google::protobuf::internal::NewString();
+    error_reason_ = new ::google::protobuf::string;
   }
   error_reason_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.Header.error_reason)
@@ -2198,7 +2198,7 @@ inline void Header::set_error_reason(const char* value, size_t size) {
 inline ::google::protobuf::string* Header::mutable_error_reason() {
   set_has_error_reason();
   if (error_reason_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    error_reason_ = ::google::protobuf::internal::NewString();
+    error_reason_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.Header.error_reason)
   return error_reason_;

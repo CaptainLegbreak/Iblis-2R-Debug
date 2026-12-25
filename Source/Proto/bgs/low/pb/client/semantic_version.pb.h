@@ -252,7 +252,7 @@ inline const ::google::protobuf::string& SemanticVersion::version_string() const
 inline void SemanticVersion::set_version_string(const ::google::protobuf::string& value) {
   set_has_version_string();
   if (version_string_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    version_string_ = ::google::protobuf::internal::NewString();
+    version_string_ = new ::google::protobuf::string;
   }
   version_string_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.SemanticVersion.version_string)
@@ -260,7 +260,7 @@ inline void SemanticVersion::set_version_string(const ::google::protobuf::string
 inline void SemanticVersion::set_version_string(const char* value) {
   set_has_version_string();
   if (version_string_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    version_string_ = ::google::protobuf::internal::NewString();
+    version_string_ = new ::google::protobuf::string;
   }
   version_string_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.SemanticVersion.version_string)
@@ -268,7 +268,7 @@ inline void SemanticVersion::set_version_string(const char* value) {
 inline void SemanticVersion::set_version_string(const char* value, size_t size) {
   set_has_version_string();
   if (version_string_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    version_string_ = ::google::protobuf::internal::NewString();
+    version_string_ = new ::google::protobuf::string;
   }
   version_string_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.SemanticVersion.version_string)
@@ -276,7 +276,7 @@ inline void SemanticVersion::set_version_string(const char* value, size_t size) 
 inline ::google::protobuf::string* SemanticVersion::mutable_version_string() {
   set_has_version_string();
   if (version_string_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    version_string_ = ::google::protobuf::internal::NewString();
+    version_string_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.SemanticVersion.version_string)
   return version_string_;

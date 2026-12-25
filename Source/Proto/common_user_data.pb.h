@@ -236,7 +236,7 @@ inline const ::google::protobuf::string& UserData::account_region() const {
 inline void UserData::set_account_region(const ::google::protobuf::string& value) {
   set_has_account_region();
   if (account_region_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    account_region_ = ::google::protobuf::internal::NewString();
+    account_region_ = new ::google::protobuf::string;
   }
   account_region_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.UserData.account_region)
@@ -244,7 +244,7 @@ inline void UserData::set_account_region(const ::google::protobuf::string& value
 inline void UserData::set_account_region(const char* value) {
   set_has_account_region();
   if (account_region_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    account_region_ = ::google::protobuf::internal::NewString();
+    account_region_ = new ::google::protobuf::string;
   }
   account_region_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.UserData.account_region)
@@ -252,7 +252,7 @@ inline void UserData::set_account_region(const char* value) {
 inline void UserData::set_account_region(const char* value, size_t size) {
   set_has_account_region();
   if (account_region_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    account_region_ = ::google::protobuf::internal::NewString();
+    account_region_ = new ::google::protobuf::string;
   }
   account_region_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.UserData.account_region)
@@ -260,7 +260,7 @@ inline void UserData::set_account_region(const char* value, size_t size) {
 inline ::google::protobuf::string* UserData::mutable_account_region() {
   set_has_account_region();
   if (account_region_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    account_region_ = ::google::protobuf::internal::NewString();
+    account_region_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.UserData.account_region)
   return account_region_;
@@ -312,7 +312,7 @@ inline const ::google::protobuf::string& UserData::country() const {
 inline void UserData::set_country(const ::google::protobuf::string& value) {
   set_has_country();
   if (country_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    country_ = ::google::protobuf::internal::NewString();
+    country_ = new ::google::protobuf::string;
   }
   country_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.UserData.country)
@@ -320,7 +320,7 @@ inline void UserData::set_country(const ::google::protobuf::string& value) {
 inline void UserData::set_country(const char* value) {
   set_has_country();
   if (country_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    country_ = ::google::protobuf::internal::NewString();
+    country_ = new ::google::protobuf::string;
   }
   country_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.UserData.country)
@@ -328,7 +328,7 @@ inline void UserData::set_country(const char* value) {
 inline void UserData::set_country(const char* value, size_t size) {
   set_has_country();
   if (country_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    country_ = ::google::protobuf::internal::NewString();
+    country_ = new ::google::protobuf::string;
   }
   country_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.UserData.country)
@@ -336,7 +336,7 @@ inline void UserData::set_country(const char* value, size_t size) {
 inline ::google::protobuf::string* UserData::mutable_country() {
   set_has_country();
   if (country_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    country_ = ::google::protobuf::internal::NewString();
+    country_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.UserData.country)
   return country_;
@@ -412,7 +412,7 @@ inline const ::google::protobuf::string& UserData::platform_name() const {
 inline void UserData::set_platform_name(const ::google::protobuf::string& value) {
   set_has_platform_name();
   if (platform_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    platform_name_ = ::google::protobuf::internal::NewString();
+    platform_name_ = new ::google::protobuf::string;
   }
   platform_name_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.UserData.platform_name)
@@ -420,7 +420,7 @@ inline void UserData::set_platform_name(const ::google::protobuf::string& value)
 inline void UserData::set_platform_name(const char* value) {
   set_has_platform_name();
   if (platform_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    platform_name_ = ::google::protobuf::internal::NewString();
+    platform_name_ = new ::google::protobuf::string;
   }
   platform_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.UserData.platform_name)
@@ -428,7 +428,7 @@ inline void UserData::set_platform_name(const char* value) {
 inline void UserData::set_platform_name(const char* value, size_t size) {
   set_has_platform_name();
   if (platform_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    platform_name_ = ::google::protobuf::internal::NewString();
+    platform_name_ = new ::google::protobuf::string;
   }
   platform_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.UserData.platform_name)
@@ -436,7 +436,7 @@ inline void UserData::set_platform_name(const char* value, size_t size) {
 inline ::google::protobuf::string* UserData::mutable_platform_name() {
   set_has_platform_name();
   if (platform_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    platform_name_ = ::google::protobuf::internal::NewString();
+    platform_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.UserData.platform_name)
   return platform_name_;

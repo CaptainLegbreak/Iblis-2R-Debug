@@ -700,7 +700,7 @@ class LIBPROTOBUF_EXPORT CodedOutputStream {
   // Write an unsigned integer with Varint encoding.
   void WriteVarint64(uint64 value);   // 0x00000001456DED30
   // Like WriteVarint64()  but writing directly to the target array.
-  static inline uint8* WriteVarint64ToArray(uint64 value, uint8* target);   // wire_format_lite_array_ltcg.h
+  static uint8* WriteVarint64ToArray(uint64 value, uint8* target);   // 0x00000001456DEE30
 
   // Equivalent to WriteVarint32() except when the value is negative,
   // in which case it must be sign-extended to a full 10 bytes.

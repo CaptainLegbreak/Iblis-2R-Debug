@@ -606,7 +606,7 @@ inline const ::google::protobuf::string& ItemDetails::code() const {
 inline void ItemDetails::set_code(const ::google::protobuf::string& value) {
   set_has_code();
   if (code_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    code_ = ::google::protobuf::internal::NewString();
+    code_ = new ::google::protobuf::string;
   }
   code_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.ItemDetails.code)
@@ -614,7 +614,7 @@ inline void ItemDetails::set_code(const ::google::protobuf::string& value) {
 inline void ItemDetails::set_code(const char* value) {
   set_has_code();
   if (code_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    code_ = ::google::protobuf::internal::NewString();
+    code_ = new ::google::protobuf::string;
   }
   code_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.ItemDetails.code)
@@ -622,7 +622,7 @@ inline void ItemDetails::set_code(const char* value) {
 inline void ItemDetails::set_code(const char* value, size_t size) {
   set_has_code();
   if (code_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    code_ = ::google::protobuf::internal::NewString();
+    code_ = new ::google::protobuf::string;
   }
   code_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.ItemDetails.code)
@@ -630,7 +630,7 @@ inline void ItemDetails::set_code(const char* value, size_t size) {
 inline ::google::protobuf::string* ItemDetails::mutable_code() {
   set_has_code();
   if (code_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    code_ = ::google::protobuf::internal::NewString();
+    code_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.ItemDetails.code)
   return code_;

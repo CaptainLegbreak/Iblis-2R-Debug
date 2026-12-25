@@ -370,7 +370,7 @@ inline const ::google::protobuf::string& BGSMethodOptions::legacy_fanout_replace
 inline void BGSMethodOptions::set_legacy_fanout_replacement(const ::google::protobuf::string& value) {
   set_has_legacy_fanout_replacement();
   if (legacy_fanout_replacement_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    legacy_fanout_replacement_ = ::google::protobuf::internal::NewString();
+    legacy_fanout_replacement_ = new ::google::protobuf::string;
   }
   legacy_fanout_replacement_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.BGSMethodOptions.legacy_fanout_replacement)
@@ -378,7 +378,7 @@ inline void BGSMethodOptions::set_legacy_fanout_replacement(const ::google::prot
 inline void BGSMethodOptions::set_legacy_fanout_replacement(const char* value) {
   set_has_legacy_fanout_replacement();
   if (legacy_fanout_replacement_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    legacy_fanout_replacement_ = ::google::protobuf::internal::NewString();
+    legacy_fanout_replacement_ = new ::google::protobuf::string;
   }
   legacy_fanout_replacement_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.BGSMethodOptions.legacy_fanout_replacement)
@@ -386,7 +386,7 @@ inline void BGSMethodOptions::set_legacy_fanout_replacement(const char* value) {
 inline void BGSMethodOptions::set_legacy_fanout_replacement(const char* value, size_t size) {
   set_has_legacy_fanout_replacement();
   if (legacy_fanout_replacement_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    legacy_fanout_replacement_ = ::google::protobuf::internal::NewString();
+    legacy_fanout_replacement_ = new ::google::protobuf::string;
   }
   legacy_fanout_replacement_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.BGSMethodOptions.legacy_fanout_replacement)
@@ -394,7 +394,7 @@ inline void BGSMethodOptions::set_legacy_fanout_replacement(const char* value, s
 inline ::google::protobuf::string* BGSMethodOptions::mutable_legacy_fanout_replacement() {
   set_has_legacy_fanout_replacement();
   if (legacy_fanout_replacement_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    legacy_fanout_replacement_ = ::google::protobuf::internal::NewString();
+    legacy_fanout_replacement_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.BGSMethodOptions.legacy_fanout_replacement)
   return legacy_fanout_replacement_;
@@ -446,7 +446,7 @@ inline const ::google::protobuf::string& BGSMethodOptions::forward_key() const {
 inline void BGSMethodOptions::set_forward_key(const ::google::protobuf::string& value) {
   set_has_forward_key();
   if (forward_key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    forward_key_ = ::google::protobuf::internal::NewString();
+    forward_key_ = new ::google::protobuf::string;
   }
   forward_key_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.BGSMethodOptions.forward_key)
@@ -454,7 +454,7 @@ inline void BGSMethodOptions::set_forward_key(const ::google::protobuf::string& 
 inline void BGSMethodOptions::set_forward_key(const char* value) {
   set_has_forward_key();
   if (forward_key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    forward_key_ = ::google::protobuf::internal::NewString();
+    forward_key_ = new ::google::protobuf::string;
   }
   forward_key_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.BGSMethodOptions.forward_key)
@@ -462,7 +462,7 @@ inline void BGSMethodOptions::set_forward_key(const char* value) {
 inline void BGSMethodOptions::set_forward_key(const char* value, size_t size) {
   set_has_forward_key();
   if (forward_key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    forward_key_ = ::google::protobuf::internal::NewString();
+    forward_key_ = new ::google::protobuf::string;
   }
   forward_key_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.BGSMethodOptions.forward_key)
@@ -470,7 +470,7 @@ inline void BGSMethodOptions::set_forward_key(const char* value, size_t size) {
 inline ::google::protobuf::string* BGSMethodOptions::mutable_forward_key() {
   set_has_forward_key();
   if (forward_key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    forward_key_ = ::google::protobuf::internal::NewString();
+    forward_key_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.BGSMethodOptions.forward_key)
   return forward_key_;
@@ -570,7 +570,7 @@ inline const ::google::protobuf::string& BGSMethodOptions::custom_region_resolve
 inline void BGSMethodOptions::set_custom_region_resolver(const ::google::protobuf::string& value) {
   set_has_custom_region_resolver();
   if (custom_region_resolver_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    custom_region_resolver_ = ::google::protobuf::internal::NewString();
+    custom_region_resolver_ = new ::google::protobuf::string;
   }
   custom_region_resolver_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.BGSMethodOptions.custom_region_resolver)
@@ -578,7 +578,7 @@ inline void BGSMethodOptions::set_custom_region_resolver(const ::google::protobu
 inline void BGSMethodOptions::set_custom_region_resolver(const char* value) {
   set_has_custom_region_resolver();
   if (custom_region_resolver_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    custom_region_resolver_ = ::google::protobuf::internal::NewString();
+    custom_region_resolver_ = new ::google::protobuf::string;
   }
   custom_region_resolver_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.BGSMethodOptions.custom_region_resolver)
@@ -586,7 +586,7 @@ inline void BGSMethodOptions::set_custom_region_resolver(const char* value) {
 inline void BGSMethodOptions::set_custom_region_resolver(const char* value, size_t size) {
   set_has_custom_region_resolver();
   if (custom_region_resolver_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    custom_region_resolver_ = ::google::protobuf::internal::NewString();
+    custom_region_resolver_ = new ::google::protobuf::string;
   }
   custom_region_resolver_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.BGSMethodOptions.custom_region_resolver)
@@ -594,7 +594,7 @@ inline void BGSMethodOptions::set_custom_region_resolver(const char* value, size
 inline ::google::protobuf::string* BGSMethodOptions::mutable_custom_region_resolver() {
   set_has_custom_region_resolver();
   if (custom_region_resolver_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    custom_region_resolver_ = ::google::protobuf::internal::NewString();
+    custom_region_resolver_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.BGSMethodOptions.custom_region_resolver)
   return custom_region_resolver_;
@@ -719,7 +719,7 @@ inline const ::google::protobuf::string& BGSMethodOptions::forward_key_proto_fil
 inline void BGSMethodOptions::set_forward_key_proto_file(const ::google::protobuf::string& value) {
   set_has_forward_key_proto_file();
   if (forward_key_proto_file_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    forward_key_proto_file_ = ::google::protobuf::internal::NewString();
+    forward_key_proto_file_ = new ::google::protobuf::string;
   }
   forward_key_proto_file_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.BGSMethodOptions.forward_key_proto_file)
@@ -727,7 +727,7 @@ inline void BGSMethodOptions::set_forward_key_proto_file(const ::google::protobu
 inline void BGSMethodOptions::set_forward_key_proto_file(const char* value) {
   set_has_forward_key_proto_file();
   if (forward_key_proto_file_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    forward_key_proto_file_ = ::google::protobuf::internal::NewString();
+    forward_key_proto_file_ = new ::google::protobuf::string;
   }
   forward_key_proto_file_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.BGSMethodOptions.forward_key_proto_file)
@@ -735,7 +735,7 @@ inline void BGSMethodOptions::set_forward_key_proto_file(const char* value) {
 inline void BGSMethodOptions::set_forward_key_proto_file(const char* value, size_t size) {
   set_has_forward_key_proto_file();
   if (forward_key_proto_file_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    forward_key_proto_file_ = ::google::protobuf::internal::NewString();
+    forward_key_proto_file_ = new ::google::protobuf::string;
   }
   forward_key_proto_file_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.BGSMethodOptions.forward_key_proto_file)
@@ -743,7 +743,7 @@ inline void BGSMethodOptions::set_forward_key_proto_file(const char* value, size
 inline ::google::protobuf::string* BGSMethodOptions::mutable_forward_key_proto_file() {
   set_has_forward_key_proto_file();
   if (forward_key_proto_file_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    forward_key_proto_file_ = ::google::protobuf::internal::NewString();
+    forward_key_proto_file_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.BGSMethodOptions.forward_key_proto_file)
   return forward_key_proto_file_;
@@ -795,7 +795,7 @@ inline const ::google::protobuf::string& BGSMethodOptions::forward_shard_name() 
 inline void BGSMethodOptions::set_forward_shard_name(const ::google::protobuf::string& value) {
   set_has_forward_shard_name();
   if (forward_shard_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    forward_shard_name_ = ::google::protobuf::internal::NewString();
+    forward_shard_name_ = new ::google::protobuf::string;
   }
   forward_shard_name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.BGSMethodOptions.forward_shard_name)
@@ -803,7 +803,7 @@ inline void BGSMethodOptions::set_forward_shard_name(const ::google::protobuf::s
 inline void BGSMethodOptions::set_forward_shard_name(const char* value) {
   set_has_forward_shard_name();
   if (forward_shard_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    forward_shard_name_ = ::google::protobuf::internal::NewString();
+    forward_shard_name_ = new ::google::protobuf::string;
   }
   forward_shard_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.BGSMethodOptions.forward_shard_name)
@@ -811,7 +811,7 @@ inline void BGSMethodOptions::set_forward_shard_name(const char* value) {
 inline void BGSMethodOptions::set_forward_shard_name(const char* value, size_t size) {
   set_has_forward_shard_name();
   if (forward_shard_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    forward_shard_name_ = ::google::protobuf::internal::NewString();
+    forward_shard_name_ = new ::google::protobuf::string;
   }
   forward_shard_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.BGSMethodOptions.forward_shard_name)
@@ -819,7 +819,7 @@ inline void BGSMethodOptions::set_forward_shard_name(const char* value, size_t s
 inline ::google::protobuf::string* BGSMethodOptions::mutable_forward_shard_name() {
   set_has_forward_shard_name();
   if (forward_shard_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    forward_shard_name_ = ::google::protobuf::internal::NewString();
+    forward_shard_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.BGSMethodOptions.forward_shard_name)
   return forward_shard_name_;

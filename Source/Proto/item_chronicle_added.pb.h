@@ -256,7 +256,7 @@ inline const ::google::protobuf::string& ItemChronicleAdded::entry_type() const 
 inline void ItemChronicleAdded::set_entry_type(const ::google::protobuf::string& value) {
   set_has_entry_type();
   if (entry_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    entry_type_ = ::google::protobuf::internal::NewString();
+    entry_type_ = new ::google::protobuf::string;
   }
   entry_type_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.ItemChronicleAdded.entry_type)
@@ -264,7 +264,7 @@ inline void ItemChronicleAdded::set_entry_type(const ::google::protobuf::string&
 inline void ItemChronicleAdded::set_entry_type(const char* value) {
   set_has_entry_type();
   if (entry_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    entry_type_ = ::google::protobuf::internal::NewString();
+    entry_type_ = new ::google::protobuf::string;
   }
   entry_type_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.ItemChronicleAdded.entry_type)
@@ -272,7 +272,7 @@ inline void ItemChronicleAdded::set_entry_type(const char* value) {
 inline void ItemChronicleAdded::set_entry_type(const char* value, size_t size) {
   set_has_entry_type();
   if (entry_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    entry_type_ = ::google::protobuf::internal::NewString();
+    entry_type_ = new ::google::protobuf::string;
   }
   entry_type_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.ItemChronicleAdded.entry_type)
@@ -280,7 +280,7 @@ inline void ItemChronicleAdded::set_entry_type(const char* value, size_t size) {
 inline ::google::protobuf::string* ItemChronicleAdded::mutable_entry_type() {
   set_has_entry_type();
   if (entry_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    entry_type_ = ::google::protobuf::internal::NewString();
+    entry_type_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.ItemChronicleAdded.entry_type)
   return entry_type_;

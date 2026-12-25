@@ -651,7 +651,7 @@ inline const ::google::protobuf::string& FileOptions::telemetry_message() const 
 inline void FileOptions::set_telemetry_message(const ::google::protobuf::string& value) {
   set_has_telemetry_message();
   if (telemetry_message_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    telemetry_message_ = ::google::protobuf::internal::NewString();
+    telemetry_message_ = new ::google::protobuf::string;
   }
   telemetry_message_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.FileOptions.telemetry_message)
@@ -659,7 +659,7 @@ inline void FileOptions::set_telemetry_message(const ::google::protobuf::string&
 inline void FileOptions::set_telemetry_message(const char* value) {
   set_has_telemetry_message();
   if (telemetry_message_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    telemetry_message_ = ::google::protobuf::internal::NewString();
+    telemetry_message_ = new ::google::protobuf::string;
   }
   telemetry_message_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.FileOptions.telemetry_message)
@@ -667,7 +667,7 @@ inline void FileOptions::set_telemetry_message(const char* value) {
 inline void FileOptions::set_telemetry_message(const char* value, size_t size) {
   set_has_telemetry_message();
   if (telemetry_message_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    telemetry_message_ = ::google::protobuf::internal::NewString();
+    telemetry_message_ = new ::google::protobuf::string;
   }
   telemetry_message_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.FileOptions.telemetry_message)
@@ -675,7 +675,7 @@ inline void FileOptions::set_telemetry_message(const char* value, size_t size) {
 inline ::google::protobuf::string* FileOptions::mutable_telemetry_message() {
   set_has_telemetry_message();
   if (telemetry_message_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    telemetry_message_ = ::google::protobuf::internal::NewString();
+    telemetry_message_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.FileOptions.telemetry_message)
   return telemetry_message_;
@@ -875,7 +875,7 @@ inline const ::google::protobuf::string& MessageOptions::attribution() const {
 inline void MessageOptions::set_attribution(const ::google::protobuf::string& value) {
   set_has_attribution();
   if (attribution_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    attribution_ = ::google::protobuf::internal::NewString();
+    attribution_ = new ::google::protobuf::string;
   }
   attribution_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.MessageOptions.attribution)
@@ -883,7 +883,7 @@ inline void MessageOptions::set_attribution(const ::google::protobuf::string& va
 inline void MessageOptions::set_attribution(const char* value) {
   set_has_attribution();
   if (attribution_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    attribution_ = ::google::protobuf::internal::NewString();
+    attribution_ = new ::google::protobuf::string;
   }
   attribution_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.MessageOptions.attribution)
@@ -891,7 +891,7 @@ inline void MessageOptions::set_attribution(const char* value) {
 inline void MessageOptions::set_attribution(const char* value, size_t size) {
   set_has_attribution();
   if (attribution_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    attribution_ = ::google::protobuf::internal::NewString();
+    attribution_ = new ::google::protobuf::string;
   }
   attribution_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.MessageOptions.attribution)
@@ -899,7 +899,7 @@ inline void MessageOptions::set_attribution(const char* value, size_t size) {
 inline ::google::protobuf::string* MessageOptions::mutable_attribution() {
   set_has_attribution();
   if (attribution_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    attribution_ = ::google::protobuf::internal::NewString();
+    attribution_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.MessageOptions.attribution)
   return attribution_;
@@ -951,7 +951,7 @@ inline const ::google::protobuf::string& MessageOptions::crm() const {
 inline void MessageOptions::set_crm(const ::google::protobuf::string& value) {
   set_has_crm();
   if (crm_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    crm_ = ::google::protobuf::internal::NewString();
+    crm_ = new ::google::protobuf::string;
   }
   crm_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.MessageOptions.crm)
@@ -959,7 +959,7 @@ inline void MessageOptions::set_crm(const ::google::protobuf::string& value) {
 inline void MessageOptions::set_crm(const char* value) {
   set_has_crm();
   if (crm_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    crm_ = ::google::protobuf::internal::NewString();
+    crm_ = new ::google::protobuf::string;
   }
   crm_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.MessageOptions.crm)
@@ -967,7 +967,7 @@ inline void MessageOptions::set_crm(const char* value) {
 inline void MessageOptions::set_crm(const char* value, size_t size) {
   set_has_crm();
   if (crm_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    crm_ = ::google::protobuf::internal::NewString();
+    crm_ = new ::google::protobuf::string;
   }
   crm_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.MessageOptions.crm)
@@ -975,7 +975,7 @@ inline void MessageOptions::set_crm(const char* value, size_t size) {
 inline ::google::protobuf::string* MessageOptions::mutable_crm() {
   set_has_crm();
   if (crm_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    crm_ = ::google::protobuf::internal::NewString();
+    crm_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.MessageOptions.crm)
   return crm_;
@@ -1031,7 +1031,7 @@ inline const ::google::protobuf::string& LogMessageOptions::grok() const {
 inline void LogMessageOptions::set_grok(const ::google::protobuf::string& value) {
   set_has_grok();
   if (grok_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    grok_ = ::google::protobuf::internal::NewString();
+    grok_ = new ::google::protobuf::string;
   }
   grok_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.LogMessageOptions.grok)
@@ -1039,7 +1039,7 @@ inline void LogMessageOptions::set_grok(const ::google::protobuf::string& value)
 inline void LogMessageOptions::set_grok(const char* value) {
   set_has_grok();
   if (grok_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    grok_ = ::google::protobuf::internal::NewString();
+    grok_ = new ::google::protobuf::string;
   }
   grok_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.LogMessageOptions.grok)
@@ -1047,7 +1047,7 @@ inline void LogMessageOptions::set_grok(const char* value) {
 inline void LogMessageOptions::set_grok(const char* value, size_t size) {
   set_has_grok();
   if (grok_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    grok_ = ::google::protobuf::internal::NewString();
+    grok_ = new ::google::protobuf::string;
   }
   grok_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.LogMessageOptions.grok)
@@ -1055,7 +1055,7 @@ inline void LogMessageOptions::set_grok(const char* value, size_t size) {
 inline ::google::protobuf::string* LogMessageOptions::mutable_grok() {
   set_has_grok();
   if (grok_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    grok_ = ::google::protobuf::internal::NewString();
+    grok_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.LogMessageOptions.grok)
   return grok_;
@@ -1135,7 +1135,7 @@ inline const ::google::protobuf::string& FieldOptions::mapped_type() const {
 inline void FieldOptions::set_mapped_type(const ::google::protobuf::string& value) {
   set_has_mapped_type();
   if (mapped_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    mapped_type_ = ::google::protobuf::internal::NewString();
+    mapped_type_ = new ::google::protobuf::string;
   }
   mapped_type_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.FieldOptions.mapped_type)
@@ -1143,7 +1143,7 @@ inline void FieldOptions::set_mapped_type(const ::google::protobuf::string& valu
 inline void FieldOptions::set_mapped_type(const char* value) {
   set_has_mapped_type();
   if (mapped_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    mapped_type_ = ::google::protobuf::internal::NewString();
+    mapped_type_ = new ::google::protobuf::string;
   }
   mapped_type_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.FieldOptions.mapped_type)
@@ -1151,7 +1151,7 @@ inline void FieldOptions::set_mapped_type(const char* value) {
 inline void FieldOptions::set_mapped_type(const char* value, size_t size) {
   set_has_mapped_type();
   if (mapped_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    mapped_type_ = ::google::protobuf::internal::NewString();
+    mapped_type_ = new ::google::protobuf::string;
   }
   mapped_type_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.FieldOptions.mapped_type)
@@ -1159,7 +1159,7 @@ inline void FieldOptions::set_mapped_type(const char* value, size_t size) {
 inline ::google::protobuf::string* FieldOptions::mutable_mapped_type() {
   set_has_mapped_type();
   if (mapped_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    mapped_type_ = ::google::protobuf::internal::NewString();
+    mapped_type_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.FieldOptions.mapped_type)
   return mapped_type_;
@@ -1211,7 +1211,7 @@ inline const ::google::protobuf::string& FieldOptions::elastic_analyzer() const 
 inline void FieldOptions::set_elastic_analyzer(const ::google::protobuf::string& value) {
   set_has_elastic_analyzer();
   if (elastic_analyzer_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    elastic_analyzer_ = ::google::protobuf::internal::NewString();
+    elastic_analyzer_ = new ::google::protobuf::string;
   }
   elastic_analyzer_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.FieldOptions.elastic_analyzer)
@@ -1219,7 +1219,7 @@ inline void FieldOptions::set_elastic_analyzer(const ::google::protobuf::string&
 inline void FieldOptions::set_elastic_analyzer(const char* value) {
   set_has_elastic_analyzer();
   if (elastic_analyzer_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    elastic_analyzer_ = ::google::protobuf::internal::NewString();
+    elastic_analyzer_ = new ::google::protobuf::string;
   }
   elastic_analyzer_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.FieldOptions.elastic_analyzer)
@@ -1227,7 +1227,7 @@ inline void FieldOptions::set_elastic_analyzer(const char* value) {
 inline void FieldOptions::set_elastic_analyzer(const char* value, size_t size) {
   set_has_elastic_analyzer();
   if (elastic_analyzer_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    elastic_analyzer_ = ::google::protobuf::internal::NewString();
+    elastic_analyzer_ = new ::google::protobuf::string;
   }
   elastic_analyzer_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.FieldOptions.elastic_analyzer)
@@ -1235,7 +1235,7 @@ inline void FieldOptions::set_elastic_analyzer(const char* value, size_t size) {
 inline ::google::protobuf::string* FieldOptions::mutable_elastic_analyzer() {
   set_has_elastic_analyzer();
   if (elastic_analyzer_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    elastic_analyzer_ = ::google::protobuf::internal::NewString();
+    elastic_analyzer_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.FieldOptions.elastic_analyzer)
   return elastic_analyzer_;
@@ -1311,7 +1311,7 @@ inline const ::google::protobuf::string& FieldOptions::elastic_path_move() const
 inline void FieldOptions::set_elastic_path_move(const ::google::protobuf::string& value) {
   set_has_elastic_path_move();
   if (elastic_path_move_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    elastic_path_move_ = ::google::protobuf::internal::NewString();
+    elastic_path_move_ = new ::google::protobuf::string;
   }
   elastic_path_move_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.FieldOptions.elastic_path_move)
@@ -1319,7 +1319,7 @@ inline void FieldOptions::set_elastic_path_move(const ::google::protobuf::string
 inline void FieldOptions::set_elastic_path_move(const char* value) {
   set_has_elastic_path_move();
   if (elastic_path_move_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    elastic_path_move_ = ::google::protobuf::internal::NewString();
+    elastic_path_move_ = new ::google::protobuf::string;
   }
   elastic_path_move_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.FieldOptions.elastic_path_move)
@@ -1327,7 +1327,7 @@ inline void FieldOptions::set_elastic_path_move(const char* value) {
 inline void FieldOptions::set_elastic_path_move(const char* value, size_t size) {
   set_has_elastic_path_move();
   if (elastic_path_move_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    elastic_path_move_ = ::google::protobuf::internal::NewString();
+    elastic_path_move_ = new ::google::protobuf::string;
   }
   elastic_path_move_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.FieldOptions.elastic_path_move)
@@ -1335,7 +1335,7 @@ inline void FieldOptions::set_elastic_path_move(const char* value, size_t size) 
 inline ::google::protobuf::string* FieldOptions::mutable_elastic_path_move() {
   set_has_elastic_path_move();
   if (elastic_path_move_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    elastic_path_move_ = ::google::protobuf::internal::NewString();
+    elastic_path_move_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.FieldOptions.elastic_path_move)
   return elastic_path_move_;
@@ -1387,7 +1387,7 @@ inline const ::google::protobuf::string& FieldOptions::crm_field_name() const {
 inline void FieldOptions::set_crm_field_name(const ::google::protobuf::string& value) {
   set_has_crm_field_name();
   if (crm_field_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    crm_field_name_ = ::google::protobuf::internal::NewString();
+    crm_field_name_ = new ::google::protobuf::string;
   }
   crm_field_name_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.FieldOptions.crm_field_name)
@@ -1395,7 +1395,7 @@ inline void FieldOptions::set_crm_field_name(const ::google::protobuf::string& v
 inline void FieldOptions::set_crm_field_name(const char* value) {
   set_has_crm_field_name();
   if (crm_field_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    crm_field_name_ = ::google::protobuf::internal::NewString();
+    crm_field_name_ = new ::google::protobuf::string;
   }
   crm_field_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.FieldOptions.crm_field_name)
@@ -1403,7 +1403,7 @@ inline void FieldOptions::set_crm_field_name(const char* value) {
 inline void FieldOptions::set_crm_field_name(const char* value, size_t size) {
   set_has_crm_field_name();
   if (crm_field_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    crm_field_name_ = ::google::protobuf::internal::NewString();
+    crm_field_name_ = new ::google::protobuf::string;
   }
   crm_field_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.FieldOptions.crm_field_name)
@@ -1411,7 +1411,7 @@ inline void FieldOptions::set_crm_field_name(const char* value, size_t size) {
 inline ::google::protobuf::string* FieldOptions::mutable_crm_field_name() {
   set_has_crm_field_name();
   if (crm_field_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    crm_field_name_ = ::google::protobuf::internal::NewString();
+    crm_field_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.FieldOptions.crm_field_name)
   return crm_field_name_;
@@ -1467,7 +1467,7 @@ inline const ::google::protobuf::string& LogFieldOptions::syslog_field() const {
 inline void LogFieldOptions::set_syslog_field(const ::google::protobuf::string& value) {
   set_has_syslog_field();
   if (syslog_field_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    syslog_field_ = ::google::protobuf::internal::NewString();
+    syslog_field_ = new ::google::protobuf::string;
   }
   syslog_field_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.LogFieldOptions.syslog_field)
@@ -1475,7 +1475,7 @@ inline void LogFieldOptions::set_syslog_field(const ::google::protobuf::string& 
 inline void LogFieldOptions::set_syslog_field(const char* value) {
   set_has_syslog_field();
   if (syslog_field_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    syslog_field_ = ::google::protobuf::internal::NewString();
+    syslog_field_ = new ::google::protobuf::string;
   }
   syslog_field_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.LogFieldOptions.syslog_field)
@@ -1483,7 +1483,7 @@ inline void LogFieldOptions::set_syslog_field(const char* value) {
 inline void LogFieldOptions::set_syslog_field(const char* value, size_t size) {
   set_has_syslog_field();
   if (syslog_field_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    syslog_field_ = ::google::protobuf::internal::NewString();
+    syslog_field_ = new ::google::protobuf::string;
   }
   syslog_field_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.LogFieldOptions.syslog_field)
@@ -1491,7 +1491,7 @@ inline void LogFieldOptions::set_syslog_field(const char* value, size_t size) {
 inline ::google::protobuf::string* LogFieldOptions::mutable_syslog_field() {
   set_has_syslog_field();
   if (syslog_field_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    syslog_field_ = ::google::protobuf::internal::NewString();
+    syslog_field_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.LogFieldOptions.syslog_field)
   return syslog_field_;

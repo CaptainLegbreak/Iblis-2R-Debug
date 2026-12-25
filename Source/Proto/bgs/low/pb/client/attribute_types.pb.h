@@ -558,7 +558,7 @@ inline const ::google::protobuf::string& Variant::string_value() const {
 inline void Variant::set_string_value(const ::google::protobuf::string& value) {
   set_has_string_value();
   if (string_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    string_value_ = ::google::protobuf::internal::NewString();
+    string_value_ = new ::google::protobuf::string;
   }
   string_value_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.Variant.string_value)
@@ -566,7 +566,7 @@ inline void Variant::set_string_value(const ::google::protobuf::string& value) {
 inline void Variant::set_string_value(const char* value) {
   set_has_string_value();
   if (string_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    string_value_ = ::google::protobuf::internal::NewString();
+    string_value_ = new ::google::protobuf::string;
   }
   string_value_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.Variant.string_value)
@@ -574,7 +574,7 @@ inline void Variant::set_string_value(const char* value) {
 inline void Variant::set_string_value(const char* value, size_t size) {
   set_has_string_value();
   if (string_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    string_value_ = ::google::protobuf::internal::NewString();
+    string_value_ = new ::google::protobuf::string;
   }
   string_value_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.Variant.string_value)
@@ -582,7 +582,7 @@ inline void Variant::set_string_value(const char* value, size_t size) {
 inline ::google::protobuf::string* Variant::mutable_string_value() {
   set_has_string_value();
   if (string_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    string_value_ = ::google::protobuf::internal::NewString();
+    string_value_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.Variant.string_value)
   return string_value_;
@@ -634,7 +634,7 @@ inline const ::google::protobuf::string& Variant::blob_value() const {
 inline void Variant::set_blob_value(const ::google::protobuf::string& value) {
   set_has_blob_value();
   if (blob_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    blob_value_ = ::google::protobuf::internal::NewString();
+    blob_value_ = new ::google::protobuf::string;
   }
   blob_value_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.Variant.blob_value)
@@ -642,7 +642,7 @@ inline void Variant::set_blob_value(const ::google::protobuf::string& value) {
 inline void Variant::set_blob_value(const char* value) {
   set_has_blob_value();
   if (blob_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    blob_value_ = ::google::protobuf::internal::NewString();
+    blob_value_ = new ::google::protobuf::string;
   }
   blob_value_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.Variant.blob_value)
@@ -650,7 +650,7 @@ inline void Variant::set_blob_value(const char* value) {
 inline void Variant::set_blob_value(const void* value, size_t size) {
   set_has_blob_value();
   if (blob_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    blob_value_ = ::google::protobuf::internal::NewString();
+    blob_value_ = new ::google::protobuf::string;
   }
   blob_value_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.Variant.blob_value)
@@ -658,7 +658,7 @@ inline void Variant::set_blob_value(const void* value, size_t size) {
 inline ::google::protobuf::string* Variant::mutable_blob_value() {
   set_has_blob_value();
   if (blob_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    blob_value_ = ::google::protobuf::internal::NewString();
+    blob_value_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.Variant.blob_value)
   return blob_value_;
@@ -710,7 +710,7 @@ inline const ::google::protobuf::string& Variant::message_value() const {
 inline void Variant::set_message_value(const ::google::protobuf::string& value) {
   set_has_message_value();
   if (message_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    message_value_ = ::google::protobuf::internal::NewString();
+    message_value_ = new ::google::protobuf::string;
   }
   message_value_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.Variant.message_value)
@@ -718,7 +718,7 @@ inline void Variant::set_message_value(const ::google::protobuf::string& value) 
 inline void Variant::set_message_value(const char* value) {
   set_has_message_value();
   if (message_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    message_value_ = ::google::protobuf::internal::NewString();
+    message_value_ = new ::google::protobuf::string;
   }
   message_value_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.Variant.message_value)
@@ -726,7 +726,7 @@ inline void Variant::set_message_value(const char* value) {
 inline void Variant::set_message_value(const void* value, size_t size) {
   set_has_message_value();
   if (message_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    message_value_ = ::google::protobuf::internal::NewString();
+    message_value_ = new ::google::protobuf::string;
   }
   message_value_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.Variant.message_value)
@@ -735,7 +735,7 @@ inline void Variant::set_message_value(const void* value, size_t size) {
 inline ::google::protobuf::string* Variant::mutable_message_value() {
   set_has_message_value();
   if (message_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    message_value_ = ::google::protobuf::internal::NewString();
+    message_value_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.Variant.message_value)
   return message_value_;
@@ -788,7 +788,7 @@ inline const ::google::protobuf::string& Variant::fourcc_value() const {
 inline void Variant::set_fourcc_value(const ::google::protobuf::string& value) {
   set_has_fourcc_value();
   if (fourcc_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    fourcc_value_ = ::google::protobuf::internal::NewString();
+    fourcc_value_ = new ::google::protobuf::string;
   }
   fourcc_value_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.Variant.fourcc_value)
@@ -796,7 +796,7 @@ inline void Variant::set_fourcc_value(const ::google::protobuf::string& value) {
 inline void Variant::set_fourcc_value(const char* value) {
   set_has_fourcc_value();
   if (fourcc_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    fourcc_value_ = ::google::protobuf::internal::NewString();
+    fourcc_value_ = new ::google::protobuf::string;
   }
   fourcc_value_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.Variant.fourcc_value)
@@ -804,7 +804,7 @@ inline void Variant::set_fourcc_value(const char* value) {
 inline void Variant::set_fourcc_value(const char* value, size_t size) {
   set_has_fourcc_value();
   if (fourcc_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    fourcc_value_ = ::google::protobuf::internal::NewString();
+    fourcc_value_ = new ::google::protobuf::string;
   }
   fourcc_value_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.Variant.fourcc_value)
@@ -812,7 +812,7 @@ inline void Variant::set_fourcc_value(const char* value, size_t size) {
 inline ::google::protobuf::string* Variant::mutable_fourcc_value() {
   set_has_fourcc_value();
   if (fourcc_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    fourcc_value_ = ::google::protobuf::internal::NewString();
+    fourcc_value_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.Variant.fourcc_value)
   return fourcc_value_;
@@ -935,7 +935,7 @@ inline const ::google::protobuf::string& Attribute::name() const {
 inline void Attribute::set_name(const ::google::protobuf::string& value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.Attribute.name)
@@ -943,7 +943,7 @@ inline void Attribute::set_name(const ::google::protobuf::string& value) {
 inline void Attribute::set_name(const char* value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.Attribute.name)
@@ -951,7 +951,7 @@ inline void Attribute::set_name(const char* value) {
 inline void Attribute::set_name(const char* value, size_t size) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.Attribute.name)
@@ -959,7 +959,7 @@ inline void Attribute::set_name(const char* value, size_t size) {
 inline ::google::protobuf::string* Attribute::mutable_name() {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.Attribute.name)
   return name_;

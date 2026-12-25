@@ -476,7 +476,7 @@ inline const ::google::protobuf::string& LogonRequest::platform() const {
 inline void LogonRequest::set_platform(const ::google::protobuf::string& value) {
   set_has_platform();
   if (platform_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    platform_ = ::google::protobuf::internal::NewString();
+    platform_ = new ::google::protobuf::string;
   }
   platform_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.authentication.v2.client.LogonRequest.platform)
@@ -484,7 +484,7 @@ inline void LogonRequest::set_platform(const ::google::protobuf::string& value) 
 inline void LogonRequest::set_platform(const char* value) {
   set_has_platform();
   if (platform_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    platform_ = ::google::protobuf::internal::NewString();
+    platform_ = new ::google::protobuf::string;
   }
   platform_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.authentication.v2.client.LogonRequest.platform)
@@ -492,7 +492,7 @@ inline void LogonRequest::set_platform(const char* value) {
 inline void LogonRequest::set_platform(const char* value, size_t size) {
   set_has_platform();
   if (platform_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    platform_ = ::google::protobuf::internal::NewString();
+    platform_ = new ::google::protobuf::string;
   }
   platform_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.authentication.v2.client.LogonRequest.platform)
@@ -500,7 +500,7 @@ inline void LogonRequest::set_platform(const char* value, size_t size) {
 inline ::google::protobuf::string* LogonRequest::mutable_platform() {
   set_has_platform();
   if (platform_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    platform_ = ::google::protobuf::internal::NewString();
+    platform_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.authentication.v2.client.LogonRequest.platform)
   return platform_;
@@ -552,7 +552,7 @@ inline const ::google::protobuf::string& LogonRequest::locale() const {
 inline void LogonRequest::set_locale(const ::google::protobuf::string& value) {
   set_has_locale();
   if (locale_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    locale_ = ::google::protobuf::internal::NewString();
+    locale_ = new ::google::protobuf::string;
   }
   locale_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.authentication.v2.client.LogonRequest.locale)
@@ -560,7 +560,7 @@ inline void LogonRequest::set_locale(const ::google::protobuf::string& value) {
 inline void LogonRequest::set_locale(const char* value) {
   set_has_locale();
   if (locale_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    locale_ = ::google::protobuf::internal::NewString();
+    locale_ = new ::google::protobuf::string;
   }
   locale_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.authentication.v2.client.LogonRequest.locale)
@@ -568,7 +568,7 @@ inline void LogonRequest::set_locale(const char* value) {
 inline void LogonRequest::set_locale(const char* value, size_t size) {
   set_has_locale();
   if (locale_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    locale_ = ::google::protobuf::internal::NewString();
+    locale_ = new ::google::protobuf::string;
   }
   locale_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.authentication.v2.client.LogonRequest.locale)
@@ -576,7 +576,7 @@ inline void LogonRequest::set_locale(const char* value, size_t size) {
 inline ::google::protobuf::string* LogonRequest::mutable_locale() {
   set_has_locale();
   if (locale_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    locale_ = ::google::protobuf::internal::NewString();
+    locale_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.authentication.v2.client.LogonRequest.locale)
   return locale_;
@@ -699,7 +699,7 @@ inline const ::google::protobuf::string& VerifyAuthTokenRequest::auth_token() co
 inline void VerifyAuthTokenRequest::set_auth_token(const ::google::protobuf::string& value) {
   set_has_auth_token();
   if (auth_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    auth_token_ = ::google::protobuf::internal::NewString();
+    auth_token_ = new ::google::protobuf::string;
   }
   auth_token_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.authentication.v2.client.VerifyAuthTokenRequest.auth_token)
@@ -707,7 +707,7 @@ inline void VerifyAuthTokenRequest::set_auth_token(const ::google::protobuf::str
 inline void VerifyAuthTokenRequest::set_auth_token(const char* value) {
   set_has_auth_token();
   if (auth_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    auth_token_ = ::google::protobuf::internal::NewString();
+    auth_token_ = new ::google::protobuf::string;
   }
   auth_token_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.authentication.v2.client.VerifyAuthTokenRequest.auth_token)
@@ -715,7 +715,7 @@ inline void VerifyAuthTokenRequest::set_auth_token(const char* value) {
 inline void VerifyAuthTokenRequest::set_auth_token(const void* value, size_t size) {
   set_has_auth_token();
   if (auth_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    auth_token_ = ::google::protobuf::internal::NewString();
+    auth_token_ = new ::google::protobuf::string;
   }
   auth_token_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.authentication.v2.client.VerifyAuthTokenRequest.auth_token)
@@ -723,7 +723,7 @@ inline void VerifyAuthTokenRequest::set_auth_token(const void* value, size_t siz
 inline ::google::protobuf::string* VerifyAuthTokenRequest::mutable_auth_token() {
   set_has_auth_token();
   if (auth_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    auth_token_ = ::google::protobuf::internal::NewString();
+    auth_token_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.authentication.v2.client.VerifyAuthTokenRequest.auth_token)
   return auth_token_;
@@ -807,7 +807,7 @@ inline const ::google::protobuf::string& GenerateAuthTokenResponse::auth_token()
 inline void GenerateAuthTokenResponse::set_auth_token(const ::google::protobuf::string& value) {
   set_has_auth_token();
   if (auth_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    auth_token_ = ::google::protobuf::internal::NewString();
+    auth_token_ = new ::google::protobuf::string;
   }
   auth_token_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.authentication.v2.client.GenerateAuthTokenResponse.auth_token)
@@ -815,7 +815,7 @@ inline void GenerateAuthTokenResponse::set_auth_token(const ::google::protobuf::
 inline void GenerateAuthTokenResponse::set_auth_token(const char* value) {
   set_has_auth_token();
   if (auth_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    auth_token_ = ::google::protobuf::internal::NewString();
+    auth_token_ = new ::google::protobuf::string;
   }
   auth_token_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.authentication.v2.client.GenerateAuthTokenResponse.auth_token)
@@ -823,7 +823,7 @@ inline void GenerateAuthTokenResponse::set_auth_token(const char* value) {
 inline void GenerateAuthTokenResponse::set_auth_token(const void* value, size_t size) {
   set_has_auth_token();
   if (auth_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    auth_token_ = ::google::protobuf::internal::NewString();
+    auth_token_ = new ::google::protobuf::string;
   }
   auth_token_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.authentication.v2.client.GenerateAuthTokenResponse.auth_token)
@@ -831,7 +831,7 @@ inline void GenerateAuthTokenResponse::set_auth_token(const void* value, size_t 
 inline ::google::protobuf::string* GenerateAuthTokenResponse::mutable_auth_token() {
   set_has_auth_token();
   if (auth_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    auth_token_ = ::google::protobuf::internal::NewString();
+    auth_token_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.authentication.v2.client.GenerateAuthTokenResponse.auth_token)
   return auth_token_;

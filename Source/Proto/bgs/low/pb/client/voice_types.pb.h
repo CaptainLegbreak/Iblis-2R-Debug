@@ -260,7 +260,7 @@ inline const ::google::protobuf::string& VoiceCredentials::voice_id() const {
 inline void VoiceCredentials::set_voice_id(const ::google::protobuf::string& value) {
   set_has_voice_id();
   if (voice_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    voice_id_ = ::google::protobuf::internal::NewString();
+    voice_id_ = new ::google::protobuf::string;
   }
   voice_id_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.VoiceCredentials.voice_id)
@@ -268,7 +268,7 @@ inline void VoiceCredentials::set_voice_id(const ::google::protobuf::string& val
 inline void VoiceCredentials::set_voice_id(const char* value) {
   set_has_voice_id();
   if (voice_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    voice_id_ = ::google::protobuf::internal::NewString();
+    voice_id_ = new ::google::protobuf::string;
   }
   voice_id_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.VoiceCredentials.voice_id)
@@ -276,7 +276,7 @@ inline void VoiceCredentials::set_voice_id(const char* value) {
 inline void VoiceCredentials::set_voice_id(const char* value, size_t size) {
   set_has_voice_id();
   if (voice_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    voice_id_ = ::google::protobuf::internal::NewString();
+    voice_id_ = new ::google::protobuf::string;
   }
   voice_id_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.VoiceCredentials.voice_id)
@@ -284,7 +284,7 @@ inline void VoiceCredentials::set_voice_id(const char* value, size_t size) {
 inline ::google::protobuf::string* VoiceCredentials::mutable_voice_id() {
   set_has_voice_id();
   if (voice_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    voice_id_ = ::google::protobuf::internal::NewString();
+    voice_id_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.VoiceCredentials.voice_id)
   return voice_id_;
@@ -336,7 +336,7 @@ inline const ::google::protobuf::string& VoiceCredentials::token() const {
 inline void VoiceCredentials::set_token(const ::google::protobuf::string& value) {
   set_has_token();
   if (token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    token_ = ::google::protobuf::internal::NewString();
+    token_ = new ::google::protobuf::string;
   }
   token_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.VoiceCredentials.token)
@@ -344,7 +344,7 @@ inline void VoiceCredentials::set_token(const ::google::protobuf::string& value)
 inline void VoiceCredentials::set_token(const char* value) {
   set_has_token();
   if (token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    token_ = ::google::protobuf::internal::NewString();
+    token_ = new ::google::protobuf::string;
   }
   token_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.VoiceCredentials.token)
@@ -352,7 +352,7 @@ inline void VoiceCredentials::set_token(const char* value) {
 inline void VoiceCredentials::set_token(const char* value, size_t size) {
   set_has_token();
   if (token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    token_ = ::google::protobuf::internal::NewString();
+    token_ = new ::google::protobuf::string;
   }
   token_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.VoiceCredentials.token)
@@ -360,7 +360,7 @@ inline void VoiceCredentials::set_token(const char* value, size_t size) {
 inline ::google::protobuf::string* VoiceCredentials::mutable_token() {
   set_has_token();
   if (token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    token_ = ::google::protobuf::internal::NewString();
+    token_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.VoiceCredentials.token)
   return token_;
@@ -412,7 +412,7 @@ inline const ::google::protobuf::string& VoiceCredentials::url() const {
 inline void VoiceCredentials::set_url(const ::google::protobuf::string& value) {
   set_has_url();
   if (url_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    url_ = ::google::protobuf::internal::NewString();
+    url_ = new ::google::protobuf::string;
   }
   url_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.VoiceCredentials.url)
@@ -420,7 +420,7 @@ inline void VoiceCredentials::set_url(const ::google::protobuf::string& value) {
 inline void VoiceCredentials::set_url(const char* value) {
   set_has_url();
   if (url_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    url_ = ::google::protobuf::internal::NewString();
+    url_ = new ::google::protobuf::string;
   }
   url_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.VoiceCredentials.url)
@@ -428,7 +428,7 @@ inline void VoiceCredentials::set_url(const char* value) {
 inline void VoiceCredentials::set_url(const char* value, size_t size) {
   set_has_url();
   if (url_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    url_ = ::google::protobuf::internal::NewString();
+    url_ = new ::google::protobuf::string;
   }
   url_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.VoiceCredentials.url)
@@ -436,7 +436,7 @@ inline void VoiceCredentials::set_url(const char* value, size_t size) {
 inline ::google::protobuf::string* VoiceCredentials::mutable_url() {
   set_has_url();
   if (url_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    url_ = ::google::protobuf::internal::NewString();
+    url_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.VoiceCredentials.url)
   return url_;

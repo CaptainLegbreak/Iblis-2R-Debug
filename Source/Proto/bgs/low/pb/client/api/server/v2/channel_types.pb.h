@@ -748,7 +748,7 @@ inline const ::google::protobuf::string& CreateChannelServerOptions::name() cons
 inline void CreateChannelServerOptions::set_name(const ::google::protobuf::string& value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.channel.v2.CreateChannelServerOptions.name)
@@ -756,7 +756,7 @@ inline void CreateChannelServerOptions::set_name(const ::google::protobuf::strin
 inline void CreateChannelServerOptions::set_name(const char* value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.channel.v2.CreateChannelServerOptions.name)
@@ -764,7 +764,7 @@ inline void CreateChannelServerOptions::set_name(const char* value) {
 inline void CreateChannelServerOptions::set_name(const char* value, size_t size) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.channel.v2.CreateChannelServerOptions.name)
@@ -772,7 +772,7 @@ inline void CreateChannelServerOptions::set_name(const char* value, size_t size)
 inline ::google::protobuf::string* CreateChannelServerOptions::mutable_name() {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.CreateChannelServerOptions.name)
   return name_;
@@ -909,7 +909,7 @@ inline const ::google::protobuf::string& CreateChannelServerOptions::collection_
 inline void CreateChannelServerOptions::set_collection_id(const ::google::protobuf::string& value) {
   set_has_collection_id();
   if (collection_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    collection_id_ = ::google::protobuf::internal::NewString();
+    collection_id_ = new ::google::protobuf::string;
   }
   collection_id_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.channel.v2.CreateChannelServerOptions.collection_id)
@@ -917,7 +917,7 @@ inline void CreateChannelServerOptions::set_collection_id(const ::google::protob
 inline void CreateChannelServerOptions::set_collection_id(const char* value) {
   set_has_collection_id();
   if (collection_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    collection_id_ = ::google::protobuf::internal::NewString();
+    collection_id_ = new ::google::protobuf::string;
   }
   collection_id_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.channel.v2.CreateChannelServerOptions.collection_id)
@@ -925,7 +925,7 @@ inline void CreateChannelServerOptions::set_collection_id(const char* value) {
 inline void CreateChannelServerOptions::set_collection_id(const char* value, size_t size) {
   set_has_collection_id();
   if (collection_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    collection_id_ = ::google::protobuf::internal::NewString();
+    collection_id_ = new ::google::protobuf::string;
   }
   collection_id_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.channel.v2.CreateChannelServerOptions.collection_id)
@@ -933,7 +933,7 @@ inline void CreateChannelServerOptions::set_collection_id(const char* value, siz
 inline ::google::protobuf::string* CreateChannelServerOptions::mutable_collection_id() {
   set_has_collection_id();
   if (collection_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    collection_id_ = ::google::protobuf::internal::NewString();
+    collection_id_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.CreateChannelServerOptions.collection_id)
   return collection_id_;
@@ -1048,7 +1048,7 @@ inline const ::google::protobuf::string& ChannelStateAssignment::name() const {
 inline void ChannelStateAssignment::set_name(const ::google::protobuf::string& value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.channel.v2.ChannelStateAssignment.name)
@@ -1056,7 +1056,7 @@ inline void ChannelStateAssignment::set_name(const ::google::protobuf::string& v
 inline void ChannelStateAssignment::set_name(const char* value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.channel.v2.ChannelStateAssignment.name)
@@ -1064,7 +1064,7 @@ inline void ChannelStateAssignment::set_name(const char* value) {
 inline void ChannelStateAssignment::set_name(const char* value, size_t size) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.channel.v2.ChannelStateAssignment.name)
@@ -1072,7 +1072,7 @@ inline void ChannelStateAssignment::set_name(const char* value, size_t size) {
 inline ::google::protobuf::string* ChannelStateAssignment::mutable_name() {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.ChannelStateAssignment.name)
   return name_;

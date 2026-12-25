@@ -1244,7 +1244,7 @@ inline const ::google::protobuf::string& ListChannelsOptions::name() const {
 inline void ListChannelsOptions::set_name(const ::google::protobuf::string& value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.channel.v1.ListChannelsOptions.name)
@@ -1252,7 +1252,7 @@ inline void ListChannelsOptions::set_name(const ::google::protobuf::string& valu
 inline void ListChannelsOptions::set_name(const char* value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.channel.v1.ListChannelsOptions.name)
@@ -1260,7 +1260,7 @@ inline void ListChannelsOptions::set_name(const char* value) {
 inline void ListChannelsOptions::set_name(const char* value, size_t size) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.channel.v1.ListChannelsOptions.name)
@@ -1268,7 +1268,7 @@ inline void ListChannelsOptions::set_name(const char* value, size_t size) {
 inline ::google::protobuf::string* ListChannelsOptions::mutable_name() {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v1.ListChannelsOptions.name)
   return name_;
@@ -1435,7 +1435,7 @@ inline const ::google::protobuf::string& ListChannelsOptions::channel_type() con
 inline void ListChannelsOptions::set_channel_type(const ::google::protobuf::string& value) {
   set_has_channel_type();
   if (channel_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    channel_type_ = ::google::protobuf::internal::NewString();
+    channel_type_ = new ::google::protobuf::string;
   }
   channel_type_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.channel.v1.ListChannelsOptions.channel_type)
@@ -1443,7 +1443,7 @@ inline void ListChannelsOptions::set_channel_type(const ::google::protobuf::stri
 inline void ListChannelsOptions::set_channel_type(const char* value) {
   set_has_channel_type();
   if (channel_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    channel_type_ = ::google::protobuf::internal::NewString();
+    channel_type_ = new ::google::protobuf::string;
   }
   channel_type_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.channel.v1.ListChannelsOptions.channel_type)
@@ -1451,7 +1451,7 @@ inline void ListChannelsOptions::set_channel_type(const char* value) {
 inline void ListChannelsOptions::set_channel_type(const char* value, size_t size) {
   set_has_channel_type();
   if (channel_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    channel_type_ = ::google::protobuf::internal::NewString();
+    channel_type_ = new ::google::protobuf::string;
   }
   channel_type_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.channel.v1.ListChannelsOptions.channel_type)
@@ -1459,7 +1459,7 @@ inline void ListChannelsOptions::set_channel_type(const char* value, size_t size
 inline ::google::protobuf::string* ListChannelsOptions::mutable_channel_type() {
   set_has_channel_type();
   if (channel_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    channel_type_ = ::google::protobuf::internal::NewString();
+    channel_type_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v1.ListChannelsOptions.channel_type)
   return channel_type_;
@@ -1861,7 +1861,7 @@ inline const ::google::protobuf::string& ChannelState::name() const {
 inline void ChannelState::set_name(const ::google::protobuf::string& value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.channel.v1.ChannelState.name)
@@ -1869,7 +1869,7 @@ inline void ChannelState::set_name(const ::google::protobuf::string& value) {
 inline void ChannelState::set_name(const char* value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.channel.v1.ChannelState.name)
@@ -1877,7 +1877,7 @@ inline void ChannelState::set_name(const char* value) {
 inline void ChannelState::set_name(const char* value, size_t size) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.channel.v1.ChannelState.name)
@@ -1885,7 +1885,7 @@ inline void ChannelState::set_name(const char* value, size_t size) {
 inline ::google::protobuf::string* ChannelState::mutable_name() {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v1.ChannelState.name)
   return name_;
@@ -1937,7 +1937,7 @@ inline const ::google::protobuf::string& ChannelState::channel_type() const {
 inline void ChannelState::set_channel_type(const ::google::protobuf::string& value) {
   set_has_channel_type();
   if (channel_type_ == _default_channel_type_) {
-    channel_type_ = ::google::protobuf::internal::NewString();
+    channel_type_ = new ::google::protobuf::string;
   }
   channel_type_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.channel.v1.ChannelState.channel_type)
@@ -1945,7 +1945,7 @@ inline void ChannelState::set_channel_type(const ::google::protobuf::string& val
 inline void ChannelState::set_channel_type(const char* value) {
   set_has_channel_type();
   if (channel_type_ == _default_channel_type_) {
-    channel_type_ = ::google::protobuf::internal::NewString();
+    channel_type_ = new ::google::protobuf::string;
   }
   channel_type_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.channel.v1.ChannelState.channel_type)
@@ -1953,7 +1953,7 @@ inline void ChannelState::set_channel_type(const char* value) {
 inline void ChannelState::set_channel_type(const char* value, size_t size) {
   set_has_channel_type();
   if (channel_type_ == _default_channel_type_) {
-    channel_type_ = ::google::protobuf::internal::NewString();
+    channel_type_ = new ::google::protobuf::string;
   }
   channel_type_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.channel.v1.ChannelState.channel_type)
@@ -2065,7 +2065,7 @@ inline const ::google::protobuf::string& MemberAccountInfo::battle_tag() const {
 inline void MemberAccountInfo::set_battle_tag(const ::google::protobuf::string& value) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.channel.v1.MemberAccountInfo.battle_tag)
@@ -2073,7 +2073,7 @@ inline void MemberAccountInfo::set_battle_tag(const ::google::protobuf::string& 
 inline void MemberAccountInfo::set_battle_tag(const char* value) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.channel.v1.MemberAccountInfo.battle_tag)
@@ -2081,7 +2081,7 @@ inline void MemberAccountInfo::set_battle_tag(const char* value) {
 inline void MemberAccountInfo::set_battle_tag(const char* value, size_t size) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.channel.v1.MemberAccountInfo.battle_tag)
@@ -2089,7 +2089,7 @@ inline void MemberAccountInfo::set_battle_tag(const char* value, size_t size) {
 inline ::google::protobuf::string* MemberAccountInfo::mutable_battle_tag() {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v1.MemberAccountInfo.battle_tag)
   return battle_tag_;

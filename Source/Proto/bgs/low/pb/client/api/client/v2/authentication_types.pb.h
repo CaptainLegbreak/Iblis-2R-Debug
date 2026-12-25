@@ -491,7 +491,7 @@ inline const ::google::protobuf::string& LogonOptions::auth_token() const {
 inline void LogonOptions::set_auth_token(const ::google::protobuf::string& value) {
   set_has_auth_token();
   if (auth_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    auth_token_ = ::google::protobuf::internal::NewString();
+    auth_token_ = new ::google::protobuf::string;
   }
   auth_token_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.authentication.v2.client.LogonOptions.auth_token)
@@ -499,7 +499,7 @@ inline void LogonOptions::set_auth_token(const ::google::protobuf::string& value
 inline void LogonOptions::set_auth_token(const char* value) {
   set_has_auth_token();
   if (auth_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    auth_token_ = ::google::protobuf::internal::NewString();
+    auth_token_ = new ::google::protobuf::string;
   }
   auth_token_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.authentication.v2.client.LogonOptions.auth_token)
@@ -507,7 +507,7 @@ inline void LogonOptions::set_auth_token(const char* value) {
 inline void LogonOptions::set_auth_token(const void* value, size_t size) {
   set_has_auth_token();
   if (auth_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    auth_token_ = ::google::protobuf::internal::NewString();
+    auth_token_ = new ::google::protobuf::string;
   }
   auth_token_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.authentication.v2.client.LogonOptions.auth_token)
@@ -515,7 +515,7 @@ inline void LogonOptions::set_auth_token(const void* value, size_t size) {
 inline ::google::protobuf::string* LogonOptions::mutable_auth_token() {
   set_has_auth_token();
   if (auth_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    auth_token_ = ::google::protobuf::internal::NewString();
+    auth_token_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.authentication.v2.client.LogonOptions.auth_token)
   return auth_token_;
@@ -567,7 +567,7 @@ inline const ::google::protobuf::string& LogonOptions::user_agent() const {
 inline void LogonOptions::set_user_agent(const ::google::protobuf::string& value) {
   set_has_user_agent();
   if (user_agent_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    user_agent_ = ::google::protobuf::internal::NewString();
+    user_agent_ = new ::google::protobuf::string;
   }
   user_agent_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.authentication.v2.client.LogonOptions.user_agent)
@@ -575,7 +575,7 @@ inline void LogonOptions::set_user_agent(const ::google::protobuf::string& value
 inline void LogonOptions::set_user_agent(const char* value) {
   set_has_user_agent();
   if (user_agent_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    user_agent_ = ::google::protobuf::internal::NewString();
+    user_agent_ = new ::google::protobuf::string;
   }
   user_agent_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.authentication.v2.client.LogonOptions.user_agent)
@@ -583,7 +583,7 @@ inline void LogonOptions::set_user_agent(const char* value) {
 inline void LogonOptions::set_user_agent(const char* value, size_t size) {
   set_has_user_agent();
   if (user_agent_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    user_agent_ = ::google::protobuf::internal::NewString();
+    user_agent_ = new ::google::protobuf::string;
   }
   user_agent_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.authentication.v2.client.LogonOptions.user_agent)
@@ -591,7 +591,7 @@ inline void LogonOptions::set_user_agent(const char* value, size_t size) {
 inline ::google::protobuf::string* LogonOptions::mutable_user_agent() {
   set_has_user_agent();
   if (user_agent_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    user_agent_ = ::google::protobuf::internal::NewString();
+    user_agent_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.authentication.v2.client.LogonOptions.user_agent)
   return user_agent_;
@@ -643,7 +643,7 @@ inline const ::google::protobuf::string& LogonOptions::device_id() const {
 inline void LogonOptions::set_device_id(const ::google::protobuf::string& value) {
   set_has_device_id();
   if (device_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    device_id_ = ::google::protobuf::internal::NewString();
+    device_id_ = new ::google::protobuf::string;
   }
   device_id_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.authentication.v2.client.LogonOptions.device_id)
@@ -651,7 +651,7 @@ inline void LogonOptions::set_device_id(const ::google::protobuf::string& value)
 inline void LogonOptions::set_device_id(const char* value) {
   set_has_device_id();
   if (device_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    device_id_ = ::google::protobuf::internal::NewString();
+    device_id_ = new ::google::protobuf::string;
   }
   device_id_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.authentication.v2.client.LogonOptions.device_id)
@@ -659,7 +659,7 @@ inline void LogonOptions::set_device_id(const char* value) {
 inline void LogonOptions::set_device_id(const char* value, size_t size) {
   set_has_device_id();
   if (device_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    device_id_ = ::google::protobuf::internal::NewString();
+    device_id_ = new ::google::protobuf::string;
   }
   device_id_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.authentication.v2.client.LogonOptions.device_id)
@@ -667,7 +667,7 @@ inline void LogonOptions::set_device_id(const char* value, size_t size) {
 inline ::google::protobuf::string* LogonOptions::mutable_device_id() {
   set_has_device_id();
   if (device_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    device_id_ = ::google::protobuf::internal::NewString();
+    device_id_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.authentication.v2.client.LogonOptions.device_id)
   return device_id_;
@@ -719,7 +719,7 @@ inline void LogonOptions::set_email(const ::google::protobuf::string& value) {
   if (!has_email()) {
     clear_additional_id();
     set_has_email();
-    additional_id_.email_ = ::google::protobuf::internal::NewString();
+    additional_id_.email_ = new ::google::protobuf::string;
   }
   additional_id_.email_->assign(value);
 }
@@ -727,7 +727,7 @@ inline void LogonOptions::set_email(const char* value) {
   if (!has_email()) {
     clear_additional_id();
     set_has_email();
-    additional_id_.email_ = ::google::protobuf::internal::NewString();
+    additional_id_.email_ = new ::google::protobuf::string;
   }
   additional_id_.email_->assign(value);
 }
@@ -735,7 +735,7 @@ inline void LogonOptions::set_email(const char* value, size_t size) {
   if (!has_email()) {
     clear_additional_id();
     set_has_email();
-    additional_id_.email_ = ::google::protobuf::internal::NewString();
+    additional_id_.email_ = new ::google::protobuf::string;
   }
   additional_id_.email_->assign(
       reinterpret_cast<const char*>(value), size);
@@ -744,7 +744,7 @@ inline ::google::protobuf::string* LogonOptions::mutable_email() {
   if (!has_email()) {
     clear_additional_id();
     set_has_email();
-    additional_id_.email_ = ::google::protobuf::internal::NewString();
+    additional_id_.email_ = new ::google::protobuf::string;
   }
   return additional_id_.email_;
 }
@@ -789,7 +789,7 @@ inline void LogonOptions::set_phone_number(const ::google::protobuf::string& val
   if (!has_phone_number()) {
     clear_additional_id();
     set_has_phone_number();
-    additional_id_.phone_number_ = ::google::protobuf::internal::NewString();
+    additional_id_.phone_number_ = new ::google::protobuf::string;
   }
   additional_id_.phone_number_->assign(value);
 }
@@ -797,7 +797,7 @@ inline void LogonOptions::set_phone_number(const char* value) {
   if (!has_phone_number()) {
     clear_additional_id();
     set_has_phone_number();
-    additional_id_.phone_number_ = ::google::protobuf::internal::NewString();
+    additional_id_.phone_number_ = new ::google::protobuf::string;
   }
   additional_id_.phone_number_->assign(value);
 }
@@ -805,7 +805,7 @@ inline void LogonOptions::set_phone_number(const char* value, size_t size) {
   if (!has_phone_number()) {
     clear_additional_id();
     set_has_phone_number();
-    additional_id_.phone_number_ = ::google::protobuf::internal::NewString();
+    additional_id_.phone_number_ = new ::google::protobuf::string;
   }
   additional_id_.phone_number_->assign(
       reinterpret_cast<const char*>(value), size);
@@ -814,7 +814,7 @@ inline ::google::protobuf::string* LogonOptions::mutable_phone_number() {
   if (!has_phone_number()) {
     clear_additional_id();
     set_has_phone_number();
-    additional_id_.phone_number_ = ::google::protobuf::internal::NewString();
+    additional_id_.phone_number_ = new ::google::protobuf::string;
   }
   return additional_id_.phone_number_;
 }
@@ -859,7 +859,7 @@ inline const ::google::protobuf::string& LogonOptions::auth_platform() const {
 inline void LogonOptions::set_auth_platform(const ::google::protobuf::string& value) {
   set_has_auth_platform();
   if (auth_platform_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    auth_platform_ = ::google::protobuf::internal::NewString();
+    auth_platform_ = new ::google::protobuf::string;
   }
   auth_platform_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.authentication.v2.client.LogonOptions.auth_platform)
@@ -867,7 +867,7 @@ inline void LogonOptions::set_auth_platform(const ::google::protobuf::string& va
 inline void LogonOptions::set_auth_platform(const char* value) {
   set_has_auth_platform();
   if (auth_platform_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    auth_platform_ = ::google::protobuf::internal::NewString();
+    auth_platform_ = new ::google::protobuf::string;
   }
   auth_platform_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.authentication.v2.client.LogonOptions.auth_platform)
@@ -875,7 +875,7 @@ inline void LogonOptions::set_auth_platform(const char* value) {
 inline void LogonOptions::set_auth_platform(const char* value, size_t size) {
   set_has_auth_platform();
   if (auth_platform_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    auth_platform_ = ::google::protobuf::internal::NewString();
+    auth_platform_ = new ::google::protobuf::string;
   }
   auth_platform_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.authentication.v2.client.LogonOptions.auth_platform)
@@ -883,7 +883,7 @@ inline void LogonOptions::set_auth_platform(const char* value, size_t size) {
 inline ::google::protobuf::string* LogonOptions::mutable_auth_platform() {
   set_has_auth_platform();
   if (auth_platform_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    auth_platform_ = ::google::protobuf::internal::NewString();
+    auth_platform_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.authentication.v2.client.LogonOptions.auth_platform)
   return auth_platform_;
@@ -1002,7 +1002,7 @@ inline const ::google::protobuf::string& LogonRecord::battle_tag() const {
 inline void LogonRecord::set_battle_tag(const ::google::protobuf::string& value) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.authentication.v2.client.LogonRecord.battle_tag)
@@ -1010,7 +1010,7 @@ inline void LogonRecord::set_battle_tag(const ::google::protobuf::string& value)
 inline void LogonRecord::set_battle_tag(const char* value) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.authentication.v2.client.LogonRecord.battle_tag)
@@ -1018,7 +1018,7 @@ inline void LogonRecord::set_battle_tag(const char* value) {
 inline void LogonRecord::set_battle_tag(const char* value, size_t size) {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   battle_tag_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.authentication.v2.client.LogonRecord.battle_tag)
@@ -1026,7 +1026,7 @@ inline void LogonRecord::set_battle_tag(const char* value, size_t size) {
 inline ::google::protobuf::string* LogonRecord::mutable_battle_tag() {
   set_has_battle_tag();
   if (battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    battle_tag_ = ::google::protobuf::internal::NewString();
+    battle_tag_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.authentication.v2.client.LogonRecord.battle_tag)
   return battle_tag_;
@@ -1078,7 +1078,7 @@ inline const ::google::protobuf::string& LogonRecord::geoip_country() const {
 inline void LogonRecord::set_geoip_country(const ::google::protobuf::string& value) {
   set_has_geoip_country();
   if (geoip_country_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    geoip_country_ = ::google::protobuf::internal::NewString();
+    geoip_country_ = new ::google::protobuf::string;
   }
   geoip_country_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.authentication.v2.client.LogonRecord.geoip_country)
@@ -1086,7 +1086,7 @@ inline void LogonRecord::set_geoip_country(const ::google::protobuf::string& val
 inline void LogonRecord::set_geoip_country(const char* value) {
   set_has_geoip_country();
   if (geoip_country_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    geoip_country_ = ::google::protobuf::internal::NewString();
+    geoip_country_ = new ::google::protobuf::string;
   }
   geoip_country_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.authentication.v2.client.LogonRecord.geoip_country)
@@ -1094,7 +1094,7 @@ inline void LogonRecord::set_geoip_country(const char* value) {
 inline void LogonRecord::set_geoip_country(const char* value, size_t size) {
   set_has_geoip_country();
   if (geoip_country_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    geoip_country_ = ::google::protobuf::internal::NewString();
+    geoip_country_ = new ::google::protobuf::string;
   }
   geoip_country_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.authentication.v2.client.LogonRecord.geoip_country)
@@ -1102,7 +1102,7 @@ inline void LogonRecord::set_geoip_country(const char* value, size_t size) {
 inline ::google::protobuf::string* LogonRecord::mutable_geoip_country() {
   set_has_geoip_country();
   if (geoip_country_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    geoip_country_ = ::google::protobuf::internal::NewString();
+    geoip_country_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.authentication.v2.client.LogonRecord.geoip_country)
   return geoip_country_;
@@ -1154,7 +1154,7 @@ inline const ::google::protobuf::string& LogonRecord::session_key() const {
 inline void LogonRecord::set_session_key(const ::google::protobuf::string& value) {
   set_has_session_key();
   if (session_key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    session_key_ = ::google::protobuf::internal::NewString();
+    session_key_ = new ::google::protobuf::string;
   }
   session_key_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.authentication.v2.client.LogonRecord.session_key)
@@ -1162,7 +1162,7 @@ inline void LogonRecord::set_session_key(const ::google::protobuf::string& value
 inline void LogonRecord::set_session_key(const char* value) {
   set_has_session_key();
   if (session_key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    session_key_ = ::google::protobuf::internal::NewString();
+    session_key_ = new ::google::protobuf::string;
   }
   session_key_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.authentication.v2.client.LogonRecord.session_key)
@@ -1170,7 +1170,7 @@ inline void LogonRecord::set_session_key(const char* value) {
 inline void LogonRecord::set_session_key(const void* value, size_t size) {
   set_has_session_key();
   if (session_key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    session_key_ = ::google::protobuf::internal::NewString();
+    session_key_ = new ::google::protobuf::string;
   }
   session_key_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.authentication.v2.client.LogonRecord.session_key)
@@ -1178,7 +1178,7 @@ inline void LogonRecord::set_session_key(const void* value, size_t size) {
 inline ::google::protobuf::string* LogonRecord::mutable_session_key() {
   set_has_session_key();
   if (session_key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    session_key_ = ::google::protobuf::internal::NewString();
+    session_key_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.authentication.v2.client.LogonRecord.session_key)
   return session_key_;

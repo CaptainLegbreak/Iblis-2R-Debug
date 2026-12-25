@@ -385,7 +385,7 @@ inline const ::google::protobuf::string& QuestRewardUpdate_QuestRewardDetails::q
 inline void QuestRewardUpdate_QuestRewardDetails::set_quest_name(const ::google::protobuf::string& value) {
   set_has_quest_name();
   if (quest_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    quest_name_ = ::google::protobuf::internal::NewString();
+    quest_name_ = new ::google::protobuf::string;
   }
   quest_name_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.QuestRewardDetails.quest_name)
@@ -393,7 +393,7 @@ inline void QuestRewardUpdate_QuestRewardDetails::set_quest_name(const ::google:
 inline void QuestRewardUpdate_QuestRewardDetails::set_quest_name(const char* value) {
   set_has_quest_name();
   if (quest_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    quest_name_ = ::google::protobuf::internal::NewString();
+    quest_name_ = new ::google::protobuf::string;
   }
   quest_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.QuestRewardDetails.quest_name)
@@ -401,7 +401,7 @@ inline void QuestRewardUpdate_QuestRewardDetails::set_quest_name(const char* val
 inline void QuestRewardUpdate_QuestRewardDetails::set_quest_name(const char* value, size_t size) {
   set_has_quest_name();
   if (quest_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    quest_name_ = ::google::protobuf::internal::NewString();
+    quest_name_ = new ::google::protobuf::string;
   }
   quest_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.QuestRewardDetails.quest_name)
@@ -409,7 +409,7 @@ inline void QuestRewardUpdate_QuestRewardDetails::set_quest_name(const char* val
 inline ::google::protobuf::string* QuestRewardUpdate_QuestRewardDetails::mutable_quest_name() {
   set_has_quest_name();
   if (quest_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    quest_name_ = ::google::protobuf::internal::NewString();
+    quest_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.QuestRewardDetails.quest_name)
   return quest_name_;
@@ -461,7 +461,7 @@ inline const ::google::protobuf::string& QuestRewardUpdate_QuestRewardDetails::q
 inline void QuestRewardUpdate_QuestRewardDetails::set_quest_reward(const ::google::protobuf::string& value) {
   set_has_quest_reward();
   if (quest_reward_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    quest_reward_ = ::google::protobuf::internal::NewString();
+    quest_reward_ = new ::google::protobuf::string;
   }
   quest_reward_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.QuestRewardDetails.quest_reward)
@@ -469,7 +469,7 @@ inline void QuestRewardUpdate_QuestRewardDetails::set_quest_reward(const ::googl
 inline void QuestRewardUpdate_QuestRewardDetails::set_quest_reward(const char* value) {
   set_has_quest_reward();
   if (quest_reward_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    quest_reward_ = ::google::protobuf::internal::NewString();
+    quest_reward_ = new ::google::protobuf::string;
   }
   quest_reward_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.QuestRewardDetails.quest_reward)
@@ -477,7 +477,7 @@ inline void QuestRewardUpdate_QuestRewardDetails::set_quest_reward(const char* v
 inline void QuestRewardUpdate_QuestRewardDetails::set_quest_reward(const char* value, size_t size) {
   set_has_quest_reward();
   if (quest_reward_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    quest_reward_ = ::google::protobuf::internal::NewString();
+    quest_reward_ = new ::google::protobuf::string;
   }
   quest_reward_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.QuestRewardDetails.quest_reward)
@@ -485,7 +485,7 @@ inline void QuestRewardUpdate_QuestRewardDetails::set_quest_reward(const char* v
 inline ::google::protobuf::string* QuestRewardUpdate_QuestRewardDetails::mutable_quest_reward() {
   set_has_quest_reward();
   if (quest_reward_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    quest_reward_ = ::google::protobuf::internal::NewString();
+    quest_reward_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.QuestRewardDetails.quest_reward)
   return quest_reward_;

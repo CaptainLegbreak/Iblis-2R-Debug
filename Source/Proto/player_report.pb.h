@@ -194,7 +194,7 @@ inline const ::google::protobuf::string& PlayerReport::category() const {
 inline void PlayerReport::set_category(const ::google::protobuf::string& value) {
   set_has_category();
   if (category_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    category_ = ::google::protobuf::internal::NewString();
+    category_ = new ::google::protobuf::string;
   }
   category_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.PlayerReport.category)
@@ -202,7 +202,7 @@ inline void PlayerReport::set_category(const ::google::protobuf::string& value) 
 inline void PlayerReport::set_category(const char* value) {
   set_has_category();
   if (category_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    category_ = ::google::protobuf::internal::NewString();
+    category_ = new ::google::protobuf::string;
   }
   category_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.PlayerReport.category)
@@ -210,7 +210,7 @@ inline void PlayerReport::set_category(const char* value) {
 inline void PlayerReport::set_category(const char* value, size_t size) {
   set_has_category();
   if (category_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    category_ = ::google::protobuf::internal::NewString();
+    category_ = new ::google::protobuf::string;
   }
   category_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.PlayerReport.category)
@@ -218,7 +218,7 @@ inline void PlayerReport::set_category(const char* value, size_t size) {
 inline ::google::protobuf::string* PlayerReport::mutable_category() {
   set_has_category();
   if (category_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    category_ = ::google::protobuf::internal::NewString();
+    category_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.PlayerReport.category)
   return category_;
@@ -270,7 +270,7 @@ inline const ::google::protobuf::string& PlayerReport::description() const {
 inline void PlayerReport::set_description(const ::google::protobuf::string& value) {
   set_has_description();
   if (description_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    description_ = ::google::protobuf::internal::NewString();
+    description_ = new ::google::protobuf::string;
   }
   description_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.PlayerReport.description)
@@ -278,7 +278,7 @@ inline void PlayerReport::set_description(const ::google::protobuf::string& valu
 inline void PlayerReport::set_description(const char* value) {
   set_has_description();
   if (description_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    description_ = ::google::protobuf::internal::NewString();
+    description_ = new ::google::protobuf::string;
   }
   description_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.PlayerReport.description)
@@ -286,7 +286,7 @@ inline void PlayerReport::set_description(const char* value) {
 inline void PlayerReport::set_description(const char* value, size_t size) {
   set_has_description();
   if (description_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    description_ = ::google::protobuf::internal::NewString();
+    description_ = new ::google::protobuf::string;
   }
   description_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.PlayerReport.description)
@@ -294,7 +294,7 @@ inline void PlayerReport::set_description(const char* value, size_t size) {
 inline ::google::protobuf::string* PlayerReport::mutable_description() {
   set_has_description();
   if (description_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    description_ = ::google::protobuf::internal::NewString();
+    description_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.PlayerReport.description)
   return description_;

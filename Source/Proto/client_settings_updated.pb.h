@@ -290,7 +290,7 @@ inline const ::google::protobuf::string& SettingsUpdated_SettingOption::option_n
 inline void SettingsUpdated_SettingOption::set_option_name(const ::google::protobuf::string& value) {
   set_has_option_name();
   if (option_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    option_name_ = ::google::protobuf::internal::NewString();
+    option_name_ = new ::google::protobuf::string;
   }
   option_name_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.SettingsUpdated.SettingOption.option_name)
@@ -298,7 +298,7 @@ inline void SettingsUpdated_SettingOption::set_option_name(const ::google::proto
 inline void SettingsUpdated_SettingOption::set_option_name(const char* value) {
   set_has_option_name();
   if (option_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    option_name_ = ::google::protobuf::internal::NewString();
+    option_name_ = new ::google::protobuf::string;
   }
   option_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.SettingsUpdated.SettingOption.option_name)
@@ -306,7 +306,7 @@ inline void SettingsUpdated_SettingOption::set_option_name(const char* value) {
 inline void SettingsUpdated_SettingOption::set_option_name(const char* value, size_t size) {
   set_has_option_name();
   if (option_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    option_name_ = ::google::protobuf::internal::NewString();
+    option_name_ = new ::google::protobuf::string;
   }
   option_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.SettingsUpdated.SettingOption.option_name)
@@ -314,7 +314,7 @@ inline void SettingsUpdated_SettingOption::set_option_name(const char* value, si
 inline ::google::protobuf::string* SettingsUpdated_SettingOption::mutable_option_name() {
   set_has_option_name();
   if (option_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    option_name_ = ::google::protobuf::internal::NewString();
+    option_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.SettingsUpdated.SettingOption.option_name)
   return option_name_;
@@ -366,7 +366,7 @@ inline const ::google::protobuf::string& SettingsUpdated_SettingOption::old_valu
 inline void SettingsUpdated_SettingOption::set_old_value(const ::google::protobuf::string& value) {
   set_has_old_value();
   if (old_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    old_value_ = ::google::protobuf::internal::NewString();
+    old_value_ = new ::google::protobuf::string;
   }
   old_value_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.SettingsUpdated.SettingOption.old_value)
@@ -374,7 +374,7 @@ inline void SettingsUpdated_SettingOption::set_old_value(const ::google::protobu
 inline void SettingsUpdated_SettingOption::set_old_value(const char* value) {
   set_has_old_value();
   if (old_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    old_value_ = ::google::protobuf::internal::NewString();
+    old_value_ = new ::google::protobuf::string;
   }
   old_value_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.SettingsUpdated.SettingOption.old_value)
@@ -382,7 +382,7 @@ inline void SettingsUpdated_SettingOption::set_old_value(const char* value) {
 inline void SettingsUpdated_SettingOption::set_old_value(const char* value, size_t size) {
   set_has_old_value();
   if (old_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    old_value_ = ::google::protobuf::internal::NewString();
+    old_value_ = new ::google::protobuf::string;
   }
   old_value_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.SettingsUpdated.SettingOption.old_value)
@@ -390,7 +390,7 @@ inline void SettingsUpdated_SettingOption::set_old_value(const char* value, size
 inline ::google::protobuf::string* SettingsUpdated_SettingOption::mutable_old_value() {
   set_has_old_value();
   if (old_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    old_value_ = ::google::protobuf::internal::NewString();
+    old_value_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.SettingsUpdated.SettingOption.old_value)
   return old_value_;
@@ -442,7 +442,7 @@ inline const ::google::protobuf::string& SettingsUpdated_SettingOption::new_valu
 inline void SettingsUpdated_SettingOption::set_new_value(const ::google::protobuf::string& value) {
   set_has_new_value();
   if (new_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    new_value_ = ::google::protobuf::internal::NewString();
+    new_value_ = new ::google::protobuf::string;
   }
   new_value_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.SettingsUpdated.SettingOption.new_value)
@@ -450,7 +450,7 @@ inline void SettingsUpdated_SettingOption::set_new_value(const ::google::protobu
 inline void SettingsUpdated_SettingOption::set_new_value(const char* value) {
   set_has_new_value();
   if (new_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    new_value_ = ::google::protobuf::internal::NewString();
+    new_value_ = new ::google::protobuf::string;
   }
   new_value_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.SettingsUpdated.SettingOption.new_value)
@@ -458,7 +458,7 @@ inline void SettingsUpdated_SettingOption::set_new_value(const char* value) {
 inline void SettingsUpdated_SettingOption::set_new_value(const char* value, size_t size) {
   set_has_new_value();
   if (new_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    new_value_ = ::google::protobuf::internal::NewString();
+    new_value_ = new ::google::protobuf::string;
   }
   new_value_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.SettingsUpdated.SettingOption.new_value)
@@ -466,7 +466,7 @@ inline void SettingsUpdated_SettingOption::set_new_value(const char* value, size
 inline ::google::protobuf::string* SettingsUpdated_SettingOption::mutable_new_value() {
   set_has_new_value();
   if (new_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    new_value_ = ::google::protobuf::internal::NewString();
+    new_value_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.SettingsUpdated.SettingOption.new_value)
   return new_value_;

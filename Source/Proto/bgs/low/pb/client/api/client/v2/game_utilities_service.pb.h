@@ -515,7 +515,7 @@ inline const ::google::protobuf::string& GetAllValuesForAttributeRequest::attrib
 inline void GetAllValuesForAttributeRequest::set_attribute_key(const ::google::protobuf::string& value) {
   set_has_attribute_key();
   if (attribute_key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    attribute_key_ = ::google::protobuf::internal::NewString();
+    attribute_key_ = new ::google::protobuf::string;
   }
   attribute_key_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.game_utilities.v2.client.GetAllValuesForAttributeRequest.attribute_key)
@@ -523,7 +523,7 @@ inline void GetAllValuesForAttributeRequest::set_attribute_key(const ::google::p
 inline void GetAllValuesForAttributeRequest::set_attribute_key(const char* value) {
   set_has_attribute_key();
   if (attribute_key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    attribute_key_ = ::google::protobuf::internal::NewString();
+    attribute_key_ = new ::google::protobuf::string;
   }
   attribute_key_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.game_utilities.v2.client.GetAllValuesForAttributeRequest.attribute_key)
@@ -531,7 +531,7 @@ inline void GetAllValuesForAttributeRequest::set_attribute_key(const char* value
 inline void GetAllValuesForAttributeRequest::set_attribute_key(const char* value, size_t size) {
   set_has_attribute_key();
   if (attribute_key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    attribute_key_ = ::google::protobuf::internal::NewString();
+    attribute_key_ = new ::google::protobuf::string;
   }
   attribute_key_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.game_utilities.v2.client.GetAllValuesForAttributeRequest.attribute_key)
@@ -539,7 +539,7 @@ inline void GetAllValuesForAttributeRequest::set_attribute_key(const char* value
 inline ::google::protobuf::string* GetAllValuesForAttributeRequest::mutable_attribute_key() {
   set_has_attribute_key();
   if (attribute_key_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    attribute_key_ = ::google::protobuf::internal::NewString();
+    attribute_key_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.game_utilities.v2.client.GetAllValuesForAttributeRequest.attribute_key)
   return attribute_key_;

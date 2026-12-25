@@ -488,7 +488,7 @@ inline const ::google::protobuf::string& Invitation::inviter_name() const {
 inline void Invitation::set_inviter_name(const ::google::protobuf::string& value) {
   set_has_inviter_name();
   if (inviter_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    inviter_name_ = ::google::protobuf::internal::NewString();
+    inviter_name_ = new ::google::protobuf::string;
   }
   inviter_name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.Invitation.inviter_name)
@@ -496,7 +496,7 @@ inline void Invitation::set_inviter_name(const ::google::protobuf::string& value
 inline void Invitation::set_inviter_name(const char* value) {
   set_has_inviter_name();
   if (inviter_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    inviter_name_ = ::google::protobuf::internal::NewString();
+    inviter_name_ = new ::google::protobuf::string;
   }
   inviter_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.Invitation.inviter_name)
@@ -504,7 +504,7 @@ inline void Invitation::set_inviter_name(const char* value) {
 inline void Invitation::set_inviter_name(const char* value, size_t size) {
   set_has_inviter_name();
   if (inviter_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    inviter_name_ = ::google::protobuf::internal::NewString();
+    inviter_name_ = new ::google::protobuf::string;
   }
   inviter_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.Invitation.inviter_name)
@@ -512,7 +512,7 @@ inline void Invitation::set_inviter_name(const char* value, size_t size) {
 inline ::google::protobuf::string* Invitation::mutable_inviter_name() {
   set_has_inviter_name();
   if (inviter_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    inviter_name_ = ::google::protobuf::internal::NewString();
+    inviter_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.Invitation.inviter_name)
   return inviter_name_;
@@ -564,7 +564,7 @@ inline const ::google::protobuf::string& Invitation::invitee_name() const {
 inline void Invitation::set_invitee_name(const ::google::protobuf::string& value) {
   set_has_invitee_name();
   if (invitee_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    invitee_name_ = ::google::protobuf::internal::NewString();
+    invitee_name_ = new ::google::protobuf::string;
   }
   invitee_name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.Invitation.invitee_name)
@@ -572,7 +572,7 @@ inline void Invitation::set_invitee_name(const ::google::protobuf::string& value
 inline void Invitation::set_invitee_name(const char* value) {
   set_has_invitee_name();
   if (invitee_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    invitee_name_ = ::google::protobuf::internal::NewString();
+    invitee_name_ = new ::google::protobuf::string;
   }
   invitee_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.Invitation.invitee_name)
@@ -580,7 +580,7 @@ inline void Invitation::set_invitee_name(const char* value) {
 inline void Invitation::set_invitee_name(const char* value, size_t size) {
   set_has_invitee_name();
   if (invitee_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    invitee_name_ = ::google::protobuf::internal::NewString();
+    invitee_name_ = new ::google::protobuf::string;
   }
   invitee_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.Invitation.invitee_name)
@@ -588,7 +588,7 @@ inline void Invitation::set_invitee_name(const char* value, size_t size) {
 inline ::google::protobuf::string* Invitation::mutable_invitee_name() {
   set_has_invitee_name();
   if (invitee_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    invitee_name_ = ::google::protobuf::internal::NewString();
+    invitee_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.Invitation.invitee_name)
   return invitee_name_;
@@ -640,7 +640,7 @@ inline const ::google::protobuf::string& Invitation::invitation_message() const 
 inline void Invitation::set_invitation_message(const ::google::protobuf::string& value) {
   set_has_invitation_message();
   if (invitation_message_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    invitation_message_ = ::google::protobuf::internal::NewString();
+    invitation_message_ = new ::google::protobuf::string;
   }
   invitation_message_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.Invitation.invitation_message)
@@ -648,7 +648,7 @@ inline void Invitation::set_invitation_message(const ::google::protobuf::string&
 inline void Invitation::set_invitation_message(const char* value) {
   set_has_invitation_message();
   if (invitation_message_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    invitation_message_ = ::google::protobuf::internal::NewString();
+    invitation_message_ = new ::google::protobuf::string;
   }
   invitation_message_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.Invitation.invitation_message)
@@ -656,7 +656,7 @@ inline void Invitation::set_invitation_message(const char* value) {
 inline void Invitation::set_invitation_message(const char* value, size_t size) {
   set_has_invitation_message();
   if (invitation_message_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    invitation_message_ = ::google::protobuf::internal::NewString();
+    invitation_message_ = new ::google::protobuf::string;
   }
   invitation_message_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.Invitation.invitation_message)
@@ -664,7 +664,7 @@ inline void Invitation::set_invitation_message(const char* value, size_t size) {
 inline ::google::protobuf::string* Invitation::mutable_invitation_message() {
   set_has_invitation_message();
   if (invitation_message_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    invitation_message_ = ::google::protobuf::internal::NewString();
+    invitation_message_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.Invitation.invitation_message)
   return invitation_message_;
@@ -768,7 +768,7 @@ inline const ::google::protobuf::string& InvitationParams::invitation_message() 
 inline void InvitationParams::set_invitation_message(const ::google::protobuf::string& value) {
   set_has_invitation_message();
   if (invitation_message_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    invitation_message_ = ::google::protobuf::internal::NewString();
+    invitation_message_ = new ::google::protobuf::string;
   }
   invitation_message_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.InvitationParams.invitation_message)
@@ -776,7 +776,7 @@ inline void InvitationParams::set_invitation_message(const ::google::protobuf::s
 inline void InvitationParams::set_invitation_message(const char* value) {
   set_has_invitation_message();
   if (invitation_message_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    invitation_message_ = ::google::protobuf::internal::NewString();
+    invitation_message_ = new ::google::protobuf::string;
   }
   invitation_message_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.InvitationParams.invitation_message)
@@ -784,7 +784,7 @@ inline void InvitationParams::set_invitation_message(const char* value) {
 inline void InvitationParams::set_invitation_message(const char* value, size_t size) {
   set_has_invitation_message();
   if (invitation_message_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    invitation_message_ = ::google::protobuf::internal::NewString();
+    invitation_message_ = new ::google::protobuf::string;
   }
   invitation_message_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.InvitationParams.invitation_message)
@@ -792,7 +792,7 @@ inline void InvitationParams::set_invitation_message(const char* value, size_t s
 inline ::google::protobuf::string* InvitationParams::mutable_invitation_message() {
   set_has_invitation_message();
   if (invitation_message_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    invitation_message_ = ::google::protobuf::internal::NewString();
+    invitation_message_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.InvitationParams.invitation_message)
   return invitation_message_;

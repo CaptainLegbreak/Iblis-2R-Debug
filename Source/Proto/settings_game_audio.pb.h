@@ -414,7 +414,7 @@ inline const ::google::protobuf::string& AudioSettings::language() const {
 inline void AudioSettings::set_language(const ::google::protobuf::string& value) {
   set_has_language();
   if (language_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    language_ = ::google::protobuf::internal::NewString();
+    language_ = new ::google::protobuf::string;
   }
   language_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.AudioSettings.language)
@@ -422,7 +422,7 @@ inline void AudioSettings::set_language(const ::google::protobuf::string& value)
 inline void AudioSettings::set_language(const char* value) {
   set_has_language();
   if (language_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    language_ = ::google::protobuf::internal::NewString();
+    language_ = new ::google::protobuf::string;
   }
   language_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.AudioSettings.language)
@@ -430,7 +430,7 @@ inline void AudioSettings::set_language(const char* value) {
 inline void AudioSettings::set_language(const char* value, size_t size) {
   set_has_language();
   if (language_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    language_ = ::google::protobuf::internal::NewString();
+    language_ = new ::google::protobuf::string;
   }
   language_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.AudioSettings.language)
@@ -438,7 +438,7 @@ inline void AudioSettings::set_language(const char* value, size_t size) {
 inline ::google::protobuf::string* AudioSettings::mutable_language() {
   set_has_language();
   if (language_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    language_ = ::google::protobuf::internal::NewString();
+    language_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.AudioSettings.language)
   return language_;

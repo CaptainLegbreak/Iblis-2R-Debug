@@ -526,7 +526,7 @@ inline const ::google::protobuf::string& EmbedImage::url() const {
 inline void EmbedImage::set_url(const ::google::protobuf::string& value) {
   set_has_url();
   if (url_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    url_ = ::google::protobuf::internal::NewString();
+    url_ = new ::google::protobuf::string;
   }
   url_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.EmbedImage.url)
@@ -534,7 +534,7 @@ inline void EmbedImage::set_url(const ::google::protobuf::string& value) {
 inline void EmbedImage::set_url(const char* value) {
   set_has_url();
   if (url_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    url_ = ::google::protobuf::internal::NewString();
+    url_ = new ::google::protobuf::string;
   }
   url_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.EmbedImage.url)
@@ -542,7 +542,7 @@ inline void EmbedImage::set_url(const char* value) {
 inline void EmbedImage::set_url(const char* value, size_t size) {
   set_has_url();
   if (url_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    url_ = ::google::protobuf::internal::NewString();
+    url_ = new ::google::protobuf::string;
   }
   url_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.EmbedImage.url)
@@ -550,7 +550,7 @@ inline void EmbedImage::set_url(const char* value, size_t size) {
 inline ::google::protobuf::string* EmbedImage::mutable_url() {
   set_has_url();
   if (url_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    url_ = ::google::protobuf::internal::NewString();
+    url_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.EmbedImage.url)
   return url_;
@@ -654,7 +654,7 @@ inline const ::google::protobuf::string& Provider::name() const {
 inline void Provider::set_name(const ::google::protobuf::string& value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.Provider.name)
@@ -662,7 +662,7 @@ inline void Provider::set_name(const ::google::protobuf::string& value) {
 inline void Provider::set_name(const char* value) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.Provider.name)
@@ -670,7 +670,7 @@ inline void Provider::set_name(const char* value) {
 inline void Provider::set_name(const char* value, size_t size) {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.Provider.name)
@@ -678,7 +678,7 @@ inline void Provider::set_name(const char* value, size_t size) {
 inline ::google::protobuf::string* Provider::mutable_name() {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_ = ::google::protobuf::internal::NewString();
+    name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.Provider.name)
   return name_;
@@ -734,7 +734,7 @@ inline const ::google::protobuf::string& EmbedHTML::content() const {
 inline void EmbedHTML::set_content(const ::google::protobuf::string& value) {
   set_has_content();
   if (content_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    content_ = ::google::protobuf::internal::NewString();
+    content_ = new ::google::protobuf::string;
   }
   content_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.EmbedHTML.content)
@@ -742,7 +742,7 @@ inline void EmbedHTML::set_content(const ::google::protobuf::string& value) {
 inline void EmbedHTML::set_content(const char* value) {
   set_has_content();
   if (content_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    content_ = ::google::protobuf::internal::NewString();
+    content_ = new ::google::protobuf::string;
   }
   content_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.EmbedHTML.content)
@@ -750,7 +750,7 @@ inline void EmbedHTML::set_content(const char* value) {
 inline void EmbedHTML::set_content(const char* value, size_t size) {
   set_has_content();
   if (content_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    content_ = ::google::protobuf::internal::NewString();
+    content_ = new ::google::protobuf::string;
   }
   content_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.EmbedHTML.content)
@@ -758,7 +758,7 @@ inline void EmbedHTML::set_content(const char* value, size_t size) {
 inline ::google::protobuf::string* EmbedHTML::mutable_content() {
   set_has_content();
   if (content_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    content_ = ::google::protobuf::internal::NewString();
+    content_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.EmbedHTML.content)
   return content_;
@@ -862,7 +862,7 @@ inline const ::google::protobuf::string& EmbedInfo::title() const {
 inline void EmbedInfo::set_title(const ::google::protobuf::string& value) {
   set_has_title();
   if (title_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    title_ = ::google::protobuf::internal::NewString();
+    title_ = new ::google::protobuf::string;
   }
   title_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.EmbedInfo.title)
@@ -870,7 +870,7 @@ inline void EmbedInfo::set_title(const ::google::protobuf::string& value) {
 inline void EmbedInfo::set_title(const char* value) {
   set_has_title();
   if (title_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    title_ = ::google::protobuf::internal::NewString();
+    title_ = new ::google::protobuf::string;
   }
   title_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.EmbedInfo.title)
@@ -878,7 +878,7 @@ inline void EmbedInfo::set_title(const char* value) {
 inline void EmbedInfo::set_title(const char* value, size_t size) {
   set_has_title();
   if (title_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    title_ = ::google::protobuf::internal::NewString();
+    title_ = new ::google::protobuf::string;
   }
   title_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.EmbedInfo.title)
@@ -886,7 +886,7 @@ inline void EmbedInfo::set_title(const char* value, size_t size) {
 inline ::google::protobuf::string* EmbedInfo::mutable_title() {
   set_has_title();
   if (title_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    title_ = ::google::protobuf::internal::NewString();
+    title_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.EmbedInfo.title)
   return title_;
@@ -938,7 +938,7 @@ inline const ::google::protobuf::string& EmbedInfo::type() const {
 inline void EmbedInfo::set_type(const ::google::protobuf::string& value) {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   type_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.EmbedInfo.type)
@@ -946,7 +946,7 @@ inline void EmbedInfo::set_type(const ::google::protobuf::string& value) {
 inline void EmbedInfo::set_type(const char* value) {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   type_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.EmbedInfo.type)
@@ -954,7 +954,7 @@ inline void EmbedInfo::set_type(const char* value) {
 inline void EmbedInfo::set_type(const char* value, size_t size) {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   type_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.EmbedInfo.type)
@@ -962,7 +962,7 @@ inline void EmbedInfo::set_type(const char* value, size_t size) {
 inline ::google::protobuf::string* EmbedInfo::mutable_type() {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.EmbedInfo.type)
   return type_;
@@ -1014,7 +1014,7 @@ inline const ::google::protobuf::string& EmbedInfo::original_url() const {
 inline void EmbedInfo::set_original_url(const ::google::protobuf::string& value) {
   set_has_original_url();
   if (original_url_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    original_url_ = ::google::protobuf::internal::NewString();
+    original_url_ = new ::google::protobuf::string;
   }
   original_url_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.EmbedInfo.original_url)
@@ -1022,7 +1022,7 @@ inline void EmbedInfo::set_original_url(const ::google::protobuf::string& value)
 inline void EmbedInfo::set_original_url(const char* value) {
   set_has_original_url();
   if (original_url_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    original_url_ = ::google::protobuf::internal::NewString();
+    original_url_ = new ::google::protobuf::string;
   }
   original_url_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.EmbedInfo.original_url)
@@ -1030,7 +1030,7 @@ inline void EmbedInfo::set_original_url(const char* value) {
 inline void EmbedInfo::set_original_url(const char* value, size_t size) {
   set_has_original_url();
   if (original_url_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    original_url_ = ::google::protobuf::internal::NewString();
+    original_url_ = new ::google::protobuf::string;
   }
   original_url_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.EmbedInfo.original_url)
@@ -1038,7 +1038,7 @@ inline void EmbedInfo::set_original_url(const char* value, size_t size) {
 inline ::google::protobuf::string* EmbedInfo::mutable_original_url() {
   set_has_original_url();
   if (original_url_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    original_url_ = ::google::protobuf::internal::NewString();
+    original_url_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.EmbedInfo.original_url)
   return original_url_;
@@ -1176,7 +1176,7 @@ inline const ::google::protobuf::string& EmbedInfo::description() const {
 inline void EmbedInfo::set_description(const ::google::protobuf::string& value) {
   set_has_description();
   if (description_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    description_ = ::google::protobuf::internal::NewString();
+    description_ = new ::google::protobuf::string;
   }
   description_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.EmbedInfo.description)
@@ -1184,7 +1184,7 @@ inline void EmbedInfo::set_description(const ::google::protobuf::string& value) 
 inline void EmbedInfo::set_description(const char* value) {
   set_has_description();
   if (description_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    description_ = ::google::protobuf::internal::NewString();
+    description_ = new ::google::protobuf::string;
   }
   description_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.EmbedInfo.description)
@@ -1192,7 +1192,7 @@ inline void EmbedInfo::set_description(const char* value) {
 inline void EmbedInfo::set_description(const char* value, size_t size) {
   set_has_description();
   if (description_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    description_ = ::google::protobuf::internal::NewString();
+    description_ = new ::google::protobuf::string;
   }
   description_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.EmbedInfo.description)
@@ -1200,7 +1200,7 @@ inline void EmbedInfo::set_description(const char* value, size_t size) {
 inline ::google::protobuf::string* EmbedInfo::mutable_description() {
   set_has_description();
   if (description_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    description_ = ::google::protobuf::internal::NewString();
+    description_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.EmbedInfo.description)
   return description_;

@@ -883,7 +883,7 @@ inline const ::google::protobuf::string& AttackerState::attacker_name() const {
 inline void AttackerState::set_attacker_name(const ::google::protobuf::string& value) {
   set_has_attacker_name();
   if (attacker_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    attacker_name_ = ::google::protobuf::internal::NewString();
+    attacker_name_ = new ::google::protobuf::string;
   }
   attacker_name_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.AttackerState.attacker_name)
@@ -891,7 +891,7 @@ inline void AttackerState::set_attacker_name(const ::google::protobuf::string& v
 inline void AttackerState::set_attacker_name(const char* value) {
   set_has_attacker_name();
   if (attacker_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    attacker_name_ = ::google::protobuf::internal::NewString();
+    attacker_name_ = new ::google::protobuf::string;
   }
   attacker_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.AttackerState.attacker_name)
@@ -899,7 +899,7 @@ inline void AttackerState::set_attacker_name(const char* value) {
 inline void AttackerState::set_attacker_name(const char* value, size_t size) {
   set_has_attacker_name();
   if (attacker_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    attacker_name_ = ::google::protobuf::internal::NewString();
+    attacker_name_ = new ::google::protobuf::string;
   }
   attacker_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.AttackerState.attacker_name)
@@ -907,7 +907,7 @@ inline void AttackerState::set_attacker_name(const char* value, size_t size) {
 inline ::google::protobuf::string* AttackerState::mutable_attacker_name() {
   set_has_attacker_name();
   if (attacker_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    attacker_name_ = ::google::protobuf::internal::NewString();
+    attacker_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.AttackerState.attacker_name)
   return attacker_name_;

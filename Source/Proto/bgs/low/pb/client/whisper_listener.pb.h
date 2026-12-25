@@ -766,7 +766,7 @@ inline const ::google::protobuf::string& WhisperNotification::sender_battle_tag(
 inline void WhisperNotification::set_sender_battle_tag(const ::google::protobuf::string& value) {
   set_has_sender_battle_tag();
   if (sender_battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    sender_battle_tag_ = ::google::protobuf::internal::NewString();
+    sender_battle_tag_ = new ::google::protobuf::string;
   }
   sender_battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.whisper.v1.WhisperNotification.sender_battle_tag)
@@ -774,7 +774,7 @@ inline void WhisperNotification::set_sender_battle_tag(const ::google::protobuf:
 inline void WhisperNotification::set_sender_battle_tag(const char* value) {
   set_has_sender_battle_tag();
   if (sender_battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    sender_battle_tag_ = ::google::protobuf::internal::NewString();
+    sender_battle_tag_ = new ::google::protobuf::string;
   }
   sender_battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.whisper.v1.WhisperNotification.sender_battle_tag)
@@ -782,7 +782,7 @@ inline void WhisperNotification::set_sender_battle_tag(const char* value) {
 inline void WhisperNotification::set_sender_battle_tag(const char* value, size_t size) {
   set_has_sender_battle_tag();
   if (sender_battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    sender_battle_tag_ = ::google::protobuf::internal::NewString();
+    sender_battle_tag_ = new ::google::protobuf::string;
   }
   sender_battle_tag_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.whisper.v1.WhisperNotification.sender_battle_tag)
@@ -790,7 +790,7 @@ inline void WhisperNotification::set_sender_battle_tag(const char* value, size_t
 inline ::google::protobuf::string* WhisperNotification::mutable_sender_battle_tag() {
   set_has_sender_battle_tag();
   if (sender_battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    sender_battle_tag_ = ::google::protobuf::internal::NewString();
+    sender_battle_tag_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.WhisperNotification.sender_battle_tag)
   return sender_battle_tag_;

@@ -250,7 +250,7 @@ inline const ::google::protobuf::string& WordFilter::type() const {
 inline void WordFilter::set_type(const ::google::protobuf::string& value) {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   type_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.profanity.v1.WordFilter.type)
@@ -258,7 +258,7 @@ inline void WordFilter::set_type(const ::google::protobuf::string& value) {
 inline void WordFilter::set_type(const char* value) {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   type_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.profanity.v1.WordFilter.type)
@@ -266,7 +266,7 @@ inline void WordFilter::set_type(const char* value) {
 inline void WordFilter::set_type(const char* value, size_t size) {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   type_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.profanity.v1.WordFilter.type)
@@ -274,7 +274,7 @@ inline void WordFilter::set_type(const char* value, size_t size) {
 inline ::google::protobuf::string* WordFilter::mutable_type() {
   set_has_type();
   if (type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    type_ = ::google::protobuf::internal::NewString();
+    type_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.profanity.v1.WordFilter.type)
   return type_;
@@ -326,7 +326,7 @@ inline const ::google::protobuf::string& WordFilter::regex() const {
 inline void WordFilter::set_regex(const ::google::protobuf::string& value) {
   set_has_regex();
   if (regex_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    regex_ = ::google::protobuf::internal::NewString();
+    regex_ = new ::google::protobuf::string;
   }
   regex_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.profanity.v1.WordFilter.regex)
@@ -334,7 +334,7 @@ inline void WordFilter::set_regex(const ::google::protobuf::string& value) {
 inline void WordFilter::set_regex(const char* value) {
   set_has_regex();
   if (regex_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    regex_ = ::google::protobuf::internal::NewString();
+    regex_ = new ::google::protobuf::string;
   }
   regex_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.profanity.v1.WordFilter.regex)
@@ -342,7 +342,7 @@ inline void WordFilter::set_regex(const char* value) {
 inline void WordFilter::set_regex(const char* value, size_t size) {
   set_has_regex();
   if (regex_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    regex_ = ::google::protobuf::internal::NewString();
+    regex_ = new ::google::protobuf::string;
   }
   regex_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.profanity.v1.WordFilter.regex)
@@ -350,7 +350,7 @@ inline void WordFilter::set_regex(const char* value, size_t size) {
 inline ::google::protobuf::string* WordFilter::mutable_regex() {
   set_has_regex();
   if (regex_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    regex_ = ::google::protobuf::internal::NewString();
+    regex_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.profanity.v1.WordFilter.regex)
   return regex_;

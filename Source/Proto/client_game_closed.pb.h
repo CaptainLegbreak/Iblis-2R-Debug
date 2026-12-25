@@ -461,7 +461,7 @@ inline const ::google::protobuf::string& GameClientClosed_ClosingContext::locati
 inline void GameClientClosed_ClosingContext::set_location_closed_from(const ::google::protobuf::string& value) {
   set_has_location_closed_from();
   if (location_closed_from_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    location_closed_from_ = ::google::protobuf::internal::NewString();
+    location_closed_from_ = new ::google::protobuf::string;
   }
   location_closed_from_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.GameClientClosed.ClosingContext.location_closed_from)
@@ -469,7 +469,7 @@ inline void GameClientClosed_ClosingContext::set_location_closed_from(const ::go
 inline void GameClientClosed_ClosingContext::set_location_closed_from(const char* value) {
   set_has_location_closed_from();
   if (location_closed_from_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    location_closed_from_ = ::google::protobuf::internal::NewString();
+    location_closed_from_ = new ::google::protobuf::string;
   }
   location_closed_from_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.GameClientClosed.ClosingContext.location_closed_from)
@@ -477,7 +477,7 @@ inline void GameClientClosed_ClosingContext::set_location_closed_from(const char
 inline void GameClientClosed_ClosingContext::set_location_closed_from(const char* value, size_t size) {
   set_has_location_closed_from();
   if (location_closed_from_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    location_closed_from_ = ::google::protobuf::internal::NewString();
+    location_closed_from_ = new ::google::protobuf::string;
   }
   location_closed_from_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.GameClientClosed.ClosingContext.location_closed_from)
@@ -485,7 +485,7 @@ inline void GameClientClosed_ClosingContext::set_location_closed_from(const char
 inline ::google::protobuf::string* GameClientClosed_ClosingContext::mutable_location_closed_from() {
   set_has_location_closed_from();
   if (location_closed_from_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    location_closed_from_ = ::google::protobuf::internal::NewString();
+    location_closed_from_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GameClientClosed.ClosingContext.location_closed_from)
   return location_closed_from_;

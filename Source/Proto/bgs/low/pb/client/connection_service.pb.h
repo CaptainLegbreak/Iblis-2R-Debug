@@ -1362,7 +1362,7 @@ inline const ::google::protobuf::string& ClientSdkVersionInfo::sdk_name() const 
 inline void ClientSdkVersionInfo::set_sdk_name(const ::google::protobuf::string& value) {
   set_has_sdk_name();
   if (sdk_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    sdk_name_ = ::google::protobuf::internal::NewString();
+    sdk_name_ = new ::google::protobuf::string;
   }
   sdk_name_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.connection.v1.ClientSdkVersionInfo.sdk_name)
@@ -1370,7 +1370,7 @@ inline void ClientSdkVersionInfo::set_sdk_name(const ::google::protobuf::string&
 inline void ClientSdkVersionInfo::set_sdk_name(const char* value) {
   set_has_sdk_name();
   if (sdk_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    sdk_name_ = ::google::protobuf::internal::NewString();
+    sdk_name_ = new ::google::protobuf::string;
   }
   sdk_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.connection.v1.ClientSdkVersionInfo.sdk_name)
@@ -1378,7 +1378,7 @@ inline void ClientSdkVersionInfo::set_sdk_name(const char* value) {
 inline void ClientSdkVersionInfo::set_sdk_name(const char* value, size_t size) {
   set_has_sdk_name();
   if (sdk_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    sdk_name_ = ::google::protobuf::internal::NewString();
+    sdk_name_ = new ::google::protobuf::string;
   }
   sdk_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.connection.v1.ClientSdkVersionInfo.sdk_name)
@@ -1387,7 +1387,7 @@ inline void ClientSdkVersionInfo::set_sdk_name(const char* value, size_t size) {
 inline ::google::protobuf::string* ClientSdkVersionInfo::mutable_sdk_name() {
   set_has_sdk_name();
   if (sdk_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    sdk_name_ = ::google::protobuf::internal::NewString();
+    sdk_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.connection.v1.ClientSdkVersionInfo.sdk_name)
   return sdk_name_;
@@ -2033,7 +2033,7 @@ inline const ::google::protobuf::string& ConnectResponse::ciid() const {
 inline void ConnectResponse::set_ciid(const ::google::protobuf::string& value) {
   set_has_ciid();
   if (ciid_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    ciid_ = ::google::protobuf::internal::NewString();
+    ciid_ = new ::google::protobuf::string;
   }
   ciid_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.connection.v1.ConnectResponse.ciid)
@@ -2041,7 +2041,7 @@ inline void ConnectResponse::set_ciid(const ::google::protobuf::string& value) {
 inline void ConnectResponse::set_ciid(const char* value) {
   set_has_ciid();
   if (ciid_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    ciid_ = ::google::protobuf::internal::NewString();
+    ciid_ = new ::google::protobuf::string;
   }
   ciid_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.connection.v1.ConnectResponse.ciid)
@@ -2049,7 +2049,7 @@ inline void ConnectResponse::set_ciid(const char* value) {
 inline void ConnectResponse::set_ciid(const char* value, size_t size) {
   set_has_ciid();
   if (ciid_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    ciid_ = ::google::protobuf::internal::NewString();
+    ciid_ = new ::google::protobuf::string;
   }
   ciid_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.connection.v1.ConnectResponse.ciid)
@@ -2057,7 +2057,7 @@ inline void ConnectResponse::set_ciid(const char* value, size_t size) {
 inline ::google::protobuf::string* ConnectResponse::mutable_ciid() {
   set_has_ciid();
   if (ciid_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    ciid_ = ::google::protobuf::internal::NewString();
+    ciid_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.connection.v1.ConnectResponse.ciid)
   return ciid_;
@@ -2395,7 +2395,7 @@ inline const ::google::protobuf::string& EchoRequest::payload() const {
 inline void EchoRequest::set_payload(const ::google::protobuf::string& value) {
   set_has_payload();
   if (payload_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_ = ::google::protobuf::internal::NewString();
+    payload_ = new ::google::protobuf::string;
   }
   payload_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.connection.v1.EchoRequest.payload)
@@ -2403,7 +2403,7 @@ inline void EchoRequest::set_payload(const ::google::protobuf::string& value) {
 inline void EchoRequest::set_payload(const char* value) {
   set_has_payload();
   if (payload_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_ = ::google::protobuf::internal::NewString();
+    payload_ = new ::google::protobuf::string;
   }
   payload_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.connection.v1.EchoRequest.payload)
@@ -2411,7 +2411,7 @@ inline void EchoRequest::set_payload(const char* value) {
 inline void EchoRequest::set_payload(const void* value, size_t size) {
   set_has_payload();
   if (payload_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_ = ::google::protobuf::internal::NewString();
+    payload_ = new ::google::protobuf::string;
   }
   payload_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.connection.v1.EchoRequest.payload)
@@ -2419,7 +2419,7 @@ inline void EchoRequest::set_payload(const void* value, size_t size) {
 inline ::google::protobuf::string* EchoRequest::mutable_payload() {
   set_has_payload();
   if (payload_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_ = ::google::protobuf::internal::NewString();
+    payload_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.connection.v1.EchoRequest.payload)
   return payload_;
@@ -2514,7 +2514,7 @@ inline const ::google::protobuf::string& EchoRequest::forward_client_id() const 
 inline void EchoRequest::set_forward_client_id(const ::google::protobuf::string& value) {
   set_has_forward_client_id();
   if (forward_client_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    forward_client_id_ = ::google::protobuf::internal::NewString();
+    forward_client_id_ = new ::google::protobuf::string;
   }
   forward_client_id_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.connection.v1.EchoRequest.forward_client_id)
@@ -2522,7 +2522,7 @@ inline void EchoRequest::set_forward_client_id(const ::google::protobuf::string&
 inline void EchoRequest::set_forward_client_id(const char* value) {
   set_has_forward_client_id();
   if (forward_client_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    forward_client_id_ = ::google::protobuf::internal::NewString();
+    forward_client_id_ = new ::google::protobuf::string;
   }
   forward_client_id_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.connection.v1.EchoRequest.forward_client_id)
@@ -2530,7 +2530,7 @@ inline void EchoRequest::set_forward_client_id(const char* value) {
 inline void EchoRequest::set_forward_client_id(const char* value, size_t size) {
   set_has_forward_client_id();
   if (forward_client_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    forward_client_id_ = ::google::protobuf::internal::NewString();
+    forward_client_id_ = new ::google::protobuf::string;
   }
   forward_client_id_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.connection.v1.EchoRequest.forward_client_id)
@@ -2538,7 +2538,7 @@ inline void EchoRequest::set_forward_client_id(const char* value, size_t size) {
 inline ::google::protobuf::string* EchoRequest::mutable_forward_client_id() {
   set_has_forward_client_id();
   if (forward_client_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    forward_client_id_ = ::google::protobuf::internal::NewString();
+    forward_client_id_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.connection.v1.EchoRequest.forward_client_id)
   return forward_client_id_;
@@ -2618,7 +2618,7 @@ inline const ::google::protobuf::string& EchoResponse::payload() const {
 inline void EchoResponse::set_payload(const ::google::protobuf::string& value) {
   set_has_payload();
   if (payload_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_ = ::google::protobuf::internal::NewString();
+    payload_ = new ::google::protobuf::string;
   }
   payload_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.connection.v1.EchoResponse.payload)
@@ -2626,7 +2626,7 @@ inline void EchoResponse::set_payload(const ::google::protobuf::string& value) {
 inline void EchoResponse::set_payload(const char* value) {
   set_has_payload();
   if (payload_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_ = ::google::protobuf::internal::NewString();
+    payload_ = new ::google::protobuf::string;
   }
   payload_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.connection.v1.EchoResponse.payload)
@@ -2634,7 +2634,7 @@ inline void EchoResponse::set_payload(const char* value) {
 inline void EchoResponse::set_payload(const void* value, size_t size) {
   set_has_payload();
   if (payload_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_ = ::google::protobuf::internal::NewString();
+    payload_ = new ::google::protobuf::string;
   }
   payload_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.connection.v1.EchoResponse.payload)
@@ -2642,7 +2642,7 @@ inline void EchoResponse::set_payload(const void* value, size_t size) {
 inline ::google::protobuf::string* EchoResponse::mutable_payload() {
   set_has_payload();
   if (payload_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_ = ::google::protobuf::internal::NewString();
+    payload_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.connection.v1.EchoResponse.payload)
   return payload_;
@@ -2750,7 +2750,7 @@ inline const ::google::protobuf::string& DisconnectNotification::reason() const 
 inline void DisconnectNotification::set_reason(const ::google::protobuf::string& value) {
   set_has_reason();
   if (reason_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    reason_ = ::google::protobuf::internal::NewString();
+    reason_ = new ::google::protobuf::string;
   }
   reason_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.connection.v1.DisconnectNotification.reason)
@@ -2758,7 +2758,7 @@ inline void DisconnectNotification::set_reason(const ::google::protobuf::string&
 inline void DisconnectNotification::set_reason(const char* value) {
   set_has_reason();
   if (reason_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    reason_ = ::google::protobuf::internal::NewString();
+    reason_ = new ::google::protobuf::string;
   }
   reason_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.connection.v1.DisconnectNotification.reason)
@@ -2766,7 +2766,7 @@ inline void DisconnectNotification::set_reason(const char* value) {
 inline void DisconnectNotification::set_reason(const char* value, size_t size) {
   set_has_reason();
   if (reason_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    reason_ = ::google::protobuf::internal::NewString();
+    reason_ = new ::google::protobuf::string;
   }
   reason_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.connection.v1.DisconnectNotification.reason)
@@ -2774,7 +2774,7 @@ inline void DisconnectNotification::set_reason(const char* value, size_t size) {
 inline ::google::protobuf::string* DisconnectNotification::mutable_reason() {
   set_has_reason();
   if (reason_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    reason_ = ::google::protobuf::internal::NewString();
+    reason_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.connection.v1.DisconnectNotification.reason)
   return reason_;

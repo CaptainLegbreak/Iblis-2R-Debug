@@ -316,7 +316,7 @@ inline const ::google::protobuf::string& CompletedRespec_RespecDetails::respec_m
 inline void CompletedRespec_RespecDetails::set_respec_method(const ::google::protobuf::string& value) {
   set_has_respec_method();
   if (respec_method_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    respec_method_ = ::google::protobuf::internal::NewString();
+    respec_method_ = new ::google::protobuf::string;
   }
   respec_method_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.CompletedRespec.RespecDetails.respec_method)
@@ -324,7 +324,7 @@ inline void CompletedRespec_RespecDetails::set_respec_method(const ::google::pro
 inline void CompletedRespec_RespecDetails::set_respec_method(const char* value) {
   set_has_respec_method();
   if (respec_method_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    respec_method_ = ::google::protobuf::internal::NewString();
+    respec_method_ = new ::google::protobuf::string;
   }
   respec_method_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.CompletedRespec.RespecDetails.respec_method)
@@ -332,7 +332,7 @@ inline void CompletedRespec_RespecDetails::set_respec_method(const char* value) 
 inline void CompletedRespec_RespecDetails::set_respec_method(const char* value, size_t size) {
   set_has_respec_method();
   if (respec_method_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    respec_method_ = ::google::protobuf::internal::NewString();
+    respec_method_ = new ::google::protobuf::string;
   }
   respec_method_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.CompletedRespec.RespecDetails.respec_method)
@@ -340,7 +340,7 @@ inline void CompletedRespec_RespecDetails::set_respec_method(const char* value, 
 inline ::google::protobuf::string* CompletedRespec_RespecDetails::mutable_respec_method() {
   set_has_respec_method();
   if (respec_method_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    respec_method_ = ::google::protobuf::internal::NewString();
+    respec_method_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.CompletedRespec.RespecDetails.respec_method)
   return respec_method_;

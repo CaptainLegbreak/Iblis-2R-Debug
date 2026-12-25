@@ -152,7 +152,7 @@ inline const ::google::protobuf::string& GlobalGameCreationSettings::item_drop_s
 inline void GlobalGameCreationSettings::set_item_drop_spacing(const ::google::protobuf::string& value) {
   set_has_item_drop_spacing();
   if (item_drop_spacing_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    item_drop_spacing_ = ::google::protobuf::internal::NewString();
+    item_drop_spacing_ = new ::google::protobuf::string;
   }
   item_drop_spacing_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.GlobalGameCreationSettings.item_drop_spacing)
@@ -160,7 +160,7 @@ inline void GlobalGameCreationSettings::set_item_drop_spacing(const ::google::pr
 inline void GlobalGameCreationSettings::set_item_drop_spacing(const char* value) {
   set_has_item_drop_spacing();
   if (item_drop_spacing_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    item_drop_spacing_ = ::google::protobuf::internal::NewString();
+    item_drop_spacing_ = new ::google::protobuf::string;
   }
   item_drop_spacing_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.GlobalGameCreationSettings.item_drop_spacing)
@@ -168,7 +168,7 @@ inline void GlobalGameCreationSettings::set_item_drop_spacing(const char* value)
 inline void GlobalGameCreationSettings::set_item_drop_spacing(const char* value, size_t size) {
   set_has_item_drop_spacing();
   if (item_drop_spacing_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    item_drop_spacing_ = ::google::protobuf::internal::NewString();
+    item_drop_spacing_ = new ::google::protobuf::string;
   }
   item_drop_spacing_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.GlobalGameCreationSettings.item_drop_spacing)
@@ -176,7 +176,7 @@ inline void GlobalGameCreationSettings::set_item_drop_spacing(const char* value,
 inline ::google::protobuf::string* GlobalGameCreationSettings::mutable_item_drop_spacing() {
   set_has_item_drop_spacing();
   if (item_drop_spacing_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    item_drop_spacing_ = ::google::protobuf::internal::NewString();
+    item_drop_spacing_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GlobalGameCreationSettings.item_drop_spacing)
   return item_drop_spacing_;

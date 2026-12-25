@@ -518,7 +518,7 @@ inline const ::google::protobuf::string& Whisper::content() const {
 inline void Whisper::set_content(const ::google::protobuf::string& value) {
   set_has_content();
   if (content_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    content_ = ::google::protobuf::internal::NewString();
+    content_ = new ::google::protobuf::string;
   }
   content_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.whisper.v1.Whisper.content)
@@ -526,7 +526,7 @@ inline void Whisper::set_content(const ::google::protobuf::string& value) {
 inline void Whisper::set_content(const char* value) {
   set_has_content();
   if (content_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    content_ = ::google::protobuf::internal::NewString();
+    content_ = new ::google::protobuf::string;
   }
   content_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.whisper.v1.Whisper.content)
@@ -534,7 +534,7 @@ inline void Whisper::set_content(const char* value) {
 inline void Whisper::set_content(const char* value, size_t size) {
   set_has_content();
   if (content_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    content_ = ::google::protobuf::internal::NewString();
+    content_ = new ::google::protobuf::string;
   }
   content_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.whisper.v1.Whisper.content)
@@ -542,7 +542,7 @@ inline void Whisper::set_content(const char* value, size_t size) {
 inline ::google::protobuf::string* Whisper::mutable_content() {
   set_has_content();
   if (content_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    content_ = ::google::protobuf::internal::NewString();
+    content_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.Whisper.content)
   return content_;
@@ -805,7 +805,7 @@ inline const ::google::protobuf::string& WhisperView::sender_battle_tag() const 
 inline void WhisperView::set_sender_battle_tag(const ::google::protobuf::string& value) {
   set_has_sender_battle_tag();
   if (sender_battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    sender_battle_tag_ = ::google::protobuf::internal::NewString();
+    sender_battle_tag_ = new ::google::protobuf::string;
   }
   sender_battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.whisper.v1.WhisperView.sender_battle_tag)
@@ -813,7 +813,7 @@ inline void WhisperView::set_sender_battle_tag(const ::google::protobuf::string&
 inline void WhisperView::set_sender_battle_tag(const char* value) {
   set_has_sender_battle_tag();
   if (sender_battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    sender_battle_tag_ = ::google::protobuf::internal::NewString();
+    sender_battle_tag_ = new ::google::protobuf::string;
   }
   sender_battle_tag_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.whisper.v1.WhisperView.sender_battle_tag)
@@ -821,7 +821,7 @@ inline void WhisperView::set_sender_battle_tag(const char* value) {
 inline void WhisperView::set_sender_battle_tag(const char* value, size_t size) {
   set_has_sender_battle_tag();
   if (sender_battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    sender_battle_tag_ = ::google::protobuf::internal::NewString();
+    sender_battle_tag_ = new ::google::protobuf::string;
   }
   sender_battle_tag_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.whisper.v1.WhisperView.sender_battle_tag)
@@ -829,7 +829,7 @@ inline void WhisperView::set_sender_battle_tag(const char* value, size_t size) {
 inline ::google::protobuf::string* WhisperView::mutable_sender_battle_tag() {
   set_has_sender_battle_tag();
   if (sender_battle_tag_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    sender_battle_tag_ = ::google::protobuf::internal::NewString();
+    sender_battle_tag_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.WhisperView.sender_battle_tag)
   return sender_battle_tag_;
@@ -928,7 +928,7 @@ inline const ::google::protobuf::string& SendOptions::content() const {
 inline void SendOptions::set_content(const ::google::protobuf::string& value) {
   set_has_content();
   if (content_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    content_ = ::google::protobuf::internal::NewString();
+    content_ = new ::google::protobuf::string;
   }
   content_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.whisper.v1.SendOptions.content)
@@ -936,7 +936,7 @@ inline void SendOptions::set_content(const ::google::protobuf::string& value) {
 inline void SendOptions::set_content(const char* value) {
   set_has_content();
   if (content_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    content_ = ::google::protobuf::internal::NewString();
+    content_ = new ::google::protobuf::string;
   }
   content_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.whisper.v1.SendOptions.content)
@@ -944,7 +944,7 @@ inline void SendOptions::set_content(const char* value) {
 inline void SendOptions::set_content(const char* value, size_t size) {
   set_has_content();
   if (content_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    content_ = ::google::protobuf::internal::NewString();
+    content_ = new ::google::protobuf::string;
   }
   content_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.whisper.v1.SendOptions.content)
@@ -952,7 +952,7 @@ inline void SendOptions::set_content(const char* value, size_t size) {
 inline ::google::protobuf::string* SendOptions::mutable_content() {
   set_has_content();
   if (content_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    content_ = ::google::protobuf::internal::NewString();
+    content_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.SendOptions.content)
   return content_;

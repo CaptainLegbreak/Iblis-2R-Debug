@@ -6849,7 +6849,7 @@ inline const ::google::protobuf::string& GetJoinVoiceTokenResponse::channel_uri(
 inline void GetJoinVoiceTokenResponse::set_channel_uri(const ::google::protobuf::string& value) {
   set_has_channel_uri();
   if (channel_uri_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    channel_uri_ = ::google::protobuf::internal::NewString();
+    channel_uri_ = new ::google::protobuf::string;
   }
   channel_uri_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.channel.v2.GetJoinVoiceTokenResponse.channel_uri)
@@ -6857,7 +6857,7 @@ inline void GetJoinVoiceTokenResponse::set_channel_uri(const ::google::protobuf:
 inline void GetJoinVoiceTokenResponse::set_channel_uri(const char* value) {
   set_has_channel_uri();
   if (channel_uri_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    channel_uri_ = ::google::protobuf::internal::NewString();
+    channel_uri_ = new ::google::protobuf::string;
   }
   channel_uri_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.channel.v2.GetJoinVoiceTokenResponse.channel_uri)
@@ -6865,7 +6865,7 @@ inline void GetJoinVoiceTokenResponse::set_channel_uri(const char* value) {
 inline void GetJoinVoiceTokenResponse::set_channel_uri(const char* value, size_t size) {
   set_has_channel_uri();
   if (channel_uri_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    channel_uri_ = ::google::protobuf::internal::NewString();
+    channel_uri_ = new ::google::protobuf::string;
   }
   channel_uri_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.channel.v2.GetJoinVoiceTokenResponse.channel_uri)
@@ -6873,7 +6873,7 @@ inline void GetJoinVoiceTokenResponse::set_channel_uri(const char* value, size_t
 inline ::google::protobuf::string* GetJoinVoiceTokenResponse::mutable_channel_uri() {
   set_has_channel_uri();
   if (channel_uri_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    channel_uri_ = ::google::protobuf::internal::NewString();
+    channel_uri_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.GetJoinVoiceTokenResponse.channel_uri)
   return channel_uri_;

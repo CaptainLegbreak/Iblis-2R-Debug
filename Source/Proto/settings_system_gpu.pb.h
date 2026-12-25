@@ -240,7 +240,7 @@ inline const ::google::protobuf::string& GpuDetails::device_name() const {
 inline void GpuDetails::set_device_name(const ::google::protobuf::string& value) {
   set_has_device_name();
   if (device_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    device_name_ = ::google::protobuf::internal::NewString();
+    device_name_ = new ::google::protobuf::string;
   }
   device_name_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.GpuDetails.device_name)
@@ -248,7 +248,7 @@ inline void GpuDetails::set_device_name(const ::google::protobuf::string& value)
 inline void GpuDetails::set_device_name(const char* value) {
   set_has_device_name();
   if (device_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    device_name_ = ::google::protobuf::internal::NewString();
+    device_name_ = new ::google::protobuf::string;
   }
   device_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.GpuDetails.device_name)
@@ -256,7 +256,7 @@ inline void GpuDetails::set_device_name(const char* value) {
 inline void GpuDetails::set_device_name(const char* value, size_t size) {
   set_has_device_name();
   if (device_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    device_name_ = ::google::protobuf::internal::NewString();
+    device_name_ = new ::google::protobuf::string;
   }
   device_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.GpuDetails.device_name)
@@ -264,7 +264,7 @@ inline void GpuDetails::set_device_name(const char* value, size_t size) {
 inline ::google::protobuf::string* GpuDetails::mutable_device_name() {
   set_has_device_name();
   if (device_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    device_name_ = ::google::protobuf::internal::NewString();
+    device_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GpuDetails.device_name)
   return device_name_;

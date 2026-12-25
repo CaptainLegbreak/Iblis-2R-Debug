@@ -323,7 +323,7 @@ inline const ::google::protobuf::string& Skill::skill_name() const {
 inline void Skill::set_skill_name(const ::google::protobuf::string& value) {
   set_has_skill_name();
   if (skill_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    skill_name_ = ::google::protobuf::internal::NewString();
+    skill_name_ = new ::google::protobuf::string;
   }
   skill_name_->assign(value);
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.Skill.skill_name)
@@ -331,7 +331,7 @@ inline void Skill::set_skill_name(const ::google::protobuf::string& value) {
 inline void Skill::set_skill_name(const char* value) {
   set_has_skill_name();
   if (skill_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    skill_name_ = ::google::protobuf::internal::NewString();
+    skill_name_ = new ::google::protobuf::string;
   }
   skill_name_->assign(value);
   // @@protoc_insertion_point(field_set_char:Blizzard.Telemetry.Fenway.Client.Skill.skill_name)
@@ -339,7 +339,7 @@ inline void Skill::set_skill_name(const char* value) {
 inline void Skill::set_skill_name(const char* value, size_t size) {
   set_has_skill_name();
   if (skill_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    skill_name_ = ::google::protobuf::internal::NewString();
+    skill_name_ = new ::google::protobuf::string;
   }
   skill_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.Skill.skill_name)
@@ -347,7 +347,7 @@ inline void Skill::set_skill_name(const char* value, size_t size) {
 inline ::google::protobuf::string* Skill::mutable_skill_name() {
   set_has_skill_name();
   if (skill_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    skill_name_ = ::google::protobuf::internal::NewString();
+    skill_name_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.Skill.skill_name)
   return skill_name_;

@@ -278,7 +278,7 @@ inline const ::google::protobuf::string& ChallengeExternalRequest::request_token
 inline void ChallengeExternalRequest::set_request_token(const ::google::protobuf::string& value) {
   set_has_request_token();
   if (request_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    request_token_ = ::google::protobuf::internal::NewString();
+    request_token_ = new ::google::protobuf::string;
   }
   request_token_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.challenge.v1.ChallengeExternalRequest.request_token)
@@ -286,7 +286,7 @@ inline void ChallengeExternalRequest::set_request_token(const ::google::protobuf
 inline void ChallengeExternalRequest::set_request_token(const char* value) {
   set_has_request_token();
   if (request_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    request_token_ = ::google::protobuf::internal::NewString();
+    request_token_ = new ::google::protobuf::string;
   }
   request_token_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.challenge.v1.ChallengeExternalRequest.request_token)
@@ -294,7 +294,7 @@ inline void ChallengeExternalRequest::set_request_token(const char* value) {
 inline void ChallengeExternalRequest::set_request_token(const char* value, size_t size) {
   set_has_request_token();
   if (request_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    request_token_ = ::google::protobuf::internal::NewString();
+    request_token_ = new ::google::protobuf::string;
   }
   request_token_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.challenge.v1.ChallengeExternalRequest.request_token)
@@ -302,7 +302,7 @@ inline void ChallengeExternalRequest::set_request_token(const char* value, size_
 inline ::google::protobuf::string* ChallengeExternalRequest::mutable_request_token() {
   set_has_request_token();
   if (request_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    request_token_ = ::google::protobuf::internal::NewString();
+    request_token_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.challenge.v1.ChallengeExternalRequest.request_token)
   return request_token_;
@@ -354,7 +354,7 @@ inline const ::google::protobuf::string& ChallengeExternalRequest::payload_type(
 inline void ChallengeExternalRequest::set_payload_type(const ::google::protobuf::string& value) {
   set_has_payload_type();
   if (payload_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_type_ = ::google::protobuf::internal::NewString();
+    payload_type_ = new ::google::protobuf::string;
   }
   payload_type_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.challenge.v1.ChallengeExternalRequest.payload_type)
@@ -362,7 +362,7 @@ inline void ChallengeExternalRequest::set_payload_type(const ::google::protobuf:
 inline void ChallengeExternalRequest::set_payload_type(const char* value) {
   set_has_payload_type();
   if (payload_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_type_ = ::google::protobuf::internal::NewString();
+    payload_type_ = new ::google::protobuf::string;
   }
   payload_type_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.challenge.v1.ChallengeExternalRequest.payload_type)
@@ -370,7 +370,7 @@ inline void ChallengeExternalRequest::set_payload_type(const char* value) {
 inline void ChallengeExternalRequest::set_payload_type(const char* value, size_t size) {
   set_has_payload_type();
   if (payload_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_type_ = ::google::protobuf::internal::NewString();
+    payload_type_ = new ::google::protobuf::string;
   }
   payload_type_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.challenge.v1.ChallengeExternalRequest.payload_type)
@@ -378,7 +378,7 @@ inline void ChallengeExternalRequest::set_payload_type(const char* value, size_t
 inline ::google::protobuf::string* ChallengeExternalRequest::mutable_payload_type() {
   set_has_payload_type();
   if (payload_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_type_ = ::google::protobuf::internal::NewString();
+    payload_type_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.challenge.v1.ChallengeExternalRequest.payload_type)
   return payload_type_;
@@ -430,7 +430,7 @@ inline const ::google::protobuf::string& ChallengeExternalRequest::payload() con
 inline void ChallengeExternalRequest::set_payload(const ::google::protobuf::string& value) {
   set_has_payload();
   if (payload_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_ = ::google::protobuf::internal::NewString();
+    payload_ = new ::google::protobuf::string;
   }
   payload_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.challenge.v1.ChallengeExternalRequest.payload)
@@ -438,7 +438,7 @@ inline void ChallengeExternalRequest::set_payload(const ::google::protobuf::stri
 inline void ChallengeExternalRequest::set_payload(const char* value) {
   set_has_payload();
   if (payload_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_ = ::google::protobuf::internal::NewString();
+    payload_ = new ::google::protobuf::string;
   }
   payload_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.challenge.v1.ChallengeExternalRequest.payload)
@@ -446,7 +446,7 @@ inline void ChallengeExternalRequest::set_payload(const char* value) {
 inline void ChallengeExternalRequest::set_payload(const void* value, size_t size) {
   set_has_payload();
   if (payload_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_ = ::google::protobuf::internal::NewString();
+    payload_ = new ::google::protobuf::string;
   }
   payload_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.challenge.v1.ChallengeExternalRequest.payload)
@@ -454,7 +454,7 @@ inline void ChallengeExternalRequest::set_payload(const void* value, size_t size
 inline ::google::protobuf::string* ChallengeExternalRequest::mutable_payload() {
   set_has_payload();
   if (payload_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    payload_ = ::google::protobuf::internal::NewString();
+    payload_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.challenge.v1.ChallengeExternalRequest.payload)
   return payload_;
@@ -510,7 +510,7 @@ inline const ::google::protobuf::string& ChallengeExternalResult::request_token(
 inline void ChallengeExternalResult::set_request_token(const ::google::protobuf::string& value) {
   set_has_request_token();
   if (request_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    request_token_ = ::google::protobuf::internal::NewString();
+    request_token_ = new ::google::protobuf::string;
   }
   request_token_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.challenge.v1.ChallengeExternalResult.request_token)
@@ -518,7 +518,7 @@ inline void ChallengeExternalResult::set_request_token(const ::google::protobuf:
 inline void ChallengeExternalResult::set_request_token(const char* value) {
   set_has_request_token();
   if (request_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    request_token_ = ::google::protobuf::internal::NewString();
+    request_token_ = new ::google::protobuf::string;
   }
   request_token_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.challenge.v1.ChallengeExternalResult.request_token)
@@ -526,7 +526,7 @@ inline void ChallengeExternalResult::set_request_token(const char* value) {
 inline void ChallengeExternalResult::set_request_token(const char* value, size_t size) {
   set_has_request_token();
   if (request_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    request_token_ = ::google::protobuf::internal::NewString();
+    request_token_ = new ::google::protobuf::string;
   }
   request_token_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.challenge.v1.ChallengeExternalResult.request_token)
@@ -534,7 +534,7 @@ inline void ChallengeExternalResult::set_request_token(const char* value, size_t
 inline ::google::protobuf::string* ChallengeExternalResult::mutable_request_token() {
   set_has_request_token();
   if (request_token_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    request_token_ = ::google::protobuf::internal::NewString();
+    request_token_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.challenge.v1.ChallengeExternalResult.request_token)
   return request_token_;

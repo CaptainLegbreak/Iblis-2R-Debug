@@ -1244,7 +1244,7 @@ inline const ::google::protobuf::string& GetRanksRequest::leaderboard_id() const
 inline void GetRanksRequest::set_leaderboard_id(const ::google::protobuf::string& value) {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   leaderboard_id_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.leaderboard.v1.client.GetRanksRequest.leaderboard_id)
@@ -1252,7 +1252,7 @@ inline void GetRanksRequest::set_leaderboard_id(const ::google::protobuf::string
 inline void GetRanksRequest::set_leaderboard_id(const char* value) {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   leaderboard_id_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.leaderboard.v1.client.GetRanksRequest.leaderboard_id)
@@ -1260,7 +1260,7 @@ inline void GetRanksRequest::set_leaderboard_id(const char* value) {
 inline void GetRanksRequest::set_leaderboard_id(const char* value, size_t size) {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   leaderboard_id_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.leaderboard.v1.client.GetRanksRequest.leaderboard_id)
@@ -1268,7 +1268,7 @@ inline void GetRanksRequest::set_leaderboard_id(const char* value, size_t size) 
 inline ::google::protobuf::string* GetRanksRequest::mutable_leaderboard_id() {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.leaderboard.v1.client.GetRanksRequest.leaderboard_id)
   return leaderboard_id_;
@@ -1454,7 +1454,7 @@ inline const ::google::protobuf::string& GetRanksByPositionRequest::leaderboard_
 inline void GetRanksByPositionRequest::set_leaderboard_id(const ::google::protobuf::string& value) {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   leaderboard_id_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.leaderboard.v1.client.GetRanksByPositionRequest.leaderboard_id)
@@ -1462,7 +1462,7 @@ inline void GetRanksByPositionRequest::set_leaderboard_id(const ::google::protob
 inline void GetRanksByPositionRequest::set_leaderboard_id(const char* value) {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   leaderboard_id_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.leaderboard.v1.client.GetRanksByPositionRequest.leaderboard_id)
@@ -1470,7 +1470,7 @@ inline void GetRanksByPositionRequest::set_leaderboard_id(const char* value) {
 inline void GetRanksByPositionRequest::set_leaderboard_id(const char* value, size_t size) {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   leaderboard_id_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.leaderboard.v1.client.GetRanksByPositionRequest.leaderboard_id)
@@ -1478,7 +1478,7 @@ inline void GetRanksByPositionRequest::set_leaderboard_id(const char* value, siz
 inline ::google::protobuf::string* GetRanksByPositionRequest::mutable_leaderboard_id() {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.leaderboard.v1.client.GetRanksByPositionRequest.leaderboard_id)
   return leaderboard_id_;
@@ -1598,7 +1598,7 @@ inline const ::google::protobuf::string& GetRanksByPositionRangeRequest::leaderb
 inline void GetRanksByPositionRangeRequest::set_leaderboard_id(const ::google::protobuf::string& value) {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   leaderboard_id_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.leaderboard.v1.client.GetRanksByPositionRangeRequest.leaderboard_id)
@@ -1606,7 +1606,7 @@ inline void GetRanksByPositionRangeRequest::set_leaderboard_id(const ::google::p
 inline void GetRanksByPositionRangeRequest::set_leaderboard_id(const char* value) {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   leaderboard_id_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.leaderboard.v1.client.GetRanksByPositionRangeRequest.leaderboard_id)
@@ -1614,7 +1614,7 @@ inline void GetRanksByPositionRangeRequest::set_leaderboard_id(const char* value
 inline void GetRanksByPositionRangeRequest::set_leaderboard_id(const char* value, size_t size) {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   leaderboard_id_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.leaderboard.v1.client.GetRanksByPositionRangeRequest.leaderboard_id)
@@ -1622,7 +1622,7 @@ inline void GetRanksByPositionRangeRequest::set_leaderboard_id(const char* value
 inline ::google::protobuf::string* GetRanksByPositionRangeRequest::mutable_leaderboard_id() {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.leaderboard.v1.client.GetRanksByPositionRangeRequest.leaderboard_id)
   return leaderboard_id_;
@@ -1784,7 +1784,7 @@ inline const ::google::protobuf::string& GetRanksByEntityRangeRequest::leaderboa
 inline void GetRanksByEntityRangeRequest::set_leaderboard_id(const ::google::protobuf::string& value) {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   leaderboard_id_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.leaderboard.v1.client.GetRanksByEntityRangeRequest.leaderboard_id)
@@ -1792,7 +1792,7 @@ inline void GetRanksByEntityRangeRequest::set_leaderboard_id(const ::google::pro
 inline void GetRanksByEntityRangeRequest::set_leaderboard_id(const char* value) {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   leaderboard_id_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.leaderboard.v1.client.GetRanksByEntityRangeRequest.leaderboard_id)
@@ -1800,7 +1800,7 @@ inline void GetRanksByEntityRangeRequest::set_leaderboard_id(const char* value) 
 inline void GetRanksByEntityRangeRequest::set_leaderboard_id(const char* value, size_t size) {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   leaderboard_id_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.leaderboard.v1.client.GetRanksByEntityRangeRequest.leaderboard_id)
@@ -1808,7 +1808,7 @@ inline void GetRanksByEntityRangeRequest::set_leaderboard_id(const char* value, 
 inline ::google::protobuf::string* GetRanksByEntityRangeRequest::mutable_leaderboard_id() {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.leaderboard.v1.client.GetRanksByEntityRangeRequest.leaderboard_id)
   return leaderboard_id_;
@@ -1860,7 +1860,7 @@ inline const ::google::protobuf::string& GetRanksByEntityRangeRequest::entity_id
 inline void GetRanksByEntityRangeRequest::set_entity_id(const ::google::protobuf::string& value) {
   set_has_entity_id();
   if (entity_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    entity_id_ = ::google::protobuf::internal::NewString();
+    entity_id_ = new ::google::protobuf::string;
   }
   entity_id_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.leaderboard.v1.client.GetRanksByEntityRangeRequest.entity_id)
@@ -1868,7 +1868,7 @@ inline void GetRanksByEntityRangeRequest::set_entity_id(const ::google::protobuf
 inline void GetRanksByEntityRangeRequest::set_entity_id(const char* value) {
   set_has_entity_id();
   if (entity_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    entity_id_ = ::google::protobuf::internal::NewString();
+    entity_id_ = new ::google::protobuf::string;
   }
   entity_id_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.leaderboard.v1.client.GetRanksByEntityRangeRequest.entity_id)
@@ -1876,7 +1876,7 @@ inline void GetRanksByEntityRangeRequest::set_entity_id(const char* value) {
 inline void GetRanksByEntityRangeRequest::set_entity_id(const char* value, size_t size) {
   set_has_entity_id();
   if (entity_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    entity_id_ = ::google::protobuf::internal::NewString();
+    entity_id_ = new ::google::protobuf::string;
   }
   entity_id_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.leaderboard.v1.client.GetRanksByEntityRangeRequest.entity_id)
@@ -1884,7 +1884,7 @@ inline void GetRanksByEntityRangeRequest::set_entity_id(const char* value, size_
 inline ::google::protobuf::string* GetRanksByEntityRangeRequest::mutable_entity_id() {
   set_has_entity_id();
   if (entity_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    entity_id_ = ::google::protobuf::internal::NewString();
+    entity_id_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.leaderboard.v1.client.GetRanksByEntityRangeRequest.entity_id)
   return entity_id_;
@@ -2022,7 +2022,7 @@ inline const ::google::protobuf::string& GetRanksByEntityIdsRequest::leaderboard
 inline void GetRanksByEntityIdsRequest::set_leaderboard_id(const ::google::protobuf::string& value) {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   leaderboard_id_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.leaderboard.v1.client.GetRanksByEntityIdsRequest.leaderboard_id)
@@ -2030,7 +2030,7 @@ inline void GetRanksByEntityIdsRequest::set_leaderboard_id(const ::google::proto
 inline void GetRanksByEntityIdsRequest::set_leaderboard_id(const char* value) {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   leaderboard_id_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.leaderboard.v1.client.GetRanksByEntityIdsRequest.leaderboard_id)
@@ -2038,7 +2038,7 @@ inline void GetRanksByEntityIdsRequest::set_leaderboard_id(const char* value) {
 inline void GetRanksByEntityIdsRequest::set_leaderboard_id(const char* value, size_t size) {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   leaderboard_id_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.leaderboard.v1.client.GetRanksByEntityIdsRequest.leaderboard_id)
@@ -2046,7 +2046,7 @@ inline void GetRanksByEntityIdsRequest::set_leaderboard_id(const char* value, si
 inline ::google::protobuf::string* GetRanksByEntityIdsRequest::mutable_leaderboard_id() {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.leaderboard.v1.client.GetRanksByEntityIdsRequest.leaderboard_id)
   return leaderboard_id_;
@@ -2190,7 +2190,7 @@ inline const ::google::protobuf::string& GetRanksByClubIdRequest::leaderboard_id
 inline void GetRanksByClubIdRequest::set_leaderboard_id(const ::google::protobuf::string& value) {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   leaderboard_id_->assign(value);
   // @@protoc_insertion_point(field_set:bgs.protocol.leaderboard.v1.client.GetRanksByClubIdRequest.leaderboard_id)
@@ -2198,7 +2198,7 @@ inline void GetRanksByClubIdRequest::set_leaderboard_id(const ::google::protobuf
 inline void GetRanksByClubIdRequest::set_leaderboard_id(const char* value) {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   leaderboard_id_->assign(value);
   // @@protoc_insertion_point(field_set_char:bgs.protocol.leaderboard.v1.client.GetRanksByClubIdRequest.leaderboard_id)
@@ -2206,7 +2206,7 @@ inline void GetRanksByClubIdRequest::set_leaderboard_id(const char* value) {
 inline void GetRanksByClubIdRequest::set_leaderboard_id(const char* value, size_t size) {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   leaderboard_id_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.leaderboard.v1.client.GetRanksByClubIdRequest.leaderboard_id)
@@ -2214,7 +2214,7 @@ inline void GetRanksByClubIdRequest::set_leaderboard_id(const char* value, size_
 inline ::google::protobuf::string* GetRanksByClubIdRequest::mutable_leaderboard_id() {
   set_has_leaderboard_id();
   if (leaderboard_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    leaderboard_id_ = ::google::protobuf::internal::NewString();
+    leaderboard_id_ = new ::google::protobuf::string;
   }
   // @@protoc_insertion_point(field_mutable:bgs.protocol.leaderboard.v1.client.GetRanksByClubIdRequest.leaderboard_id)
   return leaderboard_id_;
