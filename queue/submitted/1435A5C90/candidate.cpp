@@ -35,19 +35,19 @@ struct Object_1435A5C90_3
 bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
 int sub_0000000143549000(void*);   // 0x0000000143549000
 bool sub_00000001435A69E0(void*, void*, void*, void*, unsigned char);   // 0x00000001435A69E0
-void* sub_00000001435A6C90(void*, void*);   // 0x00000001435A6C90
+void* sub_00000001435A6C90(unsigned long long, unsigned long long);   // 0x00000001435A6C90
 bool sub_00000001435A8890(int);   // 0x00000001435A8890
 int sub_00000001435A88D0(int);   // 0x00000001435A88D0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 
 // 0x00000001435A5C90
-unsigned long long sub_00000001435A5C90(Object_1435A5C90* pArg1, Object_1435A5C90_1* pArg2)
+void* sub_00000001435A5C90(Object_1435A5C90* pArg1, Object_1435A5C90_1* pArg2)
 {
     unsigned long long nLocal1 = (unsigned long long)((char*)pArg1->p10 + pArg1->n28);
     void* pLocal2 = (void*)(nLocal1 + (unsigned long long)pArg1->n2C);
     if (bcIsStrNullOrEmpty((char*)pArg2->n00))
     {
-        return nLocal1;
+        return (void*)nLocal1;
     }
     unsigned char nLocal3 = 0;
     while (((Object_1435A5C90_2*)pArg2->n00)->n00 && (void*)nLocal1 < pLocal2)
@@ -81,13 +81,13 @@ unsigned long long sub_00000001435A5C90(Object_1435A5C90* pArg1, Object_1435A5C9
             }
             else
             {
-                nLocal1 = (unsigned long long)sub_00000001435A6C90((void*)nLocal1, pLocal2);
+                nLocal1 = (unsigned long long)sub_00000001435A6C90(nLocal1, (unsigned long long)pLocal2);
                 int nLocal7 = sub_0000000143549000((void*)nLocal1);
                 nLocal1 += (unsigned long long)(unsigned int)sub_00000001435A88D0(nLocal7);
             }
             continue;
         }
-        if ((char*)(void*)nLocal1 + nLocal4 + 5 > pLocal2)
+        if ((char*)(void*)nLocal1 + ((unsigned int)nLocal4) + 5 > pLocal2)
         {
             if (true)
             {
@@ -103,7 +103,7 @@ unsigned long long sub_00000001435A5C90(Object_1435A5C90* pArg1, Object_1435A5C9
         nLocal1 += (unsigned long long)(unsigned int)nLocal4;
         if (nLocal10 < nLocal4)
         {
-            nLocal1 = (unsigned long long)sub_00000001435A6C90((void*)nLocal1, pLocal2);
+            nLocal1 = (unsigned long long)sub_00000001435A6C90(nLocal1, (unsigned long long)pLocal2);
             int nLocal11 = sub_0000000143549000((void*)nLocal1);
             nLocal1 += (unsigned long long)(unsigned int)sub_00000001435A88D0(nLocal11);
             continue;
@@ -132,11 +132,11 @@ unsigned long long sub_00000001435A5C90(Object_1435A5C90* pArg1, Object_1435A5C9
                             }
                             return 0;
                         }
-                        return nLocal1;
+                        return (void*)nLocal1;
                     }
                     return 0;
                 }
-                return nLocal1;
+                return (void*)nLocal1;
             }
             else
             {
@@ -157,7 +157,7 @@ unsigned long long sub_00000001435A5C90(Object_1435A5C90* pArg1, Object_1435A5C9
                         if (sub_00000001435A8890(nLocal13) && !((Object_1435A5C90_3*)nLocal1)->n00)
                         {
                             ++nLocal1;
-                            return nLocal1;
+                            return (void*)nLocal1;
                         }
                         return 0;
                     }
@@ -166,11 +166,11 @@ unsigned long long sub_00000001435A5C90(Object_1435A5C90* pArg1, Object_1435A5C9
                         if (!((Object_1435A5C90_3*)nLocal1)->n00)
                         {
                             ++nLocal1;
-                            return nLocal1;
+                            return (void*)nLocal1;
                         }
                         else
                         {
-                            return nLocal1;
+                            return (void*)nLocal1;
                         }
                     }
                 }
