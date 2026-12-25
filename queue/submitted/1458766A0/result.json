@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001458766A0",
+ "target": "Blizzard::Telemetry::Fenway::D2RServices::IgrClientRequest::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC6620",
+  "0x0000000143BC6640",
+  "0x0000000143BC6850",
+  "0x0000000143BC68A0",
+  "0x0000000143BC6940",
+  "0x0000000143BC6970",
+  "0x0000000143BC6A10",
+  "0x0000000143BCD9C0",
+  "0x00000001458766A0"
+ ],
+ "imports": {},
+ "source_sha256": "786dce1bd6795f2322b25e653de687e3999fb671048f95bc14db9979c2074f88",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:44:39",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

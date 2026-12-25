@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145A00670",
+ "target": "Blizzard::Telemetry::Context_HostInfo::~Context_HostInfo",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014162A000",
+  "0x0000000143BCD530",
+  "0x0000000143C224C0",
+  "0x0000000143C22AE0",
+  "0x0000000145690FC0",
+  "0x0000000145A00670",
+  "0x0000000145A0DB20",
+  "0x0000000145A0DE60"
+ ],
+ "imports": {},
+ "source_sha256": "ae67f268af642a8cf259b06d9e75f78bb6e1a9ba665a149ed5e7f7942154725a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:44:32",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
