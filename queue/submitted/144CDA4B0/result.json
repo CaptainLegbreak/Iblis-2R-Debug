@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144CDA4B0",
+ "target": "bgs::protocol::presence::v1::BatchSubscribeRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144CDA4B0",
+  "0x0000000144CE1460"
+ ],
+ "imports": {},
+ "source_sha256": "6be626188a7cfee9da89dacdfafdb839eb7a34639db9dc8e844be8b87a76c029",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:11:45",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
