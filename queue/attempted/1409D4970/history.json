@@ -9,5 +9,15 @@
   "last_problem": "<lambda_5f14074d52efb912169be3d7799360ba>::operator(): ours is 41 bytes, the original is 48",
   "best": true,
   "reason": "carried over from Iblis-Resurrected 0x14034A500: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: <lambda_5f14074d52efb912169be3d7799360ba>::operator(): ours is 41 bytes, the original is 48"
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-24 23:52:14Z",
+  "released": "2026-12-25 00:14:31Z",
+  "reason": "target bytes match but the assert helper's lambda operator is 41 bytes in our build vs 48 in the original: the original calls D2_ReportAssertMessage with the message '[SkillsGetRight] nullptr skillInfo!' (extra 7-byte lea rdx), while Source/Include/D2Assert.h D2_ASSERT only calls D2_ReportAssert with an empty message; need the message-assert form",
+  "compiles": 3,
+  "distance": 1007,
+  "last_problem": "<lambda_4bbd4126b6b57547594ecb647208d8bc>::operator(): ours is 41 bytes, the original is 48"
  }
 ]
