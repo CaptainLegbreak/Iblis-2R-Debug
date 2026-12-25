@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F147A0",
+ "target": "ACT1Intro_ActiveFilterCallback",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F147A0"
+ ],
+ "imports": {},
+ "source_sha256": "e59436b37c5c67ba9ed254f978931fc101db8154d179c5e6822f6fec6367ae0c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:39:08",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

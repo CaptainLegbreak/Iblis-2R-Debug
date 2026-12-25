@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014039EB60",
+ "target": "CUNIT_SetPacketList",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014039EB60"
+ ],
+ "imports": {},
+ "source_sha256": "7380844d7778d9f904979cb51cfde7af95e7692c72232fcf5686a81ff584bdbe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:39:07",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001431FDBC0",
+ "target": "ft_service_list_lookup",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001431FDBC0"
+ ],
+ "imports": {},
+ "source_sha256": "c863a7d31414f6bfb239f9028e624d4d80250bdb743a47c2b20fc2584d3be4fc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:39:00",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

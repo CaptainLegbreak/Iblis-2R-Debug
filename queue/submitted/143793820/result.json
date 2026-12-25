@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143793820",
+ "target": "bcWaitForProcess",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143793820"
+ ],
+ "imports": {},
+ "source_sha256": "ac5be40877cdf638d7c167c79c7ef9cdfa5da426d93c95acb4e2e8f06d71ff19",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:39:11",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
