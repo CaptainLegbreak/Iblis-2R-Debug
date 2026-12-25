@@ -22,7 +22,7 @@ bool sub_0000000140F1E140(D2GameStrc* pGame, D2QuestDataStrc* pQuestData)
 {
     if (!pQuestData->fState)
     {
-        QUESTS_StateDebug(pQuestData, 1, __FILE__, __LINE__);
+        QUESTS_StateDebug(pQuestData, 1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q6.cpp", 557);
     }
 
     return true;
