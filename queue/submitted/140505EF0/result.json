@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140505EF0",
+ "target": "sPlayerSave",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140505EF0"
+ ],
+ "imports": {},
+ "source_sha256": "4e10cf125e32831097b0d17c8056ec436346f7a3763e135710e34641be2f0220",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:37:03",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}
