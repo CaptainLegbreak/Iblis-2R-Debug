@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D80B00",
+ "target": "SUNITINACTIVE_RestoreInactiveUnits",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D80B00",
+  "0x0000000140D86490",
+  "0x0000000140D86510",
+  "0x0000000140D86550"
+ ],
+ "imports": {},
+ "source_sha256": "6a5998177c53c32bfe8b182c2e756835dae589127d67fc013addf800229e664a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 23:22:04",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
