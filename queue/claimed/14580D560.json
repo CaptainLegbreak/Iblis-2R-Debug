@@ -1,0 +1,11 @@
+{
+ "va": "0x000000014580D560",
+ "chat": "2d-mr5v",
+ "contributor": "Mars",
+ "claimed": "2026-12-25 12:48:19Z",
+ "batch": "2d-mr5v-20261225124819",
+ "size": 423,
+ "name": "sub_000000014580D560",
+ "file": "Source/Packages/telemetry-sdk-cpp/src/http/curl/handle_wrapper.curl.cpp",
+ "via": "va"
+}
