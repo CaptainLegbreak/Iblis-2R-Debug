@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001419D8E10",
+ "target": "FOG_GetStringFromLinkIndex",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001419D8E10",
+  "0x00000001419DFD20",
+  "0x00000001419DFE60"
+ ],
+ "imports": {},
+ "source_sha256": "417ea405dd509a155145f29424025fe206776b61a109936eacfc6923d28d3a5e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:47:58",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
