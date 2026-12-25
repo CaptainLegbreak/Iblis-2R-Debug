@@ -11,6 +11,8 @@ class LIBPROTOBUF_EXPORT X : public M {
   X(const X& from);   // 0x0000000140000002
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140000003
   void MergeFrom(const X& from);   // 0x0000000140000004
+  X(const char* text, const Y& allocator);   // 0x000000014000000C
+  X(const char* text, unsigned long long length, const Y& allocator);   // 0x000000014000000D
   X& operator=(const X& from);   // 0x0000000140000008
   X& operator=(const char* text);   // 0x0000000140000009
   const Box<X>& items() const;   // 0x000000014000000A
@@ -31,6 +33,7 @@ with tempfile.TemporaryDirectory() as d:
     open(p, 'w').write(SOURCE)
     _, refs = common.markers(p)
     for name, want in (('??0X@a@@QEAA@XZ', 1), ('??0X@a@@QEAA@AEBV01@@Z', 2),
+                       ('??0X@a@@QEAA@PEBDAEBUY@@@Z', 12), ('??0X@a@@QEAA@PEBD_KAEBUY@@@Z', 13),
                        ('?MergeFrom@X@a@@UEAAXAEBVMessage@protobuf@google@@@Z', 3), ('?MergeFrom@X@a@@QEAAXAEBV12@@Z', 4),
                        ('??4X@a@@QEAAAEAV01@AEBV01@@Z', 8), ('??4X@a@@QEAAAEAV01@PEBD@Z', 9),
                        ('?items@X@a@@QEBAAEBU?$Box@VX@a@@@2@XZ', 10), ('?items@X@a@@QEBAAEBV12@H@Z', 11)):
@@ -40,4 +43,5 @@ with tempfile.TemporaryDirectory() as d:
     for name, want in (('??$Size@VId@v1@a@@@a@@YAHAEBVId@v1@0@@Z', 6), ('??$Size@VId@v2@a@@@a@@YAHAEBVId@v2@0@@Z', 7)):
         assert refs['QUAL:spec:' + common.mangled_spec(name)] == 0x140000000 + want, name
 assert common.mangled_spec('??$swap@I$0A@@std@@YAXAEAI0@Z', True) == 'std::swap<unsigned int>'
+assert common.mangled_parameter_count('??0R@i@p@g@@QEAA@PEBVDescriptor@23@PEBVMessage@23@QEBHHHHPEBXHPEBVPool@23@PEAVFactory@23@H@Z') == 11
 print('ok: overloads, same-named types and scoped classes each keep their own marker')

@@ -114,8 +114,9 @@ Add to this file when something new explains more than one function. One lesson,
   `protobuf_ShutdownFile_*`. A descriptor whose length is off by a few bytes has its option written as `(valid).x.size = { min: 1 max: 255 }`, not as two options.
 - **No address on an inline member in a header**: a member of another class with the same name and no address of its own takes it. Put the address in the unit instead, in a
   `friend` declaration inside a small struct or on an explicit specialization.
-- **Overloads are told apart by the first parameter only.** Two of one class that begin the same (`GeneratedMessageReflection` with and without a oneof, `String(text, length, allocator)`)
-  can't both be marked: eleven set-up functions wait for that, bodies equal.
+- **Overloads are told apart by the first parameter and how many there are**: mark both `String(text, allocator)` and `String(text, length, allocator)` in the header.
+- **A constructor that is itself a template** (`std::tuple`'s) has no readable decorated name. Mark its explicit instantiation `// 0x<VA> thunk ctor:std::tuple`; the unit must instantiate one only
+  (0x14136AE60: 141 pointers, and each shorter tuple below it is a function of its own).
 - `kMinRepeatedFieldAllocationSize: 4 byte(s) differ, first at +0x4` is the padding behind the constant, not the constant: include the generated headers the original file has.
 - A header's inline function that the program kept: `#define IBLIS_KEPT_<Class>_<Function>` before the include takes it out of the header; write it in the unit. A template's instance
   is one line, `template void google::protobuf::RepeatedField<int>::Add(const int& value);`.

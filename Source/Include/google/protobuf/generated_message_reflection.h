@@ -170,7 +170,7 @@ class LIBPROTOBUF_EXPORT GeneratedMessageReflection : public Reflection {
                              int oneof_case_offset,
                              const DescriptorPool* pool,
                              MessageFactory* factory,
-                             int object_size);
+                             int object_size);   // 0x00000001456E24F0
   ~GeneratedMessageReflection();
 
   // implements Reflection -------------------------------------------

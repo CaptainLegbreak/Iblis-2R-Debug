@@ -482,6 +482,15 @@ def run_build(va, src, img, log, build):
             # (Class or A::B, or a mangled class name for a template: ?$_Ref_count_obj2@H@std)
             prefix = '??_G' + (spec if spec.startswith('?') else '@'.join(reversed(spec.split('::')))) + '@@'
             tsym = [s for s in funcs if s['name'].startswith(prefix)]
+        elif kind == 'ctor':
+            # a constructor template's instance ('??$?0...@?$tuple@...', or '??@<hash>@' when the name is too long): the one the
+            # unit instantiates, which is the one no other function of the unit calls
+            cls, called = spec.split('::')[-1], set()
+            for f in funcs:
+                sec, a, e = obj.function_extent(f)
+                called |= {i for off, i, _ in sec['relocs'] if a <= off < e and i != f['idx']}
+            tsym = [s for s in funcs if s['idx'] not in called
+                    and (s['name'].startswith('??$?0') and '@?$%s@' % cls in s['name'] or re.match(r'\?\?@[0-9a-f]{32}@$', s['name']))]
         else:
             def is_adjustor(name):
                 if '@@' not in name:
