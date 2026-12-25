@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CDFB20",
+ "target": "Handle_CCMD_INSERTITEMBELT",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CDFB20",
+  "0x0000000140D2D6C0"
+ ],
+ "imports": {},
+ "source_sha256": "08f5c7a46c575ed068017dadcc0e45a4087fa16eaf0d6625b86ffd29d1e0c557",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:25:38",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
