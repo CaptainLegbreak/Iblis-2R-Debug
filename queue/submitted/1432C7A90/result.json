@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432C7A90",
+ "target": "bcWin32Result",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432C7A90"
+ ],
+ "imports": {},
+ "source_sha256": "75966fa783f90df493b44f5c860687c01cb722d3197aa154572055cd68454dd5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:52:11",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

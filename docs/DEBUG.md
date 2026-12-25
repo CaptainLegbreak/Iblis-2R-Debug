@@ -20,6 +20,7 @@ The program: `d2r91923-debug.exe`, 170,663,424 bytes, sha256 `1785a2d372fbfbb04a
 - Third-party code, 24,000 targets, is left out: PopcornFX, Granny, FMOD, protobuf, Botan, NVIDIA NGX and the Microsoft runtime. Blizzard's own packages (bc, blz, tact, casc,
   prism, bgs-sdk, Domino) are targets.
 - 976 functions have Blizzard's name, most with the full prototype, from the profiler's records (`names.csv`, evidence `blizzard-profiler`; the note has the prototype).
+  `refs/profiler/zones.csv` has all 1,377 with the exact file and line, templates and lambdas included.
 
 ## What came over from the other projects (2026-12-24)
 

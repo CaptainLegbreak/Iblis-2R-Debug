@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409E5DA0",
+ "target": "DataTablesGetNumItemTypes",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409E5DA0"
+ ],
+ "imports": {},
+ "source_sha256": "5fcdebda3472a8e39f323f7566d97e92c74d75dde86f621f14cece852a531914",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:52:01",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

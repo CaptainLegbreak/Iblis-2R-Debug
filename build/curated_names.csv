@@ -462,3 +462,6 @@ address,name,source,evidence,module,file,note
 0x0000000145363380,VerifyWithSystemCertStore,blizzard,its own message,,,VerifyWithSystemCertStore: system store policy check failed
 0x0000000145363F80,ReadSubjectNameAlternatives,blizzard,its own message,,,ReadSubjectNameAlternatives: Failed conversion from multibyte string.
 0x00000001453642F0,VerifyWithCertStore,blizzard,its own message,,,VerifyWithCertStore: Unable to get issuer certificate
+0x0000000141963680,CleanBackupFiles,blizzard,profiler zone,,,void __cdecl `anonymous-namespace'::CleanBackupFiles(void)
+0x0000000141963850,FlushLogs,blizzard,profiler zone,,,void __cdecl `anonymous-namespace'::FlushLogs(void)
+0x0000000141964210,LogThread,blizzard,profiler zone,,,
