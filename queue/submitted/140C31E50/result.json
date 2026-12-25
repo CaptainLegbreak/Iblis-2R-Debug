@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C31E50",
+ "target": "MISSMODE_RollDamageValue",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C31E50"
+ ],
+ "imports": {},
+ "source_sha256": "8073823f07a8709365fecb97d64dd246a958eb284bd61cd287a37fed547925a7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 10:57:51",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C39180",
+ "target": "MISSMODE_SrvHit01_Fireball_ExplodingArrow_FreezingArrowExplosion",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C39180"
+ ],
+ "imports": {},
+ "source_sha256": "da2b6f1380a67c4b6d4f54be2adbbce46b5c1504c66390e45b367f2d4e868a13",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 10:57:17",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

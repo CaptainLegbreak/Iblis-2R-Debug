@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C3F450",
+ "target": "MISSMODE_SrvHit38_CatapultChargedBall",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C3F450"
+ ],
+ "imports": {},
+ "source_sha256": "4447501b81a5285000f513da3140d4c4e503e1ef3f3429f38e76bf323d34b502",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 10:58:00",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

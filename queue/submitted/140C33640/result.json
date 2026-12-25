@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C33640",
+ "target": "MISSMODE_CreateImmolationArrowHitSubmissiles",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C33640"
+ ],
+ "imports": {},
+ "source_sha256": "24e5d8ba4486e8b03fd09ec2498ad5fb3b69db025dd48acd4455ac64c2d00328",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 10:57:33",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

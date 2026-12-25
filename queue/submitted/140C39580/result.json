@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C39580",
+ "target": "MISSMODE_SrvHit24_PantherPotOrange",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C39580"
+ ],
+ "imports": {},
+ "source_sha256": "278a165b241d052e08f8ecc2ad2bcc5464f9ff22c449e62aaa4ac32618eef307",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 10:57:40",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
