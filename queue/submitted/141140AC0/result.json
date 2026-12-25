@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141140AC0",
+ "target": "UpdateVFXOverlays",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141140AC0"
+ ],
+ "imports": {},
+ "source_sha256": "323b372602e0c539b112911834ba0c07ffedbac33795d907fba8f2add1833ecc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:21:20",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 3,
+ "history": []
+}
