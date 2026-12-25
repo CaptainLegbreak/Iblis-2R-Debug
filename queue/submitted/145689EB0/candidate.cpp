@@ -10,6 +10,9 @@
 #include "google/protobuf/io/coded_stream_ltcg.h"
 #include "google/protobuf/wire_format_ltcg.h"
 
+int BytesSize_Wrapped(const ::google::protobuf::string& value);   // 0x0000000143BCDF00
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
+
 class Object_141390350 : public ::google::protobuf::MessageLite
 {
 public:
@@ -79,7 +82,7 @@ int Object_141390350::ByteSize() const
     // optional bytes field5 = 5;
     if (has_field5()) {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::BytesSize(
+        BytesSize_Wrapped(
           this->field5());
     }
 
@@ -93,7 +96,7 @@ int Object_141390350::ByteSize() const
     // optional bytes field7 = 7;
     if (has_field7()) {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::BytesSize(
+        BytesSize_Wrapped(
           this->field7());
     }
 
