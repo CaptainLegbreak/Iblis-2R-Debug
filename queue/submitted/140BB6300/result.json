@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BB6300",
+ "target": "PLRMSGCHEATS_CheatChronicleFillSets",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BB6300"
+ ],
+ "imports": {},
+ "source_sha256": "51d3c6f074ead24897b360366d44ed9c1354083ac54fe69223668f8fbef13d26",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 23:37:30",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}
