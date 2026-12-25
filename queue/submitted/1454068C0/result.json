@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001454068C0",
+ "target": "classic::protocol::external::v1::game_management::GameListInfo::SharedDtor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403357B0",
+  "0x00000001454068C0"
+ ],
+ "imports": {},
+ "source_sha256": "fca9749ab2db7487b7f17b9c781ba4164779ee565dcee41b72356b2aca0ef6e6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:27:47",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

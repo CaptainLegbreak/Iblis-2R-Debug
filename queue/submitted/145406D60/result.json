@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145406D60",
+ "target": "classic::protocol::external::v1::game_management::GameListResponse::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145406D60",
+  "0x0000000145418CA0",
+  "0x000000014541B2A0"
+ ],
+ "imports": {},
+ "source_sha256": "39bd8e8ed8e6538bcfa327011da910adf39f5e933bc931327e958f0bad4e81a2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:27:45",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

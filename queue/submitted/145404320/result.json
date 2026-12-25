@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145404320",
+ "target": "classic::protocol::external::v1::game_management::GameListRequest::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BFDBD0",
+  "0x0000000145404320",
+  "0x00000001454162A0",
+  "0x0000000145417510",
+  "0x0000000145418C80"
+ ],
+ "imports": {},
+ "source_sha256": "3657c1d387859112425a0ba497309ad904440db1508c3cf88a7b259bd24ecb77",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:27:58",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
