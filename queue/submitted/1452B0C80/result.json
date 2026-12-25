@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001452B0C80",
+ "target": "OnConnectionError",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001452B0C80"
+ ],
+ "imports": {},
+ "source_sha256": "7e744e579dec9cb04def19c565b50b9bd668772257d5d7ca86078bb2c9f33385",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:25:27",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
