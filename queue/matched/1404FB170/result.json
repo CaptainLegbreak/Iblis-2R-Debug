@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404FB170",
+ "target": "Handle_SCMD_ITEMUNITEX",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404FB170",
+  "0x0000000140506310"
+ ],
+ "imports": {},
+ "source_sha256": "9d9f30cb48d7d845687d5210e214cb6104efbe57f44bb79f21a995da9ef46d6d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:01:41",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 18:27:35"
+}

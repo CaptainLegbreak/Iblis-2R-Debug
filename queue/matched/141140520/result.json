@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141140520",
+ "target": "UnitTranslationLayer::UpdateAnimation",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141140520"
+ ],
+ "imports": {},
+ "source_sha256": "427ec05667dfae7d86981239acf135ed1556c9051f8729725471cca8c44e0788",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:08:51",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 18:27:35"
+}

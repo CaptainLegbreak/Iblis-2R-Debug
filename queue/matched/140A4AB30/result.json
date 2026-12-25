@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A4AB30",
+ "target": "ITEMS_GetWeaponAttackSpeed",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A4AB30",
+  "0x0000000140A5FF50",
+  "0x0000000140A61E40",
+  "0x0000000140A61F80",
+  "0x0000000140A62100"
+ ],
+ "imports": {},
+ "source_sha256": "531ae02168f31770ec57a600d44439ccb55ac9be9e7acbf3e97442c48b3af816",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 17:23:52",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 18:27:35"
+}

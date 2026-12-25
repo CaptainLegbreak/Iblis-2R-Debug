@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014064DB60",
+ "target": "ITEM_HandleAutoUnequip",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014064DB60",
+  "0x00000001406568F0"
+ ],
+ "imports": {},
+ "source_sha256": "174fa26c228938d4d6a980d06af1d278a3baf6e8c715f72db39969ed604b154f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:15:02",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 18:27:35"
+}

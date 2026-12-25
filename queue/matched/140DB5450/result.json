@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140DB5450",
+ "target": "PLRTRADE_CheckCubeInput",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DB5450"
+ ],
+ "imports": {},
+ "source_sha256": "1633cc7acd43ee97e9b1bcf34ccdf0f7adac20e56de1a151a97781cdae8f031e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 09:18:37",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 18:27:35"
+}
