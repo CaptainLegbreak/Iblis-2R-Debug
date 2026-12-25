@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C5FB30",
+ "target": "bgs::protocol::whisper::v1::TypingIndicatorNotification::set_action",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144C5FB30",
+  "0x0000000144C5FBE0"
+ ],
+ "imports": {},
+ "source_sha256": "375369403768c109a2403eb101ff31a923ff7d10ab2fa08beb127aba9177599c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:39:32",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C436A0",
+ "target": "bgs::protocol::channel::v2::PrivacyLevelChangedNotification::set_privacy_level",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144C43220",
+  "0x0000000144C436A0"
+ ],
+ "imports": {},
+ "source_sha256": "6d354e475554f2b711ff43f697adca58fe8bbaadd7d34436a652deeb43bce5e1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:39:58",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C50680",
+ "target": "bgs::protocol::channel::v2::membership::ChannelRemovedNotification::set_reason",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144C50440",
+  "0x0000000144C50680"
+ ],
+ "imports": {},
+ "source_sha256": "9185384427370d752b35b1074a3f94b9061caf7afb909e1dab6a24a95fa33550",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:39:46",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

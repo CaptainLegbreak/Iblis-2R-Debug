@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C579E0",
+ "target": "protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fwhisper_5flistener_2eproto",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144C579E0"
+ ],
+ "imports": {},
+ "source_sha256": "4607fd82f250edc53280f97fcd6b06fa6564af678827f73e62695b0f6ca65998",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:39:34",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
