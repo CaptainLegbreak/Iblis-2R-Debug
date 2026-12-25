@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001439B55C0",
+ "target": "DeepFrameBuffer::insertSampleCountSlice",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140591140",
+  "0x0000000140591740",
+  "0x0000000140591B60",
+  "0x00000001405941E0",
+  "0x00000001408859B0",
+  "0x00000001431F1850",
+  "0x00000001439B55C0",
+  "0x0000000143A42950",
+  "0x0000000143A42970"
+ ],
+ "imports": {},
+ "source_sha256": "b8c7e81890ff277400d9331d22d5bab4d4982293a5bfe83e70c9aa3c0ca47a70",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 18:22:35",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

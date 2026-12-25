@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143923160",
+ "target": "KeyCode::setPerfsPerCount",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140591140",
+  "0x0000000140591740",
+  "0x0000000140591B60",
+  "0x00000001405941E0",
+  "0x00000001408859B0",
+  "0x00000001431F1850",
+  "0x0000000143923160",
+  "0x0000000143A42950",
+  "0x0000000143A42970"
+ ],
+ "imports": {},
+ "source_sha256": "267ffd5dd77dda51f2a51a32766646e907da1a19dc43c019362a26d1101bf3df",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 18:22:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

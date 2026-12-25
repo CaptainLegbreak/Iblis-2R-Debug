@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001439A5320",
+ "target": "TileOffsets::reconstructFromFile",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001439A5320",
+  "0x0000000145B51B80"
+ ],
+ "imports": {},
+ "source_sha256": "3a3d9025d88f1733ea1f6c16159ddf2cb0d2bb6e25edac733c2e2aaa43a3fa38",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 18:22:35",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

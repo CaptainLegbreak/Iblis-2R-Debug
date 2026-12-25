@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143997240",
+ "target": "reconstructLineOffsets",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001431EFC90",
+  "0x00000001431EFE00",
+  "0x00000001431EFE40",
+  "0x000000014385F100",
+  "0x0000000143935410",
+  "0x00000001439375D0",
+  "0x00000001439685C0",
+  "0x0000000143997240",
+  "0x0000000145B51829"
+ ],
+ "imports": {},
+ "source_sha256": "4e206f3611c72ffac07f842879cb0be93092db0e87c859d4e09024eb31eb07a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 18:23:03",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
