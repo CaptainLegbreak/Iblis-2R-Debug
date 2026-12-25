@@ -399509,7 +399509,7 @@
 "0x000000014295B8D0": {
 "name": "sub_000000014295B8D0",
 "proto": "bool(void*,unsigned char)",
-"source": "declarations in 6 unit(s)",
+"source": "declarations in 7 unit(s)",
 "text": "bool sub_000000014295B8D0(void*, unsigned char);"
 },
 "0x000000014295C580": {
@@ -407777,7 +407777,7 @@
 "0x00000001429F6200": {
 "name": "sub_00000001429F6200",
 "proto": "int()",
-"source": "declarations in 1 unit(s)",
+"source": "definition in 0x00000001429F6200",
 "text": "int sub_00000001429F6200();"
 },
 "0x00000001429F6300": {
@@ -407843,7 +407843,7 @@
 "0x00000001429F9680": {
 "name": "sub_00000001429F9680",
 "proto": "bool()",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "bool sub_00000001429F9680();"
 },
 "0x00000001429F9AA0": {
