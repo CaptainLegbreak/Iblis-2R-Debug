@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453CA050",
+ "target": "classic::protocol::external::v1::generic_resource::SourceData::SourceData",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD3C0",
+  "0x0000000143BCD530",
+  "0x0000000143BE62A0",
+  "0x0000000143C22A80",
+  "0x00000001453CA050",
+  "0x00000001453D0500",
+  "0x00000001453D08A0",
+  "0x0000000145690FC0"
+ ],
+ "imports": {},
+ "source_sha256": "d61a55696a99b82750d86f9e0681eb92113e5449d787960498d10e1735425efc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:39:27",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

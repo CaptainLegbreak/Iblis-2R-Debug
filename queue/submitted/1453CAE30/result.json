@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453CAE30",
+ "target": "classic::protocol::external::v1::generic_resource::GenericResourceRequest::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453CAE30",
+  "0x00000001453D10B0"
+ ],
+ "imports": {},
+ "source_sha256": "8b01678463fa07ec57306d448e31a4cf6f42cfa8cc016e57b3e48d0c3dbdc03f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:39:11",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

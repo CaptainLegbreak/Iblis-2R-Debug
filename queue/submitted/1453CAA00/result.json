@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453CAA00",
+ "target": "classic::protocol::external::v1::generic_resource::GenericResourceRequest::~GenericResourceRequest",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014162A000",
+  "0x0000000143BCD530",
+  "0x0000000143C224C0",
+  "0x0000000143C22AE0",
+  "0x0000000143CBDD90",
+  "0x0000000143CC2B10",
+  "0x00000001453CAA00",
+  "0x00000001453CF590",
+  "0x00000001453D0300",
+  "0x00000001453D0320",
+  "0x00000001453D0760",
+  "0x0000000145690FC0"
+ ],
+ "imports": {},
+ "source_sha256": "ff9ce96472fa9e67335369e918331b6e04e59f60122a0dabf0a75b4e3d12bba7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:39:16",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453CA2B0",
+ "target": "classic::protocol::external::v1::generic_resource::SourceData::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143CC6770",
+  "0x0000000143CC67B0",
+  "0x00000001453CA2B0",
+  "0x00000001453D0CF0",
+  "0x00000001453D1170",
+  "0x00000001453D16D0",
+  "0x00000001453D17E0"
+ ],
+ "imports": {},
+ "source_sha256": "8554ddf328ee4d843013a4ef833264056c3d44984e1714c0a4ba63c0b364f660",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:39:25",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

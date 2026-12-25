@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453C95D0",
+ "target": "classic::protocol::Header::has_field12",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453C95D0"
+ ],
+ "imports": {},
+ "source_sha256": "466d0c3d235998e2b7810880d7a405a90b55902cfa3d5c17fd57d8005dd76eea",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:39:43",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
