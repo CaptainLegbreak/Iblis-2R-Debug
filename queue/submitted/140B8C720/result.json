@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B8C720",
+ "target": "SpecialPresets",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B8C720",
+  "0x0000000140B8D790"
+ ],
+ "imports": {},
+ "source_sha256": "300c4ad7fbb598d2ff6c7937173cc5d6db3903d28ab303c1776e44486f744c06",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:20:45",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}
