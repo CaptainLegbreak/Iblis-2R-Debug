@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409E9480",
+ "target": "sub_00000001409E9480",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409E9480"
+ ],
+ "imports": {},
+ "source_sha256": "7ac309b3961959f017442ade4d4415e8ab6e7351b79a94330f74c27b8e7dbacd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:10:04",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 03:28:41Z",
+   "released": "2026-12-25 03:41:13Z",
+   "reason": "target is 453 bytes vs 409 in the original (44 bytes long); starting body did not match.",
+   "compiles": 1,
+   "distance": 1044,
+   "last_problem": "sub_00000001409E9480: ours is 453 bytes, the original is 409",
+   "best": true
+  }
+ ]
+}
