@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140B9A060",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 20:44:32Z",
+ "batch": "2d-cx7a-20261225124432",
+ "size": 472,
+ "name": "GAME_GameTick",
+ "file": "Source/D2Game/Game/Game.cpp",
+ "via": "va"
+}

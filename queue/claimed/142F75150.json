@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000142F75150",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 20:44:32Z",
+ "batch": "2d-cx7a-20261225124432",
+ "size": 581,
+ "name": "SpotLightShadows::CopyMaps",
+ "file": "Source/D2Render/shadow_pass.cpp",
+ "via": "va"
+}
