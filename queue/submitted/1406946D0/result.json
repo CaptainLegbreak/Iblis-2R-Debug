@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406946D0",
+ "target": "NPCMENU_StateMonOverlay",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406946D0"
+ ],
+ "imports": {},
+ "source_sha256": "215a9b512caa79e8d38b45a0996b330406c478a8995c820fb93a2d383789361f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:45:00",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

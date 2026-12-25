@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140511120",
+ "target": "RosterPetsCountOfMonsterClass",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140511120"
+ ],
+ "imports": {},
+ "source_sha256": "29cb00e6fbb1f70c752bd637ef9b59d10eec62b894f5363fa133a593115213da",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:45:04",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

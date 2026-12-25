@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014070F210",
+ "target": "PLRSKILLS_StateResetGfxMotion",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014070F210"
+ ],
+ "imports": {},
+ "source_sha256": "21259580ac59bdf526cef98b4cdfce94ed80647d15a148481ae6a7f8f6dbd5b3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:45:01",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

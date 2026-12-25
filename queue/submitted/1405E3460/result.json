@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405E3460",
+ "target": "ProcessBNETMsgs",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405E3460"
+ ],
+ "imports": {},
+ "source_sha256": "86dcb332fed0f55b36857882874711b29e96ef41f668520386cef86f94b2d5fd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:45:03",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

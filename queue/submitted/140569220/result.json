@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140569220",
+ "target": "sub_0000000140569220",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140569220"
+ ],
+ "imports": {},
+ "source_sha256": "081b7ba4fc8ff3913a3f211385037941d0c1bdf3b3a1d6b17a215884515ebd20",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:44:59",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
