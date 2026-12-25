@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404F9900",
+ "target": "Handle_SCMD_SYNCHDEADBODY",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404F9900"
+ ],
+ "imports": {},
+ "source_sha256": "e3048ed305b74499c9b6c86d91235917e2bfb15424b764ed74d1ca16d19232bb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:37:06",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:50:04"
+}

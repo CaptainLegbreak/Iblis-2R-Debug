@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404F7D60",
+ "target": "Handle_SCMD_TRANSACTION_RESULTS",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404F7D60"
+ ],
+ "imports": {},
+ "source_sha256": "ed98e411e881da08aaa70d282b6b209139dccfc804968bcd6f1bc6e252be0820",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:37:05",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:50:03"
+}

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AF3770",
+ "target": "MISSILE_GetMaxDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140AF3770",
+  "0x0000000140AFE3E0"
+ ],
+ "imports": {},
+ "source_sha256": "26b51bdd76c7a92c9a87f3828336b3f346392e0b5d3a6396172a8793e9c22a08",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:38:57",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:50:04"
+}
