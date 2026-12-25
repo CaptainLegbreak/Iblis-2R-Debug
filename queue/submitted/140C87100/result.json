@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C87100",
+ "target": "ClientGetCharacterCreateTime",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C87100",
+  "0x0000000140C8CC10"
+ ],
+ "imports": {},
+ "source_sha256": "7df91bde4b35ee83bf21327233df969d49ba3a14207a3240144ca04a9c9d8f05",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:32:39",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
