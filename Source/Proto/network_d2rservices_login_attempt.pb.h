@@ -63,18 +63,18 @@ class D2RServicesLoginAttempt : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const D2RServicesLoginAttempt& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143BE0930
+  static const D2RServicesLoginAttempt& default_instance();   // 0x0000000143BE0950
 
-  void Swap(D2RServicesLoginAttempt* other);
+  void Swap(D2RServicesLoginAttempt* other);   // 0x0000000143BE0980
 
   // implements Message ----------------------------------------------
 
   D2RServicesLoginAttempt* New() const;   // 0x0000000143BE0A80
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BE0AD0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BE0B30
-  void CopyFrom(const D2RServicesLoginAttempt& from);
-  void MergeFrom(const D2RServicesLoginAttempt& from);
+  void CopyFrom(const D2RServicesLoginAttempt& from);   // 0x0000000143BE0C30
+  void MergeFrom(const D2RServicesLoginAttempt& from);   // 0x0000000143BE0C80
   void Clear();   // 0x0000000143BE0E70
   bool IsInitialized() const;   // 0x0000000143BE0F30
 

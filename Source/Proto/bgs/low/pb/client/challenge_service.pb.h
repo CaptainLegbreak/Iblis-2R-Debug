@@ -63,18 +63,18 @@ class ChallengeExternalRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ChallengeExternalRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144EF8FE0
+  static const ChallengeExternalRequest& default_instance();   // 0x0000000144EF9000
 
-  void Swap(ChallengeExternalRequest* other);
+  void Swap(ChallengeExternalRequest* other);   // 0x0000000144EF9030
 
   // implements Message ----------------------------------------------
 
   ChallengeExternalRequest* New() const;   // 0x0000000144EF9120
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EF9170
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EF91D0
-  void CopyFrom(const ChallengeExternalRequest& from);
-  void MergeFrom(const ChallengeExternalRequest& from);
+  void CopyFrom(const ChallengeExternalRequest& from);   // 0x0000000144EF92D0
+  void MergeFrom(const ChallengeExternalRequest& from);   // 0x0000000144EF9320
   void Clear();   // 0x0000000144EF94D0
   bool IsInitialized() const;   // 0x0000000144EF95C0
 
@@ -177,18 +177,18 @@ class ChallengeExternalResult : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ChallengeExternalResult& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144EF9DF0
+  static const ChallengeExternalResult& default_instance();   // 0x0000000144EF9E10
 
-  void Swap(ChallengeExternalResult* other);
+  void Swap(ChallengeExternalResult* other);   // 0x0000000144EF9E40
 
   // implements Message ----------------------------------------------
 
   ChallengeExternalResult* New() const;   // 0x0000000144EF9F10
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EF9F60
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EF9FC0
-  void CopyFrom(const ChallengeExternalResult& from);
-  void MergeFrom(const ChallengeExternalResult& from);
+  void CopyFrom(const ChallengeExternalResult& from);   // 0x0000000144EFA0C0
+  void MergeFrom(const ChallengeExternalResult& from);   // 0x0000000144EFA110
   void Clear();   // 0x0000000144EFA280
   bool IsInitialized() const;   // 0x0000000144EFA310
 

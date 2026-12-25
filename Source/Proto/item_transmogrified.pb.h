@@ -65,18 +65,18 @@ class ItemTransmogrified : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ItemTransmogrified& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C00810
+  static const ItemTransmogrified& default_instance();   // 0x0000000143C00830
 
-  void Swap(ItemTransmogrified* other);
+  void Swap(ItemTransmogrified* other);   // 0x0000000143C00860
 
   // implements Message ----------------------------------------------
 
   ItemTransmogrified* New() const;   // 0x0000000143C00970
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C009C0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C00A20
-  void CopyFrom(const ItemTransmogrified& from);
-  void MergeFrom(const ItemTransmogrified& from);
+  void CopyFrom(const ItemTransmogrified& from);   // 0x0000000143C00B20
+  void MergeFrom(const ItemTransmogrified& from);   // 0x0000000143C00B70
   void Clear();   // 0x0000000143C00D90
   bool IsInitialized() const;   // 0x0000000143C00E80
 

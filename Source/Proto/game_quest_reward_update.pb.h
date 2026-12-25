@@ -69,18 +69,18 @@ class QuestRewardUpdate_QuestRewardDetails : public ::google::protobuf::Message 
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const QuestRewardUpdate_QuestRewardDetails& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000145832350
+  static const QuestRewardUpdate_QuestRewardDetails& default_instance();   // 0x0000000145832370
 
-  void Swap(QuestRewardUpdate_QuestRewardDetails* other);
+  void Swap(QuestRewardUpdate_QuestRewardDetails* other);   // 0x00000001458323A0
 
   // implements Message ----------------------------------------------
 
   QuestRewardUpdate_QuestRewardDetails* New() const;   // 0x00000001458324C0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000145832510
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145832570
-  void CopyFrom(const QuestRewardUpdate_QuestRewardDetails& from);
-  void MergeFrom(const QuestRewardUpdate_QuestRewardDetails& from);
+  void CopyFrom(const QuestRewardUpdate_QuestRewardDetails& from);   // 0x0000000145832670
+  void MergeFrom(const QuestRewardUpdate_QuestRewardDetails& from);   // 0x00000001458326C0
   void Clear();   // 0x00000001458328D0
   bool IsInitialized() const;   // 0x00000001458329D0
 
@@ -198,18 +198,18 @@ class QuestRewardUpdate : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const QuestRewardUpdate& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000145833400
+  static const QuestRewardUpdate& default_instance();   // 0x0000000145833420
 
-  void Swap(QuestRewardUpdate* other);
+  void Swap(QuestRewardUpdate* other);   // 0x0000000145833450
 
   // implements Message ----------------------------------------------
 
   QuestRewardUpdate* New() const;   // 0x00000001458335B0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000145833600
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145833660
-  void CopyFrom(const QuestRewardUpdate& from);
-  void MergeFrom(const QuestRewardUpdate& from);
+  void CopyFrom(const QuestRewardUpdate& from);   // 0x0000000145833760
+  void MergeFrom(const QuestRewardUpdate& from);   // 0x00000001458337B0
   void Clear();   // 0x0000000145833AC0
   bool IsInitialized() const;   // 0x0000000145833C30
 

@@ -79,18 +79,18 @@ class MessageId : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const MessageId& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D7F870
+  static const MessageId& default_instance();   // 0x0000000144D7F890
 
-  void Swap(MessageId* other);
+  void Swap(MessageId* other);   // 0x0000000144D7F8C0
 
   // implements Message ----------------------------------------------
 
   MessageId* New() const;   // 0x0000000144D7F990
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D7F9E0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D7FA40
-  void CopyFrom(const MessageId& from);
-  void MergeFrom(const MessageId& from);
+  void CopyFrom(const MessageId& from);   // 0x0000000144D7FB40
+  void MergeFrom(const MessageId& from);   // 0x0000000144D7FB90
   void Clear();   // 0x0000000144D7FD00
   bool IsInitialized() const;   // 0x0000000144D7FD80
 

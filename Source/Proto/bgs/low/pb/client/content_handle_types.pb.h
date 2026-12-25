@@ -60,18 +60,18 @@ class ContentHandle : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ContentHandle& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CB54B0
+  static const ContentHandle& default_instance();   // 0x0000000144CB54D0
 
-  void Swap(ContentHandle* other);
+  void Swap(ContentHandle* other);   // 0x0000000144CB5500
 
   // implements Message ----------------------------------------------
 
   ContentHandle* New() const;   // 0x0000000144CB5600
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CB5650
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CB56B0
-  void CopyFrom(const ContentHandle& from);
-  void MergeFrom(const ContentHandle& from);
+  void CopyFrom(const ContentHandle& from);   // 0x0000000144CB57B0
+  void MergeFrom(const ContentHandle& from);   // 0x0000000144CB5800
   void Clear();   // 0x0000000144CB59E0
   bool IsInitialized() const;   // 0x0000000144CB5AE0
 
@@ -179,18 +179,18 @@ class TitleIconContentHandle : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const TitleIconContentHandle& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CB63A0
+  static const TitleIconContentHandle& default_instance();   // 0x0000000144CB63C0
 
-  void Swap(TitleIconContentHandle* other);
+  void Swap(TitleIconContentHandle* other);   // 0x0000000144CB63F0
 
   // implements Message ----------------------------------------------
 
   TitleIconContentHandle* New() const;   // 0x0000000144CB64C0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CB6510
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CB6570
-  void CopyFrom(const TitleIconContentHandle& from);
-  void MergeFrom(const TitleIconContentHandle& from);
+  void CopyFrom(const TitleIconContentHandle& from);   // 0x0000000144CB6670
+  void MergeFrom(const TitleIconContentHandle& from);   // 0x0000000144CB66C0
   void Clear();   // 0x0000000144CB6850
   bool IsInitialized() const;   // 0x0000000144CB68E0
 

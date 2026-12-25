@@ -60,18 +60,18 @@ class Role : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const Role& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144ED49C0
+  static const Role& default_instance();   // 0x0000000144ED49E0
 
-  void Swap(Role* other);
+  void Swap(Role* other);   // 0x0000000144ED4A10
 
   // implements Message ----------------------------------------------
 
   Role* New() const;   // 0x0000000144ED4BC0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144ED4C10
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144ED4C70
-  void CopyFrom(const Role& from);
-  void MergeFrom(const Role& from);
+  void CopyFrom(const Role& from);   // 0x0000000144ED4D70
+  void MergeFrom(const Role& from);   // 0x0000000144ED4DC0
   void Clear();   // 0x0000000144ED5070
   bool IsInitialized() const;   // 0x0000000144ED5190
 
@@ -243,18 +243,18 @@ class RoleState : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const RoleState& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144ED6410
+  static const RoleState& default_instance();   // 0x0000000144ED6430
 
-  void Swap(RoleState* other);
+  void Swap(RoleState* other);   // 0x0000000144ED6460
 
   // implements Message ----------------------------------------------
 
   RoleState* New() const;   // 0x0000000144ED65F0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144ED6640
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144ED66A0
-  void CopyFrom(const RoleState& from);
-  void MergeFrom(const RoleState& from);
+  void CopyFrom(const RoleState& from);   // 0x0000000144ED67A0
+  void MergeFrom(const RoleState& from);   // 0x0000000144ED67F0
   void Clear();   // 0x0000000144ED6A70
   bool IsInitialized() const;   // 0x0000000144ED6B80
 

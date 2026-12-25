@@ -65,18 +65,18 @@ class ItemConsumed : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ItemConsumed& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x000000014581A350
+  static const ItemConsumed& default_instance();   // 0x000000014581A370
 
-  void Swap(ItemConsumed* other);
+  void Swap(ItemConsumed* other);   // 0x000000014581A3A0
 
   // implements Message ----------------------------------------------
 
   ItemConsumed* New() const;   // 0x000000014581A490
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x000000014581A4E0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014581A540
-  void CopyFrom(const ItemConsumed& from);
-  void MergeFrom(const ItemConsumed& from);
+  void CopyFrom(const ItemConsumed& from);   // 0x000000014581A640
+  void MergeFrom(const ItemConsumed& from);   // 0x000000014581A690
   void Clear();   // 0x000000014581A880
   bool IsInitialized() const;   // 0x000000014581A960
 

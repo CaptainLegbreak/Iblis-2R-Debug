@@ -115,18 +115,18 @@ class UniqueBonusState : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const UniqueBonusState& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C4CC90
+  static const UniqueBonusState& default_instance();   // 0x0000000143C4CCB0
 
-  void Swap(UniqueBonusState* other);
+  void Swap(UniqueBonusState* other);   // 0x0000000143C4CCE0
 
   // implements Message ----------------------------------------------
 
   UniqueBonusState* New() const;   // 0x0000000143C4CED0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C4CF20
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C4CF80
-  void CopyFrom(const UniqueBonusState& from);
-  void MergeFrom(const UniqueBonusState& from);
+  void CopyFrom(const UniqueBonusState& from);   // 0x0000000143C4D080
+  void MergeFrom(const UniqueBonusState& from);   // 0x0000000143C4D0D0
   void Clear();   // 0x0000000143C4D480
   bool IsInitialized() const;   // 0x0000000143C4D570
 
@@ -314,18 +314,18 @@ class AttackerState : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const AttackerState& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C4E5A0
+  static const AttackerState& default_instance();   // 0x0000000143C4E5C0
 
-  void Swap(AttackerState* other);
+  void Swap(AttackerState* other);   // 0x0000000143C4E5F0
 
   // implements Message ----------------------------------------------
 
   AttackerState* New() const;   // 0x0000000143C4E760
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C4E7B0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C4E810
-  void CopyFrom(const AttackerState& from);
-  void MergeFrom(const AttackerState& from);
+  void CopyFrom(const AttackerState& from);   // 0x0000000143C4E910
+  void MergeFrom(const AttackerState& from);   // 0x0000000143C4E960
   void Clear();   // 0x0000000143C4EC40
   bool IsInitialized() const;   // 0x0000000143C4EDB0
 

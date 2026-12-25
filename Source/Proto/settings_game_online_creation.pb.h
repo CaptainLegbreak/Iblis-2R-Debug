@@ -61,18 +61,18 @@ class OnlineGameCreationSettings : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const OnlineGameCreationSettings& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C398C0
+  static const OnlineGameCreationSettings& default_instance();   // 0x0000000143C398E0
 
-  void Swap(OnlineGameCreationSettings* other);
+  void Swap(OnlineGameCreationSettings* other);   // 0x0000000143C39910
 
   // implements Message ----------------------------------------------
 
   OnlineGameCreationSettings* New() const;   // 0x0000000143C39A50
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C39AA0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C39B00
-  void CopyFrom(const OnlineGameCreationSettings& from);
-  void MergeFrom(const OnlineGameCreationSettings& from);
+  void CopyFrom(const OnlineGameCreationSettings& from);   // 0x0000000143C39C00
+  void MergeFrom(const OnlineGameCreationSettings& from);   // 0x0000000143C39C50
   void Clear();   // 0x0000000143C39E90
   bool IsInitialized() const;   // 0x0000000143C39F50
 

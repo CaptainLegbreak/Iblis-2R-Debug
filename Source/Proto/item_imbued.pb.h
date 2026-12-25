@@ -65,18 +65,18 @@ class ItemImbued : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ItemImbued& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x000000014581F590
+  static const ItemImbued& default_instance();   // 0x000000014581F5B0
 
-  void Swap(ItemImbued* other);
+  void Swap(ItemImbued* other);   // 0x000000014581F5E0
 
   // implements Message ----------------------------------------------
 
   ItemImbued* New() const;   // 0x000000014581F6D0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x000000014581F720
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014581F780
-  void CopyFrom(const ItemImbued& from);
-  void MergeFrom(const ItemImbued& from);
+  void CopyFrom(const ItemImbued& from);   // 0x000000014581F880
+  void MergeFrom(const ItemImbued& from);   // 0x000000014581F8D0
   void Clear();   // 0x000000014581FAC0
   bool IsInitialized() const;   // 0x000000014581FBA0
 

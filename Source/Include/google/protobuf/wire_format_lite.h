@@ -342,18 +342,18 @@ class LIBPROTOBUF_EXPORT WireFormatLite {
   // Write fields, including tags.
   static void WriteInt32   (field_number,  int32 value, output);
   static void WriteInt64   (field_number,  int64 value, output);
-  static void WriteUInt32  (field_number, uint32 value, output);
-  static void WriteUInt64  (field_number, uint64 value, output);
+  static void WriteUInt32  (field_number, uint32 value, output);   // 0x00000001456E0CB0
+  static void WriteUInt64  (field_number, uint64 value, output);   // 0x00000001456E0CF0
   static void WriteSInt32  (field_number,  int32 value, output);
   static void WriteSInt64  (field_number,  int64 value, output);
   static void WriteFixed32 (field_number, uint32 value, output);   // 0x00000001456E0DB0
-  static void WriteFixed64 (field_number, uint64 value, output);
+  static void WriteFixed64 (field_number, uint64 value, output);   // 0x00000001456E0DF0
   static void WriteSFixed32(field_number,  int32 value, output);
   static void WriteSFixed64(field_number,  int64 value, output);
   static void WriteFloat   (field_number,  float value, output);   // 0x00000001456E0EB0
   static void WriteDouble  (field_number, double value, output);
-  static void WriteBool    (field_number,   bool value, output);
-  static void WriteEnum    (field_number,    int value, output);
+  static void WriteBool    (field_number,   bool value, output);   // 0x00000001456E0F50
+  static void WriteEnum    (field_number,    int value, output);   // 0x00000001456E0F90
 
   static void WriteString(field_number, const string& value, output);   // 0x00000001456E0FD0
   static void WriteBytes (field_number, const string& value, output);
@@ -436,7 +436,7 @@ class LIBPROTOBUF_EXPORT WireFormatLite {
   IBLIS_KEPT uint8* WriteStringToArray(
     field_number, const string& value, output) INL;   // 0x0000000143BCDFE0
   static inline uint8* WriteBytesToArray(
-    field_number, const string& value, output) INL;   // 0x0000000143BCDFE0
+    field_number, const string& value, output) INL;   // 0x0000000144B859B0
 
   static inline uint8* WriteGroupToArray(
       field_number, const MessageLite& value, output) INL;
@@ -497,7 +497,7 @@ class LIBPROTOBUF_EXPORT WireFormatLite {
 
   // Given the length of data, calculate the byte size of the data on the
   // wire if we encode the data as a length delimited field.
-  static inline int LengthDelimitedSize(int length);
+  static inline int LengthDelimitedSize(int length);   // 0x0000000143BCDAC0
 
  private:
   // A helper method for the repeated primitive reader. This method has

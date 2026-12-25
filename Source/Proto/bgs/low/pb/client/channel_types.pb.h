@@ -97,18 +97,18 @@ class Message : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const Message& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E9B540
+  static const Message& default_instance();   // 0x0000000144E9B560
 
-  void Swap(Message* other);
+  void Swap(Message* other);   // 0x0000000144E9B590
 
   // implements Message ----------------------------------------------
 
   Message* New() const;   // 0x0000000144E9B670
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E9B6C0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E9B720
-  void CopyFrom(const Message& from);
-  void MergeFrom(const Message& from);
+  void CopyFrom(const Message& from);   // 0x0000000144E9B820
+  void MergeFrom(const Message& from);   // 0x0000000144E9B870
   void Clear();   // 0x0000000144E9B9C0
   bool IsInitialized() const;   // 0x0000000144E9BA30
 
@@ -182,18 +182,18 @@ class ListChannelsOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ListChannelsOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E9C080
+  static const ListChannelsOptions& default_instance();   // 0x0000000144E9C0A0
 
-  void Swap(ListChannelsOptions* other);
+  void Swap(ListChannelsOptions* other);   // 0x0000000144E9C0D0
 
   // implements Message ----------------------------------------------
 
   ListChannelsOptions* New() const;   // 0x0000000144E9C240
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E9C290
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E9C2F0
-  void CopyFrom(const ListChannelsOptions& from);
-  void MergeFrom(const ListChannelsOptions& from);
+  void CopyFrom(const ListChannelsOptions& from);   // 0x0000000144E9C3F0
+  void MergeFrom(const ListChannelsOptions& from);   // 0x0000000144E9C440
   void Clear();   // 0x0000000144E9C6F0
   bool IsInitialized() const;   // 0x0000000144E9C840
 
@@ -343,18 +343,18 @@ class ChannelDescription : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ChannelDescription& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E9D5F0
+  static const ChannelDescription& default_instance();   // 0x0000000144E9D610
 
-  void Swap(ChannelDescription* other);
+  void Swap(ChannelDescription* other);   // 0x0000000144E9D640
 
   // implements Message ----------------------------------------------
 
   ChannelDescription* New() const;   // 0x0000000144E9D730
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E9D780
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E9D7E0
-  void CopyFrom(const ChannelDescription& from);
-  void MergeFrom(const ChannelDescription& from);
+  void CopyFrom(const ChannelDescription& from);   // 0x0000000144E9D8E0
+  void MergeFrom(const ChannelDescription& from);   // 0x0000000144E9D930
   void Clear();   // 0x0000000144E9DB00
   bool IsInitialized() const;   // 0x0000000144E9DBC0
 
@@ -446,18 +446,18 @@ class ChannelInfo : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ChannelInfo& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E9E400
+  static const ChannelInfo& default_instance();   // 0x0000000144E9E420
 
-  void Swap(ChannelInfo* other);
+  void Swap(ChannelInfo* other);   // 0x0000000144E9E450
 
   // implements Message ----------------------------------------------
 
   ChannelInfo* New() const;   // 0x0000000144E9E530
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E9E580
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E9E5E0
-  void CopyFrom(const ChannelInfo& from);
-  void MergeFrom(const ChannelInfo& from);
+  void CopyFrom(const ChannelInfo& from);   // 0x0000000144E9E6E0
+  void MergeFrom(const ChannelInfo& from);   // 0x0000000144E9E730
   void Clear();   // 0x0000000144E9E8B0
   bool IsInitialized() const;   // 0x0000000144E9E930
 
@@ -540,18 +540,18 @@ class ChannelState : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ChannelState& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E9F0E0
+  static const ChannelState& default_instance();   // 0x0000000144E9F100
 
-  void Swap(ChannelState* other);
+  void Swap(ChannelState* other);   // 0x0000000144E9F130
 
   // implements Message ----------------------------------------------
 
   ChannelState* New() const;   // 0x0000000144E9F320
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E9F370
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E9F3D0
-  void CopyFrom(const ChannelState& from);
-  void MergeFrom(const ChannelState& from);
+  void CopyFrom(const ChannelState& from);   // 0x0000000144E9F4D0
+  void MergeFrom(const ChannelState& from);   // 0x0000000144E9F520
   void Clear();   // 0x0000000144E9F850
   bool IsInitialized() const;   // 0x0000000144E9F9F0
 
@@ -755,18 +755,18 @@ class MemberAccountInfo : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const MemberAccountInfo& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144EA0C30
+  static const MemberAccountInfo& default_instance();   // 0x0000000144EA0C50
 
-  void Swap(MemberAccountInfo* other);
+  void Swap(MemberAccountInfo* other);   // 0x0000000144EA0C80
 
   // implements Message ----------------------------------------------
 
   MemberAccountInfo* New() const;   // 0x0000000144EA0D30
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EA0D80
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EA0DE0
-  void CopyFrom(const MemberAccountInfo& from);
-  void MergeFrom(const MemberAccountInfo& from);
+  void CopyFrom(const MemberAccountInfo& from);   // 0x0000000144EA0EE0
+  void MergeFrom(const MemberAccountInfo& from);   // 0x0000000144EA0F30
   void Clear();   // 0x0000000144EA1070
   bool IsInitialized() const;   // 0x0000000144EA10E0
 
@@ -839,18 +839,18 @@ class MemberState : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const MemberState& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144EA16A0
+  static const MemberState& default_instance();   // 0x0000000144EA16C0
 
-  void Swap(MemberState* other);
+  void Swap(MemberState* other);   // 0x0000000144EA16F0
 
   // implements Message ----------------------------------------------
 
   MemberState* New() const;   // 0x0000000144EA1810
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EA1860
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EA18C0
-  void CopyFrom(const MemberState& from);
-  void MergeFrom(const MemberState& from);
+  void CopyFrom(const MemberState& from);   // 0x0000000144EA19C0
+  void MergeFrom(const MemberState& from);   // 0x0000000144EA1A10
   void Clear();   // 0x0000000144EA1BF0
   bool IsInitialized() const;   // 0x0000000144EA1CB0
 
@@ -957,18 +957,18 @@ class Member : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const Member& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144EA26C0
+  static const Member& default_instance();   // 0x0000000144EA26E0
 
-  void Swap(Member* other);
+  void Swap(Member* other);   // 0x0000000144EA2710
 
   // implements Message ----------------------------------------------
 
   Member* New() const;   // 0x0000000144EA27E0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EA2830
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EA2890
-  void CopyFrom(const Member& from);
-  void MergeFrom(const Member& from);
+  void CopyFrom(const Member& from);   // 0x0000000144EA2990
+  void MergeFrom(const Member& from);   // 0x0000000144EA29E0
   void Clear();   // 0x0000000144EA2B80
   bool IsInitialized() const;   // 0x0000000144EA2C30
 
@@ -1050,18 +1050,18 @@ class SubscriberId : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SubscriberId& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144EA3350
+  static const SubscriberId& default_instance();   // 0x0000000144EA3370
 
-  void Swap(SubscriberId* other);
+  void Swap(SubscriberId* other);   // 0x0000000144EA33A0
 
   // implements Message ----------------------------------------------
 
   SubscriberId* New() const;   // 0x0000000144EA3490
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EA34E0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EA3540
-  void CopyFrom(const SubscriberId& from);
-  void MergeFrom(const SubscriberId& from);
+  void CopyFrom(const SubscriberId& from);   // 0x0000000144EA3640
+  void MergeFrom(const SubscriberId& from);   // 0x0000000144EA3690
   void Clear();   // 0x0000000144EA3880
   bool IsInitialized() const;   // 0x0000000144EA3960
 

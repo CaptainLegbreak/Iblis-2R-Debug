@@ -83,18 +83,18 @@ class BGSServiceOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const BGSServiceOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144EF3BE0
+  static const BGSServiceOptions& default_instance();   // 0x0000000144EF3C00
 
-  void Swap(BGSServiceOptions* other);
+  void Swap(BGSServiceOptions* other);   // 0x0000000144EF3C30
 
   // implements Message ----------------------------------------------
 
   BGSServiceOptions* New() const;   // 0x0000000144EF3D80
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EF3DD0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EF3E30
-  void CopyFrom(const BGSServiceOptions& from);
-  void MergeFrom(const BGSServiceOptions& from);
+  void CopyFrom(const BGSServiceOptions& from);   // 0x0000000144EF3F30
+  void MergeFrom(const BGSServiceOptions& from);   // 0x0000000144EF3F80
   void Clear();   // 0x0000000144EF41F0
   bool IsInitialized() const;   // 0x0000000144EF4350
 
@@ -263,18 +263,18 @@ class SDKServiceOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SDKServiceOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144EF5090
+  static const SDKServiceOptions& default_instance();   // 0x0000000144EF50B0
 
-  void Swap(SDKServiceOptions* other);
+  void Swap(SDKServiceOptions* other);   // 0x0000000144EF50E0
 
   // implements Message ----------------------------------------------
 
   SDKServiceOptions* New() const;   // 0x0000000144EF51D0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EF5220
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EF5280
-  void CopyFrom(const SDKServiceOptions& from);
-  void MergeFrom(const SDKServiceOptions& from);
+  void CopyFrom(const SDKServiceOptions& from);   // 0x0000000144EF5380
+  void MergeFrom(const SDKServiceOptions& from);   // 0x0000000144EF53D0
   void Clear();   // 0x0000000144EF5580
   bool IsInitialized() const;   // 0x0000000144EF5600
 

@@ -61,18 +61,18 @@ class CharacterDetails : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const CharacterDetails& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C126F0
+  static const CharacterDetails& default_instance();   // 0x0000000143C12710
 
-  void Swap(CharacterDetails* other);
+  void Swap(CharacterDetails* other);   // 0x0000000143C12740
 
   // implements Message ----------------------------------------------
 
   CharacterDetails* New() const;   // 0x0000000143C12860
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C128B0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C12910
-  void CopyFrom(const CharacterDetails& from);
-  void MergeFrom(const CharacterDetails& from);
+  void CopyFrom(const CharacterDetails& from);   // 0x0000000143C12A10
+  void MergeFrom(const CharacterDetails& from);   // 0x0000000143C12A60
   void Clear();   // 0x0000000143C12C70
   bool IsInitialized() const;   // 0x0000000143C12DA0
 

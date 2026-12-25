@@ -61,18 +61,18 @@ class GlobalGameCreationSettings : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GlobalGameCreationSettings& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C327B0
+  static const GlobalGameCreationSettings& default_instance();   // 0x0000000143C327D0
 
-  void Swap(GlobalGameCreationSettings* other);
+  void Swap(GlobalGameCreationSettings* other);   // 0x0000000143C32800
 
   // implements Message ----------------------------------------------
 
   GlobalGameCreationSettings* New() const;   // 0x0000000143C328B0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C32900
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C32960
-  void CopyFrom(const GlobalGameCreationSettings& from);
-  void MergeFrom(const GlobalGameCreationSettings& from);
+  void CopyFrom(const GlobalGameCreationSettings& from);   // 0x0000000143C32A60
+  void MergeFrom(const GlobalGameCreationSettings& from);   // 0x0000000143C32AB0
   void Clear();   // 0x0000000143C32BF0
   bool IsInitialized() const;   // 0x0000000143C32C60
 

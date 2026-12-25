@@ -80,18 +80,18 @@ class GetEventOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetEventOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DB23A0
+  static const GetEventOptions& default_instance();   // 0x0000000144DB23C0
 
-  void Swap(GetEventOptions* other);
+  void Swap(GetEventOptions* other);   // 0x0000000144DB23F0
 
   // implements Message ----------------------------------------------
 
   GetEventOptions* New() const;   // 0x0000000144DB24F0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DB2540
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DB25A0
-  void CopyFrom(const GetEventOptions& from);
-  void MergeFrom(const GetEventOptions& from);
+  void CopyFrom(const GetEventOptions& from);   // 0x0000000144DB26A0
+  void MergeFrom(const GetEventOptions& from);   // 0x0000000144DB26F0
   void Clear();   // 0x0000000144DB28D0
   bool IsInitialized() const;   // 0x0000000144DB2950
 
@@ -189,18 +189,18 @@ class ViewMarker : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ViewMarker& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DB3180
+  static const ViewMarker& default_instance();   // 0x0000000144DB31A0
 
-  void Swap(ViewMarker* other);
+  void Swap(ViewMarker* other);   // 0x0000000144DB31D0
 
   // implements Message ----------------------------------------------
 
   ViewMarker* New() const;   // 0x0000000144DB32A0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DB32F0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DB3350
-  void CopyFrom(const ViewMarker& from);
-  void MergeFrom(const ViewMarker& from);
+  void CopyFrom(const ViewMarker& from);   // 0x0000000144DB3450
+  void MergeFrom(const ViewMarker& from);   // 0x0000000144DB34A0
   void Clear();   // 0x0000000144DB3610
   bool IsInitialized() const;   // 0x0000000144DB3690
 

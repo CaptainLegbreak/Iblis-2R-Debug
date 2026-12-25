@@ -76,18 +76,18 @@ class UserReportV4 : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const UserReportV4& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x000000014583A460
+  static const UserReportV4& default_instance();   // 0x000000014583A480
 
-  void Swap(UserReportV4* other);
+  void Swap(UserReportV4* other);   // 0x000000014583A4B0
 
   // implements Message ----------------------------------------------
 
   UserReportV4* New() const;   // 0x000000014583A710
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x000000014583A760
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014583A7C0
-  void CopyFrom(const UserReportV4& from);
-  void MergeFrom(const UserReportV4& from);
+  void CopyFrom(const UserReportV4& from);   // 0x000000014583A8C0
+  void MergeFrom(const UserReportV4& from);   // 0x000000014583A910
   void Clear();   // 0x000000014583AEF0
   bool IsInitialized() const;   // 0x000000014583B230
 

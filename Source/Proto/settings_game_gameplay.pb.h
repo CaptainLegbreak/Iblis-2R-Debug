@@ -61,18 +61,18 @@ class GameplaySettings : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GameplaySettings& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C30C50
+  static const GameplaySettings& default_instance();   // 0x0000000143C30C70
 
-  void Swap(GameplaySettings* other);
+  void Swap(GameplaySettings* other);   // 0x0000000143C30CA0
 
   // implements Message ----------------------------------------------
 
   GameplaySettings* New() const;   // 0x0000000143C30DA0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C30DF0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C30E50
-  void CopyFrom(const GameplaySettings& from);
-  void MergeFrom(const GameplaySettings& from);
+  void CopyFrom(const GameplaySettings& from);   // 0x0000000143C30F50
+  void MergeFrom(const GameplaySettings& from);   // 0x0000000143C30FA0
   void Clear();   // 0x0000000143C31180
   bool IsInitialized() const;   // 0x0000000143C31200
 

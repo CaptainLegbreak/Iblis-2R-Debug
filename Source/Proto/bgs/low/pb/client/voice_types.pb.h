@@ -119,18 +119,18 @@ class VoiceCredentials : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const VoiceCredentials& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144EBD600
+  static const VoiceCredentials& default_instance();   // 0x0000000144EBD620
 
-  void Swap(VoiceCredentials* other);
+  void Swap(VoiceCredentials* other);   // 0x0000000144EBD650
 
   // implements Message ----------------------------------------------
 
   VoiceCredentials* New() const;   // 0x0000000144EBD770
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EBD7C0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EBD820
-  void CopyFrom(const VoiceCredentials& from);
-  void MergeFrom(const VoiceCredentials& from);
+  void CopyFrom(const VoiceCredentials& from);   // 0x0000000144EBD920
+  void MergeFrom(const VoiceCredentials& from);   // 0x0000000144EBD970
   void Clear();   // 0x0000000144EBDB80
   bool IsInitialized() const;   // 0x0000000144EBDCB0
 

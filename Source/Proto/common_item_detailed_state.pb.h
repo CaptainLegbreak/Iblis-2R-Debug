@@ -88,18 +88,18 @@ class ItemDetails : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ItemDetails& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143BF93D0
+  static const ItemDetails& default_instance();   // 0x0000000143BF93F0
 
-  void Swap(ItemDetails* other);
+  void Swap(ItemDetails* other);   // 0x0000000143BF9420
 
   // implements Message ----------------------------------------------
 
   ItemDetails* New() const;   // 0x0000000143BF97B0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BF9800
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BF9860
-  void CopyFrom(const ItemDetails& from);
-  void MergeFrom(const ItemDetails& from);
+  void CopyFrom(const ItemDetails& from);   // 0x0000000143BF9960
+  void MergeFrom(const ItemDetails& from);   // 0x0000000143BF99B0
   void Clear();   // 0x0000000143BFA030
   bool IsInitialized() const;   // 0x0000000143BFA2E0
 

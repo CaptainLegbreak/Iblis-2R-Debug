@@ -83,18 +83,18 @@ class MouseClick : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const MouseClick& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C1DC10
+  static const MouseClick& default_instance();   // 0x0000000143C1DC30
 
-  void Swap(MouseClick* other);
+  void Swap(MouseClick* other);   // 0x0000000143C1DC60
 
   // implements Message ----------------------------------------------
 
   MouseClick* New() const;   // 0x0000000143C1DDA0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C1DDF0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C1DE50
-  void CopyFrom(const MouseClick& from);
-  void MergeFrom(const MouseClick& from);
+  void CopyFrom(const MouseClick& from);   // 0x0000000143C1DF50
+  void MergeFrom(const MouseClick& from);   // 0x0000000143C1DFA0
   void Clear();   // 0x0000000143C1E1F0
   bool IsInitialized() const;   // 0x0000000143C1E2B0
 

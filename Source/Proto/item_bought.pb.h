@@ -65,18 +65,18 @@ class ItemBought : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ItemBought& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C02F20
+  static const ItemBought& default_instance();   // 0x0000000143C02F40
 
-  void Swap(ItemBought* other);
+  void Swap(ItemBought* other);   // 0x0000000143C02F70
 
   // implements Message ----------------------------------------------
 
   ItemBought* New() const;   // 0x0000000143C03090
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C030E0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C03140
-  void CopyFrom(const ItemBought& from);
-  void MergeFrom(const ItemBought& from);
+  void CopyFrom(const ItemBought& from);   // 0x0000000143C03240
+  void MergeFrom(const ItemBought& from);   // 0x0000000143C03290
   void Clear();   // 0x0000000143C034E0
   bool IsInitialized() const;   // 0x0000000143C03600
 

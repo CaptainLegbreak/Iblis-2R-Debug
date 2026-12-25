@@ -64,18 +64,18 @@ class FileOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const FileOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144FADFF0
+  static const FileOptions& default_instance();   // 0x0000000144FAE010
 
-  void Swap(FileOptions* other);
+  void Swap(FileOptions* other);   // 0x0000000144FAE040
 
   // implements Message ----------------------------------------------
 
   FileOptions* New() const;   // 0x0000000144FAE0F0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144FAE140
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144FAE1A0
-  void CopyFrom(const FileOptions& from);
-  void MergeFrom(const FileOptions& from);
+  void CopyFrom(const FileOptions& from);   // 0x0000000144FAE2A0
+  void MergeFrom(const FileOptions& from);   // 0x0000000144FAE2F0
   void Clear();   // 0x0000000144FAE430
   bool IsInitialized() const;   // 0x0000000144FAE4A0
 
@@ -148,18 +148,18 @@ class MessageOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const MessageOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144FAEA00
+  static const MessageOptions& default_instance();   // 0x0000000144FAEA20
 
-  void Swap(MessageOptions* other);
+  void Swap(MessageOptions* other);   // 0x0000000144FAEA50
 
   // implements Message ----------------------------------------------
 
   MessageOptions* New() const;   // 0x0000000144FAEBC0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144FAEC10
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144FAEC70
-  void CopyFrom(const MessageOptions& from);
-  void MergeFrom(const MessageOptions& from);
+  void CopyFrom(const MessageOptions& from);   // 0x0000000144FAED70
+  void MergeFrom(const MessageOptions& from);   // 0x0000000144FAEDC0
   void Clear();   // 0x0000000144FAF060
   bool IsInitialized() const;   // 0x0000000144FAF160
 
@@ -307,18 +307,18 @@ class LogMessageOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const LogMessageOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144FAFE50
+  static const LogMessageOptions& default_instance();   // 0x0000000144FAFE70
 
-  void Swap(LogMessageOptions* other);
+  void Swap(LogMessageOptions* other);   // 0x0000000144FAFEA0
 
   // implements Message ----------------------------------------------
 
   LogMessageOptions* New() const;   // 0x0000000144FAFF70
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144FAFFC0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144FB0020
-  void CopyFrom(const LogMessageOptions& from);
-  void MergeFrom(const LogMessageOptions& from);
+  void CopyFrom(const LogMessageOptions& from);   // 0x0000000144FB0120
+  void MergeFrom(const LogMessageOptions& from);   // 0x0000000144FB0170
   void Clear();   // 0x0000000144FB02E0
   bool IsInitialized() const;   // 0x0000000144FB0370
 
@@ -401,18 +401,18 @@ class FieldOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const FieldOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144FB09D0
+  static const FieldOptions& default_instance();   // 0x0000000144FB09F0
 
-  void Swap(FieldOptions* other);
+  void Swap(FieldOptions* other);   // 0x0000000144FB0A20
 
   // implements Message ----------------------------------------------
 
   FieldOptions* New() const;   // 0x0000000144FB0B40
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144FB0B90
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144FB0BF0
-  void CopyFrom(const FieldOptions& from);
-  void MergeFrom(const FieldOptions& from);
+  void CopyFrom(const FieldOptions& from);   // 0x0000000144FB0CF0
+  void MergeFrom(const FieldOptions& from);   // 0x0000000144FB0D40
   void Clear();   // 0x0000000144FB0F50
   bool IsInitialized() const;   // 0x0000000144FB1080
 
@@ -540,18 +540,18 @@ class LogFieldOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const LogFieldOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144FB1BA0
+  static const LogFieldOptions& default_instance();   // 0x0000000144FB1BC0
 
-  void Swap(LogFieldOptions* other);
+  void Swap(LogFieldOptions* other);   // 0x0000000144FB1BF0
 
   // implements Message ----------------------------------------------
 
   LogFieldOptions* New() const;   // 0x0000000144FB1CA0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144FB1CF0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144FB1D50
-  void CopyFrom(const LogFieldOptions& from);
-  void MergeFrom(const LogFieldOptions& from);
+  void CopyFrom(const LogFieldOptions& from);   // 0x0000000144FB1E50
+  void MergeFrom(const LogFieldOptions& from);   // 0x0000000144FB1EA0
   void Clear();   // 0x0000000144FB1FE0
   bool IsInitialized() const;   // 0x0000000144FB2050
 

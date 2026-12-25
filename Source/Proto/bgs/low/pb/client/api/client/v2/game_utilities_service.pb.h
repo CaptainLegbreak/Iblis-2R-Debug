@@ -67,18 +67,18 @@ class ProcessTaskRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ProcessTaskRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144C03190
+  static const ProcessTaskRequest& default_instance();   // 0x0000000144C031B0
 
-  void Swap(ProcessTaskRequest* other);
+  void Swap(ProcessTaskRequest* other);   // 0x0000000144C031E0
 
   // implements Message ----------------------------------------------
 
   ProcessTaskRequest* New() const;   // 0x0000000144C032C0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C03310
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C03370
-  void CopyFrom(const ProcessTaskRequest& from);
-  void MergeFrom(const ProcessTaskRequest& from);
+  void CopyFrom(const ProcessTaskRequest& from);   // 0x0000000144C03470
+  void MergeFrom(const ProcessTaskRequest& from);   // 0x0000000144C034C0
   void Clear();   // 0x0000000144C03610
   bool IsInitialized() const;   // 0x0000000144C03680
 
@@ -162,18 +162,18 @@ class ProcessTaskResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ProcessTaskResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144C03D40
+  static const ProcessTaskResponse& default_instance();   // 0x0000000144C03D60
 
-  void Swap(ProcessTaskResponse* other);
+  void Swap(ProcessTaskResponse* other);   // 0x0000000144C03D90
 
   // implements Message ----------------------------------------------
 
   ProcessTaskResponse* New() const;   // 0x0000000144C03E50
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C03EA0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C03F00
-  void CopyFrom(const ProcessTaskResponse& from);
-  void MergeFrom(const ProcessTaskResponse& from);
+  void CopyFrom(const ProcessTaskResponse& from);   // 0x0000000144C04000
+  void MergeFrom(const ProcessTaskResponse& from);   // 0x0000000144C04050
   void Clear();   // 0x0000000144C04170
   bool IsInitialized() const;   // 0x0000000144C041C0
 
@@ -244,18 +244,18 @@ class GetAllValuesForAttributeRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetAllValuesForAttributeRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144C046E0
+  static const GetAllValuesForAttributeRequest& default_instance();   // 0x0000000144C04700
 
-  void Swap(GetAllValuesForAttributeRequest* other);
+  void Swap(GetAllValuesForAttributeRequest* other);   // 0x0000000144C04730
 
   // implements Message ----------------------------------------------
 
   GetAllValuesForAttributeRequest* New() const;   // 0x0000000144C047E0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C04830
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C04890
-  void CopyFrom(const GetAllValuesForAttributeRequest& from);
-  void MergeFrom(const GetAllValuesForAttributeRequest& from);
+  void CopyFrom(const GetAllValuesForAttributeRequest& from);   // 0x0000000144C04990
+  void MergeFrom(const GetAllValuesForAttributeRequest& from);   // 0x0000000144C049E0
   void Clear();   // 0x0000000144C04B20
   bool IsInitialized() const;   // 0x0000000144C04B90
 
@@ -328,18 +328,18 @@ class GetAllValuesForAttributeResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetAllValuesForAttributeResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144C05120
+  static const GetAllValuesForAttributeResponse& default_instance();   // 0x0000000144C05140
 
-  void Swap(GetAllValuesForAttributeResponse* other);
+  void Swap(GetAllValuesForAttributeResponse* other);   // 0x0000000144C05170
 
   // implements Message ----------------------------------------------
 
   GetAllValuesForAttributeResponse* New() const;   // 0x0000000144C05230
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C05280
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C052E0
-  void CopyFrom(const GetAllValuesForAttributeResponse& from);
-  void MergeFrom(const GetAllValuesForAttributeResponse& from);
+  void CopyFrom(const GetAllValuesForAttributeResponse& from);   // 0x0000000144C053E0
+  void MergeFrom(const GetAllValuesForAttributeResponse& from);   // 0x0000000144C05430
   void Clear();   // 0x0000000144C05550
   bool IsInitialized() const;   // 0x0000000144C055A0
 

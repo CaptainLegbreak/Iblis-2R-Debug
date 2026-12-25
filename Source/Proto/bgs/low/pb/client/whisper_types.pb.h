@@ -68,18 +68,18 @@ class Whisper : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const Whisper& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144C513E0
+  static const Whisper& default_instance();   // 0x0000000144C51400
 
-  void Swap(Whisper* other);
+  void Swap(Whisper* other);   // 0x0000000144C51430
 
   // implements Message ----------------------------------------------
 
   Whisper* New() const;   // 0x0000000144C51590
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C515E0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C51640
-  void CopyFrom(const Whisper& from);
-  void MergeFrom(const Whisper& from);
+  void CopyFrom(const Whisper& from);   // 0x0000000144C51740
+  void MergeFrom(const Whisper& from);   // 0x0000000144C51790
   void Clear();   // 0x0000000144C51A40
   bool IsInitialized() const;   // 0x0000000144C51B80
 
@@ -221,18 +221,18 @@ class WhisperView : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const WhisperView& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144C528F0
+  static const WhisperView& default_instance();   // 0x0000000144C52910
 
-  void Swap(WhisperView* other);
+  void Swap(WhisperView* other);   // 0x0000000144C52940
 
   // implements Message ----------------------------------------------
 
   WhisperView* New() const;   // 0x0000000144C52A30
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C52A80
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C52AE0
-  void CopyFrom(const WhisperView& from);
-  void MergeFrom(const WhisperView& from);
+  void CopyFrom(const WhisperView& from);   // 0x0000000144C52BE0
+  void MergeFrom(const WhisperView& from);   // 0x0000000144C52C30
   void Clear();   // 0x0000000144C52E00
   bool IsInitialized() const;   // 0x0000000144C52EF0
 
@@ -329,18 +329,18 @@ class SendOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SendOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144C53760
+  static const SendOptions& default_instance();   // 0x0000000144C53780
 
-  void Swap(SendOptions* other);
+  void Swap(SendOptions* other);   // 0x0000000144C537B0
 
   // implements Message ----------------------------------------------
 
   SendOptions* New() const;   // 0x0000000144C53880
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C538D0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C53930
-  void CopyFrom(const SendOptions& from);
-  void MergeFrom(const SendOptions& from);
+  void CopyFrom(const SendOptions& from);   // 0x0000000144C53A30
+  void MergeFrom(const SendOptions& from);   // 0x0000000144C53A80
   void Clear();   // 0x0000000144C53C10
   bool IsInitialized() const;   // 0x0000000144C53CD0
 

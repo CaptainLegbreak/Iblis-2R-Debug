@@ -68,18 +68,18 @@ class GameStarted : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GameStarted& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143BEB560
+  static const GameStarted& default_instance();   // 0x0000000143BEB580
 
-  void Swap(GameStarted* other);
+  void Swap(GameStarted* other);   // 0x0000000143BEB5B0
 
   // implements Message ----------------------------------------------
 
   GameStarted* New() const;   // 0x0000000143BEB6F0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BEB740
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BEB7A0
-  void CopyFrom(const GameStarted& from);
-  void MergeFrom(const GameStarted& from);
+  void CopyFrom(const GameStarted& from);   // 0x0000000143BEB8A0
+  void MergeFrom(const GameStarted& from);   // 0x0000000143BEB8F0
   void Clear();   // 0x0000000143BEBBB0
   bool IsInitialized() const;   // 0x0000000143BEBD00
 

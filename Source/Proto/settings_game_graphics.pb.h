@@ -61,18 +61,18 @@ class GraphicsSettings : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GraphicsSettings& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C33D10
+  static const GraphicsSettings& default_instance();   // 0x0000000143C33D30
 
-  void Swap(GraphicsSettings* other);
+  void Swap(GraphicsSettings* other);   // 0x0000000143C33D60
 
   // implements Message ----------------------------------------------
 
   GraphicsSettings* New() const;   // 0x0000000143C340D0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C34120
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C34180
-  void CopyFrom(const GraphicsSettings& from);
-  void MergeFrom(const GraphicsSettings& from);
+  void CopyFrom(const GraphicsSettings& from);   // 0x0000000143C34280
+  void MergeFrom(const GraphicsSettings& from);   // 0x0000000143C342D0
   void Clear();   // 0x0000000143C34990
   bool IsInitialized() const;   // 0x0000000143C34BC0
 

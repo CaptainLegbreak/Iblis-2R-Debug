@@ -82,18 +82,18 @@ class SubscribeRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SubscribeRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DD4B30
+  static const SubscribeRequest& default_instance();   // 0x0000000144DD4B50
 
-  void Swap(SubscribeRequest* other);
+  void Swap(SubscribeRequest* other);   // 0x0000000144DD4B80
 
   // implements Message ----------------------------------------------
 
   SubscribeRequest* New() const;   // 0x0000000144DD4BF0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DD4C40
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DD4CA0
-  void CopyFrom(const SubscribeRequest& from);
-  void MergeFrom(const SubscribeRequest& from);
+  void CopyFrom(const SubscribeRequest& from);   // 0x0000000144DD4DA0
+  void MergeFrom(const SubscribeRequest& from);   // 0x0000000144DD4DF0
   void Clear();   // 0x0000000144DD4EE0
   bool IsInitialized() const;   // 0x0000000144DD4F20
 
@@ -151,18 +151,18 @@ class UnsubscribeRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const UnsubscribeRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DD52E0
+  static const UnsubscribeRequest& default_instance();   // 0x0000000144DD5300
 
-  void Swap(UnsubscribeRequest* other);
+  void Swap(UnsubscribeRequest* other);   // 0x0000000144DD5330
 
   // implements Message ----------------------------------------------
 
   UnsubscribeRequest* New() const;   // 0x0000000144DD53A0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DD53F0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DD5450
-  void CopyFrom(const UnsubscribeRequest& from);
-  void MergeFrom(const UnsubscribeRequest& from);
+  void CopyFrom(const UnsubscribeRequest& from);   // 0x0000000144DD5550
+  void MergeFrom(const UnsubscribeRequest& from);   // 0x0000000144DD55A0
   void Clear();   // 0x0000000144DD5690
   bool IsInitialized() const;   // 0x0000000144DD56D0
 
@@ -220,18 +220,18 @@ class GetSentInvitationsRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetSentInvitationsRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DD5A90
+  static const GetSentInvitationsRequest& default_instance();   // 0x0000000144DD5AB0
 
-  void Swap(GetSentInvitationsRequest* other);
+  void Swap(GetSentInvitationsRequest* other);   // 0x0000000144DD5AE0
 
   // implements Message ----------------------------------------------
 
   GetSentInvitationsRequest* New() const;   // 0x0000000144DD5B90
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DD5BE0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DD5C40
-  void CopyFrom(const GetSentInvitationsRequest& from);
-  void MergeFrom(const GetSentInvitationsRequest& from);
+  void CopyFrom(const GetSentInvitationsRequest& from);   // 0x0000000144DD5D40
+  void MergeFrom(const GetSentInvitationsRequest& from);   // 0x0000000144DD5D90
   void Clear();   // 0x0000000144DD5ED0
   bool IsInitialized() const;   // 0x0000000144DD5F20
 
@@ -299,18 +299,18 @@ class GetSentInvitationsResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetSentInvitationsResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DD6430
+  static const GetSentInvitationsResponse& default_instance();   // 0x0000000144DD6450
 
-  void Swap(GetSentInvitationsResponse* other);
+  void Swap(GetSentInvitationsResponse* other);   // 0x0000000144DD6480
 
   // implements Message ----------------------------------------------
 
   GetSentInvitationsResponse* New() const;   // 0x0000000144DD6560
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DD65B0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DD6610
-  void CopyFrom(const GetSentInvitationsResponse& from);
-  void MergeFrom(const GetSentInvitationsResponse& from);
+  void CopyFrom(const GetSentInvitationsResponse& from);   // 0x0000000144DD6710
+  void MergeFrom(const GetSentInvitationsResponse& from);   // 0x0000000144DD6760
   void Clear();   // 0x0000000144DD68D0
   bool IsInitialized() const;   // 0x0000000144DD6930
 
@@ -391,18 +391,18 @@ class GetReceivedInvitationsRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetReceivedInvitationsRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DD6F70
+  static const GetReceivedInvitationsRequest& default_instance();   // 0x0000000144DD6F90
 
-  void Swap(GetReceivedInvitationsRequest* other);
+  void Swap(GetReceivedInvitationsRequest* other);   // 0x0000000144DD6FC0
 
   // implements Message ----------------------------------------------
 
   GetReceivedInvitationsRequest* New() const;   // 0x0000000144DD7070
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DD70C0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DD7120
-  void CopyFrom(const GetReceivedInvitationsRequest& from);
-  void MergeFrom(const GetReceivedInvitationsRequest& from);
+  void CopyFrom(const GetReceivedInvitationsRequest& from);   // 0x0000000144DD7220
+  void MergeFrom(const GetReceivedInvitationsRequest& from);   // 0x0000000144DD7270
   void Clear();   // 0x0000000144DD73B0
   bool IsInitialized() const;   // 0x0000000144DD7400
 
@@ -470,18 +470,18 @@ class GetReceivedInvitationsResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetReceivedInvitationsResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DD7910
+  static const GetReceivedInvitationsResponse& default_instance();   // 0x0000000144DD7930
 
-  void Swap(GetReceivedInvitationsResponse* other);
+  void Swap(GetReceivedInvitationsResponse* other);   // 0x0000000144DD7960
 
   // implements Message ----------------------------------------------
 
   GetReceivedInvitationsResponse* New() const;   // 0x0000000144DD7A40
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DD7A90
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DD7AF0
-  void CopyFrom(const GetReceivedInvitationsResponse& from);
-  void MergeFrom(const GetReceivedInvitationsResponse& from);
+  void CopyFrom(const GetReceivedInvitationsResponse& from);   // 0x0000000144DD7BF0
+  void MergeFrom(const GetReceivedInvitationsResponse& from);   // 0x0000000144DD7C40
   void Clear();   // 0x0000000144DD7DB0
   bool IsInitialized() const;   // 0x0000000144DD7E10
 
@@ -562,18 +562,18 @@ class GetFriendsRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetFriendsRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DD8450
+  static const GetFriendsRequest& default_instance();   // 0x0000000144DD8470
 
-  void Swap(GetFriendsRequest* other);
+  void Swap(GetFriendsRequest* other);   // 0x0000000144DD84A0
 
   // implements Message ----------------------------------------------
 
   GetFriendsRequest* New() const;   // 0x0000000144DD8570
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DD85C0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DD8620
-  void CopyFrom(const GetFriendsRequest& from);
-  void MergeFrom(const GetFriendsRequest& from);
+  void CopyFrom(const GetFriendsRequest& from);   // 0x0000000144DD8720
+  void MergeFrom(const GetFriendsRequest& from);   // 0x0000000144DD8770
   void Clear();   // 0x0000000144DD8900
   bool IsInitialized() const;   // 0x0000000144DD8990
 
@@ -653,18 +653,18 @@ class GetFriendsResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetFriendsResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DD9010
+  static const GetFriendsResponse& default_instance();   // 0x0000000144DD9030
 
-  void Swap(GetFriendsResponse* other);
+  void Swap(GetFriendsResponse* other);   // 0x0000000144DD9060
 
   // implements Message ----------------------------------------------
 
   GetFriendsResponse* New() const;   // 0x0000000144DD9140
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DD9190
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DD91F0
-  void CopyFrom(const GetFriendsResponse& from);
-  void MergeFrom(const GetFriendsResponse& from);
+  void CopyFrom(const GetFriendsResponse& from);   // 0x0000000144DD92F0
+  void MergeFrom(const GetFriendsResponse& from);   // 0x0000000144DD9340
   void Clear();   // 0x0000000144DD94B0
   bool IsInitialized() const;   // 0x0000000144DD9510
 
@@ -745,18 +745,18 @@ class IsFriendRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const IsFriendRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DD9B50
+  static const IsFriendRequest& default_instance();   // 0x0000000144DD9B70
 
-  void Swap(IsFriendRequest* other);
+  void Swap(IsFriendRequest* other);   // 0x0000000144DD9BA0
 
   // implements Message ----------------------------------------------
 
   IsFriendRequest* New() const;   // 0x0000000144DD9C50
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DD9CA0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DD9D00
-  void CopyFrom(const IsFriendRequest& from);
-  void MergeFrom(const IsFriendRequest& from);
+  void CopyFrom(const IsFriendRequest& from);   // 0x0000000144DD9E00
+  void MergeFrom(const IsFriendRequest& from);   // 0x0000000144DD9E50
   void Clear();   // 0x0000000144DD9F90
   bool IsInitialized() const;   // 0x0000000144DD9FE0
 
@@ -824,18 +824,18 @@ class IsFriendResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const IsFriendResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DDA4C0
+  static const IsFriendResponse& default_instance();   // 0x0000000144DDA4E0
 
-  void Swap(IsFriendResponse* other);
+  void Swap(IsFriendResponse* other);   // 0x0000000144DDA510
 
   // implements Message ----------------------------------------------
 
   IsFriendResponse* New() const;   // 0x0000000144DDA5C0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DDA610
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DDA670
-  void CopyFrom(const IsFriendResponse& from);
-  void MergeFrom(const IsFriendResponse& from);
+  void CopyFrom(const IsFriendResponse& from);   // 0x0000000144DDA770
+  void MergeFrom(const IsFriendResponse& from);   // 0x0000000144DDA7C0
   void Clear();   // 0x0000000144DDA900
   bool IsInitialized() const;   // 0x0000000144DDA950
 
@@ -903,18 +903,18 @@ class ViewFriendsRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ViewFriendsRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DDAE20
+  static const ViewFriendsRequest& default_instance();   // 0x0000000144DDAE40
 
-  void Swap(ViewFriendsRequest* other);
+  void Swap(ViewFriendsRequest* other);   // 0x0000000144DDAE70
 
   // implements Message ----------------------------------------------
 
   ViewFriendsRequest* New() const;   // 0x0000000144DDAF40
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DDAF90
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DDAFF0
-  void CopyFrom(const ViewFriendsRequest& from);
-  void MergeFrom(const ViewFriendsRequest& from);
+  void CopyFrom(const ViewFriendsRequest& from);   // 0x0000000144DDB0F0
+  void MergeFrom(const ViewFriendsRequest& from);   // 0x0000000144DDB140
   void Clear();   // 0x0000000144DDB2B0
   bool IsInitialized() const;   // 0x0000000144DDB330
 
@@ -992,18 +992,18 @@ class ViewFriendsResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ViewFriendsResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DDB940
+  static const ViewFriendsResponse& default_instance();   // 0x0000000144DDB960
 
-  void Swap(ViewFriendsResponse* other);
+  void Swap(ViewFriendsResponse* other);   // 0x0000000144DDB990
 
   // implements Message ----------------------------------------------
 
   ViewFriendsResponse* New() const;   // 0x0000000144DDBA70
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DDBAC0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DDBB20
-  void CopyFrom(const ViewFriendsResponse& from);
-  void MergeFrom(const ViewFriendsResponse& from);
+  void CopyFrom(const ViewFriendsResponse& from);   // 0x0000000144DDBC20
+  void MergeFrom(const ViewFriendsResponse& from);   // 0x0000000144DDBC70
   void Clear();   // 0x0000000144DDBDE0
   bool IsInitialized() const;   // 0x0000000144DDBE40
 
@@ -1084,18 +1084,18 @@ class SendInvitationRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SendInvitationRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DDC480
+  static const SendInvitationRequest& default_instance();   // 0x0000000144DDC4A0
 
-  void Swap(SendInvitationRequest* other);
+  void Swap(SendInvitationRequest* other);   // 0x0000000144DDC4D0
 
   // implements Message ----------------------------------------------
 
   SendInvitationRequest* New() const;   // 0x0000000144DDC5A0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DDC5F0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DDC650
-  void CopyFrom(const SendInvitationRequest& from);
-  void MergeFrom(const SendInvitationRequest& from);
+  void CopyFrom(const SendInvitationRequest& from);   // 0x0000000144DDC750
+  void MergeFrom(const SendInvitationRequest& from);   // 0x0000000144DDC7A0
   void Clear();   // 0x0000000144DDC940
   bool IsInitialized() const;   // 0x0000000144DDC9F0
 
@@ -1177,18 +1177,18 @@ class RevokeInvitationRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const RevokeInvitationRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DDD070
+  static const RevokeInvitationRequest& default_instance();   // 0x0000000144DDD090
 
-  void Swap(RevokeInvitationRequest* other);
+  void Swap(RevokeInvitationRequest* other);   // 0x0000000144DDD0C0
 
   // implements Message ----------------------------------------------
 
   RevokeInvitationRequest* New() const;   // 0x0000000144DDD170
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DDD1C0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DDD220
-  void CopyFrom(const RevokeInvitationRequest& from);
-  void MergeFrom(const RevokeInvitationRequest& from);
+  void CopyFrom(const RevokeInvitationRequest& from);   // 0x0000000144DDD320
+  void MergeFrom(const RevokeInvitationRequest& from);   // 0x0000000144DDD370
   void Clear();   // 0x0000000144DDD4B0
   bool IsInitialized() const;   // 0x0000000144DDD500
 
@@ -1256,18 +1256,18 @@ class RevokeAllInvitationsRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const RevokeAllInvitationsRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DDD9E0
+  static const RevokeAllInvitationsRequest& default_instance();   // 0x0000000144DDDA00
 
-  void Swap(RevokeAllInvitationsRequest* other);
+  void Swap(RevokeAllInvitationsRequest* other);   // 0x0000000144DDDA30
 
   // implements Message ----------------------------------------------
 
   RevokeAllInvitationsRequest* New() const;   // 0x0000000144DDDAA0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DDDAF0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DDDB50
-  void CopyFrom(const RevokeAllInvitationsRequest& from);
-  void MergeFrom(const RevokeAllInvitationsRequest& from);
+  void CopyFrom(const RevokeAllInvitationsRequest& from);   // 0x0000000144DDDC50
+  void MergeFrom(const RevokeAllInvitationsRequest& from);   // 0x0000000144DDDCA0
   void Clear();   // 0x0000000144DDDD90
   bool IsInitialized() const;   // 0x0000000144DDDDD0
 
@@ -1325,18 +1325,18 @@ class AcceptInvitationRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const AcceptInvitationRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DDE190
+  static const AcceptInvitationRequest& default_instance();   // 0x0000000144DDE1B0
 
-  void Swap(AcceptInvitationRequest* other);
+  void Swap(AcceptInvitationRequest* other);   // 0x0000000144DDE1E0
 
   // implements Message ----------------------------------------------
 
   AcceptInvitationRequest* New() const;   // 0x0000000144DDE2B0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DDE300
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DDE360
-  void CopyFrom(const AcceptInvitationRequest& from);
-  void MergeFrom(const AcceptInvitationRequest& from);
+  void CopyFrom(const AcceptInvitationRequest& from);   // 0x0000000144DDE460
+  void MergeFrom(const AcceptInvitationRequest& from);   // 0x0000000144DDE4B0
   void Clear();   // 0x0000000144DDE640
   bool IsInitialized() const;   // 0x0000000144DDE6D0
 
@@ -1416,18 +1416,18 @@ class IgnoreInvitationRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const IgnoreInvitationRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DDED20
+  static const IgnoreInvitationRequest& default_instance();   // 0x0000000144DDED40
 
-  void Swap(IgnoreInvitationRequest* other);
+  void Swap(IgnoreInvitationRequest* other);   // 0x0000000144DDED70
 
   // implements Message ----------------------------------------------
 
   IgnoreInvitationRequest* New() const;   // 0x0000000144DDEE20
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DDEE70
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DDEED0
-  void CopyFrom(const IgnoreInvitationRequest& from);
-  void MergeFrom(const IgnoreInvitationRequest& from);
+  void CopyFrom(const IgnoreInvitationRequest& from);   // 0x0000000144DDEFD0
+  void MergeFrom(const IgnoreInvitationRequest& from);   // 0x0000000144DDF020
   void Clear();   // 0x0000000144DDF160
   bool IsInitialized() const;   // 0x0000000144DDF1B0
 
@@ -1495,18 +1495,18 @@ class RemoveFriendRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const RemoveFriendRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DDF690
+  static const RemoveFriendRequest& default_instance();   // 0x0000000144DDF6B0
 
-  void Swap(RemoveFriendRequest* other);
+  void Swap(RemoveFriendRequest* other);   // 0x0000000144DDF6E0
 
   // implements Message ----------------------------------------------
 
   RemoveFriendRequest* New() const;   // 0x0000000144DDF790
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DDF7E0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DDF840
-  void CopyFrom(const RemoveFriendRequest& from);
-  void MergeFrom(const RemoveFriendRequest& from);
+  void CopyFrom(const RemoveFriendRequest& from);   // 0x0000000144DDF940
+  void MergeFrom(const RemoveFriendRequest& from);   // 0x0000000144DDF990
   void Clear();   // 0x0000000144DDFAD0
   bool IsInitialized() const;   // 0x0000000144DDFB20
 
@@ -1574,18 +1574,18 @@ class UpdateFriendStateRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const UpdateFriendStateRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DE0000
+  static const UpdateFriendStateRequest& default_instance();   // 0x0000000144DE0020
 
-  void Swap(UpdateFriendStateRequest* other);
+  void Swap(UpdateFriendStateRequest* other);   // 0x0000000144DE0050
 
   // implements Message ----------------------------------------------
 
   UpdateFriendStateRequest* New() const;   // 0x0000000144DE0120
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DE0170
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DE01D0
-  void CopyFrom(const UpdateFriendStateRequest& from);
-  void MergeFrom(const UpdateFriendStateRequest& from);
+  void CopyFrom(const UpdateFriendStateRequest& from);   // 0x0000000144DE02D0
+  void MergeFrom(const UpdateFriendStateRequest& from);   // 0x0000000144DE0320
   void Clear();   // 0x0000000144DE04B0
   bool IsInitialized() const;   // 0x0000000144DE0540
 

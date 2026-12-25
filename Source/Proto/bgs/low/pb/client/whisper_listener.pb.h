@@ -70,18 +70,18 @@ class WhisperNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const WhisperNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144C57EB0
+  static const WhisperNotification& default_instance();   // 0x0000000144C57ED0
 
-  void Swap(WhisperNotification* other);
+  void Swap(WhisperNotification* other);   // 0x0000000144C57F00
 
   // implements Message ----------------------------------------------
 
   WhisperNotification* New() const;   // 0x0000000144C57FF0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C58040
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C580A0
-  void CopyFrom(const WhisperNotification& from);
-  void MergeFrom(const WhisperNotification& from);
+  void CopyFrom(const WhisperNotification& from);   // 0x0000000144C581A0
+  void MergeFrom(const WhisperNotification& from);   // 0x0000000144C581F0
   void Clear();   // 0x0000000144C583C0
   bool IsInitialized() const;   // 0x0000000144C584B0
 
@@ -178,18 +178,18 @@ class WhisperEchoNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const WhisperEchoNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144C58D50
+  static const WhisperEchoNotification& default_instance();   // 0x0000000144C58D70
 
-  void Swap(WhisperEchoNotification* other);
+  void Swap(WhisperEchoNotification* other);   // 0x0000000144C58DA0
 
   // implements Message ----------------------------------------------
 
   WhisperEchoNotification* New() const;   // 0x0000000144C58E70
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C58EC0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C58F20
-  void CopyFrom(const WhisperEchoNotification& from);
-  void MergeFrom(const WhisperEchoNotification& from);
+  void CopyFrom(const WhisperEchoNotification& from);   // 0x0000000144C59020
+  void MergeFrom(const WhisperEchoNotification& from);   // 0x0000000144C59070
   void Clear();   // 0x0000000144C59210
   bool IsInitialized() const;   // 0x0000000144C592C0
 
@@ -271,18 +271,18 @@ class TypingIndicatorNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const TypingIndicatorNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144C599C0
+  static const TypingIndicatorNotification& default_instance();   // 0x0000000144C599E0
 
-  void Swap(TypingIndicatorNotification* other);
+  void Swap(TypingIndicatorNotification* other);   // 0x0000000144C59A10
 
   // implements Message ----------------------------------------------
 
   TypingIndicatorNotification* New() const;   // 0x0000000144C59B00
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C59B50
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C59BB0
-  void CopyFrom(const TypingIndicatorNotification& from);
-  void MergeFrom(const TypingIndicatorNotification& from);
+  void CopyFrom(const TypingIndicatorNotification& from);   // 0x0000000144C59CB0
+  void MergeFrom(const TypingIndicatorNotification& from);   // 0x0000000144C59D00
   void Clear();   // 0x0000000144C59ED0
   bool IsInitialized() const;   // 0x0000000144C59F90
 
@@ -374,18 +374,18 @@ class AdvanceViewTimeNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const AdvanceViewTimeNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144C5A7D0
+  static const AdvanceViewTimeNotification& default_instance();   // 0x0000000144C5A7F0
 
-  void Swap(AdvanceViewTimeNotification* other);
+  void Swap(AdvanceViewTimeNotification* other);   // 0x0000000144C5A820
 
   // implements Message ----------------------------------------------
 
   AdvanceViewTimeNotification* New() const;   // 0x0000000144C5A910
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C5A960
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C5A9C0
-  void CopyFrom(const AdvanceViewTimeNotification& from);
-  void MergeFrom(const AdvanceViewTimeNotification& from);
+  void CopyFrom(const AdvanceViewTimeNotification& from);   // 0x0000000144C5AAC0
+  void MergeFrom(const AdvanceViewTimeNotification& from);   // 0x0000000144C5AB10
   void Clear();   // 0x0000000144C5ACE0
   bool IsInitialized() const;   // 0x0000000144C5ADA0
 
@@ -477,18 +477,18 @@ class WhisperUpdatedNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const WhisperUpdatedNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144C5B590
+  static const WhisperUpdatedNotification& default_instance();   // 0x0000000144C5B5B0
 
-  void Swap(WhisperUpdatedNotification* other);
+  void Swap(WhisperUpdatedNotification* other);   // 0x0000000144C5B5E0
 
   // implements Message ----------------------------------------------
 
   WhisperUpdatedNotification* New() const;   // 0x0000000144C5B6B0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C5B700
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C5B760
-  void CopyFrom(const WhisperUpdatedNotification& from);
-  void MergeFrom(const WhisperUpdatedNotification& from);
+  void CopyFrom(const WhisperUpdatedNotification& from);   // 0x0000000144C5B860
+  void MergeFrom(const WhisperUpdatedNotification& from);   // 0x0000000144C5B8B0
   void Clear();   // 0x0000000144C5BA50
   bool IsInitialized() const;   // 0x0000000144C5BB00
 
@@ -570,18 +570,18 @@ class AdvanceClearTimeNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const AdvanceClearTimeNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144C5C200
+  static const AdvanceClearTimeNotification& default_instance();   // 0x0000000144C5C220
 
-  void Swap(AdvanceClearTimeNotification* other);
+  void Swap(AdvanceClearTimeNotification* other);   // 0x0000000144C5C250
 
   // implements Message ----------------------------------------------
 
   AdvanceClearTimeNotification* New() const;   // 0x0000000144C5C340
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C5C390
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C5C3F0
-  void CopyFrom(const AdvanceClearTimeNotification& from);
-  void MergeFrom(const AdvanceClearTimeNotification& from);
+  void CopyFrom(const AdvanceClearTimeNotification& from);   // 0x0000000144C5C4F0
+  void MergeFrom(const AdvanceClearTimeNotification& from);   // 0x0000000144C5C540
   void Clear();   // 0x0000000144C5C710
   bool IsInitialized() const;   // 0x0000000144C5C7D0
 

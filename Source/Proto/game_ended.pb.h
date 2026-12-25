@@ -69,18 +69,18 @@ class GameEnded_GameSessionDetails : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GameEnded_GameSessionDetails& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143BE7920
+  static const GameEnded_GameSessionDetails& default_instance();   // 0x0000000143BE7940
 
-  void Swap(GameEnded_GameSessionDetails* other);
+  void Swap(GameEnded_GameSessionDetails* other);   // 0x0000000143BE7970
 
   // implements Message ----------------------------------------------
 
   GameEnded_GameSessionDetails* New() const;   // 0x0000000143BE7A20
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BE7A70
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BE7AD0
-  void CopyFrom(const GameEnded_GameSessionDetails& from);
-  void MergeFrom(const GameEnded_GameSessionDetails& from);
+  void CopyFrom(const GameEnded_GameSessionDetails& from);   // 0x0000000143BE7BD0
+  void MergeFrom(const GameEnded_GameSessionDetails& from);   // 0x0000000143BE7C20
   void Clear();   // 0x0000000143BE7D60
   bool IsInitialized() const;   // 0x0000000143BE7DB0
 
@@ -148,18 +148,18 @@ class GameEnded : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GameEnded& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143BE82C0
+  static const GameEnded& default_instance();   // 0x0000000143BE82E0
 
-  void Swap(GameEnded* other);
+  void Swap(GameEnded* other);   // 0x0000000143BE8310
 
   // implements Message ----------------------------------------------
 
   GameEnded* New() const;   // 0x0000000143BE8470
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BE84C0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BE8520
-  void CopyFrom(const GameEnded& from);
-  void MergeFrom(const GameEnded& from);
+  void CopyFrom(const GameEnded& from);   // 0x0000000143BE8620
+  void MergeFrom(const GameEnded& from);   // 0x0000000143BE8670
   void Clear();   // 0x0000000143BE8980
   bool IsInitialized() const;   // 0x0000000143BE8AF0
 

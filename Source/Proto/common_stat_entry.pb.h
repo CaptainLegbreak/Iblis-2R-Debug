@@ -61,18 +61,18 @@ class StatEntry : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const StatEntry& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C4AEA0
+  static const StatEntry& default_instance();   // 0x0000000143C4AEC0
 
-  void Swap(StatEntry* other);
+  void Swap(StatEntry* other);   // 0x0000000143C4AEF0
 
   // implements Message ----------------------------------------------
 
   StatEntry* New() const;   // 0x0000000143C4AFE0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C4B030
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C4B090
-  void CopyFrom(const StatEntry& from);
-  void MergeFrom(const StatEntry& from);
+  void CopyFrom(const StatEntry& from);   // 0x0000000143C4B190
+  void MergeFrom(const StatEntry& from);   // 0x0000000143C4B1E0
   void Clear();   // 0x0000000143C4B390
   bool IsInitialized() const;   // 0x0000000143C4B460
 

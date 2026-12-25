@@ -67,18 +67,18 @@ class BlockedPlayer : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const BlockedPlayer& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CBD630
+  static const BlockedPlayer& default_instance();   // 0x0000000144CBD650
 
-  void Swap(BlockedPlayer* other);
+  void Swap(BlockedPlayer* other);   // 0x0000000144CBD680
 
   // implements Message ----------------------------------------------
 
   BlockedPlayer* New() const;   // 0x0000000144CBD780
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CBD7D0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CBD830
-  void CopyFrom(const BlockedPlayer& from);
-  void MergeFrom(const BlockedPlayer& from);
+  void CopyFrom(const BlockedPlayer& from);   // 0x0000000144CBD930
+  void MergeFrom(const BlockedPlayer& from);   // 0x0000000144CBD980
   void Clear();   // 0x0000000144CBDB60
   bool IsInitialized() const;   // 0x0000000144CBDC30
 
@@ -181,18 +181,18 @@ class BlockPlayerOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const BlockPlayerOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CBE4A0
+  static const BlockPlayerOptions& default_instance();   // 0x0000000144CBE4C0
 
-  void Swap(BlockPlayerOptions* other);
+  void Swap(BlockPlayerOptions* other);   // 0x0000000144CBE4F0
 
   // implements Message ----------------------------------------------
 
   BlockPlayerOptions* New() const;   // 0x0000000144CBE5A0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CBE5F0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CBE650
-  void CopyFrom(const BlockPlayerOptions& from);
-  void MergeFrom(const BlockPlayerOptions& from);
+  void CopyFrom(const BlockPlayerOptions& from);   // 0x0000000144CBE750
+  void MergeFrom(const BlockPlayerOptions& from);   // 0x0000000144CBE7A0
   void Clear();   // 0x0000000144CBE8E0
   bool IsInitialized() const;   // 0x0000000144CBE930
 
@@ -260,18 +260,18 @@ class UnblockPlayerOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const UnblockPlayerOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CBEE10
+  static const UnblockPlayerOptions& default_instance();   // 0x0000000144CBEE30
 
-  void Swap(UnblockPlayerOptions* other);
+  void Swap(UnblockPlayerOptions* other);   // 0x0000000144CBEE60
 
   // implements Message ----------------------------------------------
 
   UnblockPlayerOptions* New() const;   // 0x0000000144CBEF10
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CBEF60
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CBEFC0
-  void CopyFrom(const UnblockPlayerOptions& from);
-  void MergeFrom(const UnblockPlayerOptions& from);
+  void CopyFrom(const UnblockPlayerOptions& from);   // 0x0000000144CBF0C0
+  void MergeFrom(const UnblockPlayerOptions& from);   // 0x0000000144CBF110
   void Clear();   // 0x0000000144CBF250
   bool IsInitialized() const;   // 0x0000000144CBF2A0
 
@@ -339,18 +339,18 @@ class UnblockPlayerAssignment : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const UnblockPlayerAssignment& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CBF780
+  static const UnblockPlayerAssignment& default_instance();   // 0x0000000144CBF7A0
 
-  void Swap(UnblockPlayerAssignment* other);
+  void Swap(UnblockPlayerAssignment* other);   // 0x0000000144CBF7D0
 
   // implements Message ----------------------------------------------
 
   UnblockPlayerAssignment* New() const;   // 0x0000000144CBF880
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CBF8D0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CBF930
-  void CopyFrom(const UnblockPlayerAssignment& from);
-  void MergeFrom(const UnblockPlayerAssignment& from);
+  void CopyFrom(const UnblockPlayerAssignment& from);   // 0x0000000144CBFA30
+  void MergeFrom(const UnblockPlayerAssignment& from);   // 0x0000000144CBFA80
   void Clear();   // 0x0000000144CBFBC0
   bool IsInitialized() const;   // 0x0000000144CBFC10
 
@@ -418,18 +418,18 @@ class BlockListState : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const BlockListState& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CC0120
+  static const BlockListState& default_instance();   // 0x0000000144CC0140
 
-  void Swap(BlockListState* other);
+  void Swap(BlockListState* other);   // 0x0000000144CC0170
 
   // implements Message ----------------------------------------------
 
   BlockListState* New() const;   // 0x0000000144CC0230
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CC0280
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CC02E0
-  void CopyFrom(const BlockListState& from);
-  void MergeFrom(const BlockListState& from);
+  void CopyFrom(const BlockListState& from);   // 0x0000000144CC03E0
+  void MergeFrom(const BlockListState& from);   // 0x0000000144CC0430
   void Clear();   // 0x0000000144CC0550
   bool IsInitialized() const;   // 0x0000000144CC05A0
 

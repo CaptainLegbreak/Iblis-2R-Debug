@@ -61,18 +61,18 @@ class GpuDetails : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GpuDetails& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C3F8F0
+  static const GpuDetails& default_instance();   // 0x0000000143C3F910
 
-  void Swap(GpuDetails* other);
+  void Swap(GpuDetails* other);   // 0x0000000143C3F940
 
   // implements Message ----------------------------------------------
 
   GpuDetails* New() const;   // 0x0000000143C3FA60
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C3FAB0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C3FB10
-  void CopyFrom(const GpuDetails& from);
-  void MergeFrom(const GpuDetails& from);
+  void CopyFrom(const GpuDetails& from);   // 0x0000000143C3FC10
+  void MergeFrom(const GpuDetails& from);   // 0x0000000143C3FC60
   void Clear();   // 0x0000000143C3FE70
   bool IsInitialized() const;   // 0x0000000143C3FF70
 

@@ -450,18 +450,18 @@ class LimitedTimeEventStatus : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const LimitedTimeEventStatus& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000145684FD0
+  static const LimitedTimeEventStatus& default_instance();   // 0x0000000145684FF0
 
-  void Swap(LimitedTimeEventStatus* other);
+  void Swap(LimitedTimeEventStatus* other);   // 0x0000000145685020
 
   // implements Message ----------------------------------------------
 
   LimitedTimeEventStatus* New() const;   // 0x0000000145685100
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000145685150
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001456851B0
-  void CopyFrom(const LimitedTimeEventStatus& from);
-  void MergeFrom(const LimitedTimeEventStatus& from);
+  void CopyFrom(const LimitedTimeEventStatus& from);   // 0x00000001456852B0
+  void MergeFrom(const LimitedTimeEventStatus& from);   // 0x0000000145685300
   void Clear();   // 0x0000000145685470
   bool IsInitialized() const;   // 0x00000001456854D0
 
@@ -542,8 +542,8 @@ class LimitedTimeEventModifier : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const LimitedTimeEventModifier& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000145685B10
+  static const LimitedTimeEventModifier& default_instance();   // 0x0000000145685B30
 
   enum ValueCase {
     kValueInteger = 2,
@@ -551,15 +551,15 @@ class LimitedTimeEventModifier : public ::google::protobuf::Message {
     VALUE_NOT_SET = 0,
   };
 
-  void Swap(LimitedTimeEventModifier* other);
+  void Swap(LimitedTimeEventModifier* other);   // 0x0000000145685B60
 
   // implements Message ----------------------------------------------
 
   LimitedTimeEventModifier* New() const;   // 0x0000000145685C60
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000145685CB0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145685D10
-  void CopyFrom(const LimitedTimeEventModifier& from);
-  void MergeFrom(const LimitedTimeEventModifier& from);
+  void CopyFrom(const LimitedTimeEventModifier& from);   // 0x0000000145685E10
+  void MergeFrom(const LimitedTimeEventModifier& from);   // 0x0000000145685E60
   void Clear();   // 0x0000000145686010
   bool IsInitialized() const;   // 0x0000000145686070
 
@@ -656,18 +656,18 @@ class LimitedTimeEventIntegerParam : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const LimitedTimeEventIntegerParam& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000145686850
+  static const LimitedTimeEventIntegerParam& default_instance();   // 0x0000000145686870
 
-  void Swap(LimitedTimeEventIntegerParam* other);
+  void Swap(LimitedTimeEventIntegerParam* other);   // 0x00000001456868A0
 
   // implements Message ----------------------------------------------
 
   LimitedTimeEventIntegerParam* New() const;   // 0x0000000145686970
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001456869C0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145686A20
-  void CopyFrom(const LimitedTimeEventIntegerParam& from);
-  void MergeFrom(const LimitedTimeEventIntegerParam& from);
+  void CopyFrom(const LimitedTimeEventIntegerParam& from);   // 0x0000000145686B20
+  void MergeFrom(const LimitedTimeEventIntegerParam& from);   // 0x0000000145686B70
   void Clear();   // 0x0000000145686CE0
   bool IsInitialized() const;   // 0x0000000145686D60
 

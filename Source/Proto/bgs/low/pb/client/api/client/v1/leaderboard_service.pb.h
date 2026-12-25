@@ -75,18 +75,18 @@ class GetRanksRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetRanksRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144BCA280
+  static const GetRanksRequest& default_instance();   // 0x0000000144BCA2A0
 
-  void Swap(GetRanksRequest* other);
+  void Swap(GetRanksRequest* other);   // 0x0000000144BCA2D0
 
   // implements Message ----------------------------------------------
 
   GetRanksRequest* New() const;   // 0x0000000144BCA3C0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCA410
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCA470
-  void CopyFrom(const GetRanksRequest& from);
-  void MergeFrom(const GetRanksRequest& from);
+  void CopyFrom(const GetRanksRequest& from);   // 0x0000000144BCA570
+  void MergeFrom(const GetRanksRequest& from);   // 0x0000000144BCA5C0
   void Clear();   // 0x0000000144BCA770
   bool IsInitialized() const;   // 0x0000000144BCA810
 
@@ -179,18 +179,18 @@ class GetRanksResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetRanksResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144BCAFB0
+  static const GetRanksResponse& default_instance();   // 0x0000000144BCAFD0
 
-  void Swap(GetRanksResponse* other);
+  void Swap(GetRanksResponse* other);   // 0x0000000144BCB000
 
   // implements Message ----------------------------------------------
 
   GetRanksResponse* New() const;   // 0x0000000144BCB0F0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCB140
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCB1A0
-  void CopyFrom(const GetRanksResponse& from);
-  void MergeFrom(const GetRanksResponse& from);
+  void CopyFrom(const GetRanksResponse& from);   // 0x0000000144BCB2A0
+  void MergeFrom(const GetRanksResponse& from);   // 0x0000000144BCB2F0
   void Clear();   // 0x0000000144BCB490
   bool IsInitialized() const;   // 0x0000000144BCB520
 
@@ -281,18 +281,18 @@ class GetRanksByPositionRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetRanksByPositionRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144BCBCA0
+  static const GetRanksByPositionRequest& default_instance();   // 0x0000000144BCBCC0
 
-  void Swap(GetRanksByPositionRequest* other);
+  void Swap(GetRanksByPositionRequest* other);   // 0x0000000144BCBCF0
 
   // implements Message ----------------------------------------------
 
   GetRanksByPositionRequest* New() const;   // 0x0000000144BCBDD0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCBE20
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCBE80
-  void CopyFrom(const GetRanksByPositionRequest& from);
-  void MergeFrom(const GetRanksByPositionRequest& from);
+  void CopyFrom(const GetRanksByPositionRequest& from);   // 0x0000000144BCBF80
+  void MergeFrom(const GetRanksByPositionRequest& from);   // 0x0000000144BCBFD0
   void Clear();   // 0x0000000144BCC140
   bool IsInitialized() const;   // 0x0000000144BCC1C0
 
@@ -379,18 +379,18 @@ class GetRanksByPositionResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetRanksByPositionResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144BCC970
+  static const GetRanksByPositionResponse& default_instance();   // 0x0000000144BCC990
 
-  void Swap(GetRanksByPositionResponse* other);
+  void Swap(GetRanksByPositionResponse* other);   // 0x0000000144BCC9C0
 
   // implements Message ----------------------------------------------
 
   GetRanksByPositionResponse* New() const;   // 0x0000000144BCCA80
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCCAD0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCCB30
-  void CopyFrom(const GetRanksByPositionResponse& from);
-  void MergeFrom(const GetRanksByPositionResponse& from);
+  void CopyFrom(const GetRanksByPositionResponse& from);   // 0x0000000144BCCC30
+  void MergeFrom(const GetRanksByPositionResponse& from);   // 0x0000000144BCCC80
   void Clear();   // 0x0000000144BCCDA0
   bool IsInitialized() const;   // 0x0000000144BCCDF0
 
@@ -461,18 +461,18 @@ class GetRanksByPositionRangeRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetRanksByPositionRangeRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144BCD310
+  static const GetRanksByPositionRangeRequest& default_instance();   // 0x0000000144BCD330
 
-  void Swap(GetRanksByPositionRangeRequest* other);
+  void Swap(GetRanksByPositionRangeRequest* other);   // 0x0000000144BCD360
 
   // implements Message ----------------------------------------------
 
   GetRanksByPositionRangeRequest* New() const;   // 0x0000000144BCD450
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCD4A0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCD500
-  void CopyFrom(const GetRanksByPositionRangeRequest& from);
-  void MergeFrom(const GetRanksByPositionRangeRequest& from);
+  void CopyFrom(const GetRanksByPositionRangeRequest& from);   // 0x0000000144BCD600
+  void MergeFrom(const GetRanksByPositionRangeRequest& from);   // 0x0000000144BCD650
   void Clear();   // 0x0000000144BCD800
   bool IsInitialized() const;   // 0x0000000144BCD8D0
 
@@ -565,18 +565,18 @@ class GetRanksByPositionRangeResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetRanksByPositionRangeResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144BCE070
+  static const GetRanksByPositionRangeResponse& default_instance();   // 0x0000000144BCE090
 
-  void Swap(GetRanksByPositionRangeResponse* other);
+  void Swap(GetRanksByPositionRangeResponse* other);   // 0x0000000144BCE0C0
 
   // implements Message ----------------------------------------------
 
   GetRanksByPositionRangeResponse* New() const;   // 0x0000000144BCE1A0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCE1F0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCE250
-  void CopyFrom(const GetRanksByPositionRangeResponse& from);
-  void MergeFrom(const GetRanksByPositionRangeResponse& from);
+  void CopyFrom(const GetRanksByPositionRangeResponse& from);   // 0x0000000144BCE350
+  void MergeFrom(const GetRanksByPositionRangeResponse& from);   // 0x0000000144BCE3A0
   void Clear();   // 0x0000000144BCE510
   bool IsInitialized() const;   // 0x0000000144BCE570
 
@@ -657,18 +657,18 @@ class GetRanksByEntityRangeRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetRanksByEntityRangeRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144BCEBA0
+  static const GetRanksByEntityRangeRequest& default_instance();   // 0x0000000144BCEBC0
 
-  void Swap(GetRanksByEntityRangeRequest* other);
+  void Swap(GetRanksByEntityRangeRequest* other);   // 0x0000000144BCEBF0
 
   // implements Message ----------------------------------------------
 
   GetRanksByEntityRangeRequest* New() const;   // 0x0000000144BCECF0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCED40
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCEDA0
-  void CopyFrom(const GetRanksByEntityRangeRequest& from);
-  void MergeFrom(const GetRanksByEntityRangeRequest& from);
+  void CopyFrom(const GetRanksByEntityRangeRequest& from);   // 0x0000000144BCEEA0
+  void MergeFrom(const GetRanksByEntityRangeRequest& from);   // 0x0000000144BCEEF0
   void Clear();   // 0x0000000144BCF0D0
   bool IsInitialized() const;   // 0x0000000144BCF1D0
 
@@ -776,18 +776,18 @@ class GetRanksByEntityRangeResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetRanksByEntityRangeResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144BCFB10
+  static const GetRanksByEntityRangeResponse& default_instance();   // 0x0000000144BCFB30
 
-  void Swap(GetRanksByEntityRangeResponse* other);
+  void Swap(GetRanksByEntityRangeResponse* other);   // 0x0000000144BCFB60
 
   // implements Message ----------------------------------------------
 
   GetRanksByEntityRangeResponse* New() const;   // 0x0000000144BCFC20
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCFC70
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BCFCD0
-  void CopyFrom(const GetRanksByEntityRangeResponse& from);
-  void MergeFrom(const GetRanksByEntityRangeResponse& from);
+  void CopyFrom(const GetRanksByEntityRangeResponse& from);   // 0x0000000144BCFDD0
+  void MergeFrom(const GetRanksByEntityRangeResponse& from);   // 0x0000000144BCFE20
   void Clear();   // 0x0000000144BCFF40
   bool IsInitialized() const;   // 0x0000000144BCFF90
 
@@ -858,18 +858,18 @@ class GetRanksByEntityIdsRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetRanksByEntityIdsRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144BD04E0
+  static const GetRanksByEntityIdsRequest& default_instance();   // 0x0000000144BD0500
 
-  void Swap(GetRanksByEntityIdsRequest* other);
+  void Swap(GetRanksByEntityIdsRequest* other);   // 0x0000000144BD0530
 
   // implements Message ----------------------------------------------
 
   GetRanksByEntityIdsRequest* New() const;   // 0x0000000144BD0610
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BD0660
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BD06C0
-  void CopyFrom(const GetRanksByEntityIdsRequest& from);
-  void MergeFrom(const GetRanksByEntityIdsRequest& from);
+  void CopyFrom(const GetRanksByEntityIdsRequest& from);   // 0x0000000144BD07C0
+  void MergeFrom(const GetRanksByEntityIdsRequest& from);   // 0x0000000144BD0810
   void Clear();   // 0x0000000144BD0980
   bool IsInitialized() const;   // 0x0000000144BD0A00
 
@@ -959,18 +959,18 @@ class GetRanksByEntityIdsResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetRanksByEntityIdsResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144BD1160
+  static const GetRanksByEntityIdsResponse& default_instance();   // 0x0000000144BD1180
 
-  void Swap(GetRanksByEntityIdsResponse* other);
+  void Swap(GetRanksByEntityIdsResponse* other);   // 0x0000000144BD11B0
 
   // implements Message ----------------------------------------------
 
   GetRanksByEntityIdsResponse* New() const;   // 0x0000000144BD1270
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BD12C0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BD1320
-  void CopyFrom(const GetRanksByEntityIdsResponse& from);
-  void MergeFrom(const GetRanksByEntityIdsResponse& from);
+  void CopyFrom(const GetRanksByEntityIdsResponse& from);   // 0x0000000144BD1420
+  void MergeFrom(const GetRanksByEntityIdsResponse& from);   // 0x0000000144BD1470
   void Clear();   // 0x0000000144BD1590
   bool IsInitialized() const;   // 0x0000000144BD15E0
 
@@ -1041,18 +1041,18 @@ class GetRanksByClubIdRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetRanksByClubIdRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144BD1B00
+  static const GetRanksByClubIdRequest& default_instance();   // 0x0000000144BD1B20
 
-  void Swap(GetRanksByClubIdRequest* other);
+  void Swap(GetRanksByClubIdRequest* other);   // 0x0000000144BD1B50
 
   // implements Message ----------------------------------------------
 
   GetRanksByClubIdRequest* New() const;   // 0x0000000144BD1C40
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BD1C90
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BD1CF0
-  void CopyFrom(const GetRanksByClubIdRequest& from);
-  void MergeFrom(const GetRanksByClubIdRequest& from);
+  void CopyFrom(const GetRanksByClubIdRequest& from);   // 0x0000000144BD1DF0
+  void MergeFrom(const GetRanksByClubIdRequest& from);   // 0x0000000144BD1E40
   void Clear();   // 0x0000000144BD1FF0
   bool IsInitialized() const;   // 0x0000000144BD20C0
 
@@ -1145,18 +1145,18 @@ class GetRanksByClubIdResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetRanksByClubIdResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144BD2860
+  static const GetRanksByClubIdResponse& default_instance();   // 0x0000000144BD2880
 
-  void Swap(GetRanksByClubIdResponse* other);
+  void Swap(GetRanksByClubIdResponse* other);   // 0x0000000144BD28B0
 
   // implements Message ----------------------------------------------
 
   GetRanksByClubIdResponse* New() const;   // 0x0000000144BD2990
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BD29E0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BD2A40
-  void CopyFrom(const GetRanksByClubIdResponse& from);
-  void MergeFrom(const GetRanksByClubIdResponse& from);
+  void CopyFrom(const GetRanksByClubIdResponse& from);   // 0x0000000144BD2B40
+  void MergeFrom(const GetRanksByClubIdResponse& from);   // 0x0000000144BD2B90
   void Clear();   // 0x0000000144BD2D00
   bool IsInitialized() const;   // 0x0000000144BD2D60
 

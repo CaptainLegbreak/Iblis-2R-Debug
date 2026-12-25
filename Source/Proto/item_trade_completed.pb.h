@@ -65,18 +65,18 @@ class TradeTransactionCompleted : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const TradeTransactionCompleted& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x00000001458262F0
+  static const TradeTransactionCompleted& default_instance();   // 0x0000000145826310
 
-  void Swap(TradeTransactionCompleted* other);
+  void Swap(TradeTransactionCompleted* other);   // 0x0000000145826340
 
   // implements Message ----------------------------------------------
 
   TradeTransactionCompleted* New() const;   // 0x0000000145826490
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001458264E0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145826540
-  void CopyFrom(const TradeTransactionCompleted& from);
-  void MergeFrom(const TradeTransactionCompleted& from);
+  void CopyFrom(const TradeTransactionCompleted& from);   // 0x0000000145826640
+  void MergeFrom(const TradeTransactionCompleted& from);   // 0x0000000145826690
   void Clear();   // 0x00000001458268F0
   bool IsInitialized() const;   // 0x0000000145826A00
 

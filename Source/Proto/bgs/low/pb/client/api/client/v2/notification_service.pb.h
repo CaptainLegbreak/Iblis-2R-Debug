@@ -64,18 +64,18 @@ class SendNotificationRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SendNotificationRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DAF4D0
+  static const SendNotificationRequest& default_instance();   // 0x0000000144DAF4F0
 
-  void Swap(SendNotificationRequest* other);
+  void Swap(SendNotificationRequest* other);   // 0x0000000144DAF520
 
   // implements Message ----------------------------------------------
 
   SendNotificationRequest* New() const;   // 0x0000000144DAF5D0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DAF620
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DAF680
-  void CopyFrom(const SendNotificationRequest& from);
-  void MergeFrom(const SendNotificationRequest& from);
+  void CopyFrom(const SendNotificationRequest& from);   // 0x0000000144DAF780
+  void MergeFrom(const SendNotificationRequest& from);   // 0x0000000144DAF7D0
   void Clear();   // 0x0000000144DAF930
   bool IsInitialized() const;   // 0x0000000144DAF9A0
 

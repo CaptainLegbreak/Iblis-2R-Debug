@@ -66,18 +66,18 @@ class LogonCompleteNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const LogonCompleteNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E825B0
+  static const LogonCompleteNotification& default_instance();   // 0x0000000144E825D0
 
-  void Swap(LogonCompleteNotification* other);
+  void Swap(LogonCompleteNotification* other);   // 0x0000000144E82600
 
   // implements Message ----------------------------------------------
 
   LogonCompleteNotification* New() const;   // 0x0000000144E826D0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E82720
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E82780
-  void CopyFrom(const LogonCompleteNotification& from);
-  void MergeFrom(const LogonCompleteNotification& from);
+  void CopyFrom(const LogonCompleteNotification& from);   // 0x0000000144E82880
+  void MergeFrom(const LogonCompleteNotification& from);   // 0x0000000144E828D0
   void Clear();   // 0x0000000144E82A60
   bool IsInitialized() const;   // 0x0000000144E82AF0
 
@@ -157,18 +157,18 @@ class LogonQueueUpdateNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const LogonQueueUpdateNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E83140
+  static const LogonQueueUpdateNotification& default_instance();   // 0x0000000144E83160
 
-  void Swap(LogonQueueUpdateNotification* other);
+  void Swap(LogonQueueUpdateNotification* other);   // 0x0000000144E83190
 
   // implements Message ----------------------------------------------
 
   LogonQueueUpdateNotification* New() const;   // 0x0000000144E83240
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E83290
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E832F0
-  void CopyFrom(const LogonQueueUpdateNotification& from);
-  void MergeFrom(const LogonQueueUpdateNotification& from);
+  void CopyFrom(const LogonQueueUpdateNotification& from);   // 0x0000000144E833F0
+  void MergeFrom(const LogonQueueUpdateNotification& from);   // 0x0000000144E83440
   void Clear();   // 0x0000000144E835A0
   bool IsInitialized() const;   // 0x0000000144E83610
 
@@ -238,18 +238,18 @@ class ExternalChallengeNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ExternalChallengeNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E83B50
+  static const ExternalChallengeNotification& default_instance();   // 0x0000000144E83B70
 
-  void Swap(ExternalChallengeNotification* other);
+  void Swap(ExternalChallengeNotification* other);   // 0x0000000144E83BA0
 
   // implements Message ----------------------------------------------
 
   ExternalChallengeNotification* New() const;   // 0x0000000144E83C90
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E83CE0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E83D40
-  void CopyFrom(const ExternalChallengeNotification& from);
-  void MergeFrom(const ExternalChallengeNotification& from);
+  void CopyFrom(const ExternalChallengeNotification& from);   // 0x0000000144E83E40
+  void MergeFrom(const ExternalChallengeNotification& from);   // 0x0000000144E83E90
   void Clear();   // 0x0000000144E84040
   bool IsInitialized() const;   // 0x0000000144E84130
 

@@ -62,18 +62,18 @@ class EmbedImage : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const EmbedImage& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144EC0170
+  static const EmbedImage& default_instance();   // 0x0000000144EC0190
 
-  void Swap(EmbedImage* other);
+  void Swap(EmbedImage* other);   // 0x0000000144EC01C0
 
   // implements Message ----------------------------------------------
 
   EmbedImage* New() const;   // 0x0000000144EC02B0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EC0300
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EC0360
-  void CopyFrom(const EmbedImage& from);
-  void MergeFrom(const EmbedImage& from);
+  void CopyFrom(const EmbedImage& from);   // 0x0000000144EC0460
+  void MergeFrom(const EmbedImage& from);   // 0x0000000144EC04B0
   void Clear();   // 0x0000000144EC0660
   bool IsInitialized() const;   // 0x0000000144EC0730
 
@@ -166,18 +166,18 @@ class Provider : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const Provider& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144EC0EA0
+  static const Provider& default_instance();   // 0x0000000144EC0EC0
 
-  void Swap(Provider* other);
+  void Swap(Provider* other);   // 0x0000000144EC0EF0
 
   // implements Message ----------------------------------------------
 
   Provider* New() const;   // 0x0000000144EC0FA0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EC0FF0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EC1050
-  void CopyFrom(const Provider& from);
-  void MergeFrom(const Provider& from);
+  void CopyFrom(const Provider& from);   // 0x0000000144EC1150
+  void MergeFrom(const Provider& from);   // 0x0000000144EC11A0
   void Clear();   // 0x0000000144EC12E0
   bool IsInitialized() const;   // 0x0000000144EC1350
 
@@ -250,18 +250,18 @@ class EmbedHTML : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const EmbedHTML& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144EC18B0
+  static const EmbedHTML& default_instance();   // 0x0000000144EC18D0
 
-  void Swap(EmbedHTML* other);
+  void Swap(EmbedHTML* other);   // 0x0000000144EC1900
 
   // implements Message ----------------------------------------------
 
   EmbedHTML* New() const;   // 0x0000000144EC19F0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EC1A40
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EC1AA0
-  void CopyFrom(const EmbedHTML& from);
-  void MergeFrom(const EmbedHTML& from);
+  void CopyFrom(const EmbedHTML& from);   // 0x0000000144EC1BA0
+  void MergeFrom(const EmbedHTML& from);   // 0x0000000144EC1BF0
   void Clear();   // 0x0000000144EC1DA0
   bool IsInitialized() const;   // 0x0000000144EC1E70
 
@@ -354,18 +354,18 @@ class EmbedInfo : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const EmbedInfo& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144EC25E0
+  static const EmbedInfo& default_instance();   // 0x0000000144EC2600
 
-  void Swap(EmbedInfo* other);
+  void Swap(EmbedInfo* other);   // 0x0000000144EC2630
 
   // implements Message ----------------------------------------------
 
   EmbedInfo* New() const;   // 0x0000000144EC2780
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EC27D0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EC2830
-  void CopyFrom(const EmbedInfo& from);
-  void MergeFrom(const EmbedInfo& from);
+  void CopyFrom(const EmbedInfo& from);   // 0x0000000144EC2930
+  void MergeFrom(const EmbedInfo& from);   // 0x0000000144EC2980
   void Clear();   // 0x0000000144EC2C30
   bool IsInitialized() const;   // 0x0000000144EC2DD0
 

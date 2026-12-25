@@ -112,18 +112,18 @@ class BGSFieldOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const BGSFieldOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E87F40
+  static const BGSFieldOptions& default_instance();   // 0x0000000144E87F60
 
-  void Swap(BGSFieldOptions* other);
+  void Swap(BGSFieldOptions* other);   // 0x0000000144E87F90
 
   // implements Message ----------------------------------------------
 
   BGSFieldOptions* New() const;   // 0x0000000144E880B0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E88100
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E88160
-  void CopyFrom(const BGSFieldOptions& from);
-  void MergeFrom(const BGSFieldOptions& from);
+  void CopyFrom(const BGSFieldOptions& from);   // 0x0000000144E88260
+  void MergeFrom(const BGSFieldOptions& from);   // 0x0000000144E882B0
   void Clear();   // 0x0000000144E884C0
   bool IsInitialized() const;   // 0x0000000144E88590
 
@@ -236,8 +236,8 @@ class FieldRestriction : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const FieldRestriction& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E88F20
+  static const FieldRestriction& default_instance();   // 0x0000000144E88F40
 
   enum TypeCase {
     kSigned = 1,
@@ -251,15 +251,15 @@ class FieldRestriction : public ::google::protobuf::Message {
     TYPE_NOT_SET = 0,
   };
 
-  void Swap(FieldRestriction* other);
+  void Swap(FieldRestriction* other);   // 0x0000000144E88F70
 
   // implements Message ----------------------------------------------
 
   FieldRestriction* New() const;   // 0x0000000144E89050
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E890A0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E89100
-  void CopyFrom(const FieldRestriction& from);
-  void MergeFrom(const FieldRestriction& from);
+  void CopyFrom(const FieldRestriction& from);   // 0x0000000144E89200
+  void MergeFrom(const FieldRestriction& from);   // 0x0000000144E89250
   void Clear();   // 0x0000000144E895A0
   bool IsInitialized() const;   // 0x0000000144E895F0
 
@@ -414,8 +414,8 @@ class RepeatedFieldRestriction : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const RepeatedFieldRestriction& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E8A580
+  static const RepeatedFieldRestriction& default_instance();   // 0x0000000144E8A5A0
 
   enum TypeCase {
     kSigned = 3,
@@ -427,15 +427,15 @@ class RepeatedFieldRestriction : public ::google::protobuf::Message {
     TYPE_NOT_SET = 0,
   };
 
-  void Swap(RepeatedFieldRestriction* other);
+  void Swap(RepeatedFieldRestriction* other);   // 0x0000000144E8A5D0
 
   // implements Message ----------------------------------------------
 
   RepeatedFieldRestriction* New() const;   // 0x0000000144E8A6F0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E8A740
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E8A7A0
-  void CopyFrom(const RepeatedFieldRestriction& from);
-  void MergeFrom(const RepeatedFieldRestriction& from);
+  void CopyFrom(const RepeatedFieldRestriction& from);   // 0x0000000144E8A8A0
+  void MergeFrom(const RepeatedFieldRestriction& from);   // 0x0000000144E8A8F0
   void Clear();   // 0x0000000144E8AC50
   bool IsInitialized() const;   // 0x0000000144E8ACF0
 
@@ -590,18 +590,18 @@ class SignedFieldRestriction : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E8BC30
   static const SignedFieldRestriction& default_instance();   // 0x0000000144E8BC50
 
-  void Swap(SignedFieldRestriction* other);
+  void Swap(SignedFieldRestriction* other);   // 0x0000000144E8BC80
 
   // implements Message ----------------------------------------------
 
   SignedFieldRestriction* New() const;   // 0x0000000144E8BD60
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E8BDB0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E8BE10
-  void CopyFrom(const SignedFieldRestriction& from);
-  void MergeFrom(const SignedFieldRestriction& from);
+  void CopyFrom(const SignedFieldRestriction& from);   // 0x0000000144E8BF10
+  void MergeFrom(const SignedFieldRestriction& from);   // 0x0000000144E8BF60
   void Clear();   // 0x0000000144E8C0E0
   bool IsInitialized() const;   // 0x0000000144E8C160
 
@@ -684,18 +684,18 @@ class UnsignedFieldRestriction : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const UnsignedFieldRestriction& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E8C880
+  static const UnsignedFieldRestriction& default_instance();   // 0x0000000144E8C8A0
 
-  void Swap(UnsignedFieldRestriction* other);
+  void Swap(UnsignedFieldRestriction* other);   // 0x0000000144E8C8D0
 
   // implements Message ----------------------------------------------
 
   UnsignedFieldRestriction* New() const;   // 0x0000000144E8C9B0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E8CA00
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E8CA60
-  void CopyFrom(const UnsignedFieldRestriction& from);
-  void MergeFrom(const UnsignedFieldRestriction& from);
+  void CopyFrom(const UnsignedFieldRestriction& from);   // 0x0000000144E8CB60
+  void MergeFrom(const UnsignedFieldRestriction& from);   // 0x0000000144E8CBB0
   void Clear();   // 0x0000000144E8CD30
   bool IsInitialized() const;   // 0x0000000144E8CDB0
 
@@ -778,18 +778,18 @@ class FloatFieldRestriction : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const FloatFieldRestriction& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E8D4D0
+  static const FloatFieldRestriction& default_instance();   // 0x0000000144E8D4F0
 
-  void Swap(FloatFieldRestriction* other);
+  void Swap(FloatFieldRestriction* other);   // 0x0000000144E8D520
 
   // implements Message ----------------------------------------------
 
   FloatFieldRestriction* New() const;   // 0x0000000144E8D600
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E8D650
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E8D6B0
-  void CopyFrom(const FloatFieldRestriction& from);
-  void MergeFrom(const FloatFieldRestriction& from);
+  void CopyFrom(const FloatFieldRestriction& from);   // 0x0000000144E8D7B0
+  void MergeFrom(const FloatFieldRestriction& from);   // 0x0000000144E8D800
   void Clear();   // 0x0000000144E8D980
   bool IsInitialized() const;   // 0x0000000144E8DA00
 
@@ -872,18 +872,18 @@ class StringFieldRestriction : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const StringFieldRestriction& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E8E0E0
+  static const StringFieldRestriction& default_instance();   // 0x0000000144E8E100
 
-  void Swap(StringFieldRestriction* other);
+  void Swap(StringFieldRestriction* other);   // 0x0000000144E8E130
 
   // implements Message ----------------------------------------------
 
   StringFieldRestriction* New() const;   // 0x0000000144E8E210
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E8E260
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E8E2C0
-  void CopyFrom(const StringFieldRestriction& from);
-  void MergeFrom(const StringFieldRestriction& from);
+  void CopyFrom(const StringFieldRestriction& from);   // 0x0000000144E8E3C0
+  void MergeFrom(const StringFieldRestriction& from);   // 0x0000000144E8E410
   void Clear();   // 0x0000000144E8E590
   bool IsInitialized() const;   // 0x0000000144E8E610
 
@@ -970,18 +970,18 @@ class EntityIdRestriction : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const EntityIdRestriction& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E8ED20
+  static const EntityIdRestriction& default_instance();   // 0x0000000144E8ED40
 
-  void Swap(EntityIdRestriction* other);
+  void Swap(EntityIdRestriction* other);   // 0x0000000144E8ED70
 
   // implements Message ----------------------------------------------
 
   EntityIdRestriction* New() const;   // 0x0000000144E8EE40
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E8EE90
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E8EEF0
-  void CopyFrom(const EntityIdRestriction& from);
-  void MergeFrom(const EntityIdRestriction& from);
+  void CopyFrom(const EntityIdRestriction& from);   // 0x0000000144E8EFF0
+  void MergeFrom(const EntityIdRestriction& from);   // 0x0000000144E8F040
   void Clear();   // 0x0000000144E8F1B0
   bool IsInitialized() const;   // 0x0000000144E8F230
 
@@ -1087,18 +1087,18 @@ class MessageFieldRestriction : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const MessageFieldRestriction& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E8F840
+  static const MessageFieldRestriction& default_instance();   // 0x0000000144E8F860
 
-  void Swap(MessageFieldRestriction* other);
+  void Swap(MessageFieldRestriction* other);   // 0x0000000144E8F890
 
   // implements Message ----------------------------------------------
 
   MessageFieldRestriction* New() const;   // 0x0000000144E8F940
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E8F990
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E8F9F0
-  void CopyFrom(const MessageFieldRestriction& from);
-  void MergeFrom(const MessageFieldRestriction& from);
+  void CopyFrom(const MessageFieldRestriction& from);   // 0x0000000144E8FAF0
+  void MergeFrom(const MessageFieldRestriction& from);   // 0x0000000144E8FB40
   void Clear();   // 0x0000000144E8FC80
   bool IsInitialized() const;   // 0x0000000144E8FCD0
 

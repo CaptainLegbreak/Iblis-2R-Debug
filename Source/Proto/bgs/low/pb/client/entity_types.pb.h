@@ -62,18 +62,18 @@ class EntityId : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const EntityId& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144BFB9C0
+  static const EntityId& default_instance();   // 0x0000000144BFB9E0
 
-  void Swap(EntityId* other);
+  void Swap(EntityId* other);   // 0x0000000144BFBA10
 
   // implements Message ----------------------------------------------
 
   EntityId* New() const;   // 0x0000000144BFBAE0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BFBB30
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BFBB90
-  void CopyFrom(const EntityId& from);
-  void MergeFrom(const EntityId& from);
+  void CopyFrom(const EntityId& from);   // 0x0000000144BFBC90
+  void MergeFrom(const EntityId& from);   // 0x0000000144BFBCE0
   void Clear();   // 0x0000000144BFBE50
   bool IsInitialized() const;   // 0x0000000144BFBED0
 
@@ -151,18 +151,18 @@ class Identity : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const Identity& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144BFC4B0
+  static const Identity& default_instance();   // 0x0000000144BFC4D0
 
-  void Swap(Identity* other);
+  void Swap(Identity* other);   // 0x0000000144BFC500
 
   // implements Message ----------------------------------------------
 
   Identity* New() const;   // 0x0000000144BFC5D0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BFC620
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BFC680
-  void CopyFrom(const Identity& from);
-  void MergeFrom(const Identity& from);
+  void CopyFrom(const Identity& from);   // 0x0000000144BFC780
+  void MergeFrom(const Identity& from);   // 0x0000000144BFC7D0
   void Clear();   // 0x0000000144BFC970
   bool IsInitialized() const;   // 0x0000000144BFCA20
 

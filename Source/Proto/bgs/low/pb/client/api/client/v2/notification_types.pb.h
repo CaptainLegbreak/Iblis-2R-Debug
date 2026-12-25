@@ -68,18 +68,18 @@ class UserDescription : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const UserDescription& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DA9360
+  static const UserDescription& default_instance();   // 0x0000000144DA9380
 
-  void Swap(UserDescription* other);
+  void Swap(UserDescription* other);   // 0x0000000144DA93B0
 
   // implements Message ----------------------------------------------
 
   UserDescription* New() const;   // 0x0000000144DA9460
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DA94B0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DA9510
-  void CopyFrom(const UserDescription& from);
-  void MergeFrom(const UserDescription& from);
+  void CopyFrom(const UserDescription& from);   // 0x0000000144DA9610
+  void MergeFrom(const UserDescription& from);   // 0x0000000144DA9660
   void Clear();   // 0x0000000144DA97A0
   bool IsInitialized() const;   // 0x0000000144DA97F0
 
@@ -147,8 +147,8 @@ class Filter : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const Filter& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DA9CD0
+  static const Filter& default_instance();   // 0x0000000144DA9CF0
 
   enum TypeCase {
     kTitleId = 1,
@@ -156,15 +156,15 @@ class Filter : public ::google::protobuf::Message {
     TYPE_NOT_SET = 0,
   };
 
-  void Swap(Filter* other);
+  void Swap(Filter* other);   // 0x0000000144DA9D20
 
   // implements Message ----------------------------------------------
 
   Filter* New() const;   // 0x0000000144DA9E00
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DA9E50
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DA9EB0
-  void CopyFrom(const Filter& from);
-  void MergeFrom(const Filter& from);
+  void CopyFrom(const Filter& from);   // 0x0000000144DA9FB0
+  void MergeFrom(const Filter& from);   // 0x0000000144DAA000
   void Clear();   // 0x0000000144DAA160
   bool IsInitialized() const;   // 0x0000000144DAA1B0
 
@@ -251,18 +251,18 @@ class SendNotificationOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SendNotificationOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DAA8C0
+  static const SendNotificationOptions& default_instance();   // 0x0000000144DAA8E0
 
-  void Swap(SendNotificationOptions* other);
+  void Swap(SendNotificationOptions* other);   // 0x0000000144DAA910
 
   // implements Message ----------------------------------------------
 
   SendNotificationOptions* New() const;   // 0x0000000144DAAA20
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DAAA70
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DAAAD0
-  void CopyFrom(const SendNotificationOptions& from);
-  void MergeFrom(const SendNotificationOptions& from);
+  void CopyFrom(const SendNotificationOptions& from);   // 0x0000000144DAABD0
+  void MergeFrom(const SendNotificationOptions& from);   // 0x0000000144DAAC20
   void Clear();   // 0x0000000144DAAE10
   bool IsInitialized() const;   // 0x0000000144DAAEE0
 
@@ -370,18 +370,18 @@ class Notification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const Notification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DAB8B0
+  static const Notification& default_instance();   // 0x0000000144DAB8D0
 
-  void Swap(Notification* other);
+  void Swap(Notification* other);   // 0x0000000144DAB900
 
   // implements Message ----------------------------------------------
 
   Notification* New() const;   // 0x0000000144DABA30
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DABA80
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DABAE0
-  void CopyFrom(const Notification& from);
-  void MergeFrom(const Notification& from);
+  void CopyFrom(const Notification& from);   // 0x0000000144DABBE0
+  void MergeFrom(const Notification& from);   // 0x0000000144DABC30
   void Clear();   // 0x0000000144DABE60
   bool IsInitialized() const;   // 0x0000000144DABF60
 

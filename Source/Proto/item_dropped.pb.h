@@ -65,18 +65,18 @@ class ItemDropped : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ItemDropped& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x000000014581BF10
+  static const ItemDropped& default_instance();   // 0x000000014581BF30
 
-  void Swap(ItemDropped* other);
+  void Swap(ItemDropped* other);   // 0x000000014581BF60
 
   // implements Message ----------------------------------------------
 
   ItemDropped* New() const;   // 0x000000014581C050
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x000000014581C0A0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014581C100
-  void CopyFrom(const ItemDropped& from);
-  void MergeFrom(const ItemDropped& from);
+  void CopyFrom(const ItemDropped& from);   // 0x000000014581C200
+  void MergeFrom(const ItemDropped& from);   // 0x000000014581C250
   void Clear();   // 0x000000014581C440
   bool IsInitialized() const;   // 0x000000014581C520
 

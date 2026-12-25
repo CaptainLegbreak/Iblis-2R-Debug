@@ -69,18 +69,18 @@ class QuestUpdate_QuestProgressDetails : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const QuestUpdate_QuestProgressDetails& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143BEDF10
+  static const QuestUpdate_QuestProgressDetails& default_instance();   // 0x0000000143BEDF30
 
-  void Swap(QuestUpdate_QuestProgressDetails* other);
+  void Swap(QuestUpdate_QuestProgressDetails* other);   // 0x0000000143BEDF60
 
   // implements Message ----------------------------------------------
 
   QuestUpdate_QuestProgressDetails* New() const;   // 0x0000000143BEE0A0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BEE0F0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BEE150
-  void CopyFrom(const QuestUpdate_QuestProgressDetails& from);
-  void MergeFrom(const QuestUpdate_QuestProgressDetails& from);
+  void CopyFrom(const QuestUpdate_QuestProgressDetails& from);   // 0x0000000143BEE250
+  void MergeFrom(const QuestUpdate_QuestProgressDetails& from);   // 0x0000000143BEE2A0
   void Clear();   // 0x0000000143BEE4E0
   bool IsInitialized() const;   // 0x0000000143BEE580
 
@@ -198,18 +198,18 @@ class QuestUpdate : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const QuestUpdate& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143BEEF90
+  static const QuestUpdate& default_instance();   // 0x0000000143BEEFB0
 
-  void Swap(QuestUpdate* other);
+  void Swap(QuestUpdate* other);   // 0x0000000143BEEFE0
 
   // implements Message ----------------------------------------------
 
   QuestUpdate* New() const;   // 0x0000000143BEF140
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BEF190
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BEF1F0
-  void CopyFrom(const QuestUpdate& from);
-  void MergeFrom(const QuestUpdate& from);
+  void CopyFrom(const QuestUpdate& from);   // 0x0000000143BEF2F0
+  void MergeFrom(const QuestUpdate& from);   // 0x0000000143BEF340
   void Clear();   // 0x0000000143BEF650
   bool IsInitialized() const;   // 0x0000000143BEF7C0
 

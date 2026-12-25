@@ -63,18 +63,18 @@ class BGSDisconnect : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const BGSDisconnect& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143BD9450
+  static const BGSDisconnect& default_instance();   // 0x0000000143BD9470
 
-  void Swap(BGSDisconnect* other);
+  void Swap(BGSDisconnect* other);   // 0x0000000143BD94A0
 
   // implements Message ----------------------------------------------
 
   BGSDisconnect* New() const;   // 0x0000000143BD9590
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BD95E0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BD9640
-  void CopyFrom(const BGSDisconnect& from);
-  void MergeFrom(const BGSDisconnect& from);
+  void CopyFrom(const BGSDisconnect& from);   // 0x0000000143BD9740
+  void MergeFrom(const BGSDisconnect& from);   // 0x0000000143BD9790
   void Clear();   // 0x0000000143BD9950
   bool IsInitialized() const;   // 0x0000000143BD9A10
 

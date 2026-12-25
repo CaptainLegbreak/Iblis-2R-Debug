@@ -69,18 +69,18 @@ class PlayerActivityChanged_SegmentDetails : public ::google::protobuf::Message 
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const PlayerActivityChanged_SegmentDetails& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x000000014582E700
+  static const PlayerActivityChanged_SegmentDetails& default_instance();   // 0x000000014582E720
 
-  void Swap(PlayerActivityChanged_SegmentDetails* other);
+  void Swap(PlayerActivityChanged_SegmentDetails* other);   // 0x000000014582E750
 
   // implements Message ----------------------------------------------
 
   PlayerActivityChanged_SegmentDetails* New() const;   // 0x000000014582E820
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x000000014582E870
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014582E8D0
-  void CopyFrom(const PlayerActivityChanged_SegmentDetails& from);
-  void MergeFrom(const PlayerActivityChanged_SegmentDetails& from);
+  void CopyFrom(const PlayerActivityChanged_SegmentDetails& from);   // 0x000000014582E9D0
+  void MergeFrom(const PlayerActivityChanged_SegmentDetails& from);   // 0x000000014582EA20
   void Clear();   // 0x000000014582EB90
   bool IsInitialized() const;   // 0x000000014582EC10
 
@@ -158,18 +158,18 @@ class PlayerActivityChanged : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const PlayerActivityChanged& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x000000014582F200
+  static const PlayerActivityChanged& default_instance();   // 0x000000014582F220
 
-  void Swap(PlayerActivityChanged* other);
+  void Swap(PlayerActivityChanged* other);   // 0x000000014582F250
 
   // implements Message ----------------------------------------------
 
   PlayerActivityChanged* New() const;   // 0x000000014582F3B0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x000000014582F400
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014582F460
-  void CopyFrom(const PlayerActivityChanged& from);
-  void MergeFrom(const PlayerActivityChanged& from);
+  void CopyFrom(const PlayerActivityChanged& from);   // 0x000000014582F560
+  void MergeFrom(const PlayerActivityChanged& from);   // 0x000000014582F5B0
   void Clear();   // 0x000000014582F8C0
   bool IsInitialized() const;   // 0x000000014582FA30
 

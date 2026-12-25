@@ -61,18 +61,18 @@ class MemoryDetails : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const MemoryDetails& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C41B50
+  static const MemoryDetails& default_instance();   // 0x0000000143C41B70
 
-  void Swap(MemoryDetails* other);
+  void Swap(MemoryDetails* other);   // 0x0000000143C41BA0
 
   // implements Message ----------------------------------------------
 
   MemoryDetails* New() const;   // 0x0000000143C41C50
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C41CA0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C41D00
-  void CopyFrom(const MemoryDetails& from);
-  void MergeFrom(const MemoryDetails& from);
+  void CopyFrom(const MemoryDetails& from);   // 0x0000000143C41E00
+  void MergeFrom(const MemoryDetails& from);   // 0x0000000143C41E50
   void Clear();   // 0x0000000143C41F90
   bool IsInitialized() const;   // 0x0000000143C41FE0
 

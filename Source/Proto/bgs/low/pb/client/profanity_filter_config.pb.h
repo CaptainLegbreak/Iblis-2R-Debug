@@ -62,18 +62,18 @@ class WordFilter : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const WordFilter& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E65F70
+  static const WordFilter& default_instance();   // 0x0000000144E65F90
 
-  void Swap(WordFilter* other);
+  void Swap(WordFilter* other);   // 0x0000000144E65FC0
 
   // implements Message ----------------------------------------------
 
   WordFilter* New() const;   // 0x0000000144E66090
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E660E0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E66140
-  void CopyFrom(const WordFilter& from);
-  void MergeFrom(const WordFilter& from);
+  void CopyFrom(const WordFilter& from);   // 0x0000000144E66240
+  void MergeFrom(const WordFilter& from);   // 0x0000000144E66290
   void Clear();   // 0x0000000144E66400
   bool IsInitialized() const;   // 0x0000000144E664C0
 
@@ -161,18 +161,18 @@ class WordFilters : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const WordFilters& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E66C10
+  static const WordFilters& default_instance();   // 0x0000000144E66C30
 
-  void Swap(WordFilters* other);
+  void Swap(WordFilters* other);   // 0x0000000144E66C60
 
   // implements Message ----------------------------------------------
 
   WordFilters* New() const;   // 0x0000000144E66D20
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E66D70
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E66DD0
-  void CopyFrom(const WordFilters& from);
-  void MergeFrom(const WordFilters& from);
+  void CopyFrom(const WordFilters& from);   // 0x0000000144E66ED0
+  void MergeFrom(const WordFilters& from);   // 0x0000000144E66F20
   void Clear();   // 0x0000000144E67040
   bool IsInitialized() const;   // 0x0000000144E67090
 

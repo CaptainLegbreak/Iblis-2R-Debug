@@ -62,18 +62,18 @@ class Skill : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const Skill& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C43080
+  static const Skill& default_instance();   // 0x0000000143C430A0
 
-  void Swap(Skill* other);
+  void Swap(Skill* other);   // 0x0000000143C430D0
 
   // implements Message ----------------------------------------------
 
   Skill* New() const;   // 0x0000000143C431C0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C43210
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C43270
-  void CopyFrom(const Skill& from);
-  void MergeFrom(const Skill& from);
+  void CopyFrom(const Skill& from);   // 0x0000000143C43370
+  void MergeFrom(const Skill& from);   // 0x0000000143C433C0
   void Clear();   // 0x0000000143C43570
   bool IsInitialized() const;   // 0x0000000143C43610
 
@@ -166,18 +166,18 @@ class SkillState : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SkillState& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C43DB0
+  static const SkillState& default_instance();   // 0x0000000143C43DD0
 
-  void Swap(SkillState* other);
+  void Swap(SkillState* other);   // 0x0000000143C43E00
 
   // implements Message ----------------------------------------------
 
   SkillState* New() const;   // 0x0000000143C43EF0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C43F40
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C43FA0
-  void CopyFrom(const SkillState& from);
-  void MergeFrom(const SkillState& from);
+  void CopyFrom(const SkillState& from);   // 0x0000000143C440A0
+  void MergeFrom(const SkillState& from);   // 0x0000000143C440F0
   void Clear();   // 0x0000000143C44290
   bool IsInitialized() const;   // 0x0000000143C44320
 

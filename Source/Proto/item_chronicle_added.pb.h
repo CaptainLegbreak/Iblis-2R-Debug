@@ -64,18 +64,18 @@ class ItemChronicleAdded : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ItemChronicleAdded& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C0C5F0
+  static const ItemChronicleAdded& default_instance();   // 0x0000000143C0C610
 
-  void Swap(ItemChronicleAdded* other);
+  void Swap(ItemChronicleAdded* other);   // 0x0000000143C0C640
 
   // implements Message ----------------------------------------------
 
   ItemChronicleAdded* New() const;   // 0x0000000143C0C740
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C0C790
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C0C7F0
-  void CopyFrom(const ItemChronicleAdded& from);
-  void MergeFrom(const ItemChronicleAdded& from);
+  void CopyFrom(const ItemChronicleAdded& from);   // 0x0000000143C0C8F0
+  void MergeFrom(const ItemChronicleAdded& from);   // 0x0000000143C0C940
   void Clear();   // 0x0000000143C0CB40
   bool IsInitialized() const;   // 0x0000000143C0CC30
 

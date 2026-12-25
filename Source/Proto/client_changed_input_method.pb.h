@@ -65,18 +65,18 @@ class ChangedInputMethod_InputMethodUsage : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ChangedInputMethod_InputMethodUsage& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C1FE60
+  static const ChangedInputMethod_InputMethodUsage& default_instance();   // 0x0000000143C1FE80
 
-  void Swap(ChangedInputMethod_InputMethodUsage* other);
+  void Swap(ChangedInputMethod_InputMethodUsage* other);   // 0x0000000143C1FEB0
 
   // implements Message ----------------------------------------------
 
   ChangedInputMethod_InputMethodUsage* New() const;   // 0x0000000143C1FFC0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C20010
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C20070
-  void CopyFrom(const ChangedInputMethod_InputMethodUsage& from);
-  void MergeFrom(const ChangedInputMethod_InputMethodUsage& from);
+  void CopyFrom(const ChangedInputMethod_InputMethodUsage& from);   // 0x0000000143C20170
+  void MergeFrom(const ChangedInputMethod_InputMethodUsage& from);   // 0x0000000143C201C0
   void Clear();   // 0x0000000143C20390
   bool IsInitialized() const;   // 0x0000000143C20470
 
@@ -191,18 +191,18 @@ class ChangedInputMethod : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ChangedInputMethod& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C20E60
+  static const ChangedInputMethod& default_instance();   // 0x0000000143C20E80
 
-  void Swap(ChangedInputMethod* other);
+  void Swap(ChangedInputMethod* other);   // 0x0000000143C20EB0
 
   // implements Message ----------------------------------------------
 
   ChangedInputMethod* New() const;   // 0x0000000143C20FA0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C20FF0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C21050
-  void CopyFrom(const ChangedInputMethod& from);
-  void MergeFrom(const ChangedInputMethod& from);
+  void CopyFrom(const ChangedInputMethod& from);   // 0x0000000143C21150
+  void MergeFrom(const ChangedInputMethod& from);   // 0x0000000143C211A0
   void Clear();   // 0x0000000143C21390
   bool IsInitialized() const;   // 0x0000000143C21470
 

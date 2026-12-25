@@ -62,18 +62,18 @@ class GameAccountHandle : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GameAccountHandle& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E52070
+  static const GameAccountHandle& default_instance();   // 0x0000000144E52090
 
-  void Swap(GameAccountHandle* other);
+  void Swap(GameAccountHandle* other);   // 0x0000000144E520C0
 
   // implements Message ----------------------------------------------
 
   GameAccountHandle* New() const;   // 0x0000000144E521B0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E52200
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E52260
-  void CopyFrom(const GameAccountHandle& from);
-  void MergeFrom(const GameAccountHandle& from);
+  void CopyFrom(const GameAccountHandle& from);   // 0x0000000144E52360
+  void MergeFrom(const GameAccountHandle& from);   // 0x0000000144E523B0
   void Clear();   // 0x0000000144E52560
   bool IsInitialized() const;   // 0x0000000144E525E0
 

@@ -69,18 +69,18 @@ class ChannelStateChangedNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ChannelStateChangedNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E1F080
+  static const ChannelStateChangedNotification& default_instance();   // 0x0000000144E1F0A0
 
-  void Swap(ChannelStateChangedNotification* other);
+  void Swap(ChannelStateChangedNotification* other);   // 0x0000000144E1F0D0
 
   // implements Message ----------------------------------------------
 
   ChannelStateChangedNotification* New() const;   // 0x0000000144E1F1C0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E1F210
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E1F270
-  void CopyFrom(const ChannelStateChangedNotification& from);
-  void MergeFrom(const ChannelStateChangedNotification& from);
+  void CopyFrom(const ChannelStateChangedNotification& from);   // 0x0000000144E1F370
+  void MergeFrom(const ChannelStateChangedNotification& from);   // 0x0000000144E1F3C0
   void Clear();   // 0x0000000144E1F5B0
   bool IsInitialized() const;   // 0x0000000144E1F690
 
@@ -174,18 +174,18 @@ class MemberAddedNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const MemberAddedNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E1FF10
+  static const MemberAddedNotification& default_instance();   // 0x0000000144E1FF30
 
-  void Swap(MemberAddedNotification* other);
+  void Swap(MemberAddedNotification* other);   // 0x0000000144E1FF60
 
   // implements Message ----------------------------------------------
 
   MemberAddedNotification* New() const;   // 0x0000000144E20050
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E200A0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E20100
-  void CopyFrom(const MemberAddedNotification& from);
-  void MergeFrom(const MemberAddedNotification& from);
+  void CopyFrom(const MemberAddedNotification& from);   // 0x0000000144E20200
+  void MergeFrom(const MemberAddedNotification& from);   // 0x0000000144E20250
   void Clear();   // 0x0000000144E20420
   bool IsInitialized() const;   // 0x0000000144E204E0
 
@@ -280,18 +280,18 @@ class MemberRemovedNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const MemberRemovedNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E20DD0
+  static const MemberRemovedNotification& default_instance();   // 0x0000000144E20DF0
 
-  void Swap(MemberRemovedNotification* other);
+  void Swap(MemberRemovedNotification* other);   // 0x0000000144E20E20
 
   // implements Message ----------------------------------------------
 
   MemberRemovedNotification* New() const;   // 0x0000000144E20F50
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E20FA0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E21000
-  void CopyFrom(const MemberRemovedNotification& from);
-  void MergeFrom(const MemberRemovedNotification& from);
+  void CopyFrom(const MemberRemovedNotification& from);   // 0x0000000144E21100
+  void MergeFrom(const MemberRemovedNotification& from);   // 0x0000000144E21150
   void Clear();   // 0x0000000144E21380
   bool IsInitialized() const;   // 0x0000000144E21460
 
@@ -409,18 +409,18 @@ class MemberStateChangedNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const MemberStateChangedNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E21FD0
+  static const MemberStateChangedNotification& default_instance();   // 0x0000000144E21FF0
 
-  void Swap(MemberStateChangedNotification* other);
+  void Swap(MemberStateChangedNotification* other);   // 0x0000000144E22020
 
   // implements Message ----------------------------------------------
 
   MemberStateChangedNotification* New() const;   // 0x0000000144E22110
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E22160
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E221C0
-  void CopyFrom(const MemberStateChangedNotification& from);
-  void MergeFrom(const MemberStateChangedNotification& from);
+  void CopyFrom(const MemberStateChangedNotification& from);   // 0x0000000144E222C0
+  void MergeFrom(const MemberStateChangedNotification& from);   // 0x0000000144E22310
   void Clear();   // 0x0000000144E224E0
   bool IsInitialized() const;   // 0x0000000144E225A0
 
@@ -515,18 +515,18 @@ class MemberRoleChangedNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const MemberRoleChangedNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E22E60
+  static const MemberRoleChangedNotification& default_instance();   // 0x0000000144E22E80
 
-  void Swap(MemberRoleChangedNotification* other);
+  void Swap(MemberRoleChangedNotification* other);   // 0x0000000144E22EB0
 
   // implements Message ----------------------------------------------
 
   MemberRoleChangedNotification* New() const;   // 0x0000000144E22FA0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E22FF0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E23050
-  void CopyFrom(const MemberRoleChangedNotification& from);
-  void MergeFrom(const MemberRoleChangedNotification& from);
+  void CopyFrom(const MemberRoleChangedNotification& from);   // 0x0000000144E23150
+  void MergeFrom(const MemberRoleChangedNotification& from);   // 0x0000000144E231A0
   void Clear();   // 0x0000000144E23370
   bool IsInitialized() const;   // 0x0000000144E23430
 

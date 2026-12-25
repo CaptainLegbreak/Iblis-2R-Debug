@@ -61,18 +61,18 @@ class AccessibilitySettings : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const AccessibilitySettings& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C28300
+  static const AccessibilitySettings& default_instance();   // 0x0000000143C28320
 
-  void Swap(AccessibilitySettings* other);
+  void Swap(AccessibilitySettings* other);   // 0x0000000143C28350
 
   // implements Message ----------------------------------------------
 
   AccessibilitySettings* New() const;   // 0x0000000143C28470
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C284C0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C28520
-  void CopyFrom(const AccessibilitySettings& from);
-  void MergeFrom(const AccessibilitySettings& from);
+  void CopyFrom(const AccessibilitySettings& from);   // 0x0000000143C28620
+  void MergeFrom(const AccessibilitySettings& from);   // 0x0000000143C28670
   void Clear();   // 0x0000000143C28880
   bool IsInitialized() const;   // 0x0000000143C28920
 

@@ -64,18 +64,18 @@ class SettingsUpdated_SettingOption : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SettingsUpdated_SettingOption& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143BD5F90
+  static const SettingsUpdated_SettingOption& default_instance();   // 0x0000000143BD5FB0
 
-  void Swap(SettingsUpdated_SettingOption* other);
+  void Swap(SettingsUpdated_SettingOption* other);   // 0x0000000143BD5FE0
 
   // implements Message ----------------------------------------------
 
   SettingsUpdated_SettingOption* New() const;   // 0x0000000143BD60E0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BD6130
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BD6190
-  void CopyFrom(const SettingsUpdated_SettingOption& from);
-  void MergeFrom(const SettingsUpdated_SettingOption& from);
+  void CopyFrom(const SettingsUpdated_SettingOption& from);   // 0x0000000143BD6290
+  void MergeFrom(const SettingsUpdated_SettingOption& from);   // 0x0000000143BD62E0
   void Clear();   // 0x0000000143BD64C0
   bool IsInitialized() const;   // 0x0000000143BD65C0
 
@@ -188,18 +188,18 @@ class SettingsUpdated : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SettingsUpdated& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143BD6F40
+  static const SettingsUpdated& default_instance();   // 0x0000000143BD6F60
 
-  void Swap(SettingsUpdated* other);
+  void Swap(SettingsUpdated* other);   // 0x0000000143BD6F90
 
   // implements Message ----------------------------------------------
 
   SettingsUpdated* New() const;   // 0x0000000143BD7060
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BD70B0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BD7110
-  void CopyFrom(const SettingsUpdated& from);
-  void MergeFrom(const SettingsUpdated& from);
+  void CopyFrom(const SettingsUpdated& from);   // 0x0000000143BD7210
+  void MergeFrom(const SettingsUpdated& from);   // 0x0000000143BD7260
   void Clear();   // 0x0000000143BD7400
   bool IsInitialized() const;   // 0x0000000143BD74B0
 

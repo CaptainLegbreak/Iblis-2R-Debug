@@ -63,18 +63,18 @@ class D2RServiceDisconnect : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const D2RServiceDisconnect& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143BDEE90
+  static const D2RServiceDisconnect& default_instance();   // 0x0000000143BDEEB0
 
-  void Swap(D2RServiceDisconnect* other);
+  void Swap(D2RServiceDisconnect* other);   // 0x0000000143BDEEE0
 
   // implements Message ----------------------------------------------
 
   D2RServiceDisconnect* New() const;   // 0x0000000143BDEFD0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BDF020
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BDF080
-  void CopyFrom(const D2RServiceDisconnect& from);
-  void MergeFrom(const D2RServiceDisconnect& from);
+  void CopyFrom(const D2RServiceDisconnect& from);   // 0x0000000143BDF180
+  void MergeFrom(const D2RServiceDisconnect& from);   // 0x0000000143BDF1D0
   void Clear();   // 0x0000000143BDF390
   bool IsInitialized() const;   // 0x0000000143BDF450
 

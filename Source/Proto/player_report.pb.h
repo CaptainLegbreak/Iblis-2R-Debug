@@ -64,18 +64,18 @@ class PlayerReport : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const PlayerReport& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C23C20
+  static const PlayerReport& default_instance();   // 0x0000000143C23C40
 
-  void Swap(PlayerReport* other);
+  void Swap(PlayerReport* other);   // 0x0000000143C23C70
 
   // implements Message ----------------------------------------------
 
   PlayerReport* New() const;   // 0x0000000143C23D70
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C23DC0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C23E20
-  void CopyFrom(const PlayerReport& from);
-  void MergeFrom(const PlayerReport& from);
+  void CopyFrom(const PlayerReport& from);   // 0x0000000143C23F20
+  void MergeFrom(const PlayerReport& from);   // 0x0000000143C23F70
   void Clear();   // 0x0000000143C24170
   bool IsInitialized() const;   // 0x0000000143C24280
 

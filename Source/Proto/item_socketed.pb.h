@@ -65,18 +65,18 @@ class ItemSocketed : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ItemSocketed& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000145824750
+  static const ItemSocketed& default_instance();   // 0x0000000145824770
 
-  void Swap(ItemSocketed* other);
+  void Swap(ItemSocketed* other);   // 0x00000001458247A0
 
   // implements Message ----------------------------------------------
 
   ItemSocketed* New() const;   // 0x0000000145824890
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001458248E0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145824940
-  void CopyFrom(const ItemSocketed& from);
-  void MergeFrom(const ItemSocketed& from);
+  void CopyFrom(const ItemSocketed& from);   // 0x0000000145824A40
+  void MergeFrom(const ItemSocketed& from);   // 0x0000000145824A90
   void Clear();   // 0x0000000145824C80
   bool IsInitialized() const;   // 0x0000000145824D60
 

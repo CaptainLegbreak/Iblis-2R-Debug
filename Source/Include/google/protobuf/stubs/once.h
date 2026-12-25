@@ -119,7 +119,7 @@ typedef internal::AtomicWord ProtobufOnceType;
 #define GOOGLE_PROTOBUF_ONCE_INIT ::google::protobuf::ONCE_STATE_UNINITIALIZED
 
 LIBPROTOBUF_EXPORT
-void GoogleOnceInitImpl(ProtobufOnceType* once, Closure* closure);
+void GoogleOnceInitImpl(ProtobufOnceType* once, Closure* closure);   // 0x0000000143BC7110
 
 inline void GoogleOnceInit(ProtobufOnceType* once, void (*init_func)()) {
   if (internal::Acquire_Load(once) != ONCE_STATE_DONE) {

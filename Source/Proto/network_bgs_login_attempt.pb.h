@@ -63,18 +63,18 @@ class BGSLoginAttempt : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const BGSLoginAttempt& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143BDAEF0
+  static const BGSLoginAttempt& default_instance();   // 0x0000000143BDAF10
 
-  void Swap(BGSLoginAttempt* other);
+  void Swap(BGSLoginAttempt* other);   // 0x0000000143BDAF40
 
   // implements Message ----------------------------------------------
 
   BGSLoginAttempt* New() const;   // 0x0000000143BDB040
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BDB090
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BDB0F0
-  void CopyFrom(const BGSLoginAttempt& from);
-  void MergeFrom(const BGSLoginAttempt& from);
+  void CopyFrom(const BGSLoginAttempt& from);   // 0x0000000143BDB1F0
+  void MergeFrom(const BGSLoginAttempt& from);   // 0x0000000143BDB240
   void Clear();   // 0x0000000143BDB430
   bool IsInitialized() const;   // 0x0000000143BDB4F0
 

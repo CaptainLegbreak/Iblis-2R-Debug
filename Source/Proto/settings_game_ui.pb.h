@@ -61,18 +61,18 @@ class UISettings : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const UISettings& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C3BB50
+  static const UISettings& default_instance();   // 0x0000000143C3BB70
 
-  void Swap(UISettings* other);
+  void Swap(UISettings* other);   // 0x0000000143C3BBA0
 
   // implements Message ----------------------------------------------
 
   UISettings* New() const;   // 0x0000000143C3BCA0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C3BCF0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C3BD50
-  void CopyFrom(const UISettings& from);
-  void MergeFrom(const UISettings& from);
+  void CopyFrom(const UISettings& from);   // 0x0000000143C3BE50
+  void MergeFrom(const UISettings& from);   // 0x0000000143C3BEA0
   void Clear();   // 0x0000000143C3C080
   bool IsInitialized() const;   // 0x0000000143C3C100
 

@@ -68,18 +68,18 @@ class LevelLandmarkReached : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const LevelLandmarkReached& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x000000014582C160
+  static const LevelLandmarkReached& default_instance();   // 0x000000014582C180
 
-  void Swap(LevelLandmarkReached* other);
+  void Swap(LevelLandmarkReached* other);   // 0x000000014582C1B0
 
   // implements Message ----------------------------------------------
 
   LevelLandmarkReached* New() const;   // 0x000000014582C2F0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x000000014582C340
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014582C3A0
-  void CopyFrom(const LevelLandmarkReached& from);
-  void MergeFrom(const LevelLandmarkReached& from);
+  void CopyFrom(const LevelLandmarkReached& from);   // 0x000000014582C4A0
+  void MergeFrom(const LevelLandmarkReached& from);   // 0x000000014582C4F0
   void Clear();   // 0x000000014582C7B0
   bool IsInitialized() const;   // 0x000000014582C900
 

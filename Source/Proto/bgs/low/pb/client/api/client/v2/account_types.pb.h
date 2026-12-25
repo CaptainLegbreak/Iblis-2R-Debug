@@ -63,18 +63,18 @@ class Identity : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const Identity& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144EC71A0
+  static const Identity& default_instance();   // 0x0000000144EC71C0
 
-  void Swap(Identity* other);
+  void Swap(Identity* other);   // 0x0000000144EC71F0
 
   // implements Message ----------------------------------------------
 
   Identity* New() const;   // 0x0000000144EC72C0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EC7310
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EC7370
-  void CopyFrom(const Identity& from);
-  void MergeFrom(const Identity& from);
+  void CopyFrom(const Identity& from);   // 0x0000000144EC7470
+  void MergeFrom(const Identity& from);   // 0x0000000144EC74C0
   void Clear();   // 0x0000000144EC7650
   bool IsInitialized() const;   // 0x0000000144EC76E0
 

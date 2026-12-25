@@ -65,18 +65,18 @@ class CharacterDeleted : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const CharacterDeleted& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C1BAF0
+  static const CharacterDeleted& default_instance();   // 0x0000000143C1BB10
 
-  void Swap(CharacterDeleted* other);
+  void Swap(CharacterDeleted* other);   // 0x0000000143C1BB40
 
   // implements Message ----------------------------------------------
 
   CharacterDeleted* New() const;   // 0x0000000143C1BC60
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C1BCB0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C1BD10
-  void CopyFrom(const CharacterDeleted& from);
-  void MergeFrom(const CharacterDeleted& from);
+  void CopyFrom(const CharacterDeleted& from);   // 0x0000000143C1BE10
+  void MergeFrom(const CharacterDeleted& from);   // 0x0000000143C1BE60
   void Clear();   // 0x0000000143C1C0B0
   bool IsInitialized() const;   // 0x0000000143C1C1D0
 

@@ -67,18 +67,18 @@ class PerformanceDecreaseUpdate : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const PerformanceDecreaseUpdate& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x000000014583EC10
+  static const PerformanceDecreaseUpdate& default_instance();   // 0x000000014583EC30
 
-  void Swap(PerformanceDecreaseUpdate* other);
+  void Swap(PerformanceDecreaseUpdate* other);   // 0x000000014583EC60
 
   // implements Message ----------------------------------------------
 
   PerformanceDecreaseUpdate* New() const;   // 0x000000014583EFC0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x000000014583F010
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014583F070
-  void CopyFrom(const PerformanceDecreaseUpdate& from);
-  void MergeFrom(const PerformanceDecreaseUpdate& from);
+  void CopyFrom(const PerformanceDecreaseUpdate& from);   // 0x000000014583F170
+  void MergeFrom(const PerformanceDecreaseUpdate& from);   // 0x000000014583F1C0
   void Clear();   // 0x000000014583F8B0
   bool IsInitialized() const;   // 0x000000014583FB10
 

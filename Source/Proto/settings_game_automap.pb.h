@@ -61,18 +61,18 @@ class AutoMapSettings : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const AutoMapSettings& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C2E930
+  static const AutoMapSettings& default_instance();   // 0x0000000143C2E950
 
-  void Swap(AutoMapSettings* other);
+  void Swap(AutoMapSettings* other);   // 0x0000000143C2E980
 
   // implements Message ----------------------------------------------
 
   AutoMapSettings* New() const;   // 0x0000000143C2EAD0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C2EB20
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C2EB80
-  void CopyFrom(const AutoMapSettings& from);
-  void MergeFrom(const AutoMapSettings& from);
+  void CopyFrom(const AutoMapSettings& from);   // 0x0000000143C2EC80
+  void MergeFrom(const AutoMapSettings& from);   // 0x0000000143C2ECD0
   void Clear();   // 0x0000000143C2EF40
   bool IsInitialized() const;   // 0x0000000143C2EFE0
 

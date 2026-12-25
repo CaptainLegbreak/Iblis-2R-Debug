@@ -69,18 +69,18 @@ class BossKilled_BossDetails : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const BossKilled_BossDetails& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C0E660
+  static const BossKilled_BossDetails& default_instance();   // 0x0000000143C0E680
 
-  void Swap(BossKilled_BossDetails* other);
+  void Swap(BossKilled_BossDetails* other);   // 0x0000000143C0E6B0
 
   // implements Message ----------------------------------------------
 
   BossKilled_BossDetails* New() const;   // 0x0000000143C0E780
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C0E7D0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C0E830
-  void CopyFrom(const BossKilled_BossDetails& from);
-  void MergeFrom(const BossKilled_BossDetails& from);
+  void CopyFrom(const BossKilled_BossDetails& from);   // 0x0000000143C0E930
+  void MergeFrom(const BossKilled_BossDetails& from);   // 0x0000000143C0E980
   void Clear();   // 0x0000000143C0EAF0
   bool IsInitialized() const;   // 0x0000000143C0EB90
 
@@ -163,18 +163,18 @@ class BossKilled : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const BossKilled& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C0F230
+  static const BossKilled& default_instance();   // 0x0000000143C0F250
 
-  void Swap(BossKilled* other);
+  void Swap(BossKilled* other);   // 0x0000000143C0F280
 
   // implements Message ----------------------------------------------
 
   BossKilled* New() const;   // 0x0000000143C0F3E0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C0F430
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C0F490
-  void CopyFrom(const BossKilled& from);
-  void MergeFrom(const BossKilled& from);
+  void CopyFrom(const BossKilled& from);   // 0x0000000143C0F590
+  void MergeFrom(const BossKilled& from);   // 0x0000000143C0F5E0
   void Clear();   // 0x0000000143C0F8F0
   bool IsInitialized() const;   // 0x0000000143C0FA60
 

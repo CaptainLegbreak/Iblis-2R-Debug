@@ -65,18 +65,18 @@ class SubscribeRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SubscribeRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DA5210
+  static const SubscribeRequest& default_instance();   // 0x0000000144DA5230
 
-  void Swap(SubscribeRequest* other);
+  void Swap(SubscribeRequest* other);   // 0x0000000144DA5260
 
   // implements Message ----------------------------------------------
 
   SubscribeRequest* New() const;   // 0x0000000144DA5310
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DA5360
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DA53C0
-  void CopyFrom(const SubscribeRequest& from);
-  void MergeFrom(const SubscribeRequest& from);
+  void CopyFrom(const SubscribeRequest& from);   // 0x0000000144DA54C0
+  void MergeFrom(const SubscribeRequest& from);   // 0x0000000144DA5510
   void Clear();   // 0x0000000144DA5670
   bool IsInitialized() const;   // 0x0000000144DA56E0
 
@@ -146,18 +146,18 @@ class UnsubscribeRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const UnsubscribeRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DA5C70
+  static const UnsubscribeRequest& default_instance();   // 0x0000000144DA5C90
 
-  void Swap(UnsubscribeRequest* other);
+  void Swap(UnsubscribeRequest* other);   // 0x0000000144DA5CC0
 
   // implements Message ----------------------------------------------
 
   UnsubscribeRequest* New() const;   // 0x0000000144DA5D70
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DA5DC0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DA5E20
-  void CopyFrom(const UnsubscribeRequest& from);
-  void MergeFrom(const UnsubscribeRequest& from);
+  void CopyFrom(const UnsubscribeRequest& from);   // 0x0000000144DA5F20
+  void MergeFrom(const UnsubscribeRequest& from);   // 0x0000000144DA5F70
   void Clear();   // 0x0000000144DA60D0
   bool IsInitialized() const;   // 0x0000000144DA6140
 
@@ -227,18 +227,18 @@ class PublishRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const PublishRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144DA66D0
+  static const PublishRequest& default_instance();   // 0x0000000144DA66F0
 
-  void Swap(PublishRequest* other);
+  void Swap(PublishRequest* other);   // 0x0000000144DA6720
 
   // implements Message ----------------------------------------------
 
   PublishRequest* New() const;   // 0x0000000144DA67F0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144DA6840
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144DA68A0
-  void CopyFrom(const PublishRequest& from);
-  void MergeFrom(const PublishRequest& from);
+  void CopyFrom(const PublishRequest& from);   // 0x0000000144DA69A0
+  void MergeFrom(const PublishRequest& from);   // 0x0000000144DA69F0
   void Clear();   // 0x0000000144DA6B90
   bool IsInitialized() const;   // 0x0000000144DA6C40
 

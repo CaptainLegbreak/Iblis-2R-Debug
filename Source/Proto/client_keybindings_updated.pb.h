@@ -64,18 +64,18 @@ class KeybindingsUpdated_KeybindingCommand : public ::google::protobuf::Message 
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const KeybindingsUpdated_KeybindingCommand& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C08DC0
+  static const KeybindingsUpdated_KeybindingCommand& default_instance();   // 0x0000000143C08DE0
 
-  void Swap(KeybindingsUpdated_KeybindingCommand* other);
+  void Swap(KeybindingsUpdated_KeybindingCommand* other);   // 0x0000000143C08E10
 
   // implements Message ----------------------------------------------
 
   KeybindingsUpdated_KeybindingCommand* New() const;   // 0x0000000143C08F10
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C08F60
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C08FC0
-  void CopyFrom(const KeybindingsUpdated_KeybindingCommand& from);
-  void MergeFrom(const KeybindingsUpdated_KeybindingCommand& from);
+  void CopyFrom(const KeybindingsUpdated_KeybindingCommand& from);   // 0x0000000143C090C0
+  void MergeFrom(const KeybindingsUpdated_KeybindingCommand& from);   // 0x0000000143C09110
   void Clear();   // 0x0000000143C092F0
   bool IsInitialized() const;   // 0x0000000143C093F0
 
@@ -183,18 +183,18 @@ class KeybindingsUpdated : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const KeybindingsUpdated& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C09D30
+  static const KeybindingsUpdated& default_instance();   // 0x0000000143C09D50
 
-  void Swap(KeybindingsUpdated* other);
+  void Swap(KeybindingsUpdated* other);   // 0x0000000143C09D80
 
   // implements Message ----------------------------------------------
 
   KeybindingsUpdated* New() const;   // 0x0000000143C09E60
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C09EB0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C09F10
-  void CopyFrom(const KeybindingsUpdated& from);
-  void MergeFrom(const KeybindingsUpdated& from);
+  void CopyFrom(const KeybindingsUpdated& from);   // 0x0000000143C0A010
+  void MergeFrom(const KeybindingsUpdated& from);   // 0x0000000143C0A060
   void Clear();   // 0x0000000143C0A1E0
   bool IsInitialized() const;   // 0x0000000143C0A260
 

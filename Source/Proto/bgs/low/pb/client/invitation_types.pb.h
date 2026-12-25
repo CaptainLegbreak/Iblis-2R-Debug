@@ -107,18 +107,18 @@ class Invitation : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const Invitation& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144EB8D80
+  static const Invitation& default_instance();   // 0x0000000144EB8DA0
 
-  void Swap(Invitation* other);
+  void Swap(Invitation* other);   // 0x0000000144EB8DD0
 
   // implements Message ----------------------------------------------
 
   Invitation* New() const;   // 0x0000000144EB8F60
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EB8FB0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EB9010
-  void CopyFrom(const Invitation& from);
-  void MergeFrom(const Invitation& from);
+  void CopyFrom(const Invitation& from);   // 0x0000000144EB9110
+  void MergeFrom(const Invitation& from);   // 0x0000000144EB9160
   void Clear();   // 0x0000000144EB9450
   bool IsInitialized() const;   // 0x0000000144EB95F0
 
@@ -278,18 +278,18 @@ class InvitationParams : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const InvitationParams& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144EBA6C0
+  static const InvitationParams& default_instance();   // 0x0000000144EBA6E0
 
-  void Swap(InvitationParams* other);
+  void Swap(InvitationParams* other);   // 0x0000000144EBA710
 
   // implements Message ----------------------------------------------
 
   InvitationParams* New() const;   // 0x0000000144EBA800
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EBA850
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EBA8B0
-  void CopyFrom(const InvitationParams& from);
-  void MergeFrom(const InvitationParams& from);
+  void CopyFrom(const InvitationParams& from);   // 0x0000000144EBA9B0
+  void MergeFrom(const InvitationParams& from);   // 0x0000000144EBAA00
   void Clear();   // 0x0000000144EBABA0
   bool IsInitialized() const;   // 0x0000000144EBAC50
 

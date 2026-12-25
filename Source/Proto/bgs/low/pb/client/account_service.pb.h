@@ -92,18 +92,18 @@ class ResolveAccountRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ResolveAccountRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CF98B0
+  static const ResolveAccountRequest& default_instance();   // 0x0000000144CF98D0
 
-  void Swap(ResolveAccountRequest* other);
+  void Swap(ResolveAccountRequest* other);   // 0x0000000144CF9900
 
   // implements Message ----------------------------------------------
 
   ResolveAccountRequest* New() const;   // 0x0000000144CF99D0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CF9A20
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CF9A80
-  void CopyFrom(const ResolveAccountRequest& from);
-  void MergeFrom(const ResolveAccountRequest& from);
+  void CopyFrom(const ResolveAccountRequest& from);   // 0x0000000144CF9B80
+  void MergeFrom(const ResolveAccountRequest& from);   // 0x0000000144CF9BD0
   void Clear();   // 0x0000000144CF9D60
   bool IsInitialized() const;   // 0x0000000144CF9DF0
 
@@ -183,18 +183,18 @@ class ResolveAccountResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ResolveAccountResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CFA470
+  static const ResolveAccountResponse& default_instance();   // 0x0000000144CFA490
 
-  void Swap(ResolveAccountResponse* other);
+  void Swap(ResolveAccountResponse* other);   // 0x0000000144CFA4C0
 
   // implements Message ----------------------------------------------
 
   ResolveAccountResponse* New() const;   // 0x0000000144CFA570
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CFA5C0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CFA620
-  void CopyFrom(const ResolveAccountResponse& from);
-  void MergeFrom(const ResolveAccountResponse& from);
+  void CopyFrom(const ResolveAccountResponse& from);   // 0x0000000144CFA720
+  void MergeFrom(const ResolveAccountResponse& from);   // 0x0000000144CFA770
   void Clear();   // 0x0000000144CFA8D0
   bool IsInitialized() const;   // 0x0000000144CFA940
 
@@ -264,18 +264,18 @@ class GameAccountFlagUpdateRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GameAccountFlagUpdateRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CFAED0
+  static const GameAccountFlagUpdateRequest& default_instance();   // 0x0000000144CFAEF0
 
-  void Swap(GameAccountFlagUpdateRequest* other);
+  void Swap(GameAccountFlagUpdateRequest* other);   // 0x0000000144CFAF20
 
   // implements Message ----------------------------------------------
 
   GameAccountFlagUpdateRequest* New() const;   // 0x0000000144CFB010
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CFB060
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CFB0C0
-  void CopyFrom(const GameAccountFlagUpdateRequest& from);
-  void MergeFrom(const GameAccountFlagUpdateRequest& from);
+  void CopyFrom(const GameAccountFlagUpdateRequest& from);   // 0x0000000144CFB1C0
+  void MergeFrom(const GameAccountFlagUpdateRequest& from);   // 0x0000000144CFB210
   void Clear();   // 0x0000000144CFB3D0
   bool IsInitialized() const;   // 0x0000000144CFB490
 
@@ -365,18 +365,18 @@ class SubscriptionUpdateRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SubscriptionUpdateRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CFBC40
+  static const SubscriptionUpdateRequest& default_instance();   // 0x0000000144CFBC60
 
-  void Swap(SubscriptionUpdateRequest* other);
+  void Swap(SubscriptionUpdateRequest* other);   // 0x0000000144CFBC90
 
   // implements Message ----------------------------------------------
 
   SubscriptionUpdateRequest* New() const;   // 0x0000000144CFBD50
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CFBDA0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CFBE00
-  void CopyFrom(const SubscriptionUpdateRequest& from);
-  void MergeFrom(const SubscriptionUpdateRequest& from);
+  void CopyFrom(const SubscriptionUpdateRequest& from);   // 0x0000000144CFBF00
+  void MergeFrom(const SubscriptionUpdateRequest& from);   // 0x0000000144CFBF50
   void Clear();   // 0x0000000144CFC070
   bool IsInitialized() const;   // 0x0000000144CFC0C0
 
@@ -447,18 +447,18 @@ class SubscriptionUpdateResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SubscriptionUpdateResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CFC640
+  static const SubscriptionUpdateResponse& default_instance();   // 0x0000000144CFC660
 
-  void Swap(SubscriptionUpdateResponse* other);
+  void Swap(SubscriptionUpdateResponse* other);   // 0x0000000144CFC690
 
   // implements Message ----------------------------------------------
 
   SubscriptionUpdateResponse* New() const;   // 0x0000000144CFC750
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CFC7A0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CFC800
-  void CopyFrom(const SubscriptionUpdateResponse& from);
-  void MergeFrom(const SubscriptionUpdateResponse& from);
+  void CopyFrom(const SubscriptionUpdateResponse& from);   // 0x0000000144CFC900
+  void MergeFrom(const SubscriptionUpdateResponse& from);   // 0x0000000144CFC950
   void Clear();   // 0x0000000144CFCA70
   bool IsInitialized() const;   // 0x0000000144CFCAC0
 
@@ -529,18 +529,18 @@ class GetAccountStateRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetAccountStateRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CFD010
+  static const GetAccountStateRequest& default_instance();   // 0x0000000144CFD030
 
-  void Swap(GetAccountStateRequest* other);
+  void Swap(GetAccountStateRequest* other);   // 0x0000000144CFD060
 
   // implements Message ----------------------------------------------
 
   GetAccountStateRequest* New() const;   // 0x0000000144CFD180
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CFD1D0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CFD230
-  void CopyFrom(const GetAccountStateRequest& from);
-  void MergeFrom(const GetAccountStateRequest& from);
+  void CopyFrom(const GetAccountStateRequest& from);   // 0x0000000144CFD330
+  void MergeFrom(const GetAccountStateRequest& from);   // 0x0000000144CFD380
   void Clear();   // 0x0000000144CFD5D0
   bool IsInitialized() const;   // 0x0000000144CFD6F0
 
@@ -654,18 +654,18 @@ class GetAccountStateResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetAccountStateResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CFE130
+  static const GetAccountStateResponse& default_instance();   // 0x0000000144CFE150
 
-  void Swap(GetAccountStateResponse* other);
+  void Swap(GetAccountStateResponse* other);   // 0x0000000144CFE180
 
   // implements Message ----------------------------------------------
 
   GetAccountStateResponse* New() const;   // 0x0000000144CFE250
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CFE2A0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CFE300
-  void CopyFrom(const GetAccountStateResponse& from);
-  void MergeFrom(const GetAccountStateResponse& from);
+  void CopyFrom(const GetAccountStateResponse& from);   // 0x0000000144CFE400
+  void MergeFrom(const GetAccountStateResponse& from);   // 0x0000000144CFE450
   void Clear();   // 0x0000000144CFE5F0
   bool IsInitialized() const;   // 0x0000000144CFE6A0
 
@@ -747,18 +747,18 @@ class GetSignedAccountStateRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetSignedAccountStateRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CFED70
+  static const GetSignedAccountStateRequest& default_instance();   // 0x0000000144CFED90
 
-  void Swap(GetSignedAccountStateRequest* other);
+  void Swap(GetSignedAccountStateRequest* other);   // 0x0000000144CFEDC0
 
   // implements Message ----------------------------------------------
 
   GetSignedAccountStateRequest* New() const;   // 0x0000000144CFEE70
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CFEEC0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CFEF20
-  void CopyFrom(const GetSignedAccountStateRequest& from);
-  void MergeFrom(const GetSignedAccountStateRequest& from);
+  void CopyFrom(const GetSignedAccountStateRequest& from);   // 0x0000000144CFF020
+  void MergeFrom(const GetSignedAccountStateRequest& from);   // 0x0000000144CFF070
   void Clear();   // 0x0000000144CFF1D0
   bool IsInitialized() const;   // 0x0000000144CFF240
 
@@ -828,18 +828,18 @@ class GetSignedAccountStateResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetSignedAccountStateResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CFF7D0
+  static const GetSignedAccountStateResponse& default_instance();   // 0x0000000144CFF7F0
 
-  void Swap(GetSignedAccountStateResponse* other);
+  void Swap(GetSignedAccountStateResponse* other);   // 0x0000000144CFF820
 
   // implements Message ----------------------------------------------
 
   GetSignedAccountStateResponse* New() const;   // 0x0000000144CFF8D0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CFF920
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CFF980
-  void CopyFrom(const GetSignedAccountStateResponse& from);
-  void MergeFrom(const GetSignedAccountStateResponse& from);
+  void CopyFrom(const GetSignedAccountStateResponse& from);   // 0x0000000144CFFA80
+  void MergeFrom(const GetSignedAccountStateResponse& from);   // 0x0000000144CFFAD0
   void Clear();   // 0x0000000144CFFC10
   bool IsInitialized() const;   // 0x0000000144CFFC80
 
@@ -912,18 +912,18 @@ class GetGameAccountStateRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetGameAccountStateRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D001E0
+  static const GetGameAccountStateRequest& default_instance();   // 0x0000000144D00200
 
-  void Swap(GetGameAccountStateRequest* other);
+  void Swap(GetGameAccountStateRequest* other);   // 0x0000000144D00230
 
   // implements Message ----------------------------------------------
 
   GetGameAccountStateRequest* New() const;   // 0x0000000144D00330
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D00380
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D003E0
-  void CopyFrom(const GetGameAccountStateRequest& from);
-  void MergeFrom(const GetGameAccountStateRequest& from);
+  void CopyFrom(const GetGameAccountStateRequest& from);   // 0x0000000144D004E0
+  void MergeFrom(const GetGameAccountStateRequest& from);   // 0x0000000144D00530
   void Clear();   // 0x0000000144D00770
   bool IsInitialized() const;   // 0x0000000144D00880
 
@@ -1029,18 +1029,18 @@ class GetGameAccountStateResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetGameAccountStateResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D01230
+  static const GetGameAccountStateResponse& default_instance();   // 0x0000000144D01250
 
-  void Swap(GetGameAccountStateResponse* other);
+  void Swap(GetGameAccountStateResponse* other);   // 0x0000000144D01280
 
   // implements Message ----------------------------------------------
 
   GetGameAccountStateResponse* New() const;   // 0x0000000144D01350
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D013A0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D01400
-  void CopyFrom(const GetGameAccountStateResponse& from);
-  void MergeFrom(const GetGameAccountStateResponse& from);
+  void CopyFrom(const GetGameAccountStateResponse& from);   // 0x0000000144D01500
+  void MergeFrom(const GetGameAccountStateResponse& from);   // 0x0000000144D01550
   void Clear();   // 0x0000000144D016F0
   bool IsInitialized() const;   // 0x0000000144D017A0
 
@@ -1122,18 +1122,18 @@ class GetLicensesRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetLicensesRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D01E70
+  static const GetLicensesRequest& default_instance();   // 0x0000000144D01E90
 
-  void Swap(GetLicensesRequest* other);
+  void Swap(GetLicensesRequest* other);   // 0x0000000144D01EC0
 
   // implements Message ----------------------------------------------
 
   GetLicensesRequest* New() const;   // 0x0000000144D02000
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D02050
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D020B0
-  void CopyFrom(const GetLicensesRequest& from);
-  void MergeFrom(const GetLicensesRequest& from);
+  void CopyFrom(const GetLicensesRequest& from);   // 0x0000000144D021B0
+  void MergeFrom(const GetLicensesRequest& from);   // 0x0000000144D02200
   void Clear();   // 0x0000000144D02450
   bool IsInitialized() const;   // 0x0000000144D02510
 
@@ -1253,18 +1253,18 @@ class GetLicensesResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetLicensesResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D02F90
+  static const GetLicensesResponse& default_instance();   // 0x0000000144D02FB0
 
-  void Swap(GetLicensesResponse* other);
+  void Swap(GetLicensesResponse* other);   // 0x0000000144D02FE0
 
   // implements Message ----------------------------------------------
 
   GetLicensesResponse* New() const;   // 0x0000000144D030A0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D030F0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D03150
-  void CopyFrom(const GetLicensesResponse& from);
-  void MergeFrom(const GetLicensesResponse& from);
+  void CopyFrom(const GetLicensesResponse& from);   // 0x0000000144D03250
+  void MergeFrom(const GetLicensesResponse& from);   // 0x0000000144D032A0
   void Clear();   // 0x0000000144D033C0
   bool IsInitialized() const;   // 0x0000000144D03410
 
@@ -1335,18 +1335,18 @@ class GetGameSessionInfoRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetGameSessionInfoRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D03960
+  static const GetGameSessionInfoRequest& default_instance();   // 0x0000000144D03980
 
-  void Swap(GetGameSessionInfoRequest* other);
+  void Swap(GetGameSessionInfoRequest* other);   // 0x0000000144D039B0
 
   // implements Message ----------------------------------------------
 
   GetGameSessionInfoRequest* New() const;   // 0x0000000144D03A60
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D03AB0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D03B10
-  void CopyFrom(const GetGameSessionInfoRequest& from);
-  void MergeFrom(const GetGameSessionInfoRequest& from);
+  void CopyFrom(const GetGameSessionInfoRequest& from);   // 0x0000000144D03C10
+  void MergeFrom(const GetGameSessionInfoRequest& from);   // 0x0000000144D03C60
   void Clear();   // 0x0000000144D03DC0
   bool IsInitialized() const;   // 0x0000000144D03E30
 
@@ -1416,18 +1416,18 @@ class GetGameSessionInfoResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetGameSessionInfoResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D043C0
+  static const GetGameSessionInfoResponse& default_instance();   // 0x0000000144D043E0
 
-  void Swap(GetGameSessionInfoResponse* other);
+  void Swap(GetGameSessionInfoResponse* other);   // 0x0000000144D04410
 
   // implements Message ----------------------------------------------
 
   GetGameSessionInfoResponse* New() const;   // 0x0000000144D044C0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D04510
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D04570
-  void CopyFrom(const GetGameSessionInfoResponse& from);
-  void MergeFrom(const GetGameSessionInfoResponse& from);
+  void CopyFrom(const GetGameSessionInfoResponse& from);   // 0x0000000144D04670
+  void MergeFrom(const GetGameSessionInfoResponse& from);   // 0x0000000144D046C0
   void Clear();   // 0x0000000144D04820
   bool IsInitialized() const;   // 0x0000000144D04890
 
@@ -1497,18 +1497,18 @@ class GetGameTimeRemainingInfoRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetGameTimeRemainingInfoRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D04E20
+  static const GetGameTimeRemainingInfoRequest& default_instance();   // 0x0000000144D04E40
 
-  void Swap(GetGameTimeRemainingInfoRequest* other);
+  void Swap(GetGameTimeRemainingInfoRequest* other);   // 0x0000000144D04E70
 
   // implements Message ----------------------------------------------
 
   GetGameTimeRemainingInfoRequest* New() const;   // 0x0000000144D04F60
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D04FB0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D05010
-  void CopyFrom(const GetGameTimeRemainingInfoRequest& from);
-  void MergeFrom(const GetGameTimeRemainingInfoRequest& from);
+  void CopyFrom(const GetGameTimeRemainingInfoRequest& from);   // 0x0000000144D05110
+  void MergeFrom(const GetGameTimeRemainingInfoRequest& from);   // 0x0000000144D05160
   void Clear();   // 0x0000000144D05330
   bool IsInitialized() const;   // 0x0000000144D05420
 
@@ -1605,18 +1605,18 @@ class GetGameTimeRemainingInfoResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetGameTimeRemainingInfoResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D05CC0
+  static const GetGameTimeRemainingInfoResponse& default_instance();   // 0x0000000144D05CE0
 
-  void Swap(GetGameTimeRemainingInfoResponse* other);
+  void Swap(GetGameTimeRemainingInfoResponse* other);   // 0x0000000144D05D10
 
   // implements Message ----------------------------------------------
 
   GetGameTimeRemainingInfoResponse* New() const;   // 0x0000000144D05DC0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D05E10
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D05E70
-  void CopyFrom(const GetGameTimeRemainingInfoResponse& from);
-  void MergeFrom(const GetGameTimeRemainingInfoResponse& from);
+  void CopyFrom(const GetGameTimeRemainingInfoResponse& from);   // 0x0000000144D05F70
+  void MergeFrom(const GetGameTimeRemainingInfoResponse& from);   // 0x0000000144D05FC0
   void Clear();   // 0x0000000144D06120
   bool IsInitialized() const;   // 0x0000000144D06190
 
@@ -1686,18 +1686,18 @@ class GetCAISInfoRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetCAISInfoRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D066D0
+  static const GetCAISInfoRequest& default_instance();   // 0x0000000144D066F0
 
-  void Swap(GetCAISInfoRequest* other);
+  void Swap(GetCAISInfoRequest* other);   // 0x0000000144D06720
 
   // implements Message ----------------------------------------------
 
   GetCAISInfoRequest* New() const;   // 0x0000000144D067D0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D06820
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D06880
-  void CopyFrom(const GetCAISInfoRequest& from);
-  void MergeFrom(const GetCAISInfoRequest& from);
+  void CopyFrom(const GetCAISInfoRequest& from);   // 0x0000000144D06980
+  void MergeFrom(const GetCAISInfoRequest& from);   // 0x0000000144D069D0
   void Clear();   // 0x0000000144D06B30
   bool IsInitialized() const;   // 0x0000000144D06BA0
 
@@ -1767,18 +1767,18 @@ class GetCAISInfoResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetCAISInfoResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D07130
+  static const GetCAISInfoResponse& default_instance();   // 0x0000000144D07150
 
-  void Swap(GetCAISInfoResponse* other);
+  void Swap(GetCAISInfoResponse* other);   // 0x0000000144D07180
 
   // implements Message ----------------------------------------------
 
   GetCAISInfoResponse* New() const;   // 0x0000000144D07230
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D07280
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D072E0
-  void CopyFrom(const GetCAISInfoResponse& from);
-  void MergeFrom(const GetCAISInfoResponse& from);
+  void CopyFrom(const GetCAISInfoResponse& from);   // 0x0000000144D073E0
+  void MergeFrom(const GetCAISInfoResponse& from);   // 0x0000000144D07430
   void Clear();   // 0x0000000144D07590
   bool IsInitialized() const;   // 0x0000000144D07600
 
@@ -1848,18 +1848,18 @@ class GetAuthorizedDataRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetAuthorizedDataRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D07B70
+  static const GetAuthorizedDataRequest& default_instance();   // 0x0000000144D07B90
 
-  void Swap(GetAuthorizedDataRequest* other);
+  void Swap(GetAuthorizedDataRequest* other);   // 0x0000000144D07BC0
 
   // implements Message ----------------------------------------------
 
   GetAuthorizedDataRequest* New() const;   // 0x0000000144D07CB0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D07D00
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D07D60
-  void CopyFrom(const GetAuthorizedDataRequest& from);
-  void MergeFrom(const GetAuthorizedDataRequest& from);
+  void CopyFrom(const GetAuthorizedDataRequest& from);   // 0x0000000144D07E60
+  void MergeFrom(const GetAuthorizedDataRequest& from);   // 0x0000000144D07EB0
   void Clear();   // 0x0000000144D08060
   bool IsInitialized() const;   // 0x0000000144D08100
 
@@ -1956,18 +1956,18 @@ class GetAuthorizedDataResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetAuthorizedDataResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D089A0
+  static const GetAuthorizedDataResponse& default_instance();   // 0x0000000144D089C0
 
-  void Swap(GetAuthorizedDataResponse* other);
+  void Swap(GetAuthorizedDataResponse* other);   // 0x0000000144D089F0
 
   // implements Message ----------------------------------------------
 
   GetAuthorizedDataResponse* New() const;   // 0x0000000144D08AB0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D08B00
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D08B60
-  void CopyFrom(const GetAuthorizedDataResponse& from);
-  void MergeFrom(const GetAuthorizedDataResponse& from);
+  void CopyFrom(const GetAuthorizedDataResponse& from);   // 0x0000000144D08C60
+  void MergeFrom(const GetAuthorizedDataResponse& from);   // 0x0000000144D08CB0
   void Clear();   // 0x0000000144D08DD0
   bool IsInitialized() const;   // 0x0000000144D08E20
 
@@ -2038,18 +2038,18 @@ class GetAccountInfoRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetAccountInfoRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D09340
+  static const GetAccountInfoRequest& default_instance();   // 0x0000000144D09360
 
-  void Swap(GetAccountInfoRequest* other);
+  void Swap(GetAccountInfoRequest* other);   // 0x0000000144D09390
 
   // implements Message ----------------------------------------------
 
   GetAccountInfoRequest* New() const;   // 0x0000000144D09440
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D09490
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D094F0
-  void CopyFrom(const GetAccountInfoRequest& from);
-  void MergeFrom(const GetAccountInfoRequest& from);
+  void CopyFrom(const GetAccountInfoRequest& from);   // 0x0000000144D095F0
+  void MergeFrom(const GetAccountInfoRequest& from);   // 0x0000000144D09640
   void Clear();   // 0x0000000144D097A0
   bool IsInitialized() const;   // 0x0000000144D09810
 
@@ -2119,18 +2119,18 @@ class GetAccountInfoResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetAccountInfoResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D09DA0
+  static const GetAccountInfoResponse& default_instance();   // 0x0000000144D09DC0
 
-  void Swap(GetAccountInfoResponse* other);
+  void Swap(GetAccountInfoResponse* other);   // 0x0000000144D09DF0
 
   // implements Message ----------------------------------------------
 
   GetAccountInfoResponse* New() const;   // 0x0000000144D09EA0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D09EF0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D09F50
-  void CopyFrom(const GetAccountInfoResponse& from);
-  void MergeFrom(const GetAccountInfoResponse& from);
+  void CopyFrom(const GetAccountInfoResponse& from);   // 0x0000000144D0A050
+  void MergeFrom(const GetAccountInfoResponse& from);   // 0x0000000144D0A0A0
   void Clear();   // 0x0000000144D0A200
   bool IsInitialized() const;   // 0x0000000144D0A270
 
@@ -2200,18 +2200,18 @@ class GetAccountPlatformRestrictionsRequest : public ::google::protobuf::Message
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetAccountPlatformRestrictionsRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D0A7B0
+  static const GetAccountPlatformRestrictionsRequest& default_instance();   // 0x0000000144D0A7D0
 
-  void Swap(GetAccountPlatformRestrictionsRequest* other);
+  void Swap(GetAccountPlatformRestrictionsRequest* other);   // 0x0000000144D0A800
 
   // implements Message ----------------------------------------------
 
   GetAccountPlatformRestrictionsRequest* New() const;   // 0x0000000144D0A8B0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D0A900
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D0A960
-  void CopyFrom(const GetAccountPlatformRestrictionsRequest& from);
-  void MergeFrom(const GetAccountPlatformRestrictionsRequest& from);
+  void CopyFrom(const GetAccountPlatformRestrictionsRequest& from);   // 0x0000000144D0AA60
+  void MergeFrom(const GetAccountPlatformRestrictionsRequest& from);   // 0x0000000144D0AAB0
   void Clear();   // 0x0000000144D0AC10
   bool IsInitialized() const;   // 0x0000000144D0AC80
 
@@ -2281,18 +2281,18 @@ class GetAccountPlatformRestrictionsResponse : public ::google::protobuf::Messag
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetAccountPlatformRestrictionsResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D0B210
+  static const GetAccountPlatformRestrictionsResponse& default_instance();   // 0x0000000144D0B230
 
-  void Swap(GetAccountPlatformRestrictionsResponse* other);
+  void Swap(GetAccountPlatformRestrictionsResponse* other);   // 0x0000000144D0B260
 
   // implements Message ----------------------------------------------
 
   GetAccountPlatformRestrictionsResponse* New() const;   // 0x0000000144D0B310
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D0B360
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D0B3C0
-  void CopyFrom(const GetAccountPlatformRestrictionsResponse& from);
-  void MergeFrom(const GetAccountPlatformRestrictionsResponse& from);
+  void CopyFrom(const GetAccountPlatformRestrictionsResponse& from);   // 0x0000000144D0B4C0
+  void MergeFrom(const GetAccountPlatformRestrictionsResponse& from);   // 0x0000000144D0B510
   void Clear();   // 0x0000000144D0B670
   bool IsInitialized() const;   // 0x0000000144D0B6E0
 
@@ -2362,18 +2362,18 @@ class AccountStateNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const AccountStateNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D0BC20
+  static const AccountStateNotification& default_instance();   // 0x0000000144D0BC40
 
-  void Swap(AccountStateNotification* other);
+  void Swap(AccountStateNotification* other);   // 0x0000000144D0BC70
 
   // implements Message ----------------------------------------------
 
   AccountStateNotification* New() const;   // 0x0000000144D0BD70
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D0BDC0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D0BE20
-  void CopyFrom(const AccountStateNotification& from);
-  void MergeFrom(const AccountStateNotification& from);
+  void CopyFrom(const AccountStateNotification& from);   // 0x0000000144D0BF20
+  void MergeFrom(const AccountStateNotification& from);   // 0x0000000144D0BF70
   void Clear();   // 0x0000000144D0C170
   bool IsInitialized() const;   // 0x0000000144D0C240
 
@@ -2475,18 +2475,18 @@ class GameAccountStateNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GameAccountStateNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D0CB00
+  static const GameAccountStateNotification& default_instance();   // 0x0000000144D0CB20
 
-  void Swap(GameAccountStateNotification* other);
+  void Swap(GameAccountStateNotification* other);   // 0x0000000144D0CB50
 
   // implements Message ----------------------------------------------
 
   GameAccountStateNotification* New() const;   // 0x0000000144D0CC50
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D0CCA0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D0CD00
-  void CopyFrom(const GameAccountStateNotification& from);
-  void MergeFrom(const GameAccountStateNotification& from);
+  void CopyFrom(const GameAccountStateNotification& from);   // 0x0000000144D0CE00
+  void MergeFrom(const GameAccountStateNotification& from);   // 0x0000000144D0CE50
   void Clear();   // 0x0000000144D0D050
   bool IsInitialized() const;   // 0x0000000144D0D120
 
@@ -2588,18 +2588,18 @@ class GameAccountNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GameAccountNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D0DA10
+  static const GameAccountNotification& default_instance();   // 0x0000000144D0DA30
 
-  void Swap(GameAccountNotification* other);
+  void Swap(GameAccountNotification* other);   // 0x0000000144D0DA60
 
   // implements Message ----------------------------------------------
 
   GameAccountNotification* New() const;   // 0x0000000144D0DB50
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D0DBA0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D0DC00
-  void CopyFrom(const GameAccountNotification& from);
-  void MergeFrom(const GameAccountNotification& from);
+  void CopyFrom(const GameAccountNotification& from);   // 0x0000000144D0DD00
+  void MergeFrom(const GameAccountNotification& from);   // 0x0000000144D0DD50
   void Clear();   // 0x0000000144D0DF00
   bool IsInitialized() const;   // 0x0000000144D0DFB0
 
@@ -2692,18 +2692,18 @@ class GameAccountSessionNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GameAccountSessionNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D0E7A0
+  static const GameAccountSessionNotification& default_instance();   // 0x0000000144D0E7C0
 
-  void Swap(GameAccountSessionNotification* other);
+  void Swap(GameAccountSessionNotification* other);   // 0x0000000144D0E7F0
 
   // implements Message ----------------------------------------------
 
   GameAccountSessionNotification* New() const;   // 0x0000000144D0E8C0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D0E910
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D0E970
-  void CopyFrom(const GameAccountSessionNotification& from);
-  void MergeFrom(const GameAccountSessionNotification& from);
+  void CopyFrom(const GameAccountSessionNotification& from);   // 0x0000000144D0EA70
+  void MergeFrom(const GameAccountSessionNotification& from);   // 0x0000000144D0EAC0
   void Clear();   // 0x0000000144D0EC60
   bool IsInitialized() const;   // 0x0000000144D0ED10
 

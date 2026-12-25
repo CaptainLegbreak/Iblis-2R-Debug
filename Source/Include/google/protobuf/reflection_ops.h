@@ -57,7 +57,7 @@ namespace internal {
 class LIBPROTOBUF_EXPORT ReflectionOps {
  public:
   static void Copy(const Message& from, Message* to);
-  static void Merge(const Message& from, Message* to);
+  static void Merge(const Message& from, Message* to);   // 0x00000001456F6EF0
   static void Clear(Message* message);
   static bool IsInitialized(const Message& message);
   static void DiscardUnknownFields(Message* message);

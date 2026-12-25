@@ -61,18 +61,18 @@ class CpuDetails : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const CpuDetails& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C3D6B0
+  static const CpuDetails& default_instance();   // 0x0000000143C3D6D0
 
-  void Swap(CpuDetails* other);
+  void Swap(CpuDetails* other);   // 0x0000000143C3D700
 
   // implements Message ----------------------------------------------
 
   CpuDetails* New() const;   // 0x0000000143C3D820
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C3D870
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C3D8D0
-  void CopyFrom(const CpuDetails& from);
-  void MergeFrom(const CpuDetails& from);
+  void CopyFrom(const CpuDetails& from);   // 0x0000000143C3D9D0
+  void MergeFrom(const CpuDetails& from);   // 0x0000000143C3DA20
   void Clear();   // 0x0000000143C3DC30
   bool IsInitialized() const;   // 0x0000000143C3DD30
 

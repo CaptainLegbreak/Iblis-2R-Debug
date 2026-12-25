@@ -144,7 +144,7 @@ class LIBPROTOBUF_EXPORT WireFormat {
   // ComputeUnknownFieldsSize(unknown_fields).
   //
   // Returns a pointer past the last written byte.
-  static uint8* SerializeUnknownFieldsToArray(const UnknownFieldSet& unknown_fields, uint8* target);   // 0x00000001456F9CF0
+  static uint8* SerializeUnknownFieldsToArray(const UnknownFieldSet& unknown_fields, uint8* target);   // 0x00000001456F9950
 
   // Same thing except for messages that have the message_set_wire_format
   // option.
@@ -161,7 +161,7 @@ class LIBPROTOBUF_EXPORT WireFormat {
       uint8* target);
 
   // Compute the size of the UnknownFieldSet on the wire.
-  static inline int ComputeUnknownFieldsSize(const UnknownFieldSet& unknown_fields);
+  static inline int ComputeUnknownFieldsSize(const UnknownFieldSet& unknown_fields);   // 0x00000001456F9CF0
 
   // Same thing except for messages that have the message_set_wire_format
   // option.

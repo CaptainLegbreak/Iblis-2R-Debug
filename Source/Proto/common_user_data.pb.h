@@ -61,18 +61,18 @@ class UserData : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const UserData& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C25C40
+  static const UserData& default_instance();   // 0x0000000143C25C60
 
-  void Swap(UserData* other);
+  void Swap(UserData* other);   // 0x0000000143C25C90
 
   // implements Message ----------------------------------------------
 
   UserData* New() const;   // 0x0000000143C25DD0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C25E20
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C25E80
-  void CopyFrom(const UserData& from);
-  void MergeFrom(const UserData& from);
+  void CopyFrom(const UserData& from);   // 0x0000000143C25F80
+  void MergeFrom(const UserData& from);   // 0x0000000143C25FD0
   void Clear();   // 0x0000000143C26210
   bool IsInitialized() const;   // 0x0000000143C26340
 

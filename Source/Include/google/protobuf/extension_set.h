@@ -336,7 +336,7 @@ class LIBPROTOBUF_EXPORT ExtensionSet {
   // These could all be implemented in terms of the other methods of this
   // class, but providing them here helps keep the generated code size down.
 
-  void Clear();
+  void Clear();   // 0x0000000145719980
   void MergeFrom(const ExtensionSet& other);
   void Swap(ExtensionSet* other);
   void SwapExtension(ExtensionSet* other, int number);

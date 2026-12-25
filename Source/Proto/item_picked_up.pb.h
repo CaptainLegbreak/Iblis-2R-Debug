@@ -65,18 +65,18 @@ class ItemPickedUp : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ItemPickedUp& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000145822C10
+  static const ItemPickedUp& default_instance();   // 0x0000000145822C30
 
-  void Swap(ItemPickedUp* other);
+  void Swap(ItemPickedUp* other);   // 0x0000000145822C60
 
   // implements Message ----------------------------------------------
 
   ItemPickedUp* New() const;   // 0x0000000145822D50
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000145822DA0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145822E00
-  void CopyFrom(const ItemPickedUp& from);
-  void MergeFrom(const ItemPickedUp& from);
+  void CopyFrom(const ItemPickedUp& from);   // 0x0000000145822F00
+  void MergeFrom(const ItemPickedUp& from);   // 0x0000000145822F50
   void Clear();   // 0x0000000145823140
   bool IsInitialized() const;   // 0x0000000145823220
 

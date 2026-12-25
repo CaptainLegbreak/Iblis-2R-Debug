@@ -67,18 +67,18 @@ class LogonRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const LogonRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E70CF0
+  static const LogonRequest& default_instance();   // 0x0000000144E70D10
 
-  void Swap(LogonRequest* other);
+  void Swap(LogonRequest* other);   // 0x0000000144E70D40
 
   // implements Message ----------------------------------------------
 
   LogonRequest* New() const;   // 0x0000000144E70E60
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E70EB0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E70F10
-  void CopyFrom(const LogonRequest& from);
-  void MergeFrom(const LogonRequest& from);
+  void CopyFrom(const LogonRequest& from);   // 0x0000000144E71010
+  void MergeFrom(const LogonRequest& from);   // 0x0000000144E71060
   void Clear();   // 0x0000000144E71280
   bool IsInitialized() const;   // 0x0000000144E713A0
 
@@ -198,18 +198,18 @@ class VerifyAuthTokenRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const VerifyAuthTokenRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E71E00
+  static const VerifyAuthTokenRequest& default_instance();   // 0x0000000144E71E20
 
-  void Swap(VerifyAuthTokenRequest* other);
+  void Swap(VerifyAuthTokenRequest* other);   // 0x0000000144E71E50
 
   // implements Message ----------------------------------------------
 
   VerifyAuthTokenRequest* New() const;   // 0x0000000144E71F00
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E71F50
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E71FB0
-  void CopyFrom(const VerifyAuthTokenRequest& from);
-  void MergeFrom(const VerifyAuthTokenRequest& from);
+  void CopyFrom(const VerifyAuthTokenRequest& from);   // 0x0000000144E720B0
+  void MergeFrom(const VerifyAuthTokenRequest& from);   // 0x0000000144E72100
   void Clear();   // 0x0000000144E72240
   bool IsInitialized() const;   // 0x0000000144E722B0
 
@@ -282,18 +282,18 @@ class GenerateAuthTokenRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GenerateAuthTokenRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E727C0
+  static const GenerateAuthTokenRequest& default_instance();   // 0x0000000144E727E0
 
-  void Swap(GenerateAuthTokenRequest* other);
+  void Swap(GenerateAuthTokenRequest* other);   // 0x0000000144E72810
 
   // implements Message ----------------------------------------------
 
   GenerateAuthTokenRequest* New() const;   // 0x0000000144E728C0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E72910
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E72970
-  void CopyFrom(const GenerateAuthTokenRequest& from);
-  void MergeFrom(const GenerateAuthTokenRequest& from);
+  void CopyFrom(const GenerateAuthTokenRequest& from);   // 0x0000000144E72A70
+  void MergeFrom(const GenerateAuthTokenRequest& from);   // 0x0000000144E72AC0
   void Clear();   // 0x0000000144E72C00
   bool IsInitialized() const;   // 0x0000000144E72C50
 
@@ -361,18 +361,18 @@ class GenerateAuthTokenResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GenerateAuthTokenResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E73130
+  static const GenerateAuthTokenResponse& default_instance();   // 0x0000000144E73150
 
-  void Swap(GenerateAuthTokenResponse* other);
+  void Swap(GenerateAuthTokenResponse* other);   // 0x0000000144E73180
 
   // implements Message ----------------------------------------------
 
   GenerateAuthTokenResponse* New() const;   // 0x0000000144E73230
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E73280
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E732E0
-  void CopyFrom(const GenerateAuthTokenResponse& from);
-  void MergeFrom(const GenerateAuthTokenResponse& from);
+  void CopyFrom(const GenerateAuthTokenResponse& from);   // 0x0000000144E733E0
+  void MergeFrom(const GenerateAuthTokenResponse& from);   // 0x0000000144E73430
   void Clear();   // 0x0000000144E73570
   bool IsInitialized() const;   // 0x0000000144E735E0
 

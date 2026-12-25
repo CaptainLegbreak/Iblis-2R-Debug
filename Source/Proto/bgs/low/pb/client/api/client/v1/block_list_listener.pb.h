@@ -65,18 +65,18 @@ class BlockedPlayerAddedNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const BlockedPlayerAddedNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144EC9FE0
+  static const BlockedPlayerAddedNotification& default_instance();   // 0x0000000144ECA000
 
-  void Swap(BlockedPlayerAddedNotification* other);
+  void Swap(BlockedPlayerAddedNotification* other);   // 0x0000000144ECA030
 
   // implements Message ----------------------------------------------
 
   BlockedPlayerAddedNotification* New() const;   // 0x0000000144ECA110
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144ECA160
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144ECA1C0
-  void CopyFrom(const BlockedPlayerAddedNotification& from);
-  void MergeFrom(const BlockedPlayerAddedNotification& from);
+  void CopyFrom(const BlockedPlayerAddedNotification& from);   // 0x0000000144ECA2C0
+  void MergeFrom(const BlockedPlayerAddedNotification& from);   // 0x0000000144ECA310
   void Clear();   // 0x0000000144ECA480
   bool IsInitialized() const;   // 0x0000000144ECA4E0
 
@@ -157,18 +157,18 @@ class BlockedPlayerRemovedNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const BlockedPlayerRemovedNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144ECAB40
+  static const BlockedPlayerRemovedNotification& default_instance();   // 0x0000000144ECAB60
 
-  void Swap(BlockedPlayerRemovedNotification* other);
+  void Swap(BlockedPlayerRemovedNotification* other);   // 0x0000000144ECAB90
 
   // implements Message ----------------------------------------------
 
   BlockedPlayerRemovedNotification* New() const;   // 0x0000000144ECAC70
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144ECACC0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144ECAD20
-  void CopyFrom(const BlockedPlayerRemovedNotification& from);
-  void MergeFrom(const BlockedPlayerRemovedNotification& from);
+  void CopyFrom(const BlockedPlayerRemovedNotification& from);   // 0x0000000144ECAE20
+  void MergeFrom(const BlockedPlayerRemovedNotification& from);   // 0x0000000144ECAE70
   void Clear();   // 0x0000000144ECAFE0
   bool IsInitialized() const;   // 0x0000000144ECB040
 

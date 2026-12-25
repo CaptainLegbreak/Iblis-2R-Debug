@@ -66,8 +66,8 @@ class LogonOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const LogonOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E69450
+  static const LogonOptions& default_instance();   // 0x0000000144E69470
 
   enum AdditionalIdCase {
     kEmail = 10,
@@ -75,15 +75,15 @@ class LogonOptions : public ::google::protobuf::Message {
     ADDITIONAL_ID_NOT_SET = 0,
   };
 
-  void Swap(LogonOptions* other);
+  void Swap(LogonOptions* other);   // 0x0000000144E694A0
 
   // implements Message ----------------------------------------------
 
   LogonOptions* New() const;   // 0x0000000144E695F0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E69640
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E696A0
-  void CopyFrom(const LogonOptions& from);
-  void MergeFrom(const LogonOptions& from);
+  void CopyFrom(const LogonOptions& from);   // 0x0000000144E697A0
+  void MergeFrom(const LogonOptions& from);   // 0x0000000144E697F0
   void Clear();   // 0x0000000144E69A30
   bool IsInitialized() const;   // 0x0000000144E69B60
 
@@ -238,18 +238,18 @@ class LogonRecord : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const LogonRecord& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E6A980
+  static const LogonRecord& default_instance();   // 0x0000000144E6A9A0
 
-  void Swap(LogonRecord* other);
+  void Swap(LogonRecord* other);   // 0x0000000144E6A9D0
 
   // implements Message ----------------------------------------------
 
   LogonRecord* New() const;   // 0x0000000144E6AB10
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E6AB60
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E6ABC0
-  void CopyFrom(const LogonRecord& from);
-  void MergeFrom(const LogonRecord& from);
+  void CopyFrom(const LogonRecord& from);   // 0x0000000144E6ACC0
+  void MergeFrom(const LogonRecord& from);   // 0x0000000144E6AD10
   void Clear();   // 0x0000000144E6AF40
   bool IsInitialized() const;   // 0x0000000144E6B050
 
@@ -385,18 +385,18 @@ class LogonQueueState : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const LogonQueueState& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E6BBF0
+  static const LogonQueueState& default_instance();   // 0x0000000144E6BC10
 
-  void Swap(LogonQueueState* other);
+  void Swap(LogonQueueState* other);   // 0x0000000144E6BC40
 
   // implements Message ----------------------------------------------
 
   LogonQueueState* New() const;   // 0x0000000144E6BD30
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E6BD80
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E6BDE0
-  void CopyFrom(const LogonQueueState& from);
-  void MergeFrom(const LogonQueueState& from);
+  void CopyFrom(const LogonQueueState& from);   // 0x0000000144E6BEE0
+  void MergeFrom(const LogonQueueState& from);   // 0x0000000144E6BF30
   void Clear();   // 0x0000000144E6C0E0
   bool IsInitialized() const;   // 0x0000000144E6C160
 

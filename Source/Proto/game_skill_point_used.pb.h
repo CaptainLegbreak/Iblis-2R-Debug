@@ -69,18 +69,18 @@ class SkillPointUsed_SkillUpdateDetails : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SkillPointUsed_SkillUpdateDetails& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000145836A40
+  static const SkillPointUsed_SkillUpdateDetails& default_instance();   // 0x0000000145836A60
 
-  void Swap(SkillPointUsed_SkillUpdateDetails* other);
+  void Swap(SkillPointUsed_SkillUpdateDetails* other);   // 0x0000000145836A90
 
   // implements Message ----------------------------------------------
 
   SkillPointUsed_SkillUpdateDetails* New() const;   // 0x0000000145836B40
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000145836B90
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145836BF0
-  void CopyFrom(const SkillPointUsed_SkillUpdateDetails& from);
-  void MergeFrom(const SkillPointUsed_SkillUpdateDetails& from);
+  void CopyFrom(const SkillPointUsed_SkillUpdateDetails& from);   // 0x0000000145836CF0
+  void MergeFrom(const SkillPointUsed_SkillUpdateDetails& from);   // 0x0000000145836D40
   void Clear();   // 0x0000000145836EA0
   bool IsInitialized() const;   // 0x0000000145836F10
 
@@ -150,18 +150,18 @@ class SkillPointUsed : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SkillPointUsed& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000145837480
+  static const SkillPointUsed& default_instance();   // 0x00000001458374A0
 
-  void Swap(SkillPointUsed* other);
+  void Swap(SkillPointUsed* other);   // 0x00000001458374D0
 
   // implements Message ----------------------------------------------
 
   SkillPointUsed* New() const;   // 0x0000000145837630
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000145837680
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001458376E0
-  void CopyFrom(const SkillPointUsed& from);
-  void MergeFrom(const SkillPointUsed& from);
+  void CopyFrom(const SkillPointUsed& from);   // 0x00000001458377E0
+  void MergeFrom(const SkillPointUsed& from);   // 0x0000000145837830
   void Clear();   // 0x0000000145837B40
   bool IsInitialized() const;   // 0x0000000145837CB0
 

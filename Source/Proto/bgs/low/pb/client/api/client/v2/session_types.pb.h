@@ -126,18 +126,18 @@ class CreateOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const CreateOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E54E40
+  static const CreateOptions& default_instance();   // 0x0000000144E54E60
 
-  void Swap(CreateOptions* other);
+  void Swap(CreateOptions* other);   // 0x0000000144E54E90
 
   // implements Message ----------------------------------------------
 
   CreateOptions* New() const;   // 0x0000000144E54F40
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E54F90
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E54FF0
-  void CopyFrom(const CreateOptions& from);
-  void MergeFrom(const CreateOptions& from);
+  void CopyFrom(const CreateOptions& from);   // 0x0000000144E550F0
+  void MergeFrom(const CreateOptions& from);   // 0x0000000144E55140
   void Clear();   // 0x0000000144E55280
   bool IsInitialized() const;   // 0x0000000144E552F0
 
@@ -210,18 +210,18 @@ class StateOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const StateOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E55850
+  static const StateOptions& default_instance();   // 0x0000000144E55870
 
-  void Swap(StateOptions* other);
+  void Swap(StateOptions* other);   // 0x0000000144E558A0
 
   // implements Message ----------------------------------------------
 
   StateOptions* New() const;   // 0x0000000144E55970
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E559C0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E55A20
-  void CopyFrom(const StateOptions& from);
-  void MergeFrom(const StateOptions& from);
+  void CopyFrom(const StateOptions& from);   // 0x0000000144E55B20
+  void MergeFrom(const StateOptions& from);   // 0x0000000144E55B70
   void Clear();   // 0x0000000144E55CE0
   bool IsInitialized() const;   // 0x0000000144E55D60
 
@@ -299,18 +299,18 @@ class RestoreOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const RestoreOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E56310
+  static const RestoreOptions& default_instance();   // 0x0000000144E56330
 
-  void Swap(RestoreOptions* other);
+  void Swap(RestoreOptions* other);   // 0x0000000144E56360
 
   // implements Message ----------------------------------------------
 
   RestoreOptions* New() const;   // 0x0000000144E564B0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E56500
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E56560
-  void CopyFrom(const RestoreOptions& from);
-  void MergeFrom(const RestoreOptions& from);
+  void CopyFrom(const RestoreOptions& from);   // 0x0000000144E56660
+  void MergeFrom(const RestoreOptions& from);   // 0x0000000144E566B0
   void Clear();   // 0x0000000144E56920
   bool IsInitialized() const;   // 0x0000000144E56AB0
 
@@ -468,18 +468,18 @@ class SessionId : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SessionId& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E579B0
+  static const SessionId& default_instance();   // 0x0000000144E579D0
 
-  void Swap(SessionId* other);
+  void Swap(SessionId* other);   // 0x0000000144E57A00
 
   // implements Message ----------------------------------------------
 
   SessionId* New() const;   // 0x0000000144E57B00
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E57B50
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E57BB0
-  void CopyFrom(const SessionId& from);
-  void MergeFrom(const SessionId& from);
+  void CopyFrom(const SessionId& from);   // 0x0000000144E57CB0
+  void MergeFrom(const SessionId& from);   // 0x0000000144E57D00
   void Clear();   // 0x0000000144E57EF0
   bool IsInitialized() const;   // 0x0000000144E57FC0
 
@@ -584,18 +584,18 @@ class BillingState : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const BillingState& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E588A0
+  static const BillingState& default_instance();   // 0x0000000144E588C0
 
-  void Swap(BillingState* other);
+  void Swap(BillingState* other);   // 0x0000000144E588F0
 
   // implements Message ----------------------------------------------
 
   BillingState* New() const;   // 0x0000000144E58A40
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E58A90
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E58AF0
-  void CopyFrom(const BillingState& from);
-  void MergeFrom(const BillingState& from);
+  void CopyFrom(const BillingState& from);   // 0x0000000144E58BF0
+  void MergeFrom(const BillingState& from);   // 0x0000000144E58C40
   void Clear();   // 0x0000000144E58EC0
   bool IsInitialized() const;   // 0x0000000144E58F80
 
@@ -725,18 +725,18 @@ class SessionConstraint : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SessionConstraint& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E59A90
+  static const SessionConstraint& default_instance();   // 0x0000000144E59AB0
 
-  void Swap(SessionConstraint* other);
+  void Swap(SessionConstraint* other);   // 0x0000000144E59AE0
 
   // implements Message ----------------------------------------------
 
   SessionConstraint* New() const;   // 0x0000000144E59BB0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E59C00
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E59C60
-  void CopyFrom(const SessionConstraint& from);
-  void MergeFrom(const SessionConstraint& from);
+  void CopyFrom(const SessionConstraint& from);   // 0x0000000144E59D60
+  void MergeFrom(const SessionConstraint& from);   // 0x0000000144E59DB0
   void Clear();   // 0x0000000144E59F20
   bool IsInitialized() const;   // 0x0000000144E59FA0
 
@@ -814,18 +814,18 @@ class SessionState : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SessionState& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E5A560
+  static const SessionState& default_instance();   // 0x0000000144E5A580
 
-  void Swap(SessionState* other);
+  void Swap(SessionState* other);   // 0x0000000144E5A5B0
 
   // implements Message ----------------------------------------------
 
   SessionState* New() const;   // 0x0000000144E5A6B0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E5A700
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E5A760
-  void CopyFrom(const SessionState& from);
-  void MergeFrom(const SessionState& from);
+  void CopyFrom(const SessionState& from);   // 0x0000000144E5A860
+  void MergeFrom(const SessionState& from);   // 0x0000000144E5A8B0
   void Clear();   // 0x0000000144E5AAD0
   bool IsInitialized() const;   // 0x0000000144E5ABC0
 
@@ -929,8 +929,8 @@ class BenefactorId : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const BenefactorId& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E5B490
+  static const BenefactorId& default_instance();   // 0x0000000144E5B4B0
 
   enum TypeCase {
     kUuid = 1,
@@ -938,15 +938,15 @@ class BenefactorId : public ::google::protobuf::Message {
     TYPE_NOT_SET = 0,
   };
 
-  void Swap(BenefactorId* other);
+  void Swap(BenefactorId* other);   // 0x0000000144E5B4E0
 
   // implements Message ----------------------------------------------
 
   BenefactorId* New() const;   // 0x0000000144E5B5C0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E5B610
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E5B670
-  void CopyFrom(const BenefactorId& from);
-  void MergeFrom(const BenefactorId& from);
+  void CopyFrom(const BenefactorId& from);   // 0x0000000144E5B770
+  void MergeFrom(const BenefactorId& from);   // 0x0000000144E5B7C0
   void Clear();   // 0x0000000144E5B910
   bool IsInitialized() const;   // 0x0000000144E5B960
 
@@ -1036,18 +1036,18 @@ class BenefactorState : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const BenefactorState& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E5C030
+  static const BenefactorState& default_instance();   // 0x0000000144E5C050
 
-  void Swap(BenefactorState* other);
+  void Swap(BenefactorState* other);   // 0x0000000144E5C080
 
   // implements Message ----------------------------------------------
 
   BenefactorState* New() const;   // 0x0000000144E5C180
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E5C1D0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E5C230
-  void CopyFrom(const BenefactorState& from);
-  void MergeFrom(const BenefactorState& from);
+  void CopyFrom(const BenefactorState& from);   // 0x0000000144E5C330
+  void MergeFrom(const BenefactorState& from);   // 0x0000000144E5C380
   void Clear();   // 0x0000000144E5C570
   bool IsInitialized() const;   // 0x0000000144E5C630
 
@@ -1147,18 +1147,18 @@ class SessionVariables : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SessionVariables& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E5CE50
+  static const SessionVariables& default_instance();   // 0x0000000144E5CE70
 
-  void Swap(SessionVariables* other);
+  void Swap(SessionVariables* other);   // 0x0000000144E5CEA0
 
   // implements Message ----------------------------------------------
 
   SessionVariables* New() const;   // 0x0000000144E5CF90
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E5CFE0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E5D040
-  void CopyFrom(const SessionVariables& from);
-  void MergeFrom(const SessionVariables& from);
+  void CopyFrom(const SessionVariables& from);   // 0x0000000144E5D140
+  void MergeFrom(const SessionVariables& from);   // 0x0000000144E5D190
   void Clear();   // 0x0000000144E5D330
   bool IsInitialized() const;   // 0x0000000144E5D3B0
 
@@ -1246,18 +1246,18 @@ class SessionKey : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SessionKey& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E5DA80
+  static const SessionKey& default_instance();   // 0x0000000144E5DAA0
 
-  void Swap(SessionKey* other);
+  void Swap(SessionKey* other);   // 0x0000000144E5DAD0
 
   // implements Message ----------------------------------------------
 
   SessionKey* New() const;   // 0x0000000144E5DBA0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E5DBF0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E5DC50
-  void CopyFrom(const SessionKey& from);
-  void MergeFrom(const SessionKey& from);
+  void CopyFrom(const SessionKey& from);   // 0x0000000144E5DD50
+  void MergeFrom(const SessionKey& from);   // 0x0000000144E5DDA0
   void Clear();   // 0x0000000144E5DF10
   bool IsInitialized() const;   // 0x0000000144E5DFB0
 

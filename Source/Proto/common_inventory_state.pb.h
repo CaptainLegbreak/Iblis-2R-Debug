@@ -146,18 +146,18 @@ class Item : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const Item& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C46C40
+  static const Item& default_instance();   // 0x0000000143C46C60
 
-  void Swap(Item* other);
+  void Swap(Item* other);   // 0x0000000143C46C90
 
   // implements Message ----------------------------------------------
 
   Item* New() const;   // 0x0000000143C46DB0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C46E00
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C46E60
-  void CopyFrom(const Item& from);
-  void MergeFrom(const Item& from);
+  void CopyFrom(const Item& from);   // 0x0000000143C46F60
+  void MergeFrom(const Item& from);   // 0x0000000143C46FB0
   void Clear();   // 0x0000000143C471C0
   bool IsInitialized() const;   // 0x0000000143C47290
 
@@ -368,18 +368,18 @@ class InventoryState : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const InventoryState& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C47D50
+  static const InventoryState& default_instance();   // 0x0000000143C47D70
 
-  void Swap(InventoryState* other);
+  void Swap(InventoryState* other);   // 0x0000000143C47DA0
 
   // implements Message ----------------------------------------------
 
   InventoryState* New() const;   // 0x0000000143C47EB0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C47F00
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C47F60
-  void CopyFrom(const InventoryState& from);
-  void MergeFrom(const InventoryState& from);
+  void CopyFrom(const InventoryState& from);   // 0x0000000143C48060
+  void MergeFrom(const InventoryState& from);   // 0x0000000143C480B0
   void Clear();   // 0x0000000143C48280
   bool IsInitialized() const;   // 0x0000000143C48310
 

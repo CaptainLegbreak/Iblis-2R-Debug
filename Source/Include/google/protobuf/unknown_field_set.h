@@ -87,10 +87,10 @@ class LIBPROTOBUF_EXPORT UnknownFieldSet {
   inline bool empty() const;
 
   // Merge the contents of some other UnknownFieldSet with this one.
-  void MergeFrom(const UnknownFieldSet& other);
+  void MergeFrom(const UnknownFieldSet& other);   // 0x00000001456DAF70
 
   // Swaps the contents of some other UnknownFieldSet with this one.
-  inline void Swap(UnknownFieldSet* x);
+  inline void Swap(UnknownFieldSet* x);   // 0x0000000143BCDF50
 
   // Computes (an estimate of) the total number of bytes currently used for
   // storing the unknown fields in memory. Does NOT include
@@ -308,6 +308,7 @@ inline UnknownFieldSet* UnknownField::mutable_group() {
 }
 
 inline int UnknownField::GetLengthDelimitedSize() const {
+#line 305 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\protobuf_blz\\2.6.0.31\\include\\google\\protobuf\\unknown_field_set.h"
   GOOGLE_DCHECK_EQ(TYPE_LENGTH_DELIMITED, type());
   return length_delimited_.string_value_->size();
 }

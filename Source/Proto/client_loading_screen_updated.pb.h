@@ -66,18 +66,18 @@ class LoadingScreenUpdated : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const LoadingScreenUpdated& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143BF2500
+  static const LoadingScreenUpdated& default_instance();   // 0x0000000143BF2520
 
-  void Swap(LoadingScreenUpdated* other);
+  void Swap(LoadingScreenUpdated* other);   // 0x0000000143BF2550
 
   // implements Message ----------------------------------------------
 
   LoadingScreenUpdated* New() const;   // 0x0000000143BF2670
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BF26C0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BF2720
-  void CopyFrom(const LoadingScreenUpdated& from);
-  void MergeFrom(const LoadingScreenUpdated& from);
+  void CopyFrom(const LoadingScreenUpdated& from);   // 0x0000000143BF2820
+  void MergeFrom(const LoadingScreenUpdated& from);   // 0x0000000143BF2870
   void Clear();   // 0x0000000143BF2AE0
   bool IsInitialized() const;   // 0x0000000143BF2C00
 

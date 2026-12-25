@@ -65,18 +65,18 @@ class SubscribeNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SubscribeNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144ECE520
+  static const SubscribeNotification& default_instance();   // 0x0000000144ECE540
 
-  void Swap(SubscribeNotification* other);
+  void Swap(SubscribeNotification* other);   // 0x0000000144ECE570
 
   // implements Message ----------------------------------------------
 
   SubscribeNotification* New() const;   // 0x0000000144ECE660
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144ECE6B0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144ECE710
-  void CopyFrom(const SubscribeNotification& from);
-  void MergeFrom(const SubscribeNotification& from);
+  void CopyFrom(const SubscribeNotification& from);   // 0x0000000144ECE810
+  void MergeFrom(const SubscribeNotification& from);   // 0x0000000144ECE860
   void Clear();   // 0x0000000144ECEA10
   bool IsInitialized() const;   // 0x0000000144ECEAB0
 
@@ -169,18 +169,18 @@ class StateChangedNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const StateChangedNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144ECF300
+  static const StateChangedNotification& default_instance();   // 0x0000000144ECF320
 
-  void Swap(StateChangedNotification* other);
+  void Swap(StateChangedNotification* other);   // 0x0000000144ECF350
 
   // implements Message ----------------------------------------------
 
   StateChangedNotification* New() const;   // 0x0000000144ECF440
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144ECF490
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144ECF4F0
-  void CopyFrom(const StateChangedNotification& from);
-  void MergeFrom(const StateChangedNotification& from);
+  void CopyFrom(const StateChangedNotification& from);   // 0x0000000144ECF5F0
+  void MergeFrom(const StateChangedNotification& from);   // 0x0000000144ECF640
   void Clear();   // 0x0000000144ECF7F0
   bool IsInitialized() const;   // 0x0000000144ECF890
 

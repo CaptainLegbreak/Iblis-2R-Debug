@@ -69,18 +69,18 @@ class ActUpdated_ActSessionDetails : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ActUpdated_ActSessionDetails& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143BE2830
+  static const ActUpdated_ActSessionDetails& default_instance();   // 0x0000000143BE2850
 
-  void Swap(ActUpdated_ActSessionDetails* other);
+  void Swap(ActUpdated_ActSessionDetails* other);   // 0x0000000143BE2880
 
   // implements Message ----------------------------------------------
 
   ActUpdated_ActSessionDetails* New() const;   // 0x0000000143BE2950
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BE29A0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BE2A00
-  void CopyFrom(const ActUpdated_ActSessionDetails& from);
-  void MergeFrom(const ActUpdated_ActSessionDetails& from);
+  void CopyFrom(const ActUpdated_ActSessionDetails& from);   // 0x0000000143BE2B00
+  void MergeFrom(const ActUpdated_ActSessionDetails& from);   // 0x0000000143BE2B50
   void Clear();   // 0x0000000143BE2CC0
   bool IsInitialized() const;   // 0x0000000143BE2D40
 
@@ -158,18 +158,18 @@ class ActUpdated : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ActUpdated& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143BE3330
+  static const ActUpdated& default_instance();   // 0x0000000143BE3350
 
-  void Swap(ActUpdated* other);
+  void Swap(ActUpdated* other);   // 0x0000000143BE3380
 
   // implements Message ----------------------------------------------
 
   ActUpdated* New() const;   // 0x0000000143BE34E0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BE3530
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BE3590
-  void CopyFrom(const ActUpdated& from);
-  void MergeFrom(const ActUpdated& from);
+  void CopyFrom(const ActUpdated& from);   // 0x0000000143BE3690
+  void MergeFrom(const ActUpdated& from);   // 0x0000000143BE36E0
   void Clear();   // 0x0000000143BE39F0
   bool IsInitialized() const;   // 0x0000000143BE3B60
 

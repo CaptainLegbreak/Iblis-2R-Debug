@@ -60,18 +60,18 @@ class BGSMessageOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const BGSMessageOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E98CF0
+  static const BGSMessageOptions& default_instance();   // 0x0000000144E98D10
 
-  void Swap(BGSMessageOptions* other);
+  void Swap(BGSMessageOptions* other);   // 0x0000000144E98D40
 
   // implements Message ----------------------------------------------
 
   BGSMessageOptions* New() const;   // 0x0000000144E98E10
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E98E60
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E98EC0
-  void CopyFrom(const BGSMessageOptions& from);
-  void MergeFrom(const BGSMessageOptions& from);
+  void CopyFrom(const BGSMessageOptions& from);   // 0x0000000144E98FC0
+  void MergeFrom(const BGSMessageOptions& from);   // 0x0000000144E99010
   void Clear();   // 0x0000000144E99180
   bool IsInitialized() const;   // 0x0000000144E99200
 

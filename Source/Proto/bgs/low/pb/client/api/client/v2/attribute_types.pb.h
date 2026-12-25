@@ -84,8 +84,8 @@ class Variant : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const Variant& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144BFE8A0
+  static const Variant& default_instance();   // 0x0000000144BFE8C0
 
   enum TypeCase {
     kBoolValue = 1,
@@ -97,15 +97,15 @@ class Variant : public ::google::protobuf::Message {
     TYPE_NOT_SET = 0,
   };
 
-  void Swap(Variant* other);
+  void Swap(Variant* other);   // 0x0000000144BFE8F0
 
   // implements Message ----------------------------------------------
 
   Variant* New() const;   // 0x0000000144BFE9D0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BFEA20
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BFEA80
-  void CopyFrom(const Variant& from);
-  void MergeFrom(const Variant& from);
+  void CopyFrom(const Variant& from);   // 0x0000000144BFEB80
+  void MergeFrom(const Variant& from);   // 0x0000000144BFEBD0
   void Clear();   // 0x0000000144BFEDE0
   bool IsInitialized() const;   // 0x0000000144BFEE30
 
@@ -236,18 +236,18 @@ class Attribute : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const Attribute& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144BFF970
+  static const Attribute& default_instance();   // 0x0000000144BFF990
 
-  void Swap(Attribute* other);
+  void Swap(Attribute* other);   // 0x0000000144BFF9C0
 
   // implements Message ----------------------------------------------
 
   Attribute* New() const;   // 0x0000000144BFFA90
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144BFFAE0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144BFFB40
-  void CopyFrom(const Attribute& from);
-  void MergeFrom(const Attribute& from);
+  void CopyFrom(const Attribute& from);   // 0x0000000144BFFC40
+  void MergeFrom(const Attribute& from);   // 0x0000000144BFFC90
   void Clear();   // 0x0000000144BFFE20
   bool IsInitialized() const;   // 0x0000000144BFFEE0
 
@@ -332,18 +332,18 @@ class AttributeFilter : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const AttributeFilter& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144C005E0
+  static const AttributeFilter& default_instance();   // 0x0000000144C00600
 
-  void Swap(AttributeFilter* other);
+  void Swap(AttributeFilter* other);   // 0x0000000144C00630
 
   // implements Message ----------------------------------------------
 
   AttributeFilter* New() const;   // 0x0000000144C00710
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C00760
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C007C0
-  void CopyFrom(const AttributeFilter& from);
-  void MergeFrom(const AttributeFilter& from);
+  void CopyFrom(const AttributeFilter& from);   // 0x0000000144C008C0
+  void MergeFrom(const AttributeFilter& from);   // 0x0000000144C00910
   void Clear();   // 0x0000000144C00A80
   bool IsInitialized() const;   // 0x0000000144C00AE0
 

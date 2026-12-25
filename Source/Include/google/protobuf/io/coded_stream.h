@@ -193,7 +193,7 @@ class LIBPROTOBUF_EXPORT CodedInputStream {
                                            int* size) GOOGLE_ATTRIBUTE_ALWAYS_INLINE;
 
   // Read raw bytes, copying them into the given buffer.
-  bool ReadRaw(void* buffer, int size);
+  bool ReadRaw(void* buffer, int size);   // 0x00000001456DD460
 
   // Like ReadRaw, but reads into a string.
   //
@@ -550,15 +550,15 @@ class LIBPROTOBUF_EXPORT CodedInputStream {
   // case by 10-15%. The slow path is fairly uncommon: it only triggers when a
   // message crosses multiple buffers.
   bool ReadVarint32Fallback(uint32* value);   // 0x00000001456DDC70
-  bool ReadVarint64Fallback(uint64* value);
+  bool ReadVarint64Fallback(uint64* value);   // 0x00000001456DDD20
   bool ReadVarint32Slow(uint32* value);
   bool ReadVarint64Slow(uint64* value);
-  bool ReadLittleEndian32Fallback(uint32* value);   // 0x0000000144B808D0
-  bool ReadLittleEndian64Fallback(uint64* value);
+  bool ReadLittleEndian32Fallback(uint32* value);   // 0x00000001456DE270
+  bool ReadLittleEndian64Fallback(uint64* value);   // 0x00000001456DE300
   // Fallback/slow methods for reading tags. These do not update last_tag_,
   // but will set legitimate_message_end_ if we are at the end of the input
   // stream.
-  uint32 ReadTagFallback();
+  uint32 ReadTagFallback();   // 0x00000001456DE3B0
   uint32 ReadTagSlow();
   bool ReadStringFallback(string* buffer, int size);
 
@@ -696,7 +696,7 @@ class LIBPROTOBUF_EXPORT CodedOutputStream {
   // but may be more efficient.
   void WriteVarint32(uint32 value);   // 0x00000001456DEC40
   // Like WriteVarint32()  but writing directly to the target array.
-  static uint8* WriteVarint32ToArray(uint32 value, uint8* target);   // 0x0000000143BDE2B0
+  static uint8* WriteVarint32ToArray(uint32 value, uint8* target);   // 0x0000000143BCE1B0
   // Write an unsigned integer with Varint encoding.
   void WriteVarint64(uint64 value);   // 0x00000001456DED30
   // Like WriteVarint64()  but writing directly to the target array.
@@ -706,7 +706,7 @@ class LIBPROTOBUF_EXPORT CodedOutputStream {
   // in which case it must be sign-extended to a full 10 bytes.
   void WriteVarint32SignExtended(int32 value);   // 0x00000001456DEC40
   // Like WriteVarint32SignExtended()  but writing directly to the target array.
-  static uint8* WriteVarint32SignExtendedToArray(int32 value, uint8* target);   // 0x0000000143BCE1B0
+  static uint8* WriteVarint32SignExtendedToArray(int32 value, uint8* target);   // 0x0000000143BDE2B0
 
   // This is identical to WriteVarint32(), but optimized for writing tags.
   // In particular, if the input is a compile-time constant, this method
@@ -719,12 +719,12 @@ class LIBPROTOBUF_EXPORT CodedOutputStream {
       uint32 value, uint8* target) GOOGLE_ATTRIBUTE_ALWAYS_INLINE;
 
   // Returns the number of bytes needed to encode the given value as a varint.
-  static int VarintSize32(uint32 value);
+  static int VarintSize32(uint32 value);   // 0x0000000143BCDFA0
   // Returns the number of bytes needed to encode the given value as a varint.
   static inline int VarintSize64(uint64 value);   // out of line at 0x1409F1FB0: wire_format_ltcg.h
 
   // If negative, 10 bytes.  Otheriwse, same as VarintSize32().
-  static int VarintSize32SignExtended(int32 value);   // 0x0000000143BCDFA0
+  static int VarintSize32SignExtended(int32 value);   // 0x0000000143BDE200
 
   // Compile-time equivalent of VarintSize32().
   template <uint32 Value>
@@ -769,7 +769,7 @@ class LIBPROTOBUF_EXPORT CodedOutputStream {
   // ZeroCopyOutputStream supports it.
   void WriteAliasedRaw(const void* buffer, int size);
 
-  static inline uint8* WriteVarint32FallbackToArray(uint32 value, uint8* target);   // wire_format_lite_array_ltcg.h
+  static inline uint8* WriteVarint32FallbackToArray(uint32 value, uint8* target);   // 0x00000001456DF130
 
   // Always-inlined versions of WriteVarint* functions so that code can be
   // reused, while still controlling size. For instance, WriteVarint32ToArray()
@@ -783,7 +783,7 @@ class LIBPROTOBUF_EXPORT CodedOutputStream {
   static uint8* WriteVarint64ToArrayInline(
       uint64 value, uint8* target) GOOGLE_ATTRIBUTE_ALWAYS_INLINE;
 
-  static int VarintSize32Fallback(uint32 value);
+  static int VarintSize32Fallback(uint32 value);   // 0x00000001456DF160
 };
 
 // inline methods ====================================================

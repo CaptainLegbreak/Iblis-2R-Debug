@@ -61,18 +61,18 @@ class UnsignedIntRange : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const UnsignedIntRange& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144EFC730
+  static const UnsignedIntRange& default_instance();   // 0x0000000144EFC750
 
-  void Swap(UnsignedIntRange* other);
+  void Swap(UnsignedIntRange* other);   // 0x0000000144EFC780
 
   // implements Message ----------------------------------------------
 
   UnsignedIntRange* New() const;   // 0x0000000144EFC850
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EFC8A0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EFC900
-  void CopyFrom(const UnsignedIntRange& from);
-  void MergeFrom(const UnsignedIntRange& from);
+  void CopyFrom(const UnsignedIntRange& from);   // 0x0000000144EFCA00
+  void MergeFrom(const UnsignedIntRange& from);   // 0x0000000144EFCA50
   void Clear();   // 0x0000000144EFCBC0
   bool IsInitialized() const;   // 0x0000000144EFCC40
 
@@ -150,18 +150,18 @@ class SignedIntRange : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SignedIntRange& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144EFD220
+  static const SignedIntRange& default_instance();   // 0x0000000144EFD240
 
-  void Swap(SignedIntRange* other);
+  void Swap(SignedIntRange* other);   // 0x0000000144EFD270
 
   // implements Message ----------------------------------------------
 
   SignedIntRange* New() const;   // 0x0000000144EFD340
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EFD390
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EFD3F0
-  void CopyFrom(const SignedIntRange& from);
-  void MergeFrom(const SignedIntRange& from);
+  void CopyFrom(const SignedIntRange& from);   // 0x0000000144EFD4F0
+  void MergeFrom(const SignedIntRange& from);   // 0x0000000144EFD540
   void Clear();   // 0x0000000144EFD6B0
   bool IsInitialized() const;   // 0x0000000144EFD730
 
@@ -239,18 +239,18 @@ class FloatRange : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const FloatRange& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144EFDD10
+  static const FloatRange& default_instance();   // 0x0000000144EFDD30
 
-  void Swap(FloatRange* other);
+  void Swap(FloatRange* other);   // 0x0000000144EFDD60
 
   // implements Message ----------------------------------------------
 
   FloatRange* New() const;   // 0x0000000144EFDE30
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EFDE80
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EFDEE0
-  void CopyFrom(const FloatRange& from);
-  void MergeFrom(const FloatRange& from);
+  void CopyFrom(const FloatRange& from);   // 0x0000000144EFDFE0
+  void MergeFrom(const FloatRange& from);   // 0x0000000144EFE030
   void Clear();   // 0x0000000144EFE1A0
   bool IsInitialized() const;   // 0x0000000144EFE220
 

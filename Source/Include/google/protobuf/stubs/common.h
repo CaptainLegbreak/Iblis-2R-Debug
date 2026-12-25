@@ -35,10 +35,7 @@
 #ifndef GOOGLE_PROTOBUF_COMMON_H__
 #define GOOGLE_PROTOBUF_COMMON_H__
 
-// D2R: Blizzard built protobuf for release: its asserts (GetEmptyStringAlreadyInited's, 0x1406ADB30) are not there
-#ifndef NDEBUG
-#define NDEBUG
-#endif
+// D2R: this build keeps protobuf's debug checks: GOOGLE_DCHECK is GOOGLE_CHECK (RepeatedPtrFieldBase::Get)
 #include <assert.h>
 #include <stdlib.h>
 #include <cstddef>
@@ -657,11 +654,11 @@ class LogFinisher;
 #ifndef IBLIS_GENERATED
 class LIBPROTOBUF_EXPORT LogMessage {
  public:
-  LogMessage(LogLevel level, const char* filename, int line);
-  ~LogMessage();
+  LogMessage(LogLevel level, const char* filename, int line);   // 0x0000000143BC5180
+  ~LogMessage();   // 0x0000000143BC51E0
 
-  LogMessage& operator<<(const std::string& value);
-  LogMessage& operator<<(const char* value);
+  LogMessage& operator<<(const ::String_1400357E0& value);   // 0x0000000143BC5210
+  LogMessage& operator<<(const char* value);   // 0x0000000143BC5250
   LogMessage& operator<<(char value);
   LogMessage& operator<<(int value);
   LogMessage& operator<<(uint value);
@@ -671,19 +668,19 @@ class LIBPROTOBUF_EXPORT LogMessage {
 
  private:
   friend class LogFinisher;
-  void Finish();
+  void Finish();   // 0x0000000143BC56C0
 
   LogLevel level_;
   const char* filename_;
   int line_;
-  std::string message_;
+  ::String_1400357E0 message_;
 };
 
 // Used to make the entire "LOG(BLAH) << etc." expression have a void return
 // type and print a newline after each message.
 class LIBPROTOBUF_EXPORT LogFinisher {
  public:
-  void operator=(LogMessage& other);
+  void operator=(LogMessage& other);   // 0x0000000143BC5780
 };
 
 #else   // common.cc's bodies, which LTCG inlined into every GOOGLE_CHECK of a generated file
@@ -899,7 +896,7 @@ class LIBPROTOBUF_EXPORT LogSilencer {
 class LIBPROTOBUF_EXPORT Closure {
  public:
   Closure() {}
-  virtual ~Closure();
+  virtual ~Closure();   // 0x0000000143BC58B0
 
   virtual void Run() = 0;
 
@@ -915,7 +912,7 @@ class LIBPROTOBUF_EXPORT FunctionClosure0 : public Closure {
 
   FunctionClosure0(FunctionType function, bool self_deleting)
     : function_(function), self_deleting_(self_deleting) {}
-  ~FunctionClosure0();
+  ~FunctionClosure0();   // 0x0000000143BC58D0
 
   void Run() {
     bool needs_delete = self_deleting_;  // read in case callback deletes

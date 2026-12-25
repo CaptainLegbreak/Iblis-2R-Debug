@@ -86,18 +86,18 @@ class BGSUtilQueryAttempt : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const BGSUtilQueryAttempt& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143BDCC90
+  static const BGSUtilQueryAttempt& default_instance();   // 0x0000000143BDCCB0
 
-  void Swap(BGSUtilQueryAttempt* other);
+  void Swap(BGSUtilQueryAttempt* other);   // 0x0000000143BDCCE0
 
   // implements Message ----------------------------------------------
 
   BGSUtilQueryAttempt* New() const;   // 0x0000000143BDCE00
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BDCE50
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BDCEB0
-  void CopyFrom(const BGSUtilQueryAttempt& from);
-  void MergeFrom(const BGSUtilQueryAttempt& from);
+  void CopyFrom(const BGSUtilQueryAttempt& from);   // 0x0000000143BDCFB0
+  void MergeFrom(const BGSUtilQueryAttempt& from);   // 0x0000000143BDD000
   void Clear();   // 0x0000000143BDD220
   bool IsInitialized() const;   // 0x0000000143BDD2E0
 

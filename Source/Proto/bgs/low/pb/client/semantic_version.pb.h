@@ -59,18 +59,18 @@ class SemanticVersion : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SemanticVersion& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D4CB80
+  static const SemanticVersion& default_instance();   // 0x0000000144D4CBA0
 
-  void Swap(SemanticVersion* other);
+  void Swap(SemanticVersion* other);   // 0x0000000144D4CBD0
 
   // implements Message ----------------------------------------------
 
   SemanticVersion* New() const;   // 0x0000000144D4CCD0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D4CD20
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D4CD80
-  void CopyFrom(const SemanticVersion& from);
-  void MergeFrom(const SemanticVersion& from);
+  void CopyFrom(const SemanticVersion& from);   // 0x0000000144D4CE80
+  void MergeFrom(const SemanticVersion& from);   // 0x0000000144D4CED0
   void Clear();   // 0x0000000144D4D0B0
   bool IsInitialized() const;   // 0x0000000144D4D180
 

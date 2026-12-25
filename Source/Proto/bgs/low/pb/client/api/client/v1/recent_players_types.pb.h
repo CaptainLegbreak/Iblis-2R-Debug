@@ -69,18 +69,18 @@ class AddRecentPlayersOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const AddRecentPlayersOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144C86360
+  static const AddRecentPlayersOptions& default_instance();   // 0x0000000144C86380
 
-  void Swap(AddRecentPlayersOptions* other);
+  void Swap(AddRecentPlayersOptions* other);   // 0x0000000144C863B0
 
   // implements Message ----------------------------------------------
 
   AddRecentPlayersOptions* New() const;   // 0x0000000144C86490
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C864E0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C86540
-  void CopyFrom(const AddRecentPlayersOptions& from);
-  void MergeFrom(const AddRecentPlayersOptions& from);
+  void CopyFrom(const AddRecentPlayersOptions& from);   // 0x0000000144C86640
+  void MergeFrom(const AddRecentPlayersOptions& from);   // 0x0000000144C86690
   void Clear();   // 0x0000000144C86800
   bool IsInitialized() const;   // 0x0000000144C86860
 
@@ -161,18 +161,18 @@ class RecentPlayerOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const RecentPlayerOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144C86EC0
+  static const RecentPlayerOptions& default_instance();   // 0x0000000144C86EE0
 
-  void Swap(RecentPlayerOptions* other);
+  void Swap(RecentPlayerOptions* other);   // 0x0000000144C86F10
 
   // implements Message ----------------------------------------------
 
   RecentPlayerOptions* New() const;   // 0x0000000144C86FF0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C87040
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C870A0
-  void CopyFrom(const RecentPlayerOptions& from);
-  void MergeFrom(const RecentPlayerOptions& from);
+  void CopyFrom(const RecentPlayerOptions& from);   // 0x0000000144C871A0
+  void MergeFrom(const RecentPlayerOptions& from);   // 0x0000000144C871F0
   void Clear();   // 0x0000000144C87360
   bool IsInitialized() const;   // 0x0000000144C873C0
 
@@ -253,18 +253,18 @@ class ClearRecentPlayersOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ClearRecentPlayersOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144C879F0
+  static const ClearRecentPlayersOptions& default_instance();   // 0x0000000144C87A10
 
-  void Swap(ClearRecentPlayersOptions* other);
+  void Swap(ClearRecentPlayersOptions* other);   // 0x0000000144C87A40
 
   // implements Message ----------------------------------------------
 
   ClearRecentPlayersOptions* New() const;   // 0x0000000144C87AF0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C87B40
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C87BA0
-  void CopyFrom(const ClearRecentPlayersOptions& from);
-  void MergeFrom(const ClearRecentPlayersOptions& from);
+  void CopyFrom(const ClearRecentPlayersOptions& from);   // 0x0000000144C87CA0
+  void MergeFrom(const ClearRecentPlayersOptions& from);   // 0x0000000144C87CF0
   void Clear();   // 0x0000000144C87E30
   bool IsInitialized() const;   // 0x0000000144C87E80
 
@@ -332,18 +332,18 @@ class RecentPlayerRemovedAssignment : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const RecentPlayerRemovedAssignment& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144C88350
+  static const RecentPlayerRemovedAssignment& default_instance();   // 0x0000000144C88370
 
-  void Swap(RecentPlayerRemovedAssignment* other);
+  void Swap(RecentPlayerRemovedAssignment* other);   // 0x0000000144C883A0
 
   // implements Message ----------------------------------------------
 
   RecentPlayerRemovedAssignment* New() const;   // 0x0000000144C88450
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C884A0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C88500
-  void CopyFrom(const RecentPlayerRemovedAssignment& from);
-  void MergeFrom(const RecentPlayerRemovedAssignment& from);
+  void CopyFrom(const RecentPlayerRemovedAssignment& from);   // 0x0000000144C88600
+  void MergeFrom(const RecentPlayerRemovedAssignment& from);   // 0x0000000144C88650
   void Clear();   // 0x0000000144C88790
   bool IsInitialized() const;   // 0x0000000144C887E0
 
@@ -411,18 +411,18 @@ class RecentPlayer : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const RecentPlayer& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144C88CF0
+  static const RecentPlayer& default_instance();   // 0x0000000144C88D10
 
-  void Swap(RecentPlayer* other);
+  void Swap(RecentPlayer* other);   // 0x0000000144C88D40
 
   // implements Message ----------------------------------------------
 
   RecentPlayer* New() const;   // 0x0000000144C88E80
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C88ED0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C88F30
-  void CopyFrom(const RecentPlayer& from);
-  void MergeFrom(const RecentPlayer& from);
+  void CopyFrom(const RecentPlayer& from);   // 0x0000000144C89030
+  void MergeFrom(const RecentPlayer& from);   // 0x0000000144C89080
   void Clear();   // 0x0000000144C892B0
   bool IsInitialized() const;   // 0x0000000144C89360
 
@@ -543,18 +543,18 @@ class RecentPlayersState : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const RecentPlayersState& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144C89DF0
+  static const RecentPlayersState& default_instance();   // 0x0000000144C89E10
 
-  void Swap(RecentPlayersState* other);
+  void Swap(RecentPlayersState* other);   // 0x0000000144C89E40
 
   // implements Message ----------------------------------------------
 
   RecentPlayersState* New() const;   // 0x0000000144C89F00
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C89F50
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C89FB0
-  void CopyFrom(const RecentPlayersState& from);
-  void MergeFrom(const RecentPlayersState& from);
+  void CopyFrom(const RecentPlayersState& from);   // 0x0000000144C8A0B0
+  void MergeFrom(const RecentPlayersState& from);   // 0x0000000144C8A100
   void Clear();   // 0x0000000144C8A220
   bool IsInitialized() const;   // 0x0000000144C8A270
 

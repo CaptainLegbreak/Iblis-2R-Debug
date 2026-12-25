@@ -62,18 +62,18 @@ class BGSMethodOptions : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const BGSMethodOptions& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144EEF850
+  static const BGSMethodOptions& default_instance();   // 0x0000000144EEF870
 
-  void Swap(BGSMethodOptions* other);
+  void Swap(BGSMethodOptions* other);   // 0x0000000144EEF8A0
 
   // implements Message ----------------------------------------------
 
   BGSMethodOptions* New() const;   // 0x0000000144EEFA90
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EEFAE0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EEFB40
-  void CopyFrom(const BGSMethodOptions& from);
-  void MergeFrom(const BGSMethodOptions& from);
+  void CopyFrom(const BGSMethodOptions& from);   // 0x0000000144EEFC40
+  void MergeFrom(const BGSMethodOptions& from);   // 0x0000000144EEFC90
   void Clear();   // 0x0000000144EF0040
   bool IsInitialized() const;   // 0x0000000144EF0260
 

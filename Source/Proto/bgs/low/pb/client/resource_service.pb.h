@@ -65,18 +65,18 @@ class ContentHandleRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ContentHandleRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CB8B60
+  static const ContentHandleRequest& default_instance();   // 0x0000000144CB8B80
 
-  void Swap(ContentHandleRequest* other);
+  void Swap(ContentHandleRequest* other);   // 0x0000000144CB8BB0
 
   // implements Message ----------------------------------------------
 
   ContentHandleRequest* New() const;   // 0x0000000144CB8CA0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CB8CF0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CB8D50
-  void CopyFrom(const ContentHandleRequest& from);
-  void MergeFrom(const ContentHandleRequest& from);
+  void CopyFrom(const ContentHandleRequest& from);   // 0x0000000144CB8E50
+  void MergeFrom(const ContentHandleRequest& from);   // 0x0000000144CB8EA0
   void Clear();   // 0x0000000144CB9040
   bool IsInitialized() const;   // 0x0000000144CB90E0
 
@@ -164,18 +164,18 @@ class GetTitleIconsRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetTitleIconsRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CB97D0
+  static const GetTitleIconsRequest& default_instance();   // 0x0000000144CB97F0
 
-  void Swap(GetTitleIconsRequest* other);
+  void Swap(GetTitleIconsRequest* other);   // 0x0000000144CB9820
 
   // implements Message ----------------------------------------------
 
   GetTitleIconsRequest* New() const;   // 0x0000000144CB9910
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CB9960
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CB99C0
-  void CopyFrom(const GetTitleIconsRequest& from);
-  void MergeFrom(const GetTitleIconsRequest& from);
+  void CopyFrom(const GetTitleIconsRequest& from);   // 0x0000000144CB9AC0
+  void MergeFrom(const GetTitleIconsRequest& from);   // 0x0000000144CB9B10
   void Clear();   // 0x0000000144CB9CB0
   bool IsInitialized() const;   // 0x0000000144CB9D40
 
@@ -267,18 +267,18 @@ class GetTitleIconsResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GetTitleIconsResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CBA580
+  static const GetTitleIconsResponse& default_instance();   // 0x0000000144CBA5A0
 
-  void Swap(GetTitleIconsResponse* other);
+  void Swap(GetTitleIconsResponse* other);   // 0x0000000144CBA5D0
 
   // implements Message ----------------------------------------------
 
   GetTitleIconsResponse* New() const;   // 0x0000000144CBA690
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CBA6E0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CBA740
-  void CopyFrom(const GetTitleIconsResponse& from);
-  void MergeFrom(const GetTitleIconsResponse& from);
+  void CopyFrom(const GetTitleIconsResponse& from);   // 0x0000000144CBA840
+  void MergeFrom(const GetTitleIconsResponse& from);   // 0x0000000144CBA890
   void Clear();   // 0x0000000144CBA9B0
   bool IsInitialized() const;   // 0x0000000144CBAA00
 

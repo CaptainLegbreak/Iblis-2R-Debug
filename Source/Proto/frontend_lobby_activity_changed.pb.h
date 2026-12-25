@@ -63,18 +63,18 @@ class LobbyActivityChanged : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const LobbyActivityChanged& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000145818C30
+  static const LobbyActivityChanged& default_instance();   // 0x0000000145818C50
 
-  void Swap(LobbyActivityChanged* other);
+  void Swap(LobbyActivityChanged* other);   // 0x0000000145818C80
 
   // implements Message ----------------------------------------------
 
   LobbyActivityChanged* New() const;   // 0x0000000145818D50
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000145818DA0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145818E00
-  void CopyFrom(const LobbyActivityChanged& from);
-  void MergeFrom(const LobbyActivityChanged& from);
+  void CopyFrom(const LobbyActivityChanged& from);   // 0x0000000145818F00
+  void MergeFrom(const LobbyActivityChanged& from);   // 0x0000000145818F50
   void Clear();   // 0x00000001458190E0
   bool IsInitialized() const;   // 0x0000000145819170
 

@@ -62,18 +62,18 @@ class ChannelId : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ChannelId& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144E3BC80
+  static const ChannelId& default_instance();   // 0x0000000144E3BCA0
 
-  void Swap(ChannelId* other);
+  void Swap(ChannelId* other);   // 0x0000000144E3BCD0
 
   // implements Message ----------------------------------------------
 
   ChannelId* New() const;   // 0x0000000144E3BDD0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144E3BE20
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144E3BE80
-  void CopyFrom(const ChannelId& from);
-  void MergeFrom(const ChannelId& from);
+  void CopyFrom(const ChannelId& from);   // 0x0000000144E3BF80
+  void MergeFrom(const ChannelId& from);   // 0x0000000144E3BFD0
   void Clear();   // 0x0000000144E3C1C0
   bool IsInitialized() const;   // 0x0000000144E3C280
 

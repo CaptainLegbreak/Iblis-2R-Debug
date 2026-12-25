@@ -70,18 +70,18 @@ class PlayerDied_PlayerDeathDetails : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const PlayerDied_PlayerDeathDetails& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143BF4A60
+  static const PlayerDied_PlayerDeathDetails& default_instance();   // 0x0000000143BF4A80
 
-  void Swap(PlayerDied_PlayerDeathDetails* other);
+  void Swap(PlayerDied_PlayerDeathDetails* other);   // 0x0000000143BF4AB0
 
   // implements Message ----------------------------------------------
 
   PlayerDied_PlayerDeathDetails* New() const;   // 0x0000000143BF4BA0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BF4BF0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BF4C50
-  void CopyFrom(const PlayerDied_PlayerDeathDetails& from);
-  void MergeFrom(const PlayerDied_PlayerDeathDetails& from);
+  void CopyFrom(const PlayerDied_PlayerDeathDetails& from);   // 0x0000000143BF4D50
+  void MergeFrom(const PlayerDied_PlayerDeathDetails& from);   // 0x0000000143BF4DA0
   void Clear();   // 0x0000000143BF4F50
   bool IsInitialized() const;   // 0x0000000143BF4FD0
 
@@ -169,18 +169,18 @@ class PlayerDied : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const PlayerDied& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143BF56C0
+  static const PlayerDied& default_instance();   // 0x0000000143BF56E0
 
-  void Swap(PlayerDied* other);
+  void Swap(PlayerDied* other);   // 0x0000000143BF5710
 
   // implements Message ----------------------------------------------
 
   PlayerDied* New() const;   // 0x0000000143BF5880
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BF58D0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BF5930
-  void CopyFrom(const PlayerDied& from);
-  void MergeFrom(const PlayerDied& from);
+  void CopyFrom(const PlayerDied& from);   // 0x0000000143BF5A30
+  void MergeFrom(const PlayerDied& from);   // 0x0000000143BF5A80
   void Clear();   // 0x0000000143BF5DE0
   bool IsInitialized() const;   // 0x0000000143BF5F80
 

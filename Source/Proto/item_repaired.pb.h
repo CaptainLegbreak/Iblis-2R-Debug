@@ -65,18 +65,18 @@ class ItemRepaired : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ItemRepaired& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C06DE0
+  static const ItemRepaired& default_instance();   // 0x0000000143C06E00
 
-  void Swap(ItemRepaired* other);
+  void Swap(ItemRepaired* other);   // 0x0000000143C06E30
 
   // implements Message ----------------------------------------------
 
   ItemRepaired* New() const;   // 0x0000000143C06F30
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C06F80
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C06FE0
-  void CopyFrom(const ItemRepaired& from);
-  void MergeFrom(const ItemRepaired& from);
+  void CopyFrom(const ItemRepaired& from);   // 0x0000000143C070E0
+  void MergeFrom(const ItemRepaired& from);   // 0x0000000143C07130
   void Clear();   // 0x0000000143C07350
   bool IsInitialized() const;   // 0x0000000143C07440
 

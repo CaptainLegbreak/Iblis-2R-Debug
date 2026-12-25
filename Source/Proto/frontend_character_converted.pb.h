@@ -65,18 +65,18 @@ class CharacterConverted : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const CharacterConverted& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C19FB0
+  static const CharacterConverted& default_instance();   // 0x0000000143C19FD0
 
-  void Swap(CharacterConverted* other);
+  void Swap(CharacterConverted* other);   // 0x0000000143C1A000
 
   // implements Message ----------------------------------------------
 
   CharacterConverted* New() const;   // 0x0000000143C1A0F0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C1A140
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C1A1A0
-  void CopyFrom(const CharacterConverted& from);
-  void MergeFrom(const CharacterConverted& from);
+  void CopyFrom(const CharacterConverted& from);   // 0x0000000143C1A2A0
+  void MergeFrom(const CharacterConverted& from);   // 0x0000000143C1A2F0
   void Clear();   // 0x0000000143C1A4E0
   bool IsInitialized() const;   // 0x0000000143C1A5C0
 

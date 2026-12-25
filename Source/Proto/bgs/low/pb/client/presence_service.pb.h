@@ -72,18 +72,18 @@ class SubscribeRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SubscribeRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CD59A0
+  static const SubscribeRequest& default_instance();   // 0x0000000144CD59C0
 
-  void Swap(SubscribeRequest* other);
+  void Swap(SubscribeRequest* other);   // 0x0000000144CD59F0
 
   // implements Message ----------------------------------------------
 
   SubscribeRequest* New() const;   // 0x0000000144CD5B20
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CD5B70
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CD5BD0
-  void CopyFrom(const SubscribeRequest& from);
-  void MergeFrom(const SubscribeRequest& from);
+  void CopyFrom(const SubscribeRequest& from);   // 0x0000000144CD5CD0
+  void MergeFrom(const SubscribeRequest& from);   // 0x0000000144CD5D20
   void Clear();   // 0x0000000144CD5F50
   bool IsInitialized() const;   // 0x0000000144CD6030
 
@@ -201,18 +201,18 @@ class UnsubscribeRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const UnsubscribeRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CD6B50
+  static const UnsubscribeRequest& default_instance();   // 0x0000000144CD6B70
 
-  void Swap(UnsubscribeRequest* other);
+  void Swap(UnsubscribeRequest* other);   // 0x0000000144CD6BA0
 
   // implements Message ----------------------------------------------
 
   UnsubscribeRequest* New() const;   // 0x0000000144CD6C90
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CD6CE0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CD6D40
-  void CopyFrom(const UnsubscribeRequest& from);
-  void MergeFrom(const UnsubscribeRequest& from);
+  void CopyFrom(const UnsubscribeRequest& from);   // 0x0000000144CD6E40
+  void MergeFrom(const UnsubscribeRequest& from);   // 0x0000000144CD6E90
   void Clear();   // 0x0000000144CD7060
   bool IsInitialized() const;   // 0x0000000144CD7120
 
@@ -304,18 +304,18 @@ class UpdateRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const UpdateRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CD7960
+  static const UpdateRequest& default_instance();   // 0x0000000144CD7980
 
-  void Swap(UpdateRequest* other);
+  void Swap(UpdateRequest* other);   // 0x0000000144CD79B0
 
   // implements Message ----------------------------------------------
 
   UpdateRequest* New() const;   // 0x0000000144CD7AC0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CD7B10
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CD7B70
-  void CopyFrom(const UpdateRequest& from);
-  void MergeFrom(const UpdateRequest& from);
+  void CopyFrom(const UpdateRequest& from);   // 0x0000000144CD7C70
+  void MergeFrom(const UpdateRequest& from);   // 0x0000000144CD7CC0
   void Clear();   // 0x0000000144CD7EC0
   bool IsInitialized() const;   // 0x0000000144CD7F90
 
@@ -420,18 +420,18 @@ class QueryRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const QueryRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CD8960
+  static const QueryRequest& default_instance();   // 0x0000000144CD8980
 
-  void Swap(QueryRequest* other);
+  void Swap(QueryRequest* other);   // 0x0000000144CD89B0
 
   // implements Message ----------------------------------------------
 
   QueryRequest* New() const;   // 0x0000000144CD8AA0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CD8AF0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CD8B50
-  void CopyFrom(const QueryRequest& from);
-  void MergeFrom(const QueryRequest& from);
+  void CopyFrom(const QueryRequest& from);   // 0x0000000144CD8C50
+  void MergeFrom(const QueryRequest& from);   // 0x0000000144CD8CA0
   void Clear();   // 0x0000000144CD8E70
   bool IsInitialized() const;   // 0x0000000144CD8F30
 
@@ -526,18 +526,18 @@ class QueryResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const QueryResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CD9810
+  static const QueryResponse& default_instance();   // 0x0000000144CD9830
 
-  void Swap(QueryResponse* other);
+  void Swap(QueryResponse* other);   // 0x0000000144CD9860
 
   // implements Message ----------------------------------------------
 
   QueryResponse* New() const;   // 0x0000000144CD9920
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CD9970
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CD99D0
-  void CopyFrom(const QueryResponse& from);
-  void MergeFrom(const QueryResponse& from);
+  void CopyFrom(const QueryResponse& from);   // 0x0000000144CD9AD0
+  void MergeFrom(const QueryResponse& from);   // 0x0000000144CD9B20
   void Clear();   // 0x0000000144CD9C40
   bool IsInitialized() const;   // 0x0000000144CD9C90
 
@@ -608,18 +608,18 @@ class BatchSubscribeRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const BatchSubscribeRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CDA270
+  static const BatchSubscribeRequest& default_instance();   // 0x0000000144CDA290
 
-  void Swap(BatchSubscribeRequest* other);
+  void Swap(BatchSubscribeRequest* other);   // 0x0000000144CDA2C0
 
   // implements Message ----------------------------------------------
 
   BatchSubscribeRequest* New() const;   // 0x0000000144CDA400
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CDA450
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CDA4B0
-  void CopyFrom(const BatchSubscribeRequest& from);
-  void MergeFrom(const BatchSubscribeRequest& from);
+  void CopyFrom(const BatchSubscribeRequest& from);   // 0x0000000144CDA5B0
+  void MergeFrom(const BatchSubscribeRequest& from);   // 0x0000000144CDA600
   void Clear();   // 0x0000000144CDA810
   bool IsInitialized() const;   // 0x0000000144CDA8E0
 
@@ -738,18 +738,18 @@ class SubscribeResult : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const SubscribeResult& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CDB410
+  static const SubscribeResult& default_instance();   // 0x0000000144CDB430
 
-  void Swap(SubscribeResult* other);
+  void Swap(SubscribeResult* other);   // 0x0000000144CDB460
 
   // implements Message ----------------------------------------------
 
   SubscribeResult* New() const;   // 0x0000000144CDB530
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CDB580
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CDB5E0
-  void CopyFrom(const SubscribeResult& from);
-  void MergeFrom(const SubscribeResult& from);
+  void CopyFrom(const SubscribeResult& from);   // 0x0000000144CDB6E0
+  void MergeFrom(const SubscribeResult& from);   // 0x0000000144CDB730
   void Clear();   // 0x0000000144CDB8C0
   bool IsInitialized() const;   // 0x0000000144CDB950
 
@@ -829,18 +829,18 @@ class BatchSubscribeResponse : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const BatchSubscribeResponse& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CDC020
+  static const BatchSubscribeResponse& default_instance();   // 0x0000000144CDC040
 
-  void Swap(BatchSubscribeResponse* other);
+  void Swap(BatchSubscribeResponse* other);   // 0x0000000144CDC070
 
   // implements Message ----------------------------------------------
 
   BatchSubscribeResponse* New() const;   // 0x0000000144CDC130
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CDC180
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CDC1E0
-  void CopyFrom(const BatchSubscribeResponse& from);
-  void MergeFrom(const BatchSubscribeResponse& from);
+  void CopyFrom(const BatchSubscribeResponse& from);   // 0x0000000144CDC2E0
+  void MergeFrom(const BatchSubscribeResponse& from);   // 0x0000000144CDC330
   void Clear();   // 0x0000000144CDC450
   bool IsInitialized() const;   // 0x0000000144CDC4A0
 
@@ -911,18 +911,18 @@ class BatchUnsubscribeRequest : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const BatchUnsubscribeRequest& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144CDCA20
+  static const BatchUnsubscribeRequest& default_instance();   // 0x0000000144CDCA40
 
-  void Swap(BatchUnsubscribeRequest* other);
+  void Swap(BatchUnsubscribeRequest* other);   // 0x0000000144CDCA70
 
   // implements Message ----------------------------------------------
 
   BatchUnsubscribeRequest* New() const;   // 0x0000000144CDCB60
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144CDCBB0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144CDCC10
-  void CopyFrom(const BatchUnsubscribeRequest& from);
-  void MergeFrom(const BatchUnsubscribeRequest& from);
+  void CopyFrom(const BatchUnsubscribeRequest& from);   // 0x0000000144CDCD10
+  void MergeFrom(const BatchUnsubscribeRequest& from);   // 0x0000000144CDCD60
   void Clear();   // 0x0000000144CDCF10
   bool IsInitialized() const;   // 0x0000000144CDCFC0
 

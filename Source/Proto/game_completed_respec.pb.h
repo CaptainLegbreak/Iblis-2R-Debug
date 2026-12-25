@@ -69,18 +69,18 @@ class CompletedRespec_RespecDetails : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const CompletedRespec_RespecDetails& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000145828770
+  static const CompletedRespec_RespecDetails& default_instance();   // 0x0000000145828790
 
-  void Swap(CompletedRespec_RespecDetails* other);
+  void Swap(CompletedRespec_RespecDetails* other);   // 0x00000001458287C0
 
   // implements Message ----------------------------------------------
 
   CompletedRespec_RespecDetails* New() const;   // 0x0000000145828870
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001458288C0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145828920
-  void CopyFrom(const CompletedRespec_RespecDetails& from);
-  void MergeFrom(const CompletedRespec_RespecDetails& from);
+  void CopyFrom(const CompletedRespec_RespecDetails& from);   // 0x0000000145828A20
+  void MergeFrom(const CompletedRespec_RespecDetails& from);   // 0x0000000145828A70
   void Clear();   // 0x0000000145828BB0
   bool IsInitialized() const;   // 0x0000000145828C20
 
@@ -153,18 +153,18 @@ class CompletedRespec : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const CompletedRespec& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x00000001458291B0
+  static const CompletedRespec& default_instance();   // 0x00000001458291D0
 
-  void Swap(CompletedRespec* other);
+  void Swap(CompletedRespec* other);   // 0x0000000145829200
 
   // implements Message ----------------------------------------------
 
   CompletedRespec* New() const;   // 0x0000000145829360
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001458293B0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145829410
-  void CopyFrom(const CompletedRespec& from);
-  void MergeFrom(const CompletedRespec& from);
+  void CopyFrom(const CompletedRespec& from);   // 0x0000000145829510
+  void MergeFrom(const CompletedRespec& from);   // 0x0000000145829560
   void Clear();   // 0x0000000145829870
   bool IsInitialized() const;   // 0x00000001458299E0
 

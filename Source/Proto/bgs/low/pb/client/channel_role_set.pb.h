@@ -63,18 +63,18 @@ class ChannelPrivilegeSet : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ChannelPrivilegeSet& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D70060
+  static const ChannelPrivilegeSet& default_instance();   // 0x0000000144D70080
 
-  void Swap(ChannelPrivilegeSet* other);
+  void Swap(ChannelPrivilegeSet* other);   // 0x0000000144D700B0
 
   // implements Message ----------------------------------------------
 
   ChannelPrivilegeSet* New() const;   // 0x0000000144D702D0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D70320
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D70380
-  void CopyFrom(const ChannelPrivilegeSet& from);
-  void MergeFrom(const ChannelPrivilegeSet& from);
+  void CopyFrom(const ChannelPrivilegeSet& from);   // 0x0000000144D70480
+  void MergeFrom(const ChannelPrivilegeSet& from);   // 0x0000000144D704D0
   void Clear();   // 0x0000000144D708F0
   bool IsInitialized() const;   // 0x0000000144D709E0
 
@@ -282,18 +282,18 @@ class ChannelRole : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ChannelRole& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D71BC0
+  static const ChannelRole& default_instance();   // 0x0000000144D71BE0
 
-  void Swap(ChannelRole* other);
+  void Swap(ChannelRole* other);   // 0x0000000144D71C10
 
   // implements Message ----------------------------------------------
 
   ChannelRole* New() const;   // 0x0000000144D71D00
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D71D50
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D71DB0
-  void CopyFrom(const ChannelRole& from);
-  void MergeFrom(const ChannelRole& from);
+  void CopyFrom(const ChannelRole& from);   // 0x0000000144D71EB0
+  void MergeFrom(const ChannelRole& from);   // 0x0000000144D71F00
   void Clear();   // 0x0000000144D720D0
   bool IsInitialized() const;   // 0x0000000144D72190
 
@@ -385,18 +385,18 @@ class ChannelRoleSet : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const ChannelRoleSet& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144D72960
+  static const ChannelRoleSet& default_instance();   // 0x0000000144D72980
 
-  void Swap(ChannelRoleSet* other);
+  void Swap(ChannelRoleSet* other);   // 0x0000000144D729B0
 
   // implements Message ----------------------------------------------
 
   ChannelRoleSet* New() const;   // 0x0000000144D72AB0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144D72B00
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144D72B60
-  void CopyFrom(const ChannelRoleSet& from);
-  void MergeFrom(const ChannelRoleSet& from);
+  void CopyFrom(const ChannelRoleSet& from);   // 0x0000000144D72C60
+  void MergeFrom(const ChannelRoleSet& from);   // 0x0000000144D72CB0
   void Clear();   // 0x0000000144D72E50
   bool IsInitialized() const;   // 0x0000000144D72EE0
 

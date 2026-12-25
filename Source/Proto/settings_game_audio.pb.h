@@ -61,18 +61,18 @@ class AudioSettings : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const AudioSettings& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143C2A110
+  static const AudioSettings& default_instance();   // 0x0000000143C2A130
 
-  void Swap(AudioSettings* other);
+  void Swap(AudioSettings* other);   // 0x0000000143C2A160
 
   // implements Message ----------------------------------------------
 
   AudioSettings* New() const;   // 0x0000000143C2A400
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143C2A450
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143C2A4B0
-  void CopyFrom(const AudioSettings& from);
-  void MergeFrom(const AudioSettings& from);
+  void CopyFrom(const AudioSettings& from);   // 0x0000000143C2A5B0
+  void MergeFrom(const AudioSettings& from);   // 0x0000000143C2A600
   void Clear();   // 0x0000000143C2AB20
   bool IsInitialized() const;   // 0x0000000143C2ACB0
 

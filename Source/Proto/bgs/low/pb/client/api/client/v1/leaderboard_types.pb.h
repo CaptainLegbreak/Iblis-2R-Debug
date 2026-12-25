@@ -65,18 +65,18 @@ class Score : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const Score& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144C8E1E0
+  static const Score& default_instance();   // 0x0000000144C8E200
 
-  void Swap(Score* other);
+  void Swap(Score* other);   // 0x0000000144C8E230
 
   // implements Message ----------------------------------------------
 
   Score* New() const;   // 0x0000000144C8E300
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C8E350
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C8E3B0
-  void CopyFrom(const Score& from);
-  void MergeFrom(const Score& from);
+  void CopyFrom(const Score& from);   // 0x0000000144C8E4B0
+  void MergeFrom(const Score& from);   // 0x0000000144C8E500
   void Clear();   // 0x0000000144C8E670
   bool IsInitialized() const;   // 0x0000000144C8E710
 
@@ -159,18 +159,18 @@ class Rank : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const Rank& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144C8ED70
+  static const Rank& default_instance();   // 0x0000000144C8ED90
 
-  void Swap(Rank* other);
+  void Swap(Rank* other);   // 0x0000000144C8EDC0
 
   // implements Message ----------------------------------------------
 
   Rank* New() const;   // 0x0000000144C8EF40
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144C8EF90
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144C8EFF0
-  void CopyFrom(const Rank& from);
-  void MergeFrom(const Rank& from);
+  void CopyFrom(const Rank& from);   // 0x0000000144C8F0F0
+  void MergeFrom(const Rank& from);   // 0x0000000144C8F140
   void Clear();   // 0x0000000144C8F460
   bool IsInitialized() const;   // 0x0000000144C8F620
 

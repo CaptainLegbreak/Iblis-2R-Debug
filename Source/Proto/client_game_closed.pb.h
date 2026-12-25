@@ -75,18 +75,18 @@ class GameClientClosed_ClosingContext : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GameClientClosed_ClosingContext& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143BC7B40
+  static const GameClientClosed_ClosingContext& default_instance();   // 0x0000000143BC7B60
 
-  void Swap(GameClientClosed_ClosingContext* other);
+  void Swap(GameClientClosed_ClosingContext* other);   // 0x0000000143BC7B90
 
   // implements Message ----------------------------------------------
 
   GameClientClosed_ClosingContext* New() const;   // 0x0000000143BC7C80
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BC7CD0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BC7D30
-  void CopyFrom(const GameClientClosed_ClosingContext& from);
-  void MergeFrom(const GameClientClosed_ClosingContext& from);
+  void CopyFrom(const GameClientClosed_ClosingContext& from);   // 0x0000000143BC7E30
+  void MergeFrom(const GameClientClosed_ClosingContext& from);   // 0x0000000143BC7E80
   void Clear();   // 0x0000000143BC8030
   bool IsInitialized() const;   // 0x0000000143BC8100
 
@@ -179,18 +179,18 @@ class GameClientClosed : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const GameClientClosed& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000143BC8870
+  static const GameClientClosed& default_instance();   // 0x0000000143BC8890
 
-  void Swap(GameClientClosed* other);
+  void Swap(GameClientClosed* other);   // 0x0000000143BC88C0
 
   // implements Message ----------------------------------------------
 
   GameClientClosed* New() const;   // 0x0000000143BC8AB0
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000143BC8B00
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000143BC8B60
-  void CopyFrom(const GameClientClosed& from);
-  void MergeFrom(const GameClientClosed& from);
+  void CopyFrom(const GameClientClosed& from);   // 0x0000000143BC8C60
+  void MergeFrom(const GameClientClosed& from);   // 0x0000000143BC8CB0
   void Clear();   // 0x0000000143BC91F0
   bool IsInitialized() const;   // 0x0000000143BC94A0
 

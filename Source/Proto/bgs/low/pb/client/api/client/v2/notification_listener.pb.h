@@ -64,18 +64,18 @@ class NotificationReceivedNotification : public ::google::protobuf::Message {
     return &_unknown_fields_;
   }
 
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const NotificationReceivedNotification& default_instance();
+  static const ::google::protobuf::Descriptor* descriptor();   // 0x0000000144EDD760
+  static const NotificationReceivedNotification& default_instance();   // 0x0000000144EDD780
 
-  void Swap(NotificationReceivedNotification* other);
+  void Swap(NotificationReceivedNotification* other);   // 0x0000000144EDD7B0
 
   // implements Message ----------------------------------------------
 
   NotificationReceivedNotification* New() const;   // 0x0000000144EDD870
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000144EDD8C0
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000144EDD920
-  void CopyFrom(const NotificationReceivedNotification& from);
-  void MergeFrom(const NotificationReceivedNotification& from);
+  void CopyFrom(const NotificationReceivedNotification& from);   // 0x0000000144EDDA20
+  void MergeFrom(const NotificationReceivedNotification& from);   // 0x0000000144EDDA70
   void Clear();   // 0x0000000144EDDB90
   bool IsInitialized() const;   // 0x0000000144EDDBE0
 
