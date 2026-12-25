@@ -208,7 +208,7 @@ class QuestRewardUpdate : public ::google::protobuf::Message {
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000145833600
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000145833660
   void CopyFrom(const QuestRewardUpdate& from);   // 0x0000000145833760
-  void MergeFrom(const QuestRewardUpdate& from);   // 0x00000001458337B0
+  void MergeFrom(const QuestRewardUpdate& from);   // 0x0000000143BE5590
   void Clear();   // 0x0000000145833AC0
   bool IsInitialized() const;   // 0x0000000145833C30
 

@@ -168,7 +168,7 @@ class PlayerActivityChanged : public ::google::protobuf::Message {
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x000000014582F400
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014582F460
   void CopyFrom(const PlayerActivityChanged& from);   // 0x000000014582F560
-  void MergeFrom(const PlayerActivityChanged& from);   // 0x000000014582F5B0
+  void MergeFrom(const PlayerActivityChanged& from);   // 0x0000000143BE5590
   void Clear();   // 0x000000014582F8C0
   bool IsInitialized() const;   // 0x000000014582FA30
 

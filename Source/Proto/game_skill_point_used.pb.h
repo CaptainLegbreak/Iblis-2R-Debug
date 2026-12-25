@@ -160,7 +160,7 @@ class SkillPointUsed : public ::google::protobuf::Message {
   void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000145837680
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001458376E0
   void CopyFrom(const SkillPointUsed& from);   // 0x00000001458377E0
-  void MergeFrom(const SkillPointUsed& from);   // 0x0000000145837830
+  void MergeFrom(const SkillPointUsed& from);   // 0x0000000143BE5590
   void Clear();   // 0x0000000145837B40
   bool IsInitialized() const;   // 0x0000000145837CB0
 
