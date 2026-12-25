@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142DECCC0",
+ "target": "sub_0000000142DECCC0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142DECCC0"
+ ],
+ "imports": {},
+ "source_sha256": "55ea8a037122765b4af2fc7d293d2694dab5a1be6fee1e2d92b14364f37a98fa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:44:54",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "2026-12-25 11:50:42Z",
+   "released": "2026-12-25 11:52:58Z",
+   "reason": "transplanted from a verified function of the same shape; the final match or submit refused it, see the logged problem",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  }
+ ]
+}

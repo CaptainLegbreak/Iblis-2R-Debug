@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140492260",
+ "target": "sub_0000000140492260",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140492260"
+ ],
+ "imports": {},
+ "source_sha256": "c70741c3e5962e7d0e69a6f9bd5f1bd877b1dd3bd9a6810563dec9d790caea10",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:44:25",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2d-8osc",
+   "contributor": "8osc",
+   "claimed": "",
+   "released": "2026-12-25 11:58:54",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 12:21:16",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\140492260\\candidate.cpp(18): error C2440: 'return': cannot convert from 'void' to 'int'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
