@@ -45,10 +45,9 @@ struct Object_140EBC580_2
     char _unk0x68[0x38];
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the object is seen here through a placeholder type of this unit
+int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-bool sub_00000001409F8CE0(void*);   // 0x00000001409F8CE0
+unsigned char sub_00000001409F8CE0(UNIT*);   // 0x00000001409F8CE0
 bool MonsterUniqueTestFlag(UNIT*, unsigned short);   // 0x0000000140A80620
 void sub_0000000140CC5260(void*, void*, Object_140CC5260_1*);   // 0x0000000140CC5260
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
@@ -71,16 +70,16 @@ void sub_0000000140EBC580(void* pArg1, void* pArg2, Object_140EBC580* pArg3)
     void* pLocal4 = UNITS_GetSeed((UNIT*)pArg2);
     Object_140EBC580_1* pLocal5 = (Object_140EBC580_1*)pArg3->p28;
     unsigned char nLocal6 = pArg3->n38;
-    if (nLocal2 && sub_0000000140491090(pLocal4, 100) < (short)pLocal5->a9C[nLocal6])
+    if (nLocal2 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < (short)pLocal5->a9C[(unsigned int)nLocal6])
     {
         sub_0000000140CC9740((D2GameStrc*)pArg1, (UNIT*)pArg2, 4, (UNIT*)pLocal3);
         return;
     }
     Object_140EBC580_2 tLocal7;
     tLocal7.p30 = 0;
-    tLocal7.n50 = (short)pLocal5->aA2[nLocal6] * (short)pLocal5->aA2[nLocal6];
+    tLocal7.n50 = (short)pLocal5->aA2[(unsigned int)nLocal6] * (short)pLocal5->aA2[(unsigned int)nLocal6];
     tLocal7.n64 = 0;
-    if (sub_00000001409F8CE0(pArg2))
+    if (sub_00000001409F8CE0((UNIT*)pArg2))
     {
         sub_0000000140ECE290((Object_140ECE290*)pArg1, (UNIT*)pArg2, pArg3, &tLocal7.p30, (void*)sub_0000000140ECE4E0, 1);
     }
@@ -95,30 +94,30 @@ void sub_0000000140EBC580(void* pArg1, void* pArg2, Object_140EBC580* pArg3)
             sub_0000000140E8E9D0(pArg1, pArg2, &tLocal7.p30, 0, 8);
         }
     }
-    if (sub_0000000140491090(pLocal4, 100) < (short)pLocal5->a90[nLocal6])
+    if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < (short)pLocal5->a90[(unsigned int)nLocal6])
     {
         tLocal7.n10 = 1;
         sub_0000000140CC5260(pArg1, pArg2, (Object_140CC5260_1*)(&tLocal7));
     }
     int nLocal8 = tLocal7.n64;
     void* pLocal9 = tLocal7.p30;
-    if (pLocal9 && nLocal8 && sub_0000000140491090(pLocal4, 100) < (short)pLocal5->a90[nLocal6] && sub_0000000140EB2420(pArg1, pArg2, (short)pLocal5->a1C4[0], pLocal9, 0, 0))
+    if (pLocal9 && nLocal8 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < (short)pLocal5->a90[(unsigned int)nLocal6] && sub_0000000140EB2420(pArg1, pArg2, (short)pLocal5->a1C4[0], pLocal9, 0, 0))
     {
         sub_0000000140CC9800((D2GameStrc*)pArg1, (UNIT*)pArg2, (short)pLocal5->a1C4[0], pLocal9, 0, 0);
         return;
     }
-    if (pLocal3 && nLocal1 < (short)pLocal5->aA8[nLocal6] && sub_0000000140491090(pLocal4, 100) < (short)pLocal5->a96[nLocal6])
+    if (pLocal3 && nLocal1 < (short)pLocal5->aA8[(unsigned int)nLocal6] && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < (short)pLocal5->a96[(unsigned int)nLocal6])
     {
         sub_0000000140CC7D20((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal5->a1D4[1], (short)pLocal5->a1C4[1], pLocal3, 0, 0, 0);
         return;
     }
     void* pLocal10 = AIUTIL_SelectAiTargetWithCollisionCheck(pArg1, pArg2, &nLocal1, 0);
-    if (pLocal10 && nLocal1 < (short)pLocal5->aA8[nLocal6] && sub_0000000140491090(pLocal4, 100) < (short)pLocal5->a96[nLocal6])
+    if (pLocal10 && nLocal1 < (short)pLocal5->aA8[(unsigned int)nLocal6] && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < (short)pLocal5->a96[(unsigned int)nLocal6])
     {
         sub_0000000140CC7D20((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal5->a1D4[1], (short)pLocal5->a1C4[1], pLocal10, 0, 0, 0);
         return;
     }
-    if (sub_0000000140491090(pLocal4, 100) < (short)pLocal5->a9C[nLocal6])
+    if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < (short)pLocal5->a9C[(unsigned int)nLocal6])
     {
         sub_0000000140CC84A0(pArg1, pArg2, pLocal3, 3, 0);
         return;
