@@ -1784,7 +1784,7 @@ class Writer:
             z = next(z for z in (4, 2, 1) if a % z == 0 and a + z <= b); L.append('    %s _unk0x%02X;' % (INT[z], a)); a += z
         return L
     def stext(s, x):
-        own = [k[1] for k, v in s.S.items() if k[0] == 'loc' and v is x]; guarded = bool(own) and s.rd.cookie is not None and (s.guarded is None or any(o in s.guarded for o in own)); bare = (bool(own) or s.rd.cookie is None) and not guarded   # without a cookie nothing local holds an array
+        own = [k[1] for k, v in s.S.items() if k[0] == 'loc' and v is x]; guarded = bool(own) and s.rd.cookie is not None and (s.guarded is None or any(o in s.guarded for o in own)); bare = (bool(own) or s.rd.cookie is None and bool(x.size) and (x.size % 8 == 0 or getattr(x, 'low', False) and x.size % 4 == 0)) and not guarded   # without a cookie nothing local holds an array
         if getattr(x, 'based', False):
             if x.arr or any(not e.__dict__.get('soft') for e in x.m.values()) or x.size < 24: raise Bail('base of something else')
             n = x.name; r = x.size - 24
