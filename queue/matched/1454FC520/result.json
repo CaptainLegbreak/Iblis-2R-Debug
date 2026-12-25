@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001454FC520",
+ "target": "Service2_1454FC520::Service2_1454FC520",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001454FC520"
+ ],
+ "imports": {},
+ "source_sha256": "38b502d6057993fe4c81212dade5f22f5e21a885948db14db35692b419d679a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:54:19",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 17:07:41"
+}

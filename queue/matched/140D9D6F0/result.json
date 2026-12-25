@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D9D6F0",
+ "target": "QUESTS_ObjectCallback",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D9D6F0"
+ ],
+ "imports": {},
+ "source_sha256": "2a5db6caa23e298f2ed8de3bcb5c3668884bc7e6ae3868ea7a01743d1d461234",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 17:05:31",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 17:07:41"
+}

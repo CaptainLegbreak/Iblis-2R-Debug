@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E0BFA0",
+ "target": "OBJECTS_OperateFrozenAnya",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E0BFA0"
+ ],
+ "imports": {},
+ "source_sha256": "f969a3012833972e11c202101a7a0e049cf60a825d8fcaf678607ef0e5757070",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:53:39",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 17:07:41"
+}
