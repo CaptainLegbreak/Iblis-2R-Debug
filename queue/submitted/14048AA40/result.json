@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014048AA40",
+ "target": "SELECT_IsMonsterUnit",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014048AA40"
+ ],
+ "imports": {},
+ "source_sha256": "e26248f2c4f1ad77c65ffbe98633cf6889f8d5a04478261bb7bdc3acfb509184",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:20:11",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

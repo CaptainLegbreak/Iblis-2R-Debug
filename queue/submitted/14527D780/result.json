@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014527D780",
+ "target": "Disconnect",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014527D780"
+ ],
+ "imports": {},
+ "source_sha256": "f98b574749dddb63f2609a130a8b046f2b723203b23fd4a17aa1dafb4cb6c780",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:20:48",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406A4EB0",
+ "target": "TradeWaitingForServer",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406A4EB0"
+ ],
+ "imports": {},
+ "source_sha256": "459f69223e1e834f5ebe9192ed1fb19f19c38ce0be7751d4c445d14ef64cd16c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:20:14",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

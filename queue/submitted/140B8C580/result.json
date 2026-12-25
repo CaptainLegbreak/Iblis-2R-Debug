@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B8C580",
+ "target": "DRLGOUTSIEGE_TestSecondaryBorderCell",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B8C580"
+ ],
+ "imports": {},
+ "source_sha256": "cb98034c342379c6b85489451dc06e6b99123dd819050226ee641aecadc57a11",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:20:42",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

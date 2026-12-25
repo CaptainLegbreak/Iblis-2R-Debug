@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142DEA100",
+ "target": "sub_0000000142DEA100",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142DEA100"
+ ],
+ "imports": {},
+ "source_sha256": "6a88194016ca98d482824713a406b5ce811d88cac52404062298341ecd68be0c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:20:10",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

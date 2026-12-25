@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014062FDB0",
+ "target": "MISSILE_CltDoZRange",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014062FDB0"
+ ],
+ "imports": {},
+ "source_sha256": "76266183b43ae091a866eccf211dc4093b2d1b581c4d9e05f45fbcc2616f5bd9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:20:13",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

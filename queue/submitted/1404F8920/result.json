@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404F8920",
+ "target": "Handle_SCMD_DEBUGDATABLOCK",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404F8920"
+ ],
+ "imports": {},
+ "source_sha256": "43b40cbaaf69a7532c56036ab8c49b9a43b0459ecb37b67532d9afff4878a89f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:20:15",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
