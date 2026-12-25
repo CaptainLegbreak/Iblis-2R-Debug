@@ -5,8 +5,11 @@
 struct UNIT;
 
 int STATLIST_UnitGetStatValue(UNIT* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140912380
-extern UNIT* g_0000000149E8DFC8;   // 0x0000000149E8DFC8
-extern int g_0000000149E8E228;   // 0x0000000149E8E228
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
+extern UNIT* player;   // 0x0000000149E8DFC8
+extern int str;   // 0x0000000149E8E228
+enum { STATS_STRENGTH = 0, STATS_STATPTS = 4 };
+#define StatsGetCurrentStat(u, s) STATLIST_UnitGetStatValue((u), (s), 0)
 
 // 0x00000001407DDD90
 void sub_00000001407DDD90(void* pTest)
