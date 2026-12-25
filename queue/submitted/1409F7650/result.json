@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409F7650",
+ "target": "UNITS_GetCoords",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409F7650",
+  "0x0000000140A076B0",
+  "0x0000000140A084B0"
+ ],
+ "imports": {},
+ "source_sha256": "63ed5e29fd662aa1d554e89d3a4fc6a400b7e11687e920875ea36aaaaaac24d9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:54:11",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 03:28:41Z",
+   "released": "2026-12-25 03:41:13Z",
+   "reason": "target is 248 bytes vs 279 in the original (31 bytes short); starting body did not match.",
+   "compiles": 1,
+   "distance": 1031,
+   "last_problem": "UNITS_GetCoords: ours is 248 bytes, the original is 279",
+   "best": true
+  }
+ ]
+}
