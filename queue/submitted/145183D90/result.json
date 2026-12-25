@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145183D90",
+ "target": "SendHeaders",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145183D90"
+ ],
+ "imports": {},
+ "source_sha256": "24c64112c239930ed2179be7ed8354208efd1000bffe2a3d63e39500f5b16211",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:32:03",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
