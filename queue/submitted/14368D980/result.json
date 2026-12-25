@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014368D980",
+ "target": "parse_proxy",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014368D980"
+ ],
+ "imports": {},
+ "source_sha256": "e301975792877c2c9d639d196535a3f17dd7b6ddf5117e2265387baa5f979d2d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:04:04",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
