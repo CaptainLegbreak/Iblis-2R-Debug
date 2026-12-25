@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141233DE0",
+ "target": "sub_0000000141233DE0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141233DE0"
+ ],
+ "imports": {},
+ "source_sha256": "48aad093fb0db701ab439a28af9211f480ead4bad9d3d7bd1b5c16ca92a51e4f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:46:10",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "2d-8osc",
+   "contributor": "8osc",
+   "claimed": "2026-12-25 03:44:32Z",
+   "released": "2026-12-25 03:44:48Z",
+   "reason": "equal, but its names or types disagree with sources verified meanwhile",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  }
+ ]
+}

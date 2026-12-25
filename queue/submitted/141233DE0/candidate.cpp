@@ -15,7 +15,10 @@ struct Object_141233DE0
 void* sub_0000000141079F10(void*, int);   // 0x0000000141079F10
 void* sub_0000000141243FC0(void*);   // 0x0000000141243FC0
 void* sub_00000001412C2140(void*, void*);   // 0x00000001412C2140
+// iblis: differs the class name of a placeholder constructor is not the function's name
+// iblis: differs this caller does not show the class behind the pointer
 void* sub_00000001413D3C60(void*);   // 0x00000001413D3C60
+// iblis: differs this caller does not show the class behind the pointer
 void* sub_00000001413F5EF0(void*, void*);   // 0x00000001413F5EF0
 
 // 0x0000000141233DE0
