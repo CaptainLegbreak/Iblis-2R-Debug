@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000144AFF360",
+ "chat": "2d-8osc",
+ "contributor": "8osc",
+ "claimed": "2026-12-25 08:41:14Z",
+ "batch": "2d-8osc-20261225004114",
+ "size": 338,
+ "name": "sub_0000000144AFF360",
+ "file": "Source/Packages/bgs-sdk/src/low/storage/filesystem/filesystem.cpp",
+ "via": "va"
+}
