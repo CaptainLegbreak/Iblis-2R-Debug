@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E68AD0",
+ "target": "sub_0000000140E68AD0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E68AD0",
+  "0x0000000140E6EB80"
+ ],
+ "imports": {},
+ "source_sha256": "903b34c75390f0f6ac8bfa81d5946d7070c79f3801001d924ad57523997a0b9f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:44:13",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:22:36Z",
+   "compiles": 2,
+   "distance": 1,
+   "last_problem": "",
+   "best": true,
+   "reason": "written from the Debug code; every instruction is equal. What is left: an address marker, an assert's #line, or a helper's own body (run match.py)."
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 02:49:19Z",
+   "released": "2026-12-25 03:05:52Z",
+   "reason": "helper SeedRand is 36 bytes vs 32 in the original after fixing the ptData assert string; seed helper inline form and no-cast form tried; target body equal.",
+   "compiles": 6,
+   "distance": 5,
+   "last_problem": "SeedRand: ours is 36 bytes, the original is 32"
+  }
+ ]
+}
