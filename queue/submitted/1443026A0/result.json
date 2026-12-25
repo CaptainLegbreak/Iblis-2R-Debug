@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001443026A0",
+ "target": "vpx_convolve8_avg_horiz_sse2",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001443026A0"
+ ],
+ "imports": {},
+ "source_sha256": "586cce05ddce6b756850bc04b30e21e0f6d75819041187ef14147c169876da7d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:48:53",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
