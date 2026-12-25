@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406EA7D0",
+ "target": "bcDot3",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406EA7D0"
+ ],
+ "imports": {},
+ "source_sha256": "6ad0be2bfafa71c8792b78ab4c0ebbd06eb727e5f01cb3436f0cc29d55dbaf3f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:25:19",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": []
+}
