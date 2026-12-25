@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E45200",
+ "target": "bgs::protocol::connection::v1::BindResponse::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000143BFDBD0",
+  "0x0000000144E45200",
+  "0x0000000144E4F9B0"
+ ],
+ "imports": {},
+ "source_sha256": "3d657090aa7545aa58a64ce9c63fd52f3d45858e3b41d93a954f1d54c54242c8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 18:07:12",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "target: bgs::protocol::account::v1::OptIns::Clear is marked 0x144b563c0 but the original uses 0x144e45200",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1410F7B30: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: target: bgs::protocol::account::v1::OptIns::Clear is marked 0x144b563c0 but the original uses 0x144e45200"
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "",
+   "released": "2026-12-25 02:00:21",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
