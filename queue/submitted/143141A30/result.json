@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143141A30",
+ "target": "RenderGrass",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143141A30"
+ ],
+ "imports": {},
+ "source_sha256": "fcd3e809416fa7d8d7d2f5463e039aabea990998a529eff212d9116ee86af18f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:24:29",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
