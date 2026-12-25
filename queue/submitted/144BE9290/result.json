@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144BE9290",
+ "target": "bgs::protocol::session::v1::SessionDestroyedNotification::Swap",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404415F0",
+  "0x00000001404421C0",
+  "0x0000000140867AA0",
+  "0x0000000140867AD0",
+  "0x0000000143BCCB00",
+  "0x0000000143BCCB10",
+  "0x0000000143BCCCF0",
+  "0x0000000143BCCD60",
+  "0x0000000143BCDF50",
+  "0x0000000144BE9290",
+  "0x0000000144BF4960",
+  "0x0000000144BF4B80"
+ ],
+ "imports": {},
+ "source_sha256": "f67e1aef47373c64028dccbea6600b12e628e2f2caf165b0616f66dc2b4c3da0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:03:24",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
