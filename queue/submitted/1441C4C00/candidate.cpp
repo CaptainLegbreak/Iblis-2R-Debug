@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_1441C56B0;
+struct Object_1441CE830;
+struct Object_1441DD830;
 struct Object_1441C4C00;
 struct Object_1441C4C00_1;
 struct Object_1441C4C00_2;
@@ -50,8 +52,8 @@ extern "C" void free(void*);
 extern "C" int fclose(void*);
 extern "C" void* __acrt_iob_func(unsigned int);
 void sub_00000001441C56B0(Object_1441C56B0*);   // 0x00000001441C56B0
-void sub_00000001441CE830(void*);   // 0x00000001441CE830
-void sub_00000001441DD830(void*, void*);   // 0x00000001441DD830
+void sub_00000001441CE830(Object_1441CE830*);   // 0x00000001441CE830
+void* sub_00000001441DD830(void*, Object_1441DD830*);   // 0x00000001441DD830
 
 // 0x00000001441C4C00
 int sub_00000001441C4C00(Object_1441C4C00_1* pArg1)
@@ -61,14 +63,14 @@ int sub_00000001441C4C00(Object_1441C4C00_1* pArg1)
     {
         return 1;
     }
-    sub_00000001441DD830(&pArg1->p08->n1080, &pArg1->p08->n1018);
+    sub_00000001441DD830(&pArg1->p08->n1080, (Object_1441DD830*)(&pArg1->p08->n1018));
     if (pArg1->p08->n1DC && pArg1->p08->p2A8)
     {
         free(pArg1->p08->p2A8);
         pArg1->p08->p2A8 = 0;
         pArg1->p08->n1DC = 0;
     }
-    sub_00000001441CE830(pArg1->p08->p78);
+    sub_00000001441CE830((Object_1441CE830*)pArg1->p08->p78);
     unsigned int nLocal2 = 0;
     for (; nLocal2 < 8; ++nLocal2)
     {
