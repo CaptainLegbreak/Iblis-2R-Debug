@@ -821885,7 +821885,7 @@
 "0x000000014594AEA0": {
 "name": "std::ios_base::setf",
 "proto": "void*(void*,void*,int)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "void* setf(void*, void*, int);"
 },
 "0x00000001459657D0": {
@@ -827299,6 +827299,12 @@
 "proto": "bool(Object_145A5CE90*,bool)",
 "source": "definition in 0x0000000145A5CE90",
 "text": "bool sub_0000000145A5CE90(Object_145A5CE90* pArg1, bool bArg2);"
+},
+"0x0000000145A5CED0": {
+"name": "sub_0000000145A5CED0",
+"proto": "void*(void*)",
+"source": "definition in 0x0000000145A5CED0",
+"text": "void* sub_0000000145A5CED0(void* pArg1);"
 },
 "0x0000000145A5CF10": {
 "name": "sub_0000000145A5CF10",
