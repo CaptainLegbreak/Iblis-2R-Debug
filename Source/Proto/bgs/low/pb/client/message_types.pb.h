@@ -41,7 +41,7 @@ enum TypingIndicator {
   TYPING_START = 0,
   TYPING_STOP = 1
 };
-bool TypingIndicator_IsValid(int value);
+bool TypingIndicator_IsValid(int value);   // 0x0000000144D7F710
 const TypingIndicator TypingIndicator_MIN = TYPING_START;
 const TypingIndicator TypingIndicator_MAX = TYPING_STOP;
 const int TypingIndicator_ARRAYSIZE = TypingIndicator_MAX + 1;

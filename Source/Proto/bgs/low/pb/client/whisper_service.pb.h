@@ -112,7 +112,7 @@ class SubscribeRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& agent_id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_agent_id();
+  ::bgs::protocol::account::v1::AccountId* mutable_agent_id();   // 0x0000000144989940
   inline ::bgs::protocol::account::v1::AccountId* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::AccountId* agent_id);
 
@@ -275,7 +275,7 @@ class UnsubscribeRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& agent_id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_agent_id();
+  ::bgs::protocol::account::v1::AccountId* mutable_agent_id();   // 0x00000001449899D0
   inline ::bgs::protocol::account::v1::AccountId* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::AccountId* agent_id);
 
@@ -449,7 +449,7 @@ class SendWhisperResponse : public ::google::protobuf::Message {
   inline void clear_whisper();
   static const int kWhisperFieldNumber = 1;
   inline const ::bgs::protocol::whisper::v1::Whisper& whisper() const;
-  ::bgs::protocol::whisper::v1::Whisper* mutable_whisper();
+  ::bgs::protocol::whisper::v1::Whisper* mutable_whisper();   // 0x0000000144DC1A70
   inline ::bgs::protocol::whisper::v1::Whisper* release_whisper();
   inline void set_allocated_whisper(::bgs::protocol::whisper::v1::Whisper* whisper);
 
@@ -530,7 +530,7 @@ class SetTypingIndicatorRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& agent_id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_agent_id();
+  ::bgs::protocol::account::v1::AccountId* mutable_agent_id();   // 0x00000001449898B0
   inline ::bgs::protocol::account::v1::AccountId* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::AccountId* agent_id);
 
@@ -539,7 +539,7 @@ class SetTypingIndicatorRequest : public ::google::protobuf::Message {
   inline void clear_target_id();
   static const int kTargetIdFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::AccountId& target_id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_target_id();
+  ::bgs::protocol::account::v1::AccountId* mutable_target_id();   // 0x0000000144989CA0
   inline ::bgs::protocol::account::v1::AccountId* release_target_id();
   inline void set_allocated_target_id(::bgs::protocol::account::v1::AccountId* target_id);
 
@@ -633,7 +633,7 @@ class AdvanceViewTimeRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& agent_id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_agent_id();
+  ::bgs::protocol::account::v1::AccountId* mutable_agent_id();   // 0x0000000144989700
   inline ::bgs::protocol::account::v1::AccountId* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::AccountId* agent_id);
 
@@ -642,7 +642,7 @@ class AdvanceViewTimeRequest : public ::google::protobuf::Message {
   inline void clear_target_id();
   static const int kTargetIdFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::AccountId& target_id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_target_id();
+  ::bgs::protocol::account::v1::AccountId* mutable_target_id();   // 0x0000000144989AF0
   inline ::bgs::protocol::account::v1::AccountId* release_target_id();
   inline void set_allocated_target_id(::bgs::protocol::account::v1::AccountId* target_id);
 
@@ -726,7 +726,7 @@ class AdvanceClearTimeRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& agent_id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_agent_id();
+  ::bgs::protocol::account::v1::AccountId* mutable_agent_id();   // 0x0000000144DC1810
   inline ::bgs::protocol::account::v1::AccountId* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::AccountId* agent_id);
 
@@ -735,7 +735,7 @@ class AdvanceClearTimeRequest : public ::google::protobuf::Message {
   inline void clear_target_id();
   static const int kTargetIdFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::AccountId& target_id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_target_id();
+  ::bgs::protocol::account::v1::AccountId* mutable_target_id();   // 0x0000000144DC18A0
   inline ::bgs::protocol::account::v1::AccountId* release_target_id();
   inline void set_allocated_target_id(::bgs::protocol::account::v1::AccountId* target_id);
 
@@ -819,7 +819,7 @@ class GetWhisperMessagesRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& agent_id() const;
-  ::bgs::protocol::account::v1::AccountId* mutable_agent_id();   // 0x0000000144989820
+  ::bgs::protocol::account::v1::AccountId* mutable_agent_id();   // 0x0000000144989790
   inline ::bgs::protocol::account::v1::AccountId* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::AccountId* agent_id);
 
@@ -981,12 +981,14 @@ inline const ::bgs::protocol::account::v1::AccountId& SubscribeRequest::agent_id
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.SubscribeRequest.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
+#ifndef IBLIS_KEPT_SubscribeRequest_agent_id
 inline ::bgs::protocol::account::v1::AccountId* SubscribeRequest::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::account::v1::AccountId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.SubscribeRequest.agent_id)
   return agent_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountId* SubscribeRequest::release_agent_id() {
   clear_has_agent_id();
   ::bgs::protocol::account::v1::AccountId* temp = agent_id_;
@@ -1060,12 +1062,14 @@ inline const ::bgs::protocol::account::v1::AccountId& UnsubscribeRequest::agent_
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.UnsubscribeRequest.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
+#ifndef IBLIS_KEPT_UnsubscribeRequest_agent_id
 inline ::bgs::protocol::account::v1::AccountId* UnsubscribeRequest::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::account::v1::AccountId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.UnsubscribeRequest.agent_id)
   return agent_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountId* UnsubscribeRequest::release_agent_id() {
   clear_has_agent_id();
   ::bgs::protocol::account::v1::AccountId* temp = agent_id_;
@@ -1196,12 +1200,14 @@ inline const ::bgs::protocol::whisper::v1::Whisper& SendWhisperResponse::whisper
   return whisper_ != NULL ? *whisper_ : *default_instance_->whisper_;
 }
 #if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendWhisperResponse_whisper)   // retail keeps this accessor at 0x00000001411D2C60
+#ifndef IBLIS_KEPT_SendWhisperResponse_whisper
 inline ::bgs::protocol::whisper::v1::Whisper* SendWhisperResponse::mutable_whisper() {
   set_has_whisper();
   if (whisper_ == NULL) whisper_ = new ::bgs::protocol::whisper::v1::Whisper;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.SendWhisperResponse.whisper)
   return whisper_;
 }
+#endif
 #endif
 inline ::bgs::protocol::whisper::v1::Whisper* SendWhisperResponse::release_whisper() {
   clear_has_whisper();
@@ -1242,12 +1248,14 @@ inline const ::bgs::protocol::account::v1::AccountId& SetTypingIndicatorRequest:
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.SetTypingIndicatorRequest.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
+#ifndef IBLIS_KEPT_SetTypingIndicatorRequest_agent_id
 inline ::bgs::protocol::account::v1::AccountId* SetTypingIndicatorRequest::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::account::v1::AccountId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.SetTypingIndicatorRequest.agent_id)
   return agent_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountId* SetTypingIndicatorRequest::release_agent_id() {
   clear_has_agent_id();
   ::bgs::protocol::account::v1::AccountId* temp = agent_id_;
@@ -1283,12 +1291,14 @@ inline const ::bgs::protocol::account::v1::AccountId& SetTypingIndicatorRequest:
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.SetTypingIndicatorRequest.target_id)
   return target_id_ != NULL ? *target_id_ : *default_instance_->target_id_;
 }
+#ifndef IBLIS_KEPT_SetTypingIndicatorRequest_target_id
 inline ::bgs::protocol::account::v1::AccountId* SetTypingIndicatorRequest::mutable_target_id() {
   set_has_target_id();
   if (target_id_ == NULL) target_id_ = new ::bgs::protocol::account::v1::AccountId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.SetTypingIndicatorRequest.target_id)
   return target_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountId* SetTypingIndicatorRequest::release_target_id() {
   clear_has_target_id();
   ::bgs::protocol::account::v1::AccountId* temp = target_id_;
@@ -1354,12 +1364,14 @@ inline const ::bgs::protocol::account::v1::AccountId& AdvanceViewTimeRequest::ag
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.AdvanceViewTimeRequest.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
+#ifndef IBLIS_KEPT_AdvanceViewTimeRequest_agent_id
 inline ::bgs::protocol::account::v1::AccountId* AdvanceViewTimeRequest::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::account::v1::AccountId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.AdvanceViewTimeRequest.agent_id)
   return agent_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountId* AdvanceViewTimeRequest::release_agent_id() {
   clear_has_agent_id();
   ::bgs::protocol::account::v1::AccountId* temp = agent_id_;
@@ -1395,12 +1407,14 @@ inline const ::bgs::protocol::account::v1::AccountId& AdvanceViewTimeRequest::ta
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.AdvanceViewTimeRequest.target_id)
   return target_id_ != NULL ? *target_id_ : *default_instance_->target_id_;
 }
+#ifndef IBLIS_KEPT_AdvanceViewTimeRequest_target_id
 inline ::bgs::protocol::account::v1::AccountId* AdvanceViewTimeRequest::mutable_target_id() {
   set_has_target_id();
   if (target_id_ == NULL) target_id_ = new ::bgs::protocol::account::v1::AccountId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.AdvanceViewTimeRequest.target_id)
   return target_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountId* AdvanceViewTimeRequest::release_target_id() {
   clear_has_target_id();
   ::bgs::protocol::account::v1::AccountId* temp = target_id_;
@@ -1440,12 +1454,14 @@ inline const ::bgs::protocol::account::v1::AccountId& AdvanceClearTimeRequest::a
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.AdvanceClearTimeRequest.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
+#ifndef IBLIS_KEPT_AdvanceClearTimeRequest_agent_id
 inline ::bgs::protocol::account::v1::AccountId* AdvanceClearTimeRequest::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::account::v1::AccountId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.AdvanceClearTimeRequest.agent_id)
   return agent_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountId* AdvanceClearTimeRequest::release_agent_id() {
   clear_has_agent_id();
   ::bgs::protocol::account::v1::AccountId* temp = agent_id_;
@@ -1481,12 +1497,14 @@ inline const ::bgs::protocol::account::v1::AccountId& AdvanceClearTimeRequest::t
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.AdvanceClearTimeRequest.target_id)
   return target_id_ != NULL ? *target_id_ : *default_instance_->target_id_;
 }
+#ifndef IBLIS_KEPT_AdvanceClearTimeRequest_target_id
 inline ::bgs::protocol::account::v1::AccountId* AdvanceClearTimeRequest::mutable_target_id() {
   set_has_target_id();
   if (target_id_ == NULL) target_id_ = new ::bgs::protocol::account::v1::AccountId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.AdvanceClearTimeRequest.target_id)
   return target_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountId* AdvanceClearTimeRequest::release_target_id() {
   clear_has_target_id();
   ::bgs::protocol::account::v1::AccountId* temp = target_id_;
