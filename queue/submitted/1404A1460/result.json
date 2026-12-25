@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404A1460",
+ "target": "UnitProcessPlayerModeSimulation",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404A1460"
+ ],
+ "imports": {},
+ "source_sha256": "20cc1b8c337705be114c4b7f866960235d0f9c4a826b4879d609c54317fb869e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 05:27:51",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

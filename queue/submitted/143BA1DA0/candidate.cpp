@@ -62,7 +62,8 @@ struct Object_143BA1DA0_4
 int sub_0000000143B98930(void*);   // 0x0000000143B98930
 int sub_0000000143B98A80(int, int, int, int);   // 0x0000000143B98A80
 void* sub_0000000143B98BA0(int, int, int);   // 0x0000000143B98BA0
-int sub_0000000143B98BF0(int, int, int, int);   // 0x0000000143B98BF0
+void* sub_0000000143B98BF0(int, int, int, int);   // 0x0000000143B98BF0
+// iblis: differs the caller takes 8 bytes
 bool sub_0000000143B99D20(Object_143B93EF0*);   // 0x0000000143B99D20
 int sub_0000000143B9A0B0(void*);   // 0x0000000143B9A0B0
 int stbi__free_jpeg_components(stbi__jpeg*, int, int);   // 0x0000000143BA1C30
