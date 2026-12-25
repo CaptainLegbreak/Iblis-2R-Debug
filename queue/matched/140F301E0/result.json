@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F301E0",
+ "target": "ACT3Q3_Timer_OpenObject",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F301E0"
+ ],
+ "imports": {},
+ "source_sha256": "95896f54061ed72d2598244de3e78a06dc3ebe5b46912342a38b0c700dc7b861",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 17:16:09",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 17:17:21"
+}

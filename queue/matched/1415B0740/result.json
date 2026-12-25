@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001415B0740",
+ "target": "GetBoundingRectOfChildren",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415B0740"
+ ],
+ "imports": {},
+ "source_sha256": "feb2a54cafbd55b03cea256762c9414c826d7e95a6d4e76af0180a3cf52442e8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 17:11:51",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 17:17:21"
+}

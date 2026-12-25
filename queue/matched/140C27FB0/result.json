@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C27FB0",
+ "target": "SUNITDMG_SendHit",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C27FB0"
+ ],
+ "imports": {},
+ "source_sha256": "544f05a44af86b90dc41e03b2a3fd25389f9f6fc6d9e0e67ec5cc5f94a759d56",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 17:15:58",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 17:17:21"
+}

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EA04B0",
+ "target": "ACT2Q6_OperateOrifice",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EA04B0",
+  "0x0000000140EB2300"
+ ],
+ "imports": {},
+ "source_sha256": "e4874c4b58c86d463415570a9bf689ef7e1d0ff5da9955a876c3f7093504eb7c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 17:15:55",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 17:17:21"
+}

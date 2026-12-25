@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140DFAF00",
+ "target": "SUNITNPC_ReportCorpses",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DFAF00"
+ ],
+ "imports": {},
+ "source_sha256": "2680d2bc64bdb2eba26b04a71272f7e735cf3745f78b1f19fc305a778d407f33",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 17:16:03",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 17:17:21"
+}
