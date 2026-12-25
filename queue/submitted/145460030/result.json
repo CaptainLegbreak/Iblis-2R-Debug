@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145460030",
+ "target": "classic::protocol::external::v1::character::CharacterTemplateSpec::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143E0FA00",
+  "0x0000000143E0FA90",
+  "0x0000000143E0FAB0",
+  "0x0000000145460030",
+  "0x0000000145468340",
+  "0x00000001454684D0",
+  "0x0000000145468570",
+  "0x0000000145468B40",
+  "0x0000000145468FD0",
+  "0x0000000145469170",
+  "0x0000000145469220",
+  "0x0000000145469360",
+  "0x0000000145469420",
+  "0x0000000145469460",
+  "0x00000001454695F0"
+ ],
+ "imports": {},
+ "source_sha256": "1fadbbdc89dcf97e36505c973f98ac60bf2af9490864fac6ff49e37d9ee1d9a2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:25:24",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

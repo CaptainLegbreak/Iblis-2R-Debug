@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001454594B0",
+ "target": "classic::protocol::external::v1::character::CreateCharacterRequest::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC6620",
+  "0x0000000143BC6640",
+  "0x0000000143BC6850",
+  "0x0000000143BC68A0",
+  "0x0000000143BC6940",
+  "0x0000000143BC6970",
+  "0x0000000143BC6A10",
+  "0x0000000143BCD9C0",
+  "0x00000001454594B0"
+ ],
+ "imports": {},
+ "source_sha256": "477ac33bf2af7fa8cac0e205e4f995b8a4fd7ccd8138f54cb11b6f5bff7c49c7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:25:54",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
