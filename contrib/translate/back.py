@@ -181,7 +181,16 @@ class Writer:
             if r:
                 s.guarded = set()
                 s.laid = r[0]; R = r[1]
-                if rd.cookie is not None and not any(x[5] for x in R) and (R[-1][2] > 8 or R[-1][2] > 4 and S[R[-1][0]].addr): R[-1] = R[-1][:5] + (1,)
+                if rd.cookie is not None and not any(x[5] for x in R) and (R[-1][2] > 8 or R[-1][2] > 4 and S[R[-1][0]].addr):
+                    R[-1] = R[-1][:5] + (1,)
+                    if R[-1][2] > 64:   # and so are the others of its kind
+                        W = {}   # (equal ones stand in the order they are used in)
+                        for n_, it in enumerate(rd.items):
+                            for w in walk(it.n) if it.n is not None else ():
+                                if w.op == 'sl': W.setdefault(w.d, n_)
+                        for i in range(len(R) - 2, -1, -1):
+                            if W.get(S[R[i][0]].o, 1e9) > W.get(S[R[i+1][0]].o, 1e9) or R[i][1:3] != R[-1][1:3] or S[R[i][0]].uses != S[R[-1][0]].uses or S[R[i][0]].z or S[R[i][0]].o in rd.alone: break
+                            R[i] = R[i][:5] + (1,)
                 if rd.cookie is not None:   # the cookie guards no plain variable: such a one belongs to the object in front of it
                     Q = []
                     for x in R:
@@ -269,7 +278,7 @@ class Writer:
         if o == 'ld': return s.load(n)[1]
         if o == 'assign': return s.ty(n.a[0])
         if o == 'valcopy': return s.valtype(n)
-        if o in ('ilist', 'byval', 'empty', 'ref', 'tmp', 'agg', 'listend'): return 'void*'
+        if o in ('ilist', 'byval', 'empty', 'ref', 'tmp', 'agg', 'listend', 'rcall', 'rref'): return 'void*'
         if o == 'call': return s.calltype(n)
         if o in ('ao', 'lea', 'fn', 'first', 'base2', 'end'): return 'void*'
         if o in ('cmp', '!', '&&', '||', 'comma'): return 'bool'
@@ -613,6 +622,15 @@ class Writer:
                 if q['name'][0] == '@': q['skip'] = 1; q['mem'] = r[0][1:].split('::')
             return q
         return None
+    def rcall(s, n, st):
+        """a call that hands back a struct by value"""
+        c = n.a[0]; z, i, np = n.d; f = c.a[0].d; st.np = np; st.size = z; st.used = True; q = s.decl.get(f)
+        if q is None:
+            b = N('call', 8, c.a[:i+1] + [N('ao', 8, [N('sl', 8, d=0)])] + c.a[i+1:], c.d); q = s.callee(b); m = q.get('mem') or q['name'].split('::')
+            if len(q['par']) < i + 1 or q['var'] or q['name'][0] == '@' and i == 0: raise Bail('a struct handed back by something else')
+            q['par'] = q['par'][:i] + q['par'][i+1:]; q['differs2'] = q['differs3'] = 'it hands back a struct'
+            if i: q['skip'] = 1; q['mem'] = m; q['name'] = '@' + '::'.join(m)
+        q['ret'] = st.name; q['got'] = None; q['fl'] = False; q.pop('differs', None); c.x = None; return s.callex(c)
     def calltype(s, n):
         q = s.callee(n); x = n.x
         if x == 16: 
@@ -758,9 +776,11 @@ class Writer:
         if o == 'post': return s.cast(s.ex(n.a[0], None, 15) + n.d * 2, 15, s.ty(n.a[0]), want, prec)
         if o == 'assign':
             x = s.stmt(N('=', 0, [n.a[0], n.a[1]])); x = '%s = %s' % (s.full(x[1]), x[2]) if isinstance(x, tuple) else x.rstrip(';'); return s.cast('(%s)' % x, 15, s.ty(n.a[0]), want, prec)
+        if o == 'rref': st = s.struct(('blk', n.a[0].d[0])); return s.cast('&(const %s&)%s' % (st.name, s.rcall(n.a[0], st)), 14, 'const void*', want or 'void*', prec)
         if o == 'valcopy':
             t = s.valtype(n); v = n.a[0]
             if t == '__m128': return s.ex(v, None, 1)
+            if v.op == 'rcall': return s.rcall(v, s.struct(('blk', n.d)))
             if v.op == 'ao' and v.a[0].op == 'sl':
                 key, q = s.var(v.a[0].d)
                 if q == 0 and s.obj.get(key[1], (0, 0))[:2] == ('st', n.d): s.ev(key, 8); s.S.setdefault(('loc', key[1]), s.struct(('blk', n.d)))
@@ -1218,12 +1238,17 @@ class Writer:
             if c.op != 'c': raise Bail('copy of a computed size')
             st = s.struct(('blk', c.d)); st.size = c.d; st.used = True
             def side(z):
+                if z.op == 'rcall': return s.rcall(z, st)
                 if z.op == 'ao' and z.a[0].op == 'sl':
                     key, q = s.var(z.a[0].d)
                     if q == 0 and s.obj.get(key[1], (0, 0))[:2] == ('st', c.d): s.ev(key, 8); s.S.setdefault(('loc', key[1]), st) ; 
                     if q == 0 and s.S.get(('loc', key[1])) is st: return s.full(key)
                 return '*(%s*)%s' % (st.name, s.ex(z, 'void*', 14))
-            r = side(v); return '%s = %s;' % (side(d), r)
+            r = side(v); l = side(d)
+            if v.op == 'rcall' and d.op == 'ao' and d.a[0].op == 'sl':
+                key, q = s.var(d.a[0].d)
+                if q == 0 and l == s.full(key) and v.x == 'init' and not v.d[2]: return ('init', key, r)
+            return '%s = %s;' % (l, r)
         if o == '=':
             l, r = n.a; fl = r.d == 'f' or r.op in ('fc', 'i2f', 'f2f')
             if fl and l.op == 'ld': l.d = 'f'
@@ -1720,7 +1745,7 @@ class Writer:
             n = x.name; r = x.size - 24
             return ['struct %s_Base1 { void* _bytes[2]; };' % n, 'struct %s_Base2 { void* _first; };' % n, 'struct %s : %s_Base1, %s_Base2' % (n, n, n), '{'] + (['    char _unk0x18[0x%X];' % r if guarded else '    void* _unk0x18[%d];' % (r // 8)] if r >= 8 else []) + ['};']
         s.low8 = bool(x.size % 8 and x.size % 4 == 0)
-        L = ['struct %s' % x.name, '{']; at = 0; al = 1; pk = any(o % e.sz for o, e in x.m.items()) or bool(x.size) and any(e.sz <= 8 and x.size % e.sz for e in x.m.values())
+        L = ['struct %s' % x.name, '{'] + (['    %s() = default;' % x.name, '    %s(int, int, int);' % x.name] if x.__dict__.get('np') else []); at = 0; al = 1; pk = any(o % e.sz for o, e in x.m.items()) or bool(x.size) and any(e.sz <= 8 and x.size % e.sz for e in x.m.values())
         ms = sorted([(o, e.type() or 'char', e.sz, s.mname(o, e), None) for o, e in x.m.items()] + [(o, t, None, 'a%02X' % o, 1) for o, t in x.arr.items()], key=lambda z: (z[0], z[1], z[2] or 0)); q = 0
         if s.ctor and s.method and s.method[0] is x: L.append('    First%d _m0;' % s.ctor); at = s.ctor
         for i, (o, t, z, n, arr) in enumerate(ms):

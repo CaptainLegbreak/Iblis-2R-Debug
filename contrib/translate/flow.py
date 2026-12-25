@@ -1,5 +1,6 @@
 """Structure: items -> statements. /Od code keeps the source's order, so every shape can be read off the jumps."""
 import struct
+import collections
 from front import tr, N, NEG, Item, Bail, const, REG
 
 def neg(c):
@@ -22,7 +23,7 @@ def slot_of(n): return n.a[0].d if n.op == 'ld' and n.a[0].op == 'sl' else None
 
 class Flow:
     proto = None
-    def __init__(s, rd, opt): s.rd, s.opt = rd, opt; s.it = rd.items; s.bv = set(); s.img = rd.img; s.gotos = set(); s.comma = 0; s.loads = {}; s.base = rd.P.BASE
+    def __init__(s, rd, opt): s.rd, s.opt = rd, opt; s.it = rd.items; s.bv = set(); s.handed = set(); s.img = rd.img; s.gotos = set(); s.comma = 0; s.loads = {}; s.base = rd.P.BASE
     def index(s): s.ix = {}; [s.ix.setdefault(x.a, k) for k, x in enumerate(s.it)]
     def count(s):
         s.loads = {}; s.stores = {}; s.addrs = set()
@@ -197,9 +198,80 @@ class Flow:
                 s.rd.alone.add(v); s.subst(y.n, l, x.n.a[1]); y.a = x.a; del s.it[k]; s.rd.slots.pop(v, None); break
             if len(s.it) == n: break
         s.index(); s.count()
+    def rets(s):
+        """T x = f(...) with f handing back a plain struct: the callee fills an object of its own, which is copied to where the value belongs"""
+        def at(x): return x.a[0].d if x.op == 'ao' and x.a[0].op == 'sl' else None
+        C = collections.Counter(w.d for y in s.it if y.n is not None for w in walk(y.n) if w.op == 'sl'); F = {}; H = {}
+        for y in s.it:
+            if y.n is None: continue
+            for c in walk(y.n):
+                if c.op == 'call' and c.a[0].op == 'fn': F[c.a[0].d] = F.get(c.a[0].d, 0) + 1
+            c = y.n.a[1] if y.k == 'S' and y.n.op == 'copy' and y.n.a[2].op == 'c' else None
+            if c is None or c.op != 'call' or c.a[0].op != 'fn' or at(y.n.a[0]) is None or len(c.a) == 4 and c.a[3].op == 'first' and c.a[2].op == 'ao': continue   # the last: a std::initializer_list, which ilists() reads
+            i = next((i for i in (1, 2) if len(c.a) > i and at(c.a[i]) is not None and C[at(c.a[i])] == 1), None)
+            if i is not None: H.setdefault(c.a[0].d, []).append((y, c, i, y.n.a[2].d))
+        s.handed = set()
+        for f, L in H.items():
+            if len(L) != F[f] or len({(i, z) for _, _, i, z in L}) != 1 or s.rd.rva == f: continue
+            np = [at(c.a[i]) > at(y.n.a[0]) for y, c, i, z in L]   # a class with constructors is copied out of the callee's object once, and that lies behind; a plain struct's lies in front
+            if any(np) and not all(np): continue
+            for y, c, i, z in L:
+                v = at(c.a[i]); w = N('call', 8, c.a[:i] + c.a[i+1:], c.d); w.x = 8; w.q = c.q; w.u = True; r = N('rcall', 8, [w], (z, i - 1, np[0])); r.q = c.q; r.x = 'init'; r.u = True
+                y.n.a[1] = r; s.rd.big[v] = z; s.rd.alone.add(v); s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.handed.add(at(y.n.a[0]))
+        s.moved()
+    def moved(s):
+        """the copy between: `*p = f(...)` with a struct, and in C++17 `*g() = x`, where what is on the right is worked out first and kept"""
+        def at(x): return x.a[0].d if x.op == 'ao' and x.a[0].op == 'sl' else None
+        k = 0; tg = {y.t for y in s.it if y.t is not None}
+        while k < len(s.it) - 1:
+            x = s.it[k]; k += 1
+            if x.k != 'S' or x.n.op != 'copy' or x.n.a[2].op != 'c' or at(x.n.a[0]) is None: continue
+            v = at(x.n.a[0]); z = x.n.a[2].d; j = k; y = s.it[k]; r = x.n.a[1].op == 'rcall'
+            while not r and j < min(k + 4, len(s.it) - 1) and s.it[j].k == 'S' and s.it[j].n.op == '=' and slot_of(s.it[j].n.a[0]) is not None and s.it[j].a not in tg: j += 1
+            y = s.it[j]; s.count()
+            if y.k != 'S' or y.a in tg or y.n.op != 'copy' or at(y.n.a[1]) != v or y.n.a[2].op != 'c' or y.n.a[2].d != z: continue
+            if (not r or x.n.a[1].d[2]) and (z <= 8 or not any(w.op == 'call' for w in walk(y.n.a[0]))): continue
+            if sum(1 for it in s.it if it.n is not None for w in walk(it.n) if w.op == 'sl' and w.d == v) != 2: continue
+            W = {slot_of(s.it[i].n.a[0]): s.it[i].n.a[1] for i in range(k, j)}
+            if any(o in s.addrs or len(s.loads.get(o, [])) != 1 or len(s.stores.get(o, [])) != 1 or not any(w is s.loads[o][0] for w in walk(y.n.a[0])) for o in W): continue
+            for o, w in W.items(): s.subst(y.n, s.loads[o][0], w); s.rd.slots.pop(o, None)
+            del s.it[k:j]
+            y.n.a[1] = x.n.a[1]; s.it[k].a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.rd.big[v] = z; s.rd.alone.add(v)
+            if not r or x.n.a[1].d[2] and any(w.op == 'call' for w in walk(y.n.a[0])): s.rd.cpp17 = True
+            if r: x.n.a[1].x = None
+            k = max(0, k - 2)
+        s.index(); s.count()
+    def nested(s):
+        """f(g(...)): what g hands back goes to an object of its own and from there to the argument"""
+        def at(x): return x.a[0].d if x.op == 'ao' and x.a[0].op == 'sl' else None
+        k = 0; tg = {y.t for y in s.it if y.t is not None}
+        while k < len(s.it) - 1:
+            x = s.it[k]; k += 1
+            if x.k != 'S' or x.n.op != 'copy' or x.n.a[1].op != 'rcall' or at(x.n.a[0]) is None: continue
+            v = at(x.n.a[0]); j = k
+            while j < len(s.it) - 1 and s.it[j].k == 'S' and s.it[j].n.op == 'copy' and s.it[j].n.a[1].op == 'rcall' and s.it[j].a not in tg: j += 1
+            y = s.it[j]; h = [w for w in walk(y.n) if w.op == 'valcopy' and at(w.a[0]) == v] if y.n is not None and y.a not in tg else []
+            if len(h) != 1 or sum(1 for it in s.it if it.n is not None for w in walk(it.n) if w.op == 'sl' and w.d == v) != 2: continue
+            if x.n.a[1].d[2]: s.rd.cpp17 = True
+            h[0].a[0] = x.n.a[1]; s.it[k].a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.rd.big[v] = x.n.a[2].d; s.rd.alone.add(v); k = max(0, k - 2)
+        s.index(); s.count(); tg = {y.t for y in s.it if y.t is not None}
+        for k in range(len(s.it) - 2, -1, -1):   # f(g(...)) with a reference taken: the object is a temporary's; anything else is a variable, which C++14 would copy twice
+            x, y = s.it[k], s.it[k+1]
+            if x.k != 'S' or x.n.op != 'copy' or x.n.a[1].op != 'rcall' or x.n.a[1].x != 'init' or x.n.a[1].d[2] or at(x.n.a[0]) is None: continue
+            v = at(x.n.a[0]); h = [(w, q) for w in walk(y.n) if w.op == 'call' for q, u in enumerate(w.a) if q and at(u) == v] if y.n is not None and y.a not in tg else []
+            def first(n):   # nothing else is called before it: arguments are worked out from the right
+                if n is h[0][0] or any(w is h[0][0] for u in n.a for w in walk(u)):
+                    i = h[0][1] if n is h[0][0] else next(i for i, u in enumerate(n.a) if any(w is h[0][0] for w in walk(u)))
+                    return not any(w.op in ('call', 'rref') for j, u in enumerate(n.a) if j != i and (j > i or n.op != 'call') for w in walk(u)) and (n is h[0][0] or first(n.a[i]))
+                return False
+            if len(h) == 1 and first(y.n) and sum(1 for it in s.it if it.n is not None for w in walk(it.n) if w.op == 'sl' and w.d == v) == 2:
+                w, q = h[0]; w.a[q] = N('rref', 8, [x.n.a[1]]); w.a[q].q = x.n.a[1].q; w.a[q].u = True; y.a = x.a; del s.it[k]; s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.rd.big[v] = x.n.a[2].d; s.rd.alone.add(v); s.count()
+            else: s.rd.cpp17 = True
+        s.index(); s.count()
     def valcopies(s, inner=False):
         """f(..., x) with x a struct passed by value: its copy is made among the arguments, after the ones to its right"""
         s.count(); tg = {y.t for y in s.it if y.t is not None}; k = 0; more = False
+        def at_(x): return x.a[0].d if x.op == 'ao' and x.a[0].op == 'sl' else None
         while k < len(s.it) - 1:
             x, y = s.it[k], s.it[k+1]; k += 1
             if x.k != 'S' or y.n is None or y.a in tg or y.k not in 'SCR': continue
@@ -211,11 +283,12 @@ class Flow:
             if len(hit) != 1: continue
             p, i = hit[0]; q = min(w.q for w in walk(x.n))
             r = s.proto(p.a[0].d)[2] if z == 16 and s.proto and p.a[0].op == 'fn' else None   # the callee's verified prototype says it takes an __m128
-            if not any(w.op in ('ld', 'call') and w.q < q for w in walk(y.n)) and not (r and i <= len(r) and r[i-1] == '__m128') and not (p.a[0].op == 'fn' and (p.a[0].d, i) in s.bv) and x.e not in s.rd.byv and not (z == 16 and any(w.op == 'valcopy' and w.d == 16 for w in p.a[1:])) and not inner: continue
+            if not any(w.op in ('ld', 'call') and w.q < q for w in walk(y.n)) and not (r and i <= len(r) and r[i-1] == '__m128') and not (p.a[0].op == 'fn' and (p.a[0].d, i) in s.bv) and x.e not in s.rd.byv and not (x.n.op == 'copy' and (at_(x.n.a[1]) in s.handed or x.n.a[1].op == 'rcall' and x.n.a[1].d[2])) and not (z == 16 and any(w.op == 'valcopy' and w.d == 16 for w in p.a[1:])) and not inner: continue
             if sum(1 for it in s.it if it.n is not None for w in walk(it.n) if w.op in ('ao', 'sl') and (w.d if w.op == 'sl' else None) == v) != 2: continue
             if x.n.op == '=':
                 s.rd.alone.add(v)
                 if p.a[0].op == 'fn' and (p.a[0].d, i) not in s.bv: s.bv.add((p.a[0].d, i)); more = True   # the other calls of it do the same
+            if x.n.op == 'copy' and (x.n.a[1].op == 'rcall' or at_(x.n.a[1]) in s.handed): s.rd.big[v] = z; s.rd.alone.add(v)
             p.a[i] = N('valcopy', 8, [x.n.a[1]], z); p.a[i].u = True; y.a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.count(); k = max(0, k - 2)
         s.index()
         if more: s.valcopies()
@@ -829,7 +902,8 @@ class Flow:
         s.guards(); s.index(); s.throws()
         s.ilists(); s.listloops(); s.byvals()
         s.ilists()   # again: elements made from objects passed by value
-        s.valcopies(); s.aggs(); s.bases()
+        if s.opt.get('rets', 1): s.rets()
+        s.valcopies(); s.nested(); s.aggs(); s.bases()
         s.statics(); s.ends(); s.asserts(); s.ternaries(); s.reassert()
         s.force = set(); s.folds('callee')
         s.count()
