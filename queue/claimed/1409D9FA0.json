@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001409D9FA0",
+ "chat": "2d-8osc",
+ "contributor": "8osc",
+ "claimed": "2026-12-25 09:26:36Z",
+ "batch": "2d-8osc-20261225012636",
+ "size": 264,
+ "name": "SKILLS_RemoveTransformStatesFromShapeshiftedUnit",
+ "file": "Source/D2Common/Skills/Skills.cpp",
+ "via": "va"
+}
