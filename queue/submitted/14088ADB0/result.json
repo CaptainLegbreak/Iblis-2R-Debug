@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014088ADB0",
+ "target": "egptr",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x000000014088ADB0"
+ ],
+ "imports": {},
+ "source_sha256": "b9823cd4ef775bbb08a9dd31b3eee9d1dc581e9182474768bc7ab219a0a65e14",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:10:56",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
