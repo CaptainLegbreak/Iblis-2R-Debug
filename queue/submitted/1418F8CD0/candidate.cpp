@@ -3,6 +3,12 @@
 #include "intrin.h"
 #include <xmmintrin.h>
 
+struct Object_141110BB0;
+struct Object_141110BB0_1;
+struct Object_141123440;
+struct Object_141123440_1;
+struct Object_141123480;
+struct Object_141123480_1;
 struct Object_1418F8CD0;
 struct Object_1418F8CD0_1;
 struct Object_1418F8CD0_2;
@@ -36,9 +42,9 @@ struct Object_1418F8CD0_4
 };
 
 extern __m128 g_0000000145FFE400;   // 0x0000000145FFE400
-__m128 sub_0000000141110BB0(void*, void*);   // 0x0000000141110BB0
-__m128 sub_0000000141123440(void*, void*);   // 0x0000000141123440
-__m128 sub_0000000141123480(void*, void*);   // 0x0000000141123480
+__m128 sub_0000000141110BB0(Object_141110BB0*, Object_141110BB0_1*);   // 0x0000000141110BB0
+__m128 sub_0000000141123440(Object_141123440*, Object_141123440_1*);   // 0x0000000141123440
+__m128 sub_0000000141123480(Object_141123480*, Object_141123480_1*);   // 0x0000000141123480
 __m128 sub_00000001414DCC20(void*, void*);   // 0x00000001414DCC20
 __m128 sub_00000001414E70E0(void*);   // 0x00000001414E70E0
 __m128 sub_00000001418004B0(void*);   // 0x00000001418004B0
@@ -60,16 +66,16 @@ void sub_00000001418F8CD0(Object_1418F8CD0* pArg1, Object_1418F8CD0_2* pArg2, Ob
     {
         __m128 nLocal5 = ((Object_1418F8CD0_1*)pArg1->p08)[nLocal4].n30;
         __m128 nLocal6 = nLocal1;
-        __m128 nLocal7 = sub_0000000141123480(&nLocal6, &nLocal5);
+        __m128 nLocal7 = sub_0000000141123480((Object_141123480*)(&nLocal6), (Object_141123480_1*)(&nLocal5));
         nLocal1 = nLocal7;
         __m128 nLocal8 = ((Object_1418F8CD0_1*)pArg1->p08)[nLocal4].n30;
         __m128 nLocal9 = nLocal3;
-        __m128 nLocal10 = sub_0000000141123440(&nLocal9, &nLocal8);
+        __m128 nLocal10 = sub_0000000141123440((Object_141123440*)(&nLocal9), (Object_141123440_1*)(&nLocal8));
         nLocal3 = nLocal10;
     }
     __m128 nLocal11 = nLocal1;
     __m128 nLocal12 = nLocal3;
-    __m128 nLocal13 = sub_0000000141110BB0(&nLocal12, &nLocal11);
+    __m128 nLocal13 = sub_0000000141110BB0((Object_141110BB0*)(&nLocal12), (Object_141110BB0_1*)(&nLocal11));
     __m128 nLocal14 = pArg2->n00;
     if (dmLEZ(&nLocal14))
     {
@@ -86,7 +92,7 @@ void sub_00000001418F8CD0(Object_1418F8CD0* pArg1, Object_1418F8CD0_2* pArg2, Ob
     __m128 nLocal20 = nLocal19;
     __m128 nLocal21 = nLocal16;
     __m128 nLocal22 = nLocal20;
-    __m128 nLocal23 = sub_0000000141123440(&nLocal22, &nLocal21);
+    __m128 nLocal23 = sub_0000000141123440((Object_141123440*)(&nLocal22), (Object_141123440_1*)(&nLocal21));
     int nLocal24 = 0;
     for (; nLocal24 < pArg1->n10; ++nLocal24)
     {
@@ -105,7 +111,7 @@ void sub_00000001418F8CD0(Object_1418F8CD0* pArg1, Object_1418F8CD0_2* pArg2, Ob
             __m128 nLocal27 = ((Object_1418F8CD0_1*)pArg1->p08)[nLocal26].n30;
             __m128 nLocal28 = nLocal25;
             __m128 nLocal29 = nLocal27;
-            __m128 nLocal30 = sub_0000000141110BB0(&nLocal29, &nLocal28);
+            __m128 nLocal30 = sub_0000000141110BB0((Object_141110BB0*)(&nLocal29), (Object_141110BB0_1*)(&nLocal28));
             __m128 nLocal31 = nLocal30;
             __m128 nLocal32 = sub_00000001414E70E0(&nLocal31);
             __m128 nLocal33 = nLocal23;
