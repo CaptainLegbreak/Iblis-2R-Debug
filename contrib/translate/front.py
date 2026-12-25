@@ -38,6 +38,11 @@ def tr(n, sz):
         if n.a[0].op == 'ld' and n.op == 'sx' and n.a[0].x is None: n.a[0].x = 'sx'
         if n.a[0].sz > sz: return tr(n.a[0], sz)
     if n.op == 'call' and n.x is None: n.x = sz; n.sz = sz; return n
+    if n.op == 'lea' and sz == 4 and n.a[0].op == 'at' and len(n.a[0].a) == 2 and n.a[0].d[0] == 1 and all(z.op in ('zx', 'c') and (z.op == 'c' or z.a[0].sz == 4) for z in n.a[0].a):   # two 32-bit values added with lea
+        w = N('+', 4, [tr(z, 4) for z in n.a[0].a])
+        for z in w.a:
+            if z.op == 'c' and z.d >> 31: z.x = 'addneg'
+        return N('+', 4, [w, const(n.a[0].d[1], 4)]) if n.a[0].d[1] else w
     return N('tr', sz, [n])
 def zx(n, sz):
     if n.sz == sz: return n
@@ -213,6 +218,9 @@ class Reader:
         """a call whose result nobody took is a statement"""
         if s.pend is not None and not s.pend.u: p = s.pend; s.pend = None; s.emit('S', before, N('do', 0, [p]))
         s.pend = None
+    def walk(s, n):
+        yield n
+        for z in n.a: yield from s.walk(z)
     def store(s, i, op, n, fl=False):
         ad = s.addr(i, op); e = i.address + i.size
         if ad.op == 'sl':
@@ -220,7 +228,7 @@ class Reader:
             s.access(ad.d, op.size, 'store')
         if not (ad.op == 'sl' and ad.d in s.held and s.pend is not None and s.R.get('rax') is s.pend and i.operands[1].type == X.X86_OP_REG and i.reg_name(i.operands[1].reg) in ('rcx', 'ecx', 'rdx', 'edx')): s.flush(i.address)   # put away while rax still has the call's result
         w = N('=', op.size, [N('ld', op.size, [ad], 'f' if fl else None), n])
-        if n.op == 'ld' and ad.op != 'sl' and ad.op != 'g' and n.q < (ad.a[0] if ad.op == 'at' else ad).q: w.d = 'copy'
+        if n.op == 'ld' and ad.op != 'sl' and ad.op != 'g' and n.q < (min(z.q for z in s.walk(ad.a[-1])) if ad.op == 'at' and ad.a[0].op == 'sl' else (ad.a[0] if ad.op == 'at' else ad).q): w.d = 'copy'
         s.emit('S', e, w)
     def find_out(s):
         """stack argument slots: written and never read, from 0x20 on, in a function that calls"""
@@ -307,6 +315,12 @@ class Reader:
                     if n.op != 'call': s.R[REG[d][0]] = q
                     else: s.argcall[REG[d][0]] = n
                     if n.op == 'ld' and n.sz == 4 and d in ('ecx', 'edx', 'r8d', 'r9d'): q.x = 'zx8'   # worked out in eax first: the parameter is wider
+                    if d in ('ecx', 'edx', 'r8d', 'r9d') and n.op in ('ld', 'zx', 'sx'):
+                        for z in ARG:   # what was loaded for the others in between was worked out the same way
+                            w = s.R.get(z)
+                            if z != REG[d][0] and w is not None and not w.u and w.q > n.q:
+                                if w.op == 'zx' and w.x == 'dr': w.x = None
+                                elif w.op == 'ld' and w.sz == 4 and n.op == 'ld': w.x = 'zx8'
                     if o[0].size == 8 and d in ARG and (n.op == 'ld' and n.sz == 8 or n.op == 'ao'): s.R[d] = N('first', 8, [q])
                     if o[0].size == 8 and d in ('rdx', 'r8', 'r9'):
                         for z in ARG[:ARG.index(d)]:
@@ -320,7 +334,7 @@ class Reader:
             d = i.reg_name(o[0].reg); ad = s.addr(i, o[1])
             if ad.op == 'sl': s.lea.add(ad.d); s.access(ad.d, 0, 'lea')
             if o[0].size == 4 and ad.op == 'at' and len(ad.a) == 2:
-                p, q = (tr(z, 4) for z in ad.a); sc, dp = ad.d; n = N('*', 4, [p, const(sc + 1, 4)]) if i.reg_name(o[1].mem.base) == i.reg_name(o[1].mem.index) else N('+', 4, [p, N('*', 4, [q, const(sc, 4)]) if sc > 1 else q]); n = N('+', 4, [n, const(dp, 4)]) if dp else n; s.setreg(d, n)
+                p, q = (tr(z, 4) for z in ad.a) if not (o[1].mem.base and o[1].mem.index and ad.d[0] == 1) else (tr(s.reg(i.reg_name(o[1].mem.base)), 4), tr(s.reg(i.reg_name(o[1].mem.index)), 4)); sc, dp = ad.d; n = N('*', 4, [p, const(sc + 1, 4)]) if i.reg_name(o[1].mem.base) == i.reg_name(o[1].mem.index) else N('+', 4, [p, N('*', 4, [q, const(sc, 4)]) if sc > 1 else q]); n = N('+', 4, [n, const(dp, 4)]) if dp else n; s.setreg(d, n)
             elif o[0].size == 8 and o[1].mem.base and o[1].mem.base == o[1].mem.index and ad.op == 'at' and len(ad.a) == 2: n = N('*', 8, [ad.a[0], const(ad.d[0] + 1, 8)]); s.setreg(d, N('+', 8, [n, const(ad.d[1], 8)]) if ad.d[1] else n)
             else: s.setreg(d, N('ao', 8, [ad]) if ad.op in ('sl', 'g') else tr(N('lea', 8, [ad]), o[0].size))
             s.fresh[REG[d][0]] = len(s.items); return k + 1
@@ -337,6 +351,7 @@ class Reader:
             else:
                 x = s.val(i, o[0]); y = s.val(i, o[1]) if len(o) > 1 else const(1, 1)
             if sy not in ('<<', 'u>>', '>>') and y.op == 'c' and y.sz != x.sz: y = const(sval(y), x.sz)
+            if m == 'add' and len(o) == 2 and o[1].type == X.X86_OP_IMM and o[1].imm < 0 and y.op == 'c': y.x = 'addneg'   # an unsigned constant is added as it is
             if sy == '+' and x is y: y = const(2, x.sz); sy = '*'   # add rax, rax: one load, doubled
             n = s.fold(N(sy, x.sz, [x, y], 'twice' if sy == '*' and m == 'add' else None), len(o) == 2 and o[1].type == X.X86_OP_MEM)
             if o[0].type == X.X86_OP_MEM: s.flush(i.address); ad = s.addr(i, o[0]); s.emit('S', end, N('=', o[0].size, [N('ld', o[0].size, [ad]), n]))
