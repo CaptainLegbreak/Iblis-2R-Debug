@@ -20,9 +20,9 @@ struct Object_143520230_1
     void* p08;                          // 0x08
 };
 
-void* sub_000000014033DC20(void*);   // 0x000000014033DC20
+void* c_str(void*);   // 0x000000014033DC20
 void sub_0000000143520530(void*, void*, void*);   // 0x0000000143520530
-bool sub_00000001435205B0(int);   // 0x00000001435205B0
+unsigned char sub_00000001435205B0(int);   // 0x00000001435205B0
 void* sub_0000000143520760(void*, int);   // 0x0000000143520760
 void* sub_000000014352B490(Object_14352B490*, void*, void*, int, int, void*, void*, unsigned char, int);   // 0x000000014352B490
 
@@ -34,7 +34,7 @@ void* sub_0000000143520230(Object_143520230* pArg1, Object_143520230_1* pArg2, v
     {
         sub_0000000143520760(&nLocal1, 4);
     }
-    void* pLocal2 = sub_000000014352B490((Object_14352B490*)pArg1->p138, sub_000000014033DC20(&pArg1->n08), pArg3, *(int*)((char*)pArg1 + 328), *(int*)&pArg4, pArg6 ? (void*)sub_0000000143520530 : 0, pArg6, (unsigned char)sub_00000001435205B0(nArg5), nLocal1);
+    void* pLocal2 = sub_000000014352B490((Object_14352B490*)pArg1->p138, c_str(&pArg1->n08), pArg3, *(int*)((char*)pArg1 + 328), *(int*)&pArg4, pArg6 ? (void*)sub_0000000143520530 : 0, pArg6, sub_00000001435205B0(nArg5), nLocal1);
     void* pLocal3 = pLocal2;
     pArg1->n148 += (long long)pArg4;
     pArg2->p00 = pLocal3;

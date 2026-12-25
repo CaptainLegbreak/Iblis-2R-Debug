@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_140680A10;
+struct Object_14138BA70;
+struct Object_14138BA70_2;
 struct Object_1413A1900;
 struct UNIT;
 struct Object_141142700;
@@ -74,7 +76,7 @@ void* sub_000000014128CEC0(void*, int);   // 0x000000014128CEC0
 void* sub_000000014128E540(void*, int);   // 0x000000014128E540
 void sub_000000014129F260(void*, void*, void*, void*, void*, void*);   // 0x000000014129F260
 void sub_00000001412A3330(void*, void*, void*, void*);   // 0x00000001412A3330
-void sub_000000014138BA70(void*, unsigned char, void*);   // 0x000000014138BA70
+void sub_000000014138BA70(Object_14138BA70*, unsigned char, Object_14138BA70_2*);   // 0x000000014138BA70
 void sub_00000001413A1900(Object_1413A1900*, void*, void**);   // 0x00000001413A1900
 void sub_0000000141446B90(void*, void*, void*, float);   // 0x0000000141446B90
 namespace EntitySystem { 
@@ -98,10 +100,10 @@ void sub_0000000141142700(void* pArg1, Object_141142700_2* pArg2, Object_1411427
         sub_00000001413A1900((Object_1413A1900*)(&tLocal4), pArg2->p48, (void**)(&pArg3->n48));
         sub_00000001413A1900((Object_1413A1900*)(&tLocal4), pArg2->p50, (void**)(&pArg3->n50));
         sub_00000001413A1900((Object_1413A1900*)(&tLocal4), pArg2->p58, (void**)(&pArg3->n58));
-        sub_000000014138BA70(&tLocal5, 6, &pArg3->n40);
-        sub_000000014138BA70(&tLocal5, 5, &pArg3->n48);
-        sub_000000014138BA70(&tLocal5, 7, &pArg3->n50);
-        sub_000000014138BA70(&tLocal5, 0, &pArg3->n58);
+        sub_000000014138BA70((Object_14138BA70*)(&tLocal5), 6, (Object_14138BA70_2*)(&pArg3->n40));
+        sub_000000014138BA70((Object_14138BA70*)(&tLocal5), 5, (Object_14138BA70_2*)(&pArg3->n48));
+        sub_000000014138BA70((Object_14138BA70*)(&tLocal5), 7, (Object_14138BA70_2*)(&pArg3->n50));
+        sub_000000014138BA70((Object_14138BA70*)(&tLocal5), 0, (Object_14138BA70_2*)(&pArg3->n58));
         Object_141142700_4 tLocal7;
         void* pLocal6 = &tLocal7;
         void* pLocal8 = sub_0000000140675AB0(pLocal6, pArg4);

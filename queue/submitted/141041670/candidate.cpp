@@ -85,7 +85,7 @@ void sub_0000000141041670(int nArg1)
                 if (pLocal7)
                 {
                     void* pLocal8 = pLocal7->p00;
-                    sub_000000014106FB20(pLocal8, (int)0x80000000, 1);
+                    sub_000000014106FB20((int*)pLocal8, (int)0x80000000, 1);
                     Object_141041670_4* pLocal9 = (Object_141041670_4*)sub_000000014105E880(pLocal2, nLocal6);
                     if (pLocal9 && pLocal9->n28)
                     {

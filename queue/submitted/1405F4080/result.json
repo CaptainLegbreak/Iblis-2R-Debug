@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405F4080",
+ "target": "GFXUTIL_GetCofLayerNewTransLvl",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405F4080"
+ ],
+ "imports": {},
+ "source_sha256": "fb2d576398deddbd59f0e19dee99a9565efc46d4cc15162d7d3e440e475018e7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 05:47:21",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

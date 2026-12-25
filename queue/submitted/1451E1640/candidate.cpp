@@ -56,7 +56,7 @@ struct Interface_1451E1640_1
 void* sub_0000000140335390(void*, void*);   // 0x0000000140335390
 int FreeBuffer(Buffer&);   // 0x0000000140335510
 // iblis: differs the result is used here
-void* sub_000000014033DC20(void*);   // 0x000000014033DC20
+void* c_str(void*);   // 0x000000014033DC20
 void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
 void* sub_0000000140583050(void*, void*);   // 0x0000000140583050
 bool sub_000000014066A300(void*, void*);   // 0x000000014066A300
@@ -97,9 +97,9 @@ int sub_00000001451E1640(Object_1451E1640* pArg1, void* pArg2)
     }
     void* pLocal10 = pArg1->p08;
     void* pLocal11 = sub_000000014033EFC0(sub_00000001451E2D50(pArg2));
-    void* pLocal12 = sub_000000014033DC20(sub_00000001451E2D50(pArg2));
+    void* pLocal12 = c_str(sub_00000001451E2D50(pArg2));
     void* pLocal13 = sub_000000014033EFC0(sub_00000001451E2590(pArg2));
-    void* pLocal14 = sub_000000014033DC20(sub_00000001451E2590(pArg2));
+    void* pLocal14 = c_str(sub_00000001451E2590(pArg2));
     if (!sub_000000014587BE90(pLocal10, pLocal14, pLocal13, pLocal12, pLocal11))
     {
         int nLocal15 = 0;
@@ -115,9 +115,9 @@ int sub_00000001451E1640(Object_1451E1640* pArg1, void* pArg2)
     sub_0000000140335390(&tLocal22, sub_0000000140583050(sub_00000001408F06E0(pLocal21, pLocal17), (void*)"\n"));
     FreeBuffer(*(Buffer*)(&tLocal20));
     Object_1451E1640_4 tLocal23;
-    String_00000001407529B0(&tLocal23, sub_000000014033DC20(pArg1->p20));
+    String_00000001407529B0(&tLocal23, c_str(pArg1->p20));
     void* pLocal24 = sub_000000014033EFC0(&tLocal22);
-    void* pLocal25 = sub_000000014033DC20(&tLocal22);
+    void* pLocal25 = c_str(&tLocal22);
     Object_1451E1640_5 tLocal26;
     sub_00000001458781E0(&tLocal26, pLocal25, pLocal24, &tLocal23);
     sub_0000000140886B70((Object_140886B70*)(&tLocal23));
