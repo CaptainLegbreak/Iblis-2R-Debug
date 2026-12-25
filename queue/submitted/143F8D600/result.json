@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143F8D600",
+ "target": "Draw_143F8D600",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143F8D600"
+ ],
+ "imports": {},
+ "source_sha256": "ce58da660f906ff7a6bdfa9e7abb50bd216a80c30db06cc781267cb3d47dfdb4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:19:51",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 2,
+ "history": []
+}
