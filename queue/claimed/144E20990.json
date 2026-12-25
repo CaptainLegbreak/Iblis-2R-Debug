@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000144E20990",
+ "chat": "2d-mr5v",
+ "contributor": "Mars",
+ "claimed": "2026-12-25 01:16:00Z",
+ "batch": "2d-mr5v-20261225011600",
+ "size": 252,
+ "name": "bgs::protocol::channel::v2::server::MemberAddedNotification::SerializeWithCachedSizesToArray",
+ "file": "Source/Packages/bgs-sdk/src/low/pb/client/api/server/v2/channel_listener.pb.cc",
+ "via": "va"
+}
