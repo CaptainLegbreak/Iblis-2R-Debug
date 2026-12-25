@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BE9840",
+ "target": "PLRMODE_StartXY_Block",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BE9840",
+  "0x0000000140BEE820"
+ ],
+ "imports": {},
+ "source_sha256": "8c73ac6f2aad9a2c8b62f32181f32453804628ac39a0bde8494fd50c5b24c763",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:01:26",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

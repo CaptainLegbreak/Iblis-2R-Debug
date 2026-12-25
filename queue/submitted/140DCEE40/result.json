@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DCEE40",
+ "target": "PLRSAVE2_SetSkillIfLevelSet",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DCEE40"
+ ],
+ "imports": {},
+ "source_sha256": "7cbb1885c126b1efad4053b612afc27e799d0f36b6b807360c4d954276b0820d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:01:26",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
