@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C42500",
+ "target": "bgs::protocol::channel::v2::TypingIndicatorNotification::set_action",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144C42500",
+  "0x0000000144C427A0"
+ ],
+ "imports": {},
+ "source_sha256": "b42b9535d2198c942c89060b58afda09db84e03430cd802ae66c2de8be09ec0e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:40:45",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

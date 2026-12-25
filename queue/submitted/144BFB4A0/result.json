@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144BFB4A0",
+ "target": "protobuf_AssignDesc_bgs_2flow_2fpb_2fclient_2fentity_5ftypes_2eproto",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCEBD0",
+  "0x0000000144BFB4A0"
+ ],
+ "imports": {},
+ "source_sha256": "6998a62d59c8640f5df3bb810d20cef54a8ea55d28e2c922ab496974df768315",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:41:06",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
