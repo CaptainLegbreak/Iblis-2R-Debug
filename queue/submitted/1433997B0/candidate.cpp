@@ -24,8 +24,8 @@ extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(sub_00000001433997
 
 struct sub_00000001433997B0_Guard
 {
-    explicit sub_00000001433997B0_Guard(sub_00000001433997B0_Lock* pLock) : m_pLock(pLock) { AcquireSRWLockExclusive(m_pLock); }
-    ~sub_00000001433997B0_Guard() { ReleaseSRWLockExclusive(m_pLock); }
+    explicit sub_00000001433997B0_Guard(sub_00000001433997B0_Lock* pLock);   // 0x0000000140A26B90
+    ~sub_00000001433997B0_Guard();   // 0x0000000140A26BD0
 
     sub_00000001433997B0_Lock* m_pLock;
 };
