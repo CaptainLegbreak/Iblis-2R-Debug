@@ -108,7 +108,7 @@ class CreateChannelServerOptions : public ::google::protobuf::Message {
   inline void clear_type();
   static const int kTypeFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::UniqueChannelType& type() const;
-  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x000000014493EBB0
+  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000144EEE840
   inline ::bgs::protocol::channel::v2::UniqueChannelType* release_type();
   inline void set_allocated_type(::bgs::protocol::channel::v2::UniqueChannelType* type);
 
