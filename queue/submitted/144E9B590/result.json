@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E9B590",
+ "target": "bgs::protocol::channel::v1::Message::Swap",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404415F0",
+  "0x00000001404421C0",
+  "0x0000000140867AA0",
+  "0x0000000140867AD0",
+  "0x0000000143BCCB10",
+  "0x0000000143BCCD60",
+  "0x0000000143BCDF50",
+  "0x0000000144BBF660",
+  "0x0000000144E9B590"
+ ],
+ "imports": {},
+ "source_sha256": "bf0b072a4eeb24dabad7786b23ac18fa106f990a59beaf7ca818d1ac79fe6ce6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:29:18",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

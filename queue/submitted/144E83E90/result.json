@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E83E90",
+ "target": "bgs::protocol::authentication::v2::client::ExternalChallengeNotification::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144E83E90",
+  "0x0000000144E859D0",
+  "0x0000000144E85A20",
+  "0x0000000144E85AC0",
+  "0x0000000144E85E30",
+  "0x0000000144E85E90",
+  "0x0000000144E85EB0",
+  "0x0000000144E85F00",
+  "0x0000000144E85FA0",
+  "0x0000000144E85FE0",
+  "0x0000000144E86060",
+  "0x0000000144E860E0",
+  "0x0000000144E86190",
+  "0x0000000144E86240",
+  "0x0000000144E86350"
+ ],
+ "imports": {},
+ "source_sha256": "d1ea4c542c0dfff86642ae01413e481a4bd2c608a0dd64c1e4b37c4a8916d63e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:29:30",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
