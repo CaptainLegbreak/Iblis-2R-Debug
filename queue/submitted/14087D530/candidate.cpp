@@ -4,6 +4,7 @@ struct Object_1403D4670;
 struct Object_140865BA0;
 struct Object_14087A1A0;
 struct Object_14087BCB0;
+struct Object_1408EE5F0;
 struct Object_142994F80;
 struct Object_142994F80_1;
 struct Object_142995050;
@@ -40,7 +41,7 @@ void* c_str(void*);   // 0x000000014033DC20
 void* sub_00000001403D4670(Object_1403D4670*, float, float);   // 0x00000001403D4670
 void sub_000000014087A1A0(Object_14087A1A0*, Object_140865BA0*);   // 0x000000014087A1A0
 void sub_000000014087BCB0(Object_14087BCB0*, void*);   // 0x000000014087BCB0
-void* sub_00000001408EE5F0(void*);   // 0x00000001408EE5F0
+void* sub_00000001408EE5F0(Object_1408EE5F0*);   // 0x00000001408EE5F0
 void* sub_000000014298EB80();   // 0x000000014298EB80
 void sub_0000000142994F80(Object_142994F80*, int, Object_142994F80_1*);   // 0x0000000142994F80
 void sub_0000000142995050(Object_142995050*, int);   // 0x0000000142995050
@@ -60,7 +61,7 @@ void sub_000000014087D530(Object_14087D530_2* pArg1)
     sub_0000000142994F80((Object_142994F80*)(&tLocal1), 8, (Object_142994F80_1*)sub_00000001403D4670((Object_1403D4670*)(&tLocal2), 0.5f, 0.5f));
     if (sub_0000000142997E50(c_str(&pArg1->n410), 1))
     {
-        void* pLocal3 = sub_00000001408EE5F0(&pArg1->n180);
+        void* pLocal3 = sub_00000001408EE5F0((Object_1408EE5F0*)(&pArg1->n180));
         if (pLocal3)
         {
             void* pLocal4 = pArg1;
