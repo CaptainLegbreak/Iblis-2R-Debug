@@ -275,8 +275,10 @@ class Writer:
         return x, 1
     def idx(s, x):
         if x.op == 'c': return str(sval(x))
-        if x.op == 'sx' and x.a[0].sz == 4: s.note(x.a[0], 's'); return s.ex(x.a[0], 'int', 0)
-        if x.op == 'zx' and x.a[0].sz == 4: s.note(x.a[0], 'u'); return s.ex(x.a[0], 'unsigned int', 0)
+        if x.op in ('sx', 'zx') and x.a[0].sz == 4:
+            y = x.a[0]; s.note(y, 's' if x.op == 'sx' else 'u'); t = s.ty(y)
+            if y.op != 'c' and t.startswith('unsigned') != (x.op == 'zx') and tsize(t) == 4: return '(%s)%s' % ('int' if x.op == 'sx' else 'unsigned int', s.ex(y, None, 14))
+            return s.ex(y, 'int' if x.op == 'sx' else 'unsigned int', 0)
         s.note(x, 'ix'); return s.ex(x, 'long long' if s.ptrish(x) else None, 12)
     def elem(s, b, sz, fl):
         x, y = b.a; i, k = s.scaled(y)
@@ -419,6 +421,11 @@ class Writer:
             if z >= 4 and x.sz == 4 and tsize(ps[z]) in (1, 2): ps[z] = q['par'][z] = 'int'; q['differs2'] = 'the caller passes 4 bytes'
             if x.op == 'ld' and x.x == 'dr1' and x.sz < 4 and ps[z] in ('int', 'unsigned int'): ps[z] = q['par'][z] = INT[x.sz]; q['differs2'] = 'the caller passes %d byte%s' % (x.sz, 's' * (x.sz > 1))
             if x.op == 'zx' and x.x == 'dr' and ps[z] in ('int', 'unsigned int'): ps[z] = q['par'][z] = INT[x.a[0].sz]; q['differs2'] = 'the caller passes %d byte%s' % (x.a[0].sz, 's' * (x.a[0].sz > 1))
+        if 4 <= len(ps) < len(a) and not q['var']: q['par'] = list(q['par']) + [s.argt(x) for x in a[len(ps):]]; ps = list(q['par']); q['differs2'] = 'the caller passes %d arguments' % len(a)
+        for z, x in enumerate(a[:len(ps)]):   # the size the caller passes decides
+            w = tsize(ps[z]) or 0
+            if q['var'] or ps[z] in ('float', 'double') or ps[z].endswith('&') or not w or x.op == 'fc' or s.ty(x) in ('float', 'double'): continue
+            if z >= 4 and x.sz in (1, 2, 4, 8) and x.sz != w or z < 4 and w == 4 and x.sz == 8: ps[z] = q['par'][z] = ('void*' if s.ptrish(x) else 'long long') if x.sz == 8 else INT[x.sz]; q['differs2'] = 'the caller passes %d byte%s' % (x.sz, 's' * (x.sz > 1))
         if len(ps) != len(a): raise Bail('%s takes %d arguments, the code passes %d' % (q['name'], len(ps), len(a)))
         if q.get('mem'):
             m = q['mem']; c = m[:-1] or [m[-1][1:] if m[-1][0] == '~' else 'Class_%X' % (f.d + s.B)]; q['cls'] = c; s.members[f.d] = q
@@ -728,6 +735,13 @@ class Writer:
             if s.opt.get('explicit') and x.sz == 4: return s.par('%s %s 0' % (s.ex(x, None, 9), cc), 8, prec)
             if cc == '==': return s.par('!' + s.ex(i, None, 13), 13, prec)
             return s.ex(i, None, prec)
+        if x.sz == y.sz == 1 and x.op in ('ld', 'call') and y.op in ('ld', 'call', 'c') and not (x.op == 'ld' and y.op == 'c') and cc in ('==', '!='):   # compared as bytes: an enum class
+            s.E8 = True
+            def e8(z):
+                if z.op == 'c': return '(E8)%d' % z.d
+                if z.op == 'ld': s.note(z, 'e'); e = s.lval(z); return e[0] if e[1] == 'E8' else '*(E8*)&' + e[0]
+                return '(E8)' + s.ex(z, 'unsigned char', 14)
+            return s.par('%s %s %s' % (e8(x), cc, e8(y)), 8, prec)
         if x.op == 'ld' and x.sz < 4 and y.op == 'c':
             s.note(x, 'e'); e = s.lval(x); s.E8 = True
             if x.sz == 1: return s.par('%s %s (E8)%d' % (e[0] if e[1] == 'E8' else '*(E8*)&' + e[0], cc.replace('u', ''), y.d), 8, prec)
@@ -906,6 +920,7 @@ class Writer:
         rec(s.tree); v = [r for r in R if r[1] is not None]; own = s.info['self']
         if own and own[1]: 
             if own[1] == 'void' and any(r[2] != 'call' for r in v): own = None
+            elif tsize(own[1]) == 4 and own[1] != 'float' and any(r[1].sz == 8 and r[1].op in ('ld', 'sx', 'ao', 'lea') for r in v): own = None
         if own and own[1] in ('float', 'double') and v and all(r[2] == 'call' and not (s.callee(r[1]) and s.callee(r[1])['ret'] in ('float', 'double', None)) for r in v): own = None
         if own and own[1] in ('unsigned char', 'char', 'int') and v and all(r[1].sz == 1 and r[1].op == 'b2i' or r[1].op == 'zx' and r[1].a[0].op == 'b2i' and r[1].a[0].sz == 1 or r[1].op == 'c' and r[1].d < 2 and r[1].sz == 1 for r in v) and any(r[1].op != 'c' for r in v): return 'bool'
         if own and own[1]: return own[1]
@@ -1024,6 +1039,7 @@ class Writer:
         if s.usesassert: T += ['#define D2_ASSERT_TEXT(expr, text) \\', '    ((void)((expr) || ([](...) -> bool { \\', '        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \\', '        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))', '']
         for r in s.msgs: T += ['bool %s(D2AssertSite*, const char*, ...);   // 0x%016X' % (r, next(a for a, d in s.decl.items() if d['name'] == r) + s.B) if r != 'D2_ReportAssertMessage' else '', '#define D2_ASSERT_TEXT_MESSAGE%s(expr, text, message) \\' % ('' if r == list(s.msgs)[0] else '_' + r), '    ((void)((expr) || ([](...) -> bool { \\', '        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \\', '        return %s(&site, message); }() && (__debugbreak(), 0))))' % r, '']
         for nm, q in s.imps.items(): T.append('extern "C" __declspec(dllimport) %s __stdcall %s(%s);' % (q['ret'], nm, ', '.join(q['par'])))
+        if any(e.type() == 'E8' for x in s.S.values() for e in x.m.values()) or any(e.type() == 'E8' for e in list(s.V.values()) + list(s.G.values())): s.E8 = True
         if s.E8: T += ['enum class E8 : unsigned char {};']
         body_ = '\n'.join(head); sts = [x for x in s.S.values() if x.used or re.search(r'\b%s\b' % x.name, body_)]
         fw = set()
