@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FC4450",
+ "target": "GetD2NetworkSession",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140FC4450"
+ ],
+ "imports": {},
+ "source_sha256": "f849e49e8f2c91401bd753b708b95d40d87c6dd88a7a292d13e6c4a37a78bdd0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:04:57",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B87E80",
+ "target": "DRLGOUTDESR_PlaceFarOasisVariants",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B87E80"
+ ],
+ "imports": {},
+ "source_sha256": "00b4fa3f1efbfa11ca722f35dd75cc504e295473cd41aae54745ac6b72cd9314",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:04:45",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

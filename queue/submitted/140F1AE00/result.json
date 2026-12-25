@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F1AE00",
+ "target": "ACT1Q4_SetQuestCompleteBefore",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F1AE00"
+ ],
+ "imports": {},
+ "source_sha256": "ee3dac52055fb274299fa5789539965cd058951d6ff19d933da397f45a81b9a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:04:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

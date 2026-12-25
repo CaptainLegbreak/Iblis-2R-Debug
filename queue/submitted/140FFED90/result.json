@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FFED90",
+ "target": "PrismEndDraw",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140FFED90"
+ ],
+ "imports": {},
+ "source_sha256": "e6e49c310c7893f58bb9e5b618de8e1371028dbd17fe9c2a261f7c59c8963880",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:04:57",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 2,
+ "history": []
+}
