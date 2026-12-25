@@ -1636,6 +1636,7 @@ inline ::bgs::protocol::connection::v1::MeteringLevel ConnectRequest::metering_l
   return static_cast< ::bgs::protocol::connection::v1::MeteringLevel >(metering_level_);
 }
 inline void ConnectRequest::set_metering_level(::bgs::protocol::connection::v1::MeteringLevel value) {
+#line 1634 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\connection_service.pb.h"
   assert(::bgs::protocol::connection::v1::MeteringLevel_IsValid(value));
   set_has_metering_level();
   metering_level_ = value;

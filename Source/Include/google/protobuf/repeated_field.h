@@ -414,7 +414,7 @@ class LIBPROTOBUF_EXPORT StringTypeHandlerBase {
  public:
   typedef string Type;
   static string* New();
-  static void Delete(string* value);
+  static void Delete(string* value);   // 0x0000000143BC4CC0
   static void Clear(string* value) { value->clear(); }   // 0x000000014162D6D0
   static void Merge(const string& from, string* to) { *to = from; }
   static const Type& default_instance() {

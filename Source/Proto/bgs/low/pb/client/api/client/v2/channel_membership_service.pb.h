@@ -1404,6 +1404,7 @@ inline ::bgs::protocol::channel::v2::ChannelRemovedReason ChannelRemovedNotifica
   return static_cast< ::bgs::protocol::channel::v2::ChannelRemovedReason >(reason_);
 }
 inline void ChannelRemovedNotification::set_reason(::bgs::protocol::channel::v2::ChannelRemovedReason value) {
+#line 1402 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\api\\client\\v2\\channel_membership_service.pb.h"
   assert(::bgs::protocol::channel::v2::ChannelRemovedReason_IsValid(value));
   set_has_reason();
   reason_ = value;
@@ -1676,6 +1677,7 @@ inline ::bgs::protocol::InvitationRemovedReason ReceivedInvitationRemovedNotific
   return static_cast< ::bgs::protocol::InvitationRemovedReason >(reason_);
 }
 inline void ReceivedInvitationRemovedNotification::set_reason(::bgs::protocol::InvitationRemovedReason value) {
+#line 1664 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\api\\client\\v2\\channel_membership_service.pb.h"
   assert(::bgs::protocol::InvitationRemovedReason_IsValid(value));
   set_has_reason();
   reason_ = value;

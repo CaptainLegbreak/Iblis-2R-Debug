@@ -1071,6 +1071,7 @@ inline ::Blizzard::Telemetry::Fenway::Client::AttackerState_AttackerType Attacke
   return static_cast< ::Blizzard::Telemetry::Fenway::Client::AttackerState_AttackerType >(attacker_type_);
 }
 inline void AttackerState::set_attacker_type(::Blizzard::Telemetry::Fenway::Client::AttackerState_AttackerType value) {
+#line 1075 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\protobuf\\D2Proto\\common_attacker_state.pb.h"
   assert(::Blizzard::Telemetry::Fenway::Client::AttackerState_AttackerType_IsValid(value));
   set_has_attacker_type();
   attacker_type_ = value;
@@ -1096,6 +1097,7 @@ inline ::Blizzard::Telemetry::Fenway::Client::AttackerState_ChampionBonus Attack
   return static_cast< ::Blizzard::Telemetry::Fenway::Client::AttackerState_ChampionBonus >(champion_bonus_);
 }
 inline void AttackerState::set_champion_bonus(::Blizzard::Telemetry::Fenway::Client::AttackerState_ChampionBonus value) {
+#line 1100 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\protobuf\\D2Proto\\common_attacker_state.pb.h"
   assert(::Blizzard::Telemetry::Fenway::Client::AttackerState_ChampionBonus_IsValid(value));
   set_has_champion_bonus();
   champion_bonus_ = value;

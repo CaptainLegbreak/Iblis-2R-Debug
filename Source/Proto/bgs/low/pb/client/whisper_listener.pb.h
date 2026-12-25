@@ -1010,6 +1010,7 @@ inline ::bgs::protocol::TypingIndicator TypingIndicatorNotification::action() co
   return static_cast< ::bgs::protocol::TypingIndicator >(action_);
 }
 inline void TypingIndicatorNotification::set_action(::bgs::protocol::TypingIndicator value) {
+#line 1014 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\whisper_listener.pb.h"
   assert(::bgs::protocol::TypingIndicator_IsValid(value));
   set_has_action();
   action_ = value;

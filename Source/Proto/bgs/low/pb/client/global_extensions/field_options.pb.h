@@ -1177,6 +1177,7 @@ inline ::bgs::protocol::LogOption BGSFieldOptions::log() const {
   return static_cast< ::bgs::protocol::LogOption >(log_);
 }
 inline void BGSFieldOptions::set_log(::bgs::protocol::LogOption value) {
+#line 1185 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\global_extensions\\field_options.pb.h"
   assert(::bgs::protocol::LogOption_IsValid(value));
   set_has_log();
   log_ = value;
@@ -2405,6 +2406,7 @@ inline ::bgs::protocol::EntityIdRestriction_Kind EntityIdRestriction::kind() con
   return static_cast< ::bgs::protocol::EntityIdRestriction_Kind >(kind_);
 }
 inline void EntityIdRestriction::set_kind(::bgs::protocol::EntityIdRestriction_Kind value) {
+#line 2403 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\global_extensions\\field_options.pb.h"
   assert(::bgs::protocol::EntityIdRestriction_Kind_IsValid(value));
   set_has_kind();
   kind_ = value;

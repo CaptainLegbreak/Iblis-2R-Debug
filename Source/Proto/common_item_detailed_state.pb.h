@@ -553,6 +553,7 @@ inline ::Blizzard::Telemetry::Fenway::Client::ItemDetails_Container ItemDetails:
   return static_cast< ::Blizzard::Telemetry::Fenway::Client::ItemDetails_Container >(container_);
 }
 inline void ItemDetails::set_container(::Blizzard::Telemetry::Fenway::Client::ItemDetails_Container value) {
+#line 561 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\protobuf\\D2Proto\\common_item_detailed_state.pb.h"
   assert(::Blizzard::Telemetry::Fenway::Client::ItemDetails_Container_IsValid(value));
   set_has_container();
   container_ = value;

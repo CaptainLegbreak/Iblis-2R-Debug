@@ -5205,6 +5205,7 @@ inline ::bgs::protocol::channel::v2::PrivacyLevel SetPrivacyLevelRequest::privac
   return static_cast< ::bgs::protocol::channel::v2::PrivacyLevel >(privacy_level_);
 }
 inline void SetPrivacyLevelRequest::set_privacy_level(::bgs::protocol::channel::v2::PrivacyLevel value) {
+#line 5189 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\api\\client\\v2\\channel_service.pb.h"
   assert(::bgs::protocol::channel::v2::PrivacyLevel_IsValid(value));
   set_has_privacy_level();
   privacy_level_ = value;
@@ -5453,6 +5454,7 @@ inline ::bgs::protocol::TypingIndicator SetTypingIndicatorRequest::action() cons
   return static_cast< ::bgs::protocol::TypingIndicator >(action_);
 }
 inline void SetTypingIndicatorRequest::set_action(::bgs::protocol::TypingIndicator value) {
+#line 5427 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\api\\client\\v2\\channel_service.pb.h"
   assert(::bgs::protocol::TypingIndicator_IsValid(value));
   set_has_action();
   action_ = value;
@@ -7999,6 +8001,7 @@ inline ::bgs::protocol::channel::v2::PrivacyLevel PrivacyLevelChangedNotificatio
   return static_cast< ::bgs::protocol::channel::v2::PrivacyLevel >(privacy_level_);
 }
 inline void PrivacyLevelChangedNotification::set_privacy_level(::bgs::protocol::channel::v2::PrivacyLevel value) {
+#line 7899 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\api\\client\\v2\\channel_service.pb.h"
   assert(::bgs::protocol::channel::v2::PrivacyLevel_IsValid(value));
   set_has_privacy_level();
   privacy_level_ = value;
@@ -8400,6 +8403,7 @@ inline ::bgs::protocol::TypingIndicator TypingIndicatorNotification::action() co
   return static_cast< ::bgs::protocol::TypingIndicator >(action_);
 }
 inline void TypingIndicatorNotification::set_action(::bgs::protocol::TypingIndicator value) {
+#line 8284 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\api\\client\\v2\\channel_service.pb.h"
   assert(::bgs::protocol::TypingIndicator_IsValid(value));
   set_has_action();
   action_ = value;
@@ -8758,6 +8762,7 @@ inline ::bgs::protocol::InvitationRemovedReason InvitationRemovedNotification::r
   return static_cast< ::bgs::protocol::InvitationRemovedReason >(reason_);
 }
 inline void InvitationRemovedNotification::set_reason(::bgs::protocol::InvitationRemovedReason value) {
+#line 8628 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\api\\client\\v2\\channel_service.pb.h"
   assert(::bgs::protocol::InvitationRemovedReason_IsValid(value));
   set_has_reason();
   reason_ = value;

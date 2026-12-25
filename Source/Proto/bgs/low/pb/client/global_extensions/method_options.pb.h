@@ -317,6 +317,7 @@ inline ::bgs::protocol::ClientIdentityRoutingType BGSMethodOptions::client_ident
   return static_cast< ::bgs::protocol::ClientIdentityRoutingType >(client_identity_routing_);
 }
 inline void BGSMethodOptions::set_client_identity_routing(::bgs::protocol::ClientIdentityRoutingType value) {
+#line 325 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\global_extensions\\method_options.pb.h"
   assert(::bgs::protocol::ClientIdentityRoutingType_IsValid(value));
   set_has_client_identity_routing();
   client_identity_routing_ = value;
@@ -690,6 +691,7 @@ inline ::bgs::protocol::ClientRegisterMethodType BGSMethodOptions::client_regist
   return static_cast< ::bgs::protocol::ClientRegisterMethodType >(client_register_type_);
 }
 inline void BGSMethodOptions::set_client_register_type(::bgs::protocol::ClientRegisterMethodType value) {
+#line 698 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\global_extensions\\method_options.pb.h"
   assert(::bgs::protocol::ClientRegisterMethodType_IsValid(value));
   set_has_client_register_type();
   client_register_type_ = value;

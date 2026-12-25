@@ -806,6 +806,7 @@ inline ::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEv
   return static_cast< ::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifiers >(modifier_);
 }
 inline void LimitedTimeEventModifier::set_modifier(::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifiers value) {
+#line 814 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\pb_rpc_external\\rpc_external\\v1\\limited_time_event_common.pb.h"
   assert(::classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifiers_IsValid(value));
   set_has_modifier();
   modifier_ = value;

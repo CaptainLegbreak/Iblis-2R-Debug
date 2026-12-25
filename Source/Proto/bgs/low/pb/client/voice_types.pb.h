@@ -62,7 +62,7 @@ enum VoiceMuteReason {
   VOICE_MUTE_REASON_REQUESTED = 2,
   VOICE_MUTE_REASON_SQUELCHED = 3
 };
-bool VoiceMuteReason_IsValid(int value);
+bool VoiceMuteReason_IsValid(int value);   // 0x0000000144EBD440
 const VoiceMuteReason VoiceMuteReason_MIN = VOICE_MUTE_REASON_NONE;
 const VoiceMuteReason VoiceMuteReason_MAX = VOICE_MUTE_REASON_SQUELCHED;
 const int VoiceMuteReason_ARRAYSIZE = VoiceMuteReason_MAX + 1;
@@ -484,6 +484,7 @@ inline ::bgs::protocol::VoiceJoinType VoiceCredentials::join_type() const {
   return static_cast< ::bgs::protocol::VoiceJoinType >(join_type_);
 }
 inline void VoiceCredentials::set_join_type(::bgs::protocol::VoiceJoinType value) {
+#line 492 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\voice_types.pb.h"
   assert(::bgs::protocol::VoiceJoinType_IsValid(value));
   set_has_join_type();
   join_type_ = value;
@@ -509,6 +510,7 @@ inline ::bgs::protocol::VoiceMuteReason VoiceCredentials::mute_reason() const {
   return static_cast< ::bgs::protocol::VoiceMuteReason >(mute_reason_);
 }
 inline void VoiceCredentials::set_mute_reason(::bgs::protocol::VoiceMuteReason value) {
+#line 517 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\voice_types.pb.h"
   assert(::bgs::protocol::VoiceMuteReason_IsValid(value));
   set_has_mute_reason();
   mute_reason_ = value;

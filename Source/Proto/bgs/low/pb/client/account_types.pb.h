@@ -6841,6 +6841,7 @@ inline ::bgs::protocol::account::v1::IdentityVerificationStatus AccountLevelInfo
   return static_cast< ::bgs::protocol::account::v1::IdentityVerificationStatus >(identity_check_status_);
 }
 inline void AccountLevelInfo::set_identity_check_status(::bgs::protocol::account::v1::IdentityVerificationStatus value) {
+#line 6837 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\account_types.pb.h"
   assert(::bgs::protocol::account::v1::IdentityVerificationStatus_IsValid(value));
   set_has_identity_check_status();
   identity_check_status_ = value;
@@ -7333,6 +7334,7 @@ inline ::bgs::protocol::account::v1::PrivacyInfo_GameInfoPrivacy PrivacyInfo::ga
   return static_cast< ::bgs::protocol::account::v1::PrivacyInfo_GameInfoPrivacy >(game_info_privacy_);
 }
 inline void PrivacyInfo::set_game_info_privacy(::bgs::protocol::account::v1::PrivacyInfo_GameInfoPrivacy value) {
+#line 7327 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\account_types.pb.h"
   assert(::bgs::protocol::account::v1::PrivacyInfo_GameInfoPrivacy_IsValid(value));
   set_has_game_info_privacy();
   game_info_privacy_ = value;

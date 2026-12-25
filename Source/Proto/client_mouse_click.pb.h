@@ -332,6 +332,7 @@ inline ::Blizzard::Telemetry::Fenway::Client::MouseClick_MouseButton MouseClick:
   return static_cast< ::Blizzard::Telemetry::Fenway::Client::MouseClick_MouseButton >(mouse_button_);
 }
 inline void MouseClick::set_mouse_button(::Blizzard::Telemetry::Fenway::Client::MouseClick_MouseButton value) {
+#line 338 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\protobuf\\D2Proto\\client_mouse_click.pb.h"
   assert(::Blizzard::Telemetry::Fenway::Client::MouseClick_MouseButton_IsValid(value));
   set_has_mouse_button();
   mouse_button_ = value;

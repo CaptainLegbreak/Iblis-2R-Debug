@@ -454,7 +454,7 @@ class UpdateMemberStateOptions : public ::google::protobuf::Message {
   inline void clear_member_id();
   static const int kMemberIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& member_id() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_member_id();
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_member_id();   // 0x0000000144EEE600
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_member_id();
   inline void set_allocated_member_id(::bgs::protocol::account::v1::GameAccountHandle* member_id);
 
@@ -548,7 +548,7 @@ class MemberStateAssignment : public ::google::protobuf::Message {
   inline void clear_member_id();
   static const int kMemberIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& member_id() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_member_id();
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_member_id();   // 0x0000000144EEE570
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_member_id();
   inline void set_allocated_member_id(::bgs::protocol::account::v1::GameAccountHandle* member_id);
 
@@ -820,6 +820,7 @@ inline ::bgs::protocol::channel::v2::PrivacyLevel CreateChannelServerOptions::pr
   return static_cast< ::bgs::protocol::channel::v2::PrivacyLevel >(privacy_level_);
 }
 inline void CreateChannelServerOptions::set_privacy_level(::bgs::protocol::channel::v2::PrivacyLevel value) {
+#line 826 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\api\\server\\v2\\channel_types.pb.h"
   assert(::bgs::protocol::channel::v2::PrivacyLevel_IsValid(value));
   set_has_privacy_level();
   privacy_level_ = value;
@@ -1015,6 +1016,7 @@ inline ::bgs::protocol::channel::v2::PrivacyLevel ChannelStateOptions::privacy_l
   return static_cast< ::bgs::protocol::channel::v2::PrivacyLevel >(privacy_level_);
 }
 inline void ChannelStateOptions::set_privacy_level(::bgs::protocol::channel::v2::PrivacyLevel value) {
+#line 1021 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\api\\server\\v2\\channel_types.pb.h"
   assert(::bgs::protocol::channel::v2::PrivacyLevel_IsValid(value));
   set_has_privacy_level();
   privacy_level_ = value;
@@ -1150,6 +1152,7 @@ inline ::bgs::protocol::channel::v2::PrivacyLevel ChannelStateAssignment::privac
   return static_cast< ::bgs::protocol::channel::v2::PrivacyLevel >(privacy_level_);
 }
 inline void ChannelStateAssignment::set_privacy_level(::bgs::protocol::channel::v2::PrivacyLevel value) {
+#line 1156 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\api\\server\\v2\\channel_types.pb.h"
   assert(::bgs::protocol::channel::v2::PrivacyLevel_IsValid(value));
   set_has_privacy_level();
   privacy_level_ = value;
@@ -1178,12 +1181,14 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& UpdateMemberStateO
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.UpdateMemberStateOptions.member_id)
   return member_id_ != NULL ? *member_id_ : *default_instance_->member_id_;
 }
+#ifndef IBLIS_KEPT_UpdateMemberStateOptions_member_id
 inline ::bgs::protocol::account::v1::GameAccountHandle* UpdateMemberStateOptions::mutable_member_id() {
   set_has_member_id();
   if (member_id_ == NULL) member_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.UpdateMemberStateOptions.member_id)
   return member_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* UpdateMemberStateOptions::release_member_id() {
   clear_has_member_id();
   ::bgs::protocol::account::v1::GameAccountHandle* temp = member_id_;
@@ -1253,12 +1258,14 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& MemberStateAssignm
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.MemberStateAssignment.member_id)
   return member_id_ != NULL ? *member_id_ : *default_instance_->member_id_;
 }
+#ifndef IBLIS_KEPT_MemberStateAssignment_member_id
 inline ::bgs::protocol::account::v1::GameAccountHandle* MemberStateAssignment::mutable_member_id() {
   set_has_member_id();
   if (member_id_ == NULL) member_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.MemberStateAssignment.member_id)
   return member_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* MemberStateAssignment::release_member_id() {
   clear_has_member_id();
   ::bgs::protocol::account::v1::GameAccountHandle* temp = member_id_;

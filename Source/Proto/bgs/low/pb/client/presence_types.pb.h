@@ -1019,6 +1019,7 @@ inline ::bgs::protocol::presence::v1::FieldOperation_OperationType FieldOperatio
   return static_cast< ::bgs::protocol::presence::v1::FieldOperation_OperationType >(operation_);
 }
 inline void FieldOperation::set_operation(::bgs::protocol::presence::v1::FieldOperation_OperationType value) {
+#line 1021 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\presence_types.pb.h"
   assert(::bgs::protocol::presence::v1::FieldOperation_OperationType_IsValid(value));
   set_has_operation();
   operation_ = value;

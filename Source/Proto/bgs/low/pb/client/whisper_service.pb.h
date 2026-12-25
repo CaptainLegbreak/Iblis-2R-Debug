@@ -1325,6 +1325,7 @@ inline ::bgs::protocol::TypingIndicator SetTypingIndicatorRequest::action() cons
   return static_cast< ::bgs::protocol::TypingIndicator >(action_);
 }
 inline void SetTypingIndicatorRequest::set_action(::bgs::protocol::TypingIndicator value) {
+#line 1327 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\whisper_service.pb.h"
   assert(::bgs::protocol::TypingIndicator_IsValid(value));
   set_has_action();
   action_ = value;

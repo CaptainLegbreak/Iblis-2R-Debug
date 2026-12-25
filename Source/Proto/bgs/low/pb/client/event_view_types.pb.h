@@ -353,6 +353,7 @@ inline ::bgs::protocol::EventOrder GetEventOptions::order() const {
   return static_cast< ::bgs::protocol::EventOrder >(order_);
 }
 inline void GetEventOptions::set_order(::bgs::protocol::EventOrder value) {
+#line 361 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\event_view_types.pb.h"
   assert(::bgs::protocol::EventOrder_IsValid(value));
   set_has_order();
   order_ = value;

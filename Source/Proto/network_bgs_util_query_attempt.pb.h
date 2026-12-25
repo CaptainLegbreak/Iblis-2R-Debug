@@ -301,6 +301,7 @@ inline ::Blizzard::Telemetry::Fenway::Client::BGSUtilError BGSUtilQueryAttempt::
   return static_cast< ::Blizzard::Telemetry::Fenway::Client::BGSUtilError >(error_);
 }
 inline void BGSUtilQueryAttempt::set_error(::Blizzard::Telemetry::Fenway::Client::BGSUtilError value) {
+#line 307 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\protobuf\\D2Proto\\network_bgs_util_query_attempt.pb.h"
   assert(::Blizzard::Telemetry::Fenway::Client::BGSUtilError_IsValid(value));
   set_has_error();
   error_ = value;

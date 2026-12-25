@@ -337,10 +337,10 @@ class LIBPROTOBUF_EXPORT ExtensionSet {
   // class, but providing them here helps keep the generated code size down.
 
   void Clear();   // 0x0000000145719980
-  void MergeFrom(const ExtensionSet& other);
-  void Swap(ExtensionSet* other);
+  void MergeFrom(const ExtensionSet& other);   // 0x0000000145719A00
+  void Swap(ExtensionSet* other);   // 0x000000014571ACD0
   void SwapExtension(ExtensionSet* other, int number);
-  bool IsInitialized() const;
+  bool IsInitialized() const;   // 0x000000014571AFF0
 
   // Parses a single extension from the input. The input should start out
   // positioned immediately after the tag.
@@ -392,14 +392,14 @@ class LIBPROTOBUF_EXPORT ExtensionSet {
   // Returns a pointer past the last written byte.
   uint8* SerializeWithCachedSizesToArray(int start_field_number,
                                          int end_field_number,
-                                         uint8* target) const;
+                                         uint8* target) const;   // 0x0000000145755C60
 
   // Like above but serializes in MessageSet format.
   void SerializeMessageSetWithCachedSizes(io::CodedOutputStream* output) const;
   uint8* SerializeMessageSetWithCachedSizesToArray(uint8* target) const;
 
   // Returns the total serialized size of all the extensions.
-  int ByteSize() const;
+  int ByteSize() const;   // 0x000000014571B430
 
   // Like ByteSize() but uses MessageSet format.
   int MessageSetByteSize() const;
@@ -586,7 +586,9 @@ class LIBPROTOBUF_EXPORT ExtensionSet {
   // only contain a small number of extensions whereas hash_map is optimized
   // for 100 elements or more.  Also, we want AppendToList() to order fields
   // by field number.
-  std::map<int, Extension> extensions_;
+  // std::map<int, Extension> in protobuf 2.6.1. Blizzard's Debug library has a map of its own type here, 0x28 bytes
+  // (InvitationParams has its has-bits at 0x38); only its size is known, and nothing inline touches it.
+  struct ExtensionMap { void* apUnk00[5]; } extensions_;
 
   GOOGLE_DISALLOW_EVIL_CONSTRUCTORS(ExtensionSet);
 };

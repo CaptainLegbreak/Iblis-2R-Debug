@@ -583,6 +583,7 @@ inline ::Blizzard::Telemetry::Fenway::Client::Item_Quality Item::quality() const
   return static_cast< ::Blizzard::Telemetry::Fenway::Client::Item_Quality >(quality_);
 }
 inline void Item::set_quality(::Blizzard::Telemetry::Fenway::Client::Item_Quality value) {
+#line 591 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\protobuf\\D2Proto\\common_inventory_state.pb.h"
   assert(::Blizzard::Telemetry::Fenway::Client::Item_Quality_IsValid(value));
   set_has_quality();
   quality_ = value;
@@ -608,6 +609,7 @@ inline ::Blizzard::Telemetry::Fenway::Client::Item_Container Item::container() c
   return static_cast< ::Blizzard::Telemetry::Fenway::Client::Item_Container >(container_);
 }
 inline void Item::set_container(::Blizzard::Telemetry::Fenway::Client::Item_Container value) {
+#line 616 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\protobuf\\D2Proto\\common_inventory_state.pb.h"
   assert(::Blizzard::Telemetry::Fenway::Client::Item_Container_IsValid(value));
   set_has_container();
   container_ = value;
@@ -633,6 +635,7 @@ inline ::Blizzard::Telemetry::Fenway::Client::Item_EquippedSlot Item::equipped_s
   return static_cast< ::Blizzard::Telemetry::Fenway::Client::Item_EquippedSlot >(equipped_slot_);
 }
 inline void Item::set_equipped_slot(::Blizzard::Telemetry::Fenway::Client::Item_EquippedSlot value) {
+#line 641 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\protobuf\\D2Proto\\common_inventory_state.pb.h"
   assert(::Blizzard::Telemetry::Fenway::Client::Item_EquippedSlot_IsValid(value));
   set_has_equipped_slot();
   equipped_slot_ = value;

@@ -40,7 +40,7 @@ enum ClientRegisterMethodType {
   REGISTER_CLIENT_UNREGISTERED = 2,
   REGISTER_CLIENT_UNREGISTERED_NOTIFICATION = 3
 };
-bool ClientRegisterMethodType_IsValid(int value);
+bool ClientRegisterMethodType_IsValid(int value);   // 0x0000000144F00070
 const ClientRegisterMethodType ClientRegisterMethodType_MIN = REGISTER_CLIENT_NONE;
 const ClientRegisterMethodType ClientRegisterMethodType_MAX = REGISTER_CLIENT_UNREGISTERED_NOTIFICATION;
 const int ClientRegisterMethodType_ARRAYSIZE = ClientRegisterMethodType_MAX + 1;

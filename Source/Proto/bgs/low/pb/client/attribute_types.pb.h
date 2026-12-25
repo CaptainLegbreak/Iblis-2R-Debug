@@ -1052,6 +1052,7 @@ inline ::bgs::protocol::AttributeFilter_Operation AttributeFilter::op() const {
   return static_cast< ::bgs::protocol::AttributeFilter_Operation >(op_);
 }
 inline void AttributeFilter::set_op(::bgs::protocol::AttributeFilter_Operation value) {
+#line 1056 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\attribute_types.pb.h"
   assert(::bgs::protocol::AttributeFilter_Operation_IsValid(value));
   set_has_op();
   op_ = value;

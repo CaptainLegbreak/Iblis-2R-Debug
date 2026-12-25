@@ -573,6 +573,7 @@ inline ::bgs::protocol::BGSServiceOptions_ServiceType BGSServiceOptions::type() 
   return static_cast< ::bgs::protocol::BGSServiceOptions_ServiceType >(type_);
 }
 inline void BGSServiceOptions::set_type(::bgs::protocol::BGSServiceOptions_ServiceType value) {
+#line 581 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\global_extensions\\service_options.pb.h"
   assert(::bgs::protocol::BGSServiceOptions_ServiceType_IsValid(value));
   set_has_type();
   type_ = value;

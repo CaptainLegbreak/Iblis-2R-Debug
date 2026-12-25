@@ -1832,6 +1832,7 @@ inline ::bgs::protocol::channel::v1::ChannelState_PrivacyLevel ChannelState::pri
   return static_cast< ::bgs::protocol::channel::v1::ChannelState_PrivacyLevel >(privacy_level_);
 }
 inline void ChannelState::set_privacy_level(::bgs::protocol::channel::v1::ChannelState_PrivacyLevel value) {
+#line 1834 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\channel_types.pb.h"
   assert(::bgs::protocol::channel::v1::ChannelState_PrivacyLevel_IsValid(value));
   set_has_privacy_level();
   privacy_level_ = value;
