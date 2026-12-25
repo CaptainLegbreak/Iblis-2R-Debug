@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001451CD9B0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 12:08:54Z",
+ "batch": "2d-cx7a-20261225040854",
+ "size": 1150,
+ "name": "sub_00000001451CD9B0",
+ "file": "Source/BlizzardLibs/lib/Rpc/src/websocket_rpc_client.cpp",
+ "via": "va"
+}
