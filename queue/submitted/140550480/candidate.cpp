@@ -50,8 +50,8 @@ struct Object_140550480_7
     int n00;                            // 0x00
 };
 
-void* sub_0000000140335370(void*);   // 0x0000000140335370
-void sub_00000001403353E0(void*, void const*, unsigned long long);   // 0x00000001403353E0
+void* Allocator_143E5C680(void*);   // 0x0000000140335370
+void String_143E5C680(void*, void const*, unsigned long long);   // 0x00000001403353E0
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 bool sub_0000000140336790();   // 0x0000000140336790
 int sub_0000000140367E00();   // 0x0000000140367E00
@@ -191,12 +191,12 @@ void sub_0000000140550480(void* pArg1, int nArg2)
                     void* pLocal30 = &tLocal31;
                     void* pLocal32 = sub_00000001404AAC70((Object_1404AAC70*)pLocal30, (Object_1404AAC70_1*)sub_000000014055F7C0((Object_14055F7C0*)pLocal17));
                     unsigned char nLocal34;
-                    void* pLocal33 = sub_0000000140335370(&nLocal34);
+                    void* pLocal33 = Allocator_143E5C680(&nLocal34);
                     Object_140550480_5 tLocal36;
                     void* pLocal35 = &tLocal36;
                     void* pLocal37 = StrGetStringByKey(from_c_str((Object_140384160*)pLocal35, (void*)"SharedStashCantUseItem"));
                     Object_140550480_6 tLocal38;
-                    sub_00000001403353E0(&tLocal38, pLocal37, (unsigned long long)pLocal33);
+                    String_143E5C680(&tLocal38, pLocal37, (unsigned long long)pLocal33);
                     sub_00000001415BA7C0((Object_14055F7C0*)pLocal17, &tLocal38, 1, 0, (int*)pLocal32, pLocal29, pLocal26, pLocal23, pLocal20, 0);
                     FreeBuffer(*(Buffer*)(&tLocal38));
                     sub_0000000140601530(3, 0, 0, 0, 0);
