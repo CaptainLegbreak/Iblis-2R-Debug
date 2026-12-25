@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F34760",
+ "target": "ACT3Intro_ActiveFilterCallback",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F34760"
+ ],
+ "imports": {},
+ "source_sha256": "9733fec03b62ea1950f392b44a825c5cf85f7fb95d01dcb83faec8a1708290cd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:23:26",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140832D70",
+ "target": "sBBETestMonster",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140832D70"
+ ],
+ "imports": {},
+ "source_sha256": "301d4218284efe03b2c79bf5fc2f9bbf78cc663798c526d64eb4f13d12eeaf0f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:20:45",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
