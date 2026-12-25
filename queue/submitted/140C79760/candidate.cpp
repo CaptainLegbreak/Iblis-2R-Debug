@@ -25,6 +25,6 @@ void D2GAME_SendPacket0x28(void* pArg1, unsigned char nArg2, unsigned char nArg3
     tLocal1.n01 = nArg3;
     tLocal1.n02 = nArg4;
     tLocal1.n06 = nArg6;
-    sub_00000001409A55B0(pArg5, &tLocal1.n07, 96, 0);
+    sub_00000001409A55B0((void**)pArg5, &tLocal1.n07, 96, 0);
     D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, &tLocal1, 103);
 }

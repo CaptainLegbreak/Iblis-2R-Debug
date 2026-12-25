@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C79760",
+ "target": "D2GAME_SendPacket0x28",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C79760"
+ ],
+ "imports": {},
+ "source_sha256": "adbda4201af1eda33c60b2b1edc619690fbf909c2c719fb9db44c551a853e2f4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:15:14",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 11:58:54",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\140C79760\\candidate.cpp(28): error C2664: 'void *sub_00000001409A55B0(void **,void *,unsigned short,int)': cannot convert argument 1 from 'void *' to 'void **'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
