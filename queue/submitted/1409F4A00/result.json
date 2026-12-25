@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409F4A00",
+ "target": "UnitSetQuestEventList",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409F4A00",
+  "0x0000000140A09530"
+ ],
+ "imports": {},
+ "source_sha256": "e62f171708e3d0876898cf5ab268f3ae43e2d532b7542717beadb70734f998f1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:15:23",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409F5680",
+ "target": "UnitGetAnimSpeed",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409F5680",
+  "0x0000000140A08EF0"
+ ],
+ "imports": {},
+ "source_sha256": "769a3f89c4a420f78b16aa907a3ebe7ee2efa6dc256c2dc17dab41c2a88ed134",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:15:36",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

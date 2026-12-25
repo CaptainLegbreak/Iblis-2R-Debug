@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409F5020",
+ "target": "UnitGetObjectActivator",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409F5020",
+  "0x0000000140A062B0",
+  "0x0000000140A07F30"
+ ],
+ "imports": {},
+ "source_sha256": "f88b3ce746924d5d4c869145f4874e26bdda1a06cc4122a38895d724ee852fa8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:15:27",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

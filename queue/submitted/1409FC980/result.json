@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409FC980",
+ "target": "ObjectGetFlag",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409FC980",
+  "0x0000000140A083F0",
+  "0x0000000140A093B0"
+ ],
+ "imports": {},
+ "source_sha256": "264af75e8d700b20111f0efd550dc32894b86069b42903931cb1be08ccbdb6af",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:15:45",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
