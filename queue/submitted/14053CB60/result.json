@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014053CB60",
+ "target": "GFX_GetUnitCelOffsets",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014053CB60"
+ ],
+ "imports": {},
+ "source_sha256": "2d5b817887ed866a3e764379a833ce8c2c735cbe56bb403614f10b1931996e31",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:55:46",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
