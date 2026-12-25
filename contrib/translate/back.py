@@ -1657,8 +1657,9 @@ class Writer:
         for c, L in classes.items(): T += ['struct %s' % c, '{'] + L + ['};']
         T.append('')
         if kin: head[1] = '%s %s::%s(%s)' % (s.selfret, ns[0], nm.split('::')[-1], ', '.join(ps))
-        elif len(ns): 
-            T.append('namespace %s {' % ' { namespace '.join(ns)); head[1] = '%s %s(%s)' % (s.selfret, nm.split('::')[-1], ', '.join(ps)); head.append('}' * len(ns))
+        elif len(ns):
+            # declared in its namespace, defined under the whole name: tools/consistency.py reads the name of a definition as it stands
+            T.append('namespace %s { %s %s(%s); %s' % (' { namespace '.join(ns), s.selfret, nm.split('::')[-1], ', '.join(re.sub(r' = [^,]*$', '', p_) for p_ in ps), '}' * len(ns))); head[1] = '%s %s(%s)' % (s.selfret, '::'.join(ns + [nm.split('::')[-1]]), ', '.join(ps))
         t = ('\n'.join(T + head) + '\n').replace('(void*!)', '(void*)')
         if '__m128' in t and 'xmmintrin.h' not in t and 'intrin.h>' not in t: t = t.replace('\n\n', '\n#include <xmmintrin.h>\n\n', 1)
         return s.ctext(t) if s.opt.get('c') else t
