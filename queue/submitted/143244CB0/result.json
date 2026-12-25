@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143244CB0",
+ "target": "cf2_hintmap_build",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143244CB0"
+ ],
+ "imports": {},
+ "source_sha256": "4599f76d0af0a0c6bf7741c24fa04115185ae1930c601ab2bb0733f34ee50efc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:12:04",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
