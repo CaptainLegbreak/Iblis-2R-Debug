@@ -3,6 +3,7 @@
 struct D2SkillStrc;
 struct Object_140680A10;
 struct Object_141064CA0;
+struct Object_14113DD30_2;
 struct Object_142EB5540;
 struct UNIT;
 struct Object_14114B740;
@@ -69,13 +70,13 @@ bool sub_000000014067AF70(void*);   // 0x000000014067AF70
 void* sub_000000014067B010(void*);   // 0x000000014067B010
 int sub_0000000140680A10(Object_140680A10*);   // 0x0000000140680A10
 void* sub_00000001406E0F70(void*, int);   // 0x00000001406E0F70
-bool sub_0000000140732870(float);   // 0x0000000140732870
+bool bcIsZeroSafe(float);   // 0x0000000140732870
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 int sub_0000000140AEEEB0(UNIT*, void*, void*, int, int);   // 0x0000000140AEEEB0
 void* sub_000000014105EC30(void*, int);   // 0x000000014105EC30
 void* sub_0000000141064CA0(Object_141064CA0*);   // 0x0000000141064CA0
-void* sub_000000014113DD30(void*, void*, void*, unsigned char, unsigned char);   // 0x000000014113DD30
+void* sub_000000014113DD30(void*, void*, Object_14113DD30_2*, unsigned char, unsigned char);   // 0x000000014113DD30
 void sub_0000000141149650(void*, void*, void*, float);   // 0x0000000141149650
 float sub_0000000141420C70(UNIT*, void*, int, int);   // 0x0000000141420C70
 namespace EntitySystem { 
@@ -89,7 +90,7 @@ bool sub_0000000142FC4AC0(void*, int, void*, void*, float, float, unsigned char)
 void sub_000000014114B740(void* pArg1, void* pArg2, Object_14114B740_3* pArg3)
 {
     Object_14114B740 tLocal1;
-    sub_000000014113DD30(pArg1, &tLocal1, pArg2, 1, 0);
+    sub_000000014113DD30(pArg1, &tLocal1, (Object_14113DD30_2*)pArg2, 1, 0);
     if (sub_000000014067AF70(&tLocal1))
     {
         void* pLocal2 = sub_00000001416F7360(EntitySystem::GetInstance());
@@ -118,12 +119,12 @@ void sub_000000014114B740(void* pArg1, void* pArg2, Object_14114B740_3* pArg3)
                         if (pLocal11)
                         {
                             float fLocal12 = (float)pLocal10->n24 / 2048.0f;
-                            if (sub_0000000140732870(fLocal12))
+                            if (bcIsZeroSafe(fLocal12))
                             {
                                 float fLocal13 = (float)pLocal10->n18 / 2048.0f;
                                 float fLocal14 = 2.0f * fLocal13 / -fLocal12;
                                 float fLocal15 = fLocal14 / 25.0f;
-                                if (sub_0000000140732870(fLocal15))
+                                if (bcIsZeroSafe(fLocal15))
                                 {
                                     float fLocal16 = sub_0000000142EB5540((Object_142EB5540*)(&pLocal11->n08));
                                     float fLocal17 = fLocal16 / fLocal15;
