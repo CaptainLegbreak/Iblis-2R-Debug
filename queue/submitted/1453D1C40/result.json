@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453D1C40",
+ "target": "protobuf_ShutdownFile_rpc_5fexternal_2fv1_2fleaderboard_2eproto",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453D1C40"
+ ],
+ "imports": {},
+ "source_sha256": "20d4f8ff1d88d4804b783eb05ab32c5a76bbf4d99a3ac67a0fed3dd15ab33a09",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:38:12",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

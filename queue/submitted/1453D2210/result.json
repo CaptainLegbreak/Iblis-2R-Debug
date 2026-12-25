@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453D2210",
+ "target": "classic::protocol::v1::leaderboard::LeaderboardPayload::New",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453D2210"
+ ],
+ "imports": {},
+ "source_sha256": "ce55006ff5f678bd7cc6ae2e86802a18f96e30446292ce5fd90f1742ef876a86",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:38:06",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

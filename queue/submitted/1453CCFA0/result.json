@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453CCFA0",
+ "target": "classic::protocol::external::v1::generic_resource::GenericResourceResponse::SerializeWithCachedSizes",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033EFC0",
+  "0x0000000140362620",
+  "0x0000000143BE7040",
+  "0x0000000143CBCDD0",
+  "0x0000000143CBDD80",
+  "0x0000000143CC2AE0",
+  "0x0000000143CC66E0",
+  "0x0000000143CC6740",
+  "0x0000000143CC6880",
+  "0x00000001453CCFA0",
+  "0x00000001453D1740"
+ ],
+ "imports": {},
+ "source_sha256": "9d136abc2ef7d111e1d8439618b7cef047bf757d2c6265f180b2692be1d8f2fd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:38:18",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

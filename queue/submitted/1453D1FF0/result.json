@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453D1FF0",
+ "target": "classic::protocol::v1::leaderboard::LeaderboardPayload::LeaderboardPayload",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD3C0",
+  "0x0000000143BCD530",
+  "0x0000000143BE62A0",
+  "0x0000000143C22A80",
+  "0x00000001453D1FF0",
+  "0x00000001453D9E50",
+  "0x00000001453DA250",
+  "0x0000000145690FC0"
+ ],
+ "imports": {},
+ "source_sha256": "8712cb463f7abfe6b8b00559e98ad36a33e7d5655fc89c3e458592b9bbc69853",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:38:07",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

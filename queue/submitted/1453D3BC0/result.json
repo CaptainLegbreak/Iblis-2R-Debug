@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453D3BC0",
+ "target": "classic::protocol::v1::leaderboard::SeasonInfo::SharedDtor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403357B0",
+  "0x00000001453D3BC0"
+ ],
+ "imports": {},
+ "source_sha256": "af5d65b1286e8792c68c4774ee28e514a7c290915aaffbdef696cf68121cdacb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:37:48",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453D2540",
+ "target": "classic::protocol::v1::leaderboard::LeaderboardPayload::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453D2540",
+  "0x00000001453DA550",
+  "0x00000001453DA5A0",
+  "0x00000001453DA730",
+  "0x00000001453DA780",
+  "0x00000001453DAE20"
+ ],
+ "imports": {},
+ "source_sha256": "73f1dd298cc1a34bb7e630e8a00a3c1f649cdc94dafdb9677a4e3305660ca592",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:38:02",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

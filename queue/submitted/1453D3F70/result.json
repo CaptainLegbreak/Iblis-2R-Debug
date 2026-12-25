@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453D3F70",
+ "target": "classic::protocol::v1::leaderboard::LeaderboardId::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143E0BC50",
+  "0x00000001453D3F70",
+  "0x00000001453DA690",
+  "0x00000001453DA820",
+  "0x00000001453DAE00",
+  "0x00000001453DAF50",
+  "0x00000001453DB250",
+  "0x00000001453DB390",
+  "0x00000001453DB490",
+  "0x00000001453DB790",
+  "0x00000001453DB910"
+ ],
+ "imports": {},
+ "source_sha256": "9f5ee885bd4ceac48d8a8fd98c62fde3cb4c19123c13d0e2d86124a7b7b81f94",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:37:47",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
