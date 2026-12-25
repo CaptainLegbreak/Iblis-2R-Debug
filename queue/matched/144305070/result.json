@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144305070",
+ "target": "filter_horiz_w8_ssse3",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144305070"
+ ],
+ "imports": {},
+ "source_sha256": "e164cf33bfb675b4de49ff2430978d5282e00e226d094d88c7ba504256b4c105",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:06",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 19:49:33"
+}

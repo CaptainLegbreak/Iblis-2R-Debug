@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144496B10",
+ "target": "vp8_drop_encodedframe_overshoot",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144496B10"
+ ],
+ "imports": {},
+ "source_sha256": "1d008da860adf95200e2b22319204e2fb668be44f71449fe7da9cfd6114cc421",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:27",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 19:49:33"
+}

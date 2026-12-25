@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001444F1200",
+ "target": "update_coef_probs_common",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001444F1200"
+ ],
+ "imports": {},
+ "source_sha256": "42849f27b6af57410add7b9dd141fb2ee0053f7f7fe0aa27fc4509ad7a585f8f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:45:57",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 19:49:33"
+}

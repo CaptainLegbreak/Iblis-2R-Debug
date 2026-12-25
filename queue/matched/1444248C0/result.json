@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001444248C0",
+ "target": "vp9_diamond_search_sad_c",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001444248C0"
+ ],
+ "imports": {},
+ "source_sha256": "f5a211747f826396903dbf8fef9a82638bcd165b80bade947b9b8acc05fafcb4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:18",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 19:49:33"
+}

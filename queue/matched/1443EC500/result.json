@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001443EC500",
+ "target": "vp8_treed_read",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001443EC500"
+ ],
+ "imports": {},
+ "source_sha256": "8f0d01db3dcf5df3d343dc351ac992cabab5884404d63171c48aae3bf71c724a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:47:15",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 19:49:33"
+}

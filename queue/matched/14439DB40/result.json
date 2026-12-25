@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014439DB40",
+ "target": "vpx_lpf_vertical_16_dual_sse2",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014439DB40"
+ ],
+ "imports": {},
+ "source_sha256": "de12554fb5e83a77d469f9dd70c8bdc0fe57c213f75ca87762da3291d29bab9e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:04",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 19:49:33"
+}

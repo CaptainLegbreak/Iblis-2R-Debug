@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144426E70",
+ "target": "vp9_int_pro_motion_estimation",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144426E70"
+ ],
+ "imports": {},
+ "source_sha256": "54b14da4175b6fe5a21bb1110fe1dbc0790eb364d11460ffbe9a7e32729f75b6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:45:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 19:49:33"
+}
