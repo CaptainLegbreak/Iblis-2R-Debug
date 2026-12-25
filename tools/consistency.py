@@ -436,6 +436,12 @@ def blizzard_names():
     return _BLIZZARD
 
 
+def overload(a, b):
+    """Two members of one name that C++ keeps apart (MergeFrom(const Message&) and MergeFrom(const Itself&)): both prototypes known, and their parameters differ."""
+    pa, pb = (p[p.index('('):] if p and '(' in p else None for p in (a, b))
+    return bool(pa and pb and pa != pb)
+
+
 def check(src_path, target_va=None, reg=None, probed=None):
     """Problems (strings) that keep a candidate from joining the verified tree. probed: headers.probe() output."""
     reg = reg or registry()
@@ -452,7 +458,7 @@ def check(src_path, target_va=None, reg=None, probed=None):
         where = '%s:%d' % (rel, x['line'])
         if x['kind'] == 'def':
             # a definition may (re)name and (re)type its function; it must not take a name another address owns
-            other = owners.get(name, set()) - {va}
+            other = {o for o in owners.get(name, set()) - {va} if '::' not in name or not overload(x.get('proto'), (reg['functions'].get(o) or {}).get('proto'))}
             if other and not placeholder(name):
                 problems.append('%s: %s is already the name of %s; a second definition by that name would not link'
                                 % (where, name, ', '.join(sorted(other))))

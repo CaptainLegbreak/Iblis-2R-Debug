@@ -499,6 +499,16 @@ def _mangled_type(s):
     if m:
         # 'VIdentity@v1@account@protocol@bgs@@': innermost first
         return '::'.join(reversed(m.group(1)[:-1].split('@'))), s[m.end():]
+    m = re.match(r'[TUV]((?:[A-Za-z_]\w*@)*)\?\$(\w+)@', s)
+    if m:
+        # a class template's instance, or a class inside one, with one argument:
+        # 'VTypeHandler@?$RepeatedPtrField@VIdentity@bgs@@@protobuf@google@@' is google::protobuf::RepeatedPtrField<bgs::Identity>::TypeHandler
+        a = _mangled_type(s[m.end():])
+        o = a and re.match(r'@((?:[A-Za-z_]\w*@)*)@', a[1])
+        if o:
+            outer = [x for x in reversed(o.group(1).split('@')) if x]
+            inner = [x for x in reversed(m.group(1).split('@')) if x]
+            return '::'.join(outer + ['%s<%s>' % (m.group(2), a[0])] + inner), a[1][o.end():]
     for n in (2, 1):
         if s[:n] in _MANGLED_BASIC:
             return _MANGLED_BASIC[s[:n]], s[n:]
