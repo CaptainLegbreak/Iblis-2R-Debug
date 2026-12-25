@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000142DA0C00",
+ "chat": "2d-8osc",
+ "contributor": "8osc",
+ "claimed": "2026-12-25 07:31:15Z",
+ "batch": "2d-8osc-20261224233115",
+ "size": 606,
+ "name": "PopcornManager::StartStopInstances",
+ "file": "Source/D2Render/popcorn_manager.cpp",
+ "via": "va"
+}
