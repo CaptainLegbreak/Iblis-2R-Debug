@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145535FA0",
+ "target": "classic::protocol::v1::webapi::Attribute::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014522EBB0",
+  "0x0000000145230290",
+  "0x0000000145230310",
+  "0x0000000145230350",
+  "0x0000000145230560",
+  "0x00000001452306F0",
+  "0x0000000145535FA0",
+  "0x0000000145539340",
+  "0x00000001455393E0",
+  "0x00000001455396E0",
+  "0x00000001455398E0"
+ ],
+ "imports": {},
+ "source_sha256": "bde521316daee619a6fdfa9f1b376692307c9a84896567e428a3c883b9b23043",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:21:18",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
