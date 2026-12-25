@@ -6,7 +6,7 @@ def neg(c):
     if c.op == 'cmp':
         cc = c.d[0]
         if c.d[1]:  # floats: keep a plain negation, NaN matters
-            return N('cmp', 1, c.a, (NEG[cc], c.d[1])) if cc in ('==', '!=') else N('!', 1, [c])
+            return N('cmp', 1, c.a, (NEG[cc], c.d[1])) if cc in ('==', '!=', 'u<=', 'u<', 'u>', 'u>=') else N('!', 1, [c])
         return N('cmp', 1, c.a, (NEG[cc], c.d[1])) if cc in NEG else N('!', 1, [c])
     if c.op == '!': return c.a[0]
     if c.op == '&&': return N('||', 1, [neg(x) for x in c.a])
@@ -159,6 +159,7 @@ class Flow:
                 if any(y.t is not None and s.it[k].a < y.t <= b.a and not (s.it[k].a <= y.a <= s.it[m].a) for y in s.it): continue
                 x, y = a.n.a[1], b.n.a[1]; c = neg(c); z = a.n.a[0].sz
                 if z == 4 and x.op == y.op == 'c' and x.d == 1 and y.d == 0: r = N('b2i', s.loads[v][0].sz, [c])
+                elif z == 4 and x.op == y.op == 'c' and x.d == 0 and y.d == 1 and c.op in ('&&', '||'): r = N('b2i', s.loads[v][0].sz, [neg(c)])   # a || b, or !(a && b)
                 elif z == 4 and s.loads[v][0].sz == 1 and x.op == y.op == 'c' and x.d < 2 and y.d < 2: r = N('?', 1, [c, x, y])
                 elif z == 4 and s.loads[v][0].sz == 1 and all(w.op in ('b2i', 'c', '?') for w in (x, y)): r = N('?', 1, [c, tr(x, 1) if x.op == 'c' else x, tr(y, 1) if y.op == 'c' else y])
                 elif s.loads[v][0].sz != z: continue
@@ -179,6 +180,26 @@ class Flow:
         a = c.a[1].a[0] if c.a[1].op == 'first' else c.a[1]; v = slot_of(a); y = s.it[k-1]
         if v is None or y.k != 'S' or y.n.op != '=' or slot_of(y.n.a[0]) != v or len(s.loads.get(v, [])) != 1: return
         if repr(y.n.a[1]) in repr(vt): s.force.add(v); c.a[1] = a
+    def virtuals(s):
+        """object->f(expression): the compiler keeps the object and its table while it works out the arguments"""
+        go = True
+        while go:
+            go = False; s.index(); s.count(); tg = {y.t for y in s.it if y.t is not None}
+            for k in range(len(s.it) - 2):
+                x, y, z = s.it[k:k+3]
+                if x.k != 'S' or y.k != 'S' or x.n.op != '=' or y.n.op != '=' or z.n is None or y.a in tg or z.a in tg: continue
+                v, w = slot_of(x.n.a[0]), slot_of(y.n.a[0])
+                if v is None or w is None or any(q in s.addrs or len(s.loads.get(q, [])) != 1 or len(s.stores.get(q, [])) != 1 for q in (v, w)): continue
+                ob, vt = x.n.a[1], y.n.a[1]
+                if not (vt.op == 'ld' and vt.sz == 8 and ob.sz == 8 and repr(vt.a[0]) == repr(ob)): continue
+                for c in walk(z.n):
+                    if c.op != 'call' or len(c.a) < 2 or c.a[0].op != 'ld': continue
+                    g = c.a[0].a[0]; g = g.a[0] if g.op == 'at' and len(g.a) == 1 else g
+                    f = c.a[1]; f = f.a[0] if f.op == 'first' else f
+                    if g is s.loads[w][0] and f is s.loads[v][0]:
+                        s.subst(z.n, g, vt); c.a[1] = ob; z.a = x.a; del s.it[k:k+2]; s.rd.slots.pop(v, None); s.rd.slots.pop(w, None); go = True; break
+                if go: break
+        s.index(); s.count()
     def folds(s, how):
         """a slot stored once and read once in the next statement is the compiler's own (how: 'all', 'args')"""
         go = True
@@ -274,6 +295,8 @@ class Flow:
                     if out[-1][2][0][0] == 'goto': s.gotos.add(F)
                     raise Bail('conditional jump out of its block')
                 f = hi if F == endA else s.pos(F); l = s.it[f-1] if f - 1 > m else None
+                if l is not None and l.k == 'R' and l.n is None and l.t is not None and f - 2 > m and s.it[f-2].k in 'RJ' and hi == len(s.it) and not any(y.t == l.a for y in s.it):   # return x; and the jump past the else
+                    out.append(('if', neg(c), s.parse(m+1, f-1, brk, cont, lim), s.parse(f, hi, brk, cont, lim))); k = hi; continue
                 if l is not None and l.k == 'J' and l.t > l.a and l.t != brk and l.t != cont and (l.t <= endA) and (l.t == endA or l.t in s.ix):
                     e = hi if l.t == endA else s.ix[l.t]
                     out.append(('if', neg(c), s.parse(m+1, f-1, brk, cont, lim), s.parse(f, e, brk, cont, lim))); k = e; continue
@@ -344,6 +367,7 @@ class Flow:
         s.force = set(); s.folds('callee')
         if s.force: s.folds('force')
         if s.rd.spill: s.folds('spill'); s.ternaries()
+        s.virtuals()
         if s.opt.get('fold'): s.folds(s.opt['fold']); s.ternaries()
         s.count(); s.valued = any(x.k == 'R' and x.n is not None and x.t == s.rd.END and x.n.op != 'call' for x in s.it)
         n = len(s.it)
