@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143E135A0",
+ "target": "OnNetworkDiagnosticUpdate",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143E135A0",
+  "0x0000000143E13D30"
+ ],
+ "imports": {},
+ "source_sha256": "1664635a60f1fa90004a65285a3a465472b7f5018a1fa651650bf9ff1cc9b5c8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:53:37",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 10:57:32"
+}
