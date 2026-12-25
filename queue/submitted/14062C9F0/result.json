@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014062C9F0",
+ "target": "MISSILE_CltDoSpreadSpawn",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014062C9F0"
+ ],
+ "imports": {},
+ "source_sha256": "e8a40f7bd4d17a0bca8437c829e8ca6c9494ac3ea004e60426bdf69ffa4c70d9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 09:02:14",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
