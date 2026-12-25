@@ -1,0 +1,27 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+extern char g_000000014AF89080[];   // 0x000000014AF89080
+extern char g_000000014AF89090[];   // 0x000000014AF89090
+extern int g_000000014AF890A0;   // 0x000000014AF890A0
+extern char g_000000014AF890A8[];   // 0x000000014AF890A8
+extern char g_000000014AF890B8[];   // 0x000000014AF890B8
+extern int g_000000014AF890C8;   // 0x000000014AF890C8
+extern char g_000000014AF890D0[];   // 0x000000014AF890D0
+extern char g_000000014AF890E0[];   // 0x000000014AF890E0
+extern int g_000000014AF890F0;   // 0x000000014AF890F0
+void* sub_0000000141A6E800(void*, void*);   // 0x0000000141A6E800
+void* sub_0000000141AB66E0(void*, void*);   // 0x0000000141AB66E0
+
+// 0x00000001402DE410
+void sub_00000001402DE410()
+{
+    sub_0000000141AB66E0(g_000000014AF89080, (void*)"editor");
+    sub_0000000141AB66E0(g_000000014AF89090, (void*)"Editor");
+    g_000000014AF890A0 = 0;
+    sub_0000000141A6E800(g_000000014AF890A8, (void*)"desktop");
+    sub_0000000141A6E800(g_000000014AF890B8, (void*)"Desktop");
+    g_000000014AF890C8 = 1;
+    sub_0000000141A6E800(g_000000014AF890D0, (void*)"windows");
+    sub_0000000141A6E800(g_000000014AF890E0, (void*)"Windows");
+    g_000000014AF890F0 = 2;
+}
