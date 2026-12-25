@@ -23,7 +23,7 @@ the line after it: `// iblis: differs <why>`. The dispute is listed in docs/CONS
   consistency.py --build     rebuild build/registry.json and docs/CONSISTENCY.md from queue/matched (owner side)
   consistency.py <file.cpp>  check one source against the registry (match.py does this for every candidate)
 """
-import collections, csv, glob, json, os, re, sys
+import collections, csv, glob, hashlib, json, os, pickle, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 
@@ -207,10 +207,62 @@ def global_type(text, typedefs):
     return m.group(2), _type(m.group(1), typedefs) + ('[]' if m.group(3) else '')
 
 
+_PARSED = {}          # sha1 of a unit's text -> (its declarations, whether it defines private structs)
+_PARSED_FILE = os.path.join(ROOT, 'work', '.declarations.pickle')
+
+
+def _parsed(src_path):
+    """What a unit's text gives, parsed once per text: the verifier goes over every verified unit three times per recording, and
+    again after each push that another one's beat."""
+    raw = open(src_path, 'rb').read()
+    key = hashlib.sha1(raw).digest()
+    hit = _PARSED.get(key)
+    if hit is None:
+        src = raw.decode('utf-8', errors='replace').replace('\r\n', '\n').replace('\r', '\n')
+        hit = _PARSED[key] = (_declarations(src), bool(re.search(r'^\s*struct\s+\w+\s*\{', src, re.M)))
+    return hit
+
+
+def _parsed_version():
+    return hashlib.sha1(open(os.path.abspath(__file__), 'rb').read()).hexdigest()
+
+
+def _load_parsed():
+    """The parses of earlier runs, kept on this machine only (work/ is ignored) and dropped when this file changes."""
+    try:
+        with open(_PARSED_FILE, 'rb') as f:
+            version, kept = pickle.load(f)
+        if version == _parsed_version():
+            for k, v in kept.items():
+                _PARSED.setdefault(k, v)
+    except (OSError, ValueError, EOFError, pickle.PickleError, TypeError):
+        pass
+
+
+def _save_parsed(units):
+    """Keeps the parses of `units` (paths) for the next run."""
+    keep = {}
+    for p in units:
+        k = hashlib.sha1(open(p, 'rb').read()).digest()
+        if k in _PARSED:
+            keep[k] = _PARSED[k]
+    try:
+        os.makedirs(os.path.dirname(_PARSED_FILE), exist_ok=True)
+        tmp = '%s.%d' % (_PARSED_FILE, os.getpid())
+        with open(tmp, 'wb') as f:
+            pickle.dump((_parsed_version(), keep), f, protocol=4)
+        os.replace(tmp, _PARSED_FILE)
+    except OSError:
+        pass
+
+
 def declarations(src_path):
     """Every marked declaration and definition in a unit:
-    [dict(kind=def|func|data, va, name, proto, line, differs, member)]."""
-    src = open(src_path, errors='replace').read()
+    [dict(kind=def|func|data, va, name, proto, line, differs, member)]. Shared between callers: read it, don't change it."""
+    return _parsed(src_path)[0]
+
+
+def _declarations(src):
     lines = src.splitlines()
     tds = typedefs_of(src)
     out = []
@@ -278,9 +330,12 @@ WEAK_DATA = re.compile(r'(?:const |unsigned )*(?:char|void)(?: const)?\s*(?:\[\]
 def build():
     """build/registry.json: the established name and prototype of every address the verified units use."""
     seen = collections.defaultdict(list)          # va -> [(unit, decl)]
+    _load_parsed()
+    units = []
     for d in sorted(os.listdir(MATCHED)):
         p = os.path.join(MATCHED, d, 'candidate.cpp')
         if os.path.exists(p):
+            units.append(p)
             for x in declarations(p):
                 seen[x['va']].append((va_key(int(d, 16)), x))
     nc = names_csv()
@@ -317,6 +372,7 @@ def build():
     reg = dict(note='Established names and prototypes, from the verified units (tools/consistency.py --build). '
                     'A verified definition is authoritative; otherwise the verified callers\' majority.',
                functions=funcs, data=data)
+    _save_parsed(units)
     json.dump(reg, open(REGISTRY, 'w'), indent=0, sort_keys=True)
     report(reg, seen)
     return reg
@@ -530,7 +586,7 @@ def report(reg, seen):
         p = os.path.join(MATCHED, d, 'candidate.cpp')
         if not os.path.exists(p):
             continue
-        if re.search(r'^\s*struct\s+\w+\s*\{', open(p, errors='replace').read(), re.M):
+        if _parsed(p)[1]:
             priv += 1
         for prob in check(p, reg=reg):
             kind = 'names' if 'under that name' in prob else 'links' if 'would not link' in prob else 'prototypes'
