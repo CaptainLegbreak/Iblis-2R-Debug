@@ -70845,7 +70845,7 @@
 "0x000000014AFB85C0": {
 "name": "GImGui_00000001434F0E50",
 "proto": "ImGuiContext*",
-"source": "declarations in 355 unit(s)",
+"source": "declarations in 356 unit(s)",
 "text": "extern ImGuiContext* GImGui_00000001434F0E50;"
 },
 "0x000000014AFB85C8": {
@@ -400492,9 +400492,9 @@
 },
 "0x000000014299B9A0": {
 "name": "sub_000000014299B9A0",
-"proto": "void(void*,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_000000014299B9A0(void*, void*);"
+"proto": "void(void*,unsigned long long)",
+"source": "definition in 0x000000014299B9A0",
+"text": "void sub_000000014299B9A0(void* pArg1, unsigned long long nArg2);"
 },
 "0x000000014299BEC0": {
 "name": "sub_000000014299BEC0",
@@ -612701,7 +612701,7 @@
 "0x0000000143A72220": {
 "name": "_wassert",
 "proto": "void(wchar_t const*,wchar_t const*,unsigned int)",
-"source": "declarations in 1291 unit(s)",
+"source": "declarations in 1292 unit(s)",
 "text": "void _wassert(wchar_t const*, wchar_t const*, unsigned int);"
 },
 "0x0000000143A72270": {
