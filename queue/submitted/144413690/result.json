@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144413690",
+ "target": "fdct8_sse2",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144413690"
+ ],
+ "imports": {},
+ "source_sha256": "5221e97aa4bec07f54da607c7ca985b0e09a8b3a93eb9e621ec574d64f361c2f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:17",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

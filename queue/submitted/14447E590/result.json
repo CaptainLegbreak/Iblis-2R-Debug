@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014447E590",
+ "target": "eight_tap_row_ssse3",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014447E590"
+ ],
+ "imports": {},
+ "source_sha256": "5d0870a131a58a1b9b907909d0cb57d5a42e0b2ee6159153026ad03a2274f31d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:17",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

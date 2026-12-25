@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001443B5590",
+ "target": "adapt_coef_probs",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001443B5590"
+ ],
+ "imports": {},
+ "source_sha256": "8ff535843bdab6d2d2d939e3a4570dab31c1165ee7c8a6e7ac09a9beb18abe9d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:08",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

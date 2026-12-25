@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001443C5F80",
+ "target": "vp9_setup_pre_planes",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001443C5F80"
+ ],
+ "imports": {},
+ "source_sha256": "98452294bc63c629dfc954edbcf52f1d59ed3bfe311c7e1d3d4ce4503ee12f46",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:11",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

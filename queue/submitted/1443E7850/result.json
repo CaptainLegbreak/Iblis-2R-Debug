@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001443E7850",
+ "target": "update_mvcount",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001443E7850"
+ ],
+ "imports": {},
+ "source_sha256": "ebd7924a43c18b7f303b0d640b0c198bb5eea3b385330a3be4ef125b90463cf7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:10",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

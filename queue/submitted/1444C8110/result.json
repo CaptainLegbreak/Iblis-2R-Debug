@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001444C8110",
+ "target": "tokenize_b",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001444C8110"
+ ],
+ "imports": {},
+ "source_sha256": "8da56b9d97b0483df85e68c235b46e7088097adc7dcffc1e16ca195ee017f555",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:22",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

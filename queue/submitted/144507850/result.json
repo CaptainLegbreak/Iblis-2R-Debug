@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144507850",
+ "target": "model_rd_for_sb_y",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144507850"
+ ],
+ "imports": {},
+ "source_sha256": "b22b4b559b46faec37b26439c5c6e4725f8d3a1c55735fe416ce25ba1c9add5a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:33",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001443C17B0",
+ "target": "vp9_accumulate_frame_counts",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001443C17B0"
+ ],
+ "imports": {},
+ "source_sha256": "3f7e6747c71aa41883df8fe86c3782f8b7661ee9fde7e95dd59ef3721be76d26",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:09",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
