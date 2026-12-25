@@ -1,0 +1,33 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_143C881B0;
+struct Object_143C881B0_1;
+struct Object_143C881B0_2;
+struct Object_143C881B0_2
+{
+    Object_143C881B0_1* p00;                // 0x00
+    long long n08;                          // 0x08
+};
+struct Object_143C881B0_1
+{
+    char _unk0x00[0x128];
+};
+struct Object_143C881B0
+{
+    char _unk0x00[0x128];
+    unsigned char n128;                     // 0x128
+};
+
+void sub_0000000143C75CB0(void*, void*, unsigned char);   // 0x0000000143C75CB0
+void* sub_0000000143C78600(void*, void*, void*);   // 0x0000000143C78600
+
+// 0x0000000143C881B0
+void* sub_0000000143C881B0(Object_143C881B0_2* pArg1, Object_143C881B0* pArg2)
+{
+    Object_143C881B0* pLocal1 = pArg2;
+    void* pLocal2 = sub_0000000143C78600(&pLocal1->n128, &pArg1->p00[pArg1->n08], pLocal1);
+    unsigned char nLocal3;
+    sub_0000000143C75CB0(pLocal2, &pArg1->p00[pArg1->n08], nLocal3);
+    --pArg1->n08;
+    return pLocal1;
+}
