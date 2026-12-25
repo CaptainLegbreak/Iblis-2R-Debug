@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001415B1390",
+ "chat": "2d-8osc",
+ "contributor": "8osc",
+ "claimed": "2026-12-25 22:29:01Z",
+ "batch": "2d-8osc-20261225142901",
+ "size": 381,
+ "name": "Widget::AddCopy",
+ "file": "Source/D2UI/Widget.cpp",
+ "via": "va"
+}
