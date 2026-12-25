@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A71510",
+ "target": "INVENTORYCountUnidentified",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A71510"
+ ],
+ "imports": {},
+ "source_sha256": "b0a795ce7bb524ce2c9dd23c8f0a2f2c1147f5249a60bf0ede7b4ce89dad0d1a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:01:33",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}
