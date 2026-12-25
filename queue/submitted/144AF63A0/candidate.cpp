@@ -73,15 +73,15 @@ struct Object_144AF63A0_12
 };
 
 extern unsigned char g_000000014B896E59;   // 0x000000014B896E59
-void* sub_0000000140335370(void*);   // 0x0000000140335370
-void sub_00000001403353E0(void*, void const*, unsigned long long);   // 0x00000001403353E0
+void* Allocator_143E5C680(void*);   // 0x0000000140335370
+void String_143E5C680(void*, void const*, unsigned long long);   // 0x00000001403353E0
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* D2Value1414FAA90Strc(void*, void*);   // 0x0000000140339790
 void* InlineString16(void*);   // 0x0000000140339830
 void VectorConstructorIterator(long long, long long, long long, void(*)(void*));   // 0x000000014033B950
 void VectorDestructorIterator(long long, long long, long long, void(*)(void*));   // 0x000000014033B9D0
 void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
-void* sub_000000014039A230(void*, void*, void*, void*);   // 0x000000014039A230
+void* substr(void*, void*, void*, void*);   // 0x000000014039A230
 void* Erase(void*, void*);   // 0x00000001403BFE60
 void* sub_00000001403D2460(void*, void*, unsigned char);   // 0x00000001403D2460
 bool sub_00000001403D5A50(Object_1403D5A50*);   // 0x00000001403D5A50
@@ -98,7 +98,7 @@ void sub_0000000144AF63A0(Object_144AF63A0* pArg1, void* pArg2)
     sub_0000000144AFC4C0(&pArg1->n20);
     Object_144AF63A0_1 tLocal1;
     unsigned char nLocal2;
-    sub_00000001403353E0(&tLocal1, (void const*)"\r\n", (unsigned long long)sub_0000000140335370(&nLocal2));
+    String_143E5C680(&tLocal1, (void const*)"\r\n", (unsigned long long)Allocator_143E5C680(&nLocal2));
     unsigned char nLocal3 = 44;
     int nLocal4 = 4;
     void* pLocal5 = 0;
@@ -106,7 +106,7 @@ void sub_0000000144AF63A0(Object_144AF63A0* pArg1, void* pArg2)
     while ((pLocal6 = sub_00000001404819E0((Object_1404819E0*)pArg2, (Object_1404819E0_1*)(&tLocal1), pLocal5), pLocal6 != (void*)-1))
     {
         Object_144AF63A0_2 tLocal7;
-        sub_000000014039A230(pArg2, &tLocal7, pLocal5, (void*)((char*)pLocal6 - (char*)pLocal5));
+        substr(pArg2, &tLocal7, pLocal5, (void*)((char*)pLocal6 - (char*)pLocal5));
         pLocal5 = (char*)pLocal6 + (long long)sub_000000014033EFC0(&tLocal1);
         Object_144AF63A0_3 tLocal8;
         InlineString16(&tLocal8);
