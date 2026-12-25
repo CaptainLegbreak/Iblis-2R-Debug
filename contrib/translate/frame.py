@@ -9,6 +9,9 @@ import collections
 Slot = collections.namedtuple('Slot', 'o z uses addr big step')   # offset, largest direct access, how often, address taken, size when known, stride when indexed
 
 
+TIES = True
+
+
 def align(n): return 8 if n > 4 else 4 if n > 2 else n
 
 
@@ -52,7 +55,7 @@ def _solve(S, end, cookie, dense, alone=(), inner=()):
             elif one and s.z and lo <= s.z: lo = s.z
             cost = 4 * (s.o in inner) + 3 * over + .8 * (not one and 0 < s.big < need)   # its address is worked out from that of the object it is in
             if room - hi >= pad: cost += .6 if room - hi >= 16 or not cookie or nx % 16 else .2   # a hole: something the reader didn't see
-            if not one: cost += (.25 if s.addr or s.big else 1.6) + .02 * (j - i) + (.4 if not s.big and all(x.z == s.z and not x.addr for x in S[i:j]) and not s.addr else 0)
+            if not one: cost += (.25 if s.addr or s.big else 1.6) + .02 * (j - i) + (.4 if not s.big and all(x.z == s.z and not x.addr for x in S[i:j]) and not s.addr else 0) + .12 * sum(x.addr and not x.z for x in S[i+1:j])
             if one and s.z and s.addr and lo > s.z: cost += .5
             if s.big and need > s.big: cost += .5   # known to end before the others begin
             if align(lo) > low(s.o): 
@@ -60,13 +63,20 @@ def _solve(S, end, cookie, dense, alone=(), inner=()):
                 if a >= 4: cost += 3
                 elif not one or a < align(max(s.z, 1)) or lo > a: cost += 6
             u = sum(x.uses for x in S[i:j]); w = None
-            for (pc, pk, pm, ph) in ([(0, None, None, 0)] if i == 0 else [(v[0], v[1], k, v[3]) for k, v in T.get(i, {}).items()]):
+            for (pc, pk, pm, ph, pz) in ([(0, None, None, 0, 0)] if i == 0 else [(v[0], v[1], k, v[3], v[4]) for k, v in T.get(i, {}).items()]):
                 c, reset = pc + cost, ph
                 if pk is None: m = lo; ok = True
                 elif dense:
                     m = max(lo, -(-u * 1000000 // max(int(pk * 1000000), 1))) if u / lo > pk else lo; ok = m <= hi
                     if u / max(m, 1) > pk + 1e-6 and m <= hi: ok = u / m <= pk * 1.0001
-                else: m = max(lo, pk); ok = m <= hi
+                    if ok and TIES and m < pz and abs(u / m - pk) < 1e-6:   # among equal ones the smaller stands first
+                        if m + 1 <= hi: m += 1
+                        else: c += .1
+                else:
+                    m = max(lo, pk); ok = m <= hi
+                    if ok and TIES and m == pk and u > sum(x.uses for x in S[pm:i]):   # of one size: the most used first
+                        if m + 1 <= hi: m += 1
+                        else: c += .1
                 if not ok:
                     m = lo
                     if cookie and reset < 2 and hi > 4 and (s.addr or s.big or s.step) and not (reset == 1 and any(x.z for x in S[i:j])): reset += 1
@@ -89,7 +99,8 @@ def _sizes(L, S, dense):
     for q, (i, k, m, lo, hi, g) in reversed(list(enumerate(L))):
         u = sum(x.uses for x in S[i:i+k]); top = hi
         if nxt is not None:
-            t = int(u / nxt + 1e-6) if dense else nxt
+            t = int(u / nxt[0] + 1e-6) if dense else nxt[0]
+            if TIES and t > m and (dense and t > nxt[1] and abs(u / t - nxt[0]) < 1e-6 or not dense and u < nxt[2]): t -= 1
             if t >= m: top = min(top, t)
         s = S[i]
         if s.big or lo == hi: z = m if lo != hi else lo
@@ -98,5 +109,5 @@ def _sizes(L, S, dense):
         else:
             c = [x for x in (8, 4, 2, 1) if m <= x <= top and top <= 8]
             z = c[0] if c else next((x for x in range(top, m - 1, -1) if x % 8 == 0), None) or next((x for x in range(top, m - 1, -1) if x % 4 == 0), top)
-        out.append((i, k, z, lo, hi, g)); nxt = None if q and L[q-1][5] != g else u / z if dense else z
+        out.append((i, k, z, lo, hi, g)); nxt = None if q and L[q-1][5] != g else (u / z if dense else z, z, u)
     return out[::-1]

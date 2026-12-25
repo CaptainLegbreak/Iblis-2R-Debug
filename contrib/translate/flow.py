@@ -116,7 +116,7 @@ class Flow:
                         if v_ in W and len(s.loads.get(v_, [])) == 1 and w.op == 'ld' and v_ not in s.addrs:
                             l_ = w.sz; n.a[i] = W[v_]; got.add(v_)
                             if v_ not in s.rd.twice: C_.x = '{'   # `Object{ a, b }`: from left to right, and each straight to its register
-                        elif top and a_ in W and a_ not in s.loads and sum(1 for it in s.it if it.n is not None for r in walk(it.n) if r.op == 'sl' and r.d == a_) == 2: n.a[i] = N('ref', 8, [W[a_]]); got.add(a_)
+                        elif (top or n.op == 'call' and i) and a_ in W and a_ not in s.loads and sum(1 for it in s.it if it.n is not None for r in walk(it.n) if r.op == 'sl' and r.d == a_) == 2: n.a[i] = N('ref', 8, [W[a_]]); got.add(a_)
                         elif w.op not in ('sl',): put(w, False)
                 C_ = N(c.op, c.sz, list(c.a), c.d); put(C_, True)
                 if got != set(W): continue

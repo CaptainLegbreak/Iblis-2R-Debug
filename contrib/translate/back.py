@@ -176,7 +176,7 @@ class Writer:
             if rd.inner: one['inner'] = rd.inner
             r = frame.solve(S, top, rd.cookie is not None, **one); H = s.hints(rd) if s.opt.get('sizes', 1) else {}
             if H and r:   # what other functions handed the same callees
-                S2 = [x._replace(big=H[x.o]) if not x.big and not x.step and x.addr and x.o in H and H[x.o] >= x.z and not any(y.big and x.o < y.o < x.o + H[x.o] for y in S) else x for x in S]; r2 = frame.solve(S2, top, rd.cookie is not None, **one) if S2 != S else None
+                S2 = [x._replace(big=H[x.o]) if not x.big and not x.step and x.addr and x.o in H and H[x.o] >= x.z and not any(y.big and x.o < y.o < x.o + H[x.o] for y in S) and min([y.o for y in S if y.o > x.o] + [top]) - x.o - H[x.o] < 64 else x for x in S]; r2 = frame.solve(S2, top, rd.cookie is not None, **one) if S2 != S else None
                 if r2 and r2[0] <= r[0] + 2.5: r = r2
             if r:
                 s.guarded = set()
@@ -1747,7 +1747,11 @@ class Writer:
         if not bare: return ['    char _unk0x%02X[0x%X];' % (a, b - a)]
         L = []
         while a < b:
-            if s.low8 and a % 4 == 0 and b - a >= 8: n = (b - a) // 4; L.append('    int _unk0x%02X[%d];' % (a, n)); a += 4*n; continue
+            if s.low8 and a % 4 == 0 and b - a >= 8:
+                n = (b - a) // 4
+                if s.rd.cookie is None and n <= 40: L += ['    int _unk0x%02X;' % (a + 4*q) for q in range(n)]   # an array of int would ask for a cookie
+                else: L.append('    int _unk0x%02X[%d];' % (a, n))
+                a += 4*n; continue
             if a % 8 == 0 and b - a >= 8: n = (b - a) // 8; L.append('    void* _unk0x%02X[%d];' % (a, n)); a += 8*n; continue
             z = next(z for z in (4, 2, 1) if a % z == 0 and a + z <= b); L.append('    %s _unk0x%02X;' % (INT[z], a)); a += z
         return L
