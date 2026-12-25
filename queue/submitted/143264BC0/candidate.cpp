@@ -1,0 +1,28 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_143264BC0;
+struct Object_143264BC0
+{
+    void* p00;                              // 0x00
+    int n08;                                // 0x08
+    char _unk0x0C[0x1C];
+    void* p28;                              // 0x28
+    void* p30;                              // 0x30
+};
+
+void sub_00000001431FD090(void*, void*);   // 0x00000001431FD090
+// iblis: differs this caller does not show the class behind the pointer
+
+// 0x0000000143264BC0
+void sub_0000000143264BC0(Object_143264BC0* pArg1)
+{
+    void* pLocal1 = pArg1->p30;
+    do
+    {
+        sub_00000001431FD090(pLocal1, pArg1->p00);
+        pArg1->p00 = nullptr;
+    } while (0);
+    pArg1->n08 = 0;
+    pArg1->p00 = nullptr;
+    pArg1->p28 = nullptr;
+}
