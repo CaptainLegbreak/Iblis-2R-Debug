@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001430F8F90",
+ "target": "RenderOutlineMask",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001430F8F90"
+ ],
+ "imports": {},
+ "source_sha256": "07bfdd671decadc70fda0ab163965fab7a7746bb5466491ccb73572f72a8a087",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:00:13",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

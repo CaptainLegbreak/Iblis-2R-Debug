@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143B9C3C0",
+ "target": "stbi__jpeg_decode_block_prog_dc",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143B9C3C0"
+ ],
+ "imports": {},
+ "source_sha256": "cd821f6fa673a4dd4223fee3189e81c80845573a0d4b2427a1c25385d757269e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:49:16",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

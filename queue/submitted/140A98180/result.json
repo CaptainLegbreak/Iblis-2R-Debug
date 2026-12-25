@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A98180",
+ "target": "DATATBLS_LoadHirelingTxt",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A98180",
+  "0x0000000140ABD810",
+  "0x0000000140ABF410",
+  "0x0000000140ABF930"
+ ],
+ "imports": {},
+ "source_sha256": "67fe4f6e1cd993034a76e8b1dfe6192793d2d252de53928b6068dc7c653a2da9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 13:00:19",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-25 18:41:35Z",
+   "released": "2026-12-25 19:24:38Z",
+   "reason": "same length, 18 bytes differ: compare of n14E with a local wants the member on the left, and two 16-bit temporaries stand at +3A/+3C the other way round.",
+   "compiles": 1,
+   "distance": 18,
+   "last_problem": "DATATBLS_LoadHirelingTxt: 18 byte(s) differ, first at +0x141f: ours 3c 48 8b 44 24 20 48 05 / original 3a 48 8b 44 24 20 48 05",
+   "best": true
+  }
+ ]
+}

@@ -1,0 +1,513 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+#include "D2Assert.h"
+
+#define D2_ASSERT_TEXT(expr, text) \
+    ((void)((expr) || ([](...) -> bool { \
+        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
+        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+
+struct Object_1403D3110;
+struct Object_144A901F0;
+struct Object_144A901F0_1;
+struct Object_144A901F0_2;
+struct Object_144A901F0
+{
+    void* _unk0x00[2];
+};
+struct Object_144A901F0_1
+{
+    void* _unk0x00[2];
+};
+struct Object_144A901F0_2
+{
+    unsigned char n00;                  // 0x00
+};
+
+void* D2Rect16Strc(Object_1403D3110*, void*);   // 0x00000001403D3110
+double sub_00000001403E0AD0(double, int, void*, void*, void*, int);   // 0x00000001403E0AD0
+double sub_00000001403E0E90(double, int);   // 0x00000001403E0E90
+double sub_00000001403E4B80();   // 0x00000001403E4B80
+double sub_00000001403E4B90();   // 0x00000001403E4B90
+double sub_00000001403E5220();   // 0x00000001403E5220
+void* sub_0000000140F66A80(void*, void*);   // 0x0000000140F66A80
+void* sub_0000000140F6AA70(void*);   // 0x0000000140F6AA70
+bool sub_0000000144A8D280(void*, unsigned char);   // 0x0000000144A8D280
+void sub_0000000144A93FD0(void*, void*);   // 0x0000000144A93FD0
+void sub_0000000144A97840(void*, void*, void*);   // 0x0000000144A97840
+void sub_0000000144A97870(void*, void*);   // 0x0000000144A97870
+bool sub_0000000144A9D720(void*, double);   // 0x0000000144A9D720
+bool sub_0000000144A9DF30(void*);   // 0x0000000144A9DF30
+bool sub_0000000144A9DF80(void*, void*);   // 0x0000000144A9DF80
+bool sub_0000000144A9DFF0(void*, int);   // 0x0000000144A9DFF0
+void* sub_0000000144A9E1D0(void*);   // 0x0000000144A9E1D0
+int sub_0000000144A9E1E0(void*);   // 0x0000000144A9E1E0
+bool sub_0000000144A9E510(void*);   // 0x0000000144A9E510
+void* sub_0000000144A9E540(void*);   // 0x0000000144A9E540
+void* sub_0000000144A9E550(void*);   // 0x0000000144A9E550
+void sub_0000000144A9E5D0(void*, unsigned char);   // 0x0000000144A9E5D0
+bool sub_0000000144A9E670(void*, void*, int, unsigned char);   // 0x0000000144A9E670
+void sub_0000000144A9E9F0(void*, int, void*);   // 0x0000000144A9E9F0
+bool sub_0000000144A9EFF0(void*);   // 0x0000000144A9EFF0
+bool sub_0000000144A9F020(void*);   // 0x0000000144A9F020
+void* sub_0000000144A9F050(void*);   // 0x0000000144A9F050
+bool sub_0000000144A9F1C0(void*, void*);   // 0x0000000144A9F1C0
+bool sub_0000000144A9F230(void*, int);   // 0x0000000144A9F230
+
+// 0x0000000144A901F0
+void sub_0000000144A901F0(Object_144A901F0_2* pArg1, void* pArg2, void* pArg3)
+{
+    void* pLocal1;
+    sub_0000000140F66A80(&pLocal1, pArg2);
+    void* pLocal2;
+    sub_0000000144A97840(&pLocal2, pArg1, pLocal1);
+    void* pLocal3 = sub_0000000144A9F050(&pLocal2);
+    double fLocal4 = 0.0f;
+    unsigned char nLocal5 = 0;
+    unsigned char nLocal6 = (unsigned char)sub_0000000144A8D280(&pLocal2, 45);
+    unsigned int nLocal7 = 0;
+    void* pLocal8 = 0;
+    unsigned char nLocal9 = 0;
+    int nLocal10 = 0;
+    if ((char)sub_0000000144A9E510(&pLocal2) == 48)
+    {
+        nLocal7 = 0;
+        sub_0000000144A9F020(&pLocal2);
+    }
+    else
+    {
+        if ((char)sub_0000000144A9E510(&pLocal2) >= 49 && (char)sub_0000000144A9E510(&pLocal2) <= 57)
+        {
+            nLocal7 = (char)sub_0000000144A9F020(&pLocal2) - 48;
+            if (nLocal6)
+            {
+                while ((char)sub_0000000144A9E510(&pLocal2) >= 48 && (char)sub_0000000144A9E510(&pLocal2) <= 57)
+                {
+                    if (nLocal7 >= 0xCCCCCCC && (nLocal7 != 0xCCCCCCC || (char)sub_0000000144A9E510(&pLocal2) > 56))
+                    {
+                        pLocal8 = (void*)(unsigned long long)nLocal7;
+                        nLocal9 = 1;
+                        break;
+                    }
+                    int nLocal11 = nLocal7 * 10;
+                    nLocal7 = nLocal11 + (char)sub_0000000144A9F020(&pLocal2) - 48;
+                    ++nLocal10;
+                }
+            }
+            else
+            {
+                while ((char)sub_0000000144A9E510(&pLocal2) >= 48 && (char)sub_0000000144A9E510(&pLocal2) <= 57)
+                {
+                    if (nLocal7 >= 0x19999999 && (nLocal7 != 0x19999999 || (char)sub_0000000144A9E510(&pLocal2) > 53))
+                    {
+                        pLocal8 = (void*)(unsigned long long)nLocal7;
+                        nLocal9 = 1;
+                        break;
+                    }
+                    int nLocal12 = nLocal7 * 10;
+                    nLocal7 = nLocal12 + (char)sub_0000000144A9F020(&pLocal2) - 48;
+                    ++nLocal10;
+                }
+            }
+        }
+        else
+        {
+            if (false)
+            {
+                if (sub_0000000144A8D280(&pLocal2, 78))
+                {
+                    if (sub_0000000144A8D280(&pLocal2, 97) && sub_0000000144A8D280(&pLocal2, 78))
+                    {
+                        fLocal4 = sub_00000001403E5220();
+                        nLocal5 = 1;
+                    }
+                }
+                else
+                {
+                    if (sub_0000000144A8D280(&pLocal2, 73) && sub_0000000144A8D280(&pLocal2, 110) && sub_0000000144A8D280(&pLocal2, 102))
+                    {
+                        fLocal4 = nLocal6 ? -sub_00000001403E4B80() : sub_00000001403E4B80();
+                        nLocal5 = 1;
+                        if ((char)sub_0000000144A9E510(&pLocal2) == 105 && (!sub_0000000144A8D280(&pLocal2, 105) || !sub_0000000144A8D280(&pLocal2, 110) || !sub_0000000144A8D280(&pLocal2, 105) || !sub_0000000144A8D280(&pLocal2, 116) || !sub_0000000144A8D280(&pLocal2, 121)))
+                        {
+                            do
+                            {
+                                do
+                                {
+#line 1522 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
+                                    D2_ASSERT_TEXT(!sub_0000000144A9DF30(pArg1), "!HasParseError()");
+                                    sub_0000000144A9E9F0(pArg1, 3, sub_0000000144A9F050(&pLocal2));
+                                } while (false);
+                                do
+                                {
+                                    if (sub_0000000144A9DF30(pArg1))
+                                    {
+                                        return;
+                                    }
+                                } while (false);
+                            } while (false);
+                        }
+                    }
+                }
+                if (!nLocal5)
+                {
+                    do
+                    {
+                        do
+                        {
+#line 1528 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
+                            D2_ASSERT_TEXT(!sub_0000000144A9DF30(pArg1), "!HasParseError()");
+                            sub_0000000144A9E9F0(pArg1, 3, sub_0000000144A9F050(&pLocal2));
+                        } while (false);
+                        do
+                        {
+                            if (sub_0000000144A9DF30(pArg1))
+                            {
+                                return;
+                            }
+                        } while (false);
+                    } while (false);
+                }
+            }
+            else
+            {
+                do
+                {
+                    do
+                    {
+#line 1532 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
+                        D2_ASSERT_TEXT(!sub_0000000144A9DF30(pArg1), "!HasParseError()");
+                        sub_0000000144A9E9F0(pArg1, 3, sub_0000000144A9F050(&pLocal2));
+                    } while (false);
+                    do
+                    {
+                        if (sub_0000000144A9DF30(pArg1))
+                        {
+                            return;
+                        }
+                    } while (false);
+                } while (false);
+            }
+        }
+    }
+    unsigned char nLocal13 = 0;
+    if (nLocal9)
+    {
+        if (nLocal6)
+        {
+            while ((char)sub_0000000144A9E510(&pLocal2) >= 48 && (char)sub_0000000144A9E510(&pLocal2) <= 57)
+            {
+                if (pLocal8 >= (void*)0xCCCCCCCCCCCCCCCLL && (pLocal8 != (void*)0xCCCCCCCCCCCCCCCLL || (char)sub_0000000144A9E510(&pLocal2) > 56))
+                {
+                    fLocal4 = (double)(unsigned long long)pLocal8;
+                    nLocal13 = 1;
+                    break;
+                }
+                pLocal8 = (void*)((long long)pLocal8 * 10 + (unsigned long long)(unsigned int)((char)sub_0000000144A9F020(&pLocal2) - 48));
+                ++nLocal10;
+            }
+        }
+        else
+        {
+            while ((char)sub_0000000144A9E510(&pLocal2) >= 48 && (char)sub_0000000144A9E510(&pLocal2) <= 57)
+            {
+                if (pLocal8 >= (void*)0x1999999999999999LL && (pLocal8 != (void*)0x1999999999999999LL || (char)sub_0000000144A9E510(&pLocal2) > 53))
+                {
+                    fLocal4 = (double)(unsigned long long)pLocal8;
+                    nLocal13 = 1;
+                    break;
+                }
+                pLocal8 = (void*)((long long)pLocal8 * 10 + (unsigned long long)(unsigned int)((char)sub_0000000144A9F020(&pLocal2) - 48));
+                ++nLocal10;
+            }
+        }
+    }
+    if (nLocal13)
+    {
+        while ((char)sub_0000000144A9E510(&pLocal2) >= 48 && (char)sub_0000000144A9E510(&pLocal2) <= 57)
+        {
+            fLocal4 = fLocal4 * 10.0 + (double)((char)sub_0000000144A9F020(&pLocal2) - 48);
+        }
+    }
+    int nLocal14 = 0;
+    void* pLocal15;
+    if (sub_0000000144A8D280(&pLocal2, 46))
+    {
+        pLocal15 = sub_0000000144A9E1D0(&pLocal2);
+        if ((char)sub_0000000144A9E510(&pLocal2) < 48 || (char)sub_0000000144A9E510(&pLocal2) > 57)
+        {
+            do
+            {
+                do
+                {
+#line 1575 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
+                    D2_ASSERT_TEXT(!sub_0000000144A9DF30(pArg1), "!HasParseError()");
+                    sub_0000000144A9E9F0(pArg1, 14, sub_0000000144A9F050(&pLocal2));
+                } while (false);
+                do
+                {
+                    if (sub_0000000144A9DF30(pArg1))
+                    {
+                        return;
+                    }
+                } while (false);
+            } while (false);
+        }
+        if (!nLocal13)
+        {
+            if (!nLocal9)
+            {
+                pLocal8 = (void*)(unsigned long long)nLocal7;
+            }
+            while ((char)sub_0000000144A9E510(&pLocal2) >= 48 && (char)sub_0000000144A9E510(&pLocal2) <= 57)
+            {
+                if (pLocal8 > (void*)0x1FFFFFFFFFFFFFLL)
+                {
+                    break;
+                }
+                else
+                {
+                    pLocal8 = (void*)((long long)pLocal8 * 10 + (unsigned long long)(unsigned int)((char)sub_0000000144A9F020(&pLocal2) - 48));
+                    --nLocal14;
+                    if (pLocal8)
+                    {
+                        ++nLocal10;
+                    }
+                }
+            }
+            fLocal4 = (double)(unsigned long long)pLocal8;
+            nLocal13 = 1;
+        }
+        while ((char)sub_0000000144A9E510(&pLocal2) >= 48 && (char)sub_0000000144A9E510(&pLocal2) <= 57)
+        {
+            if (nLocal10 < 17)
+            {
+                fLocal4 = fLocal4 * 10.0 + (double)((char)sub_0000000144A9F020(&pLocal2) - 48);
+                --nLocal14;
+                if (fLocal4 > 0.0)
+                {
+                    ++nLocal10;
+                }
+            }
+            else
+            {
+                sub_0000000144A9F020(&pLocal2);
+            }
+        }
+    }
+    else
+    {
+        pLocal15 = sub_0000000144A9E1D0(&pLocal2);
+    }
+    int nLocal16 = 0;
+    if (sub_0000000144A8D280(&pLocal2, 101) || sub_0000000144A8D280(&pLocal2, 69))
+    {
+        if (!nLocal13)
+        {
+            fLocal4 = (double)(unsigned long long)(nLocal9 ? (void*)pLocal8 : (void*)(unsigned long long)nLocal7);
+            nLocal13 = 1;
+        }
+        unsigned char nLocal17 = 0;
+        if (sub_0000000144A8D280(&pLocal2, 43))
+        {
+        }
+        else
+        {
+            if (sub_0000000144A8D280(&pLocal2, 45))
+            {
+                nLocal17 = 1;
+            }
+        }
+        if ((char)sub_0000000144A9E510(&pLocal2) >= 48 && (char)sub_0000000144A9E510(&pLocal2) <= 57)
+        {
+            nLocal16 = (char)sub_0000000144A9EFF0(&pLocal2) - 48;
+            if (nLocal17)
+            {
+#line 1639 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
+                D2_ASSERT_TEXT(nLocal14 <= 0, "expFrac <= 0");
+                int nLocal18 = (nLocal14 + 0x7FFFFFF7) / 10;
+                while ((char)sub_0000000144A9E510(&pLocal2) >= 48 && (char)sub_0000000144A9E510(&pLocal2) <= 57)
+                {
+                    int nLocal19 = nLocal16 * 10;
+                    nLocal16 = nLocal19 + (char)sub_0000000144A9EFF0(&pLocal2) - 48;
+                    if (nLocal16 > nLocal18)
+                    {
+                        while ((char)sub_0000000144A9E510(&pLocal2) >= 48 && (char)sub_0000000144A9E510(&pLocal2) <= 57)
+                        {
+                            sub_0000000144A9EFF0(&pLocal2);
+                        }
+                    }
+                }
+            }
+            else
+            {
+                int nLocal20 = 308 - nLocal14;
+                while ((char)sub_0000000144A9E510(&pLocal2) >= 48 && (char)sub_0000000144A9E510(&pLocal2) <= 57)
+                {
+                    int nLocal21 = nLocal16 * 10;
+                    nLocal16 = nLocal21 + (char)sub_0000000144A9EFF0(&pLocal2) - 48;
+                    if (nLocal16 > nLocal20)
+                    {
+                        do
+                        {
+                            do
+                            {
+#line 1655 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
+                                D2_ASSERT_TEXT(!sub_0000000144A9DF30(pArg1), "!HasParseError()");
+                                sub_0000000144A9E9F0(pArg1, 13, pLocal3);
+                            } while (false);
+                            do
+                            {
+                                if (sub_0000000144A9DF30(pArg1))
+                                {
+                                    return;
+                                }
+                            } while (false);
+                        } while (false);
+                    }
+                }
+            }
+        }
+        else
+        {
+            do
+            {
+                do
+                {
+#line 1660 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
+                    D2_ASSERT_TEXT(!sub_0000000144A9DF30(pArg1), "!HasParseError()");
+                    sub_0000000144A9E9F0(pArg1, 15, sub_0000000144A9F050(&pLocal2));
+                } while (false);
+                do
+                {
+                    if (sub_0000000144A9DF30(pArg1))
+                    {
+                        return;
+                    }
+                } while (false);
+            } while (false);
+        }
+        if (nLocal17)
+        {
+            nLocal16 = -nLocal16;
+        }
+    }
+    unsigned char nLocal22 = 1;
+    if (false)
+    {
+        if (false)
+        {
+            sub_0000000144A9E540(&pLocal2);
+            void* pLocal23 = sub_0000000140F6AA70(pArg2);
+            void* pLocal24 = (void*)((char*)sub_0000000144A9F050(&pLocal2) - (char*)pLocal3);
+#line 1674 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
+            D2_ASSERT_TEXT(pLocal24 <= (void*)0xFFFFFFFFLL, "length <= 0xFFFFFFFF");
+            void* pLocal25 = pLocal23;
+            nLocal22 = (unsigned char)sub_0000000144A9E670(pArg3, pLocal25, *(int*)((char*)&pLocal24 + 0), 0);
+        }
+        else
+        {
+            int nLocal26 = (int)(long long)sub_0000000144A9E1D0(&pLocal2);
+            Object_144A901F0 tLocal27;
+            D2Rect16Strc((Object_1403D3110*)(&tLocal27), sub_0000000144A9E540(&pLocal2));
+            Object_144A901F0_1 tLocal28;
+            sub_0000000144A97870(&tLocal28, &pArg1->n00);
+            int nLocal29;
+            while ((nLocal29 = nLocal26, --nLocal26, nLocal29))
+            {
+                sub_0000000144A93FD0(&tLocal27, &tLocal28);
+            }
+            sub_0000000144A9E5D0(&tLocal28, 0);
+            void* pLocal30 = sub_0000000144A9E550(&tLocal28);
+            int nLocal31 = sub_0000000144A9E1E0(&tLocal28) - 1;
+            nLocal22 = (unsigned char)sub_0000000144A9E670(pArg3, pLocal30, nLocal31, 1);
+        }
+    }
+    else
+    {
+        void* pLocal32 = sub_0000000144A9E1D0(&pLocal2);
+        void* pLocal33 = sub_0000000144A9E540(&pLocal2);
+        if (nLocal13)
+        {
+            int nLocal34 = nLocal16 + nLocal14;
+            if (false)
+            {
+                fLocal4 = sub_00000001403E0AD0(fLocal4, nLocal34, pLocal33, pLocal32, pLocal15, nLocal16);
+            }
+            else
+            {
+                fLocal4 = sub_00000001403E0E90(fLocal4, nLocal34);
+            }
+            if (fLocal4 > sub_00000001403E4B90())
+            {
+                do
+                {
+                    do
+                    {
+#line 1707 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
+                        D2_ASSERT_TEXT(!sub_0000000144A9DF30(pArg1), "!HasParseError()");
+                        sub_0000000144A9E9F0(pArg1, 13, pLocal3);
+                    } while (false);
+                    do
+                    {
+                        if (sub_0000000144A9DF30(pArg1))
+                        {
+                            return;
+                        }
+                    } while (false);
+                } while (false);
+            }
+            nLocal22 = (unsigned char)sub_0000000144A9D720(pArg3, nLocal6 ? -fLocal4 : fLocal4);
+        }
+        else
+        {
+            if (nLocal5)
+            {
+                nLocal22 = (unsigned char)sub_0000000144A9D720(pArg3, fLocal4);
+            }
+            else
+            {
+                if (nLocal9)
+                {
+                    if (nLocal6)
+                    {
+                        nLocal22 = (unsigned char)sub_0000000144A9DF80(pArg3, (void*)(~(long long)pLocal8 + 1));
+                    }
+                    else
+                    {
+                        nLocal22 = (unsigned char)sub_0000000144A9F1C0(pArg3, pLocal8);
+                    }
+                }
+                else
+                {
+                    if (nLocal6)
+                    {
+                        nLocal22 = (unsigned char)sub_0000000144A9DFF0(pArg3, ~nLocal7 + 1);
+                    }
+                    else
+                    {
+                        nLocal22 = (unsigned char)sub_0000000144A9F230(pArg3, nLocal7);
+                    }
+                }
+            }
+        }
+    }
+    if (!nLocal22)
+    {
+        do
+        {
+            do
+            {
+#line 1731 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
+                D2_ASSERT_TEXT(!sub_0000000144A9DF30(pArg1), "!HasParseError()");
+                sub_0000000144A9E9F0(pArg1, 16, pLocal3);
+            } while (false);
+            do
+            {
+                if (sub_0000000144A9DF30(pArg1))
+                {
+                    return;
+                }
+            } while (false);
+        } while (false);
+    }
+}

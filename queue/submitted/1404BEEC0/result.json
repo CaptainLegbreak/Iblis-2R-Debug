@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404BEEC0",
+ "target": "NPCMENU_GetNpcDialogPos",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404BEEC0"
+ ],
+ "imports": {},
+ "source_sha256": "f7017ff4afd4cbcc7bf90809bf3b3f6816bf426270bada2155de9090520cc143",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:57:09",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

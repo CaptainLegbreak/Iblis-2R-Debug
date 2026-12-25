@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CD5420",
+ "target": "Handle_CCMD_ADVANCEDSTASHITEMCMD",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CD5420",
+  "0x0000000140D2A8A0"
+ ],
+ "imports": {},
+ "source_sha256": "e119f1627cf5bda17aebc6bb6eb9260dfd77e79f5abbd98e3caf6412b30098a1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:53:16",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
