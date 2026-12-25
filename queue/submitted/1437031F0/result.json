@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437031F0",
+ "target": "OpenOnScreenKeyboard",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437031F0"
+ ],
+ "imports": {},
+ "source_sha256": "068912d70c8c566729b4e3eab750de2ba4fdd09785c31f5b1c53cc312bdb7202",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 22:35:15",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 2,
+ "history": []
+}

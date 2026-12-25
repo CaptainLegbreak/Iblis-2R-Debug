@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143280900",
+ "target": "pmLogV",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143280900"
+ ],
+ "imports": {},
+ "source_sha256": "d9c29708477b6e2e3873f63330f662f4125aadf17bdb7ddcd0371d59bbc2c30b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:35:14",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 3,
+ "history": []
+}
