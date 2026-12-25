@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A09C40",
+ "target": "EnvironmentProcess",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A09C40"
+ ],
+ "imports": {},
+ "source_sha256": "c790fac1b01534b69b6f64ff1c31805f78f8592bf3aca5eb2b2e9cfe12bd413a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:08:41",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
