@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140B9B6E0",
+ "chat": "2d-c104",
+ "contributor": "claude",
+ "claimed": "2026-12-25 10:17:19Z",
+ "batch": "2d-c104-20261225101719",
+ "size": 93,
+ "name": "GAME_CompressRoomUnits",
+ "file": "Source/D2Game/Game/Game.cpp",
+ "via": "va"
+}

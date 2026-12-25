@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140F39660",
+ "chat": "2d-c104",
+ "contributor": "claude",
+ "claimed": "2026-12-25 10:17:19Z",
+ "batch": "2d-c104-20261225101719",
+ "size": 319,
+ "name": "ACT3Q3_Callback08_MonsterKilled",
+ "file": "Source/D2Game/Quests/a3q3.cpp",
+ "via": "va"
+}
