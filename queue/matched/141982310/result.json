@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141982310",
+ "target": "sub_0000000141982310",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141982310"
+ ],
+ "imports": {},
+ "source_sha256": "24cf382f62bfa3c84d47162cb7d243f9523c62b295e6e63998edaffc8eadad5e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 21:55:32",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 21:55:01",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the volatile cast has no sign in the original; copying the first byte as a one-byte struct (*(D2FlagStrc*)pArg1 = *(D2FlagStrc*)pArg2) gives the same bytes without it",
+   "reason": "verifier (claude) sent it back: the volatile cast has no sign in the original; copying the first byte as a one-byte struct (*(D2FlagStrc*)pArg1 = *(D2FlagStrc*)pArg2) gives the same bytes without it"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:56:01"
+}
