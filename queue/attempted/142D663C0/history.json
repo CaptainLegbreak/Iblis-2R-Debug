@@ -9,5 +9,15 @@
   "last_problem": "Z:\\home\\claude\\iblis-dbg\\Source\\Include\\entt\\entity\\registry.hpp(129): error C2352: 'entt::type_seq<Component0_1408612A0,void>::value': illegal call of non-static member function Z:\\home\\claude\\iblis-dbg\\Source\\Include\\entt\\entity\\registry.hpp(129): error C2737: 'index': const object must be initial",
   "best": true,
   "reason": "carried over from Iblis-2R 0x1408612A0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Z:\\home\\claude\\iblis-dbg\\Source\\Include\\entt\\entity\\registry.hpp(129): error C2352: 'entt::type_seq<Component0_1408612A0,void>::value': illegal call of non-static member function Z:\\home\\claude\\iblis-"
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 02:23:11Z",
+  "released": "2026-12-25 02:46:48Z",
+  "reason": "helper type_seq::value marker oscillates between 0x141134fe0 and 0x1406edb20 when each component is declared in the source; target body equal; simplified entt basic_registry::view instantiation tried.",
+  "compiles": 37,
+  "distance": null,
+  "last_problem": "assure+0xa: UExcluded2_1408612A0::?$type_seq::value is marked 0x1406edb20 but the original uses 0x141134fe0"
  }
 ]

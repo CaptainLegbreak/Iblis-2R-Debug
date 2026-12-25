@@ -9,5 +9,15 @@
   "last_problem": "try_cast+0x22: UType_140828DA0::?$meta_node::resolve has no address marker; the original uses 0x1413fd8a0. Declare it with a trailing \"// 0x00000001413fd8a0\"",
   "best": true,
   "reason": "carried over from Iblis-2R 0x140828DA0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: try_cast+0x22: UType_140828DA0::?$meta_node::resolve has no address marker; the original uses 0x1413fd8a0. Declare it with a trailing \"// 0x00000001413fd8a0\""
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 02:23:11Z",
+  "released": "2026-12-25 02:46:48Z",
+  "reason": "helper cast calls try_cast marked 0x14128c700 but the original uses 0x14128bce0; tried const and non-const member try_cast declarations; marker assignment flips between the setter call and the cast helper; target body equal.",
+  "compiles": 10,
+  "distance": null,
+  "last_problem": "cast+0x14: try_cast is marked 0x14128c700 but the original uses 0x14128bce0"
  }
 ]
