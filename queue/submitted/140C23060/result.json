@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C23060",
+ "target": "SUNITDMG_ApplyBlockOrDodge",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C23060"
+ ],
+ "imports": {},
+ "source_sha256": "bc15154bc516869d4ed5f0ae6b2522d52fb9ddcee7a842033503a1f4df9dc2cc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:42:47",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}
