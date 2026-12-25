@@ -220,7 +220,7 @@ class Rank : public ::google::protobuf::Message {
   inline void set_entity_id(const ::google::protobuf::string& value);
   inline void set_entity_id(const char* value);
   inline void set_entity_id(const char* value, size_t size);
-  inline ::google::protobuf::string* mutable_entity_id();
+  ::google::protobuf::string* mutable_entity_id();   // 0x0000000144C91960
   inline ::google::protobuf::string* release_entity_id();
   inline void set_allocated_entity_id(::google::protobuf::string* entity_id);
 
@@ -593,6 +593,7 @@ inline void Rank::set_entity_id(const char* value, size_t size) {
   entity_id_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.leaderboard.v1.client.Rank.entity_id)
 }
+#ifndef IBLIS_KEPT_Rank_entity_id
 inline ::google::protobuf::string* Rank::mutable_entity_id() {
   set_has_entity_id();
   if (entity_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -601,6 +602,7 @@ inline ::google::protobuf::string* Rank::mutable_entity_id() {
   // @@protoc_insertion_point(field_mutable:bgs.protocol.leaderboard.v1.client.Rank.entity_id)
   return entity_id_;
 }
+#endif
 inline ::google::protobuf::string* Rank::release_entity_id() {
   clear_has_entity_id();
   if (entity_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
