@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145829BF0",
+ "target": "Blizzard::Telemetry::Fenway::Client::CompletedRespec::MergePartialFromCodedStream",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140352CE0",
+  "0x0000000140472AD0",
+  "0x0000000140CBA790",
+  "0x0000000143BCB760",
+  "0x0000000143BCB7C0",
+  "0x0000000143BCCC10",
+  "0x0000000143BCCC80",
+  "0x0000000143BCD580",
+  "0x0000000143BCD5B0",
+  "0x0000000143BCD660",
+  "0x0000000143BCD6D0",
+  "0x0000000143BCDA40",
+  "0x0000000143BCDA50",
+  "0x0000000143BCDB00",
+  "0x0000000145829BF0",
+  "0x000000014582B360",
+  "0x000000014582B800"
+ ],
+ "imports": {},
+ "source_sha256": "5826a7745513bc81f6bc9f2423d70f38f15e42d615891158a4ee40d34347e0de",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 18:03:03",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x140CE4140: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: "
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:07:27"
+}

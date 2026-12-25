@@ -1,0 +1,55 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144B82B60",
+ "target": "thunk:vdtor:bgs::protocol::account::v1::AccountFieldTags",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD9F0",
+  "0x0000000144B50800",
+  "0x0000000144B51A50",
+  "0x0000000144B7D3F0",
+  "0x0000000144B7D470",
+  "0x0000000144B81940",
+  "0x0000000144B81950",
+  "0x0000000144B82A30",
+  "0x0000000144B82A50",
+  "0x0000000144B82B60",
+  "0x0000000144B841B0",
+  "0x0000000144B84220",
+  "0x0000000144B84730"
+ ],
+ "imports": {},
+ "source_sha256": "3073db2e1bd08d37d5df2b96a2cf3a7a36b8216d1c22e5d9aab33780842e1f9b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 18:02:16",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud5",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "data ??_7AccountFieldTags@v1@account@protocol@bgs@@6B@+0x20: bgs::protocol::account::v1::AccountFieldTags::IsInitialized is marked 0x144eb2bd0 but the original uses 0x144b51020",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1410F4260: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: data ??_7AccountFieldTags@v1@account@protocol@bgs@@6B@+0x20: bgs::protocol::account::v1::AccountFieldTags::IsInitialized is marked 0x144eb2bd0 but the original uses 0x144b51020"
+  },
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 01:53:01",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Destroy+0x45: bgs::protocol::account::v1::VRegionTag::?$GenericTypeHandler::Delete is marked 0x143bc4cc0 but the original uses 0x144b84220",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:07:27"
+}

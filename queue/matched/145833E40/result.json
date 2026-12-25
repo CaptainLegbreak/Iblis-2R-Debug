@@ -1,0 +1,62 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145833E40",
+ "target": "Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate::MergePartialFromCodedStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::size, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::?A0x8b47cefd::UnknownFieldSet_field_count, google::protobuf::io::?A0x8b47cefd::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0x8b47cefd::WireFormat_ComputeUnknownFieldsSize, google::protobuf::io::?A0x8b47cefd::CodedOutputStream_WriteVarint32FallbackToArray, google::protobuf::io::?A0x8b47cefd::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0x8b47cefd::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0x8b47cefd::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0x8b47cefd::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0x8b47cefd::Inline_WriteFixed64ToArray, google::protobuf::internal::?A0x8b47cefd::Inline_WriteDoubleToArray, google::protobuf::internal::?A0x8b47cefd::Inline_WriteBoolToArray, google::protobuf::internal::?A0x8b47cefd::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0x8b47cefd::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0x8b47cefd::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0x8b47cefd::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0x8b47cefd::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0x8b47cefd::WireFormatLite_WriteFixed64ToArray, google::protobuf::internal::?A0x8b47cefd::WireFormatLite_WriteDoubleToArray"
+ ],
+ "functions_verified": [
+  "0x0000000140352CE0",
+  "0x00000001403BE3A0",
+  "0x0000000140472AD0",
+  "0x0000000140CBA790",
+  "0x0000000143BCB760",
+  "0x0000000143BCB7C0",
+  "0x0000000143BCCC10",
+  "0x0000000143BCCC80",
+  "0x0000000143BCD580",
+  "0x0000000143BCD5B0",
+  "0x0000000143BCD610",
+  "0x0000000143BCD630",
+  "0x0000000143BCD660",
+  "0x0000000143BCD6D0",
+  "0x0000000143BCDA40",
+  "0x0000000143BCDA50",
+  "0x0000000143BCDA60",
+  "0x0000000143BCDB00",
+  "0x0000000143BCDDE0",
+  "0x00000001456DD610",
+  "0x00000001456DDC70",
+  "0x00000001456DE160",
+  "0x00000001456DFC70",
+  "0x00000001456DFF00",
+  "0x0000000145833E40",
+  "0x0000000145835460",
+  "0x0000000145835750",
+  "0x0000000145835D50"
+ ],
+ "imports": {},
+ "source_sha256": "7277fc51fb0ea53bd63edac019d65c70257ae54b6c2dc110fa572172b1bf5ab6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 18:03:06",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x140CF5900: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: "
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:07:27"
+}

@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144F8E410",
+ "target": "compile_charn_matchingpath",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144F6A590",
+  "0x0000000144F79550",
+  "0x0000000144F7A970",
+  "0x0000000144F85610",
+  "0x0000000144F8E410"
+ ],
+ "imports": {},
+ "source_sha256": "131c77fb492fdb739085e46cd88430d10b6969f46b4b3cb84e5417c9684bc872",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:03:48",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "sljit_alloc_memory+0x52: sub_0000000144F79550 is marked 0x144f79550 but the original uses 0x144f6e740",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141277640: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: sljit_alloc_memory+0x52: sub_0000000144F79550 is marked 0x144f79550 but the original uses 0x144f6e740"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:07:27"
+}

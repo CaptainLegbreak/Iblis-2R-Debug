@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144D0E130",
+ "target": "bgs::protocol::account::v1::GameAccountNotification::MergePartialFromCodedStream",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140352CE0",
+  "0x0000000140472AD0",
+  "0x0000000140CBA790",
+  "0x0000000143BCB760",
+  "0x0000000143BCB7C0",
+  "0x0000000143BCC520",
+  "0x0000000143BCCC10",
+  "0x0000000143BCCC80",
+  "0x0000000143BCD580",
+  "0x0000000143BCD5B0",
+  "0x0000000143BCD660",
+  "0x0000000143BCD6D0",
+  "0x0000000143BCDA40",
+  "0x0000000143BCDA50",
+  "0x0000000143BCDB00",
+  "0x0000000143BCDE70",
+  "0x0000000144D0E130",
+  "0x0000000144D19040",
+  "0x0000000144D1BCB0",
+  "0x0000000144D1D050"
+ ],
+ "imports": {},
+ "source_sha256": "66e202ede1a56f5c139c4a7943fc1e9c204a8d3f70957a829b5bcf8d1ff7b573",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 18:02:55",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "google::protobuf::io::CodedInputStream::ReadTagWithCutoff+0x1ef: google::protobuf::io::CodedInputStream::ReadTagFallback has no address marker; the original uses 0x1456de3b0. Declare it with a trailing \"// 0x00000001456de3b0\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141195720: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: google::protobuf::io::CodedInputStream::ReadTagWithCutoff+0x1ef: google::protobuf::io::CodedInputStream::ReadTagFallback has no address marker; the original uses 0x1456de3b0. Declare it with a trailin"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:07:27"
+}
