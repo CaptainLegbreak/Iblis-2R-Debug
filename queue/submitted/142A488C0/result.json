@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142A488C0",
+ "target": "LoadAndApplySettings",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142A488C0"
+ ],
+ "imports": {},
+ "source_sha256": "cc58cb2c85601fb9518f5c51977228f943415acae1a24af66dffbaa660a79fbd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:07:10",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}
