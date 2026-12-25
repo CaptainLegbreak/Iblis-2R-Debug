@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DAB720",
+ "target": "sub_0000000140DAB720",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DAB720"
+ ],
+ "imports": {},
+ "source_sha256": "a61d3dd6a74c2c5a4dc1105cc916090ace91fc2b8f666987ac88aad13f6c081b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:02:50",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
