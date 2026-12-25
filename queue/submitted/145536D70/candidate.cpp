@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // A protobuf 2.6.1 lite message's ByteSize (unknown fields kept as a string)
 // as protoc 2.6.1 writes it (drafted from its own code from the sizes the original gives each field).
 #include "google/protobuf/io/coded_stream.h"
@@ -18,24 +19,22 @@ namespace google {
 namespace protobuf {
 namespace internal {
 template <>
-int WireFormatLite::MessageSizeNoVirtual<Message_1413680A0>(const Message_1413680A0& value);   // 0x00000001454D2760
+int WireFormatLite::MessageSizeNoVirtual<Message_1413680A0>(const Message_1413680A0& value);   // 0x0000000145538C70
 }  // namespace internal
 }  // namespace protobuf
 }  // namespace google
 
-class Message_141367190 : public ::google::protobuf::MessageLite
+class Message_1413886B0 : public ::google::protobuf::MessageLite
 {
 public:
-    inline bool has_field_58() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline ::google::protobuf::int32 field_58() const { return field_58_; }
-    inline bool has_field_38() const { return (_has_bits_[0] & 0x00000002u) != 0; }
+    inline bool has_field_38() const { return (_has_bits_[0] & 0x00000001u) != 0; }
     inline const ::google::protobuf::string& field_38() const { return *field_38_; }
-    inline bool has_field_60() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline const ::google::protobuf::string& field_60() const { return *field_60_; }
-    inline bool has_field_5c() const { return (_has_bits_[0] & 0x00000010u) != 0; }
-    inline ::google::protobuf::uint32 field_5c() const { return field_5c_; }
+    inline bool has_field_70() const { return (_has_bits_[0] & 0x00000008u) != 0; }
+    inline const ::google::protobuf::string& field_70() const { return *field_70_; }
     inline int field_40_size() const { return field_40_.size(); }
-    const Message_1413680A0& field_40(int index) const;   // 0x00000001454D2FA0
+    const Message_1413680A0& field_40(int index) const;   // 0x0000000145539210
+    inline int field_58_size() const { return field_58_.size(); }
+    const Message_1413680A0& field_58(int index) const;   // 0x0000000145539450
     inline const ::google::protobuf::string& unknown_fields() const { return _unknown_fields_; }
     int ByteSize() const;
 private:
@@ -44,23 +43,15 @@ private:
     mutable int _cached_size_;
     ::google::protobuf::string* field_38_;   // 0x38
     ::google::protobuf::RepeatedPtrField< Message_1413680A0 > field_40_;   // 0x40
-    ::google::protobuf::int32 field_58_;   // 0x58
-    ::google::protobuf::uint32 field_5c_;   // 0x5C
-    ::google::protobuf::string* field_60_;   // 0x60
+    ::google::protobuf::RepeatedPtrField< Message_1413680A0 > field_58_;   // 0x58
+    ::google::protobuf::string* field_70_;   // 0x70
 };
 
-// 0x00000001454D06B0
-int Message_141367190::ByteSize() const {
+// 0x0000000145536D70
+int Message_1413886B0::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional int32
-    if (has_field_58()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::Int32Size(
-          this->field_58());
-    }
-
     // optional string
     if (has_field_38()) {
       total_size += 1 +
@@ -69,17 +60,10 @@ int Message_141367190::ByteSize() const {
     }
 
     // optional string
-    if (has_field_60()) {
+    if (has_field_70()) {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->field_60());
-    }
-
-    // optional uint32
-    if (has_field_5c()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::UInt32Size(
-          this->field_5c());
+        ::google::protobuf::internal::WireFormatLite::BytesSize(
+          this->field_70());
     }
 
   }
@@ -88,6 +72,13 @@ int Message_141367190::ByteSize() const {
   for (int i = 0; i < this->field_40_size(); i++) {
     total_size += ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
           this->field_40(i));
+  }
+
+  // repeated .Message_1413680A0
+  total_size += 1 * this->field_58_size();
+  for (int i = 0; i < this->field_58_size(); i++) {
+    total_size += ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->field_58(i));
   }
 
   total_size += unknown_fields().size();

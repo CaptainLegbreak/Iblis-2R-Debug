@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // A protobuf 2.6.1 lite message's ByteSize, as protoc writes it (unknown fields kept as a string): two optional
 // uint64 fields. VarintSize64 stays out of line (wire_format_ltcg.h), and LTCG knew it
 // leaves r8/r9 alone, so the message and the has-bits stay there across the call.
@@ -70,6 +71,17 @@ private:
     ::google::protobuf::RepeatedPtrField< Object_14132BE90 > field1_;   // 0x38
 };
 
+
+namespace google {
+namespace protobuf {
+namespace internal {
+
+template <>
+int WireFormatLite::MessageSizeNoVirtual< Object_14132BE90>(const Object_14132BE90& value);   // 0x00000001453D9670
+
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 // 0x00000001453D53B0
 int Object_14132CBE0::ByteSize() const
 {

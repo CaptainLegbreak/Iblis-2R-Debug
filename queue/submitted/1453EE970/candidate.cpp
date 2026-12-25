@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // A protobuf 2.6.1 lite message's ByteSize, as protoc writes it (one repeated string, two uint32).
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/message_lite.h"
@@ -54,7 +55,7 @@ int Object_141342300::ByteSize() const
   }
   total_size += 1 * this->field1_size();
   for (int i = 0; i < this->field1_size(); i++) {
-    total_size += ::google::protobuf::internal::WireFormatLite::StringSize(
+    total_size += ::google::protobuf::internal::WireFormatLite::BytesSize(
       this->field1(i));
   }
   total_size += unknown_fields().size();

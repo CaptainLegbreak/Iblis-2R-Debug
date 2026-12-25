@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // WireFormatLite::MessageSizeNoVirtual for a protobuf 2.6 generated message, out of line, with its ByteSize (as
 // protoc 2.6.1 writes it) inlined.
 #include "google/protobuf/io/coded_stream.h"
@@ -83,6 +84,17 @@ private:
     ::google::protobuf::uint32 _oneof_case_[1];
 };
 
+
+namespace google {
+namespace protobuf {
+namespace internal {
+
+template <>
+int WireFormatLite::MessageSizeNoVirtual< Child_14138EDE0>(const Child_14138EDE0& value);   // 0x00000001456884E0
+
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 // 0x0000000145686080
 int Object_14138EDE0::ByteSize() const
 {
@@ -99,7 +111,7 @@ int Object_14138EDE0::ByteSize() const
     // optional uint64 number = 2;
     case kNumber: {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+        ::google::protobuf::internal::WireFormatLite::Int64Size(
           this->number());
       break;
     }

@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // A protobuf 2.6.1 lite message's ByteSize, as protoc writes it (unknown fields kept as a string): two optional
 // uint64 fields. VarintSize64 stays out of line (wire_format_ltcg.h), and LTCG knew it
 // leaves r8/r9 alone, so the message and the has-bits stay there across the call.
@@ -98,7 +99,7 @@ public:
     inline bool has_field8() const { return (_has_bits_[0] & 0x00000080u) != 0; }
     inline ::google::protobuf::int32 field8() const { return field8_; }
     inline const ::google::protobuf::string& unknown_fields() const { return _unknown_fields_; }
-    static Object_141339C70* default_instance_;
+    static Object_141339C70* default_instance_;   // 0x000000014B89C9B8
     int ByteSize() const;
 private:
     ::google::protobuf::string _unknown_fields_;
@@ -114,6 +115,17 @@ private:
     ::google::protobuf::int32 field8_;   // 0x60
 };
 
+
+namespace google {
+namespace protobuf {
+namespace internal {
+
+template <>
+int WireFormatLite::MessageSizeNoVirtual< Message_1413C80C0Child6>(const Message_1413C80C0Child6& value);   // 0x00000001453F46B0
+
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 // 0x00000001453E43D0
 int Object_141339C70::ByteSize() const
 {
@@ -151,7 +163,7 @@ int Object_141339C70::ByteSize() const
     // optional bytes field5 = 5;
     if (has_field5()) {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::BytesSize(
+        ::google::protobuf::internal::WireFormatLite::StringSize(
           this->field5());
     }
 

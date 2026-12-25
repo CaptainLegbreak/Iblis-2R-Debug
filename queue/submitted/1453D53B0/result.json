@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453D53B0",
+ "target": "Object_14132CBE0::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::io::?A0xe69877c6::ReadVarint32FromArray, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::?A0xe69877c6::UnknownFieldSet_field_count, google::protobuf::io::?A0xe69877c6::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0xe69877c6::WireFormat_ComputeUnknownFieldsSize"
+ ],
+ "functions_verified": [
+  "0x000000014033EFC0",
+  "0x0000000143BE7040",
+  "0x0000000143E0BDB0",
+  "0x00000001453D53B0",
+  "0x00000001453DA9F0",
+  "0x00000001453DB8B0"
+ ],
+ "imports": {},
+ "source_sha256": "37941081d4b780623dc74b902e1e1bdf85b371f7512d011830300fef2c2de751",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 16:51:33",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud7",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14132CBE0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: "
+  }
+ ]
+}
