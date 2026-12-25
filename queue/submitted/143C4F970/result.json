@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143C4F970",
+ "target": "Blizzard::Telemetry::Fenway::Client::AttackerState::SharedDtor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403357B0",
+  "0x0000000143C4F970"
+ ],
+ "imports": {},
+ "source_sha256": "5332b8efb7ec0f273541977444b987cfb07873e2607c9c9aaec3996de0602502",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:50:42",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

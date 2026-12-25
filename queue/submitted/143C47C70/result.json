@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143C47C70",
+ "target": "Blizzard::Telemetry::Fenway::Client::InventoryState::~InventoryState",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD4E0",
+  "0x0000000143BCD530",
+  "0x0000000143BCD9F0",
+  "0x0000000143BE6570",
+  "0x0000000143C47C70",
+  "0x0000000143C49620",
+  "0x0000000143C49B40",
+  "0x0000000143C49BD0",
+  "0x0000000143C49BF0",
+  "0x0000000143C49D00",
+  "0x0000000145690FC0",
+  "0x00000001456D60F0"
+ ],
+ "imports": {},
+ "source_sha256": "18626c4c9c80769a0df16caff94916c5270326adaf5836698987a4e0dd2d6b0f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:50:12",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

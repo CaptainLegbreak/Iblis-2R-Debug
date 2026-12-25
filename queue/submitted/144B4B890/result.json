@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144B4B890",
+ "target": "bgs::protocol::account::v1::AccountId::SerializeWithCachedSizes",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143C89300",
+  "0x0000000143CA06B0",
+  "0x0000000144B4B890",
+  "0x0000000144B92660"
+ ],
+ "imports": {},
+ "source_sha256": "c7cb11ca7d8711017f59e728437193f76397a57d74db86b01bb9b73e445d5517",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:50:51",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
