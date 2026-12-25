@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415B0990",
+ "target": "GetRect",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415B0990"
+ ],
+ "imports": {},
+ "source_sha256": "e250c8a2efa13702c8840f4347498cfe9fadc67c759ef9fc3d34488282da8d82",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:29:54",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
