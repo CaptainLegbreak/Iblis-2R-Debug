@@ -1,5 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
+struct Object_14033A3B0;
 struct Object_14033DBE0;
 struct Object_14033E090;
 struct Object_14033F9C0;
@@ -34,10 +35,8 @@ struct Object_14033BED0_2
 
 extern char g_0000000145B8FA40[];   // 0x0000000145B8FA40
 void sub_0000000140339C90(void*);   // 0x0000000140339C90
-void* sub_0000000140339D20(void*, void*);   // 0x0000000140339D20
-namespace tracy { 
-float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
-}
+void* Lock_143E5C680(void*, void*);   // 0x0000000140339D20
+void* ZoneScoped(Object_14033A3B0*, void*, unsigned char);   // 0x000000014033A3B0
 void sub_000000014033A900(void*);   // 0x000000014033A900
 void sub_000000014033A950(sub_000000014033A950_Object*);   // 0x000000014033A950
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
@@ -47,13 +46,13 @@ bool sub_000000014033AD30(int*);   // 0x000000014033AD30
 void* sub_000000014033AD70(void*);   // 0x000000014033AD70
 void sub_000000014033ADB0(void*);   // 0x000000014033ADB0
 void* sub_000000014033DBE0(Object_14033DBE0*, void*);   // 0x000000014033DBE0
-void* sub_000000014033DC20(void*);   // 0x000000014033DC20
+void* c_str(void*);   // 0x000000014033DC20
 void* sub_000000014033E090(Object_14033E090*, void*);   // 0x000000014033E090
 void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
 void sub_000000014033F9C0(Object_14033F9C0*, Object_14033F9C0_1*);   // 0x000000014033F9C0
 int sub_0000000143791140(void*, void*, int, int);   // 0x0000000143791140
 bool bcIsFileOpen(void*);   // 0x00000001437913F0
-int bcWriteFile(void*, void*, int, void*);   // 0x0000000143791970
+int sub_0000000143791970(void**, void*, int, int*);   // 0x0000000143791970
 int sub_0000000143791AB0(Object_143791AB0*);   // 0x0000000143791AB0
 
 namespace FastLog {
@@ -61,12 +60,12 @@ namespace FastLog {
 bool FlushInternal(Object_14033BED0_1* pArg1)
 {
     Object_14033BED0 tLocal1;
-    tracy::ZoneScoped(&tLocal1, g_0000000145B8FA40, 1);
+    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145B8FA40, 1);
     void* pLocal2;
-    sub_0000000140339D20(&pLocal2, &pArg1->n348);
+    Lock_143E5C680(&pLocal2, &pArg1->n348);
     if (!bcIsFileOpen(&pArg1->n350))
     {
-        int nLocal3 = sub_0000000143791140(&pArg1->n350, sub_000000014033DC20(&pArg1->n00), 6, 0);
+        int nLocal3 = sub_0000000143791140(&pArg1->n350, c_str(&pArg1->n00), 6, 0);
         if (!sub_000000014033AD30(&nLocal3))
         {
             unsigned char nLocal4 = 0;
@@ -78,7 +77,7 @@ bool FlushInternal(Object_14033BED0_1* pArg1)
     Object_14033BED0_2 tLocal5;
     sub_0000000140339C90(&tLocal5);
     void* pLocal6;
-    sub_0000000140339D20(&pLocal6, &pArg1->n340);
+    Lock_143E5C680(&pLocal6, &pArg1->n340);
     sub_000000014033F9C0((Object_14033F9C0*)(&tLocal5), (Object_14033F9C0_1*)(&pArg1->n328));
     sub_000000014033ABD0(&pArg1->n358, 0);
     sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal6));
@@ -91,9 +90,9 @@ bool FlushInternal(Object_14033BED0_1* pArg1)
     {
         void* pLocal10 = sub_000000014033AD70(&pLocal8);
         int nLocal11 = (int)(long long)sub_000000014033EFC0(pLocal10);
-        void* pLocal12 = sub_000000014033DC20(pLocal10);
+        void* pLocal12 = c_str(pLocal10);
         int nLocal14;
-        int nLocal13 = bcWriteFile(&pArg1->n350, pLocal12, nLocal11, &nLocal14);
+        int nLocal13 = sub_0000000143791970((void**)(&pArg1->n350), pLocal12, nLocal11, &nLocal14);
         if (!sub_000000014033AD30(&nLocal13))
         {
             unsigned char nLocal15 = 0;
