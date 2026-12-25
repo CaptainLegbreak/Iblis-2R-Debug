@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E51530",
+ "target": "SKILLS_ApplyMindBlastConversion",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E51530"
+ ],
+ "imports": {},
+ "source_sha256": "91826c059e26c2fd5a0cdd0d0cb8c78a29e6b361d61390718b3f2afbeec08d43",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:43:47",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 6,
+ "history": [
+  {
+   "chat": "2d-8osc",
+   "contributor": "8osc",
+   "claimed": "",
+   "released": "2026-12-25 08:09:25",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
