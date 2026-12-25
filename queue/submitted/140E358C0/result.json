@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E358C0",
+ "target": "ApplyEffect",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E358C0"
+ ],
+ "imports": {},
+ "source_sha256": "4a56c136f7983a5386afd8b1e922efea18dc1f94a957f81e5352092b9243f5a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 23:45:31",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
