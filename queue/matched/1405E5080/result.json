@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405E5080",
+ "target": "GetSelectedTargetForSkill",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405E5080",
+  "0x00000001405EE5A0"
+ ],
+ "imports": {},
+ "source_sha256": "51c55ef8ca50ef384e4abc0efd4a3e76f642ba966773a9a43d7008be4da6be82",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:35:13",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:58:19"
+}

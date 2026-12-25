@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414EB5F0",
+ "target": "DeserializeComponent",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001414EB5F0",
+  "0x0000000141527EE0",
+  "0x0000000141530560",
+  "0x0000000141530A20"
+ ],
+ "imports": {},
+ "source_sha256": "75b7e79f90bfe344de1fb333aa3a1c4b07066229da2d2896563a383de08cb670",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 22:40:33",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:58:19"
+}

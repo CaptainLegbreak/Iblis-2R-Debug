@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-25 06:45:22",
+ "time": "2026-12-25 06:58:37",
  "files": {
   "tools/batch_test.py": "a55c3370a8659b4a989961c9e796ae35de681d7ab65c7dc42396c02309a9ed28",
   "tools/board.py": "66453c0f37e366a734f6c75724df9717c4f1cf99f970c624e8d296d47abf3f81",
@@ -57,7 +57,7 @@
   "Source/Include/FreeType/ftstream_inl.h": "3fe3265cacbe332a4fca64c7960d4751c52a849ffe6202aec126d33825d47439",
   "Source/Include/FreeType/ttstream.h": "ff90dfb16efe08ce79aa4461f73d336939bd9ff14e521f8a094f8abab4716b7a",
   "Source/Include/entt/LICENSE": "8b27e70e804d3f011f4b7bce190c1cc9afedf1469d30284d3302a936511a3111",
-  "Source/Include/entt/config/config.h": "465bc37d7778844cda9433ea22056ecfedd232300febfeecf9bac010a44abfd1",
+  "Source/Include/entt/config/config.h": "dbe8d8e2aee319fe98e246ff8f6c102269bfa45b62302a3f75ccc302ba6d93d3",
   "Source/Include/entt/config/version.h": "6bf9bf5238fae8c472cce5b81b39660c9a6129c72f6261f79740973bd42d2df0",
   "Source/Include/entt/core/algorithm.hpp": "147e00981ec21c1d420a578bc4e56434b6dbe3b74e8523ca2d7a388b9885892c",
   "Source/Include/entt/core/allocator.hpp": "0105e45dd357b152eab5ce86e2cf76b1cd8d79e6186c5110f73aaeef940531f5",
@@ -68,7 +68,7 @@
   "Source/Include/entt/core/hashed_string.hpp": "14776e37061ce76b35c975b169914eb6a7205ea7cdb1cb9c967393e218ccc786",
   "Source/Include/entt/core/ident.hpp": "1e377fb1326cd3f7de2a63ce208d5702cffc0b7b78984c4ac970b59dd5b93c59",
   "Source/Include/entt/core/monostate.hpp": "039d3205917cc00d7280ed7d4e26cdd5e63ccf9f8e2aef16fad9f38a5fd7c28a",
-  "Source/Include/entt/core/type_info.hpp": "07a79ba487e89c2bfcfa208d9aefb87dabe7e1d376e4ddb21a89b5f1a50d1463",
+  "Source/Include/entt/core/type_info.hpp": "5c72255f9e8b4d2bd92fd3b9299491d636aec3cca66c5c62bd1d7589a05cb407",
   "Source/Include/entt/core/type_traits.hpp": "03e94430a377921d4f605e337a8afe786b98c94fd52174e3c066f6e614f7e216",
   "Source/Include/entt/core/utility.hpp": "d2eda7fc6c87a7748ddee9d6abc30e9e7c985403b2d82c1f87bf0bd341626afd",
   "Source/Include/entt/entity/entity.hpp": "ef5bfade80e51f3c26e561d819f69b5a316edc5d654b8b57b84c8540aa984e89",

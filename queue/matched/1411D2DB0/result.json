@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411D2DB0",
+ "target": "sub_00000001411D2DB0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001411D2DB0"
+ ],
+ "imports": {},
+ "source_sha256": "bebe2282643b55543652bd1c792d95d83d2faa8aea4c7bccb5098ce146c6e7e7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:43:43",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "<lambda_138da6e0781f4ac9083f63e5f0d6159d>::operator(): ours is 129 bytes, the original is 143",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14056F570: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: <lambda_138da6e0781f4ac9083f63e5f0d6159d>::operator(): ours is 129 bytes, the original is 143"
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 01:31:18Z",
+   "released": "2026-12-25 01:55:06Z",
+   "reason": "helper <lambda_f9b85d49fb0b41b1f940c4ae5e8526a3>::operator() is 129 bytes vs 143 in the original (14 bytes short); tried the matched 1411D1A30 Less_1405277A0 declaration and comparison form; target body is equal.",
+   "compiles": 5,
+   "distance": 1014,
+   "last_problem": "<lambda_f9b85d49fb0b41b1f940c4ae5e8526a3>::operator(): ours is 129 bytes, the original is 143"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:58:19"
+}
