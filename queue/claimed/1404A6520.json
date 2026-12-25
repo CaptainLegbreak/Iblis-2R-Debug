@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001404A6520",
+ "chat": "2d-9zy1",
+ "contributor": "claude",
+ "claimed": "2026-12-25 14:08:50Z",
+ "batch": "2d-9zy1-20261225060850",
+ "size": 2374,
+ "name": "PLAYER_ExecuteCommand",
+ "file": "Source/D2Client/Unit/Player.cpp",
+ "via": "va"
+}
