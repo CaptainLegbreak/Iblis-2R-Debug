@@ -6,6 +6,11 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
+struct Object_142A25100;
+struct Object_142A25100_1;
+struct Object_142A25760;
+struct Object_142A258A0;
+struct Object_142A25970_1;
 struct Object_142A25D80;
 struct Object_142A25D80_1;
 struct Object_142A25160;
@@ -42,15 +47,14 @@ struct Object_142A25160_3
 
 bool sub_0000000142A21FE0(void*, void*);   // 0x0000000142A21FE0
 void* sub_0000000142A22200(void**);   // 0x0000000142A22200
-void sub_0000000142A25100(void*, void*);   // 0x0000000142A25100
-// iblis: differs the object is seen here through a placeholder type of this unit
-bool sub_0000000142A25760(void*, int);   // 0x0000000142A25760
-void sub_0000000142A258A0(void*, void*);   // 0x0000000142A258A0
-void sub_0000000142A25970(void*, void*);   // 0x0000000142A25970
-// iblis: differs the object is seen here through a placeholder type of this unit
+void sub_0000000142A25100(Object_142A25100_1*, Object_142A25100*);   // 0x0000000142A25100
+bool sub_0000000142A25760(Object_142A25760*, int);   // 0x0000000142A25760
+void sub_0000000142A258A0(Object_142A258A0*, void*);   // 0x0000000142A258A0
+void sub_0000000142A25970(void*, Object_142A25970_1*);   // 0x0000000142A25970
 void sub_0000000142A25D80(Object_142A25D80*, Object_142A25D80_1*);   // 0x0000000142A25D80
 void* sub_0000000142A28710(void*, void*);   // 0x0000000142A28710
-void sub_0000000142A287D0(void*, void*);   // 0x0000000142A287D0
+void* sub_0000000142A287D0(void*, void*);   // 0x0000000142A287D0
+// iblis: differs the result is used here
 void sub_0000000142A28870(void*, void*, void*);   // 0x0000000142A28870
 void sub_0000000142A38D20(void*, void*);   // 0x0000000142A38D20
 void sub_0000000142A39060(void*, int, void*);   // 0x0000000142A39060
@@ -68,14 +72,14 @@ void sub_0000000142A25160(Object_142A25160_1* pArg1, void* pArg2)
 #line 278 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bsCore\\0.1.3a\\include\\bsCore\\bsObjectPoolChunk.h"
     D2_ASSERT_TEXT(sub_0000000142A21FE0(&pLocal3, sub_0000000142A28710(pLocal4, &pLocal5)), "it != m_chunks.end()");
     Object_142A25160_2* pLocal6 = (Object_142A25160_2*)sub_0000000142A22200(&pLocal3);
-    sub_0000000142A25100(pLocal6, pArg2);
-    if (sub_0000000142A25760(pLocal6, pArg1->n08))
+    sub_0000000142A25100((Object_142A25100_1*)pLocal6, (Object_142A25100*)pArg2);
+    if (sub_0000000142A25760((Object_142A25760*)pLocal6, pArg1->n08))
     {
         if ((void*)pArg1->p30 == pLocal6)
         {
             pArg1->p30 = (Object_142A25160_3*)pLocal6->p40;
         }
-        sub_0000000142A25970(pArg1, pLocal6);
+        sub_0000000142A25970(pArg1, (Object_142A25970_1*)pLocal6);
         void* pLocal7 = &pArg1->n10;
         void* pLocal8 = sub_0000000142A287D0(pLocal7, &pLocal6->n08);
 #line 295 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bsCore\\0.1.3a\\include\\bsCore\\bsObjectPoolChunk.h"
@@ -95,7 +99,7 @@ void sub_0000000142A25160(Object_142A25160_1* pArg1, void* pArg2)
         {
             if (pArg1->p30 && (void*)pLocal6 != pArg1->p30 && pLocal6->n50 < pArg1->p30->n50)
             {
-                sub_0000000142A258A0(pArg1, pLocal6);
+                sub_0000000142A258A0((Object_142A258A0*)pArg1, pLocal6);
             }
         }
     }
