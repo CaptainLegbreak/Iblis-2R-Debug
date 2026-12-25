@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140489C20",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 17:46:50Z",
+ "batch": "2d-cx7a-20261225094650",
+ "size": 269,
+ "name": "SELECT_CheckDoorSideA",
+ "file": "Source/D2Client/Game/Select.cpp",
+ "via": "va"
+}
