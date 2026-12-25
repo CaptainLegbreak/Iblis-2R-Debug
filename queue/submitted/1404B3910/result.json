@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404B3910",
+ "target": "UNITSND_WriteAsyncSoundTick",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404B3910"
+ ],
+ "imports": {},
+ "source_sha256": "93afc268db38ca22b52907d55151db156a620d1742ac880772731cd8fa8ff76c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:05:03",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

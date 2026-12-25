@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A04810",
+ "target": "D2PlayerDataStrc_Alloc",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A04810"
+ ],
+ "imports": {},
+ "source_sha256": "50b6c9271ffc77567b743c371b4d37083fdf84a8d3f58966f28947887bb0cc5b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:05:07",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

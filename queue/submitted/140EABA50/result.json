@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EABA50",
+ "target": "ACT2Q6_SetPrimaryGoalDoneAndLeaveTown",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EABA50"
+ ],
+ "imports": {},
+ "source_sha256": "d7fe05e0518855a2157171cb4f82a7fd007f69a19dffd09e835467fb6c83c61c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:04:43",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

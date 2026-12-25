@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C76EA0",
+ "target": "ClientSend_SCMD_REMOVEUNIT",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C76EA0",
+  "0x0000000140C81C30"
+ ],
+ "imports": {},
+ "source_sha256": "b1edc0ca5095e7083ae9ff60b092be5062a4cc07031e5b87d3cdb91daea7634b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:05:11",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
