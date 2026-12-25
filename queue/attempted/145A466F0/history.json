@@ -9,5 +9,15 @@
   "last_problem": "",
   "best": true,
   "reason": "carried over from Iblis-2R 0x1414A7E10: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: "
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 03:08:08Z",
+  "released": "2026-12-25 03:26:59Z",
+  "reason": "body bytes are equal (98 bytes), but the function-local static s_instance has two addresses (0x0000000145B7C2A0 and 0x0000000149D13810) and the target returns the global at 0x0000000149D13810; static data address disagrees.",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes are equal, but ?1??sub_0000000145A466F0::s_instance would start at 0x145b7c2a0 (sub_0000000145A466F0+0x41) and at 0x149d13810 (sub_0000000145A466F0+0x59). One variable has one address: a member's offset or a type's size is 0x4197570 bytes off, or these are two variables"
  }
 ]

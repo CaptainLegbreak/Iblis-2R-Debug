@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 03:08:59Z",
+  "released": "2026-12-25 03:26:59Z",
+  "reason": "target is 189 bytes vs 193 in the original after adding the local pointer (4 bytes short) and the assert lambda reference is outside the image; target body not matched.",
+  "compiles": 7,
+  "distance": 1004,
+  "last_problem": "<lambda_bbc1f18e9d96128e720b06c5e3365fa5>::operator() would sit at 0x128d02744, outside the image: the code that refers to it differs before this point, usually an earlier difference in block order",
+  "best": true
+ }
+]
