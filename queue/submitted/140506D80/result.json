@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140506D80",
+ "target": "DataTablesGetItemStatCost",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140506730",
+  "0x0000000140506D80"
+ ],
+ "imports": {},
+ "source_sha256": "eb3fcef1a420a9d916d717fed0e79f28f62c5b1d0341661103b18562039a89fd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:13:13",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
