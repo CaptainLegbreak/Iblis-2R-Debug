@@ -158,6 +158,8 @@ class Writer:
         if o == 'sx': return SG[n.sz]
         if o == 'tr': return US[n.sz] if n.sz < 4 else 'int'
         if o == 'i2f' or o == 'f2f': return 'float' if n.sz == 4 else 'double'
+        if o == 'post': return s.ty(n.a[0])
+        if n.d == 'num': return 'long long'
         if o == 'f2i': return SG[n.sz] if n.d != 'u' else 'unsigned long long'
         if o in ('+', '-', '*', '/', '%', '&', '|', '^', '<<', '>>', 'u/', 'u%', 'u>>', 'neg', 'not'):
             if n.d == 'f': return 'float' if n.sz == 4 else 'double'
@@ -175,6 +177,7 @@ class Writer:
         raise Bail('type of ' + o)
     def ptrish(s, n):
         if n.op in ('ao', 'lea', 'fn', 'first', 'base2'): return True
+        if n.d == 'num': return False
         if n.op == '+' and n.d in ('ptr', 'plus', 'first'): return True
         if n.op == 'ld': return n.sz == 8 and isp(s.lval(n)[1])
         if n.op == 'call': return isp(s.calltype(n))
@@ -547,7 +550,7 @@ class Writer:
         ps = tuple(s.argt(x) for x in a); R = s.calltype(n); w = c['f'].get(k)
         if w and w[1] != ps:   # one slot called with values of different sizes: the widest
             if len(w[1]) != len(ps) or any({p, q} & {'float', 'double', '__m128'} and p != q for p, q in zip(w[1], ps)): raise Bail('virtual with two prototypes')
-            ps = tuple(p if (tsize(p) or 0) >= (tsize(q) or 0) else q for p, q in zip(w[1], ps))
+            ps = tuple(p if (tsize(p) or 0) >= (tsize(q) or 0) and not 0 < (tsize(q) or 0) < 4 or 0 < (tsize(p) or 0) < 4 else q for p, q in zip(w[1], ps))
         c['f'][k] = (R if not w or w[0] == 'void' else w[0], ps); s.ptr(ob)
         a = s.widen(a, ps)
         return '((%s*)%s)->vf%d(%s)' % (c['name'], s.ex(ob, None, 15), k, ', '.join(s.ex(x, p, 1) for x, p in zip(a, ps)))
@@ -595,6 +598,7 @@ class Writer:
         if o == 'c':
             if n.x == 'neg' and n.sz < 4 and not (want and isp(want)): t = '%d' % (n.d - (1 << 8*n.sz)); return '(%s)' % t if prec > 13 else t
             t = s.num(n, want); return '(%s)' % t if prec > 13 and (t[0] in '-(') else t
+        if o == 'post': return s.cast(s.ex(n.a[0], None, 15) + n.d * 2, 15, s.ty(n.a[0]), want, prec)
         if o == 'assign':
             x = s.stmt(N('=', 0, [n.a[0], n.a[1]])); x = '%s = %s' % (s.full(x[1]), x[2]) if isinstance(x, tuple) else x.rstrip(';'); return s.cast('(%s)' % x, 15, s.ty(n.a[0]), want, prec)
         if o == 'valcopy':
@@ -645,7 +649,7 @@ class Writer:
             e = s.ev(key, k[1] if k else 8 if key[1] not in s.rd.params else s.rd.params[key[1]][0]); 
             if want and isp(want) and SIZE.get(want[:-1].strip()) == e.sz: e.fix = e.fix or want[:-1].strip()
             return s.cast('&' + s.full(key), 13, (e.type() or 'int') + '*', want or 'void*', prec)
-        if o == 'lea' or o in ('+', '-') and n.sz == 8 and s.ptrish(n.a[0]): return s.pexpr(n, want, prec)
+        if o == 'lea' or o in ('+', '-') and n.d != 'num' and n.sz == 8 and s.ptrish(n.a[0]): return s.pexpr(n, want, prec)
         if o == 'fn': raise Bail('function value')
         if o == 'first':
             i = n.a[0]
@@ -697,6 +701,7 @@ class Writer:
         if o == 'i2f' and n.a[0].op == 'zx' and n.a[0].sz == 8 and n.a[0].a[0].sz == 4:
             i = n.a[0].a[0]; s.note(i, 'u'); t = s.ty(i); return s.par('(%s)%s%s' % ('float' if n.sz == 4 else 'double', '' if t == 'unsigned int' else '(unsigned int)', s.ex(i, None, 14)), 14, prec)
         if o in ('i2f', 'f2f', 'f2i'): 
+            if o == 'i2f' and n.a[0].op == 'ld' and n.a[0].sz == 4: s.note(n.a[0], 's'); s.note(n.a[0], 's')
             t = {'i2f': {4: 'float', 8: 'double'}, 'f2f': {4: 'float', 8: 'double'}, 'f2i': {4: 'int', 8: 'long long'}}[o][n.sz]
             if n.d == 'u' and o == 'i2f': t += ')(unsigned long long' if s.ty(n.a[0]) != 'unsigned long long' else ''
             elif n.d == 'u': t = 'unsigned long long'
@@ -827,6 +832,8 @@ class Writer:
                 if s.ptrish(y): return s.cast('(char*)%s - (char*)%s' % (s.ex(b, 'void*', 14), s.ex(y, 'void*', 14)), 11, 'long long', want, prec)
                 return s.cast('(char*)%s - %s' % (s.ex(b, 'void*', 14), s.ex(y, None, 12)), 11, 'char*', want or 'void*', prec)
             else: x = y
+        if n.op == 'lea' and x is not None and sc == 1 and disp and b.op == 'ld' and x.op not in ('c', '*') and [z for z in walk(x) if z.op in ('ld', 'call')] and max(z.q for z in walk(b) if z.op in ('ld', 'call')) < min(z.q for z in walk(x) if z.op in ('ld', 'call')):   # the base before the index: the number was added to it first
+            return s.cast('(char*)%s %s %d + %s' % (s.ex(b, 'void*', 14), '+' if disp > 0 else '-', abs(disp), s.ex(x, 'long long' if s.ptrish(x) or isp(s.ty(x)) else None, 12)), 11, 'char*', want or 'void*', prec)
         s.ptr(b)
         if not s.ptrish(b) and b.op not in ('at', 'sl') and not (b.op == 'ld'):
             ip = lambda z, q_: '(long long)' + s.ex(z, None, 14) if isp(s.ty(z)) else s.ex(z, None, q_)
@@ -861,6 +868,11 @@ class Writer:
         if k == 1 and i.op == 'c' and disp and b.op in ('ld', 'call') and (s.struct(s.key(b)).name, disp) not in s.bad: st = s.struct(s.key(b)); st.used = True; st.arr.setdefault(disp, 'char'); return s.cast('&%sa%02X[%s]' % (s.base(b, st), disp, s.idx(i)), 13, st.arr[disp] + '*', want or 'void*', prec)
         if k == 1: t = '(char*)%s + %s' % (s.ex(b, 'void*', 14), s.idx(i) if not (i.op in ('sx', 'zx') and i.a[0].op not in ('ld', 'call', 'c')) else '(%s)' % s.idx(i)); t += ' + %d' % disp if disp else ''; return s.cast(t, 11, 'char*', want or 'void*', prec)
         k0 = s.key(b)
+        if b.op == 'ao' and b.a[0].op == 'g' and 0 < disp < k:   # a member of an element of a global array: the offset is added after the index
+            st = s.struct(('el', k0, k)); st.size = k; st.used = True; e = st.m.get(disp)
+            if not any(o < disp < o + max(z.sz, 1) for o, z in st.m.items()):
+                if e is None: e = st.m[disp] = Ev(1); e.soft = True
+                return s.cast('&((%s*)%s)[%s].%s' % (st.name, s.ex(b, 'void*', 14), s.idx(i), s.mname(disp, e)), 13, (e.type() or 'char') + '*', want or 'void*', prec)
         if n.op == 'lea' and disp and disp % k == 0 and -4 <= disp // k <= 4 and k >= 4 and any(z.op in ('ld', 'call') for z in walk(i)) and min(z.q for z in walk(i) if z.op in ('ld', 'call')) < min(z.q for z in walk(b)):   # `&p[i] + 1`: the element after
             st = s.struct(('el', k0, k)); st.size = k; st.used = True; return s.cast('&((%s*)%s)[%s] %s %d' % (st.name, s.ex(b, 'void*', 14), s.idx(i), '+' if disp > 0 else '-', abs(disp // k)), 11, st.name + '*', want or 'void*', prec)
         if disp == 0:
@@ -1047,6 +1059,7 @@ class Writer:
                 w = s.ty(r)
                 if w.startswith('unsigned') and tsize(w) == l.sz: e.u += .3
             if r.op == 'call' and s.calltype(r) in ('float', 'double') and e is not None and s.passno < 3: e.f += 1
+            if r.op == 'c' and r.x == 'neg' and l.sz == 2 and e is not None and s.passno < 3: e.s += 1   # -1 in a short is worked out as an int
             x, t, e = s.lval(l)
             local = l.a[0].op == 'sl' and s.var(l.a[0].d)[0][0] == 'v' and s.obj.get(s.var(l.a[0].d)[0][1], ('v',))[0] == 'v'
             if local and l.sz in (4, 8) and s.passno == 3 and r.op not in ('c', 'fc') and t in ('float', 'double') and not fl and s.ty(r) not in ('float', 'double'): T = {8: 'void*', 4: 'int'}[l.sz]; return '*(%s*)&%s = %s;' % (T, s.par(x, 13 if x[0] == '*' else 15, 13), s.ex(r, T, 1))
@@ -1147,6 +1160,9 @@ class Writer:
                     r2 = s.block(body, ind + 1, here + (c,))
                     if any(isinstance(z, tuple) for z in r2): put('{'); r += r2; put('}')
                     else: r += r2
+                if st[4]:   # labels that only leave
+                    for l in st[4]: put('case %d:' % l)
+                    put('    break;')
                 put('}')
             elif k == 'ret':
                 n = st[1]

@@ -393,6 +393,25 @@ class Flow:
             v = slot_of(x.n.a[0])
             if v is None or v not in s.rd.held or v in s.addrs or len(s.loads.get(v, [])) != 2 or len(s.stores.get(v, [])) != 1 or slot_of(y.n.a[1]) != v or slot_of(z.n.a[1]) != v: continue
             z.n.a[1] = N('assign', y.n.a[0].sz, [y.n.a[0], x.n.a[1]]); z.a = x.a; del s.it[k-1:k+1]; s.rd.slots.pop(v, None); s.count()
+        k = 0
+        while k < len(s.it) - 2:   # put away from another register than rax: `if ((b = v) < c)`, and `f(&p[n++])`
+            x = s.it[k]; k += 1; v = slot_of(x.n.a[0]) if x.k == 'S' and x.n.op == '=' else None
+            if v is None or v not in s.rd.away or v in s.addrs or len(s.stores.get(v, [])) != 1: continue
+            y, z = s.it[k:k+2]; L = s.loads.get(v, [])
+            if y.a in tg or z.a in tg or z.n is None or y.k != 'S' or y.n.op != '=': continue
+            w = [q for q in walk(z.n) if q in L]
+            if len(L) == 2 and slot_of(y.n.a[1]) == v and len(w) == 1: new = N('assign', y.n.a[0].sz, [y.n.a[0], x.n.a[1]])
+            elif len(L) == 1 and len(w) == 1 and y.n.a[1].op in '+-' and y.n.a[1].d == 'inc' and slot_of(y.n.a[0]) is not None:
+                n = [q for q in walk(x.n.a[1]) if slot_of(q) == slot_of(y.n.a[0])]
+                if len(n) != 1: continue
+                s.rd.cpp17 = True   # C++14 adds the one after the call
+                new = x.n.a[1]; p = N('post', n[0].sz, [n[0]], y.n.a[1].op); p.q = n[0].q
+                if new is n[0]: new = p
+                else: s.subst(new, n[0], p)
+            else: continue
+            if z.n is w[0]: z.n = new
+            else: s.subst(z.n, w[0], new)
+            z.a = x.a; del s.it[k-1:k+1]; s.rd.slots.pop(v, None); s.count(); k = max(0, k - 2)
         s.index()
     def folds(s, how):
         """a slot stored once and read once in the next statement is the compiler's own (how: 'all', 'args')"""
@@ -422,6 +441,7 @@ class Flow:
                 if x.n.a[1].op == 'call' and x.n.a[1].x is None: x.n.a[1].x = l.sz
                 x.n.a[1].f = True
                 if how == 'force' and l.sz == 8 and not any(z.op == 'call' for z in walk(x.n.a[1])) and any(z.op == 'call' and any(w is l for w in z.a[2:]) for z in walk(s.it[j].n)): x.n.a[1] = N('tmp', 8, [x.n.a[1]])
+                if how == 'force' and x.n.a[1].op == '+': l = next((z for z in walk(s.it[j].n) if z.op == 'first' and z.a[0] is l), l)   # put away while the others were worked out: nothing says it was first
                 if s.it[j].n is l: s.it[j].n = x.n.a[1]
                 else: s.subst(s.it[j].n, l, x.n.a[1])
                 s.it[k+1].a = x.a
@@ -452,7 +472,8 @@ class Flow:
                     else: body = s.parse(k, q, end, x.a, {**lim, x.a: q}); out.append(('while', None, body))
                     k = q + 1; continue
                 g = q
-                while g > k and s.it[g-1].k == 'C' and s.it[g-1].t in (x.a, end) or g > k and s.it[g-1].k == 'C' and s.it[g-1].t in s.ix and g <= s.ix[s.it[g-1].t] <= q: g -= 1
+                fixed = lambda z: z.n is not None and all(w.op == 'c' for w in z.n.a)   # `do { do { ... } while (0); } while (0)`
+                while g > k and not (fixed(s.it[q]) and fixed(s.it[g-1])) and s.it[g-1].k == 'C' and s.it[g-1].t in (x.a, end) or g > k and not (fixed(s.it[q]) and fixed(s.it[g-1])) and s.it[g-1].k == 'C' and s.it[g-1].t in s.ix and g <= s.ix[s.it[g-1].t] <= q: g -= 1
                 c = s.reduce([(z.a, z.n, z.t) for z in s.it[g:q+1]], end)
                 if c is None: raise Bail('do-while condition')
                 body = s.parse(k, g, end, s.it[g].a, {**lim, x.a: q}); out.append(('do', body, c)); k = q + 1; continue
@@ -555,6 +576,11 @@ class Flow:
             cand = [z.t for z in s.it[d:hi] if z.k == 'J' and z.t > top]
             L = cand[0] if cand else endA
         if not cand and default == top and any(z.k == 'R' and z.n is None and z.t == s.rd.END for z in s.it[d:hi]) and endA == s.rd.END: L = s.rd.END
+        if order and bound is None and L == default == top and default in M.values():   # `case 0: default: return x;`: a label that only leaves would not be compared with
+            q = s.pos(top); tg_ = s.targeted()
+            while q < hi and s.it[q].k not in 'RJ': q += 1
+            while q + 1 < hi and s.it[q+1].k in 'RJ' and s.it[q+1].n is None and s.it[q+1].a not in tg_: q += 1
+            if q < hi: L = s.after(q)
         if L > endA: raise Bail('switch end')
         e = hi if L == endA else s.pos(L); cases = []; T = [t for t in T if t != L]
         for q, t in enumerate(T):
