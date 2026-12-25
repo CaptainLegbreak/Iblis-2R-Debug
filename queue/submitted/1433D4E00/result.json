@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001433D4E00",
+ "target": "sub_00000001433D4E00",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001433D4E00"
+ ],
+ "imports": {},
+ "source_sha256": "7e8ea639148e673d660e6e325eca4924038cb1d01f953b1c8b118c666c35cae9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:49:21",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 12:21:16",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\1433D4E00\\candidate.cpp(31): error C2664: 'bool sub_00000001433D7760(unsigned int *,unsigned int *,unsigned int *)': cannot convert argument 1 from 'int *' to 'unsigned int *'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
