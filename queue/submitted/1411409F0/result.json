@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411409F0",
+ "target": "UpdateVFXMissiles",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001411409F0"
+ ],
+ "imports": {},
+ "source_sha256": "abc0dd8b30a82ca4ce1235ec8f6ec7e619f59be771b5ea70bb44bcdd426fb421",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:14:37",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
