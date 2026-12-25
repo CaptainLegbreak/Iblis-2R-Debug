@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A80620",
+ "target": "MonsterUniqueTestFlag",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A80620"
+ ],
+ "imports": {},
+ "source_sha256": "7ed869190687732257fb03861666895341fc7bdbe341854c05329e764c94c0b4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:38:30",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

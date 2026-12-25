@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E08110",
+ "target": "MonsterGetAiState",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E08110"
+ ],
+ "imports": {},
+ "source_sha256": "a7be8e9c42df2ad5c437783dab6724ed8c4172862d5368009959d91c0025d2ce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:38:38",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
