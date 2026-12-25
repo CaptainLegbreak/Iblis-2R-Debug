@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001419BF360",
+ "target": "_Inc",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x00000001406818A0",
+  "0x00000001419AF6F0",
+  "0x00000001419BF360",
+  "0x00000001419C2480",
+  "0x00000001419C3CF0"
+ ],
+ "imports": {},
+ "source_sha256": "c54e1cd23477edf0cb87d6d7c9afe0e868c1a65231957bd23d35fcf9c33b51c3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:27:19",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 23:29:36"
+}
