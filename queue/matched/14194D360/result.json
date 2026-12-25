@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014194D360",
+ "target": "sub_000000014194D360",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014194D360"
+ ],
+ "imports": {},
+ "source_sha256": "b0000136ae598383328c4b6ec66e0f4db2a86e71a81cfb99140da673715ac7be",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:17:58",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:26:18"
+}

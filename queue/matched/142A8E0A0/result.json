@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142A8E0A0",
+ "target": "sub_0000000142A8E0A0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142A8E0A0"
+ ],
+ "imports": {},
+ "source_sha256": "a03a057d20a95a037478ff06eb8989fae958dabbbf953bc2f6b05ef3d4dccc3d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 04:17:05",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 04:12:09Z",
+   "released": "2026-12-25 04:16:54Z",
+   "reason": "candidate starter empty (3 bytes) vs 40/41-byte original; body not built within the four-try limit.",
+   "compiles": 1,
+   "distance": 1038,
+   "last_problem": "sub_0000000142A8E0A0: ours is 3 bytes, the original is 41",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:26:18"
+}

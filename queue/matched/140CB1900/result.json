@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CB1900",
+ "target": "MONSTERUNIQUE_MinionCallback_KillMinion",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CB1900"
+ ],
+ "imports": {},
+ "source_sha256": "69ab61da8f41fbd737e794b34f86df9365bbd818df3a1dbf61aae0bf9a11dca1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:20:06",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:26:18"
+}
