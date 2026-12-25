@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140912920",
+ "target": "STATLIST_GetUnitBaseStat",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140912920",
+  "0x000000014091FA00",
+  "0x0000000140920C00"
+ ],
+ "imports": {},
+ "source_sha256": "09d74a58e1b7e1497391b071076cc8fc649c715e0b6c00f49b7227d8a2312668",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:00:18",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
