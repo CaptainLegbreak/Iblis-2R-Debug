@@ -426,7 +426,7 @@ def undecorate_base(name):
 # ---------------------------------------------------------------- markers in a candidate source
 
 MARK_DEF = re.compile(r'^\s*//\s*(0x[0-9A-Fa-f]+)\s*$')
-MARK_THUNK = re.compile(r'^\s*//\s*(0x[0-9A-Fa-f]+)\s+thunk\s+(vcall|adjustor|vdtor):([A-Za-z_?][\w@$?:]*)\s*$')
+MARK_THUNK = re.compile(r'^\s*//\s*(0x[0-9A-Fa-f]+)\s+thunk\s+(vcall|adjustor|vdtor|ctor):([A-Za-z_?][\w@$?:]*)\s*$')
 MARK_TRAIL = re.compile(r'//\s*(0x[0-9A-Fa-f]{6,16})\s*$')
 IDENT = re.compile(r'([A-Za-z_~][\w:~<>]*)\s*(?:\(|\[|;|=|$)')
 
@@ -537,6 +537,43 @@ def mangled_spec(raw, qualified=False):
 # markers() fills this: 'ns::Class::Member' -> {first parameter's type name: address} for members marked in their class,
 # so two marked overloads (a message's MergeFrom(const Message&) and MergeFrom(const Itself&)) keep their own markers
 OVERLOADS = {}
+# and 'ns::Class::Member' -> {(first parameter's type name, how many parameters): address}, for two that begin the same
+OVERLOADS_BY_COUNT = {}
+
+
+def parameter_count(decl):
+    """How many parameters a declaration has; a comma inside <>, () or [] doesn't separate two."""
+    i = decl.find('(')
+    if i < 0:
+        return 0
+    depth, n, text = 0, 0, ''
+    for ch in decl[i + 1:]:
+        if ch == ')' and depth == 0:
+            break
+        depth += (ch in '<([') - (ch in '>)]')
+        if ch == ',' and depth == 0:
+            n += 1
+        text += ch
+    return 0 if text.strip() in ('', 'void') else n + 1
+
+
+_MANGLED_PARAMETER = re.compile(r'(?:\$\$Q|[PQA])E[AB]|[TUV]\d@|(?:[TUV]|W4)(?:\d|[A-Za-z_]\w*@)(?:\d|[A-Za-z_]\w*@)*@|_[A-Z]|[C-OX]|\d')
+
+
+def mangled_parameter_count(raw):
+    """The same for a decorated member name; None when it has a type this doesn't read (a template's instance, a function pointer)."""
+    m = re.match(r'[A-Z]E[AB][A-Z](?:X|@|[AP]E[AB][UV]\d+@)', raw.split('@@', 1)[1]) if '@@' in raw else None
+    if not m:
+        return None
+    s, n = raw.split('@@', 1)[1][m.end():], 0
+    while s and s not in ('X@Z', 'XZ', '@Z', 'Z'):
+        t = _MANGLED_PARAMETER.match(s)
+        if not t:
+            return None
+        s = s[t.end():]
+        if not re.match(r'(?:\$\$Q|[PQA])E[AB]$', t.group(0)):   # a pointer or reference goes on with what it is to
+            n += 1
+    return n
 
 
 def first_parameter(decl):
@@ -551,6 +588,13 @@ def first_parameter(decl):
 
 def overload_marker(raw, base):
     """The marker of the overload a decorated member name is, when its class marks more than one; else None."""
+    counted = OVERLOADS_BY_COUNT.get(base, {})
+    if '@@' in raw and len(counted) > len({p for p, _ in counted}):
+        n = mangled_parameter_count(raw)
+        m = re.match(r'[A-Z]E[AB][A-Z](?:X|@|[AP]E[AB][UV]\d+@)[APQ]E[AB](?:[UV](?:(\d)|(\w+)@)|(D))', raw.split('@@', 1)[1])
+        first = m and (base.split('::')[-2] if m.group(1) else 'char' if m.group(3) else m.group(2))
+        if n is not None and (first, n) in counted:
+            return counted[(first, n)]
     marked = OVERLOADS.get(base, {})
     if len(marked) < 2 or '@@' not in raw:
         return None
@@ -591,11 +635,14 @@ def markers(src_path, _seen=None):
     A '// 0xVA' line alone marks the next definition; a trailing '// 0xVA' marks a declaration of a callee/global.
     '// 0xVA thunk vcall:<Class>' or '// 0xVA thunk adjustor:<Class::Method>' marks a compiler-made thunk;
     '// 0xVA thunk vdtor:<Class>' a compiler-made scalar deleting destructor (??_G);
+    '// 0xVA thunk ctor:<Class>' a class template's constructor that is itself a template (std::tuple's), which the unit
+    instantiates: its decorated name spells no name (a long one is only a hash);
     '// 0xVA instance:any::basic_vtable<void>' the address of a template instance a header makes itself
     ('basic_vtable<*>': of every instance that has no marker of its own)."""
     if _seen is None:
         del MARKER_WARNINGS[:]
         OVERLOADS.clear()
+        OVERLOADS_BY_COUNT.clear()
     _seen = _seen if _seen is not None else set()
     _seen.add(os.path.abspath(src_path))
     includes, own_defs, own_refs, overloads, warnings = _own_markers(src_path)
@@ -610,8 +657,9 @@ def markers(src_path, _seen=None):
                 break
     defs.update(own_defs)
     refs.update(own_refs)
-    for name, parameter, address in overloads:
+    for name, parameter, address, count in overloads:
         OVERLOADS.setdefault(name, {})[parameter] = address
+        OVERLOADS_BY_COUNT.setdefault(name, {})[(parameter, count)] = address
     MARKER_WARNINGS.extend(warnings)
     return defs, refs
 
@@ -667,7 +715,7 @@ def _own_markers(src_path):
                     scopes = _scopes(lines)
                 scope = scopes[i]
                 if scope and '::' not in name:
-                    overloads.append((scope + '::' + name, first_parameter(decl), int(m.group(1), 16)))
+                    overloads.append((scope + '::' + name, first_parameter(decl), int(m.group(1), 16), parameter_count(decl)))
                     # also under its full name, so two classes' members of one name keep their own markers
                     refs['QUAL:' + scope + '::' + name] = int(m.group(1), 16)
     out = (includes, defs, refs, overloads, warnings)
