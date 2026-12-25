@@ -9,5 +9,15 @@
   "last_problem": "vtable_of would sit at 0x126742c3a, outside the image: the code that refers to it differs before this point, usually an earlier difference in block order",
   "best": true,
   "reason": "carried over from Iblis-2R 0x1405B6AA0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: vtable_of would sit at 0x126742c3a, outside the image: the code that refers to it differs before this point, usually an earlier difference in block order"
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 01:56:18Z",
+  "released": "2026-12-25 02:20:56Z",
+  "reason": "helper invoke is 205 bytes vs 501 in the original (296 bytes short); target body equal; template instantiation form tried without matching original helper.",
+  "compiles": 3,
+  "distance": 1296,
+  "last_problem": "invoke: ours is 205 bytes, the original is 501"
  }
 ]

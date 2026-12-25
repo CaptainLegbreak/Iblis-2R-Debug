@@ -9,5 +9,15 @@
   "last_problem": "each+0x23: entt::W4entity::?$basic_view::begin is marked 0x1406eaa40 but the original uses 0x142eaaa20",
   "best": true,
   "reason": "carried over from Iblis-2R 0x140897B70: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: each+0x23: entt::W4entity::?$basic_view::begin is marked 0x1406eaa40 but the original uses 0x142eaaa20"
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 01:56:18Z",
+  "released": "2026-12-25 02:20:56Z",
+  "reason": "helper marker basic_sparse_set::begin oscillates: with basic_view::begin marked 0x142EAAA20, inner basic_sparse_set::begin is marked 0x142EAAA20 but the original uses 0x1406EAA40; tried a second begin declaration marker, which moved the mismatch back to basic_view::begin.",
+  "compiles": 6,
+  "distance": null,
+  "last_problem": "entt::W4entity::?$basic_view::begin+0x3f: entt::W4entity::?$basic_sparse_set::begin is marked 0x142eaaa20 but the original uses 0x1406eaa40"
  }
 ]
