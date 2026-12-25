@@ -9,5 +9,15 @@
   "last_problem": "",
   "best": true,
   "reason": "written from the Debug code; every instruction is equal. What is left: an address marker, an assert's #line, or a helper's own body (run match.py)."
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 01:31:18Z",
+  "released": "2026-12-25 01:55:06Z",
+  "reason": "helper <lambda_a1ff52336ed073243736231c7659d7b2>::operator() is 41 bytes vs 48 in the original (7 bytes short); tried the D2_ASSERT message form; the original needs the D2_ReportAssertMessage message macro; target body is equal.",
+  "compiles": 6,
+  "distance": 1007,
+  "last_problem": "<lambda_a1ff52336ed073243736231c7659d7b2>::operator(): ours is 41 bytes, the original is 48"
  }
 ]

@@ -9,5 +9,15 @@
   "last_problem": "<lambda_138da6e0781f4ac9083f63e5f0d6159d>::operator(): ours is 129 bytes, the original is 143",
   "best": true,
   "reason": "carried over from Iblis-2R 0x14056F570: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: <lambda_138da6e0781f4ac9083f63e5f0d6159d>::operator(): ours is 129 bytes, the original is 143"
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 01:31:18Z",
+  "released": "2026-12-25 01:55:06Z",
+  "reason": "helper <lambda_f9b85d49fb0b41b1f940c4ae5e8526a3>::operator() is 129 bytes vs 143 in the original (14 bytes short); tried the matched 1411D1A30 Less_1405277A0 declaration and comparison form; target body is equal.",
+  "compiles": 5,
+  "distance": 1014,
+  "last_problem": "<lambda_f9b85d49fb0b41b1f940c4ae5e8526a3>::operator(): ours is 129 bytes, the original is 143"
  }
 ]

@@ -9,5 +9,15 @@
   "last_problem": "?RV?$reverse_iterator: ours is 228 bytes, the original is 247",
   "best": true,
   "reason": "carried over from Iblis-2R 0x1405277A0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: ?RV?$reverse_iterator: ours is 228 bytes, the original is 247"
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 01:31:18Z",
+  "released": "2026-12-25 01:55:06Z",
+  "reason": "helper ?RV?$reverse_iterator is 228 bytes vs 247 in the original (19 bytes short); tried the group sort form and the alternate comparator form; target body is equal.",
+  "compiles": 3,
+  "distance": 1019,
+  "last_problem": "?RV?$reverse_iterator: ours is 228 bytes, the original is 247"
  }
 ]
