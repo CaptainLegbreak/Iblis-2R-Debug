@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406595A0",
+ "target": "OBJECT_AnimCycleUpdate",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406595A0"
+ ],
+ "imports": {},
+ "source_sha256": "7a3f06616d1c5d340aa6d5f871ee8d44c290b7e228dd624a8edc3d6cf542eb02",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:32:49",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

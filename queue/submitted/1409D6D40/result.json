@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409D6D40",
+ "target": "SKILLS_GetMaxPhysDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409D6D40"
+ ],
+ "imports": {},
+ "source_sha256": "4f998a3a014eb50a15b29da0f4582a8104feff5456468ce32a8715163852e05c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:32:48",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
