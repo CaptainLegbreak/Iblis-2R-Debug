@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001439F2640",
+ "target": "SysTraceStart",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x00000001439F2640"
+ ],
+ "imports": {},
+ "source_sha256": "5261aa219ede696fc84e1ebf12f52fcfaca4cdd47a56fa113f14d848468fe2e7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:02:33",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

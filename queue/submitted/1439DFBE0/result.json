@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001439DFBE0",
+ "target": "GetHostInfo",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x0000000140367A90",
+  "0x0000000140367AA0",
+  "0x0000000140367B40",
+  "0x0000000140367BA0",
+  "0x00000001439DFBE0",
+  "0x00000001439E6DE0"
+ ],
+ "imports": {},
+ "source_sha256": "e8af6a1f319fc4fa079d8393a6f63f910286b093441c1e45e67dcc6843401b02",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:02:31",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

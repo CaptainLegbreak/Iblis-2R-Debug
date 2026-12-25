@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001439D8450",
+ "target": "_memory_allocate_from_heap",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x00000001439D8450"
+ ],
+ "imports": {},
+ "source_sha256": "3dd359d0efe92688236e59169683dfecff187fe915beccdc57373832ad560440",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:02:29",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

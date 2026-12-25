@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001439D62C0",
+ "target": "_memory_unmap_os",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x00000001439D62C0"
+ ],
+ "imports": {},
+ "source_sha256": "fa2e395d017d0a47fd03446d8d187810a6f4281edae51f53237e42d6164ad316",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:02:25",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
