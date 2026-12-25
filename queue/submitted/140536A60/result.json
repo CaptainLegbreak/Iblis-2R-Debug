@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140536A60",
+ "target": "CursorDrawHand",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140536A60"
+ ],
+ "imports": {},
+ "source_sha256": "646a55f093561dc4a57228cdbec9d4bcb56f2c05d9856431278cb2178c08ef69",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 10:44:13",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
