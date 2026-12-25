@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CAFE50",
+ "target": "sub_0000000140CAFE50",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CAFE50"
+ ],
+ "imports": {},
+ "source_sha256": "72a4d96738bcdcf9386fc6e277a9c58ae7fc0bed737e6e9a3ad549984fc9a5f1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:06:14",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
