@@ -192,6 +192,7 @@ class Writer:
                     if g: s.guarded.add(x.o)
                     if s.opt.get('tight') and k == 1 and not x.big and not x.step and x.z in (1, 2, 4) and x.z < z <= 8: z = x.z
                     if k == 1 and not x.big and not x.step and not x.z and z in (2, 4, 8) and x.o % z: z = frame.low(x.o)   # a variable stands on a multiple of its size
+                    if k == 1 and not x.z and not x.big and not x.step and z == 2: z = 1   # an empty object rather than a short
                     if g == 2 and not x.big and not any(y.z for y in S[i:i+k]): s.obj[x.o] = ('arr', z, x.step or 1); continue
                     if x.step and not x.z: s.obj[x.o] = ('arr', z, x.step)
                     elif k == 1 and not x.big and (z == x.z or not x.z and z in (1, 2, 4, 8)) and not (g and z == 8 and not x.z): s.obj[x.o] = ('v', z)
@@ -520,7 +521,7 @@ class Writer:
         L = ['struct %s' % c, '{']
         for P, f in K.items(): L += ['    %s(%s);   // 0x%016X' % (c, ', '.join(P), f + s.B)] + (['    // iblis: differs a constructor'] if s.info['known'](f) else [])
         if de is not None: L.append('    ~%s();   // 0x%016X' % (c, de + s.B))
-        s.boxes[c] = sorted(set(T)) + L + s.pad(st) + ['};']; return c, R
+        s.boxes[c] = sorted(set(T)) + L + (s.pad(st) if s.rd.cookie is None or st % 8 or st <= 8 else ['    void* _unk0x00;', '    char _unk0x08[%d];' % (st - 8)]) + ['};']; return c, R
     def reft(s, x): t = s.ty(x); return t if tsize(t) == x.sz else INT[x.sz]
     def boxed(s, x):
         """the class of an object passed by value: its constructor, a copy constructor nobody calls, and the size of its slot"""
@@ -1183,6 +1184,8 @@ class Writer:
             K = s.thrownby.setdefault(own[0], {}); K.setdefault(tuple(ps), c.a[0].d + s.B); return 'throw %s(%s);' % (own[0], ', '.join(s.ex(x, p, 1) for x, p in zip(a, ps)))
         if o == 'brk': s.incl.add('intrin.h'); return '(__debugbreak(), 0);' if n.d == 'zero' else '__debugbreak();'
         if o == 'assert': return s.asserted(n)
+        if o == 'atexit':
+            f = n.a[0].d; r = s.info['proto'](f); nm = r[0] if re.fullmatch(r'sub_\w+', r[0]) else 'sub_%016X' % (f + s.B); s.atex[nm] = f; return 'atexit(%s);' % nm
         if o == 'listvar': t, L = s.ilist(n.a[0]); s.incl.add('initializer_list'); return 'std::initializer_list<%s>&& list%X = { %s };' % (t, n.d, ', '.join(L))
         if o == 'zero' and n.d == 'member' and s.first and n.a[0].op == 'ld' and slotted(n.a[0]) and s.var(n.a[0].a[0].d) == (('p', 0), 0) and n.a[2].op == 'c' and s.info['self'][0].split('::')[-1].startswith('sub_') and '::' not in s.info['self'][0]:
             # the first member is set up by the constructor's own list: `X::X() : m() {}`
@@ -1438,7 +1441,7 @@ class Writer:
                 s.V, s.S, s.G, s.decl, s.classes, s.incl, s.E8, s.names, s.fixed = {}, {}, {}, {}, {}, set(), False, {}, {}
         raise Bail('members overlap')
     def write_(s):
-        s.boxes = {}; s.boxin = {}; s.withs = set(); s.hands = set(); s.shapes = {}; s.thrown = {}; s.thrownby = {}; s.E16 = False; s.bitset = set(); s.rename = {}; s.uses = {}; s.touched = set(); s.arrt = {}; s.inner = {}; s.usesassert = False; s.msgs = {}; s.imps = {}
+        s.boxes = {}; s.boxin = {}; s.withs = set(); s.hands = set(); s.atex = {}; s.shapes = {}; s.thrown = {}; s.thrownby = {}; s.E16 = False; s.bitset = set(); s.rename = {}; s.uses = {}; s.touched = set(); s.arrt = {}; s.inner = {}; s.usesassert = False; s.msgs = {}; s.imps = {}
         nP = max(list(s.rd.params) + [k[1] for k in map(lambda o: s.var(o)[0], [o for o in s.rd.slots if o >= s.rd.pb])] + [-1]) + 1; s.nP = nP
         for q in range(nP):
             if q in s.rd.params: e = s.ev(('p', q), s.rd.params[q][0]); e.f += s.rd.params[q][1]
@@ -1540,6 +1543,7 @@ class Writer:
             if t == 'VerifySite' and not s.verify and 'BC_VERIFY: ' not in s.values: T.append('struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };')
             T += ['// A check whose report gets a message and the variables it speaks of.', ] + [l for a, b, o in (('', '((void)(', ')'), ('_VALUE', '(', '')) for l in ('#define %s%s_WITH(expr, text, message, report, ...) \\' % (kd[:-2], a), '    %s(expr) || ([&](...) -> bool { \\' % b, '        static %s site = { __FILE__, __LINE__, message, "%s", "%s" text, %s }; \\' % (t, y, kd, z), '        return report(%s, __VA_ARGS__); }() && (__debugbreak(), 0)))%s' % (w, o), '')]
         if s.capture: T += ['#define D2_CAPTURE(...) __VA_ARGS__', '#define D2_ASSERT_CAPTURE(capture, expr, text, message, report, ...) \\', '    ((void)((expr) || ([D2_CAPTURE capture](...) -> bool { \\', '        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \\', '        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))', '']
+        if s.atex: T += ['extern "C" int __cdecl atexit(void (__cdecl* pFunc)());'] + ['void __cdecl %s();   // 0x%016X' % (n_, a_ + s.B) for n_, a_ in s.atex.items()] + ['']
         if s.hands: T += ['#define D2_CAPTURES(...) __VA_ARGS__']
         for off, nm in s.shapes.items():
             T += ['// What a report shows of an object.', 'struct %s' % nm, '{']; at = 0
