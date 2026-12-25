@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B1F0E0",
+ "target": "ITEMMODS_AssignChargedSkill",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B1F0E0",
+  "0x0000000140B283C0",
+  "0x0000000140B28C40",
+  "0x0000000140B291C0"
+ ],
+ "imports": {},
+ "source_sha256": "71f48674f31fc89f2d303cea991dbb31cc9d2b58a4e9bcaaad10e1e05cd2270e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:31:39",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
