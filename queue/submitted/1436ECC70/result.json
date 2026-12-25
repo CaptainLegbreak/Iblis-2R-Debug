@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436ECC70",
+ "target": "Object_1436ECC70::get",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436ECC70"
+ ],
+ "imports": {},
+ "source_sha256": "7684f87bad53820307197c24ebf95260f90b22696270b72f4ab2ae4d71b2833b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 21:33:45",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
