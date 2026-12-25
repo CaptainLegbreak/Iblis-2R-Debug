@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001419B7140",
+ "target": "operator+=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x00000001406818A0",
+  "0x00000001419AF6F0",
+  "0x00000001419B7140",
+  "0x00000001419C2480",
+  "0x00000001419C3CF0"
+ ],
+ "imports": {},
+ "source_sha256": "67ffae7ad4bfe5ebf3629552a06e7a1e77e20b0ecf36185bb27d1f1f66ad4cbb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:27:13",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 23:29:36"
+}
