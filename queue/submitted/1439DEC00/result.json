@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001439DEC00",
+ "target": "sub_00000001439DEC00",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001439DEC00"
+ ],
+ "imports": {},
+ "source_sha256": "ed091f301b6af54e4fc5e20ecdd9d5d3dccb2f0a188d037be44d4cc365e2555e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 17:07:39",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "target: google::protobuf::internal::WireFormatLite::WriteUInt64ToArray is marked 0x143bce160 but the original uses 0x1439dec00",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1406A22E0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: target: google::protobuf::internal::WireFormatLite::WriteUInt64ToArray is marked 0x143bce160 but the original uses 0x1439dec00"
+  }
+ ]
+}
