@@ -15,7 +15,8 @@
   claim.py --chat 2d-3f2a --order size  the old order (smallest first), for this claim only
   claim.py --chat 2d-3f2a --va 0x140237CA0         one specific function; several (up to the limit) go in one commit and one push,
                                                    and one that isn't open is named and left out
-  claim.py --chat 2d-3f2a --rework 0x140237CA0     a verified function, to rewrite its source closer to the original
+  claim.py --chat 2d-3f2a --rework 0x140237CA0     a verified function, to rewrite its source closer to the original; several
+                                                   (up to the limit) go in one commit and one push
   claim.py --mine [--chat 2d-3f2a]      what you hold
 
 Hand-out order: copies of an already solved function first, then unsolved families (functions with the same code,
@@ -54,7 +55,7 @@ ap.add_argument('--fresh', action='store_true', help='only functions nobody has 
 ap.add_argument('--tried', action='store_true', help='only functions other agents attempted and released')
 ap.add_argument('--waiting', action='store_true', help='only functions whose last two attempts stopped at the same place '
                 '(for a new idea or a tool change)')
-ap.add_argument('--rework', metavar='VA', help='claim a verified function to rewrite its source closer to the original '
+ap.add_argument('--rework', nargs='+', metavar='VA', help='claim a verified function to rewrite its source closer to the original '
                 'form; the verified source stays until the new one verifies')
 ap.add_argument('--order', choices=('bottom-up', 'size'), help='hand-out order for this claim (default: claim_order '
                 'in build/config.json, bottom-up)')
@@ -117,11 +118,13 @@ def apply():
         if state == 'claimed' and expired(info):
             release(info['va'], 'claim expired after %g hours' % CLAIM_HOURS, expired_claim=True)
     if a.rework:
-        va = va_key(a.rework)
-        st = queue_state().get(va)
-        if not st or st[0] != 'matched':
-            die('%s is not verified: --rework is for improving a verified source (claim open functions with --va)' % va)
-        cands = [(functions()[va]['size'], va, {}, 0)]
+        want, st = list(dict.fromkeys(va_key(v) for v in a.rework)), queue_state()
+        if len(want) > room:
+            die('at most %d functions at a time: %s holds %d, so it can take %d more' % (CLAIM_SIZE, chat, len(held), room))
+        why = [va for va in want if st.get(va, ('',))[0] != 'matched']
+        if why:
+            die('%s: not verified. --rework is for improving a verified source (claim open functions with --va)' % ', '.join(why))
+        cands = [(functions()[va]['size'], va, {}, 0) for va in want]
     elif a.va:
         want = list(dict.fromkeys(va_key(v) for v in a.va))
         if len(want) > room:

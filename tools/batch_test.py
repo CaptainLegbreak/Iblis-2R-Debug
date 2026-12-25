@@ -9,6 +9,7 @@ nothing touches this repo or GitHub.
 3. release.py --batch FILE: one commit, each function with its own reason, one given back untried.
 4. Must be refused, with nothing changed: a batch line with no reason, a function listed twice, one the chat doesn't hold,
    and two functions beside --untried.
+5. claim.py --rework A B: one commit, the verified sources stay; refused with nothing changed when one isn't verified.
 """
 import glob, json, os, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -49,11 +50,12 @@ try:
             shutil.copy(f, os.path.join(clone, os.path.relpath(f, ROOT)))
     open(os.path.join(clone, '.gitignore'), 'w').write('__pycache__/\nwork/\n')
     funcs = functions()
-    A, B, C, D, E, DONE = [va for va, f in funcs.items() if f['state'] not in NOT_TARGETS][:6]
+    A, B, C, D, E, DONE, DONE2 = [va for va, f in funcs.items() if f['state'] not in NOT_TARGETS][:7]
     LIB = next(va for va, f in funcs.items() if f['state'] == 'middleware')
     NONE = '0x00000001DEADBEEF'
-    os.makedirs(os.path.join(clone, 'queue', 'matched', short(DONE)))
-    json.dump(dict(status='MATCHED'), open(os.path.join(clone, 'queue', 'matched', short(DONE), 'result.json'), 'w'))
+    for v in (DONE, DONE2):
+        os.makedirs(os.path.join(clone, 'queue', 'matched', short(v)))
+        json.dump(dict(status='MATCHED'), open(os.path.join(clone, 'queue', 'matched', short(v), 'result.json'), 'w'))
     subprocess.run(['git', 'init', '-q', '--bare', '-b', 'main', os.path.join(top, 'remote.git')], check=True)
     subprocess.run(['git', 'init', '-q', '-b', 'main', clone], check=True)
     git_in('config', 'user.name', 'test')
@@ -104,6 +106,14 @@ try:
     if code or pushed != 1 or state('claimed', C) or state('claimed', D) or not state('untried', D) or state('attempted', D) \
             or not os.path.exists(hist) or json.load(open(hist))[-1]['reason'] != 'registers of the loop: tried locals':
         fails.append('3: exit %d, %d commit(s): %s' % (code, pushed, out[-400:]))
+
+    # 5
+    code, out, pushed = tool('claim.py', '--rework', DONE, E)
+    if not code or pushed or state('claimed', DONE) or state('claimed', E) or E + ': not verified' not in out:
+        fails.append('5: a rework of an open function: exit %d, %d commit(s): %s' % (code, pushed, out[-300:]))
+    code, out, pushed = tool('claim.py', '--rework', DONE, DONE2)
+    if code or pushed != 1 or not all(state('claimed', v) and state('matched', v) for v in (DONE, DONE2)):
+        fails.append('5: exit %d, %d commit(s): %s' % (code, pushed, out[-400:]))
 finally:
     shutil.rmtree(top, ignore_errors=True)
 if fails:
