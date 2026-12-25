@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000144BBCBB0",
+ "chat": "2d-9zy1",
+ "contributor": "claude",
+ "claimed": "2026-12-25 02:13:46Z",
+ "batch": "2d-9zy1-20261224181346",
+ "size": 382,
+ "name": "sub_0000000144BBCBB0",
+ "file": "Source/Packages/bgs-sdk/src/low/pb/client/attribute_types.pb.cc",
+ "via": "filter"
+}
