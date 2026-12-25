@@ -22,7 +22,7 @@ def slot_of(n): return n.a[0].d if n.op == 'ld' and n.a[0].op == 'sl' else None
 
 class Flow:
     proto = None
-    def __init__(s, rd, opt): s.rd, s.opt = rd, opt; s.it = rd.items; s.img = rd.img; s.gotos = set(); s.comma = 0; s.loads = {}; s.base = rd.P.BASE
+    def __init__(s, rd, opt): s.rd, s.opt = rd, opt; s.it = rd.items; s.bv = set(); s.img = rd.img; s.gotos = set(); s.comma = 0; s.loads = {}; s.base = rd.P.BASE
     def index(s): s.ix = {}; [s.ix.setdefault(x.a, k) for k, x in enumerate(s.it)]
     def count(s):
         s.loads = {}; s.stores = {}; s.addrs = set()
@@ -137,12 +137,31 @@ class Flow:
             y.n = N('throw', 0, [c], y.n.d); y.n.x = v; y.a = x.a; k -= 1; del s.it[k-1]
             if sum(1 for it in s.it if it.n is not None for w in walk(it.n) if w.op == 'sl' and w.d == v) == 1: s.rd.slots.pop(v, None); s.rd.lea.discard(v)
         s.index()
-    def valcopies(s):
+    def within(s, k):
+        """a statement between two conditional jumps of one condition: nothing there can be a variable's own"""
+        tg = {y.t for y in s.it if y.t is not None}
+        while k >= 0 and s.it[k].k == 'S' and s.it[k].a not in tg: k -= 1
+        return k >= 0 and s.it[k].k == 'C'
+    def inner(s):
+        """the parts of a condition worked out behind `&&` or `||`: values of 16 bytes that are only handed on"""
+        while True:
+            n = len(s.it); s.valcopies(True); s.index(); s.count(); tg = {y.t for y in s.it if y.t is not None}
+            for k in range(len(s.it) - 1):
+                x, y = s.it[k], s.it[k+1]; v = slot_of(x.n.a[0]) if x.k == 'S' and x.n.op == '=' and x.n.a[0].sz == 16 else None
+                if v is None or y.a in tg or y.k != 'C' or v in s.addrs or len(s.loads.get(v, [])) != 1 or len(s.stores.get(v, [])) != 1 or not s.within(k): continue
+                l = s.loads[v][0]
+                if not any(z is l for z in walk(y.n)): continue
+                if x.n.a[1].op == 'call' and x.n.a[1].x is None: x.n.a[1].x = 16
+                s.rd.alone.add(v); s.subst(y.n, l, x.n.a[1]); y.a = x.a; del s.it[k]; s.rd.slots.pop(v, None); break
+            if len(s.it) == n: break
+        s.index(); s.count()
+    def valcopies(s, inner=False):
         """f(..., x) with x a struct passed by value: its copy is made among the arguments, after the ones to its right"""
-        s.count(); tg = {y.t for y in s.it if y.t is not None}; k = 0
+        s.count(); tg = {y.t for y in s.it if y.t is not None}; k = 0; more = False
         while k < len(s.it) - 1:
             x, y = s.it[k], s.it[k+1]; k += 1
             if x.k != 'S' or y.n is None or y.a in tg or y.k not in 'SCR': continue
+            if inner and not (y.k in 'C' and s.within(k - 1)): continue
             if x.n.op == 'copy' and x.n.a[2].op == 'c' and x.n.a[0].op == 'ao' and x.n.a[0].a[0].op == 'sl': v = x.n.a[0].a[0].d; z = x.n.a[2].d
             elif x.n.op == '=' and x.n.a[0].sz == 16 and slot_of(x.n.a[0]) is not None: v = slot_of(x.n.a[0]); z = 16
             else: continue
@@ -150,10 +169,14 @@ class Flow:
             if len(hit) != 1: continue
             p, i = hit[0]; q = min(w.q for w in walk(x.n))
             r = s.proto(p.a[0].d)[2] if z == 16 and s.proto and p.a[0].op == 'fn' else None   # the callee's verified prototype says it takes an __m128
-            if not any(w.op in ('ld', 'call') and w.q < q for w in walk(y.n)) and not (r and i <= len(r) and r[i-1] == '__m128'): continue
+            if not any(w.op in ('ld', 'call') and w.q < q for w in walk(y.n)) and not (r and i <= len(r) and r[i-1] == '__m128') and not (p.a[0].op == 'fn' and (p.a[0].d, i) in s.bv) and x.e not in s.rd.byv and not (z == 16 and any(w.op == 'valcopy' and w.d == 16 for w in p.a[1:])) and not inner: continue
             if sum(1 for it in s.it if it.n is not None for w in walk(it.n) if w.op in ('ao', 'sl') and (w.d if w.op == 'sl' else None) == v) != 2: continue
+            if x.n.op == '=':
+                s.rd.alone.add(v)
+                if p.a[0].op == 'fn' and (p.a[0].d, i) not in s.bv: s.bv.add((p.a[0].d, i)); more = True   # the other calls of it do the same
             p.a[i] = N('valcopy', 8, [x.n.a[1]], z); p.a[i].u = True; y.a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.count(); k = max(0, k - 2)
         s.index()
+        if more: s.valcopies()
     def aggs(s):
         """p->f(..., Struct{ a, b, c }): the function's address is put away, then the object is filled in member by member and its address (or its 8 bytes) passed"""
         s.count(); tg = {y.t for y in s.it if y.t is not None}; k = 0
@@ -486,7 +509,7 @@ class Flow:
                 if x.k != 'S' or x.n.op != '=': continue
                 v = slot_of(x.n.a[0])
                 if v is None or v in s.addrs or len(s.loads.get(v, [])) != 1 or len(s.stores.get(v, [])) != 1: continue
-                if how == 'spill' and x.e not in s.rd.spill or how == 'force' and v not in s.force: continue
+                if how == 'spill' and x.e not in s.rd.spill or how == 'force' and v not in s.force or how == 'twice' and (v not in s.rd.twice or not any(z.op == 'call' for z in walk(s.it[k+1].n or N('c', 1, d=0)))): continue
                 if how == 'callee':
                     c = next((z for y in s.it[k+1:k+14] if y.n is not None for z in walk(y.n) if z.op == 'call' and (z.a[0] is s.loads[v][0] or z.a[0].op == 'ld' and (z.a[0].a[0] is s.loads[v][0] or z.a[0].a[0].op == 'at' and len(z.a[0].a[0].a) == 1 and z.a[0].a[0].a[0] is s.loads[v][0]))), None)
                     if c is None: continue
@@ -671,6 +694,7 @@ class Flow:
         if s.rd.held: s.chains(); s.force = set(s.rd.held); s.folds('force')
         s.early()
         if s.rd.spill: s.folds('spill'); s.ternaries()
+        if s.rd.twice and s.opt.get('twice', 1): s.folds('twice')
         s.virtuals()
         if s.opt.get('only'): s.force = set(s.opt['only']); s.folds('force'); s.ternaries()
         s.count(); s.rd.foldable = sorted(v for v in s.stores if v not in s.addrs and len(s.stores[v]) == len(s.loads.get(v, [])) == 1 and v < s.rd.pb)
@@ -681,6 +705,6 @@ class Flow:
         try: r = s.parse(0, n, None, None)
         except Bail as e:
             if 'out of its block' not in str(e) and 'condition' not in str(e): raise
-            s.comma = 1; s.gotos = set(); r = s.parse(0, n, None, None)
+            s.inner(); n = len(s.it); s.comma = 1; s.gotos = set(); r = s.parse(0, n, None, None)
         if s.gotos: s.index(); g = set(s.gotos); r = s.parse(0, n, None, None)
         return r

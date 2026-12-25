@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014379A730",
+ "target": "bcMtx44_RH_View",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014379A730"
+ ],
+ "imports": {},
+ "source_sha256": "a8d5328135f3f2de9584d2439fa1d2914e8696baf62e71b7860d29e43ce9e1bb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:19:22",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 19:22:56"
+}

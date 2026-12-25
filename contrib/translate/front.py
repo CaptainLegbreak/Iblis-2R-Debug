@@ -92,9 +92,10 @@ class Program:
     def reporter(s, lam):
         """what an assert's lambda hands its record to"""
         a, e = s.code(lam)
+        r = None
         for i in MD.disasm(s.img.read(a, e - a), a):
-            if i.mnemonic == 'call' and i.operands[0].type == X.X86_OP_IMM: return s.img.thunk(i.operands[0].imm)
-        return None
+            if i.mnemonic == 'call' and i.operands[0].type == X.X86_OP_IMM: r = s.img.thunk(i.operands[0].imm)
+        return r
     def stacked(s, M):
         out = []; k = 32
         while M.get(k) and M[k][0] != 'v': out.append(M[k]); k += 8
@@ -121,12 +122,13 @@ class Program:
         for i in MD.disasm(s.img.read(a, e - a), a):
             m, o = i.mnemonic, i.operands
             if m == 'call':
+                if s.img.thunk(o[0].imm if o[0].type == X.X86_OP_IMM else 0) != s.reporter(lam): return None
                 L = [R.get(r) for r in ('rdx', 'r8', 'r9')] + s.stacked(M)
                 if L and L[0] == ('text',): text = True; L = L[1:]
                 while L and L[-1] is None: L.pop()
                 out = []
                 for x in L:
-                    if x and x[0] == 'c': out.append((x[1], x[2]))
+                    if x and x[0] == 'c': out.append((x[1], x[2]) + x[3:])
                     elif x and x[0] == 'p' and x[2] == 0: out.append(('member', x[1], x[3]))
                     elif x and x[0] == 'slot' and (M.get(x[1]) or ('',))[0] == 'v': out.append(('value',) + M[x[1]][1:])
                     else: return None
@@ -141,7 +143,7 @@ class Program:
                     x = R.get(nm(i, o[1].mem.base))
                     R[r] = ('c', d // 8, 0) if x == ('this', 0) else ('v', x[1], x[2] + d, 0) if x and x[0] == 'c' and o[0].size == 4 else ('p', x[1], x[2], 0) if x and x[0] == 'c' and o[0].size == 8 else None
             elif m == 'mov' and o[0].type == X.X86_OP_MEM and o[1].type == X.X86_OP_REG and i.reg_name(o[0].mem.base) == 'rsp': M[o[0].mem.disp] = R.get(nm(i, o[1].reg))
-            elif m == 'mov' and o[0].type == o[1].type == X.X86_OP_REG: R[nm(i, o[0].reg)] = R.get(nm(i, o[1].reg))
+            elif m == 'mov' and o[0].type == o[1].type == X.X86_OP_REG: x = R.get(nm(i, o[1].reg)); R[nm(i, o[0].reg)] = ('c', x[1], 0, 1) if x and x[:1] == ('c',) and x[2] == 0 else x   # in two steps: the address of the first member
             elif m in ('add', 'inc') and o[0].type == X.X86_OP_REG:
                 r = nm(i, o[0].reg); x = R.get(r); c = 1 if m == 'inc' else o[1].imm if o[1].type == X.X86_OP_IMM else None
                 R[r] = None if x is None or c is None else ('c', x[1], x[2] + c) if x[0] == 'c' else (x[0], x[1], x[2], x[3] + c) if x[0] in 'vp' else None
@@ -190,7 +192,8 @@ class Program:
 
 class Reader:
     def __init__(s, P, rva, proto_of):
-        s.P, s.rva, s.proto_of = P, rva, proto_of; s.img = P.img; s.items = []; s.R = {}; s.F = {}; s.cmp = None; s.used = set(); s.out = {}; s.slots = {}; s.spill = set(); s.held = set(); s.away = set(); s.cpp17 = False; s.lea = set(); s.pend = None; s.flags = set(); s.zero = {}
+        s.P, s.rva, s.proto_of = P, rva, proto_of; s.img = P.img; s.items = []; s.R = {}; s.F = {}; s.cmp = None; s.used = set(); s.out = {}; s.slots = {}; s.spill = set(); s.held = set(); s.twice = set(); s.away = set(); s.cpp17 = False; s.lea = set(); s.pend = None; s.flags = set(); s.zero = {}
+        s.byv = set()
     def access(s, off, sz, how): s.slots.setdefault(off, []).append((sz, how))
     # frame ---------------------------------------------------------------
     def frame(s):
@@ -291,6 +294,7 @@ class Reader:
                 if n.op == 'ld' and n.sz == 8 and any(d > ad.d and z.op == 'ld' and z.sz == 8 and z.q > n.q for d, z in s.out.items()): n = N('first', 8, [n])   # worked out before the argument after it
                 s.out[ad.d] = n; return
             s.access(ad.d, op.size, 'store')
+            if i.mnemonic == 'movss' and op.size == 4: s.fstore = e, ad.d
             if i.operands[1].type == X.X86_OP_REG and i.reg_name(i.operands[1].reg) in ('rdi', 'rsi'): s.spill.add(e)   # a register put away while a struct is copied: no variable
         if not (ad.op == 'sl' and ad.d in s.held and s.pend is not None and s.R.get('rax') is s.pend and i.operands[1].type == X.X86_OP_REG and i.reg_name(i.operands[1].reg) in ('rcx', 'ecx', 'rdx', 'edx')): s.flush(i.address)   # put away while rax still has the call's result
         w = N('=', op.size, [N('ld', op.size, [ad], 'f' if fl else None), n])
@@ -331,7 +335,7 @@ class Reader:
             if i.mnemonic == 'mov' and k + 11 < len(I) and I[k+1].op_str == 'eax, eax' and 'gs:[0x58]' in I[k+3].op_str and I[k+9].mnemonic == 'call':
                 c = I[k+6]; s.flush(i.address); s.at = i.address; s.emit('G', I[k+11].address + I[k+11].size, None, None, (c.address + c.size + c.operands[0].mem.disp, I[k+7].operands[0].imm)); s.R = {}; s.F = {}; s.cmp = None; k += 12; continue
             k = s.step(I, k)
-        s.ret(s.END, None); s.unordered(); s.all = {o: list(s.slots[o]) for o in sorted(s.slots)}; s.big = {}; s.step = {}
+        s.ret(s.END, None); s.unordered(); s.all = {o: list(s.slots[o]) for o in sorted(s.slots)}; s.big = {}; s.step = {}; s.alone = set()
         def scan(n):
             if n.op in ('zero', 'copy') and n.a[2].op == 'c':
                 for q in n.a[:2] if n.op == 'copy' else n.a[:1]:
@@ -401,6 +405,7 @@ class Reader:
             if p[1].type == X.X86_OP_MEM and I[k-1].reg_name(p[1].mem.base) == 'rsp' and not p[1].mem.index and p[1].mem.disp < s.fr and REG[i.reg_name(o[1].reg)][0] == r and (o[0].type == X.X86_OP_MEM and o[0].size < 4 or o[0].type == X.X86_OP_REG and i.reg_name(o[0].reg) == 'eax'): s.held.add(p[1].mem.disp)
         if m in ('mov', 'movss', 'movsd') and o[0].type == X.X86_OP_MEM and o[1].type == X.X86_OP_REG and i.reg_name(o[0].mem.base) == 'rsp' and not o[0].mem.index and o[0].mem.disp < s.fr and o[0].mem.disp not in s.outargs and i.reg_name(o[1].reg) in ('rcx', 'ecx', 'cx', 'cl', 'rdx', 'edx', 'xmm1'):
             s.held.add(o[0].mem.disp); s.away.add(o[0].mem.disp)   # what the source stores goes through rax; this is a value put away while rax is busy
+        if m == 'mov' and o[0].type == o[1].type == X.X86_OP_REG and o[0].size == 8 and k and i.reg_name(o[0].reg) in ('rcx', 'rdx', 'r8', 'r9') and I[k-1].mnemonic == 'mov' and I[k-1].operands[0].type == X.X86_OP_REG and I[k-1].operands[0].reg == o[1].reg and I[k-1].operands[1].type == X.X86_OP_MEM and i.reg_name(I[k-1].operands[1].mem.base) == 'rsp' and not I[k-1].operands[1].mem.index: s.twice.add(I[k-1].operands[1].mem.disp)   # a variable goes to its register in one step
         if m in ('mov', 'movabs'):
             if o[0].type == X.X86_OP_REG:
                 d = i.reg_name(o[0].reg); n = s.val(i, o[1]); s.setreg(d, n if n.sz == o[0].size else zx(n, o[0].size)); s.fresh[REG[d][0]] = len(s.items)
@@ -423,7 +428,9 @@ class Reader:
                 return k + 1
             s.store(i, o[0], s.val(i, o[1])); return k + 1
         if m in ('movzx', 'movsx', 'movsxd'):
-            n = s.val(i, o[1]); d = i.reg_name(o[0].reg); w = (zx if m == 'movzx' else sx)(n, o[0].size); w.x = 'dr' if w is not n and (o[1].type == X.X86_OP_MEM or n.op == 'call') and d in ('ecx', 'edx', 'r8d', 'r9d') else w.x; s.setreg(d, w); s.direct = getattr(s, 'direct', None) or {}; s.direct[REG[d][0]] = n if m == 'movzx' and n.sz < 4 and o[1].type == X.X86_OP_MEM else None; s.fresh[REG[d][0]] = len(s.items); return k + 1
+            n = s.val(i, o[1])
+            if m == 'movsxd' and o[1].type == X.X86_OP_REG and n.op == 'ld' and n.sz == 4 and k and I[k-1].mnemonic == 'mov' and i.reg_name(I[k-1].operands[0].reg) == i.reg_name(o[1].reg): n = N('+', 4, [n, const(0, 4)], 'keep')
+            d = i.reg_name(o[0].reg); w = (zx if m == 'movzx' else sx)(n, o[0].size); w.x = 'dr' if w is not n and (o[1].type == X.X86_OP_MEM or n.op == 'call') and d in ('ecx', 'edx', 'r8d', 'r9d') else w.x; s.setreg(d, w); s.direct = getattr(s, 'direct', None) or {}; s.direct[REG[d][0]] = n if m == 'movzx' and n.sz < 4 and o[1].type == X.X86_OP_MEM else None; s.fresh[REG[d][0]] = len(s.items); return k + 1
         if m == 'lea':
             d = i.reg_name(o[0].reg)
             if not o[1].mem.base and o[1].mem.index and o[1].mem.scale > 1:   # x * 8 - 32
@@ -539,11 +546,13 @@ class Reader:
             s.R.pop(i.reg_name(o[0].reg), None); return k + 1   # a double for a function that takes any number of arguments goes in both
         if m in ('movups', 'movaps', 'movapd', 'movupd') and X.X86_OP_MEM in (o[0].type, o[1].type):
             if o[1].type == X.X86_OP_MEM:
+                if i.reg_name(o[0].reg) == 'xmm1' and getattr(s, 'fstore', (0, 0))[0] == i.address: s.spill.add(i.address)   # the first float of a sum put away for the second call
                 n = s.load(i, o[1], 16); 
                 return put(n)
             n = s.val(i, o[1])
             if n.op == 'call' and n.x == 'f': n.x = n.sz = 16
             if n.sz != 16: raise Bail('part of a vector')
+            if i.reg_name(o[1].reg) != 'xmm0': s.byv.add(i.address + i.size)   # xmm0 is in use: the copy is made inside an expression
             s.store(i, o[0], n); return k + 1
         if m in ('movss', 'movsd', 'movaps', 'movapd'):
             n = src(1, z)

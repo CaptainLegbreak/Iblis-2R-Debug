@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143837EE0",
+ "target": "_Init",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, operator new, std::_J::?$numeric_limits::max, stdext::exception::exception, stdext::exception::~exception, stdext::exception::what, stdext::exception::_Raise, stdext::exception::_Doraise, ??_Gexception@stdext@@UEAAPEAXI@Z, stdext::bad_alloc::~bad_alloc, stdext::bad_alloc::bad_alloc, stdext::bad_alloc::_Doraise, ??_Gbad_alloc@stdext@@UEAAPEAXI@Z, stdext::bad_array_new_length::bad_array_new_length, stdext::bad_array_new_length::~bad_array_new_length, ??_Gbad_array_new_length@stdext@@UEAAPEAXI@Z, std::_Throw_bad_array_new_length, std::_Default_allocate_traits::_Allocate, std::_Adjust_manually_vector_aligned, _Convert_size, std::_Container_proxy::_Container_proxy, std::_Container_base12::_Container_base12, std::_Container_base12::_Orphan_all, std::_Basic_container_proxy_ptr12::_Release, std::DH::?$_Char_traits::copy, std::DH::?$_Char_traits::move, std::DH::?$_Narrow_char_traits::length, std::DH::?$_Narrow_char_traits::assign, std::_Xlen_string, std::D::?$allocator::?$allocator, std::D::?$allocator::deallocate, std::D::?$allocator::allocate, std::D::V?$allocator::?$_Default_allocator_traits::max_size, std::D::U?$_Simple_types::?$_String_val::?$_String_val, std::D::U?$_Simple_types::?$_String_val::_Myptr, std::D::U?$_Simple_types::?$_String_val::_Large_string_engaged, std::D::U?$_Simple_types::?$_String_val::_Bxty::_Bxty, std::D::DU?$char_traits::?$basic_string::?$basic_string, std::D::DU?$char_traits::?$basic_string::assign, std::D::DU?$char_traits::?$basic_string::assign, std::D::DU?$char_traits::?$basic_string::max_size, std::D::DU?$char_traits::?$basic_string::_Calculate_growth, std::D::DU?$char_traits::?$basic_string::_Calculate_growth, std::D::DU?$char_traits::?$basic_string::_Tidy_init, std::D::DU?$char_traits::?$basic_string::_Getal, std::D::DU?$char_traits::?$basic_string::_Getal, std::D::V?$allocator::?$_Compressed_pair::_Get_first, std::D::V?$allocator::?$_Compressed_pair::_Get_first, std::_Facet_base::~_Facet_base, std::_Facet_base::_Facet_base, ??_G_Facet_base@std@@UEAAPEAXI@Z, std::_Locinfo::_Locinfo, std::_Locinfo::~_Locinfo, std::D::?$_Yarn::?$_Yarn, std::D::?$_Yarn::~?$_Yarn, std::D::?$_Yarn::c_str, std::D::?$_Yarn::_Tidy, std::_W::?$_Yarn::?$_Yarn, std::_W::?$_Yarn::~?$_Yarn, std::_W::?$_Yarn::_Tidy, std::_Crt_new_delete::operator new, std::_Crt_new_delete::operator new, std::_Crt_new_delete::operator delete, std::locale::id::id, std::locale::facet::_Incref, std::locale::facet::_Decref, std::locale::facet::facet, std::locale::facet::~facet, ??_Gfacet@locale@std@@MEAAPEAXI@Z, std::locale::c_str, std::D::?$numpunct::decimal_point, std::D::?$numpunct::thousands_sep, std::D::?$numpunct::grouping, std::D::?$numpunct::falsename, std::D::?$numpunct::truename, std::D::?$numpunct::?$numpunct, std::D::?$numpunct::?$numpunct, std::D::?$numpunct::_Getcat, std::D::?$numpunct::~?$numpunct, std::D::?$numpunct::?$numpunct, std::D::?$numpunct::_Getvals, std::D::?$numpunct::do_decimal_point, std::D::?$numpunct::do_thousands_sep, std::D::?$numpunct::do_grouping, std::D::?$numpunct::do_falsename, std::D::?$numpunct::do_truename, ??_G?$numpunct@D@std@@MEAAPEAXI@Z, std::U_Container_proxy::?$allocator::allocate, _Delete_plain_internal, std::U_Container_proxy::V?$allocator::?$_Container_proxy_ptr12::?$_Container_proxy_ptr12, std::U_Container_proxy::V?$allocator::?$_Container_proxy_ptr12::~?$_Container_proxy_ptr12, ?0D, ?0$$V, _Unfancy, addressof, _Construct_in_place, <lambda_66f57f934f28d61049862f64df852ff0>::operator(), _Reallocate_for, min, _Construct_in_place, _Unfancy, max, _Get_size_of_n, _Allocate, _Deallocate, _Get_size_of_n, ??__E?id@?$numpunct@D@std@@2V0locale@2@A@@YAXXZ, _Deallocate_plain, addressof, _Voidify_iter, forward, addressof, _Voidify_iter, forward, _Allocate_manually_vector_aligned, std::U_Container_proxy::V?$allocator::?$_Default_allocator_traits::deallocate"
+ ],
+ "functions_verified": [
+  "0x00000001438331E0",
+  "0x0000000143833F90",
+  "0x00000001438356C0",
+  "0x0000000143835760",
+  "0x0000000143837C10",
+  "0x0000000143837C30",
+  "0x0000000143837EE0",
+  "0x0000000143838CB0"
+ ],
+ "imports": {},
+ "source_sha256": "46241ca2fca1e7ee97f231955b06f781394e7cb34b7ae0fb09fda391905dee89",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:24:16",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

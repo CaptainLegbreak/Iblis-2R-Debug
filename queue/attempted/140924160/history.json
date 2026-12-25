@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-25 18:41:35Z",
+  "released": "2026-12-25 19:24:38Z",
+  "reason": "1053 against 1056: a call gets the address of an empty object through rax (lea rax; mov r8,rax), and two bytes at +24/+25 stand beside it: an object passed by value; the frame is 16 bytes smaller than ours.",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "DataTablesInitAll: ours is 1053 bytes, the original is 1056",
+  "best": true
+ }
+]

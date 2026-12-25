@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409695E0",
+ "target": "DATATBLS_LoadItemStatCostTxt",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409695E0",
+  "0x000000014098DC80"
+ ],
+ "imports": {},
+ "source_sha256": "e337b217993507baf355bd87f40c635ec3e44023673ef19a6652691a8d4f43e7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 11:17:47",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
