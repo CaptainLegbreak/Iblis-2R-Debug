@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000145199570",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 22:02:20Z",
+ "batch": "2d-cx7a-20261225140220",
+ "size": 308,
+ "name": "sub_0000000145199570",
+ "file": "Source/BlizzardLibs/lib/NetworkClient/src/HttpMongoose.cpp",
+ "via": "va"
+}

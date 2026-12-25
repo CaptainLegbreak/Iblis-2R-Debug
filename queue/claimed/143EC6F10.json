@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000143EC6F10",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 22:02:20Z",
+ "batch": "2d-cx7a-20261225140220",
+ "size": 740,
+ "name": "VideoReader::FlipBuffers",
+ "file": "Source/D2Client/Engine/VideoReader.cpp",
+ "via": "va"
+}
