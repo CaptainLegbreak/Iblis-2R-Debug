@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DD0990",
+ "target": "sub_0000000140DD0990_RestorePet",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DD0990",
+  "0x0000000140DD6E50"
+ ],
+ "imports": {},
+ "source_sha256": "474048b79ae9be43ca53e793c36b2062368bfcd7f5794868bfe5cfd780c4993a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 23:21:10",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": []
+}
