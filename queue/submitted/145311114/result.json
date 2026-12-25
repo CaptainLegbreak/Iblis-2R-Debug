@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145311114",
+ "target": "thunk:vcall:Interface_145311114",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145311114"
+ ],
+ "imports": {},
+ "source_sha256": "65b3a6adde573e3d57943b5b03675dc0aaec2148684233c0735783541b2790c5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 23:21:02",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
