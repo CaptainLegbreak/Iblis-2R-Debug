@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EECFC0",
+ "target": "AITHINK_Fn106_143_ShadowMaster",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EECFC0"
+ ],
+ "imports": {},
+ "source_sha256": "0a82bd93a9ea5558af575ad1ac46f765e54305bb64ee40ac8a1ea944afcc0173",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 22:10:19",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 10,
+ "history": []
+}
