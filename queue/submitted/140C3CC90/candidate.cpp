@@ -1,0 +1,84 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct D2GameStrc;
+struct D2SkillsTxt;
+struct D2StatListStrc;
+struct D2UnitStrc;
+struct Game;
+struct Object_1401B5340;
+struct Object_140914A40;
+struct Object_140915950;
+struct UNIT;
+struct Unit;
+struct D2SkillsTxt
+{
+    char _unk0x00[0x80];
+    int dwAuraLenCalc;                      // 0x80
+    char _unk0x84[0x1E];
+    short nA2;                              // 0xA2
+};
+struct D2GameStrc
+{
+    char _unk0x00[0x106];
+    unsigned char nDataSet;                 // 0x106
+    char _unk0x107[0x69];
+    int dwGameFrame;                        // 0x170
+};
+
+D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
+int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
+void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
+D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
+void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
+void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
+void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
+void sub_00000001409164B0(void*, int);   // 0x00000001409164B0
+void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+void sub_00000001409D1D40(void*, int, int);   // 0x00000001409D1D40
+int UnitGetType(UNIT*);   // 0x00000001409F3CD0
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
+int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
+int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
+void SKILLS_RemoveStateAndRefreshPassives(unsigned char, UNIT*, int, D2StatListStrc*);   // 0x0000000140BF1460
+void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
+UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+void sub_0000000140E55470(UNIT*, void*, D2SkillsTxt*, int, int);   // 0x0000000140E55470
+
+// 0x0000000140C3CC90
+int sub_0000000140C3CC90(D2GameStrc* pArg1, UNIT* pArg2, D2UnitStrc* pArg3)
+{
+    int nLocal1 = sub_0000000140AF0260(pArg2);
+    int nLocal2 = sub_0000000140AF0030(pArg2);
+    D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->nDataSet, nLocal1);
+    if (!pLocal3)
+        return 1;
+    UNIT* pLocal4 = SUNIT_GetOwner(pArg1, pArg2);
+    if (!pLocal4)
+        return 1;
+    if (!pArg3)
+        return 1;
+    if (pLocal3->nA2 < 0 || pLocal3->nA2 >= DataTablesGetNumStates(pArg1->nDataSet))
+        return 1;
+    int nLocal5 = sub_0000000140AE7590(pArg1->nDataSet, (Object_1401B5340*)pLocal4, pLocal3->dwAuraLenCalc, nLocal1, nLocal2);
+    nLocal5 = nLocal5 < 5 ? 5 : nLocal5;
+    int nLocal6 = pArg1->dwGameFrame + nLocal5;
+    D2StatListStrc* pLocal7 = STATLIST_GetStatListFromUnitAndState(pArg3, pLocal3->nA2);
+    if (!pLocal7)
+    {
+        int nLocal8 = UnitGetIdEx(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x1149);
+        int nLocal9 = UnitGetType(pLocal4);
+        Object_140914A40* pLocal10 = (Object_140914A40*)sub_0000000140914660(2, nLocal6, nLocal9, nLocal8);
+        if (!pLocal10)
+            return 1;
+        sub_0000000140914A40(pLocal10, pLocal3->nA2);
+        sub_0000000140915950((Object_140915950*)pLocal10, (void*)SKILLS_RemoveStateAndRefreshPassives);
+        sub_0000000140911120(pArg3, pLocal10, 1);
+        STATES_ToggleState(pArg3, pLocal3->nA2, 1);
+    }
+    sub_0000000140E55470((UNIT*)pArg3, pLocal7, pLocal3, nLocal1, nLocal2);
+    sub_00000001409D1D40(pArg3, pLocal3->nA2, 1);
+    sub_00000001409164B0(pLocal7, nLocal6);
+    EVENT_SetEvent((Game*)pArg1, (Unit*)pArg3, 12, nLocal6, 0, 0, 0);
+    return 3;
+}
