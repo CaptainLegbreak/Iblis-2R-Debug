@@ -4154,7 +4154,7 @@ class IgrId : public ::google::protobuf::Message {
   inline void clear_game_account() PROTOBUF_DEPRECATED;
   static const int kGameAccountFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& game_account() const PROTOBUF_DEPRECATED;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_game_account() PROTOBUF_DEPRECATED;   // 0x0000000144B8B340
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_game_account() PROTOBUF_DEPRECATED;   // 0x0000000144B8B340
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_game_account() PROTOBUF_DEPRECATED;
   inline void set_allocated_game_account(::bgs::protocol::account::v1::GameAccountHandle* game_account) PROTOBUF_DEPRECATED;
 
