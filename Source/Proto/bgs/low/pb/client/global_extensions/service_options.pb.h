@@ -45,7 +45,7 @@ enum BGSServiceOptions_ServiceType {
   BGSServiceOptions_ServiceType_SERVICE_TYPE_EVENT = 2,
   BGSServiceOptions_ServiceType_SERVICE_TYPE_EVENT_BROADCAST = 3
 };
-bool BGSServiceOptions_ServiceType_IsValid(int value);
+bool BGSServiceOptions_ServiceType_IsValid(int value);   // 0x0000000144EF3A70
 const BGSServiceOptions_ServiceType BGSServiceOptions_ServiceType_ServiceType_MIN = BGSServiceOptions_ServiceType_SERVICE_TYPE_RPC;
 const BGSServiceOptions_ServiceType BGSServiceOptions_ServiceType_ServiceType_MAX = BGSServiceOptions_ServiceType_SERVICE_TYPE_EVENT_BROADCAST;
 const int BGSServiceOptions_ServiceType_ServiceType_ARRAYSIZE = BGSServiceOptions_ServiceType_ServiceType_MAX + 1;

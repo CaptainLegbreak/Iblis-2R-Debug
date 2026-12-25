@@ -41,7 +41,7 @@ enum PrivacyLevel {
   PRIVACY_LEVEL_OPEN_INVITATION = 3,
   PRIVACY_LEVEL_CLOSED = 4
 };
-bool PrivacyLevel_IsValid(int value);
+bool PrivacyLevel_IsValid(int value);   // 0x0000000144D6F4B0
 const PrivacyLevel PrivacyLevel_MIN = PRIVACY_LEVEL_OPEN;
 const PrivacyLevel PrivacyLevel_MAX = PRIVACY_LEVEL_CLOSED;
 const int PrivacyLevel_ARRAYSIZE = PrivacyLevel_MAX + 1;

@@ -642,7 +642,7 @@ class ActiveChannelDescription : public ::google::protobuf::Message {
   inline void clear_type();
   static const int kTypeFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::UniqueChannelType& type() const;
-  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x000000014493EBB0
+  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000144EEE7B0
   inline ::bgs::protocol::channel::v2::UniqueChannelType* release_type();
   inline void set_allocated_type(::bgs::protocol::channel::v2::UniqueChannelType* type);
 
@@ -651,7 +651,7 @@ class ActiveChannelDescription : public ::google::protobuf::Message {
   inline void clear_channel_id();
   static const int kChannelIdFieldNumber = 2;
   inline const ::bgs::protocol::channel::v2::ChannelId& channel_id() const;
-  ::bgs::protocol::channel::v2::ChannelId* mutable_channel_id();   // 0x0000000144C40DF0
+  ::bgs::protocol::channel::v2::ChannelId* mutable_channel_id();   // 0x0000000144EEE450
   inline ::bgs::protocol::channel::v2::ChannelId* release_channel_id();
   inline void set_allocated_channel_id(::bgs::protocol::channel::v2::ChannelId* channel_id);
 

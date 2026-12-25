@@ -40,7 +40,7 @@ enum ClientIdentityRoutingType {
   CLIENT_IDENTITY_ROUTING_GAME_ACCOUNT = 2,
   CLIENT_IDENTITY_ROUTING_INSTANCE_ID = 3
 };
-bool ClientIdentityRoutingType_IsValid(int value);
+bool ClientIdentityRoutingType_IsValid(int value);   // 0x0000000144EFFC30
 const ClientIdentityRoutingType ClientIdentityRoutingType_MIN = CLIENT_IDENTITY_ROUTING_DISABLED;
 const ClientIdentityRoutingType ClientIdentityRoutingType_MAX = CLIENT_IDENTITY_ROUTING_INSTANCE_ID;
 const int ClientIdentityRoutingType_ARRAYSIZE = ClientIdentityRoutingType_MAX + 1;
