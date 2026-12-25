@@ -129,6 +129,7 @@ def dname(va):
     e = RD.get('0x%016X' % va); return e['name'] if e and e.get('name') and '::' not in e['name'] else 'g_%016X' % va
 def selfinfo(rva):
     k = '0x%016X' % (rva + BASE); e = RF.get(k); n = NM.get(rva + BASE); nm = e['name'] if e and e.get('name') and not e['name'].startswith('sub_') else n['name'] if n and n['source'] != 'placeholder' else (e or {}).get('name') or 'sub_%016X' % (rva + BASE)
+    if e and str(e.get('source')) == 'declarations in 0 unit(s)' and ('~' in nm or nm.startswith('operator')) and '::' not in nm: nm = 'sub_%016X' % (rva + BASE); e = None   # nobody says what it belongs to
     if '<' in nm or '~' in nm or 'operator' in nm or '`' in nm: raise Bail('special name')
     r = parse_proto((e or {}).get('proto')) if e else None
     return nm, r[0] if r and r != 'complex' and not re.search(r'^\W*$', r[0]) else None

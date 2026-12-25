@@ -16,6 +16,7 @@ def neg(c):
 def walk(n):
     yield n
     for x in n.a: yield from walk(x)
+DELETE_ARRAY = 0x37D56D0   # operator delete[]
 def slot_of(n): return n.a[0].d if n.op == 'ld' and n.a[0].op == 'sl' else None
 
 class Flow:
@@ -566,6 +567,12 @@ class Flow:
             s.it[-2].n.d = 'zero'; s.it[-2].e = s.it[-1].e; del s.it[-1]   # assert() of a C file: `x || (_wassert(...), 0)`
         s.index(); s.throws(); s.ilists(); s.byvals(); s.valcopies(); s.bases(); s.statics(); s.asserts(); s.ternaries(); s.reassert()
         s.force = set(); s.folds('callee')
+        s.count()
+        for x in s.it:   # `new T[n]` and `delete[] p` keep the pointer in a slot of their own
+            v = slot_of(x.n.a[0]) if x.k == 'S' and x.n.op == '=' else None
+            if v is not None and any(z.op == 'many' for z in x.n.a[1].a[1:]) and x.n.a[1].op == 'call': s.force.add(v)
+            for z in walk(x.n) if x.n is not None else ():
+                if z.op == 'call' and z.a[0].op == 'fn' and z.a[0].d == DELETE_ARRAY and len(z.a) == 2 and slot_of(z.a[1]) is not None: s.force.add(slot_of(z.a[1]))
         if s.force: s.folds('force')
         if s.rd.held: s.chains(); s.force = set(s.rd.held); s.folds('force')
         s.early()

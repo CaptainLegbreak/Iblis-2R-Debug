@@ -2,7 +2,7 @@
 import re, collections
 import frame
 from front import N, Bail, const, sval
-from flow import walk, slot_of, neg
+from flow import walk, slot_of, neg, DELETE_ARRAY
 INT = {1: 'unsigned char', 2: 'unsigned short', 4: 'int', 8: 'long long', 16: '__m128'}
 SG = {1: 'char', 2: 'short', 4: 'int', 8: 'long long'}; US = {1: 'unsigned char', 2: 'unsigned short', 4: 'unsigned int', 8: 'unsigned long long'}
 SIZE = {'E8':1,'__m128':16,'char':1,'signed char':1,'unsigned char':1,'bool':1,'short':2,'unsigned short':2,'int':4,'unsigned int':4,'float':4,'long':4,'unsigned long':4,'double':8,'long long':8,'unsigned long long':8,'__int64':8,'unsigned __int64':8,'wchar_t':2}
@@ -38,7 +38,7 @@ class St:
     def __init__(s, name): s.name = name; s.m = {}; s.used = False; s.size = 0; s.arr = {}
 class Writer:
     def __init__(s, rd, tree, info, opt):
-        s.rd, s.tree, s.info, s.opt = rd, tree, info, opt; s.B = rd.P.BASE; s.V = {}; s.S = {}; s.G = {}; s.decl = {}; s.classes = {}; s.incl = set(); s.structs = []; s.self = '%09X' % (rd.rva + s.B); s.rets = []; s.E8 = False; s.locals = {}; s.blobs = set(); s.members = {}; s.boxes = {}; s.boxof = {}; s.boxin = {}; s.empties = False; s.temp = False; s.failtext = s.verify = False; s.ctor = None; s.first = rd.items is not None and any(it.n is not None and it.n.op == 'zero' and it.n.d == 'member' for it in rd.items) and all(it.n is not None and it.n.op == 'ld' and it.n.a[0].op == 'sl' and it.n.a[0].d == rd.pb for it in rd.items if it.k == 'R' and (it.n is not None or it.t is None)); s.argsite = None; s.capture = False; s.values = set(); s.lines = []; s.statics = {}; s.sclass = {}; s.incmp = False; s.cpp17 = opt.get('std17') or rd.cpp17; s.assertmsg = {}
+        s.rd, s.tree, s.info, s.opt = rd, tree, info, opt; s.B = rd.P.BASE; s.V = {}; s.S = {}; s.G = {}; s.decl = {}; s.classes = {}; s.incl = set(); s.sized = set(); s.structs = []; s.self = '%09X' % (rd.rva + s.B); s.rets = []; s.E8 = False; s.locals = {}; s.blobs = set(); s.members = {}; s.boxes = {}; s.boxof = {}; s.boxin = {}; s.empties = False; s.temp = False; s.failtext = s.verify = False; s.ctor = None; s.first = rd.items is not None and any(it.n is not None and it.n.op == 'zero' and it.n.d == 'member' for it in rd.items) and all(it.n is not None and it.n.op == 'ld' and it.n.a[0].op == 'sl' and it.n.a[0].d == rd.pb for it in rd.items if it.k == 'R' and (it.n is not None or it.t is None)); s.argsite = None; s.capture = False; s.values = set(); s.lines = []; s.statics = {}; s.sclass = {}; s.incmp = False; s.cpp17 = opt.get('std17') or rd.cpp17; s.assertmsg = {}
         s.layout()
     # storage ---------------------------------------------------------------
     def layout(s):
@@ -158,7 +158,7 @@ class Writer:
         if o == 'sx': return SG[n.sz]
         if o == 'tr': return US[n.sz] if n.sz < 4 else 'int'
         if o == 'i2f' or o == 'f2f': return 'float' if n.sz == 4 else 'double'
-        if o == 'f2i': return SG[n.sz]
+        if o == 'f2i': return SG[n.sz] if n.d != 'u' else 'unsigned long long'
         if o in ('+', '-', '*', '/', '%', '&', '|', '^', '<<', '>>', 'u/', 'u%', 'u>>', 'neg', 'not'):
             if n.d == 'f': return 'float' if n.sz == 4 else 'double'
             if o[0] == 'u' : return US[n.sz]
@@ -459,7 +459,8 @@ class Writer:
                 elif r[4]: r = (r[0], r[1], [s.argt(x) if q >= 4 and (q >= len(r[2]) or x.sz < 8) else r[2][q] for q, x in enumerate(n.a[1:])] if len(n.a) - 1 >= len(r[2]) else r[2], r[3])
                 q = s.decl[f.d] = dict(name=r[0], ret=r[1], par=r[2], var=r[3], got=None, fl=False)
                 if f.d in s.info['complex']: q['differs2'] = q['differs3'] = 'structs passed by value are written the way the compiler passes them'
-                if r[0][0] == '@': q['skip'] = 1; q['mem'] = r[0][1:].split('::')
+                if len(n.a) == 2 and n.a[1].op == 'many': q.update(name='operator new[]', par=['unsigned long long'], ret='void*', var=False, differs2='the operator itself, for new T[n]')
+                elif r[0][0] == '@': q['skip'] = 1; q['mem'] = r[0][1:].split('::')
             return q
         return None
     def calltype(s, n):
@@ -503,6 +504,11 @@ class Writer:
                     if repr(ob) == repr(a[0]) or a[0].op in ('lea', 'ao') and repr(ob) == repr(a[0].a[0]) or a[0].op == '+' and a[0].a[1].op == 'c' and ob.op == 'at' and len(ob.a) == 1 and ob.d == (1, a[0].a[1].d) and repr(ob.a[0]) == repr(a[0].a[0]): return s.virtual(n, a[0], disp // 8, a[1:])
             R = s.calltype(n); ps = [s.argt(x) for x in a]; a = s.widen(a, ps)
             return '((%s (*)(%s))%s)(%s)' % (R, ', '.join(ps), s.ex(t, 'void*', 15), ', '.join(s.ex(x, p, 1) for x, p in zip(a, ps)))
+        if len(a) == 1 and a[0].op == 'many':
+            z = a[0].d; t = INT.get(z) or 'Size%d' % z
+            if z not in INT: s.sized.add(z)
+            q['used'] = 1; return 'new %s[%s]' % (t, s.ex(a[0].a[0], 'unsigned long long', 1))
+        if f.d == DELETE_ARRAY and len(a) == 1 and a[0].f: q.update(name='operator delete[]', par=['void*'], ret='void', var=False, used=1, differs2='the operator itself, for delete[]'); return 'delete[] ' + s.ex(a[0], 'char*', 14)
         s.calltype(n); s.boxargs(q, a); ps = list(q['par'])
         if q['var']: ps += [s.argt(x) for x in a[len(ps):]]
         for z, x in enumerate(a[:len(q['par'])]):
@@ -539,7 +545,9 @@ class Writer:
     def virtual(s, n, ob, k, a):
         key = ('vt', repr(ob)); c = s.classes.setdefault(key, {'name': 'Interface_%s%s' % (s.self, '_%d' % len(s.classes) if s.classes else ''), 'f': {}})
         ps = tuple(s.argt(x) for x in a); R = s.calltype(n); w = c['f'].get(k)
-        if w and w[1] != ps: raise Bail('virtual with two prototypes')
+        if w and w[1] != ps:   # one slot called with values of different sizes: the widest
+            if len(w[1]) != len(ps) or any({p, q} & {'float', 'double', '__m128'} and p != q for p, q in zip(w[1], ps)): raise Bail('virtual with two prototypes')
+            ps = tuple(p if (tsize(p) or 0) >= (tsize(q) or 0) else q for p, q in zip(w[1], ps))
         c['f'][k] = (R if not w or w[0] == 'void' else w[0], ps); s.ptr(ob)
         a = s.widen(a, ps)
         return '((%s*)%s)->vf%d(%s)' % (c['name'], s.ex(ob, None, 15), k, ', '.join(s.ex(x, p, 1) for x, p in zip(a, ps)))
@@ -690,9 +698,12 @@ class Writer:
             i = n.a[0].a[0]; s.note(i, 'u'); t = s.ty(i); return s.par('(%s)%s%s' % ('float' if n.sz == 4 else 'double', '' if t == 'unsigned int' else '(unsigned int)', s.ex(i, None, 14)), 14, prec)
         if o in ('i2f', 'f2f', 'f2i'): 
             t = {'i2f': {4: 'float', 8: 'double'}, 'f2f': {4: 'float', 8: 'double'}, 'f2i': {4: 'int', 8: 'long long'}}[o][n.sz]
-            if o == 'i2f' and isp(s.ty(n.a[0])): t += ')(long long'
+            if n.d == 'u' and o == 'i2f': t += ')(unsigned long long' if s.ty(n.a[0]) != 'unsigned long long' else ''
+            elif n.d == 'u': t = 'unsigned long long'
+            elif o == 'i2f' and isp(s.ty(n.a[0])): t += ')(long long'
+            if o == 'f2i' and want and isp(want): t = want + ')(' + t
             return s.par('(%s)%s' % (t, s.ex(n.a[0], None, 14)), 14, prec)
-        if o in ('neg', 'not'): return s.par({'neg': '-', 'not': '~'}[o] + s.ex(n.a[0], None, 13), 13, prec)
+        if o in ('neg', 'not'): return s.par({'neg': '-', 'not': '~'}[o] + ('(long long)' if isp(s.ty(n.a[0])) else '') + s.ex(n.a[0], None, 14 if isp(s.ty(n.a[0])) else 13), 13, prec)
         if o in ('+', '-', '*', '/', '%', '&', '|', '^', '<<', '>>', 'u/', 'u%', 'u>>'): return s.binary(n, want, prec)
         raise Bail('expression ' + o)
     def truth(s, c, prec=0):
@@ -791,7 +802,7 @@ class Writer:
             if isp(t): return ('(int)' if z.sz == 4 else '') + '(long long)' + s.ex(z, None, 14)
             if z.sz == 4 and tsize(t) == 8 and z.op == 'call': return '(int)' + s.ex(z, None, 14)
             return s.ex(z, None, q)
-        if o in ('<<', '>>'): r = str(y.d) if y.op == 'c' else s.count_(y); x_ = side(x, 10)
+        if o in ('<<', '>>'): r = str(y.d) if y.op == 'c' else s.count_(y); x_ = side(x, 10) if not (x.op == 'c' and n.sz == 8 and o == '<<' and x.d < 1 << 31) else '%dULL' % x.d
         else: x_, r = side(x, p), side(y, p + 1)
         t = '%s %s %s' % (x_, o, r)
         if want and isp(want): return s.par('(%s)(%s)' % (want, t), 14, prec) if n.sz == 8 else s.par('(%s)(long long)(%s)' % (want, t), 14, prec)
@@ -800,7 +811,7 @@ class Writer:
     def memchr(s): s.incl.add('cstring'); return ''   # the header's own, which the compiler knows
     def count_(s, y):
         """how far to shift: the low byte of whatever was worked out"""
-        if y.op in ('tr', 'zx') and y.a[0].sz in (2, 4, 8) and not (y.a[0].sz != 4 and y.a[0].op not in ('ld', 'sx', 'zx')): y = y.a[0]
+        if y.op in ('tr', 'zx') and y.a[0].sz in (2, 4, 8): y = y.a[0]
         if y.op == 'ld' and y.x == 'sx': s.note(y, 's'); s.note(y, 's')
         t = s.ty(y); return '(long long)' + s.ex(y, None, 14) if isp(t) else s.ex(y, None, 11)
     def pexpr(s, n, want, prec):
@@ -862,7 +873,7 @@ class Writer:
             if n.d == 'ptr' or i.op == 'c' or i.op == 'sx' and i.a[0].d == 'keep' or n.op == 'lea' and s.opt.get('elem'): return s.cast('&((%s*)%s)[%s]' % (el, s.ex(b, 'void*', 14), s.idx(i)), 13, el + '*', want or 'void*', prec)
             return s.cast('(%s*)%s + %s' % (el, s.ex(b, 'void*', 14), s.idx(i) if i.op in ('sx', 'zx') and i.a[0].op in ('ld', 'call') else '(%s)' % s.idx(i)), 11, el + '*', want or 'void*', prec)
         st = s.struct(k0); st.used = True
-        if (st.name, disp) in s.bad: return s.cast('(char*)%s + %d + %s * %d' % (s.ex(b, 'void*', 14), disp, s.ex(i, None, 12), k), 11, 'char*', want or 'void*', prec)
+        if (st.name, disp) in s.bad: return s.cast('(char*)%s + %d + %s * %d' % (s.ex(b, 'void*', 14), disp, s.ex(i, 'long long' if isp(s.ty(i)) else None, 12), k), 11, 'char*', want or 'void*', prec)
         I = s.inner.setdefault(k0, {}).setdefault(k, {}); lo = next((o for o in sorted(I) if o <= disp < o + k), None)
         if lo is not None and lo != disp:   # the address of a member of an element
             el = s.struct(('el', k0, k, 'in', lo)); el.size = k; el.used = True; e = el.m.get(disp - lo)
@@ -912,6 +923,12 @@ class Writer:
         if o == '!': return s.par('!' + s.cond(n.a[0], 13), 13, prec)
         if o == 'verify':
             f, line, msg, expr = n.d[:4]; c = n.a[0]; esc = lambda z: ''.join(ESC.get(ch, ch) for ch in z); kd = 'BC_VERIFY: ' if expr.startswith('BC_VERIFY: ') else 'BC_ASSERT: '
+            if msg and expr.startswith(kd) and len(n.d) > 5 and n.d[4] is not None:
+                r = s.info['proto'](n.d[4]); m_ = re.fullmatch(r'"(.*)"', msg, re.S); caps = n.d[5]; A = (['"%s"' % esc(m_[1])] if m_ else []) + [s.ex(x, 'const void*', 1) for x in caps]
+                if not A: raise Bail('assert title')
+                d = s.decl.setdefault(n.d[4], dict(name=r[0], ret='bool', par=['D2AssertSite*'] + (['const char*'] if m_ else []) + ['const void*'] * len(caps), var=False, got=None, fl=False)); d.update({'skip': 1} if r[0] == 'D2_ReportAssertMessage' else {'differs2': 'the variables are handed on by their address'})
+                s.incl.add('D2Assert.h'); s.withs.add(kd); s.lines.append('#line %d "%s"' % (line, esc(f)))
+                return '%s_VALUE_WITH(%s, "%s", "%s", %s, %s)' % (kd[:-2], s.cond(c, 4) if c.op != 'false' else 'false', esc(expr[11:]), esc(msg), r[0], ', '.join(A))
             if msg or not expr.startswith(kd): raise Bail('assert title')
             s.incl.add('D2Assert.h'); s.values.add(kd); s.lines.append('#line %d "%s"' % (line, esc(f)))
             return '%s_VALUE(%s, "%s")' % (kd[:-2], s.cond(c, 4) if c.op != 'false' else 'false', esc(expr[11:]))
@@ -1049,6 +1066,7 @@ class Writer:
             else: v = s.ex(r, t, 1)
             if s.opt.get('compound', True) and r.op in ('+', '-', '*', '|', '&', '^', '<<', '>>') and repr(r.a[0]) == repr(l) and l.sz >= 4 and not isp(t) and r.op != 'sgn' and not s.signdiv(r):
                 y = r.a[1]
+                if r.op in ('<<', '>>') and y.op != 'c': return '%s %s= %s;' % (x, r.op, s.count_(y))
                 if y.op != 'c' and y.sz == 4 and tsize(s.ty(y)) == 8: return '%s %s= (int)%s%s;' % (x, r.op, '(long long)' if isp(s.ty(y)) else '', s.ex(y, None, 14))
                 return '%s %s= %s;' % (x, r.op, s.num(y, 'unsigned' if r.op in '&|^' else None) if y.op == 'c' else s.ex(y, t if isp(s.ty(y)) else None, 1))
             if l.a[0].op == 'sl' and s.var(l.a[0].d)[0][0] == 'v' and s.obj.get(s.var(l.a[0].d)[0][1], ('v',))[0] == 'v' and e is not None and l.sz == e.sz: return ('init', s.var(l.a[0].d)[0], v)
@@ -1058,6 +1076,14 @@ class Writer:
         f, line, msg, expr = n.d[:4]; c = n.a[0]; t = s.cond(c, 4) if c.op != 'false' else 'false'; s.incl.add('D2Assert.h'); e = expr
         if c.op == 'false' and not msg:
             s.failtext = True; s.incl.add('D2Assert.h'); return '#line %d "%s"\nD2_ASSERT_FAIL("%s");' % (line, f.replace('\\', '\\\\'), ''.join(ESC.get(ch, ch) for ch in e))
+        kd = 'BC_VERIFY: ' if e.startswith('BC_VERIFY: ') else 'BC_ASSERT: '; caps = n.d[5] if len(n.d) > 5 else []
+        if msg and e.startswith(kd) and n.d[4] is not None and not re.fullmatch(r'(\w+) < N', e[11:]) and (caps or kd == 'BC_VERIFY: '):
+            # the report gets the message and the variables it speaks of
+            q_ = lambda z: ''.join(ESC.get(ch, ch) for ch in z); r = s.info['proto'](n.d[4]); m_ = re.fullmatch(r'"(.*)"', msg, re.S); A = ['"%s"' % q_(m_[1])] if m_ else []
+            if not m_ and not caps: raise Bail('assert with a message')
+            A += [s.ex(x, 'const void*', 1) for x in caps]
+            d = s.decl.setdefault(n.d[4], dict(name=r[0], ret='bool', par=['D2AssertSite*'] + (['const char*'] if m_ else []) + ['const void*'] * len(caps), var=False, got=None, fl=False)); d.update({'skip': 1} if r[0] == 'D2_ReportAssertMessage' else {'differs2': 'the variables are handed on by their address'})
+            s.withs.add(kd); return '#line %d "%s"\n%s_WITH(%s, "%s", "%s", %s, %s);' % (line, q_(f), kd[:-2], t, q_(e[11:]), q_(msg), r[0], ', '.join(A))
         if e.startswith('BC_VERIFY: ') and not msg:
             s.verify = True; return '#line %d "%s"\nBC_VERIFY_TEXT(%s, "%s");' % (line, ''.join(ESC.get(ch, ch) for ch in f), t, ''.join(ESC.get(ch, ch) for ch in e[11:]))
         if not e.startswith('BC_ASSERT: '): raise Bail('assert title')
@@ -1067,10 +1093,10 @@ class Writer:
             r = s.info['proto'](n.d[4]); s.argsite = (r[0], n.d[4]); s.capture = True; s.decl.setdefault(n.d[4], dict(name=r[0], ret='bool', par=[], var=False, got=None, fl=False))['skip'] = 1
             x, y = s.ex(c.a[0], 'unsigned long long', 1), c.a[1]; s.note(y, 'u'); s.note(y, 'u'); p = s.ex(slotted(y.a[0]), None, 15)
             return '#line %d "%s"\nD2_ASSERT_CAPTURE((&%s, %s), %s, "n < m_size", "n", %s, %s, %s);' % (line, esc(f), x, p, t, r[0], x, s.ex(y, 'unsigned long long', 1))
-        if msg == 'n' and e == 'n < N' and n.d[4] is not None and c.op == 'cmp' and c.d[0] == 'u<' and c.a[1].op == 'c' and c.a[0].op == 'ld' and c.a[0].a[0].op == 'sl':
+        if e == msg + ' < N' and re.fullmatch(r'\w+', msg) and n.d[4] is not None and c.op == 'cmp' and c.d[0] == 'u<' and c.a[1].op == 'c' and c.a[0].op == 'ld' and c.a[0].a[0].op == 'sl':
             # blz::array: the report gets the index and the size
             r = s.info['proto'](n.d[4]); s.argsite = (r[0], n.d[4]); s.decl.setdefault(n.d[4], dict(name=r[0], ret='bool', par=[], var=False, got=None, fl=False))['skip'] = 1
-            return '#line %d "%s"\nD2_ASSERT_ARGS(%s, "n < N", "n", %s, %s, %d);' % (line, esc(f), t, r[0], s.ex(c.a[0], 'unsigned long long', 1), c.a[1].d)
+            return '#line %d "%s"\nD2_ASSERT_ARGS(%s, "%s < N", "%s", %s, %s, %d);' % (line, esc(f), t, msg, msg, r[0], s.ex(c.a[0], 'unsigned long long', 1), c.a[1].d)
         if msg:
             rp = n.d[4]; m_ = re.fullmatch(r'"(.*)"', msg, re.S)
             if rp is None or not m_: raise Bail('assert with a message')
@@ -1194,7 +1220,7 @@ class Writer:
                 s.V, s.S, s.G, s.decl, s.classes, s.incl, s.E8, s.names, s.fixed = {}, {}, {}, {}, {}, set(), False, {}, {}
         raise Bail('members overlap')
     def write_(s):
-        s.boxes = {}; s.boxin = {}; s.thrown = {}; s.thrownby = {}; s.E16 = False; s.bitset = set(); s.rename = {}; s.uses = {}; s.touched = set(); s.arrt = {}; s.inner = {}; s.usesassert = False; s.msgs = {}; s.imps = {}
+        s.boxes = {}; s.boxin = {}; s.withs = set(); s.thrown = {}; s.thrownby = {}; s.E16 = False; s.bitset = set(); s.rename = {}; s.uses = {}; s.touched = set(); s.arrt = {}; s.inner = {}; s.usesassert = False; s.msgs = {}; s.imps = {}
         nP = max(list(s.rd.params) + [k[1] for k in map(lambda o: s.var(o)[0], [o for o in s.rd.slots if o >= s.rd.pb])] + [-1]) + 1; s.nP = nP
         for q in range(nP):
             if q in s.rd.params: e = s.ev(('p', q), s.rd.params[q][0]); e.f += s.rd.params[q][1]
@@ -1290,6 +1316,10 @@ class Writer:
         for h in sorted(s.incl): T.append('#include "%s"' % h if h.endswith('.h') else '#include <%s>' % h)
         T.append('')
         if s.argsite: T += ['bool %s(D2AssertSite*, const unsigned __int64&, const unsigned __int64&);   // 0x%016X' % (s.argsite[0], s.argsite[1] + s.B), '// iblis: differs the two values handed on are sizes here', '#define D2_ASSERT_ARGS(expr, text, message, report, ...) \\', '    ((void)((expr) || ([&](...) -> bool { \\', '        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \\', '        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))', '']
+        for kd in sorted(s.withs):
+            t, y, z, w = ('VerifySite', 'Verification Failed', '2', '(D2AssertSite*)&site') if kd == 'BC_VERIFY: ' else ('D2AssertSite', 'Assertion Failed', 'true', '&site')
+            if t == 'VerifySite' and not s.verify and 'BC_VERIFY: ' not in s.values: T.append('struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };')
+            T += ['// A check whose report gets a message and the variables it speaks of.', ] + [l for a, b, o in (('', '((void)(', ')'), ('_VALUE', '(', '')) for l in ('#define %s%s_WITH(expr, text, message, report, ...) \\' % (kd[:-2], a), '    %s(expr) || ([&](...) -> bool { \\' % b, '        static %s site = { __FILE__, __LINE__, message, "%s", "%s" text, %s }; \\' % (t, y, kd, z), '        return report(%s, __VA_ARGS__); }() && (__debugbreak(), 0)))%s' % (w, o), '')]
         if s.capture: T += ['#define D2_CAPTURE(...) __VA_ARGS__', '#define D2_ASSERT_CAPTURE(capture, expr, text, message, report, ...) \\', '    ((void)((expr) || ([D2_CAPTURE capture](...) -> bool { \\', '        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \\', '        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))', '']
         for kd in sorted(s.values):
             if kd == 'BC_VERIFY: ' and not s.verify: T.append('struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };')
@@ -1358,6 +1388,7 @@ class Writer:
             if e.arr == 0 and '(*)' in (e.type() or ''): T.append('extern %s;   // 0x%016X' % (e.type().replace('(*)', '(*%s)' % n, 1), a + s.B)); continue
             T.append(('extern char %s[];   // 0x%016X' if e.arr else 'extern ' + (e.type() or 'int') + ' %s;   // 0x%016X') % (n, a + s.B))
             if e.diff: T.append('// iblis: differs only its bytes are used here')
+        T += ['struct Size%d { char a[%d]; };' % (z, z) for z in sorted(s.sized)]
         classes = {}
         for a, d in sorted(s.decl.items()):
             if a == s.rd.rva or d['name'] in s.msgs or d.get('skip') and (d.get('mem') or not d.get('used')): continue
