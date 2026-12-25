@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141701510",
+ "target": "RemoveWeakInstance",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141701510"
+ ],
+ "imports": {},
+ "source_sha256": "f8e0f76f0b13499521e9c09d4dd1be552de8e68ce8209b6322831e18ba72c40d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:24:23",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
