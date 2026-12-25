@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144CDA810",
+ "target": "bgs::protocol::presence::v1::BatchSubscribeRequest::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000143BFDBD0",
+  "0x0000000144CDA810",
+  "0x0000000144CE27E0",
+  "0x0000000144CE3430"
+ ],
+ "imports": {},
+ "source_sha256": "8445f20d8ec334e55b8daeeb3551aaf7e30401616a6c8f950a7105502f195854",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:40:28",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::VEntityId::?$RepeatedPtrField::Clear+0xf: Clear is marked 0x143bcd5e0 but the original uses 0x144c81ba0",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14119BFE0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::VEntityId::?$RepeatedPtrField::Clear+0xf: Clear is marked 0x143bcd5e0 but the original uses 0x144c81ba0"
+  }
+ ]
+}
