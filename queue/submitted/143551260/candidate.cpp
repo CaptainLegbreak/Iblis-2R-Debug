@@ -3,7 +3,6 @@
 enum class E8 : unsigned char {};
 struct Object_143563520;
 struct Object_143563520_1;
-enum tactResult : unsigned char;
 struct Object_143551260;
 struct Object_143551260_1;
 struct Object_143551260_2;
@@ -36,7 +35,7 @@ struct Object_143551260_3
     long long _unk0x00[5];
 };
 
-char const* tactResultString(tactResult);   // 0x0000000143533950
+void* tactResultString(unsigned char);   // 0x0000000143533950
 void* sub_000000014354D430(void*, void*);   // 0x000000014354D430
 void sub_0000000143551BB0(void*, void*, void*, unsigned int, int, unsigned char, int, unsigned char, void*);   // 0x0000000143551BB0
 unsigned char sub_0000000143563520(Object_143563520_1**, Object_143563520*, void*, unsigned char);   // 0x0000000143563520
@@ -51,7 +50,7 @@ void sub_0000000143551260(Object_143551260* pArg1, void* pArg2, void* pArg3, uns
     {
         if (true)
         {
-            LogWrite("tact", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\async_state\\async_file_read_state.cpp", 88, "Unable to lookup file with path %s. Error(%u) : %s", pArg2, (unsigned char)pArg1->nBC, (void*)tactResultString((tactResult)(unsigned char)pArg1->nBC));
+            LogWrite("tact", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\async_state\\async_file_read_state.cpp", 88, "Unable to lookup file with path %s. Error(%u) : %s", pArg2, (unsigned char)pArg1->nBC, tactResultString((unsigned char)pArg1->nBC));
         }
         pArg1->n50 = 1;
         return;
