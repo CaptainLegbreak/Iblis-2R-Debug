@@ -422,7 +422,7 @@ address,name,source,evidence,module,file,note
 0x000000014032EE00,sub_000000014032EE00,placeholder,,,,
 0x0000000140334130,sub_0000000140334130,placeholder,,,,
 0x0000000140334180,sub_0000000140334180,placeholder,,,,
-0x00000001403341C0,sub_00000001403341C0,placeholder,,,,
+0x00000001403341C0,GetGlobalInitParams,blizzard,assert expression,,,GetGlobalInitParams().perftestNoStats || !bcIsStrNullOrEmpty(perftestOut)
 0x00000001403341D0,sub_00000001403341D0,placeholder,,,,
 0x0000000140334810,sub_0000000140334810,placeholder,,,,
 0x00000001403349B0,sub_00000001403349B0,placeholder,,,,
@@ -643,6 +643,7 @@ address,name,source,evidence,module,file,note
 0x0000000140343390,sub_0000000140343390,placeholder,,,,
 0x0000000140343670,sub_0000000140343670,placeholder,,,,
 0x0000000140343810,sub_0000000140343810,placeholder,,,,
+0x0000000140343890,bcAtomicCompareExchangeStrong,blizzard,assert expression,,,"bcAtomicCompareExchangeStrong(m_threadCheck, one, zero, bcMemoryOrder::Relaxed) == true"
 0x0000000140343EF0,sub_0000000140343EF0,placeholder,,,,
 0x0000000140343FA0,sub_0000000140343FA0,placeholder,,,,
 0x0000000140344260,sub_0000000140344260,placeholder,,,,
@@ -1027,7 +1028,7 @@ address,name,source,evidence,module,file,note
 0x0000000140362210,CUNIT_GetPlayerUnit,inferred,release-same-code,D2Client,,
 0x0000000140362290,sub_0000000140362290,placeholder,,D2Client,,
 0x00000001403622E0,sub_00000001403622E0,placeholder,,D2Client,,
-0x0000000140362310,sub_0000000140362310,placeholder,,D2Client,,
+0x0000000140362310,bcIsStrNullOrEmpty,blizzard,assert expression,D2Client,,!bcIsStrNullOrEmpty(filename)
 0x00000001403623A0,sub_00000001403623A0,placeholder,,D2Client,,
 0x0000000140362420,sub_0000000140362420,placeholder,,D2Client,,
 0x0000000140362550,sub_0000000140362550,placeholder,,D2Client,,
@@ -1119,7 +1120,7 @@ address,name,source,evidence,module,file,note
 0x0000000140368E80,sub_0000000140368E80,placeholder,,D2Client,,
 0x0000000140368F60,sub_0000000140368F60,placeholder,,D2Client,,
 0x00000001403690C0,sub_00000001403690C0,placeholder,,D2Client,,
-0x00000001403690F0,sub_00000001403690F0,placeholder,,D2Client,,
+0x00000001403690F0,GameGetFrameCount,blizzard,assert expression,D2Client,,ptRecord->nFrame == (int)GameGetFrameCount()
 0x0000000140369110,sub_0000000140369110,placeholder,,D2Client,,
 0x0000000140369130,sub_0000000140369130,placeholder,,D2Client,,
 0x0000000140369150,sub_0000000140369150,placeholder,,D2Client,,
@@ -1463,7 +1464,7 @@ address,name,source,evidence,module,file,note
 0x000000014038D700,sub_000000014038D700,placeholder,,D2Client,,
 0x000000014038D7B0,sub_000000014038D7B0,placeholder,,D2Client,,
 0x000000014038D9C0,sub_000000014038D9C0,placeholder,,D2Client,,
-0x000000014038E480,sub_000000014038E480,placeholder,,D2Client,,
+0x000000014038E480,DataTablesGetNumLevels,blizzard,assert expression,D2Client,,eLevelId > 0 && eLevelId < DataTablesGetNumLevels(ver)
 0x000000014038E4C0,sub_000000014038E4C0,placeholder,,D2Client,,
 0x000000014038E5C0,sub_000000014038E5C0,placeholder,,D2Client,,probably PATH_GetTargetUnit (paired with the Release build by calls)
 0x000000014038E6C0,sub_000000014038E6C0,placeholder,,D2Client,,
@@ -1471,6 +1472,7 @@ address,name,source,evidence,module,file,note
 0x000000014038E820,sub_000000014038E820,placeholder,,D2Client,,
 0x000000014038E880,sub_000000014038E880,placeholder,,D2Client,,
 0x000000014038F260,sub_000000014038F260,placeholder,,D2Client,,
+0x000000014038F3E0,GameShouldExitGame,blizzard,assert expression,D2Client,,!TradeWaitingForServer() || GameShouldExitGame()
 0x000000014038F3F0,sub_000000014038F3F0,placeholder,,D2Client,,
 0x000000014038F670,sub_000000014038F670,placeholder,,D2Client,,
 0x000000014038F8F0,sub_000000014038F8F0,placeholder,,D2Client,,
@@ -1504,9 +1506,9 @@ address,name,source,evidence,module,file,note
 0x0000000140391480,sub_0000000140391480,placeholder,,D2Client,,
 0x00000001403916E0,sub_00000001403916E0,placeholder,,D2Client,,
 0x0000000140391BE0,sub_0000000140391BE0,placeholder,,D2Client,,
-0x0000000140391D20,sub_0000000140391D20,placeholder,,D2Client,,
-0x0000000140391DF0,sub_0000000140391DF0,placeholder,,D2Client,,
-0x0000000140391EC0,sub_0000000140391EC0,placeholder,,D2Client,,
+0x0000000140391D20,UnitGetGameX,blizzard,assert expression,D2Client,,x == (int)UnitGetGameX(hItem)
+0x0000000140391DF0,UnitGetGameY,blizzard,assert expression,D2Client,,UnitGetGameY(player) == playerLoc.y + 10
+0x0000000140391EC0,UnitIsInTown,blizzard,assert expression,D2Client,,UnitIsInTown(player)
 0x0000000140391F30,sub_0000000140391F30,placeholder,,D2Client,,
 0x0000000140392030,sub_0000000140392030,placeholder,,D2Client,,
 0x0000000140392330,sub_0000000140392330,placeholder,,D2Client,,
@@ -1607,7 +1609,7 @@ address,name,source,evidence,module,file,note
 0x000000014039CD70,sub_000000014039CD70,placeholder,,D2Client,Source/D2Client/Unit/CUnit.cpp,
 0x000000014039CDC0,sub_000000014039CDC0,placeholder,,D2Client,Source/D2Client/Unit/CUnit.cpp,
 0x000000014039CDF0,sub_000000014039CDF0,placeholder,,D2Client,Source/D2Client/Unit/CUnit.cpp,
-0x000000014039CEC0,sub_000000014039CEC0,placeholder,,D2Client,Source/D2Client/Unit/CUnit.cpp,
+0x000000014039CEC0,UnitGetControl,blizzard,assert expression,D2Client,Source/D2Client/Unit/CUnit.cpp,UnitGetControl()
 0x000000014039CF30,sub_000000014039CF30,placeholder,,D2Client,Source/D2Client/Unit/CUnit.cpp,
 0x000000014039CF70,sub_000000014039CF70,placeholder,,D2Client,Source/D2Client/Unit/CUnit.cpp,
 0x000000014039D010,sub_000000014039D010,placeholder,,D2Client,Source/D2Client/Unit/CUnit.cpp,
@@ -1625,7 +1627,7 @@ address,name,source,evidence,module,file,note
 0x000000014039E560,sub_000000014039E560,placeholder,,D2Client,Source/D2Client/Unit/CUnit.cpp,
 0x000000014039E5C0,sub_000000014039E5C0,placeholder,,D2Client,Source/D2Client/Unit/CUnit.cpp,
 0x000000014039E660,sub_000000014039E660,placeholder,,D2Client,Source/D2Client/Unit/CUnit.cpp,
-0x000000014039E720,sub_000000014039E720,placeholder,,D2Client,Source/D2Client/Unit/CUnit.cpp,
+0x000000014039E720,UnitGetCenterRoom,blizzard,assert expression,D2Client,Source/D2Client/Unit/CUnit.cpp,!rooms.IsEmpty() && rooms.Front() == UnitGetCenterRoom()
 0x000000014039E770,sub_000000014039E770,placeholder,,D2Client,Source/D2Client/Unit/CUnit.cpp,
 0x000000014039EB10,sub_000000014039EB10,placeholder,,D2Client,Source/D2Client/Unit/CUnit.cpp,
 0x000000014039EB60,sub_000000014039EB60,placeholder,,D2Client,Source/D2Client/Unit/CUnit.cpp,
@@ -1634,7 +1636,7 @@ address,name,source,evidence,module,file,note
 0x000000014039ECF0,sub_000000014039ECF0,placeholder,,D2Client,Source/D2Client/Unit/CUnit.cpp,
 0x000000014039ED60,sub_000000014039ED60,placeholder,,D2Client,Source/D2Client/Unit/CUnit.cpp,
 0x000000014039EDF0,sub_000000014039EDF0,placeholder,,D2Client,Source/D2Client/Unit/CUnit.cpp,
-0x000000014039EF70,sub_000000014039EF70,placeholder,,D2Client,Source/D2Client/Unit/CUnit.cpp,
+0x000000014039EF70,UnitGetEnemy,blizzard,assert expression,D2Client,Source/D2Client/Unit/CUnit.cpp,UnitGetEnemy(hUnit) == nullptr
 0x000000014039EFD0,sub_000000014039EFD0,placeholder,,D2Client,Source/D2Client/Unit/CUnit.cpp,
 0x000000014039F370,sub_000000014039F370,placeholder,,D2Client,Source/D2Client/Unit/CUnit.cpp,
 0x000000014039F3F0,sub_000000014039F3F0,placeholder,,D2Client,Source/D2Client/Unit/CUnit.cpp,
@@ -1714,7 +1716,7 @@ address,name,source,evidence,module,file,note
 0x00000001403A82B0,sub_00000001403A82B0,placeholder,,D2Client,,
 0x00000001403A83B0,sub_00000001403A83B0,placeholder,,D2Client,,probably UNITS_GetMonStats2TxtRecordFromMonsterId (paired with the Release build by calls)
 0x00000001403A84D0,sub_00000001403A84D0,placeholder,,D2Client,,
-0x00000001403A8560,sub_00000001403A8560,placeholder,,D2Client,,
+0x00000001403A8560,DataTablesGetMonsterCount,blizzard,assert expression,D2Client,,nIdx >= 0 && nIdx < DataTablesGetMonsterCount(ver)
 0x00000001403A85A0,sub_00000001403A85A0,placeholder,,D2Client,,probably DATATBLS_GetMonStatsTxtRecord (paired with the Release build by calls)
 0x00000001403A86A0,sub_00000001403A86A0,placeholder,,D2Client,,
 0x00000001403A8960,sub_00000001403A8960,placeholder,,D2Client,,
@@ -1808,7 +1810,7 @@ address,name,source,evidence,module,file,note
 0x00000001403B6300,sub_00000001403B6300,placeholder,,D2Client,,
 0x00000001403B6930,sub_00000001403B6930,placeholder,,D2Client,,
 0x00000001403B6ED0,sub_00000001403B6ED0,placeholder,,D2Client,,
-0x00000001403B7930,sub_00000001403B7930,placeholder,,D2Client,,
+0x00000001403B7930,SStrLen,blizzard,assert expression,D2Client,,SStrLen((const char*)pdwName1) <= 8
 0x00000001403B7990,sub_00000001403B7990,placeholder,,D2Client,,
 0x00000001403B7C60,sub_00000001403B7C60,placeholder,,D2Client,,
 0x00000001403B7CA0,sub_00000001403B7CA0,placeholder,,D2Client,,
@@ -2425,7 +2427,7 @@ address,name,source,evidence,module,file,note
 0x00000001403F5FD0,sub_00000001403F5FD0,placeholder,,D2Client,Source/D2Client/Game/Record.cpp,
 0x00000001403F60F0,sub_00000001403F60F0,placeholder,,D2Client,Source/D2Client/Game/Record.cpp,
 0x00000001403F64A0,sub_00000001403F64A0,placeholder,,D2Client,,
-0x00000001403F6670,sub_00000001403F6670,placeholder,,D2Client,,
+0x00000001403F6670,OnlineServices::IsFullySignedIn,blizzard,assert expression,D2Client,,OnlineServices::IsFullySignedIn()
 0x00000001403F6720,sub_00000001403F6720,placeholder,,D2Client,,
 0x00000001403F67A0,sub_00000001403F67A0,placeholder,,D2Client,,
 0x00000001403F6860,sub_00000001403F6860,placeholder,,D2Client,,
@@ -2478,7 +2480,7 @@ address,name,source,evidence,module,file,note
 0x00000001404035E0,sub_00000001404035E0,placeholder,,D2Client,,
 0x0000000140403610,sub_0000000140403610,placeholder,,D2Client,,
 0x0000000140403640,sub_0000000140403640,placeholder,,D2Client,,
-0x00000001404037D0,sub_00000001404037D0,placeholder,,D2Client,,
+0x00000001404037D0,UICanShow,blizzard,assert expression,D2Client,,UICanShow(UI::Trade)
 0x0000000140403810,sub_0000000140403810,placeholder,,D2Client,,
 0x0000000140403860,sub_0000000140403860,placeholder,,D2Client,,
 0x00000001404038D0,sub_00000001404038D0,placeholder,,D2Client,,
@@ -2656,7 +2658,7 @@ address,name,source,evidence,module,file,note
 0x000000014041AF30,sub_000000014041AF30,placeholder,,D2Client,Source/D2Client/UI/automap.cpp,
 0x000000014041AFA0,sub_000000014041AFA0,placeholder,,D2Client,Source/D2Client/UI/automap.cpp,
 0x000000014041B020,sub_000000014041B020,placeholder,,D2Client,Source/D2Client/UI/automap.cpp,
-0x000000014041B140,sub_000000014041B140,placeholder,,D2Client,Source/D2Client/UI/automap.cpp,
+0x000000014041B140,bcAbs,blizzard,assert expression,D2Client,Source/D2Client/UI/automap.cpp,bcAbs(offset) < (0.005f * 3.28084f)
 0x000000014041B160,sub_000000014041B160,placeholder,,D2Client,Source/D2Client/UI/automap.cpp,
 0x000000014041B320,sub_000000014041B320,placeholder,,D2Client,Source/D2Client/UI/automap.cpp,
 0x000000014041B350,sub_000000014041B350,placeholder,,D2Client,Source/D2Client/UI/automap.cpp,
@@ -2693,6 +2695,7 @@ address,name,source,evidence,module,file,note
 0x000000014041D4E0,sub_000000014041D4E0,placeholder,,D2Client,Source/D2Client/UI/automap.cpp,
 0x000000014041D550,sub_000000014041D550,placeholder,,D2Client,Source/D2Client/UI/automap.cpp,
 0x000000014041D660,sub_000000014041D660,placeholder,,D2Client,Source/D2Client/UI/automap.cpp,
+0x000000014041D760,AutoMapAddTown,blizzard,its own message,D2Client,Source/D2Client/UI/automap.cpp,AutoMapAddTown() - Why are you calling this function here???
 0x000000014041D8A0,sub_000000014041D8A0,placeholder,,D2Client,Source/D2Client/UI/automap.cpp,
 0x000000014041D970,sub_000000014041D970,placeholder,,D2Client,Source/D2Client/UI/automap.cpp,
 0x000000014041DA20,sub_000000014041DA20,placeholder,,D2Client,Source/D2Client/UI/automap.cpp,
@@ -2708,7 +2711,7 @@ address,name,source,evidence,module,file,note
 0x000000014041E610,sub_000000014041E610,placeholder,,D2Client,,
 0x000000014041E630,sub_000000014041E630,placeholder,,D2Client,,
 0x000000014041E750,sub_000000014041E750,placeholder,,D2Client,,
-0x000000014041E790,sub_000000014041E790,placeholder,,D2Client,,
+0x000000014041E790,MonsterClassTestFlag,blizzard,assert expression,D2Client,,"MonsterClassTestFlag(UnitGetGameVersion(unit), UnitGetClassEx(unit, ""D:\\jenkins\\workspace\\diablo"
 0x000000014041E940,sub_000000014041E940,placeholder,,D2Client,,
 0x000000014041EA30,sub_000000014041EA30,placeholder,,D2Client,,
 0x000000014041ED70,sub_000000014041ED70,placeholder,,D2Client,,
@@ -2810,7 +2813,7 @@ address,name,source,evidence,module,file,note
 0x000000014042C950,sub_000000014042C950,placeholder,,D2Client,,
 0x000000014042CA60,sub_000000014042CA60,placeholder,,D2Client,,
 0x000000014042CB30,sub_000000014042CB30,placeholder,,D2Client,,
-0x000000014042CC00,sub_000000014042CC00,placeholder,,D2Client,,
+0x000000014042CC00,Settings::BlendedShadows,blizzard,assert expression,D2Client,,Settings::BlendedShadows().Get() == 0
 0x000000014042CC90,sub_000000014042CC90,placeholder,,D2Client,,
 0x000000014042CD70,sub_000000014042CD70,placeholder,,D2Client,,
 0x000000014042CE30,sub_000000014042CE30,placeholder,,D2Client,,
@@ -2893,7 +2896,7 @@ address,name,source,evidence,module,file,note
 0x00000001404511B0,sub_00000001404511B0,placeholder,,D2Client,,
 0x0000000140451200,sub_0000000140451200,placeholder,,D2Client,,
 0x00000001404512F0,sub_00000001404512F0,placeholder,,D2Client,,
-0x00000001404513C0,sub_00000001404513C0,placeholder,,D2Client,,
+0x00000001404513C0,Settings::AutomapFadeAllOpacity,blizzard,assert expression,D2Client,,Settings::AutomapFadeAllOpacity().Get() == 0
 0x00000001404514C0,sub_00000001404514C0,placeholder,,D2Client,,
 0x0000000140451700,sub_0000000140451700,placeholder,,D2Client,,
 0x00000001404518A0,sub_00000001404518A0,placeholder,,D2Client,,
@@ -3164,7 +3167,7 @@ address,name,source,evidence,module,file,note
 0x0000000140485AA0,sub_0000000140485AA0,placeholder,,D2Client,,
 0x0000000140485B90,sub_0000000140485B90,placeholder,,D2Client,,
 0x0000000140485BF0,sub_0000000140485BF0,placeholder,,D2Client,,
-0x0000000140485DE0,sub_0000000140485DE0,placeholder,,D2Client,,
+0x0000000140485DE0,sPlayerLoad,blizzard,its own message,D2Client,,sPlayerLoad: Invalid game version setting
 0x0000000140485EB0,sub_0000000140485EB0,placeholder,,D2Client,,
 0x00000001404861C0,sub_00000001404861C0,placeholder,,D2Client,,
 0x00000001404863D0,sub_00000001404863D0,placeholder,,D2Client,,
@@ -3181,7 +3184,7 @@ address,name,source,evidence,module,file,note
 0x00000001404871B0,sub_00000001404871B0,placeholder,,D2Client,,
 0x0000000140487340,sub_0000000140487340,placeholder,,D2Client,,
 0x00000001404873C0,sub_00000001404873C0,placeholder,,D2Client,,probably INV_UpdateAuxBattleNetAddress (paired with the Release build by calls)
-0x0000000140487600,sub_0000000140487600,placeholder,,D2Client,Source/D2Client/Core/Video.cpp,
+0x0000000140487600,ProgressionVideoHelperWidget::OnMessage,blizzard,its own message,D2Client,Source/D2Client/Core/Video.cpp,ProgressionVideoHelperWidget::OnMessage: Handling PlayVideo message for '%s'
 0x0000000140487BC0,sub_0000000140487BC0,placeholder,,D2Client,Source/D2Client/Core/Video.cpp,
 0x0000000140487CB0,sub_0000000140487CB0,placeholder,,D2Client,Source/D2Client/Core/Video.cpp,
 0x0000000140488450,sub_0000000140488450,placeholder,,D2Client,Source/D2Client/Core/Video.cpp,
@@ -3444,7 +3447,7 @@ address,name,source,evidence,module,file,note
 0x00000001404AA200,sub_00000001404AA200,placeholder,,D2Client,Source/D2Client/Unit/Player.cpp,
 0x00000001404AA260,sub_00000001404AA260,placeholder,,D2Client,Source/D2Client/Unit/Player.cpp,
 0x00000001404AA320,sub_00000001404AA320,placeholder,,D2Client,Source/D2Client/Unit/Player.cpp,
-0x00000001404AA3B0,sub_00000001404AA3B0,placeholder,,D2Client,Source/D2Client/Unit/Player.cpp,
+0x00000001404AA3B0,bcMax,blizzard,assert expression,D2Client,Source/D2Client/Unit/Player.cpp,"bcMax(2, m_capacity + (m_capacity >> 1)) > m_capacity"
 0x00000001404AA420,sub_00000001404AA420,placeholder,,D2Client,Source/D2Client/Unit/Player.cpp,
 0x00000001404AA7B0,sub_00000001404AA7B0,placeholder,,D2Client,Source/D2Client/Unit/Player.cpp,
 0x00000001404AA9C0,sub_00000001404AA9C0,placeholder,,D2Client,Source/D2Client/Unit/Player.cpp,
@@ -3822,10 +3825,10 @@ address,name,source,evidence,module,file,note
 0x00000001404D3F90,sub_00000001404D3F90,placeholder,,D2Client,Source/D2Client/UI/spellsel.cpp,
 0x00000001404D43A0,sub_00000001404D43A0,placeholder,,D2Client,,
 0x00000001404D47E0,sub_00000001404D47E0,placeholder,,D2Client,,
-0x00000001404D4850,sub_00000001404D4850,placeholder,,D2Client,,
+0x00000001404D4850,DataTablesGetNumSkills,blizzard,assert expression,D2Client,,nSkill > 0 && nSkill < DataTablesGetNumSkills(ver)
 0x00000001404D48B0,sub_00000001404D48B0,placeholder,,D2Client,,
 0x00000001404D4D70,sub_00000001404D4D70,placeholder,,D2Client,,
-0x00000001404D4F60,sub_00000001404D4F60,placeholder,,D2Client,,
+0x00000001404D4F60,CmdTblGetCmd,blizzard,assert expression,D2Client,,"CmdTblGetCmd(CMD_MESSAGELOG, CmdType::Primary) == 78"
 0x00000001404D5070,sub_00000001404D5070,placeholder,,D2Client,,
 0x00000001404D5100,sub_00000001404D5100,placeholder,,D2Client,,
 0x00000001404D5150,sub_00000001404D5150,placeholder,,D2Client,,
@@ -4036,7 +4039,7 @@ address,name,source,evidence,module,file,note
 0x00000001404E9610,sub_00000001404E9610,placeholder,,D2Client,,
 0x00000001404E9640,sub_00000001404E9640,placeholder,,D2Client,,
 0x00000001404E9690,sub_00000001404E9690,placeholder,,D2Client,,
-0x00000001404E9950,sub_00000001404E9950,placeholder,,D2Client,,
+0x00000001404E9950,DataTablesGetDrlgPresets,blizzard,assert expression,D2Client,,ePreset < DataTablesGetDrlgPresets(m_Ver)
 0x00000001404E9A30,DrawUpdateFPS,blizzard,blizzard-profiler,D2Client,,"void DrawUpdateFPS(void), line 154"
 0x00000001404EA340,sub_00000001404EA340,placeholder,,D2Client,,
 0x00000001404EA3D0,sub_00000001404EA3D0,placeholder,,D2Client,,
@@ -4179,7 +4182,7 @@ address,name,source,evidence,module,file,note
 0x00000001404F8F90,sub_00000001404F8F90,placeholder,,D2Client,Source/D2Client/Game/SCmd.cpp,
 0x00000001404F8FF0,sub_00000001404F8FF0,placeholder,,D2Client,Source/D2Client/Game/SCmd.cpp,
 0x00000001404F9060,sub_00000001404F9060,placeholder,,D2Client,Source/D2Client/Game/SCmd.cpp,
-0x00000001404F90E0,sub_00000001404F90E0,placeholder,,D2Client,Source/D2Client/Game/SCmd.cpp,
+0x00000001404F90E0,sSCmd_VideoPlay,blizzard,its own message,D2Client,Source/D2Client/Game/SCmd.cpp,sSCmd_VideoPlay: Received server message to play video '%s'
 0x00000001404F9150,sub_00000001404F9150,placeholder,,D2Client,Source/D2Client/Game/SCmd.cpp,
 0x00000001404F91A0,sub_00000001404F91A0,placeholder,,D2Client,Source/D2Client/Game/SCmd.cpp,
 0x00000001404F9220,sub_00000001404F9220,placeholder,,D2Client,Source/D2Client/Game/SCmd.cpp,
@@ -4282,18 +4285,17 @@ address,name,source,evidence,module,file,note
 0x0000000140505840,sub_0000000140505840,placeholder,,D2Client,Source/D2Client/Game/SCmd.cpp,
 0x00000001405058D0,sub_00000001405058D0,placeholder,,D2Client,Source/D2Client/Game/SCmd.cpp,
 0x0000000140505B70,sub_0000000140505B70,placeholder,,D2Client,Source/D2Client/Game/SCmd.cpp,
-0x0000000140505EF0,sub_0000000140505EF0,placeholder,,D2Client,Source/D2Client/Game/SCmd.cpp,
+0x0000000140505EF0,sPlayerSave,blizzard,its own message,D2Client,Source/D2Client/Game/SCmd.cpp,sPlayerSave: Invalid game version setting
 0x0000000140506140,sub_0000000140506140,placeholder,,D2Client,Source/D2Client/Game/SCmd.cpp,
 0x00000001405062C0,sub_00000001405062C0,placeholder,,D2Client,Source/D2Client/Game/SCmd.cpp,
 0x0000000140506450,sub_0000000140506450,placeholder,,D2Client,Source/D2Client/Game/SCmd.cpp,
 0x0000000140506970,sub_0000000140506970,placeholder,,D2Client,,
 0x0000000140506B70,sub_0000000140506B70,placeholder,,D2Client,,
 0x0000000140506C50,sub_0000000140506C50,placeholder,,D2Client,,
-0x0000000140506D40,sub_0000000140506D40,placeholder,,D2Client,,
+0x0000000140506D40,DataTablesGetNumOverlays,blizzard,assert expression,D2Client,,nOverlay >= 0 && nOverlay < DataTablesGetNumOverlays(ver)
 0x0000000140506D80,sub_0000000140506D80,placeholder,,D2Client,,
 0x0000000140506FA0,sub_0000000140506FA0,placeholder,,D2Client,,
 0x0000000140506FF0,sub_0000000140506FF0,placeholder,,D2Client,,
-0x0000000140507130,sub_0000000140507130,placeholder,,D2Client,,
 0x00000001405073C0,sub_00000001405073C0,placeholder,,D2Client,,
 0x00000001405074A0,sub_00000001405074A0,placeholder,,D2Client,,
 0x0000000140507600,sub_0000000140507600,placeholder,,D2Client,,
@@ -4377,7 +4379,7 @@ address,name,source,evidence,module,file,note
 0x000000014050DB70,sub_000000014050DB70,placeholder,,D2Client,Source/D2Client/Game/Roster.cpp,
 0x000000014050DCD0,sub_000000014050DCD0,placeholder,,D2Client,Source/D2Client/Game/Roster.cpp,
 0x000000014050DE40,sub_000000014050DE40,placeholder,,D2Client,Source/D2Client/Game/Roster.cpp,
-0x000000014050DE90,sub_000000014050DE90,placeholder,,D2Client,Source/D2Client/Game/Roster.cpp,
+0x000000014050DE90,RosterLinkTownPortal,blizzard,its own message,D2Client,Source/D2Client/Game/Roster.cpp,RosterLinkTownPortal - Arrived before we have a roster entry
 0x000000014050DFD0,sub_000000014050DFD0,placeholder,,D2Client,Source/D2Client/Game/Roster.cpp,
 0x000000014050E060,sub_000000014050E060,placeholder,,D2Client,Source/D2Client/Game/Roster.cpp,
 0x000000014050E0D0,sub_000000014050E0D0,placeholder,,D2Client,Source/D2Client/Game/Roster.cpp,
@@ -4415,10 +4417,10 @@ address,name,source,evidence,module,file,note
 0x0000000140510D90,sub_0000000140510D90,placeholder,,D2Client,Source/D2Client/Game/RosterPets.cpp,
 0x0000000140510ED0,sub_0000000140510ED0,placeholder,,D2Client,Source/D2Client/Game/RosterPets.cpp,
 0x0000000140510F10,sub_0000000140510F10,placeholder,,D2Client,Source/D2Client/Game/RosterPets.cpp,
-0x0000000140510FF0,sub_0000000140510FF0,placeholder,,D2Client,Source/D2Client/Game/RosterPets.cpp,
-0x0000000140511120,sub_0000000140511120,placeholder,,D2Client,Source/D2Client/Game/RosterPets.cpp,
+0x0000000140510FF0,RosterPetsCountOfType,blizzard,assert expression,D2Client,Source/D2Client/Game/RosterPets.cpp,"RosterPetsCountOfType(player, EPETTYPE_DEMON, false) == 1"
+0x0000000140511120,RosterPetsCountOfMonsterClass,blizzard,assert expression,D2Client,Source/D2Client/Game/RosterPets.cpp,"RosterPetsCountOfMonsterClass(player, MONSTERCLASS_HYDRA3) == 1"
 0x00000001405111B0,sub_00000001405111B0,placeholder,,D2Client,Source/D2Client/Game/RosterPets.cpp,
-0x0000000140511260,sub_0000000140511260,placeholder,,D2Client,Source/D2Client/Game/RosterPets.cpp,
+0x0000000140511260,RosterPetsHasPets,blizzard,assert expression,D2Client,Source/D2Client/Game/RosterPets.cpp,RosterPetsHasPets(player)
 0x00000001405112D0,sub_00000001405112D0,placeholder,,D2Client,Source/D2Client/Game/RosterPets.cpp,
 0x0000000140511370,sub_0000000140511370,placeholder,,D2Client,Source/D2Client/Game/RosterPets.cpp,
 0x00000001405113C0,sub_00000001405113C0,placeholder,,D2Client,Source/D2Client/Game/RosterPets.cpp,
@@ -4595,7 +4597,7 @@ address,name,source,evidence,module,file,note
 0x0000000140525E20,sub_0000000140525E20,placeholder,,D2Client,Source/D2Client/Game/ControllerManager.cpp,
 0x0000000140525EB0,sub_0000000140525EB0,placeholder,,D2Client,Source/D2Client/Game/ControllerManager.cpp,
 0x0000000140525F40,sub_0000000140525F40,placeholder,,D2Client,Source/D2Client/Game/ControllerManager.cpp,
-0x0000000140525FD0,sub_0000000140525FD0,placeholder,,D2Client,Source/D2Client/Game/ControllerManager.cpp,
+0x0000000140525FD0,GuessGameVersion,blizzard,assert expression,D2Client,Source/D2Client/Game/ControllerManager.cpp,(skillType >= 0 && skillType < DataTablesGetNumSkills(GuessGameVersion()))
 0x0000000140526040,sub_0000000140526040,placeholder,,D2Client,Source/D2Client/Game/ControllerManager.cpp,
 0x0000000140526090,sub_0000000140526090,placeholder,,D2Client,Source/D2Client/Game/ControllerManager.cpp,
 0x0000000140526240,sub_0000000140526240,placeholder,,D2Client,Source/D2Client/Game/ControllerManager.cpp,
@@ -4749,7 +4751,7 @@ address,name,source,evidence,module,file,note
 0x00000001405370F0,sub_00000001405370F0,placeholder,,D2Client,Source/D2Client/Engine/Cursor.cpp,
 0x0000000140537150,sub_0000000140537150,placeholder,,D2Client,Source/D2Client/Engine/Cursor.cpp,
 0x00000001405371B0,sub_00000001405371B0,placeholder,,D2Client,Source/D2Client/Engine/Cursor.cpp,
-0x00000001405371D0,sub_00000001405371D0,placeholder,,D2Client,Source/D2Client/Engine/Cursor.cpp,
+0x00000001405371D0,StateIsAnimated,blizzard,assert expression,D2Client,Source/D2Client/Engine/Cursor.cpp,StateIsAnimated(GetStateInfo(state))
 0x0000000140537210,sub_0000000140537210,placeholder,,D2Client,Source/D2Client/Engine/Cursor.cpp,
 0x0000000140537250,sub_0000000140537250,placeholder,,D2Client,Source/D2Client/Engine/Cursor.cpp,
 0x00000001405372C0,sub_00000001405372C0,placeholder,,D2Client,Source/D2Client/Engine/Cursor.cpp,
@@ -4861,7 +4863,6 @@ address,name,source,evidence,module,file,note
 0x0000000140546F20,sub_0000000140546F20,placeholder,,D2Client,Source/D2Client/Engine/Gfx.cpp,
 0x0000000140546FA0,sub_0000000140546FA0,placeholder,,D2Client,Source/D2Client/Engine/Gfx.cpp,
 0x00000001405471F0,sub_00000001405471F0,placeholder,,D2Client,Source/D2Client/Engine/Gfx.cpp,
-0x00000001405473D0,sub_00000001405473D0,placeholder,,D2Client,Source/D2Client/Engine/Gfx.cpp,
 0x0000000140547470,sub_0000000140547470,placeholder,,D2Client,Source/D2Client/Engine/Gfx.cpp,
 0x00000001405474D0,sub_00000001405474D0,placeholder,,D2Client,Source/D2Client/Engine/Gfx.cpp,
 0x0000000140547540,sub_0000000140547540,placeholder,,D2Client,Source/D2Client/Engine/Gfx.cpp,
@@ -4926,7 +4927,7 @@ address,name,source,evidence,module,file,note
 0x000000014054C740,sub_000000014054C740,placeholder,,D2Client,,
 0x000000014054C850,sub_000000014054C850,placeholder,,D2Client,,
 0x000000014054C890,sub_000000014054C890,placeholder,,D2Client,,
-0x000000014054CA80,sub_000000014054CA80,placeholder,,D2Client,Source/D2Client/UI/Widgets/InventoryItemManager.cpp,
+0x000000014054CA80,InventoryItemManager::GetItemInCursor,blizzard,assert expression,D2Client,Source/D2Client/UI/Widgets/InventoryItemManager.cpp,!InventoryItemManager::GetItemInCursor() || ImbueItemsPanel::GetImbueItem()
 0x000000014054CAE0,sub_000000014054CAE0,placeholder,,D2Client,Source/D2Client/UI/Widgets/InventoryItemManager.cpp,
 0x000000014054CB00,sub_000000014054CB00,placeholder,,D2Client,Source/D2Client/UI/Widgets/InventoryItemManager.cpp,
 0x000000014054D150,sub_000000014054D150,placeholder,,D2Client,Source/D2Client/UI/Widgets/InventoryItemManager.cpp,
@@ -5181,7 +5182,7 @@ address,name,source,evidence,module,file,note
 0x0000000140573970,sub_0000000140573970,placeholder,,D2Client,,
 0x0000000140573C30,sub_0000000140573C30,placeholder,,D2Client,,
 0x0000000140573D40,sub_0000000140573D40,placeholder,,D2Client,,
-0x0000000140573F50,sub_0000000140573F50,placeholder,,D2Client,,
+0x0000000140573F50,DataTablesGetNumStates,blizzard,assert expression,D2Client,,nState >= 0 && nStat < DataTablesGetNumStates(ver)
 0x0000000140574440,sub_0000000140574440,placeholder,,D2Client,,
 0x0000000140574BA0,sub_0000000140574BA0,placeholder,,D2Client,,
 0x0000000140574E70,sub_0000000140574E70,placeholder,,D2Client,,
@@ -5273,7 +5274,7 @@ address,name,source,evidence,module,file,note
 0x000000014057FD60,sub_000000014057FD60,placeholder,,D2Client,,
 0x000000014057FD80,sub_000000014057FD80,placeholder,,D2Client,,
 0x000000014057FE60,sub_000000014057FE60,placeholder,,D2Client,,
-0x000000014057FF70,sub_000000014057FF70,placeholder,,D2Client,,
+0x000000014057FF70,Settings::MasterVolume,blizzard,assert expression,D2Client,,Settings::MasterVolume().Get() > 0
 0x0000000140580220,sub_0000000140580220,placeholder,,D2Client,,
 0x0000000140580310,sub_0000000140580310,placeholder,,D2Client,,
 0x0000000140580490,sub_0000000140580490,placeholder,,D2Client,,
@@ -5385,7 +5386,7 @@ address,name,source,evidence,module,file,note
 0x000000014059D2F0,sub_000000014059D2F0,placeholder,,D2Client,,
 0x000000014059D430,sub_000000014059D430,placeholder,,D2Client,,
 0x000000014059D650,sub_000000014059D650,placeholder,,D2Client,,
-0x000000014059D690,sub_000000014059D690,placeholder,,D2Client,,
+0x000000014059D690,ProcessBVTCore::GetItemClassFromCode,blizzard,assert expression,D2Client,,item->nClass == ProcessBVTCore::GetItemClassFromCode(MAKECODE('tsc '))
 0x00000001405A6450,sub_00000001405A6450,placeholder,,D2Client,,
 0x00000001405B5AC0,sub_00000001405B5AC0,placeholder,,D2Client,,
 0x00000001405B5B10,sub_00000001405B5B10,placeholder,,D2Client,,
@@ -6079,7 +6080,7 @@ address,name,source,evidence,module,file,note
 0x0000000140638A30,sub_0000000140638A30,placeholder,,D2Client,Source/D2Client/Unit/Missile.cpp,
 0x00000001406393D0,sub_00000001406393D0,placeholder,,D2Client,Source/D2Client/Unit/Missile.cpp,
 0x0000000140639AB0,sub_0000000140639AB0,placeholder,,D2Client,,
-0x0000000140639C30,sub_0000000140639C30,placeholder,,D2Client,,
+0x0000000140639C30,DataTablesGetNumMissileStats,blizzard,assert expression,D2Client,,nMissile < DataTablesGetNumMissileStats(ver)
 0x000000014063A140,sub_000000014063A140,placeholder,,D2Client,,
 0x000000014063A2C0,sub_000000014063A2C0,placeholder,,D2Client,,
 0x000000014063A470,sub_000000014063A470,placeholder,,D2Client,,
@@ -6165,7 +6166,7 @@ address,name,source,evidence,module,file,note
 0x00000001406458A0,sub_00000001406458A0,placeholder,,D2Client,Source/D2Client/UI/LootFilter.cpp,
 0x0000000140645A30,sub_0000000140645A30,placeholder,,D2Client,Source/D2Client/UI/LootFilter.cpp,
 0x0000000140646020,sub_0000000140646020,placeholder,,D2Client,,
-0x00000001406460D0,sub_00000001406460D0,placeholder,,D2Client,,
+0x00000001406460D0,DataTablesGetNumItemUICategories,blizzard,assert expression,D2Client,,static_cast<uint8>(uiCat) < DataTablesGetNumItemUICategories(UnitGetGameVersion(lfItemData.hItem))
 0x0000000140646130,sub_0000000140646130,placeholder,,D2Client,,
 0x0000000140646180,sub_0000000140646180,placeholder,,D2Client,,
 0x00000001406461D0,sub_00000001406461D0,placeholder,,D2Client,,
@@ -6236,7 +6237,7 @@ address,name,source,evidence,module,file,note
 0x0000000140651380,sub_0000000140651380,placeholder,,D2Client,Source/D2Client/Unit/Item.cpp,
 0x0000000140651450,sub_0000000140651450,placeholder,,D2Client,Source/D2Client/Unit/Item.cpp,
 0x0000000140651570,sub_0000000140651570,placeholder,,D2Client,Source/D2Client/Unit/Item.cpp,probably ITEM_CreateWorldItem (paired with the Release build by calls)
-0x00000001406516E0,sub_00000001406516E0,placeholder,,D2Client,Source/D2Client/Unit/Item.cpp,
+0x00000001406516E0,sUnitItemAddNewUnitEx,blizzard,assert expression,D2Client,Source/D2Client/Unit/Item.cpp,"hNewItem = sUnitItemAddNewUnitEx(ver, ptCmd, &tInfo, 0, 0, FALSE, createAsClientUnitForTrade)"
 0x00000001406518C0,sub_00000001406518C0,placeholder,,D2Client,Source/D2Client/Unit/Item.cpp,
 0x00000001406519D0,sub_00000001406519D0,placeholder,,D2Client,Source/D2Client/Unit/Item.cpp,
 0x0000000140651B00,sub_0000000140651B00,placeholder,,D2Client,Source/D2Client/Unit/Item.cpp,
@@ -6566,7 +6567,7 @@ address,name,source,evidence,module,file,note
 0x00000001406800A0,sub_00000001406800A0,placeholder,,D2Client,,
 0x0000000140680100,sub_0000000140680100,placeholder,,D2Client,,
 0x0000000140680160,sub_0000000140680160,placeholder,,D2Client,,probably DATATBLS_GetItemTypesTxtRecord (paired with the Release build by calls)
-0x0000000140680250,sub_0000000140680250,placeholder,,D2Client,,
+0x0000000140680250,DataTablesGetNumPlayerClass,blizzard,assert expression,D2Client,,nClass >= 0 && nClass < DataTablesGetNumPlayerClass(ver)
 0x00000001406803E0,sub_00000001406803E0,placeholder,,D2Client,,
 0x0000000140680600,sub_0000000140680600,placeholder,,D2Client,,
 0x0000000140680A10,sub_0000000140680A10,placeholder,,D2Client,,
@@ -6733,12 +6734,12 @@ address,name,source,evidence,module,file,note
 0x0000000140695BD0,sub_0000000140695BD0,placeholder,,D2Client,,
 0x0000000140696230,sub_0000000140696230,placeholder,,D2Client,,
 0x0000000140696260,sub_0000000140696260,placeholder,,D2Client,,
-0x00000001406962B0,sub_00000001406962B0,placeholder,,D2Client,,
+0x00000001406962B0,DataTablesGetNumMonUniqueMods,blizzard,assert expression,D2Client,,nMonMod >= 0 || nMonMod < DataTablesGetNumMonUniqueMods(ptGame->gameVersion)
 0x00000001406972D0,sub_00000001406972D0,placeholder,,D2Client,,
 0x00000001406975D0,sub_00000001406975D0,placeholder,,D2Client,,
 0x0000000140697FE0,sub_0000000140697FE0,placeholder,,D2Client,,
 0x0000000140698250,sub_0000000140698250,placeholder,,D2Client,,
-0x0000000140698380,sub_0000000140698380,placeholder,,D2Client,,
+0x0000000140698380,ImbueItemsPanel::GetImbueItem,blizzard,assert expression,D2Client,,!InventoryItemManager::GetItemInCursor() || ImbueItemsPanel::GetImbueItem()
 0x00000001406983C0,sub_00000001406983C0,placeholder,,D2Client,Source/D2Client/UI/Widgets/ImbueItemsPanel.cpp,probably USEITEM_ClickMsg (paired with the Release build by calls)
 0x00000001406984E0,sub_00000001406984E0,placeholder,,D2Client,Source/D2Client/UI/Widgets/ImbueItemsPanel.cpp,
 0x00000001406985D0,sub_00000001406985D0,placeholder,,D2Client,Source/D2Client/UI/Widgets/ImbueItemsPanel.cpp,
@@ -6780,7 +6781,7 @@ address,name,source,evidence,module,file,note
 0x000000014069E100,sub_000000014069E100,placeholder,,D2Client,,
 0x000000014069E1C0,sub_000000014069E1C0,placeholder,,D2Client,,
 0x000000014069E280,sub_000000014069E280,placeholder,,D2Client,,
-0x000000014069E2F0,sub_000000014069E2F0,placeholder,,D2Client,,
+0x000000014069E2F0,DataTablesGetNumPetTypes,blizzard,assert expression,D2Client,,ePetType < DataTablesGetNumPetTypes(ptGame->gameVersion)
 0x000000014069E330,sub_000000014069E330,placeholder,,D2Client,,
 0x000000014069E350,sub_000000014069E350,placeholder,,D2Client,,
 0x000000014069E380,sub_000000014069E380,placeholder,,D2Client,,
@@ -6859,7 +6860,7 @@ address,name,source,evidence,module,file,note
 0x00000001406A4CF0,sub_00000001406A4CF0,placeholder,,D2Client,Source/D2Client/UI/trade.cpp,
 0x00000001406A4DA0,sub_00000001406A4DA0,placeholder,,D2Client,Source/D2Client/UI/trade.cpp,
 0x00000001406A4E00,sub_00000001406A4E00,placeholder,,D2Client,Source/D2Client/UI/trade.cpp,
-0x00000001406A4EB0,sub_00000001406A4EB0,placeholder,,D2Client,Source/D2Client/UI/trade.cpp,
+0x00000001406A4EB0,TradeWaitingForServer,blizzard,assert expression,D2Client,Source/D2Client/UI/trade.cpp,!TradeWaitingForServer() || GameShouldExitGame()
 0x00000001406A4F20,sub_00000001406A4F20,placeholder,,D2Client,Source/D2Client/UI/trade.cpp,
 0x00000001406A4FE0,sub_00000001406A4FE0,placeholder,,D2Client,Source/D2Client/UI/trade.cpp,
 0x00000001406A50C0,sub_00000001406A50C0,placeholder,,D2Client,Source/D2Client/UI/trade.cpp,
@@ -6877,7 +6878,7 @@ address,name,source,evidence,module,file,note
 0x00000001406A5710,sub_00000001406A5710,placeholder,,D2Client,Source/D2Client/UI/trade.cpp,
 0x00000001406A5770,sub_00000001406A5770,placeholder,,D2Client,Source/D2Client/UI/trade.cpp,
 0x00000001406A5890,sub_00000001406A5890,placeholder,,D2Client,Source/D2Client/UI/trade.cpp,
-0x00000001406A5900,sub_00000001406A5900,placeholder,,D2Client,Source/D2Client/UI/trade.cpp,
+0x00000001406A5900,ClientTradeInsertItem,blizzard,assert expression,D2Client,Source/D2Client/UI/trade.cpp,"ClientTradeInsertItem(player, inventory, item, (*it).tLoc)"
 0x00000001406A5BA0,sub_00000001406A5BA0,placeholder,,D2Client,Source/D2Client/UI/trade.cpp,
 0x00000001406A5C40,sub_00000001406A5C40,placeholder,,D2Client,Source/D2Client/UI/trade.cpp,
 0x00000001406A5C70,sub_00000001406A5C70,placeholder,,D2Client,Source/D2Client/UI/trade.cpp,
@@ -6897,6 +6898,7 @@ address,name,source,evidence,module,file,note
 0x00000001406A7000,sub_00000001406A7000,placeholder,,D2Client,Source/D2Client/UI/trade.cpp,
 0x00000001406A72F0,sub_00000001406A72F0,placeholder,,D2Client,Source/D2Client/UI/trade.cpp,
 0x00000001406A7AD0,sub_00000001406A7AD0,placeholder,,D2Client,Source/D2Client/UI/trade.cpp,
+0x00000001406A7B20,TradeNet::InActiveTrade,blizzard,assert expression,D2Client,Source/D2Client/UI/trade.cpp,TradeNet::InActiveTrade()
 0x00000001406A7B50,sub_00000001406A7B50,placeholder,,D2Client,Source/D2Client/UI/trade.cpp,
 0x00000001406A7BB0,sub_00000001406A7BB0,placeholder,,D2Client,Source/D2Client/UI/trade.cpp,
 0x00000001406A7C10,sub_00000001406A7C10,placeholder,,D2Client,Source/D2Client/UI/trade.cpp,
@@ -7255,10 +7257,10 @@ address,name,source,evidence,module,file,note
 0x00000001406EA5F0,sub_00000001406EA5F0,placeholder,,D2Client,,
 0x00000001406EA6D0,sub_00000001406EA6D0,placeholder,,D2Client,,
 0x00000001406EA7D0,sub_00000001406EA7D0,placeholder,,D2Client,,
-0x00000001406EA8B0,sub_00000001406EA8B0,placeholder,,D2Client,,
-0x00000001406EA8E0,sub_00000001406EA8E0,placeholder,,D2Client,,
+0x00000001406EA8B0,bcGetX,blizzard,assert expression,D2Client,,bcGetX(separation) < 100.0f * bcEpsilon
+0x00000001406EA8E0,bcGetZ,blizzard,assert expression,D2Client,,bcGetZ(lambda) == 0.0f
 0x00000001406EA920,sub_00000001406EA920,placeholder,,D2Client,,
-0x00000001406EA990,sub_00000001406EA990,placeholder,,D2Client,,
+0x00000001406EA990,bcLenSquared3,blizzard,assert expression,D2Client,,"dmGT(bcLenSquared3(edge), dm_vec4_epsilon * dm_vec4_epsilon)"
 0x00000001406EAA40,sub_00000001406EAA40,placeholder,,D2Client,,
 0x00000001406EAAA0,sub_00000001406EAAA0,placeholder,,D2Client,,
 0x00000001406EAD80,sub_00000001406EAD80,placeholder,,D2Client,,
@@ -7402,8 +7404,8 @@ address,name,source,evidence,module,file,note
 0x000000014070A1E0,sub_000000014070A1E0,placeholder,,D2Client,Source/D2Client/Skills/Skills.cpp,
 0x000000014070BF50,sub_000000014070BF50,placeholder,,D2Client,Source/D2Client/Skills/Skills.cpp,
 0x000000014070BFD0,sub_000000014070BFD0,placeholder,,D2Client,Source/D2Client/Skills/Skills.cpp,
-0x000000014070C520,sub_000000014070C520,placeholder,,D2Client,,
-0x000000014070C560,sub_000000014070C560,placeholder,,D2Client,,
+0x000000014070C520,DataTablesGetNumStats,blizzard,assert expression,D2Client,,ptSkill->wPassiveStat[ii] < DataTablesGetNumStats(ver)
+0x000000014070C560,DataTablesGetSkillMax,blizzard,assert expression,D2Client,,"UnitGetType(hUnit) == UNIT_MONSTER || nLevel <= DataTablesGetSkillMax(ver, nSkillId)"
 0x000000014070C680,sub_000000014070C680,placeholder,,D2Client,,
 0x000000014070C7A0,sub_000000014070C7A0,placeholder,,D2Client,Source/D2Client/Unit/PlrSkills.cpp,
 0x000000014070C850,sub_000000014070C850,placeholder,,D2Client,Source/D2Client/Unit/PlrSkills.cpp,
@@ -7961,7 +7963,7 @@ address,name,source,evidence,module,file,note
 0x00000001407567D0,sub_00000001407567D0,placeholder,,D2Client,Source/D2Client/Game/BVT/PlayerSkillsUtility.cpp,
 0x00000001407568D0,sub_00000001407568D0,placeholder,,D2Client,Source/D2Client/Game/BVT/PlayerSkillsUtility.cpp,
 0x0000000140756940,sub_0000000140756940,placeholder,,D2Client,Source/D2Client/Game/BVT/PlayerSkillsUtility.cpp,
-0x0000000140756AA0,sub_0000000140756AA0,placeholder,,D2Client,Source/D2Client/Game/BVT/PlayerSkillsUtility.cpp,
+0x0000000140756AA0,CorrectAmountOfManaUsed,blizzard,assert expression,D2Client,Source/D2Client/Game/BVT/PlayerSkillsUtility.cpp,CorrectAmountOfManaUsed(skillToTest)
 0x0000000140756E30,sub_0000000140756E30,placeholder,,D2Client,,
 0x0000000140757760,sub_0000000140757760,placeholder,,D2Client,,
 0x0000000140757A10,sub_0000000140757A10,placeholder,,D2Client,,
@@ -8173,7 +8175,7 @@ address,name,source,evidence,module,file,note
 0x0000000140801B20,sub_0000000140801B20,placeholder,,D2Client,,
 0x0000000140801B70,sub_0000000140801B70,placeholder,,D2Client,,
 0x0000000140801D30,sub_0000000140801D30,placeholder,,D2Client,,
-0x0000000140801EF0,sub_0000000140801EF0,placeholder,,D2Client,,
+0x0000000140801EF0,UnitsAreWithinRangeOfHavingLeapt,blizzard,assert expression,D2Client,,"UnitsAreWithinRangeOfHavingLeapt(player, enemy)"
 0x0000000140805580,sub_0000000140805580,placeholder,,D2Client,Source/D2Client/Game/BVT/ProcessBarbarianBVT.cpp,
 0x0000000140805660,sub_0000000140805660,placeholder,,D2Client,Source/D2Client/Game/BVT/ProcessBarbarianBVT.cpp,
 0x0000000140805B00,sub_0000000140805B00,placeholder,,D2Client,,
@@ -8238,12 +8240,12 @@ address,name,source,evidence,module,file,note
 0x0000000140830080,sub_0000000140830080,placeholder,,D2Client,Source/D2Client/Game/BVT/ProcessOnlineBVT.cpp,
 0x00000001408301D0,sub_00000001408301D0,placeholder,,D2Client,Source/D2Client/Game/BVT/ProcessOnlineBVT.cpp,
 0x0000000140831E80,sub_0000000140831E80,placeholder,,D2Client,,
-0x00000001408329B0,sub_00000001408329B0,placeholder,,D2Client,,
-0x0000000140832C10,sub_0000000140832C10,placeholder,,D2Client,,
-0x0000000140832C80,sub_0000000140832C80,placeholder,,D2Client,,
-0x0000000140832D00,sub_0000000140832D00,placeholder,,D2Client,,
-0x0000000140832D70,sub_0000000140832D70,placeholder,,D2Client,,
-0x0000000140832DE0,sub_0000000140832DE0,placeholder,,D2Client,,
+0x00000001408329B0,sBBETest,blizzard,assert expression,D2Client,,"sBBETest(ver, DebugBBEParseType::Item, ""rand(5, 7)"", 5, 7, true, player, item, 0, 0)"
+0x0000000140832C10,sBBETestSkill,blizzard,assert expression,D2Client,,"sBBETestSkill(ver, ""1 < 2"", 1, player, SKILL_MAGICARROW, 1)"
+0x0000000140832C80,sBBETestMissile,blizzard,assert expression,D2Client,,"sBBETestMissile(ver, ""lvl"", 2, player, MISSILE_JAVELIN, javelinLevel)"
+0x0000000140832D00,sBBETestItem,blizzard,assert expression,D2Client,,"sBBETestItem(ver, ""skill('Bash'.lvl)"", 0, player, item)"
+0x0000000140832D70,sBBETestMonster,blizzard,assert expression,D2Client,,"sBBETestMonster(ver, ""miss('arrow'.lvl)"", 6, monster, player)"
+0x0000000140832DE0,sBBETestTreasureClass,blizzard,assert expression,D2Client,,"sBBETestTreasureClass(ver, ""miss('arrow'.lvl)"", 6, monster)"
 0x000000014083BD00,sub_000000014083BD00,placeholder,,D2Client,,
 0x000000014083C3D0,sub_000000014083C3D0,placeholder,,D2Client,Source/D2Client/Game/BVT/ProcessBBEFunctionsBVT.cpp,
 0x000000014083C9E0,sub_000000014083C9E0,placeholder,,D2Client,Source/D2Client/Game/BVT/ProcessBBEFunctionsBVT.cpp,
@@ -9228,7 +9230,7 @@ address,name,source,evidence,module,file,note
 0x00000001408DBF90,sub_00000001408DBF90,placeholder,,D2Client,,
 0x00000001408DC000,sub_00000001408DC000,placeholder,,D2Client,,
 0x00000001408DC030,sub_00000001408DC030,placeholder,,D2Client,,
-0x00000001408DC050,sub_00000001408DC050,placeholder,,D2Client,,
+0x00000001408DC050,bcIsDigit,blizzard,assert expression,D2Client,,bcIsDigit(buffer[i])
 0x00000001408DC090,sub_00000001408DC090,placeholder,,D2Client,,
 0x00000001408DC120,sub_00000001408DC120,placeholder,,D2Client,,
 0x00000001408DC1E0,sub_00000001408DC1E0,placeholder,,D2Client,,
@@ -9534,7 +9536,7 @@ address,name,source,evidence,module,file,note
 0x000000014090B6B0,sub_000000014090B6B0,placeholder,,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,
 0x000000014090B7B0,sub_000000014090B7B0,placeholder,,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,
 0x000000014090B810,sub_000000014090B810,placeholder,,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,
-0x000000014090B890,sub_000000014090B890,placeholder,,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,
+0x000000014090B890,DungeonGetRoomFloorTiles,blizzard,its own message,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,DungeonGetRoomFloorTiles()  ptRoom:nullptr
 0x000000014090B940,sub_000000014090B940,placeholder,,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,
 0x000000014090B9C0,sub_000000014090B9C0,placeholder,,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,
 0x000000014090B9F0,sub_000000014090B9F0,placeholder,,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,
@@ -9580,7 +9582,7 @@ address,name,source,evidence,module,file,note
 0x000000014090D1D0,sub_000000014090D1D0,placeholder,,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,
 0x000000014090D260,sub_000000014090D260,placeholder,,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,
 0x000000014090D280,sub_000000014090D280,placeholder,,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,
-0x000000014090D300,sub_000000014090D300,placeholder,,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,
+0x000000014090D300,DungeonTestRoomTown,blizzard,assert expression,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,!DungeonTestRoomTown(UnitGetRoom(controlUnit))
 0x000000014090D340,sub_000000014090D340,placeholder,,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,
 0x000000014090D370,sub_000000014090D370,placeholder,,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,
 0x000000014090D3B0,sub_000000014090D3B0,placeholder,,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,
@@ -9613,7 +9615,7 @@ address,name,source,evidence,module,file,note
 0x000000014090DDC0,sub_000000014090DDC0,placeholder,,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,
 0x000000014090DE40,sub_000000014090DE40,placeholder,,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,
 0x000000014090DE70,sub_000000014090DE70,placeholder,,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,
-0x000000014090DEA0,sub_000000014090DEA0,placeholder,,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,
+0x000000014090DEA0,DungeonTestRoomGame,blizzard,assert expression,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,"DungeonTestRoomGame(hRoom, nX, nY)"
 0x000000014090DF40,sub_000000014090DF40,placeholder,,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,
 0x000000014090DF90,sub_000000014090DF90,placeholder,,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,
 0x000000014090DFD0,sub_000000014090DFD0,placeholder,,D2Common,Source/D2Common/Dungeon/Dungeon.cpp,
@@ -9655,7 +9657,7 @@ address,name,source,evidence,module,file,note
 0x0000000140911FB0,sub_0000000140911FB0,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
 0x00000001409120C0,sub_00000001409120C0,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
 0x0000000140912270,sub_0000000140912270,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
-0x0000000140912380,sub_0000000140912380,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,probably STATLIST_ToggleState (paired with the Release build by calls)
+0x0000000140912380,StatsGetCurrentStat,blizzard,assert expression,D2Common,Source/D2Common/Stats/Stats.cpp,"StatsGetCurrentStat(player, STATS_GOLD) > 0"
 0x0000000140912480,sub_0000000140912480,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
 0x0000000140912590,sub_0000000140912590,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,probably STATLIST_UnitGetItemStatOrSkillStatValue (paired with the Release build by calls)
 0x0000000140912620,sub_0000000140912620,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,probably STATLIST_SetUnitStat (paired with the Release build by calls)
@@ -9663,7 +9665,7 @@ address,name,source,evidence,module,file,note
 0x0000000140912830,sub_0000000140912830,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
 0x0000000140912920,sub_0000000140912920,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,probably STATLIST_GetUnitBaseStat (paired with the Release build by calls)
 0x0000000140912AB0,sub_0000000140912AB0,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
-0x0000000140912D10,sub_0000000140912D10,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
+0x0000000140912D10,StatsGetListWithStateOrFlag,blizzard,assert expression,D2Common,Source/D2Common/Stats/Stats.cpp,"!StatsGetListWithStateOrFlag(item, UNIT_STATE_RUNEWORD, STATSLIST_ITEM_MASK)"
 0x0000000140912DF0,sub_0000000140912DF0,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
 0x0000000140912F30,sub_0000000140912F30,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
 0x0000000140912FC0,sub_0000000140912FC0,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
@@ -9671,7 +9673,7 @@ address,name,source,evidence,module,file,note
 0x0000000140913260,sub_0000000140913260,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
 0x00000001409133C0,sub_00000001409133C0,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
 0x00000001409135D0,sub_00000001409135D0,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
-0x00000001409136A0,sub_00000001409136A0,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,probably STATLIST_GetUnitAlignment (paired with the Release build by calls)
+0x00000001409136A0,StatsGetAlignment,blizzard,assert expression,D2Common,Source/D2Common/Stats/Stats.cpp,StatsGetAlignment(skeleton) == ALIGNMENT_GOOD
 0x0000000140913780,sub_0000000140913780,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
 0x0000000140913800,sub_0000000140913800,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
 0x0000000140913890,sub_0000000140913890,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
@@ -9715,7 +9717,7 @@ address,name,source,evidence,module,file,note
 0x0000000140915440,sub_0000000140915440,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
 0x00000001409154B0,sub_00000001409154B0,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
 0x00000001409154F0,sub_00000001409154F0,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
-0x00000001409156D0,sub_00000001409156D0,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
+0x00000001409156D0,StatsGetStatsInList,blizzard,assert expression,D2Common,Source/D2Common/Stats/Stats.cpp,"StatsGetStatsInList(hList, ptList, MAX_STATS) == 0"
 0x0000000140915840,sub_0000000140915840,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
 0x0000000140915950,sub_0000000140915950,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
 0x0000000140915990,sub_0000000140915990,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
@@ -9725,10 +9727,10 @@ address,name,source,evidence,module,file,note
 0x0000000140915D60,sub_0000000140915D60,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
 0x0000000140915DB0,sub_0000000140915DB0,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
 0x00000001409160B0,sub_00000001409160B0,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
-0x00000001409160E0,sub_00000001409160E0,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
+0x00000001409160E0,StatsGetCurrentMaxHP,blizzard,assert expression,D2Common,Source/D2Common/Stats/Stats.cpp,"StatsGetCurrentStat(enemy, STATS_HITPOINTS) < StatsGetCurrentMaxHP(enemy)"
 0x0000000140916110,sub_0000000140916110,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
 0x0000000140916140,sub_0000000140916140,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,probably STATLIST_GetMaxStaminaFromUnit (paired with the Release build by calls)
-0x0000000140916170,sub_0000000140916170,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
+0x0000000140916170,StatsGetCurrentMaxDurability,blizzard,assert expression,D2Common,Source/D2Common/Stats/Stats.cpp,"StatsGetCurrentStat(item, STATS_DURABILITY) == StatsGetCurrentMaxDurability(item)"
 0x00000001409161B0,sub_00000001409161B0,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
 0x0000000140916200,sub_0000000140916200,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
 0x0000000140916250,sub_0000000140916250,placeholder,,D2Common,Source/D2Common/Stats/Stats.cpp,
@@ -10134,7 +10136,7 @@ address,name,source,evidence,module,file,note
 0x000000014095DF70,sub_000000014095DF70,placeholder,,D2Common,,
 0x000000014095DFF0,sub_000000014095DFF0,placeholder,,D2Common,,probably DATATBLS_GetItemsTable (paired with the Release build by calls)
 0x000000014095E020,sub_000000014095E020,placeholder,,D2Common,,probably DATATBLS_GetItemsTxtRecord (paired with the Release build by calls)
-0x000000014095E090,sub_000000014095E090,placeholder,,D2Common,,
+0x000000014095E090,DataTablesGetItemStatsByCode,blizzard,assert expression,D2Common,,"DataTablesGetItemStatsByCode(ver, tDebugItemSearchTbl[i].dwCode, &nIndex)"
 0x000000014095E120,sub_000000014095E120,placeholder,,D2Common,,
 0x000000014095E160,sub_000000014095E160,placeholder,,D2Common,,
 0x000000014095E190,sub_000000014095E190,placeholder,,D2Common,,
@@ -10489,7 +10491,7 @@ address,name,source,evidence,module,file,note
 0x00000001409A5930,sub_00000001409A5930,placeholder,,D2Common,,
 0x00000001409A5980,sub_00000001409A5980,placeholder,,D2Common,,
 0x00000001409A5BA0,sub_00000001409A5BA0,placeholder,,D2Common,,
-0x00000001409A5C40,sub_00000001409A5C40,placeholder,,D2Common,,probably DRLG_GetActNoFromLevelId (paired with the Release build by calls)
+0x00000001409A5C40,DrlgGetActNum,blizzard,assert expression,D2Common,,"DrlgGetActNum(pObjectParam->ptGame->gameVersion, LEVEL_ID_ACT2_DURIELS_LAIR) < DataTablesGetNumActs("
 0x00000001409A5CB0,sub_00000001409A5CB0,placeholder,,D2Common,,
 0x00000001409A5CF0,sub_00000001409A5CF0,placeholder,,D2Common,,
 0x00000001409A5D30,sub_00000001409A5D30,placeholder,,D2Common,,
@@ -10541,7 +10543,7 @@ address,name,source,evidence,module,file,note
 0x00000001409AB7D0,sub_00000001409AB7D0,placeholder,,D2Common,Source/D2Common/Drlg/Drlg.cpp,
 0x00000001409AB950,sub_00000001409AB950,placeholder,,D2Common,Source/D2Common/Drlg/Drlg.cpp,
 0x00000001409ABBC0,sub_00000001409ABBC0,placeholder,,D2Common,,
-0x00000001409ABEB0,sub_00000001409ABEB0,placeholder,,D2Common,,
+0x00000001409ABEB0,DataTablesGetNumActs,blizzard,assert expression,D2Common,,nAct >= 0 && nAct < DataTablesGetNumActs(ver)
 0x00000001409AC930,DrlgTilingUpdate,blizzard,blizzard-profiler,D2Common,,"void DrlgTilingUpdate(enum GameVersion,struct DRLG *), line 721"
 0x00000001409ACBE0,sub_00000001409ACBE0,placeholder,,D2Common,,
 0x00000001409ACC60,sub_00000001409ACC60,placeholder,,D2Common,,
@@ -10741,7 +10743,7 @@ address,name,source,evidence,module,file,note
 0x00000001409C75E0,sub_00000001409C75E0,placeholder,,D2Common,,
 0x00000001409C79A0,sub_00000001409C79A0,placeholder,,D2Common,,
 0x00000001409C7F60,sub_00000001409C7F60,placeholder,,D2Common,,
-0x00000001409C8200,sub_00000001409C8200,placeholder,,D2Common,,
+0x00000001409C8200,DataTablesGetNumLevelGroups,blizzard,assert expression,D2Common,,eLevelGroup > 0 && eLevelGroup < DataTablesGetNumLevelGroups(ver)
 0x00000001409C8CC0,sub_00000001409C8CC0,placeholder,,D2Common,,
 0x00000001409C8EA0,sub_00000001409C8EA0,placeholder,,D2Common,,
 0x00000001409C9080,sub_00000001409C9080,placeholder,,D2Common,,
@@ -10820,9 +10822,9 @@ address,name,source,evidence,module,file,note
 0x00000001409D1930,sub_00000001409D1930,placeholder,,D2Common,,
 0x00000001409D1B70,sub_00000001409D1B70,placeholder,,D2Common,,
 0x00000001409D1BD0,sub_00000001409D1BD0,placeholder,,D2Common,,probably STATES_ToggleState (paired with the Release build by calls)
-0x00000001409D1C80,sub_00000001409D1C80,placeholder,,D2Common,,probably STATES_CheckState (paired with the Release build by calls)
+0x00000001409D1C80,StatsGetState,blizzard,assert expression,D2Common,,"StatsGetState(hUnit, state)"
 0x00000001409D1D40,sub_00000001409D1D40,placeholder,,D2Common,,
-0x00000001409D1EC0,sub_00000001409D1EC0,placeholder,,D2Common,,
+0x00000001409D1EC0,StatsTestStateChanged,blizzard,assert expression,D2Common,,"StatsTestStateChanged(hUnit, state)"
 0x00000001409D1F90,sub_00000001409D1F90,placeholder,,D2Common,,
 0x00000001409D1FF0,sub_00000001409D1FF0,placeholder,,D2Common,,
 0x00000001409D2070,sub_00000001409D2070,placeholder,,D2Common,,
@@ -10862,11 +10864,12 @@ address,name,source,evidence,module,file,note
 0x00000001409D3120,sub_00000001409D3120,placeholder,,D2Common,,
 0x00000001409D3170,sub_00000001409D3170,placeholder,,D2Common,,
 0x00000001409D3240,sub_00000001409D3240,placeholder,,D2Common,,
+0x00000001409D3290,StatsUnitIsDisguised,blizzard,assert expression,D2Common,,StatsUnitIsDisguised(player)
 0x00000001409D32C0,sub_00000001409D32C0,placeholder,,D2Common,,
 0x00000001409D33A0,sub_00000001409D33A0,placeholder,,D2Common,,
 0x00000001409D3430,sub_00000001409D3430,placeholder,,D2Common,,
 0x00000001409D3520,sub_00000001409D3520,placeholder,,D2Common,,
-0x00000001409D4040,sub_00000001409D4040,placeholder,,D2Common,,
+0x00000001409D4040,DataTablesGetNumStateBlocks,blizzard,assert expression,D2Common,,DataTablesGetNumStateBlocks(UnitGetGameVersion(hUnit)) <= MAX_STATE_BLOCKS
 0x00000001409D40C0,sub_00000001409D40C0,placeholder,,D2Common,,
 0x00000001409D4120,sub_00000001409D4120,placeholder,,D2Common,,
 0x00000001409D4510,sub_00000001409D4510,placeholder,,D2Common,,
@@ -10889,7 +10892,7 @@ address,name,source,evidence,module,file,note
 0x00000001409D4EB0,sub_00000001409D4EB0,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,probably SKILLS_AssignSkill (paired with the Release build by calls)
 0x00000001409D5080,sub_00000001409D5080,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,probably SKILLS_GetSkillInfo (paired with the Release build by calls)
 0x00000001409D5150,sub_00000001409D5150,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,
-0x00000001409D51D0,sub_00000001409D51D0,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,
+0x00000001409D51D0,SkillsGetItemId,blizzard,assert expression,D2Common,Source/D2Common/Skills/Skills.cpp,SkillsGetItemId(hSkill) == INVALID_UNIT_ID
 0x00000001409D5230,sub_00000001409D5230,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,
 0x00000001409D52D0,sub_00000001409D52D0,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,
 0x00000001409D53C0,sub_00000001409D53C0,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,probably SKILLS_SetRightActiveSkill (paired with the Release build by calls)
@@ -10899,7 +10902,7 @@ address,name,source,evidence,module,file,note
 0x00000001409D58B0,sub_00000001409D58B0,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,
 0x00000001409D5A20,sub_00000001409D5A20,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,
 0x00000001409D5A90,sub_00000001409D5A90,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,
-0x00000001409D5AE0,sub_00000001409D5AE0,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,
+0x00000001409D5AE0,SkillsGetLevel,blizzard,assert expression,D2Common,Source/D2Common/Skills/Skills.cpp,"SkillsGetLevel(player, skill, false) == 1"
 0x00000001409D5C10,sub_00000001409D5C10,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,
 0x00000001409D5C70,sub_00000001409D5C70,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,
 0x00000001409D5CD0,sub_00000001409D5CD0,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,
@@ -10994,7 +10997,7 @@ address,name,source,evidence,module,file,note
 0x00000001409DD990,sub_00000001409DD990,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,
 0x00000001409DDA70,sub_00000001409DDA70,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,
 0x00000001409DDB30,sub_00000001409DDB30,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,
-0x00000001409DDC60,sub_00000001409DDC60,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,
+0x00000001409DDC60,sSkillsRemoveSkill,blizzard,its own message,D2Common,Source/D2Common/Skills/Skills.cpp,sSkillsRemoveSkill(): nullptr unit  FILE:%s  LINE:%d
 0x00000001409DE080,sub_00000001409DE080,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,
 0x00000001409DE430,sub_00000001409DE430,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,
 0x00000001409DE4A0,sub_00000001409DE4A0,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,
@@ -11045,7 +11048,7 @@ address,name,source,evidence,module,file,note
 0x00000001409E4880,sub_00000001409E4880,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,
 0x00000001409E4A10,sub_00000001409E4A10,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,
 0x00000001409E4A70,sub_00000001409E4A70,placeholder,,D2Common,Source/D2Common/Skills/Skills.cpp,
-0x00000001409E5DA0,sub_00000001409E5DA0,placeholder,,D2Common,,
+0x00000001409E5DA0,DataTablesGetNumItemTypes,blizzard,assert expression,D2Common,,nType >= 0 && nType < DataTablesGetNumItemTypes(ver)
 0x00000001409E5DE0,sub_00000001409E5DE0,placeholder,,D2Common,,
 0x00000001409E5E20,sub_00000001409E5E20,placeholder,,D2Common,,
 0x00000001409E6060,sub_00000001409E6060,placeholder,,D2Common,,
@@ -11215,8 +11218,8 @@ address,name,source,evidence,module,file,note
 0x00000001409F3520,sub_00000001409F3520,placeholder,,D2Common,,
 0x00000001409F3640,sub_00000001409F3640,placeholder,,D2Common,,
 0x00000001409F3770,sub_00000001409F3770,placeholder,,D2Common,,
-0x00000001409F37A0,sub_00000001409F37A0,placeholder,,D2Common,,probably UNITS_GetPlayerData (paired with the Release build by calls)
-0x00000001409F3830,sub_00000001409F3830,placeholder,,D2Common,,probably GFX_AddUnitOverlay (paired with the Release build by calls)
+0x00000001409F37A0,UnitGetPlayerInfo,blizzard,assert expression,D2Common,,UnitGetPlayerInfo(hPlayer) != nullptr
+0x00000001409F3830,UnitGetGameVersion,blizzard,assert expression,D2Common,,DataTablesGetNumStats(UnitGetGameVersion(hUnit)) <= MAX_STATS
 0x00000001409F3890,sub_00000001409F3890,placeholder,,D2Common,,probably UNITS_SetDataSet (paired with the Release build by calls)
 0x00000001409F3900,sub_00000001409F3900,placeholder,,D2Common,,
 0x00000001409F3980,sub_00000001409F3980,placeholder,,D2Common,,
@@ -11227,12 +11230,12 @@ address,name,source,evidence,module,file,note
 0x00000001409F3C10,sub_00000001409F3C10,placeholder,,D2Common,,
 0x00000001409F3C70,sub_00000001409F3C70,placeholder,,D2Common,,
 0x00000001409F3CD0,UnitGetType,blizzard,assert text,D2Common,,asserts say UnitGetType(hItem) == UNIT_ITEM
-0x00000001409F3D30,sub_00000001409F3D30,placeholder,,D2Common,,probably UNITS_GetUnitId (paired with the Release build by calls)
+0x00000001409F3D30,UnitGetIdEx,blizzard,assert expression,D2Common,,"UnitGetIdEx(..., __FILE__, __LINE__)"
 0x00000001409F3DB0,sub_00000001409F3DB0,placeholder,,D2Common,,
-0x00000001409F3E10,sub_00000001409F3E10,placeholder,,D2Common,,probably UNITS_GetUnitClassId (paired with the Release build by calls)
+0x00000001409F3E10,UnitGetClassEx,blizzard,assert expression,D2Common,,"UnitGetClassEx(..., __FILE__, __LINE__)"
 0x00000001409F3E90,sub_00000001409F3E90,placeholder,,D2Common,,probably UNITS_SetUnitClassId (paired with the Release build by calls)
-0x00000001409F3EF0,sub_00000001409F3EF0,placeholder,,D2Common,,probably QUESTS_SetObjectSelection (paired with the Release build by calls)
-0x00000001409F3F50,sub_00000001409F3F50,placeholder,,D2Common,,probably UNITS_GetActNumber (paired with the Release build by calls)
+0x00000001409F3EF0,UnitGetMode,blizzard,assert expression,D2Common,,UnitGetMode(hUnit) == PMODE_CAST
+0x00000001409F3F50,UnitGetAct,blizzard,assert expression,D2Common,,UnitGetAct(player) == ACT_WILD
 0x00000001409F3FA0,sub_00000001409F3FA0,placeholder,,D2Common,,probably UNITS_GetDrlgAct (paired with the Release build by calls)
 0x00000001409F3FF0,sub_00000001409F3FF0,placeholder,,D2Common,,probably UNITS_SetDrlgAct (paired with the Release build by calls)
 0x00000001409F4060,sub_00000001409F4060,placeholder,,D2Common,,
@@ -11270,7 +11273,7 @@ address,name,source,evidence,module,file,note
 0x00000001409F4A00,sub_00000001409F4A00,placeholder,,D2Common,,
 0x00000001409F4A60,sub_00000001409F4A60,placeholder,,D2Common,,
 0x00000001409F4AB0,sub_00000001409F4AB0,placeholder,,D2Common,,
-0x00000001409F4B40,sub_00000001409F4B40,placeholder,,D2Common,,probably UNITS_GetInventory (paired with the Release build by calls)
+0x00000001409F4B40,UnitGetInventoryEx,blizzard,assert expression,D2Common,,"UnitGetInventoryEx(hMerc, ""D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Pl"
 0x00000001409F4C50,sub_00000001409F4C50,placeholder,,D2Common,,
 0x00000001409F4CE0,sub_00000001409F4CE0,placeholder,,D2Common,,
 0x00000001409F4D40,sub_00000001409F4D40,placeholder,,D2Common,,
@@ -11280,7 +11283,7 @@ address,name,source,evidence,module,file,note
 0x00000001409F4E90,sub_00000001409F4E90,placeholder,,D2Common,,
 0x00000001409F4EF0,sub_00000001409F4EF0,placeholder,,D2Common,,
 0x00000001409F4F80,sub_00000001409F4F80,placeholder,,D2Common,,
-0x00000001409F5020,sub_00000001409F5020,placeholder,,D2Common,,
+0x00000001409F5020,UnitGetObjectActivator,blizzard,assert expression,D2Common,,UnitGetObjectActivator(pObjectParam->hObject) == 0xFFFFFFFF
 0x00000001409F50B0,sub_00000001409F50B0,placeholder,,D2Common,,
 0x00000001409F5140,sub_00000001409F5140,placeholder,,D2Common,,
 0x00000001409F5190,sub_00000001409F5190,placeholder,,D2Common,,
@@ -11328,7 +11331,7 @@ address,name,source,evidence,module,file,note
 0x00000001409F5EE0,sub_00000001409F5EE0,placeholder,,D2Common,,
 0x00000001409F5F30,sub_00000001409F5F30,placeholder,,D2Common,,
 0x00000001409F5F90,sub_00000001409F5F90,placeholder,,D2Common,,
-0x00000001409F5FB0,sub_00000001409F5FB0,placeholder,,D2Common,,probably D2GAME_UpdateSummonAI (paired with the Release build by calls)
+0x00000001409F5FB0,UnitGetTargetListNo,blizzard,assert expression,D2Common,,UnitGetTargetListNo(hUnit) == TARGET_LISTNO_NULL
 0x00000001409F6000,sub_00000001409F6000,placeholder,,D2Common,,probably UNITS_GetAnimData (paired with the Release build by calls)
 0x00000001409F6120,sub_00000001409F6120,placeholder,,D2Common,,
 0x00000001409F6330,sub_00000001409F6330,placeholder,,D2Common,,
@@ -11337,7 +11340,7 @@ address,name,source,evidence,module,file,note
 0x00000001409F65C0,sub_00000001409F65C0,placeholder,,D2Common,,
 0x00000001409F65F0,sub_00000001409F65F0,placeholder,,D2Common,,
 0x00000001409F6620,sub_00000001409F6620,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,
-0x00000001409F67C0,sub_00000001409F67C0,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,
+0x00000001409F67C0,UnitIsDead,blizzard,assert expression,D2Common,Source/D2Common/Units/Units.cpp,!UnitIsDead(player)
 0x00000001409F68C0,sub_00000001409F68C0,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,
 0x00000001409F6A00,sub_00000001409F6A00,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,
 0x00000001409F6B20,sub_00000001409F6B20,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,
@@ -11349,9 +11352,9 @@ address,name,source,evidence,module,file,note
 0x00000001409F6E70,sub_00000001409F6E70,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,probably UNITS_GetClientCoordX (paired with the Release build by calls)
 0x00000001409F6F10,sub_00000001409F6F10,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,probably UNITS_GetClientCoordY (paired with the Release build by calls)
 0x00000001409F6FB0,sub_00000001409F6FB0,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,
-0x00000001409F70C0,sub_00000001409F70C0,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,
+0x00000001409F70C0,UnitCalculateSizeX,blizzard,assert expression,D2Common,Source/D2Common/Units/Units.cpp,hUnit->tCachedSizeInfo.nSizeX == UnitCalculateSizeX(hUnit)
 0x00000001409F7240,sub_00000001409F7240,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,
-0x00000001409F7350,sub_00000001409F7350,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,
+0x00000001409F7350,UnitCalculateSizeY,blizzard,assert expression,D2Common,Source/D2Common/Units/Units.cpp,hUnit->tCachedSizeInfo.nSizeY == UnitCalculateSizeY(hUnit)
 0x00000001409F74C0,sub_00000001409F74C0,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,probably UNITS_GetCollisionMask (paired with the Release build by calls)
 0x00000001409F7610,sub_00000001409F7610,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,
 0x00000001409F7650,sub_00000001409F7650,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,probably UNITS_GetCoords (paired with the Release build by calls)
@@ -11399,7 +11402,7 @@ address,name,source,evidence,module,file,note
 0x00000001409F9FC0,sub_00000001409F9FC0,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,
 0x00000001409FA020,sub_00000001409FA020,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,
 0x00000001409FA080,sub_00000001409FA080,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,
-0x00000001409FA190,sub_00000001409FA190,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,
+0x00000001409FA190,UnitUpdateAnimRateAndVel,blizzard,its own message,D2Common,Source/D2Common/Units/Units.cpp,UnitUpdateAnimRateAndVel(): nullptr unit  FILE:%s  LINE:%d
 0x00000001409FB4E0,sub_00000001409FB4E0,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,
 0x00000001409FB510,sub_00000001409FB510,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,probably UNITS_GetShiftedFrameMetrics (paired with the Release build by calls)
 0x00000001409FB5D0,sub_00000001409FB5D0,placeholder,,D2Common,Source/D2Common/Units/Units.cpp,
@@ -11560,9 +11563,9 @@ address,name,source,evidence,module,file,note
 0x0000000140A0C1A0,sub_0000000140A0C1A0,placeholder,,D2Common,,
 0x0000000140A0CC20,sub_0000000140A0CC20,placeholder,,D2Common,,
 0x0000000140A0CD50,sub_0000000140A0CD50,placeholder,,D2Common,,
-0x0000000140A0CEC0,sub_0000000140A0CEC0,placeholder,,D2Common,,
-0x0000000140A0CFA0,sub_0000000140A0CFA0,placeholder,,D2Common,,
-0x0000000140A0D460,sub_0000000140A0D460,placeholder,,D2Common,,
+0x0000000140A0CEC0,DesecrateGetCurrentScheduledZone,blizzard,its own message,D2Common,,DesecrateGetCurrentScheduledZone - Negative desecrateNum %d.
+0x0000000140A0CFA0,DesecrateGetManualZoneForZoneGroup,blizzard,its own message,D2Common,,DesecrateGetManualZoneForZoneGroup - No zone group with id %d found.
+0x0000000140A0D460,DesecrateGetNextZoneStartTime,blizzard,its own message,D2Common,,DesecrateGetNextZoneStartTime - No config found.
 0x0000000140A0D5A0,sub_0000000140A0D5A0,placeholder,,D2Common,,
 0x0000000140A0D6C0,sub_0000000140A0D6C0,placeholder,,D2Common,,
 0x0000000140A0D700,sub_0000000140A0D700,placeholder,,D2Common,,
@@ -11570,7 +11573,7 @@ address,name,source,evidence,module,file,note
 0x0000000140A0D9D0,sub_0000000140A0D9D0,placeholder,,D2Common,,
 0x0000000140A0DB40,sub_0000000140A0DB40,placeholder,,D2Common,,
 0x0000000140A0DBC0,sub_0000000140A0DBC0,placeholder,,D2Common,,
-0x0000000140A0DDB0,sub_0000000140A0DDB0,placeholder,,D2Common,,
+0x0000000140A0DDB0,DesecrateGetWarnings,blizzard,its own message,D2Common,,DesecrateGetWarnings - No config found.
 0x0000000140A0DE30,sub_0000000140A0DE30,placeholder,,D2Common,,
 0x0000000140A0DEF0,sub_0000000140A0DEF0,placeholder,,D2Common,,
 0x0000000140A0E1A0,sub_0000000140A0E1A0,placeholder,,D2Common,,
@@ -11587,14 +11590,14 @@ address,name,source,evidence,module,file,note
 0x0000000140A0EE00,sub_0000000140A0EE00,placeholder,,D2Common,,
 0x0000000140A0EF10,sub_0000000140A0EF10,placeholder,,D2Common,,
 0x0000000140A0EF60,sub_0000000140A0EF60,placeholder,,D2Common,,
-0x0000000140A0EFD0,sub_0000000140A0EFD0,placeholder,,D2Common,,
+0x0000000140A0EFD0,sDesecrateInitOffline,blizzard,its own message,D2Common,,sDesecrateInitOffline - No config json document found.
 0x0000000140A0F100,sub_0000000140A0F100,placeholder,,D2Common,,
 0x0000000140A0F390,sub_0000000140A0F390,placeholder,,D2Common,,
-0x0000000140A0F500,sub_0000000140A0F500,placeholder,,D2Common,,
+0x0000000140A0F500,sDesecrateGetCurrentZoneBreakStartTime,blizzard,its own message,D2Common,,sDesecrateGetCurrentZoneBreakStartTime - Attempting to get the break start time of desecrateNum %d.
 0x0000000140A0F5C0,sub_0000000140A0F5C0,placeholder,,D2Common,,
 0x0000000140A0F660,sub_0000000140A0F660,placeholder,,D2Common,,
 0x0000000140A0F790,sub_0000000140A0F790,placeholder,,D2Common,,
-0x0000000140A0F910,sub_0000000140A0F910,placeholder,,D2Common,,
+0x0000000140A0F910,sGetDefaults,blizzard,its own message,D2Common,,sGetDefaults - No config found.
 0x0000000140A10B90,sub_0000000140A10B90,placeholder,,D2Common,,
 0x0000000140A10D60,sub_0000000140A10D60,placeholder,,D2Common,,
 0x0000000140A11550,sub_0000000140A11550,placeholder,,D2Common,,
@@ -11679,7 +11682,7 @@ address,name,source,evidence,module,file,note
 0x0000000140A1DF90,sub_0000000140A1DF90,placeholder,,D2Common,Source/D2Common/Levels/DesecratedZones.cpp,
 0x0000000140A1E470,sub_0000000140A1E470,placeholder,,D2Common,Source/D2Common/Levels/DesecratedZones.cpp,
 0x0000000140A1E5F0,sub_0000000140A1E5F0,placeholder,,D2Common,Source/D2Common/Levels/DesecratedZones.cpp,
-0x0000000140A1EC10,sub_0000000140A1EC10,placeholder,,D2Common,Source/D2Common/Levels/DesecratedZones.cpp,
+0x0000000140A1EC10,DesecrateReadConfig,blizzard,its own message,D2Common,Source/D2Common/Levels/DesecratedZones.cpp,DesecrateReadConfig - No start time specified.
 0x0000000140A1F2F0,sub_0000000140A1F2F0,placeholder,,D2Common,Source/D2Common/Levels/DesecratedZones.cpp,
 0x0000000140A1F410,sub_0000000140A1F410,placeholder,,D2Common,Source/D2Common/Levels/DesecratedZones.cpp,
 0x0000000140A1F580,sub_0000000140A1F580,placeholder,,D2Common,Source/D2Common/Levels/DesecratedZones.cpp,
@@ -11733,7 +11736,7 @@ address,name,source,evidence,module,file,note
 0x0000000140A26760,sub_0000000140A26760,placeholder,,D2Common,,
 0x0000000140A26930,sub_0000000140A26930,placeholder,,D2Common,,
 0x0000000140A26C00,sub_0000000140A26C00,placeholder,,D2Common,,
-0x0000000140A26CE0,sub_0000000140A26CE0,placeholder,,D2Common,,
+0x0000000140A26CE0,ConditionGetNumParams,blizzard,assert expression,D2Common,,operand <= ConditionGetNumParams(condition)
 0x0000000140A26D80,sub_0000000140A26D80,placeholder,,D2Common,,
 0x0000000140A26EA0,sub_0000000140A26EA0,placeholder,,D2Common,,
 0x0000000140A26FF0,sub_0000000140A26FF0,placeholder,,D2Common,,
@@ -11830,7 +11833,7 @@ address,name,source,evidence,module,file,note
 0x0000000140A38260,sub_0000000140A38260,placeholder,,D2Common,,
 0x0000000140A382D0,sub_0000000140A382D0,placeholder,,D2Common,,
 0x0000000140A383B0,sub_0000000140A383B0,placeholder,,D2Common,,
-0x0000000140A384A0,sub_0000000140A384A0,placeholder,,D2Common,,
+0x0000000140A384A0,sTestCross,blizzard,assert expression,D2Common,,"result == sTestCross(hRoom, x, y, eMask)"
 0x0000000140A385A0,sub_0000000140A385A0,placeholder,,D2Common,,
 0x0000000140A38620,sub_0000000140A38620,placeholder,,D2Common,,
 0x0000000140A391A0,sub_0000000140A391A0,placeholder,,D2Common,,
@@ -11885,9 +11888,9 @@ address,name,source,evidence,module,file,note
 0x0000000140A3FF10,sub_0000000140A3FF10,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
 0x0000000140A3FFE0,sub_0000000140A3FFE0,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
 0x0000000140A400A0,sub_0000000140A400A0,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
-0x0000000140A40170,sub_0000000140A40170,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
+0x0000000140A40170,ITEMSDataTestFlagsDebug,blizzard,assert expression,D2Common,Source/D2Common/Items/Items.cpp,"ITEMSDataTestFlagsDebug(item, ITEM_FLAG_RUNEWORD, 5666u, ""D:\\jenkins\\workspace\\diablo2_pipeline\\"
 0x0000000140A40250,sub_0000000140A40250,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
-0x0000000140A40370,sub_0000000140A40370,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
+0x0000000140A40370,ITEMSDataGetFlags,blizzard,assert expression,D2Common,Source/D2Common/Items/Items.cpp,"TEST_FLAG(ITEMSDataGetFlags(magicItem), ITEM_FLAG_IDENTIFIED)"
 0x0000000140A40430,sub_0000000140A40430,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
 0x0000000140A40500,sub_0000000140A40500,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
 0x0000000140A40620,sub_0000000140A40620,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
@@ -11903,7 +11906,7 @@ address,name,source,evidence,module,file,note
 0x0000000140A40D60,sub_0000000140A40D60,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
 0x0000000140A40E20,sub_0000000140A40E20,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,probably ITEMS_CheckItemTypeIdByItemId (paired with the Release build by calls)
 0x0000000140A41060,sub_0000000140A41060,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
-0x0000000140A411A0,sub_0000000140A411A0,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,probably ITEMSIsA (paired with the Release build by calls)
+0x0000000140A411A0,ITEMSIsA,blizzard,assert expression,D2Common,Source/D2Common/Items/Items.cpp,"ITEMSIsA(hItem, ITEMTYPE_WEAPON_TYPE)"
 0x0000000140A413F0,sub_0000000140A413F0,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
 0x0000000140A414E0,sub_0000000140A414E0,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
 0x0000000140A41570,sub_0000000140A41570,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,probably ITEMS_IsClassSpecific (paired with the Release build by calls)
@@ -11928,7 +11931,7 @@ address,name,source,evidence,module,file,note
 0x0000000140A424D0,sub_0000000140A424D0,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
 0x0000000140A42560,sub_0000000140A42560,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
 0x0000000140A425A0,sub_0000000140A425A0,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
-0x0000000140A42620,sub_0000000140A42620,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,probably ITEMS_GetPrimaryType (paired with the Release build by calls)
+0x0000000140A42620,ITEMSGetType,blizzard,assert expression,D2Common,Source/D2Common/Items/Items.cpp,ITEMSGetType(item) != ITEMTYPE_GOLD
 0x0000000140A426B0,sub_0000000140A426B0,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
 0x0000000140A42740,sub_0000000140A42740,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,probably ITEMS_GetItemQlvl (paired with the Release build by calls)
 0x0000000140A42850,sub_0000000140A42850,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
@@ -11972,7 +11975,7 @@ address,name,source,evidence,module,file,note
 0x0000000140A452A0,sub_0000000140A452A0,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
 0x0000000140A45320,sub_0000000140A45320,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
 0x0000000140A453D0,sub_0000000140A453D0,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
-0x0000000140A45440,sub_0000000140A45440,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,probably ITEMS_IsCharm (paired with the Release build by calls)
+0x0000000140A45440,ITEMSIsBeltable,blizzard,assert expression,D2Common,Source/D2Common/Items/Items.cpp,itemInCursor && ITEMSIsBeltable(itemInCursor)
 0x0000000140A45500,sub_0000000140A45500,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
 0x0000000140A455E0,sub_0000000140A455E0,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
 0x0000000140A45680,sub_0000000140A45680,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,probably ITEMS_CheckIfAutoBeltable (paired with the Release build by calls)
@@ -12000,7 +12003,7 @@ address,name,source,evidence,module,file,note
 0x0000000140A46730,sub_0000000140A46730,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,probably ITEMS_CanBeMagic (paired with the Release build by calls)
 0x0000000140A467F0,sub_0000000140A467F0,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,probably ITEMS_CanBeNormal (paired with the Release build by calls)
 0x0000000140A468B0,sub_0000000140A468B0,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
-0x0000000140A46920,sub_0000000140A46920,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,probably ITEMS_GetTotalMaxStack (paired with the Release build by calls)
+0x0000000140A46920,ITEMSGetMaxStack,blizzard,assert expression,D2Common,Source/D2Common/Items/Items.cpp,quantity > 0 && quantity < ITEMSGetMaxStack(stackItem)
 0x0000000140A46A20,sub_0000000140A46A20,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
 0x0000000140A46A90,sub_0000000140A46A90,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
 0x0000000140A46B40,sub_0000000140A46B40,placeholder,,D2Common,Source/D2Common/Items/Items.cpp,
@@ -12188,6 +12191,7 @@ address,name,source,evidence,module,file,note
 0x0000000140A6AB90,sub_0000000140A6AB90,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A6ABF0,sub_0000000140A6ABF0,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A6AC50,sub_0000000140A6AC50,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
+0x0000000140A6AC70,INVENTORYGetNumSharedStashProxies,blizzard,assert expression,D2Common,Source/D2Common/Inventory/Inventory.cpp,"!INVENTORYGetNumSharedStashProxies(UnitGetInventoryEx(hPlayer, ""D:\\jenkins\\workspace\\diablo2_pipe"
 0x0000000140A6AC90,sub_0000000140A6AC90,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A6ACE0,sub_0000000140A6ACE0,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A6AD30,sub_0000000140A6AD30,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
@@ -12198,7 +12202,7 @@ address,name,source,evidence,module,file,note
 0x0000000140A6B1B0,sub_0000000140A6B1B0,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A6B1F0,sub_0000000140A6B1F0,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A6B210,sub_0000000140A6B210,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
-0x0000000140A6B450,sub_0000000140A6B450,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
+0x0000000140A6B450,INVENTORYHasItemTest,blizzard,assert expression,D2Common,Source/D2Common/Inventory/Inventory.cpp,"INVENTORYHasItemTest(inventory, item)"
 0x0000000140A6B520,sub_0000000140A6B520,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A6B630,sub_0000000140A6B630,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A6B9B0,sub_0000000140A6B9B0,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
@@ -12213,10 +12217,10 @@ address,name,source,evidence,module,file,note
 0x0000000140A6CA10,sub_0000000140A6CA10,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,probably INVENTORY_GetLeftHandWeapon (paired with the Release build by calls)
 0x0000000140A6CBA0,sub_0000000140A6CBA0,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A6CD30,sub_0000000140A6CD30,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,probably INVENTORY_GetCompositItem (paired with the Release build by calls)
-0x0000000140A6CF00,sub_0000000140A6CF00,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
+0x0000000140A6CF00,INVENTORYGetItemBodyLocation,blizzard,assert expression,D2Common,Source/D2Common/Inventory/Inventory.cpp,"INVENTORYGetItemBodyLocation(inventory, item) == INVBODYLOC_RARM"
 0x0000000140A6D0B0,sub_0000000140A6D0B0,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A6D250,sub_0000000140A6D250,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
-0x0000000140A6D450,sub_0000000140A6D450,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
+0x0000000140A6D450,INVENTORYGetHandItem,blizzard,assert expression,D2Common,Source/D2Common/Inventory/Inventory.cpp,INVENTORYGetHandItem(inventory) == item
 0x0000000140A6D500,sub_0000000140A6D500,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A6D7E0,sub_0000000140A6D7E0,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A6DA10,sub_0000000140A6DA10,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
@@ -12244,7 +12248,7 @@ address,name,source,evidence,module,file,note
 0x0000000140A70340,sub_0000000140A70340,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A704A0,sub_0000000140A704A0,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A705D0,sub_0000000140A705D0,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
-0x0000000140A70680,sub_0000000140A70680,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
+0x0000000140A70680,INVENTORYGetLinkUnitId,blizzard,assert expression,D2Common,Source/D2Common/Inventory/Inventory.cpp,"!isStashProxy || INVENTORYGetLinkUnitId(UnitGetInventoryEx(hUnit, ""D:\\jenkins\\workspace\\diablo2_p"
 0x0000000140A70730,sub_0000000140A70730,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A70880,sub_0000000140A70880,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A70A30,sub_0000000140A70A30,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
@@ -12254,7 +12258,7 @@ address,name,source,evidence,module,file,note
 0x0000000140A70FE0,sub_0000000140A70FE0,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A712A0,sub_0000000140A712A0,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A71480,sub_0000000140A71480,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
-0x0000000140A71510,sub_0000000140A71510,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
+0x0000000140A71510,INVENTORYCountUnidentified,blizzard,assert expression,D2Common,Source/D2Common/Inventory/Inventory.cpp,"INVENTORYCountUnidentified(player, INV_PLAYER_MAIN_PAGE) == 1"
 0x0000000140A71640,sub_0000000140A71640,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A716B0,sub_0000000140A716B0,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A719C0,sub_0000000140A719C0,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
@@ -12263,7 +12267,7 @@ address,name,source,evidence,module,file,note
 0x0000000140A71E90,sub_0000000140A71E90,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A72100,sub_0000000140A72100,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A721C0,sub_0000000140A721C0,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
-0x0000000140A72280,sub_0000000140A72280,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
+0x0000000140A72280,ITEMSGetContainer,blizzard,assert expression,D2Common,Source/D2Common/Inventory/Inventory.cpp,!ITEMSGetContainer(hand)
 0x0000000140A72320,sub_0000000140A72320,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A72430,sub_0000000140A72430,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
 0x0000000140A724E0,sub_0000000140A724E0,placeholder,,D2Common,Source/D2Common/Inventory/Inventory.cpp,
@@ -12325,7 +12329,7 @@ address,name,source,evidence,module,file,note
 0x0000000140A7FFC0,sub_0000000140A7FFC0,placeholder,,D2Common,,
 0x0000000140A803A0,sub_0000000140A803A0,placeholder,,D2Common,,
 0x0000000140A80530,sub_0000000140A80530,placeholder,,D2Common,,probably COLLISION_GetRoomBySubTileCoordinates (paired with the Release build by calls)
-0x0000000140A80620,sub_0000000140A80620,placeholder,,D2Common,,
+0x0000000140A80620,MonsterUniqueTestFlag,blizzard,assert expression,D2Common,,"sBBETestMonster(ver, ""cond('MonsterTestElite', unique)"", MonsterUniqueTestFlag(monster2, UMF_UNIQUE)"
 0x0000000140A80670,sub_0000000140A80670,placeholder,,D2Common,,
 0x0000000140A806F0,sub_0000000140A806F0,placeholder,,D2Common,,
 0x0000000140A80730,sub_0000000140A80730,placeholder,,D2Common,,
@@ -12349,11 +12353,11 @@ address,name,source,evidence,module,file,note
 0x0000000140A81CA0,sub_0000000140A81CA0,placeholder,,D2Common,,probably UNITROOM_UpdatePath (paired with the Release build by calls)
 0x0000000140A81D50,sub_0000000140A81D50,placeholder,,D2Common,,
 0x0000000140A81DE0,sub_0000000140A81DE0,placeholder,,D2Common,,probably UNITROOM_RefreshUnit (paired with the Release build by calls)
-0x0000000140A81EF0,sub_0000000140A81EF0,placeholder,,D2Common,,
+0x0000000140A81EF0,sTestUnitInRoom,blizzard,assert expression,D2Common,,"sTestUnitInRoom(hUnit, hRoom, 1)"
 0x0000000140A82700,sub_0000000140A82700,placeholder,,D2Common,,
 0x0000000140A82780,sub_0000000140A82780,placeholder,,D2Common,,
 0x0000000140A82820,sub_0000000140A82820,placeholder,,D2Common,,
-0x0000000140A82890,sub_0000000140A82890,placeholder,,D2Common,,
+0x0000000140A82890,DataTablesGetNumObjects,blizzard,assert expression,D2Common,,wClass < DataTablesGetNumObjects(ptGame->gameVersion)
 0x0000000140A828D0,sub_0000000140A828D0,placeholder,,D2Common,,
 0x0000000140A82970,sub_0000000140A82970,placeholder,,D2Common,,
 0x0000000140A829B0,sub_0000000140A829B0,placeholder,,D2Common,Source/D2Common/DataTbls/ObjTbls.cpp,
@@ -12776,7 +12780,7 @@ address,name,source,evidence,module,file,note
 0x0000000140ADB9C0,sub_0000000140ADB9C0,placeholder,,D2Common,Source/D2Common/Monsters/Monsters.cpp,
 0x0000000140ADBAE0,sub_0000000140ADBAE0,placeholder,,D2Common,Source/D2Common/Monsters/Monsters.cpp,
 0x0000000140ADBB40,sub_0000000140ADBB40,placeholder,,D2Common,Source/D2Common/Monsters/Monsters.cpp,
-0x0000000140ADBB90,sub_0000000140ADBB90,placeholder,,D2Common,Source/D2Common/Monsters/Monsters.cpp,
+0x0000000140ADBB90,MonsterUtilTestModeMove,blizzard,assert expression,D2Common,Source/D2Common/Monsters/Monsters.cpp,"MonsterUtilTestModeMove(hUnit, MMODE_DEATH)"
 0x0000000140ADBBB0,sub_0000000140ADBBB0,placeholder,,D2Common,Source/D2Common/Monsters/Monsters.cpp,
 0x0000000140ADBC60,sub_0000000140ADBC60,placeholder,,D2Common,Source/D2Common/Monsters/Monsters.cpp,
 0x0000000140ADBD30,sub_0000000140ADBD30,placeholder,,D2Common,Source/D2Common/Monsters/Monsters.cpp,
@@ -12789,7 +12793,7 @@ address,name,source,evidence,module,file,note
 0x0000000140ADC0E0,sub_0000000140ADC0E0,placeholder,,D2Common,Source/D2Common/Monsters/Monsters.cpp,
 0x0000000140ADC300,sub_0000000140ADC300,placeholder,,D2Common,Source/D2Common/Monsters/Monsters.cpp,probably MONSTERS_GetMinionSpawnInfo (paired with the Release build by calls)
 0x0000000140ADCE90,sub_0000000140ADCE90,placeholder,,D2Common,Source/D2Common/Monsters/Monsters.cpp,
-0x0000000140ADCFD0,sub_0000000140ADCFD0,placeholder,,D2Common,Source/D2Common/Monsters/Monsters.cpp,probably MONSTERS_GetHirelingAct (paired with the Release build by calls)
+0x0000000140ADCFD0,MonsterIsHireable,blizzard,assert expression,D2Common,Source/D2Common/Monsters/Monsters.cpp,monster && UnitGetType(monster) == UNIT_MONSTER && !MonsterIsHireable(monster)
 0x0000000140ADD070,sub_0000000140ADD070,placeholder,,D2Common,Source/D2Common/Monsters/Monsters.cpp,
 0x0000000140ADD130,sub_0000000140ADD130,placeholder,,D2Common,Source/D2Common/Monsters/Monsters.cpp,
 0x0000000140ADD1C0,sub_0000000140ADD1C0,placeholder,,D2Common,Source/D2Common/Monsters/Monsters.cpp,
@@ -12811,10 +12815,10 @@ address,name,source,evidence,module,file,note
 0x0000000140ADEB60,sub_0000000140ADEB60,placeholder,,D2Common,,
 0x0000000140ADECA0,sub_0000000140ADECA0,placeholder,,D2Common,,
 0x0000000140ADECE0,sub_0000000140ADECE0,placeholder,,D2Common,,
-0x0000000140ADED90,sub_0000000140ADED90,placeholder,,D2Common,,
+0x0000000140ADED90,IsFeatureAvailable,blizzard,assert expression,D2Common,,"IsFeatureAvailable(GameVersion::Garden, D2Feature::Chronicle) == true"
 0x0000000140ADEED0,sub_0000000140ADEED0,placeholder,,D2Common,,
 0x0000000140ADF5A0,sub_0000000140ADF5A0,placeholder,,D2Common,,
-0x0000000140ADF5E0,sub_0000000140ADF5E0,placeholder,,D2Common,,
+0x0000000140ADF5E0,SoundGetNumSoundEnviron,blizzard,assert expression,D2Common,,!SoundGetNumSoundEnviron()
 0x0000000140ADF620,sub_0000000140ADF620,placeholder,,D2Common,,
 0x0000000140ADF680,sub_0000000140ADF680,placeholder,,D2Common,,
 0x0000000140ADF6E0,sub_0000000140ADF6E0,placeholder,,D2Common,Source/D2Common/DataTbls/SoundTbls.cpp,probably SOUNDHDR_LoadSoundTables (paired with the Release build by calls)
@@ -12839,7 +12843,7 @@ address,name,source,evidence,module,file,note
 0x0000000140AE69C0,sub_0000000140AE69C0,placeholder,,D2Common,Source/D2Common/Units/UnitFinds.cpp,
 0x0000000140AE7010,sub_0000000140AE7010,placeholder,,D2Common,Source/D2Common/Cmd/CmdUtil.cpp,
 0x0000000140AE71A0,sub_0000000140AE71A0,placeholder,,D2Common,Source/D2Common/Cmd/CmdUtil.cpp,
-0x0000000140AE73B0,sub_0000000140AE73B0,placeholder,,D2Common,,
+0x0000000140AE73B0,bcIsNormalized,blizzard,assert expression,D2Common,,bcIsNormalized(direction)
 0x0000000140AE7410,sub_0000000140AE7410,placeholder,,D2Common,Source/D2Common/DataTbls/SharedBBE.cpp,
 0x0000000140AE7590,sub_0000000140AE7590,placeholder,,D2Common,Source/D2Common/DataTbls/SharedBBE.cpp,probably SKILLS_EvaluateSkillFormula (paired with the Release build by calls)
 0x0000000140AE76A0,sub_0000000140AE76A0,placeholder,,D2Common,Source/D2Common/DataTbls/SharedBBE.cpp,
@@ -12895,7 +12899,7 @@ address,name,source,evidence,module,file,note
 0x0000000140AEE920,sub_0000000140AEE920,placeholder,,D2Common,Source/D2Common/Composit/Composit.cpp,
 0x0000000140AEEEB0,sub_0000000140AEEEB0,placeholder,,D2Common,Source/D2Common/Composit/Composit.cpp,
 0x0000000140AEF020,sub_0000000140AEF020,placeholder,,D2Common,Source/D2Common/Composit/Composit.cpp,
-0x0000000140AEF070,sub_0000000140AEF070,placeholder,,D2Common,Source/D2Common/Composit/Composit.cpp,
+0x0000000140AEF070,COMPOSITIsRangedAttack,blizzard,assert expression,D2Common,Source/D2Common/Composit/Composit.cpp,COMPOSITIsRangedAttack(hUnit)
 0x0000000140AEF0E0,sub_0000000140AEF0E0,placeholder,,D2Common,Source/D2Common/Composit/Composit.cpp,
 0x0000000140AEF200,sub_0000000140AEF200,placeholder,,D2Common,Source/D2Common/Composit/Composit.cpp,
 0x0000000140AEFC00,sub_0000000140AEFC00,placeholder,,D2Common,,
@@ -12958,7 +12962,7 @@ address,name,source,evidence,module,file,note
 0x0000000140AF46C0,sub_0000000140AF46C0,placeholder,,D2Common,Source/D2Common/Units/Missile.cpp,
 0x0000000140AF4720,sub_0000000140AF4720,placeholder,,D2Common,Source/D2Common/Units/Missile.cpp,
 0x0000000140AF4780,sub_0000000140AF4780,placeholder,,D2Common,Source/D2Common/Units/Missile.cpp,
-0x0000000140AF4810,sub_0000000140AF4810,placeholder,,D2Common,Source/D2Common/Units/Missile.cpp,
+0x0000000140AF4810,MissileLinkIsValid,blizzard,assert expression,D2Common,Source/D2Common/Units/Missile.cpp,MissileLinkIsValid(*pLink)
 0x0000000140AF4850,sub_0000000140AF4850,placeholder,,D2Common,Source/D2Common/Units/Missile.cpp,
 0x0000000140AF4930,sub_0000000140AF4930,placeholder,,D2Common,Source/D2Common/Units/Missile.cpp,
 0x0000000140AF4980,sub_0000000140AF4980,placeholder,,D2Common,Source/D2Common/Units/Missile.cpp,
@@ -13250,8 +13254,8 @@ address,name,source,evidence,module,file,note
 0x0000000140B1B7D0,sub_0000000140B1B7D0,placeholder,,D2Common,Source/D2Common/Items/ItemMods.cpp,
 0x0000000140B1B990,sub_0000000140B1B990,placeholder,,D2Common,Source/D2Common/Items/ItemMods.cpp,
 0x0000000140B1BAC0,sub_0000000140B1BAC0,placeholder,,D2Common,Source/D2Common/Items/ItemMods.cpp,
-0x0000000140B1BCE0,sub_0000000140B1BCE0,placeholder,,D2Common,Source/D2Common/Items/ItemMods.cpp,
-0x0000000140B1BD20,sub_0000000140B1BD20,placeholder,,D2Common,Source/D2Common/Items/ItemMods.cpp,
+0x0000000140B1BCE0,ITEMMODSIsMagicProperty,blizzard,assert expression,D2Common,Source/D2Common/Items/ItemMods.cpp,ITEMMODSIsMagicProperty(ptProperty)
+0x0000000140B1BD20,ITEMMODSIsPropertyGroup,blizzard,assert expression,D2Common,Source/D2Common/Items/ItemMods.cpp,ITEMMODSIsPropertyGroup(ptProperty)
 0x0000000140B1BD60,sub_0000000140B1BD60,placeholder,,D2Common,Source/D2Common/Items/ItemMods.cpp,
 0x0000000140B1BDA0,sub_0000000140B1BDA0,placeholder,,D2Common,Source/D2Common/Items/ItemMods.cpp,
 0x0000000140B1BDE0,sub_0000000140B1BDE0,placeholder,,D2Common,Source/D2Common/Items/ItemMods.cpp,
@@ -13333,7 +13337,7 @@ address,name,source,evidence,module,file,note
 0x0000000140B27BB0,sub_0000000140B27BB0,placeholder,,D2Common,Source/D2Common/Items/ItemMods.cpp,
 0x0000000140B297E0,sub_0000000140B297E0,placeholder,,D2Common,,
 0x0000000140B29820,sub_0000000140B29820,placeholder,,D2Common,,
-0x0000000140B299A0,sub_0000000140B299A0,placeholder,,D2Common,,
+0x0000000140B299A0,DataTablesGetNumMagicProperties,blizzard,assert expression,D2Common,,nModOffset >= 0 && nModOffset < DataTablesGetNumMagicProperties(ver)
 0x0000000140B299E0,sub_0000000140B299E0,placeholder,,D2Common,,
 0x0000000140B29A20,sub_0000000140B29A20,placeholder,,D2Common,,
 0x0000000140B29A80,sub_0000000140B29A80,placeholder,,D2Common,,
@@ -13344,13 +13348,13 @@ address,name,source,evidence,module,file,note
 0x0000000140B2A730,sub_0000000140B2A730,placeholder,,D2Common,Source/D2Common/Items/ItemsMagic.cpp,
 0x0000000140B2A8F0,sub_0000000140B2A8F0,placeholder,,D2Common,Source/D2Common/Items/ItemsMagic.cpp,
 0x0000000140B2AB00,sub_0000000140B2AB00,placeholder,,D2Common,Source/D2Common/Items/ItemsMagic.cpp,
-0x0000000140B2B240,sub_0000000140B2B240,placeholder,,D2Common,,probably WAYPOINTS_IsActivated (paired with the Release build by calls)
+0x0000000140B2B240,WaypointRecordTestFlag,blizzard,assert expression,D2Common,,"WaypointRecordTestFlag(hWaypointRecord, wField)"
 0x0000000140B2B330,sub_0000000140B2B330,placeholder,,D2Common,,probably WAYPOINTS_ActivateWaypoint (paired with the Release build by calls)
 0x0000000140B2B440,sub_0000000140B2B440,placeholder,,D2Common,,
 0x0000000140B2B4E0,sub_0000000140B2B4E0,placeholder,,D2Common,,
 0x0000000140B2B520,sub_0000000140B2B520,placeholder,,D2Common,,
 0x0000000140B2B5D0,sub_0000000140B2B5D0,placeholder,,D2Common,,
-0x0000000140B2B620,sub_0000000140B2B620,placeholder,,D2Common,,
+0x0000000140B2B620,WaypointRecordConvertLevelId,blizzard,assert expression,D2Common,,"WaypointRecordConvertLevelId(game->gameVersion, destination, &wField)"
 0x0000000140B2B6B0,sub_0000000140B2B6B0,placeholder,,D2Common,,
 0x0000000140B2B750,sub_0000000140B2B750,placeholder,,D2Common,,
 0x0000000140B2BB00,sub_0000000140B2BB00,placeholder,,D2Common,,
@@ -13398,7 +13402,7 @@ address,name,source,evidence,module,file,note
 0x0000000140B300D0,sub_0000000140B300D0,placeholder,,D2Common,Source/D2Common/Chronicle/Chronicle.cpp,
 0x0000000140B303F0,sub_0000000140B303F0,placeholder,,D2Common,Source/D2Common/Chronicle/Chronicle.cpp,
 0x0000000140B30640,sub_0000000140B30640,placeholder,,D2Common,Source/D2Common/Chronicle/Chronicle.cpp,
-0x0000000140B30870,sub_0000000140B30870,placeholder,,D2Common,Source/D2Common/Chronicle/Chronicle.cpp,
+0x0000000140B30870,sValidateChronicalEntry,blizzard,assert expression,D2Common,Source/D2Common/Chronicle/Chronicle.cpp,sValidateChronicalEntry(entry)
 0x0000000140B31070,sub_0000000140B31070,placeholder,,D2Common,Source/D2Common/Chronicle/Chronicle.cpp,
 0x0000000140B310E0,sub_0000000140B310E0,placeholder,,D2Common,Source/D2Common/Chronicle/Chronicle.cpp,
 0x0000000140B31140,sub_0000000140B31140,placeholder,,D2Common,Source/D2Common/Chronicle/Chronicle.cpp,
@@ -13567,7 +13571,7 @@ address,name,source,evidence,module,file,note
 0x0000000140B4E200,sub_0000000140B4E200,placeholder,,D2Common,,
 0x0000000140B4E2E0,sub_0000000140B4E2E0,placeholder,,D2Common,,
 0x0000000140B4E3B0,sub_0000000140B4E3B0,placeholder,,D2Common,,
-0x0000000140B4E400,sub_0000000140B4E400,placeholder,,D2Common,,
+0x0000000140B4E400,sFillLocation,blizzard,its own message,D2Common,,"sFillLocation() - Attempt to access out of bounds index %i, ptRoomInfo->nIdCurr = %i"
 0x0000000140B4E950,sub_0000000140B4E950,placeholder,,D2Common,,
 0x0000000140B4EB00,sub_0000000140B4EB00,placeholder,,D2Common,,
 0x0000000140B4EB40,sub_0000000140B4EB40,placeholder,,D2Common,,
@@ -13679,6 +13683,9 @@ address,name,source,evidence,module,file,note
 0x0000000140B5F030,sub_0000000140B5F030,placeholder,,D2Common,Source/D2Common/Drlg/Maze.cpp,
 0x0000000140B5F310,sub_0000000140B5F310,placeholder,,D2Common,Source/D2Common/Drlg/Maze.cpp,
 0x0000000140B5F4C0,sub_0000000140B5F4C0,placeholder,,D2Common,Source/D2Common/Drlg/Maze.cpp,
+0x0000000140B61000,sSetChamberPreset,blizzard,its own message,D2Common,Source/D2Common/Drlg/Maze.cpp,sSetChamberPreset() - Some really bad voodoo here!
+0x0000000140B61340,sPlaceTombStuff,blizzard,its own message,D2Common,Source/D2Common/Drlg/Maze.cpp,sPlaceTombStuff() - Why isn't the first room the preset warp room?
+0x0000000140B61940,MazeLevelGenerate,blizzard,its own message,D2Common,Source/D2Common/Drlg/Maze.cpp,MazeLevelGenerate() - Some really bad voodoo here!
 0x0000000140B61C40,sub_0000000140B61C40,placeholder,,D2Common,,
 0x0000000140B61CE0,sub_0000000140B61CE0,placeholder,,D2Common,,
 0x0000000140B62260,sub_0000000140B62260,placeholder,,D2Common,,
@@ -13758,7 +13765,7 @@ address,name,source,evidence,module,file,note
 0x0000000140B701A0,sub_0000000140B701A0,placeholder,,D2Common,,
 0x0000000140B70410,sub_0000000140B70410,placeholder,,D2Common,,
 0x0000000140B70610,sub_0000000140B70610,placeholder,,D2Common,,
-0x0000000140B70660,sub_0000000140B70660,placeholder,,D2Common,,
+0x0000000140B70660,FindHTile,blizzard,its own message,D2Common,,"FindHTile() - Tile not found! Level %d, Type %d, Style %d, Seq %d"
 0x0000000140B70960,sub_0000000140B70960,placeholder,,D2Common,,
 0x0000000140B70B00,sub_0000000140B70B00,placeholder,,D2Common,,
 0x0000000140B70E20,sub_0000000140B70E20,placeholder,,D2Common,,probably DRLGROOMTILE_InitializeTileDataFlags (paired with the Release build by calls)
@@ -13898,6 +13905,7 @@ address,name,source,evidence,module,file,note
 0x0000000140B88020,sub_0000000140B88020,placeholder,,D2Common,,
 0x0000000140B880F0,DRLGOUTDESR_PlaceTombEntriesInCanyon,d2moo,release-same-code,D2Common,,
 0x0000000140B881B0,sub_0000000140B881B0,placeholder,,D2Common,,
+0x0000000140B88660,sAddTheExitsAndStuff,blizzard,its own message,D2Common,Source/D2Common/Drlg/OutDesr.cpp,sAddTheExitsAndStuff() - Could not add the exit!
 0x0000000140B886A0,sub_0000000140B886A0,placeholder,,D2Common,,
 0x0000000140B88700,sub_0000000140B88700,placeholder,,D2Common,,
 0x0000000140B88B10,sub_0000000140B88B10,placeholder,,D2Common,,probably DRLGOUTJUNG_BuildLowerKurast (paired with the Release build by calls)
@@ -14038,7 +14046,7 @@ address,name,source,evidence,module,file,note
 0x0000000140B9A6A0,sub_0000000140B9A6A0,placeholder,,D2Game,Source/D2Game/Game/Game.cpp,
 0x0000000140B9A750,sub_0000000140B9A750,placeholder,,D2Game,Source/D2Game/Game/Game.cpp,
 0x0000000140B9A7F0,sub_0000000140B9A7F0,placeholder,,D2Game,Source/D2Game/Game/Game.cpp,
-0x0000000140B9A840,sub_0000000140B9A840,placeholder,,D2Game,Source/D2Game/Game/Game.cpp,
+0x0000000140B9A840,sSendClientShare,blizzard,its own message,D2Game,Source/D2Game/Game/Game.cpp,"sSendClientShare: Failing to send share, source has no share data"
 0x0000000140B9AA40,sub_0000000140B9AA40,placeholder,,D2Game,Source/D2Game/Game/Game.cpp,
 0x0000000140B9AAF0,sub_0000000140B9AAF0,placeholder,,D2Game,Source/D2Game/Game/Game.cpp,
 0x0000000140B9AB30,sub_0000000140B9AB30,placeholder,,D2Game,Source/D2Game/Game/Game.cpp,
@@ -14806,7 +14814,7 @@ address,name,source,evidence,module,file,note
 0x0000000140C0F5E0,sub_0000000140C0F5E0,placeholder,,D2Game,Source/D2Game/Items/Items.cpp,
 0x0000000140C0F6B0,sub_0000000140C0F6B0,placeholder,,D2Game,Source/D2Game/Items/Items.cpp,
 0x0000000140C10400,sub_0000000140C10400,placeholder,,D2Game,Source/D2Game/Items/Items.cpp,
-0x0000000140C10470,sub_0000000140C10470,placeholder,,D2Game,Source/D2Game/Items/Items.cpp,
+0x0000000140C10470,sITEMSIsDuplicatable,blizzard,assert expression,D2Game,Source/D2Game/Items/Items.cpp,sITEMSIsDuplicatable(hItem)
 0x0000000140C104A0,sub_0000000140C104A0,placeholder,,D2Game,Source/D2Game/Items/Items.cpp,
 0x0000000140C10590,sub_0000000140C10590,placeholder,,D2Game,Source/D2Game/Items/Items.cpp,
 0x0000000140C10650,sub_0000000140C10650,placeholder,,D2Game,Source/D2Game/Items/Items.cpp,
@@ -14832,7 +14840,7 @@ address,name,source,evidence,module,file,note
 0x0000000140C153B0,sub_0000000140C153B0,placeholder,,D2Game,Source/D2Game/Items/Items.cpp,
 0x0000000140C156C0,sub_0000000140C156C0,placeholder,,D2Game,Source/D2Game/Items/Items.cpp,
 0x0000000140C164D0,sub_0000000140C164D0,placeholder,,D2Game,,
-0x0000000140C166B0,sub_0000000140C166B0,placeholder,,D2Game,,
+0x0000000140C166B0,DataTablesGetNumItems,blizzard,assert expression,D2Game,,ptInfo->nClass >= 0 && ptInfo->nClass < DataTablesGetNumItems(ptGame->gameVersion)
 0x0000000140C16700,sub_0000000140C16700,placeholder,,D2Game,,
 0x0000000140C16DB0,sub_0000000140C16DB0,placeholder,,D2Game,Source/D2Game/Monster/MonsterMode.cpp,
 0x0000000140C16F40,sub_0000000140C16F40,placeholder,,D2Game,Source/D2Game/Monster/MonsterMode.cpp,
@@ -14894,6 +14902,7 @@ address,name,source,evidence,module,file,note
 0x0000000140C1BF50,sub_0000000140C1BF50,placeholder,,D2Game,Source/D2Game/Monster/MonsterMode.cpp,
 0x0000000140C1BF80,sub_0000000140C1BF80,placeholder,,D2Game,Source/D2Game/Monster/MonsterMode.cpp,
 0x0000000140C1D510,sub_0000000140C1D510,placeholder,,D2Game,Source/D2Game/Monster/MonsterMode.cpp,
+0x0000000140C1D7E0,MonsterGetTreasureClassIndex,blizzard,its own message,D2Game,Source/D2Game/Monster/MonsterMode.cpp,MonsterGetTreasureClassIndex: This should be unreachable!
 0x0000000140C1DDE0,sub_0000000140C1DDE0,placeholder,,D2Game,,
 0x0000000140C1DED0,sub_0000000140C1DED0,placeholder,,D2Game,,
 0x0000000140C1DFC0,sub_0000000140C1DFC0,placeholder,,D2Game,,
@@ -15320,7 +15329,7 @@ address,name,source,evidence,module,file,note
 0x0000000140C6B580,sub_0000000140C6B580,placeholder,,D2Game,Source/D2Game/Items/ItemMode.cpp,
 0x0000000140C6B6F0,sub_0000000140C6B6F0,placeholder,,D2Game,Source/D2Game/Items/ItemMode.cpp,
 0x0000000140C6B930,sub_0000000140C6B930,placeholder,,D2Game,Source/D2Game/Items/ItemMode.cpp,
-0x0000000140C6BA90,sub_0000000140C6BA90,placeholder,,D2Game,Source/D2Game/Items/ItemMode.cpp,
+0x0000000140C6BA90,AdvancedStashGetItem,blizzard,assert expression,D2Game,Source/D2Game/Items/ItemMode.cpp,"AdvancedStashGetItem(proxy, itemClass) == NULL"
 0x0000000140C6BB50,sub_0000000140C6BB50,placeholder,,D2Game,Source/D2Game/Items/ItemMode.cpp,
 0x0000000140C6BB80,sub_0000000140C6BB80,placeholder,,D2Game,Source/D2Game/Items/ItemMode.cpp,
 0x0000000140C6BBC0,sub_0000000140C6BBC0,placeholder,,D2Game,Source/D2Game/Items/ItemMode.cpp,
@@ -15580,11 +15589,11 @@ address,name,source,evidence,module,file,note
 0x0000000140C81F40,sub_0000000140C81F40,placeholder,,D2Game,,
 0x0000000140C81F60,sub_0000000140C81F60,placeholder,,D2Game,,
 0x0000000140C82090,sub_0000000140C82090,placeholder,,D2Game,,
-0x0000000140C82120,sub_0000000140C82120,placeholder,,D2Game,,
+0x0000000140C82120,ClientGetGame,blizzard,assert expression,D2Game,,nSkill >= -1 && nSkill < DataTablesGetNumSkills(ClientGetGame(ptClient)->gameVersion)
 0x0000000140C82180,sub_0000000140C82180,placeholder,,D2Game,,
 0x0000000140C821E0,sub_0000000140C821E0,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
 0x0000000140C82790,sub_0000000140C82790,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
-0x0000000140C82910,sub_0000000140C82910,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
+0x0000000140C82910,ClientGetControlUnit,blizzard,assert expression,D2Game,Source/D2Game/Game/Clients.cpp,player == ClientGetControlUnit(client)
 0x0000000140C82A00,sub_0000000140C82A00,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
 0x0000000140C82AE0,sub_0000000140C82AE0,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
 0x0000000140C82BB0,sub_0000000140C82BB0,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
@@ -15598,7 +15607,7 @@ address,name,source,evidence,module,file,note
 0x0000000140C83290,sub_0000000140C83290,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
 0x0000000140C832C0,sub_0000000140C832C0,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
 0x0000000140C832F0,sub_0000000140C832F0,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
-0x0000000140C83360,sub_0000000140C83360,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
+0x0000000140C83360,ClientTestFlag,blizzard,assert expression,D2Game,Source/D2Game/Game/Clients.cpp,"!(ClientTestFlag(UnitGetClient(player), SAVE_FLAG_HARDCORE))"
 0x0000000140C833A0,sub_0000000140C833A0,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
 0x0000000140C83480,sub_0000000140C83480,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
 0x0000000140C834B0,sub_0000000140C834B0,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
@@ -15619,6 +15628,7 @@ address,name,source,evidence,module,file,note
 0x0000000140C83A00,sub_0000000140C83A00,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
 0x0000000140C83B00,sub_0000000140C83B00,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
 0x0000000140C83BD0,sub_0000000140C83BD0,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,probably CLIENTS_GetNext (paired with the Release build by calls)
+0x0000000140C83BF0,ClientGetState,blizzard,assert expression,D2Game,Source/D2Game/Game/Clients.cpp,!ClientGetControlUnit(pClient) || ClientGetState(pClient) > CS_RECV_ACTDATA
 0x0000000140C83C10,sub_0000000140C83C10,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
 0x0000000140C83CB0,sub_0000000140C83CB0,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
 0x0000000140C83D50,sub_0000000140C83D50,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
@@ -15642,7 +15652,7 @@ address,name,source,evidence,module,file,note
 0x0000000140C845A0,sub_0000000140C845A0,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
 0x0000000140C84610,sub_0000000140C84610,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
 0x0000000140C846F0,sub_0000000140C846F0,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
-0x0000000140C84780,sub_0000000140C84780,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
+0x0000000140C84780,ClientOpenFromId,blizzard,assert expression,D2Game,Source/D2Game/Game/Clients.cpp,ClientOpenFromId(nClientId) == nullptr
 0x0000000140C847F0,sub_0000000140C847F0,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
 0x0000000140C84800,sub_0000000140C84800,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
 0x0000000140C84910,sub_0000000140C84910,placeholder,,D2Game,Source/D2Game/Game/Clients.cpp,
@@ -15798,7 +15808,7 @@ address,name,source,evidence,module,file,note
 0x0000000140C98F80,sub_0000000140C98F80,placeholder,,D2Game,,probably SUNIT_RemoveUnit (paired with the Release build by calls)
 0x0000000140C992A0,sub_0000000140C992A0,placeholder,,D2Game,,
 0x0000000140C99860,sub_0000000140C99860,placeholder,,D2Game,,
-0x0000000140C99910,sub_0000000140C99910,placeholder,,D2Game,,probably SUNIT_GetClientFromPlayer (paired with the Release build by calls)
+0x0000000140C99910,UnitGetClient,blizzard,assert expression,D2Game,,UnitGetClient(hUnit) == hClient
 0x0000000140C99960,sub_0000000140C99960,placeholder,,D2Game,,
 0x0000000140C999B0,sub_0000000140C999B0,placeholder,,D2Game,,
 0x0000000140C99A20,sub_0000000140C99A20,placeholder,,D2Game,,
@@ -15822,7 +15832,7 @@ address,name,source,evidence,module,file,note
 0x0000000140C9B580,sub_0000000140C9B580,placeholder,,D2Game,Source/D2Game/Unit/SUnit.cpp,
 0x0000000140C9B700,sub_0000000140C9B700,placeholder,,D2Game,Source/D2Game/Unit/SUnit.cpp,
 0x0000000140C9B7A0,sub_0000000140C9B7A0,placeholder,,D2Game,Source/D2Game/Unit/SUnit.cpp,
-0x0000000140C9B810,sub_0000000140C9B810,placeholder,,D2Game,Source/D2Game/Unit/SUnit.cpp,
+0x0000000140C9B810,UnitGetEventList,blizzard,assert expression,D2Game,Source/D2Game/Unit/SUnit.cpp,!UnitGetEventList(hUnit)
 0x0000000140C9B880,sub_0000000140C9B880,placeholder,,D2Game,Source/D2Game/Unit/SUnit.cpp,
 0x0000000140C9BA40,sub_0000000140C9BA40,placeholder,,D2Game,Source/D2Game/Unit/SUnit.cpp,
 0x0000000140C9BB50,sub_0000000140C9BB50,placeholder,,D2Game,Source/D2Game/Unit/SUnit.cpp,
@@ -16050,7 +16060,7 @@ address,name,source,evidence,module,file,note
 0x0000000140CBC490,sub_0000000140CBC490,placeholder,,D2Game,Source/D2Game/Monster/MonsterUnique.cpp,
 0x0000000140CBC6A0,sub_0000000140CBC6A0,placeholder,,D2Game,Source/D2Game/Monster/MonsterUnique.cpp,
 0x0000000140CBCE60,sub_0000000140CBCE60,placeholder,,D2Game,Source/D2Game/Monster/MonsterUnique.cpp,
-0x0000000140CBDAA0,sub_0000000140CBDAA0,placeholder,,D2Game,,
+0x0000000140CBDAA0,DataTablesGetMonsterUniqueCount,blizzard,assert expression,D2Game,,boost.uniqueMod >= UNIQUEMOD_NONE && boost.uniqueMod < DataTablesGetMonsterUniqueCount(ver)
 0x0000000140CBDAE0,sub_0000000140CBDAE0,placeholder,,D2Game,,
 0x0000000140CBDCF0,sub_0000000140CBDCF0,placeholder,,D2Game,,
 0x0000000140CBDFE0,sub_0000000140CBDFE0,placeholder,,D2Game,,
@@ -16916,7 +16926,7 @@ address,name,source,evidence,module,file,note
 0x0000000140D78400,sub_0000000140D78400,placeholder,,D2Game,Source/D2Game/Player/PlayerPets.cpp,
 0x0000000140D784D0,sub_0000000140D784D0,placeholder,,D2Game,Source/D2Game/Player/PlayerPets.cpp,
 0x0000000140D78760,sub_0000000140D78760,placeholder,,D2Game,Source/D2Game/Player/PlayerPets.cpp,
-0x0000000140D78830,sub_0000000140D78830,placeholder,,D2Game,Source/D2Game/Player/PlayerPets.cpp,
+0x0000000140D78830,PlayerPetsIsPetOfType,blizzard,assert expression,D2Game,Source/D2Game/Player/PlayerPets.cpp,"PlayerPetsIsPetOfType(hUnit, UnitGetId(hTarget), static_cast<EPETTYPE>(ptSkill->bPetType), true)"
 0x0000000140D78980,sub_0000000140D78980,placeholder,,D2Game,Source/D2Game/Player/PlayerPets.cpp,
 0x0000000140D78A80,sub_0000000140D78A80,placeholder,,D2Game,Source/D2Game/Player/PlayerPets.cpp,
 0x0000000140D78B10,sub_0000000140D78B10,placeholder,,D2Game,Source/D2Game/Player/PlayerPets.cpp,
@@ -18190,7 +18200,7 @@ address,name,source,evidence,module,file,note
 0x0000000140E54880,sub_0000000140E54880,placeholder,,D2Game,Source/D2Game/Skills/SkillAss.cpp,
 0x0000000140E54C80,sub_0000000140E54C80,placeholder,,D2Game,Source/D2Game/Skills/SkillAss.cpp,
 0x0000000140E55340,sub_0000000140E55340,placeholder,,D2Game,,
-0x0000000140E55430,sub_0000000140E55430,placeholder,,D2Game,,
+0x0000000140E55430,DataTablesGetNumMonEquip,blizzard,assert expression,D2Game,,ptMonster->nMonEquip < DataTablesGetNumMonEquip(ver)
 0x0000000140E55470,sub_0000000140E55470,placeholder,,D2Game,Source/D2Game/Skills/SkillDruid.cpp,probably SKILLS_ApplyAuraStatsToStatList (paired with the Release build by calls)
 0x0000000140E55600,sub_0000000140E55600,placeholder,,D2Game,Source/D2Game/Skills/SkillDruid.cpp,
 0x0000000140E55790,sub_0000000140E55790,placeholder,,D2Game,Source/D2Game/Skills/SkillDruid.cpp,
@@ -18558,7 +18568,7 @@ address,name,source,evidence,module,file,note
 0x0000000140E905A0,sub_0000000140E905A0,placeholder,,D2Game,Source/D2Game/Ai/AiUtil.cpp,
 0x0000000140E90600,sub_0000000140E90600,placeholder,,D2Game,Source/D2Game/Ai/AiUtil.cpp,
 0x0000000140E90660,sub_0000000140E90660,placeholder,,D2Game,Source/D2Game/Ai/AiUtil.cpp,
-0x0000000140E906A0,sub_0000000140E906A0,placeholder,,D2Game,Source/D2Game/Ai/AiUtil.cpp,
+0x0000000140E906A0,AiHasSkill,blizzard,assert expression,D2Game,Source/D2Game/Ai/AiUtil.cpp,"AiHasSkill(hUnit, ptStats->nSkills[0])"
 0x0000000140E90760,sub_0000000140E90760,placeholder,,D2Game,Source/D2Game/Ai/AiUtil.cpp,
 0x0000000140E908D0,sub_0000000140E908D0,placeholder,,D2Game,Source/D2Game/Ai/AiUtil.cpp,
 0x0000000140E90AF0,sub_0000000140E90AF0,placeholder,,D2Game,Source/D2Game/Ai/AiUtil.cpp,
@@ -19677,7 +19687,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F45250,sub_0000000140F45250,placeholder,,,,
 0x0000000140F45540,sub_0000000140F45540,placeholder,,,,
 0x0000000140F45610,sub_0000000140F45610,placeholder,,,,
-0x0000000140F45720,sub_0000000140F45720,placeholder,,D2Lang,Source/D2Lang/StrTable.cpp,
+0x0000000140F45720,LoadStringTable,blizzard,assert expression,D2Lang,Source/D2Lang/StrTable.cpp,"LoadStringTable(s_oldTranslationTablePaths[i], usingOldTranslations)"
 0x0000000140F461B0,sub_0000000140F461B0,placeholder,,D2Lang,Source/D2Lang/StrTable.cpp,
 0x0000000140F46540,sub_0000000140F46540,placeholder,,D2Lang,Source/D2Lang/StrTable.cpp,
 0x0000000140F46E40,sub_0000000140F46E40,placeholder,,D2Lang,Source/D2Lang/StrTable.cpp,
@@ -19760,7 +19770,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F54150,sub_0000000140F54150,placeholder,,,,
 0x0000000140F54270,sub_0000000140F54270,placeholder,,,,
 0x0000000140F54450,sub_0000000140F54450,placeholder,,,,
-0x0000000140F54600,sub_0000000140F54600,placeholder,,,,
+0x0000000140F54600,FrontEndCharacter::Interface::GetCharacterIndexByName,blizzard,assert expression,,,!FrontEndCharacter::Interface::GetCharacterIndexByName(characterName).has_value()
 0x0000000140F54750,sub_0000000140F54750,placeholder,,,,
 0x0000000140F547C0,sub_0000000140F547C0,placeholder,,,,
 0x0000000140F548A0,sub_0000000140F548A0,placeholder,,,,
@@ -19881,10 +19891,10 @@ address,name,source,evidence,module,file,note
 0x0000000140F72BA0,sub_0000000140F72BA0,placeholder,,D2Launch,Source/D2Launch/Widgets/MainMenuHDPanel.cpp,
 0x0000000140F72E90,sub_0000000140F72E90,placeholder,,D2Launch,Source/D2Launch/Widgets/MainMenuHDPanel.cpp,
 0x0000000140F73130,sub_0000000140F73130,placeholder,,D2Launch,Source/D2Launch/Widgets/MainMenuHDPanel.cpp,
-0x0000000140F732F0,sub_0000000140F732F0,placeholder,,D2Launch,Source/D2Launch/Widgets/MainMenuHDPanel.cpp,
+0x0000000140F732F0,OnlineCreateGameCallback,blizzard,its own message,D2Launch,Source/D2Launch/Widgets/MainMenuHDPanel.cpp,"OnlineCreateGameCallback - Failed, leaving any platform session we may have been in"
 0x0000000140F733F0,sub_0000000140F733F0,placeholder,,D2Launch,Source/D2Launch/Widgets/MainMenuHDPanel.cpp,
 0x0000000140F734B0,sub_0000000140F734B0,placeholder,,D2Launch,Source/D2Launch/Widgets/MainMenuHDPanel.cpp,
-0x0000000140F73640,sub_0000000140F73640,placeholder,,D2Launch,Source/D2Launch/Widgets/MainMenuHDPanel.cpp,
+0x0000000140F73640,ConsoleSelectFirstCharacter,blizzard,its own message,D2Launch,Source/D2Launch/Widgets/MainMenuHDPanel.cpp,"ConsoleSelectFirstCharacter - IsConsole: %d, IsFullySignedIn: %d, IsUserOnline: %d, Unhandled GameIn"
 0x0000000140F73810,sub_0000000140F73810,placeholder,,D2Launch,Source/D2Launch/Widgets/MainMenuHDPanel.cpp,
 0x0000000140F738C0,sub_0000000140F738C0,placeholder,,D2Launch,Source/D2Launch/Widgets/MainMenuHDPanel.cpp,
 0x0000000140F74CF0,sub_0000000140F74CF0,placeholder,,D2Launch,Source/D2Launch/Widgets/MainMenuHDPanel.cpp,
@@ -20494,6 +20504,7 @@ address,name,source,evidence,module,file,note
 0x0000000140FFC750,sub_0000000140FFC750,placeholder,,,,
 0x0000000140FFC7C0,sub_0000000140FFC7C0,placeholder,,,,
 0x0000000140FFC850,sub_0000000140FFC850,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
+0x0000000140FFCA60,D2HDGetHDRendererOn,blizzard,assert expression,D2Prism,Source/D2Prism/D2Prism.cpp,D2HDGetHDRendererOn() == true
 0x0000000140FFCA80,sub_0000000140FFCA80,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
 0x0000000140FFCB00,sub_0000000140FFCB00,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
 0x0000000140FFCB40,sub_0000000140FFCB40,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
@@ -20517,6 +20528,7 @@ address,name,source,evidence,module,file,note
 0x0000000140FFE890,sub_0000000140FFE890,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
 0x0000000140FFE8B0,PrismStartDraw,blizzard,blizzard-profiler,D2Prism,Source/D2Prism/D2Prism.cpp,"int PrismStartDraw(int,unsigned char,unsigned char,unsigned char), line 1697"
 0x0000000140FFED90,PrismEndDraw,blizzard,blizzard-profiler,D2Prism,Source/D2Prism/D2Prism.cpp,"void PrismEndDraw(void), line 1793"
+0x0000000140FFEE10,PrismGetFrameCount,blizzard,assert expression,D2Prism,Source/D2Prism/D2Prism.cpp,result->last_used_frame != PrismGetFrameCount()
 0x0000000140FFEE20,PrismBlit,blizzard,blizzard-profiler,D2Prism,Source/D2Prism/D2Prism.cpp,"int PrismBlit(void), line 2161"
 0x0000000140FFFD10,sub_0000000140FFFD10,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
 0x0000000140FFFD60,sub_0000000140FFFD60,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
@@ -20679,7 +20691,7 @@ address,name,source,evidence,module,file,note
 0x0000000141016DD0,sub_0000000141016DD0,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
 0x0000000141016FC0,sub_0000000141016FC0,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
 0x00000001410171B0,sub_00000001410171B0,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
-0x00000001410173A0,sub_00000001410173A0,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
+0x00000001410173A0,bcAlignUp,blizzard,assert expression,D2Prism,Source/D2Prism/D2Prism.cpp,"bcAlignUp(m_widthTiles, (uint)s_lightBinNumthreads.x) == m_widthTiles"
 0x00000001410173D0,sub_00000001410173D0,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
 0x00000001410174C0,sub_00000001410174C0,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
 0x0000000141017520,sub_0000000141017520,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
@@ -20974,10 +20986,11 @@ address,name,source,evidence,module,file,note
 0x000000014103B810,sub_000000014103B810,placeholder,,D2Prism,,
 0x000000014103BCB0,sub_000000014103BCB0,placeholder,,D2Prism,,
 0x000000014103BDD0,sub_000000014103BDD0,placeholder,,D2Prism,,
-0x000000014103C9B0,sub_000000014103C9B0,placeholder,,D2Prism,Source/D2Prism/D2PrismVideo.cpp,
+0x000000014103C9A0,PrismCutsceneIsPlaying,blizzard,assert expression,D2Prism,,PrismCutsceneIsPlaying()
+0x000000014103C9B0,PrismStartCutscene,blizzard,its own message,D2Prism,Source/D2Prism/D2PrismVideo.cpp,PrismStartCutscene: Started playing video '%s'
 0x000000014103CB00,sub_000000014103CB00,placeholder,,D2Prism,Source/D2Prism/D2PrismVideo.cpp,
 0x000000014103CB80,sub_000000014103CB80,placeholder,,D2Prism,Source/D2Prism/D2PrismVideo.cpp,
-0x000000014103D0A0,sub_000000014103D0A0,placeholder,,D2Prism,Source/D2Prism/D2PrismVideo.cpp,
+0x000000014103D0A0,PrismFinishCutscene,blizzard,its own message,D2Prism,Source/D2Prism/D2PrismVideo.cpp,PrismFinishCutscene: Finished playing video.
 0x000000014103D140,sub_000000014103D140,placeholder,,D2Prism,Source/D2Prism/D2PrismVideo.cpp,
 0x000000014103D180,sub_000000014103D180,placeholder,,D2Prism,Source/D2Prism/D2PrismVideo.cpp,
 0x000000014103D700,sub_000000014103D700,placeholder,,D2Prism,Source/D2Prism/D2PrismVideo.cpp,
@@ -24077,6 +24090,7 @@ address,name,source,evidence,module,file,note
 0x00000001413958A0,sub_00000001413958A0,placeholder,,D2Prism,Source/D2Prism/Translation/unit_translation.cpp,
 0x0000000141395A00,sub_0000000141395A00,placeholder,,D2Prism,Source/D2Prism/Translation/unit_translation.cpp,
 0x0000000141396610,sub_0000000141396610,placeholder,,D2Prism,Source/D2Prism/Translation/unit_translation.cpp,
+0x0000000141396D90,UpdateMirroredBladesAttachments,blizzard,its own message,D2Prism,Source/D2Prism/Translation/unit_translation.cpp,"UpdateMirroredBladesAttachments: Mirrored instances with no base attachment id, something is wrong."
 0x0000000141396DD0,sub_0000000141396DD0,placeholder,,D2Prism,Source/D2Prism/Translation/unit_translation.cpp,
 0x00000001413975F0,sub_00000001413975F0,placeholder,,D2Prism,Source/D2Prism/Translation/unit_translation.cpp,
 0x00000001413978A0,sub_00000001413978A0,placeholder,,D2Prism,Source/D2Prism/Translation/unit_translation.cpp,
@@ -24154,6 +24168,7 @@ address,name,source,evidence,module,file,note
 0x00000001413AE690,sub_00000001413AE690,placeholder,,D2Prism,,
 0x00000001413AE6E0,sub_00000001413AE6E0,placeholder,,D2Prism,,
 0x00000001413AE770,sub_00000001413AE770,placeholder,,D2Prism,,
+0x00000001413AE790,bcIsStrEmpty,blizzard,assert expression,D2Prism,,bcIsStrEmpty(str) || IsValid()
 0x00000001413AE7D0,sub_00000001413AE7D0,placeholder,,D2Prism,,
 0x00000001413AEA60,sub_00000001413AEA60,placeholder,,D2Prism,,
 0x00000001413AF0D0,sub_00000001413AF0D0,placeholder,,D2Prism,,
@@ -25362,6 +25377,7 @@ address,name,source,evidence,module,file,note
 0x00000001414DB8E0,sub_00000001414DB8E0,placeholder,,D2Physics,,
 0x00000001414DB930,sub_00000001414DB930,placeholder,,D2Physics,,
 0x00000001414DB9E0,sub_00000001414DB9E0,placeholder,,D2Physics,,
+0x00000001414DCB60,dmFixture_GetOwnerBody,blizzard,assert expression,D2Physics,,dmFixture_GetOwnerBody(startFixture->m_fixtureId) == m_bodyId
 0x00000001414DCFA0,sub_00000001414DCFA0,placeholder,,D2Physics,,
 0x00000001414DD060,sub_00000001414DD060,placeholder,,D2Physics,,
 0x00000001414DD200,sub_00000001414DD200,placeholder,,D2Physics,,
@@ -25415,8 +25431,8 @@ address,name,source,evidence,module,file,note
 0x00000001414E7190,sub_00000001414E7190,placeholder,,D2Physics,,
 0x00000001414E71D0,sub_00000001414E71D0,placeholder,,D2Physics,,
 0x00000001414E7220,sub_00000001414E7220,placeholder,,D2Physics,,
-0x00000001414E7260,sub_00000001414E7260,placeholder,,D2Physics,,
-0x00000001414E7350,sub_00000001414E7350,placeholder,,D2Physics,,
+0x00000001414E7260,bcIsFinite3,blizzard,assert expression,D2Physics,,bcIsFinite3(p)
+0x00000001414E7350,bcIsZeroSafe3,blizzard,assert expression,D2Physics,,bcIsZeroSafe3(d)
 0x00000001414E73F0,sub_00000001414E73F0,placeholder,,D2Physics,,
 0x00000001414E7560,sub_00000001414E7560,placeholder,,D2Physics,,
 0x00000001414E7590,sub_00000001414E7590,placeholder,,D2Physics,,
@@ -25874,6 +25890,7 @@ address,name,source,evidence,module,file,note
 0x000000014155CE80,sub_000000014155CE80,placeholder,,,,
 0x000000014155CF10,sub_000000014155CF10,placeholder,,,,
 0x000000014155CF80,sub_000000014155CF80,placeholder,,,,
+0x000000014155D060,D2SoundGetAttenuationMode,blizzard,assert expression,,,D2SoundGetAttenuationMode() == AttenuationMode::Resurrected
 0x000000014155D070,sub_000000014155D070,placeholder,,,,
 0x000000014155D0A0,sub_000000014155D0A0,placeholder,,,,
 0x000000014155D350,GetSoundEngine,blizzard,blizzard-profiler,,,line 412
@@ -26143,7 +26160,7 @@ address,name,source,evidence,module,file,note
 0x000000014158EFA0,sub_000000014158EFA0,placeholder,,,,
 0x000000014158F000,sub_000000014158F000,placeholder,,,,
 0x000000014158F060,sub_000000014158F060,placeholder,,,,
-0x000000014158F0B0,sub_000000014158F0B0,placeholder,,,,
+0x000000014158F0B0,UISystem::GetRenderingToHD,blizzard,assert expression,,,UISystem::GetRenderingToHD()
 0x000000014158F130,sub_000000014158F130,placeholder,,,,
 0x000000014158F190,sub_000000014158F190,placeholder,,,,
 0x000000014158F210,sub_000000014158F210,placeholder,,,,
@@ -26156,10 +26173,11 @@ address,name,source,evidence,module,file,note
 0x000000014158F760,sub_000000014158F760,placeholder,,,,
 0x000000014158F7B0,sub_000000014158F7B0,placeholder,,,,
 0x000000014158F810,sub_000000014158F810,placeholder,,,,
+0x000000014158F860,UISystem::GetPropertyStore,blizzard,assert expression,,,UISystem::GetPropertyStore().Get<VendorPanel::State>(PropertyStore::VendorUIState) == VendorPanel::S
 0x000000014158F900,sub_000000014158F900,placeholder,,,,
 0x000000014158F930,sub_000000014158F930,placeholder,,,,
 0x000000014158F980,sub_000000014158F980,placeholder,,,,
-0x000000014158F9C0,sub_000000014158F9C0,placeholder,,,,
+0x000000014158F9C0,UISystem::InFrontEnd,blizzard,assert expression,,,!UISystem::InFrontEnd()
 0x000000014158FA10,sub_000000014158FA10,placeholder,,,,
 0x000000014158FA60,sub_000000014158FA60,placeholder,,,,
 0x000000014158FAE0,sub_000000014158FAE0,placeholder,,,,
@@ -26317,6 +26335,7 @@ address,name,source,evidence,module,file,note
 0x00000001415A2B70,sub_00000001415A2B70,placeholder,,D2UI,,
 0x00000001415A2B90,sub_00000001415A2B90,placeholder,,D2UI,,
 0x00000001415A2BB0,sub_00000001415A2BB0,placeholder,,D2UI,,
+0x00000001415A2BF0,GetGeneratedItemCount,blizzard,assert expression,D2UI,,GetGeneratedItemCount() > 0
 0x00000001415A2C20,sub_00000001415A2C20,placeholder,,D2UI,,
 0x00000001415A2CC0,sub_00000001415A2CC0,placeholder,,D2UI,,
 0x00000001415A2CF0,sub_00000001415A2CF0,placeholder,,D2UI,,
@@ -26376,7 +26395,7 @@ address,name,source,evidence,module,file,note
 0x00000001415A7200,sub_00000001415A7200,placeholder,,D2UI,,
 0x00000001415A72B0,sub_00000001415A72B0,placeholder,,D2UI,,
 0x00000001415A7360,sub_00000001415A7360,placeholder,,D2UI,,
-0x00000001415A73B0,sub_00000001415A73B0,placeholder,,D2UI,,
+0x00000001415A73B0,TypeDesc::GetTypeDesc,blizzard,assert expression,D2UI,,"("""")[0] == '\0' || TypeDesc::GetTypeDesc("""")"
 0x00000001415A74F0,sub_00000001415A74F0,placeholder,,D2UI,,
 0x00000001415A7530,sub_00000001415A7530,placeholder,,D2UI,,
 0x00000001415A7570,sub_00000001415A7570,placeholder,,D2UI,,
@@ -27193,7 +27212,7 @@ address,name,source,evidence,module,file,note
 0x000000014162BFD0,sub_000000014162BFD0,placeholder,,D2UI,Source/D2UI/PanelManager.cpp,
 0x000000014162C200,sub_000000014162C200,placeholder,,D2UI,Source/D2UI/PanelManager.cpp,
 0x000000014162C440,sub_000000014162C440,placeholder,,D2UI,Source/D2UI/PanelManager.cpp,
-0x000000014162C500,sub_000000014162C500,placeholder,,D2UI,Source/D2UI/PanelManager.cpp,
+0x000000014162C500,FrontEndCharacter::Data::MaxOnlineCharacters,blizzard,its own message,D2UI,Source/D2UI/PanelManager.cpp,FrontEndCharacter::Data::MaxOnlineCharacters() %llu
 0x000000014162C610,sub_000000014162C610,placeholder,,D2UI,Source/D2UI/PanelManager.cpp,
 0x000000014162C810,sub_000000014162C810,placeholder,,D2UI,Source/D2UI/PanelManager.cpp,
 0x000000014162CA10,sub_000000014162CA10,placeholder,,D2UI,Source/D2UI/PanelManager.cpp,
@@ -27523,7 +27542,7 @@ address,name,source,evidence,module,file,note
 0x00000001416A3D00,sub_00000001416A3D00,placeholder,,D2UI,,
 0x00000001416A3D90,MoviePlayerWidget::Update,blizzard,blizzard-profiler,D2UI,,"void MoviePlayerWidget::Update(void), line 52"
 0x00000001416A4240,sub_00000001416A4240,placeholder,,D2UI,,
-0x00000001416A43B0,sub_00000001416A43B0,placeholder,,D2UI,Source/D2UI/MoviePlayerWidget.cpp,
+0x00000001416A43B0,MoviePlayerWidget::OnMessage,blizzard,its own message,D2UI,Source/D2UI/MoviePlayerWidget.cpp,MoviePlayerWidget::OnMessage: Receiving Play message for '%s'
 0x00000001416A4970,sub_00000001416A4970,placeholder,,D2UI,Source/D2UI/MoviePlayerWidget.cpp,
 0x00000001416A4E60,sub_00000001416A4E60,placeholder,,D2UI,Source/D2UI/MoviePlayerWidget.cpp,
 0x00000001416A4EE0,sub_00000001416A4EE0,placeholder,,D2UI,Source/D2UI/MoviePlayerWidget.cpp,
@@ -27914,6 +27933,7 @@ address,name,source,evidence,module,file,note
 0x00000001416F6E90,sub_00000001416F6E90,placeholder,,,,
 0x00000001416F6F10,sub_00000001416F6F10,placeholder,,,,
 0x00000001416F6F70,sub_00000001416F6F70,placeholder,,,,
+0x00000001416F7130,EntitySystem::GetInstance,blizzard,assert expression,,,EntitySystem::GetInstance().IsThreadSafeForRegistry()
 0x00000001416F71B0,sub_00000001416F71B0,placeholder,,,,
 0x00000001416F72D0,sub_00000001416F72D0,placeholder,,,,
 0x00000001416F7360,sub_00000001416F7360,placeholder,,,,
@@ -28555,7 +28575,7 @@ address,name,source,evidence,module,file,note
 0x00000001418003B0,sub_00000001418003B0,placeholder,,addons,Source/addons/cloth.cpp,
 0x0000000141800430,sub_0000000141800430,placeholder,,addons,Source/addons/cloth.cpp,
 0x00000001418004B0,sub_00000001418004B0,placeholder,,addons,Source/addons/cloth.cpp,
-0x00000001418004F0,sub_00000001418004F0,placeholder,,addons,Source/addons/cloth.cpp,
+0x00000001418004F0,bcSplat,blizzard,assert expression,addons,Source/addons/cloth.cpp,"dmLE(t / rayLength, input->maxLambda * bcSplat(1.001f))"
 0x00000001418016B0,sub_00000001418016B0,placeholder,,,,
 0x0000000141801700,sub_0000000141801700,placeholder,,,,
 0x0000000141801750,sub_0000000141801750,placeholder,,,,
@@ -28576,7 +28596,8 @@ address,name,source,evidence,module,file,note
 0x0000000141802B10,sub_0000000141802B10,placeholder,,,,
 0x0000000141802C90,sub_0000000141802C90,placeholder,,,,
 0x0000000141802F80,sub_0000000141802F80,placeholder,,,,
-0x0000000141803290,sub_0000000141803290,placeholder,,,,
+0x00000001418031A0,bcIsFinite4,blizzard,assert expression,,,bcIsFinite4(m_quaternion)
+0x0000000141803290,bcIsFinite,blizzard,assert expression,,,bcIsFinite(key)
 0x00000001418032E0,sub_00000001418032E0,placeholder,,,,
 0x0000000141803410,sub_0000000141803410,placeholder,,,,
 0x0000000141803630,sub_0000000141803630,placeholder,,,,
@@ -28587,19 +28608,19 @@ address,name,source,evidence,module,file,note
 0x0000000141804190,sub_0000000141804190,placeholder,,,,
 0x00000001418041C0,sub_00000001418041C0,placeholder,,,,
 0x00000001418041F0,sub_00000001418041F0,placeholder,,,,
-0x00000001418043C0,sub_00000001418043C0,placeholder,,,,
-0x0000000141804430,sub_0000000141804430,placeholder,,,,
+0x00000001418043C0,dmEQ,blizzard,assert expression,,,"dmEQ(tempNormalA, normalA)"
+0x0000000141804430,dmEQZ,blizzard,assert expression,,,dmEQZ(lower)
 0x00000001418044A0,sub_00000001418044A0,placeholder,,,,
-0x0000000141804570,sub_0000000141804570,placeholder,,,,
-0x00000001418045E0,sub_00000001418045E0,placeholder,,,,
-0x0000000141804650,sub_0000000141804650,placeholder,,,,
-0x00000001418046C0,sub_00000001418046C0,placeholder,,,,
+0x0000000141804570,dmGE,blizzard,assert expression,,,"dmGE(dn, bcVec4A_Zero)"
+0x00000001418045E0,dmGEZ,blizzard,assert expression,,,"dmGEZ(lower) && dmLE(lower, input->maxLambda)"
+0x0000000141804650,dmGT,blizzard,assert expression,,,"dmGT(r1, r2)"
+0x00000001418046C0,dmGTZ,blizzard,assert expression,,,dmGTZ(m_motorFrequencyHz)
 0x0000000141804730,sub_0000000141804730,placeholder,,,,
 0x00000001418048C0,sub_00000001418048C0,placeholder,,,,
-0x0000000141804BE0,sub_0000000141804BE0,placeholder,,,,
-0x0000000141804DA0,sub_0000000141804DA0,placeholder,,,,
-0x0000000141804E10,sub_0000000141804E10,placeholder,,,,
-0x0000000141804E80,sub_0000000141804E80,placeholder,,,,
+0x0000000141804BE0,dmIsUniform,blizzard,assert expression,,,dmIsUniform(xf.s)
+0x0000000141804DA0,dmLE,blizzard,assert expression,,,"dmGEZ(lower) && dmLE(lower, input->maxLambda)"
+0x0000000141804E10,dmLT,blizzard,assert expression,,,"dmLT(s, m_radiusA)"
+0x0000000141804E80,dmLTZ,blizzard,assert expression,,,dmLTZ(d1 * d2)
 0x0000000141804EF0,sub_0000000141804EF0,placeholder,,,,
 0x0000000141805290,sub_0000000141805290,placeholder,,,,
 0x00000001418052F0,sub_00000001418052F0,placeholder,,,,
@@ -28890,7 +28911,8 @@ address,name,source,evidence,module,file,note
 0x0000000141836DF0,sub_0000000141836DF0,placeholder,,dynamics,,
 0x0000000141836EC0,sub_0000000141836EC0,placeholder,,dynamics,,
 0x0000000141836FA0,sub_0000000141836FA0,placeholder,,dynamics,,
-0x00000001418370B0,sub_00000001418370B0,placeholder,,dynamics,,
+0x00000001418370B0,bcIsNormalized3,blizzard,assert expression,dynamics,,bcIsFinite3(normal) && bcIsNormalized3(normal)
+0x0000000141837140,bcIsZeroSafe4,blizzard,assert expression,dynamics,,bcIsZeroSafe4(m_quaternion)
 0x00000001418371E0,sub_00000001418371E0,placeholder,,dynamics,,
 0x0000000141837210,sub_0000000141837210,placeholder,,dynamics,,
 0x0000000141837280,sub_0000000141837280,placeholder,,dynamics,,
@@ -29005,7 +29027,7 @@ address,name,source,evidence,module,file,note
 0x000000014184C540,sub_000000014184C540,placeholder,,,,
 0x000000014184C580,sub_000000014184C580,placeholder,,,,
 0x000000014184C5F0,sub_000000014184C5F0,placeholder,,,,
-0x000000014184C640,sub_000000014184C640,placeholder,,,,
+0x000000014184C640,dmAll_EQ3,blizzard,assert expression,,,"dmAll_EQ3(bestVertex, m_vertices[bestIndex])"
 0x000000014184C700,sub_000000014184C700,placeholder,,addons,Source/addons/attachment.cpp,
 0x000000014184C760,sub_000000014184C760,placeholder,,addons,Source/addons/attachment.cpp,
 0x000000014184C7C0,sub_000000014184C7C0,placeholder,,addons,Source/addons/attachment.cpp,
@@ -29068,7 +29090,6 @@ address,name,source,evidence,module,file,note
 0x0000000141857CB0,sub_0000000141857CB0,placeholder,,addons,Source/addons/attachment.cpp,
 0x0000000141857DD0,sub_0000000141857DD0,placeholder,,addons,Source/addons/attachment.cpp,
 0x0000000141857F20,sub_0000000141857F20,placeholder,,addons,Source/addons/attachment.cpp,
-0x0000000141857FC0,sub_0000000141857FC0,placeholder,,addons,Source/addons/attachment.cpp,
 0x0000000141858020,sub_0000000141858020,placeholder,,addons,Source/addons/attachment.cpp,
 0x0000000141858120,sub_0000000141858120,placeholder,,addons,Source/addons/attachment.cpp,
 0x00000001418582D0,sub_00000001418582D0,placeholder,,addons,Source/addons/attachment.cpp,
@@ -29082,7 +29103,7 @@ address,name,source,evidence,module,file,note
 0x0000000141859B90,sub_0000000141859B90,placeholder,,,,
 0x0000000141859BE0,sub_0000000141859BE0,placeholder,,,,
 0x0000000141859D00,sub_0000000141859D00,placeholder,,,,
-0x0000000141859F90,sub_0000000141859F90,placeholder,,,,
+0x0000000141859F90,dmAll_GT3,blizzard,assert expression,,,"dmAll_GT3(entityFrame.s, bcVec4A_Zero)"
 0x000000014185A000,sub_000000014185A000,placeholder,,,,
 0x000000014185A1A0,sub_000000014185A1A0,placeholder,,,,
 0x000000014185AA70,sub_000000014185AA70,placeholder,,,,
@@ -29354,7 +29375,7 @@ address,name,source,evidence,module,file,note
 0x00000001418929A0,sub_00000001418929A0,placeholder,,collision,,
 0x0000000141893CF0,sub_0000000141893CF0,placeholder,,,,
 0x0000000141893D90,sub_0000000141893D90,placeholder,,,,
-0x0000000141893E30,sub_0000000141893E30,placeholder,,,,
+0x0000000141893E30,dmLEZ,blizzard,assert expression,,,!(mode == dm_motorPositionMode && dmLEZ(sub->m_motorFrequencyHz))
 0x0000000141893EA0,sub_0000000141893EA0,placeholder,,,,
 0x0000000141894140,sub_0000000141894140,placeholder,,,,
 0x0000000141894D40,sub_0000000141894D40,placeholder,,,,
@@ -29781,6 +29802,7 @@ address,name,source,evidence,module,file,note
 0x00000001418F4660,sub_00000001418F4660,placeholder,,addons,Source/addons/procedural_animation.cpp,
 0x00000001418F46C0,sub_00000001418F46C0,placeholder,,addons,Source/addons/procedural_animation.cpp,
 0x00000001418F4D90,sub_00000001418F4D90,placeholder,,addons,Source/addons/procedural_animation.cpp,
+0x00000001418F5410,bcIsNormalized4,blizzard,assert expression,,,bcIsNormalized4(f2.q)
 0x00000001418F54A0,sub_00000001418F54A0,placeholder,,,,
 0x00000001418F55A0,sub_00000001418F55A0,placeholder,,,,
 0x00000001418F5600,sub_00000001418F5600,placeholder,,,,
@@ -30049,7 +30071,7 @@ address,name,source,evidence,module,file,note
 0x0000000141963280,sub_0000000141963280,placeholder,,,,
 0x0000000141963310,sub_0000000141963310,placeholder,,,,
 0x0000000141963420,sub_0000000141963420,placeholder,,,,
-0x0000000141963520,sub_0000000141963520,placeholder,,,,probably LOGMANAGER_SweepLogFile (paired with the Release build by calls)
+0x0000000141963520,CleanBackupFile,blizzard,its own message,,,CleanBackupFile: deleting %s
 0x0000000141963680,sub_0000000141963680,placeholder,,,,
 0x0000000141963790,sub_0000000141963790,placeholder,,,,
 0x0000000141963850,sub_0000000141963850,placeholder,,,,
@@ -30458,7 +30480,7 @@ address,name,source,evidence,module,file,note
 0x00000001419998D0,sub_00000001419998D0,placeholder,,Fog,,
 0x00000001419998F0,sub_00000001419998F0,placeholder,,Fog,,
 0x0000000141999910,sub_0000000141999910,placeholder,,Fog,Source/Fog/SaveSystem/SaveContainer.cpp,
-0x0000000141999A30,sub_0000000141999A30,placeholder,,Fog,Source/Fog/SaveSystem/SaveContainer.cpp,
+0x0000000141999A30,GetSaveFile,blizzard,assert expression,Fog,Source/Fog/SaveSystem/SaveContainer.cpp,GetSaveFile(savefile->FileName().c_str()) != nullptr
 0x0000000141999C20,sub_0000000141999C20,placeholder,,Fog,Source/Fog/SaveSystem/SaveContainer.cpp,
 0x0000000141999CF0,sub_0000000141999CF0,placeholder,,Fog,Source/Fog/SaveSystem/SaveContainer.cpp,
 0x0000000141999EA0,sub_0000000141999EA0,placeholder,,Fog,Source/Fog/SaveSystem/SaveContainer.cpp,
@@ -30926,6 +30948,7 @@ address,name,source,evidence,module,file,note
 0x00000001419D0C10,sub_00000001419D0C10,placeholder,,Fog,Source/Fog/SaveSystem/SaveSystem.cpp,
 0x00000001419D0DE0,sub_00000001419D0DE0,placeholder,,Fog,Source/Fog/SaveSystem/SaveSystem.cpp,
 0x00000001419D0E70,sub_00000001419D0E70,placeholder,,Fog,Source/Fog/SaveSystem/SaveSystem.cpp,
+0x00000001419D0F70,SaveSystem::Get,blizzard,assert expression,Fog,Source/Fog/SaveSystem/SaveSystem.cpp,!SaveSystem::Get().GetInstance().HasShutdown()
 0x00000001419D0F90,sub_00000001419D0F90,placeholder,,Fog,Source/Fog/SaveSystem/SaveSystem.cpp,
 0x00000001419D15C0,sub_00000001419D15C0,placeholder,,Fog,Source/Fog/SaveSystem/SaveSystem.cpp,
 0x00000001419D17D0,sub_00000001419D17D0,placeholder,,Fog,Source/Fog/SaveSystem/SaveSystem.cpp,
@@ -31273,8 +31296,8 @@ address,name,source,evidence,module,file,note
 0x0000000141A0EE30,sub_0000000141A0EE30,placeholder,,Fog,,
 0x0000000141A0EF50,sub_0000000141A0EF50,placeholder,,Fog,,
 0x0000000141A0F0A0,sub_0000000141A0F0A0,placeholder,,Fog,,
-0x0000000141A0F2A0,sub_0000000141A0F2A0,placeholder,,,,
-0x0000000141A0F2E0,sub_0000000141A0F2E0,placeholder,,,,
+0x0000000141A0F2A0,CommandParser::CommandParserHasParsers,blizzard,assert expression,,,!CommandParser::CommandParserHasParsers()
+0x0000000141A0F2E0,CPHandleIsValid,blizzard,assert expression,,,!CPHandleIsValid(m_parameterParserHandle)
 0x0000000141A0F310,sub_0000000141A0F310,placeholder,,,,
 0x0000000141A0F4C0,sub_0000000141A0F4C0,placeholder,,,,
 0x0000000141A0F580,sub_0000000141A0F580,placeholder,,,,
@@ -45196,6 +45219,7 @@ address,name,source,evidence,module,file,note
 0x0000000142A26650,sub_0000000142A26650,placeholder,,bsNetwork,,
 0x0000000142A278A0,sub_0000000142A278A0,placeholder,,bsNetwork,,
 0x0000000142A28240,sub_0000000142A28240,placeholder,,bsNetwork,,
+0x0000000142A28270,bcGetRefCount,blizzard,assert expression,bsNetwork,,bcGetRefCount(this) == 0
 0x0000000142A28350,sub_0000000142A28350,placeholder,,bsNetwork,,
 0x0000000142A287D0,sub_0000000142A287D0,placeholder,,bsNetwork,,
 0x0000000142A28B90,sub_0000000142A28B90,placeholder,,bsNetwork,,
@@ -46312,7 +46336,7 @@ address,name,source,evidence,module,file,note
 0x0000000142B741D0,sub_0000000142B741D0,placeholder,,D2Render,,
 0x0000000142B77FB0,sub_0000000142B77FB0,placeholder,,D2Render,,
 0x0000000142B780C0,sub_0000000142B780C0,placeholder,,D2Render,,
-0x0000000142B78350,sub_0000000142B78350,placeholder,,D2Render,,
+0x0000000142B78350,Renderer::GetInstance,blizzard,assert expression,D2Render,,Renderer::GetInstance().GetRootSignature()->m_desc.slots[(uint32)slot].descriptorTable.rangeCount ==
 0x0000000142B783D0,Renderer::Initialize,blizzard,blizzard-profiler,D2Render,,"void Renderer::Initialize(struct PrismContext *,const struct RendererOptions &), line 377"
 0x0000000142B79FC0,sub_0000000142B79FC0,placeholder,,D2Render,,
 0x0000000142B7A8A0,Renderer::UpdateSystems,blizzard,blizzard-profiler,D2Render,,"void Renderer::UpdateSystems(void), line 4979"
@@ -48831,8 +48855,8 @@ address,name,source,evidence,module,file,note
 0x0000000142DFF0A0,sub_0000000142DFF0A0,placeholder,,D2Render,Source/D2Render/popcorn_manager.cpp,
 0x0000000142E01040,sub_0000000142E01040,placeholder,,D2Render,Source/D2Render/popcorn_manager.cpp,
 0x0000000142E020A0,sub_0000000142E020A0,placeholder,,D2Render,Source/D2Render/popcorn_manager.cpp,
-0x0000000142E02250,sub_0000000142E02250,placeholder,,D2Render,Source/D2Render/popcorn_manager.cpp,
-0x0000000142E03520,sub_0000000142E03520,placeholder,,D2Render,Source/D2Render/popcorn_manager.cpp,
+0x0000000142E02250,TBillboardingBatchesManager::GenerateDrawCalls,blizzard,its own message,D2Render,Source/D2Render/popcorn_manager.cpp,TBillboardingBatchesManager::GenerateDrawCalls - Push sync job
+0x0000000142E03520,FrameCollector::GenerateDrawCalls,blizzard,its own message,D2Render,Source/D2Render/popcorn_manager.cpp,FrameCollector::GenerateDrawCalls - Tick & Clear
 0x0000000142E047E0,sub_0000000142E047E0,placeholder,,D2Render,Source/D2Render/popcorn_manager.cpp,
 0x0000000142E04860,sub_0000000142E04860,placeholder,,D2Render,Source/D2Render/popcorn_manager.cpp,
 0x0000000142E04D40,sub_0000000142E04D40,placeholder,,D2Render,Source/D2Render/popcorn_manager.cpp,
@@ -49291,6 +49315,7 @@ address,name,source,evidence,module,file,note
 0x0000000142E7FA90,sub_0000000142E7FA90,placeholder,,D2Render,Source/D2Render/renderer_utilities.cpp,
 0x0000000142E7FB00,sub_0000000142E7FB00,placeholder,,D2Render,Source/D2Render/renderer_utilities.cpp,
 0x0000000142E7FD00,sub_0000000142E7FD00,placeholder,,D2Render,Source/D2Render/renderer_utilities.cpp,
+0x0000000142E80030,pmGetFormatTypeFlags,blizzard,assert expression,D2Render,Source/D2Render/renderer_utilities.cpp,(pmGetFormatTypeFlags(depth->m_format) & pmFormatTypeFlags::Depth) == pmFormatTypeFlags::None
 0x0000000142E800F0,sub_0000000142E800F0,placeholder,,D2Render,Source/D2Render/renderer_utilities.cpp,
 0x0000000142E80170,sub_0000000142E80170,placeholder,,D2Render,Source/D2Render/renderer_utilities.cpp,
 0x0000000142E80300,sub_0000000142E80300,placeholder,,D2Render,Source/D2Render/renderer_utilities.cpp,
@@ -50627,6 +50652,7 @@ address,name,source,evidence,module,file,note
 0x0000000142FBC320,sub_0000000142FBC320,placeholder,,D2Render,Source/D2Render/visual_data_system.cpp,
 0x0000000142FBCA30,sub_0000000142FBCA30,placeholder,,D2Render,Source/D2Render/visual_data_system.cpp,
 0x0000000142FBCBF0,sub_0000000142FBCBF0,placeholder,,D2Render,Source/D2Render/visual_data_system.cpp,
+0x0000000142FBCDF0,VisualDataSystem::UpdateVisDataBoxes,blizzard,its own message,D2Render,Source/D2Render/visual_data_system.cpp,"VisualDataSystem::UpdateVisDataBoxes:: Trying to set more than one visual data box influence, curren"
 0x0000000142FBCE40,sub_0000000142FBCE40,placeholder,,D2Render,Source/D2Render/visual_data_system.cpp,
 0x0000000142FBD170,sub_0000000142FBD170,placeholder,,D2Render,,
 0x0000000142FBD2E0,sub_0000000142FBD2E0,placeholder,,D2Render,,
@@ -51382,7 +51408,7 @@ address,name,source,evidence,module,file,note
 0x0000000143094F70,sub_0000000143094F70,placeholder,,D2Render,,
 0x0000000143096100,sub_0000000143096100,placeholder,,D2Render,,
 0x0000000143096640,sub_0000000143096640,placeholder,,D2Render,,
-0x00000001430972F0,sub_00000001430972F0,placeholder,,D2Render,,
+0x00000001430972F0,ChunkFileHeader::Validate,blizzard,assert expression,D2Render,,"ChunkFileHeader::Validate(start, endPtr)"
 0x00000001430974F0,sub_00000001430974F0,placeholder,,D2Render,,
 0x0000000143097540,sub_0000000143097540,placeholder,,D2Render,,
 0x0000000143097590,sub_0000000143097590,placeholder,,D2Render,,
@@ -51959,12 +51985,12 @@ address,name,source,evidence,module,file,note
 0x000000014311F4A0,sub_000000014311F4A0,placeholder,,D2Render,,
 0x000000014311F590,sub_000000014311F590,placeholder,,D2Render,,
 0x000000014311FE60,sub_000000014311FE60,placeholder,,D2Render,,
-0x000000014311FFA0,sub_000000014311FFA0,placeholder,,D2Render,,
+0x000000014311FFA0,bcAll,blizzard,assert expression,D2Render,,"bcAll(bcLe(m_computeConstants.GridResolution, s_maxGridResolution)) && bcAll(bcGe(m_computeConstants"
 0x0000000143120000,sub_0000000143120000,placeholder,,D2Render,,
 0x0000000143120040,sub_0000000143120040,placeholder,,D2Render,,
 0x00000001431201A0,sub_00000001431201A0,placeholder,,D2Render,,
-0x00000001431202F0,sub_00000001431202F0,placeholder,,D2Render,,
-0x0000000143120400,sub_0000000143120400,placeholder,,D2Render,,
+0x00000001431202F0,bcGe,blizzard,assert expression,D2Render,,"bcAll(bcLe(m_computeConstants.GridResolution, s_maxGridResolution)) && bcAll(bcGe(m_computeConstants"
+0x0000000143120400,bcLe,blizzard,assert expression,D2Render,,"bcAll(bcLe(m_computeConstants.GridResolution, s_maxGridResolution)) && bcAll(bcGe(m_computeConstants"
 0x0000000143120560,sub_0000000143120560,placeholder,,D2Render,,
 0x0000000143120970,LinearizeDepthPass::Render,blizzard,blizzard-profiler,D2Render,,"void LinearizeDepthPass::Render(class Camera *,struct RenderTask::Frame &), line 80"
 0x0000000143121020,sub_0000000143121020,placeholder,,D2Render,,
@@ -52238,6 +52264,7 @@ address,name,source,evidence,module,file,note
 0x0000000143165EB0,sub_0000000143165EB0,placeholder,,D2Render,,
 0x0000000143165F10,sub_0000000143165F10,placeholder,,D2Render,,
 0x00000001431660C0,sub_00000001431660C0,placeholder,,D2Render,,
+0x0000000143166BC0,SID_MeshSampling,blizzard,assert expression,D2Render,,"PopcornPropertyGetBool(renderer.m_Declaration, SID_MeshSampling()) == false"
 0x0000000143167220,sub_0000000143167220,placeholder,,D2Render,,
 0x00000001431685B0,sub_00000001431685B0,placeholder,,D2Render,,
 0x0000000143168AB0,sub_0000000143168AB0,placeholder,,D2Render,,
@@ -52356,11 +52383,12 @@ address,name,source,evidence,module,file,note
 0x000000014317AC60,sub_000000014317AC60,placeholder,,D2Render,,
 0x000000014317ADE0,sub_000000014317ADE0,placeholder,,D2Render,,
 0x000000014317AFF0,sub_000000014317AFF0,placeholder,,D2Render,,
+0x000000014317B0D0,PopcornConfig::GetMaxParticleSubmeshes,blizzard,assert expression,D2Render,,meshIndex < PopcornConfig::GetMaxParticleSubmeshes()
 0x000000014317B170,sub_000000014317B170,placeholder,,D2Render,,
 0x000000014317B1B0,sub_000000014317B1B0,placeholder,,D2Render,,
 0x000000014317B3D0,sub_000000014317B3D0,placeholder,,D2Render,,
 0x000000014317B870,sub_000000014317B870,placeholder,,D2Render,,
-0x000000014317B8D0,sub_000000014317B8D0,placeholder,,D2Render,,
+0x000000014317B8D0,PopcornPropertyGetBool,blizzard,assert expression,D2Render,,"PopcornPropertyGetBool(renderer.m_Declaration, SID_MeshSampling()) == false"
 0x000000014317B940,sub_000000014317B940,placeholder,,D2Render,,
 0x000000014317BA30,sub_000000014317BA30,placeholder,,D2Render,,
 0x000000014317BAA0,sub_000000014317BAA0,placeholder,,D2Render,,
@@ -52752,7 +52780,7 @@ address,name,source,evidence,module,file,note
 0x00000001431E7290,sub_00000001431E7290,placeholder,,D2Render,,
 0x00000001431E7370,sub_00000001431E7370,placeholder,,D2Render,,
 0x00000001431E7500,sub_00000001431E7500,placeholder,,D2Render,,
-0x00000001431E7810,sub_00000001431E7810,placeholder,,D2Render,,
+0x00000001431E7810,bcIsAligned,blizzard,assert expression,D2Render,,"bcIsAligned(reinterpret_cast<uintptr_t>(m_pPoseLocalSpace), alignment)"
 0x00000001431E7AA0,sub_00000001431E7AA0,placeholder,,,,
 0x00000001431E7C90,sub_00000001431E7C90,placeholder,,,,
 0x00000001431E7D50,sub_00000001431E7D50,placeholder,,,,
@@ -57872,7 +57900,7 @@ address,name,source,evidence,module,file,note
 0x00000001434B2430,sub_00000001434B2430,placeholder,,,,
 0x00000001434B2820,sub_00000001434B2820,placeholder,,,,
 0x00000001434B2A40,sub_00000001434B2A40,placeholder,,,,
-0x00000001434B2D30,sub_00000001434B2D30,placeholder,,,,
+0x00000001434B2D30,ucol_swapInverseUCA,blizzard,its own message,,,ucol_swapInverseUCA(): too few bytes (%d after header) for inverse UCA collation data
 0x00000001434B32B0,sub_00000001434B32B0,placeholder,,,,
 0x00000001434B3E10,sub_00000001434B3E10,placeholder,,,,
 0x00000001434B50B0,sub_00000001434B50B0,placeholder,,,,
@@ -58257,8 +58285,8 @@ address,name,source,evidence,module,file,note
 0x00000001434EBAD0,sub_00000001434EBAD0,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
 0x00000001434EBC30,sub_00000001434EBC30,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
 0x00000001434EBD10,sub_00000001434EBD10,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
-0x00000001434EBE40,sub_00000001434EBE40,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
-0x00000001434EBF10,sub_00000001434EBF10,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
+0x00000001434EBE40,SFileGetFileCrc,blizzard,its own message,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,SFileGetFileCrc()
+0x00000001434EBF10,SFileGetFileMD5,blizzard,its own message,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,SFileGetFileMD5()
 0x00000001434EC0D0,sub_00000001434EC0D0,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
 0x00000001434EC230,sub_00000001434EC230,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
 0x00000001434EC3C0,sub_00000001434EC3C0,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
@@ -58286,7 +58314,7 @@ address,name,source,evidence,module,file,note
 0x00000001434EF480,sub_00000001434EF480,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
 0x00000001434EF7C0,sub_00000001434EF7C0,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
 0x00000001434EF860,sub_00000001434EF860,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
-0x00000001434EF8E0,sub_00000001434EF8E0,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
+0x00000001434EF8E0,SFileGetLocale,blizzard,its own message,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,SFileGetLocale()
 0x00000001434EF950,sub_00000001434EF950,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
 0x00000001434EF9D0,sub_00000001434EF9D0,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
 0x00000001434EFA70,sub_00000001434EFA70,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
@@ -58298,7 +58326,7 @@ address,name,source,evidence,module,file,note
 0x00000001434F0170,sub_00000001434F0170,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
 0x00000001434F01A0,sub_00000001434F01A0,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
 0x00000001434F0220,sub_00000001434F0220,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
-0x00000001434F02C0,sub_00000001434F02C0,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
+0x00000001434F02C0,SFileDestroy,blizzard,its own message,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,SFileDestroy()
 0x00000001434F0590,sub_00000001434F0590,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
 0x00000001434F0660,sub_00000001434F0660,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
 0x00000001434F06B0,sub_00000001434F06B0,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
@@ -58320,7 +58348,7 @@ address,name,source,evidence,module,file,note
 0x00000001434F1E40,sub_00000001434F1E40,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
 0x00000001434F1F30,sub_00000001434F1F30,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
 0x00000001434F20F0,sub_00000001434F20F0,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
-0x00000001434F22C0,sub_00000001434F22C0,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
+0x00000001434F22C0,ReadFileUnbuffered,blizzard,its own message,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,ReadFileUnbuffered() Failed
 0x00000001434F2390,sub_00000001434F2390,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
 0x00000001434F23D0,sub_00000001434F23D0,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
 0x00000001434F2470,sub_00000001434F2470,placeholder,,Storm,Source/Storm/Archive/src/MPQ/SFile.cpp,
@@ -58590,7 +58618,7 @@ address,name,source,evidence,module,file,note
 0x0000000143515C90,sub_0000000143515C90,placeholder,,Storm,,
 0x0000000143515D90,sub_0000000143515D90,placeholder,,Storm,,
 0x0000000143515EB0,sub_0000000143515EB0,placeholder,,Storm,,
-0x0000000143516080,sub_0000000143516080,placeholder,,Storm,Source/Storm/Archive/src/MPQ/IOUnit/IOAlignUnit.cpp,
+0x0000000143516080,IOAlignUnit::Create,blizzard,its own message,Storm,Source/Storm/Archive/src/MPQ/IOUnit/IOAlignUnit.cpp,IOAlignUnit::Create: The Align unit needs to be followed by another unit.
 0x00000001435161E0,sub_00000001435161E0,placeholder,,Storm,Source/Storm/Archive/src/MPQ/IOUnit/IOAlignUnit.cpp,
 0x0000000143516680,sub_0000000143516680,placeholder,,Storm,Source/Storm/Archive/src/MPQ/IOUnit/IOAlignUnit.cpp,
 0x0000000143516AA0,sub_0000000143516AA0,placeholder,,Storm,Source/Storm/Archive/src/MPQ/IOUnit/IOAlignUnit.cpp,
@@ -58617,7 +58645,7 @@ address,name,source,evidence,module,file,note
 0x0000000143519170,sub_0000000143519170,placeholder,,Storm,Source/Storm/Archive/src/MPQ/IOUnit/IOAlignUnit.cpp,
 0x0000000143519440,sub_0000000143519440,placeholder,,Storm,Source/Storm/Archive/src/MPQ/IOUnit/IOAlignUnit.cpp,
 0x0000000143519E40,sub_0000000143519E40,placeholder,,Storm,,
-0x0000000143519EA0,sub_0000000143519EA0,placeholder,,Storm,Source/Storm/Archive/src/MPQ/IOUnit/IOARC4Unit.cpp,
+0x0000000143519EA0,IOARC4Unit::Create,blizzard,its own message,Storm,Source/Storm/Archive/src/MPQ/IOUnit/IOARC4Unit.cpp,IOARC4Unit::Create: The ARC4 unit cannot be the last unit in the IO chain.
 0x0000000143519F40,sub_0000000143519F40,placeholder,,Storm,,
 0x000000014351A050,sub_000000014351A050,placeholder,,Storm,,
 0x000000014351A1B0,sub_000000014351A1B0,placeholder,,Storm,,
@@ -58626,18 +58654,18 @@ address,name,source,evidence,module,file,note
 0x000000014351A280,sub_000000014351A280,placeholder,,Storm,,
 0x000000014351A460,sub_000000014351A460,placeholder,,Storm,,
 0x000000014351A4B0,sub_000000014351A4B0,placeholder,,Storm,,
-0x000000014351A530,sub_000000014351A530,placeholder,,Storm,Source/Storm/Archive/src/MPQ/IOUnit/IOChainUnit.cpp,
+0x000000014351A530,IOChainUnit::Create,blizzard,its own message,Storm,Source/Storm/Archive/src/MPQ/IOUnit/IOChainUnit.cpp,IOChainUnit::Create: The Chain unit must be the last unit in the IO chain.
 0x000000014351A5C0,sub_000000014351A5C0,placeholder,,Storm,,
 0x000000014351A620,sub_000000014351A620,placeholder,,Storm,,
 0x000000014351A780,sub_000000014351A780,placeholder,,Storm,,
 0x000000014351A8E0,sub_000000014351A8E0,placeholder,,Storm,,
-0x000000014351A930,sub_000000014351A930,placeholder,,Storm,Source/Storm/Archive/src/MPQ/IOUnit/IOCursorUnit.cpp,
+0x000000014351A930,IOCursorUnit::Create,blizzard,its own message,Storm,Source/Storm/Archive/src/MPQ/IOUnit/IOCursorUnit.cpp,IOCursorUnit::Create: The Cursor unit needs to be followed by another unit.
 0x000000014351A9B0,sub_000000014351A9B0,placeholder,,Storm,,
 0x000000014351AA40,sub_000000014351AA40,placeholder,,Storm,,
 0x000000014351AAC0,sub_000000014351AAC0,placeholder,,Storm,,
 0x000000014351AC00,sub_000000014351AC00,placeholder,,Storm,,
 0x000000014351AC80,sub_000000014351AC80,placeholder,,Storm,,
-0x000000014351AE20,sub_000000014351AE20,placeholder,,Storm,Source/Storm/Archive/src/MPQ/IOUnit/IOFileUnit.cpp,
+0x000000014351AE20,IOFileUnit::Create,blizzard,its own message,Storm,Source/Storm/Archive/src/MPQ/IOUnit/IOFileUnit.cpp,IOFileUnit::Create: The File unit should be the last item in the IO chain.
 0x000000014351AE90,sub_000000014351AE90,placeholder,,Storm,Source/Storm/Archive/src/MPQ/IOUnit/IOFileUnit.cpp,
 0x000000014351AF00,sub_000000014351AF00,placeholder,,Storm,Source/Storm/Archive/src/MPQ/IOUnit/IOFileUnit.cpp,
 0x000000014351B020,sub_000000014351B020,placeholder,,Storm,Source/Storm/Archive/src/MPQ/IOUnit/IOFileUnit.cpp,
@@ -58659,7 +58687,7 @@ address,name,source,evidence,module,file,note
 0x000000014351BE50,sub_000000014351BE50,placeholder,,Storm,Source/Storm/Archive/src/MPQ/IOUnit/IOFileUnit.cpp,
 0x000000014351CD20,sub_000000014351CD20,placeholder,,Storm,,
 0x000000014351D040,sub_000000014351D040,placeholder,,Storm,,
-0x000000014351D080,sub_000000014351D080,placeholder,,Storm,Source/Storm/Archive/src/MPQ/IOUnit/IOStreamUnit.cpp,
+0x000000014351D080,IOStreamUnit::Create,blizzard,its own message,Storm,Source/Storm/Archive/src/MPQ/IOUnit/IOStreamUnit.cpp,IOStreamUnit::Create: The Stream unit needs to be the final unit in the chain.
 0x000000014351D130,sub_000000014351D130,placeholder,,Storm,,
 0x000000014351D2B0,sub_000000014351D2B0,placeholder,,Storm,,
 0x000000014351D330,sub_000000014351D330,placeholder,,Storm,,
@@ -60275,7 +60303,7 @@ address,name,source,evidence,module,file,note
 0x00000001435F0990,sub_00000001435F0990,placeholder,,,,
 0x00000001435F0A00,sub_00000001435F0A00,placeholder,,,,
 0x00000001435F0A50,sub_00000001435F0A50,placeholder,,,,
-0x00000001435F0BD0,sub_00000001435F0BD0,placeholder,,,,
+0x00000001435F0BD0,casGetAsyncOpType,blizzard,assert expression,,,casGetAsyncOpType(token) == casAsyncOpType::Read
 0x00000001435F0E20,sub_00000001435F0E20,placeholder,,,,
 0x00000001435F0EF0,sub_00000001435F0EF0,placeholder,,,,
 0x00000001435F0FD0,sub_00000001435F0FD0,placeholder,,,,
@@ -60285,7 +60313,7 @@ address,name,source,evidence,module,file,note
 0x00000001435F12E0,sub_00000001435F12E0,placeholder,,casc,Source/Packages/casc/src/dynamic.cpp,
 0x00000001435F15F0,sub_00000001435F15F0,placeholder,,casc,Source/Packages/casc/src/dynamic.cpp,
 0x00000001435F1C80,sub_00000001435F1C80,placeholder,,casc,Source/Packages/casc/src/dynamic.cpp,
-0x00000001435F1E80,sub_00000001435F1E80,placeholder,,casc,Source/Packages/casc/src/dynamic.cpp,
+0x00000001435F1E80,casDynamicIsOpen,blizzard,assert expression,casc,Source/Packages/casc/src/dynamic.cpp,casDynamicIsOpen(container)
 0x00000001435F1ED0,sub_00000001435F1ED0,placeholder,,casc,Source/Packages/casc/src/dynamic.cpp,
 0x00000001435F1F90,sub_00000001435F1F90,placeholder,,casc,Source/Packages/casc/src/dynamic.cpp,
 0x00000001435F1FD0,sub_00000001435F1FD0,placeholder,,casc,Source/Packages/casc/src/dynamic.cpp,
@@ -60959,6 +60987,7 @@ address,name,source,evidence,module,file,note
 0x000000014364B7F0,sub_000000014364B7F0,placeholder,,casc,Source/Packages/casc/src/dynamic/lru.cpp,
 0x000000014364C940,sub_000000014364C940,placeholder,,casc,Source/Packages/casc/src/dynamic/lru.cpp,
 0x000000014364CF70,sub_000000014364CF70,placeholder,,casc,Source/Packages/casc/src/dynamic/lru.cpp,
+0x000000014364D1B0,bcLoad_le,blizzard,assert expression,casc,Source/Packages/casc/src/dynamic/lru.cpp,bcLoad_le(&lruHeader->lastEntry) == LRUNullEntryIndex
 0x000000014364D6D0,sub_000000014364D6D0,placeholder,,casc,Source/Packages/casc/src/dynamic/lru.cpp,
 0x000000014364D820,sub_000000014364D820,placeholder,,casc,Source/Packages/casc/src/dynamic/lru.cpp,
 0x000000014364DD40,sub_000000014364DD40,placeholder,,casc,Source/Packages/casc/src/dynamic/lru.cpp,
@@ -62239,10 +62268,10 @@ address,name,source,evidence,module,file,note
 0x0000000143702580,sub_0000000143702580,placeholder,,Storm,,
 0x0000000143702F60,sub_0000000143702F60,placeholder,,Storm,,
 0x0000000143702F80,sub_0000000143702F80,placeholder,,Storm,,
-0x0000000143702FD0,sub_0000000143702FD0,placeholder,,Storm,Source/Storm/Os/src/SteamDeck.cpp,
-0x0000000143703070,sub_0000000143703070,placeholder,,Storm,Source/Storm/Os/src/SteamDeck.cpp,
+0x0000000143702FD0,SteamDeck::Init,blizzard,its own message,Storm,Source/Storm/Os/src/SteamDeck.cpp,SteamDeck::Init: not in steam mode
+0x0000000143703070,SteamDeck::Shutdown,blizzard,its own message,Storm,Source/Storm/Os/src/SteamDeck.cpp,SteamDeck::Shutdown: not in steam mode
 0x0000000143703100,sub_0000000143703100,placeholder,,Storm,Source/Storm/Os/src/SteamDeck.cpp,
-0x00000001437031F0,sub_00000001437031F0,placeholder,,Storm,Source/Storm/Os/src/SteamDeck.cpp,
+0x00000001437031F0,OpenOnScreenKeyboard,blizzard,its own message,Storm,Source/Storm/Os/src/SteamDeck.cpp,OpenOnScreenKeyboard: Failure - Keyboard not shown
 0x0000000143703370,sub_0000000143703370,placeholder,,Storm,Source/Storm/Os/src/SteamDeck.cpp,
 0x00000001437035F0,sub_00000001437035F0,placeholder,,Storm,,
 0x0000000143703790,sub_0000000143703790,placeholder,,Storm,,
@@ -63149,13 +63178,13 @@ address,name,source,evidence,module,file,note
 0x0000000143776060,sub_0000000143776060,placeholder,,,,
 0x0000000143776250,sub_0000000143776250,placeholder,,,,
 0x0000000143776370,sub_0000000143776370,placeholder,,,,
-0x00000001437763E0,sub_00000001437763E0,placeholder,,,,
-0x0000000143776460,sub_0000000143776460,placeholder,,,,
+0x00000001437763E0,bcStrCmp,blizzard,assert expression,,,"bcStrCmp(panel->GetName(), panelName) == 0"
+0x0000000143776460,bcStrNCmp,blizzard,assert expression,,,"bcStrNCmp(typeKey.data(), s_typeKey, typeKey.length()) == 0"
 0x0000000143776500,sub_0000000143776500,placeholder,,,,
 0x0000000143776590,sub_0000000143776590,placeholder,,,,
 0x0000000143776630,sub_0000000143776630,placeholder,,,,
 0x00000001437766E0,sub_00000001437766E0,placeholder,,,,
-0x00000001437767A0,sub_00000001437767A0,placeholder,,,,
+0x00000001437767A0,bcStrStr,blizzard,assert expression,,,"bcStrStr(bcGetExtension(fileRequest.filename.c_str()), "".json"") != nullptr"
 0x00000001437768E0,sub_00000001437768E0,placeholder,,,,
 0x0000000143776950,sub_0000000143776950,placeholder,,,,
 0x00000001437769C0,sub_00000001437769C0,placeholder,,,,
@@ -63280,7 +63309,7 @@ address,name,source,evidence,module,file,note
 0x000000014378E8F0,sub_000000014378E8F0,placeholder,,bc,,
 0x000000014378EAF0,sub_000000014378EAF0,placeholder,,bc,,
 0x000000014378ED00,sub_000000014378ED00,placeholder,,bc,,
-0x000000014378ED70,sub_000000014378ED70,placeholder,,bc,,
+0x000000014378ED70,bcGetExtension,blizzard,assert expression,bc,,"bcStrStr(bcGetExtension(fileRequest.filename.c_str()), "".json"") != nullptr"
 0x000000014378EE30,sub_000000014378EE30,placeholder,,bc,,
 0x000000014378EE60,sub_000000014378EE60,placeholder,,bc,,
 0x000000014378EED0,sub_000000014378EED0,placeholder,,bc,,
@@ -63313,9 +63342,11 @@ address,name,source,evidence,module,file,note
 0x0000000143790ED0,sub_0000000143790ED0,placeholder,,bc,,
 0x0000000143790FE0,sub_0000000143790FE0,placeholder,,bc,,
 0x0000000143791140,sub_0000000143791140,placeholder,,bc,,
+0x00000001437913F0,bcIsFileOpen,blizzard,assert expression,bc,,bcIsFileOpen(file)
 0x0000000143791430,sub_0000000143791430,placeholder,,bc,,
+0x0000000143791470,bcGetFileSize,blizzard,assert expression,bc,,bcGetFileSize(file) == nextFilePos
 0x00000001437914B0,sub_00000001437914B0,placeholder,,bc,,
-0x0000000143791750,sub_0000000143791750,placeholder,,bc,,
+0x0000000143791750,bcGetFilePos,blizzard,assert expression,bc,,(bcGetFilePos(file) & 3) == 0
 0x0000000143791790,sub_0000000143791790,placeholder,,bc,,
 0x00000001437917F0,sub_00000001437917F0,placeholder,,bc,,
 0x00000001437918A0,sub_00000001437918A0,placeholder,,bc,,
@@ -70898,7 +70929,7 @@ address,name,source,evidence,module,file,note
 0x0000000143CBA070,sub_0000000143CBA070,placeholder,,D2BackendServices,Source/D2BackendServices/ClientGenericResourceService.cpp,
 0x0000000143CBA230,sub_0000000143CBA230,placeholder,,D2BackendServices,Source/D2BackendServices/ClientGenericResourceService.cpp,
 0x0000000143CBA7F0,sub_0000000143CBA7F0,placeholder,,D2BackendServices,Source/D2BackendServices/ClientGenericResourceService.cpp,
-0x0000000143CBA9F0,sub_0000000143CBA9F0,placeholder,,D2BackendServices,Source/D2BackendServices/ClientGenericResourceService.cpp,
+0x0000000143CBA9F0,RegisterResourceCallback,blizzard,its own message,D2BackendServices,Source/D2BackendServices/ClientGenericResourceService.cpp,RegisterResourceCallback: No callback specified
 0x0000000143CBAB20,sub_0000000143CBAB20,placeholder,,D2BackendServices,Source/D2BackendServices/ClientGenericResourceService.cpp,
 0x0000000143CBCC30,sub_0000000143CBCC30,placeholder,,D2BackendServices,Source/D2BackendServices/ClientGenericResourceService.cpp,
 0x0000000143CBCFF0,sub_0000000143CBCFF0,placeholder,,D2BackendServices,Source/D2BackendServices/ClientGenericResourceService.cpp,
@@ -70961,7 +70992,7 @@ address,name,source,evidence,module,file,note
 0x0000000143CC9F50,sub_0000000143CC9F50,placeholder,,D2BackendServices,Source/D2BackendServices/ClientLeaderboardService.cpp,
 0x0000000143CCA120,sub_0000000143CCA120,placeholder,,D2BackendServices,Source/D2BackendServices/ClientLeaderboardService.cpp,
 0x0000000143CCA420,sub_0000000143CCA420,placeholder,,D2BackendServices,Source/D2BackendServices/ClientLeaderboardService.cpp,
-0x0000000143CCA560,sub_0000000143CCA560,placeholder,,D2BackendServices,Source/D2BackendServices/ClientLeaderboardService.cpp,
+0x0000000143CCA560,ProcessNameResolutions,blizzard,its own message,D2BackendServices,Source/D2BackendServices/ClientLeaderboardService.cpp,"ProcessNameResolutions: mismatch. completedNameResolutions: %d, numberOfValidEntries: %d, Season: %d"
 0x0000000143CCACA0,sub_0000000143CCACA0,placeholder,,D2BackendServices,Source/D2BackendServices/ClientLeaderboardService.cpp,
 0x0000000143CCAD90,sub_0000000143CCAD90,placeholder,,D2BackendServices,Source/D2BackendServices/ClientLeaderboardService.cpp,
 0x0000000143CCAEE0,sub_0000000143CCAEE0,placeholder,,D2BackendServices,Source/D2BackendServices/ClientLeaderboardService.cpp,
@@ -72924,7 +72955,7 @@ address,name,source,evidence,module,file,note
 0x0000000143E940D0,sub_0000000143E940D0,placeholder,,D2CMP,Source/D2CMP/SpriteCache.cpp,
 0x0000000143E94130,sub_0000000143E94130,placeholder,,D2CMP,Source/D2CMP/SpriteCache.cpp,
 0x0000000143E94320,sub_0000000143E94320,placeholder,,D2CMP,Source/D2CMP/SpriteCache.cpp,
-0x0000000143E943D0,sub_0000000143E943D0,placeholder,,D2CMP,Source/D2CMP/SpriteCache.cpp,
+0x0000000143E943D0,SpriteCacheBlockNew,blizzard,its own message,D2CMP,Source/D2CMP/SpriteCache.cpp,SpriteCacheBlockNew: SpriteCacheBlockFree failed
 0x0000000143E946C0,sub_0000000143E946C0,placeholder,,D2CMP,Source/D2CMP/SpriteCache.cpp,
 0x0000000143E94910,sub_0000000143E94910,placeholder,,D2CMP,Source/D2CMP/SpriteCache.cpp,
 0x0000000143E94A30,SpriteCacheBlockResize,blizzard,blizzard-profiler,D2CMP,Source/D2CMP/SpriteCache.cpp,"void SpriteCacheBlockResize(struct SPRITE_CACHE *,struct SPRITE_CACHE_BLOCK *,unsigned long,int), line 2122"
@@ -72940,7 +72971,7 @@ address,name,source,evidence,module,file,note
 0x0000000143E96410,sub_0000000143E96410,placeholder,,D2CMP,Source/D2CMP/SpriteCache.cpp,
 0x0000000143E96D50,sub_0000000143E96D50,placeholder,,D2CMP,Source/D2CMP/SpriteCache.cpp,
 0x0000000143E970F0,sub_0000000143E970F0,placeholder,,D2CMP,Source/D2CMP/SpriteCache.cpp,
-0x0000000143E97510,sub_0000000143E97510,placeholder,,D2CMP,Source/D2CMP/SpriteCache.cpp,
+0x0000000143E97510,sFindCel,blizzard,its own message,D2CMP,Source/D2CMP/SpriteCache.cpp,sFindCel()  (nDirection >= (int)ptGfxBlock->bNumOffsets - 1)
 0x0000000143E978F0,sub_0000000143E978F0,placeholder,,D2CMP,Source/D2CMP/SpriteCache.cpp,
 0x0000000143E979F0,sub_0000000143E979F0,placeholder,,D2CMP,Source/D2CMP/SpriteCache.cpp,
 0x0000000143E97B70,sub_0000000143E97B70,placeholder,,D2CMP,Source/D2CMP/SpriteCache.cpp,
@@ -73029,7 +73060,7 @@ address,name,source,evidence,module,file,note
 0x0000000143EAC350,sub_0000000143EAC350,placeholder,,D2CMP,,
 0x0000000143EAC680,sub_0000000143EAC680,placeholder,,D2CMP,,
 0x0000000143EAC980,sub_0000000143EAC980,placeholder,,D2CMP,,
-0x0000000143EACC30,sub_0000000143EACC30,placeholder,,D2CMP,,
+0x0000000143EACC30,ValidCelContext,blizzard,assert expression,D2CMP,,ValidCelContext(pCelContext)
 0x0000000143EACD00,sub_0000000143EACD00,placeholder,,D2CMP,,
 0x0000000143EACDD0,sub_0000000143EACDD0,placeholder,,D2CMP,,
 0x0000000143EACE30,sub_0000000143EACE30,placeholder,,D2CMP,,
@@ -73039,6 +73070,8 @@ address,name,source,evidence,module,file,note
 0x0000000143EACFB0,sub_0000000143EACFB0,placeholder,,D2CMP,,
 0x0000000143EAD010,sub_0000000143EAD010,placeholder,,D2CMP,,
 0x0000000143EAD070,sub_0000000143EAD070,placeholder,,D2CMP,,
+0x0000000143EAD1A0,bcPopCntSafe,blizzard,assert expression,D2CMP,,bcPopCntSafe(nLevelOfRotation) == 1
+0x0000000143EAE330,GetFirstBitFromRight,blizzard,assert expression,D2CMP,,GetFirstBitFromRight(nLevelOfRotation) < 8
 0x0000000143EAE380,sub_0000000143EAE380,placeholder,,D2CMP,,
 0x0000000143EAE470,sub_0000000143EAE470,placeholder,,D2CMP,,
 0x0000000143EAE4C0,sub_0000000143EAE4C0,placeholder,,D2CMP,,
@@ -73062,7 +73095,7 @@ address,name,source,evidence,module,file,note
 0x0000000143EAFA70,sub_0000000143EAFA70,placeholder,,D2CMP,,
 0x0000000143EAFAD0,sub_0000000143EAFAD0,placeholder,,D2CMP,,
 0x0000000143EAFBF0,sub_0000000143EAFBF0,placeholder,,D2CMP,,
-0x0000000143EAFEC0,sub_0000000143EAFEC0,placeholder,,D2CMP,,
+0x0000000143EAFEC0,sIsInTable,blizzard,assert expression,D2CMP,,"sIsInTable(ptHashTable, ptElement)"
 0x0000000143EB0330,sub_0000000143EB0330,placeholder,,D2CMP,,
 0x0000000143EB0660,sub_0000000143EB0660,placeholder,,D2CMP,,
 0x0000000143EB06B0,CodecReadHeader,blizzard,blizzard-profiler,D2CMP,,"int CodecReadHeader(const void *,unsigned __int64,struct TCELDATA *), line 715"
@@ -77914,6 +77947,7 @@ address,name,source,evidence,module,file,note
 0x00000001441EEB00,sub_00000001441EEB00,placeholder,,Granny,Source/Contrib/granny/granny/winxx/win64/granny.cpp,
 0x00000001441EEB80,sub_00000001441EEB80,placeholder,,Granny,Source/Contrib/granny/granny/winxx/win64/granny.cpp,
 0x00000001441EEC70,sub_00000001441EEC70,placeholder,,Granny,Source/Contrib/granny/granny/winxx/win64/granny.cpp,
+0x00000001441EED10,GrannyGetTotalObjectSize,blizzard,assert expression,Granny,Source/Contrib/granny/granny/winxx/win64/granny.cpp,sizeof(T) == GrannyGetTotalObjectSize(typeDefinition)
 0x00000001441EED30,sub_00000001441EED30,placeholder,,Granny,Source/Contrib/granny/granny/winxx/win64/granny.cpp,
 0x00000001441EEDD0,sub_00000001441EEDD0,placeholder,,Granny,Source/Contrib/granny/granny/winxx/win64/granny.cpp,
 0x00000001441EEE60,sub_00000001441EEE60,placeholder,,Granny,Source/Contrib/granny/granny/winxx/win64/granny.cpp,
@@ -77936,9 +77970,9 @@ address,name,source,evidence,module,file,note
 0x00000001441EF7D0,sub_00000001441EF7D0,placeholder,,Granny,Source/Contrib/granny/granny/winxx/win64/granny.cpp,
 0x00000001441EF890,sub_00000001441EF890,placeholder,,Granny,Source/Contrib/granny/granny/winxx/win64/granny.cpp,
 0x00000001441EF920,sub_00000001441EF920,placeholder,,Granny,Source/Contrib/granny/granny/winxx/win64/granny.cpp,
-0x00000001441EF9A0,sub_00000001441EF9A0,placeholder,,Granny,Source/Contrib/granny/granny/winxx/win64/granny.cpp,
+0x00000001441EF9A0,GrannyGetWorldPoseBoneCount,blizzard,assert expression,Granny,Source/Contrib/granny/granny/winxx/win64/granny.cpp,meshSkeleton->BoneCount <= GrannyGetWorldPoseBoneCount(grannyWorldPose)
 0x00000001441EFA20,sub_00000001441EFA20,placeholder,,Granny,Source/Contrib/granny/granny/winxx/win64/granny.cpp,
-0x00000001441EFAB0,sub_00000001441EFAB0,placeholder,,Granny,Source/Contrib/granny/granny/winxx/win64/granny.cpp,
+0x00000001441EFAB0,GrannyGetWorldPoseComposite4x4Array,blizzard,assert expression,Granny,Source/Contrib/granny/granny/winxx/win64/granny.cpp,GrannyGetWorldPoseComposite4x4Array(m_grannyWorldPose) == nullptr
 0x00000001441EFB40,sub_00000001441EFB40,placeholder,,Granny,Source/Contrib/granny/granny/winxx/win64/granny.cpp,
 0x00000001441EFC10,sub_00000001441EFC10,placeholder,,Granny,Source/Contrib/granny/granny/winxx/win64/granny.cpp,
 0x00000001441EFCC0,sub_00000001441EFCC0,placeholder,,Granny,Source/Contrib/granny/granny/winxx/win64/granny.cpp,
@@ -84195,27 +84229,27 @@ address,name,source,evidence,module,file,note
 0x00000001448C39D0,sub_00000001448C39D0,placeholder,,D2BGS,,
 0x00000001448C3B30,sub_00000001448C3B30,placeholder,,D2BGS,,
 0x00000001448C3BF0,sub_00000001448C3BF0,placeholder,,D2BGS,,
-0x00000001448C3C80,sub_00000001448C3C80,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
+0x00000001448C3C80,CChannelHandler::SubscribeMembership,blizzard,its own message,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,CChannelHandler::SubscribeMembership: channel service not ready
 0x00000001448C3DF0,sub_00000001448C3DF0,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
-0x00000001448C3F00,sub_00000001448C3F00,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
-0x00000001448C4020,sub_00000001448C4020,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
-0x00000001448C41D0,sub_00000001448C41D0,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
-0x00000001448C4350,sub_00000001448C4350,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
-0x00000001448C44D0,sub_00000001448C44D0,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
-0x00000001448C4620,sub_00000001448C4620,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
-0x00000001448C4770,sub_00000001448C4770,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
-0x00000001448C4920,sub_00000001448C4920,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
-0x00000001448C4AC0,sub_00000001448C4AC0,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
-0x00000001448C4C60,sub_00000001448C4C60,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
-0x00000001448C4E40,sub_00000001448C4E40,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
-0x00000001448C4FE0,sub_00000001448C4FE0,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
-0x00000001448C5180,sub_00000001448C5180,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
-0x00000001448C5320,sub_00000001448C5320,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
-0x00000001448C5500,sub_00000001448C5500,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
-0x00000001448C5690,sub_00000001448C5690,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
-0x00000001448C5830,sub_00000001448C5830,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
-0x00000001448C5A00,sub_00000001448C5A00,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
-0x00000001448C5BA0,sub_00000001448C5BA0,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
+0x00000001448C3F00,CChannelHandler::CreateChannel,blizzard,its own message,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,CChannelHandler::CreateChannel: channel service not ready
+0x00000001448C4020,CChannelHandler::JoinChannel,blizzard,its own message,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,CChannelHandler::JoinChannel: channel service not ready
+0x00000001448C41D0,CChannelHandler::LeaveChannel,blizzard,its own message,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,CChannelHandler::LeaveChannel: channel service not ready
+0x00000001448C4350,CChannelHandler::DissolveChannel,blizzard,its own message,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,CChannelHandler::DissolveChannel: channel service not ready
+0x00000001448C44D0,CChannelHandler::SubscribeChannel,blizzard,its own message,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,CChannelHandler::SubscribeChannel: channel service not ready
+0x00000001448C4620,CChannelHandler::UnsubscribeChannel,blizzard,its own message,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,CChannelHandler::UnsubscribeChannel: channel service not ready
+0x00000001448C4770,CChannelHandler::SetTypingIndicator,blizzard,its own message,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,CChannelHandler::SetTypingIndicator: channel service not ready
+0x00000001448C4920,CChannelHandler::SendMessage,blizzard,its own message,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,CChannelHandler::SendMessage: channel service not ready
+0x00000001448C4AC0,CChannelHandler::Kick,blizzard,its own message,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,CChannelHandler::Kick: channel service not ready
+0x00000001448C4C60,CChannelHandler::SendInvitation,blizzard,its own message,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,CChannelHandler::SendInvitation: channel service not ready
+0x00000001448C4E40,CChannelHandler::RevokeInvitation,blizzard,its own message,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,CChannelHandler::RevokeInvitation: channel service not ready
+0x00000001448C4FE0,CChannelHandler::AcceptInvitation,blizzard,its own message,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,CChannelHandler::AcceptInvitation: channel service not ready
+0x00000001448C5180,CChannelHandler::DeclineInvitation,blizzard,its own message,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,CChannelHandler::DeclineInvitation: channel service not ready
+0x00000001448C5320,CChannelHandler::SuggestInvitation,blizzard,its own message,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,CChannelHandler::SuggestInvitation: channel service not ready
+0x00000001448C5500,CChannelHandler::SetPrivacyLevel,blizzard,its own message,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,CChannelHandler::SetPrivacyLevel: channel service not ready
+0x00000001448C5690,CChannelHandler::SetChannelAttributes,blizzard,its own message,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,CChannelHandler::SetChannelAttributes: channel service not ready
+0x00000001448C5830,CChannelHandler::SetChannelMemberAttributes,blizzard,its own message,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,CChannelHandler::SetChannelMemberAttributes: channel service not ready
+0x00000001448C5A00,CChannelHandler::AssignRole,blizzard,its own message,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,CChannelHandler::AssignRole: channel service not ready
+0x00000001448C5BA0,CChannelHandler::RemoveRole,blizzard,its own message,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,CChannelHandler::RemoveRole: channel service not ready
 0x00000001448C5D40,sub_00000001448C5D40,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
 0x00000001448C5E70,sub_00000001448C5E70,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
 0x00000001448C6090,sub_00000001448C6090,placeholder,,D2BGS,Source/D2BGS/Client/CChannelHandler.cpp,
@@ -84346,7 +84380,7 @@ address,name,source,evidence,module,file,note
 0x0000000144945960,sub_0000000144945960,placeholder,,D2BGS,,
 0x0000000144945A70,sub_0000000144945A70,placeholder,,D2BGS,,
 0x0000000144945B70,sub_0000000144945B70,placeholder,,D2BGS,,
-0x0000000144945BC0,sub_0000000144945BC0,placeholder,,D2BGS,Source/D2BGS/Common/NotificationHandler.cpp,
+0x0000000144945BC0,NotificationHandler::SendNotification,blizzard,its own message,D2BGS,Source/D2BGS/Common/NotificationHandler.cpp,NotificationHandler::SendNotification: Requires a non-empty notification type.
 0x0000000144945DE0,sub_0000000144945DE0,placeholder,,D2BGS,Source/D2BGS/Common/NotificationHandler.cpp,
 0x0000000144946020,sub_0000000144946020,placeholder,,D2BGS,Source/D2BGS/Common/NotificationHandler.cpp,
 0x00000001449461E0,sub_00000001449461E0,placeholder,,D2BGS,Source/D2BGS/Common/NotificationHandler.cpp,
@@ -84684,9 +84718,9 @@ address,name,source,evidence,module,file,note
 0x0000000144A16590,sub_0000000144A16590,placeholder,,D2BGS,Source/D2BGS/Common/ChannelTracker.cpp,
 0x0000000144A167E0,sub_0000000144A167E0,placeholder,,D2BGS,Source/D2BGS/Common/ChannelTracker.cpp,
 0x0000000144A16880,sub_0000000144A16880,placeholder,,D2BGS,Source/D2BGS/Common/ChannelTracker.cpp,
-0x0000000144A16980,sub_0000000144A16980,placeholder,,D2BGS,Source/D2BGS/Common/ChannelTracker.cpp,
+0x0000000144A16980,ChannelTracker::OnInvitationAdded,blizzard,its own message,D2BGS,Source/D2BGS/Common/ChannelTracker.cpp,ChannelTracker::OnInvitationAdded: invitation missing id
 0x0000000144A16BC0,sub_0000000144A16BC0,placeholder,,D2BGS,Source/D2BGS/Common/ChannelTracker.cpp,
-0x0000000144A16E10,sub_0000000144A16E10,placeholder,,D2BGS,Source/D2BGS/Common/ChannelTracker.cpp,
+0x0000000144A16E10,ChannelTracker::OnSuggestionAdded,blizzard,its own message,D2BGS,Source/D2BGS/Common/ChannelTracker.cpp,ChannelTracker::OnSuggestionAdded: suggestion already added
 0x0000000144A17050,sub_0000000144A17050,placeholder,,D2BGS,Source/D2BGS/Common/ChannelTracker.cpp,
 0x0000000144A172E0,sub_0000000144A172E0,placeholder,,D2BGS,Source/D2BGS/Common/ChannelTracker.cpp,
 0x0000000144A18150,sub_0000000144A18150,placeholder,,,,
@@ -85459,7 +85493,7 @@ address,name,source,evidence,module,file,note
 0x0000000144B10150,sub_0000000144B10150,placeholder,,bgs-sdk,,
 0x0000000144B144E0,sub_0000000144B144E0,placeholder,,bgs-sdk,,
 0x0000000144B146B0,sub_0000000144B146B0,placeholder,,bgs-sdk,,
-0x0000000144B14A30,sub_0000000144B14A30,placeholder,,bgs-sdk,,
+0x0000000144B14A30,Metering::IsQueueable,blizzard,assert expression,bgs-sdk,,Metering::IsQueueable(result)
 0x0000000144B14A70,sub_0000000144B14A70,placeholder,,bgs-sdk,,
 0x0000000144B14B30,sub_0000000144B14B30,placeholder,,bgs-sdk,,
 0x0000000144B14BA0,sub_0000000144B14BA0,placeholder,,bgs-sdk,,
@@ -90725,7 +90759,7 @@ address,name,source,evidence,module,file,note
 0x000000014502EE30,sub_000000014502EE30,placeholder,,,,
 0x0000000145039750,sub_0000000145039750,placeholder,,,,
 0x0000000145039870,sub_0000000145039870,placeholder,,,,
-0x00000001450398C0,sub_00000001450398C0,placeholder,,Platform,Source/BlizzardLibs/lib/Platform/src/Win32/Debug.cpp,
+0x00000001450398C0,Debug::Trap,blizzard,its own message,Platform,Source/BlizzardLibs/lib/Platform/src/Win32/Debug.cpp,"Debug::Trap() invoked, but no debugger present"
 0x00000001450399D0,sub_00000001450399D0,placeholder,,Platform,,
 0x0000000145039AC0,sub_0000000145039AC0,placeholder,,Platform,,
 0x0000000145039B60,sub_0000000145039B60,placeholder,,Platform,,
@@ -93612,12 +93646,12 @@ address,name,source,evidence,module,file,note
 0x0000000145362780,sub_0000000145362780,placeholder,,,,
 0x0000000145362860,sub_0000000145362860,placeholder,,,,
 0x0000000145362CE0,sub_0000000145362CE0,placeholder,,,,
-0x0000000145362D20,sub_0000000145362D20,placeholder,,,,
-0x0000000145362ED0,sub_0000000145362ED0,placeholder,,,,
-0x0000000145362FD0,sub_0000000145362FD0,placeholder,,,,
+0x0000000145362D20,ConvertStringCertificateToContext,blizzard,its own message,,,ConvertStringCertificateToContext: Read fail
+0x0000000145362ED0,AddServerCertificatesToCertStore,blizzard,its own message,,,AddServerCertificatesToCertStore: Cannot add certificate
+0x0000000145362FD0,AddTrustCertificatesToCertStore,blizzard,its own message,,,AddTrustCertificatesToCertStore: Cannot add certificate
 0x0000000145363090,sub_0000000145363090,placeholder,,,,
-0x00000001453631E0,sub_00000001453631E0,placeholder,,,,
-0x0000000145363380,sub_0000000145363380,placeholder,,,,
+0x00000001453631E0,VerifyWithGivenTrustCertificate,blizzard,its own message,,,VerifyWithGivenTrustCertificate: Cannot get issuers' certificates
+0x0000000145363380,VerifyWithSystemCertStore,blizzard,its own message,,,VerifyWithSystemCertStore: system store policy check failed
 0x0000000145363640,sub_0000000145363640,placeholder,,,,
 0x00000001453637B0,sub_00000001453637B0,placeholder,,,,
 0x0000000145363910,sub_0000000145363910,placeholder,,,,
@@ -93625,8 +93659,8 @@ address,name,source,evidence,module,file,note
 0x0000000145363BC0,sub_0000000145363BC0,placeholder,,,,
 0x0000000145363C80,sub_0000000145363C80,placeholder,,,,
 0x0000000145363E00,sub_0000000145363E00,placeholder,,,,
-0x0000000145363F80,sub_0000000145363F80,placeholder,,,,
-0x00000001453642F0,sub_00000001453642F0,placeholder,,,,
+0x0000000145363F80,ReadSubjectNameAlternatives,blizzard,its own message,,,ReadSubjectNameAlternatives: Failed conversion from multibyte string.
+0x00000001453642F0,VerifyWithCertStore,blizzard,its own message,,,VerifyWithCertStore: Unable to get issuer certificate
 0x0000000145364530,sub_0000000145364530,placeholder,,,,
 0x0000000145364620,sub_0000000145364620,placeholder,,,,
 0x00000001453646C0,sub_00000001453646C0,placeholder,,,,

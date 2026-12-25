@@ -1,6 +1,299 @@
 address,name,source,evidence,module,file,note
+0x00000001403341C0,GetGlobalInitParams,blizzard,assert expression,,,GetGlobalInitParams().perftestNoStats || !bcIsStrNullOrEmpty(perftestOut)
 0x0000000140335770,D2_ReportAssert,inferred,every assert calls it,,,Source/Include/D2Assert.h
+0x0000000140343890,bcAtomicCompareExchangeStrong,blizzard,assert expression,,,"bcAtomicCompareExchangeStrong(m_threadCheck, one, zero, bcMemoryOrder::Relaxed) == true"
+0x0000000140362310,bcIsStrNullOrEmpty,blizzard,assert expression,,,!bcIsStrNullOrEmpty(filename)
 0x0000000140366150,D2_ReportAssertMessage,inferred,asserts with a message call it,,,Source/Include/D2Assert.h
-0x00000001409F3CD0,UnitGetType,blizzard,assert text,,,"asserts say UnitGetType(hItem) == UNIT_ITEM"
-0x0000000140A73050,ItemGetInvDataEx,blizzard,its own message,,,"ItemGetInvDataEx() passed nullptr item"
+0x00000001403690F0,GameGetFrameCount,blizzard,assert expression,,,ptRecord->nFrame == (int)GameGetFrameCount()
+0x000000014038E480,DataTablesGetNumLevels,blizzard,assert expression,,,eLevelId > 0 && eLevelId < DataTablesGetNumLevels(ver)
+0x000000014038F3E0,GameShouldExitGame,blizzard,assert expression,,,!TradeWaitingForServer() || GameShouldExitGame()
+0x0000000140391D20,UnitGetGameX,blizzard,assert expression,,,x == (int)UnitGetGameX(hItem)
+0x0000000140391DF0,UnitGetGameY,blizzard,assert expression,,,UnitGetGameY(player) == playerLoc.y + 10
+0x0000000140391EC0,UnitIsInTown,blizzard,assert expression,,,UnitIsInTown(player)
+0x000000014039CEC0,UnitGetControl,blizzard,assert expression,,,UnitGetControl()
+0x000000014039E720,UnitGetCenterRoom,blizzard,assert expression,,,!rooms.IsEmpty() && rooms.Front() == UnitGetCenterRoom()
+0x000000014039EF70,UnitGetEnemy,blizzard,assert expression,,,UnitGetEnemy(hUnit) == nullptr
+0x00000001403A8560,DataTablesGetMonsterCount,blizzard,assert expression,,,nIdx >= 0 && nIdx < DataTablesGetMonsterCount(ver)
+0x00000001403B7930,SStrLen,blizzard,assert expression,,,SStrLen((const char*)pdwName1) <= 8
+0x00000001403F6670,OnlineServices::IsFullySignedIn,blizzard,assert expression,,,OnlineServices::IsFullySignedIn()
+0x00000001404037D0,UICanShow,blizzard,assert expression,,,UICanShow(UI::Trade)
+0x000000014041B140,bcAbs,blizzard,assert expression,,,bcAbs(offset) < (0.005f * 3.28084f)
+0x000000014041D760,AutoMapAddTown,blizzard,its own message,,,AutoMapAddTown() - Why are you calling this function here???
+0x000000014041E790,MonsterClassTestFlag,blizzard,assert expression,,,"MonsterClassTestFlag(UnitGetGameVersion(unit), UnitGetClassEx(unit, ""D:\\jenkins\\workspace\\diablo"
+0x000000014042CC00,Settings::BlendedShadows,blizzard,assert expression,,,Settings::BlendedShadows().Get() == 0
+0x00000001404513C0,Settings::AutomapFadeAllOpacity,blizzard,assert expression,,,Settings::AutomapFadeAllOpacity().Get() == 0
+0x0000000140485DE0,sPlayerLoad,blizzard,its own message,,,sPlayerLoad: Invalid game version setting
+0x0000000140487600,ProgressionVideoHelperWidget::OnMessage,blizzard,its own message,,,ProgressionVideoHelperWidget::OnMessage: Handling PlayVideo message for '%s'
+0x00000001404AA3B0,bcMax,blizzard,assert expression,,,"bcMax(2, m_capacity + (m_capacity >> 1)) > m_capacity"
+0x00000001404D4850,DataTablesGetNumSkills,blizzard,assert expression,,,nSkill > 0 && nSkill < DataTablesGetNumSkills(ver)
+0x00000001404D4F60,CmdTblGetCmd,blizzard,assert expression,,,"CmdTblGetCmd(CMD_MESSAGELOG, CmdType::Primary) == 78"
+0x00000001404E9950,DataTablesGetDrlgPresets,blizzard,assert expression,,,ePreset < DataTablesGetDrlgPresets(m_Ver)
+0x00000001404F90E0,sSCmd_VideoPlay,blizzard,its own message,,,sSCmd_VideoPlay: Received server message to play video '%s'
+0x0000000140505EF0,sPlayerSave,blizzard,its own message,,,sPlayerSave: Invalid game version setting
+0x0000000140506D40,DataTablesGetNumOverlays,blizzard,assert expression,,,nOverlay >= 0 && nOverlay < DataTablesGetNumOverlays(ver)
+0x000000014050DE90,RosterLinkTownPortal,blizzard,its own message,,,RosterLinkTownPortal - Arrived before we have a roster entry
+0x0000000140510FF0,RosterPetsCountOfType,blizzard,assert expression,,,"RosterPetsCountOfType(player, EPETTYPE_DEMON, false) == 1"
+0x0000000140511120,RosterPetsCountOfMonsterClass,blizzard,assert expression,,,"RosterPetsCountOfMonsterClass(player, MONSTERCLASS_HYDRA3) == 1"
+0x0000000140511260,RosterPetsHasPets,blizzard,assert expression,,,RosterPetsHasPets(player)
+0x0000000140525FD0,GuessGameVersion,blizzard,assert expression,,,(skillType >= 0 && skillType < DataTablesGetNumSkills(GuessGameVersion()))
+0x00000001405371D0,StateIsAnimated,blizzard,assert expression,,,StateIsAnimated(GetStateInfo(state))
+0x000000014054CA80,InventoryItemManager::GetItemInCursor,blizzard,assert expression,,,!InventoryItemManager::GetItemInCursor() || ImbueItemsPanel::GetImbueItem()
+0x0000000140573F50,DataTablesGetNumStates,blizzard,assert expression,,,nState >= 0 && nStat < DataTablesGetNumStates(ver)
+0x000000014057FF70,Settings::MasterVolume,blizzard,assert expression,,,Settings::MasterVolume().Get() > 0
+0x000000014059D690,ProcessBVTCore::GetItemClassFromCode,blizzard,assert expression,,,item->nClass == ProcessBVTCore::GetItemClassFromCode(MAKECODE('tsc '))
+0x0000000140639C30,DataTablesGetNumMissileStats,blizzard,assert expression,,,nMissile < DataTablesGetNumMissileStats(ver)
+0x00000001406460D0,DataTablesGetNumItemUICategories,blizzard,assert expression,,,static_cast<uint8>(uiCat) < DataTablesGetNumItemUICategories(UnitGetGameVersion(lfItemData.hItem))
+0x00000001406516E0,sUnitItemAddNewUnitEx,blizzard,assert expression,,,"hNewItem = sUnitItemAddNewUnitEx(ver, ptCmd, &tInfo, 0, 0, FALSE, createAsClientUnitForTrade)"
+0x0000000140680250,DataTablesGetNumPlayerClass,blizzard,assert expression,,,nClass >= 0 && nClass < DataTablesGetNumPlayerClass(ver)
+0x000000014068DBC0,bcToNanoseconds,blizzard,assert expression,,,bcToNanoseconds(tween->duration) != 0
+0x00000001406962B0,DataTablesGetNumMonUniqueMods,blizzard,assert expression,,,nMonMod >= 0 || nMonMod < DataTablesGetNumMonUniqueMods(ptGame->gameVersion)
+0x0000000140698380,ImbueItemsPanel::GetImbueItem,blizzard,assert expression,,,!InventoryItemManager::GetItemInCursor() || ImbueItemsPanel::GetImbueItem()
+0x000000014069E2F0,DataTablesGetNumPetTypes,blizzard,assert expression,,,ePetType < DataTablesGetNumPetTypes(ptGame->gameVersion)
+0x00000001406A4EB0,TradeWaitingForServer,blizzard,assert expression,,,!TradeWaitingForServer() || GameShouldExitGame()
+0x00000001406A5900,ClientTradeInsertItem,blizzard,assert expression,,,"ClientTradeInsertItem(player, inventory, item, (*it).tLoc)"
+0x00000001406A7B20,TradeNet::InActiveTrade,blizzard,assert expression,,,TradeNet::InActiveTrade()
+0x00000001406EA8B0,bcGetX,blizzard,assert expression,,,bcGetX(separation) < 100.0f * bcEpsilon
+0x00000001406EA8E0,bcGetZ,blizzard,assert expression,,,bcGetZ(lambda) == 0.0f
+0x00000001406EA990,bcLenSquared3,blizzard,assert expression,,,"dmGT(bcLenSquared3(edge), dm_vec4_epsilon * dm_vec4_epsilon)"
+0x000000014070C520,DataTablesGetNumStats,blizzard,assert expression,,,ptSkill->wPassiveStat[ii] < DataTablesGetNumStats(ver)
+0x000000014070C560,DataTablesGetSkillMax,blizzard,assert expression,,,"UnitGetType(hUnit) == UNIT_MONSTER || nLevel <= DataTablesGetSkillMax(ver, nSkillId)"
+0x0000000140756AA0,CorrectAmountOfManaUsed,blizzard,assert expression,,,CorrectAmountOfManaUsed(skillToTest)
+0x0000000140801EF0,UnitsAreWithinRangeOfHavingLeapt,blizzard,assert expression,,,"UnitsAreWithinRangeOfHavingLeapt(player, enemy)"
+0x00000001408329B0,sBBETest,blizzard,assert expression,,,"sBBETest(ver, DebugBBEParseType::Item, ""rand(5, 7)"", 5, 7, true, player, item, 0, 0)"
+0x0000000140832C10,sBBETestSkill,blizzard,assert expression,,,"sBBETestSkill(ver, ""1 < 2"", 1, player, SKILL_MAGICARROW, 1)"
+0x0000000140832C80,sBBETestMissile,blizzard,assert expression,,,"sBBETestMissile(ver, ""lvl"", 2, player, MISSILE_JAVELIN, javelinLevel)"
+0x0000000140832D00,sBBETestItem,blizzard,assert expression,,,"sBBETestItem(ver, ""skill('Bash'.lvl)"", 0, player, item)"
+0x0000000140832D70,sBBETestMonster,blizzard,assert expression,,,"sBBETestMonster(ver, ""miss('arrow'.lvl)"", 6, monster, player)"
+0x0000000140832DE0,sBBETestTreasureClass,blizzard,assert expression,,,"sBBETestTreasureClass(ver, ""miss('arrow'.lvl)"", 6, monster)"
+0x00000001408DC050,bcIsDigit,blizzard,assert expression,,,bcIsDigit(buffer[i])
+0x000000014090B890,DungeonGetRoomFloorTiles,blizzard,its own message,,,DungeonGetRoomFloorTiles()  ptRoom:nullptr
+0x000000014090D300,DungeonTestRoomTown,blizzard,assert expression,,,!DungeonTestRoomTown(UnitGetRoom(controlUnit))
+0x000000014090DEA0,DungeonTestRoomGame,blizzard,assert expression,,,"DungeonTestRoomGame(hRoom, nX, nY)"
+0x0000000140912380,StatsGetCurrentStat,blizzard,assert expression,,,"StatsGetCurrentStat(player, STATS_GOLD) > 0"
+0x0000000140912D10,StatsGetListWithStateOrFlag,blizzard,assert expression,,,"!StatsGetListWithStateOrFlag(item, UNIT_STATE_RUNEWORD, STATSLIST_ITEM_MASK)"
+0x00000001409136A0,StatsGetAlignment,blizzard,assert expression,,,StatsGetAlignment(skeleton) == ALIGNMENT_GOOD
+0x00000001409156D0,StatsGetStatsInList,blizzard,assert expression,,,"StatsGetStatsInList(hList, ptList, MAX_STATS) == 0"
+0x00000001409160E0,StatsGetCurrentMaxHP,blizzard,assert expression,,,"StatsGetCurrentStat(enemy, STATS_HITPOINTS) < StatsGetCurrentMaxHP(enemy)"
+0x0000000140916170,StatsGetCurrentMaxDurability,blizzard,assert expression,,,"StatsGetCurrentStat(item, STATS_DURABILITY) == StatsGetCurrentMaxDurability(item)"
+0x000000014095E090,DataTablesGetItemStatsByCode,blizzard,assert expression,,,"DataTablesGetItemStatsByCode(ver, tDebugItemSearchTbl[i].dwCode, &nIndex)"
+0x00000001409A5C40,DrlgGetActNum,blizzard,assert expression,,,"DrlgGetActNum(pObjectParam->ptGame->gameVersion, LEVEL_ID_ACT2_DURIELS_LAIR) < DataTablesGetNumActs("
+0x00000001409ABEB0,DataTablesGetNumActs,blizzard,assert expression,,,nAct >= 0 && nAct < DataTablesGetNumActs(ver)
+0x00000001409C8200,DataTablesGetNumLevelGroups,blizzard,assert expression,,,eLevelGroup > 0 && eLevelGroup < DataTablesGetNumLevelGroups(ver)
+0x00000001409D1C80,StatsGetState,blizzard,assert expression,,,"StatsGetState(hUnit, state)"
+0x00000001409D1EC0,StatsTestStateChanged,blizzard,assert expression,,,"StatsTestStateChanged(hUnit, state)"
+0x00000001409D3290,StatsUnitIsDisguised,blizzard,assert expression,,,StatsUnitIsDisguised(player)
+0x00000001409D4040,DataTablesGetNumStateBlocks,blizzard,assert expression,,,DataTablesGetNumStateBlocks(UnitGetGameVersion(hUnit)) <= MAX_STATE_BLOCKS
+0x00000001409D51D0,SkillsGetItemId,blizzard,assert expression,,,SkillsGetItemId(hSkill) == INVALID_UNIT_ID
+0x00000001409D5AE0,SkillsGetLevel,blizzard,assert expression,,,"SkillsGetLevel(player, skill, false) == 1"
+0x00000001409DDC60,sSkillsRemoveSkill,blizzard,its own message,,,sSkillsRemoveSkill(): nullptr unit  FILE:%s  LINE:%d
+0x00000001409E5DA0,DataTablesGetNumItemTypes,blizzard,assert expression,,,nType >= 0 && nType < DataTablesGetNumItemTypes(ver)
+0x00000001409F37A0,UnitGetPlayerInfo,blizzard,assert expression,,,UnitGetPlayerInfo(hPlayer) != nullptr
+0x00000001409F3830,UnitGetGameVersion,blizzard,assert expression,,,DataTablesGetNumStats(UnitGetGameVersion(hUnit)) <= MAX_STATS
+0x00000001409F3CD0,UnitGetType,blizzard,assert text,,,asserts say UnitGetType(hItem) == UNIT_ITEM
+0x00000001409F3D30,UnitGetIdEx,blizzard,assert expression,,,"UnitGetIdEx(..., __FILE__, __LINE__)"
+0x00000001409F3E10,UnitGetClassEx,blizzard,assert expression,,,"UnitGetClassEx(..., __FILE__, __LINE__)"
+0x00000001409F3EF0,UnitGetMode,blizzard,assert expression,,,UnitGetMode(hUnit) == PMODE_CAST
+0x00000001409F3F50,UnitGetAct,blizzard,assert expression,,,UnitGetAct(player) == ACT_WILD
+0x00000001409F4B40,UnitGetInventoryEx,blizzard,assert expression,,,"UnitGetInventoryEx(hMerc, ""D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Pl"
+0x00000001409F5020,UnitGetObjectActivator,blizzard,assert expression,,,UnitGetObjectActivator(pObjectParam->hObject) == 0xFFFFFFFF
+0x00000001409F5FB0,UnitGetTargetListNo,blizzard,assert expression,,,UnitGetTargetListNo(hUnit) == TARGET_LISTNO_NULL
+0x00000001409F67C0,UnitIsDead,blizzard,assert expression,,,!UnitIsDead(player)
+0x00000001409F70C0,UnitCalculateSizeX,blizzard,assert expression,,,hUnit->tCachedSizeInfo.nSizeX == UnitCalculateSizeX(hUnit)
+0x00000001409F7350,UnitCalculateSizeY,blizzard,assert expression,,,hUnit->tCachedSizeInfo.nSizeY == UnitCalculateSizeY(hUnit)
 0x00000001409F7870,UnitGetRoom,blizzard,assert text,,,
+0x00000001409FA190,UnitUpdateAnimRateAndVel,blizzard,its own message,,,UnitUpdateAnimRateAndVel(): nullptr unit  FILE:%s  LINE:%d
+0x0000000140A0CEC0,DesecrateGetCurrentScheduledZone,blizzard,its own message,,,DesecrateGetCurrentScheduledZone - Negative desecrateNum %d.
+0x0000000140A0CFA0,DesecrateGetManualZoneForZoneGroup,blizzard,its own message,,,DesecrateGetManualZoneForZoneGroup - No zone group with id %d found.
+0x0000000140A0D460,DesecrateGetNextZoneStartTime,blizzard,its own message,,,DesecrateGetNextZoneStartTime - No config found.
+0x0000000140A0DDB0,DesecrateGetWarnings,blizzard,its own message,,,DesecrateGetWarnings - No config found.
+0x0000000140A0EFD0,sDesecrateInitOffline,blizzard,its own message,,,sDesecrateInitOffline - No config json document found.
+0x0000000140A0F500,sDesecrateGetCurrentZoneBreakStartTime,blizzard,its own message,,,sDesecrateGetCurrentZoneBreakStartTime - Attempting to get the break start time of desecrateNum %d.
+0x0000000140A0F910,sGetDefaults,blizzard,its own message,,,sGetDefaults - No config found.
+0x0000000140A1EC10,DesecrateReadConfig,blizzard,its own message,,,DesecrateReadConfig - No start time specified.
+0x0000000140A26CE0,ConditionGetNumParams,blizzard,assert expression,,,operand <= ConditionGetNumParams(condition)
+0x0000000140A384A0,sTestCross,blizzard,assert expression,,,"result == sTestCross(hRoom, x, y, eMask)"
+0x0000000140A40170,ITEMSDataTestFlagsDebug,blizzard,assert expression,,,"ITEMSDataTestFlagsDebug(item, ITEM_FLAG_RUNEWORD, 5666u, ""D:\\jenkins\\workspace\\diablo2_pipeline\\"
+0x0000000140A40370,ITEMSDataGetFlags,blizzard,assert expression,,,"TEST_FLAG(ITEMSDataGetFlags(magicItem), ITEM_FLAG_IDENTIFIED)"
+0x0000000140A411A0,ITEMSIsA,blizzard,assert expression,,,"ITEMSIsA(hItem, ITEMTYPE_WEAPON_TYPE)"
+0x0000000140A42620,ITEMSGetType,blizzard,assert expression,,,ITEMSGetType(item) != ITEMTYPE_GOLD
+0x0000000140A45440,ITEMSIsBeltable,blizzard,assert expression,,,itemInCursor && ITEMSIsBeltable(itemInCursor)
+0x0000000140A46920,ITEMSGetMaxStack,blizzard,assert expression,,,quantity > 0 && quantity < ITEMSGetMaxStack(stackItem)
+0x0000000140A6AC70,INVENTORYGetNumSharedStashProxies,blizzard,assert expression,,,"!INVENTORYGetNumSharedStashProxies(UnitGetInventoryEx(hPlayer, ""D:\\jenkins\\workspace\\diablo2_pipe"
+0x0000000140A6B450,INVENTORYHasItemTest,blizzard,assert expression,,,"INVENTORYHasItemTest(inventory, item)"
+0x0000000140A6CF00,INVENTORYGetItemBodyLocation,blizzard,assert expression,,,"INVENTORYGetItemBodyLocation(inventory, item) == INVBODYLOC_RARM"
+0x0000000140A6D450,INVENTORYGetHandItem,blizzard,assert expression,,,INVENTORYGetHandItem(inventory) == item
+0x0000000140A70680,INVENTORYGetLinkUnitId,blizzard,assert expression,,,"!isStashProxy || INVENTORYGetLinkUnitId(UnitGetInventoryEx(hUnit, ""D:\\jenkins\\workspace\\diablo2_p"
+0x0000000140A71510,INVENTORYCountUnidentified,blizzard,assert expression,,,"INVENTORYCountUnidentified(player, INV_PLAYER_MAIN_PAGE) == 1"
+0x0000000140A72280,ITEMSGetContainer,blizzard,assert expression,,,!ITEMSGetContainer(hand)
+0x0000000140A73050,ItemGetInvDataEx,blizzard,its own message,,,ItemGetInvDataEx() passed nullptr item
+0x0000000140A80620,MonsterUniqueTestFlag,blizzard,assert expression,,,"sBBETestMonster(ver, ""cond('MonsterTestElite', unique)"", MonsterUniqueTestFlag(monster2, UMF_UNIQUE)"
+0x0000000140A81EF0,sTestUnitInRoom,blizzard,assert expression,,,"sTestUnitInRoom(hUnit, hRoom, 1)"
+0x0000000140A82890,DataTablesGetNumObjects,blizzard,assert expression,,,wClass < DataTablesGetNumObjects(ptGame->gameVersion)
+0x0000000140ADBB90,MonsterUtilTestModeMove,blizzard,assert expression,,,"MonsterUtilTestModeMove(hUnit, MMODE_DEATH)"
+0x0000000140ADCFD0,MonsterIsHireable,blizzard,assert expression,,,monster && UnitGetType(monster) == UNIT_MONSTER && !MonsterIsHireable(monster)
+0x0000000140ADED90,IsFeatureAvailable,blizzard,assert expression,,,"IsFeatureAvailable(GameVersion::Garden, D2Feature::Chronicle) == true"
+0x0000000140ADF5E0,SoundGetNumSoundEnviron,blizzard,assert expression,,,!SoundGetNumSoundEnviron()
+0x0000000140AE73B0,bcIsNormalized,blizzard,assert expression,,,bcIsNormalized(direction)
+0x0000000140AEF070,COMPOSITIsRangedAttack,blizzard,assert expression,,,COMPOSITIsRangedAttack(hUnit)
+0x0000000140AF4810,MissileLinkIsValid,blizzard,assert expression,,,MissileLinkIsValid(*pLink)
+0x0000000140B1BCE0,ITEMMODSIsMagicProperty,blizzard,assert expression,,,ITEMMODSIsMagicProperty(ptProperty)
+0x0000000140B1BD20,ITEMMODSIsPropertyGroup,blizzard,assert expression,,,ITEMMODSIsPropertyGroup(ptProperty)
+0x0000000140B299A0,DataTablesGetNumMagicProperties,blizzard,assert expression,,,nModOffset >= 0 && nModOffset < DataTablesGetNumMagicProperties(ver)
+0x0000000140B2B240,WaypointRecordTestFlag,blizzard,assert expression,,,"WaypointRecordTestFlag(hWaypointRecord, wField)"
+0x0000000140B2B620,WaypointRecordConvertLevelId,blizzard,assert expression,,,"WaypointRecordConvertLevelId(game->gameVersion, destination, &wField)"
+0x0000000140B30870,sValidateChronicalEntry,blizzard,assert expression,,,sValidateChronicalEntry(entry)
+0x0000000140B4E400,sFillLocation,blizzard,its own message,,,"sFillLocation() - Attempt to access out of bounds index %i, ptRoomInfo->nIdCurr = %i"
+0x0000000140B61000,sSetChamberPreset,blizzard,its own message,,,sSetChamberPreset() - Some really bad voodoo here!
+0x0000000140B61340,sPlaceTombStuff,blizzard,its own message,,,sPlaceTombStuff() - Why isn't the first room the preset warp room?
+0x0000000140B61940,MazeLevelGenerate,blizzard,its own message,,,MazeLevelGenerate() - Some really bad voodoo here!
+0x0000000140B70660,FindHTile,blizzard,its own message,,,"FindHTile() - Tile not found! Level %d, Type %d, Style %d, Seq %d"
+0x0000000140B88660,sAddTheExitsAndStuff,blizzard,its own message,,,sAddTheExitsAndStuff() - Could not add the exit!
+0x0000000140B9A840,sSendClientShare,blizzard,its own message,,,"sSendClientShare: Failing to send share, source has no share data"
+0x0000000140C10470,sITEMSIsDuplicatable,blizzard,assert expression,,,sITEMSIsDuplicatable(hItem)
+0x0000000140C166B0,DataTablesGetNumItems,blizzard,assert expression,,,ptInfo->nClass >= 0 && ptInfo->nClass < DataTablesGetNumItems(ptGame->gameVersion)
+0x0000000140C1D7E0,MonsterGetTreasureClassIndex,blizzard,its own message,,,MonsterGetTreasureClassIndex: This should be unreachable!
+0x0000000140C6BA90,AdvancedStashGetItem,blizzard,assert expression,,,"AdvancedStashGetItem(proxy, itemClass) == NULL"
+0x0000000140C82120,ClientGetGame,blizzard,assert expression,,,nSkill >= -1 && nSkill < DataTablesGetNumSkills(ClientGetGame(ptClient)->gameVersion)
+0x0000000140C82910,ClientGetControlUnit,blizzard,assert expression,,,player == ClientGetControlUnit(client)
+0x0000000140C83360,ClientTestFlag,blizzard,assert expression,,,"!(ClientTestFlag(UnitGetClient(player), SAVE_FLAG_HARDCORE))"
+0x0000000140C83BF0,ClientGetState,blizzard,assert expression,,,!ClientGetControlUnit(pClient) || ClientGetState(pClient) > CS_RECV_ACTDATA
+0x0000000140C84780,ClientOpenFromId,blizzard,assert expression,,,ClientOpenFromId(nClientId) == nullptr
+0x0000000140C99910,UnitGetClient,blizzard,assert expression,,,UnitGetClient(hUnit) == hClient
+0x0000000140C9B810,UnitGetEventList,blizzard,assert expression,,,!UnitGetEventList(hUnit)
+0x0000000140CBDAA0,DataTablesGetMonsterUniqueCount,blizzard,assert expression,,,boost.uniqueMod >= UNIQUEMOD_NONE && boost.uniqueMod < DataTablesGetMonsterUniqueCount(ver)
+0x0000000140D78830,PlayerPetsIsPetOfType,blizzard,assert expression,,,"PlayerPetsIsPetOfType(hUnit, UnitGetId(hTarget), static_cast<EPETTYPE>(ptSkill->bPetType), true)"
+0x0000000140E55430,DataTablesGetNumMonEquip,blizzard,assert expression,,,ptMonster->nMonEquip < DataTablesGetNumMonEquip(ver)
+0x0000000140E906A0,AiHasSkill,blizzard,assert expression,,,"AiHasSkill(hUnit, ptStats->nSkills[0])"
+0x0000000140F45720,LoadStringTable,blizzard,assert expression,,,"LoadStringTable(s_oldTranslationTablePaths[i], usingOldTranslations)"
+0x0000000140F54600,FrontEndCharacter::Interface::GetCharacterIndexByName,blizzard,assert expression,,,!FrontEndCharacter::Interface::GetCharacterIndexByName(characterName).has_value()
+0x0000000140F732F0,OnlineCreateGameCallback,blizzard,its own message,,,"OnlineCreateGameCallback - Failed, leaving any platform session we may have been in"
+0x0000000140F73640,ConsoleSelectFirstCharacter,blizzard,its own message,,,"ConsoleSelectFirstCharacter - IsConsole: %d, IsFullySignedIn: %d, IsUserOnline: %d, Unhandled GameIn"
+0x0000000140FFCA60,D2HDGetHDRendererOn,blizzard,assert expression,,,D2HDGetHDRendererOn() == true
+0x0000000140FFEE10,PrismGetFrameCount,blizzard,assert expression,,,result->last_used_frame != PrismGetFrameCount()
+0x00000001410173A0,bcAlignUp,blizzard,assert expression,,,"bcAlignUp(m_widthTiles, (uint)s_lightBinNumthreads.x) == m_widthTiles"
+0x000000014103C9A0,PrismCutsceneIsPlaying,blizzard,assert expression,,,PrismCutsceneIsPlaying()
+0x000000014103C9B0,PrismStartCutscene,blizzard,its own message,,,PrismStartCutscene: Started playing video '%s'
+0x000000014103D0A0,PrismFinishCutscene,blizzard,its own message,,,PrismFinishCutscene: Finished playing video.
+0x0000000141396D90,UpdateMirroredBladesAttachments,blizzard,its own message,,,"UpdateMirroredBladesAttachments: Mirrored instances with no base attachment id, something is wrong."
+0x00000001413AE790,bcIsStrEmpty,blizzard,assert expression,,,bcIsStrEmpty(str) || IsValid()
+0x00000001414DCB60,dmFixture_GetOwnerBody,blizzard,assert expression,,,dmFixture_GetOwnerBody(startFixture->m_fixtureId) == m_bodyId
+0x00000001414E7260,bcIsFinite3,blizzard,assert expression,,,bcIsFinite3(p)
+0x00000001414E7350,bcIsZeroSafe3,blizzard,assert expression,,,bcIsZeroSafe3(d)
+0x000000014155D060,D2SoundGetAttenuationMode,blizzard,assert expression,,,D2SoundGetAttenuationMode() == AttenuationMode::Resurrected
+0x000000014158F0B0,UISystem::GetRenderingToHD,blizzard,assert expression,,,UISystem::GetRenderingToHD()
+0x000000014158F860,UISystem::GetPropertyStore,blizzard,assert expression,,,UISystem::GetPropertyStore().Get<VendorPanel::State>(PropertyStore::VendorUIState) == VendorPanel::S
+0x000000014158F9C0,UISystem::InFrontEnd,blizzard,assert expression,,,!UISystem::InFrontEnd()
+0x00000001415A2BF0,GetGeneratedItemCount,blizzard,assert expression,,,GetGeneratedItemCount() > 0
+0x00000001415A73B0,TypeDesc::GetTypeDesc,blizzard,assert expression,,,"("""")[0] == '\0' || TypeDesc::GetTypeDesc("""")"
+0x000000014162C500,FrontEndCharacter::Data::MaxOnlineCharacters,blizzard,its own message,,,FrontEndCharacter::Data::MaxOnlineCharacters() %llu
+0x00000001416A43B0,MoviePlayerWidget::OnMessage,blizzard,its own message,,,MoviePlayerWidget::OnMessage: Receiving Play message for '%s'
+0x00000001416F7130,EntitySystem::GetInstance,blizzard,assert expression,,,EntitySystem::GetInstance().IsThreadSafeForRegistry()
+0x00000001418004F0,bcSplat,blizzard,assert expression,,,"dmLE(t / rayLength, input->maxLambda * bcSplat(1.001f))"
+0x00000001418031A0,bcIsFinite4,blizzard,assert expression,,,bcIsFinite4(m_quaternion)
+0x0000000141803290,bcIsFinite,blizzard,assert expression,,,bcIsFinite(key)
+0x00000001418043C0,dmEQ,blizzard,assert expression,,,"dmEQ(tempNormalA, normalA)"
+0x0000000141804430,dmEQZ,blizzard,assert expression,,,dmEQZ(lower)
+0x0000000141804570,dmGE,blizzard,assert expression,,,"dmGE(dn, bcVec4A_Zero)"
+0x00000001418045E0,dmGEZ,blizzard,assert expression,,,"dmGEZ(lower) && dmLE(lower, input->maxLambda)"
+0x0000000141804650,dmGT,blizzard,assert expression,,,"dmGT(r1, r2)"
+0x00000001418046C0,dmGTZ,blizzard,assert expression,,,dmGTZ(m_motorFrequencyHz)
+0x0000000141804BE0,dmIsUniform,blizzard,assert expression,,,dmIsUniform(xf.s)
+0x0000000141804DA0,dmLE,blizzard,assert expression,,,"dmGEZ(lower) && dmLE(lower, input->maxLambda)"
+0x0000000141804E10,dmLT,blizzard,assert expression,,,"dmLT(s, m_radiusA)"
+0x0000000141804E80,dmLTZ,blizzard,assert expression,,,dmLTZ(d1 * d2)
+0x00000001418370B0,bcIsNormalized3,blizzard,assert expression,,,bcIsFinite3(normal) && bcIsNormalized3(normal)
+0x0000000141837140,bcIsZeroSafe4,blizzard,assert expression,,,bcIsZeroSafe4(m_quaternion)
+0x000000014184C640,dmAll_EQ3,blizzard,assert expression,,,"dmAll_EQ3(bestVertex, m_vertices[bestIndex])"
+0x0000000141859F90,dmAll_GT3,blizzard,assert expression,,,"dmAll_GT3(entityFrame.s, bcVec4A_Zero)"
+0x0000000141893E30,dmLEZ,blizzard,assert expression,,,!(mode == dm_motorPositionMode && dmLEZ(sub->m_motorFrequencyHz))
+0x00000001418F5410,bcIsNormalized4,blizzard,assert expression,,,bcIsNormalized4(f2.q)
+0x0000000141963520,CleanBackupFile,blizzard,its own message,,,CleanBackupFile: deleting %s
+0x0000000141999A30,GetSaveFile,blizzard,assert expression,,,GetSaveFile(savefile->FileName().c_str()) != nullptr
+0x00000001419D0F70,SaveSystem::Get,blizzard,assert expression,,,!SaveSystem::Get().GetInstance().HasShutdown()
+0x0000000141A0F2A0,CommandParser::CommandParserHasParsers,blizzard,assert expression,,,!CommandParser::CommandParserHasParsers()
+0x0000000141A0F2E0,CPHandleIsValid,blizzard,assert expression,,,!CPHandleIsValid(m_parameterParserHandle)
+0x0000000142A28270,bcGetRefCount,blizzard,assert expression,,,bcGetRefCount(this) == 0
+0x0000000142B78350,Renderer::GetInstance,blizzard,assert expression,,,Renderer::GetInstance().GetRootSignature()->m_desc.slots[(uint32)slot].descriptorTable.rangeCount ==
+0x0000000142E02250,TBillboardingBatchesManager::GenerateDrawCalls,blizzard,its own message,,,TBillboardingBatchesManager::GenerateDrawCalls - Push sync job
+0x0000000142E03520,FrameCollector::GenerateDrawCalls,blizzard,its own message,,,FrameCollector::GenerateDrawCalls - Tick & Clear
+0x0000000142E80030,pmGetFormatTypeFlags,blizzard,assert expression,,,(pmGetFormatTypeFlags(depth->m_format) & pmFormatTypeFlags::Depth) == pmFormatTypeFlags::None
+0x0000000142FBCDF0,VisualDataSystem::UpdateVisDataBoxes,blizzard,its own message,,,"VisualDataSystem::UpdateVisDataBoxes:: Trying to set more than one visual data box influence, curren"
+0x00000001430972F0,ChunkFileHeader::Validate,blizzard,assert expression,,,"ChunkFileHeader::Validate(start, endPtr)"
+0x000000014311FFA0,bcAll,blizzard,assert expression,,,"bcAll(bcLe(m_computeConstants.GridResolution, s_maxGridResolution)) && bcAll(bcGe(m_computeConstants"
+0x00000001431202F0,bcGe,blizzard,assert expression,,,"bcAll(bcLe(m_computeConstants.GridResolution, s_maxGridResolution)) && bcAll(bcGe(m_computeConstants"
+0x0000000143120400,bcLe,blizzard,assert expression,,,"bcAll(bcLe(m_computeConstants.GridResolution, s_maxGridResolution)) && bcAll(bcGe(m_computeConstants"
+0x0000000143166BC0,SID_MeshSampling,blizzard,assert expression,,,"PopcornPropertyGetBool(renderer.m_Declaration, SID_MeshSampling()) == false"
+0x000000014317B0D0,PopcornConfig::GetMaxParticleSubmeshes,blizzard,assert expression,,,meshIndex < PopcornConfig::GetMaxParticleSubmeshes()
+0x000000014317B8D0,PopcornPropertyGetBool,blizzard,assert expression,,,"PopcornPropertyGetBool(renderer.m_Declaration, SID_MeshSampling()) == false"
+0x00000001431E7810,bcIsAligned,blizzard,assert expression,,,"bcIsAligned(reinterpret_cast<uintptr_t>(m_pPoseLocalSpace), alignment)"
+0x00000001434B2D30,ucol_swapInverseUCA,blizzard,its own message,,,ucol_swapInverseUCA(): too few bytes (%d after header) for inverse UCA collation data
+0x00000001434EBE40,SFileGetFileCrc,blizzard,its own message,,,SFileGetFileCrc()
+0x00000001434EBF10,SFileGetFileMD5,blizzard,its own message,,,SFileGetFileMD5()
+0x00000001434EF8E0,SFileGetLocale,blizzard,its own message,,,SFileGetLocale()
+0x00000001434F02C0,SFileDestroy,blizzard,its own message,,,SFileDestroy()
+0x00000001434F22C0,ReadFileUnbuffered,blizzard,its own message,,,ReadFileUnbuffered() Failed
+0x0000000143516080,IOAlignUnit::Create,blizzard,its own message,,,IOAlignUnit::Create: The Align unit needs to be followed by another unit.
+0x0000000143519EA0,IOARC4Unit::Create,blizzard,its own message,,,IOARC4Unit::Create: The ARC4 unit cannot be the last unit in the IO chain.
+0x000000014351A530,IOChainUnit::Create,blizzard,its own message,,,IOChainUnit::Create: The Chain unit must be the last unit in the IO chain.
+0x000000014351A930,IOCursorUnit::Create,blizzard,its own message,,,IOCursorUnit::Create: The Cursor unit needs to be followed by another unit.
+0x000000014351AE20,IOFileUnit::Create,blizzard,its own message,,,IOFileUnit::Create: The File unit should be the last item in the IO chain.
+0x000000014351D080,IOStreamUnit::Create,blizzard,its own message,,,IOStreamUnit::Create: The Stream unit needs to be the final unit in the chain.
+0x00000001435F0BD0,casGetAsyncOpType,blizzard,assert expression,,,casGetAsyncOpType(token) == casAsyncOpType::Read
+0x00000001435F1E80,casDynamicIsOpen,blizzard,assert expression,,,casDynamicIsOpen(container)
+0x0000000143611000,bcTryLockMutex,blizzard,assert expression,,,!bcTryLockMutex(cacheMutex)
+0x000000014364D1B0,bcLoad_le,blizzard,assert expression,,,bcLoad_le(&lruHeader->lastEntry) == LRUNullEntryIndex
+0x000000014364D3E0,casLRUTableVersion,blizzard,assert expression,,,casLRUTableVersion(bcLoad_le(&lruHeader->lruTableVersion)) == casLRUTableVersion::Version_1
+0x0000000143702FD0,SteamDeck::Init,blizzard,its own message,,,SteamDeck::Init: not in steam mode
+0x0000000143703070,SteamDeck::Shutdown,blizzard,its own message,,,SteamDeck::Shutdown: not in steam mode
+0x00000001437031F0,OpenOnScreenKeyboard,blizzard,its own message,,,OpenOnScreenKeyboard: Failure - Keyboard not shown
+0x00000001437763E0,bcStrCmp,blizzard,assert expression,,,"bcStrCmp(panel->GetName(), panelName) == 0"
+0x0000000143776460,bcStrNCmp,blizzard,assert expression,,,"bcStrNCmp(typeKey.data(), s_typeKey, typeKey.length()) == 0"
+0x00000001437767A0,bcStrStr,blizzard,assert expression,,,"bcStrStr(bcGetExtension(fileRequest.filename.c_str()), "".json"") != nullptr"
+0x000000014378ED70,bcGetExtension,blizzard,assert expression,,,"bcStrStr(bcGetExtension(fileRequest.filename.c_str()), "".json"") != nullptr"
+0x00000001437913F0,bcIsFileOpen,blizzard,assert expression,,,bcIsFileOpen(file)
+0x0000000143791470,bcGetFileSize,blizzard,assert expression,,,bcGetFileSize(file) == nextFilePos
+0x0000000143791750,bcGetFilePos,blizzard,assert expression,,,(bcGetFilePos(file) & 3) == 0
+0x0000000143A6B550,bcStrLen,blizzard,assert expression,,,bcStrLen(szFilename) + bcStrLen(ptHeader->szFilename) < bufferSize
+0x0000000143CBA9F0,RegisterResourceCallback,blizzard,its own message,,,RegisterResourceCallback: No callback specified
+0x0000000143CCA560,ProcessNameResolutions,blizzard,its own message,,,"ProcessNameResolutions: mismatch. completedNameResolutions: %d, numberOfValidEntries: %d, Season: %d"
+0x0000000143E943D0,SpriteCacheBlockNew,blizzard,its own message,,,SpriteCacheBlockNew: SpriteCacheBlockFree failed
+0x0000000143E97510,sFindCel,blizzard,its own message,,,sFindCel()  (nDirection >= (int)ptGfxBlock->bNumOffsets - 1)
+0x0000000143EACC30,ValidCelContext,blizzard,assert expression,,,ValidCelContext(pCelContext)
+0x0000000143EAD1A0,bcPopCntSafe,blizzard,assert expression,,,bcPopCntSafe(nLevelOfRotation) == 1
+0x0000000143EAE330,GetFirstBitFromRight,blizzard,assert expression,,,GetFirstBitFromRight(nLevelOfRotation) < 8
+0x0000000143EAFEC0,sIsInTable,blizzard,assert expression,,,"sIsInTable(ptHashTable, ptElement)"
+0x00000001441EED10,GrannyGetTotalObjectSize,blizzard,assert expression,,,sizeof(T) == GrannyGetTotalObjectSize(typeDefinition)
+0x00000001441EF9A0,GrannyGetWorldPoseBoneCount,blizzard,assert expression,,,meshSkeleton->BoneCount <= GrannyGetWorldPoseBoneCount(grannyWorldPose)
+0x00000001441EFAB0,GrannyGetWorldPoseComposite4x4Array,blizzard,assert expression,,,GrannyGetWorldPoseComposite4x4Array(m_grannyWorldPose) == nullptr
+0x00000001448C3C80,CChannelHandler::SubscribeMembership,blizzard,its own message,,,CChannelHandler::SubscribeMembership: channel service not ready
+0x00000001448C3F00,CChannelHandler::CreateChannel,blizzard,its own message,,,CChannelHandler::CreateChannel: channel service not ready
+0x00000001448C4020,CChannelHandler::JoinChannel,blizzard,its own message,,,CChannelHandler::JoinChannel: channel service not ready
+0x00000001448C41D0,CChannelHandler::LeaveChannel,blizzard,its own message,,,CChannelHandler::LeaveChannel: channel service not ready
+0x00000001448C4350,CChannelHandler::DissolveChannel,blizzard,its own message,,,CChannelHandler::DissolveChannel: channel service not ready
+0x00000001448C44D0,CChannelHandler::SubscribeChannel,blizzard,its own message,,,CChannelHandler::SubscribeChannel: channel service not ready
+0x00000001448C4620,CChannelHandler::UnsubscribeChannel,blizzard,its own message,,,CChannelHandler::UnsubscribeChannel: channel service not ready
+0x00000001448C4770,CChannelHandler::SetTypingIndicator,blizzard,its own message,,,CChannelHandler::SetTypingIndicator: channel service not ready
+0x00000001448C4920,CChannelHandler::SendMessage,blizzard,its own message,,,CChannelHandler::SendMessage: channel service not ready
+0x00000001448C4AC0,CChannelHandler::Kick,blizzard,its own message,,,CChannelHandler::Kick: channel service not ready
+0x00000001448C4C60,CChannelHandler::SendInvitation,blizzard,its own message,,,CChannelHandler::SendInvitation: channel service not ready
+0x00000001448C4E40,CChannelHandler::RevokeInvitation,blizzard,its own message,,,CChannelHandler::RevokeInvitation: channel service not ready
+0x00000001448C4FE0,CChannelHandler::AcceptInvitation,blizzard,its own message,,,CChannelHandler::AcceptInvitation: channel service not ready
+0x00000001448C5180,CChannelHandler::DeclineInvitation,blizzard,its own message,,,CChannelHandler::DeclineInvitation: channel service not ready
+0x00000001448C5320,CChannelHandler::SuggestInvitation,blizzard,its own message,,,CChannelHandler::SuggestInvitation: channel service not ready
+0x00000001448C5500,CChannelHandler::SetPrivacyLevel,blizzard,its own message,,,CChannelHandler::SetPrivacyLevel: channel service not ready
+0x00000001448C5690,CChannelHandler::SetChannelAttributes,blizzard,its own message,,,CChannelHandler::SetChannelAttributes: channel service not ready
+0x00000001448C5830,CChannelHandler::SetChannelMemberAttributes,blizzard,its own message,,,CChannelHandler::SetChannelMemberAttributes: channel service not ready
+0x00000001448C5A00,CChannelHandler::AssignRole,blizzard,its own message,,,CChannelHandler::AssignRole: channel service not ready
+0x00000001448C5BA0,CChannelHandler::RemoveRole,blizzard,its own message,,,CChannelHandler::RemoveRole: channel service not ready
+0x0000000144945BC0,NotificationHandler::SendNotification,blizzard,its own message,,,NotificationHandler::SendNotification: Requires a non-empty notification type.
+0x0000000144A16980,ChannelTracker::OnInvitationAdded,blizzard,its own message,,,ChannelTracker::OnInvitationAdded: invitation missing id
+0x0000000144A16E10,ChannelTracker::OnSuggestionAdded,blizzard,its own message,,,ChannelTracker::OnSuggestionAdded: suggestion already added
+0x0000000144B14A30,Metering::IsQueueable,blizzard,assert expression,,,Metering::IsQueueable(result)
+0x00000001450398C0,Debug::Trap,blizzard,its own message,,,"Debug::Trap() invoked, but no debugger present"
+0x0000000145362D20,ConvertStringCertificateToContext,blizzard,its own message,,,ConvertStringCertificateToContext: Read fail
+0x0000000145362ED0,AddServerCertificatesToCertStore,blizzard,its own message,,,AddServerCertificatesToCertStore: Cannot add certificate
+0x0000000145362FD0,AddTrustCertificatesToCertStore,blizzard,its own message,,,AddTrustCertificatesToCertStore: Cannot add certificate
+0x00000001453631E0,VerifyWithGivenTrustCertificate,blizzard,its own message,,,VerifyWithGivenTrustCertificate: Cannot get issuers' certificates
+0x0000000145363380,VerifyWithSystemCertStore,blizzard,its own message,,,VerifyWithSystemCertStore: system store policy check failed
+0x0000000145363F80,ReadSubjectNameAlternatives,blizzard,its own message,,,ReadSubjectNameAlternatives: Failed conversion from multibyte string.
+0x00000001453642F0,VerifyWithCertStore,blizzard,its own message,,,VerifyWithCertStore: Unable to get issuer certificate

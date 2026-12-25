@@ -92,3 +92,9 @@ Add to this file when something new explains more than one function. One lesson,
 - `refs/structs/members.csv`: names, types and offsets of the unit, item, monster, missile, object and player data, `D2Game` and what hangs off it, with
   the accessor that confirms each. Before writing `void*` or `n5C`, look the offset up there.
 - `refs/killshot/field_names.csv`: the realm messages' field names (`Source/Proto/rpc_external` has `field7` where the program carries no name).
+- **Function names from asserts.** An assert's text keeps the calls it makes, and the calls right before the assert's lambda are those functions in evaluation order.
+  That gave 293 of Blizzard's own names (`names.csv`, evidence `assert expression` or `its own message`): `UnitGetClassEx`, `ITEMSIsA`, `StatsGetState`,
+  `DataTablesGetNumStates`. The macros `UnitGetClass(h)`, `UnitGetId(h)` and `UnitGetInventory(h)` call the `...Ex(h, __FILE__, __LINE__)` functions. When you
+  meet an unnamed callee inside an assert, name it the same way.
+- The same texts give real members: `ptUnit->eType`, `dwId`, `uTypeData`, `hAnimSequence`, `ptRoomNext`, `ptChangedNext`; `ptGame->nFrame`, `gameVersion`, `bDifficultyLevel`,
+  `hParty`, `nNumClients`. They outrank `refs/structs`.
