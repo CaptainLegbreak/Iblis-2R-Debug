@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144CBA890",
+ "target": "bgs::protocol::resources::v1::GetTitleIconsResponse::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144CBA890",
+  "0x0000000144CBC730",
+  "0x0000000144CBC8A0"
+ ],
+ "imports": {},
+ "source_sha256": "09e38eb6b35d61f7f5e07f4d6b10f837d8ccae36a075eb2aadcde9f53e8359b6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:47:45",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

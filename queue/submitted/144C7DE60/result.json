@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C7DE60",
+ "target": "bgs::protocol::authentication::v1::GenerateWebCredentialsResponse::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144A87120",
+  "0x0000000144C7DE60",
+  "0x0000000144C83300",
+  "0x0000000144C83CB0",
+  "0x0000000144C84BB0",
+  "0x0000000144C85120",
+  "0x0000000144C85210"
+ ],
+ "imports": {},
+ "source_sha256": "b5ee7c8a45118f06aa5933451c17e1efb804563197a66d17eb557d89b609a677",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:48:04",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

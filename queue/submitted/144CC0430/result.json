@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144CC0430",
+ "target": "bgs::protocol::block_list::v1::client::BlockListState::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144CC0430",
+  "0x0000000144CC29F0",
+  "0x0000000144CC2DF0"
+ ],
+ "imports": {},
+ "source_sha256": "b1ee8b4f07db37b5aaa187fbc1a16d54bcdeff5fed1f69cf5dc4f4160f6d39f4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:47:41",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144CD7CC0",
+ "target": "bgs::protocol::presence::v1::UpdateRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144CD7CC0",
+  "0x0000000144CE2400",
+  "0x0000000144CE2680",
+  "0x0000000144CE2970",
+  "0x0000000144CE2B00",
+  "0x0000000144CE2B50",
+  "0x0000000144CE3530",
+  "0x0000000144CE3550",
+  "0x0000000144CE3960",
+  "0x0000000144CE3AE0",
+  "0x0000000144CE3E30"
+ ],
+ "imports": {},
+ "source_sha256": "9b322eba1401ef77d0af6192b5c5a9952e02ed603da33a0ce365066df19417eb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:47:29",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

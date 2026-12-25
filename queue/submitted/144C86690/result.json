@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C86690",
+ "target": "bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144C86690",
+  "0x0000000144C8D3A0",
+  "0x0000000144C8D490",
+  "0x0000000144C8D590",
+  "0x0000000144C8D820",
+  "0x0000000144C8D960",
+  "0x0000000144C8D9E0"
+ ],
+ "imports": {},
+ "source_sha256": "2e98ccb8c9ba3154d91c33dfb6f66300ffc29e94727566052e91eff18eebe478",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:48:00",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
