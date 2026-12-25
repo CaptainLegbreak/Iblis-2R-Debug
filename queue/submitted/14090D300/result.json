@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014090D300",
+ "target": "Town",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014090D300"
+ ],
+ "imports": {},
+ "source_sha256": "502893aff7ddb0ee053b418285f95664c533251b352c983d47707a8955808a58",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 16:58:34",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
