@@ -1,0 +1,45 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+extern "C" int __cdecl atexit(void (__cdecl* pFunc)());
+void __cdecl sub_0000000145B5F410();   // 0x0000000145B5F410
+
+
+extern char g_0000000149DC71C0[];   // 0x0000000149DC71C0
+extern char g_0000000149DC71C8[];   // 0x0000000149DC71C8
+extern void* g_0000000149DC71D8;   // 0x0000000149DC71D8
+extern char g_0000000149DC71E0[];   // 0x0000000149DC71E0
+extern void* g_0000000149DC71F0;   // 0x0000000149DC71F0
+extern char g_0000000149DC71F8[];   // 0x0000000149DC71F8
+extern void* g_0000000149DC7208;   // 0x0000000149DC7208
+extern char g_0000000149DC7210[];   // 0x0000000149DC7210
+extern void* g_0000000149DC7220;   // 0x0000000149DC7220
+extern char g_0000000149DC7228[];   // 0x0000000149DC7228
+extern void* g_0000000149DC7238;   // 0x0000000149DC7238
+extern char g_0000000149DC7240[];   // 0x0000000149DC7240
+extern void* g_0000000149DC7250;   // 0x0000000149DC7250
+extern char g_0000000149DC7258[];   // 0x0000000149DC7258
+extern void* g_0000000149DC7268;   // 0x0000000149DC7268
+extern char g_0000000149DC7270[];   // 0x0000000149DC7270
+void* sub_000000014041C410(void*);   // 0x000000014041C410
+
+// 0x00000001402B9410
+void sub_00000001402B9410()
+{
+    *(long long*)g_0000000149DC71C0 = (long long)"CURSOR/ohand";
+    sub_000000014041C410(g_0000000149DC71C8);
+    g_0000000149DC71D8 = (void*)"CURSOR/orotate";
+    sub_000000014041C410(g_0000000149DC71E0);
+    g_0000000149DC71F0 = (void*)"CURSOR/ppress";
+    sub_000000014041C410(g_0000000149DC71F8);
+    g_0000000149DC7208 = (void*)"CURSOR/protate";
+    sub_000000014041C410(g_0000000149DC7210);
+    g_0000000149DC7220 = (void*)"CURSOR/buysell";
+    sub_000000014041C410(g_0000000149DC7228);
+    g_0000000149DC7238 = (void*)"Controller/Cursor/Idle";
+    sub_000000014041C410(g_0000000149DC7240);
+    g_0000000149DC7250 = (void*)"Controller/Cursor/Hold";
+    sub_000000014041C410(g_0000000149DC7258);
+    g_0000000149DC7268 = (void*)"Controller/Cursor/Held";
+    sub_000000014041C410(g_0000000149DC7270);
+    atexit(sub_0000000145B5F410);
+}
