@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000144CF83B0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 04:37:24Z",
+ "batch": "2d-cx7a-20261224203724",
+ "size": 5091,
+ "name": "sub_0000000144CF83B0",
+ "file": "Source/Packages/bgs-sdk/src/low/pb/client/account_service.pb.cc",
+ "via": "va"
+}
