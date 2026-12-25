@@ -30,9 +30,10 @@ void* sub_00000001409D4850(void*);   // 0x00000001409D4850
 void* sub_00000001409D48C0(void*);   // 0x00000001409D48C0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2SkillListStrc* UNITS_GetSkillList(UNIT*);   // 0x00000001409F5D10
 void sub_0000000143F83560(void*, void*, int, int, int);   // 0x0000000143F83560
+// iblis: differs this caller does not show the class behind the pointer
 void* sub_0000000143F849E0(void*);   // 0x0000000143F849E0
 bool sub_0000000143F87090(void*, unsigned char, int);   // 0x0000000143F87090
 bool sub_0000000143F87130(void*, void*, int);   // 0x0000000143F87130
@@ -53,7 +54,7 @@ void sub_0000000143F86570(void* pArg1, void* pArg2, int nArg3)
             {
                 int nLocal5 = sub_00000001409D54B0(pLocal4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HirelingInventoryPanel.cpp", 764);
                 int nLocal6 = SkillsGetLevel(pLocal1, pLocal4, 1, 0);
-                if (sub_0000000143F87130(pArg1, pArg2, nLocal5) && sub_0000000143F87090(pArg1, UNITS_GetDataSet((UNIT const*)pLocal1), nLocal5))
+                if (sub_0000000143F87130(pArg1, pArg2, nLocal5) && sub_0000000143F87090(pArg1, UnitGetGameVersion((UNIT const*)pLocal1), nLocal5))
                 {
                     Object_143F86570 tLocal7;
                     sub_0000000140380FD0(&tLocal7, (void*)"Skill%d", nLocal2);
