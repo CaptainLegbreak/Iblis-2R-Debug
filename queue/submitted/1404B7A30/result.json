@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404B7A30",
+ "target": "Blizzard::Telemetry::Fenway::Client::ItemTransmogrified::mutable_output_item",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404B7A30",
+  "0x00000001404B7CE0"
+ ],
+ "imports": {},
+ "source_sha256": "4336a2a1a99e5eb630d4aebd607a3ddcd0babd673cb1419378d46c65d30b18a9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 18:10:25",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
