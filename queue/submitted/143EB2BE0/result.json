@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143EB2BE0",
+ "target": "CodecDccDecodeCells",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143EB2BE0"
+ ],
+ "imports": {},
+ "source_sha256": "25c71a4b3fcd880a8ca38138ec6037e6bdca9e3a85951b6a8965e5e0dccdc31e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:19:17",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

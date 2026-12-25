@@ -72,14 +72,17 @@ struct Object_1433795D0_6
 
 extern char g_00000001481A9810[];   // 0x00000001481A9810
 extern char g_00000001481A9820[];   // 0x00000001481A9820
-void VectorConstructorIterator(void*, unsigned long long, unsigned long long, void(*)(void*));   // 0x000000014033B950
+void VectorConstructorIterator(long long, long long, long long, void(*)(void*));   // 0x000000014033B950
 void* sub_000000014101CA70(Object_14101CA70*);   // 0x000000014101CA70
 void* sub_000000014101CB30(void*);   // 0x000000014101CB30
+// iblis: differs the object is seen here through a placeholder type of this unit
 bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
 namespace pmApiObject { 
 void* LogFmt(void*, void*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
+// iblis: differs the object is seen here through a placeholder type of this unit
 }
 void sub_00000001433545A0(void*, void*, void*);   // 0x00000001433545A0
+// iblis: differs the object is seen here through a placeholder type of this unit
 void sub_000000014337A0F0(void*, void*);   // 0x000000014337A0F0
 void sub_000000014337A4C0(void*, void*, void*, void*);   // 0x000000014337A4C0
 void sub_000000014337A5A0(void*, void*, void*, void*);   // 0x000000014337A5A0

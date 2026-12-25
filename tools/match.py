@@ -25,21 +25,39 @@ class Mismatch(Exception):
     pass
 
 
+_TABLES = {}
+
+
+def _of_files(make, name):
+    """What `make` reads from build/<name>, read again only when that file changed: the verifier judges thousands of units in one run."""
+    p = os.path.join(ROOT, 'build', name)
+    st = os.stat(p) if os.path.exists(p) else None
+    sig = st and (st.st_mtime_ns, st.st_size)
+    if name not in _TABLES or _TABLES[name][0] != sig:
+        _TABLES[name] = (sig, make())
+    return _TABLES[name][1]
+
+
+def _runtime_symbols():
+    """Symbol -> address: the configured ones, and the Microsoft runtime found by identity (a call to memset or std:: code needs no marker)."""
+    known = {k: int(v, 16) for k, v in CFG.get('known_symbols', {}).items()}
+    lp = os.path.join(ROOT, 'build', 'library_functions.json')
+    if os.path.exists(lp):
+        by = collections.defaultdict(set)
+        for r in json.load(open(lp))['functions']:
+            by[r['symbol']].add(int(r['va'], 16))
+        for sym, vas in by.items():
+            if len(vas) == 1:
+                known.setdefault(sym, vas.pop())
+        if 'memcpy' in known:
+            known.setdefault('memmove', known['memcpy'])      # memcpy.obj defines both at one address
+    return known
+
+
 class Comparer:
     def __init__(self, img, obj, defs, refs):
         self.img, self.obj, self.defs, self.refs = img, obj, defs, refs
-        self.known = {k: int(v, 16) for k, v in CFG.get('known_symbols', {}).items()}
-        # the Microsoft runtime found by identity: a call to memset or std:: code needs no marker
-        lp = os.path.join(ROOT, 'build', 'library_functions.json')
-        if os.path.exists(lp):
-            by = collections.defaultdict(set)
-            for r in json.load(open(lp))['functions']:
-                by[r['symbol']].add(int(r['va'], 16))
-            for sym, vas in by.items():
-                if len(vas) == 1:
-                    self.known.setdefault(sym, vas.pop())
-            if 'memcpy' in self.known:
-                self.known.setdefault('memmove', self.known['memcpy'])      # memcpy.obj defines both at one address
+        self.known = dict(_of_files(_runtime_symbols, 'library_functions.json'))
         # thread-local storage, for the thread-safe statics' guard (_tls_index, then _Init_thread_epoch by SECREL)
         self.tls_start = None
         tls_rva = self.img.dirs[9][0]
@@ -53,7 +71,7 @@ class Comparer:
         self.import_bindings = {}   # import name -> slot VA, for slots build/imports.json does not name yet
         self.notes = []        # human-readable lines for the report
         self.problems = []
-        self.starts = set(functions())
+        self.starts = _of_files(lambda: frozenset(functions()), 'functions.json')
 
     # -- names and markers
     def other_class(self, base, key):

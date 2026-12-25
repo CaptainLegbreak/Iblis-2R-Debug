@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B66B30",
+ "target": "DRLGOUTDOORS_GetCornerPresetId",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B66B30"
+ ],
+ "imports": {},
+ "source_sha256": "7a954e6402256d983e412d1cd6af3b84d67d7c2af7d8092876c20119128e8a3a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:15:35",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:21:16"
+}

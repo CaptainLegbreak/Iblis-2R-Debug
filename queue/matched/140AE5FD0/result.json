@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AE5FD0",
+ "target": "UnitFindNearestXY",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140AE5FD0",
+  "0x0000000140AE6FB0"
+ ],
+ "imports": {},
+ "source_sha256": "88887d267dd48f8cc1e78e81cd6b8133e62162a3c1a5992a5d248fe7d81cdd6e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 12:15:39",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:21:16"
+}

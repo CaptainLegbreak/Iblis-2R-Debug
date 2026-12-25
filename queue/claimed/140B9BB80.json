@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140B9BB80",
+ "chat": "2d-k7m3",
+ "contributor": "2d-k7m3",
+ "claimed": "2026-12-25 12:17:47Z",
+ "batch": "2d-k7m3-20261225041747",
+ "size": 114,
+ "name": "GAME_DeleteInactiveItems",
+ "file": "Source/D2Game/Game/Game.cpp",
+ "via": "filter"
+}

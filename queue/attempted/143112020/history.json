@@ -8,5 +8,15 @@
   "distance": null,
   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "",
+  "released": "2026-12-25 12:21:16",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\143112020\\candidate.cpp(21): error C2664: 'void VectorConstructorIterator(__int64,__int64,__int64,void (__cdecl *)(void *))': cannot convert argument 1 from 'unsigned char *' to '__int64'",
+  "reason": "verifier (claude) could not reproduce the submission"
  }
 ]

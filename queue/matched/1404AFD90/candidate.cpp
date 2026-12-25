@@ -1,0 +1,21 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+
+extern int g_0000000149D5E220;   // 0x0000000149D5E220
+extern int g_0000000149D5E224;   // 0x0000000149D5E224
+extern int g_0000000149D5E228;   // 0x0000000149D5E228
+extern int g_0000000149D5E22C;   // 0x0000000149D5E22C
+extern int g_0000000149D5E230;   // 0x0000000149D5E230
+extern int g_0000000149D5E240[];   // 0x0000000149D5E240
+void* sub_00000001404B5E80(void*);   // 0x00000001404B5E80
+
+// 0x00000001404AFD90
+void* sub_00000001404AFD90()
+{
+    g_0000000149D5E220 = 0;
+    g_0000000149D5E224 = 0;
+    g_0000000149D5E228 = 90;
+    g_0000000149D5E22C = 0;
+    g_0000000149D5E230 = 0;
+    return sub_00000001404B5E80(g_0000000149D5E240);
+}

@@ -1,0 +1,148 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+// iblis: std:c++17
+#include "D2Assert.h"
+
+#define D2_ASSERT_TEXT(expr, text) \
+    ((void)((expr) || ([](...) -> bool { \
+        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
+        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+
+struct Object_14090DF90;
+struct Object_140D95480_1;
+struct Object_140D99CE0_1;
+struct ROOM;
+struct Room;
+struct Object_140D8EE70;
+struct Object_140D8EE70_1;
+struct Object_140D8EE70_2;
+struct Object_140D8EE70_3;
+struct Object_140D8EE70_4;
+struct Object_140D8EE70_5;
+struct Object_140D8EE70
+{
+    char _unk0x00[0x106];
+    unsigned char n106;                 // 0x106
+};
+struct Object_140D8EE70_1
+{
+    char _unk0x00[0xED];
+    unsigned char aED[8];
+    unsigned char aF5[1];
+};
+struct Object_140D8EE70_2
+{
+    char _unk0x00[0x4];
+    int n04;                            // 0x04
+    int n08;                            // 0x08
+    char _unk0x0C[0x4];
+    int n10;                            // 0x10
+};
+struct Object_140D8EE70_3
+{
+    char _unk0x00[0x127];
+    unsigned char n127;                 // 0x127
+};
+struct Object_140D8EE70_4
+{
+    char _unk0x00[0x20];
+    unsigned char a20[8];
+    unsigned char a28[1];
+};
+struct Object_140D8EE70_5
+{
+    char _unk0x00[0x130];
+    unsigned char n130;                 // 0x130
+    char _unk0x131[0x2C];
+    unsigned char n15D;                 // 0x15D
+};
+
+extern unsigned char g_00000001499D7370;   // 0x00000001499D7370
+extern char g_00000001499D7660[];   // 0x00000001499D7660
+extern unsigned char g_0000000149EAA300;   // 0x0000000149EAA300
+int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the object is seen here through a placeholder type of this unit
+int RoomGetLevelID(void*);   // 0x000000014090C630
+int sub_000000014090C740(void*);   // 0x000000014090C740
+void* sub_000000014090DF90(Object_14090DF90*);   // 0x000000014090DF90
+void* DATATBLS_GetLevelsTxtRecord(unsigned char, int);   // 0x00000001409AF180
+void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
+int sub_0000000140A82820(unsigned char, unsigned int);   // 0x0000000140A82820
+int sub_0000000140D95480(Object_140D99CE0_1*, Room*, Object_140D95480_1*);   // 0x0000000140D95480
+void sub_0000000140D95620(void*, void*);   // 0x0000000140D95620
+void* sub_0000000140D99CE0(Object_140D99CE0_1*, int);   // 0x0000000140D99CE0
+
+// 0x0000000140D8EE70
+void sub_0000000140D8EE70(Object_140D8EE70* pArg1, void* pArg2)
+{
+    int nLocal1 = RoomGetLevelID((ROOM*)pArg2);
+    unsigned char nLocal2 = pArg1->n106;
+    Object_140D8EE70_1* ptLevelData = (Object_140D8EE70_1*)DATATBLS_GetLevelsTxtRecord(nLocal2, nLocal1);
+#line 2811 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
+    D2_ASSERT_TEXT(ptLevelData, "ptLevelData != nullptr");
+    if (g_0000000149EAA300)
+    {
+        sub_0000000140D95620(pArg1, pArg2);
+    }
+    if (!sub_0000000140D95480((Object_140D99CE0_1*)pArg1, (Room*)pArg2, (Object_140D95480_1*)ptLevelData))
+    {
+        return;
+    }
+    void* pLocal4 = sub_000000014090DF90((Object_14090DF90*)pArg2);
+    int nLocal5 = 0;
+    for (; nLocal5 < 8; ++nLocal5)
+    {
+        int nLocal6 = ptLevelData->aED[nLocal5];
+        int nLocal7 = sub_0000000140491090(pLocal4, 100);
+        int nLocal8 = sub_000000014090C740(pArg2);
+        Object_140D8EE70_2* pLocal9 = (Object_140D8EE70_2*)sub_0000000140D99CE0((Object_140D99CE0_1*)pArg1, nLocal8);
+        if (pLocal9->n08 > 0)
+        {
+            int nLocal10 = (pLocal9->n04 << 7) / pLocal9->n08;
+            if (nLocal10 > 96 && !pLocal9->n10)
+            {
+                Object_140D8EE70_3* pLocal11 = (Object_140D8EE70_3*)sub_0000000140A82780(pArg1->n106, nLocal6);
+                if (pLocal11->n127)
+                {
+                    nLocal7 = 100;
+                }
+            }
+        }
+        if (nLocal6 && nLocal7 <= ptLevelData->aF5[nLocal5])
+        {
+            Object_140D8EE70_4* pLocal12 = (Object_140D8EE70_4*)sub_0000000140A82820(pArg1->n106, nLocal6);
+            if (pLocal12)
+            {
+                int nLocal13 = sub_0000000140491090(pLocal4, 100);
+                int nLocal14 = 0;
+                int nLocal15 = 0;
+                for (; nLocal15 < 8; ++nLocal15)
+                {
+                    int nLocal16 = ((int*)pLocal12)[nLocal15];
+                    if (!nLocal16)
+                    {
+                        break;
+                    }
+                    nLocal14 += pLocal12->a28[nLocal15];
+                    Object_140D8EE70_5* pLocal17 = (Object_140D8EE70_5*)sub_0000000140A82780(pArg1->n106, nLocal16);
+                    if (nLocal13 < nLocal14 && pLocal17->n130 <= g_00000001499D7370)
+                    {
+                        int nLocal18 = nLocal16;
+#line 2896 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
+                        D2_ASSERT_TEXT((unsigned long long)(unsigned int)pLocal17->n15D < 10, "ptObjectType->bPopulateFunction < sizeof(sgPopulateTable) / sizeof(PTOBJECTADDTOGAME)");
+                        if (((long long*)g_00000001499D7660)[pLocal17->n15D])
+                        {
+#line 2899 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
+                            D2_ASSERT_TEXT(pLocal12->a20[nLocal15] < 128, "ptObjectGroup->bDensity[ObjIdx] < 128");
+                            ((void (*)(void*, void*, unsigned char, int, unsigned short))((void*)((long long*)g_00000001499D7660)[pLocal17->n15D]))(pArg1, pArg2, pLocal12->a20[nLocal15], nLocal18, 100);
+                        }
+                        break;
+                    }
+                }
+            }
+            else
+            {
+                break;
+            }
+        }
+    }
+}

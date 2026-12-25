@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A6CF00",
+ "target": "INVENTORYGetItemBodyLocation",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A6CF00",
+  "0x0000000140A7D1A0",
+  "0x0000000140A7D4E0",
+  "0x0000000140A7D960",
+  "0x0000000140A7EB40"
+ ],
+ "imports": {},
+ "source_sha256": "109c81499c73dd234a354b03a4ae28fc38979739f3bc80e2d4c312fbfd739ec0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:20:05",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140DCF0F0",
+ "target": "PLRSAVE2_ReadCorpses",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DCF0F0"
+ ],
+ "imports": {},
+ "source_sha256": "e0f7ae958a048f62666424321bc147f6f3d846d6d83ba9a2ba15a60d04990523",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:04:50",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:16:22"
+}

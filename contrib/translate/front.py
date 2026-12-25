@@ -172,7 +172,7 @@ class Reader:
     def setreg(s, name, n):
         if name in ('rax', 'eax', 'al'): s.fall(0)
         if name.startswith('xmm'): s.F[name] = n; return
-        b, sz = REG[name]
+        b, sz = REG[name]; s.wide = getattr(s, 'wide', None) or {}; s.wide[b] = sz == 8 and n.sz == 8 and n.op in ('ld', 'sx', 'call')
         if n.sz != sz: n = tr(n, sz) if n.sz > sz else zx(n, sz)
         s.R[b] = n
     def rip(s, i, op): return i.address + i.size + op.mem.disp
@@ -471,16 +471,16 @@ class Reader:
                 if q < 4:
                     n = s.F.get('xmm%d' % q) if fl else s.R.get(ARG[q])
                     if n is None: raise Bail('argument %d missing for %X' % (q + 1, t))
-                    if not fl: n = s.reg({8: ARG[q], 4: {'rcx':'ecx','rdx':'edx','r8':'r8d','r9':'r9d'}[ARG[q]], 2: {'rcx':'cx','rdx':'dx','r8':'r8w','r9':'r9w'}[ARG[q]], 1: {'rcx':'cl','rdx':'dl','r8':'r8b','r9':'r9b'}[ARG[q]]}[sz])
+                    if not fl: n = s.reg({8: ARG[q], 4: ARG[q] if (getattr(s, 'wide', None) or {}).get(ARG[q]) and n.sz == 8 else {'rcx':'ecx','rdx':'edx','r8':'r8d','r9':'r9d'}[ARG[q]], 2: {'rcx':'cx','rdx':'dx','r8':'r8w','r9':'r9w'}[ARG[q]], 1: {'rcx':'cl','rdx':'dl','r8':'r8b','r9':'r9b'}[ARG[q]]}[sz])
                     w = s.R.get(ARG[q]) if not fl else None
                     if w is not None and w.op == 'zx' and w.x == 'dr' and n.op == 'ld' and sz < 4: n.x = 'dr1'
                     a.append(s.use(n))
                 else:
                     n = s.out.get(8*q)
                     if n is None: raise Bail('stack argument %d missing for %X' % (q + 1, t))
-                    a.append(n if n.sz <= sz or n.sz == 4 else tr(n, sz))
+                    a.append(n)   # the caller's own store says how large it is
             q = max(len(ps), 4)
-            while len(ps) >= 4 and s.P.open(t) and 8*q in s.out: a.append(s.out[8*q]); q += 1
+            while len(ps) >= 4 and 8*q in s.out: a.append(s.out[8*q]); q += 1
         else:
             for q in range(4):
                 n = live(ARG[q], 'xmm%d' % q)

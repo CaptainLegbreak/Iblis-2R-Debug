@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143EAE330",
+ "target": "GetFirstBitFromRight",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143EAE330"
+ ],
+ "imports": {},
+ "source_sha256": "ea324e909dd9e4f7797ab8a3ec2ac6abbc9f1d6c0328a647040f35a239aab773",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:12:00",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}

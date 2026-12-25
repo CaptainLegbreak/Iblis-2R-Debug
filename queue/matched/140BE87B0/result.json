@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BE87B0",
+ "target": "PLRMODE_StartXY_Neutral",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BE87B0"
+ ],
+ "imports": {},
+ "source_sha256": "aa5466f7978d6ff9171b34e572d32294e5e5e1262ff48dcb9077300f8527bc64",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:04:48",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:16:22"
+}

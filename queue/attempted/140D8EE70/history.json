@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "",
+  "released": "2026-12-25 12:21:16",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "sub_0000000140D8EE70: ours is 966 bytes, the original is 964",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141563110",
+ "target": "ReadSoundFileStream",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141563110",
+  "0x0000000141565100"
+ ],
+ "imports": {},
+ "source_sha256": "f5d80bb8932f5dbf8e59c8e6cb7ea65ad6ba265e05681ac5413ebfe3622994f4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:09:22",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:21:16"
+}

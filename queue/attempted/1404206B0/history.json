@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "",
+  "released": "2026-12-25 12:16:22",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\1404206B0\\candidate.cpp(49): error C2664: 'void *sub_000000014041AF30(short *,short *,short *,unsigned char)': cannot convert argument 1 from 'unsigned char *' to 'short *'",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

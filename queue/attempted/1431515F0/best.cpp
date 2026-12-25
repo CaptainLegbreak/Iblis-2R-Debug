@@ -8,9 +8,10 @@ struct Object_1431515F0
     unsigned char n90;                  // 0x90
 };
 
-void VectorConstructorIterator(void*, unsigned long long, unsigned long long, void(*)(void*));   // 0x000000014033B950
+void VectorConstructorIterator(long long, long long, long long, void(*)(void*));   // 0x000000014033B950
 void* sub_0000000142C87010(void*);   // 0x0000000142C87010
 void* sub_0000000142C98130(void*);   // 0x0000000142C98130
+// iblis: differs the object is seen here through a placeholder type of this unit
 
 // 0x00000001431515F0
 void* sub_00000001431515F0(Object_1431515F0* pArg1)

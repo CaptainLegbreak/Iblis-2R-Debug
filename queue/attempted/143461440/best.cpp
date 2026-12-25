@@ -2,6 +2,7 @@
 // iblis: std:c++17
 
 struct Object_143417A80;
+struct Object_1434636A0;
 struct Object_143461440;
 struct Object_143461440_1;
 struct Object_143461440
@@ -48,7 +49,7 @@ struct Interface_143461440_2
 };
 
 void* sub_0000000143417A80(void*, Object_143417A80*, unsigned char, char, int*);   // 0x0000000143417A80
-void sub_00000001434636A0(void*);   // 0x00000001434636A0
+void sub_00000001434636A0(Object_1434636A0*);   // 0x00000001434636A0
 void* sub_000000014349B980(void*);   // 0x000000014349B980
 void sub_000000014349B9B0(void*);   // 0x000000014349B9B0
 
@@ -59,7 +60,7 @@ void* sub_0000000143461440(Object_143461440* pArg1, Object_143461440_1* pArg2)
     {
         return pArg1;
     }
-    sub_00000001434636A0(pArg1);
+    sub_00000001434636A0((Object_1434636A0*)pArg1);
     pArg1->n1A0 = pArg2->n1A0;
     if (pArg1->p190)
     {

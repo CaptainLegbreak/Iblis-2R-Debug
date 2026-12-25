@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014090D9B0",
+ "target": "sub_000000014090D9B0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014090D9B0"
+ ],
+ "imports": {},
+ "source_sha256": "20c9c905490e2e32f5e10089a0e77ee0c805113c351477cbe18c590a0a0a1fa2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:02:52",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "2026-12-25 11:38:17Z",
+   "released": "2026-12-25 11:43:51Z",
+   "reason": "transplanted from a verified function of the same shape; the final match refused it, see the logged problem",
+   "compiles": 1,
+   "distance": 4,
+   "last_problem": "data $SG2798: 4 byte(s) differ, first at +0x4: ours 52 00 6f 00 6f 00 6d 00 / original 41 00 63 00 74 00 00 00",
+   "best": true
+  },
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "2026-12-25 11:44:36Z",
+   "released": "2026-12-25 11:45:53Z",
+   "reason": "transplanted from a verified function of the same shape; the final match or submit refused it, see the logged problem",
+   "compiles": 2,
+   "distance": 4,
+   "last_problem": "data $SG2798: 4 byte(s) differ, first at +0x4: ours 52 00 6f 00 6f 00 6d 00 / original 41 00 63 00 74 00 00 00"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:16:22"
+}
