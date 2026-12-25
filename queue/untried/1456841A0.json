@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-25 04:34:01Z",
+  "reason": "body equal; protobuf_AssignDesc uses both GeneratedMessageReflection constructors (0x1456E2410 and, for the oneof message, 0x1456E24F0) and the marker reader tells overloads apart by the first parameter only, the same in both. The text in Source/Proto/rpc_external/v1/limited_time_event_common.pb.cc "
+ }
+]
