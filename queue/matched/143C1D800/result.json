@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143C1D800",
+ "target": "protobuf_AssignDesc_client_5fmouse_5fclick_2eproto",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCEBD0",
+  "0x0000000143BFE930",
+  "0x0000000143C1D800"
+ ],
+ "imports": {},
+ "source_sha256": "a6bf940bd1553509dd77029d023ce8e232e85eab0388c6798ceeef77fda1e20d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:47:10",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:48:10"
+}

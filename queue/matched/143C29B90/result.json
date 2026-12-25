@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143C29B90",
+ "target": "protobuf_AddDesc_settings_5fgame_5faudio_2eproto",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC6620",
+  "0x0000000143BC6640",
+  "0x0000000143BC6850",
+  "0x0000000143BC68A0",
+  "0x0000000143BC6940",
+  "0x0000000143BC6970",
+  "0x0000000143BC6A10",
+  "0x0000000143C29B90",
+  "0x0000000143C2C470",
+  "0x0000000143C2D6F0"
+ ],
+ "imports": {},
+ "source_sha256": "b906259982ee983d3e3b468e3dcfbd1fecf4e4552418c6c3549f3cf21f1c4358",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:46:58",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:48:10"
+}
