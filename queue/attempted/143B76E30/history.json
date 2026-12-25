@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 22:03:57Z",
+  "released": "2026-12-25 22:51:39Z",
+  "reason": "offset 0x0008 target 0x57 ours 0x48: original has compiler /RTC stack-fill prologue (push rdi; mov rdi,rsp; ecx=0xc; eax=0xcccccccc; rep stosd) and matching epilogue, which the project flags cannot emit; after 6 tries the body matches exactly (151 B vs 172 B).",
+  "compiles": 6,
+  "distance": 1019,
+  "last_problem": "sub_0000000143B76E30: ours is 151 bytes, the original is 172",
+  "best": true
+ }
+]
