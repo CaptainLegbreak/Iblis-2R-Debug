@@ -157,7 +157,7 @@
     {
      "va": "0x00000001452B0970",
      "length": 170,
-     "name": "sub_00000001452B0970"
+     "name": "D2GameConnectionV1Impl::OnCertValidationFailed"
     },
     {
      "va": "0x00000001452B0A50",
@@ -172,12 +172,12 @@
     {
      "va": "0x00000001452B0B70",
      "length": 211,
-     "name": "sub_00000001452B0B70"
+     "name": "D2GameProtocolV1::OnConnectionError2"
     },
     {
      "va": "0x00000001452B0C80",
      "length": 211,
-     "name": "sub_00000001452B0C80"
+     "name": "D2GameConnectionV1Impl::OnConnectionError"
     },
     {
      "va": "0x00000001452B10A0",
@@ -192,7 +192,7 @@
     {
      "va": "0x00000001452B1350",
      "length": 211,
-     "name": "sub_00000001452B1350"
+     "name": "D2GameConnectionV1Impl::OnReadError"
     },
     {
      "va": "0x00000001452B1460",
@@ -202,7 +202,7 @@
     {
      "va": "0x00000001452B1570",
      "length": 211,
-     "name": "sub_00000001452B1570"
+     "name": "D2GameConnectionV1Impl::OnWriteError"
     }
    ]
   },
@@ -1500,37 +1500,37 @@
     {
      "va": "0x0000000145231460",
      "length": 1426,
-     "name": "sub_0000000145231460"
+     "name": "NetworkV1Impl::StartUDPServer"
     },
     {
      "va": "0x0000000145231A00",
      "length": 566,
-     "name": "sub_0000000145231A00"
+     "name": "NetworkV1Impl::SendUDPServerPacket"
     },
     {
      "va": "0x0000000145231C40",
      "length": 198,
-     "name": "sub_0000000145231C40"
+     "name": "NetworkV1Impl::SendUDPServerPacketViaProxy"
     },
     {
      "va": "0x0000000145231D10",
      "length": 373,
-     "name": "sub_0000000145231D10"
+     "name": "NetworkV1Impl::StopUDPServer"
     },
     {
      "va": "0x0000000145231E90",
      "length": 83,
-     "name": "sub_0000000145231E90"
+     "name": "NetworkV1Impl::IsWhiteListedInFirewall"
     },
     {
      "va": "0x0000000145231EF0",
      "length": 74,
-     "name": "sub_0000000145231EF0"
+     "name": "NetworkV1Impl::WhiteListInFirewall"
     },
     {
      "va": "0x0000000145231F40",
      "length": 631,
-     "name": "sub_0000000145231F40"
+     "name": "NetworkV1Impl::RunNetworkDiagnostic"
     },
     {
      "va": "0x00000001452321C0",
@@ -1575,52 +1575,52 @@
     {
      "va": "0x0000000145232D00",
      "length": 62,
-     "name": "sub_0000000145232D00"
+     "name": "NetworkV1Impl::StartTrace"
     },
     {
      "va": "0x0000000145232D50",
      "length": 81,
-     "name": "sub_0000000145232D50"
+     "name": "NetworkV1Impl::CancelTrace"
     },
     {
      "va": "0x0000000145232DB0",
      "length": 658,
-     "name": "sub_0000000145232DB0"
+     "name": "NetworkV1Impl::SubmitTrace"
     },
     {
      "va": "0x0000000145233050",
      "length": 464,
-     "name": "sub_0000000145233050"
+     "name": "NetworkV1Impl::StartTCPServer"
     },
     {
      "va": "0x0000000145233230",
      "length": 108,
-     "name": "sub_0000000145233230"
+     "name": "NetworkV1Impl::StopTCPServer"
     },
     {
      "va": "0x00000001452332B0",
      "length": 72,
-     "name": "sub_00000001452332B0"
+     "name": "NetworkV1Impl::StartTCPForwarding"
     },
     {
      "va": "0x0000000145233300",
      "length": 330,
-     "name": "sub_0000000145233300"
+     "name": "NetworkV1Impl::StopTCPForwarding"
     },
     {
      "va": "0x0000000145233450",
      "length": 551,
-     "name": "sub_0000000145233450"
+     "name": "NetworkV1Impl::NewTCPConnection"
     },
     {
      "va": "0x0000000145233680",
      "length": 533,
-     "name": "sub_0000000145233680"
+     "name": "NetworkV1Impl::SendTCPConnectionPacket"
     },
     {
      "va": "0x00000001452338A0",
      "length": 473,
-     "name": "sub_00000001452338A0"
+     "name": "NetworkV1Impl::StopTCPConnection"
     },
     {
      "va": "0x0000000145233A80",
@@ -2335,7 +2335,7 @@
     {
      "va": "0x000000014525DB40",
      "length": 63,
-     "name": "sub_000000014525DB40"
+     "name": "NetworkV1Impl::HasTCPServerProxy"
     },
     {
      "va": "0x000000014525E630",
@@ -2400,37 +2400,37 @@
     {
      "va": "0x000000014525F680",
      "length": 48,
-     "name": "sub_000000014525F680"
+     "name": "NetworkEventsV1::OnNetworkDiagnosticEnd"
     },
     {
      "va": "0x000000014525F6C0",
      "length": 88,
-     "name": "sub_000000014525F6C0"
+     "name": "NetworkEventsV1::OnNetworkDiagnosticUpdate"
     },
     {
      "va": "0x000000014525F730",
      "length": 88,
-     "name": "sub_000000014525F730"
+     "name": "NetworkEventsV1::OnNetworkNewTCPConnectionError"
     },
     {
      "va": "0x000000014525F840",
      "length": 48,
-     "name": "sub_000000014525F840"
+     "name": "NetworkEventsV1::OnNetworkStartTCPServerSuccess"
     },
     {
      "va": "0x000000014525F970",
      "length": 78,
-     "name": "sub_000000014525F970"
+     "name": "NetworkEventsV1::OnNetworkTCPConnectionPacket"
     },
     {
      "va": "0x000000014525F9E0",
      "length": 79,
-     "name": "sub_000000014525F9E0"
+     "name": "NetworkEventsV1::OnNetworkTCPServerNewConnection"
     },
     {
      "va": "0x000000014525FA90",
      "length": 88,
-     "name": "sub_000000014525FA90"
+     "name": "NetworkEventsV1::OnNetworkUDPServerPacket"
     },
     {
      "va": "0x000000014525FB10",
@@ -19326,7 +19326,7 @@
     {
      "va": "0x00000001403D2000",
      "length": 11,
-     "name": "sub_00000001403D2000"
+     "name": "bcCountOf"
     },
     {
      "va": "0x00000001403D22C0",
@@ -23059,7 +23059,7 @@
     {
      "va": "0x0000000140756740",
      "length": 74,
-     "name": "sub_0000000140756740"
+     "name": "UnitIsMonster"
     },
     {
      "va": "0x0000000140756790",
@@ -25579,7 +25579,7 @@
     {
      "va": "0x0000000140369580",
      "length": 41,
-     "name": "sub_0000000140369580"
+     "name": "GameIsSinglePlayer"
     },
     {
      "va": "0x00000001403695B0",
@@ -25769,7 +25769,7 @@
     {
      "va": "0x000000014036B020",
      "length": 25,
-     "name": "sub_000000014036B020"
+     "name": "GameGetVersion"
     },
     {
      "va": "0x000000014036B040",
@@ -26069,7 +26069,7 @@
     {
      "va": "0x00000001403700D0",
      "length": 539,
-     "name": "sub_00000001403700D0"
+     "name": "SrvProcess"
     },
     {
      "va": "0x0000000140370300",
@@ -28103,7 +28103,7 @@
     {
      "va": "0x00000001404F2650",
      "length": 111,
-     "name": "sub_00000001404F2650"
+     "name": "sSCmd_NewGame"
     },
     {
      "va": "0x00000001404F26D0",
@@ -28573,7 +28573,7 @@
     {
      "va": "0x00000001404F91A0",
      "length": 118,
-     "name": "sub_00000001404F91A0"
+     "name": "sSCmd_VisitWaypointResponse"
     },
     {
      "va": "0x00000001404F9220",
@@ -28738,22 +28738,22 @@
     {
      "va": "0x00000001404FB500",
      "length": 761,
-     "name": "sub_00000001404FB500"
+     "name": "sSCmd_UnitStateOnValEx"
     },
     {
      "va": "0x00000001404FB890",
      "length": 886,
-     "name": "sub_00000001404FB890"
+     "name": "sSCmd_UnitStateAllEx"
     },
     {
      "va": "0x00000001404FBC10",
      "length": 215,
-     "name": "sub_00000001404FBC10"
+     "name": "sSCmd_HealthUpdate"
     },
     {
      "va": "0x00000001404FBCF0",
      "length": 565,
-     "name": "sub_00000001404FBCF0"
+     "name": "sSCmd_AttackResult"
     },
     {
      "va": "0x00000001404FBF30",
@@ -41754,7 +41754,7 @@
     {
      "va": "0x000000014039C750",
      "length": 76,
-     "name": "sub_000000014039C750"
+     "name": "UnitGetFromId"
     },
     {
      "va": "0x000000014039C810",
@@ -43991,7 +43991,7 @@
     {
      "va": "0x0000000140614100",
      "length": 50,
-     "name": "sub_0000000140614100"
+     "name": "MonsterGetMonInteract"
     },
     {
      "va": "0x0000000140614140",
@@ -44006,7 +44006,7 @@
     {
      "va": "0x00000001406141C0",
      "length": 50,
-     "name": "sub_00000001406141C0"
+     "name": "MonsterGetMonInteract2"
     },
     {
      "va": "0x0000000140614200",
@@ -50385,7 +50385,7 @@
     {
      "va": "0x00000001409A6350",
      "length": 61,
-     "name": "sub_00000001409A6350"
+     "name": "LevelIsTown"
     },
     {
      "va": "0x00000001409A63A0",
@@ -50480,7 +50480,7 @@
     {
      "va": "0x00000001409A7A30",
      "length": 101,
-     "name": "sub_00000001409A7A30"
+     "name": "DrlgTestClient"
     },
     {
      "va": "0x00000001409A7AA0",
@@ -52005,7 +52005,7 @@
     {
      "va": "0x000000014090E630",
      "length": 157,
-     "name": "sub_000000014090E630"
+     "name": "sValidateClients"
     },
     {
      "va": "0x000000014090F5A0",
@@ -52030,7 +52030,7 @@
     {
      "va": "0x000000014090F860",
      "length": 110,
-     "name": "sub_000000014090F860"
+     "name": "D2DrlgActStrc_alloc"
     },
     {
      "va": "0x000000014090F8F0",
@@ -52249,7 +52249,7 @@
     {
      "va": "0x0000000140A6ABF0",
      "length": 13,
-     "name": "sub_0000000140A6ABF0"
+     "name": "SharedInventoryGetProxyUnitId"
     },
     {
      "va": "0x0000000140A6AC50",
@@ -52294,7 +52294,7 @@
     {
      "va": "0x0000000140A6B1B0",
      "length": 44,
-     "name": "sub_0000000140A6B1B0"
+     "name": "SharedInventoryIsAdvancedTab"
     },
     {
      "va": "0x0000000140A6B1F0",
@@ -52304,7 +52304,7 @@
     {
      "va": "0x0000000140A6B210",
      "length": 559,
-     "name": "sub_0000000140A6B210"
+     "name": "Inventory_RemoveItem"
     },
     {
      "va": "0x0000000140A6B450",
@@ -52394,7 +52394,7 @@
     {
      "va": "0x0000000140A6D250",
      "length": 493,
-     "name": "sub_0000000140A6D250"
+     "name": "Inventory_SetContainer"
     },
     {
      "va": "0x0000000140A6D450",
@@ -52499,7 +52499,7 @@
     {
      "va": "0x0000000140A6F7B0",
      "length": 786,
-     "name": "sub_0000000140A6F7B0"
+     "name": "Inventory_FindItemByState"
     },
     {
      "va": "0x0000000140A6FAD0",
@@ -52639,7 +52639,7 @@
     {
      "va": "0x0000000140A72320",
      "length": 251,
-     "name": "sub_0000000140A72320"
+     "name": "ItemGetNextItem"
     },
     {
      "va": "0x0000000140A72430",
@@ -52744,7 +52744,7 @@
     {
      "va": "0x0000000140A73FE0",
      "length": 798,
-     "name": "sub_0000000140A73FE0"
+     "name": "ItemRemoveFromInventory"
     },
     {
      "va": "0x0000000140A74310",
@@ -52754,7 +52754,7 @@
     {
      "va": "0x0000000140A74600",
      "length": 397,
-     "name": "sub_0000000140A74600"
+     "name": "Inventory_InsertItemIntoList"
     },
     {
      "va": "0x0000000140A747A0",
@@ -53418,12 +53418,12 @@
     {
      "va": "0x0000000140A3EFC0",
      "length": 300,
-     "name": "sub_0000000140A3EFC0"
+     "name": "ITEMSDataChronicleInit"
     },
     {
      "va": "0x0000000140A3F100",
      "length": 232,
-     "name": "sub_0000000140A3F100"
+     "name": "ItemDataFree"
     },
     {
      "va": "0x0000000140A3F1F0",
@@ -53438,12 +53438,12 @@
     {
      "va": "0x0000000140A3F330",
      "length": 184,
-     "name": "sub_0000000140A3F330"
+     "name": "ItemGetBodyLoc"
     },
     {
      "va": "0x0000000140A3F3F0",
      "length": 188,
-     "name": "sub_0000000140A3F3F0"
+     "name": "ItemSetBodyLoc"
     },
     {
      "va": "0x0000000140A3F4C0",
@@ -53453,77 +53453,77 @@
     {
      "va": "0x0000000140A3F580",
      "length": 188,
-     "name": "sub_0000000140A3F580"
+     "name": "ItemSeedInit"
     },
     {
      "va": "0x0000000140A3F650",
      "length": 183,
-     "name": "sub_0000000140A3F650"
+     "name": "ItemGetModSeed"
     },
     {
      "va": "0x0000000140A3F710",
      "length": 189,
-     "name": "sub_0000000140A3F710"
+     "name": "ItemSetModSeed"
     },
     {
      "va": "0x0000000140A3F7E0",
      "length": 189,
-     "name": "sub_0000000140A3F7E0"
+     "name": "ItemGetQuality"
     },
     {
      "va": "0x0000000140A3F8B0",
      "length": 187,
-     "name": "sub_0000000140A3F8B0"
+     "name": "ItemSetQuality"
     },
     {
      "va": "0x0000000140A3F980",
      "length": 184,
-     "name": "sub_0000000140A3F980"
+     "name": "ItemGetAutoAffix"
     },
     {
      "va": "0x0000000140A3FA40",
      "length": 190,
-     "name": "sub_0000000140A3FA40"
+     "name": "ItemSetAutoAffix"
     },
     {
      "va": "0x0000000140A3FB10",
      "length": 194,
-     "name": "sub_0000000140A3FB10"
+     "name": "ItemGetMagicPrefix"
     },
     {
      "va": "0x0000000140A3FBE0",
      "length": 201,
-     "name": "sub_0000000140A3FBE0"
+     "name": "ItemSetMagicPrefix"
     },
     {
      "va": "0x0000000140A3FCB0",
      "length": 194,
-     "name": "sub_0000000140A3FCB0"
+     "name": "ItemGetMagicSuffix"
     },
     {
      "va": "0x0000000140A3FD80",
      "length": 201,
-     "name": "sub_0000000140A3FD80"
+     "name": "ItemSetMagicSuffix"
     },
     {
      "va": "0x0000000140A3FE50",
      "length": 184,
-     "name": "sub_0000000140A3FE50"
+     "name": "ItemGetRarePrefix"
     },
     {
      "va": "0x0000000140A3FF10",
      "length": 190,
-     "name": "sub_0000000140A3FF10"
+     "name": "ItemSetRarePrefix"
     },
     {
      "va": "0x0000000140A3FFE0",
      "length": 184,
-     "name": "sub_0000000140A3FFE0"
+     "name": "ItemGetRareSuffix"
     },
     {
      "va": "0x0000000140A400A0",
      "length": 190,
-     "name": "sub_0000000140A400A0"
+     "name": "ItemSetRareSuffix"
     },
     {
      "va": "0x0000000140A40170",
@@ -53533,7 +53533,7 @@
     {
      "va": "0x0000000140A40250",
      "length": 270,
-     "name": "sub_0000000140A40250"
+     "name": "ItemSetFlags"
     },
     {
      "va": "0x0000000140A40370",
@@ -53543,17 +53543,17 @@
     {
      "va": "0x0000000140A40430",
      "length": 193,
-     "name": "sub_0000000140A40430"
+     "name": "ItemTestFlag"
     },
     {
      "va": "0x0000000140A40500",
      "length": 270,
-     "name": "sub_0000000140A40500"
+     "name": "ItemSetCommandFlags"
     },
     {
      "va": "0x0000000140A40620",
      "length": 183,
-     "name": "sub_0000000140A40620"
+     "name": "ItemGetCommandFlags"
     },
     {
      "va": "0x0000000140A406E0",
@@ -53568,17 +53568,17 @@
     {
      "va": "0x0000000140A407B0",
      "length": 152,
-     "name": "sub_0000000140A407B0"
+     "name": "ItemGetItemLevel"
     },
     {
      "va": "0x0000000140A40850",
      "length": 202,
-     "name": "sub_0000000140A40850"
+     "name": "ItemSetItemLevel"
     },
     {
      "va": "0x0000000140A40920",
      "length": 181,
-     "name": "sub_0000000140A40920"
+     "name": "ItemGetFileIndex"
     },
     {
      "va": "0x0000000140A409E0",
@@ -53588,22 +53588,22 @@
     {
      "va": "0x0000000140A40AB0",
      "length": 248,
-     "name": "sub_0000000140A40AB0"
+     "name": "ItemGetGUID"
     },
     {
      "va": "0x0000000140A40BB0",
      "length": 208,
-     "name": "sub_0000000140A40BB0"
+     "name": "ItemSetGUID"
     },
     {
      "va": "0x0000000140A40C90",
      "length": 189,
-     "name": "sub_0000000140A40C90"
+     "name": "ItemSetOwnerGUID"
     },
     {
      "va": "0x0000000140A40D60",
      "length": 181,
-     "name": "sub_0000000140A40D60"
+     "name": "ItemGetOwnerGUID"
     },
     {
      "va": "0x0000000140A40E20",
@@ -53678,7 +53678,7 @@
     {
      "va": "0x0000000140A41D30",
      "length": 241,
-     "name": "sub_0000000140A41D30"
+     "name": "UnitGetItemCode"
     },
     {
      "va": "0x0000000140A41E30",
@@ -53803,47 +53803,47 @@
     {
      "va": "0x0000000140A43D20",
      "length": 184,
-     "name": "sub_0000000140A43D20"
+     "name": "ItemGetInvPage"
     },
     {
      "va": "0x0000000140A43DE0",
      "length": 188,
-     "name": "sub_0000000140A43DE0"
+     "name": "ItemSetInvPage"
     },
     {
      "va": "0x0000000140A43EB0",
      "length": 183,
-     "name": "sub_0000000140A43EB0"
+     "name": "ItemGetSavedBodyLoc"
     },
     {
      "va": "0x0000000140A43F70",
      "length": 187,
-     "name": "sub_0000000140A43F70"
+     "name": "ItemSetSavedBodyLoc"
     },
     {
      "va": "0x0000000140A44040",
      "length": 184,
-     "name": "sub_0000000140A44040"
+     "name": "ItemGetItemCell"
     },
     {
      "va": "0x0000000140A44100",
      "length": 188,
-     "name": "sub_0000000140A44100"
+     "name": "ItemSetItemCell"
     },
     {
      "va": "0x0000000140A441D0",
      "length": 184,
-     "name": "sub_0000000140A441D0"
+     "name": "ItemGetPlayerNamePtr"
     },
     {
      "va": "0x0000000140A44290",
      "length": 198,
-     "name": "sub_0000000140A44290"
+     "name": "ItemSetPlayerName"
     },
     {
      "va": "0x0000000140A44360",
      "length": 184,
-     "name": "sub_0000000140A44360"
+     "name": "ItemGetEarLevel"
     },
     {
      "va": "0x0000000140A44420",
@@ -53853,12 +53853,12 @@
     {
      "va": "0x0000000140A44550",
      "length": 188,
-     "name": "sub_0000000140A44550"
+     "name": "ItemSetEarLevel"
     },
     {
      "va": "0x0000000140A44620",
      "length": 184,
-     "name": "sub_0000000140A44620"
+     "name": "ItemGetInvGfxIndex"
     },
     {
      "va": "0x0000000140A446E0",
@@ -53893,12 +53893,12 @@
     {
      "va": "0x0000000140A44C70",
      "length": 88,
-     "name": "sub_0000000140A44C70"
+     "name": "ItemGetChronicleData"
     },
     {
      "va": "0x0000000140A44CD0",
      "length": 98,
-     "name": "sub_0000000140A44CD0"
+     "name": "ItemSetChronicleData"
     },
     {
      "va": "0x0000000140A44D40",
@@ -53908,12 +53908,12 @@
     {
      "va": "0x0000000140A44E00",
      "length": 200,
-     "name": "sub_0000000140A44E00"
+     "name": "ItemGetAdvancedStashStackSize"
     },
     {
      "va": "0x0000000140A44ED0",
      "length": 204,
-     "name": "sub_0000000140A44ED0"
+     "name": "ItemSetAdvancedStashStackSize"
     },
     {
      "va": "0x0000000140A44FB0",
@@ -54023,7 +54023,7 @@
     {
      "va": "0x0000000140A45C70",
      "length": 188,
-     "name": "sub_0000000140A45C70"
+     "name": "ItemSetInvGfxIndex"
     },
     {
      "va": "0x0000000140A45D40",
@@ -54378,12 +54378,12 @@
     {
      "va": "0x0000000140A4A770",
      "length": 182,
-     "name": "sub_0000000140A4A770"
+     "name": "ItemGetVersion"
     },
     {
      "va": "0x0000000140A4A830",
      "length": 192,
-     "name": "sub_0000000140A4A830"
+     "name": "ItemSetVersion"
     },
     {
      "va": "0x0000000140A4A900",
@@ -54708,7 +54708,7 @@
     {
      "va": "0x0000000140A5F3F0",
      "length": 110,
-     "name": "sub_0000000140A5F3F0"
+     "name": "D2ItemDataStrc_Alloc"
     },
     {
      "va": "0x0000000140A5F5E0",
@@ -56419,7 +56419,7 @@
     {
      "va": "0x00000001409D7C20",
      "length": 123,
-     "name": "sub_00000001409D7C20"
+     "name": "SkillsCheckRaisableCorpse"
     },
     {
      "va": "0x00000001409D7CB0",
@@ -58335,7 +58335,7 @@
     {
      "va": "0x0000000140AE5FD0",
      "length": 419,
-     "name": "sub_0000000140AE5FD0"
+     "name": "UnitFindNearestXY"
     },
     {
      "va": "0x0000000140AE6180",
@@ -58699,7 +58699,7 @@
     {
      "va": "0x00000001409F8C70",
      "length": 106,
-     "name": "sub_00000001409F8C70"
+     "name": "ObjectGetTxtFlagFC"
     },
     {
      "va": "0x00000001409F8CE0",
@@ -58914,7 +58914,7 @@
     {
      "va": "0x00000001409FC160",
      "length": 527,
-     "name": "sub_00000001409FC160"
+     "name": "D2PlayerDataStrc_ctor"
     },
     {
      "va": "0x00000001409FC380",
@@ -58924,12 +58924,12 @@
     {
      "va": "0x00000001409FC4B0",
      "length": 204,
-     "name": "sub_00000001409FC4B0"
+     "name": "UnitSetPlayerName"
     },
     {
      "va": "0x00000001409FC590",
      "length": 186,
-     "name": "sub_00000001409FC590"
+     "name": "UnitGetPlayerDataPtr"
     },
     {
      "va": "0x00000001409FC650",
@@ -59189,7 +59189,7 @@
     {
      "va": "0x00000001409FF360",
      "length": 77,
-     "name": "sub_00000001409FF360"
+     "name": "UnitFreeStaticPath"
     },
     {
      "va": "0x00000001409FF3C0",
@@ -59249,12 +59249,12 @@
     {
      "va": "0x00000001409FFDA0",
      "length": 165,
-     "name": "sub_00000001409FFDA0"
+     "name": "TileSetPosition"
     },
     {
      "va": "0x00000001409FFE50",
      "length": 194,
-     "name": "sub_00000001409FFE50"
+     "name": "TileSetRect"
     },
     {
      "va": "0x00000001409FFF20",
@@ -59369,7 +59369,7 @@
     {
      "va": "0x0000000140A04810",
      "length": 115,
-     "name": "sub_0000000140A04810"
+     "name": "D2PlayerDataStrc_Alloc"
     },
     {
      "va": "0x0000000140A048A0",
@@ -59379,7 +59379,7 @@
     {
      "va": "0x0000000140A048F0",
      "length": 60,
-     "name": "sub_0000000140A048F0"
+     "name": "D2UnitStrc_Alloc"
     },
     {
      "va": "0x0000000140A04B20",
@@ -64574,7 +64574,7 @@
     {
      "va": "0x0000000140DABE70",
      "length": 860,
-     "name": "sub_0000000140DABE70"
+     "name": "DebugData_PopulateTreasure"
     },
     {
      "va": "0x0000000140DAC1E0",
@@ -64651,7 +64651,7 @@
     {
      "va": "0x0000000140DA6910",
      "length": 624,
-     "name": "sub_0000000140DA6910"
+     "name": "ProcessClientMessage"
     },
     {
      "va": "0x0000000140DA6B90",
@@ -64753,12 +64753,12 @@
     {
      "va": "0x0000000140C82A00",
      "length": 210,
-     "name": "sub_0000000140C82A00"
+     "name": "ClientGetCachedUnit"
     },
     {
      "va": "0x0000000140C82AE0",
      "length": 191,
-     "name": "sub_0000000140C82AE0"
+     "name": "ClientSetCachedUnit"
     },
     {
      "va": "0x0000000140C82BB0",
@@ -64768,7 +64768,7 @@
     {
      "va": "0x0000000140C82C40",
      "length": 174,
-     "name": "sub_0000000140C82C40"
+     "name": "ClientSetPlayerUnit"
     },
     {
      "va": "0x0000000140C82D00",
@@ -64788,32 +64788,32 @@
     {
      "va": "0x0000000140C831A0",
      "length": 80,
-     "name": "sub_0000000140C831A0"
+     "name": "ClientGetPlayerName"
     },
     {
      "va": "0x0000000140C83200",
      "length": 80,
-     "name": "sub_0000000140C83200"
+     "name": "ClientGetClassId"
     },
     {
      "va": "0x0000000140C83260",
      "length": 39,
-     "name": "sub_0000000140C83260"
+     "name": "ClientSetClassId"
     },
     {
      "va": "0x0000000140C83290",
      "length": 41,
-     "name": "sub_0000000140C83290"
+     "name": "ClientSetSaveFlags"
     },
     {
      "va": "0x0000000140C832C0",
      "length": 31,
-     "name": "sub_0000000140C832C0"
+     "name": "ClientGetSaveFlags"
     },
     {
      "va": "0x0000000140C832F0",
      "length": 94,
-     "name": "sub_0000000140C832F0"
+     "name": "ClientToggleFlag"
     },
     {
      "va": "0x0000000140C83360",
@@ -64828,92 +64828,92 @@
     {
      "va": "0x0000000140C83480",
      "length": 34,
-     "name": "sub_0000000140C83480"
+     "name": "ClientGetGuildFlags"
     },
     {
      "va": "0x0000000140C834B0",
      "length": 44,
-     "name": "sub_0000000140C834B0"
+     "name": "ClientSetGuildFlags"
     },
     {
      "va": "0x0000000140C834F0",
      "length": 59,
-     "name": "sub_0000000140C834F0"
+     "name": "ClientGetGuildTag"
     },
     {
      "va": "0x0000000140C83540",
      "length": 59,
-     "name": "sub_0000000140C83540"
+     "name": "ClientSetGuildTag"
     },
     {
      "va": "0x0000000140C83590",
      "length": 58,
-     "name": "sub_0000000140C83590"
+     "name": "ClientGetGuildName"
     },
     {
      "va": "0x0000000140C835D0",
      "length": 53,
-     "name": "sub_0000000140C835D0"
+     "name": "ClientSetGuildName"
     },
     {
      "va": "0x0000000140C83610",
      "length": 92,
-     "name": "sub_0000000140C83610"
+     "name": "ClientGetGuildColorAndEmblem"
     },
     {
      "va": "0x0000000140C83680",
      "length": 82,
-     "name": "sub_0000000140C83680"
+     "name": "ClientSetGuildColorAndEmblem"
     },
     {
      "va": "0x0000000140C836E0",
      "length": 89,
-     "name": "sub_0000000140C836E0"
+     "name": "ClientSetExpLoss"
     },
     {
      "va": "0x0000000140C83740",
      "length": 33,
-     "name": "sub_0000000140C83740"
+     "name": "ClientGetExpLoss"
     },
     {
      "va": "0x0000000140C83770",
      "length": 34,
-     "name": "sub_0000000140C83770"
+     "name": "ClientGetSwitchWeapon"
     },
     {
      "va": "0x0000000140C837A0",
      "length": 42,
-     "name": "sub_0000000140C837A0"
+     "name": "ClientSetWeaponSwitch"
     },
     {
      "va": "0x0000000140C837D0",
      "length": 83,
-     "name": "sub_0000000140C837D0"
+     "name": "ClientGetAct"
     },
     {
      "va": "0x0000000140C83830",
      "length": 244,
-     "name": "sub_0000000140C83830"
+     "name": "ClientSetAct"
     },
     {
      "va": "0x0000000140C83930",
      "length": 83,
-     "name": "sub_0000000140C83930"
+     "name": "ClientGetActCopy"
     },
     {
      "va": "0x0000000140C83990",
      "length": 91,
-     "name": "sub_0000000140C83990"
+     "name": "ClientSetActCopy"
     },
     {
      "va": "0x0000000140C83A00",
      "length": 236,
-     "name": "sub_0000000140C83A00"
+     "name": "ClientSetHotkeySkill"
     },
     {
      "va": "0x0000000140C83B00",
      "length": 169,
-     "name": "sub_0000000140C83B00"
+     "name": "ClientGetHotkeySkill"
     },
     {
      "va": "0x0000000140C83BD0",
@@ -64923,22 +64923,22 @@
     {
      "va": "0x0000000140C83C10",
      "length": 141,
-     "name": "sub_0000000140C83C10"
+     "name": "ClientSetPacketNode"
     },
     {
      "va": "0x0000000140C83CB0",
      "length": 141,
-     "name": "sub_0000000140C83CB0"
+     "name": "ClientSetPacketNode2"
     },
     {
      "va": "0x0000000140C83D50",
      "length": 123,
-     "name": "sub_0000000140C83D50"
+     "name": "ClientGetPacketHead"
     },
     {
      "va": "0x0000000140C83DE0",
      "length": 34,
-     "name": "sub_0000000140C83DE0"
+     "name": "ClientGetTail2D0"
     },
     {
      "va": "0x0000000140C83E10",
@@ -64948,17 +64948,17 @@
     {
      "va": "0x0000000140C83E40",
      "length": 44,
-     "name": "sub_0000000140C83E40"
+     "name": "ClientGetCharacterId"
     },
     {
      "va": "0x0000000140C83E80",
      "length": 44,
-     "name": "sub_0000000140C83E80"
+     "name": "ClientGetAccountId"
     },
     {
      "va": "0x0000000140C83EC0",
      "length": 42,
-     "name": "sub_0000000140C83EC0"
+     "name": "ClientGetAccountCreated"
     },
     {
      "va": "0x0000000140C83EF0",
@@ -64973,7 +64973,7 @@
     {
      "va": "0x0000000140C83F60",
      "length": 46,
-     "name": "sub_0000000140C83F60"
+     "name": "ClientGetTradeState"
     },
     {
      "va": "0x0000000140C83FA0",
@@ -64993,12 +64993,12 @@
     {
      "va": "0x0000000140C84120",
      "length": 145,
-     "name": "sub_0000000140C84120"
+     "name": "ClientGetSaveSectionData"
     },
     {
      "va": "0x0000000140C84260",
      "length": 134,
-     "name": "sub_0000000140C84260"
+     "name": "ClientClearSaveData"
     },
     {
      "va": "0x0000000140C842F0",
@@ -65008,22 +65008,22 @@
     {
      "va": "0x0000000140C84360",
      "length": 323,
-     "name": "sub_0000000140C84360"
+     "name": "ClientSetSaveData"
     },
     {
      "va": "0x0000000140C844B0",
      "length": 124,
-     "name": "sub_0000000140C844B0"
+     "name": "ClientHasSaveData"
     },
     {
      "va": "0x0000000140C84540",
      "length": 82,
-     "name": "sub_0000000140C84540"
+     "name": "ClientGetPlayerData"
     },
     {
      "va": "0x0000000140C845A0",
      "length": 66,
-     "name": "sub_0000000140C845A0"
+     "name": "ClearClientsList"
     },
     {
      "va": "0x0000000140C84610",
@@ -65033,7 +65033,7 @@
     {
      "va": "0x0000000140C846F0",
      "length": 131,
-     "name": "sub_0000000140C846F0"
+     "name": "GameGetClientByID"
     },
     {
      "va": "0x0000000140C84780",
@@ -65048,22 +65048,22 @@
     {
      "va": "0x0000000140C84800",
      "length": 263,
-     "name": "sub_0000000140C84800"
+     "name": "ClientSetQueuedPacketData"
     },
     {
      "va": "0x0000000140C84910",
      "length": 105,
-     "name": "sub_0000000140C84910"
+     "name": "ClientSetQueuedPacketFrame"
     },
     {
      "va": "0x0000000140C84980",
      "length": 18,
-     "name": "sub_0000000140C84980"
+     "name": "ClientResetQueuedPacketFrames"
     },
     {
      "va": "0x0000000140C849A0",
      "length": 106,
-     "name": "sub_0000000140C849A0"
+     "name": "ClientGetQueuedPacketData"
     },
     {
      "va": "0x0000000140C84A10",
@@ -65078,22 +65078,22 @@
     {
      "va": "0x0000000140C84BF0",
      "length": 37,
-     "name": "sub_0000000140C84BF0"
+     "name": "GAME_ClearClientList"
     },
     {
      "va": "0x0000000140C84C20",
      "length": 110,
-     "name": "sub_0000000140C84C20"
+     "name": "GameDeallocateClients"
     },
     {
      "va": "0x0000000140C84CA0",
      "length": 768,
-     "name": "sub_0000000140C84CA0"
+     "name": "GameCreateClient"
     },
     {
      "va": "0x0000000140C84FB0",
      "length": 2114,
-     "name": "sub_0000000140C84FB0"
+     "name": "ClientAddPlayerToGame"
     },
     {
      "va": "0x0000000140C85800",
@@ -65103,37 +65103,37 @@
     {
      "va": "0x0000000140C86070",
      "length": 165,
-     "name": "sub_0000000140C86070"
+     "name": "ClientInitTradeState"
     },
     {
      "va": "0x0000000140C86120",
      "length": 1870,
-     "name": "sub_0000000140C86120"
+     "name": "ClientDeallocate"
     },
     {
      "va": "0x0000000140C86880",
      "length": 79,
-     "name": "sub_0000000140C86880"
+     "name": "GameHasClientById"
     },
     {
      "va": "0x0000000140C868E0",
      "length": 48,
-     "name": "sub_0000000140C868E0"
+     "name": "ClientGetCLoopValue"
     },
     {
      "va": "0x0000000140C86920",
      "length": 48,
-     "name": "sub_0000000140C86920"
+     "name": "ClientGetPrevCLoopValue"
     },
     {
      "va": "0x0000000140C86960",
      "length": 33,
-     "name": "sub_0000000140C86960"
+     "name": "ClientSetPrevCLoopValue"
     },
     {
      "va": "0x0000000140C86990",
      "length": 471,
-     "name": "sub_0000000140C86990"
+     "name": "ClientProcessUnitUpdates"
     },
     {
      "va": "0x0000000140C86B70",
@@ -65143,42 +65143,42 @@
     {
      "va": "0x0000000140C86D70",
      "length": 127,
-     "name": "sub_0000000140C86D70"
+     "name": "ClientSetRoom"
     },
     {
      "va": "0x0000000140C86E00",
      "length": 83,
-     "name": "sub_0000000140C86E00"
+     "name": "ClientGetRoom"
     },
     {
      "va": "0x0000000140C86E60",
      "length": 87,
-     "name": "sub_0000000140C86E60"
+     "name": "ClientSetState"
     },
     {
      "va": "0x0000000140C86EC0",
      "length": 147,
-     "name": "sub_0000000140C86EC0"
+     "name": "ClientAtState"
     },
     {
      "va": "0x0000000140C86F60",
      "length": 156,
-     "name": "sub_0000000140C86F60"
+     "name": "ClientSetName"
     },
     {
      "va": "0x0000000140C87010",
      "length": 118,
-     "name": "sub_0000000140C87010"
+     "name": "ClientGetIDFromBattlenetAccountID"
     },
     {
      "va": "0x0000000140C87090",
      "length": 93,
-     "name": "sub_0000000140C87090"
+     "name": "ClientSetCharacterCreateTime"
     },
     {
      "va": "0x0000000140C87100",
      "length": 83,
-     "name": "sub_0000000140C87100"
+     "name": "ClientGetCharacterCreateTime"
     },
     {
      "va": "0x0000000140C87160",
@@ -65188,22 +65188,22 @@
     {
      "va": "0x0000000140C871D0",
      "length": 194,
-     "name": "sub_0000000140C871D0"
+     "name": "ClientSetShareData"
     },
     {
      "va": "0x0000000140C872A0",
      "length": 134,
-     "name": "sub_0000000140C872A0"
+     "name": "ClientGetShareData"
     },
     {
      "va": "0x0000000140C87330",
      "length": 90,
-     "name": "sub_0000000140C87330"
+     "name": "ClientSetClientHasShareData"
     },
     {
      "va": "0x0000000140C87390",
      "length": 82,
-     "name": "sub_0000000140C87390"
+     "name": "ClientGetHasShareData"
     },
     {
      "va": "0x0000000140C873F0",
@@ -65223,7 +65223,7 @@
     {
      "va": "0x0000000140C874F0",
      "length": 83,
-     "name": "sub_0000000140C874F0"
+     "name": "ClientSend_SCMD_UNITCTRL"
     },
     {
      "va": "0x0000000140C87550",
@@ -65248,7 +65248,7 @@
     {
      "va": "0x0000000140C87960",
      "length": 1136,
-     "name": "sub_0000000140C87960"
+     "name": "CLIENTS_FillCharacterPreviewInfo"
     },
     {
      "va": "0x0000000140C87DE0",
@@ -65427,12 +65427,12 @@
     {
      "va": "0x0000000140B96CF0",
      "length": 359,
-     "name": "sub_0000000140B96CF0"
+     "name": "SrvSendAllMsgs"
     },
     {
      "va": "0x0000000140B96E60",
      "length": 279,
-     "name": "sub_0000000140B96E60"
+     "name": "SrvEndAllGames"
     },
     {
      "va": "0x0000000140B96FA0",
@@ -65447,7 +65447,7 @@
     {
      "va": "0x0000000140B97060",
      "length": 2923,
-     "name": "sub_0000000140B97060"
+     "name": "GAME_CreateNewEmptyGame"
     },
     {
      "va": "0x0000000140B97BE0",
@@ -65547,27 +65547,27 @@
     {
      "va": "0x0000000140B99150",
      "length": 180,
-     "name": "sub_0000000140B99150"
+     "name": "SrvSendActInit"
     },
     {
      "va": "0x0000000140B99210",
      "length": 230,
-     "name": "sub_0000000140B99210"
+     "name": "GameIterateClients"
     },
     {
      "va": "0x0000000140B99300",
      "length": 96,
-     "name": "sub_0000000140B99300"
+     "name": "GameHirelingCache_Insert"
     },
     {
      "va": "0x0000000140B99370",
      "length": 89,
-     "name": "sub_0000000140B99370"
+     "name": "GameHirelingCache_Find"
     },
     {
      "va": "0x0000000140B993D0",
      "length": 49,
-     "name": "sub_0000000140B993D0"
+     "name": "GameHirelingCache_Erase"
     },
     {
      "va": "0x0000000140B99410",
@@ -65582,7 +65582,7 @@
     {
      "va": "0x0000000140B99640",
      "length": 78,
-     "name": "sub_0000000140B99640"
+     "name": "GameGetNextCastId"
     },
     {
      "va": "0x0000000140B996A0",
@@ -65637,7 +65637,7 @@
     {
      "va": "0x0000000140B99CF0",
      "length": 312,
-     "name": "sub_0000000140B99CF0"
+     "name": "SrvPrint"
     },
     {
      "va": "0x0000000140B99E30",
@@ -65652,7 +65652,7 @@
     {
      "va": "0x0000000140B99E90",
      "length": 137,
-     "name": "sub_0000000140B99E90"
+     "name": "ClientEndGame"
     },
     {
      "va": "0x0000000140B99F20",
@@ -65662,17 +65662,17 @@
     {
      "va": "0x0000000140B99F70",
      "length": 115,
-     "name": "sub_0000000140B99F70"
+     "name": "GameOpenFromClientID"
     },
     {
      "va": "0x0000000140B99FF0",
      "length": 105,
-     "name": "sub_0000000140B99FF0"
+     "name": "GAME_LookupByHandleImpl"
     },
     {
      "va": "0x0000000140B9A060",
      "length": 472,
-     "name": "sub_0000000140B9A060"
+     "name": "GAME_GameTick"
     },
     {
      "va": "0x0000000140B9A240",
@@ -65682,12 +65682,12 @@
     {
      "va": "0x0000000140B9A2A0",
      "length": 471,
-     "name": "sub_0000000140B9A2A0"
+     "name": "SrvFreeGame"
     },
     {
      "va": "0x0000000140B9A480",
      "length": 377,
-     "name": "sub_0000000140B9A480"
+     "name": "GAME_DeleteGame"
     },
     {
      "va": "0x0000000140B9A600",
@@ -65697,12 +65697,12 @@
     {
      "va": "0x0000000140B9A6A0",
      "length": 102,
-     "name": "sub_0000000140B9A6A0"
+     "name": "GAME_IDToHandle"
     },
     {
      "va": "0x0000000140B9A750",
      "length": 136,
-     "name": "sub_0000000140B9A750"
+     "name": "GameSendRemoveClient"
     },
     {
      "va": "0x0000000140B9A7F0",
@@ -65747,22 +65747,22 @@
     {
      "va": "0x0000000140B9AC60",
      "length": 217,
-     "name": "sub_0000000140B9AC60"
+     "name": "GameGetNextId"
     },
     {
      "va": "0x0000000140B9AD40",
      "length": 122,
-     "name": "sub_0000000140B9AD40"
+     "name": "SrvSendGameInit"
     },
     {
      "va": "0x0000000140B9ADC0",
      "length": 157,
-     "name": "sub_0000000140B9ADC0"
+     "name": "GAME_InitActs"
     },
     {
      "va": "0x0000000140B9AE70",
      "length": 258,
-     "name": "sub_0000000140B9AE70"
+     "name": "GAME_InitSeed"
     },
     {
      "va": "0x0000000140B9AF80",
@@ -65772,7 +65772,7 @@
     {
      "va": "0x0000000140B9B0F0",
      "length": 471,
-     "name": "sub_0000000140B9B0F0"
+     "name": "SrvSendClients"
     },
     {
      "va": "0x0000000140B9B2D0",
@@ -65782,7 +65782,7 @@
     {
      "va": "0x0000000140B9B330",
      "length": 328,
-     "name": "sub_0000000140B9B330"
+     "name": "ClientSendSaveSection"
     },
     {
      "va": "0x0000000140B9B480",
@@ -65842,12 +65842,12 @@
     {
      "va": "0x0000000140B9BC10",
      "length": 215,
-     "name": "sub_0000000140B9BC10"
+     "name": "sUpdateClientShares"
     },
     {
      "va": "0x0000000140B9BCF0",
      "length": 2050,
-     "name": "sub_0000000140B9BCF0"
+     "name": "SrvJoinAct"
     },
     {
      "va": "0x0000000140B9C500",
@@ -65857,12 +65857,12 @@
     {
      "va": "0x0000000140B9C6C0",
      "length": 276,
-     "name": "sub_0000000140B9C6C0"
+     "name": "GAME_ProcessTelemetryEvents"
     },
     {
      "va": "0x0000000140B9C7E0",
      "length": 204,
-     "name": "sub_0000000140B9C7E0"
+     "name": "GameUpdateClientPlayerData"
     },
     {
      "va": "0x0000000140B9C8C0",
@@ -66047,7 +66047,7 @@
     {
      "va": "0x0000000140BA1230",
      "length": 99,
-     "name": "sub_0000000140BA1230"
+     "name": "EventTable_Construct"
     },
     {
      "va": "0x0000000140BA1900",
@@ -66147,7 +66147,7 @@
     {
      "va": "0x0000000140BA3BA0",
      "length": 274,
-     "name": "sub_0000000140BA3BA0"
+     "name": "CreateNewGame"
     },
     {
      "va": "0x0000000140BA3D80",
@@ -66406,17 +66406,17 @@
     {
      "va": "0x0000000140C77E70",
      "length": 560,
-     "name": "sub_0000000140C77E70"
+     "name": "ClientSend_SCMD_PLAYERCOMMONSTATCHANGE_BIG"
     },
     {
      "va": "0x0000000140C780B0",
      "length": 478,
-     "name": "sub_0000000140C780B0"
+     "name": "ClientSend_SCMD_PLAYERCOMMONSTATCHANGE_MEDIUM"
     },
     {
      "va": "0x0000000140C782A0",
      "length": 352,
-     "name": "sub_0000000140C782A0"
+     "name": "ClientSend_SCMD_PLAYERCOMMONSTATCHANGE_SMALL"
     },
     {
      "va": "0x0000000140C78410",
@@ -66466,12 +66466,12 @@
     {
      "va": "0x0000000140C78B70",
      "length": 517,
-     "name": "sub_0000000140C78B70"
+     "name": "ClientSend_SCMD_NEWCLIENT"
     },
     {
      "va": "0x0000000140C78D80",
      "length": 52,
-     "name": "sub_0000000140C78D80"
+     "name": "ClientSend_SCMD_REMOVECLIENT"
     },
     {
      "va": "0x0000000140C78DC0",
@@ -66616,7 +66616,7 @@
     {
      "va": "0x0000000140C7A010",
      "length": 90,
-     "name": "sub_0000000140C7A010"
+     "name": "ClientSend_SCMD_REMOVEMISSILE"
     },
     {
      "va": "0x0000000140C7A070",
@@ -66781,7 +66781,7 @@
     {
      "va": "0x0000000140C7C650",
      "length": 171,
-     "name": "sub_0000000140C7C650"
+     "name": "ClientSend_SCMD_ECHOCLOOP"
     },
     {
      "va": "0x0000000140C7C750",
@@ -66956,17 +66956,17 @@
     {
      "va": "0x0000000140C7D6F0",
      "length": 38,
-     "name": "sub_0000000140C7D6F0"
+     "name": "ClientSend_D2SRVSYS_DISCONNECT"
     },
     {
      "va": "0x0000000140C7D720",
      "length": 94,
-     "name": "sub_0000000140C7D720"
+     "name": "ClientSend_SCMD_ENDGAME"
     },
     {
      "va": "0x0000000140C7D790",
      "length": 106,
-     "name": "sub_0000000140C7D790"
+     "name": "ClientSend_D2SRVSYS_ERROR"
     },
     {
      "va": "0x0000000140C7D800",
@@ -67006,7 +67006,7 @@
     {
      "va": "0x0000000140C7DC40",
      "length": 413,
-     "name": "sub_0000000140C7DC40"
+     "name": "PlayerUpdateItemStateList"
     },
     {
      "va": "0x0000000140C7DDF0",
@@ -67155,7 +67155,7 @@
     {
      "va": "0x0000000140C61690",
      "length": 5187,
-     "name": "sub_0000000140C61690"
+     "name": "ITEMMODE_ServerStatlistCallback"
     },
     {
      "va": "0x0000000140C62AE0",
@@ -67495,12 +67495,12 @@
     {
      "va": "0x0000000140C6C050",
      "length": 216,
-     "name": "sub_0000000140C6C050"
+     "name": "UnitGetAdvancedStashProxy"
     },
     {
      "va": "0x0000000140C6C130",
      "length": 216,
-     "name": "sub_0000000140C6C130"
+     "name": "UnitGetAdvancedStashPrevSeasonProxy"
     },
     {
      "va": "0x0000000140C6C210",
@@ -67530,7 +67530,7 @@
     {
      "va": "0x0000000140C6C720",
      "length": 1416,
-     "name": "sub_0000000140C6C720"
+     "name": "sITEMSAddStatsList"
     },
     {
      "va": "0x0000000140C6CCB0",
@@ -67615,7 +67615,7 @@
     {
      "va": "0x0000000140C6DD00",
      "length": 1608,
-     "name": "sub_0000000140C6DD00"
+     "name": "GAME_ProcessItemMode"
     },
     {
      "va": "0x0000000140C6E350",
@@ -67817,7 +67817,7 @@
     {
      "va": "0x0000000140C05420",
      "length": 220,
-     "name": "sub_0000000140C05420"
+     "name": "GameGetActiveRoom"
     },
     {
      "va": "0x0000000140C05510",
@@ -67827,7 +67827,7 @@
     {
      "va": "0x0000000140C05F20",
      "length": 3717,
-     "name": "sub_0000000140C05F20"
+     "name": "GAME_CreateItemEx"
     },
     {
      "va": "0x0000000140C06DB0",
@@ -67937,7 +67937,7 @@
     {
      "va": "0x0000000140C09330",
      "length": 371,
-     "name": "sub_0000000140C09330"
+     "name": "ITEMS_GetItemLevelForNewItem"
     },
     {
      "va": "0x0000000140C094B0",
@@ -67972,7 +67972,7 @@
     {
      "va": "0x0000000140C09D00",
      "length": 1547,
-     "name": "sub_0000000140C09D00"
+     "name": "ItemInitGUID"
     },
     {
      "va": "0x0000000140C0A320",
@@ -70152,22 +70152,22 @@
     {
      "va": "0x0000000140D89DC0",
      "length": 410,
-     "name": "sub_0000000140D89DC0"
+     "name": "MonsterRegion_GetMonData"
     },
     {
      "va": "0x0000000140D89F60",
      "length": 109,
-     "name": "sub_0000000140D89F60"
+     "name": "MonsterRegion_IncSpawnCount"
     },
     {
      "va": "0x0000000140D89FE0",
      "length": 237,
-     "name": "sub_0000000140D89FE0"
+     "name": "MonsterRegion_OnAlignmentChange"
     },
     {
      "va": "0x0000000140D8A0E0",
      "length": 244,
-     "name": "sub_0000000140D8A0E0"
+     "name": "MonsterRegion_TransferOnMove"
     },
     {
      "va": "0x0000000140D8A1E0",
@@ -70182,12 +70182,12 @@
     {
      "va": "0x0000000140D8A2C0",
      "length": 210,
-     "name": "sub_0000000140D8A2C0"
+     "name": "GAME_InitDRLG"
     },
     {
      "va": "0x0000000140D8A3A0",
      "length": 18,
-     "name": "sub_0000000140D8A3A0"
+     "name": "MonsterRegionIsDesecrated"
     },
     {
      "va": "0x0000000140D8A3C0",
@@ -70197,7 +70197,7 @@
     {
      "va": "0x0000000140D8A420",
      "length": 351,
-     "name": "sub_0000000140D8A420"
+     "name": "MonsterRegion_AdjustMonsterLevel"
     },
     {
      "va": "0x0000000140D8A590",
@@ -70252,7 +70252,7 @@
     {
      "va": "0x0000000140D8B300",
      "length": 115,
-     "name": "sub_0000000140D8B300"
+     "name": "D2MonsterRegionStrc_ctor"
     },
     {
      "va": "0x0000000140D8B390",
@@ -70373,7 +70373,7 @@
     {
      "va": "0x0000000140CA8180",
      "length": 2797,
-     "name": "sub_0000000140CA8180"
+     "name": "GAME_GenerateUniqueMonster"
     },
     {
      "va": "0x0000000140CA8C80",
@@ -72023,7 +72023,7 @@
     {
      "va": "0x0000000140F249B0",
      "length": 326,
-     "name": "sub_0000000140F249B0"
+     "name": "GAME_HardcoreCheck"
     },
     {
      "va": "0x0000000140F24B00",
@@ -72240,7 +72240,7 @@
     {
      "va": "0x0000000140BE3030",
      "length": 93,
-     "name": "sub_0000000140BE3030"
+     "name": "GameSetClientHotkeySkill"
     },
     {
      "va": "0x0000000140BE30A0",
@@ -72624,17 +72624,17 @@
     {
      "va": "0x0000000140E94520",
      "length": 261,
-     "name": "sub_0000000140E94520"
+     "name": "UnitApplyIgrBonuses"
     },
     {
      "va": "0x0000000140E94630",
      "length": 555,
-     "name": "sub_0000000140E94630"
+     "name": "UnitApplyLimitedTimeEventBonuses"
     },
     {
      "va": "0x0000000140E94870",
      "length": 1270,
-     "name": "sub_0000000140E94870"
+     "name": "GameApplyClientBonuses"
     },
     {
      "va": "0x0000000140E94D70",
@@ -72843,7 +72843,7 @@
     {
      "va": "0x0000000140BE9080",
      "length": 516,
-     "name": "sub_0000000140BE9080"
+     "name": "PlayerTrackMovement_SamplePosition"
     },
     {
      "va": "0x0000000140BE9290",
@@ -73040,7 +73040,7 @@
     {
      "va": "0x0000000140CCAF70",
      "length": 2120,
-     "name": "sub_0000000140CCAF70"
+     "name": "UnitSendPlayerDataUpdate"
     },
     {
      "va": "0x0000000140CCB7C0",
@@ -73065,7 +73065,7 @@
     {
      "va": "0x0000000140CCBBA0",
      "length": 44,
-     "name": "sub_0000000140CCBBA0"
+     "name": "GameBroadcastSystemMessage"
     },
     {
      "va": "0x0000000140CCBBE0",
@@ -73110,7 +73110,7 @@
     {
      "va": "0x0000000140CCBEC0",
      "length": 394,
-     "name": "sub_0000000140CCBEC0"
+     "name": "Handle_CCMD_USEITEM"
     },
     {
      "va": "0x0000000140CCC050",
@@ -73180,12 +73180,12 @@
     {
      "va": "0x0000000140CCCFA0",
      "length": 266,
-     "name": "sub_0000000140CCCFA0"
+     "name": "UnitGetPotionLifePercent"
     },
     {
      "va": "0x0000000140CCD0B0",
      "length": 499,
-     "name": "sub_0000000140CCD0B0"
+     "name": "UnitGetPotionManaPercent"
     },
     {
      "va": "0x0000000140CCD2B0",
@@ -73285,7 +73285,7 @@
     {
      "va": "0x0000000140CCE3E0",
      "length": 199,
-     "name": "sub_0000000140CCE3E0"
+     "name": "PlayerAntiCheat_CastThrottle"
     },
     {
      "va": "0x0000000140CCE4B0",
@@ -73325,12 +73325,12 @@
     {
      "va": "0x0000000140CCEC60",
      "length": 63,
-     "name": "sub_0000000140CCEC60"
+     "name": "Handle_CCMD_WALKXY"
     },
     {
      "va": "0x0000000140CCECB0",
      "length": 356,
-     "name": "sub_0000000140CCECB0"
+     "name": "Handle_CCMD_MOVE_IN_DIRECTION"
     },
     {
      "va": "0x0000000140CCEE20",
@@ -73360,7 +73360,7 @@
     {
      "va": "0x0000000140CCF300",
      "length": 63,
-     "name": "sub_0000000140CCF300"
+     "name": "Handle_CCMD_RUNXY"
     },
     {
      "va": "0x0000000140CCF3A0",
@@ -73415,7 +73415,7 @@
     {
      "va": "0x0000000140CD0160",
      "length": 142,
-     "name": "sub_0000000140CD0160"
+     "name": "Handle_CCMD_LSKILLXY"
     },
     {
      "va": "0x0000000140CD0200",
@@ -73430,12 +73430,12 @@
     {
      "va": "0x0000000140CD03F0",
      "length": 145,
-     "name": "sub_0000000140CD03F0"
+     "name": "Handle_CCMD_LSTARTSKILLID"
     },
     {
      "va": "0x0000000140CD0490",
      "length": 145,
-     "name": "sub_0000000140CD0490"
+     "name": "Handle_CCMD_LSTARTSKILLIDSHIFT"
     },
     {
      "va": "0x0000000140CD0530",
@@ -73445,7 +73445,7 @@
     {
      "va": "0x0000000140CD0610",
      "length": 70,
-     "name": "sub_0000000140CD0610"
+     "name": "Handle_CCMD_LPATHSKILLXY"
     },
     {
      "va": "0x0000000140CD0660",
@@ -73455,57 +73455,57 @@
     {
      "va": "0x0000000140CD0760",
      "length": 83,
-     "name": "sub_0000000140CD0760"
+     "name": "Handle_CCMD_LPATHSKILLID"
     },
     {
      "va": "0x0000000140CD07C0",
      "length": 83,
-     "name": "sub_0000000140CD07C0"
+     "name": "Handle_CCMD_LPATHSKILLIDSHIFT"
     },
     {
      "va": "0x0000000140CD0820",
      "length": 190,
-     "name": "sub_0000000140CD0820"
+     "name": "Handle_CCMD_ATTACKSKILLXY"
     },
     {
      "va": "0x0000000140CD08F0",
      "length": 142,
-     "name": "sub_0000000140CD08F0"
+     "name": "Handle_CCMD_RSKILLXY"
     },
     {
      "va": "0x0000000140CD0990",
      "length": 145,
-     "name": "sub_0000000140CD0990"
+     "name": "Handle_CCMD_RSTARTSKILLID"
     },
     {
      "va": "0x0000000140CD0A30",
      "length": 145,
-     "name": "sub_0000000140CD0A30"
+     "name": "Handle_CCMD_RSTARTSKILLIDSHIFT"
     },
     {
      "va": "0x0000000140CD0AD0",
      "length": 70,
-     "name": "sub_0000000140CD0AD0"
+     "name": "Handle_CCMD_RPATHSKILLXY"
     },
     {
      "va": "0x0000000140CD0B20",
      "length": 83,
-     "name": "sub_0000000140CD0B20"
+     "name": "Handle_CCMD_RPATHSKILLID"
     },
     {
      "va": "0x0000000140CD0B80",
      "length": 83,
-     "name": "sub_0000000140CD0B80"
+     "name": "Handle_CCMD_RPATHSKILLIDSHIFT"
     },
     {
      "va": "0x0000000140CD0BE0",
      "length": 202,
-     "name": "sub_0000000140CD0BE0"
+     "name": "Handle_CCMD_ATTACKSKILLID"
     },
     {
      "va": "0x0000000140CD0CB0",
      "length": 202,
-     "name": "sub_0000000140CD0CB0"
+     "name": "Handle_CCMD_ATTACKSKILLIDSHIFT"
     },
     {
      "va": "0x0000000140CD0D80",
@@ -73515,52 +73515,52 @@
     {
      "va": "0x0000000140CD0DC0",
      "length": 625,
-     "name": "sub_0000000140CD0DC0"
+     "name": "Handle_CCMD_DEBUGCHEAT"
     },
     {
      "va": "0x0000000140CD10B0",
      "length": 650,
-     "name": "sub_0000000140CD10B0"
+     "name": "Handle_CCMD_OPERATE_WARP"
     },
     {
      "va": "0x0000000140CD1340",
      "length": 1179,
-     "name": "sub_0000000140CD1340"
+     "name": "Handle_CCMD_OPERATE_OBJECT"
     },
     {
      "va": "0x0000000140CD17F0",
      "length": 1610,
-     "name": "sub_0000000140CD17F0"
+     "name": "Handle_CCMD_LOOTCORPSE"
     },
     {
      "va": "0x0000000140CD1E40",
      "length": 2795,
-     "name": "sub_0000000140CD1E40"
+     "name": "Handle_CCMD_SWAPITEMSHAREDSTASH"
     },
     {
      "va": "0x0000000140CD2940",
      "length": 731,
-     "name": "sub_0000000140CD2940"
+     "name": "Handle_CCMD_OPERATEITEM"
     },
     {
      "va": "0x0000000140CD2C30",
      "length": 1448,
-     "name": "sub_0000000140CD2C30"
+     "name": "Handle_CCMD_OPERATEITEMTOCUBE"
     },
     {
      "va": "0x0000000140CD31E0",
      "length": 594,
-     "name": "sub_0000000140CD31E0"
+     "name": "Handle_CCMD_DROPITEMGROUND"
     },
     {
      "va": "0x0000000140CD3440",
      "length": 1589,
-     "name": "sub_0000000140CD3440"
+     "name": "Handle_CCMD_BODYORGRIDTOGROUND"
     },
     {
      "va": "0x0000000140CD3A80",
      "length": 505,
-     "name": "sub_0000000140CD3A80"
+     "name": "Handle_CCMD_INSERTITEMINVGRID"
     },
     {
      "va": "0x0000000140CD3C80",
@@ -73585,57 +73585,57 @@
     {
      "va": "0x0000000140CD5420",
      "length": 776,
-     "name": "sub_0000000140CD5420"
+     "name": "Handle_CCMD_ADVANCEDSTASHITEMCMD"
     },
     {
      "va": "0x0000000140CD5730",
      "length": 1010,
-     "name": "sub_0000000140CD5730"
+     "name": "Handle_CCMD_INSERTSHAREDSTASHITEM"
     },
     {
      "va": "0x0000000140CD5B30",
      "length": 973,
-     "name": "sub_0000000140CD5B30"
+     "name": "Handle_CCMD_REMOVESHAREDSTASHITEM"
     },
     {
      "va": "0x0000000140CD5F10",
      "length": 1996,
-     "name": "sub_0000000140CD5F10"
+     "name": "Handle_CCMD_GRIDSHAREDSTASHTRANSACTION"
     },
     {
      "va": "0x0000000140CD66F0",
      "length": 613,
-     "name": "sub_0000000140CD66F0"
+     "name": "Handle_CCMD_REMOVEITEMINVGRID"
     },
     {
      "va": "0x0000000140CD6960",
      "length": 457,
-     "name": "sub_0000000140CD6960"
+     "name": "Handle_CCMD_INSERTITEMBODY"
     },
     {
      "va": "0x0000000140CD6B30",
      "length": 784,
-     "name": "sub_0000000140CD6B30"
+     "name": "Handle_CCMD_INSERTRMVOPPITEMBODY"
     },
     {
      "va": "0x0000000140CD6E50",
      "length": 560,
-     "name": "sub_0000000140CD6E50"
+     "name": "Handle_CCMD_REMOVEITEMBODY"
     },
     {
      "va": "0x0000000140CD7090",
      "length": 1921,
-     "name": "sub_0000000140CD7090"
+     "name": "Handle_CCMD_GRIDTOBODY"
     },
     {
      "va": "0x0000000140CD7820",
      "length": 2646,
-     "name": "sub_0000000140CD7820"
+     "name": "Handle_CCMD_GRIDTOBODYRMVOPP"
     },
     {
      "va": "0x0000000140CD8280",
      "length": 1845,
-     "name": "sub_0000000140CD8280"
+     "name": "Handle_CCMD_BODYTOGRID"
     },
     {
      "va": "0x0000000140CD89C0",
@@ -73645,27 +73645,27 @@
     {
      "va": "0x0000000140CD8C90",
      "length": 857,
-     "name": "sub_0000000140CD8C90"
+     "name": "Handle_CCMD_SWAPITEMBODY"
     },
     {
      "va": "0x0000000140CD8FF0",
      "length": 1812,
-     "name": "sub_0000000140CD8FF0"
+     "name": "Handle_CCMD_DOUBLESWAPITEMBODY"
     },
     {
      "va": "0x0000000140CD9710",
      "length": 2623,
-     "name": "sub_0000000140CD9710"
+     "name": "Handle_CCMD_SWAPGRIDTOBODY"
     },
     {
      "va": "0x0000000140CDA160",
      "length": 3553,
-     "name": "sub_0000000140CDA160"
+     "name": "Handle_CCMD_DOUBLESWAPGRIDTOBODY"
     },
     {
      "va": "0x0000000140CDAF50",
      "length": 1792,
-     "name": "sub_0000000140CDAF50"
+     "name": "Handle_CCMD_SWAPITEMINVGRID"
     },
     {
      "va": "0x0000000140CDB660",
@@ -73675,12 +73675,12 @@
     {
      "va": "0x0000000140CDBBC0",
      "length": 499,
-     "name": "sub_0000000140CDBBC0"
+     "name": "Handle_CCMD_TRANSMUTE"
     },
     {
      "va": "0x0000000140CDBDC0",
      "length": 1857,
-     "name": "sub_0000000140CDBDC0"
+     "name": "Handle_CCMD_STACKITEM"
     },
     {
      "va": "0x0000000140CDC510",
@@ -73690,27 +73690,27 @@
     {
      "va": "0x0000000140CDEB70",
      "length": 318,
-     "name": "sub_0000000140CDEB70"
+     "name": "Handle_CCMD_DISPLACEITEMS"
     },
     {
      "va": "0x0000000140CDECC0",
      "length": 3661,
-     "name": "sub_0000000140CDECC0"
+     "name": "Handle_CCMD_QUICKDISPLACEITEMS"
     },
     {
      "va": "0x0000000140CDFB20",
      "length": 435,
-     "name": "sub_0000000140CDFB20"
+     "name": "Handle_CCMD_INSERTITEMBELT"
     },
     {
      "va": "0x0000000140CDFCE0",
      "length": 894,
-     "name": "sub_0000000140CDFCE0"
+     "name": "Handle_CCMD_REMOVEITEMBELT"
     },
     {
      "va": "0x0000000140CE0070",
      "length": 719,
-     "name": "sub_0000000140CE0070"
+     "name": "Handle_CCMD_SWAPITEMBELT"
     },
     {
      "va": "0x0000000140CE0350",
@@ -73720,7 +73720,7 @@
     {
      "va": "0x0000000140CE1720",
      "length": 2018,
-     "name": "sub_0000000140CE1720"
+     "name": "Handle_CCMD_BANKGOLD"
     },
     {
      "va": "0x0000000140CE1F10",
@@ -73730,22 +73730,22 @@
     {
      "va": "0x0000000140CE2AE0",
      "length": 569,
-     "name": "sub_0000000140CE2AE0"
+     "name": "Handle_CCMD_INSERTITEMITEMINV"
     },
     {
      "va": "0x0000000140CE2D20",
      "length": 739,
-     "name": "sub_0000000140CE2D20"
+     "name": "Handle_CCMD_INVADDSCROLLTOBOOK"
     },
     {
      "va": "0x0000000140CE3010",
      "length": 1106,
-     "name": "sub_0000000140CE3010"
+     "name": "Handle_CCMD_INVTRANSMOGRIFYBOX"
     },
     {
      "va": "0x0000000140CE34F0",
      "length": 243,
-     "name": "sub_0000000140CE34F0"
+     "name": "Handle_CCMD_END_QUEST_DIALOG"
     },
     {
      "va": "0x0000000140CE35F0",
@@ -73755,47 +73755,47 @@
     {
      "va": "0x0000000140CE37A0",
      "length": 879,
-     "name": "sub_0000000140CE37A0"
+     "name": "Handle_CCMD_GET_QUEST_DIALOG"
     },
     {
      "va": "0x0000000140CE3B20",
      "length": 1562,
-     "name": "sub_0000000140CE3B20"
+     "name": "Handle_CCMD_QUEST_DIALOG"
     },
     {
      "va": "0x0000000140CE4140",
      "length": 1174,
-     "name": "sub_0000000140CE4140"
+     "name": "Handle_CCMD_PURCHASE_TRANSACTION"
     },
     {
      "va": "0x0000000140CE45E0",
      "length": 621,
-     "name": "sub_0000000140CE45E0"
+     "name": "Handle_CCMD_SELL_TRANSACTION"
     },
     {
      "va": "0x0000000140CE4860",
      "length": 690,
-     "name": "sub_0000000140CE4860"
+     "name": "Handle_CCMD_REPAIR_TRANSACTION"
     },
     {
      "va": "0x0000000140CE4B20",
      "length": 1346,
-     "name": "sub_0000000140CE4B20"
+     "name": "Handle_CCMD_IDENTIFY_TRANSACTION"
     },
     {
      "va": "0x0000000140CE5070",
      "length": 302,
-     "name": "sub_0000000140CE5070"
+     "name": "Handle_CCMD_HIRE_MERCENARY_TRANSACTION"
     },
     {
      "va": "0x0000000140CE51B0",
      "length": 288,
-     "name": "sub_0000000140CE51B0"
+     "name": "Handle_CCMD_REZZ_MERCENARY_TRANSACTION"
     },
     {
      "va": "0x0000000140CE52E0",
      "length": 1092,
-     "name": "sub_0000000140CE52E0"
+     "name": "Handle_CCMD_TRAVEL"
     },
     {
      "va": "0x0000000140CE5730",
@@ -73805,152 +73805,152 @@
     {
      "va": "0x0000000140CE6910",
      "length": 394,
-     "name": "sub_0000000140CE6910"
+     "name": "Handle_CCMD_UPGRADEITEM"
     },
     {
      "va": "0x0000000140CE6AA0",
      "length": 1084,
-     "name": "sub_0000000140CE6AA0"
+     "name": "Handle_CCMD_SUBSCRIBE_TO_VENDOR"
     },
     {
      "va": "0x0000000140CE6EF0",
      "length": 637,
-     "name": "sub_0000000140CE6EF0"
+     "name": "Handle_CCMD_RESPEC"
     },
     {
      "va": "0x0000000140CE7180",
      "length": 243,
-     "name": "sub_0000000140CE7180"
+     "name": "Handle_CCMD_STATCHANGE"
     },
     {
      "va": "0x0000000140CE7280",
      "length": 377,
-     "name": "sub_0000000140CE7280"
+     "name": "Handle_CCMD_NEWSKILL"
     },
     {
      "va": "0x0000000140CE7400",
      "length": 506,
-     "name": "sub_0000000140CE7400"
+     "name": "Handle_CCMD_SETSKILL"
     },
     {
      "va": "0x0000000140CE7600",
      "length": 191,
-     "name": "sub_0000000140CE7600"
+     "name": "Handle_CCMD_PLAYSOUND"
     },
     {
      "va": "0x0000000140CE76D0",
      "length": 96,
-     "name": "sub_0000000140CE76D0"
+     "name": "Handle_CCMD_REQUESTQUESTSTATUS"
     },
     {
      "va": "0x0000000140CE7740",
      "length": 1048,
-     "name": "sub_0000000140CE7740"
+     "name": "Handle_CCMD_RESTART"
     },
     {
      "va": "0x0000000140CE7B60",
      "length": 460,
-     "name": "sub_0000000140CE7B60"
+     "name": "Handle_CCMD_PARTYPARAM"
     },
     {
      "va": "0x0000000140CE7D40",
      "length": 2269,
-     "name": "sub_0000000140CE7D40"
+     "name": "Handle_CCMD_WARP_TO_WAYPOINT"
     },
     {
      "va": "0x0000000140CE8630",
      "length": 968,
-     "name": "sub_0000000140CE8630"
+     "name": "Handle_CCMD_UNITREMOVEDBYCLIENT"
     },
     {
      "va": "0x0000000140CE8A00",
      "length": 470,
-     "name": "sub_0000000140CE8A00"
+     "name": "Handle_CCMD_HEARD_WELCOME"
     },
     {
      "va": "0x0000000140CE8BE0",
      "length": 486,
-     "name": "sub_0000000140CE8BE0"
+     "name": "Handle_CCMD_PLAYERDROPGOLD"
     },
     {
      "va": "0x0000000140CE8DD0",
      "length": 606,
-     "name": "sub_0000000140CE8DD0"
+     "name": "Handle_CCMD_SETHOTKEY"
     },
     {
      "va": "0x0000000140CE9040",
      "length": 128,
-     "name": "sub_0000000140CE9040"
+     "name": "Handle_CCMD_WALKTORUN"
     },
     {
      "va": "0x0000000140CE90D0",
      "length": 106,
-     "name": "sub_0000000140CE90D0"
+     "name": "Handle_CCMD_RUNTOWALK"
     },
     {
      "va": "0x0000000140CE9140",
      "length": 413,
-     "name": "sub_0000000140CE9140"
+     "name": "Handle_CCMD_QUESTCOMPLETESEEN"
     },
     {
      "va": "0x0000000140CE92F0",
      "length": 255,
-     "name": "sub_0000000140CE92F0"
+     "name": "Handle_CCMD_STOPNPCREQUEST"
     },
     {
      "va": "0x0000000140CE9400",
      "length": 3006,
-     "name": "sub_0000000140CE9400"
+     "name": "Handle_CCMD_WEAPONSWAP"
     },
     {
      "va": "0x0000000140CE9FD0",
      "length": 2287,
-     "name": "sub_0000000140CE9FD0"
+     "name": "Handle_CCMD_GIVETOHIREABLE"
     },
     {
      "va": "0x0000000140CEA8D0",
      "length": 3355,
-     "name": "sub_0000000140CEA8D0"
+     "name": "Handle_CCMD_GRIDHIREABLETRANSACTION"
     },
     {
      "va": "0x0000000140CEB600",
      "length": 1578,
-     "name": "sub_0000000140CEB600"
+     "name": "Handle_CCMD_GRIDTOBELT"
     },
     {
      "va": "0x0000000140CEBC30",
      "length": 3069,
-     "name": "sub_0000000140CEBC30"
+     "name": "Handle_CCMD_BELTTOGRIDORGROUND"
     },
     {
      "va": "0x0000000140CEC840",
      "length": 2089,
-     "name": "sub_0000000140CEC840"
+     "name": "Handle_CCMD_POPULATEBELT"
     },
     {
      "va": "0x0000000140CED070",
      "length": 1213,
-     "name": "sub_0000000140CED070"
+     "name": "Handle_CCMD_GRIDTOGRID"
     },
     {
      "va": "0x0000000140CED540",
      "length": 3739,
-     "name": "sub_0000000140CED540"
+     "name": "Handle_CCMD_REARRANGE_INVENTORY"
     },
     {
      "va": "0x0000000140CEE3F0",
      "length": 140,
-     "name": "sub_0000000140CEE3F0"
+     "name": "Handle_CCMD_CLIENTSHARE"
     },
     {
      "va": "0x0000000140CEE490",
      "length": 223,
-     "name": "sub_0000000140CEE490"
+     "name": "Handle_CCMD_DEBUGDATAREQUEST"
     },
     {
      "va": "0x0000000140CEE580",
      "length": 721,
-     "name": "sub_0000000140CEE580"
+     "name": "Handle_CCMD_SET_CHRONICLE_COSMETICS"
     },
     {
      "va": "0x0000000140CF7880",
@@ -76587,32 +76587,32 @@
     {
      "va": "0x0000000140BAA850",
      "length": 797,
-     "name": "sub_0000000140BAA850"
+     "name": "PlrMsgCheats::VerifyItems"
     },
     {
      "va": "0x0000000140BAAB80",
      "length": 34,
-     "name": "sub_0000000140BAAB80"
+     "name": "PlrMsgCheats::DebugPanel"
     },
     {
      "va": "0x0000000140BAABE0",
      "length": 96,
-     "name": "sub_0000000140BAABE0"
+     "name": "PlrMsgCheats::Experience"
     },
     {
      "va": "0x0000000140BAAC50",
      "length": 71,
-     "name": "sub_0000000140BAAC50"
+     "name": "PlrMsgCheats::ItemSpawnLevel"
     },
     {
      "va": "0x0000000140BAACA0",
      "length": 827,
-     "name": "sub_0000000140BAACA0"
+     "name": "PlrMsgCheats::ClearInventory"
     },
     {
      "va": "0x0000000140BAB060",
      "length": 147,
-     "name": "sub_0000000140BAB060"
+     "name": "PlrMsgCheats::Waypoints"
     },
     {
      "va": "0x0000000140BAB100",
@@ -76877,7 +76877,7 @@
     {
      "va": "0x0000000140BB1E00",
      "length": 840,
-     "name": "sub_0000000140BB1E00"
+     "name": "PlrMsgCheats::ItemGrindClear"
     },
     {
      "va": "0x0000000140BB2150",
@@ -76907,7 +76907,7 @@
     {
      "va": "0x0000000140BB2AF0",
      "length": 185,
-     "name": "sub_0000000140BB2AF0"
+     "name": "PlrMsgCheats::Offsets"
     },
     {
      "va": "0x0000000140BB2BF0",
@@ -77132,17 +77132,17 @@
     {
      "va": "0x0000000140BB6B80",
      "length": 3781,
-     "name": "sub_0000000140BB6B80"
+     "name": "PlrMsgCheats::TreasureRoller"
     },
     {
      "va": "0x0000000140BB7A50",
      "length": 1702,
-     "name": "sub_0000000140BB7A50"
+     "name": "PlrMsgCheats::StashFill"
     },
     {
      "va": "0x0000000140BB8100",
      "length": 440,
-     "name": "sub_0000000140BB8100"
+     "name": "PlrMsgCheats::StashWipe"
     },
     {
      "va": "0x0000000140BB82C0",
@@ -77217,12 +77217,12 @@
     {
      "va": "0x0000000140BB9820",
      "length": 172,
-     "name": "sub_0000000140BB9820"
+     "name": "PlrMsgCheats::FStorm"
     },
     {
      "va": "0x0000000140BB98E0",
      "length": 172,
-     "name": "sub_0000000140BB98E0"
+     "name": "PlrMsgCheats::PCloud"
     },
     {
      "va": "0x0000000140BB99A0",
@@ -77554,12 +77554,12 @@
     {
      "va": "0x0000000140BD0FB0",
      "length": 216,
-     "name": "sub_0000000140BD0FB0"
+     "name": "ItemGetModType"
     },
     {
      "va": "0x0000000140BD1090",
      "length": 2629,
-     "name": "sub_0000000140BD1090"
+     "name": "GetStatEnumName"
     },
     {
      "va": "0x0000000140BD1AE0",
@@ -77604,7 +77604,7 @@
     {
      "va": "0x0000000140BD33B0",
      "length": 144,
-     "name": "sub_0000000140BD33B0"
+     "name": "PLAYERSAVEWrite"
     },
     {
      "va": "0x0000000140BD3450",
@@ -77619,7 +77619,7 @@
     {
      "va": "0x0000000140BD35B0",
      "length": 800,
-     "name": "sub_0000000140BD35B0"
+     "name": "GameSaveClient"
     },
     {
      "va": "0x0000000140BD38E0",
@@ -77816,7 +77816,7 @@
     {
      "va": "0x0000000140DC6ED0",
      "length": 664,
-     "name": "sub_0000000140DC6ED0"
+     "name": "PlrSave2_SerializeHireling"
     },
     {
      "va": "0x0000000140DC7170",
@@ -77826,7 +77826,7 @@
     {
      "va": "0x0000000140DC72E0",
      "length": 667,
-     "name": "sub_0000000140DC72E0"
+     "name": "PlrSave2_CreateHirelingUnit"
     },
     {
      "va": "0x0000000140DC7590",
@@ -78006,7 +78006,7 @@
     {
      "va": "0x0000000140DCCE10",
      "length": 2811,
-     "name": "sub_0000000140DCCE10"
+     "name": "GameInitClientFromSaveData"
     },
     {
      "va": "0x0000000140DCD920",
@@ -78675,12 +78675,12 @@
     {
      "va": "0x0000000140D9B510",
      "length": 622,
-     "name": "sub_0000000140D9B510"
+     "name": "GAME_InitQuestManager"
     },
     {
      "va": "0x0000000140D9B790",
      "length": 230,
-     "name": "sub_0000000140D9B790"
+     "name": "GameFree_QuestControl"
     },
     {
      "va": "0x0000000140D9B880",
@@ -79524,7 +79524,7 @@
     {
      "va": "0x0000000140F10800",
      "length": 497,
-     "name": "sub_0000000140F10800"
+     "name": "Game_TrySpawnInTown_Limited"
     },
     {
      "va": "0x0000000140F10A00",
@@ -82655,7 +82655,7 @@
     {
      "va": "0x0000000140E410D0",
      "length": 1496,
-     "name": "sub_0000000140E410D0"
+     "name": "GAME_ProcessSkillBar"
     },
     {
      "va": "0x0000000140E416B0",
@@ -85469,7 +85469,7 @@
     {
      "va": "0x0000000140C9BB50",
      "length": 137,
-     "name": "sub_0000000140C9BB50"
+     "name": "UnitCheckUnitAlloc"
     },
     {
      "va": "0x0000000140C9BBE0",
@@ -85604,7 +85604,7 @@
     {
      "va": "0x0000000140C9DF60",
      "length": 1087,
-     "name": "sub_0000000140C9DF60"
+     "name": "PlayerTrackMovement_ValidateMove"
     },
     {
      "va": "0x0000000140C9E3B0",
@@ -85699,7 +85699,7 @@
     {
      "va": "0x0000000140C9F590",
      "length": 206,
-     "name": "sub_0000000140C9F590"
+     "name": "PlayerTrackMovement_Reset"
     },
     {
      "va": "0x0000000140CA18C0",
@@ -86382,7 +86382,7 @@
     {
      "va": "0x0000000140DEDBA0",
      "length": 133,
-     "name": "sub_0000000140DEDBA0"
+     "name": "UnitSendRemoveToClient"
     },
     {
      "va": "0x0000000140DEDC30",
@@ -88513,7 +88513,7 @@
     {
      "va": "0x0000000140F46540",
      "length": 178,
-     "name": "sub_0000000140F46540"
+     "name": "StrNewTable"
     },
     {
      "va": "0x0000000140F46E40",
@@ -116229,7 +116229,7 @@
     {
      "va": "0x0000000142F5AED0",
      "length": 118,
-     "name": "sub_0000000142F5AED0"
+     "name": "ModelAsset::GetModelInfo"
     },
     {
      "va": "0x0000000142F5AF50",
@@ -135107,7 +135107,7 @@
     {
      "va": "0x00000001416A4240",
      "length": 350,
-     "name": "sub_00000001416A4240"
+     "name": "oviePlayerWidget::Draw"
     },
     {
      "va": "0x00000001416A43B0",
@@ -135443,7 +135443,7 @@
     {
      "va": "0x00000001416AA1E0",
      "length": 684,
-     "name": "sub_00000001416AA1E0"
+     "name": "PresenceImageWidget::Draw"
     },
     {
      "va": "0x00000001416AA4A0",
@@ -135877,12 +135877,12 @@
     {
      "va": "0x000000014158F640",
      "length": 275,
-     "name": "sub_000000014158F640"
+     "name": "UISystem::DrawBlackSidebars"
     },
     {
      "va": "0x000000014158F760",
      "length": 62,
-     "name": "sub_000000014158F760"
+     "name": "UISystem::GetPanel"
     },
     {
      "va": "0x000000014158F7B0",
@@ -137127,7 +137127,7 @@
     {
      "va": "0x00000001419F4350",
      "length": 115,
-     "name": "sub_00000001419F4350"
+     "name": "ComputeSaveDataHash"
     },
     {
      "va": "0x00000001419F43D0",
@@ -139610,7 +139610,7 @@
     {
      "va": "0x0000000141979F00",
      "length": 165,
-     "name": "sub_0000000141979F00"
+     "name": "PlatformServices::GetAccountId"
     },
     {
      "va": "0x0000000141979FB0",
@@ -139620,7 +139620,7 @@
     {
      "va": "0x000000014197A010",
      "length": 145,
-     "name": "sub_000000014197A010"
+     "name": "PlatformServices::UpdatePlatformServices"
     },
     {
      "va": "0x000000014197A0B0",

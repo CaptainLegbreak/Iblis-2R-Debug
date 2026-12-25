@@ -1,0 +1,1868 @@
+address,name,checked,here it is
+0x00000001403341C0,GetGlobalInitParams,,target
+0x00000001403361E0,memzero,,copy
+0x000000014033A3B0,tracy::ZoneScoped,,target
+0x000000014033AAB0,tracy::EndScope,,target
+0x000000014033BED0,FastLog::FlushInternal,name in the program,target
+0x000000014033C750,FastLog::Log,name in the program,target
+0x0000000140340F01,GetCommandLineW,,other
+0x0000000140340F07,CloseHandle,,other
+0x0000000140340F0D,GetModuleHandleW,,other
+0x0000000140340F13,LocalFree,,other
+0x0000000140340F19,WideCharToMultiByte,,other
+0x0000000140340F1F,CommandLineToArgvW,,other
+0x0000000140340F25,ShellExecuteExA,,other
+0x0000000140340F2B,SendMessageW,,other
+0x0000000140340F31,LoadImageW,,other
+0x0000000140340F37,CloseServiceHandle,,other
+0x0000000140340F3D,OpenSCManagerW,,other
+0x0000000140340F43,OpenServiceW,,other
+0x0000000140340F49,RegisterServiceCtrlHandlerW,,other
+0x0000000140340F4F,SetServiceStatus,,other
+0x0000000140340F55,StartServiceCtrlDispatcherW,,other
+0x0000000140349500,sUserLogin,,target
+0x000000014035E630,IsValid,,copy
+0x0000000140362310,bcIsStrNullOrEmpty,,target
+0x0000000140366AB0,bcStrCopy,,copy
+0x00000001403674B0,IsValid_0,,target
+0x0000000140367930,bcIsStrEmpty,,target
+0x0000000140367E00,UnitGetControlIndex,,target
+0x0000000140367E10,GetPlatformAccountId,,copy
+0x00000001403690F0,GameGetFrameCount,,target
+0x0000000140369580,GameIsSinglePlayer,,target
+0x000000014036B020,GameGetVersion,,target
+0x000000014036D2F0,sDrawGameScreen,,target
+0x00000001403700D0,SrvProcess,,target
+0x0000000140370300,sProcessClientMsgs,,target
+0x0000000140370600,sTestConnection,,target
+0x0000000140370770,sPopulateClientUnits,,target
+0x00000001403708C0,sProcessClientGame,,target
+0x0000000140372140,GameIdle,,target
+0x0000000140384160,blz::string::from_c_str,,target
+0x0000000140387810,D2Game::dtor,,target
+0x000000014038E480,DataTablesGetNumLevels,,target
+0x000000014038FF10,UISystem::Panel::GetVisible,,target
+0x0000000140391D20,UnitGetGameX,,target
+0x0000000140391DF0,UnitGetGameY,,target
+0x0000000140391EC0,UnitIsInTown,,target
+0x000000014039B760,UnitsProcessSimulation,,target
+0x000000014039BA70,UnitsProcessVisual,,target
+0x000000014039BCB0,UnitsSinglePlayerSyncToServerState,,target
+0x000000014039BD40,UnitsForceSyncToServerState,,target
+0x000000014039BE40,UnitsCopyToSimulationState,,target
+0x000000014039BF70,UnitsCopyFromSimulationState,,target
+0x000000014039C0A0,UnitsCopyVisualState,,target
+0x000000014039C110,UnitsDetectChangesSinceVisualUpdate,,target
+0x000000014039C180,UnitsApplyVisualOffset,,target
+0x000000014039C1F0,UnitsApplyDisplayCoordinate,,target
+0x000000014039C750,UnitGetFromId,,target
+0x000000014039CEC0,UnitGetControl,,target
+0x000000014039EB10,UnitGetField0x140,,target
+0x00000001403A81B0,DataTables_GetMissileTxt,,target
+0x00000001403A8560,DataTablesGetMonsterCount,,target
+0x00000001403A85A0,MonsterGetTreasureClassIndex,,target
+0x00000001403B7930,SStrLen,,target
+0x00000001403B8000,?size@?$vector@V?$basic_string@DU?$char_traits@D@blz@@V?$allocator@D@2@@blz@@V?$allocator@V?$basic_string@DU?$char_traits@D@blz@@V?$allocator@D@2@@blz@@@2@@blz@@QEBA_KXZ,,copy
+0x00000001403B8CA0,ConsoleUpdateAndDraw,,target
+0x00000001403C2DA0,?empty@?$vector@V?$basic_string@DU?$char_traits@D@blz@@V?$allocator@D@2@@blz@@V?$allocator@V?$basic_string@DU?$char_traits@D@blz@@V?$allocator@D@2@@blz@@@2@@blz@@QEBA_NXZ,,copy
+0x00000001403D2000,bcCountOf,,target
+0x00000001403E5730,blz::string::size,,copy
+0x00000001403E7770,EventSystemUpdate,,target
+0x00000001403E8700,EventSystemRun,,target
+0x00000001403EFDB0,AttachIdle,,target
+0x00000001403EFFE0,NetInitIdle,,target
+0x0000000140403220,UIDraw,,target
+0x0000000140403F60,UIDrawLoadScreen,,target
+0x0000000140404190,UICloseLoadScreen,,target
+0x0000000140412310,AutoMapUpdate,,target
+0x00000001404212E0,SoundProcessTick,,target
+0x0000000140421640,SoundSelectRandom,,target
+0x0000000140469450,dLightMapUpdate,,target
+0x00000001404836C0,Client::SendPacketToServer,,target
+0x00000001404853B0,bcStrCopy_0,,target
+0x00000001404853E0,bcStrCopy_1,,target
+0x0000000140487600,ProgressionVideoHelperWidget::OnMessage,name in the program,target
+0x0000000140489F30,SelectUpdate,,target
+0x000000014048E2F0,ViewDraw2,,target
+0x00000001404A1460,UnitProcessPlayerModeSimulation,,target
+0x00000001404D4850,DataTablesGetNumSkills,,target
+0x00000001404D4F60,CmdTblGetCmd,,target
+0x00000001404E9950,DataTablesGetDrlgPresets,,target
+0x00000001404E9A30,DrawUpdateFPS,,target
+0x00000001404EACA0,DrawUpdatePingometer,,target
+0x00000001404EB310,DrawUpdateFPSometer,,target
+0x00000001404F1BE0,ProcessServerMissiles,,target
+0x00000001404F2650,sSCmd_NewGame,,target
+0x00000001404F91A0,sSCmd_VisitWaypointResponse,,target
+0x00000001404FB500,sSCmd_UnitStateOnValEx,,target
+0x00000001404FB800,sSCmd_UnitStateOffEx,,copy
+0x00000001404FB890,sSCmd_UnitStateAllEx,,target
+0x00000001404FBC10,sSCmd_HealthUpdate,,target
+0x00000001404FBCF0,sSCmd_AttackResult,,target
+0x00000001404FBF30,sSCmd_NewMonsterEx,,target
+0x0000000140512AE0,ControllerInputHandler::Update,name in the program,target
+0x000000014051DCC0,ControllerManager::Update,name in the program,target
+0x00000001405247A0,ControllerManager::UpdateFreeTarget,name in the program,target
+0x00000001405256A0,ControllerManager::UpdateSkillHold,name in the program,target
+0x0000000140536540,CursorDraw,,target
+0x0000000140536740,CursorDrawItem,,target
+0x0000000140536900,CursorDrawIcon,,target
+0x0000000140536A60,CursorDrawHand,,target
+0x00000001405382F0,CursorAnimate,,target
+0x000000014053BB40,GFXProcessGameGfxLists,,target
+0x000000014053EBF0,sGFXLoadCofDataFile,,target
+0x0000000140541DF0,sProcessMonsterUnit,,target
+0x000000014054C4A0,InventoryItemManager::Update,name in the program,target
+0x0000000140573F50,DataTablesGetNumStates,,target
+0x000000014057BEE0,QuestUpdateFX,,target
+0x00000001405CEF50,ClientRecordSentPacket,,target
+0x00000001405E3460,ProcessBNETMsgs,,target
+0x00000001405E5080,TargetingController::GetSelectedTargetForSkill,name in the program,target
+0x00000001405E9E40,TargetingController::GetUnitTargetType,name in the program,target
+0x0000000140603D90,SoundInstHandling,,target
+0x0000000140614100,MonsterGetMonInteract,,target
+0x00000001406141C0,MonsterGetMonInteract2,,target
+0x0000000140618EF0,UnitGetMonsterData,,target
+0x000000014065C7B0,dSceneTransitionDraw,,target
+0x0000000140680160,DataTablesItemTypes,,target
+0x0000000140680250,DataTablesGetNumPlayerClass,,target
+0x000000014069A5F0,HireablesPanel::Draw,name in the program,target
+0x00000001406C3ED0,SoundChannelPlay,,target
+0x00000001406C4930,SoundChannelSetLocation,,target
+0x00000001406C4E20,SoundChannelHandling,,target
+0x00000001406C4F50,SoundChannelFind,,target
+0x00000001406C56C0,sSoundChannelFindFree,,target
+0x00000001406C58B0,sLogSoundFailure,,target
+0x00000001407143F0,dFloorDraw,,target
+0x0000000140714440,dRoofDraw,,target
+0x0000000140716820,dWallPass,,target
+0x00000001407169D0,dShadowPass,,target
+0x0000000140716BD0,dInitWallDraw,,target
+0x00000001407293F0,PlayerInventoryPanel::Draw,name in the program,target
+0x0000000140745C60,BankPanel::Draw,name in the program,target
+0x0000000140756740,UnitIsMonster,,target
+0x0000000140896890,BordersPanel::Draw,name in the program,target
+0x00000001408F5140,TradePanel::Draw,name in the program,target
+0x000000014090AD70,D2DRLG_InitAct,,target
+0x000000014090AF00,D2DrlgActStrc_dtor,,target
+0x000000014090BA80,RoomGetClientRooms,,target
+0x000000014090C530,DungeonRemovePastLevels,,target
+0x000000014090C630,RoomGetLevelID,,target
+0x000000014090D300,DungeonTestRoomTown,,target
+0x000000014090DC40,DungeonAnimateTiles,,target
+0x000000014090E080,RoomGetField0x30,,target
+0x000000014090E0D0,GameActGetField0x0,,target
+0x000000014090E170,RoomGetField0xB0,,target
+0x000000014090E630,sValidateClients,,target
+0x000000014090F860,D2DrlgActStrc_alloc,,target
+0x0000000140912380,StatsGetCurrentStat,,target
+0x00000001409127B0,StatsSetCurrentStatV2,,target
+0x0000000140912920,StatsGetCurrentStatV2,,target
+0x00000001409160E0,UnitGetMaxHP,,target
+0x0000000140924160,DataTablesInitAll,,target
+0x0000000140924590,DataTablesGetInstance,,target
+0x000000014095E020,DataTables_GetItemsTxt,,target
+0x000000014095E090,DataTablesGetItemStatsByCode,,target
+0x00000001409A6350,LevelIsTown,,target
+0x00000001409A7A30,DrlgTestClient,,target
+0x00000001409ABEB0,DataTablesGetNumActs,,target
+0x00000001409AC930,DrlgTilingUpdate,,target
+0x00000001409C8200,DataTablesGetNumLevelGroups,,target
+0x00000001409D1C80,StatsGetState,,target
+0x00000001409D51D0,SkillsGetItemId,,target
+0x00000001409D7C20,SkillsCheckRaisableCorpse,,target
+0x00000001409E8C20,D2DynamicPathStrc::GetX,,target
+0x00000001409E8C70,D2DynamicPathStrc::GetY,,target
+0x00000001409E8D60,D2DynamicPathStrc::GetRoom,,target
+0x00000001409F37A0,UnitGetPlayerData,,target
+0x00000001409F3830,UnitGetGameVersion,,target
+0x00000001409F3890,UnitSetGameVersion,,target
+0x00000001409F3980,UnitTestFlagEx,,target
+0x00000001409F3AA0,UnitSetSomeFlag,,target
+0x00000001409F3BB0,UnitGetHoverText,,target
+0x00000001409F3CD0,UnitGetType,,target
+0x00000001409F3D30,UnitGetIdEx,,target
+0x00000001409F3E10,UnitGetClassEx,,target
+0x00000001409F3E90,UnitSetClassEx,,target
+0x00000001409F3EF0,UnitGetMode,,target
+0x00000001409F3F50,UnitGetAct,,target
+0x00000001409F3FA0,UnitGetDrlgAct,,target
+0x00000001409F3FF0,UnitSetAct,,target
+0x00000001409F40C0,TileGetDataPtr,,target
+0x00000001409F4150,UnitGetField0x160,,target
+0x00000001409F41A0,UnitGetFIeld0x150,,target
+0x00000001409F41F0,UnitGetPath,,target
+0x00000001409F4280,UnitSetPath,,target
+0x00000001409F4A60,UnitGetQuestEventList,,target
+0x00000001409F4B40,UnitGetInventoryEx,,target
+0x00000001409F4C50,ItemGetData,,target
+0x00000001409F4CE0,UnitSetItemData,,target
+0x00000001409F4D90,ItemGetSeed,,target
+0x00000001409F5140,UnitGetTimer,,target
+0x00000001409F5380,UnitGetSfxData,,target
+0x00000001409F5D10,UnitGetMsgFirst,,target
+0x00000001409F6120,CreateUnit,,target
+0x00000001409F65C0,UnitSetCastId,,target
+0x00000001409F65F0,UnitGetCastId,,target
+0x00000001409F67C0,UnitIsDead,,target
+0x00000001409F70C0,UnitCalculateSizeX,,target
+0x00000001409F7350,UnitCalculateSizeY,,target
+0x00000001409F7650,UnitGetPosition,,target
+0x00000001409F7870,UnitGetRoom,,target
+0x00000001409F82D0,UnitSetMode_NoTile,,target
+0x00000001409F8C70,ObjectGetTxtFlagFC,,target
+0x00000001409FC160,D2PlayerDataStrc_ctor,,target
+0x00000001409FC4B0,UnitSetPlayerName,,target
+0x00000001409FC590,UnitGetPlayerDataPtr,,target
+0x00000001409FC650,UnitSetPortalFlags,,target
+0x00000001409FC6E0,UnitGetPortalFlags,,target
+0x00000001409FC980,ObjectGetFlag,,target
+0x00000001409FCA10,ObjectSetFlag,,target
+0x00000001409FCAB0,ObjectTestFlag,,target
+0x00000001409FD7D0,PlayerGetChronicleData,,target
+0x00000001409FF360,UnitFreeStaticPath,,target
+0x00000001409FFDA0,TileSetPosition,,target
+0x00000001409FFE50,TileSetRect,,target
+0x0000000140A04810,D2PlayerDataStrc_Alloc,,target
+0x0000000140A048F0,D2UnitStrc_Alloc,,target
+0x0000000140A09C40,EnvironmentProcess,,target
+0x0000000140A0CEC0,DesecrateGetCurrentScheduledZone,,target
+0x0000000140A0CFA0,DesecrateGetManualZoneForZoneGroup,,target
+0x0000000140A0D460,DesecrateGetNextZoneStartTime,,target
+0x0000000140A0D5A0,DesecrateGetUpcomingBreakStartTime,,target
+0x0000000140A384A0,sTestCross,,target
+0x0000000140A3EFC0,ITEMSDataChronicleInit,,target
+0x0000000140A3F100,ItemDataFree,,target
+0x0000000140A3F330,ItemGetBodyLoc,,target
+0x0000000140A3F3F0,ItemSetBodyLoc,,target
+0x0000000140A3F4C0,ItemGetSeedPtr,,target
+0x0000000140A3F580,ItemSeedInit,,target
+0x0000000140A3F650,ItemGetModSeed,,target
+0x0000000140A3F710,ItemSetModSeed,,target
+0x0000000140A3F7E0,ItemGetQuality,,target
+0x0000000140A3F8B0,ItemSetQuality,,target
+0x0000000140A3F980,ItemGetAutoAffix,,target
+0x0000000140A3FA40,ItemSetAutoAffix,,target
+0x0000000140A3FB10,ItemGetMagicPrefix,,target
+0x0000000140A3FBE0,ItemSetMagicPrefix,,target
+0x0000000140A3FCB0,ItemGetMagicSuffix,,target
+0x0000000140A3FD80,ItemSetMagicSuffix,,target
+0x0000000140A3FE50,ItemGetRarePrefix,,target
+0x0000000140A3FF10,ItemSetRarePrefix,,target
+0x0000000140A3FFE0,ItemGetRareSuffix,,target
+0x0000000140A400A0,ItemSetRareSuffix,,target
+0x0000000140A40170,ItemTestFlagEx,,target
+0x0000000140A40250,ItemSetFlags,,target
+0x0000000140A40370,ITEMSDataGetFlags,,target
+0x0000000140A40430,ItemTestFlag,,target
+0x0000000140A40500,ItemSetCommandFlags,,target
+0x0000000140A40620,ItemGetCommandFlags,,target
+0x0000000140A407B0,ItemGetItemLevel,,target
+0x0000000140A40850,ItemSetItemLevel,,target
+0x0000000140A40920,ItemGetFileIndex,,target
+0x0000000140A409E0,ItemSetFileIndex,,target
+0x0000000140A40AB0,ItemGetGUID,,target
+0x0000000140A40BB0,ItemSetGUID,,target
+0x0000000140A40C90,ItemSetOwnerGUID,,target
+0x0000000140A40D60,ItemGetOwnerGUID,,target
+0x0000000140A41D30,UnitGetItemCode,,target
+0x0000000140A425A0,DataTables_GetItemType,,target
+0x0000000140A42620,ITEMSGetType,,target
+0x0000000140A43D20,ItemGetInvPage,,target
+0x0000000140A43DE0,ItemSetInvPage,,target
+0x0000000140A43EB0,ItemGetSavedBodyLoc,,target
+0x0000000140A43F70,ItemSetSavedBodyLoc,,target
+0x0000000140A44040,ItemGetItemCell,,target
+0x0000000140A44100,ItemSetItemCell,,target
+0x0000000140A441D0,ItemGetPlayerNamePtr,,target
+0x0000000140A44290,ItemSetPlayerName,,target
+0x0000000140A44360,ItemGetEarLevel,,target
+0x0000000140A44550,ItemSetEarLevel,,target
+0x0000000140A44620,ItemGetInvGfxIndex,,target
+0x0000000140A44C70,ItemGetChronicleData,,target
+0x0000000140A44CD0,ItemSetChronicleData,,target
+0x0000000140A44E00,ItemGetAdvancedStashStackSize,,target
+0x0000000140A44ED0,ItemSetAdvancedStashStackSize,,target
+0x0000000140A45C70,ItemSetInvGfxIndex,,target
+0x0000000140A4A770,ItemGetVersion,,target
+0x0000000140A4A830,ItemSetVersion,,target
+0x0000000140A5F3F0,D2ItemDataStrc_Alloc,,target
+0x0000000140A65470,PathStepVisual,,target
+0x0000000140A6A4C0,ITEM_LOCATION_EQUALS,,target
+0x0000000140A6AB50,UnitInventoryGetFirstSharedStash,,copy
+0x0000000140A6AB70,UnitInventoryGetNextSharedStash,,copy
+0x0000000140A6ABF0,SharedInventoryGetProxyUnitId,,target
+0x0000000140A6AC30,IsPreviousSeasonTab,,copy
+0x0000000140A6AC70,INVENTORYGetNumSharedStashProxies,,target
+0x0000000140A6B1B0,SharedInventoryIsAdvancedTab,,target
+0x0000000140A6B210,Inventory_RemoveItem,,target
+0x0000000140A6B450,INVENTORYHasItemTest,,target
+0x0000000140A6D250,Inventory_SetContainer,,target
+0x0000000140A6F520,InventoryGetFirstItem,,target
+0x0000000140A6F7B0,Inventory_FindItemByState,,target
+0x0000000140A70680,INVENTORYGetLinkUnitId,,target
+0x0000000140A71510,INVENTORYCountUnidentified,,target
+0x0000000140A72280,ITEMSGetContainer,,target
+0x0000000140A72320,ItemGetNextItem,,target
+0x0000000140A73050,ItemGetInvDataEx,,target
+0x0000000140A73FE0,ItemRemoveFromInventory,,target
+0x0000000140A74310,InventoryGetPage,,target
+0x0000000140A74600,Inventory_InsertItemIntoList,,target
+0x0000000140A80530,DungeonFindRoomGame,,target
+0x0000000140A82890,DataTablesGetNumObjects,,target
+0x0000000140ADCFD0,MonsterIsHireable,,target
+0x0000000140ADED90,IsFeatureAvailable,,target
+0x0000000140AE5FD0,UnitFindNearestXY,,target
+0x0000000140AE73B0,bcIsNormalized,,target
+0x0000000140AEFC00,D2MissileDataStrc_Alloc,,target
+0x0000000140AF0B40,MissileGetClassIdFromUnit,,target
+0x0000000140B1BCE0,ITEMMODSIsMagicProperty,,target
+0x0000000140B1BD20,ITEMMODSIsPropertyGroup,,target
+0x0000000140B299A0,DataTablesGetNumMagicProperties,,target
+0x0000000140B30870,sValidateChronicalEntry,,target
+0x0000000140B3F1B0,PresetPreloadCombinedDs1,,target
+0x0000000140B3FCE0,sPresetFileLoadGuts,,target
+0x0000000140B818B0,GridGetVal,,target
+0x0000000140B95BA0,UnitGetMonsterAi,,target
+0x0000000140B967B0,SrvProcessMsgs,,target
+0x0000000140B96C00,SrvProcessAllGames,,target
+0x0000000140B96CF0,SrvSendAllMsgs,,target
+0x0000000140B96E60,SrvEndAllGames,,target
+0x0000000140B97060,GAME_CreateNewEmptyGame,,target
+0x0000000140B99150,SrvSendActInit,,target
+0x0000000140B99210,GameIterateClients,,target
+0x0000000140B99300,GameHirelingCache_Insert,,target
+0x0000000140B99370,GameHirelingCache_Find,,target
+0x0000000140B993D0,GameHirelingCache_Erase,,target
+0x0000000140B99640,GameGetNextCastId,,target
+0x0000000140B99CF0,SrvPrint,,target
+0x0000000140B99E90,ClientEndGame,,target
+0x0000000140B99F70,GameOpenFromClientID,,target
+0x0000000140B99FF0,GAME_LookupByHandleImpl,,target
+0x0000000140B9A060,GAME_GameTick,,target
+0x0000000140B9A2A0,SrvFreeGame,,target
+0x0000000140B9A480,GAME_DeleteGame,,target
+0x0000000140B9A6A0,GAME_IDToHandle,,target
+0x0000000140B9A750,GameSendRemoveClient,,target
+0x0000000140B9A840,sSendClientShare,,target
+0x0000000140B9AC60,GameGetNextId,,target
+0x0000000140B9AD40,SrvSendGameInit,,target
+0x0000000140B9ADC0,GAME_InitActs,,target
+0x0000000140B9AE70,GAME_InitSeed,,target
+0x0000000140B9B0F0,SrvSendClients,,target
+0x0000000140B9B330,ClientSendSaveSection,,target
+0x0000000140B9BC10,sUpdateClientShares,,target
+0x0000000140B9BCF0,SrvJoinAct,,target
+0x0000000140B9C6C0,GAME_ProcessTelemetryEvents,,target
+0x0000000140B9C7E0,GameUpdateClientPlayerData,,target
+0x0000000140BA0840,bcCountOf_0,,target
+0x0000000140BA0850,bcCountOf_1,,target
+0x0000000140BA1230,EventTable_Construct,,target
+0x0000000140BA2D50,EventTable_SetVtable,,copy
+0x0000000140BA2DD0,D2Game::ctor,,target
+0x0000000140BA3BA0,CreateNewGame,,target
+0x0000000140BA3D00,ActVector_Get,,copy
+0x0000000140BA3EF0,EventTable_Get,,copy
+0x0000000140BA4D10,CleanupList_SetEntryResult,,target
+0x0000000140BA4FA0,EventTable_Dtor,,copy
+0x0000000140BA54C0,EventTable_slot14_Return1,,copy
+0x0000000140BA54E0,EventTable_Tick,,copy
+0x0000000140BA7770,CleanupList_IsEmpty,,copy
+0x0000000140BA85D0,EventTable_OnGameClose,,copy
+0x0000000140BA86C0,EventTable_slot2_GetInfo,,target
+0x0000000140BA8790,CleanupList_Front,,target
+0x0000000140BA93D0,CleanupList_PopFront,,target
+0x0000000140BAA720,PlrMsgCheats::Bug,,target
+0x0000000140BAA850,PlrMsgCheats::VerifyItems,,target
+0x0000000140BAAB80,PlrMsgCheats::DebugPanel,,target
+0x0000000140BAABB0,PlrMsgCheats::Log,,copy
+0x0000000140BAABE0,PlrMsgCheats::Experience,,target
+0x0000000140BAAC50,PlrMsgCheats::ItemSpawnLevel,,target
+0x0000000140BAACA0,PlrMsgCheats::ClearInventory,,target
+0x0000000140BAAFF0,PlrMsgCheats::SaveCheatItems,,other
+0x0000000140BAB060,PlrMsgCheats::Waypoints,,target
+0x0000000140BB1E00,PlrMsgCheats::ItemGrindClear,,target
+0x0000000140BB2AF0,PlrMsgCheats::Offsets,,target
+0x0000000140BB6B80,PlrMsgCheats::TreasureRoller,,target
+0x0000000140BB7A50,PlrMsgCheats::StashFill,,target
+0x0000000140BB8100,PlrMsgCheats::StashWipe,,target
+0x0000000140BB9820,PlrMsgCheats::FStorm,,target
+0x0000000140BB98E0,PlrMsgCheats::PCloud,,target
+0x0000000140BC3370,StatsSetCurrentStat,,target
+0x0000000140BCAE10,GameSaveClients,,target
+0x0000000140BD0FB0,ItemGetModType,,target
+0x0000000140BD1090,GetStatEnumName,,target
+0x0000000140BD33B0,PLAYERSAVEWrite,,target
+0x0000000140BD35B0,GameSaveClient,,target
+0x0000000140BE3030,GameSetClientHotkeySkill,,target
+0x0000000140BE9080,PlayerTrackMovement_SamplePosition,,target
+0x0000000140C05090,ITEMSCreateEx,,target
+0x0000000140C05420,GameGetActiveRoom,,target
+0x0000000140C05F20,GAME_CreateItemEx,,target
+0x0000000140C09330,ITEMS_GetItemLevelForNewItem,,target
+0x0000000140C09D00,ItemInitGUID,,target
+0x0000000140C10470,sITEMSIsDuplicatable,,target
+0x0000000140C166B0,DataTablesGetNumItems,,target
+0x0000000140C61690,ITEMMODE_ServerStatlistCallback,,target
+0x0000000140C6BA90,AdvancedStashGetItem,,target
+0x0000000140C6C050,UnitGetAdvancedStashProxy,,target
+0x0000000140C6C130,UnitGetAdvancedStashPrevSeasonProxy,,target
+0x0000000140C6C720,sITEMSAddStatsList,,target
+0x0000000140C6DD00,GAME_ProcessItemMode,,target
+0x0000000140C76EA0,ClientSend_SCMD_REMOVEUNIT,command name in the program,target
+0x0000000140C76F30,ClientSendUpdateBeltGold,,target
+0x0000000140C76FB0,ClientSend_SCMD_STATCHANGE_CONTROL_EXP,command name in the program,target
+0x0000000140C77070,ClientSend_SCMD_STATCHANGE_CONTROL,command name in the program,target
+0x0000000140C77E70,ClientSend_SCMD_PLAYERCOMMONSTATCHANGE_BIG,command name in the program,target
+0x0000000140C780B0,ClientSend_SCMD_PLAYERCOMMONSTATCHANGE_MEDIUM,command name in the program,target
+0x0000000140C782A0,ClientSend_SCMD_PLAYERCOMMONSTATCHANGE_SMALL,command name in the program,target
+0x0000000140C78B70,ClientSend_SCMD_NEWCLIENT,command name in the program,target
+0x0000000140C78D80,ClientSend_SCMD_REMOVECLIENT,command name in the program,target
+0x0000000140C7A010,ClientSend_SCMD_REMOVEMISSILE,command name in the program,target
+0x0000000140C7AEB0,ClientSendPacket,,target
+0x0000000140C7C650,ClientSend_SCMD_ECHOCLOOP,command name in the program,target
+0x0000000140C7D6F0,ClientSend_D2SRVSYS_DISCONNECT,,target
+0x0000000140C7D720,ClientSend_SCMD_ENDGAME,command name in the program,target
+0x0000000140C7D790,ClientSend_D2SRVSYS_ERROR,,target
+0x0000000140C7DA10,ClientSendPacket_0,,target
+0x0000000140C7DA80,ClientSendPacket_1,,target
+0x0000000140C7DC40,PlayerUpdateItemStateList,,target
+0x0000000140C82120,ClientGetGame,,target
+0x0000000140C82180,ClientGetID,,target
+0x0000000140C82910,ClientGetControlUnit,,target
+0x0000000140C82A00,ClientGetCachedUnit,,target
+0x0000000140C82AE0,ClientSetCachedUnit,,target
+0x0000000140C82C40,ClientSetPlayerUnit,,target
+0x0000000140C831A0,ClientGetPlayerName,,target
+0x0000000140C83200,ClientGetClassId,,target
+0x0000000140C83260,ClientSetClassId,,target
+0x0000000140C83290,ClientSetSaveFlags,,target
+0x0000000140C832C0,ClientGetSaveFlags,,target
+0x0000000140C832F0,ClientToggleFlag,,target
+0x0000000140C83360,ClientTestFlag,,target
+0x0000000140C83480,ClientGetGuildFlags,,target
+0x0000000140C834B0,ClientSetGuildFlags,,target
+0x0000000140C834F0,ClientGetGuildTag,,target
+0x0000000140C83540,ClientSetGuildTag,,target
+0x0000000140C83590,ClientGetGuildName,,target
+0x0000000140C835D0,ClientSetGuildName,,target
+0x0000000140C83610,ClientGetGuildColorAndEmblem,,target
+0x0000000140C83680,ClientSetGuildColorAndEmblem,,target
+0x0000000140C836E0,ClientSetExpLoss,,target
+0x0000000140C83740,ClientGetExpLoss,,target
+0x0000000140C83770,ClientGetSwitchWeapon,,target
+0x0000000140C837A0,ClientSetWeaponSwitch,,target
+0x0000000140C837D0,ClientGetAct,,target
+0x0000000140C83830,ClientSetAct,,target
+0x0000000140C83930,ClientGetActCopy,,target
+0x0000000140C83990,ClientSetActCopy,,target
+0x0000000140C83A00,ClientSetHotkeySkill,,target
+0x0000000140C83B00,ClientGetHotkeySkill,,target
+0x0000000140C83BB0,GameGetClientList,,copy
+0x0000000140C83BD0,ClientGetNext,,target
+0x0000000140C83BF0,ClientGetState,,target
+0x0000000140C83C10,ClientSetPacketNode,,target
+0x0000000140C83CB0,ClientSetPacketNode2,,target
+0x0000000140C83D50,ClientGetPacketHead,,target
+0x0000000140C83DE0,ClientGetTail2D0,,target
+0x0000000140C83E10,ClientGetField2C8,,target
+0x0000000140C83E40,ClientGetCharacterId,,target
+0x0000000140C83E80,ClientGetAccountId,,target
+0x0000000140C83EC0,ClientGetAccountCreated,,target
+0x0000000140C83EF0,ClientGetField168,,target
+0x0000000140C83F30,ClientSetField168,,target
+0x0000000140C83F60,ClientGetTradeState,,target
+0x0000000140C83FA0,ClientGetField748,,target
+0x0000000140C840B0,ClientSetFlags0x1,,target
+0x0000000140C84120,ClientGetSaveSectionData,,target
+0x0000000140C841C0,ClientGetSaveSectionSize,,copy
+0x0000000140C84260,ClientClearSaveData,,target
+0x0000000140C842F0,ClientSetFlags0x10,,target
+0x0000000140C84360,ClientSetSaveData,,target
+0x0000000140C844B0,ClientHasSaveData,,target
+0x0000000140C84540,ClientGetPlayerData,,target
+0x0000000140C845A0,ClearClientsList,,target
+0x0000000140C846F0,GameGetClientByID,,target
+0x0000000140C84780,ClientOpenFromId,,target
+0x0000000140C84800,ClientSetQueuedPacketData,,target
+0x0000000140C84910,ClientSetQueuedPacketFrame,,target
+0x0000000140C84980,ClientResetQueuedPacketFrames,,target
+0x0000000140C849A0,ClientGetQueuedPacketData,,target
+0x0000000140C84BF0,GAME_ClearClientList,,target
+0x0000000140C84C20,GameDeallocateClients,,target
+0x0000000140C84CA0,GameCreateClient,,target
+0x0000000140C84FB0,ClientAddPlayerToGame,,target
+0x0000000140C85800,ClientAddPlayerToGame_0,,target
+0x0000000140C86070,ClientInitTradeState,,target
+0x0000000140C86120,ClientDeallocate,,target
+0x0000000140C86880,GameHasClientById,,target
+0x0000000140C868E0,ClientGetCLoopValue,,target
+0x0000000140C86920,ClientGetPrevCLoopValue,,target
+0x0000000140C86960,ClientSetPrevCLoopValue,,target
+0x0000000140C86990,ClientProcessUnitUpdates,,target
+0x0000000140C86D70,ClientSetRoom,,target
+0x0000000140C86E00,ClientGetRoom,,target
+0x0000000140C86E60,ClientSetState,,target
+0x0000000140C86EC0,ClientAtState,,target
+0x0000000140C86F60,ClientSetName,,target
+0x0000000140C87010,ClientGetIDFromBattlenetAccountID,,target
+0x0000000140C87090,ClientSetCharacterCreateTime,,target
+0x0000000140C87100,ClientGetCharacterCreateTime,,target
+0x0000000140C871D0,ClientSetShareData,,target
+0x0000000140C872A0,ClientGetShareData,,target
+0x0000000140C87330,ClientSetClientHasShareData,,target
+0x0000000140C87390,ClientGetHasShareData,,target
+0x0000000140C873F0,ClientSetFlags0x20,,target
+0x0000000140C87460,ClientGetFlags0x20,,target
+0x0000000140C874F0,ClientSend_SCMD_UNITCTRL,command name in the program,target
+0x0000000140C87550,GetSysErrorEnumName,,target
+0x0000000140C87960,CLIENTS_FillCharacterPreviewInfo,,target
+0x0000000140C8C2A0,blz::vector::at,,copy
+0x0000000140C8ED30,blz::vector::empty,,copy
+0x0000000140C8EF90,blz::vector::size,,copy
+0x0000000140C8F820,GameLevelIsDesecrated,,target
+0x0000000140C95080,GAME_InitEvents,,target
+0x0000000140C95200,GameGetEvents,,target
+0x0000000140C98E50,CreateUnit_0,,target
+0x0000000140C98F80,GameFreeUnit,,target
+0x0000000140C99860,UnitSetClient,,target
+0x0000000140C99910,UnitGetClient,,target
+0x0000000140C99A20,UnitGetField0x158,,target
+0x0000000140C99C80,GAME_GetServerUnit,,target
+0x0000000140C9A500,UnitSetFields0xB2_0xB8,,target
+0x0000000140C9B810,UnitGetEventList,,target
+0x0000000140C9BB50,UnitCheckUnitAlloc,,target
+0x0000000140C9CF50,UnitGetGame,,target
+0x0000000140C9DF60,PlayerTrackMovement_ValidateMove,,target
+0x0000000140C9F590,PlayerTrackMovement_Reset,,target
+0x0000000140CA8180,GAME_GenerateUniqueMonster,,target
+0x0000000140CCAF70,UnitSendPlayerDataUpdate,,target
+0x0000000140CCBBA0,GameBroadcastSystemMessage,,target
+0x0000000140CCBEC0,Handle_CCMD_USEITEM,"command table, name in the program",target
+0x0000000140CCCFA0,UnitGetPotionLifePercent,,target
+0x0000000140CCD0B0,UnitGetPotionManaPercent,,target
+0x0000000140CCE3E0,PlayerAntiCheat_CastThrottle,,target
+0x0000000140CCEC60,Handle_CCMD_WALKXY,"command table, name in the program",target
+0x0000000140CCECB0,Handle_CCMD_MOVE_IN_DIRECTION,"command table, name in the program",target
+0x0000000140CCF2B0,Handle_CCMD_WALKID,"command table, name in the program",copy
+0x0000000140CCF300,Handle_CCMD_RUNXY,"command table, name in the program",target
+0x0000000140CCF350,Handle_CCMD_RUNID,"command table, name in the program",copy
+0x0000000140CD0160,Handle_CCMD_LSKILLXY,"command table, name in the program",target
+0x0000000140CD03F0,Handle_CCMD_LSTARTSKILLID,"command table, name in the program",target
+0x0000000140CD0490,Handle_CCMD_LSTARTSKILLIDSHIFT,"command table, name in the program",target
+0x0000000140CD0610,Handle_CCMD_LPATHSKILLXY,"command table, name in the program",target
+0x0000000140CD0760,Handle_CCMD_LPATHSKILLID,"command table, name in the program",target
+0x0000000140CD07C0,Handle_CCMD_LPATHSKILLIDSHIFT,"command table, name in the program",target
+0x0000000140CD0820,Handle_CCMD_ATTACKSKILLXY,"command table, name in the program",target
+0x0000000140CD08F0,Handle_CCMD_RSKILLXY,"command table, name in the program",target
+0x0000000140CD0990,Handle_CCMD_RSTARTSKILLID,"command table, name in the program",target
+0x0000000140CD0A30,Handle_CCMD_RSTARTSKILLIDSHIFT,"command table, name in the program",target
+0x0000000140CD0AD0,Handle_CCMD_RPATHSKILLXY,"command table, name in the program",target
+0x0000000140CD0B20,Handle_CCMD_RPATHSKILLID,"command table, name in the program",target
+0x0000000140CD0B80,Handle_CCMD_RPATHSKILLIDSHIFT,"command table, name in the program",target
+0x0000000140CD0BE0,Handle_CCMD_ATTACKSKILLID,"command table, name in the program",target
+0x0000000140CD0CB0,Handle_CCMD_ATTACKSKILLIDSHIFT,"command table, name in the program",target
+0x0000000140CD0DC0,Handle_CCMD_DEBUGCHEAT,"command table, name in the program",target
+0x0000000140CD10B0,Handle_CCMD_OPERATE_WARP,"command table, name in the program",target
+0x0000000140CD1340,Handle_CCMD_OPERATE_OBJECT,"command table, name in the program",target
+0x0000000140CD17F0,Handle_CCMD_LOOTCORPSE,"command table, name in the program",target
+0x0000000140CD1E40,Handle_CCMD_SWAPITEMSHAREDSTASH,"command table, name in the program",target
+0x0000000140CD2940,Handle_CCMD_OPERATEITEM,"command table, name in the program",target
+0x0000000140CD2C30,Handle_CCMD_OPERATEITEMTOCUBE,"command table, name in the program",target
+0x0000000140CD31E0,Handle_CCMD_DROPITEMGROUND,"command table, name in the program",target
+0x0000000140CD3440,Handle_CCMD_BODYORGRIDTOGROUND,"command table, name in the program",target
+0x0000000140CD3A80,Handle_CCMD_INSERTITEMINVGRID,"command table, name in the program",target
+0x0000000140CD5420,Handle_CCMD_ADVANCEDSTASHITEMCMD,"command table, name in the program",target
+0x0000000140CD5730,Handle_CCMD_INSERTSHAREDSTASHITEM,"command table, name in the program",target
+0x0000000140CD5B30,Handle_CCMD_REMOVESHAREDSTASHITEM,"command table, name in the program",target
+0x0000000140CD5F10,Handle_CCMD_GRIDSHAREDSTASHTRANSACTION,"command table, name in the program",target
+0x0000000140CD66F0,Handle_CCMD_REMOVEITEMINVGRID,"command table, name in the program",target
+0x0000000140CD6960,Handle_CCMD_INSERTITEMBODY,"command table, name in the program",target
+0x0000000140CD6B30,Handle_CCMD_INSERTRMVOPPITEMBODY,"command table, name in the program",target
+0x0000000140CD6E50,Handle_CCMD_REMOVEITEMBODY,"command table, name in the program",target
+0x0000000140CD7090,Handle_CCMD_GRIDTOBODY,"command table, name in the program",target
+0x0000000140CD7820,Handle_CCMD_GRIDTOBODYRMVOPP,"command table, name in the program",target
+0x0000000140CD8280,Handle_CCMD_BODYTOGRID,"command table, name in the program",target
+0x0000000140CD8C90,Handle_CCMD_SWAPITEMBODY,"command table, name in the program",target
+0x0000000140CD8FF0,Handle_CCMD_DOUBLESWAPITEMBODY,"command table, name in the program",target
+0x0000000140CD9710,Handle_CCMD_SWAPGRIDTOBODY,"command table, name in the program",target
+0x0000000140CDA160,Handle_CCMD_DOUBLESWAPGRIDTOBODY,"command table, name in the program",target
+0x0000000140CDAF50,Handle_CCMD_SWAPITEMINVGRID,"command table, name in the program",target
+0x0000000140CDBBC0,Handle_CCMD_TRANSMUTE,"command table, name in the program",target
+0x0000000140CDBDC0,Handle_CCMD_STACKITEM,"command table, name in the program",target
+0x0000000140CDEB70,Handle_CCMD_DISPLACEITEMS,"command table, name in the program",target
+0x0000000140CDECC0,Handle_CCMD_QUICKDISPLACEITEMS,"command table, name in the program",target
+0x0000000140CDFB20,Handle_CCMD_INSERTITEMBELT,"command table, name in the program",target
+0x0000000140CDFCE0,Handle_CCMD_REMOVEITEMBELT,"command table, name in the program",target
+0x0000000140CE0070,Handle_CCMD_SWAPITEMBELT,"command table, name in the program",target
+0x0000000140CE1720,Handle_CCMD_BANKGOLD,"command table, name in the program",target
+0x0000000140CE2AE0,Handle_CCMD_INSERTITEMITEMINV,"command table, name in the program",target
+0x0000000140CE2D20,Handle_CCMD_INVADDSCROLLTOBOOK,"command table, name in the program",target
+0x0000000140CE3010,Handle_CCMD_INVTRANSMOGRIFYBOX,"command table, name in the program",target
+0x0000000140CE3470,Handle_CCMD_TRADESETTING,"command table, name in the program",copy
+0x0000000140CE34B0,Handle_CCMD_TRADEOFFER,"command table, name in the program",copy
+0x0000000140CE34F0,Handle_CCMD_END_QUEST_DIALOG,"command table, name in the program",target
+0x0000000140CE37A0,Handle_CCMD_GET_QUEST_DIALOG,"command table, name in the program",target
+0x0000000140CE3B20,Handle_CCMD_QUEST_DIALOG,"command table, name in the program",target
+0x0000000140CE4140,Handle_CCMD_PURCHASE_TRANSACTION,"command table, name in the program",target
+0x0000000140CE45E0,Handle_CCMD_SELL_TRANSACTION,"command table, name in the program",target
+0x0000000140CE4860,Handle_CCMD_REPAIR_TRANSACTION,"command table, name in the program",target
+0x0000000140CE4B20,Handle_CCMD_IDENTIFY_TRANSACTION,"command table, name in the program",target
+0x0000000140CE5070,Handle_CCMD_HIRE_MERCENARY_TRANSACTION,"command table, name in the program",target
+0x0000000140CE51B0,Handle_CCMD_REZZ_MERCENARY_TRANSACTION,"command table, name in the program",target
+0x0000000140CE52E0,Handle_CCMD_TRAVEL,"command table, name in the program",target
+0x0000000140CE6910,Handle_CCMD_UPGRADEITEM,"command table, name in the program",target
+0x0000000140CE6AA0,Handle_CCMD_SUBSCRIBE_TO_VENDOR,"command table, name in the program",target
+0x0000000140CE6EF0,Handle_CCMD_RESPEC,"command table, name in the program",target
+0x0000000140CE7180,Handle_CCMD_STATCHANGE,"command table, name in the program",target
+0x0000000140CE7280,Handle_CCMD_NEWSKILL,"command table, name in the program",target
+0x0000000140CE7400,Handle_CCMD_SETSKILL,"command table, name in the program",target
+0x0000000140CE7600,Handle_CCMD_PLAYSOUND,"command table, name in the program",target
+0x0000000140CE76D0,Handle_CCMD_REQUESTQUESTSTATUS,"command table, name in the program",target
+0x0000000140CE7740,Handle_CCMD_RESTART,"command table, name in the program",target
+0x0000000140CE7B60,Handle_CCMD_PARTYPARAM,"command table, name in the program",target
+0x0000000140CE7D40,Handle_CCMD_WARP_TO_WAYPOINT,"command table, name in the program",target
+0x0000000140CE8630,Handle_CCMD_UNITREMOVEDBYCLIENT,"command table, name in the program",target
+0x0000000140CE8A00,Handle_CCMD_HEARD_WELCOME,"command table, name in the program",target
+0x0000000140CE8BE0,Handle_CCMD_PLAYERDROPGOLD,"command table, name in the program",target
+0x0000000140CE8DD0,Handle_CCMD_SETHOTKEY,"command table, name in the program",target
+0x0000000140CE9040,Handle_CCMD_WALKTORUN,"command table, name in the program",target
+0x0000000140CE90D0,Handle_CCMD_RUNTOWALK,"command table, name in the program",target
+0x0000000140CE9140,Handle_CCMD_QUESTCOMPLETESEEN,"command table, name in the program",target
+0x0000000140CE92F0,Handle_CCMD_STOPNPCREQUEST,"command table, name in the program",target
+0x0000000140CE9400,Handle_CCMD_WEAPONSWAP,"command table, name in the program",target
+0x0000000140CE9FD0,Handle_CCMD_GIVETOHIREABLE,"command table, name in the program",target
+0x0000000140CEA8D0,Handle_CCMD_GRIDHIREABLETRANSACTION,"command table, name in the program",target
+0x0000000140CEB600,Handle_CCMD_GRIDTOBELT,"command table, name in the program",target
+0x0000000140CEBC30,Handle_CCMD_BELTTOGRIDORGROUND,"command table, name in the program",target
+0x0000000140CEC840,Handle_CCMD_POPULATEBELT,"command table, name in the program",target
+0x0000000140CED070,Handle_CCMD_GRIDTOGRID,"command table, name in the program",target
+0x0000000140CED540,Handle_CCMD_REARRANGE_INVENTORY,"command table, name in the program",target
+0x0000000140CEE3F0,Handle_CCMD_CLIENTSHARE,"command table, name in the program",target
+0x0000000140CEE490,Handle_CCMD_DEBUGDATAREQUEST,"command table, name in the program",target
+0x0000000140CEE580,Handle_CCMD_SET_CHRONICLE_COSMETICS,"command table, name in the program",target
+0x0000000140CFDA20,CleanupList_PushDeferred,,copy
+0x0000000140D7DFD0,GAME_InitMonsterData,,target
+0x0000000140D80980,GameFree_InactiveUnitLists,,target
+0x0000000140D86240,InactiveUnitList_Get,,copy
+0x0000000140D866F0,GAME_InitParty,,target
+0x0000000140D89960,MonsterRegion_InitActRegions,,target
+0x0000000140D89D10,MonsterRegion_FreeActRegions,,target
+0x0000000140D89DA0,MonsterRegion_GetByLevelId,,target
+0x0000000140D89DC0,MonsterRegion_GetMonData,,target
+0x0000000140D89F60,MonsterRegion_IncSpawnCount,,target
+0x0000000140D89FE0,MonsterRegion_OnAlignmentChange,,target
+0x0000000140D8A0E0,MonsterRegion_TransferOnMove,,target
+0x0000000140D8A2C0,GAME_InitDRLG,,target
+0x0000000140D8A3A0,MonsterRegionIsDesecrated,,target
+0x0000000140D8A420,MonsterRegion_AdjustMonsterLevel,,target
+0x0000000140D8B300,D2MonsterRegionStrc_ctor,,target
+0x0000000140D996D0,GameFree_ObjectControl,,target
+0x0000000140D9B510,GAME_InitQuestManager,,target
+0x0000000140D9B790,GameFree_QuestControl,,target
+0x0000000140DA5BB0,ProcessSystemMessage,,target
+0x0000000140DA6910,ProcessClientMessage,,target
+0x0000000140DAA750,GAME_InitDebugData,,target
+0x0000000140DAA7A0,GAME_FreeDebugData,,target
+0x0000000140DAA7F0,GAME_SendDebugData,,target
+0x0000000140DABE70,DebugData_PopulateTreasure,,target
+0x0000000140DC6ED0,PlrSave2_SerializeHireling,,target
+0x0000000140DC72E0,PlrSave2_CreateHirelingUnit,,target
+0x0000000140DCCE10,GameInitClientFromSaveData,,target
+0x0000000140DCD920,GameInitClientFromSaveData_0,,target
+0x0000000140DEDBA0,UnitSendRemoveToClient,,target
+0x0000000140E410D0,GAME_ProcessSkillBar,,target
+0x0000000140E7F300,GAME_ManageClients,,target
+0x0000000140E906A0,AiHasSkill,,target
+0x0000000140E94520,UnitApplyIgrBonuses,,target
+0x0000000140E94630,UnitApplyLimitedTimeEventBonuses,,target
+0x0000000140E94870,GameApplyClientBonuses,,target
+0x0000000140E9DA30,GAME_ProcessColossalAI,,target
+0x0000000140F10800,Game_TrySpawnInTown_Limited,,target
+0x0000000140F249B0,GAME_HardcoreCheck,,target
+0x0000000140F44550,StrGetStringById,,target
+0x0000000140F44630,StrGetStringByKey,,target
+0x0000000140F45720,LoadStringTable,,target
+0x0000000140F46540,StrNewTable,,target
+0x0000000140F4E2D0,MenuLoop,,target
+0x0000000140FB6FD0,TutorialTooltip::Draw,name in the program,target
+0x0000000140FC3E80,GetD2NetworkManager,,copy
+0x0000000140FC3E90,GetD2NetworkProtocol,,copy
+0x0000000140FC4450,GetD2NetworkSession,,target
+0x0000000140FC4940,NetworkProtocolLayer::Connect,,target
+0x0000000140FC4DA0,NetworkProtocolLayer::Disconnect,,target
+0x0000000140FC4FE0,NetworkProtocolLayer::SendPacket,,target
+0x0000000140FC5AC0,NetworkProtocolLayer::Stop,,target
+0x0000000140FC5E60,NetworkProtocolLayer::ReceiveGameMessage,,target
+0x0000000140FC6060,NetworkProtocolLayer::ReceiveSystemMessage,,target
+0x0000000140FC6450,NetworkProtocolLayer::Reset,,target
+0x0000000140FC6EB0,NetworkStruct::ctor,,target
+0x0000000140FC6F90,NetworkStruct::dtor,,target
+0x0000000140FC7CA0,D2NetworkManager::StartTCPServer,,target
+0x0000000140FC7D00,D2NetworkManager::StopTCPServer,,target
+0x0000000140FC7EE0,D2NetworkManager::SendPacket,,target
+0x0000000140FF23A0,NetworkMessageReassembler::PushFragment_0,,target
+0x0000000140FF2540,NetworkMessageReassembler::PushFragment,,copy
+0x0000000140FF26E0,NetworkMessageReassembler::ProcessFragment_0,,target
+0x0000000140FF2FF0,NetworkMessageReassembler::ProcessFragment,,copy
+0x0000000140FF3900,NetworkMessageReassembler::Reset_0,,target
+0x0000000140FF39F0,NetworkMessageReassembler::Reset,,copy
+0x0000000140FFCA60,D2HDGetHDRendererOn,,target
+0x0000000140FFD2D0,PrismResizeHD,,target
+0x0000000140FFE8B0,PrismStartDraw,,target
+0x0000000140FFED90,PrismEndDraw,,target
+0x0000000140FFEE20,PrismBlit,,target
+0x0000000141004780,D2HDDebugToolsRender,,target
+0x000000014100AFF0,UpdateSwapChain,,target
+0x000000014100B940,EndRenderPass,,target
+0x000000014158DE80,UISystem::Update,name in the program,target
+0x000000014158F0B0,UISystem::GetRenderingToHD,name in the program,target
+0x000000014158F640,UISystem::DrawBlackSidebars,name in the program,target
+0x000000014158F760,UISystem::GetPanel,name in the program,target
+0x000000014158F7B0,UISystem::GetPanel_0,,target
+0x00000001415A73B0,TypeDesc::GetTypeDesc,name in the program,target
+0x00000001415B0380,Widget::Draw,name in the program,target
+0x00000001415B17F0,Widget::FindDescendant,name in the program,target
+0x00000001415B7F30,AbstractImageWidget::DrawFrame,name in the program,target
+0x00000001415B8C40,ProgressBarWidget::Draw,name in the program,target
+0x00000001415B94E0,RectangleWidget::Draw,name in the program,target
+0x00000001415CC8C0,FocusManager::Draw,name in the program,target
+0x00000001415D7A40,TextBoxWidget::Draw,name in the program,target
+0x00000001415DA730,ButtonWidget::Draw,name in the program,target
+0x00000001415DE0B0,ButtonLegendWidget::Draw,name in the program,target
+0x00000001415F0410,ButtonLegendScrollWidget::Draw,name in the program,target
+0x00000001415F1A90,Modal::Draw,name in the program,target
+0x00000001415F6630,TooltipsPanel::Draw,name in the program,target
+0x00000001415FE180,SettingsSliderWidget::Draw,name in the program,target
+0x0000000141602FE0,InputTextBoxWidget::Draw,name in the program,target
+0x00000001416094C0,TextInputModal::Draw,name in the program,target
+0x0000000141614BD0,ClipViewWidget::Draw,name in the program,target
+0x0000000141615CC0,ScrollViewHelperWidget::Draw,name in the program,target
+0x000000014161DEA0,NumericInputTextBoxWidget::Draw,name in the program,target
+0x0000000141620210,PanelManager::Update,name in the program,target
+0x0000000141620670,PanelManager::Draw,name in the program,target
+0x0000000141620700,PanelManager::OnMessage,name in the program,target
+0x0000000141621B80,PanelManager::GetChildPanel,name in the program,target
+0x0000000141622970,PanelManager::LoadPanel,name in the program,target
+0x0000000141623130,PanelManager::UnloadPanel,name in the program,target
+0x0000000141623220,PanelManager::FetchPanel,name in the program,target
+0x0000000141623310,PanelManager::AddQueuedChildren,name in the program,target
+0x00000001416234B0,PanelManager::DeleteQueuedChildren,name in the program,target
+0x0000000141630830,BlockingPanel::Draw,name in the program,target
+0x0000000141684AE0,ListItemWidget::Draw,name in the program,target
+0x0000000141698F40,GridImageWidget::Draw,name in the program,target
+0x0000000141699A00,GrowableImageWidget::Draw,name in the program,target
+0x00000001416A04C0,ClickCatcherWidget::Draw,name in the program,target
+0x00000001416A4240,oviePlayerWidget::Draw,name in the program,target
+0x00000001416A7A40,NineTileImageWidget::Draw,name in the program,target
+0x00000001416AA1E0,PresenceImageWidget::Draw,name in the program,target
+0x00000001416AC4A0,IndicatorLineWidget::Draw,name in the program,target
+0x00000001416B3130,TimerWidget::Draw,name in the program,target
+0x00000001416B3E80,DropdownListWidget::Draw,name in the program,target
+0x00000001416B6E10,TabWidget::Draw,name in the program,target
+0x00000001416CC760,D2WinDrawAll,,target
+0x0000000141979F00,PlatformServices::GetAccountId,,target
+0x000000014197A010,PlatformServices::UpdatePlatformServices,name in the program,target
+0x00000001419A8F70,FReadFile,,target
+0x00000001419EB370,DebugConnection::Update,name in the program,target
+0x00000001419F3BD0,BitBufferPushInt,,target
+0x00000001419F4350,ComputeSaveDataHash,,target
+0x00000001419FC8B0,RumbleManager::Update,name in the program,target
+0x0000000141A058A0,FOG_Encode14BitsToString,,target
+0x0000000142B783D0,Renderer::Initialize,name in the program,target
+0x0000000142F18360,Renderer::DebugInterface,name in the program,target
+0x0000000142F5A910,ModelAsset::Create,name in the program,target
+0x0000000142F5AD40,ModelAsset::CreateFromStream,name in the program,target
+0x0000000142F5AED0,ModelAsset::GetModelInfo,,target
+0x0000000142F5B160,ModelAsset::Load,name in the program,target
+0x0000000142F5C260,ModelAssetCacheTraits::TryParse,name in the program,target
+0x0000000142FF7990,ModelAssetCache::GetCache,,target
+0x0000000143035030,Mesh::LoadGeometry,name in the program,target
+0x00000001430712C0,GrannyFile::Close,name in the program,target
+0x00000001436E8960,bc::AllocatorInstance,,target
+0x0000000143701610,blz::GetTickCount64,,copy
+0x00000001437763E0,bcStrCmp,,target
+0x0000000143776A30,strncpy,,target
+0x0000000143791970,bcWriteFile,,target
+0x0000000143794CB0,blz::GetSystemTime,,target
+0x00000001439D5C60,?rpmalloc@tracy@@YAPEAX_K@Z_0,,copy
+0x00000001439D5C90,?rpfree@tracy@@YAXPEAX@Z_0,,copy
+0x00000001439DAA60,?GetThreadHandle@tracy@@YA_KXZ_0,,copy
+0x00000001439DAAC0,?GetToken@tracy@@YAPEAUExplicitProducer@?$ConcurrentQueue@UQueueItem@tracy@@UConcurrentQueueDefaultTraits@moodycamel@2@@moodycamel@1@XZ_0,,target
+0x00000001439DAAE0,?GetProfiler@tracy@@YAAEAVProfiler@1@XZ_0,,target
+0x00000001439DAB00,?GetLockCounter@tracy@@YAAEAU?$atomic@I@std@@XZ_0,,target
+0x00000001439DAB20,?GetGpuCtxCounter@tracy@@YAAEAU?$atomic@E@std@@XZ_0,,target
+0x00000001439DAB40,?GetGpuCtx@tracy@@YAAEAUGpuCtxWrapper@1@XZ_0,,target
+0x00000001439DAB60,?InitRPMallocThread@tracy@@YAXXZ_0,,target
+0x00000001439DAB80,?Startup@tracy@@YAXXZ_0,,copy
+0x00000001439DABA0,?ShutDown@tracy@@YAXXZ_0,,copy
+0x00000001439E0580,?GetQueue@tracy@@YAAEAV?$ConcurrentQueue@UQueueItem@tracy@@UConcurrentQueueDefaultTraits@moodycamel@2@@moodycamel@1@XZ_0,,copy
+0x00000001439E0780,?GetInitTime@tracy@@YA_JXZ_0,,target
+0x00000001439E07C0,?GetLuaZoneState@tracy@@YAAEAULuaZoneState@1@XZ_0,,copy
+0x00000001439E9D80,?GetThreadHandleImpl@detail@tracy@@YA_KXZ_0,,copy
+0x00000001439E9DA0,?SetThreadName@tracy@@YAXPEBD@Z_0,,target
+0x00000001439E9EF0,?GetThreadName@tracy@@YAPEBD_K@Z_0,,target
+0x0000000143A42340,TlsCallback_1_0,,target
+0x0000000143A42840,TlsCallback_0_0,,target
+0x0000000143A447F1,ShellExecuteA,,other
+0x0000000143A447F7,GetProcAddress_0,,other
+0x0000000143A447FD,LoadLibraryA,,other
+0x0000000143A44803,GetCurrentProcess,,other
+0x0000000143A44809,ReadProcessMemory,,other
+0x0000000143A4480F,MultiByteToWideChar,,target
+0x0000000143A44815,GetSystemMetrics,,other
+0x0000000143A4481B,WSAGetLastError,,copy
+0x0000000143A44821,inet_pton,,other
+0x0000000143A44827,CreateCompatibleBitmap,,other
+0x0000000143A4482D,CreateCompatibleDC,,other
+0x0000000143A44833,CreateFontW,,other
+0x0000000143A44839,DeleteDC,,other
+0x0000000143A4483F,DeleteObject,,other
+0x0000000143A44845,GetCharWidthW,,other
+0x0000000143A4484B,GetPixel,,other
+0x0000000143A44851,SelectObject,,other
+0x0000000143A44857,SetBkColor,,other
+0x0000000143A4485D,SetBkMode,,other
+0x0000000143A44863,SetTextColor,,other
+0x0000000143A44869,DrawTextW,,other
+0x0000000143A4486F,SetRect,,other
+0x0000000143A44875,DecodePointer,,other
+0x0000000143A4487B,RaiseException,,other
+0x0000000143A44881,GetLastError,,other
+0x0000000143A44887,SetLastError,,other
+0x0000000143A4488D,InitializeCriticalSectionEx,,other
+0x0000000143A44893,DeleteCriticalSection,,other
+0x0000000143A44899,UnregisterClassW,,other
+0x0000000143A4489F,CoCreateInstance,,other
+0x0000000143A448A5,CoInitialize,,other
+0x0000000143A448AB,CreateEventW,,other
+0x0000000143A448B1,CreateDirectoryW,,other
+0x0000000143A448B7,FindClose,,other
+0x0000000143A448BD,FindFirstFileW,,other
+0x0000000143A448C3,FindNextFileW,,other
+0x0000000143A448C9,MoveFileW,,other
+0x0000000143A448CF,GetCurrentProcessId,,other
+0x0000000143A448D5,AllocateAndInitializeSid,,other
+0x0000000143A448DB,CheckTokenMembership,,other
+0x0000000143A448E1,FreeSid,,other
+0x0000000143A448E7,CoTaskMemFree,,other
+0x0000000143A448ED,SHGetKnownFolderPath,,copy
+0x0000000143A448F9,accept,,copy
+0x0000000143A448FF,bind,,copy
+0x0000000143A44905,closesocket,,copy
+0x0000000143A4490B,htons,,copy
+0x0000000143A44911,listen,,copy
+0x0000000143A44917,recv,,copy
+0x0000000143A4491D,select,,copy
+0x0000000143A44923,send,,copy
+0x0000000143A44929,setsockopt,,copy
+0x0000000143A4492F,socket,,copy
+0x0000000143A44935,WSAStartup,,copy
+0x0000000143A4493B,WSACleanup,,copy
+0x0000000143A44941,OutputDebugStringA,,other
+0x0000000143A44947,LeaveCriticalSection,,other
+0x0000000143A4494D,ReleaseSRWLockExclusive,,other
+0x0000000143A44953,ReleaseSRWLockShared,,other
+0x0000000143A44959,AcquireSRWLockExclusive,,other
+0x0000000143A4495F,AcquireSRWLockShared,,other
+0x0000000143A44965,InitializeCriticalSection,,other
+0x0000000143A4496B,EnterCriticalSection,,other
+0x0000000143A44971,MessageBoxA,,other
+0x0000000143A44977,ShowCursor,,other
+0x0000000143A4497D,ClipCursor,,other
+0x0000000143A44983,QueryPerformanceCounter,,other
+0x0000000143A44989,QueryPerformanceFrequency,,other
+0x0000000143A4498F,VirtualQuery,,other
+0x0000000143A44995,InitializeCriticalSectionAndSpinCount,,other
+0x0000000143A4499B,TryEnterCriticalSection,,other
+0x0000000143A449A1,WaitForSingleObjectEx,,other
+0x0000000143A449A7,Sleep,,other
+0x0000000143A449AD,SwitchToThread_0,,other
+0x0000000143A449B3,CreateThread,,other
+0x0000000143A449B9,GetCurrentThread,,other
+0x0000000143A449BF,GetCurrentThreadId,,other
+0x0000000143A449C5,SetThreadPriority,,other
+0x0000000143A449CB,GetThreadPriority,,other
+0x0000000143A449D1,ResumeThread,,other
+0x0000000143A449D7,SetPriorityClass,,other
+0x0000000143A449DD,GetPriorityClass,,other
+0x0000000143A449E3,SetThreadIdealProcessor,,other
+0x0000000143A449E9,GetProcessAffinityMask,,other
+0x0000000143A449EF,SetThreadAffinityMask,,other
+0x0000000143A449F5,GetSystemInfo,,other
+0x0000000143A449FB,VirtualAlloc,,other
+0x0000000143A44A01,VirtualProtect,,other
+0x0000000143A44A07,VirtualFree,,other
+0x0000000143A44A0D,GetModuleBaseNameA,,copy
+0x0000000143A44A13,RtlCaptureStackBackTrace,,other
+0x0000000143A44A19,FreeLibrary,,other
+0x0000000143A44A1F,GetModuleHandleA,,other
+0x0000000143A44A25,SetEvent,,other
+0x0000000143A44A2B,WaitForMultipleObjectsEx,,other
+0x0000000143A44A31,CreateEventA,,other
+0x0000000143A44A37,IsDebuggerPresent,,other
+0x0000000143A44A43,GetBinaryTypeA,,other
+0x0000000143A44A49,GetModuleFileNameW,,other
+0x0000000143A44A4F,GetFileVersionInfoSizeW,,copy
+0x0000000143A44A55,GetFileVersionInfoW,,copy
+0x0000000143A44A5B,VerQueryValueW,,copy
+0x0000000143A44A61,ResetEvent,,other
+0x0000000143A44A67,WaitForSingleObject,,other
+0x0000000143A44A6D,GlobalMemoryStatusEx,,other
+0x0000000143A44A73,CreateFileW,,other
+0x0000000143A44A79,FlushFileBuffers,,other
+0x0000000143A44A7F,GetFileSizeEx,,other
+0x0000000143A44A85,GetFileTime,,other
+0x0000000143A44A8B,ReadFile,,other
+0x0000000143A44A91,SetFilePointerEx,,other
+0x0000000143A44A97,WriteFile,,other
+0x0000000143A44A9D,DeleteFileW,,other
+0x0000000143A44AA3,GetFileAttributesW,,other
+0x0000000143A44AA9,GetFileAttributesExA,,other
+0x0000000143A44AAF,GetFileAttributesExW,,other
+0x0000000143A44AB5,RemoveDirectoryW,,other
+0x0000000143A44ABB,SetFileAttributesW,,other
+0x0000000143A44AC1,CopyFileW,,other
+0x0000000143A44AC7,FormatMessageA,,other
+0x0000000143A44ACD,ReleaseSemaphore,,other
+0x0000000143A44AD3,CreateSemaphoreA,,other
+0x0000000143A44AD9,GlobalAlloc,,other
+0x0000000143A44ADF,GlobalUnlock,,other
+0x0000000143A44AE5,GlobalLock,,other
+0x0000000143A44AEB,GlobalFree,,other
+0x0000000143A44AF1,OpenClipboard,,other
+0x0000000143A44AF7,CloseClipboard,,other
+0x0000000143A44AFD,SetClipboardData,,other
+0x0000000143A44B03,GetClipboardData,,other
+0x0000000143A44B09,EmptyClipboard,,other
+0x0000000143A44B0F,connect,,copy
+0x0000000143A44B15,getaddrinfo,,other
+0x0000000143A44B1B,ioctlsocket,,copy
+0x0000000143A44B21,getpeername,,other
+0x0000000143A44B27,getsockname,,other
+0x0000000143A44B2D,getsockopt,,other
+0x0000000143A44B33,htonl,,copy
+0x0000000143A44B39,recvfrom,,other
+0x0000000143A44B3F,sendto,,other
+0x0000000143A44B45,ntohl,,other
+0x0000000143A44B4B,inet_addr,,copy
+0x0000000143A44B51,ntohs,,other
+0x0000000143A44B57,gethostbyname,,other
+0x0000000143A44B5D,gethostname,,other
+0x0000000143A44B63,freeaddrinfo,,other
+0x0000000143A44B69,GetAdaptersAddresses,,other
+0x0000000143A44B6F,FormatMessageW,,other
+0x0000000143A44B75,GetVersionExW,,other
+0x0000000143A44B7B,LoadLibraryW,,other
+0x0000000143A44B81,OutputDebugStringW,,other
+0x0000000143A44B87,FlushInstructionCache,,other
+0x0000000143A44B8D,ShowWindow,,other
+0x0000000143A44B93,SetFocus,,other
+0x0000000143A44B99,GetForegroundWindow,,other
+0x0000000143A44B9F,GetClientRect,,other
+0x0000000143A44BA5,GetWindowRect,,other
+0x0000000143A44BAB,EnumDisplayDevicesW,,other
+0x0000000143A44BB1,LoadLibraryExW,,other
+0x0000000143A44BB7,GetSystemTimeAsFileTime,,other
+0x0000000143A44BBD,GetACP,,other
+0x0000000143A44BC3,GetThreadLocale,,other
+0x0000000143A44BC9,GetDiskFreeSpaceW,,other
+0x0000000143A44BCF,GetDriveTypeW,,other
+0x0000000143A44BD5,GetVolumeInformationW,,other
+0x0000000143A44BDB,CreateFileMappingW,,other
+0x0000000143A44BE1,MapViewOfFile,,other
+0x0000000143A44BE7,UnmapViewOfFile,,other
+0x0000000143A44BED,FreeResource,,other
+0x0000000143A44BF3,GetModuleHandleExW,,other
+0x0000000143A44BF9,LoadResource,,other
+0x0000000143A44BFF,LockResource,,other
+0x0000000143A44C05,SizeofResource,,other
+0x0000000143A44C0B,FindResourceW,,other
+0x0000000143A44C11,SetEndOfFile,,other
+0x0000000143A44C17,SetFilePointer,,other
+0x0000000143A44C1D,GetEnvironmentVariableW,,other
+0x0000000143A44C23,SetDllDirectoryW,,other
+0x0000000143A44C29,CreateMutexW,,other
+0x0000000143A44C2F,OpenMutexW,,other
+0x0000000143A44C35,ConvertStringSecurityDescriptorToSecurityDescriptorW,,copy
+0x0000000143A44C3B,GetFullPathNameW,,other
+0x0000000143A44C41,GetVolumePathNameW,,other
+0x0000000143A44C47,CreateIoCompletionPort,,other
+0x0000000143A44C4D,GetQueuedCompletionStatusEx,,other
+0x0000000143A44C53,PostQueuedCompletionStatus,,other
+0x0000000143A44C59,GetOverlappedResult,,other
+0x0000000143A44C5F,CancelIoEx,,other
+0x0000000143A44C65,SleepEx,,other
+0x0000000143A44C6B,WSASetLastError,,other
+0x0000000143A44C71,WSAIoctl,,other
+0x0000000143A44C77,VerSetConditionMask,,other
+0x0000000143A44C7D,GetSystemDirectoryA,,other
+0x0000000143A44C83,VerifyVersionInfoA,,other
+0x0000000143A44C89,GetTickCount,,other
+0x0000000143A44C8F,MoveFileExA,,other
+0x0000000143A44C95,CryptAcquireContextA,,other
+0x0000000143A44C9B,CryptReleaseContext,,other
+0x0000000143A44CA1,CryptGetHashParam,,other
+0x0000000143A44CA7,CryptGenRandom,,other
+0x0000000143A44CAD,CryptCreateHash,,other
+0x0000000143A44CB3,CryptHashData,,other
+0x0000000143A44CB9,CryptDestroyHash,,other
+0x0000000143A44CBF,CertOpenStore,,other
+0x0000000143A44CC5,CertCloseStore,,other
+0x0000000143A44CCB,CertEnumCertificatesInStore,,other
+0x0000000143A44CD1,CertFindCertificateInStore,,other
+0x0000000143A44CD7,CertFreeCertificateContext,,other
+0x0000000143A44CDD,CryptStringToBinaryA,,other
+0x0000000143A44CE3,PFXImportCertStore,,other
+0x0000000143A44CE9,GetEnvironmentVariableA,,other
+0x0000000143A44CEF,CreateFileA,,other
+0x0000000143A44CF5,CryptDecodeObjectEx,,other
+0x0000000143A44CFB,CertAddCertificateContextToStore,,other
+0x0000000143A44D01,CertFindExtension,,other
+0x0000000143A44D07,CertGetNameStringA,,other
+0x0000000143A44D0D,CryptQueryObject,,other
+0x0000000143A44D13,CertCreateCertificateChainEngine,,other
+0x0000000143A44D19,CertFreeCertificateChainEngine,,other
+0x0000000143A44D1F,CertGetCertificateChain,,other
+0x0000000143A44D25,CertFreeCertificateChain,,other
+0x0000000143A44D2B,CryptDestroyKey,,other
+0x0000000143A44D31,CryptImportKey,,other
+0x0000000143A44D37,CryptEncrypt,,other
+0x0000000143A44D3D,Beep,,other
+0x0000000143A44D43,MessageBoxW,,other
+0x0000000143A44D49,CreateTimerQueue,,other
+0x0000000143A44D4F,CreateTimerQueueTimer,,other
+0x0000000143A44D55,DeleteTimerQueueTimer,,other
+0x0000000143A44D5B,BitBlt,,other
+0x0000000143A44D61,CreateBitmap,,other
+0x0000000143A44D67,CreateFontIndirectW,,other
+0x0000000143A44D6D,GetStockObject,,other
+0x0000000143A44D73,CreateDIBSection,,other
+0x0000000143A44D79,GetObjectW,,other
+0x0000000143A44D7F,GetKeyboardLayout,,other
+0x0000000143A44D85,TrackMouseEvent,,other
+0x0000000143A44D8B,TranslateMessage,,other
+0x0000000143A44D91,DispatchMessageW,,other
+0x0000000143A44D97,PeekMessageW,,other
+0x0000000143A44D9D,RegisterHotKey,,other
+0x0000000143A44DA3,GetMessageTime,,other
+0x0000000143A44DA9,PostMessageW,,other
+0x0000000143A44DAF,DefWindowProcW,,other
+0x0000000143A44DB5,PostQuitMessage,,other
+0x0000000143A44DBB,CallWindowProcW,,other
+0x0000000143A44DC1,RegisterClassExW,,other
+0x0000000143A44DC7,CreateWindowExW,,other
+0x0000000143A44DCD,DestroyWindow,,other
+0x0000000143A44DD3,MoveWindow,,other
+0x0000000143A44DD9,SetWindowPos,,other
+0x0000000143A44DDF,IsWindowVisible,,other
+0x0000000143A44DE5,IsIconic,,other
+0x0000000143A44DEB,IsZoomed,,other
+0x0000000143A44DF1,GetDlgItem,,other
+0x0000000143A44DF7,GetActiveWindow,,other
+0x0000000143A44DFD,GetFocus,,other
+0x0000000143A44E03,GetKeyState,,other
+0x0000000143A44E09,GetAsyncKeyState,,other
+0x0000000143A44E0F,SetKeyboardState,,other
+0x0000000143A44E15,VkKeyScanW,,other
+0x0000000143A44E1B,SendInput,,other
+0x0000000143A44E21,MapVirtualKeyW,,other
+0x0000000143A44E27,SetCapture,,other
+0x0000000143A44E2D,ReleaseCapture,,other
+0x0000000143A44E33,KillTimer,,other
+0x0000000143A44E39,GetMenu,,other
+0x0000000143A44E3F,SetActiveWindow,,other
+0x0000000143A44E45,GetDC,,other
+0x0000000143A44E4B,ReleaseDC,,other
+0x0000000143A44E51,SetWindowTextW,,other
+0x0000000143A44E57,GetWindowTextW,,other
+0x0000000143A44E5D,GetWindowTextLengthW,,other
+0x0000000143A44E63,AdjustWindowRectEx,,other
+0x0000000143A44E69,SetPhysicalCursorPos,,other
+0x0000000143A44E6F,SetCursor,,other
+0x0000000143A44E75,GetCursorPos,,other
+0x0000000143A44E7B,GetPhysicalCursorPos,,other
+0x0000000143A44E81,ClientToScreen,,other
+0x0000000143A44E87,ScreenToClient,,other
+0x0000000143A44E8D,LogicalToPhysicalPoint,,other
+0x0000000143A44E93,MapWindowPoints,,other
+0x0000000143A44E99,FillRect,,other
+0x0000000143A44E9F,SetRectEmpty,,other
+0x0000000143A44EA5,GetWindowLongW,,other
+0x0000000143A44EAB,SetWindowLongW,,other
+0x0000000143A44EB1,GetWindowLongPtrW,,other
+0x0000000143A44EB7,SetWindowLongPtrA,,other
+0x0000000143A44EBD,SetWindowLongPtrW,,other
+0x0000000143A44EC3,GetParent,,other
+0x0000000143A44EC9,SetWindowsHookExW,,other
+0x0000000143A44ECF,UnhookWindowsHookEx,,other
+0x0000000143A44ED5,CallNextHookEx,,other
+0x0000000143A44EDB,LoadCursorW,,other
+0x0000000143A44EE1,DestroyCursor,,other
+0x0000000143A44EE7,CreateIconIndirect,,other
+0x0000000143A44EED,ChangeDisplaySettingsExW,,other
+0x0000000143A44EF3,EnumDisplaySettingsW,,other
+0x0000000143A44EF9,EnumDisplaySettingsExW,,other
+0x0000000143A44EFF,SystemParametersInfoW,,other
+0x0000000143A44F05,MonitorFromPoint,,other
+0x0000000143A44F0B,MonitorFromRect,,other
+0x0000000143A44F11,MonitorFromWindow,,other
+0x0000000143A44F17,GetMonitorInfoW,,other
+0x0000000143A44F1D,EnumDisplayMonitors,,other
+0x0000000143A44F23,GetWindowInfo,,other
+0x0000000143A44F29,GetLocaleInfoW,,other
+0x0000000143A44F2F,LCIDToLocaleName,,other
+0x0000000143A44F35,RegCloseKey,,other
+0x0000000143A44F3B,RegQueryValueExW,,other
+0x0000000143A44F41,timeGetDevCaps,,other
+0x0000000143A44F47,timeBeginPeriod,,other
+0x0000000143A44F4D,timeEndPeriod,,other
+0x0000000143A44F53,DragAcceptFiles,,other
+0x0000000143A44F59,InitCommonControlsEx,,other
+0x0000000143A44F5F,SetupDiCreateDeviceInfoList,,other
+0x0000000143A44F65,SetupDiDestroyDeviceInfoList,,other
+0x0000000143A44F6B,SetupDiOpenDeviceInterfaceW,,other
+0x0000000143A44F71,SetupDiGetDeviceInterfaceDetailW,,other
+0x0000000143A44F77,SetupDiOpenDevRegKey,,other
+0x0000000143A44F7D,CompareFileTime,,other
+0x0000000143A44F83,FileTimeToLocalFileTime,,other
+0x0000000143A44F89,GetSystemTime,,other
+0x0000000143A44F8F,GetLocalTime,,other
+0x0000000143A44F95,GetTickCount64,,other
+0x0000000143A44F9B,FileTimeToSystemTime,,other
+0x0000000143A44FA1,SystemTimeToFileTime,,other
+0x0000000143A44FA7,GetTimeZoneInformation,,other
+0x0000000143A44FAD,GetTimeFormatEx,,other
+0x0000000143A44FB3,GetDateFormatEx,,other
+0x0000000143A44FB9,GetTempPathW,,other
+0x0000000143A44FBF,SHGetFolderPathW,,other
+0x0000000143A44FC5,PathCanonicalizeW,,other
+0x0000000143A44FCB,GetProcessTimes,,other
+0x0000000143A44FD1,CreateProcessW,,other
+0x0000000143A44FD7,OpenProcess,,other
+0x0000000143A44FDD,GetComputerNameW,,other
+0x0000000143A44FE3,VerifyVersionInfoW,,other
+0x0000000143A44FE9,ShellExecuteW,,other
+0x0000000143A44FEF,GetUserNameExW,,copy
+0x0000000143A44FF5,K32GetProcessMemoryInfo,,copy
+0x0000000143A44FFB,K32GetProcessImageFileNameW,,copy
+0x0000000143A45001,CreateToolhelp32Snapshot,,copy
+0x0000000143A45007,Process32FirstW,,copy
+0x0000000143A4500D,Process32NextW,,copy
+0x0000000143A45013,ShellExecuteExW,,other
+0x0000000143A45019,FindFirstFileExW,,other
+0x0000000143A4501F,GetDiskFreeSpaceExW,,other
+0x0000000143A45025,GetOpenFileNameW,,other
+0x0000000143A4502B,GetSaveFileNameW,,other
+0x0000000143A45031,GetUserDefaultLangID,,other
+0x0000000143A45037,K32GetModuleFileNameExA,,copy
+0x0000000143A4503D,IsBadReadPtr,,other
+0x0000000143A45043,Module32FirstW,,copy
+0x0000000143A45049,Module32NextW,,copy
+0x0000000143A4504F,RtlCaptureContext,,other
+0x0000000143A45055,RtlLookupFunctionEntry,,other
+0x0000000143A4505B,RtlVirtualUnwind,,other
+0x0000000143A45061,OpenThread,,other
+0x0000000143A45067,SuspendThread,,other
+0x0000000143A4506D,GetThreadContext,,other
+0x0000000143A45073,InitializeSRWLock,,other
+0x0000000143A45079,TryAcquireSRWLockExclusive,,other
+0x0000000143A4507F,GetThreadId,,other
+0x0000000143A45085,GetFinalPathNameByHandleW,,other
+0x0000000143A4508B,GetTempFileNameW,,other
+0x0000000143A45091,SetFileTime,,other
+0x0000000143A45097,GetFileInformationByHandleEx,,other
+0x0000000143A4509D,GetStdHandle,,other
+0x0000000143A450A3,SetHandleInformation,,other
+0x0000000143A450A9,CreatePipe,,other
+0x0000000143A450AF,SetNamedPipeHandleState,,other
+0x0000000143A450B5,TerminateProcess,,other
+0x0000000143A450BB,GetExitCodeProcess,,other
+0x0000000143A450C1,GetProcessId,,other
+0x0000000143A450C7,CreateJobObjectW,,other
+0x0000000143A450CD,AssignProcessToJobObject,,other
+0x0000000143A450D3,SetInformationJobObject,,other
+0x0000000143A450D9,InitializeConditionVariable,,other
+0x0000000143A450DF,WakeConditionVariable,,other
+0x0000000143A450E5,WakeAllConditionVariable,,other
+0x0000000143A450EB,SleepConditionVariableSRW,,other
+0x0000000143A450F1,SetCurrentDirectoryW,,other
+0x0000000143A450F7,GetCurrentDirectoryW,,other
+0x0000000143A450FD,GetLogicalProcessorInformationEx,,other
+0x0000000143A45103,GetNativeSystemInfo,,other
+0x0000000143A45109,TryAcquireSRWLockShared,,other
+0x0000000143A4510F,CreateSemaphoreExW,,other
+0x0000000143A45115,GetQueuedCompletionStatus,,other
+0x0000000143A4511B,ReadDirectoryChangesW,,other
+0x0000000143A45121,SetEnvironmentVariableW,,other
+0x0000000143A45127,SetThreadExecutionState,,other
+0x0000000143A4512D,GetUserNameW,,other
+0x0000000143A45133,GetSystemPowerStatus,,other
+0x0000000143A45139,RegOpenKeyExW,,other
+0x0000000143A4513F,shutdown,,other
+0x0000000143A45145,WSAPoll,,other
+0x0000000143A4514B,inet_ntop,,copy
+0x0000000143A45151,CreateActCtxW,,other
+0x0000000143A45157,ActivateActCtx,,other
+0x0000000143A4515D,DeactivateActCtx,,other
+0x0000000143A45163,GetDesktopWindow,,other
+0x0000000143A45169,EnumThreadWindows,,other
+0x0000000143A4516F,GetWindow,,other
+0x0000000143A45175,RegGetValueW,,other
+0x0000000143A4517B,DuplicateHandle,,other
+0x0000000143A45181,FlushViewOfFile,,other
+0x0000000143A45187,ReleaseMutex,,other
+0x0000000143A4518D,HeapAlloc,,other
+0x0000000143A45193,HeapFree,,other
+0x0000000143A45199,GetProcessHeap,,other
+0x0000000143A4519F,ExitProcess,,other
+0x0000000143A451A5,LoadStringW,,other
+0x0000000143A451AB,IsWindow,,other
+0x0000000143A451B1,CoUninitialize,,other
+0x0000000143A451B7,CoInitializeEx,,other
+0x0000000143A451BD,RegCreateKeyExW,,other
+0x0000000143A451C3,RegDeleteKeyExW,,other
+0x0000000143A451C9,RegDeleteValueW,,other
+0x0000000143A451CF,RegEnumKeyExW,,other
+0x0000000143A451D5,RegFlushKey,,other
+0x0000000143A451DB,RegQueryInfoKeyW,,other
+0x0000000143A451E1,RegSetValueExW,,other
+0x0000000143A451E7,Thread32First,,copy
+0x0000000143A451ED,Thread32Next,,copy
+0x0000000143A451F3,Module32First,,copy
+0x0000000143A451F9,Module32Next,,copy
+0x0000000143A451FF,SetUnhandledExceptionFilter,,other
+0x0000000143A45205,Process32First,,copy
+0x0000000143A4520B,Process32Next,,copy
+0x0000000143A45211,K32GetModuleInformation,,copy
+0x0000000143A45217,CertGetNameStringW,,other
+0x0000000143A4521D,DebugBreak,,other
+0x0000000143A45223,AddVectoredExceptionHandler,,other
+0x0000000143A45229,InitOnceExecuteOnce,,other
+0x0000000143A4522F,GetModuleFileNameA,,other
+0x0000000143A45235,GetUserNameA,,other
+0x0000000143A4523B,AttachConsole,,other
+0x0000000143A45241,SetThreadDescription,,other
+0x0000000143A45247,GetSystemTimes,,other
+0x0000000143A4524D,OpenProcessToken,,other
+0x0000000143A45253,GetProcessIdOfThread,,other
+0x0000000143A45259,GetThreadDescription,,other
+0x0000000143A4525F,AdjustTokenPrivileges,,other
+0x0000000143A45265,LookupPrivilegeValueA,,other
+0x0000000143A4526B,StartTraceA,,other
+0x0000000143A45271,ControlTraceA,,other
+0x0000000143A45277,ProcessTrace,,other
+0x0000000143A4527D,CloseTrace,,other
+0x0000000143A45283,OpenTraceA,,other
+0x0000000143A45289,K32GetProcessImageFileNameA,,copy
+0x0000000143A4528F,GetExitCodeThread,,other
+0x0000000143A45295,RtlPcToFileHeader,,other
+0x0000000143A4529B,EncodePointer,,other
+0x0000000143A452A1,LCMapStringEx,,other
+0x0000000143A452A7,CompareStringEx,,other
+0x0000000143A452AD,GetCPInfo,,other
+0x0000000143A452B3,SetFileInformationByHandle,,other
+0x0000000143A452B9,FlsAlloc,,other
+0x0000000143A452BF,FlsGetValue,,other
+0x0000000143A452C5,FlsSetValue,,other
+0x0000000143A452CB,FlsFree,,other
+0x0000000143A452D1,SleepConditionVariableCS,,other
+0x0000000143A452D7,CreateEventExW,,other
+0x0000000143A452DD,FlushProcessWriteBuffers,,other
+0x0000000143A452E3,GetCurrentProcessorNumber,,other
+0x0000000143A452E9,FreeLibraryWhenCallbackReturns,,other
+0x0000000143A452EF,CreateThreadpoolWork,,other
+0x0000000143A452F5,SubmitThreadpoolWork,,other
+0x0000000143A452FB,CloseThreadpoolWork,,other
+0x0000000143A45301,CreateThreadpoolTimer,,other
+0x0000000143A45307,SetThreadpoolTimer,,other
+0x0000000143A4530D,WaitForThreadpoolTimerCallbacks,,other
+0x0000000143A45313,CloseThreadpoolTimer,,other
+0x0000000143A45319,CreateThreadpoolWait,,other
+0x0000000143A4531F,SetThreadpoolWait,,other
+0x0000000143A45325,CloseThreadpoolWait,,other
+0x0000000143A4532B,CreateSymbolicLinkW,,other
+0x0000000143A45331,GetLocaleInfoEx,,other
+0x0000000143A45337,GetStringTypeW,,other
+0x0000000143A4533D,UnhandledExceptionFilter,,other
+0x0000000143A45343,IsProcessorFeaturePresent,,other
+0x0000000143A45349,GetStartupInfoW,,other
+0x0000000143A4534F,InitializeSListHead,,other
+0x0000000143A45390,memcpy,,target
+0x0000000143A45BE0,memset,,target
+0x0000000143A45F00,memcmp,,target
+0x0000000143A6B4B0,atol,,copy
+0x0000000143A6B550,bcStrLen,,target
+0x0000000143B64198,ImmGetContext,,copy
+0x0000000143B6419E,ImmReleaseContext,,copy
+0x0000000143B641A4,ImmSetCompositionWindow,,copy
+0x0000000143B641AA,ImmGetProperty,,copy
+0x0000000143B641B0,ImmAssociateContext,,copy
+0x0000000143B641B6,ImmAssociateContextEx,,copy
+0x0000000143B641BC,ImmGetCompositionStringW,,copy
+0x0000000143B641C2,ImmGetCandidateListW,,copy
+0x0000000143B641C8,ImmGetConversionStatus,,copy
+0x0000000143B641CE,ImmSetConversionStatus,,copy
+0x0000000143B641D4,ImmGetOpenStatus,,copy
+0x0000000143B641DA,ImmNotifyIME,,copy
+0x0000000143B641E0,ImmSetCandidateWindow,,copy
+0x0000000143B641E6,InterlockedPushEntrySList,,copy
+0x0000000143B641EC,InterlockedFlushSList,,other
+0x0000000143B641F2,RtlUnwindEx,,other
+0x0000000143B641F8,RtlUnwind,,copy
+0x0000000143B641FE,TlsAlloc,,other
+0x0000000143B64204,TlsGetValue,,other
+0x0000000143B6420A,TlsSetValue,,other
+0x0000000143B64210,TlsFree,,other
+0x0000000143B64216,GetFileType,,other
+0x0000000143B6421C,WriteConsoleW,,other
+0x0000000143B64222,HeapSize,,other
+0x0000000143B64228,HeapValidate,,other
+0x0000000143B6422E,ExitThread,,other
+0x0000000143B64234,FreeLibraryAndExitThread,,other
+0x0000000143B6423A,GetFileInformationByHandle,,other
+0x0000000143B64240,PeekNamedPipe,,other
+0x0000000143B64246,SystemTimeToTzSpecificLocalTime,,other
+0x0000000143B6424C,SetConsoleCtrlHandler,,other
+0x0000000143B64252,GetConsoleMode,,other
+0x0000000143B64258,ReadConsoleW,,other
+0x0000000143B6425E,GetConsoleOutputCP,,other
+0x0000000143B64264,GetDateFormatW,,other
+0x0000000143B6426A,GetTimeFormatW,,other
+0x0000000143B64270,CompareStringW,,other
+0x0000000143B64276,LCMapStringW,,other
+0x0000000143B6427C,IsValidLocale,,other
+0x0000000143B64282,GetUserDefaultLCID,,other
+0x0000000143B64288,EnumSystemLocalesW,,other
+0x0000000143B6428E,HeapReAlloc,,other
+0x0000000143B64294,HeapQueryInformation,,other
+0x0000000143B6429A,IsValidCodePage,,other
+0x0000000143B642A0,GetOEMCP,,other
+0x0000000143B642A6,SetStdHandle,,other
+0x0000000143B642AC,GetCommandLineA,,other
+0x0000000143B642B2,GetEnvironmentStringsW,,other
+0x0000000143B642B8,FreeEnvironmentStringsW,,other
+0x0000000143B642BE,FindExecutableW,,other
+0x0000000143B642C4,timeSetEvent,,other
+0x0000000143B642CA,timeKillEvent,,other
+0x0000000143B642D0,XInputGetState,,copy
+0x0000000143B642D6,XInputSetState,,copy
+0x0000000143B642DC,WinVerifyTrust,,copy
+0x0000000143B642E2,WTHelperGetProvSignerFromChain,,copy
+0x0000000143B642E8,WTHelperProvDataFromStateData,,copy
+0x0000000143B64450,NVSDK_NGX_Parameter_GetD_0,,target
+0x0000000143B644C0,NVSDK_NGX_Parameter_GetD3d11Resource_0,,target
+0x0000000143B64530,NVSDK_NGX_Parameter_GetD3d12Resource_0,,target
+0x0000000143B645A0,NVSDK_NGX_Parameter_GetF_0,,target
+0x0000000143B64610,NVSDK_NGX_Parameter_GetI_0,,target
+0x0000000143B64680,NVSDK_NGX_Parameter_GetUI_0,,target
+0x0000000143B646F0,NVSDK_NGX_Parameter_GetULL_0,,target
+0x0000000143B64760,NVSDK_NGX_Parameter_GetVoidPointer_0,,target
+0x0000000143B647D0,NVSDK_NGX_Parameter_SetD_0,,target
+0x0000000143B64840,NVSDK_NGX_Parameter_SetD3d11Resource_0,,target
+0x0000000143B648B0,NVSDK_NGX_Parameter_SetD3d12Resource_0,,target
+0x0000000143B64920,NVSDK_NGX_Parameter_SetF_0,,target
+0x0000000143B64990,NVSDK_NGX_Parameter_SetI_0,,target
+0x0000000143B64A00,NVSDK_NGX_Parameter_SetUI_0,,target
+0x0000000143B64A70,NVSDK_NGX_Parameter_SetULL_0,,target
+0x0000000143B64AE0,NVSDK_NGX_Parameter_SetVoidPointer_0,,target
+0x0000000143B65480,NVSDK_NGX_D3D12_AllocateParameters_0,,target
+0x0000000143B65500,NVSDK_NGX_D3D12_CreateFeature_0,,target
+0x0000000143B65590,NVSDK_NGX_D3D12_DestroyParameters_0,,copy
+0x0000000143B65610,NVSDK_NGX_D3D12_EvaluateFeature_0,,target
+0x0000000143B656A0,NVSDK_NGX_D3D12_EvaluateFeature_C_0,,target
+0x0000000143B656F0,NVSDK_NGX_D3D12_GetCapabilityParameters_0,,copy
+0x0000000143B65770,NVSDK_NGX_D3D12_GetParameters_0,,target
+0x0000000143B657D0,NVSDK_NGX_D3D12_GetScratchBufferSize_0,,target
+0x0000000143B65B00,NVSDK_NGX_D3D12_ReleaseFeature_0,,copy
+0x0000000143B65B60,NVSDK_NGX_D3D12_Shutdown_0,,target
+0x0000000143B65B70,NVSDK_NGX_D3D12_Shutdown1_0,,target
+0x0000000143B69E90,GetProcAddress,,target
+0x0000000143B6E740,LocalFree_0,,copy
+0x0000000143B92955,GetWindowThreadProcessId,,other
+0x0000000143C64590,InstallGameProtocolCallbacks,,target
+0x0000000143C65530,D2BackendServices::D2SchedulerService::Process,name in the program,target
+0x0000000143CA1600,?GetInstance@ClientSDKController@@SAAEAV1@AEBV?$basic_string@DU?$char_traits@D@blz@@V?$allocator@D@2@@blz@@@Z,,copy
+0x0000000143CA2D20,??0ClientSDKController@@AEAA@AEBV?$basic_string@DU?$char_traits@D@blz@@V?$allocator@D@2@@blz@@@Z,,target
+0x0000000143CA3510,?GenerateArguments@ClientSDKController@@AEAAXXZ,,target
+0x0000000143CA37B0,?GetNumClientSdkArguments@ClientSDKController@@AEAAHXZ,,target
+0x0000000143CA3800,?GetClientSdkArguments@ClientSDKController@@AEAAPEAPEBDXZ,,target
+0x0000000143CAA550,??0InitManager@ClientSdk@@QEAA@I@Z,,target
+0x0000000143CAA580,??0Instance@ClientSdk@@QEAA@HPEBQEBD@Z,,target
+0x0000000143CAAD70,??0SingleInstance@ClientSdk@@QEAA@IHPEBQEBD@Z,,target
+0x0000000143CAC810,??1ClientSDKController@@QEAA@XZ,,target
+0x0000000143E12DA0,D2NetworkService::StartTCPForwarding,,target
+0x0000000143E12DF0,D2NetworkService::StopTCPForwarding,,target
+0x0000000143E12E20,D2NetworkService::SetEventCallback,,copy
+0x0000000143E12E70,D2NetworkService::AddEventCallback,,copy
+0x0000000143E12EC0,D2NetworkService::DelEventCallback,,copy
+0x0000000143E12F10,D2NetworkService::HasUDPServerProxy,,target
+0x0000000143E12F40,D2NetworkService::HasTCPServerProxy,,copy
+0x0000000143E12F70,D2NetworkService::IsUPNPSupported,,target
+0x0000000143E12FA0,D2NetworkService::TryAndEnableUPNPHost,,copy
+0x0000000143E12FD0,D2NetworkService::StartUDPServer,,target
+0x0000000143E13020,D2NetworkService::SendUDPServerPacket,,target
+0x0000000143E13090,D2NetworkService::SendUDPServerPacketViaProxy,,target
+0x0000000143E13120,D2NetworkService::StopUDPServer,,target
+0x0000000143E13150,D2NetworkService::IsWhiteListedInFirewall,,target
+0x0000000143E13180,D2NetworkService::WhiteListInFirewall,,target
+0x0000000143E131B0,D2NetworkService::RunNetworkDiagnostic,,target
+0x0000000143E13200,D2NetworkService::StartTrace,,target
+0x0000000143E13230,D2NetworkService::CancelTrace,,target
+0x0000000143E13260,D2NetworkService::SubmitTrace,,target
+0x0000000143E132B0,D2NetworkService::StartTCPServer,,target
+0x0000000143E13300,D2NetworkService::StopTCPServer,,target
+0x0000000143E13330,D2NetworkService::NewTCPConnection,,target
+0x0000000143E133A0,D2NetworkService::SendTCPConnectionPacket,,target
+0x0000000143E13410,D2NetworkService::StopTCPConnection,,target
+0x0000000143E13460,D2NetworkEventsV1::OnNetworkStartUDPServerSuccess,,target
+0x0000000143E134B0,D2NetworkEventsV1::OnNetworkStartUDPServerError,,target
+0x0000000143E13500,D2NetworkEventsV1::OnNetworkUDPServerPacket,,target
+0x0000000143E13550,D2NetworkEventsV1::OnNetworkStopUDPServer,,copy
+0x0000000143E135A0,D2NetworkEventsV1::OnNetworkDiagnosticUpdate,,target
+0x0000000143E135F0,D2NetworkEventsV1::OnNetworkDiagnosticEnd,,copy
+0x0000000143E13640,D2NetworkEventsV1::OnNetworkStartTCPServerSuccess,,target
+0x0000000143E13680,D2NetworkEventsV1::OnNetworkStartTCPServerError,,target
+0x0000000143E136D0,D2NetworkEventsV1::OnNetworkTCPServerNewConnection,,target
+0x0000000143E13720,D2NetworkEventsV1::OnNetworkStopTCPServer,,target
+0x0000000143E13760,D2NetworkEventsV1::OnNetworkNewTCPConnectionSuccess,,target
+0x0000000143E137B0,D2NetworkEventsV1::OnNetworkNewTCPConnectionError,,target
+0x0000000143E13810,D2NetworkEventsV1::OnNetworkTCPConnectionPacket,,target
+0x0000000143E13880,D2NetworkEventsV1::OnNetworkTCPStopConnection,,target
+0x0000000143E13D64,D2NetworkEventsV1::dtor,,copy
+0x0000000143E13D70,D2NetworkService::dtor,,copy
+0x0000000143E13E30,D2GameVersionService::SetEventCallback,,target
+0x0000000143E13E80,D2GameVersionService::AddEventCallback,,target
+0x0000000143E13ED0,D2GameVersionService::DelEventCallback,,copy
+0x0000000143E13F20,D2GameVersionService::HasPendingUpdate,,target
+0x0000000143E13F50,D2GameVersionService::GetUpdateVersion,,target
+0x0000000143E13F80,D2GameVersionService::HasRemoteBootstrap,,target
+0x0000000143E13FB0,D2GameVersionService::HasLocalBootstrap,,copy
+0x0000000143E13FC0,D2GameVersionService::HasHelpUrl,,copy
+0x0000000143E13FD0,D2GameVersionService::HasDownloadedRemoteBootstrap,,copy
+0x0000000143E13FE0,D2GameVersionService::GetHelpUrl,,copy
+0x0000000143E13FF0,D2GameVersionService::ExecuteRemoteBootstrap,,copy
+0x0000000143E14000,D2GameVersionService::ExecuteLocalBootstrap,,copy
+0x0000000143E14010,D2GameVersionService::OpenHelpUrl,,copy
+0x0000000143E14020,D2GameVersionService::GetKickTimeEpochSec,,copy
+0x0000000143E140C0,IGameVersionEventsV1::OnGameUpdateRequired,,target
+0x0000000143E14390,IGameVersionEventsV1::OnGameUpdateCanceled,,copy
+0x0000000143E143A0,IGameVersionEventsV1::OnGameUpdateDownloadRemoteBootstrapReady,,copy
+0x0000000143E143B0,IGameVersionEventsV1::OnGameUpdateDownloadRemoteBootstrapError,,copy
+0x0000000143E143F0,IGameVersionEventsV1::OnGameUpdateExecuteRemoteBootstrapSuccess,,copy
+0x0000000143E14410,IGameVersionEventsV1::OnGameUpdateExecuteRemoteBootstrapError,,copy
+0x0000000143E14450,IGameVersionEventsV1::OnGameUpdateExecuteLocalBootstrapSuccess,,copy
+0x0000000143E14470,IGameVersionEventsV1::OnGameUpdateExecuteLocalBootstrapError,,copy
+0x0000000143E144B0,IGameVersionEventsV1::OnGameUpdateOpenSuccess,,copy
+0x0000000143E144D0,IGameVersionEventsV1::OnGameUpdateOpenError,,copy
+0x0000000143E147F0,D2GameVersionService::dtor,,copy
+0x0000000143E14840,IGameVersionEventsV1::dtor,,copy
+0x0000000143E15910,D2RServicesConnectionService::sub_143E15910,,target
+0x00000001441E2F10,?BeginVariant@granny@@YAPEAUvariant_builder@1@AEAUstring_table@1@@Z,,copy
+0x00000001441E3260,GrannyBitKnitDecompress,,target
+0x00000001441E5CF0,?CreateMemoryFileReader@granny@@YAPEAUfile_reader@1@HPEBX@Z,,copy
+0x00000001441E5D00,?CreateMemoryFileWriter@granny@@YAPEAUfile_writer@1@H@Z,,copy
+0x00000001441E6D70,GrannyDecompressDataChunk,,target
+0x00000001441EAF60,?GetCompressedBytesPaddingSize@granny@@YAHW4compression_type@1@@Z,,copy
+0x00000001441EAF70,?GetCompressionTypeFlags@granny@@YAIW4compression_type@1@@Z,,copy
+0x00000001441EC9F0,?GetMagicValueProperties@granny@@YA_NAEBUgrn_file_magic_value@1@PEAHPEA_N@Z,,copy
+0x00000001441ECC60,?GetMemberTypeSize@granny@@YAHAEBUdata_type_definition@1@@Z,,copy
+0x00000001441EEC40,?GetTemporaryDirectory@granny@@YAPEBDXZ,,copy
+0x00000001441EF360,?GetVersion@granny@@YAXAEAH000@Z,,copy
+0x00000001441EF370,?GetVersionString@granny@@YAPEBDXZ,,copy
+0x00000001441F3910,?PredictWriterAlignment@granny@@YAHHH@Z,,copy
+0x00000001441FC730,?VersionsMatch_@granny@@YA_NHHHH@Z,,copy
+0x0000000144201810,?DoesMagicValueMatch@granny@@YA_NAEBUgrn_file_magic_value@1@0PEA_N@Z,,target
+0x00000001442019C0,?GetGRNSectionArray@granny@@YAPEAUgrn_section@1@AEBUgrn_file_header@1@@Z,,target
+0x0000000144201A40,?GetMagicValueProperties@granny@@YA_NAEBUgrn_file_magic_value@1@PEAHPEA_N@Z,,target
+0x0000000144201EA0,?ReverseSection@granny@@YAXHHHPEAX@Z,,target
+0x0000000144203540,?GetMemberTypeSize@granny@@YAHAEBUdata_type_definition@1@@Z,,target
+0x0000000144207511,memcpy,,other
+0x000000014422D100,?BitKnitDecompress@granny@@YA_N_KPEBX000PEAX@Z,,target
+0x000000014422D1E0,?BitKnitDecompress@granny@@YA_N_KPEBX0PEAX@Z,,target
+0x000000014422D260,?BitKnitDecompressIncremental@granny@@YA_NAEAUbitknit_decompress_state@1@_KPEBX@Z,,target
+0x0000000144246720,CompressBufferContents,,target
+0x0000000144246C60,CreateCompressedSections,,target
+0x00000001442479B0,?FreeFile@granny@@YAXPEAUfile@1@@Z,,target
+0x0000000144247EF0,IncrementallyReadCompressedDataAt,,target
+0x0000000144248080,IncrementallyReadCompressedFixupBlobAt,,target
+0x00000001442481D0,LoadFileSection,,target
+0x0000000144248500,?LoadFixupArray@granny@@YA_NPEAUfile_reader@1@AEBUgrn_section@1@_NPEAPEAUgrn_pointer_fixup@1@@Z,,target
+0x0000000144248680,?LoadMarshallingArray@granny@@YA_NPEAUfile_reader@1@AEBUgrn_section@1@_NPEAPEAUgrn_mixed_marshalling_fixup@1@@Z,,target
+0x0000000144248850,?PlatformConvertReaderToWriterAlignedAndChangeFormat@granny@@YA_NPEAUfile_reader@1@PEAUfile_writer@1@AEBUgrn_file_magic_value@1@_NHHPEBI@Z,,target
+0x000000014424A780,ReadFileHeader,,target
+0x000000014424A9F0,?ReadFileSectionInPlace@granny@@YA_NPEAUfile_reader@1@AEAUfile@1@HPEAX@Z,,target
+0x000000014424ABA0,?ReadPartialFileFromReader@granny@@YAPEAUfile@1@PEAUfile_reader@1@@Z,,target
+0x000000014424B750,?RecompressFile@granny@@YA_NPEBD0HPEBH@Z,,target
+0x000000014424C2B0,?BeginFileDecompression@granny@@YAPEAUfile_decompressor@1@W4compression_type@1@_NHPEAXH2@Z,,target
+0x000000014424CA40,?DecompressData@granny@@YA_NW4compression_type@1@_NHPEAXHHH2@Z,,target
+0x000000014424CBE0,?DecompressDataChunk@granny@@YA_NW4compression_type@1@_NHPEAXH2@Z,,target
+0x000000014424CD20,?DecompressIncremental@granny@@YA_NAEAUfile_decompressor@1@HPEAX@Z,,target
+0x000000014424CF30,?EndFileDecompression@granny@@YA_NPEAUfile_decompressor@1@@Z,,target
+0x000000014424CFE0,?GetCompressedBytesPaddingSize@granny@@YAHW4compression_type@1@@Z,,target
+0x000000014424D000,?GetCompressionTypeFlags@granny@@YAIW4compression_type@1@@Z,,target
+0x000000014424D4E0,?StackCleanUp@granny@@YAXAEAUstack_allocator@1@@Z,,target
+0x000000014424D780,?BeginFile@granny@@YAPEAUfile_builder@1@HIAEBUgrn_file_magic_value@1@PEBD1@Z,,target
+0x000000014424DED0,CompressSection,,target
+0x000000014424E290,CompressSectionFixups,,target
+0x000000014424E5B0,DeleteSectionBuffers,,target
+0x000000014424E6B0,?EndFile@granny@@YA_NPEAUfile_builder@1@PEBD@Z,,target
+0x000000014424EA40,?EndFileToWriter@granny@@YA_NPEAUfile_builder@1@PEAUfile_writer@1@@Z,,target
+0x000000014424EB10,?GetBufferIndexFor@granny@@YAHI@Z,,target
+0x000000014424EB40,?MarkFileFixup@granny@@YAPEAUfile_fixup@1@AEAUfile_builder@1@AEBUfile_location@1@H1@Z,,target
+0x000000014424ED20,?MarkMarshallingFixup@granny@@YAXAEAUfile_builder@1@AEBUfile_location@1@1H@Z,,target
+0x000000014424EEC0,PreEnd,,target
+0x000000014424F200,?SetFileExtraTag@granny@@YAXAEAUfile_builder@1@HI@Z,,target
+0x000000014424F260,?SetFileSectionFormat@granny@@YAXAEAUfile_builder@1@HW4compression_type@1@H@Z,,target
+0x000000014424F340,?SetFileStringDatabaseCRC@granny@@YAXAEAUfile_builder@1@I@Z,,target
+0x000000014424F350,WriteFile_0,,target
+0x000000014424FBD0,?WriteFileChunk@granny@@YAXAEAUfile_builder@1@HIIPEBXPEAUfile_location@1@@Z,,target
+0x0000000144250190,DeleteFileA_0,,copy
+0x0000000144250290,?GetTemporaryDirectory@granny@@YAPEBDXZ,,target
+0x00000001442503D0,?AlignWriterTo@granny@@YAHPEAUfile_writer@1@I@Z,,target
+0x00000001442506D0,?PredictWriterAlignment@granny@@YAHHH@Z,,target
+0x0000000144255270,?_Log@granny@@YAXW4log_message_type@1@W4log_message_origin@1@PEBDH2ZZ,,target
+0x0000000144259820,?CallAllocateCallback@granny@@YAPEAXPEBDH_K1H@Z,,target
+0x00000001442598A0,?CallDeallocateCallback@granny@@YAXPEBDHPEAX@Z,,copy
+0x000000014425A190,?CreateMemoryFileReader@granny@@YAPEAUfile_reader@1@HPEBX@Z,,target
+0x000000014425A3E0,?CreateMemoryFileWriter@granny@@YAPEAUfile_writer@1@H@Z,,target
+0x000000014425A550,?FreeMemoryWriterBuffer@granny@@YAXPEAE@Z,,target
+0x000000014425AA00,?StealMemoryWriterBuffer@granny@@YA_NPEAUfile_writer@1@PEAPEAEPEAH@Z,,target
+0x0000000144260380,?Oodle1Decompress@granny@@YA_N_NHPEBXHPEAX@Z,,target
+0x0000000144273C40,?MapString@granny@@YAPEBDAEAUstring_table@1@PEBD@Z,,target
+0x000000014427DFB0,?AbortVariant@granny@@YAXPEAUvariant_builder@1@@Z,,target
+0x000000014427E030,?AddBoolArrayMember@granny@@YAXAEAUvariant_builder@1@PEBDHPEAH@Z,,target
+0x000000014427E0D0,?AddBoolMember@granny@@YAXAEAUvariant_builder@1@PEBDH@Z,,target
+0x000000014427E150,?AddDynamicArrayMember@granny@@YAXAEAUvariant_builder@1@PEBDHPEAUdata_type_definition@1@PEAX@Z,,target
+0x000000014427E200,?AddIntegerArrayMember@granny@@YAXAEAUvariant_builder@1@PEBDHPEAH@Z,,copy
+0x000000014427E2A0,?AddIntegerMember@granny@@YAXAEAUvariant_builder@1@PEBDH@Z,,copy
+0x000000014427E320,AddMember,,target
+0x000000014427E490,?AddReferenceMember@granny@@YAXAEAUvariant_builder@1@PEBDPEAUdata_type_definition@1@PEAX@Z,,target
+0x000000014427E520,?AddScalarArrayMember@granny@@YAXAEAUvariant_builder@1@PEBDHPEBM@Z,,target
+0x000000014427E5C0,?AddScalarMember@granny@@YAXAEAUvariant_builder@1@PEBDM@Z,,target
+0x000000014427E640,?AddStringMember@granny@@YAXAEAUvariant_builder@1@PEBD1@Z,,target
+0x000000014427E6E0,?AddUnsignedIntegerMember@granny@@YAXAEAUvariant_builder@1@PEBDI@Z,,target
+0x000000014427E760,?BeginVariant@granny@@YAPEAUvariant_builder@1@AEAUstring_table@1@@Z,,target
+0x000000014427E7C0,?EndVariant@granny@@YAPEAXPEAUvariant_builder@1@AEAPEAUdata_type_definition@1@AEAPEAX@Z,,target
+0x000000014427EA10,?EndVariantInPlace@granny@@YA_NPEAUvariant_builder@1@PEAXAEAPEAUdata_type_definition@1@1AEAPEAX@Z,,target
+0x000000014427EBA0,?GetResultingVariantObjectSize@granny@@YAHAEBUvariant_builder@1@@Z,,target
+0x000000014427EBC0,?GetResultingVariantTypeSize@granny@@YAHAEBUvariant_builder@1@@Z,,target
+0x000000014427EBE0,?GetVersion@granny@@YAXAEAH000@Z,,target
+0x000000014427EC10,?GetVersionString@granny@@YAPEBDXZ,,copy
+0x000000014427EC20,?VersionsMatch_@granny@@YA_NHHHH@Z,,target
+0x000000014428008F,?CallDeallocateCallback@granny@@YAXPEBDHPEAX@Z,,other
+0x0000000144280B50,?AggregateAllocate_@granny@@YA_KAEAUaggr_allocator@1@PEAPEAX_K@Z,,target
+0x0000000144280C10,?AggregateAllocate_@granny@@YA_KAEAUaggr_allocator@1@PEAX_K2@Z,,target
+0x0000000144281000,?EndAggregateAllocation_@granny@@YAPEAXPEAUaggr_allocator@1@PEBDHH@Z,,target
+0x0000000144281650,?InitializeAggregateAllocation_@granny@@YAXPEAUaggr_allocator@1@PEBDH@Z,,target
+0x00000001442817F0,?SetAggrAlignment@granny@@YAXAEAUaggr_allocator@1@_K@Z,,target
+0x0000000144281E90,?AlignN@granny@@YA_K_K0@Z,,target
+0x0000000144281EF0,?Compare@granny@@YA_N_KPEBX1@Z,,target
+0x00000001442820B0,?Reverse32@granny@@YAII@Z,,target
+0x00000001442820C0,?Reverse32@granny@@YAX_KPEAX@Z,,target
+0x0000000144282260,?SetInt32x@granny@@YAX_KHPEAX@Z,,target
+0x00000001442822C0,?SetPtrNULL@granny@@YAX_KPEAX@Z,,target
+0x0000000144288750,defsum_adapt_renorm_DefSumModel_300_9_1_1024___,,target
+0x0000000144288910,defsum_adapt_renorm_DefSumModel_21_6_1_1024___,,target
+0x0000000144289120,defsum_adapt_renorm_DefSumModel_40_6_1_1024___,,target
+0x00000001442895B0,defsum_init_finalize_DefSumModel_21_6_1_1024___,,target
+0x0000000144289A20,defsum_init_uniform_DefSumModel_40_6_1_1024___,,target
+0x0000000144289C50,defsum_update_caches_DefSumModel_300_9_1_1024___,,target
+0x0000000144289D90,defsum_update_caches_DefSumModel_40_6_1_1024___,,target
+0x000000014428A2A0,decode_bitknit_step,,target
+0x000000014428ADB0,decode_chunk,,target
+0x000000014428B040,decoder_feed,,target
+0x000000014428B250,decoder_init,,target
+0x000000014428B2E0,encode,,target
+0x000000014428C460,encode_opt,,target
+0x000000014428E040,model_init,,target
+0x000000014428E700,BitKnit_Decompress,,target
+0x000000014428E890,BitKnit_DecompressBytes,,target
+0x000000014428E8D0,BitKnit_DecompressChunk,,target
+0x00000001442939A0,?PlatformConversion@granny@@YA_NH_NH00PEAUfile@1@PEAPEAUgrn_pointer_fixup@1@PEAPEAUgrn_mixed_marshalling_fixup@1@@Z,,target
+0x0000000144296450,?Oodle0Decompress@granny@@YA_N_NHPEAXH1@Z,,target
+0x0000000144297090,SwitchToThread,,copy
+0x0000000144FBAD90,ClientSdk_Init,,target
+0x0000000144FBAE20,ClientSdk_CreateInstance,,copy
+0x0000000144FBAE50,ClientSdk_GetInterface,,copy
+0x00000001452092E0,D2rServicesConnectionImplV1::SetEventCallback,name in the program,target
+0x0000000145209340,D2rServicesConnectionImplV1::AddEventCallback,name in the program,copy
+0x00000001452093A0,D2rServicesConnectionImplV1::DelEventCallback,name in the program,copy
+0x0000000145209400,D2rServicesConnectionImplV1::AddListener,name in the program,target
+0x0000000145209470,D2rServicesConnectionImplV1::DelListener,name in the program,target
+0x00000001452094F0,D2rServicesConnectionImplV1::LoadOfflineCookie_0,,target
+0x00000001452095E0,D2rServicesConnectionImplV1::CountOfflineCookieFlags_0,,target
+0x0000000145209680,D2rServicesConnectionImplV1::HasOfflineCookieLicenseFlag_0,,target
+0x00000001452098C0,D2rServicesConnectionImplV1::Logout,name in the program,target
+0x0000000145209910,D2rServicesConnectionImplV1::Ping,name in the program,target
+0x000000014520A530,D2rServicesConnectionImplV1::LoadOfflineCookie,name in the program,target
+0x000000014520A840,D2rServicesConnectionImplV1::CountOfflineCookieFlags,name in the program,target
+0x000000014520A980,D2rServicesConnectionImplV1::HasOfflineCookieLicenseFlag,name in the program,target
+0x0000000145215428,D2rServicesConnectionImplV1::dtor_0,,other
+0x0000000145215890,D2rServicesConnectionImplV1::dtor,,copy
+0x0000000145215930,D2rServicesConnectionEventsV1::dtor,,copy
+0x0000000145216F70,D2rServicesConnectionEventsV1::OnAuthCookieSaved,,copy
+0x0000000145216FA0,D2rServicesConnectionEventsV1::OnConnected,,copy
+0x0000000145216FD0,D2rServicesConnectionEventsV1::OnConnectionError,,copy
+0x0000000145217020,D2rServicesConnectionEventsV1::OnDisconnected,,copy
+0x0000000145217050,D2rServicesConnectionEventsV1::OnLoginComplete,,target
+0x0000000145217090,D2rServicesConnectionEventsV1::OnLoginError,,copy
+0x00000001452170E0,D2rServicesConnectionEventsV1::OnLogout,,copy
+0x0000000145217130,D2rServicesConnectionEventsV1::OnPingResponse,,target
+0x00000001452171A0,D2rServicesConnectionEventsV1::OnSessionDestroyed,,copy
+0x00000001452171F0,D2rServicesConnectionEventsV1::OnSessionUpdate,,copy
+0x0000000145230710,D2NetworkServiceImpl::ctor,,target
+0x0000000145231290,NetworkV1Impl::SetEventCallback,name in the program,target
+0x00000001452312F0,NetworkV1Impl::AddEventCallback,name in the program,copy
+0x0000000145231350,NetworkV1Impl::DelEventCallback,name in the program,copy
+0x00000001452313B0,NetworkV1Impl::IsUPNPSupported,,target
+0x0000000145231410,NetworkV1Impl::TryAndEnableUPNPHost,name in the program,target
+0x0000000145231460,NetworkV1Impl::StartUDPServer,name in the program,target
+0x0000000145231A00,NetworkV1Impl::SendUDPServerPacket,,target
+0x0000000145231C40,NetworkV1Impl::SendUDPServerPacketViaProxy,,target
+0x0000000145231D10,NetworkV1Impl::StopUDPServer,name in the program,target
+0x0000000145231E90,NetworkV1Impl::IsWhiteListedInFirewall,name in the program,target
+0x0000000145231EF0,NetworkV1Impl::WhiteListInFirewall,name in the program,target
+0x0000000145231F40,NetworkV1Impl::RunNetworkDiagnostic,name in the program,target
+0x0000000145232D00,NetworkV1Impl::StartTrace,name in the program,target
+0x0000000145232D50,NetworkV1Impl::CancelTrace,name in the program,target
+0x0000000145232DB0,NetworkV1Impl::SubmitTrace,name in the program,target
+0x0000000145233050,NetworkV1Impl::StartTCPServer,name in the program,target
+0x0000000145233230,NetworkV1Impl::StopTCPServer,name in the program,target
+0x00000001452332B0,NetworkV1Impl::StartTCPForwarding,name in the program,target
+0x0000000145233300,NetworkV1Impl::StopTCPForwarding,name in the program,target
+0x0000000145233450,NetworkV1Impl::NewTCPConnection,name in the program,target
+0x0000000145233680,NetworkV1Impl::SendTCPConnectionPacket,,target
+0x00000001452338A0,NetworkV1Impl::StopTCPConnection,name in the program,target
+0x000000014524CBA0,D2NetworkEventsV1Impl::ctor,,copy
+0x0000000145259B20,INetworkEventsV1::dtor,,copy
+0x0000000145259CB0,NetworkV1Impl::dtor,,target
+0x000000014525DB40,NetworkV1Impl::HasTCPServerProxy,,target
+0x000000014525DB90,NetworkV1Impl::HasUDPServerProxy,,copy
+0x000000014525F680,NetworkEventsV1::OnNetworkDiagnosticEnd,,target
+0x000000014525F6C0,NetworkEventsV1::OnNetworkDiagnosticUpdate,,target
+0x000000014525F730,NetworkEventsV1::OnNetworkNewTCPConnectionError,,target
+0x000000014525F7A0,NetworkEventsV1::OnNetworkNewTCPConnectionSuccess,,copy
+0x000000014525F7F0,NetworkEventsV1::OnNetworkStartTCPServerError,,copy
+0x000000014525F840,NetworkEventsV1::OnNetworkStartTCPServerSuccess,,target
+0x000000014525F880,NetworkEventsV1::OnNetworkStartUDPServerError,,copy
+0x000000014525F8D0,NetworkEventsV1::OnNetworkStartUDPServerSuccess,,copy
+0x000000014525F910,NetworkEventsV1::OnNetworkStopTCPServer,,copy
+0x000000014525F940,NetworkEventsV1::OnNetworkStopUDPServer,,copy
+0x000000014525F970,NetworkEventsV1::OnNetworkTCPConnectionPacket,,target
+0x000000014525F9E0,NetworkEventsV1::OnNetworkTCPServerNewConnection,,target
+0x000000014525FA50,NetworkEventsV1::OnNetworkTCPStopConnection,,copy
+0x000000014525FA90,NetworkEventsV1::OnNetworkUDPServerPacket,,target
+0x0000000145267530,SettingsV1Impl::SetEventCallback,name in the program,target
+0x0000000145267590,SettingsV1Impl::AddEventCallback,name in the program,copy
+0x00000001452675F0,SettingsV1Impl::DelEventCallback,name in the program,copy
+0x0000000145267650,SettingsV1Impl::SetServerSetting,name in the program,target
+0x00000001452677C0,SettingsV1Impl::Set,name in the program,target
+0x0000000145267990,SettingsV1Impl::Get,name in the program,target
+0x0000000145269CC0,SettingsEventsV1::OnServerSettingError,,copy
+0x0000000145269D30,SettingsEventsV1::OnServerSettingUpdate,,copy
+0x0000000145269D80,SettingsEventsV1::OnSettingsUpdate,,copy
+0x0000000145271AD0,LocalProtocolV1Impl::SetEventCallback,name in the program,target
+0x0000000145271B30,LocalProtocolV1Impl::AddEventCallback,name in the program,copy
+0x0000000145271B90,LocalProtocolV1Impl::DelEventCallback,name in the program,copy
+0x0000000145271BF0,LocalProtocolV1Impl::Start,name in the program,target
+0x0000000145272170,LocalProtocolV1Impl::Stop,name in the program,target
+0x0000000145272360,LocalProtocolV1Impl::SetLobbyInfo,name in the program,target
+0x00000001452725D0,LocalProtocolV1Impl::SetGameInfo,name in the program,copy
+0x0000000145272840,LocalProtocolV1Impl::SetAttributes,name in the program,target
+0x0000000145272A60,LocalProtocolV1Impl::ResetLobbyInfo,name in the program,target
+0x0000000145272C30,LocalProtocolV1Impl::ResetGameInfo,name in the program,copy
+0x0000000145279F60,LocalProtocolEventsV1::OnLocalProtocolConnected,,copy
+0x0000000145279F90,LocalProtocolEventsV1::OnLocalProtocolDisconnected,,copy
+0x0000000145279FC0,LocalProtocolEventsV1::OnLocalProtocolStartError,,copy
+0x000000014527A010,LocalProtocolEventsV1::OnLocalProtocolUpdateError,,copy
+0x000000014527D3E0,LocalPlayersV1Impl::SetEventCallback,name in the program,target
+0x000000014527D440,LocalPlayersV1Impl::AddEventCallback,name in the program,copy
+0x000000014527D4A0,LocalPlayersV1Impl::DelEventCallback,name in the program,copy
+0x000000014527D500,LocalPlayersV1Impl::Connect,name in the program,target
+0x000000014527D780,LocalPlayersV1Impl::Disconnect,name in the program,target
+0x000000014527D7D0,LocalPlayersV1Impl::GetLocalPlayerCount,name in the program,target
+0x000000014527D830,LocalPlayersV1Impl::GetLocalPlayers,name in the program,target
+0x000000014527D890,LocalPlayersV1Impl::GetLocalPlayerById,name in the program,target
+0x00000001452845C0,LocalPlayersEventsV1::OnLocalPlayersAdded,,copy
+0x0000000145284600,LocalPlayersEventsV1::OnLocalPlayersConnected,,copy
+0x0000000145284630,LocalPlayersEventsV1::OnLocalPlayersDisconnected,,copy
+0x0000000145284660,LocalPlayersEventsV1::OnLocalPlayersError,,copy
+0x00000001452846B0,LocalPlayersEventsV1::OnLocalPlayersRemoved,,copy
+0x00000001452846F0,LocalPlayersEventsV1::OnLocalPlayersUpdated,,copy
+0x000000014528BCD0,LocalChatV1Impl::SetEventCallback,name in the program,target
+0x000000014528BD30,LocalChatV1Impl::AddEventCallback,name in the program,copy
+0x000000014528BD90,LocalChatV1Impl::DelEventCallback,name in the program,copy
+0x000000014528BDF0,LocalChatV1Impl::Connect,name in the program,target
+0x000000014528C300,LocalChatV1Impl::Disconnect,name in the program,target
+0x000000014528C350,LocalChatV1Impl::GetLocalChatToonCount,name in the program,target
+0x000000014528C3B0,LocalChatV1Impl::GetLocalChatToons,name in the program,target
+0x000000014528C410,LocalChatV1Impl::GetLocalChatToonById,name in the program,target
+0x000000014528C480,LocalChatV1Impl::SendChannelMessage,name in the program,target
+0x000000014528C630,LocalChatV1Impl::SendWhisperMessage,name in the program,target
+0x0000000145291D10,LocalChatEventsV1::OnLocalChatChannelMessage,,copy
+0x0000000145291D60,LocalChatEventsV1::OnLocalChatConnected,,copy
+0x0000000145291D90,LocalChatEventsV1::OnLocalChatDisconnected,,copy
+0x0000000145291DC0,LocalChatEventsV1::OnLocalChatError,,copy
+0x0000000145291E10,LocalChatEventsV1::OnLocalChatToonJoin,,copy
+0x0000000145291E50,LocalChatEventsV1::OnLocalChatToonLeave,,copy
+0x0000000145291E90,LocalChatEventsV1::OnLocalChatWhisperMessage,,copy
+0x00000001452ACC10,D2GameProtocolV1Impl::SetEventCallback,name in the program,target
+0x00000001452ACC70,D2GameProtocolV1Impl::AddEventCallback,name in the program,copy
+0x00000001452ACCD0,D2GameProtocolV1Impl::DelEventCallback,name in the program,copy
+0x00000001452ACD30,D2GameProtocolV1Impl::D2GameJoin,name in the program,target
+0x00000001452AD2E0,D2GameProtocolV1Impl::D2GameLeave,name in the program,target
+0x00000001452AD400,D2GameProtocolV1Impl::D2GameSendMessage,name in the program,target
+0x00000001452AD630,D2GameProtocolV1Impl::Func7,,copy
+0x00000001452AFD60,D2GameEventsV1::ctor,,copy
+0x00000001452B0390,D2GameProtocolV1Impl::dtor,,other
+0x00000001452B04E0,D2GameProtocolV1Impl::dtor,,copy
+0x00000001452B05D0,D2GameEventsV1::dtor,,copy
+0x00000001452B0970,D2GameConnectionV1Impl::OnCertValidationFailed,,target
+0x00000001452B0B70,D2GameProtocolV1::OnConnectionError2,,target
+0x00000001452B0C80,D2GameConnectionV1Impl::OnConnectionError,,target
+0x00000001452B0D90,D2GameEventsV1::OnD2GameEnd,,copy
+0x00000001452B0DD0,D2GameEventsV1::OnD2GameJoinError,,copy
+0x00000001452B0E40,D2GameEventsV1::OnD2GameJoinSuccess,,copy
+0x00000001452B0E90,D2GameEventsV1::OnD2GameLeaveError,,copy
+0x00000001452B0F00,D2GameEventsV1::OnD2GameLeaveSuccess,,copy
+0x00000001452B0F40,D2GameEventsV1::OnD2GameReceiveMessage,,copy
+0x00000001452B0FB0,D2GameEventsV1::OnD2GameSendMessageError,,copy
+0x00000001452B1020,D2GameEventsV1::OnD2GameSendMessageSuccess,,copy
+0x00000001452B1060,D2GameEventsV1::OnD2GameStart,,copy
+0x00000001452B1350,D2GameConnectionV1Impl::OnReadError,,target
+0x00000001452B1570,D2GameConnectionV1Impl::OnWriteError,,target
+0x00000001452C1210,LobbyEventsV1Impl::ctor,,copy
+0x000000014536DA46,CreateProcessA,,other
+0x000000014536DA4C,GetSystemDirectoryW,,other
+0x000000014536DA52,GetModuleHandleExA,,other
+0x000000014536DA58,LocalAlloc,,other
+0x000000014536DA5E,lstrcmpA,,other
+0x000000014536DA64,AllocConsole,,other
+0x000000014536DA6A,WriteConsoleA,,other
+0x000000014536DA70,SetConsoleTitleA,,other
+0x000000014536DA76,GetConsoleWindow,,other
+0x000000014536DA7C,timeGetTime,,other
+0x000000014536DA82,CreateSemaphoreW,,other
+0x000000014536DA88,TerminateThread,,other
+0x000000014536DA8E,SetupDiEnumDeviceInfo,,other
+0x000000014536DA94,SetupDiEnumDeviceInterfaces,,other
+0x000000014536DA9A,SetupDiGetClassDevsW,,other
+0x000000014536DAA0,SetupDiGetDeviceRegistryPropertyW,,other
+0x000000014536DAA6,GetFileSize,,other
+0x000000014536DAAC,waveOutGetNumDevs,,other
+0x000000014536DAB2,waveInGetNumDevs,,other
+0x000000014536DAB8,RegOpenKeyExA,,other
+0x000000014536DABE,RegQueryValueExA,,other
+0x000000014536DAC4,OpenEventA,,other
+0x000000014536DACA,WSAAsyncGetHostByName,,copy
+0x000000014536DAD0,WSACancelAsyncRequest,,copy
+0x000000014536DAD6,SetWaitableTimer,,other
+0x000000014536DADC,CreateWaitableTimerA,,other
+0x000000014536DAE2,PropVariantClear,,other
+0x000000014536DAE8,waveOutGetDevCapsA,,other
+0x000000014536DAEE,waveOutGetDevCapsW,,other
+0x000000014536DAF4,waveOutOpen,,other
+0x000000014536DAFA,waveOutClose,,other
+0x000000014536DB00,waveOutPrepareHeader,,other
+0x000000014536DB06,waveOutUnprepareHeader,,other
+0x000000014536DB0C,waveOutWrite,,other
+0x000000014536DB12,waveOutReset,,other
+0x000000014536DB18,waveOutGetPosition,,other
+0x000000014536DB1E,OpenFile,,other
+0x000000014536DB24,CharLowerBuffA,,other
+0x000000014536DB2A,RegEnumKeyA,,other
+0x000000014536DB30,RegOpenKeyA,,other
+0x000000014536DB36,CLSIDFromString,,other
+0x000000014536DB3C,GetConsoleScreenBufferInfo,,other
+0x000000014536DB42,DeleteFileA,,other
+0x000000014536DB48,FindFirstFileExA,,other
+0x000000014536DB4E,GetTempPathA,,other
+0x000000014536DB54,CreateSemaphoreExA,,other
+0x000000014536DB5A,CryptProtectData,,copy
+0x000000014536DB60,CryptUnprotectData,,copy
+0x000000014536DB66,CertGetIssuerCertificateFromStore,,other
+0x000000014536DB6C,CertNameToStrA,,other
+0x000000014536DB72,CertVerifyCertificateChainPolicy,,other
+0x000000014536DB78,GetSystemDefaultLangID,,other
+0x000000014536DB7E,GetAdaptersInfo,,other
+0x000000014536DB84,CryptAcquireContextW,,other
+0x000000014536DB8A,WinHttpCrackUrl,,other
+0x000000014536DB90,WinHttpGetDefaultProxyConfiguration,,other
+0x000000014536DB96,WinHttpOpen,,other
+0x000000014536DB9C,WinHttpGetProxyForUrl,,other
+0x000000014536DBA2,WinHttpGetIEProxyConfigForCurrentUser,,other
+0x000000014536DBA8,GetVersionExA,,other
+0x000000014536DBAE,WSAAddressToStringW,,other
+0x000000014536DBB4,RegEnumValueW,,other
+0x000000014536DBBA,CreateMutexA,,other
+0x000000014536DBC0,GetComputerNameExW,,other
+0x000000014536DBC6,SysAllocString,,other
+0x000000014536DBCC,SysAllocStringLen,,other
+0x000000014536DBD2,SysFreeString,,copy
+0x000000014536DBD8,VarBstrCmp,,copy
+0x000000014536DBDE,QueryServiceConfigW,,other
+0x000000014536DBE4,SHGetSpecialFolderPathW,,other
+0x000000014536DBEA,CoCreateGuid,,other
+0x000000014536DBF0,SetConsoleTextAttribute,,other
+0x000000014536DBF6,OpenSCManagerA,,other
+0x000000014536DBFC,GetLocaleInfoA,,other
+0x000000014536DC02,GetGeoInfoW,,other
+0x000000014536DC08,GetUserGeoID,,other
+0x000000014536DC0E,InitializeSecurityDescriptor,,other
+0x000000014536DC14,SetSecurityDescriptorDacl,,other
+0x000000014536DC1A,CreateFileMappingA,,other
+0x000000014536DC20,CertCreateCertificateContext,,other
+0x000000014536DC26,CertGetCertificateContextProperty,,other
+0x000000014536DC2C,CertVerifyTimeValidity,,other
+0x000000014536DC32,CryptMemFree,,other
+0x000000014537722B,acmFormatSuggest,,copy
+0x0000000145377231,acmStreamOpen,,copy
+0x0000000145377237,acmStreamSize,,copy
+0x000000014537723D,acmStreamConvert,,copy
+0x0000000145377243,acmStreamPrepareHeader,,copy
+0x0000000145377249,acmStreamUnprepareHeader,,copy
+0x000000014537724F,TzSpecificLocalTimeToSystemTime,,other
+0x0000000145377255,MoveFileExW,,other
+0x000000014537725B,HidP_GetCaps,,copy
+0x0000000145377261,HidP_GetValueCaps,,copy
+0x0000000145377267,HidD_GetAttributes,,copy
+0x000000014537726D,HidD_GetHidGuid,,copy
+0x0000000145377273,HidD_GetPreparsedData,,copy
+0x0000000145377279,HidD_FreePreparsedData,,copy
+0x000000014537727F,HidD_GetFeature,,copy
+0x0000000145377285,HidD_SetFeature,,copy
+0x000000014537728B,HidD_GetManufacturerString,,copy
+0x0000000145377291,HidD_GetProductString,,copy
+0x0000000145377297,HidD_GetSerialNumberString,,copy
+0x000000014537729D,EnumServicesStatusA,,other
+0x000000014545ABF0,?MergePartialFromCodedStream@CreateCharacterResponse@character@v1@external@protocol@classic@@UEAA_NPEAVCodedInputStream@io@protobuf@google@@@Z,,copy
+0x0000000145A5F191,UnregisterClassA,,other
+0x0000000145A5F197,CoInitializeSecurity,,other
+0x0000000145A5F19D,CoSetProxyBlanket,,other
+0x0000000145A5F1A3,SysStringLen,,other
+0x0000000145A5F1A9,SafeArrayGetUBound,,other
+0x0000000145A5F1AF,SafeArrayGetLBound,,other
+0x0000000145A5F1B5,SafeArrayAccessData,,other
+0x0000000145A5F1BB,SafeArrayUnaccessData,,other
+0x0000000145A5F1C1,VariantInit,,other
+0x0000000145A5F1C7,VariantClear,,other
+0x0000000145A5F1CD,VariantCopy,,other
+0x0000000145A5F1D3,VirtualLock,,other
+0x0000000145A5F1D9,VirtualUnlock,,other
+0x0000000145A5F1DF,GetProcessWorkingSetSize,,other
+0x0000000145A5F1E5,SetConsoleMode,,other
+0x0000000145A5F1EB,InitOnceBeginInitialize,,other
+0x0000000145A5F1F1,InitOnceComplete,,other
+0x0000000145A5FB06,CoIncrementMTAUsage,,copy
+0x0000000145A5FB0C,CoCreateFreeThreadedMarshaler,,copy
+0x0000000145A5FB12,IIDFromString,,copy
+0x0000000145A5FB18,GetRestrictedErrorInfo,,copy
+0x0000000145A5FB1E,RoGetActivationFactory,,copy
+0x0000000145A5FB24,RoOriginateLanguageException,,copy
+0x0000000145A5FB2A,SetRestrictedErrorInfo,,copy
+0x0000000145A5FB30,WindowsCreateStringReference,,copy
+0x0000000145A5FB36,WindowsDeleteString,,copy
+0x0000000145A5FB3C,WindowsPreallocateStringBuffer,,copy
+0x0000000145A5FB42,WindowsDeleteStringBuffer,,copy
+0x0000000145A5FB48,WindowsPromoteStringBuffer,,copy
