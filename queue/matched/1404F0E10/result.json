@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404F0E10",
+ "target": "sub_00000001404F0E10",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404EEBC0",
+  "0x00000001404F0E10"
+ ],
+ "imports": {},
+ "source_sha256": "9572d7696ee0729c5f32c26a691fe056a9c3b201848fd6fd91e0e0a6e0803cc9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:44:23",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2d-8osc",
+   "contributor": "8osc",
+   "claimed": "",
+   "released": "2026-12-25 11:58:54",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 12:31:01",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\include\\CircularQueue.h(121): error C2664: 'void *sub_00000001404F11D0(void *,unsigned __int64)': cannot convert argument 2 from 'void *' to 'unsigned __int64'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:48:06"
+}

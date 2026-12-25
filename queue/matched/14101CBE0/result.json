@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014101CBE0",
+ "target": "sub_000000014101CBE0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014101CBE0"
+ ],
+ "imports": {},
+ "source_sha256": "e49a36e82af0d1fc3736130d80ef3ad0a638efdc00b3ae14b1591afa5a36ed2d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:44:32",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "2026-12-25 11:40:23Z",
+   "released": "2026-12-25 11:43:51Z",
+   "reason": "transplanted from a verified function of the same shape; the final match refused it, see the logged problem",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  },
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 11:58:55",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\14101CBE0\\candidate.cpp(22): error C2664: 'void VectorConstructorIterator(__int64,__int64,__int64,void (__cdecl *)(void *))': cannot convert argument 1 from 'unsigned char *' to '__int64'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:48:06"
+}
