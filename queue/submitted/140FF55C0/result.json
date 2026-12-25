@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FF55C0",
+ "target": "Deque_140FF55C0::operator[]",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140FE5870",
+  "0x0000000140FEB250",
+  "0x0000000140FF55C0"
+ ],
+ "imports": {},
+ "source_sha256": "49205583cf05f3729c6fc643e2c47aaf1fe5ccb0aabb8d836e377f9ab2428106",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:06:12",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
