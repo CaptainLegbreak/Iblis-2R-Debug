@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403690F0",
+ "target": "GameGetFrameCount",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403690F0"
+ ],
+ "imports": {},
+ "source_sha256": "968a5e96b2b1f1f7c44e63c593767f447d61df8d3cd7156fd25da0c16518369e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 20:59:17",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

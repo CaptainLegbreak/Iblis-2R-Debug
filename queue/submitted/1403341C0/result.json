@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403341C0",
+ "target": "GetGlobalInitParams",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403341C0"
+ ],
+ "imports": {},
+ "source_sha256": "817658e4472d7b24bd1ac8c4f4fb12866c53c01e783cf222ee903db3e078756c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 20:59:14",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
