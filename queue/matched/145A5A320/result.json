@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145A5A320",
+ "target": "StyledStreamWriter::writeValue",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145A5A320",
+  "0x0000000145B5B687",
+  "0x0000000145B5B6A2",
+  "0x0000000145B5B6BD",
+  "0x0000000145B5B6D8",
+  "0x0000000145B5B6F3",
+  "0x0000000145B5B70E",
+  "0x0000000145B5B729",
+  "0x0000000145B5B744",
+  "0x0000000145B5B75F",
+  "0x0000000145B5B77A",
+  "0x0000000145B5B795",
+  "0x0000000145B5B7B0"
+ ],
+ "imports": {},
+ "source_sha256": "bccfed318543538df869959021e9f6f6f043ca301d79e4655d6db78ab974df1a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:27:21",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:43:20"
+}

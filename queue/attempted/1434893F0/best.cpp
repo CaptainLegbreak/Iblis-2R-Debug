@@ -2538,7 +2538,7 @@ appendUTF8(const UChar *s, int32_t length, uint8_t *t, int32_t capacity);   // 0
 // iblis: differs this is the library's own prototype; the other units have placeholders with plain pointers and integers
 
 uint8_t
-makeSpanLengthByte(int32_t spanLength);   // 0x000000014348C7C0
+unsigned char makeSpanLengthByte(int);   // 0x000000014348C7C0
 
 // 0x00000001434893F0
 UnicodeSetStringSpan::UnicodeSetStringSpan(const UnicodeSet &set,

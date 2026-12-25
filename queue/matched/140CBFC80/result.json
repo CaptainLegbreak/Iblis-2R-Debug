@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CBFC80",
+ "target": "AITHINK_ExecuteAi",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CBFC80",
+  "0x0000000140CC34E0"
+ ],
+ "imports": {},
+ "source_sha256": "15f05fb4929ba3088604bb48659a5b2bf0d75e67b36f895c6406099b213724ea",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:42:14",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:43:20"
+}

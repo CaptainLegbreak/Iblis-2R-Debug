@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141620210",
+ "target": "PanelManager::Update",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141620210"
+ ],
+ "imports": {},
+ "source_sha256": "b42c5da79012a0d3a89b6893eff115d85a270990f915f0a83acc999ca324eb3f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:33:31",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:43:20"
+}

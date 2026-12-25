@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E76FB0",
+ "target": "MONSTERMODE_AllocateTargetCombat",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E76FB0"
+ ],
+ "imports": {},
+ "source_sha256": "1abefd3a320442449fe7e188ae6c4a938b828552d00cee3b3c03305a04edc5d4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:44:02",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:50:52"
+}

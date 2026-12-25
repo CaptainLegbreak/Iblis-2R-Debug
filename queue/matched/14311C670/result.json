@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014311C670",
+ "target": "LightBinPass::Render",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014311C670"
+ ],
+ "imports": {},
+ "source_sha256": "0e64186fb737a6675d21ce5a5f0c89022e5d0c87f06a8437a6a35e17e1c29f15",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:48:29",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:49:08"
+}

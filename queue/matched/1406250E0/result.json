@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406250E0",
+ "target": "MISSILE_CltDoTimedBurst",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406250E0"
+ ],
+ "imports": {},
+ "source_sha256": "b8d1a962bd95be991f7b59f6a50e9e56d9032fd66a534d4855e120a34ece4a7d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:50:15",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:20:05"
+}

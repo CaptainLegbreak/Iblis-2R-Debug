@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140924160",
+ "target": "DataTablesInitAll",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140425230",
+  "0x0000000140425950",
+  "0x0000000140426890",
+  "0x0000000140429C00",
+  "0x000000014042A390",
+  "0x0000000140924160",
+  "0x0000000140943670",
+  "0x000000014094AC40"
+ ],
+ "imports": {},
+ "source_sha256": "bf62c93ad14895b7751daf22bd1f75367774be0c5fe2c4d509ad1f5018d5463e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:38:38",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-25 18:41:35Z",
+   "released": "2026-12-25 19:24:38Z",
+   "reason": "1053 against 1056: a call gets the address of an empty object through rax (lea rax; mov r8,rax), and two bytes at +24/+25 stand beside it: an object passed by value; the frame is 16 bytes smaller than ours.",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "DataTablesInitAll: ours is 1053 bytes, the original is 1056",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:20:05"
+}

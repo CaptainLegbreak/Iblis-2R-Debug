@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E97DF0",
+ "target": "AICOLOSSAL_Think_Caster",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E97DF0",
+  "0x0000000140E9C630",
+  "0x0000000140E9C670"
+ ],
+ "imports": {},
+ "source_sha256": "59635d4257ab0616a82413494592405aa04915faecc95c4152fa7d6dc96bf8f2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:50:05",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:50:52"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143F8B790",
+ "target": "ScrollSpeechPanel::Draw",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143F8B790"
+ ],
+ "imports": {},
+ "source_sha256": "78709a4bd23d2297526c5adc895fe8076ae900e7b9fe19550029bc1c95486c46",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:37:56",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:43:20"
+}

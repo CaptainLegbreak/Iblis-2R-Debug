@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FDA640",
+ "target": "sub_0000000140FDA640",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140FDA640"
+ ],
+ "imports": {},
+ "source_sha256": "403e28f0b54c22aee234e13650d19361ed6e631c759e1ecee74afe400ca03255",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 13:49:08",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:50:52"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EB4B10",
+ "target": "AIBAAL_GetUberTargetScore",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EB4B10"
+ ],
+ "imports": {},
+ "source_sha256": "59fe9d08567de204196a3e403f716efff2d1e7f859eac792480c64797e0b3408",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:42:25",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:43:20"
+}

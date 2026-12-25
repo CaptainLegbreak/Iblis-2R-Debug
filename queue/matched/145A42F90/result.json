@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145A42F90",
+ "target": "Value::asUInt",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??__E?null@Value@Json@@2V12@B@@YAXXZ, ??__F?null@Value@Json@@2V12@B@@YAXXZ"
+ ],
+ "functions_verified": [
+  "0x0000000145A42F90"
+ ],
+ "imports": {},
+ "source_sha256": "33b8371005a711e93c4782082a83be047490032563b3032cf08478da38a45e64",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:27:21",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:43:20"
+}

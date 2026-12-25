@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140896890",
+ "target": "BordersPanel::Draw",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140896890"
+ ],
+ "imports": {},
+ "source_sha256": "d9ec4bd5091250a319e9cd2beb107d360d84d88fe26acee10622e65ba13ab001",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 12:59:34",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:20:05"
+}

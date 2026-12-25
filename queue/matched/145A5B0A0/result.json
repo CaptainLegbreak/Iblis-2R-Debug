@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145A5B0A0",
+ "target": "StyledStreamWriter::writeCommentAfterValueOnSameLine",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __local_stdio_printf_options, _vsprintf_s_l, sprintf_s, valueToString, valueToString, valueToString, valueToString"
+ ],
+ "functions_verified": [
+  "0x0000000145A5B0A0",
+  "0x0000000145B5B849",
+  "0x0000000145B5B864",
+  "0x0000000145B5B87F",
+  "0x0000000145B5B89A",
+  "0x0000000145B5B8B5"
+ ],
+ "imports": {},
+ "source_sha256": "926c380e17703aa48efccea33b1fd3ea73fa7412c75962498dfa126550628fc2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:27:20",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:43:20"
+}

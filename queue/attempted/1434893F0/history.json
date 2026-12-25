@@ -8,5 +8,15 @@
   "distance": null,
   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "",
+  "released": "2026-12-25 21:43:20",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\1434893F0\\candidate.cpp(2541): error C2628: 'uint8_t' followed by 'unsigned' is illegal (did you forget a ';'?)",
+  "reason": "verifier (claude) could not reproduce the submission"
  }
 ]

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406295A0",
+ "target": "MISSILE_CltHitScatter",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406295A0"
+ ],
+ "imports": {},
+ "source_sha256": "116531a18970ad66cb65fc6d2ff13c3b7c7f076227e8ce75420a4c2936ea2e19",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:18:35",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:20:05"
+}

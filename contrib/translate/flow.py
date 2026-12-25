@@ -283,8 +283,9 @@ class Flow:
             if len(hit) != 1: continue
             p, i = hit[0]; q = min(w.q for w in walk(x.n))
             r = s.proto(p.a[0].d)[2] if z == 16 and s.proto and p.a[0].op == 'fn' else None   # the callee's verified prototype says it takes an __m128
-            if not any(w.op in ('ld', 'call') and w.q < q for w in walk(y.n)) and not (r and i <= len(r) and r[i-1] == '__m128') and not (p.a[0].op == 'fn' and (p.a[0].d, i) in s.bv) and x.e not in s.rd.byv and not (x.n.op == 'copy' and (at_(x.n.a[1]) in s.handed or x.n.a[1].op == 'rcall' and x.n.a[1].d[2])) and not (z == 16 and any(w.op == 'valcopy' and w.d == 16 for w in p.a[1:])) and not inner: continue
+            if not any(w.op in ('ld', 'call') and w.q < q for w in walk(y.n)) and not (r and i <= len(r) and r[i-1] == '__m128') and not (p.a[0].op == 'fn' and (p.a[0].d, i) in s.bv) and x.e not in s.rd.byv and not (x.n.op == 'copy' and (at_(x.n.a[1]) in s.handed or x.n.a[1].op == 'rcall' and x.n.a[1].d[2])) and not (x.n.op == 'copy' and x.n.a[1].op == 'call' and len(x.n.a[1].a) > 1 and x.n.a[1].a[1].op == 'ao' and x.n.a[1].a[1].a[0].op == 'sl' and s.opt.get('callcopy', 1)) and not (z == 16 and any(w.op == 'valcopy' and w.d == 16 for w in p.a[1:])) and not inner: continue
             if sum(1 for it in s.it if it.n is not None for w in walk(it.n) if w.op in ('ao', 'sl') and (w.d if w.op == 'sl' else None) == v) != 2: continue
+            if x.n.op == 'copy' and x.e in s.rd.byv and p.a[0].op == 'fn' and (p.a[0].d, i) not in s.bv: s.bv.add((p.a[0].d, i)); more = True
             if x.n.op == '=':
                 s.rd.alone.add(v)
                 if p.a[0].op == 'fn' and (p.a[0].d, i) not in s.bv: s.bv.add((p.a[0].d, i)); more = True   # the other calls of it do the same
@@ -366,6 +367,38 @@ class Flow:
             for v in gone: s.rd.slots.pop(v, None); s.rd.lea.discard(v)
             s.count(); k = q + 3
         s.index()
+    def temps(s):
+        """g(T(6)): a class made from a constant by reference: the constant is put away first, and the object's constructor runs inside the expression"""
+        s.count(); tg = {y.t for y in s.it if y.t is not None}; cnt = {}
+        for y in s.it:
+            for w in walk(y.n) if y.n is not None else ():
+                if w.op == 'sl': cnt[w.d] = cnt.get(w.d, 0) + 1
+        k = 0
+        while k < len(s.it):
+            x = s.it[k]; k += 1; v = slot_of(x.n.a[0]) if x.k == 'S' and x.n.op == '=' and x.n.a[1].op in ('c', 'fc') else None
+            if v is None or cnt.get(v) != 2 or v not in s.addrs: continue
+            for y in reversed(s.it[max(0, k-4):k-1]):   # what was put away before the constant belongs to a statement that had ended
+                if y.k != 'S' or y.n.op != '=' or slot_of(y.n.a[0]) is None: break
+                u = slot_of(y.n.a[0])
+                if y.n.a[1].op != 'c' and not any(slot_of(w) == u for z in s.it[:k-1] if z.n is not None for w in walk(z.n) if w is not y.n.a[0]): s.nofold.add(u)
+            hit = None
+            for m, y in enumerate(s.it[k:k+8]):
+                if y.n is None: break
+                for p in walk(y.n):
+                    if p.op != 'call': continue
+                    for i, c in enumerate(p.a):
+                        if i and c.op == 'call' and len(c.a) == 3 and c.a[0].op == 'fn' and c.a[1].op == c.a[2].op == 'ao' and c.a[1].a[0].op == c.a[2].a[0].op == 'sl' and c.a[2].a[0].d == v and cnt.get(c.a[1].a[0].d) == 1: hit = p, i, c
+                if hit or y.k in 'JR': break
+            if not hit: continue
+            s.inside |= {slot_of(z.n.a[0]) for z in s.it[k:k+m] if z.k == 'S' and z.n.op == '=' and z.n.a[1].op not in ('c', 'fc') and slot_of(z.n.a[0]) is not None}   # worked out between the constant and its use: parts of one expression
+            p, i, c = hit; p.a[i] = N('temp', 8, [x.n.a[1]], c.a[0].d); p.a[i].u = True
+            for w in (v, c.a[1].a[0].d): s.rd.slots.pop(w, None); s.rd.lea.discard(w)
+            if x.a in tg:
+                for y in s.it:
+                    if y.t == x.a: y.t = s.it[k].a if k < len(s.it) else y.t
+            else: s.it[k].a = x.a
+            del s.it[k-1]; k -= 1
+        s.index(); s.count()
     def ilists(s):
         """f(..., { a, b, c }): the elements are built in a row, then std::initializer_list(first, last) is copied for the call"""
         def at(x): return x.a[0].d if x.op == 'ao' and x.a[0].op == 'sl' else None
@@ -671,8 +704,8 @@ class Flow:
                 x = s.it[k]
                 if x.k != 'S' or x.n.op != '=': continue
                 v = slot_of(x.n.a[0])
-                if v is None or v in s.addrs or len(s.loads.get(v, [])) != 1 or len(s.stores.get(v, [])) != 1: continue
-                if how == 'spill' and x.e not in s.rd.spill or how == 'force' and v not in s.force or how == 'twice' and (v not in s.rd.twice or not any(z.op == 'call' for z in walk(s.it[k+1].n or N('c', 1, d=0)))): continue
+                if v is None or v in s.addrs or v in s.nofold or len(s.loads.get(v, [])) != 1 or len(s.stores.get(v, [])) != 1: continue
+                if how == 'spill' and x.e not in s.rd.spill or how == 'force' and v not in s.force or how == 'inside' and v not in s.inside or how == 'twice' and (v not in s.rd.twice or not any(z.op == 'call' for z in walk(s.it[k+1].n or N('c', 1, d=0)))): continue
                 if how == 'callee':
                     c = next((z for y in s.it[k+1:k+14] if y.n is not None for z in walk(y.n) if z.op == 'call' and (z.a[0] is s.loads[v][0] or z.a[0].op == 'ld' and (z.a[0].a[0] is s.loads[v][0] or z.a[0].a[0].op == 'at' and len(z.a[0].a[0].a) == 1 and z.a[0].a[0].a[0] is s.loads[v][0]))), None)
                     if c is None: continue
@@ -896,15 +929,19 @@ class Flow:
         extra = sorted(c for c in M if M[c] == L)
         if first: cases.insert(0, ([next(z for z in range(1 << 16) if z not in M)], False, [('break',)]))
         return ('switch', x.n.a[1], cases, v, extra, x.n.a[0].sz, uns), e
+    nofold = frozenset()
     def run(s):
+        s.nofold = set(); s.inside = set()
         if len(s.it) > 2 and s.it[-1].k == 'R' and s.it[-1].t is None and s.it[-1].n is not None and s.it[-1].n.op == 'c' and s.it[-1].n.d == 0 and s.it[-2].k == 'S' and s.it[-2].n.op == 'do' and s.it[-2].n.a[0].op == 'call' and s.it[-2].n.a[0].a[0].op == 'fn' and s.it[-2].n.a[0].a[0].d in s.rd.P.wassert and any(x.k == 'R' and x.t is not None for x in s.it):
             s.it[-2].n.d = 'zero'; s.it[-2].e = s.it[-1].e; del s.it[-1]   # assert() of a C file: `x || (_wassert(...), 0)`
         s.guards(); s.index(); s.throws()
         s.ilists(); s.listloops(); s.byvals()
         s.ilists()   # again: elements made from objects passed by value
+        s.temps()
         if s.opt.get('rets', 1): s.rets()
         s.valcopies(); s.nested(); s.aggs(); s.bases()
         s.statics(); s.ends(); s.asserts(); s.ternaries(); s.reassert()
+        if s.inside: s.folds('inside')
         s.force = set(); s.folds('callee')
         s.count()
         for x in s.it:   # `new T[n]` and `delete[] p` keep the pointer in a slot of their own

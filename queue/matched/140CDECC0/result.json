@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CDECC0",
+ "target": "Handle_CCMD_QUICKDISPLACEITEMS",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CDECC0",
+  "0x0000000140D13D80",
+  "0x0000000140D44D00"
+ ],
+ "imports": {},
+ "source_sha256": "357834cbcde40b44aae120da1478b46ed48aac7317c41ec8a804025492fb555d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:33:36",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:20:05"
+}
