@@ -3,6 +3,8 @@
 #include "intrin.h"
 #include <xmmintrin.h>
 
+struct Object_141123380;
+struct Object_141123380_1;
 struct Object_141123870;
 struct Object_141123870_1;
 struct Object_1414DD850;
@@ -24,7 +26,7 @@ struct Object_1414DD850_2
 extern __m128 g_0000000145F5AEE0;   // 0x0000000145F5AEE0
 __m128 sub_000000014046D1B0(void*, void*);   // 0x000000014046D1B0
 __m128 sub_00000001406EA9F0(void*, void*);   // 0x00000001406EA9F0
-__m128 sub_0000000141123380(void*, void*);   // 0x0000000141123380
+__m128 sub_0000000141123380(Object_141123380*, Object_141123380_1*);   // 0x0000000141123380
 __m128 sub_0000000141123870(Object_141123870*, Object_141123870_1*);   // 0x0000000141123870
 __m128 bcNegate(void*);   // 0x00000001413D5870
 __m128 sub_00000001414DD200(void*);   // 0x00000001414DD200
@@ -36,7 +38,7 @@ __m128 sub_00000001414DD850(Object_1414DD850_1* pArg1, Object_1414DD850* pArg2, 
 {
     __m128 nLocal2 = pArg2->n00;
     __m128 nLocal3 = pArg1->n00;
-    __m128 nLocal4 = sub_0000000141123380(&nLocal3, &nLocal2);
+    __m128 nLocal4 = sub_0000000141123380((Object_141123380*)(&nLocal3), (Object_141123380_1*)(&nLocal2));
     __m128 nLocal5 = pArg2->n00;
     __m128 nLocal6 = bcNegate(&nLocal5);
     __m128 nLocal7 = nLocal6;
