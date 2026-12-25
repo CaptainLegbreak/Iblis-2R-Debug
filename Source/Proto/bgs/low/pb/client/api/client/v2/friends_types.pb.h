@@ -434,7 +434,7 @@ class GetFriendsOptions : public ::google::protobuf::Message {
   void Clear();   // 0x0000000144C64E10
   bool IsInitialized() const;   // 0x0000000144C64E60
 
-  int ByteSize() const;   // 0x0000000144C64E70
+  int ByteSize() const;   // 0x0000000144E8FCE0
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144C64F10
   void SerializeWithCachedSizes(

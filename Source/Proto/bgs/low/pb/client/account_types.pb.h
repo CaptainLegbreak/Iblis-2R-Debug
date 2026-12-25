@@ -1252,7 +1252,7 @@ class GameAccountFieldOptions : public ::google::protobuf::Message {
   void Clear();   // 0x0000000144B54140
   bool IsInitialized() const;   // 0x0000000144B541E0
 
-  int ByteSize() const;   // 0x0000000144B541F0
+  int ByteSize() const;   // 0x0000000144B658C0
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144B54300
   void SerializeWithCachedSizes(
@@ -4712,12 +4712,12 @@ class RestrictionStatus : public ::google::protobuf::Message {
   void Clear();   // 0x0000000144B6FDF0
   bool IsInitialized() const;   // 0x0000000144B6FE70
 
-  int ByteSize() const;   // 0x0000000144B6FE80
+  int ByteSize() const;   // 0x0000000144E59FB0
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000144B6FF50
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000144B700B0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144B70160
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144E5A290
   int GetCachedSize() const { return _cached_size_; }   // 0x0000000144B84BB0
   private:
   void SharedCtor();   // 0x0000000144B70220

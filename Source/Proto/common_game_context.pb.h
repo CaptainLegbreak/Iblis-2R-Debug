@@ -81,7 +81,7 @@ class Level : public ::google::protobuf::Message {
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000143C151C0
   void SerializeWithCachedSizes(
       ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000143C15370
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000143C15420
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000144E48670
   int GetCachedSize() const { return _cached_size_; }   // 0x0000000143C184C0
   private:
   void SharedCtor();   // 0x0000000143C154E0
