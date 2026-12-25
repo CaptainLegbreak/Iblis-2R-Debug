@@ -25,6 +25,12 @@ Add to this file when something new explains more than one function. One lesson,
 
 ## Calls and types
 
+- **Every argument of a call stored in the frame first**, the last one too, before any register is loaded: the unit is C++17 (`// iblis: std:c++17`). In C++14 the argument
+  evaluated last goes straight to its register. Write the calls nested, as in the source; named locals never give this order.
+- `f(x).nMember` where `f` returns a class by value: a copy (`rep movsb`) before the member is read means that the class has default member initializers (`int n04 = 0;`)
+  and no constructor of its own; with a declared constructor there is no copy, with neither there is a stack cookie as well.
+- `cmp byte ptr [x + n], 0` on a member: its type is an `enum class`. A `bool` or `unsigned char` gives `movzx` and `test`.
+- A constant stored in the frame and never read, while the call gets the same constant: `const bool bAdd = true;` passed on.
 - `movzx eax, al` after a call: the function returns `bool` or an `unsigned char`. No `movzx` before `test eax, eax`: it returns `int`.
 - A file name and a line number passed to an ordinary function: a macro over `UnitGetClassIdEx(h, __FILE__, __LINE__)`. Put the `#line` in front.
 - A virtual call that stores the function's address in the frame first is C++17 (`// iblis: std:c++17`); one that ends in `call [rax + n]` is C++14.
