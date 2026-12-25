@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B1E8A0",
+ "target": "ITEMMODS_AssignMaxDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B1E8A0",
+  "0x0000000140B288C0"
+ ],
+ "imports": {},
+ "source_sha256": "3f5b63d59a3e0f99f493282aa4147f980913af82287dacd3ca86dfcce99b5125",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:45:53",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

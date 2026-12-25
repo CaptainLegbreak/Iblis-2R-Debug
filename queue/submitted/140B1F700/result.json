@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B1F700",
+ "target": "ITEMMODS_AssignStatPair",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B1F700",
+  "0x0000000140B29180"
+ ],
+ "imports": {},
+ "source_sha256": "295f895601ff2d82fe004fb164464ddb91cba2bc79b68f2f40f9d05a8ec1ab58",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:45:49",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

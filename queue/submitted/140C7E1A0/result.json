@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C7E1A0",
+ "target": "D2GAME_SendPacket0x9D",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C7E1A0",
+  "0x0000000140C80F00"
+ ],
+ "imports": {},
+ "source_sha256": "b22aa09fd7de75d3563d02e32d13655145ad3c544216fa0ab4a1a3921d6df330",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:45:47",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 12:40:11",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp(2102): error C2664: 'void D2GAME_PACKETS_SendPacket(void *,__int64,__int64)': cannot convert argument 2 from 'Object_140C7E1A0 *' to '__int64'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}

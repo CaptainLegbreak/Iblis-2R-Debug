@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001435D3D00",
+ "target": "sub_00000001435D3D00",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001435D3D00",
+  "0x00000001435D5590",
+  "0x00000001435D5690"
+ ],
+ "imports": {},
+ "source_sha256": "90e653284accf0ce3527790371adacb5cedf94ea736d1093bfa0c2b589bbf26f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:45:51",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 12:40:11",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\codec\\file_encoder.cpp(476): error C2660: 'sub_00000001435CCA30': function does not take 7 arguments",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
