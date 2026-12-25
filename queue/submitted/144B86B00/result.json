@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144B86B00",
+ "target": "bgs::protocol::account::v1::AccountState::government_curfew",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144B86B00"
+ ],
+ "imports": {},
+ "source_sha256": "296978ce041f7b86531058ef8ea14dd937564379b2951624624a9dda2ef42cb6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:43:29",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

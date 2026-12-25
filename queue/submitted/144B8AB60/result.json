@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144B8AB60",
+ "target": "bgs::protocol::account::v1::AccountLevelInfo::mutable_birthdate",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144B8AB60",
+  "0x0000000144B8E760"
+ ],
+ "imports": {},
+ "source_sha256": "d26d05dd6a4204582175be200b4b9ba4e9be93f3ebda615f2d6d46547a374c96",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:43:27",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

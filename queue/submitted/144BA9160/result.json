@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144BA9160",
+ "target": "bgs::protocol::channel::v2::ChannelInvitation::InitAsDefaultInstance",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144BA9160"
+ ],
+ "imports": {},
+ "source_sha256": "74d98ff72030a6b4c3b9488d719e85c57364a6748bde6eee425566f01aa25749",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:43:07",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144BBFC70",
+ "target": "bgs::protocol::AttributeFilter::set_op",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144BBFB80",
+  "0x0000000144BBFC70"
+ ],
+ "imports": {},
+ "source_sha256": "cb3b7fbb604940ff44f9cfc2bd793867f9b0f1510b865983f1598410b0d9cdd8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:42:50",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
