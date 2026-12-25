@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DC8EF0",
+ "target": "PLRSAVE2_WriteSaveHeader",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DC8EF0",
+  "0x0000000140DD6870",
+  "0x0000000140DD6930",
+  "0x0000000140DD6BB0"
+ ],
+ "imports": {},
+ "source_sha256": "d9ed59eee857d286369c136a77d32b4fb3a4051c0d34858365d5c4fad87433f4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 23:25:26",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 4,
+ "history": []
+}
