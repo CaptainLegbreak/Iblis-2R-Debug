@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144EAD590",
+ "target": "bgs::protocol::session::v1::SessionOptions::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144EAD590"
+ ],
+ "imports": {},
+ "source_sha256": "46de4e025210942295b2fb722903d9a115db05e120a3a11cff8c70f8c953c0b4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:22:54",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

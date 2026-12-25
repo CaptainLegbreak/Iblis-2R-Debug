@@ -1,43 +1,12 @@
-// bgs::protocol::channel::v1::MemberState::SerializeWithCachedSizesToArray, as protoc wrote it in channel_types.pb.cc
-// (Source/Proto/README.md; drafted by tools/protogen.py).
-// The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_WRITER __forceinline
-#define IBLIS_KEPT_String
-#define IBLIS_MSG_SIZE __forceinline
-#define IBLIS_MSG_TOARRAY __forceinline
-#define IBLIS_MSG_READ __forceinline
+// iblis: std:c++17
+// bgs::protocol::channel::v1::MemberState::SerializeWithCachedSizesToArray, as protoc wrote it in channel_types.pb.cc (Source/Proto/README.md).
+#define IBLIS_PLAIN
+#include "google/protobuf/stubs/common.h"
 #include "bgs/low/pb/client/channel_types.pb.h"
+#include <algorithm>
 #include "google/protobuf/generated_ltcg.h"
-
-namespace google {
-namespace protobuf {
-namespace internal {
-
-template <>
-uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::bgs::protocol::Attribute>(int field_number_arg, const ::bgs::protocol::Attribute& value, uint8* target);   // 0x0000000144EA8180
-
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-// channel_types.pb.cc, inlined here by link-time code generation
-__forceinline ::google::protobuf::uint8* bgs::protocol::channel::v1::MemberAccountInfo::SerializeWithCachedSizesToArray(
-    ::google::protobuf::uint8* target) const {
-  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.channel.v1.MemberAccountInfo)
-  // optional string battle_tag = 3;
-  if (has_battle_tag()) {
-    target =
-      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
-        3, this->battle_tag(), target);
-  }
-
-  if (!unknown_fields().empty()) {
-    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
-        unknown_fields(), target);
-  }
-  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.channel.v1.MemberAccountInfo)
-  return target;
-}
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_message_reflection.h"
 
 // 0x0000000144EA22A0
 ::google::protobuf::uint8* bgs::protocol::channel::v1::MemberState::SerializeWithCachedSizesToArray(

@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144EAD200",
+ "target": "bgs::protocol::session::v1::SessionOptions::ByteSize",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000144EAD200",
+  "0x0000000144EB5CA0",
+  "0x0000000144EB64C0",
+  "0x0000000144EB8460"
+ ],
+ "imports": {},
+ "source_sha256": "1bed47ea17d11d5ee1b1181a7ae7dbb007983616ca29f65e16c2f5cb0d5949ce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:22:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::channel::v2::ChannelSlot::ByteSize+0x8b: google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize has no address marker; the original uses 0x1456f9cf0. Declare it with a trailing \"// 0x00000001456f9cf0\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141124130: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::channel::v2::ChannelSlot::ByteSize+0x8b: google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize has no address marker; the original uses 0x1456f9cf0. Declare it with a trailin"
+  }
+ ]
+}
