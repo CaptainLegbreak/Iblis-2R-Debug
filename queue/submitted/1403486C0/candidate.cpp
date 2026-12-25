@@ -1,0 +1,38 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+extern int g_00000001499557E0;   // 0x00000001499557E0
+extern int g_00000001499557E4;   // 0x00000001499557E4
+extern int g_00000001499557E8;   // 0x00000001499557E8
+extern int g_00000001499557EC;   // 0x00000001499557EC
+extern int g_0000000149D566EC;   // 0x0000000149D566EC
+int sub_00000001403F2ED0();   // 0x00000001403F2ED0
+void sub_00000001403F2EE0(int);   // 0x00000001403F2EE0
+void sub_0000000140405880(int);   // 0x0000000140405880
+void sub_0000000140412150(unsigned char);   // 0x0000000140412150
+void sub_00000001416CC580(int);   // 0x00000001416CC580
+int sub_00000001416CC840();   // 0x00000001416CC840
+
+// 0x00000001403486C0
+void sub_00000001403486C0(int nArg1)
+{
+    if (nArg1 == sub_00000001416CC840())
+        return;
+    switch (nArg1)
+    {
+    case 0:
+        g_00000001499557E0 = 640;
+        g_00000001499557E4 = 480;
+        g_0000000149D566EC = 0;
+        break;
+    case 1:
+        g_00000001499557E0 = 800;
+        g_00000001499557E4 = 600;
+        g_0000000149D566EC = 1;
+    }
+    g_00000001499557E8 = g_00000001499557E0;
+    g_00000001499557EC = g_00000001499557E4 - 40;
+    sub_00000001416CC580(nArg1);
+    sub_00000001403F2EE0(sub_00000001403F2ED0());
+    sub_0000000140412150(1);
+    sub_0000000140405880(nArg1);
+}
