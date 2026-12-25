@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140536740",
+ "target": "CursorDrawItem",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140536740"
+ ],
+ "imports": {},
+ "source_sha256": "7bac77098331a1a6c835ee4dadea8cf5ee8ca6796f216fd3b54d572ae119d6ef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:33:03",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
