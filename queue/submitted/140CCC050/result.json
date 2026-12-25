@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CCC050",
+ "target": "PLRMSG_CheckSameAct",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CCC050"
+ ],
+ "imports": {},
+ "source_sha256": "4067873dafa799f0702ba66c937f23551d4013c82f9ac458769fa7f416c376a3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 05:29:12",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

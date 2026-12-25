@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409D6F60",
+ "target": "SKILLS_GetMinElemDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409D6F60"
+ ],
+ "imports": {},
+ "source_sha256": "7c4fcf081e8d86d875c222ad0f9d4bb899fec77553ece56ba0c4bc2211949e92",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 05:27:31",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

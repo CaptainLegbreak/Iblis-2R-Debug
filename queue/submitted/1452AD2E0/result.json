@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001452AD2E0",
+ "target": "D2GameLeave",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001452AD2E0"
+ ],
+ "imports": {},
+ "source_sha256": "015efd4f8f2f9bca9c7f9b8c0a92fa0d3b8b28ad32025c6a9f86649f321fea40",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 05:27:32",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 12:44:33",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
