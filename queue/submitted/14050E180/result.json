@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014050E180",
+ "target": "FindUnit",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014050E180"
+ ],
+ "imports": {},
+ "source_sha256": "4958adf43645d9526f2ba25a2f980f7079c4ae0750f7e912a0199112d5dc854b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:25:51",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}

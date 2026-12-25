@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C39E40",
+ "target": "MISSMODE_SrvHit44_ExplodingJavelin",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C39E40"
+ ],
+ "imports": {},
+ "source_sha256": "acb85bbba06ef83e0367a2c369f1de24122ebb5c6959d66cfe17fd89c1c4cfd9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 11:10:16",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:24:41"
+}

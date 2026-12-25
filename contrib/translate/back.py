@@ -54,16 +54,20 @@ class Writer:
             if it.k == 'T': use.setdefault(it.d[0], set()).add(4)
         # a parameter of 8 bytes used in parts is a small struct passed by value
         s.pst = {q for q, u in pu.items() if rd.params.get(q) == (8, False) and not rd.var and (0, 8) not in u and all(0 < z < 8 for o, z in u) and any(o for o, z in u)}
-        loc = sorted(o for o in use if o < pb); top = rd.cookie if rd.cookie is not None else rd.fr if rd.fr % 16 == 0 else rd.fr - 8
+        loc = sorted(o for o in use if o < pb); top = rd.cookie if rd.cookie is not None else rd.fr - rd.fr % 16
         # objects lie smallest first: 1, 2, 4, 8 bytes, then structs. A small slot behind bigger ones is part of a struct.
-        s.obj = {}; pad = int(s.opt.get('pad', 0)); L = []; end = top - pad
+        s.obj = {}; pad = int(s.opt.get('pad', 0)); L = []; end = top - pad; s.guarded = None
         if s.opt.get('frame', 1):
             S = [frame.Slot(o, max([z for z, _ in rd.all.get(o, ())] + [0]), max(len(rd.all.get(o, ())), 1), any(h == 'lea' for _, h in rd.all.get(o, ())), max(rd.big.get(o, 0), big.get(o, 0)), rd.step.get(o, 0)) for o in sorted(set(rd.all) | set(loc)) if o < min(pb, top)]
             r = frame.solve(S, top, rd.cookie is not None)
             if r:
-                s.laid = r[0]
-                for i, k, z, lo, hi in r[1]:
+                s.guarded = set()
+                s.laid = r[0]; R = r[1]
+                if rd.cookie is not None and not any(x[5] for x in R) and R[-1][2] > 8: R[-1] = R[-1][:5] + (1,)
+                for i, k, z, lo, hi, g in R:
                     x = S[i]
+                    if g: s.guarded.add(x.o)
+                    if g == 2 and not x.big and not any(y.z for y in S[i:i+k]): s.obj[x.o] = ('arr', z, x.step or 1); continue
                     if x.step and not x.z: s.obj[x.o] = ('arr', z, x.step)
                     elif k == 1 and not x.big and (z == x.z or not x.z and z in (1, 2, 4, 8)): s.obj[x.o] = ('v', z)
                     else: s.obj[x.o] = ('st', z)
@@ -1012,21 +1016,21 @@ class Writer:
         t = s.V[key].type() or 'int'
         if t == 'E8': s.E8 = True
         return '%s %s' % (t, w)
-    def gap(s, a, b, local):
-        """members nobody names; without a stack cookie a local has no array but one of pointers"""
-        if not local or s.rd.cookie is not None: return ['    char _unk0x%02X[0x%X];' % (a, b - a)]
+    def gap(s, a, b, bare):
+        """members nobody names; a local the stack cookie doesn't guard has no array but one of pointers"""
+        if not bare: return ['    char _unk0x%02X[0x%X];' % (a, b - a)]
         L = []
         while a < b:
             if a % 8 == 0 and b - a >= 8: n = (b - a) // 8; L.append('    void* _unk0x%02X[%d];' % (a, n)); a += 8*n; continue
             z = next(z for z in (4, 2, 1) if a % z == 0 and a + z <= b); L.append('    %s _unk0x%02X;' % (INT[z], a)); a += z
         return L
     def stext(s, x):
-        loc = {v.name for k, v in s.S.items() if k[0] == 'loc'}
+        own = [k[1] for k, v in s.S.items() if k[0] == 'loc' and v is x]; guarded = bool(own) and s.rd.cookie is not None and (s.guarded is None or any(o in s.guarded for o in own)); bare = bool(own) and not guarded
         L = ['struct %s' % x.name, '{']; at = 0; al = 1; pk = any(o % e.sz for o, e in x.m.items())
         ms = sorted([(o, e.type() or 'char', e.sz, s.mname(o, e), None) for o, e in x.m.items()] + [(o, t, None, 'a%02X' % o, 1) for o, t in x.arr.items()]); q = 0
         for i, (o, t, z, n, arr) in enumerate(ms):
             if o < at: s.bad.add((x.name, o)); raise Again()
-            if o > at: L += s.gap(at, o, x.name in loc)
+            if o > at: L += s.gap(at, o, bare)
             nx = ms[i+1][0] if i + 1 < len(ms) else x.size or None
             if arr:
                 es = tsize(t) or next((y.size for y in s.S.values() if y.name == t), 1); c = max(1, (nx - o) // es) if nx else 1; L.append('    %s %s[%d];' % (t, n, c)); at = o + es * c
@@ -1035,13 +1039,17 @@ class Writer:
         if x.size == 1 and not ms: return L + ['};']
         if x.size > at:
             r = x.size - at
-            if at == 0 and x.size % 8 == 0: L.append('    %s _unk0x00[%d];' % ('long long' if s.rd.cookie is not None else 'void*', x.size // 8))
-            elif at == 0 and x.size % 4 == 0 and (s.rd.cookie is not None or x.name not in loc): L.append('    int _unk0x00[%d];' % (x.size // 4))
-            else: L += s.gap(at, x.size, x.name in loc)
+            if at == 0 and x.size % 8 == 0: L.append('    %s _unk0x00[%d];' % ('long long' if not bare else 'void*', x.size // 8))
+            elif at == 0 and x.size % 4 == 0 and not bare: L.append('    int _unk0x00[%d];' % (x.size // 4))
+            else: L += s.gap(at, x.size, bare)
         if len(L) == 2: L.append('    char _unk0x00[1];')
-        if x.name in loc and s.rd.cookie is None and (x.size or at) > 8 and not any(re.match(r'    [\w ]+\*+ ', l) for l in L): L.insert(2, '    %s() = default; %s(int);' % (x.name, x.name))
-        if s.opt.get('guard') and x.name in loc and x.size == 8 and not ms: L[2:] = ['    char _unk0x00[8];']
-        if s.opt.get('blob') and x.name in loc and s.rd.cookie is not None:
+        if bare and (x.size or at) > 8 and not any(re.match(r'    [\w ]+\*+ ', l) for l in L): L.insert(2, '    %s() = default; %s(int);' % (x.name, x.name))
+        if guarded and s.guarded is not None and not any(re.search(r'\w\[\w+\];', l) and '*' not in l for l in L) and any('*' in l for l in L):   # a struct with pointers is guarded for an array in it
+            for q, l in enumerate(L):
+                m = re.match(r'    ([^\[\]]+[ *]\w+;)( *// 0x\w+)?$', l)
+                if m: L[q] = '    union { %s char _bytes[%d]; };%s' % (m[1], tsize(m[1].rstrip(';').rsplit(' ', 1)[0]) or 8, m[2] or ''); break
+        if s.opt.get('guard') and own and x.size == 8 and not ms: L[2:] = ['    char _unk0x00[8];']
+        if s.opt.get('blob') and own and s.rd.cookie is not None:
             Q = []
             for l in L:
                 m = re.match(r'    (char|long long|int) _unk0x(\w+)\[(\w+)\];$', l)

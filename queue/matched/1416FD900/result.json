@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001416FD900",
+ "target": "WaitForAsyncVfxAttributesJob",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001416FD900"
+ ],
+ "imports": {},
+ "source_sha256": "dd7f3fa2b9760f1eeebb6031bbc30cb365e2bb00980ca52c04b1805d7bbc8019",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:05:46",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:24:41"
+}

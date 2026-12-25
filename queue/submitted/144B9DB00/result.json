@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144B9DB00",
+ "target": "sub_0000000144B9DB00",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144B9DB00"
+ ],
+ "imports": {},
+ "source_sha256": "5e553be76293843e093676d51a7fef21b9653430307da4a5fd3a60dce54f2a9a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:22:50",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 01:53:01",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Destroy+0x45: bgs::protocol::account::v1::VAccountId::?$GenericTypeHandler::Delete is marked 0x143bc4cc0 but the original uses 0x144bb4e00",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}

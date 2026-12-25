@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C51FF0",
+ "target": "D2FindTargetStrc::operator()",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C51FF0"
+ ],
+ "imports": {},
+ "source_sha256": "a56eaf1532ac9a7242426c31db57bc2e5c63aa90d99561f12930dd6af7b82109",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 11:17:26",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:24:41"
+}

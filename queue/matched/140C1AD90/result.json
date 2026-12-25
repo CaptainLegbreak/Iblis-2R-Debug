@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C1AD90",
+ "target": "MONSTERMODE_StartRun",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C1AD90"
+ ],
+ "imports": {},
+ "source_sha256": "aa9a249b5c49345ec6d0f1f943cd47c317b321dce628da0c4c12cf22cae81de7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:06:02",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:24:41"
+}

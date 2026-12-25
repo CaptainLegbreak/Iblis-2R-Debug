@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C3C120",
+ "target": "MISSMODE_SrvHit14_MeteorCenter_CatapultMeteor_RoyalStrikeMeteor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C3C120"
+ ],
+ "imports": {},
+ "source_sha256": "b2dde4b79d5926529170082345db258d187410d0911b028bf43b23f339268f99",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 10:57:46",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:24:41"
+}

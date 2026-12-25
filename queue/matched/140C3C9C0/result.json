@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C3C9C0",
+ "target": "MISSMODE_SrvHit17_Howl",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C3C9C0"
+ ],
+ "imports": {},
+ "source_sha256": "5532cf8c63e48369be7f271e13b5241a2e575e87ed4be4d049016caefab939f2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 10:57:49",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:24:41"
+}

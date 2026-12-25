@@ -134,15 +134,19 @@ Add to this file when something new explains more than one function. One lesson,
 - **The same shape as a solved function**: identical instructions with other constants and callees. The solved source fits with its addresses, offsets and strings exchanged; about 1,300 open
   functions have such a relative. Compare the instructions with the numbers left out before starting a function from nothing.
 - A scalar deleting destructor that tests `flags & 4` belongs to a class with its own `operator delete`: declare that and a virtual destructor, `thunk vdtor:` (0x1403672C0).
-- **The order of the locals in the frame** (measured with small units). Up to 8 locals: by size, the smallest first; among equal ones the most used first. More than 8: by uses per byte, the most
-  first; among equal ones the smallest first. A use is every load, store or address taken in the code; the compiler's own temporaries (`?:`, a kept object and its table, a value for a `const&`) count
-  as locals, variables nobody uses don't and have no place. Anything larger than 4 bytes is aligned to 8. The area as a whole is rounded up to 16 bytes from its start. So the order of the
-  declarations never matters, and a wrong order means a wrong size, a missing local or a missing use. `contrib/translate/frame.py` solves a frame by this.
+- **The order of the locals in the frame** (measured with small units). While they take up to 64 bytes together, each rounded up to 8: by size, the smallest first; among equal ones
+  the most used first. From there on: by uses per byte, the most first; among equal ones the smallest first. A use is every load, store or address taken in the code; the compiler's own temporaries (`?:`, a kept object and its table, a value for a `const&`) count
+  as locals, variables nobody uses don't and have no place. Anything larger than 4 bytes is aligned to 8. The area as a whole is rounded up to 16 bytes from its start. With a stack cookie there are three groups, each in this order: what the
+  cookie doesn't guard, guarded structs and arrays, arrays of `char`. So the order of the declarations never matters, and a wrong order means a wrong size, a missing local or a missing use. `contrib/translate/frame.py` solves a frame by this.
 - **Which locals get a stack cookie**: any struct with an array member that isn't of pointers (`char a[2]` already), and any plain struct over 8 bytes without a pointer. A constructor, destructor or private
   member takes a struct without arrays out of it.
 - `return p != 0;` leaves an int in the temporary (`mov dword ptr [t], 1`), `return p;` as a bool a byte. `a || b` and `!(a && b)` store 0 first, everything else 1 first.
 - `comiss a, b; jbe` is `a > b`; `ucomiss; jp L; jne L` is `==`.
 - A variadic function stores its named parameters last first, then the registers left over first to last.
+- **A function result copied once into its local** (`rep movsb` from a temporary, no cookie): the struct has default member values and no constructor of its own (`union { ... tUnit = {}; ... }; unsigned char nKind = 0;`,
+  the missile link in 0x140C46430). A plain struct gets a cookie as well; one with a declared constructor is built in place, with no copy.
+- **A lambda or `blz::function` in the frame:** the captures come after the function object only when they are declared as pointers. Stand-ins with `char[]` members move to the top of the frame,
+  beside the real buffers. A closure read back with `lea rdx` is a named local; `mov rdx, rax` is a temporary (0x140C451B0 has both kinds of object).
 
 ## Names and layouts to use
 

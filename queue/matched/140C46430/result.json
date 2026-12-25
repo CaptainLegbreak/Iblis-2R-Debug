@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C46430",
+ "target": "MISSMODE_CheckMissileLink",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C46430",
+  "0x0000000140C511A0"
+ ],
+ "imports": {},
+ "source_sha256": "de4b5abd7c0b0320dbe0a42d57c052eb06cf90a5d81d18d3db6c434e29ccd223",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 11:17:20",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:24:41"
+}

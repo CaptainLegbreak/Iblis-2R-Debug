@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140DDB8E0",
+ "target": "MISSILES_CreateMissileFromParams",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DDB8E0",
+  "0x0000000140DDDB30",
+  "0x0000000140DDDBB0",
+  "0x0000000140DDDC30",
+  "0x0000000140DDDC70",
+  "0x0000000140DDDD50",
+  "0x0000000140DDDDD0",
+  "0x0000000140DDDED0"
+ ],
+ "imports": {},
+ "source_sha256": "2bc8db48bdc02d93a6ee3340744e10c7f434b1a360b93b6ff7640fb1841ecce4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 10:57:47",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:24:41"
+}

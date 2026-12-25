@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403ED400",
+ "target": "SStrCatSafe",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403ECD90",
+  "0x00000001403ECF60",
+  "0x00000001403ED400"
+ ],
+ "imports": {},
+ "source_sha256": "3b92511a8f9fa224015f495992d09301152470be9180b18a04b8314aa619fd33",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:17:22",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C51820",
+ "target": "D2SendMissilesStrc::operator()",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C51820"
+ ],
+ "imports": {},
+ "source_sha256": "b18ec3601c281475bb1b9636da876655c83f1801a3b116d9aa11b22fe75a3056",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 11:17:22",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:24:41"
+}

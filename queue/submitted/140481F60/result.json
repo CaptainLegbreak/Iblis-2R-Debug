@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140481F60",
+ "target": "MSG_SendDwords3",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140481F60"
+ ],
+ "imports": {},
+ "source_sha256": "41025fcd323010e2f2d19780fc12621d8cca9be5c354fc72a61cd2c0d92361b7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:17:29",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

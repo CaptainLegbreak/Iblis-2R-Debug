@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140924590",
+ "target": "DataTablesGetInstance",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140924590"
+ ],
+ "imports": {},
+ "source_sha256": "ed1fb3dab54f38f621db1a3222169b826318da376cf6f4aa99a76db7b4193a07",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:01:44",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:24:41"
+}
