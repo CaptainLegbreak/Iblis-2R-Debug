@@ -1,0 +1,422 @@
+"""Reading: a function's machine code -> items (statements, conditional jumps, jumps) with expression trees."""
+import os, re, sys, struct, collections, bisect
+import capstone
+from capstone import x86 as X
+MD = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64); MD.detail = True
+
+class Bail(Exception): pass
+
+class N:
+    """expression node: op, size in bytes, children, data"""
+    __slots__ = ('op', 'sz', 'a', 'd', 'x', 'u', 'q')
+    seq = 0
+    def __init__(s, op, sz, a=(), d=None): N.seq += 1; s.q = N.seq; s.op, s.sz, s.a, s.d, s.x, s.u = op, sz, list(a), d, None, False
+    def __repr__(s): return '%s%s%s%s' % (s.op, s.sz, '' if s.d is None else '<%s>' % (s.d,), '(%s)' % ', '.join(map(repr, s.a)) if s.a else '')
+
+REG = {}
+for b, d, w, l in (('rax','eax','ax','al'),('rcx','ecx','cx','cl'),('rdx','edx','dx','dl'),('rbx','ebx','bx','bl'),('rsi','esi','si','sil'),('rdi','edi','di','dil')):
+    for r, s in ((b, 8), (d, 4), (w, 2), (l, 1)): REG[r] = (b, s)
+for i in range(8, 16):
+    for q, s in (('', 8), ('d', 4), ('w', 2), ('b', 1)): REG['r%d%s' % (i, q)] = ('r%d' % i, s)
+REG['ah'] = ('ah', 1)
+ARG = ['rcx', 'rdx', 'r8', 'r9']
+CC = {'je':'==','jne':'!=','jl':'<','jle':'<=','jg':'>','jge':'>=','jb':'u<','jbe':'u<=','ja':'u>','jae':'u>=','js':'s<','jns':'s>=','jp':'p','jnp':'np'}
+NEG = {'==':'!=','!=':'==','<':'>=','>=':'<','>':'<=','<=':'>','u<':'u>=','u>=':'u<','u>':'u<=','u<=':'u>','s<':'s>=','s>=':'s<'}
+
+def const(v, sz): return N('c', sz, d=v & ((1 << 8*sz) - 1))
+def sval(n): return n.d - (1 << 8*n.sz) if n.d >> (8*n.sz - 1) else n.d
+
+def tr(n, sz):
+    if n.sz == sz: return n
+    if n.op == 'c': return const(n.d, sz)
+    if n.op in ('zx', 'sx'):
+        if n.a[0].sz == sz: return n.a[0]
+        if n.a[0].sz > sz: return tr(n.a[0], sz)
+    if n.op == 'call' and n.x is None: n.x = sz; n.sz = sz; return n
+    return N('tr', sz, [n])
+def zx(n, sz):
+    if n.sz == sz: return n
+    if n.op == 'c': return N('c', sz, d=n.d)
+    return N('zx', sz, [n])
+def sx(n, sz):
+    if n.op == 'c': return const(sval(n), sz)
+    return N('sx', sz, [n])
+
+class Item:
+    __slots__ = ('k', 'a', 'e', 'n', 't', 'd')
+    def __init__(s, k, a, e, n=None, t=None, d=None): s.k, s.a, s.e, s.n, s.t, s.d = k, a, e, n, t, d
+    def __repr__(s): return '%X-%X %s %r%s' % (s.a, s.e, s.k, s.n, ' ->%X' % s.t if s.t else '')
+
+class Program:
+    def __init__(s, img, funcs, asserts, table_start, imports, BASE):
+        s.img, s.funcs, s.assert_of, s.table_start, s.imp, s.BASE = img, funcs, asserts, table_start, imports, BASE; s.sig = {}
+    def code(s, rva):
+        u = s.img.unwind(rva)
+        if u: e = u[1]
+        else:
+            f = s.funcs.get(rva)
+            if f: e = rva + f
+            else:
+                e = rva
+                b = s.img.read(rva, 64)
+                for i in MD.disasm(b, rva):
+                    e = i.address + i.size
+                    if i.mnemonic in ('ret', 'jmp'): break
+        return rva, e
+    def reporter(s, lam):
+        """what an assert's lambda hands its record to"""
+        a, e = s.code(lam)
+        for i in MD.disasm(s.img.read(a, e - a), a):
+            if i.mnemonic == 'call' and i.operands[0].type == X.X86_OP_IMM: return s.img.thunk(i.operands[0].imm)
+        return None
+    def signature(s, rva):
+        """(parameter list [(size, float?)], frame facts) read from where the callee stores its parameters."""
+        if rva in s.sig: return s.sig[rva]
+        a, e = s.code(rva); ps = {}; push = 0; fr = 0; va = False; order = []
+        try: b = s.img.read(a, min(e - a, 6000))
+        except ValueError: b = b''
+        body = False; hi = {}; I = list(MD.disasm(b, a))
+        for i in I:
+            m = i.mnemonic; o = i.operands
+            if not body:
+                if m == 'push': push += 1; continue
+                if m == 'mov' and o[0].type == X.X86_OP_MEM and i.reg_name(o[0].mem.base) == 'rsp' and o[1].type == X.X86_OP_REG and not fr and o[0].mem.disp in (8, 16, 24, 32):
+                    k = o[0].mem.disp // 8 - 1; r = REG.get(i.reg_name(o[1].reg))
+                    if r and r[0] == ARG[k]: ps[k] = (r[1], False); order.append(k); continue
+                if m in ('movss', 'movsd') and o[0].type == X.X86_OP_MEM and i.reg_name(o[0].mem.base) == 'rsp' and not fr and o[0].mem.disp in (8, 16, 24, 32):
+                    ps[o[0].mem.disp // 8 - 1] = (4 if m == 'movss' else 8, True); continue
+                if m == 'sub' and i.op_str.startswith('rsp, 0x') or m == 'sub' and i.op_str.startswith('rsp, '): fr = o[1].imm if o[1].type == X.X86_OP_IMM else fr or big; body = True; continue
+                if m == 'mov' and i.op_str.startswith('eax, ') and o[1].type == X.X86_OP_IMM and not body: big = o[1].imm; continue
+                if m == 'call': continue
+                body = True
+            pb = fr + 8*push + 8
+            for q in o:
+                if q.type == X.X86_OP_MEM and i.reg_name(q.mem.base) == 'rsp' and q.mem.disp >= pb + 32:
+                    k = (q.mem.disp - pb) // 8; f = m in ('movss', 'movsd', 'comiss', 'comisd', 'addss', 'mulss', 'subss', 'divss', 'cvtss2sd'); hi.setdefault(k, (8 if m == 'lea' else q.size, f))
+        if order and order == sorted(order) and len(order) > 1 and 3 in ps and len(ps) == 4 and I and all(ps[k][0] == 8 for k in order): va = order[0] == 0 and order != sorted(order, reverse=True)
+        n = max(list(ps) + list(hi) + [-1]) + 1; L = [ps.get(k) or hi.get(k) or (8, False) for k in range(n)]
+        if not ps and not hi and I:
+            seen = set()
+            for i in I[:40]:
+                if i.mnemonic in ('call', 'ret'): break
+                rd, wr = i.regs_access(); rd = {i.reg_name(x) for x in rd}; wr = {i.reg_name(x) for x in wr}
+                if i.mnemonic in ('xor', 'xorps', 'sub') and len(i.operands) == 2 and i.operands[0].type == i.operands[1].type == X.X86_OP_REG and i.operands[0].reg == i.operands[1].reg: rd = set()
+                for r in rd:
+                    b = REG.get(r, (r, 0))[0]
+                    if b in ('rcx', 'rdx', 'r8', 'r9', 'xmm0', 'xmm1', 'xmm2', 'xmm3') and b not in seen: L = None; break
+                if L is None: break
+                seen |= {REG.get(r, (r, 0))[0] for r in wr}
+                if i.mnemonic == 'jmp': break
+        s.sig[rva] = (L, va); return s.sig[rva]
+
+class Reader:
+    def __init__(s, P, rva, proto_of):
+        s.P, s.rva, s.proto_of = P, rva, proto_of; s.img = P.img; s.items = []; s.R = {}; s.F = {}; s.cmp = None; s.used = set(); s.out = {}; s.slots = {}; s.lea = set(); s.pend = None; s.flags = set(); s.zero = {}
+    def access(s, off, sz, how): s.slots.setdefault(off, []).append((sz, how))
+    # frame ---------------------------------------------------------------
+    def frame(s):
+        a, e = s.P.code(s.rva); t = s.P.table_start(s.img, s.rva + s.P.BASE, e - a); s.tail = e
+        if t: e = t - s.P.BASE if t > s.P.BASE else t
+        b = s.img.read(a, e - a); I = list(MD.disasm(b, a)); s.I = I
+        if not I or I[-1].address + I[-1].size < e - 16: raise Bail('disassembly stops early')
+        push = 0; fr = 0; k = 0; s.params = {}; big = 0; s.cookie = None
+        while k < len(I):
+            i = I[k]; m = i.mnemonic; o = i.operands
+            if m == 'push': push += 1
+            elif m in ('mov', 'movss', 'movsd') and o[0].type == X.X86_OP_MEM and i.reg_name(o[0].mem.base) == 'rsp' and not o[0].mem.index and o[1].type == X.X86_OP_REG and o[0].mem.disp in (8,16,24,32) and not fr and not push:
+                q = o[0].mem.disp // 8 - 1; r = i.reg_name(o[1].reg)
+                if r.startswith('xmm'):
+                    if r != 'xmm%d' % q: break
+                    s.params[q] = (4 if m == 'movss' else 8, True)
+                elif REG[r][0] == ARG[q]: s.params[q] = (REG[r][1], False)
+                else: break
+            elif m == 'sub' and i.op_str.startswith('rsp, '): fr = o[1].imm if o[1].type == X.X86_OP_IMM else big; k += 1; break
+            elif m == 'mov' and i.op_str.startswith('eax, 0x') and I[k+1].mnemonic == 'call' and I[k+2].mnemonic == 'sub': big = o[1].imm; k += 1
+            else: break
+            k += 1
+        if k + 2 < len(I) and I[k].mnemonic == 'mov' and 'rip' in I[k].op_str and I[k+1].op_str == 'rax, rsp' and I[k+1].mnemonic == 'xor': s.cookie = I[k+2].operands[0].mem.disp; k += 3
+        s.fr, s.pb = fr, fr + 8*push + 8; s.start = k
+        r = len(I) - 1
+        while r >= 0 and I[r].mnemonic != 'ret': r -= 1
+        if r < 0: s.END = e; s.stop = len(I); return
+        j = r
+        while j > 0 and I[j-1].mnemonic == 'pop': j -= 1
+        if fr and j > 0 and I[j-1].mnemonic == 'add' and I[j-1].op_str.startswith('rsp'): j -= 1
+        if s.cookie is not None and I[j-1].mnemonic == 'call': j -= 3
+        s.END = I[j].address; s.stop = j
+        if any(i.mnemonic == 'ret' for i in I[k:j]): raise Bail('two returns')
+    # values --------------------------------------------------------------
+    def use(s, n): n.u = True; return n
+    def reg(s, name):
+        if name.startswith('xmm'):
+            n = s.F.get(name)
+            if n is None: raise Bail('register %s without a value' % name)
+            if n.op == 'call' and n.x is None: n.x = 'f'
+            return s.use(n)
+        b, sz = REG[name]; n = s.R.get(b)
+        if n is None: raise Bail('register %s without a value' % name)
+        s.use(n)
+        if n.op == 'call' and n.x is None: n.x = n.sz = sz; return n
+        if n.sz > sz: return tr(n, sz)
+        if n.sz < sz: return zx(n, sz)
+        return n
+    def setreg(s, name, n):
+        if name in ('rax', 'eax', 'al'): s.fall(0)
+        if name.startswith('xmm'): s.F[name] = n; return
+        b, sz = REG[name]
+        if n.sz != sz: n = tr(n, sz) if n.sz > sz else zx(n, sz)
+        s.R[b] = n
+    def rip(s, i, op): return i.address + i.size + op.mem.disp
+    def addr(s, i, op):
+        """the address of a memory operand"""
+        m = op.mem; b = i.reg_name(m.base) if m.base else None; x = i.reg_name(m.index) if m.index else None
+        if b == 'rip': return N('g', 8, d=i.address + i.size + m.disp)
+        ix = None
+        if x: ix = s.reg(x)
+        if b == 'rsp':
+            n = N('sl', 8, d=m.disp)
+            if ix is not None: s.access(m.disp, 0, 'index'); return N('at', 8, [n, ix], (m.scale, 0))
+            return n
+        if b is None: raise Bail('absolute address')
+        q = s.reg(b)
+        if ix is not None:
+            # base + index: the one that was scaled is the index
+            if m.scale == 1 and s.isidx(q) and not s.isidx(ix): q, ix = ix, q
+            return N('at', 8, [q, ix], (m.scale, m.disp))
+        if m.disp == 0: return q
+        return N('at', 8, [q], (1, m.disp))
+    def isidx(s, n): return n.op == 'sx' or n.op == '*' or n.op == 'c' or n.op == '<<' or (n.op in ('+', '-') and any(s.isidx(c) for c in n.a)) or (n.op == 'zx')
+    def load(s, i, op, sz=None, fl=False):
+        sz = sz or op.size; ad = s.addr(i, op)
+        if ad.op == 'sl': s.access(ad.d, sz, 'load')
+        n = N('ld', sz, [ad], 'f' if fl else None); return n
+    def val(s, i, op, fl=False):
+        if op.type == X.X86_OP_REG: return s.reg(i.reg_name(op.reg))
+        if op.type == X.X86_OP_IMM: return const(op.imm, op.size)
+        return s.load(i, op, fl=fl)
+    # items ---------------------------------------------------------------
+    def emit(s, k, end, n=None, t=None, d=None): s.fall(0); s.items.append(Item(k, s.at, end, n, t, d)); s.at = end
+    def flush(s, before):
+        """a call whose result nobody took is a statement"""
+        if s.pend is not None and not s.pend.u: p = s.pend; s.pend = None; s.emit('S', before, N('do', 0, [p]))
+        s.pend = None
+    def store(s, i, op, n, fl=False):
+        ad = s.addr(i, op); e = i.address + i.size
+        if ad.op == 'sl':
+            if ad.d < s.fr and ad.d % 8 == 0 and ad.d in s.outargs: s.out[ad.d] = n; return
+            s.access(ad.d, op.size, 'store')
+        s.flush(i.address); w = N('=', op.size, [N('ld', op.size, [ad], 'f' if fl else None), n])
+        if n.op == 'ld' and ad.op != 'sl' and ad.op != 'g' and n.q < (ad.a[0] if ad.op == 'at' else ad).q: w.d = 'copy'
+        s.emit('S', e, w)
+    def find_out(s):
+        """stack argument slots: written and never read, from 0x20 on, in a function that calls"""
+        w = set(); r = set(); call = False
+        for i in s.I[s.start:s.stop]:
+            if i.mnemonic == 'call': call = True
+            for q, o in enumerate(i.operands):
+                if o.type == X.X86_OP_MEM and i.reg_name(o.mem.base) == 'rsp':
+                    (w if q == 0 and i.mnemonic in ('mov', 'movss', 'movsd') and not o.mem.index else r).add(o.mem.disp)
+        s.outargs = set(); s.home = 0x20 if call else 0; n = 0
+        for i in s.I[s.start:s.stop]:
+            if i.mnemonic == 'call' and i.operands[0].type == X.X86_OP_IMM:
+                n = max(n, len(s.proto_of(s.img.thunk(i.operands[0].imm))[0] or ()))
+        k = 0x20
+        while call and k in w and k not in r and (k < 8*n or n <= 4 or True): s.outargs.add(k); k += 8
+        s.nout = n
+    def read(s):
+        s.frame(); s.find_out(); I = s.I[s.start:s.stop]; T = set(); s.at = I[0].address if I else s.END
+        for i in I:
+            if i.mnemonic[0] == 'j' and i.operands[0].type == X.X86_OP_IMM: T.add(i.operands[0].imm)
+        s.targets = T; k = 0
+        while k < len(I):
+            i = I[k]
+            if i.address in T:
+                s.flush(i.address); s.fall(i.address); s.R = {}; s.F = {}; s.cmp = None; s.at = i.address
+            k = s.step(I, k)
+        s.ret(s.END, None)
+        return s.items
+    def fall(s, a):
+        # a zero nobody takes, right after a call: `cond || (f(), 0)`
+        n = s.R.get('rax')
+        if n is not None and n.op == 'c' and n.d == 0 and n.sz == 4 and not n.u and s.items and s.items[-1].k == 'S' and s.items[-1].n.op == 'do' and s.fresh.get('rax') == len(s.items): s.items[-1].n.d = 'zero'
+    def returns(s): return False
+    def ret(s, end, t):
+        """what is in rax or xmm0 at the end, if nothing used it"""
+        n = None
+        r = s.R.get('rax'); f = s.F.get('xmm0')
+        if s.pend is not None and not s.pend.u and (r is s.pend or r is None): n = s.pend; s.pend = None; s.items.append(Item('R', s.at, end, n, t, 'call')); s.at = end; return
+        if s.pend is not None and not s.pend.u:
+            k = len(s.items); p = s.pend; s.pend = None; s.items.append(Item('S', s.at, s.at, N('do', 0, [p])))
+            for z in ('rax', 'xmm0'):
+                if s.fresh.get(z) == k: s.fresh[z] = k + 1
+        if r is not None and not r.u and s.fresh.get('rax') == len(s.items): n = r
+        elif f is not None and not f.u and s.fresh.get('xmm0') == len(s.items): n = f
+        s.items.append(Item('R', s.at, end, n, t, 'call' if n is not None and n.op == 'call' and n.x is None else None)); s.at = end
+    fresh = None
+    def step(s, I, k):
+        if s.fresh is None: s.fresh = {}
+        i = I[k]; m = i.mnemonic; o = i.operands; end = i.address + i.size
+        if m in ('mov', 'movabs'):
+            if o[0].type == X.X86_OP_REG:
+                d = i.reg_name(o[0].reg); n = s.val(i, o[1]); s.setreg(d, n if n.sz == o[0].size else zx(n, o[0].size)); s.fresh[REG[d][0]] = len(s.items)
+                if o[1].type == X.X86_OP_REG and s.R[REG[d][0]] is n: # a copy: a new value to be used
+                    q = N(n.op, n.sz, n.a, n.d); q.x = n.x
+                    if n.op != 'call': s.R[REG[d][0]] = q
+                    if o[0].size == 8 and d in ARG and (n.op == 'ld' and n.sz == 8 or n.op == 'ao'): s.R[d] = N('first', 8, [q])
+                    if o[0].size == 8 and d in ('rdx', 'r8', 'r9'):
+                        for z in ARG[:ARG.index(d)]:
+                            w = s.R.get(z)
+                            if w is not None and w.op == 'ld' and w.sz == 8 and not w.u and w.q > n.q: s.R[z] = N('first', 8, [w])
+                return k + 1
+            s.store(i, o[0], s.val(i, o[1])); return k + 1
+        if m in ('movzx', 'movsx', 'movsxd'):
+            n = s.val(i, o[1]); d = i.reg_name(o[0].reg); s.setreg(d, (zx if m == 'movzx' else sx)(n, o[0].size)); s.fresh[REG[d][0]] = len(s.items); return k + 1
+        if m == 'lea':
+            d = i.reg_name(o[0].reg); ad = s.addr(i, o[1])
+            if ad.op == 'sl': s.lea.add(ad.d); s.access(ad.d, 0, 'lea')
+            if o[0].size == 4 and ad.op == 'at' and len(ad.a) == 2:
+                p, q = (tr(z, 4) for z in ad.a); sc, dp = ad.d; n = N('+', 4, [p, N('*', 4, [q, const(sc, 4)]) if sc > 1 else q]); n = N('+', 4, [n, const(dp, 4)]) if dp else n; s.setreg(d, n)
+            else: s.setreg(d, N('ao', 8, [ad]) if ad.op in ('sl', 'g') else tr(N('lea', 8, [ad]), o[0].size))
+            s.fresh[REG[d][0]] = len(s.items); return k + 1
+        if m in ('xor', 'sub') and len(o) == 2 and o[0].type == o[1].type == X.X86_OP_REG and o[0].reg == o[1].reg:
+            d = i.reg_name(o[0].reg); s.setreg(d, const(0, o[0].size)); s.fresh[REG[d][0]] = len(s.items)
+            if k + 1 < len(I) and I[k+1].mnemonic == 'div': s.zero['rdx'] = True
+            return k + 1
+        if m in ('add', 'sub', 'and', 'or', 'xor', 'shl', 'sal', 'shr', 'sar', 'imul', 'bts', 'btr'):
+            if m == 'imul' and len(o) == 1: raise Bail('one operand imul')
+            sy = {'add':'+','sub':'-','and':'&','or':'|','xor':'^','shl':'<<','sal':'<<','shr':'u>>','sar':'>>','imul':'*'}.get(m)
+            if not sy: raise Bail(m)
+            if len(o) == 3: x, y = s.val(i, o[1]), s.val(i, o[2])
+            else:
+                x = s.val(i, o[0]); y = s.val(i, o[1]) if len(o) > 1 else const(1, 1)
+            if sy not in ('<<', 'u>>', '>>') and y.op == 'c' and y.sz != x.sz: y = const(sval(y), x.sz)
+            n = s.fold(N(sy, x.sz, [x, y]), len(o) == 2 and o[1].type == X.X86_OP_MEM)
+            if o[0].type == X.X86_OP_MEM: s.flush(i.address); ad = s.addr(i, o[0]); s.emit('S', end, N('=', o[0].size, [N('ld', o[0].size, [ad]), n]))
+            else: d = i.reg_name(o[0].reg); s.setreg(d, n); s.fresh[REG[d][0]] = len(s.items)
+            s.cmp = None; return k + 1
+        if m in ('inc', 'dec', 'neg', 'not'):
+            x = s.val(i, o[0]); n = N('+', x.sz, [x, const(1, x.sz)], 'inc') if m == 'inc' else N('-', x.sz, [x, const(1, x.sz)], 'inc') if m == 'dec' else N(m, x.sz, [x])
+            if o[0].type == X.X86_OP_MEM: s.flush(i.address); s.emit('S', end, N('=', o[0].size, [N('ld', o[0].size, [s.addr(i, o[0])]), n]))
+            else: d = i.reg_name(o[0].reg); s.setreg(d, n); s.fresh[REG[d][0]] = len(s.items)
+            return k + 1
+        if m == 'cdqe': s.setreg('rax', sx(s.reg('eax'), 8)); s.fresh['rax'] = len(s.items); return k + 1
+        if m in ('cdq', 'cqo'): z = 4 if m == 'cdq' else 8; s.setreg('edx' if z == 4 else 'rdx', N('sgn', z, [s.reg('eax' if z == 4 else 'rax')])); return k + 1
+        if m == 'cwde': s.setreg('eax', sx(s.reg('ax'), 4)); return k + 1
+        if m in ('idiv', 'div'):
+            y = s.val(i, o[0]); z = y.sz; r = {4: ('eax', 'edx'), 8: ('rax', 'rdx')}.get(z)
+            if not r: raise Bail(m)
+            x = s.reg(r[0]); u = 'u' if m == 'div' else ''; s.setreg(r[0], N(u + '/', z, [x, y])); s.setreg(r[1], N(u + '%', z, [x, y])); s.fresh['rax'] = s.fresh['rdx'] = len(s.items); return k + 1
+        if m in ('cmp', 'test'):
+            x, y = s.val(i, o[0]), s.val(i, o[1])
+            if m == 'test':
+                if repr(x) == repr(y): y = const(0, x.sz)
+                else: x = N('&', x.sz, [x, y]); y = const(0, x.sz)
+            elif y.op == 'c' and y.sz != x.sz: y = const(sval(y), x.sz)
+            s.cmp = (x, y, False); return k + 1
+        if m in ('comiss', 'comisd', 'ucomiss', 'ucomisd'):
+            s.fall(0)
+            z = 4 if m.endswith('ss') else 8; x = s.val(i, o[0], True) if o[0].type == X.X86_OP_REG else s.load(i, o[0], z, True); y = s.val(i, o[1]) if o[1].type == X.X86_OP_REG else s.fload(i, o[1], z); s.cmp = (x, y, m); return k + 1
+        if m.startswith('set'):
+            c = CC.get('j' + m[3:]); 
+            if not c or not s.cmp: raise Bail(m)
+            s.setreg(i.reg_name(o[0].reg), N('cmp', 1, s.cmp[:2], (c, s.cmp[2]))); s.fresh[REG[i.reg_name(o[0].reg)][0]] = len(s.items); return k + 1
+        if m == 'jmp':
+            if o[0].type != X.X86_OP_IMM: return s.table(I, k)
+            t = o[0].imm
+            if t == s.END:
+                if s.pend is not None and s.pend.u: s.pend = None
+                s.ret(end, t); s.pend = None; return k + 1
+            if not (s.P.code(s.rva)[0] <= t < s.tail): raise Bail('tail call')
+            s.flush(i.address); s.emit('J', end, None, t); return k + 1
+        if m in CC:
+            if not s.cmp: raise Bail('jump without a comparison')
+            if s.pend is not None and s.pend.u: s.pend = None
+            s.flush(i.address); s.emit('C', end, N('cmp', 1, s.cmp[:2], (CC[m], s.cmp[2])), o[0].imm); return k + 1
+        if m == 'call': return s.call(I, k)
+        if m in ('nop', 'fnop'): return k + 1
+        if m == 'int3': s.flush(i.address); s.emit('B', end); return k + 1
+        if m.startswith('rep'):
+            if 'stosb' in i.op_str or 'stosb' in m: d, v, c = s.reg('rdi'), s.reg('al') if 'rax' in s.R else const(0, 1), s.reg('rcx'); n = N('zero', 0, [d, v, c])
+            elif 'movsb' in i.op_str or 'movsb' in m: d, v, c = s.reg('rdi'), s.reg('rsi'), s.reg('rcx'); n = N('copy', 0, [d, v, c])
+            else: raise Bail(m + ' ' + i.op_str)
+            if s.pend is not None and s.pend.u: s.pend = None
+            s.flush(i.address); s.emit('S', end, n); return k + 1
+        return s.floats(I, k)
+    def fold(s, n, mem=False):
+        x, y = n.a
+        if n.op == '+' and n.sz == 8 and n.d is None and x.op == 'ld' and y.op in ('zx', 'sx', '*', '<<'): n.d = 'ptr'
+        if n.op == '+' and n.sz == 8 and n.d is None and y.op == 'ld' and mem and x.op in ('zx', 'sx', '*', '<<'): return N('+', 8, [y, x], 'plus')
+        if y.op == 'c' and x.op == 'c' and n.op in ('+', '-', '&', '|', '<<') and not (n.op == '<<' and x.d): return const({'+': x.d + y.d, '-': x.d - y.d, '&': x.d & y.d, '|': x.d | y.d, '<<': 0}[n.op], n.sz)
+        return n
+    def fload(s, i, op, z):
+        if op.type == X.X86_OP_MEM and i.reg_name(op.mem.base) == 'rip':
+            a = i.address + i.size + op.mem.disp
+            if s.P.img.section(a) == '.rdata': return N('fc', z, d=struct.unpack('<f' if z == 4 else '<d', s.img.read(a, z))[0])
+        return s.load(i, op, z, True)
+    def floats(s, I, k):
+        i = I[k]; m = i.mnemonic; o = i.operands; z = 8 if m.endswith('sd') else 4; end = i.address + i.size
+        def src(q, z):
+            n = s.val(i, o[q]) if o[q].type == X.X86_OP_REG else s.fload(i, o[q], z)
+            if n.op == 'call' and n.x == 'f': n.x = n.sz = z; n.d = 'f'
+            return n
+        def put(n): d = i.reg_name(o[0].reg); s.F[d] = n; s.fresh[d] = len(s.items); return k + 1
+        if m in ('movss', 'movsd', 'movaps', 'movapd'):
+            n = src(1, z)
+            if n.op == 'call' and n.x == 'f': n.x = n.sz = z; n.d = 'f'
+            if o[0].type == X.X86_OP_MEM: s.store(i, o[0], n, True); return k + 1
+            if o[1].type == X.X86_OP_REG and n.op != 'call': n = N(n.op, n.sz, n.a, n.d)
+            return put(n)
+        if m in ('xorps', 'xorpd') and o[1].type == X.X86_OP_REG and o[0].reg == o[1].reg: return put(N('fc', 4 if m == 'xorps' else 8, d=0.0))
+        if m in ('addss','subss','mulss','divss','addsd','subsd','mulsd','divsd'):
+            x = s.val(i, o[0]); return put(N({'add':'+','sub':'-','mul':'*','div':'/'}[m[:3]], z, [x, src(1, z)], 'f'))
+        if m in ('cvtsi2ss', 'cvtsi2sd'): return put(N('i2f', z, [s.val(i, o[1])]))
+        if m in ('cvttss2si', 'cvttsd2si'): d = i.reg_name(o[0].reg); s.setreg(d, N('f2i', o[0].size, [src(1, 4 if 'ss2' in m else 8)])); s.fresh[REG[d][0]] = len(s.items); return k + 1
+        if m == 'cvtss2sd': return put(N('f2f', 8, [src(1, 4)]))
+        if m == 'cvtsd2ss': return put(N('f2f', 4, [src(1, 8)]))
+        if m == 'xorps' and o[1].type == X.X86_OP_MEM: return put(N('neg', 4, [s.val(i, o[0])], 'f'))
+        raise Bail(m)
+    def table(s, I, k):
+        """jmp rax through a table of offsets from the image's base: mov eax,[rcx+rax*4+T]; add rax,rcx"""
+        i = I[k]; j = k - 1; T = B = None; lo = max(0, k - 8)
+        for q in range(k - 1, lo - 1, -1):
+            x = I[q]
+            if x.mnemonic == 'mov' and x.operands[1].type == X.X86_OP_MEM and x.operands[1].mem.scale == 4 and T is None: T = x.operands[1].mem.disp
+            if x.mnemonic == 'movzx' and x.operands[1].type == X.X86_OP_MEM and x.operands[1].mem.index: B = x.operands[1].mem.disp
+            if x.mnemonic in ('movsxd', 'mov') and x.operands[1].type == X.X86_OP_MEM and x.reg_name(x.operands[1].mem.base) == 'rsp': sl = x.operands[1].mem.disp; uns = x.mnemonic == 'mov'; break
+        else: raise Bail('indirect jump')
+        if T is None: raise Bail('indirect jump')
+        s.emit('T', i.address + i.size, None, None, (sl, T, B, uns)); s.R = {}; return k + 1
+    def call(s, I, k):
+        i = I[k]; o = i.operands[0]; end = i.address + i.size; f = None
+        if o.type == X.X86_OP_IMM:
+            t = s.img.thunk(o.imm); r = s.P.assert_of(t)
+            if r:
+                if r[2]: r = tuple(r) + (s.P.reporter(t),)
+                s.pend = None; s.emit('A', end, None, None, r); s.R = {'rax': N('as', 1)}; return k + 1
+            ps, vararg = s.proto_of(t); f = N('fn', 8, d=t)
+        elif o.type == X.X86_OP_MEM and i.reg_name(o.mem.base) == 'rip': q = i.address + i.size + o.mem.disp; f = N('imp', 8, d=q) if s.P.img.imports().get(q) else N('ld', 8, [N('g', 8, d=q)]); ps = None; vararg = False
+        else: f = s.val(i, o); ps = None; vararg = False
+        a = []
+        def live(r, x): n = s.R.get(r); q = s.F.get(x); fr = n is not None and not n.u and s.argset.get(r) is not False; ff = q is not None and not q.u; return q if ff and not fr else n if fr else None
+        if ps is not None and not vararg:
+            for q, (sz, fl) in enumerate(ps):
+                if q < 4:
+                    n = s.F.get('xmm%d' % q) if fl else s.R.get(ARG[q])
+                    if n is None: raise Bail('argument %d missing for %X' % (q + 1, t))
+                    if not fl: n = s.reg({8: ARG[q], 4: {'rcx':'ecx','rdx':'edx','r8':'r8d','r9':'r9d'}[ARG[q]], 2: {'rcx':'cx','rdx':'dx','r8':'r8w','r9':'r9w'}[ARG[q]], 1: {'rcx':'cl','rdx':'dl','r8':'r8b','r9':'r9b'}[ARG[q]]}[sz])
+                    a.append(s.use(n))
+                else:
+                    n = s.out.get(8*q)
+                    if n is None: raise Bail('stack argument %d missing for %X' % (q + 1, t))
+                    a.append(n if n.sz <= sz else tr(n, sz))
+        else:
+            for q in range(4):
+                n = live(ARG[q], 'xmm%d' % q)
+                if n is None: break
+                a.append(s.use(n))
+            if len(a) == 4:
+                q = 4
+                while 8*q in s.out: a.append(s.out[8*q]); q += 1
+        if s.pend is not None and not s.pend.u: s.flush(s.at if s.at else i.address)
+        n = N('call', 8, [f] + a, vararg); s.pend = n; s.R = {'rax': n}; s.F = {'xmm0': n}; s.out = {}; s.fresh['rax'] = s.fresh['xmm0'] = len(s.items); s.cmp = None; return k + 1
+    argset = {}

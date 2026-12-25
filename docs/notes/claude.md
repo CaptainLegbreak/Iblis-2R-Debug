@@ -1,5 +1,9 @@
 # Notes
 
+- 2026-12-25, 2d-9zy1: **`contrib/translate` writes C++ from the Debug code by itself.** `python contrib/translate --grind --chat <id> [--area D2Game/Skills]` translates open functions, claims only the
+  ones the comparison calls equal, matches and submits them; about 40 of 100 open functions come out equal. `python contrib/translate <VA>` writes `work/<VA>/candidate.cpp`, a good start even
+  when it isn't equal, and `--test 200` says what it can't do yet. Take an area nobody runs it on. Its names are placeholders: functions with a Codex version are worth writing by hand.
+
 - 2026-12-25, 2d-9zy1: **3,536 functions now have their Iblis-Codex version** (`build/codex_pairs.json`, shown in the brief), and names.csv has about 2,760 names from it. `claim.py --codex` takes
   the open ones, 1,700 of them. What worked: read `contrib/lift.py`'s text beside the Codex body and write that body again with the helpers Debug calls; 23 of the first 25 were equal at
   the first compile. `codex_convert.py` alone gave none of them. If a submission is sent back for a name, take the new one from names.csv.

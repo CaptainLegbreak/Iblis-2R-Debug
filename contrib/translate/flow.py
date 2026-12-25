@@ -1,0 +1,265 @@
+"""Structure: items -> statements. /Od code keeps the source's order, so every shape can be read off the jumps."""
+import struct
+from front import tr, N, NEG, Item, Bail, const, REG
+
+def neg(c):
+    if c.op == 'cmp':
+        cc = c.d[0]
+        if c.d[1]:  # floats: keep a plain negation, NaN matters
+            return N('cmp', 1, c.a, (NEG[cc], c.d[1])) if cc in ('==', '!=') else N('!', 1, [c])
+        return N('cmp', 1, c.a, (NEG[cc], c.d[1])) if cc in NEG else N('!', 1, [c])
+    if c.op == '!': return c.a[0]
+    if c.op == '&&': return N('||', 1, [neg(x) for x in c.a])
+    if c.op == '||': return N('&&', 1, [neg(x) for x in c.a])
+    return N('!', 1, [c])
+def walk(n):
+    yield n
+    for x in n.a: yield from walk(x)
+def slot_of(n): return n.a[0].d if n.op == 'ld' and n.a[0].op == 'sl' else None
+
+class Flow:
+    def __init__(s, rd, opt): s.rd, s.opt = rd, opt; s.it = rd.items; s.img = rd.img; s.gotos = set(); s.loads = {}; s.base = rd.P.BASE
+    def index(s): s.ix = {}; [s.ix.setdefault(x.a, k) for k, x in reversed(list(enumerate(s.it)))]
+    def count(s):
+        s.loads = {}; s.stores = {}; s.addrs = set()
+        def rec(n, lhs=False):
+            if n.op == 'ld' and n.a[0].op == 'sl': (s.stores if lhs else s.loads).setdefault(n.a[0].d, []).append(n); return
+            if n.op == 'ao' and n.a[0].op == 'sl': s.addrs.add(n.a[0].d)
+            if n.op == 'at' and n.a[0].op == 'sl': s.addrs.add(n.a[0].d)
+            for q, x in enumerate(n.a): rec(x, n.op == '=' and q == 0)
+        for x in s.it:
+            if x.n is not None: rec(x.n)
+            if x.k == 'T': s.loads.setdefault(x.d[0], []).append(x)
+    def pos(s, a):
+        if a not in s.ix: raise Bail('no statement starts at a label')
+        return s.ix[a]
+    def after(s, k): return s.it[k+1].a if k + 1 < len(s.it) else s.rd.END
+    # conditions ------------------------------------------------------------
+    def group(s, k, hi):
+        """the longest run of conditional jumps from k that makes one condition: (last, jump condition, target)"""
+        best = None; tg = {}
+        for x in s.it: 
+            if x.t is not None: tg.setdefault(x.t, []).append(x)
+        m = k
+        while m < hi and s.it[m].k == 'C':
+            if m > k and any(not (s.it[k].a <= y.a < s.it[m].a) for y in tg.get(s.it[m].a, [])): break
+            F = s.it[m].t; B = s.after(m); ok = True
+            for q in range(k, m):
+                t = s.it[q].t
+                if t != F and t != B and not (t > s.it[q].a and t in s.ix and k < s.ix[t] <= m): ok = False
+            if ok:
+                c = s.reduce([(s.it[q].a, s.it[q].n, s.it[q].t) for q in range(k, m+1)], B)
+                if c is not None: best = (m, c, F)
+            m += 1
+        return best
+    def reduce(s, L, B):
+        L = list(L)
+        while len(L) > 1:
+            done = False; tg = {}
+            for a, c, t in L: tg[t] = tg.get(t, 0) + 1
+            for q in range(len(L) - 1):
+                (a1, c1, t1), (a2, c2, t2) = L[q], L[q+1]
+                if tg.get(a2): continue
+                nx = L[q+2][0] if q + 2 < len(L) else B
+                if t1 == t2: L[q:q+2] = [(a1, N('||', 1, [c1, c2]), t2)]; done = True; break
+                if t1 == nx: L[q:q+2] = [(a1, N('&&', 1, [neg(c1), c2]), t2)]; done = True; break
+            if not done: return None
+        return L[0][1]
+    # rewrites --------------------------------------------------------------
+    def asserts(s):
+        q = 0
+        while q < len(s.it):
+            if s.it[q].k != 'A': q += 1; continue
+            x = s.it[q]
+            if q + 2 >= len(s.it) or s.it[q+1].k != 'C' or s.it[q+2].k != 'B': raise Bail('assert used another way')
+            L = s.it[q+1].t; z = q
+            while z > 0 and s.it[z-1].k == 'S' and s.it[z-1].n.op in ('zero', '=') and (s.it[z-1].n.op == 'zero' or slot_of(s.it[z-1].n.a[0]) is not None) and not any(y.t == s.it[z].a for y in s.it): z -= 1
+            while z < q and any(y.t == s.it[z].a and y.k == 'C' for y in s.it) is False and s.it[z].n.op != 'zero': z += 1
+            if z == q: z = q
+            zero = s.it[z:q]; k = z
+            while k > 0 and s.it[k-1].k == 'C' and s.it[k-1].t in (L, s.it[z].a) or k > 0 and s.it[k-1].k == 'C' and any(s.it[k-1].t == y.a for y in s.it[k:z]): k -= 1
+            if s.after(q+2) != L: raise Bail('assert whose value is used')
+            c = s.reduce([(y.a, y.n, y.t) for y in s.it[k:z]], s.it[z].a) if k < z else N('false', 1)
+            if c is None: raise Bail('assert condition')
+            for y in zero:
+                if y.n.op == 'zero': s.rd.lea.discard(y.n.a[0].a[0].d if y.n.a[0].op == 'ao' else None); s.rd.slots.pop(y.n.a[0].a[0].d if y.n.a[0].op == 'ao' else None, None)
+            s.it[k:q+3] = [Item('S', s.it[k].a, s.it[q+2].e, N('assert', 0, [c], x.d))]; q = k + 1
+    def ternaries(s):
+        go = True
+        while go:
+            go = False; s.index(); s.count()
+            for k in range(len(s.it)):
+                if s.it[k].k != 'C': continue
+                g = None
+                for m in range(k, min(k + 9, len(s.it) - 4)):
+                    if s.it[m].k != 'C': break
+                    a, j, b = s.it[m+1:m+4]; 
+                    if not (a.k == 'S' and j.k == 'J' and b.k == 'S' and a.n.op == '=' and b.n.op == '=' and s.it[m].t == b.a and j.t == s.after(m+3)): continue
+                    v = slot_of(a.n.a[0])
+                    if v is None or v != slot_of(b.n.a[0]) or a.n.a[0].sz != b.n.a[0].sz or v in s.addrs: continue
+                    if len(s.loads.get(v, [])) != 1 or len(s.stores.get(v, [])) != 2: continue
+                    u = s.it[m+4]
+                    if u.n is None or not any(y is s.loads[v][0] for y in walk(u.n)): continue
+                    if any(y.t in (a.a, ) and y.k == 'J' for y in s.it): continue
+                    # the widest run of jumps in front that belongs to the condition
+                    g = (m, a, b, u, v)
+                if not g: continue
+                m, a, b, u, v = g; best = None
+                c = s.reduce([(y.a, y.n, y.t) for y in s.it[k:m+1]], a.a)
+                if c is None: continue
+                if any(y.t is not None and s.it[k].a < y.t <= a.a and not (s.it[k].a <= y.a <= s.it[m].a) for y in s.it): continue
+                x, y = a.n.a[1], b.n.a[1]; c = neg(c); z = a.n.a[0].sz
+                if z == 4 and x.op == y.op == 'c' and x.d == 1 and y.d == 0: r = N('b2i', s.loads[v][0].sz, [c])
+                elif z == 4 and s.loads[v][0].sz == 1 and all(w.op in ('b2i', 'c', '?') for w in (x, y)): r = N('?', 1, [c, tr(x, 1) if x.op == 'c' else x, tr(y, 1) if y.op == 'c' else y])
+                elif s.loads[v][0].sz != z: continue
+                else: r = N('?', z, [c, x, y])
+                s.subst(u.n, s.loads[v][0], r); u.a = s.it[k].a; del s.it[k:m+4]; s.rd.slots.pop(v, None); go = True; break
+        s.index(); s.count()
+    def subst(s, n, old, new):
+        for q, x in enumerate(n.a):
+            if x is old: n.a[q] = new; return True
+            if s.subst(x, old, new): return True
+        return False
+    def folds(s, how):
+        """a slot stored once and read once in the next statement is the compiler's own (how: 'all', 'args')"""
+        go = True
+        while go:
+            go = False; s.index(); s.count(); tg = {y.t for y in s.it if y.t is not None}
+            for k in range(len(s.it) - 1):
+                x = s.it[k]
+                if x.k != 'S' or x.n.op != '=': continue
+                v = slot_of(x.n.a[0])
+                if v is None or v in s.addrs or len(s.loads.get(v, [])) != 1 or len(s.stores.get(v, [])) != 1: continue
+                l = s.loads[v][0]; j = k + 1; ok = False
+                while j < len(s.it) and s.it[j].a not in tg:
+                    y = s.it[j]
+                    if y.n is not None and any(z is l for z in walk(y.n)): ok = True; break
+                    if not (how == 'all' and y.k == 'S' and y.n.op == '=' and slot_of(y.n.a[0]) is not None and slot_of(y.n.a[0]) not in s.addrs and len(s.loads.get(slot_of(y.n.a[0]), [])) == 1): break
+                    j += 1
+                if not ok: continue
+                if x.n.a[1].op == 'c' and how != 'all': continue
+                if l.sz != x.n.a[1].sz: continue
+                if how == 'args' and not any(z.op == 'call' and any(w is l for w in z.a[1:]) for z in walk(s.it[j].n)): continue
+                if x.n.a[1].op == 'call' and x.n.a[1].x is None: x.n.a[1].x = l.sz
+                s.subst(s.it[j].n, l, x.n.a[1])
+                if j == k + 1: s.it[j].a = x.a
+                del s.it[k]; s.rd.slots.pop(v, None); go = True; break
+        s.index(); s.count()
+    # statements ------------------------------------------------------------
+    def parse(s, lo, hi, brk, cont, lim=None):
+        out = []; k = lo; lim = lim or {}
+        endA = s.it[hi].a if hi < len(s.it) else s.rd.END
+        while k < hi:
+            x = s.it[k]
+            if x.a in s.gotos: out.append(('label', x.a))
+            # loops
+            back = [q for q in range(k, hi) if s.it[q].t == x.a and s.it[q].k in 'JC' and q < lim.get(x.a, 1 << 30)]
+            if back:
+                q = back[-1]; y = s.it[q]; end = s.after(q)
+                if y.k == 'J':
+                    g = s.group(k, q) if x.k == 'C' else None
+                    while g and g[2] != end:
+                        # the condition may be shorter than the longest run
+                        g2 = s.group(k, g[0]); 
+                        if not g2 or g2[0] == g[0]: g = None; break
+                        g = g2
+                    if g: body = s.parse(g[0]+1, q, end, x.a, {**lim, x.a: q}); out.append(('while', neg(g[1]), body))
+                    else: body = s.parse(k, q, end, x.a, {**lim, x.a: q}); out.append(('while', None, body))
+                    k = q + 1; continue
+                g = q
+                while g > k and s.it[g-1].k == 'C' and s.it[g-1].t in (x.a, end) or g > k and s.it[g-1].k == 'C' and s.it[g-1].t in s.ix and g <= s.ix[s.it[g-1].t] <= q: g -= 1
+                c = s.reduce([(z.a, z.n, z.t) for z in s.it[g:q+1]], end)
+                if c is None: raise Bail('do-while condition')
+                body = s.parse(k, g, end, s.it[g].a, {**lim, x.a: q}); out.append(('do', body, c)); k = q + 1; continue
+            if x.k == 'J' and x.t > x.a and k + 1 < hi and x.t in s.ix and k + 1 < s.ix[x.t] < hi:
+                inc = s.it[k+1].a; bq = [q for q in range(s.ix[x.t], hi) if s.it[q].k == 'J' and s.it[q].t == inc]
+                if bq and all(z.k == 'S' for z in s.it[k+1:s.ix[x.t]]):
+                    q = bq[-1]; c = s.ix[x.t]; end = s.after(q); g = s.group(c, q) if s.it[c].k == 'C' else None
+                    while g and g[2] != end:
+                        g2 = s.group(c, g[0]); g = g2 if g2 and g2[0] < g[0] else None
+                    incs = [z.n for z in s.it[k+1:c]]
+                    body = s.parse(g[0]+1 if g else c, q, end, inc, lim); out.append(('for', neg(g[1]) if g else None, incs, body)); k = q + 1; continue
+            if x.k == 'S':
+                r = s.switch(k, hi, cont, lim) if x.n.op == '=' and slot_of(x.n.a[0]) is not None else None
+                if r: out.append(r[0]); k = r[1]; continue
+                out.append(('e', x.n)); k += 1; continue
+            if x.k == 'R':
+                if x.t is None and x.n is None: k += 1; continue
+                out.append(('ret', x.n, x.d, x.t is None)); k += 1; continue
+            if x.k == 'J':
+                if x.t == brk: out.append(('break',))
+                elif x.t == cont: out.append(('continue',))
+                else: s.gotos.add(x.t); out.append(('goto', x.t))
+                k += 1; continue
+            if x.k == 'C':
+                g = s.group(k, hi)
+                if not g: raise Bail('condition')
+                m, c, F = g
+                while F > endA or F <= x.a or F not in s.ix and F != endA:
+                    g = s.group(k, m) if m > k else None
+                    if not g or g[0] >= m: break
+                    m, c, F = g
+                if F > endA or F <= x.a:
+                    out.append(('if', c, [('break',)] if F == brk else [('continue',)] if F == cont else [('goto', F)], None)); 
+                    if out[-1][2][0][0] == 'goto': s.gotos.add(F)
+                    raise Bail('conditional jump out of its block')
+                f = hi if F == endA else s.pos(F); l = s.it[f-1] if f - 1 > m else None
+                if l is not None and l.k == 'J' and l.t > l.a and l.t != brk and l.t != cont and (l.t <= endA) and (l.t == endA or l.t in s.ix):
+                    e = hi if l.t == endA else s.ix[l.t]
+                    out.append(('if', neg(c), s.parse(m+1, f-1, brk, cont, lim), s.parse(f, e, brk, cont, lim))); k = e; continue
+                out.append(('if', neg(c), s.parse(m+1, f, brk, cont, lim), None)); k = f; continue
+            raise Bail('item ' + x.k)
+        return out
+    def switch(s, k, hi, cont, lim):
+        x = s.it[k]; v = slot_of(x.n.a[0]); d = k + 1; M = {}; default = None; base = 0; bound = None; ok = False; tg = set(); n = 0; uns = False
+        if d >= hi: return None
+        def isv(n):
+            while n.op in ('zx', 'sx'): n = n.a[0]
+            return slot_of(n) == v
+        while d < hi:
+            y = s.it[d]
+            if y.a in tg: break
+            if y.k == 'C' and y.n.op == 'cmp' and isv(y.n.a[0]) and y.n.a[1].op == 'c' and not y.n.d[1]:
+                c = y.n.a[1]; val = c.d - (1 << 8*c.sz) if c.d >> (8*c.sz-1) else c.d; cc = y.n.d[0]
+                if cc == '==': M[val + base] = y.t; tg.add(y.t); n += 1
+                elif cc == 'u>': bound = val; default = y.t; tg.add(y.t); ok = True
+                elif cc in ('>', '<', '>=', '<='): pass
+                else: return None
+                d += 1; continue
+            if y.k == 'S' and y.n.op == '=' and slot_of(y.n.a[0]) == v and y.n.a[1].op in ('+', '-') and isv(y.n.a[1].a[0]) and y.n.a[1].a[1].op == 'c' and y.n.a[1].a[1].d:
+                w = y.n.a[1]; c = w.a[1].d if w.a[1].d < 1 << 31 else w.a[1].d - (1 << 32); base += c if w.op == '-' else -c; d += 1; continue
+            if y.k == 'T' and y.d[0] == v and bound is not None:
+                for q in range(bound + 1):
+                    j = s.img.read(y.d[2] + q, 1)[0] if y.d[2] else q
+                    t = struct.unpack('<I', s.img.read(y.d[1] + 4*j, 4))[0]
+                    if t != default: M[q + base] = t; tg.add(t)
+                d += 1; ok = True; n += 1; uns = y.d[3]; break
+            if y.k == 'J' and n: 
+                default = y.t if default is None else default; tg.add(y.t); d += 1; ok = True
+                if d < hi and s.it[d].k == 'C' and isv(s.it[d].n.a[0]) and s.it[d].a not in M.values(): continue
+                break
+            return None
+        if not ok or default is None: return None
+        if len(s.loads.get(v, [])) == 0: return None
+        T = sorted(set(M.values()) | {default}); endA = s.it[hi].a if hi < len(s.it) else s.rd.END; top = T[-1]
+        if d < hi and s.it[d].a != T[0]: return None
+        js = [z.t for z in s.it[d:hi] if z.k == 'J' and z.t > z.a and z.t >= top and z.a < max(top, z.a)]
+        cand = [z.t for z in s.it[d:hi] if z.k == 'J' and z.t >= top and z.a >= T[0] and z.a < top]
+        L = max(set(cand), key=cand.count) if cand else default if default == top else None
+        if L is None:
+            cand = [z.t for z in s.it[d:hi] if z.k == 'J' and z.t > top]
+            L = cand[0] if cand else endA
+        if L > endA: raise Bail('switch end')
+        e = hi if L == endA else s.pos(L); cases = []; T = [t for t in T if t != L]
+        for q, t in enumerate(T):
+            a = s.pos(t); b = s.pos(T[q+1]) if q + 1 < len(T) else e
+            labs = sorted(c for c in M if M[c] == t); cases.append((labs, t == default, s.parse(a, b, L, cont, lim)))
+        extra = sorted(c for c in M if M[c] == L)
+        return ('switch', x.n.a[1], cases, v, extra, x.n.a[0].sz, uns), e
+    def run(s):
+        s.index(); s.asserts(); s.ternaries()
+        if s.opt.get('fold'): s.folds(s.opt['fold']); s.ternaries()
+        s.count()
+        n = len(s.it); r = s.parse(0, n, None, None)
+        if s.gotos: s.index(); g = set(s.gotos); r = s.parse(0, n, None, None)
+        return r

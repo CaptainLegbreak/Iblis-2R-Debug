@@ -1,0 +1,102 @@
+"""One function's machine code to C++: ties the reader, the structure and the writer to this repository's tables."""
+import os, sys, re, json, csv, collections, struct
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT_ = os.path.dirname(os.path.dirname(HERE)); sys.path[:0] = [HERE, os.path.join(ROOT_, 'tools')]
+_argv, sys.argv = sys.argv, sys.argv[:1]
+from common import *; import brief
+sys.argv = _argv
+from front import *; from flow import Flow; from back import Writer, isp, SIZE
+img = Image(settings()['image'])
+FS = {int(v, 16) - BASE: f['size'] for v, f in functions().items()}
+COPY = {int(x, 16) - BASE for v in copies().values() for x in v}
+_AS = {}
+def site(t):
+    if t not in _AS: _AS[t] = brief.assert_site(img, t + BASE)
+    return _AS[t]
+REGI = json.load(open('build/registry.json')); RF = REGI['functions']; RD = REGI.get('data', {})
+NM = {int(r['address'], 16): r for r in csv.DictReader(open('names.csv'))}
+SKIPW = set('void const unsigned signed char short int long float double bool __int64 wchar_t struct'.split())
+def splitargs(t):
+    o = []; d = 0; c = ''
+    for ch in t:
+        if ch in '(<': d += 1
+        if ch in ')>': d -= 1
+        if ch == ',' and d == 0: o.append(c); c = ''
+        else: c += ch
+    return [x.strip() for x in o + [c] if x.strip() and x.strip() != 'void']
+ENUMS = {}
+def parse_proto(p, sizes=None):
+    m = re.fullmatch(r'([\w\s\*&:]+?)\s*\((.*)\)', p or '', re.S)
+    if not m: return None
+    r, a = m[1].strip(), splitargs(m[2])
+    if any(re.search(r'[<>:\[]', x) or '(' in x and not re.fullmatch(r'[\w\s\*]+\(\*\)\([\w\s\*,]*\)', x) for x in [r] + a): return 'complex'
+    r = r.replace(' *', '*')
+    c = lambda x: x.replace('const ', '').replace(' const', '').strip()
+    bad = [q for q, x in enumerate(a) if not isp(x) and not x.endswith('&') and x != '...' and c(x) not in SIZE]
+    if not isp(r) and not r.endswith('&') and r != 'void' and c(r) not in SIZE: return 'complex'
+    for q in bad:
+        if not sizes or q >= len(sizes) or sizes[q][0] == 8 or sizes[q][1] or not re.fullmatch(r'\w+', a[q]): return 'complex'
+        ENUMS[a[q]] = sizes[q][0]
+    return r, a
+P = Program(img, FS, site, brief.table_start, None, BASE)
+def ctype(z, f): return ('float' if z == 4 else 'double') if f else {8: 'void*', 4: 'int', 2: 'unsigned short', 1: 'unsigned char'}[z]
+def fname(t):
+    k = '0x%016X' % (t + BASE); e = RF.get(k); n = NM.get(t + BASE)
+    if e and 'definition' in str(e.get('source')): return e['name']
+    if n and n['source'] != 'placeholder': return n['name']
+    return e['name'] if e and e.get('name') else 'sub_%016X' % (t + BASE)
+def proto(t):
+    c = libname(t)
+    if c: return c, CRT[c][0], list(CRT[c][1]), False
+    k = '0x%016X' % (t + BASE); e = RF.get(k); sg, va = P.signature(t); r = None
+    if e: r = parse_proto(e.get('proto'), sg)
+    if r == 'complex': raise Bail('complex prototype ' + str(e.get('proto'))[:60])
+    n = fname(t)
+    if '<' in n or '~' in n or 'operator' in n: raise Bail('special name ' + n[:30])
+    if sg is None and not (r and r[1] and False): return n, r[0] if r else None, r[1] if r and '...' not in r[1] else None, False
+    if r and (len(r[1]) == len(sg) or r[1] and r[1][-1] == '...'):
+        a = r[1]; v = bool(a) and a[-1] == '...'; return n, r[0], a[:-1] if v else a, v
+    if va: raise Bail('variable arguments')
+    return n, None, [ctype(*x) for x in sg], False
+CRT = {'memcpy': ('void*', ['void*', 'const void*', 'unsigned long long']), 'memmove': ('void*', ['void*', 'const void*', 'unsigned long long']), 'memset': ('void*', ['void*', 'int', 'unsigned long long']), 'memcmp': ('int', ['const void*', 'const void*', 'unsigned long long']),
+ 'strlen': ('unsigned long long', ['const char*']), 'strcmp': ('int', ['const char*', 'const char*']), 'strncmp': ('int', ['const char*', 'const char*', 'unsigned long long']), 'strcpy': ('char*', ['char*', 'const char*']), 'strncpy': ('char*', ['char*', 'const char*', 'unsigned long long']), 'strcat': ('char*', ['char*', 'const char*']), 'strchr': ('char*', ['const char*', 'int']), 'strstr': ('char*', ['const char*', 'const char*']), 'strrchr': ('char*', ['const char*', 'int']),
+ 'wcslen': ('unsigned long long', ['const wchar_t*']), 'free': ('void', ['void*']), 'malloc': ('void*', ['unsigned long long']), 'atoi': ('int', ['const char*']), 'atof': ('double', ['const char*']), 'abs': ('int', ['int']), 'tolower': ('int', ['int']), 'toupper': ('int', ['int']), 'isalpha': ('int', ['int']), 'isdigit': ('int', ['int']), 'isspace': ('int', ['int']), 'rand': ('int', []), 'srand': ('void', ['unsigned int']), 'exit': ('void', ['int']), 'abort': ('void', []),
+ 'sqrt': ('double', ['double']), 'sin': ('double', ['double']), 'cos': ('double', ['double']), 'pow': ('double', ['double', 'double']), 'floor': ('double', ['double']), 'ceil': ('double', ['double']), 'sqrtf': ('float', ['float']), 'sinf': ('float', ['float']), 'cosf': ('float', ['float']), 'tanf': ('float', ['float']), 'powf': ('float', ['float', 'float']), 'floorf': ('float', ['float']), 'ceilf': ('float', ['float']), 'fmodf': ('float', ['float', 'float']), 'atan2f': ('float', ['float', 'float']), 'acosf': ('float', ['float']), 'asinf': ('float', ['float']), 'fabsf': ('float', ['float']), 'expf': ('float', ['float']), 'logf': ('float', ['float']), '_stricmp': ('int', ['const char*', 'const char*']), '_strnicmp': ('int', ['const char*', 'const char*', 'unsigned long long'])}
+LIB = {int(f['va'], 16): f['symbol'] for f in json.load(open('build/library_functions.json'))['functions']}
+def libname(t):
+    n = LIB.get(t + BASE); return n if n in CRT else None
+def psig(t):
+    c = libname(t)
+    if c: return [({'float': 4, 'double': 8, 'int': 4, 'unsigned int': 4}.get(x, 8), x in ('float', 'double')) for x in CRT[c][1]], False
+    if t + BASE in LIB: raise Bail('runtime function ' + str(LIB[t + BASE])[:40])
+    sg, va = P.signature(t); e = RF.get('0x%016X' % (t + BASE)); r = parse_proto(e.get('proto')) if e else None
+    if r and r != 'complex' and r[1] and r[1][-1] == '...': return sg[:0], True
+    return sg, va
+def isfn(u): return u in FS or u in COPY or img.unwind(u) is not None
+def what(va):
+    t = va - BASE; u = img.thunk(t)
+    if img.section(u) == '.text' and isfn(u): return 'fn', u
+    if img.section(t) == '.rdata':
+        b = img.read(t, 2000).split(b'\0')[0]
+        if all(31 < c < 127 or c in (9, 10, 13) for c in b) and (len(b) or True) and len(b) < 1990: 
+            if len(b) >= 1 or img.read(t, 1) == b'\0' and t % 8 == 0: return 'str', b.decode('latin1')
+    return 'data', t
+def dname(va):
+    e = RD.get('0x%016X' % va); return e['name'] if e and e.get('name') and '::' not in e['name'] else 'g_%016X' % va
+def selfinfo(rva):
+    k = '0x%016X' % (rva + BASE); e = RF.get(k); n = NM.get(rva + BASE); nm = n['name'] if n and n['source'] != 'placeholder' else (e or {}).get('name') or 'sub_%016X' % (rva + BASE)
+    if '<' in nm or '~' in nm or 'operator' in nm or '`' in nm: raise Bail('special name')
+    r = parse_proto((e or {}).get('proto')) if e else None
+    return nm, r[0] if r and r != 'complex' and not re.search(r'^\W*$', r[0]) else None
+def wide(t):
+    b = img.read(t, 1200); o = ''
+    for q in range(0, 1200, 2):
+        c = b[q] | b[q+1] << 8
+        if c == 0: return o
+        if not (31 < c < 127 or c in (9, 10, 13)): return None
+        o += chr(c)
+INFO = dict(wide=wide, lib=libname, proto=proto, what=what, data=dname)
+INFO['import'] = lambda a: (lambda n: n.split('!')[1] if n and '#' not in n and '?' not in n else None)(img.imports().get(a)); INFO['enums'] = ENUMS
+def translate(rva, **opt):
+    rd = Reader(P, rva, psig); rd.read(); fl = Flow(rd, opt); tree = fl.run()
+    h = img.handler(rva)
+    w = Writer(rd, tree, dict(INFO, self=selfinfo(rva)), opt); return w.write()
