@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144FB1EA0",
+ "target": "Blizzard::Telemetry::LogFieldOptions::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144FB1EA0",
+  "0x0000000144FB44A0",
+  "0x0000000144FB4B50",
+  "0x0000000144FB5440",
+  "0x0000000144FB5730",
+  "0x0000000144FB5890",
+  "0x0000000144FB5910"
+ ],
+ "imports": {},
+ "source_sha256": "b2c0df496b47ab848e460f50a9a1b3c95749da33111d613c2163ae08cdbea1e5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:15:35",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

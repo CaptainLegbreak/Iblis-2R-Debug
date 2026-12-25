@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144FAE2F0",
+ "target": "Blizzard::Telemetry::FileOptions::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144FAE2F0",
+  "0x0000000144FB44F0",
+  "0x0000000144FB4B30",
+  "0x0000000144FB5480",
+  "0x0000000144FB57E0",
+  "0x0000000144FB58B0",
+  "0x0000000144FB58F0"
+ ],
+ "imports": {},
+ "source_sha256": "1b69611bfa6c62b16af744bff061903e2afcda98a07e072403d34c6334aa9394",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:15:36",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

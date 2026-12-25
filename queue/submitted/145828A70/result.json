@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145828A70",
+ "target": "Blizzard::Telemetry::Fenway::Client::CompletedRespec_RespecDetails::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145828A70",
+  "0x000000014582B590",
+  "0x000000014582B820",
+  "0x000000014582B8D0",
+  "0x000000014582B930",
+  "0x000000014582B970",
+  "0x000000014582BB10"
+ ],
+ "imports": {},
+ "source_sha256": "c56452d0aae2ea32629b6ad9d04f45ff905e8c109f50e5edb4ff3911fcd7dea1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:15:38",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
