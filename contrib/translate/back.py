@@ -38,7 +38,7 @@ class St:
     def __init__(s, name): s.name = name; s.m = {}; s.used = False; s.size = 0; s.arr = {}
 class Writer:
     def __init__(s, rd, tree, info, opt):
-        s.rd, s.tree, s.info, s.opt = rd, tree, info, opt; s.B = rd.P.BASE; s.V = {}; s.S = {}; s.G = {}; s.decl = {}; s.classes = {}; s.incl = set(); s.structs = []; s.self = '%09X' % (rd.rva + s.B); s.rets = []; s.E8 = False; s.locals = {}; s.blobs = set(); s.members = {}; s.temp = False; s.failtext = s.verify = False; s.ctor = None; s.first = rd.items is not None and any(it.n is not None and it.n.op == 'zero' and it.n.d == 'member' for it in rd.items) and all(it.n is not None and it.n.op == 'ld' and it.n.a[0].op == 'sl' and it.n.a[0].d == rd.pb for it in rd.items if it.k == 'R' and (it.n is not None or it.t is None)); s.argsite = None; s.capture = False; s.values = set(); s.lines = []; s.statics = {}; s.sclass = {}; s.incmp = False; s.cpp17 = opt.get('std17') or rd.cpp17; s.assertmsg = {}
+        s.rd, s.tree, s.info, s.opt = rd, tree, info, opt; s.B = rd.P.BASE; s.V = {}; s.S = {}; s.G = {}; s.decl = {}; s.classes = {}; s.incl = set(); s.structs = []; s.self = '%09X' % (rd.rva + s.B); s.rets = []; s.E8 = False; s.locals = {}; s.blobs = set(); s.members = {}; s.boxes = {}; s.empties = False; s.temp = False; s.failtext = s.verify = False; s.ctor = None; s.first = rd.items is not None and any(it.n is not None and it.n.op == 'zero' and it.n.d == 'member' for it in rd.items) and all(it.n is not None and it.n.op == 'ld' and it.n.a[0].op == 'sl' and it.n.a[0].d == rd.pb for it in rd.items if it.k == 'R' and (it.n is not None or it.t is None)); s.argsite = None; s.capture = False; s.values = set(); s.lines = []; s.statics = {}; s.sclass = {}; s.incmp = False; s.cpp17 = opt.get('std17') or rd.cpp17; s.assertmsg = {}
         s.layout()
     # storage ---------------------------------------------------------------
     def layout(s):
@@ -46,6 +46,7 @@ class Writer:
         pb = rd.pb; big = {}; pu = {}
         def scan(n):
             for x in walk(n):
+                if x.op == 'byval': use.setdefault(x.d, set()).add(0)
                 if x.op in ('zero', 'copy') and x.a[2].op == 'c':
                     for q in x.a[:2] if x.op == 'copy' else x.a[:1]:
                         if q.op == 'ao' and q.a[0].op == 'sl': big[q.a[0].d] = max(big.get(q.a[0].d, 0), x.a[2].d)
@@ -352,15 +353,27 @@ class Writer:
         if t.endswith('[]'): e.arr = 1; e.el = t[:-2]
         elif isp(t) and re.fullmatch(r'[\w\s\*]+', t) or t in SIZE: e.fix = t
         else: e.arr = 1; e.diff = t
+    def boxed(s, x):
+        """the class of an object passed by value: its constructor, a copy constructor nobody calls, and the size of its slot"""
+        f = x.a[0].d; c = 'Object_%X' % (f + s.B); A = x.a[1:]; r = s.info['proto'](f); ps = [s.argt(w) for w in A] if r[2] is None or len(r[2]) != len(A) + 1 else list(r[2][1:])
+        for q, w in enumerate(A):
+            if w.op == 'empty': ps[q] = 'Empty'; s.empties = True
+        o = max((z for z in s.obj if z <= x.d), default=None); z = s.obj[o][1] if o == x.d else 8
+        L = ['struct %s' % c, '{', '    %s(%s);   // 0x%016X' % (c, ', '.join(ps), f + s.B), '    %s(const %s&);' % (c, c)] + (s.filler(0, z) if z % 8 or z < 8 else ['    void* _unk0x00[%d];' % (z // 8)]) + ['};']
+        s.boxes[c] = L; return c, ps
+    def boxargs(s, q, a, first=0):
+        for z, x in enumerate(a):
+            if x.op == 'byval' and z + first < len(q['par']): q['par'][z + first] = s.boxed(x)[0]; q['differs2'] = 'an object is passed by value'
     def static(s, n):
         o, dt, k = n.d; w = n.a[0]; nm = 's_t%X' % (o + s.B)
         if k == '=':
             t = s.ty(w); t = t if tsize(t) == w.sz else INT[w.sz]; s.statics[o] = (nm, t); return 'static %s %s = %s;' % (t, nm, s.ex(w, t, 1))
-        q = s.callee(w); w.x = None; q['skip'] = 1; p = q['name'].split('::'); a = w.a[2:]; ps = q['par'][1:]
+        q = s.callee(w); w.x = None; q['skip'] = 1; p = q['name'].split('::'); a = w.a[2:]; s.boxargs(q, w.a[1:]); ps = q['par'][1:]
         c = p[-1] if len(p) > 1 and p[-1] == p[-2] else 'Static_%X' % (w.a[0].d + s.B)
         if q['var'] or len(ps) != len(a): raise Bail('static constructor')
         L = ['struct %s' % c, '{', '    %s(%s);   // 0x%016X' % (c, ', '.join(ps), w.a[0].d + s.B)]
         if dt is not None: L.append('    ~%s();   // 0x%016X' % (c, dt + s.B))
+        if q.get('differs2') and s.info['known'](w.a[0].d): L.insert(3, '    // iblis: differs ' + q['differs2'])
         L += ['    void* _unk0x00[1];', '};']
         if s.sclass.setdefault(c, L) != L: raise Bail('static class twice')
         s.statics[o] = (nm, None); return 'static %s %s%s;' % (c, nm, '(%s)' % ', '.join(s.ex(x, z, 1) for x, z in zip(a, ps)) if a else '')
@@ -418,7 +431,7 @@ class Writer:
                     if repr(ob) == repr(a[0]): return s.virtual(n, a[0], disp // 8, a[1:])
             R = s.calltype(n); ps = [s.argt(x) for x in a]
             return '((%s (*)(%s))%s)(%s)' % (R, ', '.join(ps), s.ex(t, 'void*', 15), ', '.join(s.ex(x, p, 1) for x, p in zip(a, ps)))
-        s.calltype(n); ps = list(q['par'])
+        s.calltype(n); s.boxargs(q, a); ps = list(q['par'])
         if q['var']: ps += [s.argt(x) for x in a[len(ps):]]
         for z, x in enumerate(a[:len(q['par'])]):
             if z >= 4 and x.sz == 4 and tsize(ps[z]) in (1, 2): ps[z] = q['par'][z] = 'int'; q['differs2'] = 'the caller passes 4 bytes'
@@ -435,6 +448,8 @@ class Writer:
             t = '((%s*)%s)->%s(%s)' % ('::'.join(c), s.ex(a[0], None, 15), ('::'.join(c) + '::' if m[-1][0] == '~' or m[-1] == c[-1] else '') + m[-1], ', '.join(s.ex(x, p, 1) for x, p in zip(a[1:], ps[1:]))); return '&' + t if (q['ret'] or '').endswith('&') and n.x else t
         t = '%s(%s)' % (q['name'], ', '.join(s.ex(x, p, 1) for x, p in zip(a, ps))); return '&' + t if (q['ret'] or '').endswith('&') and n.x else t
     def argt(s, x):
+        if x.op == 'byval': return s.boxed(x)[0]
+        if x.op == 'empty': s.empties = True; return 'Empty'
         if x.op == 'tmp': s.temp = True; return 'Temp'
         if x.op == 'zx' and x.x == 'dr': return INT[x.a[0].sz]
         t = s.ty(x)
@@ -486,6 +501,8 @@ class Writer:
         if o == 'c':
             if n.x == 'neg' and n.sz < 4 and not (want and isp(want)): t = '%d' % (n.d - (1 << 8*n.sz)); return '(%s)' % t if prec > 13 else t
             t = s.num(n, want); return '(%s)' % t if prec > 13 and (t[0] in '-(') else t
+        if o == 'empty': s.empties = True; return 'Empty' + n.d
+        if o == 'byval': c, ps = s.boxed(n); return '%s(%s)' % (c, ', '.join(s.ex(x, p, 1) for x, p in zip(n.a[1:], ps)))
         if o == 'tmp': return 'Temp{ %s }' % s.ex(n.a[0], 'void*', 0)
         if o == 'sse': return '%s(%s)' % (n.d, ', '.join(s.ex(x, None, 1) for x in n.a))
         if o == 'fc':
@@ -1096,6 +1113,8 @@ class Writer:
                 for y in sts:
                     if y.name == t: put(y)
             T.extend(s.stext(x))
+        if s.empties: T.append('struct Empty {};')
+        for L in s.boxes.values(): T += L
         if s.ctor: T += ['struct First%d { char _bytes[%d]; };   // the first member, set to 0 by the constructor' % (s.ctor, s.ctor)]
         if s.temp: T += ['struct Temp { void* p; };   // eight bytes passed as an object']
         at = len(T)

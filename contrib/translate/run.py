@@ -138,7 +138,7 @@ def gtype(rva):
     e = RD.get('0x%016X' % (rva + BASE)); t = (e or {}).get('proto') or None
     return t.replace(' *', '*') if t else None
 Program.wassert = {t - BASE for t, r in NM.items() if r['name'] == '_wassert'}
-INFO = dict(eh=eh, complex=COMPLEX, gtype=gtype, wide=wide, lib=libname, proto=proto, what=what, data=dname)
+INFO = dict(known=lambda t: '0x%016X' % (t + BASE) in RF, eh=eh, complex=COMPLEX, gtype=gtype, wide=wide, lib=libname, proto=proto, what=what, data=dname)
 INFO['import'] = lambda a: (lambda n: n.split('!')[1] if n and '#' not in n and '?' not in n else None)(img.imports().get(a)); INFO['enums'] = ENUMS
 def translate(rva, **opt):
     rd = Reader(P, rva, psig); rd.read(); fl = Flow(rd, opt)

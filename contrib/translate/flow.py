@@ -76,6 +76,35 @@ class Flow:
             if not done: return None
         return L[0][1]
     # rewrites --------------------------------------------------------------
+    def byvals(s):
+        """f(..., Object(...)): an object with a constructor passed by value is built in a slot, and its address kept in another while the arguments are worked out"""
+        s.count(); k = 0; tg = {y.t for y in s.it if y.t is not None}
+        while k < len(s.it) - 1:
+            x = s.it[k]; k += 1
+            if x.k != 'S' or x.n.op != '=' or x.n.a[1].op != 'ao' or x.n.a[1].a[0].op != 'sl': continue
+            v = slot_of(x.n.a[0]); T = x.n.a[1].a[0].d
+            if v is None or v in s.addrs or len(s.loads.get(v, [])) != 1 or len(s.stores.get(v, [])) != 1: continue
+            l = s.loads[v][0]; hit = None
+            for j in range(k, min(k + 4, len(s.it))):
+                if s.it[j].n is None or s.it[j].a in tg and j > k: break
+                for p in walk(s.it[j].n):
+                    if p.op != 'call': continue
+                    for z, c in enumerate(p.a):
+                        if z and c.op == 'call' and len(c.a) > 1 and c.a[1] is l and c.a[0].op == 'fn': hit = (j, p, z, c); break
+                    if hit: break
+                if hit or not (s.it[j].k == 'S' and (s.it[j].n.op == 'zero' or s.it[j].n.op == '=' and s.it[j].n.a[1].op == 'ao')): break
+            if not hit: continue
+            j, p, z, c = hit; A = c.a[2:]
+            for q, w in enumerate(A):   # an empty object handed to the constructor
+                e = slot_of(w)
+                if e is None or w.sz != 1 or len(s.loads.get(e, [])) != 1: continue
+                if e not in s.stores and e not in s.addrs: A[q] = N('empty', 1, d='()'); s.rd.slots.pop(e, None); continue
+                for m in range(k, j):
+                    n = s.it[m].n
+                    if n.op == 'zero' and n.a[0].op == 'ao' and n.a[0].a[0].op == 'sl' and n.a[0].a[0].d == e and n.a[2].d == 1: A[q] = N('empty', 1, d='{}'); s.rd.slots.pop(e, None); s.it[m+1].a = s.it[m].a; del s.it[m]; j -= 1; break
+            p.a[z] = N('byval', 8, [N('fnref', 8, d=c.a[0].d)] + A, T); p.a[z].u = True
+            s.it[k].a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.count(); k -= 1
+        s.index()
     def statics(s):
         q = 0
         while q < len(s.it):
@@ -376,7 +405,7 @@ class Flow:
     def run(s):
         if len(s.it) > 2 and s.it[-1].k == 'R' and s.it[-1].t is None and s.it[-1].n is not None and s.it[-1].n.op == 'c' and s.it[-1].n.d == 0 and s.it[-2].k == 'S' and s.it[-2].n.op == 'do' and s.it[-2].n.a[0].op == 'call' and s.it[-2].n.a[0].a[0].op == 'fn' and s.it[-2].n.a[0].a[0].d in s.rd.P.wassert and any(x.k == 'R' and x.t is not None for x in s.it):
             s.it[-2].n.d = 'zero'; s.it[-2].e = s.it[-1].e; del s.it[-1]   # assert() of a C file: `x || (_wassert(...), 0)`
-        s.index(); s.statics(); s.asserts(); s.ternaries(); s.reassert()
+        s.index(); s.byvals(); s.statics(); s.asserts(); s.ternaries(); s.reassert()
         s.force = set(); s.folds('callee')
         if s.force: s.folds('force')
         if s.rd.held: s.force = set(s.rd.held); s.folds('force')
