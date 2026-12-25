@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404B3A20",
+ "target": "UNITSND_FindFloorTileAt",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404B3A20"
+ ],
+ "imports": {},
+ "source_sha256": "b0b4238e99e3e79c52b9764017a2f7ab0c69600e41fd8abe776bf7b743b99266",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:30:30",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

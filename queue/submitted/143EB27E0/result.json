@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143EB27E0",
+ "target": "CODEC_DecodeCell",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143EB27E0"
+ ],
+ "imports": {},
+ "source_sha256": "08e4c25a300f627d78c43610f2374f43c5f00c2a94a81ba7755600e802d48b22",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:31:03",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415B7F30",
+ "target": "DrawFrame",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415B7F30"
+ ],
+ "imports": {},
+ "source_sha256": "7ae8c1e9abd1d70c0252da63eb82f1b1ea05e392205317fe31e4c4acd81777a3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:30:37",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
