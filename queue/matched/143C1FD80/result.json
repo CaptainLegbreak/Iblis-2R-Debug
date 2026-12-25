@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143C1FD80",
+ "target": "Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage::~ChangedInputMethod_InputMethodUsage",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014162A000",
+  "0x0000000143BCD9F0",
+  "0x0000000143C1FD80",
+  "0x0000000143C224C0",
+  "0x0000000143C22AE0",
+  "0x0000000143C22B50",
+  "0x0000000143C22BF0"
+ ],
+ "imports": {},
+ "source_sha256": "3b6c41b472b3616f95e23dc55b3636dea0b2869e03d09e67958d2b20ba7a7e0f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 18:10:19",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "2026-12-25 02:02:19Z",
+   "released": "2026-12-25 02:03:05Z",
+   "reason": "generated protobuf source: match.py --scratch was EQUAL, the final match or submit refused it; see the logged problem",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "Destroy+0x45: google::protobuf::internal::StringTypeHandlerBase::Delete has no address marker; the original uses 0x143bc4cc0. Declare it with a trailing \"// 0x0000000143bc4cc0\""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:11:01"
+}

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014162FD60",
+ "target": "Blizzard::Telemetry::Fenway::Client::ChangedInputMethod::mutable_input_method_usage",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014162FD60",
+  "0x0000000141630430"
+ ],
+ "imports": {},
+ "source_sha256": "1a2e05482a72c5364ebc5fbcd22681cc6b952df17faa66b847b75aa0b7871619",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 18:10:21",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:11:01"
+}

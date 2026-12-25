@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144BA08A0",
+ "target": "bgs::protocol::channel::v2::PublicChannelState::~PublicChannelState",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD9F0",
+  "0x0000000143D17AD0",
+  "0x0000000143D80FD0",
+  "0x0000000143D83660",
+  "0x0000000143D848D0",
+  "0x0000000144BA08A0",
+  "0x0000000144BB1E90",
+  "0x0000000144BB3E00",
+  "0x0000000144BB44E0",
+  "0x0000000144BB49C0",
+  "0x0000000144BB4E00",
+  "0x0000000144BB52A0"
+ ],
+ "imports": {},
+ "source_sha256": "a1b9d0f0f69d2ef21a4cedb8802ce5ef77bde8fac82314b1e2218d66a20a51c8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 18:10:08",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 01:53:01",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Destroy+0x45: bgs::protocol::account::v1::VAccountId::?$GenericTypeHandler::Delete is marked 0x143bc4cc0 but the original uses 0x144bb4e00",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:11:01"
+}
