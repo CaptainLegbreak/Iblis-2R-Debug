@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001439253B0",
+ "target": "OpaqueAttribute::copyValueFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140591140",
+  "0x0000000140591740",
+  "0x0000000140591B60",
+  "0x00000001405941E0",
+  "0x00000001408859B0",
+  "0x00000001408879A0",
+  "0x00000001431F1850",
+  "0x00000001439253B0",
+  "0x0000000143925850",
+  "0x0000000143925870",
+  "0x00000001439258E0",
+  "0x0000000143A42950",
+  "0x0000000143A42970"
+ ],
+ "imports": {},
+ "source_sha256": "a583ba302420d7317e71da0d5d6f9cd2c6b60e9d4fd9e04110beef8ef4ee10b7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 18:43:32",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 18:48:49"
+}

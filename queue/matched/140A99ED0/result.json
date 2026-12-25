@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A99ED0",
+ "target": "DATATBLS_LoadMonSoundsTxt",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A99ED0"
+ ],
+ "imports": {},
+ "source_sha256": "b7ff6d424c0d32283fc8e3bb683958b922006873e6bb26864358bc4c91729063",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:45:47",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 18:48:49"
+}
