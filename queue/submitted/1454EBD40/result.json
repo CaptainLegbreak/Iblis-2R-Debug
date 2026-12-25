@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001454EBD40",
+ "target": "Service2_1454EBD40::Service2_1454EBD40",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001454EBD40"
+ ],
+ "imports": {},
+ "source_sha256": "7702f5df0bbd2a069418f97b094c6382018fde79ed1c0d3f97b09e37c41d1625",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:54:19",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
