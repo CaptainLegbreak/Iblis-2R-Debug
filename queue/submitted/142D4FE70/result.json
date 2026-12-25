@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142D4FE70",
+ "target": "Item_140BFC7A0_Ctor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142D4FE70"
+ ],
+ "imports": {},
+ "source_sha256": "858759ff406d561943dce37f9e8f01da0675a41e496c9210e287ce792700e785",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:28:31",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
