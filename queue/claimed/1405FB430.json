@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001405FB430",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 11:50:50Z",
+ "batch": "2d-cx7a-20261225035050",
+ "size": 188,
+ "name": "TEXT_CopyTextLine",
+ "file": "Source/D2Client/UI/text.cpp",
+ "via": "va"
+}
