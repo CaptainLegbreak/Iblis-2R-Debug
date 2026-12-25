@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144F9A900",
+ "target": "compile_iterator_backtrackingpath",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144F9A900"
+ ],
+ "imports": {},
+ "source_sha256": "1dba3b851f548bbe27c5af7126362a83b90187e08e3c50f134809079b6660004",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:46:50",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:48:58"
+}

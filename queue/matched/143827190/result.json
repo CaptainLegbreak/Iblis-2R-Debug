@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143827190",
+ "target": "PathAppend",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143827190"
+ ],
+ "imports": {},
+ "source_sha256": "3869cbf04b2a66df3cd313ab6453d5aac359718b9c1ee5810f26bf684e6024bb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:47:11",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:48:58"
+}
