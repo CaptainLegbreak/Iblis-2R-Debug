@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409D5F80",
+ "target": "SKILLS_GetFlags",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409D5F80"
+ ],
+ "imports": {},
+ "source_sha256": "a8cc640b7785a29af6d3b6826f1ff190b9ef665971a919d3090d4a9c18c4663b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 16:58:42",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
