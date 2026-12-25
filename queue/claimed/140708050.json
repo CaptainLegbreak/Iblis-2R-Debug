@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140708050",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 10:09:50Z",
+ "batch": "2d-cx7a-20261225020950",
+ "size": 132,
+ "name": "SKILLS_IsAlliedUnit",
+ "file": "Source/D2Client/Skills/Skills.cpp",
+ "via": "va"
+}
