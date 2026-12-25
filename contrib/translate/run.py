@@ -54,7 +54,13 @@ def proto(t):
     if e: r = parse_proto(e.get('proto'), sg)
     if r == 'complex': raise Bail('complex prototype ' + str(e.get('proto'))[:60])
     n = fname(t)
-    if '<' in n or '~' in n or 'operator' in n: raise Bail('special name ' + n[:30])
+    if '<' in n or re.search(r'operator \W?\w+\W*$', n) and not re.search(r'operator (new|delete)$', n): raise Bail('special name ' + n[:30])
+    if ('~' in n or 'operator' in n) and not re.search(r'operator (new|delete)$', n):
+        if va or sg is None: raise Bail('special name ' + n[:30])
+        if '~' in n: r = ('void', ['void*'])
+        if r and len(r[1]) == len(sg) - 1: r = (r[0], ['void*'] + r[1])
+        if not r or len(r[1]) != len(sg) or '...' in r[1]: r = ('void*' if 'operator=' in n else None, [ctype(*x) for x in sg])
+        return '@' + n, r[0], r[1], False, False
     if sg is None and not (r and r[1] and False): return n, r[0] if r else None, r[1] if r and '...' not in r[1] else None, False, False
     if r and (len(r[1]) == len(sg) or r[1] and r[1][-1] == '...'):
         a = r[1]; v = bool(a) and a[-1] == '...'; return n, r[0], a[:-1] if v else a, v, False

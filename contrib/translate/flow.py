@@ -183,21 +183,24 @@ class Flow:
                 if x.k != 'S' or x.n.op != '=': continue
                 v = slot_of(x.n.a[0])
                 if v is None or v in s.addrs or len(s.loads.get(v, [])) != 1 or len(s.stores.get(v, [])) != 1: continue
-                if how == 'spill' and x.e not in s.rd.spill: continue
+                if how == 'spill' and x.e not in s.rd.spill or how == 'force' and v not in s.force: continue
+                if how == 'callee' and not any(z.op == 'call' and z.a[0] is s.loads[v][0] for y in s.it[k+1:k+14] if y.n is not None for z in walk(y.n)): continue
                 l = s.loads[v][0]; j = k + 1; ok = False
                 while j < len(s.it) and s.it[j].a not in tg:
                     y = s.it[j]
                     if y.n is not None and any(z is l for z in walk(y.n)): ok = True; break
-                    if not (how == 'all' and y.k == 'S' and y.n.op == '=' and slot_of(y.n.a[0]) is not None and slot_of(y.n.a[0]) not in s.addrs and len(s.loads.get(slot_of(y.n.a[0]), [])) == 1): break
+                    if not (how in ('all', 'callee', 'force') and y.k == 'S' and y.n.op == '=' and slot_of(y.n.a[0]) is not None and slot_of(y.n.a[0]) not in s.addrs and len(s.loads.get(slot_of(y.n.a[0]), [])) == 1): break
                     j += 1
                 if not ok: continue
                 if x.n.a[1].op == 'c' and how == 'args': continue
                 if l.sz != x.n.a[1].sz: continue
+                if how == 'callee': s.rd.cpp17 = True; s.force |= {slot_of(z.n.a[0]) for z in s.it[k+1:j]}
                 if how == 'args' and not any(z.op == 'call' and any(w is l for w in z.a[1:]) for z in walk(s.it[j].n)): continue
                 if x.n.a[1].op == 'call' and x.n.a[1].x is None: x.n.a[1].x = l.sz
                 if s.it[j].n is l: s.it[j].n = x.n.a[1]
                 else: s.subst(s.it[j].n, l, x.n.a[1])
-                if j == k + 1: s.it[j].a = x.a
+                x.n.a[1].f = True
+                s.it[k+1].a = x.a
                 del s.it[k]; s.rd.slots.pop(v, None); go = True; break
         s.index(); s.count()
     # statements ------------------------------------------------------------
@@ -323,6 +326,8 @@ class Flow:
         return ('switch', x.n.a[1], cases, v, extra, x.n.a[0].sz, uns), e
     def run(s):
         s.index(); s.statics(); s.asserts(); s.ternaries(); s.reassert()
+        s.force = set(); s.folds('callee')
+        if s.force: s.folds('force')
         if s.rd.spill: s.folds('spill'); s.ternaries()
         if s.opt.get('fold'): s.folds(s.opt['fold']); s.ternaries()
         s.count(); s.valued = any(x.k == 'R' and x.n is not None and x.t == s.rd.END and x.n.op != 'call' for x in s.it)

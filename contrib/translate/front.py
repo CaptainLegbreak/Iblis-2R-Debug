@@ -9,9 +9,9 @@ SSE = {'addps': '_mm_add_ps', 'subps': '_mm_sub_ps', 'mulps': '_mm_mul_ps', 'div
 
 class N:
     """expression node: op, size in bytes, children, data"""
-    __slots__ = ('op', 'sz', 'a', 'd', 'x', 'u', 'q')
+    __slots__ = ('op', 'sz', 'a', 'd', 'x', 'u', 'q', 'f')
     seq = 0
-    def __init__(s, op, sz, a=(), d=None): N.seq += 1; s.q = N.seq; s.op, s.sz, s.a, s.d, s.x, s.u = op, sz, list(a), d, None, False
+    def __init__(s, op, sz, a=(), d=None): N.seq += 1; s.q = N.seq; s.op, s.sz, s.a, s.d, s.x, s.u, s.f = op, sz, list(a), d, None, False, False
     def __repr__(s): return '%s%s%s%s' % (s.op, s.sz, '' if s.d is None else '<%s>' % (s.d,), '(%s)' % ', '.join(map(repr, s.a)) if s.a else '')
 
 REG = {}
@@ -113,7 +113,7 @@ class Program:
 
 class Reader:
     def __init__(s, P, rva, proto_of):
-        s.P, s.rva, s.proto_of = P, rva, proto_of; s.img = P.img; s.items = []; s.R = {}; s.F = {}; s.cmp = None; s.used = set(); s.out = {}; s.slots = {}; s.spill = set(); s.lea = set(); s.pend = None; s.flags = set(); s.zero = {}
+        s.P, s.rva, s.proto_of = P, rva, proto_of; s.img = P.img; s.items = []; s.R = {}; s.F = {}; s.cmp = None; s.used = set(); s.out = {}; s.slots = {}; s.spill = set(); s.cpp17 = False; s.lea = set(); s.pend = None; s.flags = set(); s.zero = {}
     def access(s, off, sz, how): s.slots.setdefault(off, []).append((sz, how))
     # frame ---------------------------------------------------------------
     def frame(s):
@@ -285,6 +285,7 @@ class Reader:
             if ad.op == 'sl': s.lea.add(ad.d); s.access(ad.d, 0, 'lea')
             if o[0].size == 4 and ad.op == 'at' and len(ad.a) == 2:
                 p, q = (tr(z, 4) for z in ad.a); sc, dp = ad.d; n = N('+', 4, [p, N('*', 4, [q, const(sc, 4)]) if sc > 1 else q]); n = N('+', 4, [n, const(dp, 4)]) if dp else n; s.setreg(d, n)
+            elif ad.op == 'at' and len(ad.a) == 2 and repr(ad.a[0]) == repr(ad.a[1]) and ad.d[0] == 1: n = N('*', 8, [ad.a[0], const(2, 8)]); s.setreg(d, tr(N('+', 8, [n, const(ad.d[1], 8)]) if ad.d[1] else n, o[0].size))
             else: s.setreg(d, N('ao', 8, [ad]) if ad.op in ('sl', 'g') else tr(N('lea', 8, [ad]), o[0].size))
             s.fresh[REG[d][0]] = len(s.items); return k + 1
         if m in ('xor', 'sub') and len(o) == 2 and o[0].type == o[1].type == X.X86_OP_REG and o[0].reg == o[1].reg:
@@ -448,6 +449,8 @@ class Reader:
                     n = s.F.get('xmm%d' % q) if fl else s.R.get(ARG[q])
                     if n is None: raise Bail('argument %d missing for %X' % (q + 1, t))
                     if not fl: n = s.reg({8: ARG[q], 4: {'rcx':'ecx','rdx':'edx','r8':'r8d','r9':'r9d'}[ARG[q]], 2: {'rcx':'cx','rdx':'dx','r8':'r8w','r9':'r9w'}[ARG[q]], 1: {'rcx':'cl','rdx':'dl','r8':'r8b','r9':'r9b'}[ARG[q]]}[sz])
+                    w = s.R.get(ARG[q]) if not fl else None
+                    if w is not None and w.op == 'zx' and w.x == 'dr' and n.op == 'ld' and sz < 4: n.x = 'dr1'
                     a.append(s.use(n))
                 else:
                     n = s.out.get(8*q)
