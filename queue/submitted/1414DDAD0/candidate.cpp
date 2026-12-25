@@ -3,6 +3,7 @@
 #include "intrin.h"
 #include <xmmintrin.h>
 
+struct Object_1406EA990;
 struct Object_1414DDAD0;
 struct Object_1414DDAD0
 {
@@ -10,13 +11,13 @@ struct Object_1414DDAD0
 };
 
 float bcGetX(void*);   // 0x00000001406EA8B0
-__m128 bcLenSquared3(void*);   // 0x00000001406EA990
+__m128 bcLenSquared3(Object_1406EA990*);   // 0x00000001406EA990
 
 // 0x00000001414DDAD0
 float sub_00000001414DDAD0(Object_1414DDAD0* pArg1)
 {
     __m128 nLocal1 = pArg1->n00;
-    __m128 nLocal2 = bcLenSquared3(&nLocal1);
+    __m128 nLocal2 = bcLenSquared3((Object_1406EA990*)(&nLocal1));
     __m128 nLocal3 = nLocal2;
     return bcGetX(&nLocal3);
 }
