@@ -566,7 +566,7 @@ class GetAccountStateRequest : public ::google::protobuf::Message {
   inline void clear_entity_id();
   static const int kEntityIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& entity_id() const;
-  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x0000000144BC8380
+  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x000000014487DAF0
   inline ::bgs::protocol::EntityId* release_entity_id();
   inline void set_allocated_entity_id(::bgs::protocol::EntityId* entity_id);
 
@@ -700,7 +700,7 @@ class GetAccountStateResponse : public ::google::protobuf::Message {
   inline void clear_tags();
   static const int kTagsFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::AccountFieldTags& tags() const;
-  inline ::bgs::protocol::account::v1::AccountFieldTags* mutable_tags();
+  ::bgs::protocol::account::v1::AccountFieldTags* mutable_tags();   // 0x0000000144D1B9A0
   inline ::bgs::protocol::account::v1::AccountFieldTags* release_tags();
   inline void set_allocated_tags(::bgs::protocol::account::v1::AccountFieldTags* tags);
 
@@ -3290,12 +3290,14 @@ inline const ::bgs::protocol::account::v1::AccountFieldTags& GetAccountStateResp
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.GetAccountStateResponse.tags)
   return tags_ != NULL ? *tags_ : *default_instance_->tags_;
 }
+#ifndef IBLIS_KEPT_GetAccountStateResponse_tags
 inline ::bgs::protocol::account::v1::AccountFieldTags* GetAccountStateResponse::mutable_tags() {
   set_has_tags();
   if (tags_ == NULL) tags_ = new ::bgs::protocol::account::v1::AccountFieldTags;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GetAccountStateResponse.tags)
   return tags_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountFieldTags* GetAccountStateResponse::release_tags() {
   clear_has_tags();
   ::bgs::protocol::account::v1::AccountFieldTags* temp = tags_;

@@ -645,7 +645,7 @@ class BatchSubscribeRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& agent_id() const;
-  ::bgs::protocol::EntityId* mutable_agent_id();   // 0x0000000144CE3120
+  ::bgs::protocol::EntityId* mutable_agent_id();   // 0x0000000144CE2EE0
   inline ::bgs::protocol::EntityId* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::EntityId* agent_id);
 
@@ -775,7 +775,7 @@ class SubscribeResult : public ::google::protobuf::Message {
   inline void clear_entity_id();
   static const int kEntityIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& entity_id() const;
-  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x0000000144BC8380
+  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x0000000144CE32D0
   inline ::bgs::protocol::EntityId* release_entity_id();
   inline void set_allocated_entity_id(::bgs::protocol::EntityId* entity_id);
 
@@ -948,7 +948,7 @@ class BatchUnsubscribeRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& agent_id() const;
-  ::bgs::protocol::EntityId* mutable_agent_id();   // 0x0000000144CE3120
+  ::bgs::protocol::EntityId* mutable_agent_id();   // 0x0000000144CE2F70
   inline ::bgs::protocol::EntityId* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::EntityId* agent_id);
 
