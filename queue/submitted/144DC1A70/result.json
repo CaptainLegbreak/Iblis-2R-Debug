@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144DC1A70",
+ "target": "bgs::protocol::whisper::v1::SendWhisperResponse::mutable_whisper",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144DC1A70",
+  "0x0000000144DC1C90"
+ ],
+ "imports": {},
+ "source_sha256": "141655421d8b84ca7bbdc9352cb1ccebec9b24de80397e8ea0c0f8ddb6cbd37d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:46:21",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
