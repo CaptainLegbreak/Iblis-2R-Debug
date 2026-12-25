@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CD0820",
+ "target": "Handle_CCMD_ATTACKSKILLXY",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CD0820"
+ ],
+ "imports": {},
+ "source_sha256": "b4337751eb4dcb9a2348d5f0553cbb73f9e29cf549640b54746126797ae01427",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:51:10",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

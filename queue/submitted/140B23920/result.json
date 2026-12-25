@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B23920",
+ "target": "ITEMMODS_PropertyFunc13",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B23920",
+  "0x0000000140B28540"
+ ],
+ "imports": {},
+ "source_sha256": "ac60bfe698e5f65908b6b4c0bfc59628fcc96698108acd6a285bdb4dfeaabdd4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:51:09",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
