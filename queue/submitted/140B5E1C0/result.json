@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B5E1C0",
+ "target": "DRLGMAZE_PlaceAct5TempleStuff",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B5E1C0",
+  "0x0000000140B60D00"
+ ],
+ "imports": {},
+ "source_sha256": "7f91c448aa4e74e8b96f33297255082994172af0e0d9eda7d69eaa2f1e074e07",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 05:32:12",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
