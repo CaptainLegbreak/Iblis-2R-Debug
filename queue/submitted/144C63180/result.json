@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C63180",
+ "target": "bgs::protocol::friends::v2::client::SendInvitationTarget::SharedDtor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403357B0",
+  "0x0000000144A003D0",
+  "0x0000000144C63180",
+  "0x0000000144C72240"
+ ],
+ "imports": {},
+ "source_sha256": "6e33a3f99bc78adc2105d662780204d5d07efc48fca5affdc327ed3460d886c5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:06:40",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

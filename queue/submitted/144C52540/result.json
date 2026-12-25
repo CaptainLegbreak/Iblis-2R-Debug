@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C52540",
+ "target": "bgs::protocol::whisper::v1::Whisper::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC6620",
+  "0x0000000143BC6640",
+  "0x0000000143BC6850",
+  "0x0000000143BC68A0",
+  "0x0000000143BC6940",
+  "0x0000000143BC6970",
+  "0x0000000143BC6A10",
+  "0x0000000143BCD9C0",
+  "0x0000000144C52540"
+ ],
+ "imports": {},
+ "source_sha256": "79545d4a5e537b8a7624f481e6d3edb32c2022e002477d06d744c1263ce997ba",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:06:21",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

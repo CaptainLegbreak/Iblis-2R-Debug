@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C5B8B0",
+ "target": "bgs::protocol::whisper::v1::WhisperUpdatedNotification::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014498CB70",
+  "0x0000000144C5B8B0",
+  "0x0000000144C5F090",
+  "0x0000000144C5F180",
+  "0x0000000144C5F6E0",
+  "0x0000000144C5F810",
+  "0x0000000144C5F950",
+  "0x0000000144C5FEA0",
+  "0x0000000144C5FFA0",
+  "0x0000000144C602B0",
+  "0x0000000144C603B0"
+ ],
+ "imports": {},
+ "source_sha256": "54b52ff16999f01ebcf6a04bc08eb0a1710b74697cdf717c93165dd74af1bfe1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:06:33",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
