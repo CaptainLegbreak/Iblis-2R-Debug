@@ -28108,7 +28108,7 @@
     {
      "va": "0x00000001404F26D0",
      "length": 168,
-     "name": "sub_00000001404F26D0"
+     "name": "Handle_SCMD_NEWACT"
     },
     {
      "va": "0x00000001404F27A0",
@@ -28123,52 +28123,52 @@
     {
      "va": "0x00000001404F28C0",
      "length": 84,
-     "name": "sub_00000001404F28C0"
+     "name": "Handle_SCMD_STARTACT"
     },
     {
      "va": "0x00000001404F2920",
      "length": 55,
-     "name": "sub_00000001404F2920"
+     "name": "Handle_SCMD_ENDACT"
     },
     {
      "va": "0x00000001404F2960",
      "length": 146,
-     "name": "sub_00000001404F2960"
+     "name": "Handle_SCMD_ENDGAME"
     },
     {
      "va": "0x00000001404F2A00",
      "length": 274,
-     "name": "sub_00000001404F2A00"
+     "name": "Handle_SCMD_NEWROOM"
     },
     {
      "va": "0x00000001404F2B20",
      "length": 226,
-     "name": "sub_00000001404F2B20"
+     "name": "Handle_SCMD_REMOVEROOM"
     },
     {
      "va": "0x00000001404F2C10",
      "length": 244,
-     "name": "sub_00000001404F2C10"
+     "name": "Handle_SCMD_NEWUNIT"
     },
     {
      "va": "0x00000001404F2D10",
      "length": 185,
-     "name": "sub_00000001404F2D10"
+     "name": "Handle_SCMD_NEWOBJECT"
     },
     {
      "va": "0x00000001404F2DD0",
      "length": 34,
-     "name": "sub_00000001404F2DD0"
+     "name": "Handle_SCMD_QUESTSTATUS"
     },
     {
      "va": "0x00000001404F2E00",
      "length": 122,
-     "name": "sub_00000001404F2E00"
+     "name": "Handle_SCMD_REMOVEUNIT"
     },
     {
      "va": "0x00000001404F2E80",
      "length": 121,
-     "name": "sub_00000001404F2E80"
+     "name": "Handle_SCMD_UNITCTRL"
     },
     {
      "va": "0x00000001404F2F00",
@@ -28253,17 +28253,17 @@
     {
      "va": "0x00000001404F4D00",
      "length": 309,
-     "name": "sub_00000001404F4D00"
+     "name": "Handle_SCMD_DESECRATE_UPDATE"
     },
     {
      "va": "0x00000001404F4E40",
      "length": 202,
-     "name": "sub_00000001404F4E40"
+     "name": "Handle_SCMD_UNIT_DOOVERLAY"
     },
     {
      "va": "0x00000001404F4F10",
      "length": 1064,
-     "name": "sub_00000001404F4F10"
+     "name": "Handle_SCMD_WARP_XY"
     },
     {
      "va": "0x00000001404F5340",
@@ -28273,22 +28273,22 @@
     {
      "va": "0x00000001404F5440",
      "length": 248,
-     "name": "sub_00000001404F5440"
+     "name": "Handle_SCMD_UPDATE"
     },
     {
      "va": "0x00000001404F5540",
      "length": 76,
-     "name": "sub_00000001404F5540"
+     "name": "Handle_SCMD_INTERACTION_ENABLE"
     },
     {
      "va": "0x00000001404F55A0",
      "length": 54,
-     "name": "sub_00000001404F55A0"
+     "name": "Handle_SCMD_INTERACTION_STOP"
     },
     {
      "va": "0x00000001404F55E0",
      "length": 40,
-     "name": "sub_00000001404F55E0"
+     "name": "Handle_SCMD_GAMEQUESTRECORD"
     },
     {
      "va": "0x00000001404F5610",
@@ -28313,17 +28313,17 @@
     {
      "va": "0x00000001404F5B50",
      "length": 387,
-     "name": "sub_00000001404F5B50"
+     "name": "Handle_SCMD_PROGRESSIVE_SKILL"
     },
     {
      "va": "0x00000001404F5CE0",
      "length": 681,
-     "name": "sub_00000001404F5CE0"
+     "name": "Handle_SCMD_FORCESTOPSKILL"
     },
     {
      "va": "0x00000001404F5F90",
      "length": 153,
-     "name": "sub_00000001404F5F90"
+     "name": "Handle_SCMD_PRELOAD_MONSTER"
     },
     {
      "va": "0x00000001404F6030",
@@ -28333,7 +28333,7 @@
     {
      "va": "0x00000001404F62A0",
      "length": 197,
-     "name": "sub_00000001404F62A0"
+     "name": "Handle_SCMD_STATCHANGE_PLAYER"
     },
     {
      "va": "0x00000001404F6370",
@@ -28348,7 +28348,7 @@
     {
      "va": "0x00000001404F65B0",
      "length": 412,
-     "name": "sub_00000001404F65B0"
+     "name": "Handle_SCMD_PLAYERCOMMONSTATCHANGE_BIG"
     },
     {
      "va": "0x00000001404F6760",
@@ -28358,7 +28358,7 @@
     {
      "va": "0x00000001404F68E0",
      "length": 360,
-     "name": "sub_00000001404F68E0"
+     "name": "Handle_SCMD_PLAYERCOMMONSTATCHANGE_MEDIUM"
     },
     {
      "va": "0x00000001404F6A50",
@@ -28368,47 +28368,47 @@
     {
      "va": "0x00000001404F6B60",
      "length": 244,
-     "name": "sub_00000001404F6B60"
+     "name": "Handle_SCMD_PLAYERCOMMONSTATCHANGE_SMALL"
     },
     {
      "va": "0x00000001404F6C60",
      "length": 144,
-     "name": "sub_00000001404F6C60"
+     "name": "Handle_SCMD_SETSKILLLEVEL"
     },
     {
      "va": "0x00000001404F6D00",
      "length": 147,
-     "name": "sub_00000001404F6D00"
+     "name": "Handle_SCMD_DELTAALLSKILLS"
     },
     {
      "va": "0x00000001404F6DA0",
      "length": 206,
-     "name": "sub_00000001404F6DA0"
+     "name": "Handle_SCMD_SETALLSKILLS"
     },
     {
      "va": "0x00000001404F6E80",
      "length": 213,
-     "name": "sub_00000001404F6E80"
+     "name": "Handle_SCMD_SETSKILLITEMREFS"
     },
     {
      "va": "0x00000001404F6F60",
      "length": 429,
-     "name": "sub_00000001404F6F60"
+     "name": "Handle_SCMD_SETSKILL"
     },
     {
      "va": "0x00000001404F7120",
      "length": 45,
-     "name": "sub_00000001404F7120"
+     "name": "Handle_SCMD_SETSPAWNERMONSTER"
     },
     {
      "va": "0x00000001404F7160",
      "length": 269,
-     "name": "sub_00000001404F7160"
+     "name": "Handle_SCMD_ITEM_SKILL_ID"
     },
     {
      "va": "0x00000001404F7280",
      "length": 272,
-     "name": "sub_00000001404F7280"
+     "name": "Handle_SCMD_ITEM_SKILL_XY"
     },
     {
      "va": "0x00000001404F73A0",
@@ -28433,132 +28433,132 @@
     {
      "va": "0x00000001404F7B60",
      "length": 247,
-     "name": "sub_00000001404F7B60"
+     "name": "Handle_SCMD_CHATSTART"
     },
     {
      "va": "0x00000001404F7C60",
      "length": 45,
-     "name": "sub_00000001404F7C60"
+     "name": "Handle_SCMD_CHATEND"
     },
     {
      "va": "0x00000001404F7CA0",
      "length": 73,
-     "name": "sub_00000001404F7CA0"
+     "name": "Handle_SCMD_SYSTEMMSG"
     },
     {
      "va": "0x00000001404F7CF0",
      "length": 102,
-     "name": "sub_00000001404F7CF0"
+     "name": "Handle_SCMD_PRESETTALK"
     },
     {
      "va": "0x00000001404F7D60",
      "length": 73,
-     "name": "sub_00000001404F7D60"
+     "name": "Handle_SCMD_TRANSACTION_RESULTS"
     },
     {
      "va": "0x00000001404F7DB0",
      "length": 1555,
-     "name": "sub_00000001404F7DB0"
+     "name": "Handle_SCMD_CORRECT_PATH"
     },
     {
      "va": "0x00000001404F83D0",
      "length": 74,
-     "name": "sub_00000001404F83D0"
+     "name": "Handle_SCMD_PLAY_SOUND"
     },
     {
      "va": "0x00000001404F8420",
      "length": 84,
-     "name": "sub_00000001404F8420"
+     "name": "Handle_SCMD_ECHOCLOOP"
     },
     {
      "va": "0x00000001404F8480",
      "length": 222,
-     "name": "sub_00000001404F8480"
+     "name": "Handle_SCMD_ITEMUPDATESTAT"
     },
     {
      "va": "0x00000001404F8570",
      "length": 45,
-     "name": "sub_00000001404F8570"
+     "name": "Handle_SCMD_SETSPELLICON"
     },
     {
      "va": "0x00000001404F85B0",
      "length": 73,
-     "name": "sub_00000001404F85B0"
+     "name": "Handle_SCMD_ITEMSETFLAG"
     },
     {
      "va": "0x00000001404F8640",
      "length": 78,
-     "name": "sub_00000001404F8640"
+     "name": "Handle_SCMD_ITEMUPDATEMODIFIERS"
     },
     {
      "va": "0x00000001404F86A0",
      "length": 73,
-     "name": "sub_00000001404F86A0"
+     "name": "Handle_SCMD_ITEMUPDATEREQUIREMENTSMET"
     },
     {
      "va": "0x00000001404F86F0",
      "length": 242,
-     "name": "sub_00000001404F86F0"
+     "name": "Handle_SCMD_ACTTIMEOFDAY"
     },
     {
      "va": "0x00000001404F87F0",
      "length": 106,
-     "name": "sub_00000001404F87F0"
+     "name": "Handle_SCMD_QUESTDATA"
     },
     {
      "va": "0x00000001404F8890",
      "length": 132,
-     "name": "sub_00000001404F8890"
+     "name": "Handle_SCMD_DEBUGDATA"
     },
     {
      "va": "0x00000001404F8920",
      "length": 107,
-     "name": "sub_00000001404F8920"
+     "name": "Handle_SCMD_DEBUGDATABLOCK"
     },
     {
      "va": "0x00000001404F89C0",
      "length": 80,
-     "name": "sub_00000001404F89C0"
+     "name": "Handle_SCMD_ADDTOMERCENARYLIST"
     },
     {
      "va": "0x00000001404F8A20",
      "length": 544,
-     "name": "sub_00000001404F8A20"
+     "name": "Handle_SCMD_CHANGEMONSTERUNIT"
     },
     {
      "va": "0x00000001404F8C90",
      "length": 145,
-     "name": "sub_00000001404F8C90"
+     "name": "Handle_SCMD_NEWPLAYERUNIT"
     },
     {
      "va": "0x00000001404F8D30",
      "length": 331,
-     "name": "sub_00000001404F8D30"
+     "name": "Handle_SCMD_NEWCLIENT"
     },
     {
      "va": "0x00000001404F8E90",
      "length": 45,
-     "name": "sub_00000001404F8E90"
+     "name": "Handle_SCMD_REMOVECLIENT"
     },
     {
      "va": "0x00000001404F8F40",
      "length": 73,
-     "name": "sub_00000001404F8F40"
+     "name": "Handle_SCMD_WELCOME_BACK"
     },
     {
      "va": "0x00000001404F8F90",
      "length": 81,
-     "name": "sub_00000001404F8F90"
+     "name": "Handle_SCMD_CLEARINVENTORY"
     },
     {
      "va": "0x00000001404F8FF0",
      "length": 102,
-     "name": "sub_00000001404F8FF0"
+     "name": "Handle_SCMD_PORTALFLAGS"
     },
     {
      "va": "0x00000001404F9060",
      "length": 117,
-     "name": "sub_00000001404F9060"
+     "name": "Handle_SCMD_SETWARPDEST"
     },
     {
      "va": "0x00000001404F90E0",
@@ -28568,7 +28568,7 @@
     {
      "va": "0x00000001404F9150",
      "length": 73,
-     "name": "sub_00000001404F9150"
+     "name": "Handle_SCMD_WAYPOINTLIST"
     },
     {
      "va": "0x00000001404F91A0",
@@ -28578,7 +28578,7 @@
     {
      "va": "0x00000001404F9220",
      "length": 64,
-     "name": "sub_00000001404F9220"
+     "name": "Handle_SCMD_SCORE_UPDATE"
     },
     {
      "va": "0x00000001404F9280",
@@ -28598,32 +28598,32 @@
     {
      "va": "0x00000001404F9370",
      "length": 836,
-     "name": "sub_00000001404F9370"
+     "name": "Handle_SCMD_CREATEMISSILE"
     },
     {
      "va": "0x00000001404F96C0",
      "length": 179,
-     "name": "sub_00000001404F96C0"
+     "name": "Handle_SCMD_DEBUGUPDATEMISSILE"
     },
     {
      "va": "0x00000001404F9780",
      "length": 150,
-     "name": "sub_00000001404F9780"
+     "name": "Handle_SCMD_MISSILEHIT"
     },
     {
      "va": "0x00000001404F9820",
      "length": 217,
-     "name": "sub_00000001404F9820"
+     "name": "Handle_SCMD_REMOVEMISSILE"
     },
     {
      "va": "0x00000001404F9900",
      "length": 73,
-     "name": "sub_00000001404F9900"
+     "name": "Handle_SCMD_SYNCHDEADBODY"
     },
     {
      "va": "0x00000001404F9950",
      "length": 127,
-     "name": "sub_00000001404F9950"
+     "name": "Handle_SCMD_UPDATEROSTER"
     },
     {
      "va": "0x00000001404F99E0",
@@ -28633,107 +28633,107 @@
     {
      "va": "0x00000001404FA0E0",
      "length": 168,
-     "name": "sub_00000001404FA0E0"
+     "name": "Handle_SCMD_CLIENTSHARE"
     },
     {
      "va": "0x00000001404FA190",
      "length": 290,
-     "name": "sub_00000001404FA190"
+     "name": "Handle_SCMD_SERVERVER"
     },
     {
      "va": "0x00000001404FA2C0",
      "length": 184,
-     "name": "sub_00000001404FA2C0"
+     "name": "Handle_SCMD_TRADEEVENT"
     },
     {
      "va": "0x00000001404FA3B0",
      "length": 117,
-     "name": "sub_00000001404FA3B0"
+     "name": "Handle_SCMD_UPDATEPET"
     },
     {
      "va": "0x00000001404FA430",
      "length": 167,
-     "name": "sub_00000001404FA430"
+     "name": "Handle_SCMD_UPDATEPETPARAMS"
     },
     {
      "va": "0x00000001404FA4E0",
      "length": 233,
-     "name": "sub_00000001404FA4E0"
+     "name": "Handle_SCMD_SYNCHOTKEYS"
     },
     {
      "va": "0x00000001404FA610",
      "length": 73,
-     "name": "sub_00000001404FA610"
+     "name": "Handle_SCMD_SETITEMBROKEN"
     },
     {
      "va": "0x00000001404FA660",
      "length": 141,
-     "name": "sub_00000001404FA660"
+     "name": "Handle_SCMD_POPULATESEED"
     },
     {
      "va": "0x00000001404FA700",
      "length": 123,
-     "name": "sub_00000001404FA700"
+     "name": "Handle_SCMD_PARTYSTATUPDATE"
     },
     {
      "va": "0x00000001404FA790",
      "length": 78,
-     "name": "sub_00000001404FA790"
+     "name": "Handle_SCMD_PARTYLOCUPDATE"
     },
     {
      "va": "0x00000001404FA7F0",
      "length": 294,
-     "name": "sub_00000001404FA7F0"
+     "name": "Handle_SCMD_LINKTOWNPORTAL"
     },
     {
      "va": "0x00000001404FA920",
      "length": 798,
-     "name": "sub_00000001404FA920"
+     "name": "Handle_SCMD_UNITLINKSHAREDSTASH"
     },
     {
      "va": "0x00000001404FACD0",
      "length": 54,
-     "name": "sub_00000001404FACD0"
+     "name": "Handle_SCMD_PLAYERBUTTON"
     },
     {
      "va": "0x00000001404FAD10",
      "length": 81,
-     "name": "sub_00000001404FAD10"
+     "name": "Handle_SCMD_PLAYERFLAGS"
     },
     {
      "va": "0x00000001404FADC0",
      "length": 89,
-     "name": "sub_00000001404FADC0"
+     "name": "Handle_SCMD_LINKDEADBODY"
     },
     {
      "va": "0x00000001404FAE20",
      "length": 64,
-     "name": "sub_00000001404FAE20"
+     "name": "Handle_SCMD_DEAD_HIRELING"
     },
     {
      "va": "0x00000001404FAE70",
      "length": 193,
-     "name": "sub_00000001404FAE70"
+     "name": "Handle_SCMD_WEAPONSWAP"
     },
     {
      "va": "0x00000001404FAF60",
      "length": 512,
-     "name": "sub_00000001404FAF60"
+     "name": "Handle_SCMD_ITEMEX"
     },
     {
      "va": "0x00000001404FB170",
      "length": 600,
-     "name": "sub_00000001404FB170"
+     "name": "Handle_SCMD_ITEMUNITEX"
     },
     {
      "va": "0x00000001404FB3D0",
      "length": 147,
-     "name": "sub_00000001404FB3D0"
+     "name": "Handle_SCMD_DATATABLEUPDATE"
     },
     {
      "va": "0x00000001404FB470",
      "length": 136,
-     "name": "sub_00000001404FB470"
+     "name": "Handle_SCMD_UNITSTATE_ON_EX"
     },
     {
      "va": "0x00000001404FB500",
@@ -28763,7 +28763,7 @@
     {
      "va": "0x00000001404FCB70",
      "length": 60,
-     "name": "sub_00000001404FCB70"
+     "name": "Handle_SCMD_UNLOCK_ACHIEVEMENT"
     },
     {
      "va": "0x00000001404FCBC0",
@@ -28778,7 +28778,7 @@
     {
      "va": "0x00000001404FCF70",
      "length": 1060,
-     "name": "sub_00000001404FCF70"
+     "name": "Handle_SCMD_CHRONICLE_UPDATE"
     },
     {
      "va": "0x00000001404FD3D0",
