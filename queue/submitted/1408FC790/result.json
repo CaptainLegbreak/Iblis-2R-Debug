@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408FC790",
+ "target": "Record_1410B92B0_1408FC790::Record_1410B92B0_1408FC790",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001408FC790"
+ ],
+ "imports": {},
+ "source_sha256": "2a9dd1ad28b5736bb15af19d42e293ed75b78cef66cb3ade2759a0f926b1900d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 10:24:09",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
