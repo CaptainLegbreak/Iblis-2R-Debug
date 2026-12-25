@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000144A53300",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 13:18:18Z",
+ "batch": "2d-cx7a-20261225051818",
+ "size": 1048,
+ "name": "sub_0000000144A53300",
+ "file": "Source/Packages/bgs-sdk/src/low/service/presence/rich_presence.cpp",
+ "via": "va"
+}
