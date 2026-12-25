@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145A449F0",
+ "target": "Value::getMemberNames",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??__E?null@Value@Json@@2V12@B@@YAXXZ, ??__F?null@Value@Json@@2V12@B@@YAXXZ"
+ ],
+ "functions_verified": [
+  "0x0000000145A449F0",
+  "0x0000000145B5A4B9",
+  "0x0000000145B5A4D1",
+  "0x0000000145B5A4E9",
+  "0x0000000145B5A504"
+ ],
+ "imports": {},
+ "source_sha256": "87fdd65697954706b38a4fb0042caf296e144a75d87fb8d1f96e011694e80297",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:27:21",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:43:20"
+}

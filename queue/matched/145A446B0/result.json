@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145A446B0",
+ "target": "Value::removeMember",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145A446B0",
+  "0x0000000145B5A46E",
+  "0x0000000145B5A486",
+  "0x0000000145B5A49E"
+ ],
+ "imports": {},
+ "source_sha256": "06beaa605fe0b27ddd8b8cc341aa96f6969bc4407594b389a980cacb831a03ca",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:27:21",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:43:20"
+}

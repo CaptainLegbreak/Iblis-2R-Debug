@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145A589C0",
+ "target": "FastWriter::writeValue",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145A589C0",
+  "0x0000000145B5B2F0",
+  "0x0000000145B5B30B",
+  "0x0000000145B5B326",
+  "0x0000000145B5B341",
+  "0x0000000145B5B35C",
+  "0x0000000145B5B377",
+  "0x0000000145B5B392",
+  "0x0000000145B5B3AD"
+ ],
+ "imports": {},
+ "source_sha256": "59839b7a5588578e05732dfdd0f0ca9bed3190016a7bb856589995706e8a830a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:27:21",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:43:20"
+}

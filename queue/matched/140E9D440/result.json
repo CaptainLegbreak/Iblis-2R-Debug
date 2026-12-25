@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E9D440",
+ "target": "AICOLOSSAL_GetPercentAtLeastOne",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E9D440"
+ ],
+ "imports": {},
+ "source_sha256": "57a09c6a8d3cabd6ad24a1bfb2cff8f2021c13166004003dafec3cc42f679493",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:42:22",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:43:20"
+}

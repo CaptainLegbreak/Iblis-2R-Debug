@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145A514D0",
+ "target": "Reader::getFormatedErrorMessages",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145A514D0",
+  "0x0000000145B5ACB7",
+  "0x0000000145B5ACD2",
+  "0x0000000145B5ACED",
+  "0x0000000145B5AD08",
+  "0x0000000145B5AD23",
+  "0x0000000145B5AD3E",
+  "0x0000000145B5AD59",
+  "0x0000000145B5AD74",
+  "0x0000000145B5AD8F",
+  "0x0000000145B5ADAA"
+ ],
+ "imports": {},
+ "source_sha256": "f11024f76031f4484c06832cdd90a464810e4243a28772515344f2a08d4a9a07",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:27:21",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:43:20"
+}

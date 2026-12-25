@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145A44E30",
+ "target": "Value::toStyledString",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??__E?null@Value@Json@@2V12@B@@YAXXZ, ??__F?null@Value@Json@@2V12@B@@YAXXZ"
+ ],
+ "functions_verified": [
+  "0x000000014529E810",
+  "0x00000001452A1B00",
+  "0x0000000145A44E30",
+  "0x0000000145B5A53C"
+ ],
+ "imports": {},
+ "source_sha256": "39c2ba5060e30859bc949244da046a922d19e1615d57169b648d3ee0f2cb4ba6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:27:21",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:43:20"
+}

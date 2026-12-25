@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145A451C0",
+ "target": "Value::resolveReference",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145A451C0",
+  "0x0000000145B5A5B4",
+  "0x0000000145B5A5CF",
+  "0x0000000145B5A5E7",
+  "0x0000000145B5A5FF",
+  "0x0000000145B5A628"
+ ],
+ "imports": {},
+ "source_sha256": "a18cdb39161a949f50a1cc61b347a13c2f5eea9e52fef52ae2d55726872a6792",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:27:59",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 21:43:20"
+}
