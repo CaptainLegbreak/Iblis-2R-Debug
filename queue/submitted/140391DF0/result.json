@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140391DF0",
+ "target": "UnitGetGameY",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140389360",
+  "0x0000000140391DF0"
+ ],
+ "imports": {},
+ "source_sha256": "e08f93c88e102655bbaa7b346709f3ebd14cb5660e23d6bc63a54bca18263776",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:03:38",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 6,
+ "history": []
+}

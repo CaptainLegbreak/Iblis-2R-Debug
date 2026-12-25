@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406962B0",
+ "target": "DataTablesGetNumMonUniqueMods",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406962B0"
+ ],
+ "imports": {},
+ "source_sha256": "ba5511e9ca5ea8d6c1bd7c3de16bba588fd7dd02f9918eeed28c96d7434fefce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:04:01",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

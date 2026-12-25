@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408DC050",
+ "target": "bcIsDigit",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001408DC050"
+ ],
+ "imports": {},
+ "source_sha256": "04467bc1fce7882f11f98f781848d10151bf894b480428c99e315d41fe8b71e1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:04:06",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

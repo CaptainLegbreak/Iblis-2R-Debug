@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140506D40",
+ "target": "DataTablesGetNumOverlays",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140506D40"
+ ],
+ "imports": {},
+ "source_sha256": "42ba477642196383c6fce38080e1f883954afc51f3ee191436f2632ce0b81acb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:03:50",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

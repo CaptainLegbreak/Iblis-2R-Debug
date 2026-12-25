@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014090B890",
+ "target": "DungeonGetRoomFloorTiles",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014090B890"
+ ],
+ "imports": {},
+ "source_sha256": "37515d25f60adc503b3e688b0b2a4cbe55c53dbc2cedd40287e7bee75d5feb84",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:04:08",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

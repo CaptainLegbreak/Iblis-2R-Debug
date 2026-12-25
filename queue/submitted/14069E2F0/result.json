@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014069E2F0",
+ "target": "DataTablesGetNumPetTypes",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014069E2F0"
+ ],
+ "imports": {},
+ "source_sha256": "d11c069d2f3e348a24985a880af908f9161960fae2451984d7fa01e4f0d73d8e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:04:03",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

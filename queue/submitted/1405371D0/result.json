@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405371D0",
+ "target": "StateIsAnimated",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405371D0"
+ ],
+ "imports": {},
+ "source_sha256": "d2c991b115188f76603c0f2c5b7f2a9c80bdc93cad6b6ead5c9e6b57091574df",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:03:54",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
