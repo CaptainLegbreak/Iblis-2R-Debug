@@ -374,9 +374,12 @@ class Flow:
         extra = sorted(c for c in M if M[c] == L)
         return ('switch', x.n.a[1], cases, v, extra, x.n.a[0].sz, uns), e
     def run(s):
+        if len(s.it) > 2 and s.it[-1].k == 'R' and s.it[-1].t is None and s.it[-1].n is not None and s.it[-1].n.op == 'c' and s.it[-1].n.d == 0 and s.it[-2].k == 'S' and s.it[-2].n.op == 'do' and s.it[-2].n.a[0].op == 'call' and s.it[-2].n.a[0].a[0].op == 'fn' and s.it[-2].n.a[0].a[0].d in s.rd.P.wassert and any(x.k == 'R' and x.t is not None for x in s.it):
+            s.it[-2].n.d = 'zero'; s.it[-2].e = s.it[-1].e; del s.it[-1]   # assert() of a C file: `x || (_wassert(...), 0)`
         s.index(); s.statics(); s.asserts(); s.ternaries(); s.reassert()
         s.force = set(); s.folds('callee')
         if s.force: s.folds('force')
+        if s.rd.held: s.force = set(s.rd.held); s.folds('force')
         if s.rd.spill: s.folds('spill'); s.ternaries()
         s.virtuals()
         if s.opt.get('fold'): s.folds(s.opt['fold']); s.ternaries()

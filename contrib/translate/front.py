@@ -29,7 +29,10 @@ def sval(n): return n.d - (1 << 8*n.sz) if n.d >> (8*n.sz - 1) else n.d
 
 def tr(n, sz):
     if n.sz == sz: return n
-    if n.op == 'c': return const(n.d, sz)
+    if n.op == 'c':
+        w = const(n.d, sz)
+        if n.sz == 4 and n.d >> 31 and sz < 4: w.x = 'neg'
+        return w
     if n.op in ('zx', 'sx'):
         if n.a[0].sz == sz: return n.a[0]
         if n.a[0].sz > sz: return tr(n.a[0], sz)
@@ -119,7 +122,7 @@ class Program:
 
 class Reader:
     def __init__(s, P, rva, proto_of):
-        s.P, s.rva, s.proto_of = P, rva, proto_of; s.img = P.img; s.items = []; s.R = {}; s.F = {}; s.cmp = None; s.used = set(); s.out = {}; s.slots = {}; s.spill = set(); s.cpp17 = False; s.lea = set(); s.pend = None; s.flags = set(); s.zero = {}
+        s.P, s.rva, s.proto_of = P, rva, proto_of; s.img = P.img; s.items = []; s.R = {}; s.F = {}; s.cmp = None; s.used = set(); s.out = {}; s.slots = {}; s.spill = set(); s.held = set(); s.cpp17 = False; s.lea = set(); s.pend = None; s.flags = set(); s.zero = {}
     def access(s, off, sz, how): s.slots.setdefault(off, []).append((sz, how))
     # frame ---------------------------------------------------------------
     def frame(s):
@@ -279,13 +282,19 @@ class Reader:
             k = len(s.items); p = s.pend; s.pend = None; s.items.append(Item('S', s.at, s.at, N('do', 0, [p])))
             for z in ('rax', 'xmm0'):
                 if s.fresh.get(z) == k: s.fresh[z] = k + 1
+            if r is p and f is not None and f is not p and f.q > p.q: r = None
         if r is not None and not r.u and s.fresh.get('rax') == len(s.items): n = r
         elif f is not None and not f.u and s.fresh.get('xmm0') == len(s.items): n = f
         s.items.append(Item('R', s.at, end, n, t, 'call' if n is not None and n.op == 'call' and n.x is None else None)); s.at = end
     fresh = None
+    HELD = {'cmp', 'idiv', 'div', 'sub', 'add', 'and', 'or', 'xor', 'imul', 'comiss', 'comisd', 'mulss', 'mulsd', 'addss', 'addsd', 'subss', 'subsd', 'divss', 'divsd', 'ucomiss', 'ucomisd'}
     def step(s, I, k):
         if s.fresh is None: s.fresh = {}
         i = I[k]; m = i.mnemonic; o = i.operands; end = i.address + i.size
+        if m in s.HELD and k and o[-1].type == X.X86_OP_REG and I[k-1].mnemonic in ('mov', 'movss', 'movsd'):
+            # a slot taken into a register where the instruction could read it itself: the compiler's own slot
+            p = I[k-1].operands
+            if p[1].type == X.X86_OP_MEM and I[k-1].reg_name(p[1].mem.base) == 'rsp' and not p[1].mem.index and p[0].type == X.X86_OP_REG and p[0].reg in [q.reg for q in o if q.type == X.X86_OP_REG] and p[1].mem.disp < s.fr: s.held.add(p[1].mem.disp)
         if m in ('mov', 'movabs'):
             if o[0].type == X.X86_OP_REG:
                 d = i.reg_name(o[0].reg); n = s.val(i, o[1]); s.setreg(d, n if n.sz == o[0].size else zx(n, o[0].size)); s.fresh[REG[d][0]] = len(s.items)
@@ -300,7 +309,7 @@ class Reader:
                 return k + 1
             s.store(i, o[0], s.val(i, o[1])); return k + 1
         if m in ('movzx', 'movsx', 'movsxd'):
-            n = s.val(i, o[1]); d = i.reg_name(o[0].reg); w = (zx if m == 'movzx' else sx)(n, o[0].size); w.x = 'dr' if w is not n and o[1].type == X.X86_OP_MEM and d in ('ecx', 'edx', 'r8d', 'r9d') else w.x; s.setreg(d, w); s.direct = getattr(s, 'direct', None) or {}; s.direct[REG[d][0]] = n if m == 'movzx' and n.sz < 4 and o[1].type == X.X86_OP_MEM else None; s.fresh[REG[d][0]] = len(s.items); return k + 1
+            n = s.val(i, o[1]); d = i.reg_name(o[0].reg); w = (zx if m == 'movzx' else sx)(n, o[0].size); w.x = 'dr' if w is not n and (o[1].type == X.X86_OP_MEM or n.op == 'call') and d in ('ecx', 'edx', 'r8d', 'r9d') else w.x; s.setreg(d, w); s.direct = getattr(s, 'direct', None) or {}; s.direct[REG[d][0]] = n if m == 'movzx' and n.sz < 4 and o[1].type == X.X86_OP_MEM else None; s.fresh[REG[d][0]] = len(s.items); return k + 1
         if m == 'lea':
             d = i.reg_name(o[0].reg); ad = s.addr(i, o[1])
             if ad.op == 'sl': s.lea.add(ad.d); s.access(ad.d, 0, 'lea')
@@ -372,7 +381,7 @@ class Reader:
         if m in ('nop', 'fnop'): return k + 1
         if m == 'int3': s.flush(i.address); s.emit('B', end); return k + 1
         if m.startswith('rep'):
-            if 'stosb' in i.op_str or 'stosb' in m: d, v, c = s.reg('rdi'), s.reg('al') if 'rax' in s.R else const(0, 1), s.reg('rcx'); n = N('zero', 0, [d, v, c])
+            if 'stosb' in i.op_str or 'stosb' in m: d, v, c = s.reg('rdi'), s.reg('al') if 'rax' in s.R else const(0, 1), s.reg('rcx'); n = N('zero', 0, [d, v, c], 'member' if k > 3 and I[k-4].mnemonic == I[k-3].mnemonic == 'mov' and I[k-4].op_str.startswith('rax, qword ptr [rsp') and I[k-3].op_str.startswith('rdi, ') and I[k-4].op_str[5:] == I[k-3].op_str[5:] and v.op == 'c' and v.d == 0 else None)
             elif 'movsb' in i.op_str or 'movsb' in m: d, v, c = s.reg('rdi'), s.reg('rsi'), s.reg('rcx'); n = N('copy', 0, [d, v, c])
             else: raise Bail(m + ' ' + i.op_str)
             if s.pend is not None and s.pend.u: s.pend = None

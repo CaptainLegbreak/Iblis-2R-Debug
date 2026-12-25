@@ -49,6 +49,12 @@ def fname(t):
     if n and n['source'] != 'placeholder': return n['name']
     return e['name'] if e and e.get('name') else 'sub_%016X' % (t + BASE)
 COMPLEX = set()
+_EH = {}
+def eh(rva):
+    """does the function have C++ exception tables? Without a try block or an object it is a noexcept function that calls something that may throw"""
+    if rva not in _EH:
+        h = img.handler(rva); n = LIB.get(h[0], '') if h else ''; _EH[rva] = 'CxxFrameHandler' in n or 'EH4' in n
+    return _EH[rva]
 def proto(t):
     c = libname(t)
     if c: return c, CRT[c][0], list(CRT[c][1]), False, False
@@ -119,7 +125,8 @@ def wide(t):
 def gtype(rva):
     e = RD.get('0x%016X' % (rva + BASE)); t = (e or {}).get('proto') or None
     return t.replace(' *', '*') if t else None
-INFO = dict(complex=COMPLEX, gtype=gtype, wide=wide, lib=libname, proto=proto, what=what, data=dname)
+Program.wassert = {t - BASE for t, r in NM.items() if r['name'] == '_wassert'}
+INFO = dict(eh=eh, complex=COMPLEX, gtype=gtype, wide=wide, lib=libname, proto=proto, what=what, data=dname)
 INFO['import'] = lambda a: (lambda n: n.split('!')[1] if n and '#' not in n and '?' not in n else None)(img.imports().get(a)); INFO['enums'] = ENUMS
 def translate(rva, **opt):
     rd = Reader(P, rva, psig); rd.read(); fl = Flow(rd, opt); tree = fl.run()

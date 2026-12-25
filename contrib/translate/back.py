@@ -38,7 +38,7 @@ class St:
     def __init__(s, name): s.name = name; s.m = {}; s.used = False; s.size = 0; s.arr = {}
 class Writer:
     def __init__(s, rd, tree, info, opt):
-        s.rd, s.tree, s.info, s.opt = rd, tree, info, opt; s.B = rd.P.BASE; s.V = {}; s.S = {}; s.G = {}; s.decl = {}; s.classes = {}; s.incl = set(); s.structs = []; s.self = '%09X' % (rd.rva + s.B); s.rets = []; s.E8 = False; s.locals = {}; s.blobs = set(); s.members = {}; s.temp = False; s.failtext = s.verify = False; s.argsite = None; s.capture = False; s.values = set(); s.lines = []; s.statics = {}; s.sclass = {}; s.incmp = False; s.cpp17 = opt.get('std17') or rd.cpp17; s.assertmsg = {}
+        s.rd, s.tree, s.info, s.opt = rd, tree, info, opt; s.B = rd.P.BASE; s.V = {}; s.S = {}; s.G = {}; s.decl = {}; s.classes = {}; s.incl = set(); s.structs = []; s.self = '%09X' % (rd.rva + s.B); s.rets = []; s.E8 = False; s.locals = {}; s.blobs = set(); s.members = {}; s.temp = False; s.failtext = s.verify = False; s.ctor = None; s.first = rd.items is not None and any(it.n is not None and it.n.op == 'zero' and it.n.d == 'member' for it in rd.items) and all(it.n is not None and it.n.op == 'ld' and it.n.a[0].op == 'sl' and it.n.a[0].d == rd.pb for it in rd.items if it.k == 'R' and (it.n is not None or it.t is None)); s.argsite = None; s.capture = False; s.values = set(); s.lines = []; s.statics = {}; s.sclass = {}; s.incmp = False; s.cpp17 = opt.get('std17') or rd.cpp17; s.assertmsg = {}
         s.layout()
     # storage ---------------------------------------------------------------
     def layout(s):
@@ -387,6 +387,8 @@ class Writer:
         if q is None: return ('float' if x == 4 else 'double') if n.d == 'f' else {None: 'void', 8: 'void*', 4: 'int', 2: 'unsigned short', 1: 'bool'}[x]
         if q['ret'] and x == 8 and tsize(q['ret']) == 4 and q['ret'] not in ('float',) and n.d != 'f': q['differs'] = 'the caller takes 8 bytes'; q['got'] = 8; return 'void*'
         if q['ret'] and n.x == 1 and s.incmp and tsize(q['ret']) != 1 and q['ret'] not in s.info['enums']: q['differs'] = 'the caller compares one byte'; q['got'] = 1; return 'bool'
+        if q['ret'] and x == 4 and n.d != 'f' and q['ret'] in ('bool', 'unsigned char', 'char', 'signed char'): q['differs'] = 'the caller takes 4 bytes'; q['got'] = 4; return 'int'
+        if q['ret'] and x == 1 and q['ret'] in ('int', 'unsigned int'): q['differs'] = 'the caller takes one byte'; q['got'] = 1; return 'bool'
         if q['ret'] and n.d == 'f' and x and q['ret'] not in ('float', 'double', '__m128'): q['differs'] = 'the result is taken as a %s' % ('float' if x == 4 else 'double'); q['fl'] = True; q['got'] = x; return 'float' if x == 4 else 'double'
         if q['ret'] and q['ret'].endswith('&'): return q['ret'][:-1].strip() + '*'
         if q['ret'] in s.info['enums']: return INT[s.info['enums'][q['ret']]]
@@ -481,6 +483,7 @@ class Writer:
         if want and want.endswith('&'): return '*' + s.ex(n, want[:-1].strip() + '*', 13)
         if want in s.info['enums']: return s.par('(%s)%s' % (want, s.ex(n, INT[s.info['enums'][want]], 14)), 14, prec)
         if o == 'c':
+            if n.x == 'neg' and n.sz < 4 and not (want and isp(want)): t = '%d' % (n.d - (1 << 8*n.sz)); return '(%s)' % t if prec > 13 else t
             t = s.num(n, want); return '(%s)' % t if prec > 13 and (t[0] in '-(') else t
         if o == 'tmp': return 'Temp{ %s }' % s.ex(n.a[0], 'void*', 0)
         if o == 'sse': return '%s(%s)' % (n.d, ', '.join(s.ex(x, None, 1) for x in n.a))
@@ -517,6 +520,7 @@ class Writer:
             i = n.a[0]
             if i.op == 'ao':
                 key, d = s.var(i.a[0].d); k = s.obj.get(key[1]) if key[0] == 'v' else None
+                if k and k[0] == 'v' and not d: s.obj[key[1]] = ('st', k[1]); raise Again()
                 if k and k[0] == 'st' and not d:
                     s.ev(key, 8); st = s.struct(('loc', key[1])); st.size = k[1]; st.used = True; e = st.m.get(0) or st.m.setdefault(0, Ev(1)); return s.cast('&%s.%s' % (s.full(key), s.mname(0, e)), 13, (e.type() or 'char') + '*', want or 'void*', prec)
                 return s.ex(i, want, prec)
@@ -598,6 +602,7 @@ class Writer:
             if isg(y.a[1], y.a[0]): return 'abs', y.a[0], 0
         return None
     def binary(s, n, want, prec):
+        if n.d == 'keep': return s.par('%s + 0' % s.ex(n.a[0], 'int', 11), 11, prec)
         q = s.signdiv(n)
         if q:
             if q[0] == 'abs': raise Bail('abs')
@@ -641,6 +646,7 @@ class Writer:
         if x is None:
             if b.op == 'ao' or disp < 0 or b.op not in ('ld', 'call'): return s.cast('(char*)%s + %d' % (s.ex(b, 'void*', 14), disp) if disp >= 0 else '(char*)%s - %d' % (s.ex(b, 'void*', 14), -disp), 11, 'char*', want or 'void*', prec)
             st = s.struct(s.key(b)); st.used = True; e = st.m.get(disp)
+            if (st.name, disp) in s.arrays: return s.cast(s.base(b, st) + 'a%02X' % disp, 15, st.arr.get(disp, 'char') + '*', want or 'void*', prec)
             for o, z in list(st.m.items()) + ([(disp - 1, Ev(8))] if (st.name, disp) in s.bad else []):
                 if o < disp < o + z.sz: return s.cast('(char*)%s + %d' % (s.ex(b, 'void*', 14), disp), 11, 'char*', want or 'void*', prec)
             if e is None: e = st.m[disp] = Ev(1); e.soft = True
@@ -663,12 +669,13 @@ class Writer:
             return s.cast('&%s.a%02X[%s]' % (s.full(key), d, s.idx(i)), 13, st.arr[d] + '*', want or 'void*', prec)
         if b.op == 'at': raise Bail('address of a local element')
         if k == 1 and n.d == 'ptr' and not disp: return s.cast('&((char*)%s)[%s]' % (s.ex(b, 'void*', 14), s.idx(i)), 13, 'char*', want or 'void*', prec)
+        if k == 1 and i.op == 'c' and disp and b.op in ('ld', 'call') and (s.struct(s.key(b)).name, disp) not in s.bad: st = s.struct(s.key(b)); st.used = True; st.arr.setdefault(disp, 'char'); return s.cast('&%sa%02X[%s]' % (s.base(b, st), disp, s.idx(i)), 13, st.arr[disp] + '*', want or 'void*', prec)
         if k == 1: t = '(char*)%s + %s' % (s.ex(b, 'void*', 14), s.idx(i) if not (i.op in ('sx', 'zx') and i.a[0].op not in ('ld', 'call', 'c')) else '(%s)' % s.idx(i)); t += ' + %d' % disp if disp else ''; return s.cast(t, 11, 'char*', want or 'void*', prec)
         k0 = s.key(b)
         if disp == 0:
             el = {2: 'short', 4: 'int', 8: 'void*'}.get(k)
             if not el: st = s.struct(('el', k0, k)); st.size = k; st.used = True; el = st.name
-            if n.d == 'ptr' or i.op == 'c' or n.op == 'lea' and s.opt.get('elem'): return s.cast('&((%s*)%s)[%s]' % (el, s.ex(b, 'void*', 14), s.idx(i)), 13, el + '*', want or 'void*', prec)
+            if n.d == 'ptr' or i.op == 'c' or i.op == 'sx' and i.a[0].d == 'keep' or n.op == 'lea' and s.opt.get('elem'): return s.cast('&((%s*)%s)[%s]' % (el, s.ex(b, 'void*', 14), s.idx(i)), 13, el + '*', want or 'void*', prec)
             return s.cast('(%s*)%s + %s' % (el, s.ex(b, 'void*', 14), s.idx(i) if i.op in ('sx', 'zx') and i.a[0].op in ('ld', 'call') else '(%s)' % s.idx(i)), 11, el + '*', want or 'void*', prec)
         st = s.struct(k0); st.used = True
         if (st.name, disp) in s.bad: return s.cast('(char*)%s + %d + %s * %d' % (s.ex(b, 'void*', 14), disp, s.ex(i, None, 12), k), 11, 'char*', want or 'void*', prec)
@@ -735,6 +742,7 @@ class Writer:
             if i.op == '&' and len(i.a) == 2 or i.op in ('-', '+', '|') and not s.ptrish(i): 
                 return s.par(('!%s' if cc == '==' else '%s') % s.ex(i, None, 13 if cc == '==' else max(prec, 0)), 13 if cc == '==' else 15, prec)
             if s.opt.get('explicit') and x.sz == 4: return s.par('%s %s 0' % (s.ex(x, None, 9), cc), 8, prec)
+            if x.op == 'call' and x.sz == 4 and isp(s.ty(x)): return s.par(('!' if cc == '==' else '') + '(int)(long long)' + s.ex(x, None, 14), 13, prec)
             if cc == '==': return s.par('!' + s.ex(i, None, 13), 13, prec)
             return s.ex(i, None, prec)
         if x.sz == y.sz == 1 and x.op in ('ld', 'call') and y.op in ('ld', 'call', 'c') and not (x.op == 'ld' and y.op == 'c') and cc in ('==', '!='):   # compared as bytes: an enum class
@@ -778,6 +786,9 @@ class Writer:
         if o == 'static': return s.static(n)
         if o == 'brk': s.incl.add('intrin.h'); return '__debugbreak();'
         if o == 'assert': return s.asserted(n)
+        if o == 'zero' and n.d == 'member' and s.first and n.a[0].op == 'ld' and slotted(n.a[0]) and s.var(n.a[0].a[0].d) == (('p', 0), 0) and n.a[2].op == 'c' and s.info['self'][0].split('::')[-1].startswith('sub_') and '::' not in s.info['self'][0]:
+            # the first member is set up by the constructor's own list: `X::X() : m() {}`
+            s.ctor = n.a[2].d; s.ptr(n.a[0]); return ''
         if o == 'zero':
             d, v, c = n.a
             if v.op != 'c' or v.d or c.op != 'c': raise Bail('fill')
@@ -816,6 +827,9 @@ class Writer:
                 w = s.ty(r); isf = ('float', 'double')   # one place used both ways: written the way the code does it
                 if t in isf and not fl and w not in isf: T = {8: 'void*', 4: 'int'}[l.sz]; return '*(%s*)&%s = %s;' % (T, s.par(x, 13 if x[0] == '*' else 15, 13), s.ex(r, T, 1))
                 if isp(t) and w in isf: return '*(%s*)&%s = %s;' % (w, s.par(x, 13 if x[0] == '*' else 15, 13), s.ex(r, w, 1))
+            if l.sz < 4 and r.op == 'tr' and r.a[0].op in ('+', '-', '*', '|', '&', '^') and r.a[0].sz == 4 and t != 'E8':
+                a, b = r.a[0].a; a0 = a.a[0] if a.op in ('zx', 'sx') else a; q = [z.q for z in walk(b) if z.op == 'ld']
+                if repr(a0) == repr(l) and q and min(q) < min(z.q for z in walk(a0)): return '%s %s= %s;' % (s.par(x, 13 if x[0] == '*' else 15, 13), r.a[0].op, s.ex(b, None, 1))
             if n.d == 'copy' and l.sz in (4, 8): st = s.struct(('blk', l.sz)); st.size = l.sz; st.used = True; y = s.lval(r)[0]; return '*(%s*)&%s = *(%s*)&%s;' % (st.name, s.par(x, 13 if x[0] == '*' else 15, 13), st.name, s.par(y, 13 if y[0] == '*' else 15, 13))
             if r.d == 'inc' and l.sz == 8: s.note(l, 'ix')
             if r.op == '+' and r.d == 'inc' and repr(r.a[0]) == repr(l): return '++%s;' % s.par(x, 13 if x[0] == '*' else 15, 13)
@@ -928,6 +942,8 @@ class Writer:
         if own and own[1]: 
             if own[1] == 'void' and any(r[2] != 'call' for r in v): own = None
             elif tsize(own[1]) == 4 and own[1] != 'float' and any(r[1].sz == 8 and r[1].op in ('ld', 'sx', 'ao', 'lea') for r in v): own = None
+        if own and own[1] in ('bool', 'unsigned char', 'char') and any(r[1].op == 'c' and r[1].sz == 4 for r in v): own = None
+        if any(r[1].op == 'zx' and r[1].sz == 4 and r[1].a[0].op == 'call' and r[1].a[0].x == 1 for r in v) and not any(r[1].sz == 1 for r in v): return 'int'
         if own and own[1] in ('float', 'double') and v and all(r[2] == 'call' and not (s.callee(r[1]) and s.callee(r[1])['ret'] in ('float', 'double', None)) for r in v): own = None
         if own and own[1] in ('unsigned char', 'char', 'int') and v and all(r[1].sz == 1 and r[1].op == 'b2i' or r[1].op == 'zx' and r[1].a[0].op == 'b2i' and r[1].a[0].sz == 1 or r[1].op == 'c' and r[1].d < 2 and r[1].sz == 1 for r in v) and any(r[1].op != 'c' for r in v): return 'bool'
         if own and own[1]: return own[1]
@@ -938,6 +954,7 @@ class Writer:
             if len(v) == len(R) and len(t) == 1 and t != {None} and t != {'void'}: return t.pop()
             return 'void'
         if any(r[1] is None and not r[3] for r in R): raise Bail('some paths return nothing')
+        if any(r[1].op == 'c' and r[1].sz == 4 for r in real) and any(r[1].op == 'zx' and r[1].sz == 4 and r[1].a[0].sz == 1 for r in real) and all(r[1].op in ('c', 'zx') for r in real): return 'int'
         n = real[0][1]
         z = max(r[1].sz for r in real if r[1].op != 'call') if any(r[1].op != 'call' for r in real) else 8
         if all(r[1].op == 'c' or r[1].op == 'zx' and r[1].sz == 4 and r[1].a[0].sz == 1 for r in real) and any(r[1].op == 'zx' for r in real):
@@ -965,7 +982,7 @@ class Writer:
             s.passno = p; s.selfret = s.selftype(); body = s.block(s.tree, 1, ())
         for key, v in s.rename.items():
             if v not in s.names.values() and v not in ('this', 'new', 'delete'): s.fixed[key] = v
-        if s.capture: s.fixed[('p', 0)] = 'this'
+        if s.capture or s.ctor: s.fixed[('p', 0)] = 'this'
         if s.fixed: body = s.block(s.tree, 1, ())
         return s.text(body)
     fixed = None
@@ -1029,9 +1046,19 @@ class Writer:
             w = s.V[('p', 0)]
             if not w.st or w.type() != w.st.name + '*' or ns: raise Bail('capture of something else')
             s.method = (w.st, '    %s %s(%s);' % (s.selfret, nm, ', '.join(ps[1:]))); nm = w.st.name + '::' + nm; ps = ps[1:]
+        if s.ctor:
+            w = s.V[('p', 0)]
+            if not w.st:
+                w.st = s.struct(('ld', 'this')); w.st.used = True
+            bad = {(w.st.name, o) for o in w.st.m if o < s.ctor} - s.bad
+            if bad: s.bad.update(bad); raise Again()
+            s.method = (w.st, '    %s(%s);' % (w.st.name, ', '.join(ps[1:]))); nm = '%s::%s' % (w.st.name, w.st.name); ps = ps[1:]
+            out = [re.sub(r'\breturn (\(\w+\*?\))?this;', 'return;', l) if isinstance(l, str) else l for l in out if not (isinstance(l, str) and not l.strip())]
         head = ['// 0x%016X' % (s.rd.rva + s.B), '%s %s(%s)' % (s.selfret, nm, ', '.join(ps)), '{'] + out + ['}']
         T = ['// Written from the Debug code by contrib/translate.py; names without a source are placeholders.']
+        if s.ctor: head[1] = '%s(%s) : _m0()' % (nm, ', '.join(ps))
         if s.cpp17: T.append('// iblis: std:c++17')
+        if s.info['eh'](s.rd.rva): T.append('// iblis: eh:sc'); head[1] += ' noexcept'
         if any('__m128' in z for z in [s.selfret] + ps + [p for d in s.decl.values() for p in d['par'] + [d['ret'] or '']]): s.incl.add('intrin.h')
         for h in sorted(s.incl): T.append('#include "%s"' % h if h.endswith('.h') else '#include <%s>' % h)
         T.append('')
@@ -1065,6 +1092,7 @@ class Writer:
                 for y in sts:
                     if y.name == t: put(y)
             T.extend(s.stext(x))
+        if s.ctor: T += ['struct First%d { char _bytes[%d]; };   // the first member, set to 0 by the constructor' % (s.ctor, s.ctor)]
         if s.temp: T += ['struct Temp { void* p; };   // eight bytes passed as an object']
         at = len(T)
         for x in sts: put(x)
@@ -1122,7 +1150,9 @@ class Writer:
         own = [k[1] for k, v in s.S.items() if k[0] == 'loc' and v is x]; guarded = bool(own) and s.rd.cookie is not None and (s.guarded is None or any(o in s.guarded for o in own)); bare = bool(own) and not guarded
         L = ['struct %s' % x.name, '{']; at = 0; al = 1; pk = any(o % e.sz for o, e in x.m.items())
         ms = sorted([(o, e.type() or 'char', e.sz, s.mname(o, e), None) for o, e in x.m.items()] + [(o, t, None, 'a%02X' % o, 1) for o, t in x.arr.items()]); q = 0
+        if s.ctor and s.method and s.method[0] is x: L.append('    First%d _m0;' % s.ctor); at = s.ctor
         for i, (o, t, z, n, arr) in enumerate(ms):
+            if o < at and arr is None and x.m[o].__dict__.get('soft') and o in x.arr or i and ms[i-1][0] == o and o in x.arr and x.m.get(o) is not None and x.m[o].__dict__.get('soft'): s.arrays.add((x.name, o)); raise Again()
             if o < at: s.bad.update((x.name, y[0]) for y in ms if o <= y[0] < at and y[4] is None); s.bad.add((x.name, o)); raise Again()
             if o > at: L += s.gap(at, o, bare)
             nx = ms[i+1][0] if i + 1 < len(ms) else x.size or None
@@ -1163,5 +1193,5 @@ def full(s, key):
     return _full(s, key)
 Writer.full = full
 _init = Writer.__init__
-def init(s, *a): s.bad = set(); _init(s, *a); s.fixed = {}
+def init(s, *a): s.bad = set(); s.arrays = set(); _init(s, *a); s.fixed = {}
 Writer.__init__ = init
