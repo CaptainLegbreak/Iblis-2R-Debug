@@ -302,8 +302,11 @@ class Reader:
         q = s.reg(b)
         if ix is not None:
             # base + index: the one that was scaled is the index
-            if m.scale == 1 and s.isidx(q) and not s.isidx(ix): q, ix = ix, q
-            return N('at', 8, [q, ix], (m.scale, m.disp))
+            sw = m.scale == 1 and s.isidx(q) and not s.isidx(ix)
+            if sw: q, ix = ix, q
+            n = N('at', 8, [q, ix], (m.scale, m.disp))
+            if sw: n.x = 'plus'
+            return n
         if m.disp == 0: return q
         return N('at', 8, [q], (1, m.disp))
     def isidx(s, n): return n.op == 'sx' or n.op == '*' or n.op == 'c' or n.op == '<<' or (n.op in ('+', '-') and any(s.isidx(c) for c in n.a)) or (n.op == 'zx')

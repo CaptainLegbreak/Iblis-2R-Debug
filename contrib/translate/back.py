@@ -394,7 +394,7 @@ class Writer:
         if a.op == 'g': return s.glob(a.d, sz, fl)
         if a.op == 'at':
             b = a.a[0]; sc, disp = a.d
-            if len(a.a) == 2: return s.indexed(b, a.a[1], sc, disp, sz, fl)
+            if len(a.a) == 2: s.plus = a.x == 'plus'; r = s.indexed(b, a.a[1], sc, disp, sz, fl); return s.asplus(r) if a.x == 'plus' and r else r
         else: b, disp = a, 0
         if disp < 0 or b.op not in ('ld', 'call', 'ao', '?', 'lea', '+', '-', 'zx'):
             return '*(%s*)((char*)%s + %d)' % (INT[sz] if not fl else 'float', s.ex(b, 'void*', 15), disp), INT[sz] if not fl else 'float' if sz == 4 else 'double', None
@@ -439,6 +439,11 @@ class Writer:
         el = s.struct(('el', k0, k, 'in', lo)); el.size = k; e = s.member(el, disp - lo, sz, fl) if disp - lo < k else None
         if not e: return None
         st.arr[lo] = el.name; return base + 'a%02X[%s].%s' % (lo, s.idx(i), s.mname(disp - lo, e)), e.type(), e
+    def asplus(s, r):
+        """`*(p + i)` where the code adds the pointer to the index"""
+        t = re.fullmatch(r'\(\((\w[\w ]*\*)\)(\w[\w>.-]*)\)\[([^\[\]]*)\](?:\.(\w+))?', r[0])
+        if not t: return r
+        i = t[3] if re.fullmatch(r'\w+|\d+', t[3]) else '(%s)' % t[3]; return (('((%s)%s + %s)->%s' % (t[1], t[2], i, t[4])) if t[4] else '*((%s)%s + %s)' % (t[1], t[2], i),) + r[1:]
     def indexed(s, b, x, sc, disp, sz, fl):
         i, k = s.scaled(x) if sc == 1 else (x, 1); k *= sc; T = 'float' if fl and sz == 4 else 'double' if fl else INT[sz]
         if b.op in ('sl',):
@@ -663,6 +668,7 @@ class Writer:
             if x.op == 'c' and x.sz == 1 and x.d > 1 and ps[z] == 'bool': ps[z] = q['par'][z] = 'unsigned char'; q['differs2'] = 'a number is passed, not true or false'
             if s.passno == 3 and not q['var'] and (x.op == 'fc' or x.d == 'f') and x.op in ('ld', 'fc', '+', '-', '*', '/', 'call') and x.sz in (4, 8) and ps[z] not in ('float', 'double', '__m128') and not ps[z].endswith('&'): ps[z] = q['par'][z] = 'float' if x.sz == 4 else 'double'; q['differs2'] = 'the caller passes a ' + ps[z]
             w = tsize(ps[z]) or 0
+            if z >= 4 and x.op == 'ld' and x.sz == 8 and x.d != 'f' and ps[z] == 'float' and not q['var']: ps[z] = q['par'][z] = 'long long'; q['differs2'] = 'the caller passes 8 bytes'
             if x.op in ('valcopy', 'ilist', 'byval', 'empty', 'agg') or q['var'] or ps[z] in ('float', 'double') or ps[z].endswith('&') or not w or x.op == 'fc' or s.ty(x) in ('float', 'double'): continue
             if z >= 4 and x.sz in (1, 2, 4, 8) and x.sz != w or z < 4 and w == 4 and x.sz == 8: ps[z] = q['par'][z] = ('void*' if s.ptrish(x) else 'long long') if x.sz == 8 else INT[x.sz]; q['differs2'] = 'the caller passes %d byte%s' % (x.sz, 's' * (x.sz > 1))
         if f.d == s.rd.rva and s.passno == 3 and len(ps) == len(a): ps = [(s.V[('p', z)].type() or p) if ('p', z) in s.V else p for z, p in enumerate(ps)]
@@ -767,7 +773,7 @@ class Writer:
         if o == 'ilist': t, L = s.ilist(n); return 'std::initializer_list<%s>{ %s }' % (t, ', '.join(L))
         if o == 'empty': s.empties = True; return (want if want and want.startswith('Empty_') else 'Empty') + n.d
         if o == 'byval': c, ps = s.boxed(n); return '%s(%s)' % (c, ', '.join(s.ex(x, p, 1) for x, p in zip(n.a[1:], ps)))
-        if o == 'tmp': return 'Temp{ %s }' % s.ex(n.a[0], 'void*', 0)
+        if o == 'tmp': s.temp = True; return 'Temp{ %s }' % s.ex(n.a[0], 'void*', 0)
         if o == 'sse': return '%s(%s)' % (n.d, ', '.join(s.ex(x, None, 1) for x in n.a))
         if o == 'fc':
             f = n.d; t = repr(f); 
@@ -943,6 +949,7 @@ class Writer:
         if n.d == 'keep': return s.par('%s + 0' % s.ex(n.a[0], 'int', 11), 11, prec)
         q = s.bitread(n)
         if q: return s.par(q, 15, prec)
+        if n.op == '+' and n.d == 'plus' and n.a[1].op in ('*', '<<') and not s.ptrish(n.a[0]): n.a.reverse(); n.d = 'plusnum'   # the number in memory is added last
         q = s.signdiv(n)
         if q:
             if q[0] == 'abs': raise Bail('abs')
@@ -1644,9 +1651,12 @@ class Writer:
             if len(q) > 1: T += ['namespace %s { ' % ' { namespace '.join(q[:-1]), l, '}' * (len(q) - 1)]
             else: T.append(l)
             if d.get('differs') or d.get('differs2'): T.insert(len(T) - (len(q) > 1), '// iblis: differs ' + (d.get('differs') or d['differs2']))
+        kin = len(ns) == 1 and (ns[0] in classes or ns[0] in fw or ns[0] in mine)   # its class is known as a type too: a static member
+        if kin: classes.setdefault(ns[0], []).append('    static %s %s(%s);' % (s.selfret, nm.split('::')[-1], ', '.join(re.sub(r' ?[a-z]Arg\d+$', '', p) for p in ps)))
         for c, L in classes.items(): T += ['struct %s' % c, '{'] + L + ['};']
         T.append('')
-        if len(ns): 
+        if kin: head[1] = '%s %s::%s(%s)' % (s.selfret, ns[0], nm.split('::')[-1], ', '.join(ps))
+        elif len(ns): 
             T.append('namespace %s {' % ' { namespace '.join(ns)); head[1] = '%s %s(%s)' % (s.selfret, nm.split('::')[-1], ', '.join(ps)); head.append('}' * len(ns))
         t = ('\n'.join(T + head) + '\n').replace('(void*!)', '(void*)')
         if '__m128' in t and 'xmmintrin.h' not in t and 'intrin.h>' not in t: t = t.replace('\n\n', '\n#include <xmmintrin.h>\n\n', 1)
