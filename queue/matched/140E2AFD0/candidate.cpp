@@ -7,9 +7,9 @@ int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 // iblis: differs its verified types are not declared in this unit
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 
 // 0x0000000140E2AFD0
 void sub_0000000140E2AFD0(UNIT* pArg1, UNIT* pArg2)
@@ -17,8 +17,8 @@ void sub_0000000140E2AFD0(UNIT* pArg1, UNIT* pArg2)
     int nLocal1 = StatsGetCurrentStat(pArg1, 349, 0);
     if (nLocal1 == 0)
         return;
-    unsigned char nLocal2 = UNITS_GetDataSet((UNIT const*)pArg2);
-    int nLocal3 = UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp", 0x44A);
+    unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg2);
+    int nLocal3 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp", 0x44A);
     int nLocal4 = UnitGetType(pArg2);
     void* pLocal5 = sub_0000000140914660(0, 0, nLocal4, nLocal3);
     if (pLocal5)

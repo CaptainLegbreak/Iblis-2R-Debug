@@ -42,7 +42,7 @@ struct Game
     int n170;                               // 0x170
 };
 
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
 void* sub_0000000140A82780(unsigned char, int);   // 0x0000000140A82780
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
@@ -66,7 +66,7 @@ bool sub_0000000140E150D0(Game* pArg1, Object_140E150D0_1* pArg2)
             if (pLocal4)
             {
                 UNITS_ChangeAnimMode(pLocal4, 1);
-                int nLocal5 = UNITS_GetUnitClassId(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q5.cpp", 108);
+                int nLocal5 = UnitGetClassEx(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q5.cpp", 108);
                 unsigned char nLocal6 = pArg1->n106;
                 Object_140E150D0_2* pLocal7 = (Object_140E150D0_2*)sub_0000000140A82780(nLocal6, nLocal5);
                 EVENT_SetEvent(pArg1, (Unit*)pLocal4, 1, (pLocal7->an98[1] >> 8) + pArg1->n170, 0, 0, 0);

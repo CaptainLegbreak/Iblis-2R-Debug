@@ -8,7 +8,7 @@ struct UNIT;
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
 int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
-int ITEMS_CheckItemFlag(UNIT*, int, int, void*);   // 0x0000000140A40170
+int ITEMSDataTestFlagsDebug(UNIT*, int, int, void*);   // 0x0000000140A40170
 int sub_0000000140A40D60(UNIT*);   // 0x0000000140A40D60
 void sub_0000000140C650C0(void*, void*, void*);   // 0x0000000140C650C0
 void sub_0000000140C7CFC0(void*, void*, unsigned char, int, int, unsigned short);   // 0x0000000140C7CFC0
@@ -34,7 +34,7 @@ bool sub_0000000140C65520(Object_140C9ED20* pArg1, UNIT* pArg2, int nArg3, int n
 #line 2145 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
                 D2_ASSERT(hClient);
                 sub_0000000140C7CFC0(hClient, pArg2, 1, nArg3, nLocal1, 0);
-                if (nLocal1 >= 1 && ITEMS_CheckItemFlag(pArg2, 256, 0x865, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"))
+                if (nLocal1 >= 1 && ITEMSDataTestFlagsDebug(pArg2, 256, 0x865, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"))
                     sub_0000000140C650C0(pArg1, hPlayer, pArg2);
             }
         }

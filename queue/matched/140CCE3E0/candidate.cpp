@@ -14,14 +14,14 @@ struct D2PlayerDataStrc
     int n1F4;                               // 0x1F4
 };
 
-D2PlayerDataStrc* UNITS_GetPlayerData(UNIT*);   // 0x00000001409F37A0
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 void sub_0000000140CCC230(void*);   // 0x0000000140CCC230
 int sub_0000000140CCE1A0(void*, unsigned short, unsigned short, int);   // 0x0000000140CCE1A0
 
 // 0x0000000140CCE3E0
 int sub_0000000140CCE3E0(Object_140CCE3E0* pArg1, UNIT* pArg2, unsigned short nArg3, unsigned short nArg4, unsigned short* pArg5, unsigned short* pArg6)
 {
-    D2PlayerDataStrc* pLocal1 = UNITS_GetPlayerData(pArg2);
+    D2PlayerDataStrc* pLocal1 = UnitGetPlayerInfo(pArg2);
     if (!pLocal1)
         return 2;
     int nLocal2 = sub_0000000140CCE1A0(pArg2, nArg3, nArg4, 50);

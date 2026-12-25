@@ -29,8 +29,8 @@ struct D2PlayerDataStrc
     D2PlayerPetListStrc* pPetList;                     // +0x98
 };
 
-D2PlayerDataStrc* UNITS_GetPlayerData(UNIT* pUnit);   // 0x00000001409F37A0
-unsigned char UNITS_GetDataSet(const UNIT* pUnit);   // 0x00000001409F3830
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT* pUnit);   // 0x00000001409F37A0
+unsigned char UnitGetGameVersion(const UNIT* pUnit);   // 0x00000001409F3830
 D2DataTables* DATATBLS_GetDataTables(unsigned char nDataSet);   // 0x0000000143C68780
 
 template <typename T>
@@ -41,12 +41,12 @@ inline T NarrowCast(unsigned long long nValue)
     return nResult;
 }
 
-int DATATBLS_GetPetTypeCount(unsigned char nDataSet);   // 0x000000014069E2F0
+int DataTablesGetNumPetTypes(unsigned char nDataSet);   // 0x000000014069E2F0
 
 // 0x0000000140D78350
 int sub_0000000140D78350_GetPetTotal(UNIT* pPlayer)
 {
-    D2PlayerDataStrc* pPlayerData = UNITS_GetPlayerData(pPlayer);
+    D2PlayerDataStrc* pPlayerData = UnitGetPlayerInfo(pPlayer);
     int nTotal = 0;
     if (!pPlayerData)
     {
@@ -59,7 +59,7 @@ int sub_0000000140D78350_GetPetTotal(UNIT* pPlayer)
         return 0;
     }
 
-    for (int i = 0; i < DATATBLS_GetPetTypeCount(UNITS_GetDataSet(pPlayer)); ++i)
+    for (int i = 0; i < DataTablesGetNumPetTypes(UnitGetGameVersion(pPlayer)); ++i)
     {
         nTotal += pPetList->pEntries[i].nValue;
     }

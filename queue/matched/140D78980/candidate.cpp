@@ -23,23 +23,23 @@ struct D2PlayerDataStrc
     void* pPetList;                         // 0x98
 };
 
-int DATATBLS_GetPetTypeCount(unsigned char);   // 0x000000014069E2F0
-D2PlayerDataStrc* UNITS_GetPlayerData(UNIT*);   // 0x00000001409F37A0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void* sub_0000000140D78CD0(unsigned char, void*, int);   // 0x0000000140D78CD0
 
 // 0x0000000140D78980
 int sub_0000000140D78980(UNIT* pArg1, int nArg2, unsigned char nArg3)
 {
-    if (nArg2 <= 0 || nArg2 >= DATATBLS_GetPetTypeCount(UNITS_GetDataSet((UNIT const*)pArg1)))
+    if (nArg2 <= 0 || nArg2 >= DataTablesGetNumPetTypes(UnitGetGameVersion((UNIT const*)pArg1)))
         return 0;
-    D2PlayerDataStrc* pLocal1 = UNITS_GetPlayerData(pArg1);
+    D2PlayerDataStrc* pLocal1 = UnitGetPlayerInfo(pArg1);
     if (!pLocal1)
         return 0;
     void* pLocal2 = pLocal1->pPetList;
     if (!pLocal2)
         return 0;
-    Object_140D78980* pLocal3 = (Object_140D78980*)sub_0000000140D78CD0(UNITS_GetDataSet((UNIT const*)pArg1), pLocal2, nArg2);
+    Object_140D78980* pLocal3 = (Object_140D78980*)sub_0000000140D78CD0(UnitGetGameVersion((UNIT const*)pArg1), pLocal2, nArg2);
     if (pLocal3)
     {
         if (pLocal3->n08 >= pLocal3->n0C)

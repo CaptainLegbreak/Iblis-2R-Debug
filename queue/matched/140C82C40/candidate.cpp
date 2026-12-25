@@ -13,7 +13,7 @@ struct Object_140C82C40
 };
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 
 // 0x0000000140C82C40
 void sub_0000000140C82C40(Object_140C82C40* pArg1, UNIT* pArg2)
@@ -24,7 +24,7 @@ void sub_0000000140C82C40(Object_140C82C40* pArg1, UNIT* pArg2)
     if (pArg2)
     {
         ptClient->n26C = UnitGetType(pArg2);
-        ptClient->n270 = UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp", 334);
+        ptClient->n270 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp", 334);
         ptClient->p278 = pArg2;
         return;
     }

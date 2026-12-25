@@ -8,7 +8,7 @@ struct Object_140D88D10
     int n04;                                // 0x04
 };
 
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void sub_0000000140C7AA40(void*, int, int, unsigned short);   // 0x0000000140C7AA40
 void* sub_0000000140D89300(void*, void*);   // 0x0000000140D89300
 
@@ -25,8 +25,8 @@ void sub_0000000140D88D10(void* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, int 
         else
             pLocal1->n04 &= ~nArg4;
         short nLocal2 = (short)pLocal1->n04;
-        int nLocal3 = UNITS_GetUnitId(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\PlayerList.cpp", 193);
-        int nLocal4 = UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\PlayerList.cpp", 192);
+        int nLocal3 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\PlayerList.cpp", 193);
+        int nLocal4 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\PlayerList.cpp", 192);
         sub_0000000140C7AA40(pArg1, nLocal4, nLocal3, nLocal2);
     }
 }

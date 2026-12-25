@@ -30,14 +30,14 @@ Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A8
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 
 // 0x0000000140C41D00
 void sub_0000000140C41D00(Object_140C41D00* pArg1, UNIT* hMissile, void* pArg3, Object_140C41D00_1* pArg4)
 {
 #line 6045 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
     D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
-    int nLocal1 = UNITS_GetUnitClassId(hMissile, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x179E);
+    int nLocal1 = UnitGetClassEx(hMissile, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x179E);
     unsigned char nLocal2 = pArg1->n106;
     Record_1400C5F30* pLocal3 = sub_00000001403A81B0(nLocal2, nLocal1);
     if (!pLocal3)

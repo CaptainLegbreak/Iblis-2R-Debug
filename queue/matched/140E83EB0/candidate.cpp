@@ -12,7 +12,7 @@ struct Object_140E83EB0
 
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-unsigned int UNITS_GetUnitMode(UNIT const*);   // 0x00000001409F3EF0
+unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
@@ -21,9 +21,9 @@ void sub_0000000140C9A170(void*, void*, void*);   // 0x0000000140C9A170
 // 0x0000000140E83EB0
 int sub_0000000140E83EB0(Object_140E83EB0* pArg1)
 {
-    if (UNITS_GetUnitMode((UNIT const*)pArg1->p08) && UNITS_GetUnitMode((UNIT const*)pArg1->p08) != 2)
+    if (UnitGetMode((UNIT const*)pArg1->p08) && UnitGetMode((UNIT const*)pArg1->p08) != 2)
         return 0;
-    if (!UNITS_GetUnitMode((UNIT const*)pArg1->p08))
+    if (!UnitGetMode((UNIT const*)pArg1->p08))
     {
         UNITS_ChangeAnimMode(pArg1->p08, 2);
         return 1;

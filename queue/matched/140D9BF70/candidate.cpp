@@ -38,7 +38,7 @@ struct D2QuestDataStrc
 
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2InventoryStrc* UnitGetInventoryEx(UNIT*, char const*, int);   // 0x00000001409F4B40
 UNIT* INVENTORY_GetFirstItem(D2InventoryStrc const*);   // 0x0000000140A6F520
 void* sub_0000000140A72320(UNIT*);   // 0x0000000140A72320
@@ -59,7 +59,7 @@ void sub_0000000140D9BF70(D2GameStrc* pArg1, UNIT* pArg2)
     {
         UNIT* pLocal4 = (UNIT*)sub_0000000140A72320(pLocal3);
         UNIT* pLocal5 = (UNIT*)sub_0000000140A72430(pLocal3);
-        int nLocal6 = UNITS_GetUnitClassId(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp", 720);
+        int nLocal6 = UnitGetClassEx(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp", 720);
         unsigned char nLocal7 = pArg1->nDataSet;
         D2ItemsTxt* pLocal8 = DATATBLS_GetItemsTxtRecord(nLocal7, nLocal6);
         if (pLocal8 && pLocal8->n13A && (!pLocal8->n13B || StatsGetCurrentStat(pLocal5, 356, 0) == pArg1->nDifficulty))

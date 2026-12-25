@@ -22,8 +22,8 @@ struct Object_140D92FF0
     int an18[1];                            // 0x18
 };
 
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UNITS_GetUnitClassId(Object_1409F3E10*, void*, int);   // 0x00000001409F3E10
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetClassEx(Object_1409F3E10*, void*, int);   // 0x00000001409F3E10
 // iblis: differs the function keeps 3 parameters
 void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
 
@@ -32,7 +32,7 @@ void sub_0000000140D92FF0(Object_140D92FF0_2* pArg1)
 {
     Object_140D92FF0* pLocal1 = (Object_140D92FF0*)(&pArg1->p00->n1A610);
     int nLocal2 = 0;
-    switch (UNITS_GetUnitClassId((Object_1409F3E10*)pArg1->p08, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp", 900))
+    switch (UnitGetClassEx((Object_1409F3E10*)pArg1->p08, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp", 900))
     {
     case 584:
         nLocal2 = 0;
@@ -46,6 +46,6 @@ void sub_0000000140D92FF0(Object_140D92FF0_2* pArg1)
     default:
         return;
     }
-    pLocal1->an00[nLocal2] = UNITS_GetUnitId(pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp", 913);
+    pLocal1->an00[nLocal2] = UnitGetIdEx(pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp", 913);
     UNITS_ChangeAnimMode(pArg1->p08, pLocal1->an18[nLocal2]);
 }

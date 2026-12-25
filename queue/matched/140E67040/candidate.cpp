@@ -26,7 +26,7 @@ void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
 int sub_0000000140912590(void*, int, unsigned short);   // 0x0000000140912590
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 
 // 0x0000000140E67040
@@ -43,7 +43,7 @@ int sub_0000000140E67040(Object_140E67040_1* pArg1, int nArg2, UNIT* pArg3, UNIT
     int nLocal3 = 64;
     if (UnitGetType(pArg4) == 1)
     {
-        int nLocal4 = UNITS_GetUnitClassId(pArg4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 0x515);
+        int nLocal4 = UnitGetClassEx(pArg4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 0x515);
         unsigned char nLocal5 = pArg1->n106;
         Object_140E67040_2* pLocal6 = (Object_140E67040_2*)sub_00000001403A83B0(nLocal5, nLocal4);
         if (pLocal6)

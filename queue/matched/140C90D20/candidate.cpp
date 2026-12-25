@@ -15,7 +15,7 @@ struct Object_140C90D20
 void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x000000014090BA80
 void* sub_000000014090CCF0(void*);   // 0x000000014090CCF0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void sub_0000000140C76EA0(void*, unsigned char, unsigned char, int);   // 0x0000000140C76EA0
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
 
@@ -31,7 +31,7 @@ void sub_0000000140C90D20(ROOM* hRoom, D2ClientStrc* pArg2)
 #line 140 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
     D2_ASSERT(hUnit);
     int nLocal3 = UnitGetType(hUnit);
-    int nLocal4 = UNITS_GetUnitId(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp", 142);
+    int nLocal4 = UnitGetIdEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp", 142);
     for (unsigned int nLocal5 = 0; nLocal5 < nLocal2; ++nLocal5)
     {
         Object_140C90D20* pLocal6 = (Object_140C90D20*)sub_000000014090CCF0(pLocal1[(unsigned long long)nLocal5]);

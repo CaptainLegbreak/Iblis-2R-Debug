@@ -9,7 +9,7 @@ int sub_0000000140875C20();   // 0x0000000140875C20
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void sub_0000000140912830(UNIT*, int, int, unsigned short);   // 0x0000000140912830
 D2InventoryStrc* UnitGetInventoryEx(UNIT*, char const*, int);   // 0x00000001409F4B40
-int ItemsGetMaxStack(UNIT*);   // 0x0000000140A46920
+int ITEMSGetMaxStack(UNIT*);   // 0x0000000140A46920
 void* sub_0000000140A6DA10(void*, void*, void*);   // 0x0000000140A6DA10
 void sub_0000000140C64DD0(void*, void*, void*, int);   // 0x0000000140C64DD0
 void sub_0000000140C7CFC0(void*, void*, unsigned char, int, int, unsigned short);   // 0x0000000140C7CFC0
@@ -23,7 +23,7 @@ int sub_0000000140C6D580(void* pArg1, UNIT* pArg2, UNIT* pArg3)
     {
         int nLocal2 = StatsGetCurrentStat(pArg3, 70, 0);
         int nLocal3 = StatsGetCurrentStat(pLocal1, 70, 0);
-        int nLocal4 = ItemsGetMaxStack(pLocal1);
+        int nLocal4 = ITEMSGetMaxStack(pLocal1);
         if (nLocal2 < 0 || nLocal3 < 0 || nLocal4 < 0 || sub_0000000140875C20() - nLocal3 < nLocal2)
             return 0;
         int nLocal5 = nLocal2 + nLocal3;

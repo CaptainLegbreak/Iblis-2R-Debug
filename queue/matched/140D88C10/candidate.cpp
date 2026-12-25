@@ -15,18 +15,18 @@ struct D2PlayerDataStrc
     Object_140D88C10* p88;                  // 0x88
 };
 
-D2PlayerDataStrc* UNITS_GetPlayerData(UNIT*);   // 0x00000001409F37A0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void sub_0000000140D89840(void*, void*);   // 0x0000000140D89840
 void* sub_0000000141A00380();   // 0x0000000141A00380
 
 // 0x0000000140D88C10
 void sub_0000000140D88C10(void* pArg1, UNIT* pArg2, UNIT* pArg3)
 {
-    D2PlayerDataStrc* pLocal1 = UNITS_GetPlayerData(pArg2);
+    D2PlayerDataStrc* pLocal1 = UnitGetPlayerInfo(pArg2);
     Object_140D88C10* pLocal2 = nullptr;
     Object_140D88C10* pLocal3 = nullptr;
-    int nLocal4 = UNITS_GetUnitId(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\PlayerList.cpp", 144);
+    int nLocal4 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\PlayerList.cpp", 144);
     if (pArg2 == pArg3)
         return;
     pLocal2 = pLocal1->p88;

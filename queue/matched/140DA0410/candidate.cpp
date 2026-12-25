@@ -14,11 +14,11 @@ struct Object_140DA0410
 };
 
 int DUNGEON_GetLevelIdFromRoom(ROOM*);   // 0x000000014090C630
-bool sub_00000001409A5C40(unsigned char, int);   // 0x00000001409A5C40
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+bool DrlgGetActNum(unsigned char, int);   // 0x00000001409A5C40
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void sub_0000000140C78E20(void*, void*);   // 0x0000000140C78E20
-D2ClientStrc* SUNIT_GetClientFromPlayer(UNIT*);   // 0x0000000140C99910
+D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 
 // 0x0000000140DA0410
 void sub_0000000140DA0410(UNIT* pArg1, int nArg2, unsigned char nArg3)
@@ -27,7 +27,7 @@ void sub_0000000140DA0410(UNIT* pArg1, int nArg2, unsigned char nArg3)
     if (pLocal1)
     {
         int nLocal2 = DUNGEON_GetLevelIdFromRoom(pLocal1);
-        if (nLocal2 == 0 || sub_00000001409A5C40(UNITS_GetDataSet((UNIT const*)pArg1), nLocal2) < nArg3)
+        if (nLocal2 == 0 || DrlgGetActNum(UnitGetGameVersion((UNIT const*)pArg1), nLocal2) < nArg3)
             return;
     }
     Object_140DA0410 tLocal3 = {};
@@ -35,5 +35,5 @@ void sub_0000000140DA0410(UNIT* pArg1, int nArg2, unsigned char nArg3)
     tLocal3.n02 = 0;
     tLocal3.n01 = (unsigned char)nArg2;
     tLocal3.n03 = 12;
-    sub_0000000140C78E20(SUNIT_GetClientFromPlayer(pArg1), &tLocal3);
+    sub_0000000140C78E20(UnitGetClient(pArg1), &tLocal3);
 }

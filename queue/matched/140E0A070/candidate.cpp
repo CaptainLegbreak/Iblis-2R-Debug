@@ -14,8 +14,8 @@ struct Object_140E0A070
 void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x000000014090BA80
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
-unsigned int UNITS_GetUnitMode(UNIT const*);   // 0x00000001409F3EF0
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
+unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
@@ -43,7 +43,7 @@ int sub_0000000140E0A070(Object_140E0A070* pArg1, UNIT* pArg2, UNIT* pArg3)
             UNIT* pLocal6 = (UNIT*)sub_000000014090E170(pLocal3[(unsigned long long)nLocal5]);
             while (pLocal6)
             {
-                if (UnitGetType(pLocal6) == 1 && UNITS_GetUnitClassId(pLocal6, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 0x48B) == 434 && UNITS_GetUnitMode((UNIT const*)pLocal6) == 12)
+                if (UnitGetType(pLocal6) == 1 && UnitGetClassEx(pLocal6, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 0x48B) == 434 && UnitGetMode((UNIT const*)pLocal6) == 12)
                     return 1;
                 pLocal6 = sub_00000001409F4150(pLocal6);
             }

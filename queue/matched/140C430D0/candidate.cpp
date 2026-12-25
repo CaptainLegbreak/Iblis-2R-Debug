@@ -17,7 +17,7 @@ struct Record_1400C5F30
 
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* bcMax(void*, void*);   // 0x00000001404AA3B0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140AE7410(unsigned char, void*, void*, int, int, int);   // 0x0000000140AE7410
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 void sub_0000000140C23FC0(void*, float);   // 0x0000000140C23FC0
@@ -26,7 +26,7 @@ UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
 // 0x0000000140C430D0
 void sub_0000000140C430D0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, void* pArg4)
 {
-    int nLocal1 = UNITS_GetUnitClassId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x1949);
+    int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x1949);
     unsigned char nLocal2 = pArg1->nDataSet;
     Record_1400C5F30* ptStats = sub_00000001403A81B0(nLocal2, nLocal1);
 #line 6474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
@@ -34,7 +34,7 @@ void sub_0000000140C430D0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, void* pAr
     if (ptStats && ptStats->anB4[0] != -1)
     {
         int nLocal3 = sub_0000000140AF0030(pArg2);
-        int nLocal4 = UNITS_GetUnitClassId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x194F);
+        int nLocal4 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x194F);
         int nLocal5 = ptStats->anB4[0];
         UNIT* pLocal6 = SUNIT_GetOwner(pArg1, pArg2);
         unsigned char nLocal7 = pArg1->nDataSet;

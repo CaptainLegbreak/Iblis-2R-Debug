@@ -12,15 +12,15 @@ struct D2SkillsTxt
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int Town(Room*);   // 0x000000014090D300
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+int DungeonTestRoomTown(Room*);   // 0x000000014090D300
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 
 // 0x0000000140E44150
 int sub_0000000140E44150(UNIT* pArg1, int nArg2, int nArg3, int nArg4)
 {
-    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UNITS_GetDataSet((UNIT const*)pArg1), nArg2);
+    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nArg2);
     if (!pLocal1)
         return 0;
     ROOM* pLocal2 = UnitGetRoom(pArg1);
@@ -29,7 +29,7 @@ int sub_0000000140E44150(UNIT* pArg1, int nArg2, int nArg3, int nArg4)
     pLocal2 = COLLISION_GetRoomBySubTileCoordinates(pLocal2, nArg3, nArg4);
     if (!pLocal2)
         return 0;
-    if (!(pLocal1->an24[1] & gdwBitMasks[0]) && Town((Room*)pLocal2))
+    if (!(pLocal1->an24[1] & gdwBitMasks[0]) && DungeonTestRoomTown((Room*)pLocal2))
         return 0;
     return 1;
 }

@@ -25,7 +25,7 @@ struct Object_140EA4290
 };
 
 void sub_00000001409A5220(void*, int, int);   // 0x00000001409A5220
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
 void sub_0000000140DA0740(void*, int, int);   // 0x0000000140DA0740
 void sub_0000000140DA07C0(void*, int);   // 0x0000000140DA07C0
@@ -48,6 +48,6 @@ void sub_0000000140EA4290(Object_140EA4290_1* pArg1, Object_140EA4290* pArg2)
     {
         Object_140EA4290_1* pLocal3 = pArg1;
         Object_140EA4290_2* pLocal4 = (Object_140EA4290_2*)(&pLocal3->n20);
-        sub_0000000140DA07C0(&pLocal4->n00, UNITS_GetUnitId(pArg2->p18, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q0.cpp", 43));
+        sub_0000000140DA07C0(&pLocal4->n00, UnitGetIdEx(pArg2->p18, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q0.cpp", 43));
     }
 }

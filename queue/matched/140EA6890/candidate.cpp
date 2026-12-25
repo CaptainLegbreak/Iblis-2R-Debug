@@ -25,13 +25,13 @@ struct D2ItemsTxt
 D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
 void sub_00000001409A52B0(void*, int, int);   // 0x00000001409A52B0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
 
 // 0x0000000140EA6890
 void sub_0000000140EA6890(void* pArg1, Object_140EA6890* pArg2)
 {
-    int nLocal1 = UNITS_GetUnitClassId(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q2.cpp", 599);
+    int nLocal1 = UnitGetClassEx(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q2.cpp", 599);
     unsigned char nLocal2 = pArg2->p00->n106;
     D2ItemsTxt* pLocal3 = DATATBLS_GetItemsTxtRecord(nLocal2, nLocal1);
     void* pLocal4 = sub_0000000140BC9360(pArg2->p00, pArg2->p18);

@@ -12,8 +12,8 @@ struct D2ItemsTxt
 };
 
 D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140A41D30(UNIT*);   // 0x0000000140A41D30
 
 // 0x0000000140DBAD90
@@ -21,8 +21,8 @@ int sub_0000000140DBAD90(UNIT* pArg1, int nArg2)
 {
     if (!pArg1)
         return -1;
-    int nLocal1 = UNITS_GetUnitClassId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp", 0xAD7);
-    D2ItemsTxt* pLocal2 = DATATBLS_GetItemsTxtRecord(UNITS_GetDataSet((UNIT const*)pArg1), nLocal1);
+    int nLocal1 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp", 0xAD7);
+    D2ItemsTxt* pLocal2 = DATATBLS_GetItemsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal1);
     if (!pLocal2)
         return -1;
     int nLocal3 = sub_0000000140A41D30(pArg1);

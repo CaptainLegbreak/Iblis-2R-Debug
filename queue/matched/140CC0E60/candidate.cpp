@@ -16,7 +16,7 @@ struct Object_140C9ED20
 };
 
 int sub_000000014049F0B0(unsigned char, int, int);   // 0x000000014049F0B0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void D2GAME_AICORE_WalkToOwner(void*, void*, UNIT*, unsigned char, unsigned short);   // 0x0000000140CC8830
@@ -32,7 +32,7 @@ int sub_0000000140CC0E60(Object_140C9ED20* pArg1, UNIT* pArg2, Object_140CC0E60*
     {
         int nLocal2;
         unsigned char nLocal3;
-        if (!(nLocal2 = UNITS_GetUnitClassId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp", 679), (nLocal3 = pArg1->n106, sub_000000014049F0B0(nLocal3, nLocal2, 2))))
+        if (!(nLocal2 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp", 679), (nLocal3 = pArg1->n106, sub_000000014049F0B0(nLocal3, nLocal2, 2))))
         {
             pLocal1->n3C = -1;
             return 0;

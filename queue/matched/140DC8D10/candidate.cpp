@@ -21,7 +21,7 @@ struct Object_140DC8D10
 #pragma pack(pop)
 
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
-int ITEMS_CheckItemFlag(UNIT*, int, int, void*);   // 0x0000000140A40170
+int ITEMSDataTestFlagsDebug(UNIT*, int, int, void*);   // 0x0000000140A40170
 int sub_0000000140A40920(UNIT*);   // 0x0000000140A40920
 int sub_0000000140A41D30(UNIT*);   // 0x0000000140A41D30
 void* sub_0000000140A49020(void*, void*, void*, int);   // 0x0000000140A49020
@@ -38,9 +38,9 @@ int sub_0000000140DC8D10(int nArg1, void* pArg2, UNIT* pArg3, Object_140DC8D10* 
         ++pArg4->atFB[nArg1].n04;
     pArg4->atFB[nArg1].n05 = sub_0000000140A3F7E0(pArg3);
     pArg4->atFB[nArg1].n06 = sub_0000000140A40920(pArg3);
-    if (ITEMS_CheckItemFlag(pArg3, 0x400000, 666, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp"))
+    if (ITEMSDataTestFlagsDebug(pArg3, 0x400000, 666, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp"))
         pArg4->atFB[nArg1].n08 |= 1;
-    if (ITEMS_CheckItemFlag(pArg3, 0x4000, 671, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp") || ITEMS_CheckItemFlag(pArg3, 256, 671, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp"))
+    if (ITEMSDataTestFlagsDebug(pArg3, 0x4000, 671, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp") || ITEMSDataTestFlagsDebug(pArg3, 256, 671, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp"))
         pArg4->atFB[nArg1].n08 |= 2;
     return 1;
 }

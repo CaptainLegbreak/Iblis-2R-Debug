@@ -29,15 +29,15 @@ struct Game
     int n170;                               // 0x170
 };
 
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
-unsigned int UNITS_GetUnitMode(UNIT const*);   // 0x00000001409F3EF0
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
+unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 
 // 0x0000000140E0DB30
 void sub_0000000140E0DB30(Object_140E0DB30_1* pArg1, UNIT* pArg2)
 {
-    int nLocal1 = UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 0x416);
+    int nLocal1 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 0x416);
     Object_140E0DB30* pLocal2 = (Object_140E0DB30*)(&pArg1->n20);
     unsigned char nLocal3 = 0;
     int nLocal4 = 0;
@@ -51,7 +51,7 @@ void sub_0000000140E0DB30(Object_140E0DB30_1* pArg1, UNIT* pArg2)
     }
     if (!nLocal3)
         return;
-    switch ((int)UNITS_GetUnitMode((UNIT const*)pArg2))
+    switch ((int)UnitGetMode((UNIT const*)pArg2))
     {
     case 1:
         UNITS_ChangeAnimMode(pArg2, 2);

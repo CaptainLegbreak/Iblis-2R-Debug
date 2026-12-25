@@ -28,7 +28,7 @@ struct Object_140C696E0
 };
 
 int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_00000001409F8DC0(UNIT*, unsigned char, int);   // 0x00000001409F8DC0
 void sub_0000000140B0CE90(unsigned char, int, int, void*, int);   // 0x0000000140B0CE90
@@ -55,7 +55,7 @@ bool sub_0000000140C696E0(Object_140C696E0* pArg1, int nArg2)
     tLocal3.n10 = 0;
     tLocal3.n11 = 0;
     int nLocal4 = sub_0000000140C69360(nArg2);
-    unsigned char nLocal5 = UNITS_GetDataSet((UNIT const*)pArg1->p00);
+    unsigned char nLocal5 = UnitGetGameVersion((UNIT const*)pArg1->p00);
     sub_0000000140B0CE90(nLocal5, nLocal2, 0, &tLocal3, nLocal4);
     return tLocal3.n0C >= 0 || tLocal3.n00 >= 0 || tLocal3.n08 >= 0 || tLocal3.n04 >= 0;
 }

@@ -12,7 +12,7 @@ struct Object_140DB6E60
     int n08;                                // 0x08
 };
 
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
 void* sub_0000000140C83BB0(void*);   // 0x0000000140C83BB0
 D2ClientStrc* CLIENTS_GetNext(D2ClientStrc*);   // 0x0000000140C83BD0
@@ -23,7 +23,7 @@ bool sub_0000000140DB6E60(void* pArg1, D2ClientStrc* pArg2, UNIT* pArg3, int nAr
 {
     if (nArg4 == 0)
         return false;
-    int nLocal1 = UNITS_GetUnitId(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp", 0x5FD);
+    int nLocal1 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp", 0x5FD);
     unsigned char found = 0;
     for (D2ClientStrc* pLocal2 = (D2ClientStrc*)sub_0000000140C83BB0(pArg1); pLocal2; pLocal2 = CLIENTS_GetNext(pLocal2))
     {

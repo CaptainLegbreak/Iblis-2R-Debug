@@ -14,11 +14,11 @@ struct Object_140DDB2C0
     short n1E;                              // 0x1E
 };
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
-unsigned int UNITS_GetUnitMode(UNIT const*);   // 0x00000001409F3EF0
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
+unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 unsigned char sub_0000000140A3F330(UNIT*);   // 0x0000000140A3F330
-int sub_0000000140A40370(void*);   // 0x0000000140A40370
+int ITEMSDataGetFlags(void*);   // 0x0000000140A40370
 int sub_0000000140A40620(UNIT*);   // 0x0000000140A40620
 unsigned char sub_0000000140A43D20(UNIT*);   // 0x0000000140A43D20
 
@@ -26,12 +26,12 @@ unsigned char sub_0000000140A43D20(UNIT*);   // 0x0000000140A43D20
 void* sub_0000000140DDB2C0(Object_140DDB2C0* pArg1, UNIT* pArg2)
 {
     pArg1->p00 = pArg2;
-    pArg1->n08 = sub_0000000140A40370(pArg2);
+    pArg1->n08 = ITEMSDataGetFlags(pArg2);
     pArg1->n0C = sub_0000000140A40620(pArg2);
-    pArg1->n10 = UNITS_GetUnitMode((UNIT const*)pArg2);
+    pArg1->n10 = UnitGetMode((UNIT const*)pArg2);
     pArg1->n14 = sub_0000000140A43D20(pArg2);
     pArg1->n18 = sub_0000000140A3F330(pArg2);
-    pArg1->n1C = UNITS_GetXPosition(pArg2);
-    pArg1->n1E = UNITS_GetYPosition(pArg2);
+    pArg1->n1C = UnitGetGameX(pArg2);
+    pArg1->n1E = UnitGetGameY(pArg2);
     return pArg1;
 }

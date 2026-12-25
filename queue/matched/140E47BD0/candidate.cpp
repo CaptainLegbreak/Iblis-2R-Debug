@@ -27,7 +27,7 @@ void* sub_00000001409D1B40(void*);   // 0x00000001409D1B40
 void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
 int sub_00000001409D27A0(void*);   // 0x00000001409D27A0
 int DataTablesGetNumStateBlocks(unsigned char);   // 0x00000001409D4040
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_00000001419F4450(int);   // 0x00000001419F4450
 
 // 0x0000000140E47BD0
@@ -36,7 +36,7 @@ void sub_0000000140E47BD0(UNIT* pArg1)
     if (!sub_00000001409D27A0(pArg1))
         return;
     void* pLocal1 = sub_00000001409D1B40(pArg1);
-    unsigned char nLocal2 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     D2DataTablesStrc* pLocal3 = (D2DataTablesStrc*)DATATBLS_GetDataTables(nLocal2);
     int nLocal4 = DataTablesGetNumStateBlocks(nLocal2);
     Object_140E47BD0 tLocal5;

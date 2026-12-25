@@ -7,9 +7,9 @@ void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x00000001
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 int sub_00000001409A2640(UNIT*, UNIT*);   // 0x00000001409A2640
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
-int sub_00000001409F67C0(UNIT*);   // 0x00000001409F67C0
+int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 
 // 0x0000000140DF8B40
@@ -23,7 +23,7 @@ void* sub_0000000140DF8B40(UNIT* pArg1, short nArg2, unsigned int nArg3)
     {
         for (UNIT* pLocal5 = (UNIT*)sub_000000014090E170(pLocal1[(unsigned long long)nLocal4]); pLocal5 && !pLocal3; pLocal5 = sub_00000001409F4150(pLocal5))
         {
-            if (UnitGetType(pLocal5) == 1 && UNITS_GetUnitClassId(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 0x804) == nArg2 && !sub_00000001409F67C0(pLocal5))
+            if (UnitGetType(pLocal5) == 1 && UnitGetClassEx(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 0x804) == nArg2 && !UnitIsDead(pLocal5))
                 pLocal3 = pLocal5;
         }
     }

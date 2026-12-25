@@ -18,7 +18,7 @@ int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 // iblis: differs its verified types are not declared in this unit
 int sub_0000000140914E60(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E60
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UnitUpdateAnimRateAndVel(void*, void*, int);   // 0x00000001409FA190
 int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
 
@@ -27,7 +27,7 @@ void sub_0000000140E55600(UNIT* pArg1, void* pArg2, D2SkillsTxt* pArg3, int nArg
 {
     if (!pArg1 || !pArg2)
         return;
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     if (!pArg3)
     {
         pArg3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg4);

@@ -19,7 +19,7 @@ extern void* g_0000000145D276F8;   // 0x0000000145D276F8
 void* sub_000000014040F100(unsigned char, int);   // 0x000000014040F100
 unsigned long long sub_000000014095E190(unsigned char, int);   // 0x000000014095E190
 // iblis: differs eight bytes of the result are used here
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
 unsigned short sub_0000000140A3FB10(UNIT*, int);   // 0x0000000140A3FB10
@@ -37,7 +37,7 @@ void sub_0000000140C7C370(D2ClientStrc* pArg1, UNIT* pArg2, UNIT* pArg3, unsigne
         return;
     if (!pArg3 || UnitGetType(pArg3) != 4 || !(ITEMSDataGetFlags(pArg3) & 0x10))
         return;
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg2);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg2);
     int nLocal2 = sub_0000000140A3F7E0(pArg3);
     if (nLocal2 == 7)
     {

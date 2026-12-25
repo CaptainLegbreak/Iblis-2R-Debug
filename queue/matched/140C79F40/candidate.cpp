@@ -15,7 +15,7 @@ struct Object_140C79F40
 #pragma pack(pop)
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void D2GAME_PACKETS_SendPacket(void*, void*, void*);   // 0x0000000140C7DA80
 // iblis: differs the function keeps parameters of other sizes
 
@@ -25,10 +25,10 @@ void sub_0000000140C79F40(void* pArg1, UNIT* pArg2, UNIT* pArg3)
     Object_140C79F40 tLocal1;
     memset(&tLocal1, 0, 10);
     tLocal1.n00 = 133;
-    tLocal1.n01 = UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xC1E);
+    tLocal1.n01 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xC1E);
     if (pArg3)
     {
-        tLocal1.n05 = UNITS_GetUnitId(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xC21);
+        tLocal1.n05 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xC21);
         tLocal1.n09 = UnitGetType(pArg3);
     }
     else

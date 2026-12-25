@@ -19,14 +19,14 @@ int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140D8B680(void*, void*, int, int, int, int, unsigned short);   // 0x0000000140D8B680
 
 // 0x0000000140C3A720
 int sub_0000000140C3A720(Object_140C3A720* pArg1, UNIT* pArg2, void* pArg3)
 {
-    int nLocal1 = UNITS_GetUnitClassId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0xDD8);
+    int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0xDD8);
     unsigned char nLocal2 = pArg1->n106;
     Record_1400C5F30* pLocal3 = sub_00000001403A81B0(nLocal2, nLocal1);
     if (!pLocal3)

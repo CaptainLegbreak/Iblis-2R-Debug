@@ -11,7 +11,7 @@ struct Object_140DD9E50
 
 void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x000000014090BA80
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void sub_0000000140C76EA0(void*, unsigned char, unsigned char, int);   // 0x0000000140C76EA0
 void* sub_0000000140C83BB0(void*);   // 0x0000000140C83BB0
 D2ClientStrc* CLIENTS_GetNext(D2ClientStrc*);   // 0x0000000140C83BD0
@@ -37,7 +37,7 @@ void sub_0000000140DD9E50(void* pArg1, UNIT* pArg2)
         void** pLocal10 = pLocal3;
         if (sub_0000000140DDB0A0(pLocal10, pLocal9, pLocal8))
         {
-            int nLocal11 = UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Inventory\\InvMode.cpp", 326);
+            int nLocal11 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Inventory\\InvMode.cpp", 326);
             unsigned char nLocal12 = UnitGetType(pArg2);
             sub_0000000140C76EA0(pLocal1, 10, nLocal12, nLocal11);
         }

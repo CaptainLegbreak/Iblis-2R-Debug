@@ -39,14 +39,14 @@ struct D2QuestDataStrc
 void sub_0000000140C78870(void*, void*);   // 0x0000000140C78870
 void sub_0000000140C78E20(void*, void*);   // 0x0000000140C78E20
 bool sub_0000000140C837D0(void*);   // 0x0000000140C837D0
-D2ClientStrc* SUNIT_GetClientFromPlayer(UNIT*);   // 0x0000000140C99910
+D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void SUNIT_AttachSound(UNIT*, unsigned short, UNIT*);   // 0x0000000140C9A500
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*, int);   // 0x0000000140D9F660
 
 // 0x0000000140EA7EC0
 int sub_0000000140EA7EC0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
 {
-    D2ClientStrc* pLocal1 = SUNIT_GetClientFromPlayer(pArg2);
+    D2ClientStrc* pLocal1 = UnitGetClient(pArg2);
     bool bLocal2 = sub_0000000140C837D0(pLocal1);
     if (bLocal2 != true)
         return 0;

@@ -26,7 +26,7 @@ struct D2QuestDataStrc
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
 void sub_00000001409A5220(void*, int, int);   // 0x00000001409A5220
 void sub_00000001409A52B0(void*, int, int);   // 0x00000001409A52B0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
 void QUESTS_UnitIterate(D2QuestDataStrc*, int, UNIT*, int(*)(D2GameStrc*,UNIT*,void*), bool);   // 0x0000000140DA0340
 void QUESTS_StateDebug(D2QuestDataStrc*, int, char const*, int);   // 0x0000000140DA06A0
@@ -52,7 +52,7 @@ void sub_0000000140EAA8B0(D2QuestDataStrc* pArg1, Object_140EAA8B0* pArg2)
                 sub_0000000140DA0740(pLocal3->pGame, 13, 13);
                 QUESTS_StateDebug(pLocal3, 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q5.cpp", 218);
             }
-            sub_0000000140DA07C0(&pLocal3->n1E8, UNITS_GetUnitId(pArg2->p18, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q5.cpp", 220));
+            sub_0000000140DA07C0(&pLocal3->n1E8, UnitGetIdEx(pArg2->p18, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q5.cpp", 220));
             sub_00000001409A5220(pLocal2, 13, 0);
             sub_00000001409A52B0(pLocal2, 13, 1);
         }

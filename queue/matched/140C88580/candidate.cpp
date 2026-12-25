@@ -28,10 +28,10 @@ struct Object_140C88580
     unsigned int n4D8;                      // 0x4D8
 };
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 
 // 0x0000000140C88580
 void sub_0000000140C88580(Object_140C88580* pArg1, Object_140C88580_2* pArg2)
@@ -41,9 +41,9 @@ void sub_0000000140C88580(Object_140C88580* pArg1, Object_140C88580_2* pArg2)
     do
     {
         pArg1->at2E8[(unsigned long long)pArg1->n4D8].n00 = UnitGetType(pArg2[(unsigned long long)nLocal1].p00);
-        pArg1->at2E8[(unsigned long long)pArg1->n4D8].n01 = UNITS_GetUnitId(pArg2[(unsigned long long)nLocal1].p00, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp", 0x68D);
-        pArg1->at2E8[(unsigned long long)pArg1->n4D8].n05 = UNITS_GetXPosition(pArg2[(unsigned long long)nLocal1].p00);
-        pArg1->at2E8[(unsigned long long)pArg1->n4D8].n07 = UNITS_GetYPosition(pArg2[(unsigned long long)nLocal1].p00);
+        pArg1->at2E8[(unsigned long long)pArg1->n4D8].n01 = UnitGetIdEx(pArg2[(unsigned long long)nLocal1].p00, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp", 0x68D);
+        pArg1->at2E8[(unsigned long long)pArg1->n4D8].n05 = UnitGetGameX(pArg2[(unsigned long long)nLocal1].p00);
+        pArg1->at2E8[(unsigned long long)pArg1->n4D8].n07 = UnitGetGameY(pArg2[(unsigned long long)nLocal1].p00);
         ++pArg1->n4D8;
         nLocal1 = pArg2[(unsigned long long)nLocal1].n0C;
     } while (pArg2[(unsigned long long)nLocal1].n0C != 0);

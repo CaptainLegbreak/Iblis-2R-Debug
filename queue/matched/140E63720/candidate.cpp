@@ -20,7 +20,7 @@ struct D2GameStrc
 
 void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(void*, void*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(void*, void*, int);   // 0x00000001409F3E10
 // iblis: differs the function keeps 3 parameters
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
@@ -31,7 +31,7 @@ int sub_0000000140E63720(D2GameStrc* pArg1, UNIT* pArg2)
     int nLocal1 = 11;
     if (UnitGetType(pArg2) == 1)
     {
-        int nLocal2 = UNITS_GetUnitClassId(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp", 0x489);
+        int nLocal2 = UnitGetClassEx(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp", 0x489);
         unsigned char nLocal3 = pArg1->nDataSet;
         Object_140E63720* pLocal4 = (Object_140E63720*)sub_00000001403A83B0(nLocal3, nLocal2);
         if (pLocal4)

@@ -29,7 +29,7 @@ struct D2QuestDataStrc
     unsigned char n20;                      // 0x20
 };
 
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*, int);   // 0x0000000140D9F660
 
@@ -41,7 +41,7 @@ void sub_0000000140EA1820(Object_140EA1820* pArg1)
     {
         Object_140EA1820_1* pLocal2 = (Object_140EA1820_1*)(&pLocal1->n20);
         pLocal2->n06 = 1;
-        pLocal2->n28 = UNITS_GetUnitId(pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q6.cpp", 0x516);
+        pLocal2->n28 = UnitGetIdEx(pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q6.cpp", 0x516);
         if (!pLocal1->bNotIntro)
         {
             UNITS_ChangeAnimMode(pArg1->p08, 2);

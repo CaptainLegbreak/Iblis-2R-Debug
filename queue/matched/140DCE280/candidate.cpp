@@ -29,8 +29,8 @@ int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
 void sub_00000001409A5220(void*, int, int);   // 0x00000001409A5220
 void sub_00000001409A52B0(void*, int, int);   // 0x00000001409A52B0
 void sub_00000001409A54C0(void**, void*, short, int);   // 0x00000001409A54C0
-D2PlayerDataStrc* UNITS_GetPlayerData(UNIT*);   // 0x00000001409F37A0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 
 // 0x0000000140DCE280
@@ -44,7 +44,7 @@ int sub_0000000140DCE280(void* pArg1, UNIT* pArg2, Object_140DCE280** pArg3, voi
         return 15;
     if (pLocal2->n04 != 6)
         return 15;
-    D2PlayerDataStrc* pLocal3 = UNITS_GetPlayerData(pArg2);
+    D2PlayerDataStrc* pLocal3 = UnitGetPlayerInfo(pArg2);
     for (int nLocal4 = 0; nLocal4 < 3; ++nLocal4)
     {
         sub_00000001409A54C0((void**)pLocal3->ap40[nLocal4], &pLocal2->at0A[nLocal4], 96, 1);
@@ -53,7 +53,7 @@ int sub_0000000140DCE280(void* pArg1, UNIT* pArg2, Object_140DCE280** pArg3, voi
             void* pLocal5 = pLocal3->ap40[nLocal4];
             if (sub_00000001409A5180(pLocal5, 41, 0))
             {
-                LogWrite((char const*)"\"PlrSave2\"", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0xD1D, (char const*)"UNIT %u Resetting re-spec quests for difficulty %d", UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0xD1D), nLocal4);
+                LogWrite((char const*)"\"PlrSave2\"", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0xD1D, (char const*)"UNIT %u Resetting re-spec quests for difficulty %d", UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0xD1D), nLocal4);
                 sub_00000001409A52B0(pLocal5, 41, 0);
                 sub_00000001409A5220(pLocal5, 41, 1);
             }

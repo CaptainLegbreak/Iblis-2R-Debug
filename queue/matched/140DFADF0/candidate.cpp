@@ -7,11 +7,11 @@ void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 int sub_00000001409D7780(void*);   // 0x00000001409D7780
 void sub_00000001409D77E0(void*, int);   // 0x00000001409D77E0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void* sub_00000001409F6480(void*);   // 0x00000001409F6480
 void sub_0000000140BEF0B0(void*, int, unsigned int, int);   // 0x0000000140BEF0B0
 void sub_0000000140C79350(void*, unsigned char, int, unsigned short, unsigned char);   // 0x0000000140C79350
-D2ClientStrc* SUNIT_GetClientFromPlayer(UNIT*);   // 0x0000000140C99910
+D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 
 // 0x0000000140DFADF0
 void sub_0000000140DFADF0(UNIT* pArg1, unsigned int nArg2, int nArg3)
@@ -30,9 +30,9 @@ void sub_0000000140DFADF0(UNIT* pArg1, unsigned int nArg2, int nArg3)
             nLocal2 = 0;
         }
         sub_00000001409D77E0(pLocal1, nLocal2);
-        int nLocal4 = UNITS_GetUnitId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 678);
+        int nLocal4 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 678);
         unsigned char nLocal5 = UnitGetType(pArg1);
-        D2ClientStrc* pLocal6 = SUNIT_GetClientFromPlayer(pArg1);
+        D2ClientStrc* pLocal6 = UnitGetClient(pArg1);
         sub_0000000140C79350(pLocal6, nLocal5, nLocal4, (unsigned short)nArg2, (unsigned char)nLocal2);
     }
 }

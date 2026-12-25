@@ -23,7 +23,7 @@ struct Object_140E81360
 };
 
 extern Fn_140E81360 g_00000001499E4630[];   // 0x00000001499E4630
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_00000001409FF8A0(void*);   // 0x00000001409FF8A0
 void* sub_0000000140D99D20(Object_140D99D20*, void*);   // 0x0000000140D99D20
@@ -42,7 +42,7 @@ int sub_0000000140E81360(Object_140D99D20* pArg1, void* pArg2, UNIT* pArg3)
     tLocal3.p08 = pArg3;
     tLocal3.p10 = pArg2;
     tLocal3.p18 = sub_0000000140D99D20(pArg1, UnitGetRoom(pArg3));
-    tLocal3.n20 = UNITS_GetUnitClassId(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0xB03);
+    tLocal3.n20 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0xB03);
     if (!pLocal2(&tLocal3))
         return 1;
     return 0;

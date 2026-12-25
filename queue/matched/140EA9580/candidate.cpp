@@ -27,7 +27,7 @@ struct D2QuestDataStrc
     void* ap270[1];                         // 0x270
 };
 
-int UNITS_GetUnitClassId(void*, void*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(void*, void*, int);   // 0x00000001409F3E10
 // iblis: differs the function keeps 3 parameters
 UNIT* SUNIT_IterateUnitsOfType(D2GameStrc*, int, void*, int(*)(D2GameStrc*,UNIT*,void*));   // 0x0000000140C9B880
 void QUESTS_UnitIterate(D2QuestDataStrc*, int, UNIT*, int(*)(D2GameStrc*,UNIT*,void*), bool);   // 0x0000000140DA0340
@@ -38,7 +38,7 @@ int sub_0000000140EA9440(void*, void*, void*);   // 0x0000000140EA9440
 void* sub_0000000140EA9580(D2QuestDataStrc* pArg1, Object_140EA9580* pArg2)
 {
     D2QuestDataStrc* pLocal1 = pArg1;
-    unsigned short nLocal2 = UNITS_GetUnitClassId(pArg2->p10, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q4.cpp", 262);
+    unsigned short nLocal2 = UnitGetClassEx(pArg2->p10, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q4.cpp", 262);
     if (nLocal2 == 177)
     {
         Object_140EA9580_1* pLocal3 = (Object_140EA9580_1*)(&pLocal1->n20);

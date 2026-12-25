@@ -37,7 +37,7 @@ struct Object_140D87620
 };
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2InventoryStrc* UnitGetInventoryEx(UNIT*, char const*, int);   // 0x00000001409F4B40
 int INVENTORYGetLinkUnitId(Object_140A70680*);   // 0x0000000140A70680
 
@@ -48,7 +48,7 @@ unsigned short sub_0000000140D87620(Object_140D87620_3* ptGame, UNIT* hPlayer)
     D2InventoryStrc* pLocal2 = nullptr;
     Object_140D87620_1* pLocal3 = nullptr;
     Object_140D87620_2* pLocal4 = nullptr;
-    int nLocal5 = UNITS_GetUnitId(hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp", 630);
+    int nLocal5 = UnitGetIdEx(hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp", 630);
     pLocal2 = UnitGetInventoryEx(hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp", 633);
     if (pLocal2)
         nLocal5 = INVENTORYGetLinkUnitId((Object_140A70680*)pLocal2);

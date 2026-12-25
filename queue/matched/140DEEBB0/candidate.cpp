@@ -23,7 +23,7 @@ struct Object_140DEEBB0
 extern char g_0000000149EAA440[];   // 0x0000000149EAA440
 void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void sub_0000000140DF05E0(void*, void*);   // 0x0000000140DF05E0
 void* sub_0000000140DF13E0(void*);   // 0x0000000140DF13E0
 
@@ -38,13 +38,13 @@ void sub_0000000140DEEBB0(UNIT* pArg1, UNIT* pArg2, unsigned short nArg3, unsign
     pLocal1->n12 = nArg3;
     pLocal1->n14 = nArg4;
     pLocal1->n18 = UnitGetType(pArg1);
-    pLocal1->n1C = UNITS_GetUnitId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp", 948);
+    pLocal1->n1C = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp", 948);
     pLocal1->n28 = nArg5;
     pLocal1->n2C = nArg6;
     if (pArg2)
     {
         pLocal1->n20 = UnitGetType(pArg2);
-        pLocal1->n24 = UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp", 955);
+        pLocal1->n24 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp", 955);
     }
     else
         pLocal1->n24 = -1;

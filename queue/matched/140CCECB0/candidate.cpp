@@ -19,7 +19,7 @@ struct Object_140CCECB0
 };
 #pragma pack(pop)
 
-D2PlayerDataStrc* UNITS_GetPlayerData(UNIT*);   // 0x00000001409F37A0
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 void sub_0000000140AE71A0(short, void*, void*, void*);   // 0x0000000140AE71A0
 // iblis: differs this caller does not show the class behind the pointer
 int sub_0000000140BE5C40(Object_140BE5C40*, UNIT*, int, void*, float, unsigned short, unsigned short);   // 0x0000000140BE5C40
@@ -44,7 +44,7 @@ int sub_0000000140CCECB0(Object_140BE5C40* pArg1, UNIT* pArg2, Object_140CCECB0*
         nLocal7 = 3;
     else
         nLocal7 = 2;
-    if (!UNITS_GetPlayerData(pArg2))
+    if (!UnitGetPlayerInfo(pArg2))
         return 1;
     int nLocal8 = sub_0000000140CCE8A0(pArg1, pArg2, pLocal2->n03, pLocal2->n05);
     if (nLocal8 == 1 || nLocal8 == 2)

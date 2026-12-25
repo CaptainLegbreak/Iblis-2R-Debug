@@ -28,7 +28,7 @@ struct D2QuestDataStrc
     unsigned char n20;                      // 0x20
 };
 
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*, int);   // 0x0000000140D9F660
 void QUESTS_CreateTimer(Quest*, void*, int);   // 0x0000000140D9F7B0
@@ -42,7 +42,7 @@ void sub_0000000140EA1920(Object_140EA1920* pArg1)
     {
         Object_140EA1920_1* pLocal2 = (Object_140EA1920_1*)(&pLocal1->n20);
         pLocal2->n04 = 1;
-        pLocal2->n20 = UNITS_GetUnitId(pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q6.cpp", 0x567);
+        pLocal2->n20 = UnitGetIdEx(pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q6.cpp", 0x567);
         if (pLocal2->n0C && !pLocal2->n03 && !pLocal2->n0B)
         {
             QUESTS_CreateTimer((Quest*)pLocal1, (void*)sub_0000000140EAD5A0, 1);

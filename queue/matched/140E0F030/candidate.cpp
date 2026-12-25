@@ -25,7 +25,7 @@ struct Object_140E0F030
 
 extern int g_00000001499DD540[];   // 0x00000001499DD540
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
 void sub_0000000140D9F560(void*, void*, short, int);   // 0x0000000140D9F560
 
@@ -36,7 +36,7 @@ void sub_0000000140E0F030(Object_140E0F030* pArg1, Object_140E0F030_1* pArg2)
     void* pLocal2 = sub_0000000140BC9360(pLocal1->p08, pArg2->p18);
     int nLocal3 = sub_00000001409A5180(pLocal2, pLocal1->n2F0, 0);
     int nLocal4 = sub_00000001409A5180(pLocal2, pLocal1->n2F0, 13);
-    short nLocal5 = UNITS_GetUnitClassId(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q1.cpp", 258);
+    short nLocal5 = UnitGetClassEx(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q1.cpp", 258);
     if (sub_00000001409A5180(pLocal2, pLocal1->n2F0, 1))
     {
         if (!sub_00000001409A5180(pLocal2, pLocal1->n2F0, 5))

@@ -36,7 +36,7 @@ struct D2PlayerDataStrc
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void sub_00000001404853B0(Registry_1409A3300*, void*);   // 0x00000001404853B0
-D2PlayerDataStrc* UNITS_GetPlayerData(UNIT*);   // 0x00000001409F37A0
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 
 // 0x0000000140C9CD50
@@ -51,7 +51,7 @@ void sub_0000000140C9CD50(UNIT* pArg1, Object_140C9CD50* ptInfo)
     switch (UnitGetType(pArg1))
     {
     case 0:
-        pLocal1 = UNITS_GetPlayerData(pArg1);
+        pLocal1 = UnitGetPlayerInfo(pArg1);
         if (pLocal1)
             sub_00000001404853B0((Registry_1409A3300*)ptInfo->an24, &pLocal1->n00);
         else

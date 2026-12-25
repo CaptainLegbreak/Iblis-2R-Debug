@@ -32,7 +32,7 @@ struct D2GameStrc
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void sub_00000001409FFC40(void*, unsigned int, int);   // 0x00000001409FFC40
 int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
 UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
@@ -52,7 +52,7 @@ int sub_0000000140E72220(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     Object_140CC5260_1 tLocal3;
     tLocal3.n10 = 1;
     tLocal3.n14 = UnitGetType(pLocal2);
-    tLocal3.n18 = UNITS_GetUnitId(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillEMonst.cpp", 320);
+    tLocal3.n18 = UnitGetIdEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillEMonst.cpp", 320);
     int nLocal4 = sub_0000000140AE7590(pArg1->nDataSet, (Object_1401B5340*)pArg2, pLocal1->an190[0], nArg3, nArg4);
     tLocal3.n1C = pArg1->dwGameFrame + (nLocal4 < 1 ? 1 : nLocal4);
     sub_0000000140CC5260(pArg1, pArg2, &tLocal3);

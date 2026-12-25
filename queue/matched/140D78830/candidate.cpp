@@ -30,20 +30,20 @@ struct D2PlayerDataStrc
     void* pPetList;                         // 0x98
 };
 
-D2PlayerDataStrc* UNITS_GetPlayerData(UNIT*);   // 0x00000001409F37A0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void* sub_0000000140D78CD0(unsigned char, void*, int);   // 0x0000000140D78CD0
 
 // 0x0000000140D78830
 bool PlayerPetsIsPetOfType(UNIT* pArg1, int nArg2, int nArg3, unsigned char nArg4)
 {
-    D2PlayerDataStrc* pLocal1 = UNITS_GetPlayerData(pArg1);
+    D2PlayerDataStrc* pLocal1 = UnitGetPlayerInfo(pArg1);
     if (!pLocal1)
         return false;
     void* pLocal2 = pLocal1->pPetList;
     if (!pLocal2)
         return false;
-    Object_140D78830* pLocal3 = (Object_140D78830*)sub_0000000140D78CD0(UNITS_GetDataSet((UNIT const*)pArg1), pLocal2, nArg3);
+    Object_140D78830* pLocal3 = (Object_140D78830*)sub_0000000140D78CD0(UnitGetGameVersion((UNIT const*)pArg1), pLocal2, nArg3);
     if (pLocal3)
     {
         Object_140D78830_1* pLocal4 = pLocal3->p00;

@@ -12,7 +12,7 @@ struct Object_140E44060
 };
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 void Drain(D2GameStrc*, UNIT*, UNIT*, int, bool);   // 0x0000000140C1E780
 void sub_0000000140E76FB0(void*, void*);   // 0x0000000140E76FB0
@@ -34,6 +34,6 @@ int sub_0000000140E44060(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140
         return 1;
     }
     pLocal1->n2C = UnitGetType(pArg3);
-    pLocal1->n30 = UNITS_GetUnitId(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillBar.cpp", 0x705);
+    pLocal1->n30 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillBar.cpp", 0x705);
     return 1;
 }

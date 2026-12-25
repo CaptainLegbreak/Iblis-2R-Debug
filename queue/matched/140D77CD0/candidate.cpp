@@ -27,7 +27,7 @@ extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 unsigned long long sub_0000000140512730(unsigned char, int);   // 0x0000000140512730
 // iblis: differs eight bytes of the result are used here
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
-D2PlayerDataStrc* UNITS_GetPlayerData(UNIT*);   // 0x00000001409F37A0
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140D78CD0(unsigned char, void*, int);   // 0x0000000140D78CD0
 void sub_0000000140D7A5A0(void*, Object_140D7A5A0_1*);   // 0x0000000140D7A5A0
@@ -37,7 +37,7 @@ void sub_0000000140D7AA50(D2GameStrc*, Object_140D7AA50**, void*, int, int);   /
 // 0x0000000140D77CD0
 void sub_0000000140D77CD0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
-    D2PlayerDataStrc* pLocal1 = UNITS_GetPlayerData(pArg2);
+    D2PlayerDataStrc* pLocal1 = UnitGetPlayerInfo(pArg2);
     void* pLocal2 = pLocal1->pPetList;
     if (!pLocal2)
         return;

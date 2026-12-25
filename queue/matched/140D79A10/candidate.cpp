@@ -22,7 +22,7 @@ struct D2PlayerDataStrc
     void* pPetList;                         // 0x98
 };
 
-D2PlayerDataStrc* UNITS_GetPlayerData(UNIT*);   // 0x00000001409F37A0
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 void* sub_0000000140D78CD0(unsigned char, void*, int);   // 0x0000000140D78CD0
 void sub_0000000140D79090(void*);   // 0x0000000140D79090
 int sub_0000000140D79840(void*, void*, void*);   // 0x0000000140D79840
@@ -30,7 +30,7 @@ int sub_0000000140D79840(void*, void*, void*);   // 0x0000000140D79840
 // 0x0000000140D79A10
 void sub_0000000140D79A10(Object_140D79A10_1* pArg1, UNIT* pArg2, int nArg3, int nMax, unsigned char nArg5)
 {
-    D2PlayerDataStrc* ptInfo = UNITS_GetPlayerData(pArg2);
+    D2PlayerDataStrc* ptInfo = UnitGetPlayerInfo(pArg2);
 #line 526 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
     D2_ASSERT(ptInfo);
     if (nArg3 == 1 && nMax != 1)

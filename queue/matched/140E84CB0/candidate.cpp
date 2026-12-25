@@ -13,8 +13,8 @@ struct Object_140E84CB0
 void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x000000014090BA80
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
-unsigned int UNITS_GetUnitMode(UNIT const*);   // 0x00000001409F3EF0
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
+unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void sub_0000000140E87DE0(void*, void*, void*);   // 0x0000000140E87DE0
@@ -22,7 +22,7 @@ void sub_0000000140E87DE0(void*, void*, void*);   // 0x0000000140E87DE0
 // 0x0000000140E84CB0
 int sub_0000000140E84CB0(Object_140E84CB0* pArg1)
 {
-    if (UNITS_GetUnitMode((UNIT const*)pArg1->p08))
+    if (UnitGetMode((UNIT const*)pArg1->p08))
         return 0;
     void** pLocal1 = nullptr;
     unsigned int nLocal2 = 0;
@@ -33,7 +33,7 @@ int sub_0000000140E84CB0(Object_140E84CB0* pArg1)
     {
         for (UNIT* pLocal6 = (UNIT*)sub_000000014090E170(pLocal1[(unsigned long long)nLocal5]); pLocal6 && (!pLocal4 || UnitGetRoom(pLocal4) != pLocal3); pLocal6 = sub_00000001409F4150(pLocal6))
         {
-            if (UnitGetType(pLocal6) == 2 && pLocal6 != pArg1->p08 && UNITS_GetUnitClassId(pLocal6, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 811) == UNITS_GetUnitClassId(pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 811))
+            if (UnitGetType(pLocal6) == 2 && pLocal6 != pArg1->p08 && UnitGetClassEx(pLocal6, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 811) == UnitGetClassEx(pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 811))
                 pLocal4 = pLocal6;
         }
     }

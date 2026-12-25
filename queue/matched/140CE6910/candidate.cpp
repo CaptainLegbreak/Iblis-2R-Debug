@@ -48,7 +48,7 @@ struct Object_140CE6910
 };
 
 extern char g_0000000145BDCC78[];   // 0x0000000145BDCC78
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void* sub_0000000140BA3EF0(void*);   // 0x0000000140BA3EF0
 int sub_0000000140CE5730(void*, void*, void*, unsigned char);   // 0x0000000140CE5730
 void* sub_0000000140CFD6E0(void*, void*, void*, void*);   // 0x0000000140CFD6E0
@@ -71,7 +71,7 @@ int sub_0000000140CE6910(Object_140CE6910_2* pArg1, UNIT* pArg2, void* pArg3, in
     void* pLocal5 = &pArg1->n5818;
     Object_140CE6910_3 tLocal6;
     void* pLocal7;
-    void* pLocal8 = sub_0000000140CFDE10(&pLocal7, sub_0000000140D01AF0(&tLocal6, UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1974), &pArg1, &tLocal1));
+    void* pLocal8 = sub_0000000140CFDE10(&pLocal7, sub_0000000140D01AF0(&tLocal6, UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1974), &pArg1, &tLocal1));
     void* pLocal9;
     void* pLocal10 = sub_0000000140CFDD50(&pLocal9, &pLocal3);
     sub_0000000140CFD6E0(pLocal5, g_0000000145BDCC78, pLocal10, pLocal8);

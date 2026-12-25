@@ -5,7 +5,7 @@ struct Object_140A70A30;
 struct Object_140C9ED20;
 struct UNIT;
 
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2InventoryStrc* UnitGetInventoryEx(UNIT*, char const*, int);   // 0x00000001409F4B40
 UNIT* INVENTORY_GetFirstItem(D2InventoryStrc const*);   // 0x0000000140A6F520
 int sub_0000000140A6F700(void*);   // 0x0000000140A6F700
@@ -29,7 +29,7 @@ int sub_0000000140DD15C0(Object_140C9ED20* pArg1, UNIT* pArg2, int nArg3)
         UNIT* pLocal4 = (UNIT*)sub_0000000140A72430(pLocal3);
         pLocal3 = (UNIT*)sub_0000000140A72320(pLocal3);
         if (nLocal2 == nArg3)
-            return UNITS_GetUnitId(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0x11A5);
+            return UnitGetIdEx(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0x11A5);
         ++nLocal2;
     }
     void* pLocal5 = sub_0000000140A70A30((Object_140A70A30*)pLocal1);
@@ -48,7 +48,7 @@ int sub_0000000140DD15C0(Object_140C9ED20* pArg1, UNIT* pArg2, int nArg3)
                     UNIT* pLocal10 = (UNIT*)sub_0000000140A72430(pLocal9);
                     pLocal9 = (UNIT*)sub_0000000140A72320(pLocal9);
                     if (nLocal2 == nArg3)
-                        return UNITS_GetUnitId(pLocal10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0x11BC);
+                        return UnitGetIdEx(pLocal10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0x11BC);
                     ++nLocal2;
                 }
             }

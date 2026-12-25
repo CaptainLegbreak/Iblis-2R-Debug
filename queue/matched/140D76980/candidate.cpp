@@ -22,7 +22,7 @@ struct D2PlayerDataStrc
 };
 
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
-D2PlayerDataStrc* UNITS_GetPlayerData(UNIT*);   // 0x00000001409F37A0
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 void* sub_0000000140D78CD0(unsigned char, void*, int);   // 0x0000000140D78CD0
 void sub_0000000140D79100(void*, void*, void*, int, int);   // 0x0000000140D79100
 void sub_0000000140D7C360(void*, void*);   // 0x0000000140D7C360
@@ -33,7 +33,7 @@ void* sub_0000000141A00380();   // 0x0000000141A00380
 // 0x0000000140D76980
 void sub_0000000140D76980(Object_140D76980_1* pArg1, UNIT* pArg2)
 {
-    D2PlayerDataStrc* ptInfo = UNITS_GetPlayerData(pArg2);
+    D2PlayerDataStrc* ptInfo = UnitGetPlayerInfo(pArg2);
     Object_140D76980* pLocal1 = nullptr;
 #line 496 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
     D2_ASSERT(ptInfo);

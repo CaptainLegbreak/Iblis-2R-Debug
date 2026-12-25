@@ -15,9 +15,9 @@ struct Object_140E5C1A0
 };
 
 void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(void*, void*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(void*, void*, int);   // 0x00000001409F3E10
 // iblis: differs the function keeps 3 parameters
 void sub_00000001409F5610(void*, int);   // 0x00000001409F5610
 void UNITS_SetFrameCount(UNIT*, int);   // 0x00000001409F5E80
@@ -28,8 +28,8 @@ void sub_0000000140E5C1A0(Object_140E5C1A0_1* pArg1, UNIT* pArg2)
 {
     if (UnitGetType(pArg2) == 1)
     {
-        int nLocal1 = UNITS_GetUnitClassId(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp", 0x49F);
-        unsigned char nLocal2 = UNITS_GetDataSet((UNIT const*)pArg2);
+        int nLocal1 = UnitGetClassEx(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp", 0x49F);
+        unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg2);
         Object_140E5C1A0* pLocal3 = (Object_140E5C1A0*)sub_00000001403A83B0(nLocal2, nLocal1);
         if (pLocal3)
         {

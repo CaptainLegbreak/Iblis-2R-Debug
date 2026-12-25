@@ -17,23 +17,23 @@ struct D2PlayerDataStrc
     void* pPetList;                         // 0x98
 };
 
-int DATATBLS_GetPetTypeCount(unsigned char);   // 0x000000014069E2F0
-D2PlayerDataStrc* UNITS_GetPlayerData(UNIT*);   // 0x00000001409F37A0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void* sub_0000000140D78CD0(unsigned char, void*, int);   // 0x0000000140D78CD0
 
 // 0x0000000140D776F0
 bool sub_0000000140D776F0(UNIT* pArg1, int nArg2, int nArg3)
 {
-    D2PlayerDataStrc* playerInfo = UNITS_GetPlayerData(pArg1);
+    D2PlayerDataStrc* playerInfo = UnitGetPlayerInfo(pArg1);
 #line 1016 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
     D2_ASSERT(playerInfo);
     if (!playerInfo->pPetList)
         return false;
-    for (int nLocal1 = 1; nLocal1 < DATATBLS_GetPetTypeCount(UNITS_GetDataSet((UNIT const*)pArg1)); ++nLocal1)
+    for (int nLocal1 = 1; nLocal1 < DataTablesGetNumPetTypes(UnitGetGameVersion((UNIT const*)pArg1)); ++nLocal1)
     {
         void* pLocal2 = playerInfo->pPetList;
-        unsigned char nLocal3 = UNITS_GetDataSet((UNIT const*)pArg1);
+        unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
         Object_140D776F0** pLocal4 = (Object_140D776F0**)sub_0000000140D78CD0(nLocal3, pLocal2, nLocal1);
         if (pLocal4)
         {

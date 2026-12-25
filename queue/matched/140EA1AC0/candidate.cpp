@@ -25,7 +25,7 @@ struct D2QuestDataStrc
 };
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void SUNIT_AttachSound(UNIT*, unsigned short, UNIT*);   // 0x0000000140C9A500
 UNIT* SUNIT_IterateUnitsOfType(D2GameStrc*, int, void*, int(*)(D2GameStrc*,UNIT*,void*));   // 0x0000000140C9B880
 void* sub_0000000140CC44A0(void*);   // 0x0000000140CC44A0
@@ -60,7 +60,7 @@ void sub_0000000140EA1AC0(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3)
                 if (pLocal4 && !UnitGetType(pLocal4))
                     pLocal3 = pLocal4;
             }
-            if (pLocal3 && UNITS_GetUnitClassId(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q5.cpp", 539) == 7)
+            if (pLocal3 && UnitGetClassEx(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q5.cpp", 539) == 7)
                 SUNIT_AttachSound(pLocal3, 65, pLocal3);
         }
     }

@@ -24,9 +24,9 @@ struct Object_140E770C0
 
 void* DATATBLS_GetMonStatsTxtRecord(unsigned char, int);   // 0x00000001403A85A0
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void sub_00000001409FFC40(void*, unsigned int, int);   // 0x00000001409FFC40
 int sub_0000000140C9E4F0(void*, int);   // 0x0000000140C9E4F0
@@ -36,8 +36,8 @@ void D2GAME_MONSTER_ApplyCriticalDamage(UNIT* pArg1, void* pArg2, Object_140E770
 {
     if (UnitGetType(pArg1) != 1)
         return;
-    int nLocal1 = UNITS_GetUnitClassId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterEval.cpp", 327);
-    unsigned char nLocal2 = UNITS_GetDataSet((UNIT const*)pArg1);
+    int nLocal1 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterEval.cpp", 327);
+    unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     Object_140E770C0* pLocal3 = (Object_140E770C0*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1);
     if (!pLocal3 || !pLocal3->nF8)
         return;

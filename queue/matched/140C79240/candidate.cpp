@@ -20,10 +20,10 @@ struct Object_140C79240
 
 bool sub_00000001409D8980(void*, int, unsigned char);   // 0x00000001409D8980
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void D2GAME_PACKETS_SendPacket(void*, void*, void*);   // 0x0000000140C7DA80
 // iblis: differs the function keeps parameters of other sizes
-D2ClientStrc* SUNIT_GetClientFromPlayer(UNIT*);   // 0x0000000140C99910
+D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void* sub_0000000140CC44A0(void*);   // 0x0000000140CC44A0
 
 // 0x0000000140C79240
@@ -37,7 +37,7 @@ void sub_0000000140C79240(D2ClientStrc* pArg1, UNIT* pArg2, unsigned short nArg3
         {
             UNIT* pLocal1 = (UNIT*)sub_0000000140CC44A0(pArg2);
             if (pLocal1)
-                pArg1 = SUNIT_GetClientFromPlayer(pLocal1);
+                pArg1 = UnitGetClient(pLocal1);
         }
         if (!pArg1)
             return;
@@ -46,7 +46,7 @@ void sub_0000000140C79240(D2ClientStrc* pArg1, UNIT* pArg2, unsigned short nArg3
     tLocal2.n00 = 33;
     tLocal2.n01 = UnitGetType(pArg2);
     tLocal2.n02 = nArg5;
-    tLocal2.n03 = UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0x595);
+    tLocal2.n03 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0x595);
     tLocal2.n07 = nArg3;
     tLocal2.n09 = nArg4;
     tLocal2.b0A = sub_00000001409D8980(pArg2, nArg3, 0);

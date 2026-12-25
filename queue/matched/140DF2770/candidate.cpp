@@ -27,7 +27,7 @@ void* sub_000000014054C340(void*);   // 0x000000014054C340
 void* sub_0000000140618580(void*, void*);   // 0x0000000140618580
 void* sub_0000000140910040(void*, void*);   // 0x0000000140910040
 void* sub_00000001409246E0(unsigned char);   // 0x00000001409246E0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* sub_0000000140A8D100(unsigned char, int);   // 0x0000000140A8D100
 
 // 0x0000000140DF2770
@@ -35,7 +35,7 @@ int sub_0000000140DF2770(Object_140DF2770* pArg1, UNIT* pArg2, int nArg3)
 {
     if (pArg1->n104)
         return nArg3;
-    Object_140DF2770_1* pLocal1 = (Object_140DF2770_1*)sub_0000000140A8D100(pArg1->n106, UNITS_GetUnitClassId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 411));
+    Object_140DF2770_1* pLocal1 = (Object_140DF2770_1*)sub_0000000140A8D100(pArg1->n106, UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 411));
     if (pLocal1)
     {
         void* pLocal2 = sub_00000001409246E0(pArg1->n106);

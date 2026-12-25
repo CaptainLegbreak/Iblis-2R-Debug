@@ -40,7 +40,7 @@ int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
 void sub_00000001409A5220(void*, int, int);   // 0x00000001409A5220
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
 void sub_0000000140C833A0(Object_140C833A0*, int, int);   // 0x0000000140C833A0
-D2ClientStrc* SUNIT_GetClientFromPlayer(UNIT*);   // 0x0000000140C99910
+D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 
 // 0x0000000140E18BD0
 void sub_0000000140E18BD0(Object_140E18BD0* pArg1, Object_140E18BD0_1* pArg2)
@@ -51,7 +51,7 @@ void sub_0000000140E18BD0(Object_140E18BD0* pArg1, Object_140E18BD0_1* pArg2)
     {
         sub_00000001409A5220(pLocal2, pLocal1->n2F0, 10);
         int nLocal3 = pLocal1->p08->n104;
-        D2ClientStrc* pLocal4 = SUNIT_GetClientFromPlayer(pArg2->p18);
+        D2ClientStrc* pLocal4 = UnitGetClient(pArg2->p18);
         sub_0000000140C833A0((Object_140C833A0*)pLocal4, 5, nLocal3);
         return;
     }

@@ -25,7 +25,7 @@ struct D2QuestDataStrc
     unsigned char n20;                      // 0x20
 };
 
-unsigned int UNITS_GetUnitMode(UNIT const*);   // 0x00000001409F3EF0
+unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
 void SUNIT_AttachSound(UNIT*, unsigned short, UNIT*);   // 0x0000000140C9A500
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*, int);   // 0x0000000140D9F660
@@ -34,10 +34,10 @@ void sub_0000000140EA3DD0(void*);   // 0x0000000140EA3DD0
 // 0x0000000140E09400
 int sub_0000000140E09400(Object_140E09400* pArg1)
 {
-    if (UNITS_GetUnitMode((UNIT const*)pArg1->p08) > 2)
+    if (UnitGetMode((UNIT const*)pArg1->p08) > 2)
         return 0;
     Object_140E09400_1* pLocal1 = (Object_140E09400_1*)(&QUESTS_GetQuestData(pArg1->p00, 35)->n20);
-    switch ((int)UNITS_GetUnitMode((UNIT const*)pArg1->p08))
+    switch ((int)UnitGetMode((UNIT const*)pArg1->p08))
     {
     case 0:
         if (!pLocal1->n00)

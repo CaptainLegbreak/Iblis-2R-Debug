@@ -36,7 +36,7 @@ struct D2ItemsTxt
 
 void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
 D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140AE77B0(unsigned char, void*, void*, int);   // 0x0000000140AE77B0
 bool sub_0000000140E6E320(void*, void*, Object_140E6E320_Arg3);   // 0x0000000140E6E320
 void* sub_0000000140E6E390(void*);   // 0x0000000140E6E390
@@ -46,7 +46,7 @@ void* sub_0000000140E6E4B0(void*, void*, void*, void*, void*);   // 0x0000000140
 // 0x0000000140E6BA50
 bool sub_0000000140E6BA50(Object_140E6BA50* pArg1, void* pArg2, UNIT* pArg3)
 {
-    int nLocal1 = UNITS_GetUnitClassId(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 803);
+    int nLocal1 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 803);
     unsigned char nLocal2 = pArg1->n106;
     D2ItemsTxt* pLocal3 = DATATBLS_GetItemsTxtRecord(nLocal2, nLocal1);
     if (pLocal3)

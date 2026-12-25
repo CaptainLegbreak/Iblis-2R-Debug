@@ -37,7 +37,7 @@ int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void sub_00000001409FFC40(void*, unsigned int, int);   // 0x00000001409FFC40
 void sub_0000000140AF1D20(void*, int);   // 0x0000000140AF1D20
 void sub_0000000140AF23A0(void*, int);   // 0x0000000140AF23A0
@@ -71,7 +71,7 @@ int sub_0000000140E395A0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     if (!pLocal5)
         return 0;
     sub_0000000140AF1D20(pLocal5, UnitGetType(pLocal3));
-    sub_0000000140AF23A0(pLocal5, UNITS_GetUnitId(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp", 0x6A4));
+    sub_0000000140AF23A0(pLocal5, UnitGetIdEx(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp", 0x6A4));
     if (pLocal1->n6E >= 0 && pLocal1->n6E < DataTablesGetNumOverlays(pArg1->nDataSet))
         sub_00000001409FFC40(pLocal3, pLocal1->n6E, 0);
     return 1;

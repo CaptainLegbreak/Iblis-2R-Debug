@@ -28,7 +28,7 @@ struct Game
 };
 
 int DUNGEON_GetLevelIdFromRoom(ROOM*);   // 0x000000014090C630
-unsigned int UNITS_GetUnitMode(UNIT const*);   // 0x00000001409F3EF0
+unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
@@ -36,7 +36,7 @@ void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000
 // 0x0000000140E0D820
 void sub_0000000140E0D820(Object_140E0D820_1* pArg1, UNIT* pArg2)
 {
-    unsigned int nLocal1 = UNITS_GetUnitMode((UNIT const*)pArg2);
+    unsigned int nLocal1 = UnitGetMode((UNIT const*)pArg2);
     Object_140E0D820* pLocal2;
     int nLocal3;
     switch ((int)nLocal1)

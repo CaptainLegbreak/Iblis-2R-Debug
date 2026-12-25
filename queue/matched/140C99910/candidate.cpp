@@ -12,13 +12,13 @@ struct D2PlayerDataStrc
 };
 
 int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
-D2PlayerDataStrc* UNITS_GetPlayerData(UNIT* pUnit);   // 0x00000001409F37A0
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT* pUnit);   // 0x00000001409F37A0
 
 // 0x0000000140C99910
 D2ClientStrc* UnitGetClient(UNIT* pPlayer)
 {
     if (!pPlayer || UnitGetType(pPlayer) != 0)
         return nullptr;
-    D2PlayerDataStrc* pData = UNITS_GetPlayerData(pPlayer);
+    D2PlayerDataStrc* pData = UnitGetPlayerInfo(pPlayer);
     return pData->pClient;
 }

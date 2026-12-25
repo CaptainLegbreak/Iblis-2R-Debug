@@ -18,7 +18,7 @@ unsigned long long sub_0000000140512730(unsigned char, int);   // 0x000000014051
 // iblis: differs eight bytes of the result are used here
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void sub_0000000140D76B60(void*, void*, int, int);   // 0x0000000140D76B60
 UNIT* sub_0000000140D78200(D2GameStrc*, UNIT*, int, int);   // 0x0000000140D78200
 
@@ -46,7 +46,7 @@ void sub_0000000140D794D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
             UNIT* pLocal5 = sub_0000000140D78200(pArg1, pArg2, nLocal4, 1);
             while (pLocal5)
             {
-                sub_0000000140D76B60(pArg1, pArg2, UNITS_GetUnitId(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp", 382), 1);
+                sub_0000000140D76B60(pArg1, pArg2, UnitGetIdEx(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp", 382), 1);
                 pLocal5 = sub_0000000140D78200(pArg1, pArg2, nLocal4, 1);
             }
         }

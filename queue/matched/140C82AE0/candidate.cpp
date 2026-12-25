@@ -13,7 +13,7 @@ struct Object_140C82AE0
 };
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 
 // 0x0000000140C82AE0
 void sub_0000000140C82AE0(Object_140C82AE0* pArg1, UNIT* pArg2)
@@ -27,6 +27,6 @@ void sub_0000000140C82AE0(Object_140C82AE0* pArg1, UNIT* pArg2)
         return;
     }
     ptClient->n2A0 = UnitGetType(pArg2);
-    ptClient->n2A4 = UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp", 0x784);
+    ptClient->n2A4 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp", 0x784);
     ptClient->n4E0 |= 2;
 }

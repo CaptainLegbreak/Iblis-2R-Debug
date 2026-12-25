@@ -36,7 +36,7 @@ struct Game
 
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, UNIT*, unsigned short, int, int, void*);   // 0x0000000140C98E50
@@ -61,7 +61,7 @@ void sub_0000000140E0E0E0(D2GameStrc* pArg1, UNIT* pArg2)
             {
                 pLocal7->n124 |= 0x3000000;
                 pLocal2->nA4 = 1;
-                pLocal2->nA8 = UNITS_GetUnitId(pLocal7, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q3.cpp", 0x5B1);
+                pLocal2->nA8 = UnitGetIdEx(pLocal7, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q3.cpp", 0x5B1);
                 return;
             }
             EVENT_SetEvent(pLocal1->pGame, (Unit*)pArg2, 7, pLocal1->pGame->n170 + 25, 0, 0, 0);

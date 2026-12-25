@@ -2,7 +2,7 @@
 
 struct UNIT;
 
-unsigned int UNITS_GetUnitMode(UNIT const*);   // 0x00000001409F3EF0
+unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 bool sub_00000001409FF520(void*);   // 0x00000001409FF520
 int sub_0000000140BE1CB0(void*);   // 0x0000000140BE1CB0
 void* sub_0000000140CCF3A0(void*, void*);   // 0x0000000140CCF3A0
@@ -12,7 +12,7 @@ int sub_0000000140CCFE30(UNIT* pArg1, void** pArg2, int* pArg3)
 {
     if (sub_0000000140BE1CB0(pArg1))
         return 1;
-    switch ((int)UNITS_GetUnitMode((UNIT const*)pArg1))
+    switch ((int)UnitGetMode((UNIT const*)pArg1))
     {
     case 0:
     case 17:

@@ -14,7 +14,7 @@ int sub_0000000140A47440(UNIT*);   // 0x0000000140A47440
 void sub_0000000140BF6B00(void*, void*, bool);   // 0x0000000140BF6B00
 void sub_0000000140C0A390(void*, void*, unsigned char, int, int, unsigned short);   // 0x0000000140C0A390
 void sub_0000000140C64F20(void*, void*, void*);   // 0x0000000140C64F20
-D2ClientStrc* sub_0000000140C99910(UNIT*);   // 0x0000000140C99910
+D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 
 // 0x0000000140E28A10
 void sub_0000000140E28A10(void* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, int nArg5)
@@ -41,7 +41,7 @@ void sub_0000000140E28A10(void* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, int 
             nLocal2 = 0;
         if (nLocal2 != 0)
         {
-            sub_0000000140C0A390(pArg3, sub_0000000140C99910(pArg2), 1, 72, nLocal2, 0);
+            sub_0000000140C0A390(pArg3, UnitGetClient(pArg2), 1, 72, nLocal2, 0);
             return;
         }
         sub_0000000140C64F20(pArg1, pArg2, pArg3);

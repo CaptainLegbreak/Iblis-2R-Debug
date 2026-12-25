@@ -32,7 +32,7 @@ struct Object_140C77360
     int n04;                                // 0x04
 };
 
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void D2GAME_PACKETS_SendPacket(void*, void*, void*);   // 0x0000000140C7DA80
 // iblis: differs the function keeps parameters of other sizes
 
@@ -47,7 +47,7 @@ void sub_0000000140C77360(void* pArg1, UNIT* pArg2, unsigned short nArg3, int nA
         Object_140C77360 tLocal3;
         tLocal3.n00 = 161;
         tLocal3.n02 = nArg3;
-        tLocal3.n04 = UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0x489);
+        tLocal3.n04 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0x489);
         tLocal3.n01 = (unsigned char)nArg5;
         D2GAME_PACKETS_SendPacket(pArg1, &tLocal3, (void*)8);
         return;
@@ -57,7 +57,7 @@ void sub_0000000140C77360(void* pArg1, UNIT* pArg2, unsigned short nArg3, int nA
         Object_140C77360_1 tLocal4;
         tLocal4.n00 = 162;
         tLocal4.n01 = nArg3;
-        tLocal4.n03 = UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0x497);
+        tLocal4.n03 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0x497);
         tLocal4.n07 = (short)nArg5;
         D2GAME_PACKETS_SendPacket(pArg1, &tLocal4, (void*)9);
         return;
@@ -65,7 +65,7 @@ void sub_0000000140C77360(void* pArg1, UNIT* pArg2, unsigned short nArg3, int nA
     Object_140C77360_2 tLocal5;
     tLocal5.n00 = 160;
     tLocal5.n01 = nArg3;
-    tLocal5.n03 = UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0x4A6);
+    tLocal5.n03 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0x4A6);
     tLocal5.n07 = nArg4;
     D2GAME_PACKETS_SendPacket(pArg1, &tLocal5, (void*)11);
 }

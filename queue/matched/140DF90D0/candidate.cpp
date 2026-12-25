@@ -17,27 +17,27 @@ D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0
 void sub_00000001409147C0(unsigned char, void*);   // 0x00000001409147C0
 int sub_00000001409160B0(UNIT*, void*);   // 0x00000001409160B0
 D2DataTablesStrc const* DATATBLS_GetDataTables(unsigned char);   // 0x0000000140924590
-int STATES_CheckState(UNIT*, int);   // 0x00000001409D1C80
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x0000000140DF90D0
 bool sub_0000000140DF90D0(UNIT* pArg1)
 {
     D2StatListStrc* pLocal1 = nullptr;
     bool bLocal2 = false;
-    D2DataTablesStrc* pLocal3 = (D2DataTablesStrc*)DATATBLS_GetDataTables(UNITS_GetDataSet((UNIT const*)pArg1));
+    D2DataTablesStrc* pLocal3 = (D2DataTablesStrc*)DATATBLS_GetDataTables(UnitGetGameVersion((UNIT const*)pArg1));
     Object_140420460* pLocal4 = (Object_140420460*)(&pLocal3->n450);
     short* pLocal5 = (short*)sub_000000014070C780(pLocal4);
     for (short* pLocal6 = (short*)sub_0000000140420460(pLocal4); pLocal5 != pLocal6; ++pLocal5)
     {
         short nLocal7 = *pLocal5;
-        if (STATES_CheckState(pArg1, nLocal7))
+        if (StatsGetState(pArg1, nLocal7))
         {
             pLocal1 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, nLocal7);
             if (pLocal1)
             {
                 sub_00000001409160B0(pArg1, pLocal1);
-                sub_00000001409147C0(UNITS_GetDataSet((UNIT const*)pArg1), pLocal1);
+                sub_00000001409147C0(UnitGetGameVersion((UNIT const*)pArg1), pLocal1);
                 bLocal2 = true;
             }
         }

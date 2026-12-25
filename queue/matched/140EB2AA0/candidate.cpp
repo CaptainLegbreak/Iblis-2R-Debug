@@ -23,7 +23,7 @@ struct Object_140EB2AA0
 void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void sub_00000001409F6540(void*, void*, int);   // 0x00000001409F6540
 int sub_0000000140B99640(void*);   // 0x0000000140B99640
 
@@ -32,7 +32,7 @@ int sub_0000000140EB2AA0(Object_140EB2AA0* pArg1, UNIT* pArg2, int nArg3)
 {
     if (nArg3 != 0)
     {
-        int nLocal1 = UNITS_GetUnitClassId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterSkill.cpp", 290);
+        int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterSkill.cpp", 290);
         unsigned char nLocal2 = pArg1->n106;
         Object_140EB2AA0_1* ptMonster2 = (Object_140EB2AA0_1*)sub_00000001403A83B0(nLocal2, nLocal1);
         if (!ptMonster2)
