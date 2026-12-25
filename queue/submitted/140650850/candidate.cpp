@@ -6,6 +6,7 @@ struct UNIT;
 
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void sub_00000001409147C0(unsigned char, void*);   // 0x00000001409147C0
+// iblis: differs this caller does not show the class behind the pointer
 int sub_00000001409160B0(UNIT*, void*);   // 0x00000001409160B0
 void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
 // iblis: differs the class name of a placeholder constructor is not the function's name

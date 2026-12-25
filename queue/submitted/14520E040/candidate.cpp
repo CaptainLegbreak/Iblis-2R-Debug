@@ -29,6 +29,7 @@ struct Object_14500B6B0
 
 void* sub_000000014500B6B0(Object_14500B6B0*, void*);   // 0x000000014500B6B0
 void sub_0000000145011DC0(void*);   // 0x0000000145011DC0
+// iblis: differs this caller does not show the class behind the pointer
 bool sub_0000000145212B90(void*, void*);   // 0x0000000145212B90
 void* sub_0000000145212F30(void*);   // 0x0000000145212F30
 void* sub_00000001452130D0(void*);   // 0x00000001452130D0
