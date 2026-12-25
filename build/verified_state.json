@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-25 02:28:08",
+ "time": "2026-12-25 02:29:19",
  "files": {
   "tools/batch_test.py": "d2b508cff9488f68787849cee239d7ce89a724430e44a4f7c124edff1cd281fc",
   "tools/board.py": "66453c0f37e366a734f6c75724df9717c4f1cf99f970c624e8d296d47abf3f81",
@@ -43,7 +43,7 @@
   "tools/workqueue.py": "6b2df03de1aac15373ba890366fbaeefba0e6a7845e1df730e4466ae0122dee3",
   "Source/Include/D2Assert.h": "52cb2d5adbcf005e8d27a4548b91cae83985e9e1ebac772b34c038bedb5f9eb3",
   "Source/Include/D2R/Allocator.h": "66ebc1a61d22fac2d20a88f11e5c63ca84b05a70ccd2b16f7b5b58f0ac238ab7",
-  "Source/Include/D2R/BlzString.h": "d507216229c9a9e0fb72dfe1004d96dfcfb0eeedc4ddaf246a9b7432ee4fd13e",
+  "Source/Include/D2R/BlzString.h": "2fe5eb5ea8f41b6b953f8d5e48352636d1280069ac6987785fb97bed990c250b",
   "Source/Include/D2R/BlzVector.h": "f4b15fd1b63d47fe8b3fa72553702278dc38a8a1200db13368da319792ca8af2",
   "Source/Include/D2R/SkillLevel.h": "16cf19ae7726f36a8964a7c39ab461987bb2b21dee289ad365aae8bacf5d8bb4",
   "Source/Include/D2R/Structs.h": "e75606ddf66a09e5118d764a5f399c13feaed5140ce66b444db2c5b6341ac469",
