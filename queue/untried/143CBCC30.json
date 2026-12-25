@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-25 04:01:18Z",
+  "reason": "RepeatedPtrFieldBase::Get<RepeatedPtrField<generic_resource::LocaleData>::TypeHandler>; the same: the header's body is equal, the marker line can't be tied to the instantiation"
+ }
+]

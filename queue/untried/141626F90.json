@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-25 04:01:18Z",
+  "reason": "RepeatedPtrFieldBase::Clear<RepeatedPtrField<string>::TypeHandler>; its body in google/protobuf/repeated_field.h compiles to the program's bytes, but the checker's marker reader can't tie \"// 0x...\" to an explicit instantiation whose argument is a nested type"
+ }
+]
