@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B7C230",
+ "target": "PATH_IDAStar_GetNewNode",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B7C230"
+ ],
+ "imports": {},
+ "source_sha256": "772db16c969ef6977f1190ff0d8c2dc8ed23e57743bbd3101e483fa55c733c89",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:22:55",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:40:59"
+}
