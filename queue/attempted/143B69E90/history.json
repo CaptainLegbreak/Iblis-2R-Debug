@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 03:45:41Z",
+  "released": "2026-12-25 04:02:51Z",
+  "reason": "target is a 7-byte import jump to kernel32!GetProcAddress; the normal C++ wrapper compiled to 35 bytes and did not match.",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_0000000143B69E90: ours ends after 35 bytes, but the original continues (next byte 28)"
+ }
+]

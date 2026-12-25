@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 03:45:41Z",
+  "released": "2026-12-25 04:02:51Z",
+  "reason": "target is an 8-byte global store (mov [rip+0x14B0EDC08], rcx; ret); the C++ store function compiled to 18 bytes and did not match.",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_0000000143B6FE40: ours ends after 18 bytes, but the original continues (next byte 55)"
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 03:45:41Z",
+  "released": "2026-12-25 04:02:51Z",
+  "reason": "target is a 1-byte ret fragment; an empty C++ function compiled to 3 bytes and did not match.",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "sub_000000014429D6B7: ours is 3 bytes, the original is 1",
+  "best": true
+ }
+]

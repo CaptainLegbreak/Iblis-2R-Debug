@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 03:45:41Z",
+  "released": "2026-12-25 04:02:51Z",
+  "reason": "target is a 7-byte tail jump to sub_0000000143B65B70 with ecx=0; the normal C++ wrapper did not match.",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_0000000143B65B60+0x7: sub_0000000143B65B70 is marked 0x143b65b70 but the original uses 0x110832837. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+ }
+]
