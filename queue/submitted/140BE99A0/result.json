@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BE99A0",
+ "target": "PLRMODE_StartXY_AttackCastThrowKickSpecialSequence",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BE99A0"
+ ],
+ "imports": {},
+ "source_sha256": "377408c39badd661a5b5b6def9f0eea54275ad1f0d0b59ed300f63dc08ba8f6b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:04:16",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

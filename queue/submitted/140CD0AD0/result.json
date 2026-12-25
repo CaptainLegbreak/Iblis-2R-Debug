@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CD0AD0",
+ "target": "Handle_CCMD_RPATHSKILLXY",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CD0AD0"
+ ],
+ "imports": {},
+ "source_sha256": "e6af8c7e0e7fdb074d2e282cb1fb0a26afa8faf9597bfd816b55a93dad540ccc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:04:19",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

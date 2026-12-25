@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CFD370",
+ "target": "sub_0000000140CFD370",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CFD370"
+ ],
+ "imports": {},
+ "source_sha256": "8349ac9abb224ea1f9440d9d5eb36bec65ee46937cd49b96a16f3296235ea38b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:04:28",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

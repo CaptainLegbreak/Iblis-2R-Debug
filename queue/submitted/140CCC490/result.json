@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CCC490",
+ "target": "PLRMSG_SendSkillMode",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CCC490"
+ ],
+ "imports": {},
+ "source_sha256": "b60ac1a907a645f1407102e3f45d517459a1a33e730facb4a6cc2df11cade029",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 10:04:27",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
