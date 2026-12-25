@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E87550",
+ "target": "OBJECTS_OperateFunction_OpenForPlayer",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E87550"
+ ],
+ "imports": {},
+ "source_sha256": "349e17afd0408bd0090aedc19ae8ef830e1d29daec1bfa5720d7821b524528f5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:10:59",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:12:21"
+}

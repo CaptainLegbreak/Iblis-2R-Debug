@@ -277,7 +277,9 @@ class Flow:
             if ins or y.k != 'S' or y.n.op != 'copy' or y.n.a[2].d != 16 or y.n.a[1].op != 'call' or len(y.n.a[1].a) != 4 or at(y.n.a[0]) is None: continue
             c = y.n.a[1]; o, e = at(c.a[2]), c.a[3]; e = at(e.a[0] if e.op == 'first' else e); r = at(c.a[1])
             if None in (o, e, r) or e <= o: continue
-            L = []; T = {}; j = k - 2; first = None
+            L = []; T = {}; j = k - 2; first = None; late = None
+            if k > 1 and s.it[k].k == 'S' and s.it[k].n.op == 'copy' and s.it[k-2].k == 'S' and s.it[k-2].n.op == '=' and s.it[k-2].n.a[1].op == 'call' and slot_of(s.it[k-2].n.a[0]) is not None and not o <= slot_of(s.it[k-2].n.a[0]) < e and k + 1 < len(s.it) and s.it[k+1].n is not None and any(slot_of(z) == slot_of(s.it[k-2].n.a[0]) for z in walk(s.it[k+1].n) if z.op == 'ld') and s.it[k-1].a not in tg:
+                late = s.it[k-2].n; j = k - 3   # the other argument was worked out after the elements
             while j >= 0 and first is None:   # backwards to the element at the start
                 n = s.it[j].n
                 if s.it[j].k != 'S' or s.it[j + 1].a in tg: break
@@ -295,13 +297,23 @@ class Flow:
                 while first > 0 and s.it[first].a not in tg and s.it[first-1].k == 'S' and s.it[first-1].n.op == '=' and slot_of(s.it[first-1].n.a[0]) in {at(w) for z in L for w in z[1].a[2:]}: first -= 1; T[slot_of(s.it[first].n.a[0])] = s.it[first].n.a[1]
                 for _, m in L:
                     for i, w in enumerate(m.a):
+                        if i > 1 and w.op == 'ld' and slot_of(w) in T and slot_of(w) not in s.addrs and len(s.loads.get(slot_of(w), [])) == 1: m.a[i] = T.pop(slot_of(w)); continue
                         if i > 1 and at(w) in T: m.a[i] = N('ref', 8, [T.pop(at(w))])
             if T or not obj and any(z[1].a[0].sz != st for z in L): continue
-            x = s.it[k]; t = at(y.n.a[0]); de = None
+            x = s.it[k]; t = at(y.n.a[0]); de = None; k1 = k; pre = t1 = None
+            if x.k == 'S' and x.n.op == 'copy' and x.n.a[2].d == 16 and at(x.n.a[1]) == t and at(x.n.a[0]) is not None and x.a not in tg and k + 1 < len(s.it):
+                # another argument is worked out first: f({ a, b, c }, g())
+                t1 = t; t = at(x.n.a[0]); k += 1; x = s.it[k]; w = late or (s.it[first-1].n if first and s.it[first-1].k == 'S' else None); pv = slot_of(w.a[0]) if w is not None and w.op == '=' else None
+                if pv is None or pv in s.addrs or len(s.loads.get(pv, [])) != 1 or x.n is None or not any(z is s.loads[pv][0] for z in walk(x.n)) or s.it[first].a in tg: k = k1; continue
+                pre = pv, w.a[1]
             if x.n is None or x.a in tg or y.a in tg: continue
             hit = [(p, i) for p in walk(x.n) if p.op == 'call' for i, w in enumerate(p.a) if at(w) == t]
             if len(hit) != 1: continue
             if k + 1 < len(s.it) and s.it[k+1].k == 'S' and s.it[k+1].n.op == 'do' and s.it[k+1].n.a[0].op == 'call' and len(s.it[k+1].n.a[0].a) == 5 and at(s.it[k+1].n.a[0].a[1]) == o and s.it[k+1].n.a[0].a[2].d == st and s.it[k+1].n.a[0].a[4].op == 'ao' and s.it[k+1].n.a[0].a[4].a[0].op == 'g': de = s.rd.P.img.thunk(s.it[k+1].n.a[0].a[4].a[0].d); del s.it[k+1]
+            if pre:
+                q_ = next((z for z in walk(x.n) if z.op == 'call' and any(w is s.loads[pre[0]][0] for w in z.a)), None)
+                if q_ is not hit[0][0]: k = k1; continue
+                q_.a[[w is s.loads[pre[0]][0] for w in q_.a].index(True)] = pre[1]; first -= not late; s.rd.big[t1] = s.rd.big[t] = s.rd.big[r] = 16; s.rd.alone |= {t1, t, r}
             p, i = hit[0]; gone = {w.a[0].d for z in range(first, k) for w in walk(s.it[z].n) if w.op in ('ld', 'ao') and w.a[0].op == 'sl'}
             p.a[i] = N('ilist', 8, [z[1] if obj else z[1].a[1] for z in L], (st, de, obj)); p.a[i].u = True
             x.a = s.it[first].a; del s.it[first:k]; s.count(); k = first
@@ -740,7 +752,11 @@ class Flow:
     def run(s):
         if len(s.it) > 2 and s.it[-1].k == 'R' and s.it[-1].t is None and s.it[-1].n is not None and s.it[-1].n.op == 'c' and s.it[-1].n.d == 0 and s.it[-2].k == 'S' and s.it[-2].n.op == 'do' and s.it[-2].n.a[0].op == 'call' and s.it[-2].n.a[0].a[0].op == 'fn' and s.it[-2].n.a[0].a[0].d in s.rd.P.wassert and any(x.k == 'R' and x.t is not None for x in s.it):
             s.it[-2].n.d = 'zero'; s.it[-2].e = s.it[-1].e; del s.it[-1]   # assert() of a C file: `x || (_wassert(...), 0)`
-        s.guards(); s.index(); s.throws(); s.ilists(); s.listloops(); s.byvals(); s.valcopies(); s.aggs(); s.bases(); s.statics(); s.ends(); s.asserts(); s.ternaries(); s.reassert()
+        s.guards(); s.index(); s.throws()
+        s.ilists(); s.listloops(); s.byvals()
+        s.ilists()   # again: elements made from objects passed by value
+        s.valcopies(); s.aggs(); s.bases()
+        s.statics(); s.ends(); s.asserts(); s.ternaries(); s.reassert()
         s.force = set(); s.folds('callee')
         s.count()
         for x in s.it:   # `new T[n]` and `delete[] p` keep the pointer in a slot of their own

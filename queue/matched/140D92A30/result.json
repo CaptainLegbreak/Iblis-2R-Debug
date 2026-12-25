@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D92A30",
+ "target": "OBJECTS_InitFunction_SpawnMonsterGroups",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D92A30"
+ ],
+ "imports": {},
+ "source_sha256": "239774023c9f20244e8caa194f6b61024a200228245f161495318942e1365f61",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:11:05",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:12:21"
+}

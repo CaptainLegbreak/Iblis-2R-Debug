@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143684130",
+ "target": "Curl_conncache_add_conn",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143684130"
+ ],
+ "imports": {},
+ "source_sha256": "7e99ae0df1dc1c7672588f729922a268faea4990e293665d51b6b44fa232e829",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:35",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:15:07"
+}

@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CD6E50",
+ "target": "Handle_CCMD_REMOVEITEMBODY",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CD6E50",
+  "0x0000000140D28C30"
+ ],
+ "imports": {},
+ "source_sha256": "126dc0b98a114b5b5d5cf7743aadc356e2db44d2a4fd58a8e7d24cc4b989d61f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:17:51",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

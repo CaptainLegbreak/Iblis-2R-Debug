@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143EA79F0",
+ "target": "TileLoadFileData",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143EA79F0",
+  "0x0000000143EA85E0",
+  "0x0000000143EA8C90",
+  "0x0000000143EA8D10",
+  "0x0000000143EA8D50",
+  "0x0000000143EA8DF0"
+ ],
+ "imports": {},
+ "source_sha256": "44a0287c16f3000039400c411cce8150b8ed45dbb3aa7fc273d9b064196b4347",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:18:37",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

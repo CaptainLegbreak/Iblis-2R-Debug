@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E83660",
+ "target": "OBJMODE_ObjectTimer_RepeatedDrop",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E83660"
+ ],
+ "imports": {},
+ "source_sha256": "633f06a216f39401e5b82b162bea4ba7c4276c1dbf0762c4c7acfa236991c925",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:10:07",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:12:21"
+}

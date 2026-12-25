@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014053F7C0",
+ "target": "GFX_DrawUnitOverlays",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014053F7C0"
+ ],
+ "imports": {},
+ "source_sha256": "753cc4c32d71c4d7d44fad1176fc6b601a0d6791fefcd6809b1fcbbd4dc1c30f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 12:12:25",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:13:16"
+}

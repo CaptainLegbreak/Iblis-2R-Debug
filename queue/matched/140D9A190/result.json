@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D9A190",
+ "target": "OBJRGN_GetTrapMonsterId",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D9A190"
+ ],
+ "imports": {},
+ "source_sha256": "3ba7dfa17fc8414d1e46248ea377ec8d30169b984250d4f907e7d315fde6b49d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:10:19",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:12:21"
+}

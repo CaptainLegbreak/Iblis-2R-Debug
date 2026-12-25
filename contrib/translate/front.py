@@ -617,7 +617,7 @@ class Reader:
                     for z in MD.disasm(s.img.read(z0, z1 - z0), z0):
                         if z.mnemonic == 'call' and z.operands[0].type == X.X86_OP_IMM: d = s.img.thunk(z.operands[0].imm)
                 if d is None: raise Bail('atexit of something')
-                s.emit('S', end, N('atexit', 0, d=d)); s.R = {}; return k + 1
+                s.emit('S', end, N('atexit', 0, [N('fn', 8, d=s.img.thunk(x.a[0].d))], d)); s.R = {}; return k + 1
             ps, vararg = s.proto_of(t); f = N('fn', 8, d=t)
         elif o.type == X.X86_OP_MEM and i.reg_name(o.mem.base) == 'rip': q = i.address + i.size + o.mem.disp; f = N('imp', 8, d=q) if s.P.img.imports().get(q) else N('ld', 8, [N('g', 8, d=q)]); ps = None; vararg = False
         else: f = s.val(i, o); ps = None; vararg = False

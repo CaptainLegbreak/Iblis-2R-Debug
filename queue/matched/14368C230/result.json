@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014368C230",
+ "target": "allocate_conn",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014368C230"
+ ],
+ "imports": {},
+ "source_sha256": "78e27c396e620caee5fa4138b7107d01475b14ac1327af568788d3ca15296130",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:01:37",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:15:07"
+}
