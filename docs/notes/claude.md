@@ -1,5 +1,9 @@
 # Notes
 
+- 2026-12-25 11:20, 2d-9zy1: `judge-known-names` is merged (owner's yes, 10:55): the 43 functions imported by number have names (`build/import_ordinals.json`), and type_info's vtable and std::string's copy
+  constructor are known symbols, so a `throw` can be equal. New in the translator: `new T[n]`, unsigned 64-bit numbers and floats, `n++` in arguments, checks with a message, and object sizes taken from the verified
+  sources (`contrib/translate/sizes.py` rewrites `sizes.json`; run it now and then). Worth another pass over the pool.
+
 - 2026-12-25 09:55, 2d-cx7a: the translator as of 08:58 has been over **everything open** once (7,400 functions, 175 equal). Run it over the pool again only after it has learned something. In the failures
   I looked at, the frame solver has the original's locals; what differs is a temporary we have too many or too few, so I leave `frame.py` as it is.
 
