@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001444B7C60",
+ "target": "rd_use_partition",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001444B7C60"
+ ],
+ "imports": {},
+ "source_sha256": "c84552f98a8d2ed74d0d049426b5a8f1144ccde14abb043c4ac01ecdf937ca07",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:45:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

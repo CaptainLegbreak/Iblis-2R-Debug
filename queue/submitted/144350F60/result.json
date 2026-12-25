@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144350F60",
+ "target": "vpx_sub_pixel_variance4x4_sse2",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144350F60"
+ ],
+ "imports": {},
+ "source_sha256": "dd72336ed4b71c91372332afac0bde45ae462ae81aa77a9e7844b956d78abf4a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:45:37",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

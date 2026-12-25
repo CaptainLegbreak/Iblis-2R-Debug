@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001444769F0",
+ "target": "generate_psnr_packet",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001444769F0"
+ ],
+ "imports": {},
+ "source_sha256": "1d5f9f05aca5320c0361e318d180dde253dd9c42ab840d40979cc14631851ed8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:45:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

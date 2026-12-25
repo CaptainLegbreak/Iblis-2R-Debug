@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001444DD680",
+ "target": "calc_frame_boost",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001444DD680"
+ ],
+ "imports": {},
+ "source_sha256": "50b16f2643bd4f7e975bb86d318d1cdbc1600a30c39d3d7aeb28b5ef484904b5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:45:56",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

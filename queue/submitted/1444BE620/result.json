@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001444BE620",
+ "target": "nonrd_select_partition",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001444BE620"
+ ],
+ "imports": {},
+ "source_sha256": "c4c8a7ab4e03aaacbe88b39a92d795449ab4525156fd1d6ba83d20aba03623c1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:45:51",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

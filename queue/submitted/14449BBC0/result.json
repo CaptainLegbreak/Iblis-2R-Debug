@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014449BBC0",
+ "target": "encode_mb_row",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014449BBC0"
+ ],
+ "imports": {},
+ "source_sha256": "3bab174cf255de4b98ef23017891f395c947f683d1a65a2ed1cb171d77c543a3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:45:51",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

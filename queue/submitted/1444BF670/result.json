@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001444BF670",
+ "target": "nonrd_use_partition",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001444BF670"
+ ],
+ "imports": {},
+ "source_sha256": "2d1cea1be98f6d69a463d536cd134402f52df9fad93f846575118b9ffc901b32",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:45:52",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
