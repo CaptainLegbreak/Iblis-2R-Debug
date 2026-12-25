@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000145870450",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 05:45:13Z",
+ "batch": "2d-cx7a-20261224214513",
+ "size": 555,
+ "name": "sub_0000000145870450",
+ "file": "Source/Generated/pb_telemetry/telemetry/network_turnrate.pb.cc",
+ "via": "va"
+}
