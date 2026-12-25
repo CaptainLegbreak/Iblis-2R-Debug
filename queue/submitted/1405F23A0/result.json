@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405F23A0",
+ "target": "GFXUTIL_TestMotionFlags",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405F23A0"
+ ],
+ "imports": {},
+ "source_sha256": "006771a0ca75e06ca3d90549a6a879f6d08a9c9a0439a2f5f3caaa8e627f2b73",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:12:50",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

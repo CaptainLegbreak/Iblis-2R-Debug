@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014527D830",
+ "target": "GetLocalPlayers",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014527D830"
+ ],
+ "imports": {},
+ "source_sha256": "6e7409d83ad40e84fc5476a1146c213985325d83f2ffe7fe54be5abc606c1ce6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:12:52",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
