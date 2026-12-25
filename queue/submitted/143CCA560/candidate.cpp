@@ -9,6 +9,9 @@ struct VerifySite { const char* szFile; int nLine; const char* szMessage; const 
         static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
         return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
+struct Object_143CC9BF0;
+struct Object_143CC9BF0_3;
+struct Object_143CC9BF0_4;
 struct Object_143CCACA0;
 struct Object_143CCAD90_1;
 struct Object_143CCA560;
@@ -22,11 +25,11 @@ struct Object_143CCA560_7;
 struct Object_143CCA560_8;
 struct Object_143CCA560
 {
-    void* _unk0x00[5];
+    unsigned char n00;                  // 0x00
 };
 struct Object_143CCA560_1
 {
-    unsigned char n00;                  // 0x00
+    void* _unk0x00[5];
 };
 struct Object_143CCA560_3
 {
@@ -86,7 +89,7 @@ void sub_00000001419A4290(void*);   // 0x00000001419A4290
 bool sub_0000000142F14130(void*);   // 0x0000000142F14130
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 int sub_0000000143CC68E0(void*);   // 0x0000000143CC68E0
-bool sub_0000000143CC9BF0(void*, void*, void*, void*);   // 0x0000000143CC9BF0
+unsigned char sub_0000000143CC9BF0(Object_143CC9BF0*, void*, Object_143CC9BF0_4*, Object_143CC9BF0_3*);   // 0x0000000143CC9BF0
 bool sub_0000000143CCACA0(void*, Object_143CCACA0*, void*);   // 0x0000000143CCACA0
 void sub_0000000143CCAD90(void*, Object_143CCAD90_1*, void*);   // 0x0000000143CCAD90
 void sub_0000000143CCE590(void*, unsigned char);   // 0x0000000143CCE590
@@ -97,13 +100,13 @@ void sub_0000000143CD6B40(void*);   // 0x0000000143CD6B40
 // 0x0000000143CCA560
 void ProcessNameResolutions(Object_143CCA560_2* pArg1)
 {
-    Object_143CCA560_1 tLocal2 = {};
-    Object_143CCA560 tLocal1;
-    sub_0000000143CCE590(&tLocal1, tLocal2.n00);
+    Object_143CCA560 tLocal1 = {};
+    Object_143CCA560_1 tLocal2;
+    sub_0000000143CCE590(&tLocal2, tLocal1.n00);
     void* pLocal4;
     unsigned long long nLocal5;
-    unsigned char nLocal3 = (unsigned char)sub_0000000143CC9BF0(pArg1, &tLocal1, &pLocal4, &nLocal5);
-    sub_0000000143CD6B40(&tLocal1);
+    unsigned char nLocal3 = sub_0000000143CC9BF0((Object_143CC9BF0*)pArg1, &tLocal2, (Object_143CC9BF0_4*)(&pLocal4), (Object_143CC9BF0_3*)(&nLocal5));
+    sub_0000000143CD6B40(&tLocal2);
     if (nLocal3)
     {
         Object_143CCA560_4* pLocal6 = (Object_143CCA560_4*)(&pArg1->aBC08[nLocal5]);
