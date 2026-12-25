@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001416A43B0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 12:37:56Z",
+ "batch": "2d-cx7a-20261225043756",
+ "size": 1462,
+ "name": "MoviePlayerWidget::OnMessage",
+ "file": "Source/D2UI/MoviePlayerWidget.cpp",
+ "via": "va"
+}
