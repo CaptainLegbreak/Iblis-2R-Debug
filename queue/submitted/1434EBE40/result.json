@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001434EBE40",
+ "target": "SFileGetFileCrc",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001434EBE40"
+ ],
+ "imports": {},
+ "source_sha256": "4b4325f3675a2d245208f5c78783ec921c6fe9156bc85956a7b401c3cf54a10f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:11:30",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

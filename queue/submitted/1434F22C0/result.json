@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001434F22C0",
+ "target": "ReadFileUnbuffered",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001434F22C0"
+ ],
+ "imports": {},
+ "source_sha256": "14d1288e934283792bc634b86730179df2c9fb8ac96ade3d8d84a4791da49fe4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:11:28",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

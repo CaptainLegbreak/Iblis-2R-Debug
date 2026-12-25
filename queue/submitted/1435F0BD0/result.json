@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001435F0BD0",
+ "target": "casGetAsyncOpType",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001435F0BD0"
+ ],
+ "imports": {},
+ "source_sha256": "b2962097460dcc5a8009bf5e0ece8d533f172debda5aa6854616b7a690d0e8d2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:11:31",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

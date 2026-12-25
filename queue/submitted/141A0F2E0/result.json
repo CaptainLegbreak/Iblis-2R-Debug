@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141A0F2E0",
+ "target": "CPHandleIsValid",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141A0F2E0"
+ ],
+ "imports": {},
+ "source_sha256": "99fcb6c3b43d17601c70b510853a9ec79bd77c89cfedfd0faec45faedb1f9437",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:11:17",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
