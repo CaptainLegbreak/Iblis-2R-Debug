@@ -269,6 +269,15 @@ class Flow:
                 for y in zero:
                     if y.n.op == 'zero' and y.n.a[0].op == 'ao': s.rd.lea.discard(y.n.a[0].a[0].d); s.rd.slots.pop(y.n.a[0].a[0].d, None)
                 s.it[k:q+4] = [Item('C', s.it[k].a, w.e, N('!', 1, [N('verify', 1, [c], x.d)]), L)]; s.index(); q = k + 1; continue
+            if s.after(q+2) != L and w is not None and w.k == 'C' and w.n.op == 'cmp' and w.n.d[0] == '!=' and w.n.a[0].op == w.n.a[1].op == 'c' and s.after(q+3) == L:
+                # `if (BC_VERIFY(x)) goto on;`: the other way round
+                ok = w.t; k = z
+                while k > 0 and s.it[k-1].k == 'C' and (s.it[k-1].t in (ok, s.it[z].a) or any(s.it[k-1].t == y.a for y in s.it[k:z])): k -= 1
+                c = s.reduce([(y.a, y.n, y.t) for y in s.it[k:z]], s.it[z].a) if k < z else N('false', 1)
+                if c is None: raise Bail('assert condition')
+                for y in zero:
+                    if y.n.op == 'zero' and y.n.a[0].op == 'ao': s.rd.lea.discard(y.n.a[0].a[0].d); s.rd.slots.pop(y.n.a[0].a[0].d, None)
+                s.it[k:q+4] = [Item('C', s.it[k].a, w.e, N('verify', 1, [c], x.d), ok)]; s.index(); q = k + 1; continue
             if s.after(q+2) != L: raise Bail('assert whose value is used')
             c = s.reduce([(y.a, y.n, y.t) for y in s.it[k:z]], s.it[z].a) if k < z else N('false', 1)
             if c is None: raise Bail('assert condition')

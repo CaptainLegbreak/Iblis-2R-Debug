@@ -9,7 +9,7 @@ SIZE = {'E8':1,'__m128':16,'char':1,'signed char':1,'unsigned char':1,'bool':1,'
 isp = lambda t: t.endswith(('*', '*!')) or '(*)' in t
 def tsize(t): return 8 if isp(t) or t.endswith('&') else SIZE.get(t.replace('const ', '').replace(' const', '').strip())
 unsig = lambda t: t.startswith('unsigned') or t == 'bool' or isp(t)
-ESC = {'\\': '\\\\', '"': '\\"', '\n': '\\n', '\r': '\\r', '\t': '\\t'}
+ESC = {'\\': '\\\\', '\0': '\\0', '"': '\\"', '\n': '\\n', '\r': '\\r', '\t': '\\t'}
 
 def raise_(m): raise Bail(m)
 def slotted(a):
@@ -1014,8 +1014,10 @@ class Writer:
         if o == '!': return s.par('!' + s.cond(n.a[0], 13), 13, prec)
         if o == 'verify':
             f, line, msg, expr = n.d[:4]; c = n.a[0]; esc = lambda z: ''.join(ESC.get(ch, ch) for ch in z); kd = 'BC_VERIFY: ' if expr.startswith('BC_VERIFY: ') else 'BC_ASSERT: '
+            r = s.handon(n, True) if len(n.d) > 5 else None
+            if r: return r
             if msg and expr.startswith(kd) and len(n.d) > 5 and n.d[4] is not None:
-                r = s.info['proto'](n.d[4]); m_ = re.fullmatch(r'"(.*)"', msg, re.S); caps = n.d[5]; A = (['"%s"' % esc(m_[1])] if m_ else []) + [s.ex(x, 'const void*', 1) for x in caps]
+                r = s.info['proto'](n.d[4]); m_ = re.fullmatch(r'"(.*)"', msg, re.S); caps = n.d[5]; A = (['"%s"' % m_[1]] if m_ else []) + [s.ex(x, 'const void*', 1) for x in caps]
                 if not A: raise Bail('assert title')
                 d = s.decl.setdefault(n.d[4], dict(name=r[0], ret='bool', par=['D2AssertSite*'] + (['const char*'] if m_ else []) + ['const void*'] * len(caps), var=False, got=None, fl=False)); d.update({'skip': 1} if r[0] == 'D2_ReportAssertMessage' else {'differs2': 'the variables are handed on by their address'})
                 s.incl.add('D2Assert.h'); s.withs.add(kd); s.lines.append('#line %d "%s"' % (line, esc(f)))
@@ -1061,7 +1063,7 @@ class Writer:
         if x.op == 'ld' and x.sz < 4 and y.op == 'c':
             s.note(x, 'e'); e = s.lval(x); s.E8 = True
             if x.sz == 1: return s.par('%s %s (E8)%d' % (e[0] if e[1] == 'E8' else '*(E8*)&' + e[0], cc.replace('u', ''), y.d), 8, prec)
-            raise Bail('16 bit compare in memory')
+            s.E16 = True; return s.par('*(E16*)&%s %s (E16)%d' % (e[0], cc.replace('u', ''), y.d), 8, prec)
         w = None
         if cc in ('u<', 'u<=', 'u>', 'u>=', '<', '<=', '>', '>='):
             u = cc[0] == 'u'; cc = cc.replace('u', '')
@@ -1160,19 +1162,50 @@ class Writer:
             if s.opt.get('compound', True) and r.op in ('+', '-', '*', '|', '&', '^', '<<', '>>') and repr(r.a[0]) == repr(l) and l.sz >= 4 and not isp(t) and r.op != 'sgn' and not s.signdiv(r):
                 y = r.a[1]
                 if r.op in ('<<', '>>') and y.op != 'c': return '%s %s= %s;' % (x, r.op, s.count_(y))
+                if y.op == 'call' and y.sz == 4 and (isp(s.ty(y)) or isp(s.calltype(y) or '')): return '%s %s= (int)(long long)%s;' % (x, r.op, s.ex(y, None, 14))
                 if y.op != 'c' and y.sz == 4 and tsize(s.ty(y)) == 8: return '%s %s= (int)%s%s;' % (x, r.op, '(long long)' if isp(s.ty(y)) else '', s.ex(y, None, 14))
                 return '%s %s= %s;' % (x, r.op, s.num(y, 'unsigned' if r.op in '&|^' else None) if y.op == 'c' else s.ex(y, t if isp(s.ty(y)) else None, 1))
             if l.a[0].op == 'sl' and s.var(l.a[0].d)[0][0] == 'v' and s.obj.get(s.var(l.a[0].d)[0][1], ('v',))[0] == 'v' and e is not None and l.sz == e.sz: return ('init', s.var(l.a[0].d)[0], v)
             return '%s = %s;' % (x, v)
         raise Bail('statement ' + o)
+    def handon(s, n, value):
+        """a check whose report gets members of what the lambda captured, or values worked out from it; None when it gets the variables themselves"""
+        f, line, msg, expr = n.d[:4]; caps, H = n.d[5], n.d[6] if len(n.d) > 6 else None
+        kd = 'BC_VERIFY: ' if expr.startswith('BC_VERIFY: ') else 'BC_ASSERT: '
+        if not msg or not caps or n.d[4] is None or not expr.startswith(kd): return None
+        if H is None: raise Bail('a report of something worked out')
+        if H == [(k, 0) for k in range(len(caps))] and all(x.op == 'ao' for x in caps): return None
+        esc = lambda z: ''.join(ESC.get(ch, ch) for ch in z); r = s.info['proto'](n.d[4]); m_ = re.fullmatch(r'"(.*)"', msg, re.S)
+        vals = {h[1] for h in H if h[0] == 'value'}; ty = ['int' if k in vals else 'char' for k in range(len(caps))]
+        def shape(off):
+            off = tuple(sorted(set(off))); return s.shapes.setdefault(off, 'Reported%s' % ('_%d' % len(s.shapes) if s.shapes else ''))
+        for k in range(len(caps)):
+            m = [h[2] for h in H if h[0] == 'member' and h[1] == k]; p = [h[1] for h in H if h[0] == k]
+            if m and (p or k in vals): raise Bail('a report of something worked out')
+            if m: ty[k] = shape(m) + '* const'
+            elif any(p): ty[k] = shape(p)
+        C = ['&c%d = *(%s*)%s' % (k, ty[k] if ty[k].endswith('const') else 'const ' + ty[k], s.ex(x, 'void*' if x.op != 'ao' else None, 14)) for k, x in enumerate(caps)]
+        A = (['"%s"' % m_[1]] if m_ else []) + ['c%d + %d' % (h[1], h[3]) if h[0] == 'value' else '&c%d->n%02X' % (h[1], h[2]) if h[0] == 'member' else '&c%d.n%02X' % h if ty[h[0]] != 'char' else '&c%d' % h[0] for h in H]
+        if any(h[0] == 'value' and (h[2] or not h[3]) or h[0] in vals for h in H): raise Bail('a report of something worked out')
+        par = ['D2AssertSite*'] + (['const char*'] if m_ else []) + ['const int&' if h[0] == 'value' else 'const void*' for h in H]
+        d = s.decl.setdefault(n.d[4], dict(name=r[0], ret='bool', par=par, var=False, got=None, fl=False))
+        if r[0] == 'D2_ReportAssertMessage': d['skip'] = 1
+        else: d['differs2'] = 'the variables are handed on by their address'
+        if d['par'] != par and r[0] != 'D2_ReportAssertMessage': raise Bail('one reporter in two ways')
+        c = n.a[0]; s.incl.add('D2Assert.h'); s.hands.add(kd); ln = '#line %d "%s"' % (line, esc(f)); q = '%s_HAND(%s, (%s), "%s", "%s", %s, %s)' % (kd[:-2], s.cond(c, 4) if c.op != 'false' else 'false', ', '.join(C), esc(expr[11:]), esc(msg), r[0], ', '.join(A))
+        if value: s.lines.append(ln); return q
+        return ln + '\n' + q + ';'
     def asserted(s, n):
+        if len(n.d) > 5:
+            r = s.handon(n, False)
+            if r: return r
         f, line, msg, expr = n.d[:4]; c = n.a[0]; t = s.cond(c, 4) if c.op != 'false' else 'false'; s.incl.add('D2Assert.h'); e = expr
         if c.op == 'false' and not msg:
             s.failtext = True; s.incl.add('D2Assert.h'); return '#line %d "%s"\nD2_ASSERT_FAIL("%s");' % (line, f.replace('\\', '\\\\'), ''.join(ESC.get(ch, ch) for ch in e))
         kd = 'BC_VERIFY: ' if e.startswith('BC_VERIFY: ') else 'BC_ASSERT: '; caps = n.d[5] if len(n.d) > 5 else []
         if msg and e.startswith(kd) and n.d[4] is not None and not re.fullmatch(r'(\w+) < N', e[11:]) and (caps or kd == 'BC_VERIFY: '):
             # the report gets the message and the variables it speaks of
-            q_ = lambda z: ''.join(ESC.get(ch, ch) for ch in z); r = s.info['proto'](n.d[4]); m_ = re.fullmatch(r'"(.*)"', msg, re.S); A = ['"%s"' % q_(m_[1])] if m_ else []
+            q_ = lambda z: ''.join(ESC.get(ch, ch) for ch in z); r = s.info['proto'](n.d[4]); m_ = re.fullmatch(r'"(.*)"', msg, re.S); A = ['"%s"' % m_[1]] if m_ else []
             if not m_ and not caps: raise Bail('assert with a message')
             A += [s.ex(x, 'const void*', 1) for x in caps]
             d = s.decl.setdefault(n.d[4], dict(name=r[0], ret='bool', par=['D2AssertSite*'] + (['const char*'] if m_ else []) + ['const void*'] * len(caps), var=False, got=None, fl=False)); d.update({'skip': 1} if r[0] == 'D2_ReportAssertMessage' else {'differs2': 'the variables are handed on by their address'})
@@ -1221,11 +1254,11 @@ class Writer:
                 from flow import neg
                 put('%s || %s' % (s.cond(neg(st[1]), 3), s.stmt(st[2][0][1])))
             elif k == 'if':
-                put('if (%s)' % s.cond(st[1])); put('{'); r += s.block(st[2], ind + 1, here + (0,)); put('}')
+                c = s.cond(st[1]); r += s.lines; s.lines = []; put('if (%s)' % c); put('{'); r += s.block(st[2], ind + 1, here + (0,)); put('}')
                 if st[3] is not None: put('else'); put('{'); r += s.block(st[3], ind + 1, here + (1,)); put('}')
             elif k == 'while':
                 if st[1] is None: put('for (;;)')
-                else: put('while (%s)' % s.cond(st[1]))
+                else: c = s.cond(st[1]); r += s.lines; s.lines = []; put('while (%s)' % c)
                 put('{'); r += s.block(st[2], ind + 1, here + (0,)); put('}')
             elif k == 'for':
                 inc = []
@@ -1262,8 +1295,8 @@ class Writer:
             elif k == 'label':
                 if ('L', st[1]) not in s.labels: s.labels.add(('L', st[1])); r.append('L_%X:;' % st[1])
             else: raise Bail('statement ' + k)
-            out += [(here, x) if not isinstance(x, tuple) or len(x) == 3 else x for x in r] if False else r
             if s.lines: r[0:0] = s.lines; s.lines = []
+            out += r
             for key in list(s.touched): s.uses.setdefault(key, []).append(here)
             s.touched.clear()
         return out
@@ -1318,7 +1351,7 @@ class Writer:
                 s.V, s.S, s.G, s.decl, s.classes, s.incl, s.E8, s.names, s.fixed = {}, {}, {}, {}, {}, set(), False, {}, {}
         raise Bail('members overlap')
     def write_(s):
-        s.boxes = {}; s.boxin = {}; s.withs = set(); s.thrown = {}; s.thrownby = {}; s.E16 = False; s.bitset = set(); s.rename = {}; s.uses = {}; s.touched = set(); s.arrt = {}; s.inner = {}; s.usesassert = False; s.msgs = {}; s.imps = {}
+        s.boxes = {}; s.boxin = {}; s.withs = set(); s.hands = set(); s.shapes = {}; s.thrown = {}; s.thrownby = {}; s.E16 = False; s.bitset = set(); s.rename = {}; s.uses = {}; s.touched = set(); s.arrt = {}; s.inner = {}; s.usesassert = False; s.msgs = {}; s.imps = {}
         nP = max(list(s.rd.params) + [k[1] for k in map(lambda o: s.var(o)[0], [o for o in s.rd.slots if o >= s.rd.pb])] + [-1]) + 1; s.nP = nP
         for q in range(nP):
             if q in s.rd.params: e = s.ev(('p', q), s.rd.params[q][0]); e.f += s.rd.params[q][1]
@@ -1420,6 +1453,17 @@ class Writer:
             if t == 'VerifySite' and not s.verify and 'BC_VERIFY: ' not in s.values: T.append('struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };')
             T += ['// A check whose report gets a message and the variables it speaks of.', ] + [l for a, b, o in (('', '((void)(', ')'), ('_VALUE', '(', '')) for l in ('#define %s%s_WITH(expr, text, message, report, ...) \\' % (kd[:-2], a), '    %s(expr) || ([&](...) -> bool { \\' % b, '        static %s site = { __FILE__, __LINE__, message, "%s", "%s" text, %s }; \\' % (t, y, kd, z), '        return report(%s, __VA_ARGS__); }() && (__debugbreak(), 0)))%s' % (w, o), '')]
         if s.capture: T += ['#define D2_CAPTURE(...) __VA_ARGS__', '#define D2_ASSERT_CAPTURE(capture, expr, text, message, report, ...) \\', '    ((void)((expr) || ([D2_CAPTURE capture](...) -> bool { \\', '        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \\', '        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))', '']
+        if s.hands: T += ['#define D2_CAPTURES(...) __VA_ARGS__']
+        for off, nm in s.shapes.items():
+            T += ['// What a report shows of an object.', 'struct %s' % nm, '{']; at = 0
+            for o in off:
+                if o > at: T.append('    char aUnknown%02X[%d];' % (at, o - at))
+                T.append('    char n%02X;' % o); at = o + 1
+            T += ['};', '']
+        for kd in sorted(s.hands):
+            if kd == 'BC_VERIFY: ' and not s.verify and not s.values and not s.withs: T.append('struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };')
+            y, z = ('Verification Failed', '2') if kd == 'BC_VERIFY: ' else ('Assertion Failed', 'true'); t, w = ('VerifySite', '(D2AssertSite*)&site') if kd == 'BC_VERIFY: ' else ('D2AssertSite', '&site')
+            T += ['// A check whose report gets members of the objects it speaks of, or values worked out from them.', '#define %s_HAND(expr, captures, text, message, report, ...) \\' % kd[:-2], '    ((expr) || ([D2_CAPTURES captures](...) -> bool { \\', '        static %s site = { __FILE__, __LINE__, message, "%s", "%s" text, %s }; \\' % (t, y, kd, z), '        return report(%s, __VA_ARGS__); }() && (__debugbreak(), 0)))' % w, '']
         for kd in sorted(s.values):
             if kd == 'BC_VERIFY: ' and not s.verify: T.append('struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };')
             t, y, z = ('VerifySite', 'Verification Failed', '2') if kd == 'BC_VERIFY: ' else ('D2AssertSite', 'Assertion Failed', 'true')
@@ -1431,6 +1475,7 @@ class Writer:
         for nm, q in s.imps.items(): T.append('extern "C" __declspec(dllimport) %s __stdcall %s(%s);' % (q['ret'], nm, ', '.join(q['par'])))
         if any(e.type() == 'E8' for x in s.S.values() for e in x.m.values()) or any(e.type() == 'E8' for e in list(s.V.values()) + list(s.G.values())): s.E8 = True
         if any('E8' in t.split() for d in s.decl.values() for t in d['par']): s.E8 = True
+        if any(s.info['lib'](a) == 'qsort' for a in s.decl): T += ['typedef int QsortCompare(const void*, const void*);']
         if s.E16: T += ['enum class E16 : unsigned short {};']
         if s.E8: T += ['enum class E8 : unsigned char {};']
         body_ = '\n'.join(head); sts = [x for x in s.S.values() if x.used or re.search(r'\b%s\b' % x.name, body_)]
@@ -1441,7 +1486,7 @@ class Writer:
         for L in s.boxes.values(): fw |= set(re.findall(r'\b(?:Object|Type)_\w+\b', '\n'.join(L[2:])))
         fw |= set(re.findall(r'\b[A-Za-z_]\w*\b', s.selfret)) - set('void const unsigned signed char short int long float double bool __int64 wchar_t struct __m128 E8'.split())
         mine = {x.name for x in sts}
-        for x in sorted(fw - mine - {'__m128', '__m128i', 'std', 'initializer_list'} - {z for z in s.boxes if z[0] == 'E'}): T.append('struct %s;' % x if x not in s.info['enums'] else 'enum %s : %s;' % (x, INT[s.info['enums'][x]]))
+        for x in sorted(fw - mine - {'QsortCompare', '__m128', '__m128i', 'std', 'initializer_list'} - {z for z in s.boxes if z[0] == 'E'}): T.append('struct %s;' % x if x not in s.info['enums'] else 'enum %s : %s;' % (x, INT[s.info['enums'][x]]))
         for x in sts: T.append('struct %s;' % x.name)
         done = set()
         def put(x):
@@ -1549,7 +1594,7 @@ class Writer:
             return ['struct %s_Base1 { void* _bytes[2]; };' % n, 'struct %s_Base2 { void* _first; };' % n, 'struct %s : %s_Base1, %s_Base2' % (n, n, n), '{'] + (['    char _unk0x18[0x%X];' % r if guarded else '    void* _unk0x18[%d];' % (r // 8)] if r >= 8 else []) + ['};']
         s.low8 = bool(x.size % 8 and x.size % 4 == 0)
         L = ['struct %s' % x.name, '{']; at = 0; al = 1; pk = any(o % e.sz for o, e in x.m.items()) or bool(x.size) and any(e.sz <= 8 and x.size % e.sz for e in x.m.values())
-        ms = sorted([(o, e.type() or 'char', e.sz, s.mname(o, e), None) for o, e in x.m.items()] + [(o, t, None, 'a%02X' % o, 1) for o, t in x.arr.items()]); q = 0
+        ms = sorted([(o, e.type() or 'char', e.sz, s.mname(o, e), None) for o, e in x.m.items()] + [(o, t, None, 'a%02X' % o, 1) for o, t in x.arr.items()], key=lambda z: (z[0], z[1], z[2] or 0)); q = 0
         if s.ctor and s.method and s.method[0] is x: L.append('    First%d _m0;' % s.ctor); at = s.ctor
         for i, (o, t, z, n, arr) in enumerate(ms):
             if o < at and arr is None and x.m[o].__dict__.get('soft') and o in x.arr or i and ms[i-1][0] == o and o in x.arr and x.m.get(o) is not None and x.m[o].__dict__.get('soft'): s.arrays.add((x.name, o)); raise Again()
