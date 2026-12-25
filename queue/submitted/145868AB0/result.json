@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145868AB0",
+ "target": "protobuf_AddDesc_telemetry_2foffline_5fcookie_2eproto",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145868AB0"
+ ],
+ "imports": {},
+ "source_sha256": "cafa6bce1961c296b3dbed71ce1fb90cd42f857484ab6846051dabe884068c60",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:45:53",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

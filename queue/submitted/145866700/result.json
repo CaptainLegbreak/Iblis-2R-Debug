@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145866700",
+ "target": "protobuf_AddDesc_telemetry_2frpc_5frequest_2eproto",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145866700"
+ ],
+ "imports": {},
+ "source_sha256": "58593f97d4ff45da3eb29c058af0db6b0d5e32743f5f99a4f7dda1ba5fa77b5b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 21:45:59",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
