@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CCD7E0",
+ "target": "sub_0000000140CCD7E0_SwapItems",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CCD7E0"
+ ],
+ "imports": {},
+ "source_sha256": "43993f84296d515a5d453fd6941bc2dd5beee66d39feb1bd4efd51ecfb3a6680",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 23:24:13",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 5,
+ "history": []
+}
