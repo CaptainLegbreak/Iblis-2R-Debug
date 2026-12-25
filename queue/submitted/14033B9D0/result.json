@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014033B9D0",
+ "target": "VectorDestructorIterator",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033B9D0"
+ ],
+ "imports": {},
+ "source_sha256": "3792796c56b349ab484bb688115e0d49b09f359dffdba882e076d00fbf50713c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 03:07:54",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}

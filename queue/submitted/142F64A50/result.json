@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142F64A50",
+ "target": "PostDeserializationInitialize",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142F64A50"
+ ],
+ "imports": {},
+ "source_sha256": "b0a9c3c6da1596740ac7d5c6f88f81891e8f64b03d376a4dd4522013192a5c9f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:07:44",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}

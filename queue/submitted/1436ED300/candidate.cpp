@@ -1,0 +1,31 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_1436ED300;
+struct Object_1436ED300
+{
+    char _unk0x00[0xBC];
+    unsigned char nBC;                      // 0xBC
+};
+
+extern unsigned char g_000000014B085C23;   // 0x000000014B085C23
+void* sub_0000000140340ED0(void*);   // 0x0000000140340ED0
+bool sub_00000001436ED8C0(void*);   // 0x00000001436ED8C0
+void* sub_00000001436F34F0(void*);   // 0x00000001436F34F0
+void sub_00000001436F3700(void*, unsigned char);   // 0x00000001436F3700
+extern "C" __declspec(dllimport) void ClipCursor(int);
+
+// 0x00000001436ED300
+void sub_00000001436ED300(void* pArg1, unsigned char nArg2)
+{
+    Object_1436ED300* pLocal1 = (Object_1436ED300*)sub_00000001436F34F0(pArg1);
+    void* pLocal2 = sub_0000000140340ED0(pArg1);
+    if (nArg2)
+    {
+        pLocal1->nBC = 1;
+        if (sub_00000001436ED8C0(pArg1) && !g_000000014B085C23)
+            sub_00000001436F3700(pLocal2, 1);
+        return;
+    }
+    ClipCursor(0);
+    pLocal1->nBC = 0;
+}
