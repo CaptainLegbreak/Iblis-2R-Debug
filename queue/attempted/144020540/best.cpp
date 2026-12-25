@@ -53,13 +53,12 @@ extern unsigned char g_00000001489EACD7;   // 0x00000001489EACD7
 void* sub_0000000140335370(void*);   // 0x0000000140335370
 void* sub_000000014033DC20(void*);   // 0x000000014033DC20
 bool sub_000000014034CF20(void*, void*);   // 0x000000014034CF20
-int sub_0000000140381040(char&*, char const*, ...);   // 0x0000000140381040
+int sub_0000000140381040(void*, void*, ...);   // 0x0000000140381040
 void* sub_0000000140384050(void*, void*, void*);   // 0x0000000140384050
 void* from_c_str(Object_140384160*, void*);   // 0x0000000140384160
 void sub_0000000140386370(void*);   // 0x0000000140386370
 void* sub_00000001406994F0(void*, void*);   // 0x00000001406994F0
 void* sub_00000001407447A0(void*);   // 0x00000001407447A0
-// iblis: differs the object is seen here through a placeholder type of this unit
 void* sub_0000000140F49ED0(void*, void*, int);   // 0x0000000140F49ED0
 void* String_140488540(void*);   // 0x0000000140F7FF10
 void* sub_0000000140F82580(void*, void*);   // 0x0000000140F82580
