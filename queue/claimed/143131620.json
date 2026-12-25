@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000143131620",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 13:21:31Z",
+ "batch": "2d-cx7a-20261225052131",
+ "size": 2794,
+ "name": "SDReconstructionPass::Render",
+ "file": "Source/D2Render/sd_reconstruction_pass.cpp",
+ "via": "va"
+}
