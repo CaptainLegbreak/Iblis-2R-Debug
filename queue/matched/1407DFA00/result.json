@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407DFA00",
+ "target": "sub_00000001407DFA00",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001407DDFD0",
+  "0x00000001407DF880",
+  "0x00000001407DFA00"
+ ],
+ "imports": {},
+ "source_sha256": "680173e536316153f9753b84741347e1dd730256109804d0d26adcbbc45db6c6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:39:25",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp(150): error C2065: 'item': undeclared identifier D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp(151): error C2065: 'player': undeclared identifier",
+   "best": true,
+   "reason": "carried over from Iblis-Resurrected 0x1402628C0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp(150): error C2065: 'item': undeclared identifier D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Ga"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:53:41"
+}

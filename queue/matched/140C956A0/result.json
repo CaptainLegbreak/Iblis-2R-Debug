@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C956A0",
+ "target": "EVENT_ReleaseTimer",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C956A0",
+  "0x0000000140C98150",
+  "0x0000000140C98450",
+  "0x0000000140C98650"
+ ],
+ "imports": {},
+ "source_sha256": "1ed2520ee3812ad092f84986c52647a55a53f3bc34f4cda371b165aa242288f4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:40:12",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:53:41"
+}

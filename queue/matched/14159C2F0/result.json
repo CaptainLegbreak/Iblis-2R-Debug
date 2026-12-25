@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014159C2F0",
+ "target": "StringCopyWorkerW",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014159C2F0"
+ ],
+ "imports": {},
+ "source_sha256": "0723c4a121ce05edb109759609b3f0d686ae1d20876e31ad3f261ac3123c91f3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:43:00",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:53:41"
+}

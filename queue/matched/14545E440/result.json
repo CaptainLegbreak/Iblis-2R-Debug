@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014545E440",
+ "target": "Object_141359E60::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::io::?A0xaa261ba1::ReadVarint32FromArray, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::?A0xaa261ba1::UnknownFieldSet_field_count, google::protobuf::io::?A0xaa261ba1::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0xaa261ba1::WireFormat_ComputeUnknownFieldsSize"
+ ],
+ "functions_verified": [
+  "0x000000014033EFC0",
+  "0x0000000143BCDFA0",
+  "0x0000000143BD40B0",
+  "0x0000000143BE7040",
+  "0x0000000143DF2B20",
+  "0x0000000143DF2B80",
+  "0x0000000143DF2DB0",
+  "0x000000014545D9A0",
+  "0x000000014545E440",
+  "0x00000001454663D0",
+  "0x0000000145467EB0",
+  "0x0000000145468020",
+  "0x0000000145468250",
+  "0x0000000145468390",
+  "0x00000001454685C0",
+  "0x0000000145468660",
+  "0x00000001454695B0",
+  "0x0000000145469770",
+  "0x00000001456DF160"
+ ],
+ "imports": {},
+ "source_sha256": "617218a77f0194db8ddb59630a2c176d9494ad8da289b1b2428f6ccc6020bf6d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:44:40",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud7",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141359E60: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: "
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:53:41"
+}
