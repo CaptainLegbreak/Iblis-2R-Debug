@@ -1,0 +1,11 @@
+{
+ "va": "0x000000014365A3A0",
+ "chat": "2d-mr5v",
+ "contributor": "Mars",
+ "claimed": "2026-12-25 12:10:52Z",
+ "batch": "2d-mr5v-20261225121052",
+ "size": 62,
+ "name": "sub_000000014365A3A0",
+ "file": "Source/Packages/casc/src/maintenance/compaction_algorithm_fillholes.cpp",
+ "via": "va"
+}
