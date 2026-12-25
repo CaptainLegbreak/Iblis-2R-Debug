@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014050C0A0",
+ "target": "RosterGetField40",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014050C0A0",
+  "0x000000014050E180",
+  "0x0000000140510650",
+  "0x0000000140510710"
+ ],
+ "imports": {},
+ "source_sha256": "891ce9853da0a4bb596e57ac89f461ea4fe0b08975dba6541207ba36ac4fb494",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 23:16:11",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
