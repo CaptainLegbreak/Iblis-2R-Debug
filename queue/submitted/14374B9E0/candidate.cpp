@@ -1,0 +1,34 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_142B14CB0;
+struct Object_14374B9E0;
+struct Object_14374B9E0_1;
+struct Object_14374B9E0_1
+{
+    void* _unk0x00[4];
+};
+struct Object_14374B9E0
+{
+    void* _unk0x00[7];
+};
+
+void* sub_0000000142B13350(void*, unsigned char, int);   // 0x0000000142B13350
+void* sub_0000000142B133C0(void*, void*, void*);   // 0x0000000142B133C0
+int sub_0000000142B14CB0(Object_142B14CB0*);   // 0x0000000142B14CB0
+bool sub_000000014374DD30(void*);   // 0x000000014374DD30
+// iblis: differs its result is read at the size this caller uses
+void sub_000000014374DE80(void*, void*);   // 0x000000014374DE80
+void sub_000000014374DEE0(void*, void*, void*);   // 0x000000014374DEE0
+
+// 0x000000014374B9E0
+int sub_000000014374B9E0(void* pArg1, void* pArg2, void* pArg3, int nArg4)
+{
+    Object_14374B9E0 tLocal1;
+    sub_0000000142B13350(&tLocal1, sub_000000014374DD30(pArg3), 5);
+    sub_000000014374DE80(&tLocal1, pArg3);
+    void* pLocal2 = (void*)(long long)nArg4;
+    Object_14374B9E0_1 tLocal3;
+    sub_0000000142B133C0(&tLocal3, pArg1, pArg2);
+    sub_000000014374DEE0(&tLocal1, pLocal2, &tLocal3);
+    return sub_0000000142B14CB0((Object_142B14CB0*)(&tLocal3));
+}
