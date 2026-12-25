@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140F38DF0",
+ "chat": "2d-8osc",
+ "contributor": "8osc",
+ "claimed": "2026-12-25 08:31:15Z",
+ "batch": "2d-8osc-20261225003115",
+ "size": 420,
+ "name": "ACT3Q3_Callback04_ItemPickedUp",
+ "file": "Source/D2Game/Quests/a3q3.cpp",
+ "via": "va"
+}
