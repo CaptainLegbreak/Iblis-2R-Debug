@@ -1,0 +1,34 @@
+syntax = "proto2";
+
+import "bgs/low/pb/client/global_extensions/method_options.proto";
+import "bgs/low/pb/client/global_extensions/service_options.proto";
+import "external/header.proto";
+
+package classic.protocol.v1.warden;
+
+option cc_generic_services = false;
+option optimize_for = CODE_SIZE;
+
+// 0xCAC7EF4C (3402100556)
+service Warden3 {
+  rpc Init(Empty) returns(Empty) {
+    option (bgs.protocol.method_options).id = 0x549EE06E; // 1419698286
+  }
+
+  rpc SendPacketToServer(PacketRequest) returns(Empty) {
+    option (bgs.protocol.method_options).id = 0xD025D23A; // 3492139578
+  }
+
+  rpc SendPacketToClient(PacketRequest) returns(Empty) {
+    option (bgs.protocol.method_options).id = 0xD3CA0B22; // 3553233698
+  }
+
+  option (bgs.protocol.service_options).descriptor_hash = 3402100556;
+  option (bgs.protocol.service_options).type = SERVICE_TYPE_RPC_DIRECT;
+  option (bgs.protocol.sdk_service_options).inbound = true;
+  option (bgs.protocol.sdk_service_options).outbound = true;
+}
+
+message PacketRequest {
+  repeated bytes payload = 1;
+}

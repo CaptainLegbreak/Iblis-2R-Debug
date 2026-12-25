@@ -1,0 +1,30 @@
+syntax = "proto2";
+
+package classic.protocol.local.v1.chat;
+
+import "bgs/low/pb/client/global_extensions/method_options.proto";
+import "bgs/low/pb/client/global_extensions/service_options.proto";
+import "external/header.proto";
+
+option cc_generic_services = false;
+option optimize_for = CODE_SIZE;
+
+// 0xBF0BF6BC
+service ChatService {
+  rpc ChannelMessage(ChatMessage) returns(Empty) {
+    option (bgs.protocol.method_options).id = 2814589052; // 0xA7C3387C
+  }
+
+  rpc WhisperMessage(ChatMessage) returns(Empty) {
+    option (bgs.protocol.method_options).id = 1142208637; // 0x4414B87D
+  }
+
+  option (bgs.protocol.service_options).descriptor_hash = 3205232316; // 0xBF0BF6BC
+  option (bgs.protocol.service_options).type = SERVICE_TYPE_RPC_DIRECT;
+  option (bgs.protocol.sdk_service_options).inbound = true;
+}
+
+message ChatMessage {
+  optional string sender = 1;
+  optional string message = 2;
+}

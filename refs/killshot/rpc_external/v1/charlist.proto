@@ -1,0 +1,42 @@
+syntax = "proto2";
+
+package classic.protocol.external.v1.charlist;
+
+import "bgs/low/pb/client/global_extensions/method_options.proto";
+import "bgs/low/pb/client/global_extensions/service_options.proto";
+import "external/header.proto";
+
+option cc_generic_services = false;
+option optimize_for = CODE_SIZE;
+
+// 0x99240FF0
+service CharListService {
+  rpc BatchUpdateCharacters(BatchUpdateCharactersRequest) returns(Empty) {
+    option (bgs.protocol.method_options).id = 3962122627; // 0xEC293183
+  }
+
+  rpc UpdateCharacter(UpdateCharacterRequest) returns(Empty) {
+    option (bgs.protocol.method_options).id = 939609014; // 0x38014BB6
+  }
+
+  option (bgs.protocol.service_options).descriptor_hash = 2569277424; // 0x99240FF0
+  option (bgs.protocol.service_options).type = SERVICE_TYPE_RPC_DIRECT;
+  option (bgs.protocol.sdk_service_options).inbound = true;
+}
+
+message BatchUpdateCharactersRequest {
+  repeated string field1 = 1;
+  repeated string field2 = 2;
+  repeated string field3 = 3;
+  repeated UpdateCharacterRequest field4 = 4;
+}
+
+message UpdateCharacterRequest {
+  optional uint64 field1 = 1;
+  optional uint64 field2 = 2;
+  optional uint64 field3 = 3;
+  optional uint64 field4 = 4;
+  optional string field5 = 5;
+  optional bytes field6 = 6;
+  optional string field7 = 7;
+}

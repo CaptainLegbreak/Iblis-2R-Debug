@@ -1,0 +1,36 @@
+syntax = "proto2";
+
+package classic.protocol.v1.stats;
+
+import "bgs/low/pb/client/global_extensions/method_options.proto";
+import "bgs/low/pb/client/global_extensions/service_options.proto";
+
+option cc_generic_services = false;
+option optimize_for = CODE_SIZE;
+
+service StatsService {
+    option (bgs.protocol.service_options).descriptor_hash = 0xD95A1F5D;
+    option (bgs.protocol.service_options).type = SERVICE_TYPE_RPC_DIRECT;
+
+    rpc GetAuroraProfileByToonRequestRPCRequest(GetAuroraProfileByToonRequest) returns (GetStatResponse) {
+        option (bgs.protocol.method_options).id = 0x6D989800;
+    }
+
+    rpc PushStatsToClient(PushStatRequest) returns (GetStatResponse) {
+        option (bgs.protocol.method_options).id = 0x1DA0FD8;
+    }
+}
+
+message GetAuroraProfileByToonRequest {
+    optional string toon_name = 1;
+    optional uint64 toon_id = 2;
+}
+
+message GetStatResponse {
+    optional string field1 = 1;
+}
+
+message PushStatRequest {
+    optional string key = 1;
+    optional string value = 2;
+}

@@ -1,0 +1,41 @@
+syntax = "proto2";
+
+package classic.protocol.v1.webapi;
+
+import "bgs/low/pb/client/global_extensions/method_options.proto";
+import "bgs/low/pb/client/global_extensions/service_options.proto";
+
+option cc_generic_services = false;
+option optimize_for = CODE_SIZE;
+
+// 0x6BC201FF
+service WebApiService {
+  rpc Get(WebApiRequest) returns(WebApiResponse) {
+    option (bgs.protocol.method_options).id = 1073245633; // 0x3FF86DC1
+  }
+
+  rpc Post(WebApiRequest) returns(WebApiResponse) {
+    option (bgs.protocol.method_options).id = 1033001267; // 0x3D925933
+  }
+
+  option (bgs.protocol.service_options).descriptor_hash = 1807876607; // 0x6BC201FF
+  option (bgs.protocol.service_options).type = SERVICE_TYPE_RPC_DIRECT;
+  option (bgs.protocol.sdk_service_options).inbound = true;
+}
+
+message WebApiRequest {
+  optional string url = 1;
+  repeated Attribute headers = 2;
+  repeated Attribute query_params = 3;
+  optional bytes body = 4;
+}
+
+message WebApiResponse {
+  repeated Attribute headers = 1;
+  optional bytes body = 2;
+}
+
+message Attribute {
+  optional string key = 1;
+  optional string value = 2;
+}

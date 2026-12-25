@@ -1,0 +1,136 @@
+syntax = "proto2";
+
+package classic.protocol.v1.game_proxy;
+
+import "bgs/low/pb/client/global_extensions/method_options.proto";
+import "bgs/low/pb/client/global_extensions/service_options.proto";
+import "external/header.proto";
+
+option cc_generic_services = false;
+option optimize_for = CODE_SIZE;
+
+// 0xA049193E
+//
+// Recovered from the client binary (d2r.exe, build 91923 debug, image base 0x140000000).
+//
+// Ground truth:
+//   * descriptor_hash 0xA049193E - written by the stub at 0x145662950, reached from the
+//     service constructor sub_1456418C0 via `add rax, 8; call sub_1401DE251`. Unlike every
+//     other service the hash lives at object offset +8, because GameProxy has a vtable at +0.
+//   * all seven method ids - each appears as `mov r8d, imm32` (bytes 41 B8) immediately
+//     before a request header is built from (serviceHash, methodId) and sent over the
+//     connection: sub_145642250 SendPacketToClient, sub_145642D00 SendPacketToHost,
+//     sub_145642E00 Timeout, sub_145642F00 ResendHeader, sub_145643000 NewClient,
+//     sub_145643100 DelClient, sub_145642350 DisconnectClient. The constructor's
+//     registration order is preserved below.
+//   * outbound - the header is built by sub_14537DAD0 as
+//     { 0, serviceId = hash, methodId = id, payload } and then sent, i.e. these are
+//     requests the client issues, not callbacks it receives.
+//
+// Inferred, not proven:
+//   The binary passes the payload opaquely (it reaches the header through a vtable), so the
+//   input type of SendPacketToClient / SendPacketToHost / Timeout / ResendHeader cannot be
+//   read off the call site. Packet is used for the two forwarding methods (it is the only
+//   message here that carries both a target client and data), Empty for Timeout and Header
+//   for ResendHeader. The three client-management methods use the dedicated request
+//   messages that already exist in this package.
+service GameProxyService {
+  rpc SendPacketToClient(Packet) returns(Empty) {
+    option (bgs.protocol.method_options).id = 0x3DEFC60C; // 1039123980
+  }
+
+  rpc SendPacketToHost(Packet) returns(Empty) {
+    option (bgs.protocol.method_options).id = 0x3678A51F; // 913876255
+  }
+
+  rpc Timeout(Empty) returns(Empty) {
+    option (bgs.protocol.method_options).id = 0x518E5027; // 1368281127
+  }
+
+  rpc ResendHeader(Header) returns(Empty) {
+    option (bgs.protocol.method_options).id = 0x375C9452; // 928814162
+  }
+
+  rpc NewClient(NewClientRequest) returns(Empty) {
+    option (bgs.protocol.method_options).id = 0x44DB1E99; // 1155210905
+  }
+
+  rpc DelClient(DelClientRequest) returns(Empty) {
+    option (bgs.protocol.method_options).id = 0x31D92AAC; // 836315820
+  }
+
+  rpc DisconnectClient(DisconnectClientRequest) returns(Empty) {
+    option (bgs.protocol.method_options).id = 0xB58300C9; // 3045261513
+  }
+
+  option (bgs.protocol.service_options).descriptor_hash = 0xA049193E; // 2689145150
+  option (bgs.protocol.service_options).type = SERVICE_TYPE_RPC_DIRECT;
+  option (bgs.protocol.sdk_service_options).outbound = true;
+}
+
+message EchoPacket {
+  optional uint64 timestamp = 1;
+  optional uint32 sequence = 2;
+  optional uint32 ack_sequence = 3;
+  optional uint32 rtt = 4;
+  optional uint32 flags = 5;
+}
+
+message NatPacket {
+  optional uint64 source_address = 1;
+  optional uint64 dest_address = 2;
+  optional uint32 source_port = 3;
+  optional uint32 dest_port = 4;
+}
+
+message AddressInfo {
+  optional uint32 ip_part1 = 1;
+  optional uint32 ip_part2 = 2;
+  optional uint32 ip_part3 = 3;
+  optional uint32 ip_part4 = 4;
+  optional bool is_ipv6 = 5;
+  optional uint32 port = 6;
+  optional uint32 flags = 7;
+}
+
+enum PacketType {
+  PACKET_TYPE_UNKNOWN = 0;
+  PACKET_TYPE_1 = 1;
+  PACKET_TYPE_2 = 2;
+  PACKET_TYPE_3 = 3;
+  // 4 is skipped
+  PACKET_TYPE_5 = 5;
+  PACKET_TYPE_6 = 6;
+  PACKET_TYPE_7 = 7;
+  PACKET_TYPE_8 = 8;
+  PACKET_TYPE_9 = 9;
+}
+
+message UDPPacket {
+  optional PacketType packet_type = 1;
+  optional bytes payload = 2;
+  optional uint32 sequence = 3;
+  optional uint32 ack = 4;
+  optional uint64 timestamp = 5;
+  // Fields 6, 7, 8 are SKIPPED
+  optional uint64 session_id = 9;
+  optional AddressInfo field11 = 11;
+  optional PacketType field12 = 12;
+}
+
+message Packet {
+  optional string client_id = 1;
+  optional bytes data = 2;
+}
+
+message NewClientRequest {
+  optional string client_id = 1;
+}
+
+message DelClientRequest {
+  optional string client_id = 1;
+}
+
+message DisconnectClientRequest {
+  optional string client_id = 1;
+}

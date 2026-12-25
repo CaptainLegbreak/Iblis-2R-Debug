@@ -1,0 +1,136 @@
+syntax = "proto2";
+
+package classic.protocol.external.v1.character;
+
+import "bgs/low/pb/client/global_extensions/method_options.proto";
+import "bgs/low/pb/client/global_extensions/service_options.proto";
+
+option cc_generic_services = false;
+option optimize_for = CODE_SIZE;
+
+// 0x607FD196
+service CharacterService {
+	rpc CreateCharacter(CreateCharacterRequest) returns(CreateCharacterResponse) {
+		option (bgs.protocol.method_options).id = 70975157; // 0x43AFEB5
+	}
+
+	rpc DeleteCharacter(DeleteCharacterRequest) returns(DeleteCharacterResponse) {
+		option (bgs.protocol.method_options).id = 2715099288; // 0xA1D52098
+	}
+
+	rpc ConvertCharacter(ConvertCharacterRequest) returns(ConvertCharacterResponse) {
+		option (bgs.protocol.method_options).id = 2963790546; // 0xB0A7DAD2
+	}
+
+	rpc ReadCharacterList(ReadCharacterListRequest) returns(ReadCharacterListResponse) {
+		option (bgs.protocol.method_options).id = 1199708177; // 0x47821811
+	}
+
+	rpc UseCharacter(UseCharacterRequest) returns(UseCharacterResponse) {
+		option (bgs.protocol.method_options).id = 1785752262; // 0x6A706AC6
+	}
+
+	rpc SetCharacterName(SetCharacterNameRequest) returns(SetCharacterNameResponse) {
+		option (bgs.protocol.method_options).id = 2491847966; // 0x9486951E
+	}
+
+	rpc ListCharacterTemplates(ListCharacterTemplatesRequest) returns(ListCharacterTemplatesResponse) {
+		option (bgs.protocol.method_options).id = 0x7837A6D8; // 0x7837A6D8
+	}
+
+	rpc CreateCharactersFromTemplates(CreateCharactersFromTemplatesRequest) returns(CreateCharactersFromTemplatesResponse) {
+		option (bgs.protocol.method_options).id = 0x8824EB37; // 0x8824EB37
+	}
+
+	option (bgs.protocol.service_options).descriptor_hash = 1618989462; // 0x607FD196
+	option (bgs.protocol.service_options).type = SERVICE_TYPE_RPC_DIRECT;
+	option (bgs.protocol.sdk_service_options).outbound = true;
+}
+
+message CharacterSummary {
+  optional uint64 id = 1; // character id
+  optional string name = 2; // character name
+  optional string data = 3; // summary data
+}
+
+message CreateCharacterRequest {
+  required string name = 1;
+  required uint32 character_class = 2;
+  required uint32 flags = 3;
+  required uint32 game_version = 4;
+}
+
+message CreateCharacterResponse {
+  required uint64 id = 1;
+}
+
+message DeleteCharacterRequest {
+  required uint64 id = 1;
+  optional uint32 field_2 = 2;
+}
+
+message DeleteCharacterResponse {
+  required uint32 field_1 = 1; // result?
+}
+
+message ConvertCharacterRequest {
+  required uint64 id = 1;
+}
+
+message ConvertCharacterResponse {
+  // empty
+}
+
+message ReadCharacterListRequest {
+  optional uint64 id = 1;
+}
+
+message ReadCharacterListResponse {
+  optional uint32 max_characters = 1;
+  repeated CharacterSummary characters = 2;
+}
+
+message UseCharacterRequest {
+  optional uint64 id = 1;
+}
+
+message UseCharacterResponse {
+  // empty
+}
+
+message SetCharacterNameRequest {
+  required uint64 id = 1;
+  required string name = 2;
+}
+
+message SetCharacterNameResponse {
+  // empty
+}
+
+message ListCharacterTemplatesRequest {
+  // empty
+}
+
+message ListCharacterTemplatesResponse {
+  repeated CharacterTemplateSpec templates = 1;
+}
+
+message CharacterTemplateSpec {
+  optional string field_1 = 1;
+  optional string field_2 = 2;
+  repeated string field_3 = 3;
+  optional uint32 field_4 = 4;
+}
+
+message CharacterTemplateRequest {
+  optional string field_1 = 1;
+  optional string field_2 = 2;
+}
+
+message CreateCharactersFromTemplatesRequest {
+  repeated CharacterTemplateRequest templates = 1;
+}
+
+message CreateCharactersFromTemplatesResponse {
+  // empty
+}

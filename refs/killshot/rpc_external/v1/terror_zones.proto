@@ -1,0 +1,52 @@
+syntax = "proto2";
+
+package classic.protocol.external.v1.terror_zones;
+
+import "bgs/low/pb/client/global_extensions/method_options.proto";
+import "bgs/low/pb/client/global_extensions/service_options.proto";
+import "external/header.proto";
+
+option cc_generic_services = false;
+option optimize_for = CODE_SIZE;
+
+// 0xF6E3A91
+service TerrorZonesListener {
+	rpc TerrorZonesMessage(TerrorZonesMessageRequest) returns(Empty) { 
+		option (bgs.protocol.method_options).id = 1316421249; // 0x4E76FE81
+	}
+
+	option (bgs.protocol.service_options).descriptor_hash = 258882193; // 0xF6E3A91
+	option (bgs.protocol.service_options).type = SERVICE_TYPE_RPC_DIRECT;
+	option (bgs.protocol.sdk_service_options).inbound = true;
+}
+
+enum DesecratedWarningTier {
+  TierNone = 0;
+  //DesecratedWarningDeactivatingTier
+  //DesecratedWarningReactivatingTier
+}
+
+message TerrorZonesMessageRequest {
+  optional uint32 timeLeft = 1;
+  repeated uint32 zoneLevels = 2 [packed = true]; // current terrorized
+  repeated uint32 nextZoneLevels = 3 [packed = true]; // next terrorized
+  optional bool field4 = 4; // "break", false
+  optional uint32 warningTier = 5; // 0 to 3
+  optional TerrorZonesEnabledPerGameMode enabled_per_game_mode = 6;
+}
+
+message TerrorZonesEnabledPerGameMode {
+  optional TerrorZonesEnabledPerDifficulty expansion = 1;
+  optional TerrorZonesEnabledPerDifficulty rotw = 2;
+}
+
+message TerrorZonesEnabledPerDifficulty {
+  optional TerrorZonesEnabled normal    = 1;
+  optional TerrorZonesEnabled nightmare = 2;
+  optional TerrorZonesEnabled hell      = 3;
+}
+
+message TerrorZonesEnabled {
+  optional bool ladder_enabled = 1;
+  optional bool non_ladder_enabled = 2;
+}

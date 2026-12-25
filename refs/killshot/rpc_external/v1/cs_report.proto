@@ -1,0 +1,58 @@
+syntax = "proto2";
+
+package classic.protocol.external.v1.cs_report;
+
+import "bgs/low/pb/client/global_extensions/method_options.proto";
+import "bgs/low/pb/client/global_extensions/service_options.proto";
+import "external/header.proto";
+
+option cc_generic_services = false;
+option optimize_for = CODE_SIZE;
+
+// 0x91F9CD03
+service CsReport {
+  rpc ReportPlayer(ReportPlayerRequest) returns(Empty) {
+    option (bgs.protocol.method_options).id = 343893158; // 0x147F64A6
+  }
+
+  option (bgs.protocol.service_options).descriptor_hash = 2449067267; // 0x91F9CD03
+  option (bgs.protocol.service_options).type = SERVICE_TYPE_RPC_DIRECT;
+  option (bgs.protocol.sdk_service_options).inbound = true;
+}
+
+enum CsReportType {
+    //OffensiveCharacterName
+    //OffensiveTextChat
+    //Spam
+    //Cheating
+    //Botting
+    OffensiveGameName = 5;
+    OffensiveGameDescription = 6;
+    //Harassment
+    //OffensiveBattleTag
+    //GameplaySabotage
+    //ReportTypeBug???
+    Other = 10;
+}
+
+enum CsReportSource {
+    Source0 = 0;
+    Source1 = 1;
+    Source2 = 2;
+    Source3 = 3;
+    Source4 = 4;
+    Source5 = 5;
+    Voice = 6; // ?
+}
+
+//ReportPlayerRequest: offenderBnetAccountId: 0, offenderCharacterId: 0, reportType: 5, reportSource: 0, gameName: test, chatEpoch: 0, chatPosition: 0
+message ReportPlayerRequest {
+  optional uint32 offenderBnetAccountId = 1;
+  optional uint64 offenderCharacterId = 2;
+  optional CsReportType reportType = 3; // reportType enum (0-10) classic::protocol::external::v1::cs_report::ReportTypeOther
+  optional CsReportSource reportSource = 4; // reportSource enum (0-6) classic::protocol::external::v1::cs_report::ReportSourceVoice
+  optional string description = 5;
+  optional string gameName = 6;
+  optional uint64 chatEpoch = 7;
+  optional uint64 chatPosition = 8;
+}

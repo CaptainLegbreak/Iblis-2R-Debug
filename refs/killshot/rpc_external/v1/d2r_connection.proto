@@ -1,0 +1,174 @@
+syntax = "proto2";
+
+package classic.protocol.v1.d2r_connection;
+
+import "bgs/low/pb/client/global_extensions/method_options.proto";
+import "bgs/low/pb/client/global_extensions/service_options.proto";
+import "external/header.proto";
+import "external/v1/game_version.proto";
+
+option cc_generic_services = false;
+option optimize_for = CODE_SIZE;
+
+// 0xEEB6AB22
+service D2rServicesConnectionService {
+	rpc AuthSession(AuthSessionRequest) returns(AuthSessionResponse) { 
+		option (bgs.protocol.method_options).id = 3976367982; // 0xED028F6E
+	}
+
+	rpc SessionUpdate(SessionUpdateRequest) returns(Empty) { 
+		option (bgs.protocol.method_options).id = 1854032463; // 0x6E824A4F
+	}
+
+	rpc SessionDestroyed(SessionDestroyedRequest) returns(Empty) { 
+		option (bgs.protocol.method_options).id = 4033161367; // 0xF0652897
+	}
+
+	rpc CookieUpdate(CookieUpdateRequest) returns(Empty) { 
+		option (bgs.protocol.method_options).id = 1256621565; // 0x4AE685FD
+	}
+
+	rpc Ping(Empty) returns(Empty) { 
+		option (bgs.protocol.method_options).id = 4044521462; // 0xF1127FF6
+	}
+
+	rpc ServerPing(ServerPingRequest) returns(ServerPingResponse) { 
+		option (bgs.protocol.method_options).id = 105167333; // 0x644B9E5
+	}
+
+	rpc UpdateConsoleEntitlements(ConsoleEntitlementRequest) returns(ConsoleEntitlementResponse) { 
+		option (bgs.protocol.method_options).id = 0xA2F2C246; // 0xA2F2C246
+	}
+
+	option (bgs.protocol.service_options).descriptor_hash = 4004948770; // 0xEEB6AB22
+	option (bgs.protocol.service_options).type = SERVICE_TYPE_RPC_DIRECT;
+	option (bgs.protocol.sdk_service_options).outbound = true;
+}
+
+message AuroraAccountInfo {
+  optional uint64 account_high = 1;
+  optional uint64 account_low = 2;
+  optional uint64 game_account_high = 3;
+  optional uint64 game_account_low = 4;
+}
+
+message ClientPing {
+  optional uint32 unknown1 = 1;
+}
+
+message SessionInfo {
+  optional bytes web_credentials = 1;
+  optional uint32 unknown2 = 2; // 0
+  optional uint32 unknown3 = 3; // 0
+  optional uint32 platform = 4;
+  optional string unknown5 = 5;
+  optional AuroraAccountInfo aurora_account = 6;
+  optional int32 unknown7 = 7; // signed?
+  optional int32 unknown8 = 8; // signed?
+}
+
+message UnackedConsumable {
+  optional int32 field1 = 1;
+  optional string field2 = 2;
+}
+
+message FlagInfo {
+  optional string name = 1;
+  optional uint64 expire_time = 2; // 0 - permanent
+}
+
+message AuthSessionRequest {
+  optional bytes session_key = 1;
+  optional SessionInfo session_info = 2;
+  optional uint32 program = 3;
+  optional string version = 4;
+  optional string session_token = 5;
+  optional uint32 unknown6 = 6; // 0x30100 (196864)
+  optional uint32 platform = 7;
+  optional bool unknown8 = 8;
+  repeated bytes unknown9 = 9;
+  optional bytes unknown10 = 10;
+  optional string unknown11 = 11;
+  optional string unknown12 = 12;
+  optional string unknown13 = 13;
+}
+
+message AuthSessionResponse {
+  repeated string entitlements = 1; // ["hd", "beta", "rotw-dlc"]
+  //optional uint32 unknown2 = 2;
+  optional string unknown3 = 3;
+  optional uint32 account_id = 4;
+  optional uint64 unknown5 = 5;
+  optional uint64 session_expire_time = 6; // current unix time + 30 days
+  optional OnlineStats online_stats = 7;
+  optional uint32 program = 8; // OSI
+  optional string account_country = 9; // "USA"
+  optional uint32 account_age_at_least = 10; // 0
+  optional uint32 account_under_review = 11; // 0
+  repeated UnackedConsumable unacked_consumable = 12;
+  repeated FlagInfo flag_info = 13;
+  optional string field14 = 14;
+  optional uint32 field15 = 15;
+}
+
+message CookieUpdateRequest {
+  repeated OfflineCookie cookie = 1;
+}
+
+message LoginRequest {
+  repeated bytes unknown1 = 1;
+  optional uint32 program = 2;
+  optional string version = 3;
+  optional uint32 platform = 4;
+}
+
+message LoginResponse {
+  optional string hostname = 1;
+  optional string token = 2;
+  optional bool unknown3 = 3;
+  optional classic.protocol.v1.game_version.GameUpdateRequest update_request = 4;
+}
+
+message OfflineCookie {
+  optional string proto_name = 1;
+  optional bytes proto_payload = 2;
+  optional bytes signature = 3;
+  optional uint32 program = 4;
+}
+
+message OfflineCookies {
+  repeated OfflineCookie cookies = 5;
+}
+
+message OnlineStats {
+  optional uint32 unknown1 = 1;
+  optional uint32 unknown2 = 2;
+  optional uint64 unknown3 = 3;
+}
+
+message ServerPingRequest {
+  optional uint32 unknown1 = 1;
+}
+
+message ServerPingResponse {
+  optional uint32 unknown1 = 1;
+}
+
+message SessionDestroyedRequest {
+  optional uint32 unknown1 = 1;
+}
+
+message SessionUpdateRequest {
+  optional bytes session_key = 1;
+  optional AuthSessionResponse session = 2;
+}
+
+message ConsoleEntitlementRequest {
+  repeated string field1 = 1;
+  optional string field2 = 2;
+  optional string field3 = 3;
+}
+
+message ConsoleEntitlementResponse {
+  repeated string field1 = 1;
+}

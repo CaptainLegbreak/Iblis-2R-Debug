@@ -1,0 +1,28 @@
+syntax = "proto2";
+
+package classic.protocol.v1.igr;
+
+import "bgs/low/pb/client/global_extensions/method_options.proto";
+import "bgs/low/pb/client/global_extensions/service_options.proto";
+
+option cc_generic_services = false;
+option optimize_for = CODE_SIZE;
+
+service IGRService {
+    rpc CreateAuroraAccount(CreateAuroraAccountRequest) returns (CreateAuroraAccountResponse) {
+        option (bgs.protocol.method_options).id = 0xFDBFCB50;
+    }
+
+    option (bgs.protocol.service_options).descriptor_hash = 0xC1641EC3;
+    option (bgs.protocol.service_options).type = SERVICE_TYPE_RPC_DIRECT;
+}
+
+message CreateAuroraAccountRequest {
+    optional string username = 1;
+    optional string password = 2;
+    optional string email = 3;
+}
+
+message CreateAuroraAccountResponse {
+    optional string account_id = 1;
+}

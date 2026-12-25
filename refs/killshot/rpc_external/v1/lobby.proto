@@ -1,0 +1,189 @@
+syntax = "proto2";
+
+package classic.protocol.v1.lobby;
+
+import "bgs/low/pb/client/global_extensions/method_options.proto";
+import "bgs/low/pb/client/global_extensions/service_options.proto";
+import "external/header.proto";
+
+option cc_generic_services = false;
+option optimize_for = CODE_SIZE;
+
+service LobbyService {
+  rpc CreateLobby(Empty) returns (Empty) {
+  option (bgs.protocol.method_options).id = 0x346DA52D;
+  }
+
+  rpc AcceptLobbyInvite(GenericRequest) returns (GenericRequest) {
+  option (bgs.protocol.method_options).id = 0x6FFBF1D4;
+  }
+
+  rpc RejectLobbyInvite(RejectInviteRequest) returns (GenericRequest) {
+    option (bgs.protocol.method_options).id = 0x1CB63A81;
+  }
+
+  rpc DisbandLobby(GenericRequest) returns (GenericRequest) {
+    option (bgs.protocol.method_options).id = 0xB45831A2;
+  }
+
+  rpc LeaveLobby(GenericRequest) returns (GenericRequest) {
+    option (bgs.protocol.method_options).id = 0xE5B584B2;
+  }
+
+  rpc KickFromLobby(KickFromLobbyRequest) returns (GenericRequest) {
+    option (bgs.protocol.method_options).id = 0x7203F2BB;
+  }
+
+  rpc PromoteToLeader(PromoteToLeaderRequest) returns (GenericRequest) {
+    option (bgs.protocol.method_options).id = 0x72C4D55F;
+  }
+
+  rpc InviteToLobby(InviteRequest) returns (InviteResponse) {
+    option (bgs.protocol.method_options).id = 0x2E8B08B7;
+  }
+
+  rpc NewInvite(NewInviteRequest) returns (GenericRequest) {
+    option (bgs.protocol.method_options).id = 0xB94690DE;
+  }
+
+  rpc LobbyUpdate(LobbyInfo) returns (GenericRequest) {
+    option (bgs.protocol.method_options).id = 0x31762F8;
+  }
+
+  rpc LobbyDisbanded(GenericRequest) returns (GenericRequest) {
+    option (bgs.protocol.method_options).id = 0x988DEF8B;
+  }
+
+  rpc LobbyKicked(GenericRequest) returns (GenericRequest) {
+    option (bgs.protocol.method_options).id = 0x5F1C4880;
+  }
+
+  rpc PromotedToLeader(PromotedToLeaderRequest) returns (GenericRequest) {
+    option (bgs.protocol.method_options).id = 0x4D46943F;
+  }
+
+  rpc SetLobbyMeta(SetLobbyMetaRequest) returns (GenericRequest) {
+    option (bgs.protocol.method_options).id = 0xC4EBDAB0;
+  }
+
+  rpc SetSelfMeta(SetSelfMetaRequest) returns (GenericRequest) {
+    option (bgs.protocol.method_options).id = 0x1E0592E;
+  }
+
+  rpc SendChatMessage(SendChatMessageRequest) returns (GenericRequest) {
+    option (bgs.protocol.method_options).id = 0x9733C0C;
+  }
+
+  rpc ChatMessageRecv(ChatMessageRecvRequest) returns (GenericRequest) {
+    option (bgs.protocol.method_options).id = 0x9AC3F052;
+  }
+
+  option (bgs.protocol.service_options).descriptor_hash = 0x7AF1AFBF;
+  option (bgs.protocol.service_options).type = SERVICE_TYPE_RPC_DIRECT;
+  //option (bgs.protocol.sdk_service_options).inbound = true;
+  //option (bgs.protocol.sdk_service_options).outbound = true;
+}
+
+message LobbyInfo {
+  optional uint64 lobby_id = 1;
+  repeated LobbyMember members = 2;
+  repeated LobbyAttribute attributes = 3;
+  optional bool is_public = 4;
+  optional uint32 max_members = 5;
+}
+
+message LobbyMember {
+  optional uint64 member_id = 1;
+  optional string display_name = 2;
+  optional uint64 account_id = 3;
+  repeated LobbyAttribute attributes = 4;
+  optional bool is_leader = 5;
+  optional string avatar_url = 6;
+  optional uint32 status = 7;
+  optional bool is_ready = 8;
+  optional uint32 team = 9;
+  optional string platform = 10;
+}
+
+message LobbyAttribute {
+  optional string key = 1;
+  optional string value = 2;
+}
+
+message ToonInfo {
+  optional string toon_name = 1;
+  optional uint64 toon_id = 2;
+}
+
+message CreateRequest {
+  repeated LobbyAttribute attributes = 1;
+  optional uint32 max_members = 2;
+}
+
+message CreateResponse {
+  optional uint64 lobby_id = 1;
+}
+
+message GenericRequest {
+  optional uint64 lobby_id = 1;
+}
+
+message InviteRequest {
+  optional uint64 lobby_id = 1;
+  optional uint32 invite_type = 2;
+  optional string target_name = 3;
+  optional ToonInfo target_toon = 4;
+}
+
+message InviteResponse {
+  optional bool accepted = 1;
+  optional string reason = 2;
+  optional uint64 lobby_id = 3;
+}
+
+message NewInviteRequest {
+  optional uint64 inviter_id = 1;
+  optional LobbyInfo lobby_info = 2;
+  optional uint32 invite_type = 3;
+}
+
+message RejectInviteRequest {
+  optional uint64 invite_id = 1;
+  optional string reason = 2;
+}
+
+message KickFromLobbyRequest {
+  optional uint64 lobby_id = 1;
+  optional uint64 target_member_id = 2;
+}
+
+message PromoteToLeaderRequest {
+  optional uint64 lobby_id = 1;
+  optional uint64 target_member_id = 2;
+}
+
+message PromotedToLeaderRequest {
+  optional uint64 lobby_id = 1;
+  optional uint64 new_leader_id = 2;
+}
+
+message SetLobbyMetaRequest {
+  optional uint64 lobby_id = 1;
+  repeated LobbyAttribute attributes = 2;
+}
+
+message SetSelfMetaRequest {
+  optional uint64 lobby_id = 1;
+  repeated LobbyAttribute attributes = 2;
+}
+
+message SendChatMessageRequest {
+  optional uint64 lobby_id = 1;
+  optional string message = 2;
+}
+
+message ChatMessageRecvRequest {
+  optional uint64 sender_id = 1;
+  optional uint64 lobby_id = 2;
+  optional string message = 3;
+}

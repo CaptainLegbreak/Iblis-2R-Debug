@@ -1,0 +1,28 @@
+syntax = "proto2";
+
+package classic.protocol.external.v1.gem_ticket;
+
+import "bgs/low/pb/client/global_extensions/method_options.proto";
+import "bgs/low/pb/client/global_extensions/service_options.proto";
+
+option cc_generic_services = false;
+option optimize_for = CODE_SIZE;
+
+service GemTicketService {
+  rpc ReqGemTicket(GemTicketRequest) returns (GemTicketResponse) {
+    option (bgs.protocol.method_options).id = 0x15932748;
+  }
+
+  option (bgs.protocol.service_options).descriptor_hash = 0x5B933099;
+  option (bgs.protocol.service_options).type = SERVICE_TYPE_RPC_DIRECT;
+  //option (bgs.protocol.sdk_service_options).inbound = true;
+  //option (bgs.protocol.sdk_service_options).outbound = true;
+}
+
+message GemTicketRequest {
+  // empty
+}
+
+message GemTicketResponse {
+  optional string message = 1;
+}

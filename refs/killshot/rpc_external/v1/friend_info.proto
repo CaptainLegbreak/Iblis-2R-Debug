@@ -1,0 +1,36 @@
+syntax = "proto2";
+
+package classic.protocol.external.v1.friend_info;
+
+import "bgs/low/pb/client/global_extensions/method_options.proto";
+import "bgs/low/pb/client/global_extensions/service_options.proto";
+
+option cc_generic_services = false;
+option optimize_for = CODE_SIZE;
+
+service FriendInfoService {
+    rpc ReqFriendInfo(FriendInfoRequest) returns (FriendInfoResponse) {
+        option (bgs.protocol.method_options).id = 0x824D9B35;
+    }
+
+    option (bgs.protocol.service_options).descriptor_hash = 0x2755481F;
+    option (bgs.protocol.service_options).type = SERVICE_TYPE_RPC_DIRECT;
+}
+
+message FriendInfoRequest {
+    optional uint64 friend_id = 1;
+}
+
+message FriendInfoResponse {
+    optional uint64 friend_id = 1;
+    optional string battle_tag = 2;
+    optional string character_name = 3;
+    optional uint32 level = 4;
+    optional uint32 class_id = 5;
+    optional bool is_online = 6;
+    optional uint32 game_id = 7;
+    optional bool is_in_game = 8;
+    optional uint32 is_hardcore = 9;
+    optional bool is_ladder = 10;
+    optional string game_name = 11;
+}

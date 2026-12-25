@@ -1,0 +1,235 @@
+syntax = "proto2";
+
+package classic.protocol.external.v1.game_management;
+
+import "bgs/low/pb/client/global_extensions/method_options.proto";
+import "bgs/low/pb/client/global_extensions/service_options.proto";
+import "external/header.proto";
+
+option cc_generic_services = false;
+option optimize_for = CODE_SIZE;
+
+// 0x110F2741
+service GameManagementService {
+	rpc GameCreate(GameCreateRequest) returns(GameCreateResponse) {
+		option (bgs.protocol.method_options).id = 2467281817; // 0x930FBB99
+	}
+
+	rpc GameJoin(GameJoinRequest) returns(GameJoinResponse) {
+		option (bgs.protocol.method_options).id = 2781616465; // 0xA5CC1951
+	}
+
+	rpc GameList(GameListRequest) returns(GameListResponse) {
+		option (bgs.protocol.method_options).id = 2783616877; // 0xA5EA9F6D
+	}
+
+	rpc GameDetail(GameDetailRequest) returns(GameDetailResponse) {
+		option (bgs.protocol.method_options).id = 3050115924; // 0xB5CD1354
+	}
+
+	rpc GameCreateQueueTime(GameCreateQueueTimeRequest) returns(GameCreateQueueTimeResponse) {
+		option (bgs.protocol.method_options).id = 1596840709; // 0x5F2DDB05
+	}
+
+	rpc GameMatchmake(GameMatchmakeRequest) returns(GameMatchmakeResponse) {
+		option (bgs.protocol.method_options).id = 2785399268; // 0xA605D1E4
+	}
+
+	rpc GameGetSitePingList(Empty) returns(GameSitePingListResponse) {
+		option (bgs.protocol.method_options).id = 3144534692; // 0xBB6DCAA4
+	}
+
+	option (bgs.protocol.service_options).descriptor_hash = 286205761; // 0x110F2741
+	option (bgs.protocol.service_options).type = SERVICE_TYPE_RPC_DIRECT;
+	option (bgs.protocol.sdk_service_options).outbound = true;
+}
+
+enum CharacterClass {
+  CHARACTER_CLASS_AMAZON = 0;
+  CHARACTER_CLASS_SORCERESS = 1;
+  CHARACTER_CLASS_NECROMANCER = 2;
+  CHARACTER_CLASS_PALADIN = 3;
+  CHARACTER_CLASS_BARBARIAN = 4;
+  CHARACTER_CLASS_DRUID = 5;
+  CHARACTER_CLASS_ASSASSIN = 6;
+  CHARACTER_CLASS_WARLOCK = 7;
+}
+
+enum GameFlags {
+  GAME_FLAGS_NONE = 0;
+  GAME_FLAGS_SAVE = 0x4;
+  GAME_FLAGS_HARDCORE = 0x800;
+  GAME_FLAGS_DIFFICULTY_NIGHTMARE = 0x1000;
+  GAME_FLAGS_DIFFICULTY_HELL = 0x2000;
+  GAME_FLAGS_PRIVATE = 0x20000; // this flag should not be set or uCreatorBnetAccId/uBnetAccId must be equal in create/join packets to be able to join game
+  GAME_FLAGS_EXPANSION_DEPRECATED = 0x100000;
+  GAME_FLAGS_LADDER = 0x200000;
+  GAME_FLAGS_ITEM_SPACING = 0x400000;
+  GAME_FLAGS_ENABLE_RESPEC = 0x800000; // this flag can only be used together with "-enablerespec" command line switch
+  GAME_FLAGS_FORCED_DIFFICULTY_SCALING = 0x40000000; // custom flag used to force difficulty scaling to 8 players
+}
+
+enum Difficulty {
+  DIFFICULTY_NORMAL = 0;
+  DIFFICULTY_NIGHTMARE = 1;
+  DIFFICULTY_HELL = 2;
+}
+
+message GameAttribute {
+  optional string key = 1;
+  optional string value = 2;
+}
+
+message GameCreateRequest {
+  optional uint64 character_id = 1; // deprecated in 2.8.0
+  optional string name = 2;
+  optional string password = 3;
+  repeated GameAttribute game_attributes = 4; // deprecated
+  optional int32 unknown5 = 5; // deprecated
+  optional string unknown6 = 6;
+  repeated GameSiteLatency latencies = 7;
+  optional uint32 character_level = 8; // deprecated
+  optional uint32 max_level_difference = 9;
+  optional uint32 max_player_count = 10;
+  optional uint32 flags = 11;
+  optional string description = 12;
+  optional string unknown13 = 13;
+  optional bool terror_zones_enabled = 14;
+  optional uint32 game_version = 15;
+}
+
+message GameCreateResponse {
+  optional uint32 game_id = 1;
+  optional uint32 max_players = 2; // cooldown_seconds, SecondsPerHit?
+  optional string field3 = 3;
+}
+
+message GameJoinRequest {
+  optional uint64 character_id = 1;
+  optional string name = 2;
+  optional string password = 3;
+  optional string site = 4;
+  optional uint32 character_level = 5;
+  optional bool is_hardcore = 6; // may be is_ladder
+  optional bool is_ladder = 7; // may be is_hardcore
+  optional uint32 game_version = 8;
+  optional uint32 game_difficulty = 9;
+}
+
+message GameJoinResponse {
+  optional string address = 1;
+  optional uint32 port = 2; // game server port, ignored in release builds, client always use port 443
+  optional bytes token = 3;
+  optional uint32 game_id = 4;
+  optional string server_build = 5; // 1.7.0
+  optional bool use_tls = 6; // tells client to use TLS encryption when connecting to game server, ignored in release builds, client always use TLS
+  optional uint32 flags = 7;
+  optional uint32 character_level = 8; // level_range_center
+  optional uint32 max_level_difference = 9;
+  optional string site = 10;
+  optional bool has_igr_bonuses = 11;
+  optional uint32 max_players = 12; // cooldown_seconds, SecondsPerHit?
+  optional uint64 game_account_id = 13; // creator?
+  optional uint64 field14 = 14; // 0
+}
+
+message GameListInfo {
+  optional uint32 game_id = 1; // GameId
+  optional uint32 num_players = 2; // NumPlayers
+  optional uint32 max_players = 3; // MaxPlayers
+  optional uint32 flags = 4; // Flags
+  optional string creator = 5; // Creator
+  optional string name = 6; // Name
+  optional string description = 7; // Description
+  optional string site = 8;
+  optional uint32 unknown9 = 9; // difficulty
+  optional uint64 unknown10 = 10; // creator_character_id
+  optional uint32 platform = 11;
+  optional uint64 unknown12 = 12;
+  optional bool terror_zones_enabled = 13;
+}
+
+message GameListRequest {
+  optional uint64 character_id = 1;
+  optional uint32 unknown2 = 2;
+  optional string search_text = 3;
+  optional uint32 char_flags = 4;
+  optional uint32 level = 5;
+  optional string site = 6;
+  optional uint32 difficulty = 7; // maps to enum Difficulty
+  optional uint32 unknown8 = 8;
+  repeated GameSiteLatency latencies = 9;
+  repeated uint32 unknown10 = 10 [packed = true]; // extra_difficulties
+  optional bool terror_zones_enabled = 11;
+  optional uint32 game_version = 12;
+}
+
+message GameListResponse {
+  repeated GameListInfo games = 3;
+}
+
+message GameDetailPlayer {
+  optional string name = 1;
+  optional uint32 character_class = 2;
+  optional uint32 level = 3;
+  optional uint64 character_id = 4;
+  optional uint32 bnet_id = 5;
+  optional uint64 unknown6 = 6;
+}
+
+message GameDetailRequest {
+  optional string game_name = 1;
+}
+
+message GameDetailResponse {
+  optional string name = 1; // Name
+  optional string description = 2; // Description
+  optional uint32 flags = 3; // Flags
+  optional uint32 elapsed_time_seconds = 4; // UpTime
+  optional string creator = 5; // Creator
+  optional uint32 creator_level = 6; // CreatorLevel
+  optional uint32 max_level_difference = 7; // LevelDiff
+  optional uint32 max_player_count = 8; // MaxPlayers
+  repeated GameDetailPlayer players = 9; // CurrentPlayers
+}
+
+message GameCreateQueueTimeRequest {
+  // empty
+}
+
+message GameCreateQueueTimeResponse {
+  optional uint32 queue_time = 1;
+}
+
+message GameMatchmakeRequest {
+  optional uint64 character_id = 1;
+  optional uint32 game_type = 2;
+  optional uint32 map_id = 3;
+  optional uint32 slot_type = 4;
+  optional string password = 5; // site
+  optional uint32 max_players = 6;
+  optional uint32 min_level = 7;
+  optional uint32 max_level = 8;
+  optional uint32 flags = 9;
+  repeated GameSiteLatency ping_data = 10;
+  optional uint32 field11 = 11; // game_version?
+}
+
+message GameMatchmakeResponse {
+  optional GameListInfo game_info = 1;
+}
+
+message PingTargetRecord {
+  optional string address = 1;
+  optional string site = 2;
+}
+
+message GameSiteLatency {
+  optional string site = 1;
+  optional uint32 latency = 2;
+}
+
+message GameSitePingListResponse {
+  repeated PingTargetRecord targets = 1;
+  repeated string sites = 2;
+}

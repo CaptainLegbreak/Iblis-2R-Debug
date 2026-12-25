@@ -1,0 +1,55 @@
+syntax = "proto2";
+
+package classic.protocol.v1.network;
+
+import "bgs/low/pb/client/global_extensions/method_options.proto";
+import "bgs/low/pb/client/global_extensions/service_options.proto";
+import "external/header.proto";
+
+option cc_generic_services = false;
+option optimize_for = CODE_SIZE;
+
+// 0x44432E9B
+service NetworkService {
+	rpc GetEchoServerList(Empty) returns(EchoServerListResponse) { 
+		option (bgs.protocol.method_options).id = 2101855519; // 0x7D47C51F
+	}
+
+	rpc SendUDPTest(SendUDPRequest) returns(SendUDPResponse) { 
+		option (bgs.protocol.method_options).id = 3771312268; // 0xE0C9A88C
+	}
+
+	option (bgs.protocol.service_options).descriptor_hash = 1145253531; // 0x44432E9B
+	option (bgs.protocol.service_options).type = SERVICE_TYPE_RPC_DIRECT;
+	option (bgs.protocol.sdk_service_options).outbound = true;
+}
+
+message EchoServerInfo{
+    optional string host = 1;
+    optional string port = 2;
+}
+
+message EchoServerListResponse{
+    optional string region = 1;
+    repeated EchoServerInfo servers = 2;
+}
+
+message UDPTestRequest {
+    optional uint32 sequence_id = 1;
+    optional uint32 payload_size = 2;
+    optional uint32 timeout_ms = 3;
+}
+
+message UDPTestResponse {
+    optional string host = 1;
+    optional string port = 2;
+}
+
+message SendUDPRequest {
+    optional string host = 1;
+    optional bytes payload = 2;
+}
+
+message SendUDPResponse {
+    optional string result = 1;
+}

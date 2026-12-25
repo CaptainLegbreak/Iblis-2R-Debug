@@ -1,0 +1,47 @@
+syntax = "proto2";
+
+package classic.protocol.external.v1.diablo_clone;
+
+import "bgs/low/pb/client/global_extensions/method_options.proto";
+import "bgs/low/pb/client/global_extensions/service_options.proto";
+import "external/header.proto";
+
+option cc_generic_services = false;
+option optimize_for = CODE_SIZE;
+
+// 0xC796E5D6
+service DiabloCloneExternalListener {
+	rpc DiabloCloneMessageTier(DiabloCloneMessageTierRequest) returns(Empty) { 
+		option (bgs.protocol.method_options).id = 3536264121; // 0xD2C71BB9
+	}
+
+	option (bgs.protocol.service_options).descriptor_hash = 3348555222; // 0xC796E5D6
+	option (bgs.protocol.service_options).type = SERVICE_TYPE_RPC_DIRECT;
+	option (bgs.protocol.sdk_service_options).inbound = true;
+}
+
+enum DiabloCloneFlags {
+  None = 0;
+  Hardcore = 1;
+  Ladder = 2;
+  Expansion = 4;
+  Garden = 8;
+}
+
+enum ProgressionStatus {
+  TerrorGazesUponSanctuary = 0;
+  TerrorApproachesSanctuary = 1;
+  TerrorBeginsToFormWithinSanctuary = 2;
+  TerrorSpreadsAcrossSanctuary = 3;
+  TerrorIsAboutToBeUnleashedUponSanctuary = 4;
+  DiabloHasInvadedSanctuary = 5;
+}
+
+message DiabloCloneMessageTier {
+  optional uint32 game_type = 1; // maps to enum GameType
+  optional uint32 progression = 2; // maps to enum ProgressionStatus
+}
+
+message DiabloCloneMessageTierRequest {
+  repeated DiabloCloneMessageTier tiers = 1;
+}

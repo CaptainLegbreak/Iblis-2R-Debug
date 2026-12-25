@@ -86,3 +86,9 @@ Add to this file when something new explains more than one function. One lesson,
 - `x_.Get(i)` stores the object before the arguments, 7 bytes longer than C++14's code: the unit is C++17.
 - `RepeatedPtrField<T>::Clear+0xF: Clear is marked ...` (or `MergeFrom`) wants the address of `RepeatedPtrField<T>::Clear` itself, as an explicit specialization declared before the
   message's header (0x144BA0EE0). It is not a wrong address on the message's own `Clear`.
+
+## Names and layouts to use
+
+- `refs/structs/members.csv`: names, types and offsets of the unit, item, monster, missile, object and player data, `D2Game` and what hangs off it, with
+  the accessor that confirms each. Before writing `void*` or `n5C`, look the offset up there.
+- `refs/killshot/field_names.csv`: the realm messages' field names (`Source/Proto/rpc_external` has `field7` where the program carries no name).

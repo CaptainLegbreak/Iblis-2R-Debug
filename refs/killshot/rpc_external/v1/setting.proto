@@ -1,0 +1,35 @@
+syntax = "proto2";
+
+package classic.protocol.v1.setting;
+
+import "bgs/low/pb/client/global_extensions/method_options.proto";
+import "bgs/low/pb/client/global_extensions/service_options.proto";
+import "external/header.proto";
+
+option cc_generic_services = false;
+option optimize_for = CODE_SIZE;
+
+// 0x6781876B
+service SettingService {
+  rpc PushSetting(PushSettingRequest) returns(Empty) {
+    option (bgs.protocol.method_options).id = 3459573279; // 0xCE34E61F
+  }
+
+  rpc ApplySetting(ApplySettingRequest) returns(Empty) {
+    option (bgs.protocol.method_options).id = 2040330173; // 0x799CF7BD
+  }
+
+  option (bgs.protocol.service_options).descriptor_hash = 1736542059; // 0x6781876B
+  option (bgs.protocol.service_options).type = SERVICE_TYPE_RPC_DIRECT;
+  option (bgs.protocol.sdk_service_options).inbound = true;
+}
+
+message PushSettingRequest {
+  optional string name = 1;
+  optional string value = 2;
+}
+
+message ApplySettingRequest {
+  optional string name = 1;
+  optional string value = 2;
+}
