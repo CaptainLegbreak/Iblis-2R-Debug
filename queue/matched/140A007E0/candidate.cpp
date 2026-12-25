@@ -21,10 +21,10 @@ void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 // iblis: differs its verified types are not declared in this unit
 void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UNITS_SetFlag(UNIT*, int, int);   // 0x00000001409F3AA0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 
 // 0x0000000140A007E0
 void sub_0000000140A007E0(D2UnitStrc* hUnit, int nArg2, int nArg3)
@@ -42,7 +42,7 @@ void sub_0000000140A007E0(D2UnitStrc* hUnit, int nArg2, int nArg3)
         D2StatListStrc* pLocal2 = STATLIST_GetStatListFromUnitAndState(hUnit, 98);
         if (!pLocal2)
         {
-            int nLocal3 = UNITS_GetUnitId((UNIT*)hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0x1127);
+            int nLocal3 = UnitGetIdEx((UNIT*)hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0x1127);
             int nLocal4 = UnitGetType((UNIT*)hUnit);
             pLocal2 = (D2StatListStrc*)sub_0000000140914660(0, 0, nLocal4, nLocal3);
             if (!pLocal2)
@@ -50,7 +50,7 @@ void sub_0000000140A007E0(D2UnitStrc* hUnit, int nArg2, int nArg3)
             sub_0000000140914A40((Object_140914A40*)pLocal2, 98);
             sub_0000000140911120(hUnit, pLocal2, 1);
         }
-        unsigned char nLocal5 = UNITS_GetDataSet((UNIT const*)hUnit);
+        unsigned char nLocal5 = UnitGetGameVersion((UNIT const*)hUnit);
         StatListSetStat(nLocal5, pLocal2, 353, nArg2, 0);
         StatListSetStat(nLocal5, pLocal2, 354, nArg3, 0);
     }

@@ -13,7 +13,7 @@ struct Object_1409F8DC0
 extern Object_1409F8DC0 g_000000014999BBB0[];   // 0x000000014999BBB0
 extern unsigned int g_000000014999BBFC;   // 0x000000014999BBFC
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 
 // 0x00000001409F8DC0
 int sub_00000001409F8DC0(UNIT* hUnit, unsigned char nArg2, int nArg3)
@@ -45,7 +45,7 @@ int sub_00000001409F8DC0(UNIT* hUnit, unsigned char nArg2, int nArg3)
             nLocal1 = 9;
             break;
         default:
-            nLocal3 = UNITS_GetUnitClassId(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0xAAC);
+            nLocal3 = UnitGetClassEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0xAAC);
             nLocal4 = 0;
             for (; nLocal4 < g_000000014999BBFC; ++nLocal4)
             {

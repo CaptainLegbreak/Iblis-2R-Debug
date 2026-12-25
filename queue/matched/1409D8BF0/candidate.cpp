@@ -15,7 +15,7 @@ void sub_00000001409164B0(void*, int);   // 0x00000001409164B0
 void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
 void sub_00000001409DF2C0(unsigned char, void*, int, void*);   // 0x00000001409DF2C0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 
 // 0x00000001409D8BF0
 unsigned char sub_00000001409D8BF0(UNIT* pArg1, int nArg2)
@@ -25,7 +25,7 @@ unsigned char sub_00000001409D8BF0(UNIT* pArg1, int nArg2)
     D2StatListStrc* pLocal1 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 121);
     if (!pLocal1)
     {
-        int nLocal2 = UNITS_GetUnitId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x833);
+        int nLocal2 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x833);
         int nLocal3 = UnitGetType(pArg1);
         pLocal1 = (D2StatListStrc*)sub_0000000140914660(2, nArg2, nLocal3, nLocal2);
         if (!pLocal1)

@@ -11,7 +11,7 @@ struct D2SkillsTxt
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 
 // 0x00000001409FA080
@@ -30,7 +30,7 @@ int sub_00000001409FA080(UNIT* pArg1, int nArg2, int nArg3)
             if (!pLocal1)
                 break;
             int nLocal2 = sub_00000001409D54B0(pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0xE5B);
-            D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UNITS_GetDataSet((UNIT const*)pArg1), nLocal2);
+            D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal2);
             if (!pLocal3)
                 break;
             if (pLocal3->c32 == 10)

@@ -10,14 +10,14 @@ struct Object_1409EEF60
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 void* DATATBLS_GetMonStatsTxtRecord(unsigned char, int);   // 0x00000001403A85A0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 
 // 0x00000001409EEF60
 int sub_00000001409EEF60(UNIT* pArg1)
 {
-    int nLocal1 = UNITS_GetUnitClassId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp", 0x5AD);
-    unsigned char nLocal2 = UNITS_GetDataSet((UNIT const*)pArg1);
+    int nLocal1 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp", 0x5AD);
+    unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     Object_1409EEF60* pLocal3 = (Object_1409EEF60*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1);
     if (pLocal3->an3C[1] & gdwBitMasks[6])
         return 0x1804;

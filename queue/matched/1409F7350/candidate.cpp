@@ -30,8 +30,8 @@ struct Record_1400C5F30
 
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 
 // 0x00000001409F7350
 int UnitCalculateSizeY(UNIT* pArg1)
@@ -39,7 +39,7 @@ int UnitCalculateSizeY(UNIT* pArg1)
     UNIT* ptUnit = pArg1;
 #line 1814 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(ptUnit);
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)ptUnit);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)ptUnit);
     Object_1409F7350* pLocal2;
     Record_1400C5F30* ptStats;
     switch (ptUnit->dwUnitType)
@@ -47,7 +47,7 @@ int UnitCalculateSizeY(UNIT* pArg1)
     case 0:
         return 2;
     case 1:
-        pLocal2 = (Object_1409F7350*)sub_00000001403A83B0(nLocal1, UNITS_GetUnitClassId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0x720));
+        pLocal2 = (Object_1409F7350*)sub_00000001403A83B0(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0x720));
         if (!pLocal2)
             return 0;
         return pLocal2->c09;

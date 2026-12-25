@@ -11,9 +11,9 @@ struct D2PlayerDataStrc
     int nCC;                                // 0xCC
 };
 
-int sub_00000001409D51D0(void*);   // 0x00000001409D51D0
+int SkillsGetItemId(void*);   // 0x00000001409D51D0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
-D2PlayerDataStrc* UNITS_GetPlayerData(UNIT*);   // 0x00000001409F37A0
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void* sub_00000001409F6480(void*);   // 0x00000001409F6480
 
@@ -22,10 +22,10 @@ void sub_00000001409FE850(UNIT* pArg1)
 {
     if (UnitGetType(pArg1))
         return;
-    D2PlayerDataStrc* ptInfo = UNITS_GetPlayerData(pArg1);
+    D2PlayerDataStrc* ptInfo = UnitGetPlayerInfo(pArg1);
 #line 6134 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(ptInfo);
     void* pLocal1 = sub_00000001409F6480(pArg1);
     ptInfo->nC4 = sub_00000001409D54B0(pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0x17FA);
-    ptInfo->nCC = sub_00000001409D51D0(pLocal1);
+    ptInfo->nCC = SkillsGetItemId(pLocal1);
 }

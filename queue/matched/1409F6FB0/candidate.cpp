@@ -20,7 +20,7 @@ struct UNIT
 };
 
 int sub_00000001409F70C0(UNIT*);   // 0x00000001409F70C0
-int sub_00000001409F7350(UNIT*);   // 0x00000001409F7350
+int UnitCalculateSizeY(UNIT*);   // 0x00000001409F7350
 
 // 0x00000001409F6FB0
 int GetCachedSizeX(UNIT* hUnit)
@@ -32,7 +32,7 @@ int GetCachedSizeX(UNIT* hUnit)
         hUnit->cachedType = hUnit->dwUnitType;
         hUnit->cachedKind = hUnit->dwClassId;
         hUnit->width = sub_00000001409F70C0(hUnit);
-        hUnit->height = sub_00000001409F7350(hUnit);
+        hUnit->height = UnitCalculateSizeY(hUnit);
     }
     else
     {

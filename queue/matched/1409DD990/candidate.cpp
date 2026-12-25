@@ -11,9 +11,9 @@ void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
 void sub_00000001409147C0(unsigned char, void*);   // 0x00000001409147C0
 void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
 int sub_00000001409160B0(UNIT*, void*);   // 0x00000001409160B0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 
 // 0x00000001409DD990
 void* sub_00000001409DD990(D2UnitStrc* pArg1, int nArg2, int nArg3)
@@ -23,7 +23,7 @@ void* sub_00000001409DD990(D2UnitStrc* pArg1, int nArg2, int nArg3)
     {
         if (!pLocal1)
         {
-            int nLocal2 = UNITS_GetUnitId((UNIT*)pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 74);
+            int nLocal2 = UnitGetIdEx((UNIT*)pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 74);
             int nLocal3 = UnitGetType((UNIT*)pArg1);
             pLocal1 = (D2StatListStrc*)sub_0000000140914660(0, 0, nLocal3, nLocal2);
             sub_0000000140914A40((Object_140914A40*)pLocal1, nArg2);
@@ -36,7 +36,7 @@ void* sub_00000001409DD990(D2UnitStrc* pArg1, int nArg2, int nArg3)
         if (pLocal1)
         {
             sub_00000001409160B0((UNIT*)pArg1, pLocal1);
-            sub_00000001409147C0(UNITS_GetDataSet((UNIT const*)pArg1), pLocal1);
+            sub_00000001409147C0(UnitGetGameVersion((UNIT const*)pArg1), pLocal1);
         }
         return nullptr;
     }

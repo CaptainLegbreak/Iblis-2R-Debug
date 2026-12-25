@@ -6,7 +6,7 @@ struct UNIT;
 short sub_00000001403A8E10(unsigned char, unsigned int);   // 0x00000001403A8E10
 int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 int sub_00000001409A2640(UNIT*, UNIT*);   // 0x00000001409A2640
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned long long sub_00000001409FDC90(UNIT*);   // 0x00000001409FDC90
 // iblis: differs eight bytes of the result are used here
@@ -17,7 +17,7 @@ int sub_00000001409FDE50(UNIT* pArg1, UNIT* pArg2, int nArg3, int* pArg4)
 {
     if (!pArg2 || !pArg1)
         return 0;
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     if (UnitGetType(pArg2) == 1)
     {
         switch (sub_00000001403A8E10(nLocal1, sub_00000001403A8EA0(pArg2)))

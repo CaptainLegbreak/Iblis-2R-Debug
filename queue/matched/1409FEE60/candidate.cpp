@@ -11,7 +11,7 @@ struct D2PlayerDataStrc
     int nDC;                                // 0xDC
 };
 
-D2PlayerDataStrc* UNITS_GetPlayerData(UNIT*);   // 0x00000001409F37A0
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 
 // 0x00000001409FEE60
@@ -23,7 +23,7 @@ void sub_00000001409FEE60(UNIT* pArg1, int* pArg2, int* pArg3)
         *pArg3 = -1;
         return;
     }
-    D2PlayerDataStrc* ptInfo = UNITS_GetPlayerData(pArg1);
+    D2PlayerDataStrc* ptInfo = UnitGetPlayerInfo(pArg1);
 #line 6290 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(ptInfo);
     *pArg2 = ptInfo->nD4;
