@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000144E1FAC0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 00:52:44Z",
+ "batch": "2d-cx7a-20261224165244",
+ "size": 227,
+ "name": "bgs::protocol::channel::v2::server::ChannelStateChangedNotification::SerializeWithCachedSizesToArray",
+ "file": "Source/Packages/bgs-sdk/src/low/pb/client/api/server/v2/channel_listener.pb.cc",
+ "via": "va"
+}

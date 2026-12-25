@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000144E46F10",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 00:52:44Z",
+ "batch": "2d-cx7a-20261224165244",
+ "size": 336,
+ "name": "bgs::protocol::connection::v1::EchoResponse::MergePartialFromCodedStream",
+ "file": "Source/Packages/bgs-sdk/src/low/pb/client/connection_service.pb.cc",
+ "via": "va"
+}

@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000144BCC5E0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 00:52:44Z",
+ "batch": "2d-cx7a-20261224165244",
+ "size": 259,
+ "name": "bgs::protocol::leaderboard::v1::client::GetRanksByPositionRequest::SerializeWithCachedSizesToArray",
+ "file": "Source/Packages/bgs-sdk/src/low/pb/client/api/client/v1/leaderboard_service.pb.cc",
+ "via": "va"
+}
