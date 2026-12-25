@@ -192,14 +192,14 @@ class VoiceCredentials : public ::google::protobuf::Message {
   inline void clear_join_type();
   static const int kJoinTypeFieldNumber = 4;
   inline ::bgs::protocol::VoiceJoinType join_type() const;
-  inline void set_join_type(::bgs::protocol::VoiceJoinType value);
+  void set_join_type(::bgs::protocol::VoiceJoinType value);
 
   // optional .bgs.protocol.VoiceMuteReason mute_reason = 5;
   inline bool has_mute_reason() const;
   inline void clear_mute_reason();
   static const int kMuteReasonFieldNumber = 5;
   inline ::bgs::protocol::VoiceMuteReason mute_reason() const;
-  inline void set_mute_reason(::bgs::protocol::VoiceMuteReason value);
+  void set_mute_reason(::bgs::protocol::VoiceMuteReason value);
 
   // @@protoc_insertion_point(class_scope:bgs.protocol.VoiceCredentials)
  private:
@@ -483,6 +483,7 @@ inline ::bgs::protocol::VoiceJoinType VoiceCredentials::join_type() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.VoiceCredentials.join_type)
   return static_cast< ::bgs::protocol::VoiceJoinType >(join_type_);
 }
+#ifndef IBLIS_KEPT_VoiceCredentials_set_join_type
 inline void VoiceCredentials::set_join_type(::bgs::protocol::VoiceJoinType value) {
 #line 492 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\voice_types.pb.h"
   assert(::bgs::protocol::VoiceJoinType_IsValid(value));
@@ -490,6 +491,7 @@ inline void VoiceCredentials::set_join_type(::bgs::protocol::VoiceJoinType value
   join_type_ = value;
   // @@protoc_insertion_point(field_set:bgs.protocol.VoiceCredentials.join_type)
 }
+#endif
 
 // optional .bgs.protocol.VoiceMuteReason mute_reason = 5;
 inline bool VoiceCredentials::has_mute_reason() const {
@@ -509,6 +511,7 @@ inline ::bgs::protocol::VoiceMuteReason VoiceCredentials::mute_reason() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.VoiceCredentials.mute_reason)
   return static_cast< ::bgs::protocol::VoiceMuteReason >(mute_reason_);
 }
+#ifndef IBLIS_KEPT_VoiceCredentials_set_mute_reason
 inline void VoiceCredentials::set_mute_reason(::bgs::protocol::VoiceMuteReason value) {
 #line 517 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\voice_types.pb.h"
   assert(::bgs::protocol::VoiceMuteReason_IsValid(value));
@@ -516,6 +519,7 @@ inline void VoiceCredentials::set_mute_reason(::bgs::protocol::VoiceMuteReason v
   mute_reason_ = value;
   // @@protoc_insertion_point(field_set:bgs.protocol.VoiceCredentials.mute_reason)
 }
+#endif
 
 
 // @@protoc_insertion_point(namespace_scope)

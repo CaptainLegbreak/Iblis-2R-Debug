@@ -156,7 +156,7 @@ class Invitation : public ::google::protobuf::Message {
   inline void set_allocated_inviter_identity(::bgs::protocol::Identity* inviter_identity);
 
   // required .bgs.protocol.Identity invitee_identity = 3;
-  inline bool has_invitee_identity() const;
+  bool has_invitee_identity() const;
   inline void clear_invitee_identity();
   static const int kInviteeIdentityFieldNumber = 3;
   inline const ::bgs::protocol::Identity& invitee_identity() const;
@@ -165,7 +165,7 @@ class Invitation : public ::google::protobuf::Message {
   inline void set_allocated_invitee_identity(::bgs::protocol::Identity* invitee_identity);
 
   // optional string inviter_name = 4;
-  inline bool has_inviter_name() const;
+  bool has_inviter_name() const;
   inline void clear_inviter_name();
   static const int kInviterNameFieldNumber = 4;
   inline const ::google::protobuf::string& inviter_name() const;
@@ -427,9 +427,11 @@ inline void Invitation::set_allocated_inviter_identity(::bgs::protocol::Identity
 }
 
 // required .bgs.protocol.Identity invitee_identity = 3;
+#ifndef IBLIS_KEPT_Invitation_has_invitee_identity
 inline bool Invitation::has_invitee_identity() const {
   return (_has_bits_[0] & 0x00000004u) != 0;
 }
+#endif
 inline void Invitation::set_has_invitee_identity() {
   _has_bits_[0] |= 0x00000004u;
 }
@@ -470,9 +472,11 @@ inline void Invitation::set_allocated_invitee_identity(::bgs::protocol::Identity
 }
 
 // optional string inviter_name = 4;
+#ifndef IBLIS_KEPT_Invitation_has_inviter_name
 inline bool Invitation::has_inviter_name() const {
   return (_has_bits_[0] & 0x00000008u) != 0;
 }
+#endif
 inline void Invitation::set_has_inviter_name() {
   _has_bits_[0] |= 0x00000008u;
 }

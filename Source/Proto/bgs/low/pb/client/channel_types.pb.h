@@ -648,7 +648,7 @@ class ChannelState : public ::google::protobuf::Message {
   inline void clear_privacy_level();
   static const int kPrivacyLevelFieldNumber = 7;
   inline ::bgs::protocol::channel::v1::ChannelState_PrivacyLevel privacy_level() const;
-  inline void set_privacy_level(::bgs::protocol::channel::v1::ChannelState_PrivacyLevel value);
+  void set_privacy_level(::bgs::protocol::channel::v1::ChannelState_PrivacyLevel value);
 
   // optional string name = 8;
   inline bool has_name() const;
@@ -1833,6 +1833,7 @@ inline ::bgs::protocol::channel::v1::ChannelState_PrivacyLevel ChannelState::pri
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v1.ChannelState.privacy_level)
   return static_cast< ::bgs::protocol::channel::v1::ChannelState_PrivacyLevel >(privacy_level_);
 }
+#ifndef IBLIS_KEPT_ChannelState_set_privacy_level
 inline void ChannelState::set_privacy_level(::bgs::protocol::channel::v1::ChannelState_PrivacyLevel value) {
 #line 1834 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\channel_types.pb.h"
   assert(::bgs::protocol::channel::v1::ChannelState_PrivacyLevel_IsValid(value));
@@ -1840,6 +1841,7 @@ inline void ChannelState::set_privacy_level(::bgs::protocol::channel::v1::Channe
   privacy_level_ = value;
   // @@protoc_insertion_point(field_set:bgs.protocol.channel.v1.ChannelState.privacy_level)
 }
+#endif
 
 // optional string name = 8;
 inline bool ChannelState::has_name() const {
