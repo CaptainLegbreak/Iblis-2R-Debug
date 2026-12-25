@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000144B57400",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 00:42:29Z",
+ "batch": "2d-cx7a-20261224164229",
+ "size": 727,
+ "name": "bgs::protocol::account::v1::AccountLevelInfo::Clear",
+ "file": "Source/Packages/bgs-sdk/src/low/pb/client/account_types.pb.cc",
+ "via": "va"
+}

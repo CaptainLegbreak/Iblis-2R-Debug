@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000143BF6750",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 00:42:29Z",
+ "batch": "2d-cx7a-20261224164229",
+ "size": 502,
+ "name": "Blizzard::Telemetry::Fenway::Client::PlayerDied::SerializeWithCachedSizesToArray",
+ "file": "",
+ "via": "va"
+}
