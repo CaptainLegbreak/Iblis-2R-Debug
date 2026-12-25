@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F288D0",
+ "target": "ACT4Q1_UnitIterate_SetCompletionFlag",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F288D0"
+ ],
+ "imports": {},
+ "source_sha256": "6dade66ec5c480256e418eb940b6c3499d51194ecf6b10a37084378287f09aec",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:44:40",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
