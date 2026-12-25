@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140A4A4B0",
+ "chat": "2d-8osc",
+ "contributor": "8osc",
+ "claimed": "2026-12-25 11:32:30Z",
+ "batch": "2d-8osc-20261225033230",
+ "size": 99,
+ "name": "ITEMS_CanBeEquipped",
+ "file": "Source/D2Common/Items/Items.cpp",
+ "via": "va"
+}
