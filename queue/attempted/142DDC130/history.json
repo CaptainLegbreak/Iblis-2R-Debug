@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 04:12:09Z",
+  "released": "2026-12-25 04:16:54Z",
+  "reason": "candidate starter empty (3 bytes) vs 40/41-byte original; body not built within the four-try limit.",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000142DDC130: ours ends after 3 bytes, but the original continues (next byte 24)"
+ }
+]

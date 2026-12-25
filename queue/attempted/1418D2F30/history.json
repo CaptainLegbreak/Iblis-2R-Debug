@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 04:12:09Z",
+  "released": "2026-12-25 04:16:54Z",
+  "reason": "candidate starter empty (3 bytes) vs 40/41-byte original; body not built within the four-try limit.",
+  "compiles": 1,
+  "distance": 1038,
+  "last_problem": "sub_00000001418D2F30: ours is 3 bytes, the original is 41",
+  "best": true
+ }
+]
