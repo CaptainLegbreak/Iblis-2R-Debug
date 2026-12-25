@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141492C80",
+ "target": "allocate",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141491870",
+  "0x0000000141492C80"
+ ],
+ "imports": {},
+ "source_sha256": "53da0a93a87b61e95648fb53bb7aadcf4fb9244f6d7e4dcc944ab074d200e5c2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:30:35",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
