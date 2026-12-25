@@ -42,9 +42,11 @@ declare a function without `inline`, with its address beside it (`IBLIS_KEPT_...
 What Blizzard compiled is in the source tree at Blizzard's paths: `Source/Generated/protobuf/D2Proto`, `Source/Generated/pb_rpc_external`, `pb_rpc_local`, `pb_telemetry`,
 `Source/Packages/bgs-sdk` and `Source/Packages/telemetry-standard-messages-blizzard`. No addresses, no guards, `inline` as protoc writes it. Checked 2026-12-24:
 
-- 153 of the 159 headers are protoc 2.6.0's output to the letter; the other 6 have Blizzard's extension pointers (below).
-- Compiled whole, 46,954 functions are byte for byte the working copies', 1,379 differ only in a line number, and the 131 others are the set-up functions, whose start-up checks
-  the working copies leave out. All 159 set-up functions then have the size of one in the program (150 are solved, all 150 agree).
+- 153 of the 184 headers are protoc 2.6.0's output to the letter. Six others have Blizzard's extension pointers (below); the 25 of the telemetry library and D2R's services
+  leave out protoc's `GOOGLE_PROTOBUF_NO_STATIC_INITIALIZER` variant, which nothing here uses.
+- Compiled whole, 51,869 functions are byte for byte the working copies', 1,451 differ only in a line number, and the 131 others are the set-up functions, whose start-up checks
+  the working copies leave out. The program has 185 set-up functions:
+  these 184 files and protobuf's own `descriptor.pb.cc`, so no generated file is missing. 150 of them were solved then, and all 150 have the size ours compile to.
 
 Blizzard's generator differs from Google's 2.6.0 in this (Warcraft III's symbols show the same start-up code, refs/w3r):
 

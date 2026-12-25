@@ -1,0 +1,36 @@
+// Written back from the program: its lite messages carry no descriptor, so the numbers, types, labels, order and package are
+// what its parsers and writers do, and the field names (and the enums' values' names) are ours. The messages' and enums' names are Blizzard's.
+package Blizzard.Telemetry.Standard.Network;
+
+option optimize_for = LITE_RUNTIME;
+
+message UdpQualitySample {
+  message Metric {
+    optional float field1 = 1;
+    optional float field2 = 2;
+    optional float field3 = 3;
+    optional float field4 = 4;
+  }
+  optional string field1 = 1;
+  optional string field2 = 2;
+  optional string field5 = 5;
+  optional uint32 field3 = 3;
+  optional uint64 field4 = 4;
+  optional float field100 = 100;
+  optional uint64 field101 = 101;
+  optional uint64 field102 = 102;
+  optional float field103 = 103;
+  optional float field104 = 104;
+  optional uint32 field105 = 105;
+  optional uint32 field106 = 106;
+  optional uint32 field107 = 107;
+  optional uint32 field108 = 108;
+  optional uint32 field109 = 109;
+  optional float field110 = 110;
+  optional .Blizzard.Telemetry.Standard.Network.UdpQualitySample.Metric field111 = 111;
+  optional float field112 = 112;
+  optional float field113 = 113;
+  optional .Blizzard.Telemetry.Standard.Network.UdpQualitySample.Metric field114 = 114;
+  optional .Blizzard.Telemetry.Standard.Network.UdpQualitySample.Metric field115 = 115;
+  optional .Blizzard.Telemetry.Standard.Network.UdpQualitySample.Metric field200 = 200;
+}

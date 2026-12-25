@@ -1,0 +1,22 @@
+// Written back from the program: its lite messages carry no descriptor, so the numbers, types, labels, order and package are
+// what its parsers and writers do, and the field names (and the enums' values' names) are ours. The messages' and enums' names are Blizzard's.
+package Blizzard.Telemetry;
+
+import "telemetry_context.proto";
+option optimize_for = LITE_RUNTIME;
+
+message Envelope {
+  message FlowInfo {
+    optional .Blizzard.Telemetry.Envelope.FlowType field1 = 1;
+    optional float field2 = 2;
+  }
+  enum FlowType {
+    FLOW_TYPE_0 = 0;
+    FLOW_TYPE_1 = 1;
+  }
+  optional .Blizzard.Telemetry.Context field1 = 1;
+  optional string field2 = 2;
+  optional string field3 = 3;
+  optional bytes field4 = 4;
+  optional .Blizzard.Telemetry.Envelope.FlowInfo field10 = 10;
+}

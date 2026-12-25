@@ -1,0 +1,30 @@
+// Written back from the program: its lite messages carry no descriptor, so the numbers, types, labels, order and package are
+// what its parsers and writers do, and the field names (and the enums' values' names) are ours. The messages' and enums' names are Blizzard's.
+package Blizzard.Telemetry.Standard.Metric;
+
+option optimize_for = LITE_RUNTIME;
+
+message MetricSet {
+  message Metric {
+    optional string field1 = 1;
+    optional uint64 field2 = 2;
+    optional .Blizzard.Telemetry.Standard.Metric.MetricSet.AggType field3 = 3;
+    optional double field4 = 4;
+    repeated .Blizzard.Telemetry.Standard.Metric.MetricSet.Tag field5 = 5;
+    optional uint32 field6 = 6;
+  }
+  message Tag {
+    optional string field1 = 1;
+    optional string field2 = 2;
+  }
+  enum AggType {
+    AGG_TYPE_1 = 1;
+    AGG_TYPE_2 = 2;
+    AGG_TYPE_3 = 3;
+    AGG_TYPE_4 = 4;
+  }
+  repeated .Blizzard.Telemetry.Standard.Metric.MetricSet.Metric field1 = 1;
+  optional uint64 field2 = 2;
+  repeated .Blizzard.Telemetry.Standard.Metric.MetricSet.Tag field5 = 5;
+  optional uint32 field6 = 6;
+}

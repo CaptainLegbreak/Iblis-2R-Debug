@@ -1,0 +1,24 @@
+// Written back from the program: its lite messages carry no descriptor, so the numbers, types, labels, order and package are
+// what its parsers and writers do, and the field names (and the enums' values' names) are ours. The messages' and enums' names are Blizzard's.
+package Blizzard.Telemetry.Standard.Attribution;
+
+option optimize_for = LITE_RUNTIME;
+
+message Purchase {
+  message PaymentInfo {
+    optional string field10 = 10;
+    optional bool field20 = 20;
+    optional float field30 = 30;
+  }
+  optional string field10 = 10;
+  optional string field20 = 20;
+  optional uint64 field30 = 30;
+  optional int32 field40 = 40;
+  optional string field50 = 50;
+  optional string field60 = 60;
+  optional string field70 = 70;
+  optional int32 field110 = 110;
+  optional string field130 = 130;
+  repeated .Blizzard.Telemetry.Standard.Attribution.Purchase.PaymentInfo field140 = 140;
+  optional string field150 = 150;
+}
