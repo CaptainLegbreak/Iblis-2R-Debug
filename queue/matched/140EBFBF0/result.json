@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EBFBF0",
+ "target": "AITHINK_Fn_HellBovine",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014048CD00",
+  "0x0000000140EBFBF0"
+ ],
+ "imports": {},
+ "source_sha256": "9e12e5e34a3b8cf91897eb6263e1514807d0653acf0e14c9fd1219eebd4fd458",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 22:07:46",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 9,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 22:08:07"
+}

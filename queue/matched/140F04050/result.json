@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F04050",
+ "target": "AIPET_RateSkill",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F04050",
+  "0x0000000140F0CAE0",
+  "0x0000000140F0CB20",
+  "0x0000000140F0CE50",
+  "0x0000000140F0CE90",
+  "0x0000000140F0D1F0",
+  "0x0000000140F0D350"
+ ],
+ "imports": {},
+ "source_sha256": "3f46a5b8097386a9285e4eebb062f1193a9a37e11f488fdb7bc7db045534ac15",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 22:05:15",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 22:05:49"
+}

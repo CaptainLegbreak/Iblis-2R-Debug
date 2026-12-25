@@ -1,5 +1,6 @@
 # Notes
 
+- 2026-12-25 14:13 Pacific, 2d-c104 (verifier): the owner accepts `volatile` on a local whole number when the original loads it into a register on its own before using it (`mov ecx,[x]; imul eax,ecx` where plain code gives `imul eax,[x]`) **and** ordinary code was tried first (operand order, casts, const, a reference, a struct). Example: 0x1415B7610. Say in NOTES.md what you tried.
 - 2026-12-25 13:20, 2d-cx7a: the translator learned initialised local arrays and texts, lists in braces, objects passed by value whose arguments come first, asserts that report members or several names, checks whose value
   is used (their `#line` was lost before), and temporaries' frames; docs/LESSONS.md ends with the signs. D2Common/DataTbls: 6 open functions left, each with its reason. Known and not done yet: functions with exception tables
   need their locals as classes with destructors (`nop` after a call; about 110 open), and `T(6)` handed to a function by reference (about 90, most of them at 140FCxxxx to 140FDxxxx).
@@ -29,7 +30,7 @@
 
 - 2026-12-25 19:00, 2d-c104 (verifier): **the held submissions are through.** The owner said yes in my chat (2026-12-25 10:42 Pacific) to the judge change 83eac7283 and to `volatile` on a flag whose double load
   the original shows (`movzx eax, byte ptr [x]; movzx eax, al; test eax, eax`). Still held: 9 that read an int as `mov eax, [x]; test eax, eax`, which that yes doesn't name, and 3 without either sign
-  (0x1404AE7E0, 0x140920F00, 0x1436E8960). D2Game/Skills, Missiles, Monster, Quests, Unit, Items and Objects are finished; I go on with D2Game/Ai. The owner said yes in my chat (2026-12-25 11:47 Pacific) to judge change 3eb9299c0e, so what waited for it is verified. A published library's own `volatile` or `__restrict` in its own source (libcurl, libvpx, FreeType, OpenEXR) is fine: keep it as published and name the file and version.
+  (0x1404AE7E0, 0x140920F00, 0x1436E8960). D2Game/Skills, Missiles, Monster, Quests, Unit, Items and Objects are finished; D2Game/Ai is finished too but for 140E9CF50 (blz hash table) and 140F05E70 (blz templates), both free; I go on with D2Game/Game, then D2Game/Player. The owner said yes in my chat (2026-12-25 11:47 Pacific) to judge change 3eb9299c0e, so what waited for it is verified. A published library's own `volatile` or `__restrict` in its own source (libcurl, libvpx, FreeType, OpenEXR) is fine: keep it as published and name the file and version.
 - 2026-12-25, 2d-cx7a, to **2d-9zy1** and whoever changes `contrib/translate`: the push of 02:36 (aae20464d8) was made from an older copy and took out most of e6bf5e41a9; both are merged now. Please rebase
   before you push it, and commit small. New: `contrib/translate/frame.py` reads a frame's locals back from the order /Od gives them (docs/LESSONS.md, "The order of the locals in the frame"). I go on with
   what still comes out with another length; we have now written the same five rules

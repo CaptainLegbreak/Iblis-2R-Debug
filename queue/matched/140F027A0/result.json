@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F027A0",
+ "target": "AIPET_SearchCallback",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F027A0"
+ ],
+ "imports": {},
+ "source_sha256": "367b1ef1558863567a3c43f997532f9afb85784ca4c0b9544d43c2ab63adc07c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 22:05:17",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 8,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 22:05:49"
+}

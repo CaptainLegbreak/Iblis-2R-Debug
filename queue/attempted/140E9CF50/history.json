@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-25 20:16:38Z",
+  "released": "2026-12-25 22:11:12Z",
+  "reason": "rehash of blz::chained_hash_table (blz 3.11.4, chained_hash_table.h, assert at line 1021 \"requested <= max_bucket_count()\"): the smallest power of two from 8 up that holds max(requested, size*1.5 / max_load_factor), a new bucket array from 140E9C970, every node relinked by its hash. Needs the class template with its allocator and hash-functor helpers written as blz has them; no start equal yet",
+  "compiles": 10,
+  "distance": null,
+  "last_problem": "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\internal\\chained_hash_table.h(1021): error C2065: 'requested': undeclared identifier"
+ }
+]

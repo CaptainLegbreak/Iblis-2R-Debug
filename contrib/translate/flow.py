@@ -617,6 +617,7 @@ class Flow:
                 elif z == 4 and x.op == y.op == 'c' and x.d == 0 and y.d == 1 and c.op in ('&&', '||'): r = N('b2i', s.loads[v][0].sz, [neg(c)])   # a || b, or !(a && b)
                 elif z == 4 and s.loads[v][0].sz == 1 and x.op == y.op == 'c' and x.d < 2 and y.d < 2: r = N('?', 1, [c, x, y])
                 elif z == 4 and s.loads[v][0].sz == 1 and all(w.op in ('b2i', 'c', '?') for w in (x, y)): r = N('?', 1, [c, tr(x, 1) if x.op == 'c' else x, tr(y, 1) if y.op == 'c' else y])
+                elif z == 4 and s.loads[v][0].sz in (1, 2): r = tr(N('?', z, [c, x, y]), s.loads[v][0].sz)
                 elif s.loads[v][0].sz != z: continue
                 else: r = N('?', z, [c, x, y])
                 old = s.loads[v][0]

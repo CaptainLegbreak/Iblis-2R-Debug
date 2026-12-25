@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143105950",
+ "target": "ColorMipsPass::Render",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143105950"
+ ],
+ "imports": {},
+ "source_sha256": "4ba2ee7c55527e0742059ebee117b5d31d62bfdcfd587a29826669637c4bef8a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 14:15:54",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}
