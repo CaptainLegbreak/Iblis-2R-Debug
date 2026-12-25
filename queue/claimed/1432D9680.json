@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001432D9680",
+ "chat": "2d-9zy1",
+ "contributor": "claude",
+ "claimed": "2026-12-25 09:33:37Z",
+ "batch": "2d-9zy1-20261225013337",
+ "size": 64,
+ "name": "sub_00000001432D9680",
+ "file": "Source/Packages/prism/runtime/src/api/dxgi/dxgi_backend.cpp",
+ "via": "va"
+}
