@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A41C40",
+ "target": "sub_0000000140A41C40",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A41C40",
+  "0x0000000140A61340",
+  "0x0000000140A62080",
+  "0x0000000140A63B60"
+ ],
+ "imports": {},
+ "source_sha256": "0eff1763659ecc07e894a391d4af1e1acaf70a014f37adeb6a6c4d2e5f1074a7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 23:26:29",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

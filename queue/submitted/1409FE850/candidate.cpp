@@ -1,0 +1,31 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2Assert.h"
+
+struct D2PlayerDataStrc;
+struct UNIT;
+struct D2PlayerDataStrc
+{
+    char _unk0x00[0xC4];
+    int nC4;                                // 0xC4
+    char _unk0xC8[0x4];
+    int nCC;                                // 0xCC
+};
+
+int SkillsGetItemId(void*);   // 0x00000001409D51D0
+int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
+int UnitGetType(UNIT*);   // 0x00000001409F3CD0
+void* sub_00000001409F6480(void*);   // 0x00000001409F6480
+
+// 0x00000001409FE850
+void sub_00000001409FE850(UNIT* pArg1)
+{
+    if (UnitGetType(pArg1))
+        return;
+    D2PlayerDataStrc* ptInfo = UnitGetPlayerInfo(pArg1);
+#line 6134 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
+    D2_ASSERT(ptInfo);
+    void* pLocal1 = sub_00000001409F6480(pArg1);
+    ptInfo->nC4 = sub_00000001409D54B0(pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0x17FA);
+    ptInfo->nCC = SkillsGetItemId(pLocal1);
+}
