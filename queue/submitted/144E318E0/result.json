@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E318E0",
+ "target": "bgs::protocol::ErrorInfo::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000144E318E0",
+  "0x0000000144E3A010",
+  "0x0000000144E3A8E0"
+ ],
+ "imports": {},
+ "source_sha256": "79ad2a392b8b2a43f52355df4ee888b33bec51683abde50bfe9ce4dd5de30f66",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:17:25",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::channel::v1::ChannelId::has_host: 1 byte(s) differ, first at +0x1d: ours 02 85 c0 74 09 c7 04 24 / original 01 85 c0 74 09 c7 04 24",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411EC310: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::channel::v1::ChannelId::has_host: 1 byte(s) differ, first at +0x1d: ours 02 85 c0 74 09 c7 04 24 / original 01 85 c0 74 09 c7 04 24"
+  }
+ ]
+}

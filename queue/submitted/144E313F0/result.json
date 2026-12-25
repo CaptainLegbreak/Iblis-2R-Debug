@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E313F0",
+ "target": "bgs::protocol::ErrorInfo::Swap",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404415F0",
+  "0x00000001404421C0",
+  "0x0000000140867AA0",
+  "0x0000000140867AD0",
+  "0x0000000143BCCB10",
+  "0x0000000143BCCD60",
+  "0x0000000143BCDF50",
+  "0x0000000144E313F0",
+  "0x0000000144E38F80",
+  "0x0000000144E39030"
+ ],
+ "imports": {},
+ "source_sha256": "dbf99a5c1efcaa2796f1f0a4add805d3989d42673b6c3699f5f9ab9bf4513f3d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:17:20",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

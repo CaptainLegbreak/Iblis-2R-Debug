@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E2A980",
+ "target": "bgs::protocol::config::RPCMeterConfig::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144E2A980"
+ ],
+ "imports": {},
+ "source_sha256": "5e10a8e94ff8673a7f3300a7bc6aec3d9be13f118f3a3f05010d47b56676899c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:17:08",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
