@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142A4F150",
+ "target": "sConvertSingleSkeleton",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142A4F150"
+ ],
+ "imports": {},
+ "source_sha256": "eaece56876d964672a25b9ce066f1af4f82ac52203c069eb20bd3b4d3e44242b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:39:33",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 3,
+ "history": []
+}
