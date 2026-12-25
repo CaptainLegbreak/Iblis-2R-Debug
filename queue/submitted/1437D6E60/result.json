@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437D6E60",
+ "target": "SErrAddFrameTextEx",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437D6E60"
+ ],
+ "imports": {},
+ "source_sha256": "801d2cec25ffca17bc0d0c30be6b05652f29c47324e52fcdaffa3e617ab09b9d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:22:36",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
