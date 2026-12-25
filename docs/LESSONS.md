@@ -98,3 +98,5 @@ Add to this file when something new explains more than one function. One lesson,
   meet an unnamed callee inside an assert, name it the same way.
 - The same texts give real members: `ptUnit->eType`, `dwId`, `uTypeData`, `hAnimSequence`, `ptRoomNext`, `ptChangedNext`; `ptGame->nFrame`, `gameVersion`, `bDifficultyLevel`,
   `hParty`, `nNumClients`. They outrank `refs/structs`.
+- **Blizzard's library types.** `refs/w3r/types/` has the real declarations of `blz`, `bc`, `prism`, `protobuf`, `tact`, `casc`, `stdext` and `telemetry` classes (from Warcraft
+  III's Debug symbols), and `refs/w3r/signatures.csv` the signatures of 3,002 functions. `String_1400357E0` is `blz::string`; a 0x18-byte `{pointer, size, capacity}` is `blz::vector`.
