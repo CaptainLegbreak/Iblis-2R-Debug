@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014062A0D0",
+ "target": "MISSILE_SpawnHitBurst",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014062A0D0"
+ ],
+ "imports": {},
+ "source_sha256": "b7c17b1221f01eae02a45d57fae60fa8e925718803e27b5e1191859778d031fc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:00:40",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}

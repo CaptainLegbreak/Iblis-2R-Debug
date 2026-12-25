@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140620EF0",
+ "target": "MISSILE_CltDoDelayedSpawn",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140620EF0"
+ ],
+ "imports": {},
+ "source_sha256": "8a09b06202b1f43fcd504485e619a7aa090db9adf730ef783a24ff4daaf962b5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:00:36",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
