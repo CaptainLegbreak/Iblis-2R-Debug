@@ -7,6 +7,8 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2GameStrc;
+struct D2SeedStrc;
+struct Object_14090B9F0;
 struct Object_14090DF90;
 struct UNIT;
 struct Object_140D8FB00;
@@ -31,14 +33,13 @@ struct Object_140D8FB00_2
 
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-void* DUNGEON_GetRoomCoordinates(void*, void*);   // 0x000000014090B9F0
-// iblis: differs the object is seen here through a placeholder type of this unit
+int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
+void* sub_000000014090B9F0(Object_14090B9F0*, void*);   // 0x000000014090B9F0
 int sub_000000014090C740(void*);   // 0x000000014090C740
 void* sub_000000014090DF90(Object_14090DF90*);   // 0x000000014090DF90
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void sub_00000001409F4720(UNIT*, int);   // 0x00000001409F4720
-void* sub_0000000140A82780(unsigned char, int);   // 0x0000000140A82780
+void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
 void* sub_0000000140D94200(D2GameStrc*, int, int, int, Object_14090DF90*, int, bool(*)(void*,int,int,int));   // 0x0000000140D94200
 // iblis: differs the caller takes 8 bytes
 bool sub_0000000140D99D80(void*, int);   // 0x0000000140D99D80
@@ -61,8 +62,8 @@ void* sub_0000000140D8FB00(Object_140D8FB00* ptGame, void* pArg2, unsigned char 
     int nLocal4 = pLocal3->n90;
     int nLocal5 = pLocal3->n94;
     Object_140D8FB00_2 tLocal6;
-    DUNGEON_GetRoomCoordinates(pArg2, &tLocal6);
-    unsigned int nLocal7 = sub_0000000140491090(sub_000000014090DF90((Object_14090DF90*)pArg2), 100);
+    sub_000000014090B9F0((Object_14090B9F0*)pArg2, &tLocal6);
+    unsigned int nLocal7 = sub_0000000140491090((D2SeedStrc*)sub_000000014090DF90((Object_14090DF90*)pArg2), 100);
     if (nLocal7 > (unsigned int)nArg5)
     {
         return 0;
