@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-25 10:01:35Z",
+  "reason": "contrib/translate: written: COMPILE_ERROR  error C2227: left of '->n00' must point to class/struct/union/gene"
+ }
+]
