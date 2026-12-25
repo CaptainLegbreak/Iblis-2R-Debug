@@ -1,9 +1,13 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
+#include "intrin.h"
 #include <xmmintrin.h>
 
 struct D2Record141374A40Strc;
+struct Object_14106FA40;
+struct Object_14106FA40_1;
 struct Object_14106FAB0_1;
+struct Object_141123730;
 struct Object_141458840;
 struct Object_142FBCA30;
 struct Object_142FBCA30_1;
@@ -52,10 +56,9 @@ struct Object_142FBCA30_7
 __m128 sub_000000014046D2F0(void*);   // 0x000000014046D2F0
 void** sub_00000001406E8540(D2Record141374A40Strc*);   // 0x00000001406E8540
 void* sub_000000014106B7E0(void*, void*, void*);   // 0x000000014106B7E0
-void sub_000000014106FA40(void*, void*);   // 0x000000014106FA40
+void sub_000000014106FA40(Object_14106FA40*, Object_14106FA40_1*);   // 0x000000014106FA40
 void sub_000000014106FAB0(Object_14106FAB0_1*, void*);   // 0x000000014106FAB0
-void* sub_0000000141123730(void*, void*);   // 0x0000000141123730
-// iblis: differs the object is seen here through a placeholder type of this unit
+void* sub_0000000141123730(void*, Object_141123730*);   // 0x0000000141123730
 bool sub_0000000141458840(Object_141458840*);   // 0x0000000141458840
 void* sub_0000000142FC2170(void*);   // 0x0000000142FC2170
 
@@ -76,10 +79,10 @@ void sub_0000000142FBCA30(Object_142FBCA30_1* pArg1, Object_142FBCA30* pArg2, vo
         tLocal4 = *(Object_142FBCA30_3*)sub_000000014106B7E0(&tLocal3, pLocal2, pLocal1);
         __m128 nLocal5 = sub_000000014046D2F0(&tLocal4);
         __m128 nLocal6 = nLocal5;
-        Object_142FBCA30_7 tLocal7;
         Object_142FBCA30_6 tLocal8;
-        tLocal8 = *(Object_142FBCA30_6*)sub_0000000141123730(&tLocal7, &nLocal6);
-        sub_000000014106FA40(pArg3, &tLocal8);
+        Object_142FBCA30_7 tLocal7;
+        tLocal8 = *(Object_142FBCA30_6*)sub_0000000141123730(&tLocal7, (Object_141123730*)(&nLocal6));
+        sub_000000014106FA40((Object_14106FA40*)pArg3, (Object_14106FA40_1*)(&tLocal8));
         sub_000000014106FAB0((Object_14106FAB0_1*)pArg3, sub_00000001406E8540((D2Record141374A40Strc*)pArg3));
         return;
     }
