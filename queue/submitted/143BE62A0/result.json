@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BE62A0",
+ "target": "RepeatedPtrFieldBase::RepeatedPtrFieldBase",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BE62A0"
+ ],
+ "imports": {},
+ "source_sha256": "65d449067028a699da630c8301d39b0de464f24530004c2deda0535be1c53ec2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:01:06",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

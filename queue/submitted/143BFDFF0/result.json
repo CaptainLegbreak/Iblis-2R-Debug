@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BFDFF0",
+ "target": "MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403BE2E0",
+  "0x0000000143BFD6C0",
+  "0x0000000143BFDBF0",
+  "0x0000000143BFDFF0",
+  "0x0000000143BFE330",
+  "0x0000000143BFE3D0"
+ ],
+ "imports": {},
+ "source_sha256": "b6ab8727ac59077dfc57d4c7150bc8e9d1dd2cf3186eb41d2ea5a75d9872ae9e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:01:00",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
