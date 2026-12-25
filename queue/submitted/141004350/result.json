@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141004350",
+ "target": "D2HDFilterReconstruction",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141004350"
+ ],
+ "imports": {},
+ "source_sha256": "f46cbae66151627b3b91844a74e5799e83dad654bc717be8ede5e9cce9ddf59c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:27:13",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
