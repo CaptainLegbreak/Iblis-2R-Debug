@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E9DA30",
+ "target": "GAME_ProcessColossalAI",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E9C1D0",
+  "0x0000000140E9C450",
+  "0x0000000140E9DA30"
+ ],
+ "imports": {},
+ "source_sha256": "ed671e2145739ed42757a4e3e2072cc192218fd2e9e0ef1e9d749de64a945e0e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:12:27",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:13:16"
+}

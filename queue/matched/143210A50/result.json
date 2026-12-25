@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143210A50",
+ "target": "TT_Set_Var_Design",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143210A50"
+ ],
+ "imports": {},
+ "source_sha256": "8cf0faf2cfa3bed9648bf10459881cf446f7b6f86547f23fe5959470512b5f35",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:12:03",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:13:16"
+}
