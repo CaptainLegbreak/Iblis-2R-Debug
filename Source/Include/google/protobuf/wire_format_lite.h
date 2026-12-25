@@ -424,7 +424,7 @@ class LIBPROTOBUF_EXPORT WireFormatLite {
     field_number, int32 value, output) INL;
   static inline uint8* WriteSFixed64ToArray(
     field_number, int64 value, output) INL;
-  static inline uint8* WriteFloatToArray(
+  static uint8* WriteFloatToArray(
     field_number, float value, output) INL;
   static inline uint8* WriteDoubleToArray(
     field_number, double value, output) INL;   // 0x0000000144BBF6D0

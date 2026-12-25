@@ -189,7 +189,7 @@ class LIBPROTOBUF_EXPORT CodedInputStream {
 
   // Like GetDirectBufferPointer, but this method is inlined, and does not
   // attempt to Refresh() if the buffer is currently empty.
-  inline void GetDirectBufferPointerInline(const void** data,
+  void GetDirectBufferPointerInline(const void** data,
                                            int* size) GOOGLE_ATTRIBUTE_ALWAYS_INLINE;
 
   // Read raw bytes, copying them into the given buffer.
@@ -815,6 +815,7 @@ inline bool CodedInputStream::ReadVarint64(uint64* value) {
 #endif
 
 // static
+#ifndef IBLIS_KEPT_CodedInputStream_ReadLittleEndian32FromArray
 inline const uint8* CodedInputStream::ReadLittleEndian32FromArray(
     const uint8* buffer,
     uint32* value) {
@@ -829,6 +830,7 @@ inline const uint8* CodedInputStream::ReadLittleEndian32FromArray(
   return buffer + sizeof(*value);
 #endif
 }
+#endif
 // static
 inline const uint8* CodedInputStream::ReadLittleEndian64FromArray(
     const uint8* buffer,
@@ -964,6 +966,7 @@ inline bool CodedInputStream::ExpectTag(uint32 expected) {
 }
 #endif
 
+#ifndef IBLIS_KEPT_CodedInputStream_ExpectTagFromArray
 inline const uint8* CodedInputStream::ExpectTagFromArray(
     const uint8* buffer, uint32 expected) {
   if (expected < (1 << 7)) {
@@ -978,12 +981,15 @@ inline const uint8* CodedInputStream::ExpectTagFromArray(
   }
   return NULL;
 }
+#endif
 
+#ifndef IBLIS_KEPT_CodedInputStream_GetDirectBufferPointerInline
 inline void CodedInputStream::GetDirectBufferPointerInline(const void** data,
                                                            int* size) {
   *data = buffer_;
   *size = buffer_end_ - buffer_;
 }
+#endif
 
 #ifndef IBLIS_KEPT_CodedInputStream_ExpectAtEnd
 inline bool CodedInputStream::ExpectAtEnd() {
@@ -1022,6 +1028,7 @@ inline uint8* CodedOutputStream::GetDirectBufferForNBytesAndAdvance(int size) {
 
 
 
+#ifndef IBLIS_KEPT_CodedOutputStream_WriteLittleEndian32ToArray
 inline uint8* CodedOutputStream::WriteLittleEndian32ToArray(uint32 value,
                                                             uint8* target) {
 #if defined(PROTOBUF_LITTLE_ENDIAN)
@@ -1034,6 +1041,7 @@ inline uint8* CodedOutputStream::WriteLittleEndian32ToArray(uint32 value,
 #endif
   return target + sizeof(value);
 }
+#endif
 
 inline uint8* CodedOutputStream::WriteLittleEndian64ToArray(uint64 value,
                                                             uint8* target) {
@@ -1059,6 +1067,7 @@ inline void CodedOutputStream::WriteTag(uint32 value) {
   WriteVarint32(value);
 }
 
+#ifndef IBLIS_KEPT_CodedOutputStream_WriteTagToArray
 inline uint8* CodedOutputStream::WriteTagToArray(
     uint32 value, uint8* target) {
   if (value < (1 << 7)) {
@@ -1072,6 +1081,7 @@ inline uint8* CodedOutputStream::WriteTagToArray(
     return WriteVarint32FallbackToArray(value, target);
   }
 }
+#endif
 
 inline int CodedOutputStream::VarintSize32(uint32 value) {
   if (value < (1 << 7)) {

@@ -84,7 +84,7 @@ class LIBPROTOBUF_EXPORT UnknownFieldSet {
   void ClearAndFreeMemory();
 
   // Is this set empty?
-  inline bool empty() const;
+  bool empty() const;
 
   // Merge the contents of some other UnknownFieldSet with this one.
   void MergeFrom(const UnknownFieldSet& other);   // 0x00000001456DAF70
@@ -235,9 +235,11 @@ inline void UnknownFieldSet::Clear() {
 // unknown_field_set.cc's, inlined into every generated Clear by LTCG
 
 
+#ifndef IBLIS_KEPT_UnknownFieldSet_empty
 inline bool UnknownFieldSet::empty() const {
   return fields_ == NULL || fields_->empty();
 }
+#endif
 
 inline void UnknownFieldSet::Swap(UnknownFieldSet* x) {
   std::swap(fields_, x->fields_);

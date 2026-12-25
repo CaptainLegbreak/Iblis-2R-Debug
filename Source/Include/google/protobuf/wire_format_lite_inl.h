@@ -78,6 +78,7 @@ inline bool WireFormatLite::ReadPrimitive<int32, WireFormatLite::TYPE_INT32>(
   *value = static_cast<int32>(temp);
   return true;
 }
+#ifndef IBLIS_KEPT_ReadPrimitive_int64
 template <>
 inline bool WireFormatLite::ReadPrimitive<int64, WireFormatLite::TYPE_INT64>(
     io::CodedInputStream* input,
@@ -87,6 +88,7 @@ inline bool WireFormatLite::ReadPrimitive<int64, WireFormatLite::TYPE_INT64>(
   *value = static_cast<int64>(temp);
   return true;
 }
+#endif
 template <>
 inline bool WireFormatLite::ReadPrimitive<uint32, WireFormatLite::TYPE_UINT32>(
     io::CodedInputStream* input,
@@ -147,6 +149,7 @@ inline bool WireFormatLite::ReadPrimitive<int64, WireFormatLite::TYPE_SFIXED64>(
   *value = static_cast<int64>(temp);
   return true;
 }
+#ifndef IBLIS_KEPT_ReadPrimitive_float
 template <>
 inline bool WireFormatLite::ReadPrimitive<float, WireFormatLite::TYPE_FLOAT>(
     io::CodedInputStream* input,
@@ -156,6 +159,7 @@ inline bool WireFormatLite::ReadPrimitive<float, WireFormatLite::TYPE_FLOAT>(
   *value = DecodeFloat(temp);
   return true;
 }
+#endif
 template <>
 inline bool WireFormatLite::ReadPrimitive<double, WireFormatLite::TYPE_DOUBLE>(
     io::CodedInputStream* input,
@@ -716,12 +720,14 @@ IBLIS_WRITER uint8* WireFormatLite::WriteSFixed64ToArray(int field_number,
   return WriteSFixed64NoTagToArray(value, target);
 }
 #endif
+#ifndef IBLIS_KEPT_Float
 IBLIS_WRITER uint8* WireFormatLite::WriteFloatToArray(int field_number,
                                                 float value,
                                                 uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_FIXED32, target);
   return WriteFloatNoTagToArray(value, target);
 }
+#endif
 #if !defined(IBLIS_KEPT_Double)
 
 #endif
