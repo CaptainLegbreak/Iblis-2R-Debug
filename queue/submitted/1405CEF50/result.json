@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405CEF50",
+ "target": "ClientRecordSentPacket",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405CEF50"
+ ],
+ "imports": {},
+ "source_sha256": "0ad266bc4857898770eb1dd5fc8db782acaafef17f6fa3541139aabc37bb3621",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:37:15",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

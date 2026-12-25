@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404C0990",
+ "target": "NPCMENU_SetEntryType3",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404C0990"
+ ],
+ "imports": {},
+ "source_sha256": "65c3ffec41e26a1725f41eab37faafc7ebcecdd1d09b5d1d9392d63ed44a5cd3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:37:02",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

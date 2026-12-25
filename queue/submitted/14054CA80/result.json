@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014054CA80",
+ "target": "GetItemInCursor",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014054CA80"
+ ],
+ "imports": {},
+ "source_sha256": "073cf0d844b2ae2dc185e7e927cb071844d73987cd803ee3c47e2b0ced4168a4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:37:15",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

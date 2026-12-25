@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140357110",
+ "target": "Vector_140357110::operator[]",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140353A20",
+  "0x0000000140357110",
+  "0x0000000140358CF0"
+ ],
+ "imports": {},
+ "source_sha256": "a41bf8970eb71c61941147f80f0ee474fce620dd86b3b6cb730dcc2312ede1c4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:36:53",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

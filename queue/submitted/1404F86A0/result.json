@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404F86A0",
+ "target": "Handle_SCMD_ITEMUPDATEREQUIREMENTSMET",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404F86A0"
+ ],
+ "imports": {},
+ "source_sha256": "e939e6c0697922391470094b658223a6b6e5d82b0f30f155839d4e4079014b4a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:37:05",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
