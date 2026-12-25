@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140A4AB30",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 13:27:06Z",
+ "batch": "2d-cx7a-20261225052706",
+ "size": 721,
+ "name": "ITEMS_GetWeaponAttackSpeed",
+ "file": "Source/D2Common/Items/Items.cpp",
+ "via": "va"
+}
