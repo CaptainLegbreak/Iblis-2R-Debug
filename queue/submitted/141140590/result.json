@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141140590",
+ "target": "UpdateTraversalAnimation",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141140590"
+ ],
+ "imports": {},
+ "source_sha256": "74dbf9ec32fb567369485da0476f22102cb0eb3c5a1f170e4eb49819eb90e932",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:21:27",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
