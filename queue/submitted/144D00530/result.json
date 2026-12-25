@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144D00530",
+ "target": "bgs::protocol::account::v1::GetGameAccountStateRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144D00530",
+  "0x0000000144D18DB0",
+  "0x0000000144D19520",
+  "0x0000000144D19880",
+  "0x0000000144D19F10",
+  "0x0000000144D1A140",
+  "0x0000000144D1A690",
+  "0x0000000144D1BE50",
+  "0x0000000144D1C070",
+  "0x0000000144D1D830",
+  "0x0000000144D1DB50"
+ ],
+ "imports": {},
+ "source_sha256": "ddce25bab1bd4ed9dd055099521ce5a7280b5d57e789f47275b503682a175fc2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:39:21",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
