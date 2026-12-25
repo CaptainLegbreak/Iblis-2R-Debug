@@ -165,9 +165,9 @@ void sub_0000000143FF2B40(Object_143FF2B40_10* pArg1, Object_143FF2B40_1* pArg2)
                     return;
                 }
                     int nLocal12;
-                    int nLocal14;
                     int nLocal13;
                     int nLocal15;
+                    int nLocal14;
                 if (sub_0000000140451140(aLocal11, (void*)"%d.%d.%d.%d", &nLocal12, &nLocal13, &nLocal14, &nLocal15) != 4)
                 {
                         Object_143FF2B40_7 tLocal16;
