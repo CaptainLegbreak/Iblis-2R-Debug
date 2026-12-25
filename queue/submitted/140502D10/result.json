@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140502D10",
+ "target": "sub_0000000140502D10",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140502D10"
+ ],
+ "imports": {},
+ "source_sha256": "1b7b67e17c5d8a87f256daefd936eff3a7c0edf38c3e0777a539e6452d0cc55a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 06:13:24",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 12:31:01",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\140502D10\\candidate.cpp(46): error C2664: 'void sub_0000000140501D20(void *,__int64,__int64,void *,void *)': cannot convert argument 2 from 'void *' to '__int64'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
