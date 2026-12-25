@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145826340",
+ "target": "Blizzard::Telemetry::Fenway::Client::TradeTransactionCompleted::Swap",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140338CA0",
+  "0x00000001403390D0",
+  "0x00000001404415F0",
+  "0x00000001404421C0",
+  "0x0000000140867AA0",
+  "0x0000000140867AD0",
+  "0x0000000143BCCB10",
+  "0x0000000143BCCBE0",
+  "0x0000000143BCCD60",
+  "0x0000000143BCD310",
+  "0x0000000143BCDF50",
+  "0x0000000143BE5FE0",
+  "0x0000000143BE6120",
+  "0x0000000143C49E70",
+  "0x0000000145826340"
+ ],
+ "imports": {},
+ "source_sha256": "2ea523e2cfb5e8ed7c2ee68630278901e903668dab49e72d69fc55b202997304",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:11:10",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

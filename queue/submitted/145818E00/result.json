@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145818E00",
+ "target": "Blizzard::Telemetry::Fenway::Client::LobbyActivityChanged::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145818E00",
+  "0x0000000145819B00"
+ ],
+ "imports": {},
+ "source_sha256": "be6a9dd3e993ef274c282e6df10400288af67dc42ea7c41119b6eec93787200c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:11:19",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
