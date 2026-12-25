@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000144C581F0",
+ "chat": "2d-9zy1",
+ "contributor": "claude",
+ "claimed": "2026-12-25 02:16:22Z",
+ "batch": "2d-9zy1-20261224181622",
+ "size": 457,
+ "name": "sub_0000000144C581F0",
+ "file": "Source/Packages/bgs-sdk/src/low/pb/client/whisper_listener.pb.cc",
+ "via": "filter"
+}
