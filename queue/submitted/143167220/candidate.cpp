@@ -1,0 +1,285 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+
+extern char g_000000014B0784C8[];   // 0x000000014B0784C8
+extern char g_000000014B0784CC[];   // 0x000000014B0784CC
+extern char g_000000014B0784D0[];   // 0x000000014B0784D0
+extern char g_000000014B0784D4[];   // 0x000000014B0784D4
+extern char g_000000014B0784D8[];   // 0x000000014B0784D8
+extern char g_000000014B0784DC[];   // 0x000000014B0784DC
+extern char g_000000014B0784E0[];   // 0x000000014B0784E0
+extern char g_000000014B0784E4[];   // 0x000000014B0784E4
+extern char g_000000014B0784E8[];   // 0x000000014B0784E8
+extern char g_000000014B0784EC[];   // 0x000000014B0784EC
+extern char g_000000014B0784F0[];   // 0x000000014B0784F0
+extern char g_000000014B0784F4[];   // 0x000000014B0784F4
+extern char g_000000014B0784F8[];   // 0x000000014B0784F8
+extern char g_000000014B0784FC[];   // 0x000000014B0784FC
+extern char g_000000014B078500[];   // 0x000000014B078500
+extern char g_000000014B078504[];   // 0x000000014B078504
+extern char g_000000014B078508[];   // 0x000000014B078508
+extern char g_000000014B07850C[];   // 0x000000014B07850C
+extern char g_000000014B078510[];   // 0x000000014B078510
+extern char g_000000014B078514[];   // 0x000000014B078514
+extern char g_000000014B078518[];   // 0x000000014B078518
+extern char g_000000014B07851C[];   // 0x000000014B07851C
+extern char g_000000014B078520[];   // 0x000000014B078520
+extern char g_000000014B078524[];   // 0x000000014B078524
+extern char g_000000014B078528[];   // 0x000000014B078528
+extern char g_000000014B078530[];   // 0x000000014B078530
+extern char g_000000014B078534[];   // 0x000000014B078534
+extern char g_000000014B078538[];   // 0x000000014B078538
+extern char g_000000014B07853C[];   // 0x000000014B07853C
+extern char g_000000014B078540[];   // 0x000000014B078540
+extern char g_000000014B078544[];   // 0x000000014B078544
+extern char g_000000014B078548[];   // 0x000000014B078548
+extern char g_000000014B07854C[];   // 0x000000014B07854C
+extern char g_000000014B078550[];   // 0x000000014B078550
+extern char g_000000014B078554[];   // 0x000000014B078554
+extern char g_000000014B078558[];   // 0x000000014B078558
+extern char g_000000014B07855C[];   // 0x000000014B07855C
+extern char g_000000014B078560[];   // 0x000000014B078560
+extern char g_000000014B078564[];   // 0x000000014B078564
+extern char g_000000014B078568[];   // 0x000000014B078568
+extern char g_000000014B07856C[];   // 0x000000014B07856C
+extern char g_000000014B078570[];   // 0x000000014B078570
+extern char g_000000014B078574[];   // 0x000000014B078574
+extern char g_000000014B078578[];   // 0x000000014B078578
+extern char g_000000014B07857C[];   // 0x000000014B07857C
+extern char g_000000014B078580[];   // 0x000000014B078580
+extern char g_000000014B078584[];   // 0x000000014B078584
+extern char g_000000014B078588[];   // 0x000000014B078588
+extern char g_000000014B07858C[];   // 0x000000014B07858C
+extern char g_000000014B078590[];   // 0x000000014B078590
+extern char g_000000014B078594[];   // 0x000000014B078594
+extern char g_000000014B078598[];   // 0x000000014B078598
+extern char g_000000014B07859C[];   // 0x000000014B07859C
+extern char g_000000014B0785A0[];   // 0x000000014B0785A0
+extern char g_000000014B0785A4[];   // 0x000000014B0785A4
+extern char g_000000014B0785A8[];   // 0x000000014B0785A8
+extern char g_000000014B0785AC[];   // 0x000000014B0785AC
+extern char g_000000014B0785B0[];   // 0x000000014B0785B0
+extern char g_000000014B0785B4[];   // 0x000000014B0785B4
+extern char g_000000014B0785B8[];   // 0x000000014B0785B8
+extern char g_000000014B0785BC[];   // 0x000000014B0785BC
+extern char g_000000014B0785C0[];   // 0x000000014B0785C0
+extern char g_000000014B0785C4[];   // 0x000000014B0785C4
+extern char g_000000014B0785C8[];   // 0x000000014B0785C8
+extern char g_000000014B0785CC[];   // 0x000000014B0785CC
+extern char g_000000014B0785D0[];   // 0x000000014B0785D0
+extern char g_000000014B0785D4[];   // 0x000000014B0785D4
+extern char g_000000014B0785D8[];   // 0x000000014B0785D8
+extern char g_000000014B0785DC[];   // 0x000000014B0785DC
+extern char g_000000014B0785E0[];   // 0x000000014B0785E0
+extern char g_000000014B0785E4[];   // 0x000000014B0785E4
+extern char g_000000014B0785E8[];   // 0x000000014B0785E8
+extern char g_000000014B0785EC[];   // 0x000000014B0785EC
+extern char g_000000014B0785F4[];   // 0x000000014B0785F4
+extern char g_000000014B0785F8[];   // 0x000000014B0785F8
+extern char g_000000014B0785FC[];   // 0x000000014B0785FC
+extern char g_000000014B078600[];   // 0x000000014B078600
+extern char g_000000014B078604[];   // 0x000000014B078604
+extern char g_000000014B078608[];   // 0x000000014B078608
+extern char g_000000014B07860C[];   // 0x000000014B07860C
+extern char g_000000014B078610[];   // 0x000000014B078610
+extern char g_000000014B078614[];   // 0x000000014B078614
+extern char g_000000014B078618[];   // 0x000000014B078618
+extern char g_000000014B07861C[];   // 0x000000014B07861C
+extern char g_000000014B078620[];   // 0x000000014B078620
+extern char g_000000014B078624[];   // 0x000000014B078624
+extern char g_000000014B078628[];   // 0x000000014B078628
+extern char g_000000014B07862C[];   // 0x000000014B07862C
+extern char g_000000014B078630[];   // 0x000000014B078630
+extern char g_000000014B078634[];   // 0x000000014B078634
+extern char g_000000014B078638[];   // 0x000000014B078638
+extern char g_000000014B07863C[];   // 0x000000014B07863C
+extern char g_000000014B078640[];   // 0x000000014B078640
+extern char g_000000014B078644[];   // 0x000000014B078644
+extern char g_000000014B078648[];   // 0x000000014B078648
+extern char g_000000014B07864C[];   // 0x000000014B07864C
+extern char g_000000014B078650[];   // 0x000000014B078650
+extern char g_000000014B078654[];   // 0x000000014B078654
+extern char g_000000014B078658[];   // 0x000000014B078658
+extern char g_000000014B07865C[];   // 0x000000014B07865C
+extern char g_000000014B078660[];   // 0x000000014B078660
+extern char g_000000014B078664[];   // 0x000000014B078664
+extern char g_000000014B078668[];   // 0x000000014B078668
+extern char g_000000014B07866C[];   // 0x000000014B07866C
+extern char g_000000014B078670[];   // 0x000000014B078670
+extern char g_000000014B078674[];   // 0x000000014B078674
+extern char g_000000014B078678[];   // 0x000000014B078678
+extern char g_000000014B07867C[];   // 0x000000014B07867C
+extern char g_000000014B078680[];   // 0x000000014B078680
+extern char g_000000014B078684[];   // 0x000000014B078684
+extern char g_000000014B078688[];   // 0x000000014B078688
+extern char g_000000014B07868C[];   // 0x000000014B07868C
+extern char g_000000014B078690[];   // 0x000000014B078690
+extern char g_000000014B078694[];   // 0x000000014B078694
+extern char g_000000014B078698[];   // 0x000000014B078698
+extern char g_000000014B07869C[];   // 0x000000014B07869C
+extern char g_000000014B0786A0[];   // 0x000000014B0786A0
+extern char g_000000014B0786A4[];   // 0x000000014B0786A4
+extern char g_000000014B0786A8[];   // 0x000000014B0786A8
+extern char g_000000014B0786AC[];   // 0x000000014B0786AC
+extern char g_000000014B0786B0[];   // 0x000000014B0786B0
+extern char g_000000014B0786B4[];   // 0x000000014B0786B4
+extern char g_000000014B0786B8[];   // 0x000000014B0786B8
+extern int g_000000014B0786BC;   // 0x000000014B0786BC
+extern char g_000000014B0786C0[];   // 0x000000014B0786C0
+extern char g_000000014B0786C4[];   // 0x000000014B0786C4
+extern char g_000000014B0786C8[];   // 0x000000014B0786C8
+extern char g_000000014B0786CC[];   // 0x000000014B0786CC
+extern char g_000000014B0786D0[];   // 0x000000014B0786D0
+extern char g_000000014B0786D4[];   // 0x000000014B0786D4
+extern char g_000000014B0786D8[];   // 0x000000014B0786D8
+extern char g_000000014B0786DC[];   // 0x000000014B0786DC
+extern char g_000000014B0786E0[];   // 0x000000014B0786E0
+extern char g_000000014B0786E4[];   // 0x000000014B0786E4
+extern char g_000000014B0786E8[];   // 0x000000014B0786E8
+extern char g_000000014B0786EC[];   // 0x000000014B0786EC
+extern char g_000000014B0786F0[];   // 0x000000014B0786F0
+extern char g_000000014B0786F4[];   // 0x000000014B0786F4
+void sub_0000000141A9C4A0(void*, void*, int);   // 0x0000000141A9C4A0
+
+// 0x0000000143167220
+void sub_0000000143167220()
+{
+    sub_0000000141A9C4A0(&g_000000014B0786BC, (void*)"EffectID", 0);
+    sub_0000000141A9C4A0(g_000000014B078654, (void*)"Color.Color", 0);
+    sub_0000000141A9C4A0(g_000000014B0785BC, (void*)"Transparency", 0);
+    sub_0000000141A9C4A0(g_000000014B07861C, (void*)"Transparency.Type", 0);
+    sub_0000000141A9C4A0(g_000000014B078534, (void*)"Blend", 0);
+    sub_0000000141A9C4A0(g_000000014B0786A8, (void*)"Blend.TextureBase", 0);
+    sub_0000000141A9C4A0(g_000000014B078574, (void*)"Blend.BaseUVScaleAndOffset", 0);
+    sub_0000000141A9C4A0(g_000000014B078620, (void*)"Blend.BaseContribution", 0);
+    sub_0000000141A9C4A0(g_000000014B07863C, (void*)"Blend.BaseSample", 0);
+    sub_0000000141A9C4A0(g_000000014B078520, (void*)"Blend.TextureBlend", 0);
+    sub_0000000141A9C4A0(g_000000014B078544, (void*)"Blend.BlendUVScaleAndOffset", 0);
+    sub_0000000141A9C4A0(g_000000014B078688, (void*)"Blend.BlendContribution", 0);
+    sub_0000000141A9C4A0(g_000000014B078698, (void*)"Blend.BlendOp", 0);
+    sub_0000000141A9C4A0(g_000000014B07862C, (void*)"Blend.BlendSample", 0);
+    sub_0000000141A9C4A0(g_000000014B0785B4, (void*)"BlendMask", 0);
+    sub_0000000141A9C4A0(g_000000014B07854C, (void*)"BlendMask.Mask", 0);
+    sub_0000000141A9C4A0(g_000000014B07850C, (void*)"BlendMask.BlendMaskUVScaleAndOffset", 0);
+    sub_0000000141A9C4A0(g_000000014B078648, (void*)"BlendMask.MaskOp", 0);
+    sub_0000000141A9C4A0(g_000000014B0785D4, (void*)"BlendMask.Invert", 0);
+    sub_0000000141A9C4A0(g_000000014B078614, (void*)"BlendMask.Sample", 0);
+    sub_0000000141A9C4A0(g_000000014B078584, (void*)"AlphaMask", 0);
+    sub_0000000141A9C4A0(g_000000014B0786A4, (void*)"AlphaMask.Mask", 0);
+    sub_0000000141A9C4A0(g_000000014B0784CC, (void*)"AlphaMask.AlphaMaskUVScaleAndOffset", 0);
+    sub_0000000141A9C4A0(g_000000014B0786CC, (void*)"AlphaMask.MaskOp", 0);
+    sub_0000000141A9C4A0(g_000000014B0784E4, (void*)"AlphaMask.Invert", 0);
+    sub_0000000141A9C4A0(g_000000014B0784FC, (void*)"AlphaMask.AlphaOnly", 0);
+    sub_0000000141A9C4A0(g_000000014B0784F0, (void*)"AlphaMask.AtlasAlphaOnly", 0);
+    sub_0000000141A9C4A0(g_000000014B078588, (void*)"AlphaMask.Sample", 0);
+    sub_0000000141A9C4A0(g_000000014B0785D8, (void*)"Emissive", 0);
+    sub_0000000141A9C4A0(g_000000014B07868C, (void*)"Emissive.Emissive.Intensity", 0);
+    sub_0000000141A9C4A0(g_000000014B07865C, (void*)"Emissive.Emissive.Focus", 0);
+    sub_0000000141A9C4A0(g_000000014B078578, (void*)"UVDistortion", 0);
+    sub_0000000141A9C4A0(g_000000014B0786C8, (void*)"UVDistortion.BlendDistort", 0);
+    sub_0000000141A9C4A0(g_000000014B078678, (void*)"UVDistortion.BlendDistortUVScaleAndOffset", 0);
+    sub_0000000141A9C4A0(g_000000014B078684, (void*)"UVDistortion.BlendDistortIntensity", 0);
+    sub_0000000141A9C4A0(g_000000014B078598, (void*)"UVDistortion.MaskDistort", 0);
+    sub_0000000141A9C4A0(g_000000014B0784F8, (void*)"UVDistortion.MaskDistortUVScaleAndOffset", 0);
+    sub_0000000141A9C4A0(g_000000014B0785A0, (void*)"UVDistortion.MaskDistortIntensity", 0);
+    sub_0000000141A9C4A0(g_000000014B07855C, (void*)"AlphaRemap.AlphaCursor", 0);
+    sub_0000000141A9C4A0(g_000000014B0784F4, (void*)"AlphaRemap.Sample", 0);
+    sub_0000000141A9C4A0(g_000000014B0785D0, (void*)"AlphaRemap.Dissolve", 0);
+    sub_0000000141A9C4A0(g_000000014B078664, (void*)"AlphaRemap.DissolveUVScaleAndOffset", 0);
+    sub_0000000141A9C4A0(g_000000014B0785E8, (void*)"GradientRemap", 0);
+    sub_0000000141A9C4A0(g_000000014B0786C4, (void*)"GradientRemap.GradientMap", 0);
+    sub_0000000141A9C4A0(g_000000014B0785E4, (void*)"GradientRemap.GradientCursor", 0);
+    sub_0000000141A9C4A0(g_000000014B0786E0, (void*)"GradientRemap.Sample", 0);
+    sub_0000000141A9C4A0(g_000000014B078524, (void*)"ModelInstanceTracking.AnimatedModelInstanceIds", 0);
+    sub_0000000141A9C4A0(g_000000014B0784D8, (void*)"VertexDisplacement", 0);
+    sub_0000000141A9C4A0(g_000000014B0786D4, (void*)"VertexDisplacement.DisplacementMap", 0);
+    sub_0000000141A9C4A0(g_000000014B0784C8, (void*)"VertexDisplacement.DisplacementUVScaleAndOffset", 0);
+    sub_0000000141A9C4A0(g_000000014B07856C, (void*)"VertexDisplacement.DisplacementDistance", 0);
+    sub_0000000141A9C4A0(g_000000014B0786A0, (void*)"Light.Power", 0);
+    sub_0000000141A9C4A0(g_000000014B078570, (void*)"Light.Handle", 0);
+    sub_0000000141A9C4A0(g_000000014B078630, (void*)"Light.UID", 0);
+    sub_0000000141A9C4A0(g_000000014B07860C, (void*)"Light.IncludeInLightGrid", 0);
+    sub_0000000141A9C4A0(g_000000014B078670, (void*)"Fresnel", 0);
+    sub_0000000141A9C4A0(g_000000014B078528, (void*)"Fresnel.Gradient", 0);
+    sub_0000000141A9C4A0(g_000000014B078540, (void*)"Fresnel.FresnelCursor", 0);
+    sub_0000000141A9C4A0(g_000000014B0784EC, (void*)"Fresnel.ApplyToColor", 0);
+    sub_0000000141A9C4A0(g_000000014B078640, (void*)"Fresnel.ApplyToAlpha", 0);
+    sub_0000000141A9C4A0(g_000000014B07858C, (void*)"Fresnel.BlendOp", 0);
+    sub_0000000141A9C4A0(g_000000014B0784D4, (void*)"Fresnel.DoubleSided", 0);
+    sub_0000000141A9C4A0(g_000000014B078608, (void*)"Decal", 0);
+    sub_0000000141A9C4A0(g_000000014B078694, (void*)"Decal.Direction", 0);
+    sub_0000000141A9C4A0(g_000000014B0785F4, (void*)"Decal.DiffuseMap", 0);
+    sub_0000000141A9C4A0(g_000000014B078668, (void*)"Decal.NormalMap", 0);
+    sub_0000000141A9C4A0(g_000000014B078504, (void*)"Decal.OrmMap", 0);
+    sub_0000000141A9C4A0(g_000000014B0786DC, (void*)"Decal.EmissiveMap", 0);
+    sub_0000000141A9C4A0(g_000000014B0786F0, (void*)"Decal.DecalSize", 0);
+    sub_0000000141A9C4A0(g_000000014B078650, (void*)"Decal.EdgeFade", 0);
+    sub_0000000141A9C4A0(g_000000014B078510, (void*)"Decal.FadeInAngle", 0);
+    sub_0000000141A9C4A0(g_000000014B078638, (void*)"Decal.FadeOutAngle", 0);
+    sub_0000000141A9C4A0(g_000000014B078628, (void*)"Decal.DecalWeight", 0);
+    sub_0000000141A9C4A0(g_000000014B078660, (void*)"Decal.ApplyToAlbedo", 0);
+    sub_0000000141A9C4A0(g_000000014B07851C, (void*)"Decal.ApplyToNormal", 0);
+    sub_0000000141A9C4A0(g_000000014B078618, (void*)"Decal.ApplyToOcclusion", 0);
+    sub_0000000141A9C4A0(g_000000014B07864C, (void*)"Decal.ApplyToRoughness", 0);
+    sub_0000000141A9C4A0(g_000000014B0784DC, (void*)"Decal.ApplyToMetalness", 0);
+    sub_0000000141A9C4A0(g_000000014B078500, (void*)"Decal.ThresholdValue", 0);
+    sub_0000000141A9C4A0(g_000000014B078600, (void*)"Decal.ThresholdHardness", 0);
+    sub_0000000141A9C4A0(g_000000014B078518, (void*)"Animation", 0);
+    sub_0000000141A9C4A0(g_000000014B0785B0, (void*)"Animation.Skeleton", 0);
+    sub_0000000141A9C4A0(g_000000014B078564, (void*)"Animation.AnimationFile", 0);
+    sub_0000000141A9C4A0(g_000000014B0786B4, (void*)"Animation.Speed", 0);
+    sub_0000000141A9C4A0(g_000000014B078530, (void*)"Animation.LoopCount", 0);
+    sub_0000000141A9C4A0(g_000000014B078550, (void*)"Exposure", 0);
+    sub_0000000141A9C4A0(g_000000014B0785C8, (void*)"Exposure.PhysicalExposure", 0);
+    sub_0000000141A9C4A0(g_000000014B078580, (void*)"Exposure.PhysicalIntensity", 0);
+    sub_0000000141A9C4A0(g_000000014B0784D0, (void*)"Exposure.ExposureMultiplier", 0);
+    sub_0000000141A9C4A0(g_000000014B0785C0, (void*)"MeshSampling", 0);
+    sub_0000000141A9C4A0(g_000000014B0786EC, (void*)"Liquid", 0);
+    sub_0000000141A9C4A0(g_000000014B07867C, (void*)"Liquid.LiquidBase", 0);
+    sub_0000000141A9C4A0(g_000000014B078568, (void*)"Liquid.LiquidBaseOp", 0);
+    sub_0000000141A9C4A0(g_000000014B078558, (void*)"Liquid.LiquidBaseUVScaleAndOffset", 0);
+    sub_0000000141A9C4A0(g_000000014B078604, (void*)"Liquid.LiquidBaseInvert", 0);
+    sub_0000000141A9C4A0(g_000000014B0786B0, (void*)"Liquid.LiquidMask", 0);
+    sub_0000000141A9C4A0(g_000000014B0786E8, (void*)"Liquid.SpeckleMap", 0);
+    sub_0000000141A9C4A0(g_000000014B0785AC, (void*)"Liquid.NormalMap", 0);
+    sub_0000000141A9C4A0(g_000000014B0785E0, (void*)"Liquid.SpeckleIntensity", 0);
+    sub_0000000141A9C4A0(g_000000014B078594, (void*)"Liquid.AlphaThreshold", 0);
+    sub_0000000141A9C4A0(g_000000014B0785CC, (void*)"Liquid.Roughness", 0);
+    sub_0000000141A9C4A0(g_000000014B0786D0, (void*)"Liquid.CubemapIntensity", 0);
+    sub_0000000141A9C4A0(g_000000014B0785EC, (void*)"Liquid.WrapValue", 0);
+    sub_0000000141A9C4A0(g_000000014B0786AC, (void*)"Liquid.NormalIntensity", 0);
+    sub_0000000141A9C4A0(g_000000014B07859C, (void*)"Liquid.LiquidHardness", 0);
+    sub_0000000141A9C4A0(g_000000014B078610, (void*)"Liquid.EdgeHardness", 0);
+    sub_0000000141A9C4A0(g_000000014B0786D8, (void*)"Liquid.EdgeControl", 0);
+    sub_0000000141A9C4A0(g_000000014B078554, (void*)"Liquid.CenterColor", 0);
+    sub_0000000141A9C4A0(g_000000014B078514, (void*)"Liquid.EdgeColor", 0);
+    sub_0000000141A9C4A0(g_000000014B078680, (void*)"Liquid.HeadlightContribution", 0);
+    sub_0000000141A9C4A0(g_000000014B078538, (void*)"LiquidColorMap", 0);
+    sub_0000000141A9C4A0(g_000000014B0786B8, (void*)"LiquidColorMap.ColorMap", 0);
+    sub_0000000141A9C4A0(g_000000014B07853C, (void*)"LiquidColorMap.ColorMapUVScaleAndOffset", 0);
+    sub_0000000141A9C4A0(g_000000014B0784E0, (void*)"FastLit", 0);
+    sub_0000000141A9C4A0(g_000000014B0785A8, (void*)"FullLit", 0);
+    sub_0000000141A9C4A0(g_000000014B078644, (void*)"BackfaceCulling", 0);
+    sub_0000000141A9C4A0(g_000000014B0785A4, (void*)"EnableAuraStencil", 0);
+    sub_0000000141A9C4A0(g_000000014B0785B8, (void*)"Atlas.TexID", 0);
+    sub_0000000141A9C4A0(g_000000014B078560, (void*)"Atlas.Flipbook", 0);
+    sub_0000000141A9C4A0(g_000000014B0786F4, (void*)"General.MipBias", 0);
+    sub_0000000141A9C4A0(g_000000014B0785DC, (void*)"General.DrawResolution", 0);
+    sub_0000000141A9C4A0(g_000000014B0785C4, (void*)"Shadows", 0);
+    sub_0000000141A9C4A0(g_000000014B078690, (void*)"Shadows.ShadowThreshold", 0);
+    sub_0000000141A9C4A0(g_000000014B078624, (void*)"ColorVariant", 0);
+    sub_0000000141A9C4A0(g_000000014B078658, (void*)"ColorVariant.VariantContribution", 0);
+    sub_0000000141A9C4A0(g_000000014B078634, (void*)"ColorVariant.TransformIndex", 0);
+    sub_0000000141A9C4A0(g_000000014B07866C, (void*)"AlphaThreshold", 0);
+    sub_0000000141A9C4A0(g_000000014B0784E8, (void*)"AlphaThreshold.Mask", 0);
+    sub_0000000141A9C4A0(g_000000014B0785FC, (void*)"AlphaThreshold.AlphaThresholdMaskUVScaleAndOffset", 0);
+    sub_0000000141A9C4A0(g_000000014B0786C0, (void*)"AlphaThreshold.Invert", 0);
+    sub_0000000141A9C4A0(g_000000014B078508, (void*)"AlphaThreshold.MaskSample", 0);
+    sub_0000000141A9C4A0(g_000000014B0785F8, (void*)"AlphaThreshold.AlphaRemap", 0);
+    sub_0000000141A9C4A0(g_000000014B07857C, (void*)"AlphaThreshold.AlphaThresholdRemapCursor", 0);
+    sub_0000000141A9C4A0(g_000000014B078674, (void*)"AlphaThreshold.RemapSample", 0);
+    sub_0000000141A9C4A0(g_000000014B078590, (void*)"Diffuse.UVScaleAndOffset", 0);
+    sub_0000000141A9C4A0(g_000000014B078548, (void*)"MonsterFade", 0);
+    sub_0000000141A9C4A0(g_000000014B07869C, (void*)"MonsterFade.Fade", 0);
+    sub_0000000141A9C4A0(g_000000014B0786E4, (void*)"Multiplicative", 0);
+}
