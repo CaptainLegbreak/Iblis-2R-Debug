@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143C3A5A0",
+ "target": "Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings::SerializeWithCachedSizesToArray",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143C3A5A0",
+  "0x0000000143C3AEC0",
+  "0x0000000143C3AEE0",
+  "0x0000000143C3AF00",
+  "0x0000000143C3AF20",
+  "0x0000000143C3AF40",
+  "0x0000000143C3AF90",
+  "0x0000000143C3AFE0",
+  "0x0000000143C3B030",
+  "0x0000000143C3B080",
+  "0x0000000143C3B0D0",
+  "0x0000000143C3B120",
+  "0x0000000143C3B140",
+  "0x0000000143C3B5B0"
+ ],
+ "imports": {},
+ "source_sha256": "23b2695422dc3f84d4f2d44119f9343728e608610d2db46182564d74a7a4ca1e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:36:25",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "google::protobuf::internal::?A0x99ed4438::WireFormatLite_WriteStringToArray: ours is 42 bytes, the original is 62",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1406E3C70: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: google::protobuf::internal::?A0x99ed4438::WireFormatLite_WriteStringToArray: ours is 42 bytes, the original is 62"
+  }
+ ]
+}
