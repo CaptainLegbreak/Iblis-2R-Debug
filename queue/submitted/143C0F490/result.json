@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143C0F490",
+ "target": "Blizzard::Telemetry::Fenway::Client::BossKilled::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143C0F490",
+  "0x0000000143C112A0"
+ ],
+ "imports": {},
+ "source_sha256": "212d4fc0d5839eea726ef60eac07732939f187f36234549e1be7ac60a4e1d866",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:46:59",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

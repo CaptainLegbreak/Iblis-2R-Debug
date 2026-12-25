@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143C1C870",
+ "target": "Blizzard::Telemetry::Fenway::Client::CharacterDeleted::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143C1C870"
+ ],
+ "imports": {},
+ "source_sha256": "74c2e84b38d5b55feb6db1da6021d4115745f8ed77c152d0c7d29f90d766585f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:47:29",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143C20BA0",
+ "target": "Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC6620",
+  "0x0000000143BC6640",
+  "0x0000000143BC6850",
+  "0x0000000143BC68A0",
+  "0x0000000143BC6940",
+  "0x0000000143BC6970",
+  "0x0000000143BC6A10",
+  "0x0000000143BCD9C0",
+  "0x0000000143C20BA0"
+ ],
+ "imports": {},
+ "source_sha256": "8341caf4c6d166d427923c9ebdd5e0b4c7e76c6be9afc46601d00fbd2a84f68e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:47:44",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
