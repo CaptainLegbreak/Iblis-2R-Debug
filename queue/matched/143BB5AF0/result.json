@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BB5AF0",
+ "target": "stbi_zlib_compress",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BB5AF0"
+ ],
+ "imports": {},
+ "source_sha256": "c72e5c50e4a7e76f3894b906256fa9aaaa5b9e029a0fbf50b886ccf5300ece9b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:49:53",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:06:12"
+}

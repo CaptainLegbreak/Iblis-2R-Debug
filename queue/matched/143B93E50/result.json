@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143B93E50",
+ "target": "stbi__cpuid3",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143B93E50"
+ ],
+ "imports": {},
+ "source_sha256": "a541b8a134a43197e8c68026b630c0213c9379206b93459c722dfff7a2a13a9c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:49:16",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:06:12"
+}

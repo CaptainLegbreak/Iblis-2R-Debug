@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001443DC9C0",
+ "target": "encode_frame_to_data_rate",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001443DC9C0"
+ ],
+ "imports": {},
+ "source_sha256": "2251b11b52269703068378867512b0a6d1b937000decd5f11021d23f1e1a4748",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:45:09",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:06:12"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BAA920",
+ "target": "stbi__pic_load_core",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BAA920"
+ ],
+ "imports": {},
+ "source_sha256": "6bdd0fdaa791714e107941cf16d9cc83e3192926f0e49584c048936614ecdc2b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:49:16",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:06:12"
+}
