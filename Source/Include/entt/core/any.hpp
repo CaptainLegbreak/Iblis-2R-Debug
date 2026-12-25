@@ -135,11 +135,7 @@ class any {
 
     template<typename Type>
     static constexpr vtable_type * vtable_of() {
-        if constexpr(std::is_void_v<Type>) {
-            return &void_vtable;
-        } else {
-            return &basic_vtable<Type>;
-        }
+        return &basic_vtable<Type>;
     }
 
 public:
@@ -156,7 +152,7 @@ public:
      */
     template<typename Type, typename... Args>
     explicit any(std::in_place_type_t<Type>, [[maybe_unused]] Args &&... args)
-        : vtable{vtable_of<Type>()},
+        : vtable{&basic_vtable<Type>},
           instance{}
     {
         if constexpr(!std::is_void_v<Type>) {

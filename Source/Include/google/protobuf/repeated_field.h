@@ -415,7 +415,7 @@ class LIBPROTOBUF_EXPORT StringTypeHandlerBase {
   typedef string Type;
   static string* New();
   static void Delete(string* value);
-  static void Clear(string* value) { value->clear(); }
+  static void Clear(string* value) { value->clear(); }   // 0x000000014162D6D0
   static void Merge(const string& from, string* to) { *to = from; }
   static const Type& default_instance() {
     return ::google::protobuf::internal::GetEmptyString();

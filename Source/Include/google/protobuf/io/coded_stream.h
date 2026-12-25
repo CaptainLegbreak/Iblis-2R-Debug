@@ -652,7 +652,7 @@ class LIBPROTOBUF_EXPORT CodedOutputStream {
   inline uint8* GetDirectBufferForNBytesAndAdvance(int size);
 
   // Write raw bytes, copying them from the given buffer.
-  void WriteRaw(const void* buffer, int size);
+  void WriteRaw(const void* buffer, int size);   // 0x00000001456DE850
   // Like WriteRaw()  but will try to write aliased data if aliasing is
   // turned on.
   void WriteRawMaybeAliased(const void* data, int size);
@@ -704,7 +704,7 @@ class LIBPROTOBUF_EXPORT CodedOutputStream {
 
   // Equivalent to WriteVarint32() except when the value is negative,
   // in which case it must be sign-extended to a full 10 bytes.
-  void WriteVarint32SignExtended(int32 value);   // 0x00000001456DEC40
+  void WriteVarint32SignExtended(int32 value);   // 0x00000001456E22A0
   // Like WriteVarint32SignExtended()  but writing directly to the target array.
   static uint8* WriteVarint32SignExtendedToArray(int32 value, uint8* target);   // 0x0000000143BDE2B0
 

@@ -651,7 +651,6 @@ namespace internal {
 
 class LogFinisher;
 
-#ifndef IBLIS_GENERATED
 class LIBPROTOBUF_EXPORT LogMessage {
  public:
   LogMessage(LogLevel level, const char* filename, int line);   // 0x0000000143BC5180
@@ -683,40 +682,6 @@ class LIBPROTOBUF_EXPORT LogFinisher {
   void operator=(LogMessage& other);   // 0x0000000143BC5780
 };
 
-#else   // common.cc's bodies, which LTCG inlined into every GOOGLE_CHECK of a generated file
-class LIBPROTOBUF_EXPORT LogMessage {
- public:
-  LogMessage(LogLevel level, const char* filename, int line)
-    : level_(level), filename_(filename), line_(line) {}
-  ~LogMessage() {}
-
-  LogMessage& operator<<(const ::String_1400357E0& value);
-  inline LogMessage& operator<<(const char* value) { message_.append(value, strlen(value)); return *this; }
-  LogMessage& operator<<(char value);
-  LogMessage& operator<<(int value);
-  LogMessage& operator<<(uint value);
-  LogMessage& operator<<(long value);
-  LogMessage& operator<<(unsigned long value);
-  LogMessage& operator<<(double value);
-
- private:
-  friend class LogFinisher;
-  void Finish();
-
-  LogLevel level_;
-  const char* filename_;
-  int line_;
-  ::String_1400357E0 message_;
-};
-
-// Used to make the entire "LOG(BLAH) << etc." expression have a void return
-// type and print a newline after each message.
-class LIBPROTOBUF_EXPORT LogFinisher {
- public:
-  inline void operator=(LogMessage& other) { other.Finish(); }
-};
-
-#endif
 
 }  // namespace internal
 
@@ -1139,7 +1104,6 @@ namespace internal {
 // A Mutex is a non-reentrant (aka non-recursive) mutex.  At most one thread T
 // may hold a mutex at a given time.  If T attempts to Lock() the same Mutex
 // while holding it, T will deadlock.
-#ifndef IBLIS_GENERATED
 class LIBPROTOBUF_EXPORT Mutex {
  public:
   // Create a Mutex that is not held by anybody.
@@ -1165,32 +1129,7 @@ class LIBPROTOBUF_EXPORT Mutex {
   GOOGLE_DISALLOW_EVIL_CONSTRUCTORS(Mutex);
 };
 
-#else
-class LIBPROTOBUF_EXPORT Mutex {
- public:
-  // Create a Mutex that is not held by anybody.
-  Mutex();
 
-  // Destructor
-  ~Mutex();
-
-  // Block if necessary until this Mutex is free, then acquire it exclusively.
-  void Lock() { EnterCriticalSection(mInternal); }
-
-  // Release this Mutex.  Caller must hold it exclusively.
-  void Unlock() { LeaveCriticalSection(mInternal); }
-
-  // Crash if this Mutex is not held exclusively by this thread.
-  // May fail to crash when it should; will never crash when it should not.
-  void AssertHeld();
-
- private:
-  ::_RTL_CRITICAL_SECTION* mInternal;
-
-  GOOGLE_DISALLOW_EVIL_CONSTRUCTORS(Mutex);
-};
-
-#endif
 
 // MutexLock(mu) acquires mu when constructed and releases it when destroyed.
 class LIBPROTOBUF_EXPORT MutexLock {
@@ -1217,32 +1156,6 @@ class LIBPROTOBUF_EXPORT MutexLockMaybe {
   GOOGLE_DISALLOW_EVIL_CONSTRUCTORS(MutexLockMaybe);
 };
 
-#ifdef IBLIS_GENERATED
-// log_handler_, the silencer's count and the mutex of common.cc
-typedef void LogHandlerInternal(LogLevel level, const char* filename, int line, const ::String_1400357E0& message);
-extern LogHandlerInternal* log_handler_;
-extern int log_silencer_count_;
-extern Mutex* log_silencer_count_mutex_;
-void InitLogSilencerCountOnce();
-
-inline void LogMessage::Finish() {
-  bool suppress = false;
-
-  if (level_ != LOGLEVEL_FATAL) {
-    InitLogSilencerCountOnce();
-    MutexLock lock(log_silencer_count_mutex_);
-    suppress = log_silencer_count_ > 0;
-  }
-
-  if (!suppress) {
-    log_handler_(level_, filename_, line_, message_);
-  }
-
-  if (level_ == LOGLEVEL_FATAL) {
-    abort();
-  }
-}
-#endif  // IBLIS_GENERATED
 
 }  // namespace internal
 

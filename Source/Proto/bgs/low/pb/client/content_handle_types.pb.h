@@ -4,7 +4,6 @@
 #ifndef PROTOBUF_bgs_2flow_2fpb_2fclient_2fcontent_5fhandle_5ftypes_2eproto__INCLUDED
 #define PROTOBUF_bgs_2flow_2fpb_2fclient_2fcontent_5fhandle_5ftypes_2eproto__INCLUDED
 
-#define IBLIS_GENERATED   // D2R: stubs/common.h has its logging inline for generated files, as LTCG saw it
 #include <string>
 
 #include "google/protobuf/stubs/common.h"
@@ -224,7 +223,7 @@ class TitleIconContentHandle : public ::google::protobuf::Message {
   inline void clear_content_handle();
   static const int kContentHandleFieldNumber = 2;
   inline const ::bgs::protocol::ContentHandle& content_handle() const;
-  ::bgs::protocol::ContentHandle* mutable_content_handle();
+  ::bgs::protocol::ContentHandle* mutable_content_handle();   // 0x0000000144CB7C20
   inline ::bgs::protocol::ContentHandle* release_content_handle();
   inline void set_allocated_content_handle(::bgs::protocol::ContentHandle* content_handle);
 

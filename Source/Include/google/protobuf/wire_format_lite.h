@@ -400,7 +400,7 @@ class LIBPROTOBUF_EXPORT WireFormatLite {
   static inline uint8* WriteSFixed64NoTagToArray(int64 value, output) INL;
   static inline uint8* WriteFloatNoTagToArray   (float value, output) INL;
   static inline uint8* WriteDoubleNoTagToArray  (double value, output) INL;
-  static inline uint8* WriteBoolNoTagToArray    (bool value, output) INL;
+  static inline uint8* WriteBoolNoTagToArray    (bool value, output) INL;   // 0x0000000143BD86A0
   static inline uint8* WriteEnumNoTagToArray    (int value, output) INL;
 
   // Write fields, including tags.

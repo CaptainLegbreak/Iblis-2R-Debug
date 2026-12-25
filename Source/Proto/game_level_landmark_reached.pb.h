@@ -4,7 +4,6 @@
 #ifndef PROTOBUF_game_5flevel_5flandmark_5freached_2eproto__INCLUDED
 #define PROTOBUF_game_5flevel_5flandmark_5freached_2eproto__INCLUDED
 
-#define IBLIS_GENERATED   // D2R: stubs/common.h has its logging inline for generated files, as LTCG saw it
 #include <string>
 
 #include "google/protobuf/stubs/common.h"

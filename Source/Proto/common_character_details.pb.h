@@ -4,7 +4,6 @@
 #ifndef PROTOBUF_common_5fcharacter_5fdetails_2eproto__INCLUDED
 #define PROTOBUF_common_5fcharacter_5fdetails_2eproto__INCLUDED
 
-#define IBLIS_GENERATED   // D2R: stubs/common.h has its logging inline for generated files, as LTCG saw it
 #include <string>
 
 #include "google/protobuf/stubs/common.h"
