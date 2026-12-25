@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F110C0",
+ "target": "ACT1Q5_ObjectOperate_Moldy",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F110C0"
+ ],
+ "imports": {},
+ "source_sha256": "69db3808ddb0c607706d70449fd377756a4bb952fc95fe79e1e5fe8848e51ffd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:53:35",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": []
+}

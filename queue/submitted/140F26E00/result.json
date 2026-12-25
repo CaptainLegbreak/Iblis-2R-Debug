@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F26E00",
+ "target": "ACT4Q2_InitializeObject",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F26E00"
+ ],
+ "imports": {},
+ "source_sha256": "f0d93ad7e7969cedb19525023184a27265cdda0d1ddc1cfb412682211f239f01",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:52:56",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F25DD0",
+ "target": "ACT4Q2_OperateSeal",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F25DD0",
+  "0x0000000140F2F970"
+ ],
+ "imports": {},
+ "source_sha256": "ca2b81d84b7bf15dcaaf76f79c675178dc92df8286b089075b21869a66582446",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:52:59",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

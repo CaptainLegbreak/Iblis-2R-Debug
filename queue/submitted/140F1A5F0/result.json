@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F1A5F0",
+ "target": "ACT1Q4_SetMonolithOrder",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F1A5F0",
+  "0x0000000140F23CD0"
+ ],
+ "imports": {},
+ "source_sha256": "5defca7660a1efb5f7c288f9877007179730a549816bb023331e86885885daff",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:53:17",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
