@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144B9B3A0",
+ "target": "bgs::protocol::channel::v2::CreateChannelOptions::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144B9B3A0",
+  "0x0000000144BB3EB0"
+ ],
+ "imports": {},
+ "source_sha256": "d83cf3a860c7e55cfc9d276489c90fbebd3f6ec3006ddd949fa887d7078e8925",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:58:17",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
