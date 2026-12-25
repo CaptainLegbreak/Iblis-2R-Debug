@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143C37E00",
+ "target": "Blizzard::Telemetry::Fenway::Client::GraphicsSettings::has_hdr_contrast",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143C37E00"
+ ],
+ "imports": {},
+ "source_sha256": "b1a8c378ec3169eb1de62eab99075634c7a33f85b4275698fc6a183996e538b4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:46:12",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:47:43"
+}

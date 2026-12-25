@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143C3D130",
+ "target": "protobuf_AddDesc_settings_5fsystem_5fcpu_2eproto",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC6620",
+  "0x0000000143BC6640",
+  "0x0000000143BC6850",
+  "0x0000000143BC68A0",
+  "0x0000000143BC6940",
+  "0x0000000143BC6970",
+  "0x0000000143BC6A10",
+  "0x0000000143C3D130",
+  "0x0000000143C3E630",
+  "0x0000000143C3EFA0"
+ ],
+ "imports": {},
+ "source_sha256": "381044433e0cd47aca1a9502d1faf2257748c7c360e355721f9f67f6921bb5ef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:46:07",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:47:43"
+}

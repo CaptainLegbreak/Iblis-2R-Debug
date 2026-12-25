@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143C42B60",
+ "target": "protobuf_AssignDesc_common_5fskill_5fstate_2eproto",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCEBD0",
+  "0x0000000143C42B60"
+ ],
+ "imports": {},
+ "source_sha256": "0b2f2319d50a5fc5f9fb14f6ce00b1348fdf02c2792cbcb14fd703b7bf140af0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:46:00",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:47:43"
+}
