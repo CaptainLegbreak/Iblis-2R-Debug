@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001435CBE90",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 13:07:37Z",
+ "batch": "2d-cx7a-20261225050737",
+ "size": 1028,
+ "name": "sub_00000001435CBE90",
+ "file": "Source/Packages/tact/src/codec/codec_encryption.cpp",
+ "via": "va"
+}
