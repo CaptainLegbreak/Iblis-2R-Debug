@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143C2A160",
+ "target": "Blizzard::Telemetry::Fenway::Client::AudioSettings::Swap",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404415F0",
+  "0x00000001404421C0",
+  "0x0000000140867AA0",
+  "0x0000000140867AD0",
+  "0x0000000143BCCB00",
+  "0x0000000143BCCB10",
+  "0x0000000143BCCCF0",
+  "0x0000000143BCCD60",
+  "0x0000000143BCDF50",
+  "0x0000000143C2A160"
+ ],
+ "imports": {},
+ "source_sha256": "b8aa233692da0edddf1129c1cb231a3f78901ef5a0aa9b1af8ae11a2891bd205",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:48:22",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
