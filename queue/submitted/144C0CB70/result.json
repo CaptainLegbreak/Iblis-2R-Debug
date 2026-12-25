@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C0CB70",
+ "target": "bgs::protocol::channel::v2::CreateChannelRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143D7B760",
+  "0x0000000143D7BA30",
+  "0x0000000143D7C0C0",
+  "0x0000000143D7C300",
+  "0x0000000144C0CB70",
+  "0x0000000144C3CDB0",
+  "0x0000000144C3E490",
+  "0x0000000144C3FCA0",
+  "0x0000000144C41E10",
+  "0x0000000144C42270",
+  "0x0000000144C43CE0"
+ ],
+ "imports": {},
+ "source_sha256": "a2397a7ee93b07e2a0baae773d31333927f23123982c273184f39e0218f13dd8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 09:37:19",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "2026-12-25 02:14:55Z",
+   "released": "2026-12-25 02:15:22Z",
+   "reason": "bytes EQUAL: protoc's own MergeFrom from Source/Proto. submit.py refuses it only because the message's other MergeFrom overload is already verified and tools/consistency.py compares names without parameter types. The source needs no change; it can be submitted as it is once the check knows overloads.",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  }
+ ]
+}
