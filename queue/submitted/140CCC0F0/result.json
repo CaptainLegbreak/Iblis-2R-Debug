@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CCC0F0",
+ "target": "PLRMSG_SendKnockbackStatus",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CCC0F0"
+ ],
+ "imports": {},
+ "source_sha256": "3a40a8aa27becfd60f0ad40814c56d0ecfb42a9ef8e7fe44764eb9bfb6ad0df4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:44:46",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": []
+}
