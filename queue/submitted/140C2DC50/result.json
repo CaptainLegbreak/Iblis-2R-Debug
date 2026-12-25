@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C2DC50",
+ "target": "Damage_14034DCB0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C2DC50"
+ ],
+ "imports": {},
+ "source_sha256": "00728e1f3c74a084b9277f7b2eae9b70352f36f97060248a8555279498ab5ba3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:45:16",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
