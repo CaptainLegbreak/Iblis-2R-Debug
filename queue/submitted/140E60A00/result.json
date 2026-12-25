@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E60A00",
+ "target": "SKILLS_SrvDo103_DiabRun",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E60A00"
+ ],
+ "imports": {},
+ "source_sha256": "36ec19b0d0da3e5c53c2118d06a67036e425f2644be1c677f5d3e5802d00ab2e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 09:00:39",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": []
+}

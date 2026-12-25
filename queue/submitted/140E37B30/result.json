@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E37B30",
+ "target": "SKILLS_SrvDo067_Charge",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E37B30",
+  "0x0000000140E3DE40"
+ ],
+ "imports": {},
+ "source_sha256": "1bc76ee6a6dd6d2352d5b3029824edac7527adc8dd6418de317a54cd9a9a2e84",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 09:00:46",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

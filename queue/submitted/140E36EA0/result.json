@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E36EA0",
+ "target": "SKILLS_SrvDo066_HolyFire_HolyShock_Sanctuary_Conviction",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E36EA0",
+  "0x0000000140E3DBC0",
+  "0x0000000140E3DC00"
+ ],
+ "imports": {},
+ "source_sha256": "ab53b4f62dba81675dbfd5ea15124295692dfe452338a7e64fb068cafac40145",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 09:00:32",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
