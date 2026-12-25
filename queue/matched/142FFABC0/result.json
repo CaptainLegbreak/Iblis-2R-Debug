@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142FFABC0",
+ "target": "GetAnimation",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142FFABC0"
+ ],
+ "imports": {},
+ "source_sha256": "05662e9e8d77db6a17d8b8e9ac803fba14a5bf4907e6cb88060234015fca0b1d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:11:16",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 03:42:30"
+}

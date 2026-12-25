@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140680160",
+ "target": "DATATBLS_GetItemTypesTxtRecord",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140680160"
+ ],
+ "imports": {},
+ "source_sha256": "6bc3fc52691231b8b02f678d28d4cf02e2b0f018ee06751b9d4b784f60d1f371",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:18:27",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 03:42:28"
+}

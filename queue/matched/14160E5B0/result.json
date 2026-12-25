@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014160E5B0",
+ "target": "sub_000000014160E5B0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014160E5B0"
+ ],
+ "imports": {},
+ "source_sha256": "0f7a7d284678d483bbcf217a01aaae5669f3309e3737048c09af6753f54b38c9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:21:41",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud-c3",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "sub_000000014160E5B0+0x18: DestroyHeld is marked 0x14160e470 but the original uses 0x140fc2060",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x140615610: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: sub_000000014160E5B0+0x18: DestroyHeld is marked 0x14160e470 but the original uses 0x140fc2060"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 03:42:29"
+}

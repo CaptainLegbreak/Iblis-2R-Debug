@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409FB510",
+ "target": "UNITS_GetShiftedFrameMetrics",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409FB510",
+  "0x0000000140A08C70"
+ ],
+ "imports": {},
+ "source_sha256": "c5116f63f25eceeb7e5aa39d2e5ef04b4258dc924f6807e9a7d8ec671d88dc38",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:19:44",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 03:42:28"
+}

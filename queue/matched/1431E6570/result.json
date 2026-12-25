@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001431E6570",
+ "target": "SubmitDrawCalls",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001431E6570"
+ ],
+ "imports": {},
+ "source_sha256": "56f82146bcf9743e7173ac328043a34cb8d54eae85ede7056e7a6859674165c7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:13:11",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 03:42:30"
+}

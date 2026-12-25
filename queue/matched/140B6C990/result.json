@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B6C990",
+ "target": "DRLGOUTPLACE_CreateAct4LevelConnections",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B6C990"
+ ],
+ "imports": {},
+ "source_sha256": "a59aa850081a86d9b02aa479f4dd15a68b82d7dbd410a4cc4e95c9d85a77ae97",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:19:37",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 03:42:28"
+}
