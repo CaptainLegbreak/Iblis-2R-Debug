@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142D775A0",
+ "target": "FindOrLoadTexture",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142D775A0"
+ ],
+ "imports": {},
+ "source_sha256": "1c79b6c64869a22ca5d79c38196eeae2d03de396148e0a63c10e59ac2b3e8e90",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:17:14",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
