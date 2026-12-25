@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143541EC0",
+ "target": "IntSettings",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143541EC0",
+  "0x0000000143543C00"
+ ],
+ "imports": {},
+ "source_sha256": "166a0c526c93cfd4529021f80a401dde46628eb46f50a2a0541934420af35ce2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:34:50",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
