@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CCD0B0",
+ "target": "UnitGetPotionManaPercent",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CCD0B0"
+ ],
+ "imports": {},
+ "source_sha256": "4c7565b32314f520f7a947201673ef58a1c7d616143c92e2ea55cae0de060f65",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 22:50:10",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

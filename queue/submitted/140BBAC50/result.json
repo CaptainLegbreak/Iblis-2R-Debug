@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BBAC50",
+ "target": "sub_0000000140BBAC50_TestDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BBAC50"
+ ],
+ "imports": {},
+ "source_sha256": "9b22abf489696e20215cdf692c190c8395cebc8553705d5222e18876cbe9c312",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 22:50:01",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

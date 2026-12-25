@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DC9BE0",
+ "target": "PLRSAVE2_WritePlrIntroSection",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DC9BE0"
+ ],
+ "imports": {},
+ "source_sha256": "7ee930f689538214c03925b4f31c5e2fa330c40cbf733e604f5c3064ab06978a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 22:49:54",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

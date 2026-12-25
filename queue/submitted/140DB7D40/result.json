@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DB7D40",
+ "target": "sub_0000000140DB7D40_AnswerTrade",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DB7D40"
+ ],
+ "imports": {},
+ "source_sha256": "544abd15ae3b7e299142e05d4fc5b2d643a175fec5525acf35e917d1c1aafeb5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 22:50:19",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

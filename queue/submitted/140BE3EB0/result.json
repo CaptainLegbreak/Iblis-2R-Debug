@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BE3EB0",
+ "target": "PLAYER_ApplyDeathExperienceLoss",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BE3EB0"
+ ],
+ "imports": {},
+ "source_sha256": "7b68d73e1a56385e6c9b3a8d1c7377ecf96d70646594170e1deda75c62d3b63d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 22:49:59",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
