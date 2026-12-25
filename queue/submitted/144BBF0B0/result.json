@@ -1,0 +1,55 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144BBF0B0",
+ "target": "WireFormatLite::ReadMessageNoVirtual",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::size, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::?A0xaf3291d8::UnknownFieldSet_field_count, google::protobuf::io::?A0xaf3291d8::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0xaf3291d8::WireFormat_ComputeUnknownFieldsSize, google::protobuf::io::?A0xaf3291d8::CodedOutputStream_WriteVarint32FallbackToArray, google::protobuf::io::?A0xaf3291d8::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0xaf3291d8::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0xaf3291d8::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0xaf3291d8::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0xaf3291d8::Inline_WriteFixed64ToArray, google::protobuf::internal::?A0xaf3291d8::Inline_WriteDoubleToArray, google::protobuf::internal::?A0xaf3291d8::Inline_WriteBoolToArray, google::protobuf::internal::?A0xaf3291d8::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0xaf3291d8::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0xaf3291d8::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0xaf3291d8::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0xaf3291d8::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0xaf3291d8::WireFormatLite_WriteFixed64ToArray, google::protobuf::internal::?A0xaf3291d8::WireFormatLite_WriteDoubleToArray"
+ ],
+ "functions_verified": [
+  "0x00000001403BE3A0",
+  "0x0000000143BCD580",
+  "0x0000000143BCD5B0",
+  "0x0000000143BCD610",
+  "0x0000000143BCD630",
+  "0x0000000143BCDA60",
+  "0x0000000143BCDDE0",
+  "0x0000000144BBF0B0",
+  "0x00000001456DD610",
+  "0x00000001456DDC70",
+  "0x00000001456DE160",
+  "0x00000001456DFC70",
+  "0x00000001456DFF00"
+ ],
+ "imports": {},
+ "source_sha256": "5e483281c7d6c23c996d5cd042f7e7d6b9bcf78a2f187fb2eee96c9f00203129",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 18:02:19",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "google::protobuf::io::?A0x253c6afc::ReadVarint32FromArray: ours is 472 bytes, the original is 520",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141111B80: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: google::protobuf::io::?A0x253c6afc::ReadVarint32FromArray: ours is 472 bytes, the original is 520"
+  },
+  {
+   "chat": "2d-8osc",
+   "contributor": "8osc",
+   "claimed": "",
+   "released": "2026-12-25 01:53:01",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
