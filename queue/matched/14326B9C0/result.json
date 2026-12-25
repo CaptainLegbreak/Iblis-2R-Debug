@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014326B9C0",
+ "target": "sub_000000014326B9C0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014326B9C0"
+ ],
+ "imports": {},
+ "source_sha256": "5f24a4154e9b4d88d1a6a9610965502e113908a4379983e8cf3f2dc57f38c8ed",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 17:23:07",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "ft_mem_realloc: ours is 179 bytes, the original is 170",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1409784B0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: ft_mem_realloc: ours is 179 bytes, the original is 170"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:32:13"
+}

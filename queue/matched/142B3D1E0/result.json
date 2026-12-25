@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142B3D1E0",
+ "target": "Lists_1407CFDD0::Lists_1407CFDD0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142B3D1E0"
+ ],
+ "imports": {},
+ "source_sha256": "2d2b84525328727f3e2fbb851b7918f88f783754044b086821fc50a755d67f29",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 16:58:52",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "$0BAA::?$InlineArray_1407CFDD0::?$InlineArray_1407CFDD0: ours is 60 bytes, the original is 39",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1407CFDD0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: $0BAA::?$InlineArray_1407CFDD0::?$InlineArray_1407CFDD0: ours is 60 bytes, the original is 39"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:32:13"
+}

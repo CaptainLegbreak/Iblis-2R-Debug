@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412D1500",
+ "target": "sub_00000001412D1500",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001412D1500"
+ ],
+ "imports": {},
+ "source_sha256": "fce3c0bfe983d4e645a9382d632cf8dac1adf9565a96b4ba80a5a9a76bf1e23a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 17:23:02",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Z:\\home\\claude\\iblis-dbg\\work\\_j2\\120\\u1412D1500.cpp(30): error C2761: '=': redeclaration of member is not allowed",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14052FCF0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Z:\\home\\claude\\iblis-dbg\\work\\_j2\\120\\u1412D1500.cpp(30): error C2761: '=': redeclaration of member is not allowed"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:32:13"
+}
