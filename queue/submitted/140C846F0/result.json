@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C846F0",
+ "target": "GameGetClientByID",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C846F0",
+  "0x0000000140C8C690"
+ ],
+ "imports": {},
+ "source_sha256": "f1899d806659ecf33a1076ae860ec48d9a2c656309ef7e6e64fc32fa4e8625ae",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:17:30",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

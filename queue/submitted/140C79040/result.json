@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C79040",
+ "target": "SCMD_SendSkillUseOnUnit",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C79040"
+ ],
+ "imports": {},
+ "source_sha256": "f238db7c9701bbf1967dcf95c666a9fc3e6259bd3ef264887f55adb3d3a9325d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 10:17:57",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

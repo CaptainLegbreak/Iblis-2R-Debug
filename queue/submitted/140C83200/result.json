@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C83200",
+ "target": "ClientGetClassId",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C83200",
+  "0x0000000140C8C410"
+ ],
+ "imports": {},
+ "source_sha256": "1f1c8d30abefae14671dd006b421fbcab18d5f6aa45972223cc036030feab45f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:17:40",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C9CFB0",
+ "target": "SUNIT_SetTrackedSummonGUID",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C9CFB0",
+  "0x0000000140CA2930"
+ ],
+ "imports": {},
+ "source_sha256": "678ebf9b26c7d0ad36f40ee47318aecb6e2537c99f62d79b4b18adc7156448f2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:17:42",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

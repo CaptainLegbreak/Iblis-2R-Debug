@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D91FB0",
+ "target": "OBJECTS_InitFunction27_GooPile",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D91FB0"
+ ],
+ "imports": {},
+ "source_sha256": "14c29e11977f62b08fb6fcaacf1374e576d85ca07c073f26e3cf2c61aabaa2e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:17:42",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

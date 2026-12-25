@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DA0950",
+ "target": "QUESTS_QuickCheckPlayerGUID",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DA0950"
+ ],
+ "imports": {},
+ "source_sha256": "94dc1f8fcc87e599d2a734c4fa96a19131f0ecd90df4ba19c02bfffb590770af",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:17:49",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

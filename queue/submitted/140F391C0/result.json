@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F391C0",
+ "target": "ACT3Q3_Callback09_PlayerDroppedWithQuestItem",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F391C0"
+ ],
+ "imports": {},
+ "source_sha256": "5b175b5c21927a0bb796bca46bf2759218fb6738de5cd63e3fa049ef0c50d1af",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:17:41",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

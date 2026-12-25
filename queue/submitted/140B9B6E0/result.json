@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B9B6E0",
+ "target": "GAME_CompressRoomUnits",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B9B6E0"
+ ],
+ "imports": {},
+ "source_sha256": "73283519c6423a92576b167e4608957ac37af59900d2bcc6cc3b54c8c2c6dfbf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:17:51",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

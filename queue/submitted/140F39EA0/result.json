@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F39EA0",
+ "target": "ACT3Q4_Callback03_ChangedLevel",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F39EA0"
+ ],
+ "imports": {},
+ "source_sha256": "dd4a1bb19e912f00e1bb72dcc37fc85780c7c6b83e5f61e7b5d5dcac6086adf7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:17:42",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

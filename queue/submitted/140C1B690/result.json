@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C1B690",
+ "target": "MONSTERMODE_StartSequence",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C1B690"
+ ],
+ "imports": {},
+ "source_sha256": "602d8a9958257b58851c5e54b39cf1ffd11480099c8a2e5ec3566ab4edfcdaec",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:17:32",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

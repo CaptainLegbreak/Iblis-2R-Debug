@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E08080",
+ "target": "MONSTERAI_SetTargetOverride",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E08080"
+ ],
+ "imports": {},
+ "source_sha256": "5f515fa62a81dc370fb048c59d814a928fb548dd14e72d8133a31cfa54c85b1b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:17:51",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

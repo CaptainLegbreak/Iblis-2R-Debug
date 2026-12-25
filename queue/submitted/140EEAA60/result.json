@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EEAA60",
+ "target": "AITHINK_Fn042_Vendor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EEAA60"
+ ],
+ "imports": {},
+ "source_sha256": "ba260c0c2cd2c31a4b6e96deaa8cb7628aa3350cb98c6c1df527390098bbd0f2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:17:45",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

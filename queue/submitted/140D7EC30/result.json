@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D7EC30",
+ "target": "SUNITPROXY_CountPlayersInLevel",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D7EC30"
+ ],
+ "imports": {},
+ "source_sha256": "96605ed5c9cdf17281c5327184ffd41ffe12dce3a785dba231d0ded008ff63e1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:17:29",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
