@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141080DB0",
+ "target": "SimulationEndFrame",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141080DB0"
+ ],
+ "imports": {},
+ "source_sha256": "287d8ae250463e480d44eb66212f9cc145dd8f6808d77da5e2f2933272b32155",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:10:21",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
