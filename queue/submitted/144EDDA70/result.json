@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144EDDA70",
+ "target": "bgs::protocol::notification::v2::client::NotificationReceivedNotification::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144EDDA70",
+  "0x0000000144EDEDA0",
+  "0x0000000144EDEE60"
+ ],
+ "imports": {},
+ "source_sha256": "ba3f9b9ca594552a9a64925db1ea965d41efc63c42834f244be14a51f8d83612",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:18:33",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

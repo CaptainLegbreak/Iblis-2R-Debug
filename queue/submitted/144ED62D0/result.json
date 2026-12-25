@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144ED62D0",
+ "target": "bgs::protocol::RoleState::~RoleState",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD4E0",
+  "0x0000000143BCD530",
+  "0x0000000143BCD9F0",
+  "0x0000000143BFD690",
+  "0x0000000144D754D0",
+  "0x0000000144ED62D0",
+  "0x0000000144ED8AC0",
+  "0x0000000145690FC0",
+  "0x00000001456D60F0"
+ ],
+ "imports": {},
+ "source_sha256": "0cf5bb1918b01e85a966164494feac0119ec6c557039ec55a31aa3bfe785aafa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:18:40",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
