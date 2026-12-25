@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143DA8C40",
+ "target": "Connect_143DA8C40",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143DA8C40"
+ ],
+ "imports": {},
+ "source_sha256": "c7ed72b0713f6c0a55c2f2113c94072c6b45709f956efcaf2fd72e84b14f18c4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:17:24",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 3,
+ "history": []
+}
