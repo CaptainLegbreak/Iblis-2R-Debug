@@ -14,7 +14,7 @@ bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::ContentHandle>(io::C
 template <>
 bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::ProcessId>(io::CodedInputStream* input_arg, ::bgs::protocol::ProcessId* value);   // 0x0000000144BB3540
 template <>
-bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::SemanticVersion>(io::CodedInputStream* input_arg, ::bgs::protocol::SemanticVersion* value);
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::SemanticVersion>(io::CodedInputStream* input_arg, ::bgs::protocol::SemanticVersion* value);   // 0x0000000144E4D180
 template <>
 uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::bgs::protocol::connection::v1::BoundService>(int field_number_arg, const ::bgs::protocol::connection::v1::BoundService& value, uint8* target);   // 0x0000000144E4D370
 template <>
