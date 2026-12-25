@@ -1,0 +1,211 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_14134BD20;
+struct Object_14134BD20
+{
+    char _unk0x00[0x1F8];
+    unsigned char n1F8;                     // 0x1F8
+};
+
+void* sub_00000001406DBD10(void*);   // 0x00000001406DBD10
+void* sub_000000014105A7F0(void*);   // 0x000000014105A7F0
+void* sub_000000014105A840(void*);   // 0x000000014105A840
+void* sub_00000001410EB240(void*);   // 0x00000001410EB240
+void* sub_00000001410EB250(void*);   // 0x00000001410EB250
+void* sub_00000001410EB260(void*);   // 0x00000001410EB260
+void* sub_00000001410EB270(void*);   // 0x00000001410EB270
+void* sub_00000001410EB300(void*);   // 0x00000001410EB300
+void* sub_00000001410EB310(void*);   // 0x00000001410EB310
+void* sub_0000000141182DC0(void*, void*);   // 0x0000000141182DC0
+void* sub_0000000141244900(void*);   // 0x0000000141244900
+void* sub_0000000141244910(void*);   // 0x0000000141244910
+void* sub_0000000141244920(void*);   // 0x0000000141244920
+void* sub_0000000141244930(void*);   // 0x0000000141244930
+void* sub_0000000141244940(void*);   // 0x0000000141244940
+void* sub_0000000141244950(void*);   // 0x0000000141244950
+void* sub_0000000141244960(void*);   // 0x0000000141244960
+void* sub_0000000141244970(void*);   // 0x0000000141244970
+void* sub_0000000141244980(void*);   // 0x0000000141244980
+void* sub_0000000141244990(void*);   // 0x0000000141244990
+void* sub_00000001412449A0(void*);   // 0x00000001412449A0
+void* sub_00000001412449B0(void*);   // 0x00000001412449B0
+void* sub_00000001412449C0(void*);   // 0x00000001412449C0
+void* sub_00000001412449D0(void*);   // 0x00000001412449D0
+void* sub_00000001412449E0(void*);   // 0x00000001412449E0
+void* sub_00000001412449F0(void*);   // 0x00000001412449F0
+void* sub_0000000141244A00(void*);   // 0x0000000141244A00
+void* sub_0000000141244A10(void*);   // 0x0000000141244A10
+void* sub_0000000141244A20(void*);   // 0x0000000141244A20
+void* sub_0000000141244A30(void*);   // 0x0000000141244A30
+void* sub_0000000141244A40(void*);   // 0x0000000141244A40
+void* sub_0000000141244A50(void*);   // 0x0000000141244A50
+void* sub_0000000141244A60(void*);   // 0x0000000141244A60
+void* sub_0000000141244A70(void*);   // 0x0000000141244A70
+void* sub_0000000141244A80(void*);   // 0x0000000141244A80
+void* sub_0000000141244A90(void*);   // 0x0000000141244A90
+void* sub_0000000141244AA0(void*);   // 0x0000000141244AA0
+void* sub_0000000141244AB0(void*);   // 0x0000000141244AB0
+void* sub_0000000141244AC0(void*);   // 0x0000000141244AC0
+void* sub_0000000141244AD0(void*);   // 0x0000000141244AD0
+void* sub_0000000141244AE0(void*);   // 0x0000000141244AE0
+void* sub_0000000141244AF0(void*);   // 0x0000000141244AF0
+void* sub_0000000141244B00(void*);   // 0x0000000141244B00
+void* sub_0000000141244B10(void*);   // 0x0000000141244B10
+void* sub_0000000141244B20(void*);   // 0x0000000141244B20
+void* sub_0000000141244B30(void*);   // 0x0000000141244B30
+void* sub_0000000141244B40(void*);   // 0x0000000141244B40
+void* sub_0000000141244B50(void*);   // 0x0000000141244B50
+void* sub_0000000141244B60(void*);   // 0x0000000141244B60
+void* sub_0000000141244B70(void*);   // 0x0000000141244B70
+void* sub_0000000141244B80(void*);   // 0x0000000141244B80
+void* sub_0000000141244EA0(void*);   // 0x0000000141244EA0
+void* sub_0000000141244EB0(void*);   // 0x0000000141244EB0
+void* sub_0000000141244EC0(void*);   // 0x0000000141244EC0
+void* sub_0000000141244ED0(void*);   // 0x0000000141244ED0
+void* sub_0000000141244EE0(void*);   // 0x0000000141244EE0
+void* sub_0000000141244EF0(void*);   // 0x0000000141244EF0
+void* sub_0000000141244F00(void*);   // 0x0000000141244F00
+void* sub_0000000141244F10(void*);   // 0x0000000141244F10
+void* sub_0000000141244F20(void*);   // 0x0000000141244F20
+void* sub_0000000141244F40(void*);   // 0x0000000141244F40
+void* sub_0000000141244F50(void*);   // 0x0000000141244F50
+void* sub_0000000141244F60(void*);   // 0x0000000141244F60
+void* sub_0000000141244F70(void*);   // 0x0000000141244F70
+void* sub_0000000141244FE0(void*);   // 0x0000000141244FE0
+void* sub_0000000141371450(void*, unsigned char, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*);   // 0x0000000141371450
+
+// 0x000000014134BD20
+void* sub_000000014134BD20(Object_14134BD20* pArg1, unsigned char nArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7, void* pArg8, void* pArg9, void* pArg10, void* pArg11, void* pArg12, void* pArg13, void* pArg14, void* pArg15, void* pArg16, void* pArg17, void* pArg18, void* pArg19, void* pArg20, void* pArg21, void* pArg22, void* pArg23, void* pArg24, void* pArg25, void* pArg26, void* pArg27, void* pArg28, void* pArg29, void* pArg30, void* pArg31, void* pArg32, void* pArg33, void* pArg34, void* pArg35, void* pArg36, void* pArg37, void* pArg38, void* pArg39, void* pArg40, void* pArg41, void* pArg42, void* pArg43, void* pArg44, void* pArg45, void* pArg46, void* pArg47, void* pArg48, void* pArg49, void* pArg50, void* pArg51, void* pArg52, void* pArg53, void* pArg54, void* pArg55, void* pArg56, void* pArg57, void* pArg58, void* pArg59, void* pArg60, void* pArg61, void* pArg62, void* pArg63, void* pArg64, void* pArg65, void* pArg66)
+{
+    void* pLocal1 = sub_00000001412449F0(pArg66);
+    void* pLocal2 = sub_0000000141244A10(pArg65);
+    void* pLocal3 = sub_00000001410EB270(pArg64);
+    void* pLocal4 = sub_0000000141244AF0(pArg63);
+    void* pLocal5 = sub_0000000141244980(pArg62);
+    void* pLocal6 = sub_0000000141244A50(pArg61);
+    void* pLocal7 = sub_0000000141244B30(pArg60);
+    void* pLocal8 = sub_00000001410EB260(pArg59);
+    void* pLocal9 = sub_0000000141244B40(pArg58);
+    void* pLocal10 = sub_0000000141244A60(pArg57);
+    void* pLocal11 = sub_0000000141244AB0(pArg56);
+    void* pLocal12 = sub_0000000141244940(pArg55);
+    void* pLocal13 = sub_0000000141244910(pArg54);
+    void* pLocal14 = sub_0000000141244970(pArg53);
+    void* pLocal15 = sub_00000001410EB250(pArg52);
+    void* pLocal16 = sub_0000000141244AD0(pArg51);
+    void* pLocal17 = sub_0000000141244B20(pArg50);
+    void* pLocal18 = sub_0000000141244B60(pArg49);
+    void* pLocal19 = sub_0000000141244900(pArg48);
+    void* pLocal20 = sub_0000000141244A70(pArg47);
+    void* pLocal21 = sub_00000001412449C0(pArg46);
+    void* pLocal22 = sub_0000000141244950(pArg45);
+    void* pLocal23 = sub_0000000141244B10(pArg44);
+    void* pLocal24 = sub_0000000141244A20(pArg43);
+    void* pLocal25 = sub_0000000141244AA0(pArg42);
+    void* pLocal26 = sub_0000000141244AC0(pArg41);
+    void* pLocal27 = sub_0000000141244B00(pArg40);
+    void* pLocal28 = sub_0000000141244A30(pArg39);
+    void* pLocal29 = sub_00000001412449E0(pArg38);
+    void* pLocal30 = sub_0000000141244990(pArg37);
+    void* pLocal31 = sub_0000000141244960(pArg36);
+    void* pLocal32 = sub_0000000141244B80(pArg35);
+    void* pLocal33 = sub_0000000141244A00(pArg34);
+    void* pLocal34 = sub_00000001410EB240(pArg33);
+    void* pLocal35 = sub_00000001412449B0(pArg32);
+    void* pLocal36 = sub_00000001412449D0(pArg31);
+    void* pLocal37 = sub_0000000141244B50(pArg30);
+    void* pLocal38 = sub_00000001412449A0(pArg29);
+    void* pLocal39 = sub_0000000141244A40(pArg28);
+    void* pLocal40 = sub_00000001406DBD10(pArg27);
+    void* pLocal41 = sub_0000000141244A90(pArg26);
+    void* pLocal42 = sub_0000000141244930(pArg25);
+    void* pLocal43 = sub_0000000141244A80(pArg24);
+    void* pLocal44 = sub_0000000141244AE0(pArg23);
+    void* pLocal45 = sub_0000000141244F70(pArg22);
+    void* pLocal46 = sub_00000001410EB310(pArg21);
+    void* pLocal47 = sub_00000001410EB300(pArg20);
+    void* pLocal48 = sub_0000000141244F60(pArg19);
+    void* pLocal49 = sub_0000000141244F40(pArg18);
+    void* pLocal50 = sub_0000000141244F50(pArg17);
+    void* pLocal51 = sub_0000000141244F20(pArg16);
+    void* pLocal52 = sub_0000000141244F10(pArg15);
+    void* pLocal53 = sub_0000000141244B70(pArg14);
+    void* pLocal54 = sub_0000000141244920(pArg13);
+    void* pLocal55 = sub_0000000141244F00(pArg12);
+    void* pLocal56 = sub_0000000141244EF0(pArg11);
+    void* pLocal57 = sub_000000014105A7F0(pArg10);
+    void* pLocal58 = sub_0000000141244EE0(pArg9);
+    void* pLocal59 = sub_000000014105A840(pArg8);
+    void* pLocal60 = sub_0000000141244ED0(pArg7);
+    void* pLocal61 = sub_0000000141244EC0(pArg6);
+    void* pLocal62 = sub_0000000141244EB0(pArg5);
+    void* pLocal63 = sub_0000000141244EA0(pArg4);
+    unsigned char nLocal64;
+    unsigned char nLocal65 = nLocal64;
+    unsigned char nLocal66 = nLocal65;
+    unsigned char nLocal67 = nLocal66;
+    unsigned char nLocal68 = nLocal67;
+    unsigned char nLocal69 = nLocal68;
+    unsigned char nLocal70 = nLocal69;
+    unsigned char nLocal71 = nLocal70;
+    unsigned char nLocal72 = nLocal71;
+    unsigned char nLocal73 = nLocal72;
+    unsigned char nLocal74 = nLocal73;
+    unsigned char nLocal75 = nLocal74;
+    unsigned char nLocal76 = nLocal75;
+    unsigned char nLocal77 = nLocal76;
+    unsigned char nLocal78 = nLocal77;
+    unsigned char nLocal79 = nLocal78;
+    unsigned char nLocal80 = nLocal79;
+    unsigned char nLocal81 = nLocal80;
+    unsigned char nLocal82 = nLocal81;
+    unsigned char nLocal83 = nLocal82;
+    unsigned char nLocal84 = nLocal83;
+    unsigned char nLocal85 = nLocal84;
+    unsigned char nLocal86 = nLocal85;
+    unsigned char nLocal87 = nLocal86;
+    unsigned char nLocal88 = nLocal87;
+    unsigned char nLocal89 = nLocal88;
+    unsigned char nLocal90 = nLocal89;
+    unsigned char nLocal91 = nLocal90;
+    unsigned char nLocal92 = nLocal91;
+    unsigned char nLocal93 = nLocal92;
+    unsigned char nLocal94 = nLocal93;
+    unsigned char nLocal95 = nLocal94;
+    unsigned char nLocal96 = nLocal95;
+    unsigned char nLocal97 = nLocal96;
+    unsigned char nLocal98 = nLocal97;
+    unsigned char nLocal99 = nLocal98;
+    unsigned char nLocal100 = nLocal99;
+    unsigned char nLocal101 = nLocal100;
+    unsigned char nLocal102 = nLocal101;
+    unsigned char nLocal103 = nLocal102;
+    unsigned char nLocal104 = nLocal103;
+    unsigned char nLocal105 = nLocal104;
+    unsigned char nLocal106 = nLocal105;
+    unsigned char nLocal107 = nLocal106;
+    unsigned char nLocal108 = nLocal107;
+    unsigned char nLocal109 = nLocal108;
+    unsigned char nLocal110 = nLocal109;
+    unsigned char nLocal111 = nLocal110;
+    unsigned char nLocal112 = nLocal111;
+    unsigned char nLocal113 = nLocal112;
+    unsigned char nLocal114 = nLocal113;
+    unsigned char nLocal115 = nLocal114;
+    unsigned char nLocal116 = nLocal115;
+    unsigned char nLocal117 = nLocal116;
+    unsigned char nLocal118 = nLocal117;
+    unsigned char nLocal119 = nLocal118;
+    unsigned char nLocal120 = nLocal119;
+    unsigned char nLocal121 = nLocal120;
+    unsigned char nLocal122 = nLocal121;
+    unsigned char nLocal123 = nLocal122;
+    unsigned char nLocal124 = nLocal123;
+    unsigned char nLocal125 = nLocal124;
+    unsigned char nLocal126 = nLocal125;
+    unsigned char nLocal127 = nLocal126;
+    sub_0000000141371450(pArg1, nLocal127, pLocal63, pLocal62, pLocal61, pLocal60, pLocal59, pLocal58, pLocal57, pLocal56, pLocal55, pLocal54, pLocal53, pLocal52, pLocal51, pLocal50, pLocal49, pLocal48, pLocal47, pLocal46, pLocal45, pLocal44, pLocal43, pLocal42, pLocal41, pLocal40, pLocal39, pLocal38, pLocal37, pLocal36, pLocal35, pLocal34, pLocal33, pLocal32, pLocal31, pLocal30, pLocal29, pLocal28, pLocal27, pLocal26, pLocal25, pLocal24, pLocal23, pLocal22, pLocal21, pLocal20, pLocal19, pLocal18, pLocal17, pLocal16, pLocal15, pLocal14, pLocal13, pLocal12, pLocal11, pLocal10, pLocal9, pLocal8, pLocal7, pLocal6, pLocal5, pLocal4, pLocal3, pLocal2, pLocal1);
+    void* pLocal128 = &pArg1->n1F8;
+    sub_0000000141182DC0(pLocal128, sub_0000000141244FE0(pArg3));
+    return pArg1;
+}
