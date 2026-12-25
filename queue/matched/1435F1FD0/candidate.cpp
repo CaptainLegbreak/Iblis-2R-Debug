@@ -19,7 +19,7 @@ struct Object_1435F1FD0
     unsigned char n58;                      // 0x58
 };
 
-bool sub_00000001435F1E80(void*);   // 0x00000001435F1E80
+bool casDynamicIsOpen(void*);   // 0x00000001435F1E80
 void* sub_00000001435FAEE0(void*, void*);   // 0x00000001435FAEE0
 int sub_00000001436165E0(void*, void*, unsigned char, void*);   // 0x00000001436165E0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
@@ -27,7 +27,7 @@ void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x0000
 // 0x00000001435F1FD0
 int sub_00000001435F1FD0(Object_1435F1FD0* pArg1, void* pArg2, int* pArg3)
 {
-    if (!sub_00000001435F1E80(pArg1))
+    if (!casDynamicIsOpen(pArg1))
         return 6;
     void* pLocal1 = &pArg1->n58;
     Object_1435F1FD0_1 tLocal2;

@@ -23,8 +23,8 @@ struct Object_14057F5D0
     char _unk0x6C[0x34];
 };
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
@@ -45,10 +45,10 @@ void sub_000000014062B620(UNIT* pArg1, int nArg2, int nArg3)
     memset(&tLocal4, 0, 152);
     tLocal4.n00 = 33;
     tLocal4.p08 = sub_000000014039A770(pArg1);
-    tLocal4.n24 = UNITS_GetXPosition(pArg1);
-    tLocal4.n28 = UNITS_GetYPosition(pArg1);
-    tLocal4.n2C = UNITS_GetXPosition(pArg1) + nLocal2;
-    tLocal4.n30 = UNITS_GetYPosition(pArg1) + nLocal3;
+    tLocal4.n24 = UnitGetGameX(pArg1);
+    tLocal4.n28 = UnitGetGameY(pArg1);
+    tLocal4.n2C = UnitGetGameX(pArg1) + nLocal2;
+    tLocal4.n30 = UnitGetGameY(pArg1) + nLocal3;
     tLocal4.n3C = sub_0000000140AF0260(pArg1);
     tLocal4.n40 = sub_0000000140AF0030(pArg1);
     tLocal4.n68 = GetUnitCastId(pArg1);

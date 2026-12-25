@@ -15,7 +15,7 @@ void* sub_00000001407447A0(void*);   // 0x00000001407447A0
 void* sub_000000014082CE60(void*, void*);   // 0x000000014082CE60
 void* sub_00000001408F4AF0(void*);   // 0x00000001408F4AF0
 void* sub_0000000140FA0D20(Object_140FA0D20*);   // 0x0000000140FA0D20
-void* sub_0000000143776A30(void*, void*, void*);   // 0x0000000143776A30
+void* bcStrCopy(void*, void*, void*);   // 0x0000000143776A30
 // iblis: differs the function keeps parameters of other sizes
 
 // 0x000000014401FFF0
@@ -29,13 +29,13 @@ bool sub_000000014401FFF0(Object_14401FFF0* pArg1, char* pArg2, void* pArg3)
         {
             void* pLocal3 = sub_00000001406994F0(pLocal2, (void*)"GameName");
             if (pLocal3 && sub_00000001407447A0(pLocal3))
-                sub_0000000143776A30(pArg2, pArg3, sub_000000014033DC20(sub_00000001407447A0(pLocal3)));
+                bcStrCopy(pArg2, pArg3, sub_000000014033DC20(sub_00000001407447A0(pLocal3)));
         }
         else
         {
             void* pLocal4 = sub_000000014082CE60(pArg1, (void*)"NameInput");
             if (pLocal4)
-                sub_0000000143776A30(pArg2, pArg3, sub_000000014033DC20(sub_00000001408F4AF0(pLocal4)));
+                bcStrCopy(pArg2, pArg3, sub_000000014033DC20(sub_00000001408F4AF0(pLocal4)));
             else
                 sub_00000001403361E0(pArg2, pArg3);
         }

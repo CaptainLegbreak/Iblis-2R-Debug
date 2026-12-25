@@ -18,7 +18,7 @@ struct Object_141152120
     unsigned char n00;                      // 0x00
 };
 
-bool sub_0000000140362310(char*);   // 0x0000000140362310
+bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
 void* sub_00000001406E0F70(void*, int);   // 0x00000001406E0F70
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void* sub_000000014102CF90();   // 0x000000014102CF90
@@ -34,7 +34,7 @@ void sub_0000000141152120(void* pArg1, void* pArg2, int* pArg3, UNIT* unit)
     D2_ASSERT(unit != nullptr && UnitGetType(unit) == UNIT_PLAYER);
     void* pLocal1 = sub_000000014102CF90();
     void* pLocal2 = sub_000000014102E430(pLocal1, 5);
-    if (sub_0000000140362310((char*)pLocal2))
+    if (bcIsStrNullOrEmpty((char*)pLocal2))
         return;
     Object_141152120* pLocal3 = (Object_141152120*)sub_000000014105E7A0(pArg2, *pArg3);
     if (!pLocal3)

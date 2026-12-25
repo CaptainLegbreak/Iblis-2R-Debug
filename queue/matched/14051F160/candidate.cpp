@@ -8,7 +8,7 @@ struct Object_14051F160
     unsigned char n1FA4;                    // 0x1FA4
 };
 
-UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
+UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 unsigned int sub_000000014039CF70(UNIT*);   // 0x000000014039CF70
 int sub_00000001403A00E0(UNIT*);   // 0x00000001403A00E0
 void sub_000000014051F280(void*, int, int, int);   // 0x000000014051F280
@@ -25,7 +25,7 @@ void sub_000000014051F160(Object_14051F160* pArg1, UNIT* pArg2, UNIT* pArg3, flo
         if (nLocal1 == -1)
             return;
     }
-    UNIT* pLocal2 = sub_000000014039CEC0(nLocal1);
+    UNIT* pLocal2 = UnitGetControl(nLocal1);
     int nLocal3 = 0;
     if (pArg2 == pLocal2 && (pArg1->n1FA4 || nArg5 != 13 && nArg5 != 0 && nArg5 != 10 && nArg5 != 11))
     {

@@ -14,7 +14,7 @@ struct Object_140A66560
     int n48;                                // 0x48
 };
 
-int sub_000000014090DEA0(ROOM*, int, int);   // 0x000000014090DEA0
+int DungeonTestRoomGame(ROOM*, int, int);   // 0x000000014090DEA0
 void sub_0000000140A664C0(void*, void*);   // 0x0000000140A664C0
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 
@@ -23,7 +23,7 @@ void sub_0000000140A66560(Object_140A66560* pArg1, ROOM* pArg2)
 {
     unsigned short nLocal1 = (unsigned short)(pArg1->n00 >> 16);
     unsigned short nLocal2 = (unsigned short)(pArg1->n04 >> 16);
-    if (!sub_000000014090DEA0(pArg1->p20, nLocal1, nLocal2))
+    if (!DungeonTestRoomGame(pArg1->p20, nLocal1, nLocal2))
     {
         ROOM* pLocal3 = COLLISION_GetRoomBySubTileCoordinates(pArg1->p20, nLocal1, nLocal2);
         if (!pLocal3 && pArg2)

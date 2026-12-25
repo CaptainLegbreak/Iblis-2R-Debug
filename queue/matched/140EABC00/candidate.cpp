@@ -12,7 +12,7 @@ struct D2GameStrc
 
 int DUNGEON_GetLevelIdFromRoom(ROOM*);   // 0x000000014090C630
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
-bool sub_00000001409A5C40(unsigned char, int);   // 0x00000001409A5C40
+bool DrlgGetActNum(unsigned char, int);   // 0x00000001409A5C40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*, int);   // 0x0000000140D9F660
@@ -32,7 +32,7 @@ void sub_0000000140EABC00(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
         return;
     int nLocal4 = DUNGEON_GetLevelIdFromRoom(pLocal3);
     unsigned char nLocal5 = pArg1->nDataSet;
-    if (sub_00000001409A5C40(nLocal5, nLocal4) != true)
+    if (DrlgGetActNum(nLocal5, nLocal4) != true)
         return;
     sub_0000000140EABA50(pArg1, pArg2, pLocal2);
 }

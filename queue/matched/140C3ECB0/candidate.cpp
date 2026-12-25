@@ -280,7 +280,7 @@ struct UNIT
 };
 
 
-ROOM* UNITS_GetRoom(UNIT* ptUnit);   // 0x00000001409F7870
+ROOM* UnitGetRoom(UNIT* ptUnit);   // 0x00000001409F7870
 void DUNGEON_ToggleHasPortalFlag(ROOM* pRoom, int bReset);   // 0x000000014090DBA0
 
 
@@ -289,7 +289,7 @@ int MISSMODE_SrvHit33_TowerChestSpawner(D2GameStrc* pGame, UNIT* pMissile, UNIT*
 {
     if (!pUnit)
     {
-        ROOM* pRoom = UNITS_GetRoom(pMissile);
+        ROOM* pRoom = UnitGetRoom(pMissile);
         if (pRoom)
         {
             DUNGEON_ToggleHasPortalFlag(pRoom, 1);

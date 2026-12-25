@@ -5,9 +5,9 @@ struct Object_1409E9060;
 struct Object_1409E9090;
 struct UNIT;
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
-UNIT* Target(UNIT*);   // 0x000000014039EF70
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
+UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
 void sub_0000000140704840(void*, void*, void*);   // 0x0000000140704840
 int sub_00000001409E9060(Object_1409E9060*);   // 0x00000001409E9060
 int sub_00000001409E9090(Object_1409E9090*);   // 0x00000001409E9090
@@ -16,11 +16,11 @@ D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 // 0x0000000140704960
 int sub_0000000140704960(UNIT* pArg1, int* pArg2, int* pArg3)
 {
-    UNIT* pLocal1 = Target(pArg1);
+    UNIT* pLocal1 = UnitGetEnemy(pArg1);
     if (pLocal1)
     {
-        *pArg2 = UNITS_GetXPosition(pLocal1);
-        *pArg3 = UNITS_GetYPosition(pLocal1);
+        *pArg2 = UnitGetGameX(pLocal1);
+        *pArg3 = UnitGetGameY(pLocal1);
     }
     else
     {

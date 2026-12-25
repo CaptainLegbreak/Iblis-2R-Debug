@@ -10,7 +10,7 @@ extern void* g_0000000149E89AD8;   // 0x0000000149E89AD8
 int sub_0000000140367E00();   // 0x0000000140367E00
 int sub_0000000140381860(int*);   // 0x0000000140381860
 void* sub_00000001403837F0(void*, void*);   // 0x00000001403837F0
-UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
+UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void sub_000000014049B7B0(int, void*, int, int);   // 0x000000014049B7B0
 void sub_00000001404B9020(int);   // 0x00000001404B9020
 void* sub_0000000140601530(int, void*, int, int, unsigned char);   // 0x0000000140601530
@@ -36,7 +36,7 @@ void sub_00000001406985D0(void* pArg1)
         if (g_0000000149E89AC8 == 0)
         {
             int nLocal5 = g_0000000149E89AD0;
-            UNIT* pLocal6 = sub_000000014039CEC0(sub_0000000140367E00());
+            UNIT* pLocal6 = UnitGetControl(sub_0000000140367E00());
             int nLocal7 = 65;
             int nLocal8;
             int nLocal9 = sub_0000000140381860((int*)sub_00000001403837F0(&nLocal8, &nLocal7));

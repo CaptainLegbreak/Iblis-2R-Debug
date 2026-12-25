@@ -26,14 +26,14 @@ struct Object_140748F30
 };
 
 int sub_0000000140367E00();   // 0x0000000140367E00
-UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
+UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 bool sub_0000000140748EE0(void*);   // 0x0000000140748EE0
 void* sub_000000014074B750(void*);   // 0x000000014074B750
 void sub_000000014074B9E0(void*);   // 0x000000014074B9E0
 void* sub_000000014074BAA0(void*, void*);   // 0x000000014074BAA0
 void* sub_000000014074C510(void*, void*);   // 0x000000014074C510
 void* sub_000000014074C6D0(void*);   // 0x000000014074C6D0
-D2InventoryStrc* UNITS_GetInventory(UNIT*, char const*, int);   // 0x00000001409F4B40
+D2InventoryStrc* UnitGetInventoryEx(UNIT*, char const*, int);   // 0x00000001409F4B40
 void* sub_0000000140A6AF80(void*, void*, void*);   // 0x0000000140A6AF80
 void* sub_0000000140A6B060(void*, void*);   // 0x0000000140A6B060
 
@@ -46,14 +46,14 @@ void* sub_0000000140748F30(Object_140748F30_1* pArg1)
     if (sub_0000000140748EE0(pArg1))
     {
         Object_140748F30_2 tLocal3;
-        sub_000000014074BAA0(&tLocal1, sub_0000000140A6B060(&tLocal3, UNITS_GetInventory(sub_000000014039CEC0(sub_0000000140367E00()), (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BankPanel.cpp", 0x46A)));
+        sub_000000014074BAA0(&tLocal1, sub_0000000140A6B060(&tLocal3, UnitGetInventoryEx(UnitGetControl(sub_0000000140367E00()), (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BankPanel.cpp", 0x46A)));
         sub_000000014074B9E0(&tLocal3);
         pLocal2 = pArg1->p170;
     }
     else
     {
-        UNIT* pLocal4 = sub_000000014039CEC0(sub_0000000140367E00());
-        D2InventoryStrc* pLocal5 = UNITS_GetInventory(sub_000000014039CEC0(sub_0000000140367E00()), (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BankPanel.cpp", 0x46F);
+        UNIT* pLocal4 = UnitGetControl(sub_0000000140367E00());
+        D2InventoryStrc* pLocal5 = UnitGetInventoryEx(UnitGetControl(sub_0000000140367E00()), (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BankPanel.cpp", 0x46F);
         Object_140748F30_3 tLocal6;
         sub_000000014074BAA0(&tLocal1, sub_0000000140A6AF80(&tLocal6, pLocal5, pLocal4));
         sub_000000014074B9E0(&tLocal6);

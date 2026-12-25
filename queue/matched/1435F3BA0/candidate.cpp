@@ -20,13 +20,13 @@ struct Object_1435F3BA0
     unsigned char n58;                      // 0x58
 };
 
-bool sub_00000001435F1E80(void*);   // 0x00000001435F1E80
+bool casDynamicIsOpen(void*);   // 0x00000001435F1E80
 int sub_0000000143616D30(void*, void*, unsigned char, void*, unsigned char);   // 0x0000000143616D30
 
 // 0x00000001435F3BA0
 int sub_00000001435F3BA0(Object_1435F3BA0* pArg1, void* pArg2, Object_1435F3BA0_1* pArg3)
 {
-    if (!sub_00000001435F1E80(pArg1))
+    if (!casDynamicIsOpen(pArg1))
         return 6;
     if (pArg1->n28 == 2)
         return 5;

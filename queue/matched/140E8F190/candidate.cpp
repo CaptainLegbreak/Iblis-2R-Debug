@@ -15,8 +15,8 @@ struct UNIT
     int dwUnitType;                         // 0x00
 };
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_00000001409EA830(Object_1409EA830*);   // 0x00000001409EA830
 int sub_00000001409EA860(Object_1409EA860*);   // 0x00000001409EA860
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
@@ -42,6 +42,6 @@ void sub_0000000140E8F190(UNIT* pArg1, int* pArg2, int* pArg3)
         *pArg3 = sub_00000001409EA860((Object_1409EA860*)pLocal2);
         return;
     }
-    *pArg2 = UNITS_GetXPosition(pArg1);
-    *pArg3 = UNITS_GetYPosition(pArg1);
+    *pArg2 = UnitGetGameX(pArg1);
+    *pArg3 = UnitGetGameY(pArg1);
 }

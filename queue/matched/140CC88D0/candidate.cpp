@@ -3,8 +3,8 @@
 
 struct UNIT;
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140CC9470(void*, void*, unsigned int, unsigned int, unsigned char, int, unsigned short);   // 0x0000000140CC9470
 void sub_0000000140CC9B00(UNIT*, int, int, unsigned char);   // 0x0000000140CC9B00
 
@@ -22,7 +22,7 @@ int sub_0000000140CC88D0(void* pArg1, UNIT* hUnit, UNIT* hTarget, unsigned char 
         nLocal1 = 4;
     else
         nLocal1 = 0;
-    int nLocal2 = UNITS_GetYPosition(hTarget);
-    int nLocal3 = UNITS_GetXPosition(hTarget);
+    int nLocal2 = UnitGetGameY(hTarget);
+    int nLocal3 = UnitGetGameX(hTarget);
     return sub_0000000140CC9470(pArg1, hUnit, nLocal3, nLocal2, nArg4, 0, nLocal1);
 }

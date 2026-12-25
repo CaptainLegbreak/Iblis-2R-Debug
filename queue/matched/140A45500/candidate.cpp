@@ -3,15 +3,15 @@
 struct UNIT;
 
 unsigned short sub_0000000140A3FCB0(UNIT*, int);   // 0x0000000140A3FCB0
-int ITEMS_GetPrimaryType(void*);   // 0x0000000140A42620
+int ITEMSGetType(void*);   // 0x0000000140A42620
 
 // 0x0000000140A45500
 int sub_0000000140A45500(UNIT* pArg1, UNIT* pArg2)
 {
     if (!pArg1 || !pArg2)
         return 0;
-    int nLocal1 = ITEMS_GetPrimaryType(pArg1);
-    int nLocal2 = ITEMS_GetPrimaryType(pArg2);
+    int nLocal1 = ITEMSGetType(pArg1);
+    int nLocal2 = ITEMSGetType(pArg2);
     switch (nLocal1)
     {
     case 18:

@@ -16,7 +16,7 @@ struct D2ClientGlobalsStrc
     unsigned char n317;                     // 0x317
 };
 
-D2ClientGlobalsStrc* sub_00000001403341C0();   // 0x00000001403341C0
+D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 bool sub_0000000143C62290(void*, void*);   // 0x0000000143C62290
 void sub_0000000143DA88E0(void*, void*);   // 0x0000000143DA88E0
 void sub_0000000143DA8960(Object_143DA8960_1*, void*, int);   // 0x0000000143DA8960
@@ -26,11 +26,11 @@ void sub_0000000143DE6E40(void*, unsigned int, void*, unsigned int);   // 0x0000
 void sub_0000000143CA18A0(Object_143CA18A0* pArg1)
 {
     void* pLocal1 = &pArg1->n38;
-    sub_0000000143DA88E0(pLocal1, &sub_00000001403341C0()->n317);
-    void* pLocal2 = &sub_00000001403341C0()->nFF;
-    void* pLocal3 = &sub_00000001403341C0()->n317;
+    sub_0000000143DA88E0(pLocal1, &GetGlobalInitParams()->n317);
+    void* pLocal2 = &GetGlobalInitParams()->nFF;
+    void* pLocal3 = &GetGlobalInitParams()->n317;
     sub_0000000143DE6E40(pLocal3, 256, pLocal2, 256);
-    sub_0000000143C62290((void*)"Client.Aurora.GameUtil.Filter", &sub_00000001403341C0()->nFF);
+    sub_0000000143C62290((void*)"Client.Aurora.GameUtil.Filter", &GetGlobalInitParams()->nFF);
     Object_143DA8960_1* pLocal4 = (Object_143DA8960_1*)(&pArg1->n38);
-    sub_0000000143DA8960(pLocal4, &sub_00000001403341C0()->n317, 0x45F);
+    sub_0000000143DA8960(pLocal4, &GetGlobalInitParams()->n317, 0x45F);
 }

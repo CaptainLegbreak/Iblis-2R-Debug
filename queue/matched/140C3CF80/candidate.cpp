@@ -44,8 +44,8 @@ struct Object_14057F5D0
     char _unk0x6C[0x34];
 };
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 
@@ -65,8 +65,8 @@ int sub_0000000140C3CF80(Object_140C3CF80_1* pArg1, UNIT* pArg2)
     tLocal2.n40 = pLocal1->n14;
     tLocal2.n68 = pLocal1->n18;
     tLocal2.n20 = pLocal1->n20;
-    tLocal2.n2C = UNITS_GetXPosition(pArg2);
-    tLocal2.n30 = UNITS_GetYPosition(pArg2);
+    tLocal2.n2C = UnitGetGameX(pArg2);
+    tLocal2.n30 = UnitGetGameY(pArg2);
     sub_0000000140DDB8E0(pArg1->p00, (MissileParams*)(&tLocal2));
     return 1;
 }

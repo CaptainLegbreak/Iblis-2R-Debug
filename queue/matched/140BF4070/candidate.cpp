@@ -6,8 +6,8 @@ struct Object_1409E9060;
 struct Object_1409E9090;
 struct UNIT;
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_00000001409E9060(Object_1409E9060*);   // 0x00000001409E9060
 int sub_00000001409E9090(Object_1409E9090*);   // 0x00000001409E9090
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
@@ -19,8 +19,8 @@ int D2GAME_GetXAndYFromTargetUnit(D2GameStrc* pArg1, UNIT* pArg2, int* pArg3, in
     UNIT* pLocal1 = Validate(pArg1, pArg2);
     if (pLocal1)
     {
-        *pArg3 = UNITS_GetXPosition(pLocal1);
-        *pArg4 = UNITS_GetYPosition(pLocal1);
+        *pArg3 = UnitGetGameX(pLocal1);
+        *pArg4 = UnitGetGameY(pLocal1);
     }
     else
     {

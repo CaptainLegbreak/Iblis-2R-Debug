@@ -9,17 +9,17 @@ struct ItemData
     unsigned char nA4;                      // 0xA4
 };
 
-int STATES_CheckState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
 ItemData* UnitGetItemData(UNIT*);   // 0x00000001409F4C50
-void* sub_0000000140C6BA90(void*, int);   // 0x0000000140C6BA90
+void* AdvancedStashGetItem(void*, int);   // 0x0000000140C6BA90
 bool sub_0000000140C6BFE0(void*);   // 0x0000000140C6BFE0
 
 // 0x0000000140C6BE50
 void* sub_0000000140C6BE50(UNIT* pArg1, int nArg2)
 {
-    if (!STATES_CheckState(pArg1, 209))
+    if (!StatsGetState(pArg1, 209))
         return nullptr;
-    UNIT* ptTargetItem = (UNIT*)sub_0000000140C6BA90(pArg1, nArg2);
+    UNIT* ptTargetItem = (UNIT*)AdvancedStashGetItem(pArg1, nArg2);
 #line 3677 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
     D2_ASSERT(ptTargetItem);
     if (!ptTargetItem)

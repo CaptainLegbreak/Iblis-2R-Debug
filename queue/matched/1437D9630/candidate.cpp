@@ -8,19 +8,19 @@ struct Object_1437D9630
     unsigned char n04;                      // 0x04
 };
 
-void* common_fsopen(void*, void*, void*);   // 0x00000001403358A0
+void* SStrCopySafe(void*, void*, void*);   // 0x00000001403358A0
 // iblis: differs the function keeps parameters of other sizes
-unsigned long long sub_00000001403B7930(char const*);   // 0x00000001403B7930
-void* sub_00000001403ED400(void*, void*, void*);   // 0x00000001403ED400
+unsigned long long SStrLen(char const*);   // 0x00000001403B7930
+void* SStrCatSafe(void*, void*, void*);   // 0x00000001403ED400
 void* sub_00000001437DC480(void*, void*);   // 0x00000001437DC480
 void* sub_00000001437DC520(void*, void*);   // 0x00000001437DC520
 
 // 0x00000001437D9630
 int sub_00000001437D9630(Object_1437D9630* pArg1, char* pArg2, int nArg3)
 {
-    if (sub_00000001403B7930((char const*)pArg1) < 6 || pArg1->ac00[0] != 46 || pArg1->ac00[3] != 85 || !sub_00000001437DC520(&pArg1->n04, (void*)"?@"))
+    if (SStrLen((char const*)pArg1) < 6 || pArg1->ac00[0] != 46 || pArg1->ac00[3] != 85 || !sub_00000001437DC520(&pArg1->n04, (void*)"?@"))
         return 0;
-    common_fsopen(pArg2, &pArg1->n04, (void*)(unsigned long long)(unsigned int)nArg3);
+    SStrCopySafe(pArg2, &pArg1->n04, (void*)(unsigned long long)(unsigned int)nArg3);
     char* pLocal1 = (char*)sub_00000001437DC480(pArg2, (void*)"?@");
     if (!pLocal1)
         return 0;
@@ -31,8 +31,8 @@ int sub_00000001437D9630(Object_1437D9630* pArg1, char* pArg2, int nArg3)
         *pLocal1 = 0;
         --pLocal1;
     }
-    sub_00000001403ED400(pArg2, (void*)" (", (void*)(unsigned long long)(unsigned int)nArg3);
-    sub_00000001403ED400(pArg2, pArg1, (void*)(unsigned long long)(unsigned int)nArg3);
-    sub_00000001403ED400(pArg2, (void*)")", (void*)(unsigned long long)(unsigned int)nArg3);
+    SStrCatSafe(pArg2, (void*)" (", (void*)(unsigned long long)(unsigned int)nArg3);
+    SStrCatSafe(pArg2, pArg1, (void*)(unsigned long long)(unsigned int)nArg3);
+    SStrCatSafe(pArg2, (void*)")", (void*)(unsigned long long)(unsigned int)nArg3);
     return 1;
 }

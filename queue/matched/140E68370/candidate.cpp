@@ -5,7 +5,7 @@ struct UNIT;
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140912590(void*, int, unsigned short);   // 0x0000000140912590
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
-int sub_00000001409160E0(UNIT*);   // 0x00000001409160E0
+int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 void sub_00000001409FFC40(void*, unsigned int, int);   // 0x00000001409FFC40
 int sub_0000000140ADBBB0(void*);   // 0x0000000140ADBBB0
 
@@ -18,7 +18,7 @@ int sub_0000000140E68370(void* pArg1, int nArg2, UNIT* pArg3, void* pArg4, void*
     if (nLocal1 == 0)
         return 0;
     int nLocal2 = nLocal1 << 8;
-    int nLocal3 = sub_00000001409160E0(pArg3);
+    int nLocal3 = StatsGetCurrentMaxHP(pArg3);
     int nLocal4 = StatsGetCurrentStat(pArg3, 6, 0);
     if (nLocal4 >= nLocal3)
         return 0;

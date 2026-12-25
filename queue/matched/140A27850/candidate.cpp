@@ -7,30 +7,30 @@
         static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
         return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
 
-int sub_0000000140335800(void*, void*);   // 0x0000000140335800
+int SStrCmpI(void*, void*);   // 0x0000000140335800
 bool sub_0000000140A28AA0(D2AssertSite*, const char*, void* const&);   // 0x0000000140A28AA0
 
 // 0x0000000140A27850
 int sub_0000000140A27850(void* pArg1, int* pArg2)
 {
     *pArg2 = 1;
-    if (!sub_0000000140335800(pArg1, (void*)"unique"))
+    if (!SStrCmpI(pArg1, (void*)"unique"))
         return 7;
-    else if (!sub_0000000140335800(pArg1, (void*)"set"))
+    else if (!SStrCmpI(pArg1, (void*)"set"))
         return 5;
-    else if (!sub_0000000140335800(pArg1, (void*)"rare"))
+    else if (!SStrCmpI(pArg1, (void*)"rare"))
         return 6;
-    else if (!sub_0000000140335800(pArg1, (void*)"magic"))
+    else if (!SStrCmpI(pArg1, (void*)"magic"))
         return 4;
-    else if (!sub_0000000140335800(pArg1, (void*)"crafted"))
+    else if (!SStrCmpI(pArg1, (void*)"crafted"))
         return 8;
-    else if (!sub_0000000140335800(pArg1, (void*)"lowquality"))
+    else if (!SStrCmpI(pArg1, (void*)"lowquality"))
         return 1;
-    else if (!sub_0000000140335800(pArg1, (void*)"normal"))
+    else if (!SStrCmpI(pArg1, (void*)"normal"))
         return 2;
-    else if (!sub_0000000140335800(pArg1, (void*)"hiquality"))
+    else if (!SStrCmpI(pArg1, (void*)"hiquality"))
         return 3;
-    else if (!sub_0000000140335800(pArg1, (void*)"tempered"))
+    else if (!SStrCmpI(pArg1, (void*)"tempered"))
         return 9;
 #line 269 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
     D2_ASSERT_ARGS(0, "false", "\"Unknown item mod type while parsing param string.\"", sub_0000000140A28AA0, "Unknown item mod type while parsing param string.", pArg1);

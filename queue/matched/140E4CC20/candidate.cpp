@@ -19,7 +19,7 @@ struct D2SkillsTxt
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
-int Town(Room*);   // 0x000000014090D300
+int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void sub_0000000140E4C960(void*, void*, int, int);   // 0x0000000140E4C960
@@ -37,7 +37,7 @@ int sub_0000000140E4CC20(Object_140E4CC20* ptGame, UNIT* pArg2, int nArg3, int n
     void* pLocal1 = sub_00000001409D4A80(pArg2, nArg3, 0);
     if (!pLocal1)
         return 0;
-    if (!Town((Room*)UnitGetRoom(pArg2)))
+    if (!DungeonTestRoomTown((Room*)UnitGetRoom(pArg2)))
         sub_0000000140E4C960(ptGame, pArg2, nArg3, nArg4);
     return 1;
 }

@@ -7,12 +7,12 @@ struct Object_143793880
     void* p08;                              // 0x08
 };
 
-void sub_00000001437938C0(void*);   // 0x00000001437938C0
+void bcDetachProcess(void*);   // 0x00000001437938C0
 extern "C" __declspec(dllimport) void TerminateProcess(void*, int);
 
 // 0x0000000143793880
 void sub_0000000143793880(Object_143793880* pArg1)
 {
     TerminateProcess(pArg1->p08, 255);
-    sub_00000001437938C0(pArg1);
+    bcDetachProcess(pArg1);
 }

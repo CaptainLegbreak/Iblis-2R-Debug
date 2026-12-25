@@ -25,7 +25,7 @@ struct D2SkillStrc
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
-int STATES_CheckState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
 
@@ -42,7 +42,7 @@ int sub_0000000140E5EB10(Object_140E5EB10* pArg1, UNIT* pArg2, int nArg3, int nA
     int nLocal4 = sub_0000000140AE7590(pArg1->n106, (Object_1401B5340*)pArg2, pLocal1->an190[1], nArg3, nArg4);
     nLocal4 = nLocal4 < 1 ? 1 : nLocal4;
     pLocal3->nParam1 = pArg1->n170 + nLocal4;
-    if (!STATES_CheckState(pArg2, 12))
+    if (!StatsGetState(pArg2, 12))
         STATES_ToggleState(pArg2, 12, 1);
     return 1;
 }

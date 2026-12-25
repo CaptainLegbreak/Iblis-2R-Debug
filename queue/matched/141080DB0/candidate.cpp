@@ -22,7 +22,7 @@ struct Object_141080DB0
 extern char g_0000000145DFBAD0[];   // 0x0000000145DFBAD0
 float sub_000000014033A3B0(void*, void*, unsigned char);   // 0x000000014033A3B0
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
-bool sub_000000014103C9A0();   // 0x000000014103C9A0
+bool PrismCutsceneIsPlaying();   // 0x000000014103C9A0
 void* sub_000000014108FB20(void*);   // 0x000000014108FB20
 void sub_0000000141092BB0(void*);   // 0x0000000141092BB0
 void* sub_000000014109A580(void*);   // 0x000000014109A580
@@ -35,7 +35,7 @@ void SimulationEndFrame(TranslationManager* pArg1, void* pArg2)
     sub_000000014033A3B0(&tLocal1, g_0000000145DFBAD0, 1);
     void* pLocal2;
     sub_000000014108FB20(&pLocal2);
-    if (sub_000000014103C9A0())
+    if (PrismCutsceneIsPlaying())
     {
         sub_0000000141092BB0(&pLocal2);
         sub_000000014033AAB0(&tLocal1);

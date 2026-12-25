@@ -14,12 +14,12 @@ struct Object_140C94950
     Object_140C94950* p38;                  // 0x38
 };
 
-void* sub_0000000140C9B810(void*);   // 0x0000000140C9B810
+void* UnitGetEventList(void*);   // 0x0000000140C9B810
 
 // 0x0000000140C94950
 int sub_0000000140C94950(void* pArg1, void* hUnit, int nArg3, int nArg4)
 {
-    Object_140C94950* ptEvent = (Object_140C94950*)sub_0000000140C9B810(hUnit);
+    Object_140C94950* ptEvent = (Object_140C94950*)UnitGetEventList(hUnit);
     int nLocal1 = 0;
     while (ptEvent)
     {

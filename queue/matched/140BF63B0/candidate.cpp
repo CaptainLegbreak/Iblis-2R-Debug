@@ -9,7 +9,7 @@ struct Object_140BF63B0
     unsigned char n106;                     // 0x106
 };
 
-int sub_00000001409D51D0(void*);   // 0x00000001409D51D0
+int SkillsGetItemId(void*);   // 0x00000001409D51D0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int sub_00000001409DC8E0(unsigned char, int, int);   // 0x00000001409DC8E0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
@@ -25,7 +25,7 @@ int sub_0000000140BF63B0(Object_140BF63B0* pArg1, UNIT* pArg2, int nArg3, int nA
     D2SkillStrc* pLocal1 = UNITS_GetUsedSkill(pArg2);
     if (pLocal1 && sub_00000001409D54B0(pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 0x4C9) == nArg3)
     {
-        int nLocal2 = sub_00000001409D51D0(pLocal1);
+        int nLocal2 = SkillsGetItemId(pLocal1);
         if (nLocal2 != -1)
             return sub_0000000140BFA080(pArg1, pArg2, pLocal1, nLocal2);
     }

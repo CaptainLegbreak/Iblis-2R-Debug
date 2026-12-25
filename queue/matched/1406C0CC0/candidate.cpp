@@ -24,7 +24,7 @@ struct D2ClientGlobalsStrc
     unsigned char n9CF;                     // 0x9CF
 };
 
-D2ClientGlobalsStrc* sub_00000001403341C0();   // 0x00000001403341C0
+D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 void sub_0000000140335530(void*);   // 0x0000000140335530
 // iblis: differs a destructor, called for a part of the object
 void sub_00000001403B5610(void*, void*);   // 0x00000001403B5610
@@ -46,7 +46,7 @@ void* sub_00000001406C0CC0(void* pArg1, void* pArg2)
 {
     Object_1403B5F70 tLocal1;
     sub_00000001403B5F70(&tLocal1);
-    D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DATATBLS_GetDataTables(sub_00000001403341C0()->n9CF);
+    D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DATATBLS_GetDataTables(GetGlobalInitParams()->n9CF);
     Object_1406C0CC0 tLocal3;
     sub_00000001403B63D0(&tLocal1, sub_00000001419D9800(&tLocal3, pLocal2->p4F8));
     sub_0000000140335530(&tLocal3);

@@ -19,8 +19,8 @@ struct Object_1409EEBC0
     UNIT* p70;                              // 0x70
 };
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_00000001409F8BB0(void*);   // 0x00000001409F8BB0
 int sub_00000001409F8C70(void*);   // 0x00000001409F8C70
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
@@ -33,12 +33,12 @@ unsigned char sub_00000001409EEBC0(Object_1409EEBC0_1* pArg1)
     (void)(sub_00000001409F8BB0(pLocal2) || (_wassert((wchar_t const*)L"UnitIsDoor(hTarget)", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp", 952), 0));
     if (sub_00000001409F8C70(pLocal2))
     {
-        if ((unsigned int)(unsigned short)(pLocal1->n04 >> 16) < UNITS_GetYPosition(pLocal2))
+        if ((unsigned int)(unsigned short)(pLocal1->n04 >> 16) < UnitGetGameY(pLocal2))
             pLocal1->n12 -= 2;
         else
             pLocal1->n12 += 2;
     }
-    else if ((unsigned int)(unsigned short)(pLocal1->n00 >> 16) < UNITS_GetXPosition(pLocal2))
+    else if ((unsigned int)(unsigned short)(pLocal1->n00 >> 16) < UnitGetGameX(pLocal2))
         pLocal1->n10 -= 2;
     else
         pLocal1->n10 += 2;

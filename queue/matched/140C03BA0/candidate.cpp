@@ -25,7 +25,7 @@ struct D2GameStrc
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-int sub_0000000140573F50(unsigned char);   // 0x0000000140573F50
+int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void sub_00000001409147C0(unsigned char, void*);   // 0x00000001409147C0
 int sub_00000001409160B0(UNIT*, void*);   // 0x00000001409160B0
@@ -35,7 +35,7 @@ void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 // 0x0000000140C03BA0
 void sub_0000000140C03BA0(Object_140C03BA0_1* pArg1, int nArg2, Object_140C03BA0* pArg3)
 {
-    if (pArg3 && pArg3->an24[5] & gdwBitMasks[6] && pArg3->nA0 >= 0 && pArg3->nA0 < sub_0000000140573F50(pArg1->p00->nDataSet))
+    if (pArg3 && pArg3->an24[5] & gdwBitMasks[6] && pArg3->nA0 >= 0 && pArg3->nA0 < DataTablesGetNumStates(pArg1->p00->nDataSet))
     {
         STATES_ToggleState(pArg1->p08, pArg3->nA0, 0);
         D2StatListStrc* pLocal1 = STATLIST_GetStatListFromUnitAndState(pArg1->p08, pArg3->nA0);

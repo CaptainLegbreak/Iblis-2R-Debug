@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142B1EB00",
+ "target": "WaitForAllChunkAssets",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142B1EB00"
+ ],
+ "imports": {},
+ "source_sha256": "21c671c4aaddbf608f493c02e6915879742013c10994e81bc6442dd301ff492a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:17:30",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:27:10"
+}

@@ -21,8 +21,8 @@ struct D2SkillStrc
 };
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int sub_0000000140573F50(unsigned char);   // 0x0000000140573F50
-int STATES_CheckState(UNIT*, int);   // 0x00000001409D1C80
+int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
+int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 
@@ -37,7 +37,7 @@ int sub_0000000140E57310(Object_140E57310* pArg1, UNIT* pArg2, int nArg3, int nA
         return 0;
     D2SkillStrc* pLocal3 = pLocal2;
     pLocal3->n24 = 0;
-    if (pLocal1->nA0 >= 0 && pLocal1->nA0 < sub_0000000140573F50(pArg1->n106) && !STATES_CheckState(pArg2, pLocal1->nA0))
+    if (pLocal1->nA0 >= 0 && pLocal1->nA0 < DataTablesGetNumStates(pArg1->n106) && !StatsGetState(pArg2, pLocal1->nA0))
         return 0;
     return 1;
 }

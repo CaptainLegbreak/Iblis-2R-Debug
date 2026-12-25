@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142B66730",
+ "target": "UnloadShader",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142B66730"
+ ],
+ "imports": {},
+ "source_sha256": "594f4f67fd9dc175289834d1b5dad4475e29dd9cfe0b5dd2c0039b32335743de",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:15:31",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:27:10"
+}

@@ -18,7 +18,7 @@ extern bool g_0000000149E8D6EC;   // 0x0000000149E8D6EC
 float sub_000000014033A3B0(void*, void*, unsigned char);   // 0x000000014033A3B0
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 int sub_0000000140367E00();   // 0x0000000140367E00
-UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
+UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void sub_000000014090B7B0(unsigned char, void*, void*, void*, void*, void*);   // 0x000000014090B7B0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 bool sub_0000000140A09C00(void*);   // 0x0000000140A09C00
@@ -31,7 +31,7 @@ void dInitWallDraw(unsigned char nArg1)
     sub_000000014033A3B0(&tLocal1, g_0000000145C7F6D0, 1);
     sub_0000000140A09F10(gpGlobal_007A0634, &g_0000000149E8D6E9, &g_0000000149E8D6EA, &g_0000000149E8D6EB);
     g_0000000149E8D6EC = sub_0000000140A09C00(gpGlobal_007A0634);
-    UNIT* pLocal2 = sub_000000014039CEC0(sub_0000000140367E00());
+    UNIT* pLocal2 = UnitGetControl(sub_0000000140367E00());
     if (pLocal2)
     {
         ROOM* pLocal3 = UnitGetRoom(pLocal2);

@@ -1,9 +1,0 @@
-// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
-
-int ITEMSDataGetFlags(void*);   // 0x0000000140A40370
-
-// 0x0000000140A4BE60
-bool sub_0000000140A4BE60(void* pArg1)
-{
-    return (ITEMSDataGetFlags(pArg1) & 0x10000000) != 0 ? true : false;
-}

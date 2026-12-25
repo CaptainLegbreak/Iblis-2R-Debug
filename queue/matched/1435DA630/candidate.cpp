@@ -2,7 +2,7 @@
 #include <cstring>
 #include "D2Assert.h"
 
-bool sub_0000000140362310(char*);   // 0x0000000140362310
+bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
 void PathJoin(char*, unsigned long long, char const*, char const*);   // 0x000000014378E7B0
 
 // 0x00000001435DA630
@@ -11,7 +11,7 @@ int sub_00000001435DA630(unsigned char* pArg1, unsigned int nArg2, char* pArg3)
     int nLocal1 = 7;
     if (nArg2 > 0)
         pArg1[0] = 0;
-    if (sub_0000000140362310(pArg3))
+    if (bcIsStrNullOrEmpty(pArg3))
     {
         if (nArg2 > 7)
         {

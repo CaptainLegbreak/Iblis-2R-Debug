@@ -25,15 +25,15 @@ struct Object_143281030
     void* p00;                              // 0x00
 };
 
-void sub_0000000143280880(void*, unsigned char, void*, void*, int, void*, ...);   // 0x0000000143280880
+void pmLog(void*, unsigned char, void*, void*, int, void*, ...);   // 0x0000000143280880
 
 // 0x0000000143281030
 void sub_0000000143281030(void* pArg1, Object_143281030_1* pArg2)
 {
     Object_143281030 tLocal1 = {};
-    sub_0000000143280880(pArg1, 0, nullptr, tLocal1.p00, 0, (void*)"name: %s", pArg2->p00);
+    pmLog(pArg1, 0, nullptr, tLocal1.p00, 0, (void*)"name: %s", pArg2->p00);
     Object_143281030_2 tLocal2 = {};
-    sub_0000000143280880(pArg1, 0, nullptr, tLocal2.p00, 0, (void*)"pos: %d,%d", pArg2->n08, pArg2->n0C);
+    pmLog(pArg1, 0, nullptr, tLocal2.p00, 0, (void*)"pos: %d,%d", pArg2->n08, pArg2->n0C);
     Object_143281030_3 tLocal3 = {};
-    sub_0000000143280880(pArg1, 0, nullptr, tLocal3.p00, 0, (void*)"size: %dx%d", pArg2->n10, pArg2->n14);
+    pmLog(pArg1, 0, nullptr, tLocal3.p00, 0, (void*)"size: %dx%d", pArg2->n10, pArg2->n14);
 }

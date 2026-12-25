@@ -4,14 +4,14 @@ struct ROOM;
 struct Room;
 struct UNIT;
 
-int Town(Room*);   // 0x000000014090D300
+int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 
 // 0x0000000140E3AFE0
 int sub_0000000140E3AFE0(UNIT* pArg1)
 {
     ROOM* pLocal1 = UnitGetRoom(pArg1);
-    if (Town((Room*)pLocal1))
+    if (DungeonTestRoomTown((Room*)pLocal1))
         return 0;
     return 1;
 }

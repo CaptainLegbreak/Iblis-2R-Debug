@@ -22,7 +22,7 @@ bool sub_0000000143C5C640();   // 0x0000000143C5C640
 void sub_0000000143CC7990(void*);   // 0x0000000143CC7990
 void sub_0000000143CC9F50(void*);   // 0x0000000143CC9F50
 void sub_0000000143CCA420(void*);   // 0x0000000143CCA420
-void sub_0000000143CCA560(void*);   // 0x0000000143CCA560
+void ProcessNameResolutions(void*);   // 0x0000000143CCA560
 void sub_0000000143CCAEE0(void*);   // 0x0000000143CCAEE0
 void sub_0000000143CCBAB0(void*);   // 0x0000000143CCBAB0
 
@@ -48,6 +48,6 @@ void sub_0000000143CC8750(Object_143CC8750* pArg1)
         sub_0000000143CCBAB0(pArg1);
     sub_0000000143CCA420(pArg1);
     pArg1->nBC00 %= 5;
-    sub_0000000143CCA560(pArg1);
+    ProcessNameResolutions(pArg1);
     ++pArg1->nBC00;
 }

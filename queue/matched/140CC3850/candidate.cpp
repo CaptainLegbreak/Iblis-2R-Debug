@@ -26,15 +26,15 @@ struct UNIT
 
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE };
 
-int UNITS_GetXPosition(UNIT* pUnit);   // 0x0000000140391D20
+int UnitGetGameX(UNIT* pUnit);   // 0x0000000140391D20
 
-int UNITS_GetYPosition(UNIT* pUnit);   // 0x0000000140391DF0
+int UnitGetGameY(UNIT* pUnit);   // 0x0000000140391DF0
 
 // Returns the squared distance from the unit to (nX, nY).
 // 0x0000000140CC3850
 int sub_0000000140CC3850(UNIT* pUnit, int nX, int nY)
 {
-    const int nDiffX = UNITS_GetXPosition(pUnit) - nX;
-    const int nDiffY = UNITS_GetYPosition(pUnit) - nY;
+    const int nDiffX = UnitGetGameX(pUnit) - nX;
+    const int nDiffY = UnitGetGameY(pUnit) - nY;
     return nDiffX * nDiffX + nDiffY * nDiffY;
 }

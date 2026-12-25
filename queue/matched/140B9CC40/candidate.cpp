@@ -14,7 +14,7 @@ const unsigned short* D2LANG_GetStringById_Unknown(unsigned short nStringId);   
 // iblis: differs verified name or prototype; this translation unit keeps its own declaration
 // iblis: differs verified name or prototype; this translation unit keeps its own declaration
 // iblis: differs verified name or prototype; this translation unit keeps its own declaration
-void sub_0000000143776A30(char* szDest, int nCount, const unsigned short* pSource);   // 0x0000000143776A30
+void bcStrCopy(char* szDest, int nCount, const unsigned short* pSource);   // 0x0000000143776A30
 // iblis: differs verified name or prototype; this translation unit keeps its own declaration
 // iblis: differs verified name or prototype; this translation unit keeps its own declaration
 int sub_0000000140367BA0(char* szDest, const char* szFormat, ...);                  // 0x0000000140367BA0
@@ -27,7 +27,7 @@ void GAME_GetMonsterDescription(unsigned char nDataSet, char* szDescription, int
     if (pMonStatsTxtRecord)
     {
         const unsigned short* pName = D2LANG_GetStringById_Unknown(pMonStatsTxtRecord->wNameStr);
-        sub_0000000143776A30(szDescription, 64, pName);
+        bcStrCopy(szDescription, 64, pName);
     }
     else
         sub_0000000140367BA0(szDescription, "Monster %d", nClassId);

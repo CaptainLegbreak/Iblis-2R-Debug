@@ -16,7 +16,7 @@ struct Object_140B53100
     unsigned char an10[1];                  // 0x10
 };
 
-bool sub_0000000140362310(char*);   // 0x0000000140362310
+bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
 void* sub_0000000140924F80(unsigned char);   // 0x0000000140924F80
 void* sub_0000000140B53680(unsigned char, void*);   // 0x0000000140B53680
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
@@ -40,7 +40,7 @@ int sub_0000000140B53100(unsigned char nArg1, void* pArg2, unsigned int* pArg3, 
     }
     else
     {
-        void* pLocal3 = sub_0000000140362310((char*)pArg2) ? (void*)"?\??" : pArg2;
+        void* pLocal3 = bcIsStrNullOrEmpty((char*)pArg2) ? (void*)"?\??" : pArg2;
         LogWrite((char const*)"AnimTbls", 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\AnimTbls.cpp", 397, (char const*)"Failed to retrieve animation file '%s'.", pLocal3);
         Object_140B53100_1* pLocal4 = (Object_140B53100_1*)sub_0000000140924F80(nArg1);
         *pArg3 = pLocal4->n810;

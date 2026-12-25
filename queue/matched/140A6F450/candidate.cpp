@@ -3,7 +3,7 @@
 struct D2InventoryStrc;
 struct UNIT;
 
-D2InventoryStrc* UNITS_GetInventory(UNIT*, char const*, int);   // 0x00000001409F4B40
+D2InventoryStrc* UnitGetInventoryEx(UNIT*, char const*, int);   // 0x00000001409F4B40
 int sub_0000000140A6B630(void*, void*, int, void*, void*, unsigned char);   // 0x0000000140A6B630
 int sub_0000000140A6E520(void*, void*, void*, void*, void*, void*);   // 0x0000000140A6E520
 
@@ -21,7 +21,7 @@ int sub_0000000140A6F450(UNIT* pArg1, void* pArg2, void* pArg3, void* pArg4, int
     }
     else
     {
-        D2InventoryStrc* pLocal3 = UNITS_GetInventory(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 0xDD1);
+        D2InventoryStrc* pLocal3 = UnitGetInventoryEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 0xDD1);
         int nLocal4;
         int nLocal5;
         if (!sub_0000000140A6B630(pLocal3, pArg4, nArg5, &nLocal4, &nLocal5, 0))

@@ -33,7 +33,7 @@ struct Object_1435F37D0
 
 void* sub_00000001435F0750(unsigned int);   // 0x00000001435F0750
 // iblis: differs its verified types are not declared in this unit
-bool sub_00000001435F1E80(void*);   // 0x00000001435F1E80
+bool casDynamicIsOpen(void*);   // 0x00000001435F1E80
 void* sub_00000001435FAEE0(void*, void*);   // 0x00000001435FAEE0
 int sub_0000000143616D30(void*, void*, unsigned char, void*, unsigned char);   // 0x0000000143616D30
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
@@ -41,7 +41,7 @@ void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x0000
 // 0x00000001435F37D0
 int sub_00000001435F37D0(Object_1435F37D0* pArg1, void* pArg2, Object_1435F37D0_3* pArg3)
 {
-    if (!sub_00000001435F1E80(pArg1))
+    if (!casDynamicIsOpen(pArg1))
         return 6;
     Object_1435F37D0_1 tLocal1;
     tLocal1.p00 = &pArg3->p00->n1E;

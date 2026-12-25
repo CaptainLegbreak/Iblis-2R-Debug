@@ -3,7 +3,7 @@
 struct UNIT;
 
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
-int ITEMS_CheckItemTypeId(UNIT*, int);   // 0x0000000140A411A0
+int ITEMSIsA(UNIT*, int);   // 0x0000000140A411A0
 
 // 0x0000000140C0C770
 int sub_0000000140C0C770(UNIT* pArg1, unsigned char* pArg2)
@@ -33,7 +33,7 @@ int sub_0000000140C0C770(UNIT* pArg1, unsigned char* pArg2)
         *pArg2 = 84;
         break;
     default:
-        if (ITEMS_CheckItemTypeId(pArg1, 75))
+        if (ITEMSIsA(pArg1, 75))
             *pArg2 = 114;
     }
     return 1;

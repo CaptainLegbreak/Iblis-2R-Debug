@@ -10,8 +10,8 @@ struct Object_140C40CD0
     int n2C;                                // 0x2C
 };
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
@@ -32,8 +32,8 @@ int sub_0000000140C40CD0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
         return 1;
     Object_140C40CD0* pLocal4 = pLocal3;
     int nLocal5 = pLocal4->n2C;
-    int nLocal6 = UNITS_GetYPosition(pArg2);
-    int nLocal7 = UNITS_GetXPosition(pArg2);
+    int nLocal6 = UnitGetGameY(pArg2);
+    int nLocal7 = UnitGetGameX(pArg2);
     ROOM* pLocal8 = UnitGetRoom(pArg2);
     sub_0000000140D8B680(pArg1, pLocal8, nLocal5, nLocal7, nLocal6, 1, 0);
     return 1;

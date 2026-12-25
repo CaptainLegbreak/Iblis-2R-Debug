@@ -22,12 +22,12 @@ struct Object_140B997E0
 
 void sub_0000000140B99990(int);   // 0x0000000140B99990
 void sub_0000000140B99F20(int);   // 0x0000000140B99F20
-void* sub_0000000140C82120(void*);   // 0x0000000140C82120
+void* ClientGetGame(void*);   // 0x0000000140C82120
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
-int sub_0000000140C83BF0(void*);   // 0x0000000140C83BF0
+int ClientGetState(void*);   // 0x0000000140C83BF0
 void sub_0000000140C83E40(Object_140C83E40*, void**);   // 0x0000000140C83E40
 void sub_0000000140C83E80(Object_140C83E80*, void**);   // 0x0000000140C83E80
-void* sub_0000000140C84780(int);   // 0x0000000140C84780
+void* ClientOpenFromId(int);   // 0x0000000140C84780
 void sub_0000000140C86120(void*, int);   // 0x0000000140C86120
 int sub_0000000140CCBBA0(void*, void*);   // 0x0000000140CCBBA0
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
@@ -35,13 +35,13 @@ void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A7
 // 0x0000000140B997E0
 void sub_0000000140B997E0(int nArg1, int nArg2)
 {
-    D2ClientStrc* pLocal1 = (D2ClientStrc*)sub_0000000140C84780(nArg1);
+    D2ClientStrc* pLocal1 = (D2ClientStrc*)ClientOpenFromId(nArg1);
     if (pLocal1)
     {
         sub_0000000140B99990(nArg1);
-        void* pLocal2 = sub_0000000140C82120(pLocal1);
+        void* pLocal2 = ClientGetGame(pLocal1);
         (void)(pLocal2 || (_wassert((wchar_t const*)L"pGame", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp", 0x629), 0));
-        if (CLIENTS_GetPlayerFromClient(pLocal1, 0) && sub_0000000140C83BF0(pLocal1) >= 4)
+        if (CLIENTS_GetPlayerFromClient(pLocal1, 0) && ClientGetState(pLocal1) >= 4)
         {
             void* pLocal3 = nullptr;
             void* pLocal4 = nullptr;

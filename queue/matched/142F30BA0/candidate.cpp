@@ -5,7 +5,7 @@ void* sub_000000014110FCC0(void*);   // 0x000000014110FCC0
 void* sub_0000000141119B50(void*);   // 0x0000000141119B50
 void* sub_0000000141119BC0(void*);   // 0x0000000141119BC0
 void* sub_0000000141554220(void*, int);   // 0x0000000141554220
-int sub_00000001437763E0(void*, void*);   // 0x00000001437763E0
+int bcStrCmp(void*, void*);   // 0x00000001437763E0
 void* sub_000000014378F040(void*);   // 0x000000014378F040
 
 // 0x0000000142F30BA0
@@ -21,5 +21,5 @@ bool sub_0000000142F30BA0(void** pArg1, int* pArg2, int* pArg3)
     void* pLocal8 = sub_000000014033DC20(sub_0000000141119B50(sub_000000014110FCC0(pLocal6)));
     pLocal7 = sub_000000014378F040(pLocal7);
     pLocal8 = sub_000000014378F040(pLocal8);
-    return sub_00000001437763E0(pLocal7, pLocal8) < 0;
+    return bcStrCmp(pLocal7, pLocal8) < 0;
 }

@@ -2,7 +2,7 @@
 
 int sub_00000001404E41B0(int, int);   // 0x00000001404E41B0
 int sub_00000001406004C0(void*, void*, void*, void*, void*, int);   // 0x00000001406004C0
-void* sub_0000000143776A30(void*, void*, void*);   // 0x0000000143776A30
+void* bcStrCopy(void*, void*, void*);   // 0x0000000143776A30
 // iblis: differs the function keeps parameters of other sizes
 
 // 0x00000001405FC3E0
@@ -18,7 +18,7 @@ unsigned char sub_00000001405FC3E0(void* pArg1, void* pArg2, int nArg3)
     }
     else
     {
-        sub_0000000143776A30(pArg1, (void*)256, pArg2);
+        bcStrCopy(pArg1, (void*)256, pArg2);
         return 1;
     }
 }

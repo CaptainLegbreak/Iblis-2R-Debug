@@ -22,7 +22,7 @@ float sub_000000014036A8A0(sub_0000000140383FB0_Arg);   // 0x000000014036A8A0
 // iblis: differs its verified types are not declared in this unit
 int sub_0000000140381040(void*, void*, ...);   // 0x0000000140381040
 int UnitIsInTown(void*);   // 0x0000000140391EC0
-UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
+UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void* sub_000000014050A820(void*);   // 0x000000014050A820
 void* sub_000000014059BA30(void*, void*);   // 0x000000014059BA30
 
@@ -30,7 +30,7 @@ void* sub_000000014059BA30(void*, void*);   // 0x000000014059BA30
 int sub_0000000140599C10(void* pArg1)
 {
     int nLocal1 = 0;
-    UNIT* pLocal2 = sub_000000014039CEC0(sub_0000000140367E00());
+    UNIT* pLocal2 = UnitGetControl(sub_0000000140367E00());
     if (pLocal2 && !UnitIsInTown(pLocal2))
     {
         for (int nLocal3 = 0; (unsigned long long)(long long)nLocal3 < (unsigned long long)sub_000000014050A820(pArg1); nLocal3 += 2)

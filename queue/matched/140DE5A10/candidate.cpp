@@ -25,7 +25,7 @@ struct Object_140DE5A10
     Object_140DE5A10_2* p10;                // 0x10
 };
 
-int STATES_CheckState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140DE19B0(void*, void*, int, int);   // 0x0000000140DE19B0
 void sub_0000000140DE56F0(void*, void*, void*, void*);   // 0x0000000140DE56F0
@@ -38,7 +38,7 @@ int sub_0000000140DE5A10(Object_140DE5A10_1* pArg1, UNIT* pArg2)
     Object_140DE5A10* pLocal1 = pArg1->p18;
     if (pLocal1->n00 <= 0)
         return 0;
-    if (STATES_CheckState(pArg2, pLocal1->p10->nA2))
+    if (StatsGetState(pArg2, pLocal1->p10->nA2))
         return 0;
     if (!sub_0000000140DE19B0(pArg1->p00, pArg1->p08, pLocal1->n04, pLocal1->n08))
         return 0;

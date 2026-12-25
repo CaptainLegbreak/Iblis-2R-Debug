@@ -25,8 +25,8 @@ struct Object_140E74070
     void* _unk0x38[1];
 };
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_00000001408AC130(unsigned char, int, int);   // 0x00000001408AC130
 void sub_0000000140BF41B0(void*, void*);   // 0x0000000140BF41B0
 int sub_0000000140E74CE0(void*, void*, void*, int);   // 0x0000000140E74CE0
@@ -37,8 +37,8 @@ int sub_0000000140E74070(Object_140E74070_1* pArg1, UNIT* pArg2, int nArg3, int 
     Object_140E74070 tLocal1;
     memset(&tLocal1, 0, 56);
     tLocal1.n00 = 0x3002;
-    tLocal1.n14 = UNITS_GetXPosition(pArg2);
-    tLocal1.n18 = UNITS_GetYPosition(pArg2);
+    tLocal1.n14 = UnitGetGameX(pArg2);
+    tLocal1.n18 = UnitGetGameY(pArg2);
     tLocal1.p08 = pArg2;
     tLocal1.n10 = 285;
     tLocal1.n20 = nArg4;

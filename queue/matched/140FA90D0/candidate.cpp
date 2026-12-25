@@ -11,7 +11,7 @@ struct Object_140FA90D0
 };
 
 int sub_00000001405E4370(void*, void*);   // 0x00000001405E4370
-bool sub_00000001408DC050(unsigned int);   // 0x00000001408DC050
+bool bcIsDigit(unsigned int);   // 0x00000001408DC050
 bool sub_0000000140FB3030(void*);   // 0x0000000140FB3030
 void* sub_0000000140FB3720(void*);   // 0x0000000140FB3720
 bool sub_0000000141979C50(int, int);   // 0x0000000141979C50
@@ -30,7 +30,7 @@ bool sub_0000000140FA90D0(char* pArg1)
         while (pLocal3 > nullptr)
         {
             int nLocal4;
-            if ((nLocal4 = sub_00000001405E4370(&pArg1, &pLocal3), sub_00000001408DC050(nLocal4)))
+            if ((nLocal4 = sub_00000001405E4370(&pArg1, &pLocal3), bcIsDigit(nLocal4)))
                 ++nLocal2;
         }
         if (nLocal2 > 6)

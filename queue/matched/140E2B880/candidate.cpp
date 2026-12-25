@@ -4,7 +4,7 @@ struct UNIT;
 
 int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x0000000140912920
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-unsigned int MONSTERS_GetHirelingAct(UNIT*);   // 0x0000000140ADCFD0
+unsigned int MonsterIsHireable(UNIT*);   // 0x0000000140ADCFD0
 bool sub_0000000140B996E0(void*);   // 0x0000000140B996E0
 
 // 0x0000000140E2B880
@@ -22,7 +22,7 @@ int sub_0000000140E2B880(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     case 45:
         if (nArg4 > 0)
             return nArg4;
-        if (!UnitGetType(pArg2) || MONSTERS_GetHirelingAct(pArg2))
+        if (!UnitGetType(pArg2) || MonsterIsHireable(pArg2))
             return nArg4;
         if (STATLIST_GetUnitBaseStat(pArg2, nArg3, 0) >= 100)
             return nArg4 / 5;

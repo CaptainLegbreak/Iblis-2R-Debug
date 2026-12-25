@@ -9,12 +9,12 @@ struct Object_141906100
     float f1C;                              // 0x1C
 };
 
-bool sub_0000000141803290(float);   // 0x0000000141803290
+bool bcIsFinite(float);   // 0x0000000141803290
 
 // 0x0000000141906100
 bool sub_0000000141906100(Object_141906100* pArg1)
 {
-    bool bLocal1 = sub_0000000141803290(pArg1->f18) && sub_0000000141803290(pArg1->f1C);
+    bool bLocal1 = bcIsFinite(pArg1->f18) && bcIsFinite(pArg1->f1C);
     if (!bLocal1)
     {
 #line 35 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\Domino\\9e4db11\\source\\dynamics\\center_joint.cpp"

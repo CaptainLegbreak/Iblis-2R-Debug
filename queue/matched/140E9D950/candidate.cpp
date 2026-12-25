@@ -15,14 +15,14 @@ struct UNIT
 
 int StatsGetCurrentStat(void*, int, unsigned short);   // 0x0000000140912380
 // iblis: differs the function keeps parameters of other sizes
-int sub_00000001409160E0(UNIT*);   // 0x00000001409160E0
+int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 int sub_0000000140E9D440(int, int);   // 0x0000000140E9D440
 
 // 0x0000000140E9D950
 int sub_0000000140E9D950(UNIT* pArg1)
 {
     Object_140E9D950* pLocal1 = *pArg1->pMonsterData;
-    int nLocal2 = sub_00000001409160E0(pArg1);
+    int nLocal2 = StatsGetCurrentMaxHP(pArg1);
     int nLocal3 = StatsGetCurrentStat(pArg1, 6, 0);
     int nLocal4 = sub_0000000140E9D440(nLocal2, pLocal1->anB4[0]);
     if (nLocal3 <= nLocal4)

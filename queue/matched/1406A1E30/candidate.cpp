@@ -19,7 +19,7 @@ struct D2DataTablesStrc
 };
 
 extern void* g_0000000149E89BA8;   // 0x0000000149E89BA8
-D2ClientGlobalsStrc* sub_00000001403341C0();   // 0x00000001403341C0
+D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 void* sub_00000001406A3000(void*, void*, void*, unsigned char);   // 0x00000001406A3000
 void* sub_00000001406A4200(void*);   // 0x00000001406A4200
 void* sub_00000001406A4270(void*);   // 0x00000001406A4270
@@ -29,7 +29,7 @@ void* sub_0000000140B2B440();   // 0x0000000140B2B440
 // 0x00000001406A1E30
 void* sub_00000001406A1E30()
 {
-    unsigned char nLocal1 = sub_00000001403341C0()->n9CF;
+    unsigned char nLocal1 = GetGlobalInitParams()->n9CF;
     g_0000000149E89BA8 = sub_0000000140B2B440();
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DATATBLS_GetDataTables(nLocal1);
     Object_1406A1E30 tLocal3 = {};

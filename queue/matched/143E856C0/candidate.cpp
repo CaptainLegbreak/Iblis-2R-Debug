@@ -11,7 +11,7 @@ struct D2ClientGlobalsStrc
 };
 
 extern int g_000000014A890FD4;   // 0x000000014A890FD4
-D2ClientGlobalsStrc* sub_00000001403341C0();   // 0x00000001403341C0
+D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 void sub_0000000143C143D0(Object_143C143D0*, unsigned char);   // 0x0000000143C143D0
 void sub_0000000143C14410(void*, unsigned char);   // 0x0000000143C14410
 bool sub_0000000143E35D50();   // 0x0000000143E35D50
@@ -22,7 +22,7 @@ void* sub_0000000143E90740(void*, void*);   // 0x0000000143E90740
 // 0x0000000143E856C0
 void* sub_0000000143E856C0(Object_143C143D0* pArg1)
 {
-    D2ClientGlobalsStrc* pLocal1 = sub_00000001403341C0();
+    D2ClientGlobalsStrc* pLocal1 = GetGlobalInitParams();
     switch (pLocal1->n9CE)
     {
     case 0:

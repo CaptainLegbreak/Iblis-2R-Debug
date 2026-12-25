@@ -33,7 +33,7 @@ struct Object_1404FA7F0
 #pragma pack(pop)
 
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
-void sub_000000014050DE90(int, int, int);   // 0x000000014050DE90
+void RosterLinkTownPortal(int, int, int);   // 0x000000014050DE90
 void* sub_0000000140656E30(void*, void*);   // 0x0000000140656E30
 
 // 0x00000001404FA7F0
@@ -61,6 +61,6 @@ void sub_00000001404FA7F0(Object_1404FA7F0* pArg1)
             sub_0000000140656E30(pLocal6, &pLocal1->n05);
             pLocal6->n1BB = pLocal1->n4F;
         }
-        sub_000000014050DE90(nLocal2, nLocal3, nLocal4);
+        RosterLinkTownPortal(nLocal2, nLocal3, nLocal4);
     }
 }

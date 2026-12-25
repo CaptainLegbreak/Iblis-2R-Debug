@@ -11,7 +11,7 @@ struct Object_1409DEEB0
     short an2D2[1];                         // 0x2D2
 };
 
-int STATES_CheckState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
 int sub_00000001409D3240(void*);   // 0x00000001409D3240
 
 // 0x00000001409DEEB0
@@ -35,7 +35,7 @@ bool sub_00000001409DEEB0(UNIT* pArg1, Object_1409DEEB0* pArg2)
             int nLocal2 = pArg2->an2D2[nLocal1];
             if (nLocal2 < 0)
                 break;
-            if (STATES_CheckState(pArg1, nLocal2))
+            if (StatsGetState(pArg1, nLocal2))
                 return true;
         }
         return false;

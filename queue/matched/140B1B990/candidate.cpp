@@ -11,7 +11,7 @@ struct Object_140B1B990
     short an1E[1];                          // 0x1E
 };
 
-int ITEMS_CheckItemTypeId(UNIT*, int);   // 0x0000000140A411A0
+int ITEMSIsA(UNIT*, int);   // 0x0000000140A411A0
 int sub_0000000140A42290(void*);   // 0x0000000140A42290
 int sub_0000000140A45060(UNIT*);   // 0x0000000140A45060
 unsigned short sub_0000000140A4A770(UNIT*);   // 0x0000000140A4A770
@@ -28,7 +28,7 @@ int sub_0000000140B1B990(UNIT* pArg1, Object_140B1B990* pArg2)
     {
         if (pArg2->an1E[nLocal1] <= 0)
             break;
-        if (ITEMS_CheckItemTypeId(pArg1, pArg2->an1E[nLocal1]))
+        if (ITEMSIsA(pArg1, pArg2->an1E[nLocal1]))
             return 0;
     }
     nLocal1 = 0;
@@ -36,7 +36,7 @@ int sub_0000000140B1B990(UNIT* pArg1, Object_140B1B990* pArg2)
     {
         if (pArg2->an10[nLocal1] <= 0)
             return 0;
-        if (ITEMS_CheckItemTypeId(pArg1, pArg2->an10[nLocal1]))
+        if (ITEMSIsA(pArg1, pArg2->an10[nLocal1]))
             return 1;
     }
     return 0;

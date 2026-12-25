@@ -3,7 +3,7 @@
 struct UNIT;
 
 void* sub_0000000140352A80(void*, void*, void*);   // 0x0000000140352A80
-int sub_0000000140A40370(void*);   // 0x0000000140A40370
+int ITEMSDataGetFlags(void*);   // 0x0000000140A40370
 void* sub_0000000140A44A90(UNIT*);   // 0x0000000140A44A90
 int sub_0000000140A50780(void*, void*);   // 0x0000000140A50780
 
@@ -11,7 +11,7 @@ int sub_0000000140A50780(void*, void*);   // 0x0000000140A50780
 void sub_0000000140A50A20(UNIT* pArg1, void* pArg2)
 {
     long long* pLocal1 = (long long*)sub_0000000140A44A90(pArg1);
-    int nLocal2 = !(sub_0000000140A40370(pArg1) & 0x20000000) ? sub_0000000140A50780(pArg2, (void*)4) : 1;
+    int nLocal2 = !(ITEMSDataGetFlags(pArg1) & 0x20000000) ? sub_0000000140A50780(pArg2, (void*)4) : 1;
     int nLocal3 = 8;
     int nLocal4 = 0;
     nLocal2 = *(int*)sub_0000000140352A80(&nLocal2, &nLocal4, &nLocal3);

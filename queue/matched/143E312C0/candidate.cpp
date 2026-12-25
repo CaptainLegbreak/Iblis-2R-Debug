@@ -29,7 +29,7 @@ void* sub_0000000140339D20(void*, void*);   // 0x0000000140339D20
 void* sub_000000014033A950(sub_000000014033A950_Object*);   // 0x000000014033A950
 // iblis: differs the result is used here
 int sub_0000000140367E00();   // 0x0000000140367E00
-UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
+UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void sub_0000000140BA4D10(void*, unsigned char);   // 0x0000000140BA4D10
 void* sub_0000000143E31240();   // 0x0000000143E31240
 void sub_0000000143E313D0(int);   // 0x0000000143E313D0
@@ -60,7 +60,7 @@ void* sub_0000000143E312C0()
         for (; sub_0000000143E31ED0(&tLocal4, &tLocal5); sub_0000000143E31F60(&tLocal4))
         {
             void* pLocal6 = sub_0000000143E31F20(&tLocal4);
-            unsigned char nLocal7 = sub_000000014039CEC0(sub_0000000140367E00()) ? true : false;
+            unsigned char nLocal7 = UnitGetControl(sub_0000000140367E00()) ? true : false;
             sub_0000000140BA4D10(pLocal6, nLocal7);
         }
         sub_0000000143E32AB0(pLocal2);

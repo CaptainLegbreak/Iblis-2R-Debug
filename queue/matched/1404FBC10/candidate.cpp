@@ -14,7 +14,7 @@ struct Object_1404FBC10
 
 int sub_0000000140367E00();   // 0x0000000140367E00
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
-UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
+UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void sub_000000014050CD60(int, unsigned char);   // 0x000000014050CD60
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
@@ -32,7 +32,7 @@ void sub_00000001404FBC10(Object_1404FBC10* pArg1)
         DebugTrace((char const*)"WARNING: sSCmd_HealthUpdate, Attempt to update health on a unit the client doesn't have!  Type: %d, Id: %u\n", pLocal1->n01, pLocal1->n02);
         return;
     }
-    if (pLocal2 != sub_000000014039CEC0(sub_0000000140367E00()) && !sub_00000001409F5900(pLocal2))
+    if (pLocal2 != UnitGetControl(sub_0000000140367E00()) && !sub_00000001409F5900(pLocal2))
     {
         if (UnitGetType(pLocal2) == 1)
         {

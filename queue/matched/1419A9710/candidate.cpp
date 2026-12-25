@@ -27,7 +27,7 @@ void sub_0000000140940CE0(void*, void*, void*);   // 0x0000000140940CE0
 void* sub_00000001419A9270();   // 0x00000001419A9270
 void* sub_00000001419B0410(void*, void*);   // 0x00000001419B0410
 void sub_0000000143703790(void*, void*);   // 0x0000000143703790
-void* sub_0000000143776A30(void*, void*, void*);   // 0x0000000143776A30
+void* bcStrCopy(void*, void*, void*);   // 0x0000000143776A30
 // iblis: differs the function keeps parameters of other sizes
 bool sub_00000001437906D0(void*);   // 0x00000001437906D0
 bool sub_00000001437975D0(void*);   // 0x00000001437975D0
@@ -41,7 +41,7 @@ void sub_00000001419A9710(void* pArg1, void* pArg2)
     sub_0000000140940CE0(&tLocal2, sub_00000001419A9270(), (void*)".build.info");
     if (sub_00000001437906D0(&tLocal2))
     {
-        sub_0000000143776A30(pArg1, pArg2, sub_00000001419A9270());
+        bcStrCopy(pArg1, pArg2, sub_00000001419A9270());
         return;
     }
     Object_1419A9710_2 tLocal3;
@@ -53,10 +53,10 @@ void sub_00000001419A9710(void* pArg1, void* pArg2)
         sub_0000000140940CE0(&tLocal2, &tLocal4, (void*)".build.info");
         if (sub_00000001437906D0(&tLocal2))
         {
-            sub_0000000143776A30(pArg1, pArg2, &tLocal4);
+            bcStrCopy(pArg1, pArg2, &tLocal4);
             return;
         }
         sub_0000000140940CE0(&tLocal4, &tLocal4, (void*)"../");
     }
-    sub_0000000143776A30(pArg1, pArg2, &tLocal3);
+    bcStrCopy(pArg1, pArg2, &tLocal3);
 }

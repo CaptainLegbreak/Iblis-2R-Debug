@@ -5,7 +5,7 @@
 typedef unsigned __int64 size_t;
 
 int sub_0000000140495C10(char* szBuffer, const char* szFormat, ...);   // 0x0000000140495C10
-int sub_0000000140362420(char* szBuffer, size_t nBufferSize, const char* szFormat, ...);   // 0x0000000140362420
+int bcSNPrintf(char* szBuffer, size_t nBufferSize, const char* szFormat, ...);   // 0x0000000140362420
 
 extern bool gbKoreanFonts;   // 0x000000014ADC93E1
 extern const char* const gaFontNames[];   // 0x0000000145FCE5A0
@@ -20,9 +20,9 @@ void FONT_BuildFontPath(int nFont, char* pBuffer, size_t size)
     D2_ASSERT(size > size_t(len + 20));
 
     if (!gbKoreanFonts)
-        sub_0000000140362420(pBuffer, size, "%s%s%s", szPath, gszFontLanguage, gaFontNames[nFont]);
+        bcSNPrintf(pBuffer, size, "%s%s%s", szPath, gszFontLanguage, gaFontNames[nFont]);
     else if (nFont == 13)
-        sub_0000000140362420(pBuffer, size, "%s%s%s", szPath, "KOR\\", gaFontNames[nFont]);
+        bcSNPrintf(pBuffer, size, "%s%s%s", szPath, "KOR\\", gaFontNames[nFont]);
     else
-        sub_0000000140362420(pBuffer, size, "%s%s%s", szPath, gszFontLanguage, gaFontNames[nFont]);
+        bcSNPrintf(pBuffer, size, "%s%s%s", szPath, gszFontLanguage, gaFontNames[nFont]);
 }

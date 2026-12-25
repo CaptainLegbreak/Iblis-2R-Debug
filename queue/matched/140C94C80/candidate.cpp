@@ -21,14 +21,14 @@ struct D2EventTimerStrc
 };
 
 void sub_0000000140C957A0(D2GameStrc*, D2EventTimerStrc*);   // 0x0000000140C957A0
-void* sub_0000000140C9B810(void*);   // 0x0000000140C9B810
+void* UnitGetEventList(void*);   // 0x0000000140C9B810
 
 // 0x0000000140C94C80
 void sub_0000000140C94C80(D2GameStrc* pArg1, void* pArg2, int nArg3, void* pArg4)
 {
 #line 407 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
     D2_ASSERT_TEXT(nArg3 == 14, "eEventType == EVENT_CALLBACK");
-    D2EventTimerStrc* pLocal1 = (D2EventTimerStrc*)sub_0000000140C9B810(pArg2);
+    D2EventTimerStrc* pLocal1 = (D2EventTimerStrc*)UnitGetEventList(pArg2);
     while (pLocal1)
     {
         D2EventTimerStrc* pLocal2 = pLocal1->pNext;

@@ -22,7 +22,7 @@ struct Object_140C26EE0
 };
 
 int sub_0000000140912590(void*, int, unsigned short);   // 0x0000000140912590
-int STATES_CheckState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
 
 // 0x0000000140C26EE0
 void sub_0000000140C26EE0(Object_140C26EE0* pArg1)
@@ -40,8 +40,8 @@ void sub_0000000140C26EE0(Object_140C26EE0* pArg1)
             pArg1->p28->n11C /= 2;
         }
     }
-    if (pArg1->p28->n3C > 0 && STATES_CheckState(pArg1->p18, 133))
+    if (pArg1->p28->n3C > 0 && StatsGetState(pArg1->p18, 133))
         pArg1->p28->n3C = 0;
-    if (pArg1->p28->n28 > 0 && STATES_CheckState(pArg1->p18, 131))
+    if (pArg1->p28->n28 > 0 && StatsGetState(pArg1->p18, 131))
         pArg1->p28->n28 = 0;
 }

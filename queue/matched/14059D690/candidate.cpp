@@ -13,7 +13,7 @@ struct D2ClientGlobalsStrc
     unsigned char n9CF;                     // 0x9CF
 };
 
-D2ClientGlobalsStrc* sub_00000001403341C0();   // 0x00000001403341C0
+D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 int sub_00000001403EBB60(void*);   // 0x00000001403EBB60
 void* sub_00000001405B88F0(void*, void*);   // 0x00000001405B88F0
 void* sub_00000001405B8930(void*, void*, int);   // 0x00000001405B8930
@@ -26,7 +26,7 @@ D2ItemsTable const* DATATBLS_GetItemsTable(unsigned char);   // 0x000000014095DF
 int sub_000000014059D690(int nArg1)
 {
     int nLocal1 = -1;
-    D2ItemsTable* pLocal2 = (D2ItemsTable*)DATATBLS_GetItemsTable(sub_00000001403341C0()->n9CF);
+    D2ItemsTable* pLocal2 = (D2ItemsTable*)DATATBLS_GetItemsTable(GetGlobalInitParams()->n9CF);
     if (pLocal2)
     {
         int nLocal3;

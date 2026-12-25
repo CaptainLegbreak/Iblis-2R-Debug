@@ -21,7 +21,7 @@ struct Object_14199F1F0
     char _unk0x00;
 };
 
-void* sub_000000014057FE30(void*);   // 0x000000014057FE30
+void* bcFromSeconds(void*);   // 0x000000014057FE30
 void* sub_00000001419A0DB0(void*, void*);   // 0x00000001419A0DB0
 int sub_00000001419A5830(void*, void*);   // 0x00000001419A5830
 void* sub_0000000143798610(void*, void*, int);   // 0x0000000143798610
@@ -30,7 +30,7 @@ void* sub_0000000143798610(void*, void*, int);   // 0x0000000143798610
 void* sub_000000014199F1F0(Object_14199F1F0_2* pArg1, void* pArg2)
 {
     Object_14199F1F0 tLocal1 = {};
-    void* pLocal2 = sub_000000014057FE30(pArg2);
+    void* pLocal2 = bcFromSeconds(pArg2);
     Object_14199F1F0_1 tLocal3 = {};
     void* pLocal4 = sub_00000001419A0DB0(tLocal3.p00, pLocal2);
     int nLocal5 = sub_00000001419A5830(&tLocal1, pArg2);

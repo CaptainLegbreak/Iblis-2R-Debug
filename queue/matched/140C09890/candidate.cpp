@@ -10,7 +10,7 @@ struct Object_140C09890
 
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
-int ITEMS_GetPrimaryType(void*);   // 0x0000000140A42620
+int ITEMSGetType(void*);   // 0x0000000140A42620
 int sub_0000000140A45950(UNIT*);   // 0x0000000140A45950
 int sub_0000000140A47F70(UNIT*);   // 0x0000000140A47F70
 
@@ -32,7 +32,7 @@ int sub_0000000140C09890(Object_140C09890* pArg1, UNIT* pArg2)
         return pArg1->n170 + 0xAFC8;
         break;
     default:
-        if (ITEMS_GetPrimaryType(pArg2) == 4)
+        if (ITEMSGetType(pArg2) == 4)
         {
             if (StatsGetCurrentStat(pArg2, 14, 0) > 0x2710)
                 return pArg1->n170 + 0xAFC8;

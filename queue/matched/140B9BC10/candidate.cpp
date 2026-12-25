@@ -14,7 +14,7 @@ struct D2ClientStrc
     D2ClientStrc* pNext;                    // 0x628
 };
 
-void sub_0000000140B9A840(void*, void*, void*);   // 0x0000000140B9A840
+void sSendClientShare(void*, void*, void*);   // 0x0000000140B9A840
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
 void sub_0000000140C87330(void*, int);   // 0x0000000140C87330
 int sub_0000000140C87390(void*);   // 0x0000000140C87390
@@ -34,7 +34,7 @@ void sub_0000000140B9BC10(Object_140B9BC10* pArg1)
                         continue;
                     if (!CLIENTS_GetPlayerFromClient(pLocal2, 0))
                         continue;
-                    sub_0000000140B9A840((void*)"sUpdateClientShares", pLocal2, pLocal1);
+                    sSendClientShare((void*)"sUpdateClientShares", pLocal2, pLocal1);
                 }
             }
             sub_0000000140C87330(pLocal1, 0);

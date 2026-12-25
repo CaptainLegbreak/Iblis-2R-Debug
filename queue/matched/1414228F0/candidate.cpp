@@ -15,12 +15,12 @@ struct Object_1414228F0
 
 void* sub_000000014033DC20(void*);   // 0x000000014033DC20
 int sub_00000001406014D0(void*, void*, int, int);   // 0x00000001406014D0
-bool sub_0000000140FFCA60();   // 0x0000000140FFCA60
+bool D2HDGetHDRendererOn();   // 0x0000000140FFCA60
 
 // 0x00000001414228F0
 void sub_00000001414228F0(Object_1414228F0* pArg1, int* pArg2)
 {
-    if (sub_0000000140FFCA60())
+    if (D2HDGetHDRendererOn())
     {
         switch (*pArg2)
         {

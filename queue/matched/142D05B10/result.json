@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142D05B10",
+ "target": "SetCurrentBiome",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142D05B10",
+  "0x0000000142D3F2D0"
+ ],
+ "imports": {},
+ "source_sha256": "20e91b343a19667eadc34fa7539e111227287fc627a2f6e12a83e928d8684e8b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 22:14:29",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:27:10"
+}

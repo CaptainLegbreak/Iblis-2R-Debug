@@ -21,7 +21,7 @@ void sub_000000014036B9E0();   // 0x000000014036B9E0
 int sub_0000000140381860(int*);   // 0x0000000140381860
 void* sub_00000001403837F0(void*, void*);   // 0x00000001403837F0
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
-UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
+UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void sub_0000000140488F20(int, void*);   // 0x0000000140488F20
 void sub_000000014049B7B0(int, void*, int, int);   // 0x000000014049B7B0
 
@@ -39,7 +39,7 @@ void sub_000000014083BD00(void* pArg1)
     sub_000000014036A8A0(sub_0000000140383FB0_Arg((void*)"nominions 1", sub_0000000140335370(&nLocal3)));
     unsigned char nLocal4;
     sub_000000014036A8A0(sub_0000000140383FB0_Arg((void*)"monster player unique 2", sub_0000000140335370(&nLocal4)));
-    UNIT* pLocal5 = sub_000000014039CEC0(sub_0000000140367E00());
+    UNIT* pLocal5 = UnitGetControl(sub_0000000140367E00());
     void* pLocal6 = sub_000000014039C750(g_0000000149987070, 4);
     sub_0000000140488F20(0, pLocal6);
     int nLocal7 = g_0000000149987070;

@@ -12,7 +12,7 @@ struct Object_140EA4DF0
 int DUNGEON_GetLevelIdFromRoom(ROOM*);   // 0x000000014090C630
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
 void sub_00000001409A5220(void*, int, int);   // 0x00000001409A5220
-bool sub_00000001409A5C40(unsigned char, int);   // 0x00000001409A5C40
+bool DrlgGetActNum(unsigned char, int);   // 0x00000001409A5C40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
 void sub_0000000140DA0FE0(void*, void*);   // 0x0000000140DA0FE0
@@ -27,7 +27,7 @@ void sub_0000000140EA4DF0(Object_140EA4DF0* pArg1, UNIT* pArg2, void* pArg3)
     if (!pLocal2)
         return;
     int nLocal3 = DUNGEON_GetLevelIdFromRoom(pLocal2);
-    if (nLocal3 == 0 || sub_00000001409A5C40(pArg1->n106, nLocal3) != true)
+    if (nLocal3 == 0 || DrlgGetActNum(pArg1->n106, nLocal3) != true)
         return;
     sub_00000001409A5220(pLocal1, 9, 13);
     sub_00000001409A5220(pLocal1, 9, 1);

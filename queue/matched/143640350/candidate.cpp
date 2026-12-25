@@ -9,14 +9,14 @@ struct Object_143640350
 bool sub_000000014033AD30(int*);   // 0x000000014033AD30
 void* sub_0000000143537150(void*, void*);   // 0x0000000143537150
 int sub_00000001436477B0(int);   // 0x00000001436477B0
-int sub_0000000143791970(void*, void*, int, void*);   // 0x0000000143791970
+int bcWriteFile(void*, void*, int, void*);   // 0x0000000143791970
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 
 // 0x0000000143640350
 int sub_0000000143640350(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
     int nLocal1 = 0;
-    int nLocal2 = sub_0000000143791970(pArg1, pArg3, nArg4, &nLocal1);
+    int nLocal2 = bcWriteFile(pArg1, pArg3, nArg4, &nLocal1);
     if (!sub_000000014033AD30(&nLocal2) || nLocal1 != nArg4)
     {
         Object_143640350 tLocal3;

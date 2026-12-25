@@ -26,8 +26,8 @@ struct Object_1407121A0
     unsigned int n17708;                    // 0x17708
 };
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 
 // 0x00000001407121A0
 void sub_00000001407121A0(Object_1407121A0* pArg1, Object_1407121A0_2* pArg2, UNIT* pArg3)
@@ -41,8 +41,8 @@ void sub_00000001407121A0(Object_1407121A0* pArg1, Object_1407121A0_2* pArg2, UN
         pLocal3->n00 = 0;
         pLocal3->p10 = pArg3;
         pLocal3->p18 = nullptr;
-        pLocal3->n04 = UNITS_GetXPosition(pArg3) << 3;
-        pLocal3->n08 = UNITS_GetYPosition(pArg3) << 3;
+        pLocal3->n04 = UnitGetGameX(pArg3) << 3;
+        pLocal3->n08 = UnitGetGameY(pArg3) << 3;
         if (!pArg2->p20)
         {
             pArg2->p20 = pLocal3;

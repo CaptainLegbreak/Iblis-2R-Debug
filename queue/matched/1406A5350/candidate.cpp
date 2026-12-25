@@ -5,7 +5,7 @@ struct UNIT;
 extern unsigned int g_0000000149E89D7C;   // 0x0000000149E89D7C
 extern unsigned int g_0000000149E89D80;   // 0x0000000149E89D80
 int sub_0000000140367E00();   // 0x0000000140367E00
-UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
+UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 bool sub_00000001404BA380(int*);   // 0x00000001404BA380
 bool sub_00000001406A5C40();   // 0x00000001406A5C40
 void sub_00000001406A8590(int);   // 0x00000001406A8590
@@ -26,8 +26,8 @@ void sub_00000001406A5350(int nArg1)
         if (g_0000000149E89D80 + 1000 < nLocal1)
         {
             g_0000000149E89D80 = nLocal1;
-            UNIT* pLocal2 = sub_000000014039CEC0(sub_0000000140367E00());
-            UNIT* pLocal3 = sub_000000014039CEC0(sub_0000000140367E00());
+            UNIT* pLocal2 = UnitGetControl(sub_0000000140367E00());
+            UNIT* pLocal3 = UnitGetControl(sub_0000000140367E00());
             sub_00000001406AAA00(pLocal3, 9, pLocal2);
         }
         return;

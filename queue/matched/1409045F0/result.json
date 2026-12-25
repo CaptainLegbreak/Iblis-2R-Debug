@@ -17,5 +17,18 @@
  "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-25 02:00:20"
+ "verified": "2026-12-25 02:00:20",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-9zy1",
+   "verified": "2026-12-25 06:27:09",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x00000001409045F0"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

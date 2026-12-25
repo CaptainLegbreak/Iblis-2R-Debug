@@ -25,7 +25,7 @@ void* sub_000000014069DE00(void*);   // 0x000000014069DE00
 void* sub_000000014072C410(void*);   // 0x000000014072C410
 void* sub_00000001415991D0(void*);   // 0x00000001415991D0
 void* sub_0000000141599280(void*);   // 0x0000000141599280
-int sub_00000001437763E0(void*, void*);   // 0x00000001437763E0
+int bcStrCmp(void*, void*);   // 0x00000001437763E0
 
 // 0x00000001415B17F0
 Widget* FindDescendant(Widget* pArg1, char const* pArg2)
@@ -37,7 +37,7 @@ Widget* FindDescendant(Widget* pArg1, char const* pArg2)
     for (Object_1415B17F0_1* pLocal4 = (Object_1415B17F0_1*)sub_0000000141599280(pLocal2); pLocal3 != pLocal4; ++pLocal3)
     {
         Object_1415B17F0_1* pLocal5 = pLocal3;
-        if (!sub_00000001437763E0(sub_0000000140699950(sub_000000014069DE00(pLocal5)), (void*)pArg2))
+        if (!bcStrCmp(sub_0000000140699950(sub_000000014069DE00(pLocal5)), (void*)pArg2))
         {
             void* pLocal6 = sub_000000014072C410(pLocal5);
             sub_000000014033AAB0(&tLocal1);

@@ -5,7 +5,7 @@ struct ROOM;
 struct Room;
 struct UNIT;
 
-int Town(Room*);   // 0x000000014090D300
+int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int sub_0000000140910CB0(void*, void*);   // 0x0000000140910CB0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -25,13 +25,13 @@ int sub_0000000140C9D890(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
     if (!UnitGetType(pLocal1))
     {
         ROOM* pLocal3 = UnitGetRoom(pLocal1);
-        if (!pLocal3 || Town((Room*)pLocal3))
+        if (!pLocal3 || DungeonTestRoomTown((Room*)pLocal3))
             return 0;
     }
     ROOM* pLocal4 = UnitGetRoom(pLocal2);
     if (!pLocal4)
         return 0;
-    if (!UnitGetType(pLocal2) && Town((Room*)pLocal4))
+    if (!UnitGetType(pLocal2) && DungeonTestRoomTown((Room*)pLocal4))
         return 0;
     if (!UnitGetType(pLocal1) && !UnitGetType(pLocal2))
         return sub_0000000140D88E00(pLocal1, pLocal2, 8);

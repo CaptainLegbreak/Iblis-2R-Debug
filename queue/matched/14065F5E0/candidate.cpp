@@ -34,7 +34,7 @@ struct Object_140B1B6F0
 };
 
 D2ItemTypesTxt* DATATBLS_GetItemTypesTxtRecord(unsigned char, int);   // 0x0000000140680160
-int sub_0000000140680250(unsigned char);   // 0x0000000140680250
+int DataTablesGetNumPlayerClass(unsigned char);   // 0x0000000140680250
 int sub_000000014095E120(unsigned char, int);   // 0x000000014095E120
 void* sub_000000014095E160(unsigned char);   // 0x000000014095E160
 unsigned char sub_0000000140B1B6F0(unsigned char, int, Object_140B1B6F0*);   // 0x0000000140B1B6F0
@@ -52,7 +52,7 @@ bool sub_000000014065F5E0(unsigned char nArg1, Object_14065F5E0* pArg2, Object_1
         return false;
     if (!pArg3->n82)
         return false;
-    int nLocal3 = pLocal2 && pLocal2->n20 >= 0 && pLocal2->n20 < sub_0000000140680250(nArg1) ? pLocal2->n20 : sub_0000000140680250(nArg1);
+    int nLocal3 = pLocal2 && pLocal2->n20 >= 0 && pLocal2->n20 < DataTablesGetNumPlayerClass(nArg1) ? pLocal2->n20 : DataTablesGetNumPlayerClass(nArg1);
     if (pArg3->n66 != 255 && nLocal3 != 8 && pArg3->n66 != nLocal3)
         return false;
     return true;

@@ -25,7 +25,7 @@ struct Object_14169E650
 
 extern char g_0000000145FC1E70[];   // 0x0000000145FC1E70
 void* sub_0000000140385CB0(void*);   // 0x0000000140385CB0
-void* sub_000000014057FE30(void*);   // 0x000000014057FE30
+void* bcFromSeconds(void*);   // 0x000000014057FE30
 void* sub_00000001406BCAF0(void*, void*, void*);   // 0x00000001406BCAF0
 
 // 0x000000014169E650
@@ -39,7 +39,7 @@ void* sub_000000014169E650(Object_14169E650* pArg1, void* pArg2, void* pArg3)
     pArg1->p3C8 = nullptr;
     pArg1->n3D0 = 0;
     pArg1->n3D1 = 0;
-    pArg1->p3E0 = sub_000000014057FE30((void*)10);
+    pArg1->p3E0 = bcFromSeconds((void*)10);
     pArg1->p3E8 = nullptr;
     pArg1->p3F0 = nullptr;
     pArg1->p3F8 = nullptr;

@@ -2,18 +2,18 @@
 
 struct UNIT;
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_000000014041DF40(int);   // 0x000000014041DF40
 int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
 
 // 0x00000001409A26A0
 int sub_00000001409A26A0(UNIT* pArg1, UNIT* pArg2)
 {
-    int nLocal1 = UNITS_GetXPosition(pArg2);
-    int nLocal2 = sub_000000014041DF40(nLocal1 - UNITS_GetXPosition(pArg1));
-    int nLocal3 = UNITS_GetYPosition(pArg2);
-    int nLocal4 = sub_000000014041DF40(nLocal3 - UNITS_GetYPosition(pArg1));
+    int nLocal1 = UnitGetGameX(pArg2);
+    int nLocal2 = sub_000000014041DF40(nLocal1 - UnitGetGameX(pArg1));
+    int nLocal3 = UnitGetGameY(pArg2);
+    int nLocal4 = sub_000000014041DF40(nLocal3 - UnitGetGameY(pArg1));
     int nLocal5 = GetCachedSizeX(pArg1);
     int nLocal6 = GetCachedSizeX(pArg2);
     int nLocal7 = nLocal5 / 2;

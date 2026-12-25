@@ -8,7 +8,7 @@ struct Object_1432EA880
     unsigned char n08;                      // 0x08
 };
 
-int sub_0000000142E80030(int, int);   // 0x0000000142E80030
+int pmGetFormatTypeFlags(int, int);   // 0x0000000142E80030
 int sub_00000001430C3A80(int);   // 0x00000001430C3A80
 int sub_00000001430C3AB0(int, int);   // 0x00000001430C3AB0
 int sub_00000001432B1720(int);   // 0x00000001432B1720
@@ -23,6 +23,6 @@ int sub_00000001432EA880(Object_1432EA880* pArg1)
     if (sub_00000001430C3A80(sub_00000001430C3AB0(pArg1->n04, 2)))
         nLocal1 |= 128;
     if (sub_00000001430C3A80(sub_00000001430C3AB0(pArg1->n04, 4)))
-        nLocal1 |= sub_00000001432B1720(sub_0000000142E80030(sub_00000001433C7FD0(pArg1->n08), 32)) ? 64 : 32;
+        nLocal1 |= sub_00000001432B1720(pmGetFormatTypeFlags(sub_00000001433C7FD0(pArg1->n08), 32)) ? 64 : 32;
     return nLocal1;
 }

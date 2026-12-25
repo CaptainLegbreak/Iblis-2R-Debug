@@ -17,7 +17,7 @@ struct Object_140C9E3B0
 void* sub_000000014090C5E0(void*);   // 0x000000014090C5E0
 int DUNGEON_GetLevelIdFromRoom(ROOM*);   // 0x000000014090C630
 void* sub_000000014090DF40(void*);   // 0x000000014090DF40
-bool sub_00000001409A5C40(unsigned char, int);   // 0x00000001409A5C40
+bool DrlgGetActNum(unsigned char, int);   // 0x00000001409A5C40
 void* sub_00000001409E8DC0(Object_1409E8DC0*);   // 0x00000001409E8DC0
 void sub_00000001409E8DF0(Object_1409E8DF0*);   // 0x00000001409E8DF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
@@ -32,7 +32,7 @@ void* sub_0000000140C9E3B0(Object_140C9E3B0* pArg1, UNIT* pArg2)
     int nLocal3 = DUNGEON_GetLevelIdFromRoom(UnitGetRoom(pArg2));
     if (nLocal3 != 0)
     {
-        bool bLocal4 = sub_00000001409A5C40(pArg1->n106, nLocal3);
+        bool bLocal4 = DrlgGetActNum(pArg1->n106, nLocal3);
         void* pLocal5 = &pArg1->n190;
         void* pLocal6 = sub_000000014090C5E0(*(void**)sub_0000000140BA3D00(pLocal5, (void*)(unsigned long long)bLocal4));
         while (pLocal6)

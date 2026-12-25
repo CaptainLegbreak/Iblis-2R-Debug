@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-bool sub_00000001405E4840(int);   // 0x00000001405E4840
+bool bcIsWhitespace(int);   // 0x00000001405E4840
 bool bcIsDigit(unsigned int);   // 0x00000001408DC050
 void sub_0000000143583EA0(void*, void*);   // 0x0000000143583EA0
 int sub_00000001437B8940(void*, void*, int, void*);   // 0x00000001437B8940
@@ -18,7 +18,7 @@ bool sub_0000000143584050(char** pArg1, char* pArg2, unsigned char* pArg3, int* 
     {
         if (bcIsDigit(**pArg1))
             continue;
-        if (sub_00000001405E4840(**pArg1) || **pArg1 == 44 || **pArg1 == 125)
+        if (bcIsWhitespace(**pArg1) || **pArg1 == 44 || **pArg1 == 125)
             break;
         return false;
     }

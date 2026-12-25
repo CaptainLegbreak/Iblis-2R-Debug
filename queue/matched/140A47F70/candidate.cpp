@@ -2,10 +2,10 @@
 
 struct UNIT;
 
-int ITEMS_CheckItemTypeId(UNIT*, int);   // 0x0000000140A411A0
+int ITEMSIsA(UNIT*, int);   // 0x0000000140A411A0
 
 // 0x0000000140A47F70
 int sub_0000000140A47F70(UNIT* pArg1)
 {
-    return ITEMS_CheckItemTypeId(pArg1, 53);
+    return ITEMSIsA(pArg1, 53);
 }

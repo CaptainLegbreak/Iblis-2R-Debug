@@ -15,8 +15,8 @@ struct Object_140A81EF0
     char _unk0x00[0x20];
 };
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014090B9F0(void*, void*);   // 0x000000014090B9F0
 int DungeonTestRoomGame(ROOM*, int, int);   // 0x000000014090DEA0
 void* sub_000000014090E170(void*);   // 0x000000014090E170
@@ -27,8 +27,8 @@ int sub_0000000140A81EF0(UNIT* hUnit, ROOM* hRoom, int nArg3)
 {
     Object_140A81EF0 tLocal1;
     sub_000000014090B9F0(hRoom, &tLocal1);
-    int nX = UNITS_GetXPosition(hUnit);
-    int nY = UNITS_GetYPosition(hUnit);
+    int nX = UnitGetGameX(hUnit);
+    int nY = UnitGetGameY(hUnit);
 #line 45 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
     D2_ASSERT(DungeonTestRoomGame(hRoom, nX, nY));
     UNIT* hUnitCurr = (UNIT*)sub_000000014090E170(hRoom);

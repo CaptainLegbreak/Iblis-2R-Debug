@@ -22,7 +22,7 @@ struct Object_141832510
     char _unk0x34[0xC];
 };
 
-void* sub_00000001404AA3B0(void*, void*);   // 0x00000001404AA3B0
+void* bcMax(void*, void*);   // 0x00000001404AA3B0
 bool sub_0000000141832510(Object_141832510*);   // 0x0000000141832510
 
 // 0x00000001418AA9B0
@@ -37,5 +37,5 @@ int sub_00000001418AA9B0(void* pArg1, int nArg2)
         return 0;
     int nLocal2 = sub_00000001418AA9B0(pArg1, pLocal1->n2C);
     int nLocal3 = sub_00000001418AA9B0(pArg1, pLocal1->n30);
-    return *(int*)sub_00000001404AA3B0(&nLocal2, &nLocal3) + 1;
+    return *(int*)bcMax(&nLocal2, &nLocal3) + 1;
 }

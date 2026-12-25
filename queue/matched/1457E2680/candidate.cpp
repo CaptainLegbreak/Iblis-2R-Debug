@@ -20,7 +20,7 @@ void* sub_00000001437905E0(void*);   // 0x00000001437905E0
 void sub_0000000143790650(void*);   // 0x0000000143790650
 int sub_0000000143791140(void*, void*, int, int);   // 0x0000000143791140
 void sub_0000000143791430(void**);   // 0x0000000143791430
-void* sub_0000000143791470(void*);   // 0x0000000143791470
+void* bcGetFileSize(void*);   // 0x0000000143791470
 void* sub_00000001457E24F0(void*, void*, void*, unsigned char);   // 0x00000001457E24F0
 
 // 0x00000001457E2680
@@ -34,7 +34,7 @@ int sub_00000001457E2680(void* pArg1, void* pArg2)
     int nLocal4 = sub_0000000143791140(&pLocal3, sub_000000014033DC20(&tLocal2), 2, 0);
     if (sub_000000014033AD30(&nLocal4))
     {
-        long long nLocal5 = (long long)sub_0000000143791470(&pLocal3);
+        long long nLocal5 = (long long)bcGetFileSize(&pLocal3);
         sub_0000000143791430(&pLocal3);
 #line 824 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\telemetry-sdk-cpp\\1bb8fe7\\src\\platform\\file_system.cpp"
         D2_ASSERT_TEXT((unsigned long long)(unsigned int)(int)nLocal5 == nLocal5, "((uint64_t)((uint32_t)total_size)) == total_size");

@@ -12,7 +12,7 @@ struct Object_141438330
     void* _unk0x00[2];
 };
 
-UNIT* Target(UNIT*);   // 0x000000014039EF70
+UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
 void* sub_0000000140675AB0(void*, void*);   // 0x0000000140675AB0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 bool sub_00000001414381B0(void*, void*, void*);   // 0x00000001414381B0
@@ -24,7 +24,7 @@ unsigned char sub_0000000141438330(UNIT* pArg1, void* pArg2, UNIT* pArg3, void* 
     int nLocal1 = UnitGetType(pArg3);
     if (nLocal1 == 0 || nLocal1 == 1)
     {
-        UNIT* pLocal2 = Target(pArg3);
+        UNIT* pLocal2 = UnitGetEnemy(pArg3);
         if (pLocal2 && pLocal2 == pArg1)
             return 3;
     }
@@ -37,7 +37,7 @@ unsigned char sub_0000000141438330(UNIT* pArg1, void* pArg2, UNIT* pArg3, void* 
     else
     {
         int nLocal4;
-        if (nLocal1 == 1 && (nLocal4 = UnitGetType(pArg1)) == 0 && Target(pArg1) == pArg3)
+        if (nLocal1 == 1 && (nLocal4 = UnitGetType(pArg1)) == 0 && UnitGetEnemy(pArg1) == pArg3)
             return 2;
     }
     Object_141438330 tLocal5;

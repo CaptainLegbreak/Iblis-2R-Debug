@@ -11,7 +11,7 @@ struct Object_140FBC3F0
     Object_1406A3D40* ap3C8[1];             // 0x3C8
 };
 
-void* sub_00000001404AA3B0(void*, void*);   // 0x00000001404AA3B0
+void* bcMax(void*, void*);   // 0x00000001404AA3B0
 bool sub_00000001406A3D40(Object_1406A3D40*);   // 0x00000001406A3D40
 void sub_00000001415FBDC0(sub_00000001415FBD30_Object*, unsigned char);   // 0x00000001415FBDC0
 
@@ -27,7 +27,7 @@ void sub_0000000140FBC3F0(Object_140FBC3F0* pArg1, int nArg2)
             {
                 int nLocal3 = 0;
                 int nLocal4 = nArg2 - 1;
-                nArg2 = *(int*)sub_00000001404AA3B0(&nLocal4, &nLocal3);
+                nArg2 = *(int*)bcMax(&nLocal4, &nLocal3);
             }
             if (!sub_00000001406A3D40(pLocal2))
                 sub_00000001415FBDC0((sub_00000001415FBD30_Object*)pLocal2, nLocal1 == nArg2 ? true : false);

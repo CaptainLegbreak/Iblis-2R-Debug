@@ -18,7 +18,7 @@ struct Object_1435A3FD0
     char _unk0x00[0x310];
 };
 
-bool sub_0000000140362310(char*);   // 0x0000000140362310
+bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
 void* sub_00000001435A45A0(void*, void*, void*);   // 0x00000001435A45A0
 void sub_00000001435A45E0(void*);   // 0x00000001435A45E0
 void PathJoin(char*, unsigned long long, char const*, char const*);   // 0x000000014378E7B0
@@ -27,7 +27,7 @@ void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x0000
 // 0x00000001435A3FD0
 unsigned char sub_00000001435A3FD0(void* pArg1, int nArg2, void* pArg3, Object_1435A3FD0* pArg4)
 {
-    if (sub_0000000140362310((char*)pArg3))
+    if (bcIsStrNullOrEmpty((char*)pArg3))
         return 3;
     if (!pArg4)
     {

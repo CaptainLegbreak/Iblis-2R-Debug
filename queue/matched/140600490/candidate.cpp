@@ -2,10 +2,10 @@
 
 struct Registry_1409A3300;
 
-void sub_0000000143776A30(Registry_1409A3300*, int, void*);   // 0x0000000143776A30
+void bcStrCopy(Registry_1409A3300*, int, void*);   // 0x0000000143776A30
 
 // 0x0000000140600490
 void sub_0000000140600490(Registry_1409A3300* pArg1, void* pArg2)
 {
-    sub_0000000143776A30(pArg1, 500, pArg2);
+    bcStrCopy(pArg1, 500, pArg2);
 }

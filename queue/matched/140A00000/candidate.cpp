@@ -4,13 +4,13 @@ struct UNIT;
 
 int StatsGetCurrentStat(void*, int, unsigned short);   // 0x0000000140912380
 // iblis: differs the function keeps parameters of other sizes
-int sub_00000001409160E0(UNIT*);   // 0x00000001409160E0
+int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 int sub_0000000140916110(UNIT*);   // 0x0000000140916110
 
 // 0x0000000140A00000
 int sub_0000000140A00000(UNIT* pArg1)
 {
-    unsigned int nLocal1 = sub_00000001409160E0(pArg1);
+    unsigned int nLocal1 = StatsGetCurrentMaxHP(pArg1);
     unsigned int nLocal2 = sub_0000000140916110(pArg1);
     unsigned int nLocal3 = StatsGetCurrentStat(pArg1, 6, 0);
     unsigned int nLocal4 = StatsGetCurrentStat(pArg1, 8, 0);

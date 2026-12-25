@@ -6,8 +6,8 @@ struct Object_1409E9280;
 struct ROOM;
 struct UNIT;
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
 int sub_00000001409E9280(Object_1409E9280*);   // 0x00000001409E9280
 int sub_00000001409E9F90(UNIT*);   // 0x00000001409E9F90
@@ -24,8 +24,8 @@ int sub_0000000140E78D20(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     if (!pLocal1)
         return 0;
     int nLocal2 = 0;
-    int nLocal3 = UNITS_GetXPosition(pArg2);
-    int nLocal4 = UNITS_GetYPosition(pArg2);
+    int nLocal3 = UnitGetGameX(pArg2);
+    int nLocal4 = UnitGetGameY(pArg2);
     D2SeedStrc* pLocal5 = UNITS_GetSeed(pArg2);
     if (!pLocal5)
         return 0;

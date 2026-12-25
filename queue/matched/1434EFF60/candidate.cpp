@@ -38,7 +38,7 @@ struct Object_1434EFF60
     unsigned char n128;                     // 0x128
 };
 
-void* common_fsopen(void*, void*, void*);   // 0x00000001403358A0
+void* SStrCopySafe(void*, void*, void*);   // 0x00000001403358A0
 // iblis: differs the function keeps parameters of other sizes
 void* sub_00000001434FB670(void*);   // 0x00000001434FB670
 void sub_00000001434FBB50(void*);   // 0x00000001434FBB50
@@ -51,7 +51,7 @@ int sub_00000001434EFF60(char* pArg1)
     D2_ASSERT_TEXT(pArg1 && pArg1[0], "path != nullptr && path[0] != '\\0'");
     void* pLocal1;
     sub_00000001434FB670(&pLocal1);
-    long long nLocal2 = (long long)common_fsopen(&((Object_1434EFF60*)sub_00000001434FBCE0(&pLocal1))->n128, pArg1, (void*)260);
+    long long nLocal2 = (long long)SStrCopySafe(&((Object_1434EFF60*)sub_00000001434FBCE0(&pLocal1))->n128, pArg1, (void*)260);
     if ((unsigned long long)nLocal2 >= 260)
     {
         int nLocal3 = 0;

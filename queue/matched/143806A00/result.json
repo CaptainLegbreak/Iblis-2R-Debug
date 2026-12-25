@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143806A00",
+ "target": "sub_0000000143806A00",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143806A00"
+ ],
+ "imports": {},
+ "source_sha256": "7d86d5bc117f839593de32bdc42bc4bfa0f67eb6fa462142b482ea6db78f0779",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:17:34",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "add_pair_to_block: ours is 723 bytes, the original is 703",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x140B64310: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: add_pair_to_block: ours is 723 bytes, the original is 703"
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 01:31:18Z",
+   "released": "2026-12-25 01:55:06Z",
+   "reason": "helper add_pair_to_block is 723 bytes vs 703 in the original (20 bytes long); tried the published zlib macro form; target body has the same shape but this helper differs.",
+   "compiles": 3,
+   "distance": 1020,
+   "last_problem": "add_pair_to_block: ours is 723 bytes, the original is 703"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:27:10"
+}

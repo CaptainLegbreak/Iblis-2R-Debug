@@ -19,7 +19,7 @@ struct Object_1435F54C0
     int n28;                                // 0x28
 };
 
-bool sub_00000001435F1E80(void*);   // 0x00000001435F1E80
+bool casDynamicIsOpen(void*);   // 0x00000001435F1E80
 void* sub_00000001435F54C0(void*, Object_1435F54C0*);   // 0x00000001435F54C0
 int sub_00000001435F6BF0(void*, void*, unsigned int, void*);   // 0x00000001435F6BF0
 void sub_00000001435FB9E0(void*);   // 0x00000001435FB9E0
@@ -30,7 +30,7 @@ void sub_00000001435FD2B0(void*);   // 0x00000001435FD2B0
 // 0x00000001435F22B0
 int sub_00000001435F22B0(Object_1435F54C0* pArg1, void* pArg2, int nArg3)
 {
-    if (!sub_00000001435F1E80(pArg1))
+    if (!casDynamicIsOpen(pArg1))
         return 6;
     if (pArg1->n28 == 2)
         return 5;

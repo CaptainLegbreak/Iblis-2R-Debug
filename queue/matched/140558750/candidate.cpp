@@ -3,11 +3,11 @@
 
 struct UNIT;
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 
 // 0x0000000140558750
 unsigned char sub_0000000140558750(void* pArg1, UNIT** pArg2, UNIT** pArg3)
 {
-    return (unsigned char)(UNITS_GetYPosition(*pArg2) != UNITS_GetYPosition(*pArg3) ? (unsigned int)UNITS_GetYPosition(*pArg2) < UNITS_GetYPosition(*pArg3) ? 1 : 0 : (unsigned int)UNITS_GetXPosition(*pArg2) < UNITS_GetXPosition(*pArg3) ? 1 : 0);
+    return (unsigned char)(UnitGetGameY(*pArg2) != UnitGetGameY(*pArg3) ? (unsigned int)UnitGetGameY(*pArg2) < UnitGetGameY(*pArg3) ? 1 : 0 : (unsigned int)UnitGetGameX(*pArg2) < UnitGetGameX(*pArg3) ? 1 : 0);
 }

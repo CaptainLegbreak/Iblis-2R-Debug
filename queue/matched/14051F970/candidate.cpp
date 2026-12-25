@@ -30,7 +30,7 @@ struct Object_14051F970
 };
 
 int sub_0000000140369110();   // 0x0000000140369110
-void* sub_00000001404AA3B0(void*, void*);   // 0x00000001404AA3B0
+void* bcMax(void*, void*);   // 0x00000001404AA3B0
 void* sub_00000001405319C0(void*, void*);   // 0x00000001405319C0
 void* sub_0000000140531BC0(void*, void*);   // 0x0000000140531BC0
 
@@ -50,7 +50,7 @@ int sub_000000014051F970(Object_14051F970* pArg1, int nArg2)
             int nLocal6 = 0;
             void* pLocal7 = &pArg1->n26E8;
             int nLocal8 = nLocal1 - ((Object_14051F970_3*)sub_0000000140531BC0(pLocal7, (void*)(long long)pLocal3->n24))->n24;
-            nLocal1 = *(int*)sub_00000001404AA3B0(&nLocal8, &nLocal6);
+            nLocal1 = *(int*)bcMax(&nLocal8, &nLocal6);
         }
     }
     return nLocal1;

@@ -14,7 +14,7 @@ struct Object_143563520
     unsigned char n06;                      // 0x06
 };
 
-bool sub_0000000140362310(char*);   // 0x0000000140362310
+bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
 bool sub_0000000143564180(void*, void*, void*, void*, unsigned char);   // 0x0000000143564180
 unsigned char sub_0000000143564810(Object_143564810**, void*, void*);   // 0x0000000143564810
 void sub_0000000143564BF0(void*, void*);   // 0x0000000143564BF0
@@ -25,7 +25,7 @@ bool sub_00000001435682C0(void*, void*, void*);   // 0x00000001435682C0
 // 0x0000000143563520
 unsigned char sub_0000000143563520(Object_143563520_1** pArg1, Object_143563520* pArg2, void* pArg3, unsigned char nArg4)
 {
-    if (sub_0000000140362310((char*)pArg2))
+    if (bcIsStrNullOrEmpty((char*)pArg2))
     {
         sub_0000000143564BF0(&(*pArg1)->n1A8, pArg3);
         return 0;

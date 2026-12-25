@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E48080",
+ "target": "SKILLS_SrvSt22_PsychicHammer",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E48080"
+ ],
+ "imports": {},
+ "source_sha256": "238a9009ec8c7724fe05aa24278e710a58d74155c784f6c22e6d28ccee534f5c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 06:21:08",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:27:10"
+}

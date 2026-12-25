@@ -13,7 +13,7 @@ struct Object_140ECEB30
 
 int StatsGetCurrentStat(void*, int, unsigned short);   // 0x0000000140912380
 // iblis: differs the function keeps parameters of other sizes
-int sub_00000001409160E0(UNIT*);   // 0x00000001409160E0
+int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int MONSTERS_IsDead(UNIT*);   // 0x0000000140ADBFD0
 int sub_0000000140CC37F0(void*, void*);   // 0x0000000140CC37F0
@@ -31,7 +31,7 @@ int sub_0000000140ECEB30(void* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140ECEB30
     if (nLocal1 > pArg4->n18)
         return 0;
     int nLocal2 = StatsGetCurrentStat(pArg3, 6, 0);
-    int nLocal3 = sub_00000001409160E0(pArg3);
+    int nLocal3 = StatsGetCurrentMaxHP(pArg3);
     if (nLocal2 > nLocal3 / 100 * pArg4->n30)
         return 0;
     pArg4->p00 = pArg3;

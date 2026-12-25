@@ -14,7 +14,7 @@ struct Object_140C0C980
     unsigned char n143;                     // 0x143
 };
 
-bool sub_00000001409A5C40(unsigned char, int);   // 0x00000001409A5C40
+bool DrlgGetActNum(unsigned char, int);   // 0x00000001409A5C40
 int sub_0000000140A20210(void*, int);   // 0x0000000140A20210
 
 // 0x0000000140C0C980
@@ -26,7 +26,7 @@ int sub_0000000140C0C980(unsigned char nArg1, void* pArg2, Object_140C0C980* pAr
     {
         if (nArg6 == 0)
         {
-            bool bLocal1 = sub_00000001409A5C40(nArg1, nArg4);
+            bool bLocal1 = DrlgGetActNum(nArg1, nArg4);
             int nLocal2 = pArg3->n10C - bLocal1;
             if (nLocal2 > 0 && sub_0000000140A20210(pArg2, nLocal2))
                 return 0;

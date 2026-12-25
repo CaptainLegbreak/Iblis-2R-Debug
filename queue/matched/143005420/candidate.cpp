@@ -37,7 +37,7 @@ struct Object_143005420
     void* _unk0x00[2];
 };
 
-void* sub_0000000143799E00(void*, void*, void*, void*);   // 0x0000000143799E00
+void* bcMtx44_Transform(void*, void*, void*, void*);   // 0x0000000143799E00
 
 // 0x0000000143005420
 void* sub_0000000143005420(Object_143005420_4* pArg1, Object_143005420_1* pArg2)
@@ -50,7 +50,7 @@ void* sub_0000000143005420(Object_143005420_4* pArg1, Object_143005420_1* pArg2)
     *(Vector4*)(&tLocal3) = *(Vector4*)pArg2;
     Object_143005420_4 tLocal4;
     Object_143005420_5 tLocal5;
-    tLocal4 = *(Object_143005420_4*)sub_0000000143799E00(&tLocal5, &tLocal3, &tLocal2, &tLocal1);
+    tLocal4 = *(Object_143005420_4*)bcMtx44_Transform(&tLocal5, &tLocal3, &tLocal2, &tLocal1);
     *pArg1 = tLocal4;
     return pArg1;
 }

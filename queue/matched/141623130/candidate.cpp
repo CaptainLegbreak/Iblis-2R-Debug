@@ -35,14 +35,14 @@ extern char g_0000000145FB2E70[];   // 0x0000000145FB2E70
 float sub_000000014033A3B0(void*, void*, unsigned char);   // 0x000000014033A3B0
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void sub_000000014162FE10(void*, void*);   // 0x000000014162FE10
-int sub_00000001437763E0(void*, void*);   // 0x00000001437763E0
+int bcStrCmp(void*, void*);   // 0x00000001437763E0
 
 // 0x0000000141623130
 void UnloadPanel(PanelManager* pArg1, void* pArg2)
 {
     Object_141623130 tLocal1;
     sub_000000014033A3B0(&tLocal1, g_0000000145FB2E70, 1);
-    if (pArg2 && sub_00000001437763E0(pArg2, (void*)"GlobalData"))
+    if (pArg2 && bcStrCmp(pArg2, (void*)"GlobalData"))
     {
         Object_141623130_1* pLocal2 = (Object_141623130_1*)pArg1->GetChildPanel(pArg2);
         if (pLocal2)

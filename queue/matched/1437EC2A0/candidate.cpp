@@ -9,7 +9,7 @@ struct Object_1437EC2A0
 };
 
 extern char g_00000001482773DF[];   // 0x00000001482773DF
-void* sub_00000001403ED400(void*, void*, void*);   // 0x00000001403ED400
+void* SStrCatSafe(void*, void*, void*);   // 0x00000001403ED400
 int sub_0000000142A0F870(void*, void*, void*, void*);   // 0x0000000142A0F870
 void* sub_00000001437ED7B0(void*, void*);   // 0x00000001437ED7B0
 
@@ -26,5 +26,5 @@ void sub_00000001437EC2A0(Object_1437EC2A0* pArg1, void* pArg2, ...)
     szLocal3[1021] = 0;
     va_end(pLocal2);
     sub_00000001437ED7B0(szLocal3, (void*)"\r\n");
-    sub_00000001403ED400(pLocal1->p00, szLocal3, (void*)(unsigned long long)pLocal1->n08);
+    SStrCatSafe(pLocal1->p00, szLocal3, (void*)(unsigned long long)pLocal1->n08);
 }

@@ -19,9 +19,9 @@ struct Object_140E13DD0
     unsigned char n88;                      // 0x88
 };
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
-int Town(Room*);   // 0x000000014090D300
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
+int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140BF0390(void*, void*, void*, int, int, int, void*, int, int, int);   // 0x0000000140BF0390
 
@@ -31,10 +31,10 @@ bool sub_0000000140E13DD0(Object_140E13DD0_1* pArg1, UNIT* pArg2)
     Object_140E13DD0* pLocal1 = (Object_140E13DD0*)(&pArg1->n20);
     if (pLocal1->n88)
         return false;
-    if (!Town((Room*)UnitGetRoom(pArg2)))
+    if (!DungeonTestRoomTown((Room*)UnitGetRoom(pArg2)))
         return false;
-    int nLocal2 = UNITS_GetYPosition(pArg2) + 5;
-    int nLocal3 = UNITS_GetXPosition(pArg2) + 10;
+    int nLocal2 = UnitGetGameY(pArg2) + 5;
+    int nLocal3 = UnitGetGameX(pArg2) + 10;
     ROOM* pLocal4 = UnitGetRoom(pArg2);
     void* pLocal5 = pArg1->p08;
     if (sub_0000000140BF0390(pLocal5, nullptr, pLocal4, nLocal3, nLocal2, 121, nullptr, 60, 1, 0))

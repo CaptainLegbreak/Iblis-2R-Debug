@@ -39,7 +39,7 @@ struct Object_141634460
 
 bool sub_0000000140336790();   // 0x0000000140336790
 void* sub_0000000141597060(void*);   // 0x0000000141597060
-int sub_00000001415A2BF0(void*);   // 0x00000001415A2BF0
+int GetGeneratedItemCount(void*);   // 0x00000001415A2BF0
 void* sub_0000000141636120(void*, void*);   // 0x0000000141636120
 int sub_0000000141636EC0(void*);   // 0x0000000141636EC0
 int sub_00000001416872D0(void*, int, unsigned char, int);   // 0x00000001416872D0
@@ -55,7 +55,7 @@ int sub_0000000141634460(Object_141634460* pArg1, void* pArg2)
         {
             pArg1->p2A0->Slot20(nLocal1);
         }
-        if (sub_0000000140336790() && sub_00000001415A2BF0(pArg1->p2A0) > 0)
+        if (sub_0000000140336790() && GetGeneratedItemCount(pArg1->p2A0) > 0)
         {
             Object_141634460_1* pLocal2 = pArg1->p2A0;
             return sub_00000001416872D0(pLocal2, 0, 0, 2);

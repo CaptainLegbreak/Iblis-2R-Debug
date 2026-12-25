@@ -26,7 +26,7 @@ struct Object_1434EC230
     void* p120;                             // 0x120
 };
 
-void* common_fsopen(void*, void*, void*);   // 0x00000001403358A0
+void* SStrCopySafe(void*, void*, void*);   // 0x00000001403358A0
 // iblis: differs the function keeps parameters of other sizes
 void* sub_00000001434FB280(void*, void*);   // 0x00000001434FB280
 void sub_00000001434FB9F0(void*);   // 0x00000001434FB9F0
@@ -66,7 +66,7 @@ int sub_00000001434EC230(void* pArg1, unsigned char* pArg2, int nArg3)
         sub_00000001434FB9F0(&pLocal2);
         return nLocal3;
     }
-    common_fsopen(pArg2, ((Object_1434EC230*)sub_00000001434FBCA0(&pLocal2))->p120 ? ((Object_1434EC230_1*)sub_00000001434FBCA0(&pLocal2))->p120 : &((Object_1434EC230_2*)sub_00000001434FBCA0(&pLocal2))->n1C, (void*)(unsigned long long)(unsigned int)nArg3);
+    SStrCopySafe(pArg2, ((Object_1434EC230*)sub_00000001434FBCA0(&pLocal2))->p120 ? ((Object_1434EC230_1*)sub_00000001434FBCA0(&pLocal2))->p120 : &((Object_1434EC230_2*)sub_00000001434FBCA0(&pLocal2))->n1C, (void*)(unsigned long long)(unsigned int)nArg3);
     int nLocal4 = 1;
     sub_00000001434FB9F0(&pLocal2);
     return nLocal4;

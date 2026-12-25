@@ -20,7 +20,7 @@ struct Object_1415B5BF0
 };
 
 extern char g_0000000145FB3928[];   // 0x0000000145FB3928
-void* sub_000000014057FE30(void*);   // 0x000000014057FE30
+void* bcFromSeconds(void*);   // 0x000000014057FE30
 void* sub_00000001415B5BF0(Object_1415B5BF0*, void*, void*);   // 0x00000001415B5BF0
 void* sub_0000000141631FD0(void*, void*);   // 0x0000000141631FD0
 
@@ -34,7 +34,7 @@ void* sub_0000000141632010(Object_1415B5BF0* pArg1, void* pArg2, void* pArg3)
     pArg1->f174 = 2.0f;
     pArg1->n178 = 0;
     pArg1->p180 = nullptr;
-    pArg1->p188 = sub_000000014057FE30((void*)6);
+    pArg1->p188 = bcFromSeconds((void*)6);
     void* pLocal1 = &pArg1->n190;
     sub_0000000141631FD0(pLocal1, nullptr);
     pArg1->n1B8 = 0;

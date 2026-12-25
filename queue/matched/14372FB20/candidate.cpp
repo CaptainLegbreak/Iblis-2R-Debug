@@ -1,10 +1,10 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-void* sub_0000000143776A30(void*, void*, void*);   // 0x0000000143776A30
+void* bcStrCopy(void*, void*, void*);   // 0x0000000143776A30
 // iblis: differs the function keeps parameters of other sizes
 
 // 0x000000014372FB20
 void* sub_000000014372FB20(void* pArg1, void* pArg2, int nArg3)
 {
-    return sub_0000000143776A30(pArg1, (void*)(long long)nArg3, pArg2);
+    return bcStrCopy(pArg1, (void*)(long long)nArg3, pArg2);
 }

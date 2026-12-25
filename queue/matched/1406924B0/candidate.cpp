@@ -17,7 +17,7 @@ struct Object_1406924B0
 };
 
 void* sub_000000014033DC20(void*);   // 0x000000014033DC20
-bool sub_0000000140362310(char*);   // 0x0000000140362310
+bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
 void* sub_0000000140384160_Arg(void*, void*);   // 0x0000000140384160
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void* sub_00000001403BE0C0(void*, void*);   // 0x00000001403BE0C0
@@ -34,7 +34,7 @@ void* sub_0000000140F44630(void*);   // 0x0000000140F44630
 // 0x00000001406924B0
 bool sub_00000001406924B0(void* pArg1, void* pArg2)
 {
-    if (!sub_0000000140362310((char*)pArg2))
+    if (!bcIsStrNullOrEmpty((char*)pArg2))
     {
         Object_1406924B0 tLocal1;
         Object_1406924B0* pLocal2 = &tLocal1;

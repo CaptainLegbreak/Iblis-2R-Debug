@@ -26,7 +26,7 @@ struct Object_143E978F0
 bool sub_0000000140490EA0(void*);   // 0x0000000140490EA0
 void* sub_0000000140491150(void*);   // 0x0000000140491150
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
-int sub_0000000143E97510(void*, void*, void*);   // 0x0000000143E97510
+int sFindCel(void*, void*, void*);   // 0x0000000143E97510
 bool sub_0000000143EA01D0(void*);   // 0x0000000143EA01D0
 void* sub_0000000143EA0290(void*);   // 0x0000000143EA0290
 
@@ -42,7 +42,7 @@ int sub_0000000143E978F0(Object_143E978F0_2* pArg1, Object_143E978F0* pArg2)
     if (sub_0000000140490EA0(pLocal2))
     {
         pArg1->n38 = pLocal1->n04;
-        return sub_0000000143E97510(pArg1, pLocal1, sub_0000000140491150(pLocal2));
+        return sFindCel(pArg1, pLocal1, sub_0000000140491150(pLocal2));
     }
     return 0;
 }

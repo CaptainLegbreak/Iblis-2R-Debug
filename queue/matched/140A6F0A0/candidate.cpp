@@ -3,7 +3,7 @@
 
 struct UNIT;
 
-int ITEMS_CheckItemTypeId(UNIT*, int);   // 0x0000000140A411A0
+int ITEMSIsA(UNIT*, int);   // 0x0000000140A411A0
 int sub_0000000140A4A4B0(void*);   // 0x0000000140A4A4B0
 void* sub_0000000140A6C8B0(void*, int);   // 0x0000000140A6C8B0
 
@@ -17,14 +17,14 @@ int sub_0000000140A6F0A0(void* hInventory, UNIT** pArg2)
     if (pArg2)
         *pArg2 = nullptr;
     UNIT* pLocal1 = (UNIT*)sub_0000000140A6C8B0(hInventory, 4);
-    if (sub_0000000140A4A4B0(pLocal1) && ITEMS_CheckItemTypeId(pLocal1, 51))
+    if (sub_0000000140A4A4B0(pLocal1) && ITEMSIsA(pLocal1, 51))
     {
         if (pArg2)
             *pArg2 = pLocal1;
         return 1;
     }
     UNIT* pLocal2 = (UNIT*)sub_0000000140A6C8B0(hInventory, 5);
-    if (sub_0000000140A4A4B0(pLocal2) && ITEMS_CheckItemTypeId(pLocal2, 51))
+    if (sub_0000000140A4A4B0(pLocal2) && ITEMSIsA(pLocal2, 51))
     {
         if (pArg2)
             *pArg2 = pLocal2;

@@ -17,7 +17,7 @@ struct Object_140C63070
 };
 
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
-int sub_00000001409D51D0(void*);   // 0x00000001409D51D0
+int SkillsGetItemId(void*);   // 0x00000001409D51D0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 void* sub_00000001409F6420(void*);   // 0x00000001409F6420
 void* sub_00000001409F6480(void*);   // 0x00000001409F6480
@@ -34,7 +34,7 @@ void sub_0000000140C63070(UNIT* pArg1, Object_140C63070* pArg2)
     void* pLocal1 = sub_00000001409F6420(pArg1);
     if (pLocal1)
     {
-        pArg2->n24 = sub_00000001409D51D0(pLocal1);
+        pArg2->n24 = SkillsGetItemId(pLocal1);
         pArg2->n1C = sub_00000001409D54B0(pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x5C2);
     }
     else
@@ -45,7 +45,7 @@ void sub_0000000140C63070(UNIT* pArg1, Object_140C63070* pArg2)
     pLocal1 = sub_00000001409F6480(pArg1);
     if (pLocal1)
     {
-        pArg2->n20 = sub_00000001409D51D0(pLocal1);
+        pArg2->n20 = SkillsGetItemId(pLocal1);
         pArg2->n18 = sub_00000001409D54B0(pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x5CE);
         return;
     }

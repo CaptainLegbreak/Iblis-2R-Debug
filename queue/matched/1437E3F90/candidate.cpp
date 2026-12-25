@@ -7,7 +7,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-void* common_fsopen(void*, void*, void*);   // 0x00000001403358A0
+void* SStrCopySafe(void*, void*, void*);   // 0x00000001403358A0
 // iblis: differs the function keeps parameters of other sizes
 void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
 
@@ -38,8 +38,8 @@ unsigned char sub_00000001437E3F90(int nArg1, void* pArg2, int nArg3)
         return 0;
     }
     if (nArg1 & 2)
-        common_fsopen(pArg2, (void*)"Software\\Battle.net\\", (void*)(unsigned long long)(unsigned int)nArg3);
+        SStrCopySafe(pArg2, (void*)"Software\\Battle.net\\", (void*)(unsigned long long)(unsigned int)nArg3);
     else
-        common_fsopen(pArg2, (void*)"Software\\Blizzard Entertainment\\", (void*)(unsigned long long)(unsigned int)nArg3);
+        SStrCopySafe(pArg2, (void*)"Software\\Blizzard Entertainment\\", (void*)(unsigned long long)(unsigned int)nArg3);
     return 1;
 }

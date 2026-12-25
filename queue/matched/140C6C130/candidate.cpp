@@ -6,7 +6,7 @@ struct Object_140A6B1B0;
 struct UNIT;
 
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
-D2InventoryStrc* UNITS_GetInventory(UNIT*, char const*, int);   // 0x00000001409F4B40
+D2InventoryStrc* UnitGetInventoryEx(UNIT*, char const*, int);   // 0x00000001409F4B40
 void* sub_0000000140A6AB50(void*);   // 0x0000000140A6AB50
 void* sub_0000000140A6AB70(void*);   // 0x0000000140A6AB70
 int sub_0000000140A6ABF0(int*);   // 0x0000000140A6ABF0
@@ -20,7 +20,7 @@ void* sub_0000000140C6C130(UNIT* playerUnit)
     D2_ASSERT(playerUnit);
     if (!playerUnit)
         return nullptr;
-    D2InventoryStrc* pLocal1 = UNITS_GetInventory(playerUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xEBC);
+    D2InventoryStrc* pLocal1 = UnitGetInventoryEx(playerUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xEBC);
     for (Object_140A6B1B0* pLocal2 = (Object_140A6B1B0*)sub_0000000140A6AB50(pLocal1); pLocal2; pLocal2 = (Object_140A6B1B0*)sub_0000000140A6AB70(pLocal2))
     {
         if (sub_0000000140A6B1B0(pLocal2) && sub_0000000140A6AC30(pLocal2))

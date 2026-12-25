@@ -18,7 +18,7 @@ float sub_000000014033A3B0(void*, void*, unsigned char);   // 0x000000014033A3B0
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 int DUNGEON_GetLevelIdFromRoom(ROOM*);   // 0x000000014090C630
 void* sub_000000014090D9B0(void*);   // 0x000000014090D9B0
-bool sub_00000001409A5C40(unsigned char, int);   // 0x00000001409A5C40
+bool DrlgGetActNum(unsigned char, int);   // 0x00000001409A5C40
 void sub_0000000140A0AB30(Object_140A0AB30*, int);   // 0x0000000140A0AB30
 void sub_0000000140A0AB70(void*, int, int);   // 0x0000000140A0AB70
 void sub_0000000140A0AE50(void*, int, int);   // 0x0000000140A0AE50
@@ -36,7 +36,7 @@ int EnvironmentProcess(unsigned char nArg1, void* pArg2, ROOM* pArg3, float fArg
     int nLocal4 = 0;
     if (pArg3)
         nLocal4 = DUNGEON_GetLevelIdFromRoom(pArg3);
-    int nLocal5 = sub_00000001409A5C40(nArg1, nLocal4);
+    int nLocal5 = DrlgGetActNum(nArg1, nLocal4);
     sub_0000000140A0B440(pLocal2, nLocal5, fArg4);
     sub_0000000140A0AB70(pLocal2, nLocal4, nLocal5);
     sub_0000000140A0AE50(pLocal2, nLocal4, nLocal5);

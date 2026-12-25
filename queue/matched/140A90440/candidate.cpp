@@ -15,7 +15,7 @@ struct D2DataTablesStrc
     void* p1090;                            // 0x1090
 };
 
-bool sub_0000000140362310(char*);   // 0x0000000140362310
+bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
 D2DataTablesStrc const* DATATBLS_GetDataTables(unsigned char);   // 0x0000000140924590
 int sub_00000001419D9380(void*, void*, int);   // 0x00000001419D9380
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
@@ -31,7 +31,7 @@ void sub_0000000140A90440(unsigned char nArg1, char* pArg2, Object_140A90440* pA
     Object_140A90440* pLocal3 = pLocal2;
     pLocal3->n00 = 0;
     pLocal3->n02 = -1;
-    if (sub_0000000140362310(pArg2) || !pArg2[0])
+    if (bcIsStrNullOrEmpty(pArg2) || !pArg2[0])
         return;
     int nLocal4 = sub_00000001419D9380(pLocal1->p1090, pArg2, 0);
     if (nLocal4 >= 0)

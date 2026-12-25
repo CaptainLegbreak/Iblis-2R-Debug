@@ -11,7 +11,7 @@ struct Object_1407105C0
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-int sub_0000000140510FF0(void*, int, unsigned char);   // 0x0000000140510FF0
+int RosterPetsCountOfType(void*, int, unsigned char);   // 0x0000000140510FF0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 
 // 0x00000001407105C0
@@ -27,7 +27,7 @@ unsigned char sub_00000001407105C0(UNIT* pArg1, Object_1407105C0** pArg2)
     if (!((*pLocal1)->an24[5] & gdwBitMasks[4]))
         return 1;
     unsigned char nLocal2 = 1;
-    if (sub_0000000140510FF0(pArg1, (*pLocal1)->c112, 1) > 0)
+    if (RosterPetsCountOfType(pArg1, (*pLocal1)->c112, 1) > 0)
         return 1;
     return 0;
 }

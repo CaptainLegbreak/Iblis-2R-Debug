@@ -25,7 +25,7 @@ void sub_00000001414C4120(void*);   // 0x00000001414C4120
 // iblis: differs a destructor, called for a part of the object
 bool sub_0000000141A3C1E0(void*, void*, int);   // 0x0000000141A3C1E0
 bool sub_0000000141B458F0(void*, void*);   // 0x0000000141B458F0
-bool sub_000000014317B8D0(void*, int);   // 0x000000014317B8D0
+bool PopcornPropertyGetBool(void*, int);   // 0x000000014317B8D0
 void* sub_0000000143180A70(void*, void*);   // 0x0000000143180A70
 void* sub_0000000143180CD0(void*, void*, int);   // 0x0000000143180CD0
 
@@ -44,5 +44,5 @@ bool sub_000000014317F960(int nArg1, void* pArg2)
         return *(bool*)&nLocal3;
     }
     else
-        return sub_000000014317B8D0(pArg2, pLocal1->n30) == pLocal1->n34;
+        return PopcornPropertyGetBool(pArg2, pLocal1->n30) == pLocal1->n34;
 }

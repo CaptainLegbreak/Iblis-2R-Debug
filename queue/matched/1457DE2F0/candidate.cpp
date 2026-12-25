@@ -21,7 +21,7 @@ struct Object_1457DE2F0
     unsigned char n38;                      // 0x38
 };
 
-void* sub_00000001403478B0(void*);   // 0x00000001403478B0
+void* bcFromNanoseconds(void*);   // 0x00000001403478B0
 void* sub_0000000140396220(void*);   // 0x0000000140396220
 void sub_000000014515E280(void*, void*);   // 0x000000014515E280
 void* sub_0000000145786680(void*);   // 0x0000000145786680
@@ -41,7 +41,7 @@ void sub_00000001457DE2F0(Object_1457DE2F0* pArg1, void* pArg2)
     {
         Object_1457DE2F0_1* pLocal4 = (Object_1457DE2F0_1*)sub_0000000145786680(&pArg1->n18);
         Object_1457DE2F0_2 tLocal5;
-        void* pLocal6 = sub_00000001403478B0(*(void**)pLocal4->Slot1(&tLocal5));
+        void* pLocal6 = bcFromNanoseconds(*(void**)pLocal4->Slot1(&tLocal5));
         pLocal3 = sub_0000000140396220(pLocal6);
     }
     void* pLocal7 = pLocal3;

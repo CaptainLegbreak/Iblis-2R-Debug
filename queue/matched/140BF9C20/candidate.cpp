@@ -21,8 +21,8 @@ struct Object_140BF9C20
     Fn_140BF9C20 p18;                       // 0x18
 };
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 
 // 0x0000000140BF9C20
 int sub_0000000140BF9C20(Object_140BF9C20_1* pArg1, UNIT* pArg2)
@@ -30,8 +30,8 @@ int sub_0000000140BF9C20(Object_140BF9C20_1* pArg1, UNIT* pArg2)
     Object_140BF9C20* pLocal1 = pArg1->p18;
     if (pLocal1->p18 && !pLocal1->p18(pArg1->p00, pArg2))
         return 0;
-    int nLocal2 = UNITS_GetXPosition(pArg2) - pLocal1->n0C;
-    int nLocal3 = UNITS_GetYPosition(pArg2) - pLocal1->n10;
+    int nLocal2 = UnitGetGameX(pArg2) - pLocal1->n0C;
+    int nLocal3 = UnitGetGameY(pArg2) - pLocal1->n10;
     int nLocal4 = nLocal2 * nLocal2 + nLocal3 * nLocal3;
     if (nLocal4 < pLocal1->n08)
     {

@@ -6,11 +6,11 @@ struct D2ClientGlobalsStrc
     unsigned char n9CF;                     // 0x9CF
 };
 
-D2ClientGlobalsStrc* sub_00000001403341C0();   // 0x00000001403341C0
+D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 void sub_000000014086F760(unsigned char);   // 0x000000014086F760
 
 // 0x000000014067BBE0
 void sub_000000014067BBE0(void* pArg1)
 {
-    sub_000000014086F760(sub_00000001403341C0()->n9CF);
+    sub_000000014086F760(GetGlobalInitParams()->n9CF);
 }

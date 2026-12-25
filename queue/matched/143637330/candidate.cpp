@@ -17,7 +17,7 @@ struct Object_143637330
     void* p68;                              // 0x68
 };
 
-int sub_0000000140362420(char*, unsigned long long, char const*, ...);   // 0x0000000140362420
+int bcSNPrintf(char*, unsigned long long, char const*, ...);   // 0x0000000140362420
 void* sub_00000001435E0780(void*, void*, void*);   // 0x00000001435E0780
 
 // 0x0000000143637330
@@ -33,9 +33,9 @@ void* sub_0000000143637330(Object_143637330* pArg1, void* pArg2, void* pArg3, vo
     sub_00000001435E0780(&tLocal2, pLocal3, (void*)8);
     int written = 0;
     if (pArg1->p58)
-        written = sub_0000000140362420((char*)pArg2, (unsigned long long)pArg3, (char const*)"%s/%s.data", pArg1->p58, &tLocal2);
+        written = bcSNPrintf((char*)pArg2, (unsigned long long)pArg3, (char const*)"%s/%s.data", pArg1->p58, &tLocal2);
     else
-        written = sub_0000000140362420((char*)pArg2, (unsigned long long)pArg3, (char const*)"%s.data", &tLocal2);
+        written = bcSNPrintf((char*)pArg2, (unsigned long long)pArg3, (char const*)"%s.data", &tLocal2);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\casc\\1.4.28\\src\\static_archive_cache.cpp"
     D2_ASSERT(written > 0);
     return (void*)(long long)written;

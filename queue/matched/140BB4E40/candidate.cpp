@@ -4,12 +4,12 @@
 struct D2GameStrc;
 struct UNIT;
 
-int sub_00000001409160E0(UNIT* pUnit); // 0x00000001409160E0
+int StatsGetCurrentMaxHP(UNIT* pUnit); // 0x00000001409160E0
 void STATLIST_SetUnitStat(UNIT* pUnit, int nStatId, int nValue, unsigned short nLayer); // 0x0000000140912620
 
 // 0x0000000140BB4E40
 int PLRMSGCHEATS_CheatSeed(D2GameStrc* pGame, UNIT* pPlayer, const char* szArgs)
 {
-    STATLIST_SetUnitStat(pPlayer, 6, sub_00000001409160E0(pPlayer), 0);
+    STATLIST_SetUnitStat(pPlayer, 6, StatsGetCurrentMaxHP(pPlayer), 0);
     return 1;
 }

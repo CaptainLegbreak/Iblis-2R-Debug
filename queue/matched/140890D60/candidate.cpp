@@ -40,7 +40,7 @@ struct Object_140890D60
 
 extern unsigned char g_0000000145C9FFB2;   // 0x0000000145C9FFB2
 int sub_0000000140367E00();   // 0x0000000140367E00
-UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
+UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 bool sub_0000000140551310(void*, void*, unsigned char, unsigned char, unsigned char, void*);   // 0x0000000140551310
 void* sub_000000014055D020(void*, unsigned char);   // 0x000000014055D020
 void* sub_0000000140601530(int, void*, int, int, unsigned char);   // 0x0000000140601530
@@ -58,7 +58,7 @@ void* sub_0000000140890D60(Object_140890D60* pArg1, void* pArg2)
     {
         unsigned char nLocal3 = 4;
         unsigned char nLocal4 = 1;
-        void* pLocal5 = sub_0000000140C6C050(sub_000000014039CEC0(sub_0000000140367E00()));
+        void* pLocal5 = sub_0000000140C6C050(UnitGetControl(sub_0000000140367E00()));
         if (pLocal5)
         {
             Object_140890D60_1 tLocal6;

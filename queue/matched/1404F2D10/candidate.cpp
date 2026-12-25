@@ -21,7 +21,7 @@ struct D2ClientGlobalsStrc
     unsigned char n9CF;                     // 0x9CF
 };
 
-D2ClientGlobalsStrc* sub_00000001403341C0();   // 0x00000001403341C0
+D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 void* sub_000000014039AC90(unsigned char, int, int, int, int, int, int, unsigned char, unsigned char);   // 0x000000014039AC90
 
 // 0x00000001404F2D10
@@ -32,6 +32,6 @@ void* sub_00000001404F2D10(Object_1404F2D10* pArg1)
     unsigned short nLocal3 = pLocal1->n06;
     unsigned short nLocal4 = pLocal1->n08;
     unsigned short nLocal5 = pLocal1->n0A;
-    unsigned char nLocal6 = sub_00000001403341C0()->n9CF;
+    unsigned char nLocal6 = GetGlobalInitParams()->n9CF;
     return sub_000000014039AC90(nLocal6, nLocal2, nLocal3, nLocal4, nLocal5, pLocal1->n01, 0, pLocal1->n0C, pLocal1->n0D);
 }

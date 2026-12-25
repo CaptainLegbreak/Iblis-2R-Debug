@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
 
-void* sub_00000001404AA3B0(void*, void*);   // 0x00000001404AA3B0
+void* bcMax(void*, void*);   // 0x00000001404AA3B0
 void* sub_0000000140502C70(void*, void*, void*);   // 0x0000000140502C70
 bool sub_000000014155CF10();   // 0x000000014155CF10
 void sub_0000000141568690(int);   // 0x0000000141568690
@@ -19,7 +19,7 @@ void sub_00000001415687D0(int nDuration)
     int nLocal2 = 20;
     int nLocal3 = 1;
     int nLocal4 = nLocal1 / (nDuration / nLocal2);
-    int nLocal5 = *(int*)sub_00000001404AA3B0(&nLocal4, &nLocal3);
+    int nLocal5 = *(int*)bcMax(&nLocal4, &nLocal3);
     while (nLocal1 != 0)
     {
         sub_0000000143706BB0(nLocal2);

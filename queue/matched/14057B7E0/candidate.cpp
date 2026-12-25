@@ -22,8 +22,8 @@ struct Object_14057F5D0
     char _unk0x6C[0x34];
 };
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void sub_0000000140486770(int, int, int, unsigned int, int, int, int);   // 0x0000000140486770
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
@@ -40,13 +40,13 @@ void sub_000000014057B7E0(UNIT* pArg1)
     int nLocal3 = 0;
     if (pLocal1)
     {
-        nLocal2 = UNITS_GetXPosition(pLocal1);
-        nLocal3 = UNITS_GetYPosition(pLocal1);
+        nLocal2 = UnitGetGameX(pLocal1);
+        nLocal3 = UnitGetGameY(pLocal1);
     }
     else
     {
-        nLocal2 = UNITS_GetXPosition(pArg1) - 15;
-        nLocal3 = UNITS_GetYPosition(pArg1) - 15;
+        nLocal2 = UnitGetGameX(pArg1) - 15;
+        nLocal3 = UnitGetGameY(pArg1) - 15;
     }
     Object_14057F5D0 tLocal4;
     sub_000000014057F5D0(&tLocal4);

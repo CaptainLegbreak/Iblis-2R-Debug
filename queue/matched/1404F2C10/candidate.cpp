@@ -31,7 +31,7 @@ struct D2ClientGlobalsStrc
     unsigned char n9CF;                     // 0x9CF
 };
 
-D2ClientGlobalsStrc* sub_00000001403341C0();   // 0x00000001403341C0
+D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 void* sub_000000014039AB60(unsigned char, int, int, int, int, int, int);   // 0x000000014039AB60
 void sub_000000014053DD30(void*);   // 0x000000014053DD30
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
@@ -43,7 +43,7 @@ void sub_00000001404F2C10(Object_1404F2C10* pArg1)
     int nLocal1 = ptCmd->n02;
     unsigned short nLocal2 = ptCmd->n07;
     unsigned short nLocal3 = ptCmd->n09;
-    unsigned char nLocal4 = sub_00000001403341C0()->n9CF;
+    unsigned char nLocal4 = GetGlobalInitParams()->n9CF;
 #line 1400 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
     D2_ASSERT_MESSAGE(ptCmd->bTypeOfUnit != UNIT_MISSILE, "Attempting to add a missile on the client through sSCmd_NewUnit. Bad! Missiles should be going through sSCmd_CreateMissile");
     UNIT* pLocal5 = (UNIT*)sub_000000014039AB60(nLocal4, nLocal1, ptCmd->n06, nLocal2, nLocal3, ptCmd->bTypeOfUnit, 0);

@@ -7,10 +7,10 @@ struct Object_1437926C0
     void** p08;                             // 0x08
 };
 
-int sub_0000000143791790(void*, void*);   // 0x0000000143791790
+int bcSetFilePos(void*, void*);   // 0x0000000143791790
 
 // 0x00000001437926C0
 void sub_00000001437926C0(Object_1437926C0* pArg1)
 {
-    int nLocal1 = sub_0000000143791790(pArg1->p00, *pArg1->p08);
+    int nLocal1 = bcSetFilePos(pArg1->p00, *pArg1->p08);
 }
