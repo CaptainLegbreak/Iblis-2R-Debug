@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001403A06D0",
+ "chat": "2d-9zy1",
+ "contributor": "claude",
+ "claimed": "2026-12-25 16:18:55Z",
+ "batch": "2d-9zy1-20261225081855",
+ "size": 2376,
+ "name": "CUNIT_SyncFromServerUnit",
+ "file": "Source/D2Client/Unit/CUnit.cpp",
+ "via": "va"
+}
