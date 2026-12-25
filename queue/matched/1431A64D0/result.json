@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001431A64D0",
  "target": "sub_00000001431A64D0",
  "problems": [],
@@ -15,5 +15,7 @@
  "contributor": "8osc",
  "chat": "2d-8osc",
  "attempts": 2,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 20:15:28"
 }
