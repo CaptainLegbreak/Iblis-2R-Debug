@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144D9F270",
+ "target": "bgs::protocol::notification::v1::Subscription::ByteSize",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BE7040",
+  "0x0000000144BF4250",
+  "0x0000000144D9F270",
+  "0x0000000144DA2B80",
+  "0x0000000144DA2EB0",
+  "0x0000000144DA31A0",
+  "0x0000000144DA3500",
+  "0x0000000144DA3910",
+  "0x0000000144DA3B40",
+  "0x0000000144DA4620",
+  "0x0000000144DA4640",
+  "0x0000000144DA46C0",
+  "0x0000000144DA47E0",
+  "0x0000000144DA4870"
+ ],
+ "imports": {},
+ "source_sha256": "9210fc55f630a59b18c326e723bff7b9e81c0168bd82ac86edae4504dc87aa3b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:13:59",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::notification::v1::Subscription::subscriber+0x27: bgs::protocol::notification::v1::Subscription::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b8996c8",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411CFE00: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::notification::v1::Subscription::subscriber+0x27: bgs::protocol::notification::v1::Subscription::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b8996c8"
+  }
+ ]
+}
