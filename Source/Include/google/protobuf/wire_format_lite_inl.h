@@ -110,6 +110,7 @@ inline bool WireFormatLite::ReadPrimitive<int32, WireFormatLite::TYPE_SINT32>(
   *value = ZigZagDecode32(temp);
   return true;
 }
+#ifndef IBLIS_KEPT_ReadPrimitive_sint64
 template <>
 inline bool WireFormatLite::ReadPrimitive<int64, WireFormatLite::TYPE_SINT64>(
     io::CodedInputStream* input,
@@ -119,6 +120,7 @@ inline bool WireFormatLite::ReadPrimitive<int64, WireFormatLite::TYPE_SINT64>(
   *value = ZigZagDecode64(temp);
   return true;
 }
+#endif
 template <>
 inline bool WireFormatLite::ReadPrimitive<uint32, WireFormatLite::TYPE_FIXED32>(
     io::CodedInputStream* input,
@@ -160,6 +162,7 @@ inline bool WireFormatLite::ReadPrimitive<float, WireFormatLite::TYPE_FLOAT>(
   return true;
 }
 #endif
+#ifndef IBLIS_KEPT_ReadPrimitive_double
 template <>
 inline bool WireFormatLite::ReadPrimitive<double, WireFormatLite::TYPE_DOUBLE>(
     io::CodedInputStream* input,
@@ -169,6 +172,7 @@ inline bool WireFormatLite::ReadPrimitive<double, WireFormatLite::TYPE_DOUBLE>(
   *value = DecodeDouble(temp);
   return true;
 }
+#endif
 #ifndef IBLIS_KEPT_ReadPrimitive_bool
 template <>
 inline bool WireFormatLite::ReadPrimitive<bool, WireFormatLite::TYPE_BOOL>(
@@ -224,6 +228,7 @@ inline const uint8* WireFormatLite::ReadPrimitiveFromArray<
   *value = static_cast<int64>(temp);
   return buffer;
 }
+#ifndef IBLIS_KEPT_ReadPrimitiveFromArray_float
 template <>
 inline const uint8* WireFormatLite::ReadPrimitiveFromArray<
   float, WireFormatLite::TYPE_FLOAT>(
@@ -234,6 +239,7 @@ inline const uint8* WireFormatLite::ReadPrimitiveFromArray<
   *value = DecodeFloat(temp);
   return buffer;
 }
+#endif
 template <>
 inline const uint8* WireFormatLite::ReadPrimitiveFromArray<
   double, WireFormatLite::TYPE_DOUBLE>(
