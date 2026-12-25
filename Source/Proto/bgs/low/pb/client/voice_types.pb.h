@@ -41,7 +41,7 @@ enum VoiceJoinType {
   VOICE_JOIN_NORMAL = 0,
   VOICE_JOIN_MUTED = 1
 };
-bool VoiceJoinType_IsValid(int value);
+bool VoiceJoinType_IsValid(int value);   // 0x0000000144EBD3F0
 const VoiceJoinType VoiceJoinType_MIN = VOICE_JOIN_NORMAL;
 const VoiceJoinType VoiceJoinType_MAX = VOICE_JOIN_MUTED;
 const int VoiceJoinType_ARRAYSIZE = VoiceJoinType_MAX + 1;
