@@ -13,7 +13,7 @@ struct Object_1404A2B40
 
 int sub_00000001404A1AD0(int, void*, void*, int);   // 0x00000001404A1AD0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 
 // 0x00000001404A2B40
 void sub_00000001404A2B40(void* pArg1, int nArg2, UNIT* pArg3, int nArg4, int nArg5)
@@ -23,7 +23,7 @@ void sub_00000001404A2B40(void* pArg1, int nArg2, UNIT* pArg3, int nArg4, int nA
     if (pArg3)
     {
         tLocal1.n00 = UnitGetType(pArg3);
-        tLocal1.n08 = UNITS_GetUnitId(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0xE00);
+        tLocal1.n08 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0xE00);
         int nLocal2 = nArg2 == 3 ? 24 : 0;
         sub_00000001404A1AD0(nLocal2, pArg1, &tLocal1, 0);
         return;

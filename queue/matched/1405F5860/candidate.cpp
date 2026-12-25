@@ -20,7 +20,7 @@ Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A8
 void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 void* sub_000000014053E400(int);   // 0x000000014053E400
 int sub_00000001405F5810(unsigned char, int);   // 0x00000001405F5810
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x00000001405F5860
@@ -29,7 +29,7 @@ int sub_00000001405F5860(UNIT* pArg1, int nArg2, int nArg3, int nArg4)
     (void)(nArg4 >= 0 || (_wassert((wchar_t const*)L"nGfxMode >= 0", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 629), 0));
     if (nArg4 < 0)
         return 1;
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     int nLocal2 = 1;
     Record_1400C5F30* pLocal3;
     Object_1405F5860* pLocal4;

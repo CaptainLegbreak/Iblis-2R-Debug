@@ -17,21 +17,21 @@ struct Object_1404A36C0
 
 int sub_0000000140367E00();   // 0x0000000140367E00
 void sub_0000000140368220(unsigned char);   // 0x0000000140368220
-UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
-UNIT* Target(UNIT*);   // 0x000000014039EF70
+UNIT* UnitGetControl(int);   // 0x000000014039CEC0
+UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
 int sub_00000001404A1AD0(int, void*, void*, int);   // 0x00000001404A1AD0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_00000001409E9060(Object_1409E9060*);   // 0x00000001409E9060
 int sub_00000001409E9090(Object_1409E9090*);   // 0x00000001409E9090
 void* sub_00000001409E9240(Object_1409E9240*);   // 0x00000001409E9240
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 
 // 0x00000001404A36C0
 void sub_00000001404A36C0(UNIT* pArg1)
 {
-    if (pArg1 != sub_000000014039CEC0(sub_0000000140367E00()))
+    if (pArg1 != UnitGetControl(sub_0000000140367E00()))
         return;
     if (!StatsGetCurrentStat(pArg1, 10, 0))
     {
@@ -39,11 +39,11 @@ void sub_00000001404A36C0(UNIT* pArg1)
         Object_1404A36C0 tLocal1;
         memset(&tLocal1, 0, 56);
         D2DynamicPathStrc* pLocal2 = sub_00000001409F41F0(pArg1);
-        UNIT* pLocal3 = Target(pArg1);
+        UNIT* pLocal3 = UnitGetEnemy(pArg1);
         if (sub_00000001409E9240((Object_1409E9240*)pLocal2))
         {
             tLocal1.n00 = UnitGetType(pLocal3);
-            tLocal1.n08 = UNITS_GetUnitId(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 522);
+            tLocal1.n08 = UnitGetIdEx(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 522);
             sub_00000001404A1AD0(0, pArg1, &tLocal1, 0);
             return;
         }

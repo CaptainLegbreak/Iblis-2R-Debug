@@ -24,7 +24,7 @@ void sub_00000001404A6520(void*);   // 0x00000001404A6520
 int sub_00000001404A6E70(void*);   // 0x00000001404A6E70
 // iblis: differs the result is used here
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x00000001404A7000
 int sub_00000001404A7000(void* pArg1, void* pArg2)
@@ -36,7 +36,7 @@ int sub_00000001404A7000(void* pArg1, void* pArg2)
     if (sub_000000014039CB00(((Object_1404A7000*)pArg1)->p08, ((Object_1404A7000*)pArg1)->p28))
     {
         int nLocal2 = sub_00000001409D54B0(((Object_1404A7000*)pArg1)->p28, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0xBA5);
-        unsigned char nLocal3 = UNITS_GetDataSet((UNIT const*)((Object_1404A7000*)pArg1)->p08);
+        unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)((Object_1404A7000*)pArg1)->p08);
         pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal3, nLocal2);
         switch (Byte(pLocal1->n34))
         {

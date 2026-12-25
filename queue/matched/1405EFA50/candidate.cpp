@@ -8,16 +8,16 @@ void* sub_00000001405F0560(void*);   // 0x00000001405F0560
 void* sub_00000001405F0A20(void*, void*);   // 0x00000001405F0A20
 void* sub_00000001405F0AA0(void*, void*);   // 0x00000001405F0AA0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
-int ITEMS_GetPrimaryType(void*);   // 0x0000000140A42620
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
+int ITEMSGetType(void*);   // 0x0000000140A42620
 
 // 0x00000001405EFA50
 unsigned char sub_00000001405EFA50(void* pArg1, UNIT* pArg2)
 {
     int nLocal1 = UnitGetType(pArg2);
-    if (nLocal1 != 4 || ITEMS_GetPrimaryType(pArg2) != 4)
+    if (nLocal1 != 4 || ITEMSGetType(pArg2) != 4)
         return 0;
-    int nLocal2 = UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AutoGoldManager.cpp", 151);
+    int nLocal2 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AutoGoldManager.cpp", 151);
     void* pLocal3 = pArg1;
     void* pLocal4;
     sub_00000001405F0A20(pLocal3, &pLocal4);

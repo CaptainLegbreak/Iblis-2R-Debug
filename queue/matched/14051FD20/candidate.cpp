@@ -45,7 +45,7 @@ void* sub_0000000140531BC0(void*, void*);   // 0x0000000140531BC0
 bool sub_00000001405325D0(void*, ...);   // 0x00000001405325D0
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
 
 // 0x000000014051FD20
@@ -60,7 +60,7 @@ float sub_000000014051FD20(Object_14051FD20* pArg1, UNIT* pArg2)
     if (((Object_14051FD20_3*)sub_0000000140531BC0(pLocal6, (void*)(long long)pLocal3->n24))->n30)
     {
         int nLocal7 = pLocal3->n24;
-        unsigned char nLocal8 = UNITS_GetDataSet((UNIT const*)pArg2);
+        unsigned char nLocal8 = UnitGetGameVersion((UNIT const*)pArg2);
         D2SkillsTxt* pLocal9 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal8, nLocal7);
         if (pLocal9)
         {
@@ -75,7 +75,7 @@ float sub_000000014051FD20(Object_14051FD20* pArg1, UNIT* pArg2)
             case 132:
                 nLocal14 = pLocal3->n24;
                 nLocal13 = pLocal9->dwAuraRangeCalc;
-                nLocal15 = UNITS_GetDataSet((UNIT const*)pArg2);
+                nLocal15 = UnitGetGameVersion((UNIT const*)pArg2);
                 fLocal5 = (float)sub_0000000140AE7590(nLocal15, (Object_1401B5340*)pArg2, nLocal13, nLocal14, nLocal11);
                 break;
             default:

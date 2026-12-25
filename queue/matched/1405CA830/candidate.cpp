@@ -39,7 +39,7 @@ bool sub_00000001405C2420(void*, void*);   // 0x00000001405C2420
 void* sub_00000001405C25F0(void*);   // 0x00000001405C25F0
 void* sub_00000001405CE750(void*, void*);   // 0x00000001405CE750
 void* sub_00000001405CE7F0(void*, void*, void*);   // 0x00000001405CE7F0
-void sub_0000000143781D40(char const*);   // 0x0000000143781D40
+void bcOutputDebugString(char const*);   // 0x0000000143781D40
 
 // 0x00000001405CA830
 void sub_00000001405CA830(void* pArg1, void* pArg2)
@@ -57,7 +57,7 @@ void sub_00000001405CA830(void* pArg1, void* pArg2)
     Buffer tLocal5;
     InlineString16(&tLocal5);
     sub_00000001403814D0(&tLocal5, (char const*)"*** Unknown Test Case: %s (Aborting) ***\n", sub_000000014033DC20(pArg2));
-    sub_0000000143781D40((char const*)sub_000000014033DC20(&tLocal5));
+    bcOutputDebugString((char const*)sub_000000014033DC20(&tLocal5));
 #line 159 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ProcessBVTCore.cpp"
     D2_ASSERT_TEXT(!"Unknown test case", "!\"Unknown test case\"");
     sub_000000014059D190(1);

@@ -13,7 +13,7 @@ unsigned char sub_000000014056C4B0(int, int, unsigned char);   // 0x000000014056
 void* sub_0000000140570E70(void*, void*);   // 0x0000000140570E70
 float sub_00000001405723D0(void*);   // 0x00000001405723D0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int sub_00000001409F4340(void*);   // 0x00000001409F4340
 // iblis: differs the result is used here
 
@@ -21,7 +21,7 @@ int sub_00000001409F4340(void*);   // 0x00000001409F4340
 unsigned char sub_000000014056C290(UNIT* pArg1)
 {
     int nLocal1 = UnitGetType(pArg1);
-    int nLocal2 = UNITS_GetUnitId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\UnitInspector.cpp", 469);
+    int nLocal2 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\UnitInspector.cpp", 469);
     unsigned char nLocal3 = sub_00000001409F4340(pArg1) ? true : false;
     if (!sub_000000014056C4B0(nLocal1, nLocal2, nLocal3))
         return 0;

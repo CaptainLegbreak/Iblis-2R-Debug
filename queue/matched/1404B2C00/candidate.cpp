@@ -24,7 +24,7 @@ void* sub_0000000140601530(int, void*, int, int, unsigned char);   // 0x00000001
 // iblis: differs the function keeps parameters of other sizes
 int sub_0000000140602320(void*);   // 0x0000000140602320
 int sub_00000001406C0070(int);   // 0x00000001406C0070
-unsigned int UNITS_GetUnitMode(UNIT const*);   // 0x00000001409F3EF0
+unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 
 // 0x00000001404B2C00
@@ -37,7 +37,7 @@ void* sub_00000001404B2C00(UNIT* pArg1)
         Object_1404B2C00* pLocal3 = (Object_1404B2C00*)sub_00000001404B3060(pArg1);
         if (pLocal3)
         {
-            unsigned int nLocal4 = UNITS_GetUnitMode((UNIT const*)pArg1);
+            unsigned int nLocal4 = UnitGetMode((UNIT const*)pArg1);
             int nLocal5 = nLocal4 == 4 ? pLocal3->n04 : pLocal3->n1C;
             unsigned int nLocal6 = nLocal4 == 4 ? pLocal3->n0C : pLocal3->n24;
             int nLocal7 = 1;

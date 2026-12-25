@@ -13,16 +13,16 @@ void sub_000000014048E7B0(int, int, int, int);   // 0x000000014048E7B0
 void sub_0000000140619750(void*);   // 0x0000000140619750
 // iblis: differs this caller does not show the class behind the pointer
 void sub_000000014061C6E0(void*, float);   // 0x000000014061C6E0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void sub_0000000140AF0910(void*);   // 0x0000000140AF0910
 int sub_0000000140AF0A60(UNIT*);   // 0x0000000140AF0A60
 
 // 0x000000014061F2B0
 void sub_000000014061F2B0(UNIT* pArg1, float fArg2)
 {
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
-    Record_1400C5F30* pLocal2 = sub_00000001403A81B0(nLocal1, UNITS_GetUnitClassId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 821));
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
+    Record_1400C5F30* pLocal2 = sub_00000001403A81B0(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 821));
     if (!pLocal2)
     {
         sub_0000000140619750(pArg1);

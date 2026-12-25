@@ -22,7 +22,7 @@ struct D2SkillsTxt
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 
@@ -51,7 +51,7 @@ bool sub_00000001404A0320(UNIT* player)
         if (pLocal4)
         {
             int nLocal5 = sub_00000001409D54B0(pLocal4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0xE43);
-            unsigned char nLocal6 = UNITS_GetDataSet((UNIT const*)player);
+            unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)player);
             pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal6, nLocal5);
         }
         else

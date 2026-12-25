@@ -15,7 +15,7 @@ struct Object_1404A6E70
 extern int g_0000000149D5E1C8;   // 0x0000000149D5E1C8
 int sub_00000001409E96E0(Object_1409E96E0*);   // 0x00000001409E96E0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-unsigned int UNITS_GetUnitMode(UNIT const*);   // 0x00000001409F3EF0
+unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 
 // 0x00000001404A6E70
@@ -48,7 +48,7 @@ int sub_00000001404A6E70(Object_1404A6E70* pArg1)
             case 0:
             case 1:
             case 5:
-                nLocal3 = UNITS_GetUnitMode((UNIT const*)pArg1->p08);
+                nLocal3 = UnitGetMode((UNIT const*)pArg1->p08);
                 pLocal2 = sub_00000001409F41F0(pArg1->p08);
                 if (sub_00000001409E96E0((Object_1409E96E0*)pLocal2) != 17 && (nLocal3 == 2 || nLocal3 == 3 || nLocal3 == 6))
                 {

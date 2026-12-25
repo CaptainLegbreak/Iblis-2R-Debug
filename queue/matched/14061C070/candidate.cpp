@@ -27,8 +27,8 @@ Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A8
 void sub_00000001409E7210(void*, unsigned int, unsigned int, void*, int);   // 0x00000001409E7210
 void PATH_SetFootprintCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409E92C0
 void sub_00000001409E9450(Object_1409E9450*, int);   // 0x00000001409E9450
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void sub_00000001409F4720(UNIT*, int);   // 0x00000001409F4720
 void UNITS_SetUnitFlag04(UNIT*, int);   // 0x00000001409F4780
@@ -40,8 +40,8 @@ void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A7
 // 0x000000014061C070
 void sub_000000014061C070(UNIT* pArg1, void* pArg2, int nArg3, int nArg4)
 {
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
-    Record_1400C5F30* pLocal2 = sub_00000001403A81B0(nLocal1, UNITS_GetUnitClassId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x14A6));
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
+    Record_1400C5F30* pLocal2 = sub_00000001403A81B0(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x14A6));
     (void)(pLocal2 || (_wassert((wchar_t const*)L"ptStats", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x14A7), 0));
     if (!pLocal2)
         return;

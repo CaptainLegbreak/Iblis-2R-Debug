@@ -28,7 +28,7 @@ int sub_0000000140367E00();   // 0x0000000140367E00
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 
 // 0x00000001404BD780
@@ -37,7 +37,7 @@ void sub_00000001404BD780(Object_1404BD780* pArg1)
     int nLocal1 = 10;
     UNIT* pLocal2 = UnitGetControl(sub_0000000140367E00());
     D2SeedStrc* pLocal3 = UNITS_GetSeed(pLocal2);
-    int nLocal4 = UNITS_GetUnitClassId(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp", 0x491);
+    int nLocal4 = UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp", 0x491);
     while (nLocal1 != 0)
     {
         --nLocal1;

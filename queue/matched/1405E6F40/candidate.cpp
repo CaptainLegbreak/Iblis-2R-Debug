@@ -53,7 +53,7 @@ unsigned int sub_000000014039CF70(UNIT* pUnit);   // 0x000000014039CF70
 int sub_00000001405200D0(ControllerManager* pManager, unsigned int nSlot);   // 0x00000001405200D0
 int sub_0000000140520030(ControllerManager* pManager, int nSlot);   // 0x0000000140520030
 // iblis: differs verified name or prototype; this translation unit keeps its own declaration
-int UNITS_GetUnitClassId(UNIT* pUnit, const char*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT* pUnit, const char*, int);   // 0x00000001409F3E10
 // iblis: differs verified name or prototype; this translation unit keeps its own declaration
 float sub_00000001405EAB80(TargetingController* pController, UNIT* pUnit, void* pData, int nSkillId);   // 0x00000001405EAB80
 // iblis: differs verified name or prototype; this translation unit keeps its own declaration
@@ -62,7 +62,7 @@ UNIT* sub_000000014039C750_FindUnit(int nUnitId, int nUnitType);   // 0x00000001
 // iblis: differs verified name or prototype; this translation unit keeps its own declaration
 bool sub_00000001405E7230(TargetingController* pController, UNIT* pPlayer, UNIT* pTarget, UNIT* pOther);   // 0x00000001405E7230
 // iblis: differs verified name or prototype; this translation unit keeps its own declaration
-int UNITS_GetUnitId(UNIT* pUnit, const char*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT* pUnit, const char*, int);   // 0x00000001409F3D30
 // iblis: differs verified name or prototype; this translation unit keeps its own declaration
 
 // 0x00000001405E6F40
@@ -74,7 +74,7 @@ bool sub_00000001405E6F40(TargetingController* pController, UNIT* pPlayer, UNIT*
     if (sub_00000001405200D0(pManager, nSlot) == 3)
     {
 #line 784 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"
-        fScore = sub_00000001405E6020(pController, pPlayer, pTarget, UNITS_GetUnitClassId(pPlayer, __FILE__, __LINE__));
+        fScore = sub_00000001405E6020(pController, pPlayer, pTarget, UnitGetClassEx(pPlayer, __FILE__, __LINE__));
         const int nSkillId = sub_0000000140520030(pManager, nSlot);
         if (fScore == -1.0f && nSkillId != -1)
         {
@@ -89,7 +89,7 @@ bool sub_00000001405E6F40(TargetingController* pController, UNIT* pPlayer, UNIT*
         if (!pBest || sub_00000001405E7230(pController, pPlayer, pTarget, pBest))
         {
 #line 801 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"
-            pController->tTargets[nType].nUnitId = UNITS_GetUnitId(pTarget, __FILE__, __LINE__);
+            pController->tTargets[nType].nUnitId = UnitGetIdEx(pTarget, __FILE__, __LINE__);
             pController->tTargets[nType].nUnitType = pTarget->dwUnitType;
             pController->tTargets[nType].fScore = fScore;
         }

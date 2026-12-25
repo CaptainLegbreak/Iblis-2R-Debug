@@ -28,8 +28,8 @@ void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 int sub_00000001404D1570(int);   // 0x00000001404D1570
 int sub_0000000140533390();   // 0x0000000140533390
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_00000001409FDE50(UNIT*, UNIT*, int, int*);   // 0x00000001409FDE50
 void* sub_0000000140A82780(unsigned char, int);   // 0x0000000140A82780
 int COMPOSITIsRangedAttack(void*);   // 0x0000000140AEF070
@@ -52,8 +52,8 @@ void* GetInteractionTarget(TargetingController* pArg1, int nArg2)
                 nLocal5 = 1;
             else if (nLocal6 == 2)
             {
-                int nLocal7 = UNITS_GetUnitClassId(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp", 375);
-                Object_1405E5630_1* pLocal8 = (Object_1405E5630_1*)sub_0000000140A82780(UNITS_GetDataSet((UNIT const*)pLocal3), nLocal7);
+                int nLocal7 = UnitGetClassEx(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp", 375);
+                Object_1405E5630_1* pLocal8 = (Object_1405E5630_1*)sub_0000000140A82780(UnitGetGameVersion((UNIT const*)pLocal3), nLocal7);
                 if (pLocal8->n127 & 4 || pLocal8->n127 & 1 || pLocal8->n127 & 0x20 || pLocal8->nFA)
                     nLocal5 = 1;
             }

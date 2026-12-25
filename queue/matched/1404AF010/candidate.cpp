@@ -16,7 +16,7 @@ void sub_00000001404AE440(UNIT*, unsigned char, int, int);   // 0x00000001404AE4
 void sub_00000001404AE680(UNIT*);   // 0x00000001404AE680
 void sub_00000001404AE780(void*, int);   // 0x00000001404AE780
 void PATH_SetFootprintCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409E92C0
-unsigned int UNITS_GetUnitMode(UNIT const*);   // 0x00000001409F3EF0
+unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -25,7 +25,7 @@ unsigned short COLLISION_CheckMask(ROOM*, int, int, int);   // 0x0000000140A3556
 // 0x00000001404AF010
 void sub_00000001404AF010(UNIT* pArg1, void* pArg2, int nArg3)
 {
-    if (UNITS_GetUnitMode((UNIT const*)pArg1) != 1)
+    if (UnitGetMode((UNIT const*)pArg1) != 1)
         return;
     int nLocal1 = UnitGetGameY(pArg1);
     int nLocal2 = UnitGetGameX(pArg1);

@@ -39,7 +39,7 @@ extern int g_0000000149D4B898;   // 0x0000000149D4B898
 void* sub_000000014046D000(void*);   // 0x000000014046D000
 void* sub_000000014046D060(void*);   // 0x000000014046D060
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int sub_00000001409F4340(void*);   // 0x00000001409F4340
 // iblis: differs the result is used here
 int sub_00000001409F6BB0(void*);   // 0x00000001409F6BB0
@@ -54,7 +54,7 @@ void* sub_0000000140468A20(UNIT* pArg1, int nArg2, int nArg3, unsigned char nArg
         ++g_0000000149D4B898;
         Object_140468C10* pLocal1 = (Object_140468C10*)sub_000000014046D000(g_0000000149D46F40);
         pLocal1->n00 = UnitGetType(pArg1);
-        pLocal1->n04 = UNITS_GetUnitId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dLightMap.cpp", 280);
+        pLocal1->n04 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dLightMap.cpp", 280);
         if (sub_00000001409F4340(pArg1))
             pLocal1->n08 = 1;
         else

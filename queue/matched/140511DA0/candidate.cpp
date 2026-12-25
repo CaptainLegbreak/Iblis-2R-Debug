@@ -29,8 +29,8 @@ struct IAllocator_415AEB00
 
 extern Object_140511FB0* g_0000000149D809E8;   // 0x0000000149D809E8
 int sub_0000000140367E00();   // 0x0000000140367E00
-UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+UNIT* UnitGetControl(int);   // 0x000000014039CEC0
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 IAllocator_415AEB00* FOG_GetAllocator();   // 0x00000001436E8960
 
 // 0x0000000140511DA0
@@ -42,7 +42,7 @@ void sub_0000000140511DA0(int nArg1)
     {
         if (pLocal1->n08 == nArg1)
         {
-            if (pLocal1->n04 == 7 && pLocal1->n0C == UNITS_GetUnitId(sub_000000014039CEC0(sub_0000000140367E00()), (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\RosterPets.cpp", 206))
+            if (pLocal1->n04 == 7 && pLocal1->n0C == UnitGetIdEx(UnitGetControl(sub_0000000140367E00()), (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\RosterPets.cpp", 206))
             {
                 pLocal1->n20 = 1;
                 break;

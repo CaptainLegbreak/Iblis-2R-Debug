@@ -6,8 +6,8 @@ struct CorpseNode { int nId; int _pad; CorpseNode* ptNext; };
 struct Roster { char _unk0x00[0x40]; void* pField40; int nId; char _unk0x4C[0x2C]; CorpseNode* ptCorpses; char _unk0x80[0xC8]; Roster* ptNext; };
 extern Roster* sgptRosterList;   // 0x0000000149D808A0
 int UnitGetType(UnitHandle hUnit);   // 0x00000001409F3CD0
-int UnitGetIdDbg(UnitHandle hUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
-#define UnitGetId(h) UnitGetIdDbg(h, __FILE__, __LINE__)
+int UnitGetIdEx(UnitHandle hUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
+#define UnitGetId(h) UnitGetIdEx(h, __FILE__, __LINE__)
 int sub_000000014050E130(Roster* pRoster, int nId);   // 0x000000014050E130
 // 0x000000014050E180
 static Roster* sRosterFind(int nId)

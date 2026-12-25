@@ -28,7 +28,7 @@ struct Object_1404F32F0
 int sub_000000014049C1C0(int, void*, void*, int, int);   // 0x000000014049C1C0
 float sub_000000014049CF60(void*, unsigned short, unsigned short, int, int, int);   // 0x000000014049CF60
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void sub_0000000140A26260(int, int, int, int, void*, int, void*, ...);   // 0x0000000140A26260
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
@@ -46,7 +46,7 @@ void sub_00000001404F32F0(UNIT* pArg1, Object_1404F32F0* pArg2)
     tLocal6.n08 = nLocal3;
     tLocal6.n10 = pLocal1->n0B;
     int nLocal7 = pLocal1->n06;
-    int nLocal8 = UNITS_GetUnitId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x61B);
+    int nLocal8 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x61B);
     int nLocal9 = UnitGetType(pArg1);
     sub_0000000140A26260(1, 1, 1, 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x619, (void*)"Unit Processing Function:\tSCmdUnitChangeXY\tType:\t%d\tID:\t%u\tMode:\t%d", nLocal9, nLocal8, nLocal7);
     sub_000000014049CF60(pArg1, nLocal4, nLocal5, 0, 0, 0);

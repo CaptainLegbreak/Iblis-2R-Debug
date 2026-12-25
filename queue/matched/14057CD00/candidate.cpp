@@ -18,7 +18,7 @@ UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void VIEW_StartTimedBox(int, int, int, int, int);   // 0x000000014057C130
 void* sub_000000014061BCA0(void*, int, int, int, int, int, int, int, int);   // 0x000000014061BCA0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140AE5EE0(ROOM*, int, int);   // 0x0000000140AE5EE0
 int sub_0000000140AE7410(unsigned char, void*, void*, int, int, int);   // 0x0000000140AE7410
@@ -37,7 +37,7 @@ void sub_000000014057CD00()
         return;
     int nLocal4 = UnitGetGameX(pLocal3);
     int nLocal5 = UnitGetGameY(pLocal3);
-    unsigned char nLocal6 = UNITS_GetDataSet((UNIT const*)pLocal1);
+    unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)pLocal1);
     void* pLocal7 = sub_000000014061BCA0(pLocal1, 288, nLocal4, nLocal5, 0, 1, -1, 0, 0);
     Record_1400C5F30* pLocal8 = sub_00000001403A81B0(nLocal6, 288);
     int nLocal9 = sub_0000000140AE7410(nLocal6, pLocal7, nullptr, pLocal8->nBC, 288, 1);

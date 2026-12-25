@@ -31,7 +31,7 @@ float sub_000000014049CF60(void*, unsigned short, unsigned short, int, int, int)
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
 int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x0000000140912920
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void sub_0000000140A26260(int, int, int, int, void*, int, void*, ...);   // 0x0000000140A26260
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
@@ -54,7 +54,7 @@ void sub_00000001404F4460(UNIT* pArg1, Object_1404F4460* pArg2)
     tLocal4.p28 = (void*)4;
     sub_000000014049CF60(pArg1, nLocal2, nLocal3, 0, 0, 0);
     STATLIST_SetUnitStat(pArg1, 328, STATLIST_GetUnitBaseStat(pArg1, 328, 0) + 1, 0);
-    int nLocal5 = UNITS_GetUnitId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x73E);
+    int nLocal5 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x73E);
     int nLocal6 = UnitGetType(pArg1);
     sub_0000000140A26260(1, 1, 1, 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x73D, (void*)"Unit Processing Function:\tSCmdMonsterChangeNeutral\tType:\t%d\tID:\t%u", nLocal6, nLocal5);
     sub_000000014049C1C0(7, pArg1, &tLocal4, 1, 0);

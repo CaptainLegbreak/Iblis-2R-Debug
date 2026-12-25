@@ -14,7 +14,7 @@ unsigned int sub_000000014039CF70(UNIT*);   // 0x000000014039CF70
 void* sub_000000014051D4C0();   // 0x000000014051D4C0
 int sub_0000000140520030(void*, int);   // 0x0000000140520030
 int sub_00000001409D83B0(int, int, void*, int);   // 0x00000001409D83B0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x00000001405EA7A0
 bool sub_00000001405EA7A0(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
@@ -22,7 +22,7 @@ bool sub_00000001405EA7A0(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     void* pLocal1 = sub_000000014051D4C0();
     unsigned int nLocal2 = sub_000000014039CF70(pArg2);
     int nLocal3 = sub_0000000140520030(pLocal1, nLocal2);
-    unsigned char nLocal4 = UNITS_GetDataSet((UNIT const*)pArg2);
+    unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg2);
     D2SkillsTxt* pLocal5 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal4, nLocal3);
     if (!pLocal5)
         return false;

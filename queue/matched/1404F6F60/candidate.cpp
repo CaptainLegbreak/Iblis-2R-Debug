@@ -31,7 +31,7 @@ bool sub_000000014051EF20(void*, int);   // 0x000000014051EF20
 bool sub_000000014051EF90(void*, unsigned char, int);   // 0x000000014051EF90
 void sub_00000001409D52D0(UNIT*, int, int);   // 0x00000001409D52D0
 void sub_00000001409D53C0(UNIT*, int, int);   // 0x00000001409D53C0
-D2PlayerDataStrc* UNITS_GetPlayerData(UNIT*);   // 0x00000001409F37A0
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 
 // 0x00000001404F6F60
 void sub_00000001404F6F60(Object_1404F6F60* pArg1)
@@ -43,7 +43,7 @@ void sub_00000001404F6F60(Object_1404F6F60* pArg1)
     UNIT* pLocal5 = (UNIT*)sub_000000014039C750(nLocal2, 0);
     if (!pLocal5)
         return;
-    D2PlayerDataStrc* pLocal6 = UNITS_GetPlayerData(pLocal5);
+    D2PlayerDataStrc* pLocal6 = UnitGetPlayerInfo(pLocal5);
     if (pLocal6)
     {
         unsigned int nLocal7 = pLocal1->n06 ? pLocal6->n210 : pLocal6->n214;

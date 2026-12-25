@@ -15,13 +15,13 @@ struct Object_140511FB0
 
 extern Object_140511FB0* g_0000000149D809E8;   // 0x0000000149D809E8
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 
 // 0x0000000140511710
 void sub_0000000140511710(UNIT* pArg1, Fn_140511710 pArg2, void* pArg3)
 {
     Object_140511FB0* pLocal1 = g_0000000149D809E8;
-    int nLocal2 = UNITS_GetUnitId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\RosterPets.cpp", 670);
+    int nLocal2 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\RosterPets.cpp", 670);
     while (pLocal1)
     {
         Object_140511FB0* pLocal3 = pLocal1->p30;

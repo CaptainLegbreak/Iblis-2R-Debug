@@ -8,8 +8,8 @@ struct Object_140623570
     int nBC;                                // 0xBC
 };
 
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140AE7410(unsigned char, void*, void*, int, int, int);   // 0x0000000140AE7410
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 
@@ -21,9 +21,9 @@ int sub_0000000140623570(UNIT* pArg1, void* pArg2, Object_140623570* pArg3, int 
     if (nArg4 < 85)
         return (nArg4 - 15) / 4;
     int nLocal1 = sub_0000000140AF0030(pArg1);
-    int nLocal2 = UNITS_GetUnitClassId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x8BE);
+    int nLocal2 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x8BE);
     int nLocal3 = pArg3->nBC;
-    unsigned char nLocal4 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
     int nLocal5 = sub_0000000140AE7410(nLocal4, pArg1, pArg2, nLocal3, nLocal2, nLocal1);
     int nLocal6 = nLocal5 - 50;
     if (nArg4 < nLocal6)

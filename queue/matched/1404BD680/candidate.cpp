@@ -33,7 +33,7 @@ struct D2NpcMenuTable
     Size size() const { return nCount; }
 };
 
-int UNITS_GetUnitClassId(UNIT* pUnit, const char*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT* pUnit, const char*, int);   // 0x00000001409F3E10
 // iblis: differs verified name; the original returns the unit class id in ax
 extern D2NpcMenuTable g_0000000149D5F768;   // 0x0000000149D5F768
 
@@ -45,7 +45,7 @@ int sub_00000001404BD680(UNIT* pNpc)
         return -1;
     }
 
-    const short nClassId = UNITS_GetUnitClassId(pNpc, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp", 4310);
+    const short nClassId = UnitGetClassEx(pNpc, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp", 4310);
     for (int i = 0; i < (int)g_0000000149D5F768.size(); ++i)
     {
         if (g_0000000149D5F768[i].nNpcId == nClassId)

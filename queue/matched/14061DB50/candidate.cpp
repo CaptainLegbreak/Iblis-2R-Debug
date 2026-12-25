@@ -14,8 +14,8 @@ Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A8
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void sub_0000000140619750(UNIT*);   // 0x0000000140619750
 void sub_000000014061C6E0(void*, float);   // 0x000000014061C6E0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int UNITS_GetCurrentSequenceFrame(UNIT const*);   // 0x00000001409F55C0
 void sub_00000001409F5610(void*, int);   // 0x00000001409F5610
@@ -26,8 +26,8 @@ void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A7
 // 0x000000014061DB50
 void sub_000000014061DB50(UNIT* pArg1, float fArg2)
 {
-    int nLocal1 = UNITS_GetUnitClassId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 292);
-    unsigned char nLocal2 = UNITS_GetDataSet((UNIT const*)pArg1);
+    int nLocal1 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 292);
+    unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     Record_1400C5F30* pLocal3 = sub_00000001403A81B0(nLocal2, nLocal1);
     if (!pLocal3)
     {

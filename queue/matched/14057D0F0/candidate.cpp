@@ -15,7 +15,7 @@ void sub_00000001405F1270(void*, int, int, int, int);   // 0x00000001405F1270
 void sub_00000001405F13B0(void*, int, int, int, int);   // 0x00000001405F13B0
 void sub_00000001405F23F0(UNIT*, int);   // 0x00000001405F23F0
 void* sub_000000014061BCA0(void*, int, int, int, int, int, int, int, int);   // 0x000000014061BCA0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140AE5EE0(ROOM*, int, int);   // 0x0000000140AE5EE0
 
@@ -44,5 +44,5 @@ void sub_000000014057D0F0()
         sub_00000001405F23F0(pLocal7, 1);
     }
     sub_000000014053BCA0(pLocal3, 181, 2, 0, 0, 0, 0);
-    sub_000000014053D6B0(UNITS_GetDataSet((UNIT const*)pLocal1), 211, 1);
+    sub_000000014053D6B0(UnitGetGameVersion((UNIT const*)pLocal1), 211, 1);
 }

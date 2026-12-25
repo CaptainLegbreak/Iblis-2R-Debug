@@ -27,18 +27,18 @@ void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
 int sub_0000000140367E00();   // 0x0000000140367E00
 bool sub_000000014038FF10(Object_14038FF10*);   // 0x000000014038FF10
 void* sub_0000000140390D80(void*, void*);   // 0x0000000140390D80
-UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
+UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void* sub_000000014040CAD0(void*);   // 0x000000014040CAD0
-int sub_00000001409F67C0(UNIT*);   // 0x00000001409F67C0
+int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 
 // 0x0000000140408E40
 void sub_0000000140408E40()
 {
-    UNIT* pLocal1 = sub_000000014039CEC0(sub_0000000140367E00());
+    UNIT* pLocal1 = UnitGetControl(sub_0000000140367E00());
     if (!pLocal1)
         return;
     Object_14038FF10* pLocal2 = (Object_14038FF10*)sub_000000014040CAD0((void*)"YouDiedModal");
-    if (sub_00000001409F67C0(pLocal1) && (!pLocal2 || !sub_000000014038FF10(pLocal2)))
+    if (UnitIsDead(pLocal1) && (!pLocal2 || !sub_000000014038FF10(pLocal2)))
     {
         Object_140356B90 tLocal3;
         void* pLocal4 = sub_0000000140355A80(&tLocal3, sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), sub_000000014035B680_Arg((void*)"OpenPanel", (void*)9));

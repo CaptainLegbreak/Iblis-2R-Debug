@@ -27,7 +27,7 @@ void* sub_000000014039C750(int, int);   // 0x000000014039C750
 void* sub_000000014048CD30(void*, void*);   // 0x000000014048CD30
 void sub_000000014048E1E0(void*);   // 0x000000014048E1E0
 void sub_000000014090D5D0(void*, int);   // 0x000000014090D5D0
-int UNITS_GetUnitClassId(void*, void*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(void*, void*, int);   // 0x00000001409F3E10
 // iblis: differs the function keeps 3 parameters
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 
@@ -47,7 +47,7 @@ void sub_0000000140489340(int nArg1)
             UNIT* pLocal4 = (UNIT*)sub_000000014039C750(nLocal3, nLocal2);
             if (pLocal4)
             {
-                int nLocal5 = UNITS_GetUnitClassId(pLocal4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Select.cpp", 102);
+                int nLocal5 = UnitGetClassEx(pLocal4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Select.cpp", 102);
                 ROOM* pLocal6 = UnitGetRoom(pLocal4);
                 sub_000000014090D5D0(pLocal6, nLocal5);
                 sub_000000014048E1E0(g_0000000149D2BAB0);

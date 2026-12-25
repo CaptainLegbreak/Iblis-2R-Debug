@@ -22,7 +22,7 @@ int sub_0000000140541700(void*, int, int);   // 0x0000000140541700
 void D2COMMON_11013_ConvertMode(void*, void*, void*, void*, void*, int);   // 0x00000001409D7940
 // iblis: differs the function keeps 4 parameters
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int UNITS_GetAnimOrSeqMode(UNIT*);   // 0x00000001409F8F20
 int sub_0000000143E936C0(int, int, int);   // 0x0000000143E936C0
 
@@ -30,7 +30,7 @@ int sub_0000000143E936C0(int, int, int);   // 0x0000000143E936C0
 void sub_0000000140541F50(UNIT* pArg1, int nArg2, int nArg3)
 {
     int nLocal1 = UnitGetType(pArg1);
-    int nLocal2 = UNITS_GetUnitClassId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0x87E);
+    int nLocal2 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0x87E);
     int nLocal3 = UNITS_GetAnimOrSeqMode(pArg1);
     D2COMMON_11013_ConvertMode(pArg1, &nLocal1, &nLocal2, &nLocal3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0x880);
     if ((&g_0000000149DC75D0[nLocal2])->an00[nArg2] != 0)

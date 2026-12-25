@@ -22,13 +22,13 @@ struct D2ClientGlobalsStrc
 };
 #pragma pack(pop)
 
-D2ClientGlobalsStrc* sub_00000001403341C0();   // 0x00000001403341C0
+D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 bool sub_0000000140336690();   // 0x0000000140336690
 void* sub_000000014050C080(void*);   // 0x000000014050C080
 Unit_00000001400E7DA0* FindUnit(int);   // 0x000000014050E180
-D2PlayerDataStrc* UNITS_GetPlayerData(UNIT*);   // 0x00000001409F37A0
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 
 // 0x000000014050BF60
 void* sub_000000014050BF60(UNIT* hPlayer)
@@ -37,13 +37,13 @@ void* sub_000000014050BF60(UNIT* hPlayer)
     D2_ASSERT(hPlayer);
 #line 1866 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"
     D2_ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
-    int nLocal1 = UNITS_GetUnitId(hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp", 0x74C);
+    int nLocal1 = UnitGetIdEx(hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp", 0x74C);
     Unit_00000001400E7DA0* pLocal2 = FindUnit(nLocal1);
-    if (sub_0000000140336690() && sub_00000001403341C0()->n39 != 0)
+    if (sub_0000000140336690() && GetGlobalInitParams()->n39 != 0)
         return sub_000000014050C080(pLocal2);
     else if (!pLocal2)
     {
-        D2PlayerDataStrc* ptPlayerInfo = UNITS_GetPlayerData(hPlayer);
+        D2PlayerDataStrc* ptPlayerInfo = UnitGetPlayerInfo(hPlayer);
 #line 1879 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"
         D2_ASSERT(ptPlayerInfo);
         return ptPlayerInfo;

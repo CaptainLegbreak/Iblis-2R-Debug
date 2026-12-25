@@ -10,8 +10,8 @@ struct D2ItemsTxt
 };
 
 D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140A4A4B0(void*);   // 0x0000000140A4A4B0
 void* sub_0000000140A6C8B0(void*, int);   // 0x0000000140A6C8B0
 
@@ -23,8 +23,8 @@ void sub_00000001405F5250(void* pArg1, void* pArg2, int nArg3, unsigned char* pA
     UNIT* pLocal1 = (UNIT*)sub_0000000140A6C8B0(pArg2, 3);
     if (nArg3 == 0 && sub_0000000140A4A4B0(pLocal1))
     {
-        int nLocal2 = UNITS_GetUnitClassId(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 257);
-        unsigned char nLocal3 = UNITS_GetDataSet((UNIT const*)pLocal1);
+        int nLocal2 = UnitGetClassEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 257);
+        unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pLocal1);
         D2ItemsTxt* pLocal4 = DATATBLS_GetItemsTxtRecord(nLocal3, nLocal2);
         if (!pLocal4)
             return;
