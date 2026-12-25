@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C38120",
+ "target": "MISSMODE_SrvDo_RegenerateManaAndFire",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C38120"
+ ],
+ "imports": {},
+ "source_sha256": "db3d4eadd5442ef5b94604b923cb6c5d8eb4cf033562841c7009782ce420ab12",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 11:10:34",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
