@@ -1,7 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_1403D4670;
-struct Object_142995D60;
+struct Object_141025300;
 struct Object_1439BAD20;
 struct Object_1439BAD20_1;
 struct Object_1439BAD20
@@ -18,10 +18,9 @@ struct Object_1439BAD20_1
 
 extern char g_000000014B0E6D80[];   // 0x000000014B0E6D80
 void* sub_00000001403D4670(Object_1403D4670*, float, float);   // 0x00000001403D4670
-void sub_0000000141025300(void*);   // 0x0000000141025300
-// iblis: differs the object is seen here through a placeholder type of this unit
+void sub_0000000141025300(Object_141025300*);   // 0x0000000141025300
 bool sub_000000014294EC40(void*, void*);   // 0x000000014294EC40
-void sub_0000000142995D60(int, Object_142995D60*);   // 0x0000000142995D60
+void sub_0000000142995D60(int, void*);   // 0x0000000142995D60
 void sub_0000000142995E00(int);   // 0x0000000142995E00
 
 // 0x00000001439BAD20
@@ -30,7 +29,7 @@ void sub_00000001439BAD20(Object_1439BAD20* pArg1)
     unsigned char nLocal1 = 0;
     if (pArg1->n7DFE0 > 2)
     {
-        sub_0000000142995D60(21, (Object_142995D60*)((Object_1439BAD20_1*)g_000000014B0E6D80 + pArg1->n7DFE0));
+        sub_0000000142995D60(21, (Object_1439BAD20_1*)g_000000014B0E6D80 + pArg1->n7DFE0);
         nLocal1 = 1;
     }
     void* pLocal3;
@@ -38,7 +37,7 @@ void sub_00000001439BAD20(Object_1439BAD20* pArg1)
     void* pLocal4 = pArg1->p7DFD0;
     if (sub_000000014294EC40(pLocal4, pLocal2))
     {
-        sub_0000000141025300(pArg1);
+        sub_0000000141025300((Object_141025300*)pArg1);
     }
     if (nLocal1)
     {

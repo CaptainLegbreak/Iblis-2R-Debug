@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142F03410",
+ "target": "WaitForFrameWork",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142F03410",
+  "0x0000000142F10D60"
+ ],
+ "imports": {},
+ "source_sha256": "a72664cd3c8440f185271e57a8b46aa69bde55d5c827849d065f61548228c4a2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 05:30:23",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
