@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-25 12:17:47Z",
+  "released": "2026-12-25 13:57:33Z",
+  "reason": "best source 119 bytes vs 119; first diff at +0x44: target clear branch evaluates rhs first (mov eax,[arg2]; not eax; then lhs load; mov ecx,[field]; and ecx,eax; mov [rsp+4],ecx), ours evaluates lhs address first and emits and eax,ecx; tried single/double deref, dot/arrow/member ref, reference-to-pointer, by-value struct wrapper, casts, volatile, comma, array, ternary; simple single-pointer source matches clear template but lacks one pointer load; set branch and size match",
+  "compiles": 4,
+  "distance": 17,
+  "last_problem": "AITHINK_BaalThroneSetAiParamFlag: 17 byte(s) differ, first at +0x44: ours 48 8b 44 24 20 48 8b 00 / original 8b 44 24 28 f7 d0 48 8b",
+  "best": true
+ }
+]
