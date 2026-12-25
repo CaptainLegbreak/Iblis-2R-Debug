@@ -1,0 +1,21 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+#include <xmmintrin.h>
+
+struct Object_141837210;
+struct Object_141837210_1;
+struct Object_141837210
+{
+    __m128 n00;                         // 0x00
+};
+struct Object_141837210_1
+{
+    __m128 n00;                         // 0x00
+};
+
+
+// 0x0000000141837210
+bool sub_0000000141837210(Object_141837210* pArg1, Object_141837210_1* pArg2)
+{
+    __m128 nLocal2 = _mm_cmplt_ps(pArg1->n00, pArg2->n00);
+    return (_mm_movemask_ps(nLocal2) & 7) == 7;
+}

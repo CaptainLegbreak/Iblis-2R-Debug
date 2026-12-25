@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141859F90",
+ "target": "dmAll_GT3",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141859F90"
+ ],
+ "imports": {},
+ "source_sha256": "a0a6dbb7c3da7fc5a090d4d7f92abe857c27bf9bedd38dcee2cddbbbbd565f8c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 23:24:09",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
