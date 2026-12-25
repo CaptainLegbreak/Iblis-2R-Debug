@@ -95,6 +95,59 @@ class Program:
         for i in MD.disasm(s.img.read(a, e - a), a):
             if i.mnemonic == 'call' and i.operands[0].type == X.X86_OP_IMM: return s.img.thunk(i.operands[0].imm)
         return None
+    def stacked(s, M):
+        out = []; k = 32
+        while M.get(k) and M[k][0] != 'v': out.append(M[k]); k += 8
+        return out
+    def names(s, lam, n):
+        """the names of n variables an assert speaks of: one string with a zero between them"""
+        import struct
+        a, e = s.code(lam)
+        for i in MD.disasm(s.img.read(a, e - a), a):
+            if i.mnemonic == 'lea' and i.operands[1].type == X.X86_OP_MEM and i.reg_name(i.operands[1].mem.base) == 'rip':
+                r = i.address + i.size + i.operands[1].mem.disp
+                try: f, line, msg = struct.unpack('<3Q', s.img.read(r, 24)); b = s.img.read(msg - s.BASE, 400)
+                except Exception: continue
+                if not 0 < line < 100000: continue
+                p = b.split(b'\0')[:n]
+                try: p = [x.decode('ascii') for x in p]
+                except UnicodeDecodeError: return None
+                return p if all(re.fullmatch(r'[A-Za-z_][\w.>()\[\]:*&-]*', x) for x in p) else None
+        return None
+    def handed(s, lam):
+        """the arguments an assert's lambda gives its reporter after the record (and the message): [(variable of the closure, offset) or ('value', variable, offset, added)], None when something else is worked out"""
+        a, e = s.code(lam); R = {}; M = {}; text = False
+        def nm(i, r): return REG.get(i.reg_name(r), (None, 0))[0]
+        for i in MD.disasm(s.img.read(a, e - a), a):
+            m, o = i.mnemonic, i.operands
+            if m == 'call':
+                L = [R.get(r) for r in ('rdx', 'r8', 'r9')] + s.stacked(M)
+                if L and L[0] == ('text',): text = True; L = L[1:]
+                while L and L[-1] is None: L.pop()
+                out = []
+                for x in L:
+                    if x and x[0] == 'c': out.append((x[1], x[2]))
+                    elif x and x[0] == 'p' and x[2] == 0: out.append(('member', x[1], x[3]))
+                    elif x and x[0] == 'slot' and (M.get(x[1]) or ('',))[0] == 'v': out.append(('value',) + M[x[1]][1:])
+                    else: return None
+                return out
+            if m == 'sub' and o[0].type == X.X86_OP_REG and i.reg_name(o[0].reg) == 'rsp': M['fr'] = o[1].imm; M = {'fr': o[1].imm}; continue
+            fr = M.get('fr')
+            if fr is None: continue
+            if m == 'mov' and o[1].type == X.X86_OP_MEM:
+                b, d = i.reg_name(o[1].mem.base), o[1].mem.disp; r = nm(i, o[0].reg)
+                if b == 'rsp': R[r] = ('this', 0) if d == fr + 8 else {**M, 'fr': None}.get(d)
+                else:
+                    x = R.get(nm(i, o[1].mem.base))
+                    R[r] = ('c', d // 8, 0) if x == ('this', 0) else ('v', x[1], x[2] + d, 0) if x and x[0] == 'c' and o[0].size == 4 else ('p', x[1], x[2], 0) if x and x[0] == 'c' and o[0].size == 8 else None
+            elif m == 'mov' and o[0].type == X.X86_OP_MEM and o[1].type == X.X86_OP_REG and i.reg_name(o[0].mem.base) == 'rsp': M[o[0].mem.disp] = R.get(nm(i, o[1].reg))
+            elif m == 'mov' and o[0].type == o[1].type == X.X86_OP_REG: R[nm(i, o[0].reg)] = R.get(nm(i, o[1].reg))
+            elif m in ('add', 'inc') and o[0].type == X.X86_OP_REG:
+                r = nm(i, o[0].reg); x = R.get(r); c = 1 if m == 'inc' else o[1].imm if o[1].type == X.X86_OP_IMM else None
+                R[r] = None if x is None or c is None else ('c', x[1], x[2] + c) if x[0] == 'c' else (x[0], x[1], x[2], x[3] + c) if x[0] in 'vp' else None
+            elif m == 'lea': R[nm(i, o[0].reg)] = ('slot', o[1].mem.disp) if i.reg_name(o[1].mem.base) == 'rsp' else ('text',)
+            elif o and o[0].type == X.X86_OP_REG: R[nm(i, o[0].reg)] = None
+        return None
     def signature(s, rva):
         """(parameter list [(size, float?)], frame facts) read from where the callee stores its parameters."""
         if rva in s.sig: return s.sig[rva]
@@ -525,7 +578,10 @@ class Reader:
             t = s.img.thunk(o.imm); r = s.P.assert_of(t)
             if r:
                 if r[2]:
-                    c = s.R.get('rcx'); r = tuple(r) + (s.P.reporter(t), c.a[2:] if c is not None and c.op == 'call' else [])   # what the check hands on besides its text
+                    c = s.R.get('rcx'); r = tuple(r) + (s.P.reporter(t), c.a[2:] if c is not None and c.op == 'call' else [], s.P.handed(t))
+                    if len(r[5]) > 1 and not r[2].startswith('"'):
+                        nm = s.P.names(t, len(r[5]))
+                        if nm and nm[0] == r[2]: r = r[:2] + ('\0'.join(nm),) + r[3:]   # what the check hands on besides its text
                 s.pend = None; s.emit('A', end, None, None, r); s.R = {'rax': N('as', 1)}; return k + 1
             lb = s.P.lib.get(t, '')
             if lb == '_CxxThrowException' and s.P.throws:

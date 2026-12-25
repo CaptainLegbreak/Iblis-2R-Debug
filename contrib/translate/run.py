@@ -95,7 +95,7 @@ def proto(t):
         a = r[1]; v = bool(a) and a[-1] == '...'; return n, r[0], a[:-1] if v else a, v, False
     if va: return n, r[0] if r else None, [ctype(*x) for x in sg], True, False
     return n, None, [ctype(*x) for x in sg], False, True
-CRT = {'_errno': ('int*', []), 'fclose': ('int', ['void*']), 'strtok': ('char*', ['char*', 'const char*']), 'fwrite': ('unsigned long long', ['const void*', 'unsigned long long', 'unsigned long long', 'void*']), 'fflush': ('int', ['void*']),
+CRT = {'qsort': ('void', ['void*', 'unsigned long long', 'unsigned long long', 'QsortCompare*']), '_errno': ('int*', []), 'fclose': ('int', ['void*']), 'strtok': ('char*', ['char*', 'const char*']), 'fwrite': ('unsigned long long', ['const void*', 'unsigned long long', 'unsigned long long', 'void*']), 'fflush': ('int', ['void*']),
  'memchr': ('void*', ['const void*', 'int', 'unsigned long long']), 'log': ('double', ['double']), 'isprint': ('int', ['int']), 'roundf': ('float', ['float']), 'strcspn': ('unsigned long long', ['const char*', 'const char*']), 'fputs': ('int', ['const char*', 'void*']),
  'wcsrchr': ('wchar_t*', ['const wchar_t*', 'wchar_t']), 'ldexp': ('double', ['double', 'int']), 'atanf': ('float', ['float']), '_close': ('int', ['int']), 'lroundf': ('long', ['float']), 'wcscmp': ('int', ['const wchar_t*', 'const wchar_t*']), 'feof': ('int', ['void*']),
  'strpbrk': ('char*', ['const char*', 'const char*']), '__acrt_iob_func': ('void*', ['unsigned int']), 'cbrtf': ('float', ['float']), '_strrev': ('char*', ['char*']), '_wcsnicmp': ('int', ['const wchar_t*', 'const wchar_t*', 'unsigned long long']), '_fileno': ('int', ['void*']),
