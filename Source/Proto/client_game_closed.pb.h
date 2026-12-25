@@ -217,7 +217,7 @@ class GameClientClosed : public ::google::protobuf::Message {
   inline bool has_closing_context() const;
   inline void clear_closing_context();
   static const int kClosingContextFieldNumber = 1;
-  inline const ::Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext& closing_context() const;
+  const ::Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext& closing_context() const;
   ::Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext* mutable_closing_context();   // 0x0000000143BCEDB0
   inline ::Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext* release_closing_context();
   inline void set_allocated_closing_context(::Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext* closing_context);
@@ -235,7 +235,7 @@ class GameClientClosed : public ::google::protobuf::Message {
   bool has_cpu_details() const;
   inline void clear_cpu_details();
   static const int kCpuDetailsFieldNumber = 3;
-  inline const ::Blizzard::Telemetry::Fenway::Client::CpuDetails& cpu_details() const;
+  const ::Blizzard::Telemetry::Fenway::Client::CpuDetails& cpu_details() const;
   ::Blizzard::Telemetry::Fenway::Client::CpuDetails* mutable_cpu_details();   // 0x0000000143BCEE40
   inline ::Blizzard::Telemetry::Fenway::Client::CpuDetails* release_cpu_details();
   inline void set_allocated_cpu_details(::Blizzard::Telemetry::Fenway::Client::CpuDetails* cpu_details);
@@ -244,7 +244,7 @@ class GameClientClosed : public ::google::protobuf::Message {
   bool has_gpu_details() const;
   inline void clear_gpu_details();
   static const int kGpuDetailsFieldNumber = 4;
-  inline const ::Blizzard::Telemetry::Fenway::Client::GpuDetails& gpu_details() const;
+  const ::Blizzard::Telemetry::Fenway::Client::GpuDetails& gpu_details() const;
   ::Blizzard::Telemetry::Fenway::Client::GpuDetails* mutable_gpu_details();   // 0x0000000143BCEFF0
   inline ::Blizzard::Telemetry::Fenway::Client::GpuDetails* release_gpu_details();
   inline void set_allocated_gpu_details(::Blizzard::Telemetry::Fenway::Client::GpuDetails* gpu_details);
@@ -259,10 +259,10 @@ class GameClientClosed : public ::google::protobuf::Message {
   inline void set_allocated_memory_details(::Blizzard::Telemetry::Fenway::Client::MemoryDetails* memory_details);
 
   // optional .Blizzard.Telemetry.Fenway.Client.AccessibilitySettings accessibility_settings = 6;
-  inline bool has_accessibility_settings() const;
+  bool has_accessibility_settings() const;
   inline void clear_accessibility_settings();
   static const int kAccessibilitySettingsFieldNumber = 6;
-  inline const ::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings& accessibility_settings() const;
+  const ::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings& accessibility_settings() const;
   ::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings* mutable_accessibility_settings();   // 0x0000000143BCEC00
   inline ::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings* release_accessibility_settings();
   inline void set_allocated_accessibility_settings(::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings* accessibility_settings);
@@ -271,7 +271,7 @@ class GameClientClosed : public ::google::protobuf::Message {
   bool has_audio_settings() const;
   inline void clear_audio_settings();
   static const int kAudioSettingsFieldNumber = 7;
-  inline const ::Blizzard::Telemetry::Fenway::Client::AudioSettings& audio_settings() const;
+  const ::Blizzard::Telemetry::Fenway::Client::AudioSettings& audio_settings() const;
   ::Blizzard::Telemetry::Fenway::Client::AudioSettings* mutable_audio_settings();   // 0x0000000143BCEC90
   inline ::Blizzard::Telemetry::Fenway::Client::AudioSettings* release_audio_settings();
   inline void set_allocated_audio_settings(::Blizzard::Telemetry::Fenway::Client::AudioSettings* audio_settings);
@@ -280,7 +280,7 @@ class GameClientClosed : public ::google::protobuf::Message {
   bool has_automap_settings() const;
   inline void clear_automap_settings();
   static const int kAutomapSettingsFieldNumber = 8;
-  inline const ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings& automap_settings() const;
+  const ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings& automap_settings() const;
   ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings* mutable_automap_settings();   // 0x0000000143BCED20
   inline ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings* release_automap_settings();
   inline void set_allocated_automap_settings(::Blizzard::Telemetry::Fenway::Client::AutoMapSettings* automap_settings);
@@ -289,7 +289,7 @@ class GameClientClosed : public ::google::protobuf::Message {
   bool has_gameplay_settings() const;
   inline void clear_gameplay_settings();
   static const int kGameplaySettingsFieldNumber = 9;
-  inline const ::Blizzard::Telemetry::Fenway::Client::GameplaySettings& gameplay_settings() const;
+  const ::Blizzard::Telemetry::Fenway::Client::GameplaySettings& gameplay_settings() const;
   ::Blizzard::Telemetry::Fenway::Client::GameplaySettings* mutable_gameplay_settings();   // 0x0000000143BCEED0
   inline ::Blizzard::Telemetry::Fenway::Client::GameplaySettings* release_gameplay_settings();
   inline void set_allocated_gameplay_settings(::Blizzard::Telemetry::Fenway::Client::GameplaySettings* gameplay_settings);
@@ -298,7 +298,7 @@ class GameClientClosed : public ::google::protobuf::Message {
   bool has_global_game_creation_settings() const;
   inline void clear_global_game_creation_settings();
   static const int kGlobalGameCreationSettingsFieldNumber = 10;
-  inline const ::Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings& global_game_creation_settings() const;
+  const ::Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings& global_game_creation_settings() const;
   ::Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings* mutable_global_game_creation_settings();   // 0x0000000143BCEF60
   inline ::Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings* release_global_game_creation_settings();
   inline void set_allocated_global_game_creation_settings(::Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings* global_game_creation_settings);
@@ -307,7 +307,7 @@ class GameClientClosed : public ::google::protobuf::Message {
   bool has_graphics_settings() const;
   inline void clear_graphics_settings();
   static const int kGraphicsSettingsFieldNumber = 11;
-  inline const ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings& graphics_settings() const;
+  const ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings& graphics_settings() const;
   ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* mutable_graphics_settings();   // 0x0000000143BCF080
   inline ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* release_graphics_settings();
   inline void set_allocated_graphics_settings(::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* graphics_settings);
@@ -538,10 +538,12 @@ inline void GameClientClosed::clear_closing_context() {
   if (closing_context_ != NULL) closing_context_->::Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::Clear();
   clear_has_closing_context();
 }
+#ifndef IBLIS_KEPT_GameClientClosed_closing_context
 inline const ::Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext& GameClientClosed::closing_context() const {
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameClientClosed.closing_context)
   return closing_context_ != NULL ? *closing_context_ : *default_instance_->closing_context_;
 }
+#endif
 #ifndef IBLIS_KEPT_GameClientClosed_closing_context   // retail also has this accessor at 0x00000001406A36C0
 inline ::Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext* GameClientClosed::mutable_closing_context() {
   set_has_closing_context();
@@ -628,10 +630,12 @@ inline void GameClientClosed::clear_cpu_details() {
   if (cpu_details_ != NULL) cpu_details_->::Blizzard::Telemetry::Fenway::Client::CpuDetails::Clear();
   clear_has_cpu_details();
 }
+#ifndef IBLIS_KEPT_GameClientClosed_cpu_details
 inline const ::Blizzard::Telemetry::Fenway::Client::CpuDetails& GameClientClosed::cpu_details() const {
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameClientClosed.cpu_details)
   return cpu_details_ != NULL ? *cpu_details_ : *default_instance_->cpu_details_;
 }
+#endif
 #ifndef IBLIS_KEPT_GameClientClosed_cpu_details   // retail also has this accessor at 0x00000001406A3840
 inline ::Blizzard::Telemetry::Fenway::Client::CpuDetails* GameClientClosed::mutable_cpu_details() {
   set_has_cpu_details();
@@ -673,10 +677,12 @@ inline void GameClientClosed::clear_gpu_details() {
   if (gpu_details_ != NULL) gpu_details_->::Blizzard::Telemetry::Fenway::Client::GpuDetails::Clear();
   clear_has_gpu_details();
 }
+#ifndef IBLIS_KEPT_GameClientClosed_gpu_details
 inline const ::Blizzard::Telemetry::Fenway::Client::GpuDetails& GameClientClosed::gpu_details() const {
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameClientClosed.gpu_details)
   return gpu_details_ != NULL ? *gpu_details_ : *default_instance_->gpu_details_;
 }
+#endif
 #ifndef IBLIS_KEPT_GameClientClosed_gpu_details   // retail also has this accessor at 0x00000001406A38F0
 inline ::Blizzard::Telemetry::Fenway::Client::GpuDetails* GameClientClosed::mutable_gpu_details() {
   set_has_gpu_details();
@@ -750,9 +756,11 @@ inline void GameClientClosed::set_allocated_memory_details(::Blizzard::Telemetry
 }
 
 // optional .Blizzard.Telemetry.Fenway.Client.AccessibilitySettings accessibility_settings = 6;
+#ifndef IBLIS_KEPT_GameClientClosed_has_accessibility_settings
 inline bool GameClientClosed::has_accessibility_settings() const {
   return (_has_bits_[0] & 0x00000020u) != 0;
 }
+#endif
 inline void GameClientClosed::set_has_accessibility_settings() {
   _has_bits_[0] |= 0x00000020u;
 }
@@ -763,10 +771,12 @@ inline void GameClientClosed::clear_accessibility_settings() {
   if (accessibility_settings_ != NULL) accessibility_settings_->::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings::Clear();
   clear_has_accessibility_settings();
 }
+#ifndef IBLIS_KEPT_GameClientClosed_accessibility_settings
 inline const ::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings& GameClientClosed::accessibility_settings() const {
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameClientClosed.accessibility_settings)
   return accessibility_settings_ != NULL ? *accessibility_settings_ : *default_instance_->accessibility_settings_;
 }
+#endif
 #ifndef IBLIS_KEPT_GameClientClosed_accessibility_settings   // retail also has this accessor at 0x00000001406A3A40
 inline ::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings* GameClientClosed::mutable_accessibility_settings() {
   set_has_accessibility_settings();
@@ -808,10 +818,12 @@ inline void GameClientClosed::clear_audio_settings() {
   if (audio_settings_ != NULL) audio_settings_->::Blizzard::Telemetry::Fenway::Client::AudioSettings::Clear();
   clear_has_audio_settings();
 }
+#ifndef IBLIS_KEPT_GameClientClosed_audio_settings
 inline const ::Blizzard::Telemetry::Fenway::Client::AudioSettings& GameClientClosed::audio_settings() const {
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameClientClosed.audio_settings)
   return audio_settings_ != NULL ? *audio_settings_ : *default_instance_->audio_settings_;
 }
+#endif
 #ifndef IBLIS_KEPT_GameClientClosed_audio_settings   // retail also has this accessor at 0x00000001406A3AD0
 inline ::Blizzard::Telemetry::Fenway::Client::AudioSettings* GameClientClosed::mutable_audio_settings() {
   set_has_audio_settings();
@@ -853,10 +865,12 @@ inline void GameClientClosed::clear_automap_settings() {
   if (automap_settings_ != NULL) automap_settings_->::Blizzard::Telemetry::Fenway::Client::AutoMapSettings::Clear();
   clear_has_automap_settings();
 }
+#ifndef IBLIS_KEPT_GameClientClosed_automap_settings
 inline const ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings& GameClientClosed::automap_settings() const {
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameClientClosed.automap_settings)
   return automap_settings_ != NULL ? *automap_settings_ : *default_instance_->automap_settings_;
 }
+#endif
 #ifndef IBLIS_KEPT_GameClientClosed_automap_settings   // retail also has this accessor at 0x00000001406A3B40
 inline ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings* GameClientClosed::mutable_automap_settings() {
   set_has_automap_settings();
@@ -898,10 +912,12 @@ inline void GameClientClosed::clear_gameplay_settings() {
   if (gameplay_settings_ != NULL) gameplay_settings_->::Blizzard::Telemetry::Fenway::Client::GameplaySettings::Clear();
   clear_has_gameplay_settings();
 }
+#ifndef IBLIS_KEPT_GameClientClosed_gameplay_settings
 inline const ::Blizzard::Telemetry::Fenway::Client::GameplaySettings& GameClientClosed::gameplay_settings() const {
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameClientClosed.gameplay_settings)
   return gameplay_settings_ != NULL ? *gameplay_settings_ : *default_instance_->gameplay_settings_;
 }
+#endif
 #ifndef IBLIS_KEPT_GameClientClosed_gameplay_settings   // retail also has this accessor at 0x00000001406A3BE0
 inline ::Blizzard::Telemetry::Fenway::Client::GameplaySettings* GameClientClosed::mutable_gameplay_settings() {
   set_has_gameplay_settings();
@@ -943,10 +959,12 @@ inline void GameClientClosed::clear_global_game_creation_settings() {
   if (global_game_creation_settings_ != NULL) global_game_creation_settings_->::Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings::Clear();
   clear_has_global_game_creation_settings();
 }
+#ifndef IBLIS_KEPT_GameClientClosed_global_game_creation_settings
 inline const ::Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings& GameClientClosed::global_game_creation_settings() const {
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameClientClosed.global_game_creation_settings)
   return global_game_creation_settings_ != NULL ? *global_game_creation_settings_ : *default_instance_->global_game_creation_settings_;
 }
+#endif
 #ifndef IBLIS_KEPT_GameClientClosed_global_game_creation_settings   // retail also has this accessor at 0x00000001406A3C70
 inline ::Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings* GameClientClosed::mutable_global_game_creation_settings() {
   set_has_global_game_creation_settings();
@@ -988,10 +1006,12 @@ inline void GameClientClosed::clear_graphics_settings() {
   if (graphics_settings_ != NULL) graphics_settings_->::Blizzard::Telemetry::Fenway::Client::GraphicsSettings::Clear();
   clear_has_graphics_settings();
 }
+#ifndef IBLIS_KEPT_GameClientClosed_graphics_settings
 inline const ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings& GameClientClosed::graphics_settings() const {
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameClientClosed.graphics_settings)
   return graphics_settings_ != NULL ? *graphics_settings_ : *default_instance_->graphics_settings_;
 }
+#endif
 #ifndef IBLIS_KEPT_GameClientClosed_graphics_settings   // retail also has this accessor at 0x00000001406A3D20
 inline ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* GameClientClosed::mutable_graphics_settings() {
   set_has_graphics_settings();

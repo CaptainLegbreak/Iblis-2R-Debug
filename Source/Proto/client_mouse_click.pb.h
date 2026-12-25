@@ -167,7 +167,7 @@ class MouseClick : public ::google::protobuf::Message {
   inline void clear_mouse_button();
   static const int kMouseButtonFieldNumber = 4;
   inline ::Blizzard::Telemetry::Fenway::Client::MouseClick_MouseButton mouse_button() const;
-  inline void set_mouse_button(::Blizzard::Telemetry::Fenway::Client::MouseClick_MouseButton value);
+  void set_mouse_button(::Blizzard::Telemetry::Fenway::Client::MouseClick_MouseButton value);
 
   // optional int32 screen_width = 5;
   inline bool has_screen_width() const;
@@ -331,6 +331,7 @@ inline ::Blizzard::Telemetry::Fenway::Client::MouseClick_MouseButton MouseClick:
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.MouseClick.mouse_button)
   return static_cast< ::Blizzard::Telemetry::Fenway::Client::MouseClick_MouseButton >(mouse_button_);
 }
+#ifndef IBLIS_KEPT_MouseClick_set_mouse_button
 inline void MouseClick::set_mouse_button(::Blizzard::Telemetry::Fenway::Client::MouseClick_MouseButton value) {
 #line 338 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\protobuf\\D2Proto\\client_mouse_click.pb.h"
   assert(::Blizzard::Telemetry::Fenway::Client::MouseClick_MouseButton_IsValid(value));
@@ -338,6 +339,7 @@ inline void MouseClick::set_mouse_button(::Blizzard::Telemetry::Fenway::Client::
   mouse_button_ = value;
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.MouseClick.mouse_button)
 }
+#endif
 
 // optional int32 screen_width = 5;
 inline bool MouseClick::has_screen_width() const {
