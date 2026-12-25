@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D81790",
+ "target": "SUNITINACTIVE_RestoreInactiveMonsters",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D81790"
+ ],
+ "imports": {},
+ "source_sha256": "f0b2ab2a0fae4e29d9df0fdc8c9623b2505401ece7a39cbb3fed9ed16ee48a7f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 18:46:08",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 18:48:49"
+}

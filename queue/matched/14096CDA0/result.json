@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014096CDA0",
+ "target": "DATATBLS_LoadItemTypesTxt",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014096CDA0"
+ ],
+ "imports": {},
+ "source_sha256": "323c9038425a51fc74600e917ea7629fd35523d03cfb9fa720ad63887a668f28",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 10:45:20",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 18:48:49"
+}

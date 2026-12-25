@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C1EED0",
+ "target": "SUNITDMG_ExecuteEvents",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C1EED0"
+ ],
+ "imports": {},
+ "source_sha256": "1721e5c0f96e920db1e9892dcc4a2d0d2bf9f4541e59fdbe62a3cab45f4ae478",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 18:46:19",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 18:48:49"
+}

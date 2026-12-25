@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014394E7E0",
+ "target": "uiAdd",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140591140",
+  "0x0000000140591740",
+  "0x0000000140591B60",
+  "0x00000001405941E0",
+  "0x00000001408859B0",
+  "0x00000001431F1850",
+  "0x000000014385E960",
+  "0x000000014394E7E0",
+  "0x0000000143A42950",
+  "0x0000000143A42970"
+ ],
+ "imports": {},
+ "source_sha256": "6679383df1a2f9f2eaf6f05393d2f60ffe99a1605bb051bc6a8e75a93c2df9b3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 18:40:26",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 18:48:49"
+}

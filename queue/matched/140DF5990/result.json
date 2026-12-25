@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140DF5990",
+ "target": "SUNITNPC_HireMercenary",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DF5990",
+  "0x0000000140DFF960",
+  "0x0000000140DFFAA0",
+  "0x0000000140DFFE20",
+  "0x0000000140E000A0"
+ ],
+ "imports": {},
+ "source_sha256": "eab48c438d920c0db9068122b3569cc9f8bc8d7520e3af1b70fa923564e001de",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 18:45:59",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 18:48:49"
+}

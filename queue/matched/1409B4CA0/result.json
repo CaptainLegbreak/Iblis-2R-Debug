@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409B4CA0",
+ "target": "DATATBLS_LoadLvlMazeTxt",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409B4CA0"
+ ],
+ "imports": {},
+ "source_sha256": "97aeab0bcaf0caea0459e101b61b9e6fe8a0eb3e09637290e1bdf69c332707f4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 10:45:27",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 18:48:49"
+}
