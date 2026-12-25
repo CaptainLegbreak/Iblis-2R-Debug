@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EA5770",
+ "target": "ACT2Q1_Callback13_PlayerStartedGame",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EA5770"
+ ],
+ "imports": {},
+ "source_sha256": "1dc6667373b845ff25adafab2bbff1a3e6717c1c6fb9b15e735ed70aaf19ca0d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 15:13:14",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

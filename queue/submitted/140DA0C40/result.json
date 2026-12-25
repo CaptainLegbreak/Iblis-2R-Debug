@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DA0C40",
+ "target": "QUESTS_GetFreePosition",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DA0C40"
+ ],
+ "imports": {},
+ "source_sha256": "510fc55f8b416a415467e9f2b5eabdb52c764cae4a4b3e46c91be642d83be3a2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:13:08",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

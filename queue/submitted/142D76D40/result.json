@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142D76D40",
+ "target": "Tick_142D76D40",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142D76D40"
+ ],
+ "imports": {},
+ "source_sha256": "bbf30f95fd130e4b918a3d824049f62322ca72c1feabf1517aa7e2bd68b8d70d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:13:43",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

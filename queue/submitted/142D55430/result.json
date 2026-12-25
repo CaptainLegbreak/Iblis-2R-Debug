@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142D55430",
+ "target": "Render_142D55430",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142D55430",
+  "0x0000000142D69F70"
+ ],
+ "imports": {},
+ "source_sha256": "37186827c84725d6841d777d3b94cc318b2fd8df90e26340e38ed7147dfcc794",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:13:42",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
