@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C1E780",
+ "target": "Drain",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C1E780",
+  "0x0000000140C2EC90"
+ ],
+ "imports": {},
+ "source_sha256": "2426caeeadf9d0e093d16294ec01de8e307bc5ff57f3f2f2e87f23db29ace6ab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:08:07",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}
