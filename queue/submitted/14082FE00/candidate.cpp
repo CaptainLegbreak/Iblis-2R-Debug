@@ -2,7 +2,7 @@
 // disassembly.
 #include "D2Assert.h"
 
-bool sub_00000001403F6670();   // 0x00000001403F6670
+struct OnlineServices { static bool IsFullySignedIn(); };   // 0x00000001403F6670
 void sub_0000000140829380(const char* szName);   // 0x0000000140829380
 
 // 0x000000014082FE00
