@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C6D800",
+ "target": "ITEMMODE_DetachItemAndUpdate",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C6D800"
+ ],
+ "imports": {},
+ "source_sha256": "15ccda3fc531a9aaf77e509f8e63b3fa949ad2db45697217bf72908d47cc73f2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 22:11:35",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
