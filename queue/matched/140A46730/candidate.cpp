@@ -14,9 +14,9 @@ struct D2ItemTypesTxt
 };
 
 D2ItemTypesTxt* DATATBLS_GetItemTypesTxtRecord(unsigned char, int);   // 0x0000000140680160
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int ITEMS_GetPrimaryType(void*);   // 0x0000000140A42620
+int ITEMSGetType(void*);   // 0x0000000140A42620
 
 // 0x0000000140A46730
 int sub_0000000140A46730(UNIT* hItem)
@@ -25,8 +25,8 @@ int sub_0000000140A46730(UNIT* hItem)
     D2_ASSERT(hItem && UnitGetType(hItem) == UNIT_ITEM);
     if (!hItem || UnitGetType(hItem) != 4)
         return 0;
-    int nLocal1 = ITEMS_GetPrimaryType(hItem);
-    unsigned char nLocal2 = UNITS_GetDataSet((UNIT const*)hItem);
+    int nLocal1 = ITEMSGetType(hItem);
+    unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hItem);
     D2ItemTypesTxt* pLocal3 = DATATBLS_GetItemTypesTxtRecord(nLocal2, nLocal1);
     if (!pLocal3)
         return 0;

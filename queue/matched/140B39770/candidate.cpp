@@ -33,7 +33,7 @@ struct Object_140B39770
 
 void sub_00000001409A7A00();   // 0x00000001409A7A00
 void sub_00000001409AC000();   // 0x00000001409AC000
-int UNITS_GetUnitClassId(Object_1409F3E10*, void*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(Object_1409F3E10*, void*, int);   // 0x00000001409F3E10
 // iblis: differs the function keeps 3 parameters
 
 // 0x0000000140B39770
@@ -49,7 +49,7 @@ void* sub_0000000140B39770(Object_140B39770* pArg1, void* pArg2)
         exit(-1);
     }
     Object_140B39770_1* pLocal2 = pLocal1->p80;
-    unsigned char nLocal3 = UNITS_GetUnitClassId((Object_1409F3E10*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgWarp.cpp", 535);
+    unsigned char nLocal3 = UnitGetClassEx((Object_1409F3E10*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgWarp.cpp", 535);
     while (pLocal2)
     {
         if (pLocal2->p20->n2C == nLocal3)

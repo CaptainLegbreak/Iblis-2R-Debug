@@ -20,7 +20,7 @@ struct UNIT
 };
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 
 // 0x0000000140AF2860
 void MISSILE_SetHomeType(UNIT* hMissile, UNIT* pArg2)
@@ -38,7 +38,7 @@ void MISSILE_SetHomeType(UNIT* hMissile, UNIT* pArg2)
     if (pArg2)
     {
         ptMissileData->n28 = UnitGetType(pArg2);
-        ptMissileData->n2C = UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0x6CA);
+        ptMissileData->n2C = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0x6CA);
         return;
     }
     ptMissileData->n28 = 0;

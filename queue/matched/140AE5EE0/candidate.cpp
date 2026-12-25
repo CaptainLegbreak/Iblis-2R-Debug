@@ -7,7 +7,7 @@ struct UNIT;
 void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x000000014090BA80
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(void*, void*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(void*, void*, int);   // 0x00000001409F3E10
 // iblis: differs the function keeps 3 parameters
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
 
@@ -24,7 +24,7 @@ void* sub_0000000140AE5EE0(ROOM* hRoom, int nArg2, int nArg3)
         UNIT* pLocal4 = (UNIT*)sub_000000014090E170(pLocal1[nLocal3]);
         while (pLocal4)
         {
-            if (UnitGetType(pLocal4) == nArg2 && UNITS_GetUnitClassId(pLocal4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitFinds.cpp", 59) == nArg3)
+            if (UnitGetType(pLocal4) == nArg2 && UnitGetClassEx(pLocal4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitFinds.cpp", 59) == nArg3)
                 return pLocal4;
             pLocal4 = sub_00000001409F4150(pLocal4);
         }

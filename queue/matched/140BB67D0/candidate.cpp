@@ -7,13 +7,13 @@ struct UNIT;
 struct D2ClientStrc;
 
 int sub_0000000143A6B4B0(const char* szString);   // 0x0000000143A6B4B0
-D2ClientStrc* SUNIT_GetClientFromPlayer(UNIT* pPlayer);   // 0x0000000140C99910
+D2ClientStrc* UnitGetClient(UNIT* pPlayer);   // 0x0000000140C99910
 void sub_0000000140BE2A30(D2ClientStrc* pClient, unsigned char nAction, int nId);   // 0x0000000140BE2A30
 
 // 0x0000000140BB67D0
 int PLRMSGCHEATS_CheatChronicleRemoveRune(D2GameStrc* pGame, UNIT* pPlayer, const char* szArgs)
 {
     const int nId = sub_0000000143A6B4B0(szArgs);
-    sub_0000000140BE2A30(SUNIT_GetClientFromPlayer(pPlayer), 0, nId);
+    sub_0000000140BE2A30(UnitGetClient(pPlayer), 0, nId);
     return 1;
 }

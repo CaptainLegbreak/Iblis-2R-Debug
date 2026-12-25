@@ -14,9 +14,9 @@ struct D2SkillsTxt
 };
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(void*, void*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(void*, void*, int);   // 0x00000001409F3E10
 // iblis: differs the function keeps 3 parameters
 
 // 0x0000000140BEEEF0
@@ -26,10 +26,10 @@ int sub_0000000140BEEEF0(UNIT* hUnit, int nArg2)
     D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_PLAYER);
     if (!hUnit || UnitGetType(hUnit))
         return 0;
-    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UNITS_GetDataSet((UNIT const*)hUnit), nArg2);
+    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)hUnit), nArg2);
     if (!pLocal1)
         return 0;
-    if (pLocal1->c2C != UNITS_GetUnitClassId(hUnit, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 0x7B2))
+    if (pLocal1->c2C != UnitGetClassEx(hUnit, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 0x7B2))
         return 0;
     return 1;
 }

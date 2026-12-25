@@ -7,7 +7,7 @@ struct UNIT;
 struct D2InventoryStrc;
 
 int UnitGetType(UNIT* pUnit);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
 int UNITS_GetAnimOrSeqMode(UNIT* pUnit);   // 0x00000001409F8F20
 void D2COMMON_11013_ConvertMode(UNIT* pUnit, int* pType, int* pClass, int* pMode, const char* szFile, int nLine);   // 0x00000001409D7940
 void D2Common_10884_COMPOSIT_unk(UNIT* pUnit, int nClass, int nMode, int nType, D2InventoryStrc* pInventory, char* szPath, int* pWeaponClassCode, void* pArg8, int nArg9, int nArg10, bool bArg11);   // 0x0000000140AED840
@@ -19,7 +19,7 @@ void D2Common_10885_COMPOSIT_unk(UNIT* hUnit, char* szPath, int* pWeaponClassCod
     D2_ASSERT(hUnit);
 
     int nType = UnitGetType(hUnit);
-    int nClass = UNITS_GetUnitClassId(hUnit, __FILE__, __LINE__);
+    int nClass = UnitGetClassEx(hUnit, __FILE__, __LINE__);
     int nMode = UNITS_GetAnimOrSeqMode(hUnit);
 
     D2COMMON_11013_ConvertMode(hUnit, &nType, &nClass, &nMode, __FILE__, __LINE__);

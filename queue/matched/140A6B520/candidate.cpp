@@ -8,7 +8,7 @@ enum
 struct UNIT;
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int sub_0000000140A6B450(void*, void*);   // 0x0000000140A6B450
+int INVENTORYHasItemTest(void*, void*);   // 0x0000000140A6B450
 int sub_0000000140A73FE0(void*, void*, int);   // 0x0000000140A73FE0
 
 // 0x0000000140A6B520
@@ -24,7 +24,7 @@ void* sub_0000000140A6B520(void* hInventory, UNIT* hItem)
     D2_ASSERT(UnitGetType(hItem) == UNIT_ITEM);
     if (!hItem || UnitGetType(hItem) != 4)
         return nullptr;
-    if (!sub_0000000140A6B450(hInventory, hItem))
+    if (!INVENTORYHasItemTest(hInventory, hItem))
         return nullptr;
     sub_0000000140A73FE0(hItem, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 654);
     return hItem;

@@ -24,7 +24,7 @@ void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
 void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
 void sub_00000001409D1D40(void*, int, int);   // 0x00000001409D1D40
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void SKILLS_RemoveStateAndRefreshPassives(unsigned char, UNIT*, int, D2StatListStrc*);   // 0x0000000140BF1460
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 int sub_0000000143A6B4B0(char const*);   // 0x0000000143A6B4B0
@@ -37,7 +37,7 @@ int sub_0000000140BB4520(Game* pArg1, D2UnitStrc* pArg2, void* pArg3)
     D2StatListStrc* pLocal3 = STATLIST_GetStatListFromUnitAndState(pArg2, 164);
     if (!pLocal3)
     {
-        int nLocal4 = UNITS_GetUnitId((UNIT*)pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x1287);
+        int nLocal4 = UnitGetIdEx((UNIT*)pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x1287);
         int nLocal5 = UnitGetType((UNIT*)pArg2);
         pLocal3 = (D2StatListStrc*)sub_0000000140914660(2, nLocal2, nLocal5, nLocal4);
         sub_0000000140915950((Object_140915950*)pLocal3, (void*)SKILLS_RemoveStateAndRefreshPassives);

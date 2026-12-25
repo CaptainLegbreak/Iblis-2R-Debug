@@ -17,9 +17,9 @@ struct D2ItemsTxt
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int StatsGetCurrentMaxDurability(UNIT*);   // 0x0000000140916170
 D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 
 // 0x0000000140A47440
 int sub_0000000140A47440(UNIT* hItem)
@@ -28,8 +28,8 @@ int sub_0000000140A47440(UNIT* hItem)
     D2_ASSERT(hItem && UnitGetType(hItem) == UNIT_ITEM);
     if (!hItem || UnitGetType(hItem) != 4)
         return 0;
-    int nLocal1 = UNITS_GetUnitClassId(hItem, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0xFB2);
-    unsigned char nLocal2 = UNITS_GetDataSet((UNIT const*)hItem);
+    int nLocal1 = UnitGetClassEx(hItem, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0xFB2);
+    unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hItem);
     D2ItemsTxt* ptItemStats = DATATBLS_GetItemsTxtRecord(nLocal2, nLocal1);
 #line 4019 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     D2_ASSERT(ptItemStats);

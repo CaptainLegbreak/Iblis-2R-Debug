@@ -5,14 +5,14 @@ struct D2GameStrc;
 struct UNIT;
 struct D2ClientStrc;
 
-D2ClientStrc* SUNIT_GetClientFromPlayer(UNIT* pPlayer);   // 0x0000000140C99910
+D2ClientStrc* UnitGetClient(UNIT* pPlayer);   // 0x0000000140C99910
 int sub_0000000143A6B4B0(const char* szString);   // 0x0000000143A6B4B0
 void D2GAME_PACKETS_SendPacket0x61(D2ClientStrc* pClient, unsigned char nValue);   // 0x0000000140C79D20
 
 // 0x0000000140BB1950
 int PLRMSGCHEATS_CheatLevel(D2GameStrc* pGame, UNIT* pPlayer, const char* szArgs)
 {
-    D2ClientStrc* pClient = SUNIT_GetClientFromPlayer(pPlayer);
+    D2ClientStrc* pClient = UnitGetClient(pPlayer);
     D2GAME_PACKETS_SendPacket0x61(pClient, sub_0000000143A6B4B0(szArgs));
     return 1;
 }

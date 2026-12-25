@@ -5,12 +5,12 @@ struct D2GameStrc;
 struct UNIT;
 struct D2ClientStrc;
 
-D2ClientStrc* SUNIT_GetClientFromPlayer(UNIT* pPlayer);   // 0x0000000140C99910
+D2ClientStrc* UnitGetClient(UNIT* pPlayer);   // 0x0000000140C99910
 void sub_0000000140BE2A80(D2ClientStrc* pClient);   // 0x0000000140BE2A80
 
 // 0x0000000140BB6740
 int PLRMSGCHEATS_CheatChronicleRemoveUnique(D2GameStrc* pGame, UNIT* pPlayer, const char* szArgs)
 {
-    sub_0000000140BE2A80(SUNIT_GetClientFromPlayer(pPlayer));
+    sub_0000000140BE2A80(UnitGetClient(pPlayer));
     return 1;
 }

@@ -10,8 +10,8 @@ struct D2SkillsTxt
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int sub_00000001404D4850(unsigned char);   // 0x00000001404D4850
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 
 // 0x0000000140BEF420
@@ -19,8 +19,8 @@ int sub_0000000140BEF420(UNIT* pArg1, int nArg2, int nArg3)
 {
     if (UnitGetType(pArg1))
         return 1;
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
-    if (nArg3 < 0 || nArg3 >= sub_00000001404D4850(nLocal1))
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
+    if (nArg3 < 0 || nArg3 >= DataTablesGetNumSkills(nLocal1))
         return 0;
     D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg3);
     if (!pLocal2)

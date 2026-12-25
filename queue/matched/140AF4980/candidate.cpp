@@ -20,7 +20,7 @@ struct UNIT
 };
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-bool sub_0000000140AF4810(Object_140AF4810*);   // 0x0000000140AF4810
+bool MissileLinkIsValid(Object_140AF4810*);   // 0x0000000140AF4810
 
 // 0x0000000140AF4980
 void* sub_0000000140AF4980(UNIT* hMissile)
@@ -35,7 +35,7 @@ void* sub_0000000140AF4980(UNIT* hMissile)
     D2_ASSERT(ptMissileData);
     if (!ptMissileData)
         return nullptr;
-    if (!sub_0000000140AF4810((Object_140AF4810*)(&ptMissileData->n50)))
+    if (!MissileLinkIsValid((Object_140AF4810*)(&ptMissileData->n50)))
         return nullptr;
     return &ptMissileData->n50;
 }

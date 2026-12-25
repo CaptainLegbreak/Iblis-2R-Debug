@@ -16,7 +16,7 @@ struct D2ClientStrc
     D2ClientStrc* pNext;                    // 0x628
 };
 
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2InventoryStrc* UnitGetInventoryEx(UNIT*, char const*, int);   // 0x00000001409F4B40
 void* sub_0000000140A70A30(Object_140A70A30*);   // 0x0000000140A70A30
 void* sub_0000000140A72870(void*);   // 0x0000000140A72870
@@ -50,7 +50,7 @@ void sub_0000000140B9B0F0(Object_140B9B0F0* pArg1, D2ClientStrc* pArg2)
                     {
                         int nLocal6 = sub_0000000140A728E0(pLocal5);
                         if (nLocal6 != -1)
-                            sub_0000000140C7AC20(pArg2, UNITS_GetUnitId(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp", 1013), nLocal6, 1);
+                            sub_0000000140C7AC20(pArg2, UnitGetIdEx(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp", 1013), nLocal6, 1);
                         pLocal5 = sub_0000000140A72870(pLocal5);
                     }
                 }

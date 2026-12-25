@@ -23,8 +23,8 @@ void sub_00000001405F1200(void*, int, int, int);   // 0x00000001405F1200
 bool sub_00000001409E8A50(void*);   // 0x00000001409E8A50
 void sub_00000001409E8B60(Object_1409E8B60*, unsigned char);   // 0x00000001409E8B60
 void sub_00000001409E9CF0(void*, int);   // 0x00000001409E9CF0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int sub_00000001409F4340(void*);   // 0x00000001409F4340
 // iblis: differs the result is used here
@@ -34,7 +34,7 @@ void sub_00000001409F5610(void*, int);   // 0x00000001409F5610
 // 0x0000000140AF9F30
 void sub_0000000140AF9F30(UNIT* pArg1, int nArg2)
 {
-    Record_1400C5F30* pLocal1 = sub_00000001403A81B0(UNITS_GetDataSet((UNIT const*)pArg1), UNITS_GetUnitClassId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0xF5F));
+    Record_1400C5F30* pLocal1 = sub_00000001403A81B0(UnitGetGameVersion((UNIT const*)pArg1), UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0xF5F));
     if (!pLocal1)
         return;
     UNIT* pLocal2 = nullptr;

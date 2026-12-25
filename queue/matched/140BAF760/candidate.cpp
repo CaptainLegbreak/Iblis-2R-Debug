@@ -7,7 +7,7 @@ struct D2GameStrc;
 struct UNIT;
 struct D2ClientStrc;
 
-D2ClientStrc* SUNIT_GetClientFromPlayer(UNIT* pPlayer);   // 0x0000000140C99910
+D2ClientStrc* UnitGetClient(UNIT* pPlayer);   // 0x0000000140C99910
 void sub_0000000140C82E50(D2ClientStrc* pClient, int nClass);   // 0x0000000140C82E50
 
 // 0x0000000140BAF760
@@ -44,7 +44,7 @@ int PLRMSGCHEATS_CheatPlayerspawn(D2GameStrc* pGame, UNIT* pPlayer, const char* 
         return 0;
     }
 
-    D2ClientStrc* pClient = SUNIT_GetClientFromPlayer(pPlayer);
+    D2ClientStrc* pClient = UnitGetClient(pPlayer);
     sub_0000000140C82E50(pClient, nClass);
     return 1;
 }

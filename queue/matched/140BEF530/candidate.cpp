@@ -18,7 +18,7 @@ struct D2SkillsTxt
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-unsigned int UNITS_GetUnitMode(UNIT const*);   // 0x00000001409F3EF0
+unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 int sub_00000001409F46F0(void*);   // 0x00000001409F46F0
 // iblis: differs the result is used here
 void sub_00000001409F7A00(UNIT*, void*);   // 0x00000001409F7A00
@@ -43,7 +43,7 @@ bool sub_0000000140BEF530(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
         sub_00000001409F7A00(pArg2, nullptr);
         return true;
     }
-    if (UnitGetType(pLocal1) == 1 && UNITS_GetUnitMode((UNIT const*)pLocal1) == 12)
+    if (UnitGetType(pLocal1) == 1 && UnitGetMode((UNIT const*)pLocal1) == 12)
     {
         if (pLocal2->an24[3] & gdwBitMasks[0])
             return true;

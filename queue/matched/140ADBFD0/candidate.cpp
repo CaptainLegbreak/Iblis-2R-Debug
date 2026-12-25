@@ -1,7 +1,7 @@
 struct UNIT;
 
 int UnitGetType(UNIT* pUnit); // 0x00000001409F3CD0
-unsigned int UNITS_GetUnitMode(const UNIT* pUnit); // 0x00000001409F3EF0
+unsigned int UnitGetMode(const UNIT* pUnit); // 0x00000001409F3EF0
 
 enum
 {
@@ -16,7 +16,7 @@ int MONSTERS_IsDead(UNIT* pUnit)
     if (UnitGetType(pUnit) != UNIT_MONSTER)
         return 0;
 
-    switch (UNITS_GetUnitMode(pUnit))
+    switch (UnitGetMode(pUnit))
     {
     case MONMODE_DEATH:
     case MONMODE_DEAD:

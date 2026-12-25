@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014182BE30",
+ "target": "Object_14182BE30::sub_000000014182BE30",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141826550",
+  "0x000000014182B150",
+  "0x000000014182BE30"
+ ],
+ "imports": {},
+ "source_sha256": "443ed89c85e6d1639bcbd659525d116f486387e2e86e41ed33e08b8358648922",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 23:25:02",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 07:33:45"
+}

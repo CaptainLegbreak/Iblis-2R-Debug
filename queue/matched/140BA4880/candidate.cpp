@@ -31,7 +31,7 @@ struct D2ClientStrc
 void sub_000000014037ECD0(void*, void*);   // 0x000000014037ECD0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* sub_0000000140BA0D30(void*);   // 0x0000000140BA0D30
 void* sub_0000000140BA0DC0(void*);   // 0x0000000140BA0DC0
 void* sub_0000000140BA0DE0(void*);   // 0x0000000140BA0DE0
@@ -54,7 +54,7 @@ void sub_0000000140BA4880(void* pArg1, void* pArg2, UNIT* pArg3, void* pArg4)
     Object_140BA4880* pLocal8 = pLocal7;
     sub_000000014037ECD0(&pLocal8->n28, &pLocal6->n2C);
     pLocal8->n00 = StatsGetCurrentStat(pArg3, 12, 0);
-    pLocal8->n01 = UNITS_GetUnitClassId(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp", 0xCF9);
+    pLocal8->n01 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp", 0xCF9);
     pLocal8->p08 = pLocal6->p10;
     pLocal8->n04 = pLocal6->n0E;
     pLocal8->p10 = pLocal6->p18;

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140681A30",
+ "target": "Vector::_Orphan_range",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140681A30"
+ ],
+ "imports": {},
+ "source_sha256": "876ca6d7e0245c3ce9c5c0e5162486f63d684c96c96151eb8c75c3a2cbf35615",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 23:30:57",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 07:33:45"
+}

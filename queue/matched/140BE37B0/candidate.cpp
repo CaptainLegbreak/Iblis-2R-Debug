@@ -26,7 +26,7 @@ struct Object_140BE37B0
 int sub_000000014065C780(void*);   // 0x000000014065C780
 void* sub_00000001408A7800(void*);   // 0x00000001408A7800
 void* sub_00000001408A7A40(void*, void*);   // 0x00000001408A7A40
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
 int sub_0000000140A40920(UNIT*);   // 0x0000000140A40920
 unsigned short sub_0000000140A447C0(UNIT*);   // 0x0000000140A447C0
@@ -48,7 +48,7 @@ void sub_0000000140BE37B0(UNIT* pArg1, Object_140BE37B0* pArg2)
     {
         pArg2->n0C = 2;
         pArg2->n0A = pLocal5->n46;
-        pArg2->n06 = UNITS_GetUnitId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 436);
+        pArg2->n06 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 436);
         pArg2->n11 = 0;
         return;
     }
@@ -63,6 +63,6 @@ void sub_0000000140BE37B0(UNIT* pArg1, Object_140BE37B0* pArg2)
         D2_ASSERT(false);
     }
     pArg2->n0A = sub_0000000140A40920(pArg1);
-    pArg2->n06 = UNITS_GetUnitId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 456);
+    pArg2->n06 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 456);
     pArg2->n11 = sub_0000000140A447C0(pArg1);
 }

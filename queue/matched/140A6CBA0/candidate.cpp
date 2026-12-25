@@ -14,7 +14,7 @@ struct Object_140A6CBA0
     int n38;                                // 0x38
 };
 
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int ITEMSIsA(UNIT*, int);   // 0x0000000140A411A0
 void* sub_0000000140A6C8B0(void*, int);   // 0x0000000140A6C8B0
 
@@ -38,9 +38,9 @@ void* sub_0000000140A6CBA0(Object_140A6CBA0* hInventory)
     UNIT* pLocal2 = (UNIT*)sub_0000000140A6C8B0(hInventory, 4);
     if (pLocal2 && !ITEMSIsA(pLocal2, 45))
         pLocal2 = nullptr;
-    if (pLocal1 && UNITS_GetUnitId(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 0x905) == pInventory->n38)
+    if (pLocal1 && UnitGetIdEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 0x905) == pInventory->n38)
         return pLocal2;
-    if (pLocal2 && UNITS_GetUnitId(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 0x909) == pInventory->n38)
+    if (pLocal2 && UnitGetIdEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 0x909) == pInventory->n38)
         return pLocal1;
     return nullptr;
 }

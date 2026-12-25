@@ -30,7 +30,7 @@ struct D2ClientStrc
     void* p18;                              // 0x18
 };
 
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void* sub_00000001409FD7D0(void*);   // 0x00000001409FD7D0
 bool sub_00000001409FD8C0(void*, unsigned char, int, unsigned short, int);   // 0x00000001409FD8C0
 void* sub_0000000140A44C70(void*);   // 0x0000000140A44C70
@@ -65,6 +65,6 @@ void sub_0000000140BE3920(Object_140BE3920* pArg1, UNIT* pArg2, UNIT* pArg3)
     D2_ASSERT(chronData);
     if (chronData && !sub_0000000140B2F010(chronData, tLocal3.n0C, tLocal3.n0A))
         sub_00000001409FD8C0(pArg2, tLocal3.n0C, tLocal3.n0A, tLocal3.n11, tLocal3.n0D);
-    tLocal3.n02 = UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 505);
+    tLocal3.n02 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 505);
     sub_0000000140C7AEB0(UnitGetClient(pArg2), &tLocal3);
 }

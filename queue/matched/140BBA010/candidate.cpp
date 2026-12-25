@@ -14,16 +14,16 @@ struct D2ItemsTxt
 };
 
 D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 bool sub_0000000140BB9F90(void*, void*);   // 0x0000000140BB9F90
 void sub_0000000141969E50(void*, ...);   // 0x0000000141969E50
 
 // 0x0000000140BBA010
 void sub_0000000140BBA010(UNIT* pArg1)
 {
-    int nLocal1 = UNITS_GetUnitClassId(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x671);
-    unsigned char nLocal2 = UNITS_GetDataSet((UNIT const*)pArg1);
+    int nLocal1 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x671);
+    unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     D2ItemsTxt* pLocal3 = DATATBLS_GetItemsTxtRecord(nLocal2, nLocal1);
     if (pLocal3->ac00[0] && !sub_0000000140BB9F90(pLocal3->ac00, (void*)".dc6"))
         sub_0000000141969E50((void*)"Couldn't find file %s!\n", pLocal3->ac00);

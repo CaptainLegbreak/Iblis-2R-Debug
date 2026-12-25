@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142DA0C00",
+ "target": "StartStopInstances",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142DA0C00"
+ ],
+ "imports": {},
+ "source_sha256": "bb31acb0c05c830aa4f14e930433728c3c3f29eb547e259d1e6f14f6ae0714dd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 23:26:05",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 07:33:45"
+}

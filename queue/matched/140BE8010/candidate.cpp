@@ -11,7 +11,7 @@ struct UNIT;
 
 int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
 int sub_00000001409E9F30(Object_1409E9F30*);   // 0x00000001409E9F30
-unsigned int UNITS_GetUnitMode(UNIT const*);   // 0x00000001409F3EF0
+unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int sub_0000000140BE7FC0(void*, void*);   // 0x0000000140BE7FC0
 
@@ -26,7 +26,7 @@ int sub_0000000140BE8010(void* pArg1, UNIT* hPlayer, int nArg3, unsigned char nA
     case 17:
         return 0;
     case 4:
-        if (UNITS_GetUnitMode((UNIT const*)hPlayer) == 19 && !sub_00000001409E9F30((Object_1409E9F30*)sub_00000001409F41F0(hPlayer)))
+        if (UnitGetMode((UNIT const*)hPlayer) == 19 && !sub_00000001409E9F30((Object_1409E9F30*)sub_00000001409F41F0(hPlayer)))
             return 0;
     case 9:
     case 19:
@@ -39,7 +39,7 @@ int sub_0000000140BE8010(void* pArg1, UNIT* hPlayer, int nArg3, unsigned char nA
             return 0;
             break;
         }
-        if (UNITS_GetUnitMode((UNIT const*)hPlayer) == 19)
+        if (UnitGetMode((UNIT const*)hPlayer) == 19)
         {
             return 1;
             break;
@@ -53,7 +53,7 @@ int sub_0000000140BE8010(void* pArg1, UNIT* hPlayer, int nArg3, unsigned char nA
     }
     if (nArg4)
         return 0;
-    else if (UNITS_GetUnitMode((UNIT const*)hPlayer) == 19)
+    else if (UnitGetMode((UNIT const*)hPlayer) == 19)
         return 1;
     else if (sub_0000000140BE7FC0(pArg1, hPlayer) <= 1)
         return 0;

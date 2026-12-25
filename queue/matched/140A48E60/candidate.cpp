@@ -10,9 +10,9 @@ struct D2ItemsTxt
 };
 
 D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int ITEMSIsA(UNIT*, int);   // 0x0000000140A411A0
 int sub_0000000140A44FB0(void*);   // 0x0000000140A44FB0
 
@@ -25,11 +25,11 @@ int sub_0000000140A48E60(UNIT* hUnit, UNIT* hItem, unsigned char nArg3)
     D2_ASSERT(hUnit);
     if (hUnit && !UnitGetType(hUnit))
     {
-        int nLocal1 = UNITS_GetUnitClassId(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x13F0);
+        int nLocal1 = UnitGetClassEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x13F0);
         if (nLocal1 == 4)
         {
-            int nLocal2 = UNITS_GetUnitClassId(hItem, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x13F5);
-            unsigned char nLocal3 = UNITS_GetDataSet((UNIT const*)hItem);
+            int nLocal2 = UnitGetClassEx(hItem, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x13F5);
+            unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)hItem);
             D2ItemsTxt* ptItemStats = DATATBLS_GetItemsTxtRecord(nLocal3, nLocal2);
 #line 5110 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
             D2_ASSERT(ptItemStats);

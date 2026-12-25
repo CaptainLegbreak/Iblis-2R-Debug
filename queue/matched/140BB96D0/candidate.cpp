@@ -22,10 +22,10 @@ struct Object_14057F5D0
     char _unk0x6C[0x34];
 };
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-D2ClientStrc* SUNIT_GetClientFromPlayer(UNIT*);   // 0x0000000140C99910
+D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 void sub_0000000140DDC8E0(void*, void*, void*, int);   // 0x0000000140DDC8E0
 
@@ -34,8 +34,8 @@ int sub_0000000140BB96D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, i
 {
     Object_14057F5D0 tLocal1;
     sub_000000014057F5D0(&tLocal1);
-    int nLocal2 = UNITS_GetXPosition(pArg2);
-    int nLocal3 = UNITS_GetYPosition(pArg2);
+    int nLocal2 = UnitGetGameX(pArg2);
+    int nLocal3 = UnitGetGameY(pArg2);
     if (nLocal2 == 0 || nLocal3 == 0)
         return 0;
     memset(&tLocal1, 0, 152);
@@ -47,7 +47,7 @@ int sub_0000000140BB96D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, i
     tLocal1.n28 = nLocal3 + nArg6;
     tLocal1.n20 = nArg7;
     UNIT* pLocal4 = sub_0000000140DDB8E0(pArg1, (MissileParams*)(&tLocal1));
-    D2ClientStrc* pLocal5 = SUNIT_GetClientFromPlayer(pArg2);
+    D2ClientStrc* pLocal5 = UnitGetClient(pArg2);
     sub_0000000140DDC8E0(pLocal5, pArg1, pLocal4, 1);
     return 1;
 }

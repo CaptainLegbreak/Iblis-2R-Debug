@@ -25,9 +25,9 @@ struct UNIT
 };
 
 extern void* g_0000000145CE11B8;   // 0x0000000145CE11B8
-int sub_000000014041E790(unsigned char, int, int);   // 0x000000014041E790
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int MonsterClassTestFlag(unsigned char, int, int);   // 0x000000014041E790
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_00000001409F4750(void*);   // 0x00000001409F4750
 void sub_0000000140A658C0(void*);   // 0x0000000140A658C0
 
@@ -36,7 +36,7 @@ void sub_0000000140A67B00(Object_140A67B00* pArg1)
 {
     int nLocal1;
     unsigned char nLocal2;
-    bool bLocal3 = pArg1->p70 && pArg1->p70->dwUnitType == 1 && !sub_00000001409F4750(pArg1->p70) && (nLocal1 = UNITS_GetUnitClassId(pArg1->p70, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 833), (nLocal2 = UNITS_GetDataSet((UNIT const*)pArg1->p70), sub_000000014041E790(nLocal2, nLocal1, 9)));
+    bool bLocal3 = pArg1->p70 && pArg1->p70->dwUnitType == 1 && !sub_00000001409F4750(pArg1->p70) && (nLocal1 = UnitGetClassEx(pArg1->p70, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 833), (nLocal2 = UnitGetGameVersion((UNIT const*)pArg1->p70), MonsterClassTestFlag(nLocal2, nLocal1, 9)));
     if (pArg1->n50 != 17 && (*pArg1->p40 != 0 || !bLocal3))
         sub_0000000140A658C0(pArg1);
     pArg1->n48 &= -33;

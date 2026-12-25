@@ -16,7 +16,7 @@ struct Object_140A75E30
 };
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 
 // 0x0000000140A75E30
 void sub_0000000140A75E30(Object_140A75E30* hInventory, UNIT* hItem, int nArg3)
@@ -36,9 +36,9 @@ void sub_0000000140A75E30(Object_140A75E30* hInventory, UNIT* hItem, int nArg3)
         return;
     if (nArg3 != 0)
     {
-        pInventory->n38 = UNITS_GetUnitId(hItem, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 0xF50);
+        pInventory->n38 = UnitGetIdEx(hItem, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 0xF50);
         return;
     }
-    if (pInventory->n38 == UNITS_GetUnitId(hItem, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 0xF54))
+    if (pInventory->n38 == UnitGetIdEx(hItem, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 0xF54))
         pInventory->n38 = -1;
 }

@@ -21,7 +21,7 @@ struct Object_140BEE9F0
     unsigned int n08;                       // 0x08
 };
 
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 
 // 0x0000000140BEE9F0
 bool sub_0000000140BEE9F0(Object_140BEE9F0* pArg1, Object_140BEE9F0_1* pArg2)
@@ -38,8 +38,8 @@ bool sub_0000000140BEE9F0(Object_140BEE9F0* pArg1, Object_140BEE9F0_1* pArg2)
         return true;
     else if (pLocal1->n08 > pLocal2->n08)
         return false;
-    unsigned int lhsUnitId = UNITS_GetUnitId(pLocal1->p00, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 889);
-    unsigned int rhsUnitId = UNITS_GetUnitId(pLocal2->p00, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 890);
+    unsigned int lhsUnitId = UnitGetIdEx(pLocal1->p00, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 889);
+    unsigned int rhsUnitId = UnitGetIdEx(pLocal2->p00, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 890);
 #line 891 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp"
     D2_ASSERT(lhsUnitId != rhsUnitId);
     return lhsUnitId < rhsUnitId;

@@ -12,7 +12,7 @@ int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
 int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x0000000140912920
 int sub_0000000140924C10(unsigned char, int);   // 0x0000000140924C10
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void sub_0000000140DB0280(void*, void*);   // 0x0000000140DB0280
 int sub_0000000143A6B4B0(char const*);   // 0x0000000143A6B4B0
 
@@ -21,11 +21,11 @@ int sub_0000000140BB19A0(Object_140BB19A0* pArg1, UNIT* pArg2, void* pArg3)
 {
     int nLocal1 = sub_0000000143A6B4B0((char const*)pArg3);
     int nLocal2 = nLocal1 - StatsGetCurrentStat(pArg2, 12, 0);
-    int nLocal3 = UNITS_GetUnitClassId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x1342);
+    int nLocal3 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x1342);
     unsigned char nLocal4 = pArg1->n106;
     if (nLocal1 > sub_0000000140924C10(nLocal4, nLocal3))
     {
-        int nLocal5 = UNITS_GetUnitClassId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x1344);
+        int nLocal5 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x1344);
         unsigned char nLocal6 = pArg1->n106;
         nLocal1 = sub_0000000140924C10(nLocal6, nLocal5);
         nLocal2 = nLocal1 - StatsGetCurrentStat(pArg2, 12, 0);
