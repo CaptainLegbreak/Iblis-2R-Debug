@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406A5900",
+ "target": "ClientTradeInsertItem",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406A5900"
+ ],
+ "imports": {},
+ "source_sha256": "2ac84954da570dfd83b833caaab4186c60f935b39d4d83078e0cff2265f02d03",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:10:44",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}
