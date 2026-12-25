@@ -9,7 +9,6 @@ struct Object_140384160;
 struct Object_142A29E00;
 struct Object_142A2A260;
 struct Object_143FF3080;
-struct Registry_1409A3300;
 struct Object_143FF2B40;
 struct Object_143FF2B40_1;
 struct Object_143FF2B40_2;
@@ -98,7 +97,7 @@ struct Object_143FF2B40_10
 
 extern char g_00000001489E0047[];   // 0x00000001489E0047
 D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
-void* sub_000000014033DC20(void*);   // 0x000000014033DC20
+void* c_str(void*);   // 0x000000014033DC20
 void* sub_0000000140345910(void*);   // 0x0000000140345910
 void* sub_0000000140355A80(Object_140355A80*, Object_140355A80_3*, Object_140355A80_4*);   // 0x0000000140355A80
 void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
@@ -122,7 +121,7 @@ void* sub_0000000141973410(void*);   // 0x0000000141973410
 bool sub_00000001419C5EE0(void*, void*);   // 0x00000001419C5EE0
 void* sub_0000000142A29E00(Object_142A2A260*, Object_142A29E00*);   // 0x0000000142A29E00
 void* sub_0000000142A2B4C0(void*, void*, unsigned char);   // 0x0000000142A2B4C0
-void bcStrCopy(Registry_1409A3300*, int, void*);   // 0x0000000143776A30
+void* bcStrCopy(void*, unsigned long long, void*);   // 0x0000000143776A30
 void sub_0000000143FF3080(Object_143FF3080*);   // 0x0000000143FF3080
 void sub_0000000143FF3AF0(void*, void*);   // 0x0000000143FF3AF0
 
@@ -157,17 +156,17 @@ void sub_0000000143FF2B40(Object_143FF2B40_10* pArg1, Object_143FF2B40_1* pArg2)
             if (pLocal8)
             {
                 Object_143FF2B40_9* pLocal9 = (Object_143FF2B40_9*)GetGlobalInitParams();
-                void* pLocal10 = sub_000000014033DC20(sub_00000001408F4AF0(pLocal8));
+                void* pLocal10 = c_str(sub_00000001408F4AF0(pLocal8));
                     unsigned char aLocal11[1024];
-                bcStrCopy((Registry_1409A3300*)aLocal11, 256, pLocal10);
+                bcStrCopy(aLocal11, 256, pLocal10);
                 if (!(char)aLocal11[0])
                 {
                     return;
                 }
-                    int nLocal12;
                     int nLocal13;
-                    int nLocal15;
+                    int nLocal12;
                     int nLocal14;
+                    int nLocal15;
                 if (sub_0000000140451140(aLocal11, (void*)"%d.%d.%d.%d", &nLocal12, &nLocal13, &nLocal14, &nLocal15) != 4)
                 {
                         Object_143FF2B40_7 tLocal16;
