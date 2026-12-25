@@ -9,5 +9,15 @@
   "distance": 0,
   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
   "best": true
+ },
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "2026-12-25 11:46:03Z",
+  "released": "2026-12-25 11:47:41Z",
+  "reason": "transplanted from a verified function of the same shape; the final match or submit refused it, see the logged problem",
+  "compiles": 2,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
  }
 ]
