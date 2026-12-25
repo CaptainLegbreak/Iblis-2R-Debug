@@ -344,11 +344,11 @@ class SDKServiceOptions : public ::google::protobuf::Message {
 static const int kServiceOptionsFieldNumber = 90000;
 extern ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::ServiceOptions,
     ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::BGSServiceOptions >, 11, false >*
-  service_options;
+  service_options;   // 0x000000014B89B750
 static const int kSdkServiceOptionsFieldNumber = 90001;
 extern ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::ServiceOptions,
     ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::SDKServiceOptions >, 11, false >*
-  sdk_service_options;
+  sdk_service_options;   // 0x000000014B89B758
 
 // ===================================================================
 

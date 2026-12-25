@@ -131,7 +131,7 @@ class BGSMessageOptions : public ::google::protobuf::Message {
 static const int kMessageOptionsFieldNumber = 90000;
 extern ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::MessageOptions,
     ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::BGSMessageOptions >, 11, false >*
-  message_options;
+  message_options;   // 0x000000014B89AB80
 
 // ===================================================================
 

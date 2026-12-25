@@ -606,23 +606,23 @@ class LogFieldOptions : public ::google::protobuf::Message {
 static const int kTelemetryFileOptionsFieldNumber = 77000;
 extern ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::FileOptions,
     ::google::protobuf::internal::MessageTypeTraits< ::Blizzard::Telemetry::FileOptions >, 11, false >*
-  TelemetryFileOptions;
+  TelemetryFileOptions;   // 0x000000014B89BB10
 static const int kTelemetryMessageOptionsFieldNumber = 77000;
 extern ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::MessageOptions,
     ::google::protobuf::internal::MessageTypeTraits< ::Blizzard::Telemetry::MessageOptions >, 11, false >*
-  TelemetryMessageOptions;
+  TelemetryMessageOptions;   // 0x000000014B89BB18
 static const int kTelemetryLogMessageOptionsFieldNumber = 77001;
 extern ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::MessageOptions,
     ::google::protobuf::internal::MessageTypeTraits< ::Blizzard::Telemetry::LogMessageOptions >, 11, false >*
-  TelemetryLogMessageOptions;
+  TelemetryLogMessageOptions;   // 0x000000014B89BB20
 static const int kTelemetryFieldOptionsFieldNumber = 77000;
 extern ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::FieldOptions,
     ::google::protobuf::internal::MessageTypeTraits< ::Blizzard::Telemetry::FieldOptions >, 11, false >*
-  TelemetryFieldOptions;
+  TelemetryFieldOptions;   // 0x000000014B89BB28
 static const int kTelemetryLogFieldOptionsFieldNumber = 77001;
 extern ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::FieldOptions,
     ::google::protobuf::internal::MessageTypeTraits< ::Blizzard::Telemetry::LogFieldOptions >, 11, false >*
-  TelemetryLogFieldOptions;
+  TelemetryLogFieldOptions;   // 0x000000014B89BB30
 
 // ===================================================================
 

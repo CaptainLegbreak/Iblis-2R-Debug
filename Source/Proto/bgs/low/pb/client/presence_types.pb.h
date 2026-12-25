@@ -662,7 +662,7 @@ class ChannelState : public ::google::protobuf::Message {
   static const int kPresenceFieldNumber = 101;
   static ::google::protobuf::internal::ExtensionIdentifier< ::bgs::protocol::channel::v1::ChannelState,
       ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::presence::v1::ChannelState >, 11, false >*
-    presence;
+    presence;   // 0x000000014B897998
   // @@protoc_insertion_point(class_scope:bgs.protocol.presence.v1.ChannelState)
  private:
   inline void set_has_entity_id();

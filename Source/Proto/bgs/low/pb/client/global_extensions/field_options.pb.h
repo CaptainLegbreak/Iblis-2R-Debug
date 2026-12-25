@@ -1148,11 +1148,11 @@ class MessageFieldRestriction : public ::google::protobuf::Message {
 static const int kFieldOptionsFieldNumber = 90000;
 extern ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::FieldOptions,
     ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::BGSFieldOptions >, 11, false >*
-  field_options;
+  field_options;   // 0x000000014B89AA20
 static const int kValidFieldNumber = 90001;
 extern ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::FieldOptions,
     ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::FieldRestriction >, 11, false >*
-  valid;
+  valid;   // 0x000000014B89AA28
 
 // ===================================================================
 

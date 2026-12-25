@@ -268,7 +268,7 @@ class BGSMethodOptions : public ::google::protobuf::Message {
 static const int kMethodOptionsFieldNumber = 90000;
 extern ::google::protobuf::internal::ExtensionIdentifier< ::google::protobuf::MethodOptions,
     ::google::protobuf::internal::MessageTypeTraits< ::bgs::protocol::BGSMethodOptions >, 11, false >*
-  method_options;
+  method_options;   // 0x000000014B89B6F8
 
 // ===================================================================
 
