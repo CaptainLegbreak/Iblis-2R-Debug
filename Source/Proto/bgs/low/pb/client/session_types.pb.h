@@ -245,7 +245,7 @@ class SessionState : public ::google::protobuf::Message {
   inline void clear_handle();
   static const int kHandleFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& handle() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle();   // 0x0000000144BF7910
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle();   // 0x0000000144EB6B70
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_handle();
   inline void set_allocated_handle(::bgs::protocol::account::v1::GameAccountHandle* handle);
 

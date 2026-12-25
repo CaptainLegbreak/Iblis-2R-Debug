@@ -59,7 +59,7 @@ enum ChannelState_PrivacyLevel {
   ChannelState_PrivacyLevel_PRIVACY_LEVEL_OPEN_INVITATION = 3,
   ChannelState_PrivacyLevel_PRIVACY_LEVEL_CLOSED = 4
 };
-bool ChannelState_PrivacyLevel_IsValid(int value);
+bool ChannelState_PrivacyLevel_IsValid(int value);   // 0x0000000144E9B370
 const ChannelState_PrivacyLevel ChannelState_PrivacyLevel_PrivacyLevel_MIN = ChannelState_PrivacyLevel_PRIVACY_LEVEL_OPEN;
 const ChannelState_PrivacyLevel ChannelState_PrivacyLevel_PrivacyLevel_MAX = ChannelState_PrivacyLevel_PRIVACY_LEVEL_CLOSED;
 const int ChannelState_PrivacyLevel_PrivacyLevel_ARRAYSIZE = ChannelState_PrivacyLevel_PrivacyLevel_MAX + 1;
@@ -396,7 +396,7 @@ class ChannelDescription : public ::google::protobuf::Message {
   inline void clear_state();
   static const int kStateFieldNumber = 3;
   inline const ::bgs::protocol::channel::v1::ChannelState& state() const;
-  inline ::bgs::protocol::channel::v1::ChannelState* mutable_state();
+  ::bgs::protocol::channel::v1::ChannelState* mutable_state();   // 0x0000000144EAA6B0
   inline ::bgs::protocol::channel::v1::ChannelState* release_state();
   inline void set_allocated_state(::bgs::protocol::channel::v1::ChannelState* state);
 
@@ -1577,12 +1577,14 @@ inline const ::bgs::protocol::channel::v1::ChannelState& ChannelDescription::sta
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v1.ChannelDescription.state)
   return state_ != NULL ? *state_ : *default_instance_->state_;
 }
+#ifndef IBLIS_KEPT_ChannelDescription_state
 inline ::bgs::protocol::channel::v1::ChannelState* ChannelDescription::mutable_state() {
   set_has_state();
   if (state_ == NULL) state_ = new ::bgs::protocol::channel::v1::ChannelState;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v1.ChannelDescription.state)
   return state_;
 }
+#endif
 inline ::bgs::protocol::channel::v1::ChannelState* ChannelDescription::release_state() {
   clear_has_state();
   ::bgs::protocol::channel::v1::ChannelState* temp = state_;
