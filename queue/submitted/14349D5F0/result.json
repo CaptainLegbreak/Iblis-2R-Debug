@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014349D5F0",
+ "target": "thunk:vdtor:Object_14349D5F0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033D040",
+  "0x000000014349D5F0"
+ ],
+ "imports": {},
+ "source_sha256": "eaee9866ad6460471067d07b5ccec8202346a012fb8ac9c20c946925899f686d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:03:38",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
