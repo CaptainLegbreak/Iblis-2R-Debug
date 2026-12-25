@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145232D50",
+ "target": "CancelTrace",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145232D50"
+ ],
+ "imports": {},
+ "source_sha256": "b4d5f8400502a9281c88239ea90b43d54ccb407d2b64bb07397376e9e5f32f1d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:47:08",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
