@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E42770",
+ "target": "SKILLS_RollFrenzyDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E42770"
+ ],
+ "imports": {},
+ "source_sha256": "8e7b73db112708c83b90398bedbf01f71b7dba95de47189891a66c506a0ecbcd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:54:28",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 08:55:51"
+}

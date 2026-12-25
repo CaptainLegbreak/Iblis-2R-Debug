@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E61910",
+ "target": "SKILLS_SrvDo107_Mosquito",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E61910"
+ ],
+ "imports": {},
+ "source_sha256": "891bdf4b3b3eb62d23ecd1d6e1bb87467f3e490f7902942746e80a0eb916bf83",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:54:20",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 08:55:51"
+}

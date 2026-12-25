@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E3B5D0",
+ "target": "SKILLS_GetSequenceEventFrame",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E3B5D0"
+ ],
+ "imports": {},
+ "source_sha256": "062ed87ddb2423c31c409815ec094287239e9be5a92245e317b03493228cddd6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:54:22",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 08:55:51"
+}

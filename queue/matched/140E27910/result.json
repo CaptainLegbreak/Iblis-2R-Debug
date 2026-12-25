@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E27910",
+ "target": "SKILLS_SrvDo013_Fend_Zeal_Fury",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E27910"
+ ],
+ "imports": {},
+ "source_sha256": "6cd99b007b8621321e9f1e5a7b5f8f553e686e9a634c4ef86096655d6745a884",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:54:33",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 08:55:51"
+}
