@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144E5AAD0",
+ "target": "bgs::protocol::session::v2::client::SessionState::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000144E5AAD0",
+  "0x0000000144E62B70",
+  "0x0000000144E62CB0",
+  "0x0000000144E633E0",
+  "0x0000000144E63EE0"
+ ],
+ "imports": {},
+ "source_sha256": "a0c553c53dcf04d0ece9b08f16898c8d12af4b6189e10fe5f60919c37d2b12fe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:19:45",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
