@@ -10,7 +10,7 @@ struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415AEB00* sub_00000001436E8960();   // 0x00000001436E8960
+IAllocator_415AEB00* FOG_GetAllocator();   // 0x00000001436E8960
 
 struct String_14059BEE0
 {
@@ -20,17 +20,16 @@ struct String_14059BEE0
     unsigned long long bNotOwned : 1;
     char szLocal[0x40];                     // 0x18
 
-    String_14059BEE0()
-    {
-        nSize = 0;
-        pData = szLocal;
-        nCapacity = 15;
-        bNotOwned = 1;
-        *pData = 0;
-        nCapacity = 0x3F;
-    }
+    String_14059BEE0();                     // 0x000000014052EE80
     String_14059BEE0(String_14059BEE0&& tOther);   // 0x00000001405D9CC0
 };
+void InlineString16(String_14059BEE0* p);   // 0x0000000140339830
+void sub_0000000140361310(String_14059BEE0* p);   // 0x0000000140361310
+String_14059BEE0::String_14059BEE0()
+{
+    InlineString16(this);
+    sub_0000000140361310(this);
+}
 struct Block_14059BEE0
 {
     float af00[16];                         // 0x00
@@ -39,10 +38,9 @@ struct Block_14059BEE0
 struct alignas(16) Record_140548680
 {
     int n00;                                // 0x00
-    alignas(16) Block_14059BEE0 t10;                // 0x10
-    String_14059BEE0 t50;                           // 0x50
-    unsigned long long nA8;                 // 0xA8
-    int nB0;                                // 0xB0
+    char pad04[4];
+    String_14059BEE0 t08;                   // 0x08
+    char rest60[0x60];                      // 0x60
 };
 void sub_0000000140548680(Record_140548680* pFirst, Record_140548680* pLast);
 
