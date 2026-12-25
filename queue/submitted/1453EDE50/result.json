@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001453EDE50",
+ "target": "classic::protocol::v1::d2r_connection::ConsoleEntitlementResponse::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001453EDE50",
+  "0x00000001453F9070",
+  "0x00000001453FB130"
+ ],
+ "imports": {},
+ "source_sha256": "7553c790411a125ffc17fa871c804ac6798d094f8b5d6f9974264c4dfbcebab5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:31:49",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
