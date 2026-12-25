@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144EE1A60",
+ "target": "protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5flistener_2eproto",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC6620",
+  "0x0000000143BC6640",
+  "0x0000000143BC6850",
+  "0x0000000143BC68A0",
+  "0x0000000143BC6940",
+  "0x0000000143BC6970",
+  "0x0000000143BC6A10",
+  "0x0000000144EE1A60",
+  "0x0000000144EE3750",
+  "0x0000000144EE4B80"
+ ],
+ "imports": {},
+ "source_sha256": "3ee8c64b0baaba87fdb25c8e783be0384b6b58a75f4deca43df703a0c51a3382",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:30:31",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

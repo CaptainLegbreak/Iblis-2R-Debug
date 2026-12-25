@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144EEF010",
+ "target": "bgs::protocol::channel::v2::CreateChannelServerOptions::set_privacy_level",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144EEED10",
+  "0x0000000144EEF010"
+ ],
+ "imports": {},
+ "source_sha256": "19d445e069ebb39e1ba78de1b84176194792061d9cd59a96979d5a676850e6d1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:30:22",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
