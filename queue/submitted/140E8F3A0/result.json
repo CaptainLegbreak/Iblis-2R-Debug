@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E8F3A0",
+ "target": "AIUTIL_SelectAiTargetWithCollisionCheck",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E8F3A0"
+ ],
+ "imports": {},
+ "source_sha256": "25790fc532ff82855e8d284c13e907f3c2ac1fa1f38f5135f4f9f1ef0ecfd3d4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:42:19",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
