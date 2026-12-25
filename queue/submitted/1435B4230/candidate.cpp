@@ -52,7 +52,7 @@ unsigned char sub_00000001435B4230(Object_1435B4230* pArg1)
         return 8;
     }
     int nLocal2 = 2;
-    if (!sub_0000000140FB2D00(pArg1->p08, (void*)"DS", (void*)2))
+    if (!sub_0000000140FB2D00(pArg1->p08, (void*)"DS", 2))
     {
         if (true)
         {

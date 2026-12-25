@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001435B4230",
+ "target": "sub_00000001435B4230",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001435B4230",
+  "0x00000001435B46A0"
+ ],
+ "imports": {},
+ "source_sha256": "df6cd6986c419b79b2e91851f6ce6a8140304d3fb5e31ccec801b45e02bb1589",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 06:16:35",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 12:21:16",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\1435B4230\\candidate.cpp(55): error C2664: 'bool sub_0000000140FB2D00(void *,void *,unsigned __int64)': cannot convert argument 3 from 'void *' to 'unsigned __int64'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
