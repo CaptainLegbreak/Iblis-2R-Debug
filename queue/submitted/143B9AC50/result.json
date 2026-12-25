@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143B9AC50",
+ "target": "stbi__convert_format16",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143B9AC50"
+ ],
+ "imports": {},
+ "source_sha256": "5a6ed3495c444ac2a75c838d51a681650fbff4bc45d5474a2b5c97b6e47dba4d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:49:16",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

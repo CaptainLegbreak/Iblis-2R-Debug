@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BB7290",
+ "target": "stbiw__encode_png_line",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BB7290"
+ ],
+ "imports": {},
+ "source_sha256": "ff67a23a68a0b32a41b3574be70e2cd3bdedffe1be8b5bc07110bb2d157eb170",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:49:16",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
