@@ -1,0 +1,11 @@
+{
+ "va": "0x000000014314A5C0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 11:59:49Z",
+ "batch": "2d-cx7a-20261225035949",
+ "size": 618,
+ "name": "DynamicLODSystem::Update",
+ "file": "Source/D2Render/dynamic_lod_system.cpp",
+ "via": "va"
+}
