@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143140B40",
+ "target": "ComputePlacement",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143140B40"
+ ],
+ "imports": {},
+ "source_sha256": "bd1df6b25d4e6ef795a3196341f4e335b1456b5fae23bb7ac9a2f4d8187fba54",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:59:09",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
