@@ -283,7 +283,7 @@ class GraphicsSettings : public ::google::protobuf::Message {
   inline void set_hdr_max_luminance(::google::protobuf::uint32 value);
 
   // optional uint32 hdr_contrast = 28;
-  inline bool has_hdr_contrast() const;
+  bool has_hdr_contrast() const;
   inline void clear_hdr_contrast();
   static const int kHdrContrastFieldNumber = 28;
   inline ::google::protobuf::uint32 hdr_contrast() const;
@@ -1043,9 +1043,11 @@ inline void GraphicsSettings::set_hdr_max_luminance(::google::protobuf::uint32 v
 }
 
 // optional uint32 hdr_contrast = 28;
+#ifndef IBLIS_KEPT_GraphicsSettings_has_hdr_contrast
 inline bool GraphicsSettings::has_hdr_contrast() const {
   return (_has_bits_[0] & 0x08000000u) != 0;
 }
+#endif
 inline void GraphicsSettings::set_has_hdr_contrast() {
   _has_bits_[0] |= 0x08000000u;
 }

@@ -300,21 +300,21 @@ class Item : public ::google::protobuf::Message {
   inline void clear_quality();
   static const int kQualityFieldNumber = 3;
   inline ::Blizzard::Telemetry::Fenway::Client::Item_Quality quality() const;
-  inline void set_quality(::Blizzard::Telemetry::Fenway::Client::Item_Quality value);
+  void set_quality(::Blizzard::Telemetry::Fenway::Client::Item_Quality value);
 
   // optional .Blizzard.Telemetry.Fenway.Client.Item.Container container = 4;
   inline bool has_container() const;
   inline void clear_container();
   static const int kContainerFieldNumber = 4;
   inline ::Blizzard::Telemetry::Fenway::Client::Item_Container container() const;
-  inline void set_container(::Blizzard::Telemetry::Fenway::Client::Item_Container value);
+  void set_container(::Blizzard::Telemetry::Fenway::Client::Item_Container value);
 
   // optional .Blizzard.Telemetry.Fenway.Client.Item.EquippedSlot equipped_slot = 5;
   inline bool has_equipped_slot() const;
   inline void clear_equipped_slot();
   static const int kEquippedSlotFieldNumber = 5;
   inline ::Blizzard::Telemetry::Fenway::Client::Item_EquippedSlot equipped_slot() const;
-  inline void set_equipped_slot(::Blizzard::Telemetry::Fenway::Client::Item_EquippedSlot value);
+  void set_equipped_slot(::Blizzard::Telemetry::Fenway::Client::Item_EquippedSlot value);
 
   // @@protoc_insertion_point(class_scope:Blizzard.Telemetry.Fenway.Client.Item)
  private:
@@ -582,6 +582,7 @@ inline ::Blizzard::Telemetry::Fenway::Client::Item_Quality Item::quality() const
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.Item.quality)
   return static_cast< ::Blizzard::Telemetry::Fenway::Client::Item_Quality >(quality_);
 }
+#ifndef IBLIS_KEPT_Item_set_quality
 inline void Item::set_quality(::Blizzard::Telemetry::Fenway::Client::Item_Quality value) {
 #line 591 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\protobuf\\D2Proto\\common_inventory_state.pb.h"
   assert(::Blizzard::Telemetry::Fenway::Client::Item_Quality_IsValid(value));
@@ -589,6 +590,7 @@ inline void Item::set_quality(::Blizzard::Telemetry::Fenway::Client::Item_Qualit
   quality_ = value;
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.Item.quality)
 }
+#endif
 
 // optional .Blizzard.Telemetry.Fenway.Client.Item.Container container = 4;
 inline bool Item::has_container() const {
@@ -608,6 +610,7 @@ inline ::Blizzard::Telemetry::Fenway::Client::Item_Container Item::container() c
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.Item.container)
   return static_cast< ::Blizzard::Telemetry::Fenway::Client::Item_Container >(container_);
 }
+#ifndef IBLIS_KEPT_Item_set_container
 inline void Item::set_container(::Blizzard::Telemetry::Fenway::Client::Item_Container value) {
 #line 616 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\protobuf\\D2Proto\\common_inventory_state.pb.h"
   assert(::Blizzard::Telemetry::Fenway::Client::Item_Container_IsValid(value));
@@ -615,6 +618,7 @@ inline void Item::set_container(::Blizzard::Telemetry::Fenway::Client::Item_Cont
   container_ = value;
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.Item.container)
 }
+#endif
 
 // optional .Blizzard.Telemetry.Fenway.Client.Item.EquippedSlot equipped_slot = 5;
 inline bool Item::has_equipped_slot() const {
@@ -634,6 +638,7 @@ inline ::Blizzard::Telemetry::Fenway::Client::Item_EquippedSlot Item::equipped_s
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.Item.equipped_slot)
   return static_cast< ::Blizzard::Telemetry::Fenway::Client::Item_EquippedSlot >(equipped_slot_);
 }
+#ifndef IBLIS_KEPT_Item_set_equipped_slot
 inline void Item::set_equipped_slot(::Blizzard::Telemetry::Fenway::Client::Item_EquippedSlot value) {
 #line 641 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\protobuf\\D2Proto\\common_inventory_state.pb.h"
   assert(::Blizzard::Telemetry::Fenway::Client::Item_EquippedSlot_IsValid(value));
@@ -641,6 +646,7 @@ inline void Item::set_equipped_slot(::Blizzard::Telemetry::Fenway::Client::Item_
   equipped_slot_ = value;
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.Item.equipped_slot)
 }
+#endif
 
 // -------------------------------------------------------------------
 
