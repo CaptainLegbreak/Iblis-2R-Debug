@@ -78,3 +78,11 @@ Add to this file when something new explains more than one function. One lesson,
   function: the address on `MergePartialFromCodedStream` names the message. The carried-over names are sometimes a sibling's (0x143C11B80 is BossKilled's, not AttackerState's).
 - **EnTT's component types have names in the program**: the checked `std::vector` carries its full type as wide text, `std::vector<struct ModelDefinitionComponent,struct
   EnttAllocator<...> >::operator []`. Its `imul` is the component's size. Look into the functions a view or a registry function calls (0x14174C0C0).
+- **EnTT: which component is `const`** shows in the call under `get_as_tuple`: a pool that isn't const goes through a 47-byte `get` that calls the 59-byte const one; a const pool
+  calls the 59-byte one at once. The traversed component is read through its iterator only when it isn't const (0x14127CFA0).
+- **A whole protobuf function** is protoc's text from `Source/Proto/*.pb.cc`, class qualified, under `#define IBLIS_PLAIN`, for the class whose header marks the address, not for the
+  carried-over name. Message helpers (`WriteMessageNoVirtualToArray<T>` and the like) take their addresses by position: the nth in the text is the nth in the code. `GOOGLE_CHECK`
+  takes the line and path from the code (`mov r9d, line`; `lea r8, path`) through a `#line` in front of it (0x14583F1C0).
+- `x_.Get(i)` stores the object before the arguments, 7 bytes longer than C++14's code: the unit is C++17.
+- `RepeatedPtrField<T>::Clear+0xF: Clear is marked ...` (or `MergeFrom`) wants the address of `RepeatedPtrField<T>::Clear` itself, as an explicit specialization declared before the
+  message's header (0x144BA0EE0). It is not a wrong address on the message's own `Clear`.
