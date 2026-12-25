@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014109E600",
+ "target": "LevelTranslationLayer::SimulationTick",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014109E600"
+ ],
+ "imports": {},
+ "source_sha256": "5dfffb834a5231c4d6282b6c2fd017c1124e4c82898f7825c5cb18ed83667f42",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:11:28",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
