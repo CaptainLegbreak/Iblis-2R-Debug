@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F4E2D0",
+ "target": "MenuLoop",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F4E2D0"
+ ],
+ "imports": {},
+ "source_sha256": "774cfd47d4f5981082d6fae4a8c749bf233571b714fe753d396a3def369229c7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:37:26",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
