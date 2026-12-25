@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140603D90",
+ "target": "SoundInstHandling",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140603D90"
+ ],
+ "imports": {},
+ "source_sha256": "e2f42cc69258cf3d9d1803ea3b06593e9f22ec0cbb028744a3c6988647873a7f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:07:28",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}
