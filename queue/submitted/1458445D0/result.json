@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001458445D0",
+ "target": "classic::protocol::local::v1::upnp::UPNPService::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001451F82C0",
+  "0x00000001451F95F0",
+  "0x00000001451F9650",
+  "0x00000001451F9690",
+  "0x00000001451F97C0",
+  "0x00000001451F9870",
+  "0x00000001458445D0",
+  "0x0000000145845E30",
+  "0x0000000145845E80",
+  "0x0000000145846060",
+  "0x0000000145846130"
+ ],
+ "imports": {},
+ "source_sha256": "cd87fa443d08811999e3c023d9a8f33f15fe15cba18b49ef3b6f38086642f8ac",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:15:03",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

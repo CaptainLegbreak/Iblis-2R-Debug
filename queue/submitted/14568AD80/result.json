@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014568AD80",
+ "target": "classic::protocol::external::v1::charlist::BatchUpdateCharactersRequest::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014568AD80",
+  "0x000000014568CCE0"
+ ],
+ "imports": {},
+ "source_sha256": "4524a4c9c8f088524c4b56592cd0f8a7b5e01437b9b3764f1727d7fdad16c0d2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:15:18",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
