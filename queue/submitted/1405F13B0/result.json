@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405F13B0",
+ "target": "GFXUTIL_SetMotionVectorC",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405F13B0"
+ ],
+ "imports": {},
+ "source_sha256": "7f308efe1559cd42a509108770169cadb49a595001cef72efd157153b44ce13b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:25:59",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
