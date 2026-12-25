@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BB67D0",
+ "target": "PLRMSGCHEATS_CheatChronicleRemoveRune",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BB67D0"
+ ],
+ "imports": {},
+ "source_sha256": "3a9970b4e664ab48357994c6dfd46c9bd7e5f61761f4f40cebe1d71527615bfe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 23:30:45",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

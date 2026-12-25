@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BB6780",
+ "target": "PLRMSGCHEATS_CheatChronicleRemoveSet",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BB6780"
+ ],
+ "imports": {},
+ "source_sha256": "87f1e6df77bf539e775b3e2fe2c79794f963dfbee8c012f12cfcbe248e1275c2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 23:30:43",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
