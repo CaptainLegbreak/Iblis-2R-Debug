@@ -433,8 +433,8 @@ address,name,source,evidence,module,file,note
 0x0000000140335550,sub_0000000140335550,placeholder,,,,
 0x00000001403355D0,sub_00000001403355D0,placeholder,,Game,Source/Game/CmdLine.cpp,
 0x0000000140335770,D2_ReportAssert,inferred,every assert calls it,Game,,Source/Include/D2Assert.h
-0x0000000140335800,sub_0000000140335800,placeholder,,Game,,
-0x00000001403358A0,sub_00000001403358A0,placeholder,,Game,,
+0x0000000140335800,SStrCmpI,blizzard,w3r-debug-callers,Game,,"int SStrCmpI(char const *, char const *)"
+0x00000001403358A0,SStrCopySafe,blizzard,w3r-debug-callers,Game,,"unsigned __int64 SStrCopySafe(char *, char const *, unsigned __int64)"
 0x00000001403359D0,sub_00000001403359D0,placeholder,,Game,,
 0x0000000140335A20,sub_0000000140335A20,placeholder,,Game,,
 0x0000000140335A80,sub_0000000140335A80,placeholder,,Game,,
@@ -496,6 +496,7 @@ address,name,source,evidence,module,file,note
 0x000000014033A950,sub_000000014033A950,placeholder,,Game,,
 0x000000014033AA00,sub_000000014033AA00,placeholder,,Game,,
 0x000000014033AAB0,sub_000000014033AAB0,placeholder,,Game,,
+0x000000014033AB80,blz::mutex::~mutex,blizzard,w3r-debug-callers,Game,,__cdecl blz::mutex::~mutex(void)
 0x000000014033ACC0,sub_000000014033ACC0,placeholder,,Game,,
 0x000000014033AD30,sub_000000014033AD30,placeholder,,Game,,
 0x000000014033AE90,sub_000000014033AE90,placeholder,,Game,,
@@ -563,6 +564,7 @@ address,name,source,evidence,module,file,note
 0x000000014033E940,sub_000000014033E940,placeholder,,Game,,
 0x000000014033E990,sub_000000014033E990,placeholder,,Game,,
 0x000000014033EA80,sub_000000014033EA80,placeholder,,Game,,
+0x000000014033EAD0,blz::mutex::lock,blizzard,w3r-debug-callers,Game,,void blz::mutex::lock(void)
 0x000000014033EB80,sub_000000014033EB80,placeholder,,Game,,
 0x000000014033EE30,sub_000000014033EE30,placeholder,,Game,,
 0x000000014033EEA0,sub_000000014033EEA0,placeholder,,Game,,
@@ -581,6 +583,7 @@ address,name,source,evidence,module,file,note
 0x000000014033FB10,sub_000000014033FB10,placeholder,,Game,,
 0x000000014033FD90,sub_000000014033FD90,placeholder,,Game,,
 0x000000014033FDC0,sub_000000014033FDC0,placeholder,,Game,,
+0x000000014033FE80,blz::mutex::unlock,blizzard,w3r-debug-callers,Game,,void blz::mutex::unlock(void)
 0x000000014033FEB0,sub_000000014033FEB0,placeholder,,Game,,
 0x000000014033FEE0,sub_000000014033FEE0,placeholder,,Game,,
 0x000000014033FFF0,sub_000000014033FFF0,placeholder,,Game,,
@@ -689,8 +692,9 @@ address,name,source,evidence,module,file,note
 0x00000001403473F0,sub_00000001403473F0,placeholder,,D2Client,,
 0x0000000140347550,sub_0000000140347550,placeholder,,D2Client,,
 0x0000000140347760,sub_0000000140347760,placeholder,,D2Client,,
-0x00000001403477F0,sub_00000001403477F0,placeholder,,D2Client,,
+0x00000001403477F0,blz::_shared_ptr_manager::add_shared,blizzard,w3r-debug-code,D2Client,,bool blz::_shared_ptr_manager::add_shared(void)
 0x0000000140347880,sub_0000000140347880,placeholder,,D2Client,,
+0x00000001403478B0,bcFromNanoseconds,blizzard,w3r-debug-callers,D2Client,,bcDuration bcFromNanoseconds(__int64)
 0x00000001403478E0,sub_00000001403478E0,placeholder,,D2Client,,
 0x0000000140347910,sub_0000000140347910,placeholder,,D2Client,,
 0x00000001403479E0,sub_00000001403479E0,placeholder,,D2Client,,
@@ -1030,7 +1034,7 @@ address,name,source,evidence,module,file,note
 0x00000001403622E0,sub_00000001403622E0,placeholder,,D2Client,,
 0x0000000140362310,bcIsStrNullOrEmpty,blizzard,assert expression,D2Client,,!bcIsStrNullOrEmpty(filename)
 0x00000001403623A0,sub_00000001403623A0,placeholder,,D2Client,,
-0x0000000140362420,sub_0000000140362420,placeholder,,D2Client,,
+0x0000000140362420,bcSNPrintf,blizzard,w3r-debug-code,D2Client,,"int bcSNPrintf(char *, unsigned __int64, char const *, ...)"
 0x0000000140362550,sub_0000000140362550,placeholder,,D2Client,,
 0x00000001403625C0,sub_00000001403625C0,placeholder,,D2Client,,
 0x0000000140362C80,sub_0000000140362C80,placeholder,,D2Client,,
@@ -1743,6 +1747,7 @@ address,name,source,evidence,module,file,note
 0x00000001403AACE0,sub_00000001403AACE0,placeholder,,D2Client,,
 0x00000001403AAF30,sub_00000001403AAF30,placeholder,,D2Client,,
 0x00000001403AAF70,sub_00000001403AAF70,placeholder,,D2Client,,
+0x00000001403AAFC0,blz::condition_variable::~condition_variable,blizzard,w3r-debug-callers,D2Client,,__cdecl blz::condition_variable::~condition_variable(void)
 0x00000001403AB0E0,sub_00000001403AB0E0,placeholder,,D2Client,,
 0x00000001403AB390,sub_00000001403AB390,placeholder,,D2Client,,
 0x00000001403AB520,sub_00000001403AB520,placeholder,,D2Client,,
@@ -2361,7 +2366,7 @@ address,name,source,evidence,module,file,note
 0x00000001403ED150,sub_00000001403ED150,placeholder,,D2Client,,
 0x00000001403ED280,sub_00000001403ED280,placeholder,,D2Client,,
 0x00000001403ED320,sub_00000001403ED320,placeholder,,D2Client,,
-0x00000001403ED400,sub_00000001403ED400,placeholder,,D2Client,,
+0x00000001403ED400,SStrCatSafe,blizzard,w3r-debug-callers,D2Client,,"unsigned __int64 SStrCatSafe(char *, char const *, unsigned __int64)"
 0x00000001403ED5A0,sub_00000001403ED5A0,placeholder,,D2Client,,
 0x00000001403ED7A0,sub_00000001403ED7A0,placeholder,,D2Client,,
 0x00000001403EDC20,sub_00000001403EDC20,placeholder,,D2Client,,
@@ -2720,7 +2725,7 @@ address,name,source,evidence,module,file,note
 0x000000014041FD60,sub_000000014041FD60,placeholder,,D2Client,,
 0x000000014041FDF0,sub_000000014041FDF0,placeholder,,D2Client,,
 0x000000014041FF70,sub_000000014041FF70,placeholder,,D2Client,,
-0x000000014041FFC0,sub_000000014041FFC0,placeholder,,D2Client,,
+0x000000014041FFC0,bcToSeconds,blizzard,w3r-debug-callers,D2Client,,__int64 bcToSeconds(bcDuration)
 0x00000001404200C0,sub_00000001404200C0,placeholder,,D2Client,,
 0x0000000140420190,sub_0000000140420190,placeholder,,D2Client,,
 0x0000000140420350,sub_0000000140420350,placeholder,,D2Client,,
@@ -2964,7 +2969,7 @@ address,name,source,evidence,module,file,note
 0x000000014046CED0,sub_000000014046CED0,placeholder,,D2Client,Source/D2Client/Draw/dLightMap.cpp,
 0x000000014046D000,sub_000000014046D000,placeholder,,D2Client,,
 0x000000014046D0C0,sub_000000014046D0C0,placeholder,,D2Client,,
-0x000000014046D1F0,sub_000000014046D1F0,placeholder,,D2Client,,
+0x000000014046D1F0,bcGetY,blizzard,w3r-debug-callers,D2Client,,float bcGetY(__m128)
 0x000000014046D230,sub_000000014046D230,placeholder,,D2Client,,
 0x000000014046D2F0,sub_000000014046D2F0,placeholder,,D2Client,,
 0x000000014046D390,sub_000000014046D390,placeholder,,D2Client,,
@@ -3787,6 +3792,7 @@ address,name,source,evidence,module,file,note
 0x00000001404D1020,sub_00000001404D1020,placeholder,,D2Client,Source/D2Client/UI/inv.cpp,
 0x00000001404D1050,sub_00000001404D1050,placeholder,,D2Client,Source/D2Client/UI/inv.cpp,
 0x00000001404D1080,sub_00000001404D1080,placeholder,,D2Client,Source/D2Client/UI/inv.cpp,
+0x00000001404D1230,bcSPrintf,blizzard,w3r-debug-code,D2Client,,"int bcSPrintf(char *, unsigned __int64, char const *, ...)"
 0x00000001404D1310,sub_00000001404D1310,placeholder,,D2Client,,
 0x00000001404D13B0,sub_00000001404D13B0,placeholder,,D2Client,,
 0x00000001404D1570,sub_00000001404D1570,placeholder,,D2Client,,
@@ -3980,7 +3986,7 @@ address,name,source,evidence,module,file,note
 0x00000001404E1710,sub_00000001404E1710,placeholder,,D2Client,Source/D2Client/UI/CmdTbl.cpp,
 0x00000001404E1F70,sub_00000001404E1F70,placeholder,,D2Client,Source/D2Client/UI/CmdTbl.cpp,
 0x00000001404E2940,sub_00000001404E2940,placeholder,,D2Client,Source/D2Client/UI/CmdTbl.cpp,
-0x00000001404E2980,sub_00000001404E2980,placeholder,,D2Client,Source/D2Client/UI/CmdTbl.cpp,
+0x00000001404E2980,bcUtfState::bcUtfState,blizzard,w3r-debug-callers,D2Client,Source/D2Client/UI/CmdTbl.cpp,__cdecl bcUtfState::bcUtfState(void)
 0x00000001404E2E10,sub_00000001404E2E10,placeholder,,D2Client,Source/D2Client/UI/CmdTbl.cpp,
 0x00000001404E2E50,sub_00000001404E2E50,placeholder,,D2Client,Source/D2Client/UI/CmdTbl.cpp,
 0x00000001404E2F30,sub_00000001404E2F30,placeholder,,D2Client,Source/D2Client/UI/CmdTbl.cpp,
@@ -5273,6 +5279,7 @@ address,name,source,evidence,module,file,note
 0x000000014057FD40,sub_000000014057FD40,placeholder,,D2Client,,
 0x000000014057FD60,sub_000000014057FD60,placeholder,,D2Client,,
 0x000000014057FD80,sub_000000014057FD80,placeholder,,D2Client,,
+0x000000014057FE30,bcFromSeconds,blizzard,w3r-debug-callers,D2Client,,bcDuration bcFromSeconds(__int64)
 0x000000014057FE60,sub_000000014057FE60,placeholder,,D2Client,,
 0x000000014057FF70,Settings::MasterVolume,blizzard,assert expression,D2Client,,Settings::MasterVolume().Get() > 0
 0x0000000140580220,sub_0000000140580220,placeholder,,D2Client,,
@@ -5482,7 +5489,7 @@ address,name,source,evidence,module,file,note
 0x00000001405DEBA0,sub_00000001405DEBA0,placeholder,,D2Client,,
 0x00000001405DED50,sub_00000001405DED50,placeholder,,D2Client,,
 0x00000001405DF2C0,sub_00000001405DF2C0,placeholder,,D2Client,,
-0x00000001405DFF60,sub_00000001405DFF60,placeholder,,D2Client,,
+0x00000001405DFF60,blz::_shared_ptr_manager::weak_to_shared,blizzard,w3r-debug-code,D2Client,,bool blz::_shared_ptr_manager::weak_to_shared(void)
 0x00000001405E0010,sub_00000001405E0010,placeholder,,D2Client,,
 0x00000001405E0080,sub_00000001405E0080,placeholder,,D2Client,,
 0x00000001405E0170,sub_00000001405E0170,placeholder,,D2Client,,
@@ -5499,7 +5506,7 @@ address,name,source,evidence,module,file,note
 0x00000001405E4530,sub_00000001405E4530,placeholder,,D2Client,,
 0x00000001405E4700,sub_00000001405E4700,placeholder,,D2Client,,
 0x00000001405E4770,sub_00000001405E4770,placeholder,,D2Client,,
-0x00000001405E4840,sub_00000001405E4840,placeholder,,D2Client,,
+0x00000001405E4840,bcIsWhitespace,blizzard,w3r-debug-callers,D2Client,,bool bcIsWhitespace(unsigned int)
 0x00000001405E48C0,sub_00000001405E48C0,placeholder,,D2Client,Source/D2Client/Game/TargetingController.cpp,
 0x00000001405E4FF0,sub_00000001405E4FF0,placeholder,,D2Client,Source/D2Client/Game/TargetingController.cpp,
 0x00000001405E5080,TargetingController::GetSelectedTargetForSkill,blizzard,blizzard-profiler,D2Client,Source/D2Client/Game/TargetingController.cpp,"struct UNIT *TargetingController::GetSelectedTargetForSkill(enum SKILL_TYPE), line 223"
@@ -7256,7 +7263,7 @@ address,name,source,evidence,module,file,note
 0x00000001406EA510,sub_00000001406EA510,placeholder,,D2Client,,
 0x00000001406EA5F0,sub_00000001406EA5F0,placeholder,,D2Client,,
 0x00000001406EA6D0,sub_00000001406EA6D0,placeholder,,D2Client,,
-0x00000001406EA7D0,sub_00000001406EA7D0,placeholder,,D2Client,,
+0x00000001406EA7D0,bcDot3,blizzard,w3r-debug-callers,D2Client,,"__m128 bcDot3(__m128, __m128)"
 0x00000001406EA8B0,bcGetX,blizzard,assert expression,D2Client,,bcGetX(separation) < 100.0f * bcEpsilon
 0x00000001406EA8E0,bcGetZ,blizzard,assert expression,D2Client,,bcGetZ(lambda) == 0.0f
 0x00000001406EA920,sub_00000001406EA920,placeholder,,D2Client,,
@@ -8949,7 +8956,7 @@ address,name,source,evidence,module,file,note
 0x00000001408A6D70,sub_00000001408A6D70,placeholder,,D2Client,,
 0x00000001408A73E0,sub_00000001408A73E0,placeholder,,D2Client,,
 0x00000001408A75A0,sub_00000001408A75A0,placeholder,,D2Client,,
-0x00000001408A7690,sub_00000001408A7690,placeholder,,D2Client,,
+0x00000001408A7690,bcVecSet,blizzard,w3r-debug-callers,D2Client,,"__m128 bcVecSet(float, float, float, float)"
 0x00000001408A7A80,sub_00000001408A7A80,placeholder,,D2Client,,
 0x00000001408A7C80,sub_00000001408A7C80,placeholder,,D2Client,,probably SKILLDESC_CltDoLobMissile (paired with the Release build by calls)
 0x00000001408A8170,sub_00000001408A8170,placeholder,,D2Client,,probably SKILLDESC_CltDoLaunchMissileAtTarget (paired with the Release build by calls)
@@ -20264,7 +20271,7 @@ address,name,source,evidence,module,file,note
 0x0000000140FC35D0,sub_0000000140FC35D0,placeholder,,,,
 0x0000000140FC3610,sub_0000000140FC3610,placeholder,,,,
 0x0000000140FC36C0,sub_0000000140FC36C0,placeholder,,,,
-0x0000000140FC39A0,sub_0000000140FC39A0,placeholder,,,,
+0x0000000140FC39A0,bcMix32,blizzard,w3r-debug-callers,,,unsigned int bcMix32(unsigned int)
 0x0000000140FC3B50,sub_0000000140FC3B50,placeholder,,,,
 0x0000000140FC3C20,sub_0000000140FC3C20,placeholder,,,,
 0x0000000140FC3EA0,sub_0000000140FC3EA0,placeholder,,,,
@@ -20755,7 +20762,7 @@ address,name,source,evidence,module,file,note
 0x000000014101CB30,sub_000000014101CB30,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
 0x000000014101CB80,sub_000000014101CB80,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
 0x000000014101CBE0,sub_000000014101CBE0,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
-0x000000014101CC50,sub_000000014101CC50,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
+0x000000014101CC50,pmDescriptorTableDesc::pmDescriptorTableDesc,blizzard,w3r-debug-callers,D2Prism,Source/D2Prism/D2Prism.cpp,__cdecl pmDescriptorTableDesc::pmDescriptorTableDesc(void)
 0x000000014101CC90,sub_000000014101CC90,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
 0x000000014101CDB0,sub_000000014101CDB0,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
 0x000000014101CE00,sub_000000014101CE00,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
@@ -20767,14 +20774,14 @@ address,name,source,evidence,module,file,note
 0x000000014101D1A0,sub_000000014101D1A0,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
 0x000000014101D1E0,sub_000000014101D1E0,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
 0x000000014101D220,sub_000000014101D220,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
-0x000000014101D2A0,sub_000000014101D2A0,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
+0x000000014101D2A0,pmRenderPassBaseAction::pmRenderPassBaseAction,blizzard,w3r-debug-callers,D2Prism,Source/D2Prism/D2Prism.cpp,__cdecl pmRenderPassBaseAction::pmRenderPassBaseAction(void)
 0x000000014101D2E0,sub_000000014101D2E0,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
 0x000000014101D360,sub_000000014101D360,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
 0x000000014101D3A0,sub_000000014101D3A0,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
 0x000000014101D450,sub_000000014101D450,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
 0x000000014101D4E0,sub_000000014101D4E0,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
 0x000000014101D5D0,sub_000000014101D5D0,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
-0x000000014101D620,sub_000000014101D620,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
+0x000000014101D620,pmSlotDesc::pmSlotDesc,blizzard,w3r-debug-code,D2Prism,Source/D2Prism/D2Prism.cpp,__cdecl pmSlotDesc::pmSlotDesc(void)
 0x000000014101D6B0,sub_000000014101D6B0,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
 0x000000014101D7B0,sub_000000014101D7B0,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
 0x000000014101D820,sub_000000014101D820,placeholder,,D2Prism,Source/D2Prism/D2Prism.cpp,
@@ -20871,7 +20878,7 @@ address,name,source,evidence,module,file,note
 0x0000000141027D10,sub_0000000141027D10,placeholder,,D2Prism,,
 0x0000000141027E40,sub_0000000141027E40,placeholder,,D2Prism,,
 0x0000000141027F90,sub_0000000141027F90,placeholder,,D2Prism,,
-0x00000001410281B0,sub_00000001410281B0,placeholder,,D2Prism,,
+0x00000001410281B0,bcTranspose44,blizzard,w3r-debug-code,D2Prism,,bcMtx44 bcTranspose44(bcMtx44 const &)
 0x0000000141028450,sub_0000000141028450,placeholder,,D2Prism,,
 0x000000014102B4A0,sub_000000014102B4A0,placeholder,,D2Prism,,
 0x000000014102B610,sub_000000014102B610,placeholder,,D2Prism,,
@@ -21964,7 +21971,7 @@ address,name,source,evidence,module,file,note
 0x0000000141123730,sub_0000000141123730,placeholder,,D2Prism,,
 0x0000000141123820,sub_0000000141123820,placeholder,,D2Prism,,
 0x0000000141123870,sub_0000000141123870,placeholder,,D2Prism,,
-0x00000001411238B0,sub_00000001411238B0,placeholder,,D2Prism,,
+0x00000001411238B0,bcSelect,blizzard,w3r-debug-callers,D2Prism,,"__m128 bcSelect(__m128, __m128, __m128)"
 0x0000000141123920,sub_0000000141123920,placeholder,,D2Prism,,
 0x00000001411239C0,sub_00000001411239C0,placeholder,,D2Prism,,
 0x0000000141123A60,sub_0000000141123A60,placeholder,,D2Prism,,
@@ -24323,6 +24330,7 @@ address,name,source,evidence,module,file,note
 0x00000001413D5590,sub_00000001413D5590,placeholder,,D2Prism,,
 0x00000001413D5630,sub_00000001413D5630,placeholder,,D2Prism,,
 0x00000001413D5780,sub_00000001413D5780,placeholder,,D2Prism,,
+0x00000001413D5870,bcNegate,blizzard,w3r-debug-callers,D2Prism,,__m128 bcNegate(__m128)
 0x00000001413D58B0,sub_00000001413D58B0,placeholder,,D2Prism,,
 0x00000001413D58D0,sub_00000001413D58D0,placeholder,,D2Prism,,
 0x00000001413D59D0,sub_00000001413D59D0,placeholder,,D2Prism,,
@@ -25042,7 +25050,7 @@ address,name,source,evidence,module,file,note
 0x00000001414922A0,sub_00000001414922A0,placeholder,,D2Prism,,
 0x0000000141492AB0,sub_0000000141492AB0,placeholder,,D2Prism,,
 0x0000000141492C80,sub_0000000141492C80,placeholder,,D2Prism,,
-0x0000000141492D90,sub_0000000141492D90,placeholder,,D2Prism,,
+0x0000000141492D90,bcSetW,blizzard,w3r-debug-callers,D2Prism,,"__m128 bcSetW(__m128, float)"
 0x00000001414933F0,sub_00000001414933F0,placeholder,,D2Prism,,
 0x0000000141493440,sub_0000000141493440,placeholder,,D2Prism,,
 0x00000001414935B0,sub_00000001414935B0,placeholder,,D2Prism,,
@@ -25381,7 +25389,7 @@ address,name,source,evidence,module,file,note
 0x00000001414DCFA0,sub_00000001414DCFA0,placeholder,,D2Physics,,
 0x00000001414DD060,sub_00000001414DD060,placeholder,,D2Physics,,
 0x00000001414DD200,sub_00000001414DD200,placeholder,,D2Physics,,
-0x00000001414DD240,sub_00000001414DD240,placeholder,,D2Physics,,
+0x00000001414DD240,bcCross,blizzard,w3r-debug-callers,D2Physics,,"__m128 bcCross(__m128, __m128)"
 0x00000001414DD330,sub_00000001414DD330,placeholder,,D2Physics,,
 0x00000001414DD690,sub_00000001414DD690,placeholder,,D2Physics,,
 0x00000001414DD6D0,sub_00000001414DD6D0,placeholder,,D2Physics,,
@@ -25433,7 +25441,7 @@ address,name,source,evidence,module,file,note
 0x00000001414E7220,sub_00000001414E7220,placeholder,,D2Physics,,
 0x00000001414E7260,bcIsFinite3,blizzard,assert expression,D2Physics,,bcIsFinite3(p)
 0x00000001414E7350,bcIsZeroSafe3,blizzard,assert expression,D2Physics,,bcIsZeroSafe3(d)
-0x00000001414E73F0,sub_00000001414E73F0,placeholder,,D2Physics,,
+0x00000001414E73F0,bcNormalize3,blizzard,w3r-debug-callers,D2Physics,,__m128 bcNormalize3(__m128)
 0x00000001414E7560,sub_00000001414E7560,placeholder,,D2Physics,,
 0x00000001414E7590,sub_00000001414E7590,placeholder,,D2Physics,,
 0x00000001414E75C0,sub_00000001414E75C0,placeholder,,D2Physics,,
@@ -25807,7 +25815,7 @@ address,name,source,evidence,module,file,note
 0x000000014154ACD0,sub_000000014154ACD0,placeholder,,D2Physics,,
 0x000000014154AD10,sub_000000014154AD10,placeholder,,D2Physics,,
 0x000000014154AD30,sub_000000014154AD30,placeholder,,D2Physics,,
-0x000000014154B610,sub_000000014154B610,placeholder,,D2Physics,,
+0x000000014154B610,bcTranspose34,blizzard,w3r-debug-code,D2Physics,,bcMtx34 bcTranspose34(bcMtx44 const &)
 0x000000014154BBE0,sub_000000014154BBE0,placeholder,,D2Physics,,
 0x000000014154C210,sub_000000014154C210,placeholder,,D2Physics,,
 0x000000014154C390,sub_000000014154C390,placeholder,,D2Physics,,
@@ -28254,7 +28262,7 @@ address,name,source,evidence,module,file,note
 0x000000014177F080,sub_000000014177F080,placeholder,,D2Entity,Source/D2Entity/entity_container.cpp,
 0x000000014177F160,sub_000000014177F160,placeholder,,D2Entity,Source/D2Entity/entity_container.cpp,
 0x000000014177F2C0,sub_000000014177F2C0,placeholder,,D2Entity,Source/D2Entity/entity_container.cpp,
-0x000000014177F350,sub_000000014177F350,placeholder,,D2Entity,Source/D2Entity/entity_container.cpp,
+0x000000014177F350,tact::_BatchedDownloadInfo::_BatchedDownloadInfo,blizzard,w3r-debug-callers,D2Entity,Source/D2Entity/entity_container.cpp,__cdecl tact::_BatchedDownloadInfo::_BatchedDownloadInfo(tact::_BatchedDownloadInfo const &)
 0x000000014177F5D0,sub_000000014177F5D0,placeholder,,D2Entity,Source/D2Entity/entity_container.cpp,
 0x0000000141780920,sub_0000000141780920,placeholder,,D2Entity,Source/D2Entity/entity_container.cpp,
 0x0000000141780A50,sub_0000000141780A50,placeholder,,D2Entity,Source/D2Entity/entity_container.cpp,
@@ -28574,7 +28582,6 @@ address,name,source,evidence,module,file,note
 0x00000001418002F0,sub_00000001418002F0,placeholder,,addons,Source/addons/cloth.cpp,
 0x00000001418003B0,sub_00000001418003B0,placeholder,,addons,Source/addons/cloth.cpp,
 0x0000000141800430,sub_0000000141800430,placeholder,,addons,Source/addons/cloth.cpp,
-0x00000001418004B0,sub_00000001418004B0,placeholder,,addons,Source/addons/cloth.cpp,
 0x00000001418004F0,bcSplat,blizzard,assert expression,addons,Source/addons/cloth.cpp,"dmLE(t / rayLength, input->maxLambda * bcSplat(1.001f))"
 0x00000001418016B0,sub_00000001418016B0,placeholder,,,,
 0x0000000141801700,sub_0000000141801700,placeholder,,,,
@@ -28591,7 +28598,7 @@ address,name,source,evidence,module,file,note
 0x00000001418029B0,sub_00000001418029B0,placeholder,,,,
 0x00000001418029F0,sub_00000001418029F0,placeholder,,,,
 0x0000000141802A30,sub_0000000141802A30,placeholder,,,,
-0x0000000141802A90,sub_0000000141802A90,placeholder,,,,
+0x0000000141802A90,bcGetW,blizzard,w3r-debug-callers,,,float bcGetW(__m128)
 0x0000000141802AD0,sub_0000000141802AD0,placeholder,,,,
 0x0000000141802B10,sub_0000000141802B10,placeholder,,,,
 0x0000000141802C90,sub_0000000141802C90,placeholder,,,,
@@ -30137,7 +30144,7 @@ address,name,source,evidence,module,file,note
 0x0000000141970710,sub_0000000141970710,placeholder,,Fog,,
 0x0000000141970B90,sub_0000000141970B90,placeholder,,Fog,,
 0x00000001419710A0,sub_00000001419710A0,placeholder,,Fog,,
-0x00000001419715C0,sub_00000001419715C0,placeholder,,Fog,,
+0x00000001419715C0,crashy::AppOptions::AppOptions,blizzard,w3r-debug-code,Fog,,__cdecl crashy::AppOptions::AppOptions(void)
 0x0000000141971690,sub_0000000141971690,placeholder,,Fog,,
 0x00000001419717F0,sub_00000001419717F0,placeholder,,Fog,,
 0x0000000141971860,sub_0000000141971860,placeholder,,Fog,,
@@ -36908,6 +36915,7 @@ address,name,source,evidence,module,file,note
 0x0000000141F834B0,sub_0000000141F834B0,placeholder,,PopcornFX,,
 0x0000000141F84490,sub_0000000141F84490,placeholder,,PopcornFX,,
 0x0000000141F844D0,sub_0000000141F844D0,placeholder,,PopcornFX,,
+0x0000000141F86020,tact::AsyncSubsystem::AsyncSubsystem,blizzard,w3r-debug-callers,PopcornFX,,__cdecl tact::AsyncSubsystem::AsyncSubsystem(void)
 0x0000000141F86060,sub_0000000141F86060,placeholder,,PopcornFX,,
 0x0000000141F868A0,sub_0000000141F868A0,placeholder,,PopcornFX,,
 0x0000000141F87B80,sub_0000000141F87B80,placeholder,,PopcornFX,,
@@ -40033,7 +40041,6 @@ address,name,source,evidence,module,file,note
 0x000000014232D4A0,sub_000000014232D4A0,placeholder,,PopcornFX,Source/Contrib/PopcornFX/source_tree/Runtime/pk_particles/src/Samplers/CPU/sampler_cpu_image.cpp,
 0x000000014232D740,sub_000000014232D740,placeholder,,PopcornFX,Source/Contrib/PopcornFX/source_tree/Runtime/pk_particles/src/Samplers/CPU/sampler_cpu_image.cpp,
 0x000000014232D9B0,sub_000000014232D9B0,placeholder,,PopcornFX,Source/Contrib/PopcornFX/source_tree/Runtime/pk_particles/src/Samplers/CPU/sampler_cpu_image.cpp,
-0x000000014232E460,sub_000000014232E460,placeholder,,PopcornFX,Source/Contrib/PopcornFX/source_tree/Runtime/pk_particles/src/Samplers/CPU/sampler_cpu_image.cpp,
 0x000000014232E510,sub_000000014232E510,placeholder,,PopcornFX,Source/Contrib/PopcornFX/source_tree/Runtime/pk_particles/src/Samplers/CPU/sampler_cpu_image.cpp,
 0x000000014232ECC0,sub_000000014232ECC0,placeholder,,PopcornFX,Source/Contrib/PopcornFX/source_tree/Runtime/pk_particles/src/Samplers/CPU/sampler_cpu_image.cpp,
 0x000000014232EE90,sub_000000014232EE90,placeholder,,PopcornFX,Source/Contrib/PopcornFX/source_tree/Runtime/pk_particles/src/Samplers/CPU/sampler_cpu_image.cpp,
@@ -47163,7 +47170,7 @@ address,name,source,evidence,module,file,note
 0x0000000142C99C00,sub_0000000142C99C00,placeholder,,D2Render,Source/D2Render/renderer.cpp,
 0x0000000142C99C60,sub_0000000142C99C60,placeholder,,D2Render,Source/D2Render/renderer.cpp,
 0x0000000142C99D20,sub_0000000142C99D20,placeholder,,D2Render,Source/D2Render/renderer.cpp,
-0x0000000142C99D60,sub_0000000142C99D60,placeholder,,D2Render,Source/D2Render/renderer.cpp,
+0x0000000142C99D60,pmFrameBufferDesc::pmFrameBufferDesc,blizzard,w3r-debug-code,D2Render,Source/D2Render/renderer.cpp,__cdecl pmFrameBufferDesc::pmFrameBufferDesc(void)
 0x0000000142C99DE0,sub_0000000142C99DE0,placeholder,,D2Render,Source/D2Render/renderer.cpp,
 0x0000000142C99E50,sub_0000000142C99E50,placeholder,,D2Render,Source/D2Render/renderer.cpp,
 0x0000000142C99F50,sub_0000000142C99F50,placeholder,,D2Render,Source/D2Render/renderer.cpp,
@@ -47184,6 +47191,7 @@ address,name,source,evidence,module,file,note
 0x0000000142C9B720,sub_0000000142C9B720,placeholder,,D2Render,Source/D2Render/renderer.cpp,
 0x0000000142C9B760,sub_0000000142C9B760,placeholder,,D2Render,Source/D2Render/renderer.cpp,
 0x0000000142C9CBE0,sub_0000000142C9CBE0,placeholder,,D2Render,Source/D2Render/renderer.cpp,
+0x0000000142C9E3D0,bcDestroyMutex,blizzard,w3r-debug-callers,D2Render,Source/D2Render/renderer.cpp,void bcDestroyMutex(bcMutex &)
 0x0000000142C9E440,sub_0000000142C9E440,placeholder,,D2Render,Source/D2Render/renderer.cpp,
 0x0000000142C9E4E0,sub_0000000142C9E4E0,placeholder,,D2Render,Source/D2Render/renderer.cpp,
 0x0000000142C9E600,sub_0000000142C9E600,placeholder,,D2Render,Source/D2Render/renderer.cpp,
@@ -47216,12 +47224,13 @@ address,name,source,evidence,module,file,note
 0x0000000142C9F940,sub_0000000142C9F940,placeholder,,D2Render,Source/D2Render/renderer.cpp,
 0x0000000142C9F990,sub_0000000142C9F990,placeholder,,D2Render,Source/D2Render/renderer.cpp,
 0x0000000142C9FA60,sub_0000000142C9FA60,placeholder,,D2Render,Source/D2Render/renderer.cpp,
-0x0000000142C9FAD0,sub_0000000142C9FAD0,placeholder,,D2Render,Source/D2Render/renderer.cpp,
+0x0000000142C9FAD0,tact::_DoubleBufferPool::~_DoubleBufferPool,blizzard,w3r-debug-code,D2Render,Source/D2Render/renderer.cpp,virtual tact::_DoubleBufferPool::~_DoubleBufferPool(void)
 0x0000000142C9FB30,sub_0000000142C9FB30,placeholder,,D2Render,Source/D2Render/renderer.cpp,
 0x0000000142C9FBA0,sub_0000000142C9FBA0,placeholder,,D2Render,Source/D2Render/renderer.cpp,
 0x0000000142C9FC30,sub_0000000142C9FC30,placeholder,,D2Render,Source/D2Render/renderer.cpp,
 0x0000000142C9FD20,sub_0000000142C9FD20,placeholder,,D2Render,Source/D2Render/renderer.cpp,
 0x0000000142C9FE20,sub_0000000142C9FE20,placeholder,,D2Render,Source/D2Render/renderer.cpp,
+0x0000000142C9FEA0,bcRefCount::~bcRefCount,blizzard,w3r-debug-code,D2Render,Source/D2Render/renderer.cpp,virtual bcRefCount::~bcRefCount(void)
 0x0000000142C9FEB0,sub_0000000142C9FEB0,placeholder,,D2Render,Source/D2Render/renderer.cpp,
 0x0000000142C9FEF0,sub_0000000142C9FEF0,placeholder,,D2Render,Source/D2Render/renderer.cpp,
 0x0000000142CA0950,sub_0000000142CA0950,placeholder,,D2Render,Source/D2Render/renderer.cpp,
@@ -48557,7 +48566,7 @@ address,name,source,evidence,module,file,note
 0x0000000142DE0CA0,sub_0000000142DE0CA0,placeholder,,D2Render,Source/D2Render/popcorn_manager.cpp,
 0x0000000142DE0D90,sub_0000000142DE0D90,placeholder,,D2Render,Source/D2Render/popcorn_manager.cpp,
 0x0000000142DE0E80,sub_0000000142DE0E80,placeholder,,D2Render,Source/D2Render/popcorn_manager.cpp,
-0x0000000142DE0F70,sub_0000000142DE0F70,placeholder,,D2Render,Source/D2Render/popcorn_manager.cpp,
+0x0000000142DE0F70,tact::ClientHandler::~ClientHandler,blizzard,w3r-debug-callers,D2Render,Source/D2Render/popcorn_manager.cpp,virtual tact::ClientHandler::~ClientHandler(void)
 0x0000000142DE1060,sub_0000000142DE1060,placeholder,,D2Render,Source/D2Render/popcorn_manager.cpp,
 0x0000000142DE1240,sub_0000000142DE1240,placeholder,,D2Render,Source/D2Render/popcorn_manager.cpp,
 0x0000000142DE1330,sub_0000000142DE1330,placeholder,,D2Render,Source/D2Render/popcorn_manager.cpp,
@@ -50123,6 +50132,7 @@ address,name,source,evidence,module,file,note
 0x0000000142F11750,sub_0000000142F11750,placeholder,,D2Render,,
 0x0000000142F127A0,sub_0000000142F127A0,placeholder,,D2Render,,
 0x0000000142F13860,sub_0000000142F13860,placeholder,,D2Render,,
+0x0000000142F139F0,bcToString,blizzard,w3r-debug-callers,D2Render,,"unsigned __int64 bcToString(char *, unsigned __int64, unsigned int)"
 0x0000000142F141D0,sub_0000000142F141D0,placeholder,,D2Render,,
 0x0000000142F15CD0,sub_0000000142F15CD0,placeholder,,D2Render,,
 0x0000000142F15F90,sub_0000000142F15F90,placeholder,,D2Render,,
@@ -53910,12 +53920,12 @@ address,name,source,evidence,module,file,note
 0x000000014327BF10,sub_000000014327BF10,placeholder,,,,
 0x000000014327BFC0,sub_000000014327BFC0,placeholder,,,,
 0x000000014327C100,sub_000000014327C100,placeholder,,,,
-0x000000014327C180,sub_000000014327C180,placeholder,,,,
+0x000000014327C180,pmUploadAllocator::Cleanup,blizzard,w3r-debug-code,,,void pmUploadAllocator::Cleanup(void)
 0x000000014327C2D0,sub_000000014327C2D0,placeholder,,,,
 0x000000014327C3E0,sub_000000014327C3E0,placeholder,,,,
 0x000000014327C400,sub_000000014327C400,placeholder,,,,
 0x000000014327C610,sub_000000014327C610,placeholder,,,,
-0x000000014327C680,sub_000000014327C680,placeholder,,,,
+0x000000014327C680,pmUploadAllocator::Destroy,blizzard,w3r-debug-callers,,,void pmUploadAllocator::Destroy(pmUploadPage *)
 0x000000014327C720,sub_000000014327C720,placeholder,,,,
 0x000000014327C790,sub_000000014327C790,placeholder,,,,
 0x000000014327C7E0,sub_000000014327C7E0,placeholder,,,,
@@ -53924,7 +53934,7 @@ address,name,source,evidence,module,file,note
 0x000000014327DA90,sub_000000014327DA90,placeholder,,prism,,
 0x000000014327DB30,sub_000000014327DB30,placeholder,,prism,,
 0x000000014327DC60,sub_000000014327DC60,placeholder,,prism,,
-0x000000014327DCC0,sub_000000014327DCC0,placeholder,,prism,,
+0x000000014327DCC0,pmApiObject::LogFmt,blizzard,w3r-debug-code,prism,,"pmResult pmApiObject::LogFmt(pmLogLevel, char const *, pmResult, char const *, ...)"
 0x000000014327DD50,sub_000000014327DD50,placeholder,,prism,,
 0x000000014327DDC0,sub_000000014327DDC0,placeholder,,prism,,
 0x000000014327DE40,sub_000000014327DE40,placeholder,,prism,,
@@ -53950,13 +53960,13 @@ address,name,source,evidence,module,file,note
 0x000000014327F270,sub_000000014327F270,placeholder,,prism,,
 0x000000014327F470,sub_000000014327F470,placeholder,,prism,,
 0x000000014327F5D0,sub_000000014327F5D0,placeholder,,prism,,
-0x00000001432806D0,sub_00000001432806D0,placeholder,,prism,,
-0x0000000143280880,sub_0000000143280880,placeholder,,prism,,
-0x0000000143280900,sub_0000000143280900,placeholder,,prism,,
-0x0000000143280A10,sub_0000000143280A10,placeholder,,prism,,
+0x00000001432806D0,pmFormatLogMessage,blizzard,w3r-debug-callers,prism,,"void pmFormatLogMessage(char *, unsigned __int64, pmLogLevel, char const *, pmResult, pmFormatLogFlags, char const *)"
+0x0000000143280880,pmLog,blizzard,w3r-debug-code,prism,,"void pmLog(pmInstance *, pmLogLevel, char const *, pmResult, pmLogFlags, char const *, ...)"
+0x0000000143280900,pmLogV,blizzard,w3r-debug-callers,prism,,"void pmLogV(pmInstance *, pmLogLevel, char const *, pmResult, pmLogFlags, char const *, char *)"
+0x0000000143280A10,pmDefaultLogHandler::OnEvent,blizzard,w3r-debug-code,prism,,"virtual void pmDefaultLogHandler::OnEvent(pmLogLevel, char const *, pmResult, pmLogFlags, char const *)"
 0x0000000143280B30,sub_0000000143280B30,placeholder,,prism,,
 0x0000000143280BC0,sub_0000000143280BC0,placeholder,,prism,,
-0x0000000143280F30,sub_0000000143280F30,placeholder,,prism,,
+0x0000000143280F30,pmInstance::Log,blizzard,w3r-debug-code,prism,,void pmInstance::Log(pmGpuStatus const &)
 0x0000000143281030,sub_0000000143281030,placeholder,,prism,,
 0x0000000143281140,sub_0000000143281140,placeholder,,prism,,
 0x0000000143281260,sub_0000000143281260,placeholder,,prism,,
@@ -54442,7 +54452,7 @@ address,name,source,evidence,module,file,note
 0x00000001432B3680,sub_00000001432B3680,placeholder,,prism,,
 0x00000001432B3770,sub_00000001432B3770,placeholder,,prism,,
 0x00000001432B38C0,sub_00000001432B38C0,placeholder,,prism,,
-0x00000001432B3A10,sub_00000001432B3A10,placeholder,,prism,,
+0x00000001432B3A10,pmPackedTextureDesc::Format,blizzard,w3r-debug-callers,prism,,pmFormat pmPackedTextureDesc::Format(void) const
 0x00000001432B3A30,sub_00000001432B3A30,placeholder,,prism,,
 0x00000001432B3B30,sub_00000001432B3B30,placeholder,,prism,,
 0x00000001432B3BC0,sub_00000001432B3BC0,placeholder,,prism,,
@@ -54508,7 +54518,7 @@ address,name,source,evidence,module,file,note
 0x00000001432C74C0,sub_00000001432C74C0,placeholder,,prism,,
 0x00000001432C7520,sub_00000001432C7520,placeholder,,prism,,
 0x00000001432C77A0,sub_00000001432C77A0,placeholder,,prism,,
-0x00000001432C7A90,sub_00000001432C7A90,placeholder,,prism,,
+0x00000001432C7A90,bcWin32Result,blizzard,w3r-debug-callers,prism,,bcResult bcWin32Result(unsigned long)
 0x00000001432C7AB0,sub_00000001432C7AB0,placeholder,,prism,,
 0x00000001432C7C90,sub_00000001432C7C90,placeholder,,prism,,
 0x00000001432C7D20,sub_00000001432C7D20,placeholder,,prism,,
@@ -54600,9 +54610,10 @@ address,name,source,evidence,module,file,note
 0x00000001432D8B70,sub_00000001432D8B70,placeholder,,prism,,
 0x00000001432D8C60,sub_00000001432D8C60,placeholder,,prism,,
 0x00000001432D8CD0,sub_00000001432D8CD0,placeholder,,prism,,
-0x00000001432D8D20,sub_00000001432D8D20,placeholder,,prism,,
+0x00000001432D8D20,pm_api::DisplayMode::DisplayMode,blizzard,w3r-debug-code,prism,,__cdecl pm_api::DisplayMode::DisplayMode(void)
 0x00000001432D8E20,sub_00000001432D8E20,placeholder,,prism,,
 0x00000001432D8E90,sub_00000001432D8E90,placeholder,,prism,,
+0x00000001432D8F10,pmDisplayMode::pmDisplayMode,blizzard,w3r-debug-callers,prism,,__cdecl pmDisplayMode::pmDisplayMode(void)
 0x00000001432D8F90,sub_00000001432D8F90,placeholder,,prism,,
 0x00000001432D91A0,sub_00000001432D91A0,placeholder,,prism,,
 0x00000001432D92D0,sub_00000001432D92D0,placeholder,,prism,,
@@ -54715,7 +54726,15 @@ address,name,source,evidence,module,file,note
 0x00000001432E6B90,sub_00000001432E6B90,placeholder,,prism,,
 0x00000001432E6EB0,sub_00000001432E6EB0,placeholder,,prism,,
 0x00000001432E7140,sub_00000001432E7140,placeholder,,prism,,
+0x00000001432E73B0,pmComputePipeline::pmComputePipeline,blizzard,w3r-debug-callers,prism,,__cdecl pmComputePipeline::pmComputePipeline(void)
+0x00000001432E73F0,pmConstantBufferView::pmConstantBufferView,blizzard,w3r-debug-callers,prism,,__cdecl pmConstantBufferView::pmConstantBufferView(void)
+0x00000001432E7470,pmDescriptorTable::pmDescriptorTable,blizzard,w3r-debug-callers,prism,,__cdecl pmDescriptorTable::pmDescriptorTable(void)
 0x00000001432E7530,sub_00000001432E7530,placeholder,,prism,,
+0x00000001432E7650,pmRenderPipeline::pmRenderPipeline,blizzard,w3r-debug-callers,prism,,__cdecl pmRenderPipeline::pmRenderPipeline(void)
+0x00000001432E7690,pmRenderTargetView::pmRenderTargetView,blizzard,w3r-debug-callers,prism,,__cdecl pmRenderTargetView::pmRenderTargetView(void)
+0x00000001432E76D0,pmRootSignature::pmRootSignature,blizzard,w3r-debug-callers,prism,,__cdecl pmRootSignature::pmRootSignature(void)
+0x00000001432E7710,pmSampler::pmSampler,blizzard,w3r-debug-callers,prism,,__cdecl pmSampler::pmSampler(void)
+0x00000001432E77D0,pmTexture::pmTexture,blizzard,w3r-debug-callers,prism,,__cdecl pmTexture::pmTexture(void)
 0x00000001432E7CC0,sub_00000001432E7CC0,placeholder,,prism,,
 0x00000001432E88C0,sub_00000001432E88C0,placeholder,,prism,,
 0x00000001432E95B0,sub_00000001432E95B0,placeholder,,prism,,
@@ -54726,7 +54745,7 @@ address,name,source,evidence,module,file,note
 0x00000001432E9840,sub_00000001432E9840,placeholder,,prism,,
 0x00000001432E9860,sub_00000001432E9860,placeholder,,prism,,
 0x00000001432E9940,sub_00000001432E9940,placeholder,,prism,,
-0x00000001432E99D0,sub_00000001432E99D0,placeholder,,prism,,
+0x00000001432E99D0,pmPackedTextureDesc::SampleCount,blizzard,w3r-debug-callers,prism,,pmSampleCount pmPackedTextureDesc::SampleCount(void) const
 0x00000001432E9BB0,sub_00000001432E9BB0,placeholder,,prism,,
 0x00000001432E9C60,sub_00000001432E9C60,placeholder,,prism,,
 0x00000001432E9CF0,sub_00000001432E9CF0,placeholder,,prism,,
@@ -54981,7 +55000,7 @@ address,name,source,evidence,module,file,note
 0x0000000143320870,sub_0000000143320870,placeholder,,prism,,
 0x00000001433208D0,sub_00000001433208D0,placeholder,,prism,,
 0x0000000143320930,sub_0000000143320930,placeholder,,prism,,
-0x0000000143320A40,sub_0000000143320A40,placeholder,,prism,,
+0x0000000143320A40,pm_dx11::ComputePipeline::ComputePipeline,blizzard,w3r-debug-code,prism,,__cdecl pm_dx11::ComputePipeline::ComputePipeline(void)
 0x0000000143320AC0,sub_0000000143320AC0,placeholder,,prism,,
 0x0000000143320BF0,sub_0000000143320BF0,placeholder,,prism,,
 0x0000000143320C70,sub_0000000143320C70,placeholder,,prism,,
@@ -54993,18 +55012,19 @@ address,name,source,evidence,module,file,note
 0x0000000143320FB0,sub_0000000143320FB0,placeholder,,prism,,
 0x0000000143321020,sub_0000000143321020,placeholder,,prism,,
 0x0000000143321080,sub_0000000143321080,placeholder,,prism,,
-0x0000000143321130,sub_0000000143321130,placeholder,,prism,,
+0x0000000143321130,pm_dx11::RenderPipeline::RenderPipeline,blizzard,w3r-debug-code,prism,,__cdecl pm_dx11::RenderPipeline::RenderPipeline(void)
 0x0000000143321250,sub_0000000143321250,placeholder,,prism,,
-0x0000000143321300,sub_0000000143321300,placeholder,,prism,,
+0x0000000143321300,pm_dx11::RootSignature::RootSignature,blizzard,w3r-debug-code,prism,,__cdecl pm_dx11::RootSignature::RootSignature(void)
 0x0000000143321410,sub_0000000143321410,placeholder,,prism,,
 0x0000000143321560,sub_0000000143321560,placeholder,,prism,,
-0x0000000143321610,sub_0000000143321610,placeholder,,prism,,
-0x0000000143321700,sub_0000000143321700,placeholder,,prism,,
+0x0000000143321610,pm_dxgi::SwapChain::SwapChain,blizzard,w3r-debug-code,prism,,__cdecl pm_dxgi::SwapChain::SwapChain(void)
+0x0000000143321700,pm_dx11::Texture::Texture,blizzard,w3r-debug-code,prism,,__cdecl pm_dx11::Texture::Texture(void)
 0x00000001433217B0,sub_00000001433217B0,placeholder,,prism,,
 0x0000000143321880,sub_0000000143321880,placeholder,,prism,,
 0x00000001433218D0,sub_00000001433218D0,placeholder,,prism,,
 0x0000000143321B30,sub_0000000143321B30,placeholder,,prism,,
 0x0000000143321C30,sub_0000000143321C30,placeholder,,prism,,
+0x0000000143321CA0,pmPersistentName::pmPersistentName,blizzard,w3r-debug-callers,prism,,__cdecl pmPersistentName::pmPersistentName(void)
 0x0000000143321CD0,sub_0000000143321CD0,placeholder,,prism,,
 0x0000000143321D40,sub_0000000143321D40,placeholder,,prism,,
 0x0000000143321E60,sub_0000000143321E60,placeholder,,prism,,
@@ -55109,7 +55129,7 @@ address,name,source,evidence,module,file,note
 0x000000014333EA80,sub_000000014333EA80,placeholder,,prism,,
 0x000000014333FB90,sub_000000014333FB90,placeholder,,prism,,
 0x000000014333FCA0,sub_000000014333FCA0,placeholder,,prism,,
-0x000000014333FDD0,sub_000000014333FDD0,placeholder,,prism,,
+0x000000014333FDD0,pm_dx11::CmdListImpl::GetFrameBufferDesc,blizzard,w3r-debug-code,prism,,void pm_dx11::CmdListImpl::GetFrameBufferDesc(pmFrameBufferDesc &)
 0x000000014333FE00,sub_000000014333FE00,placeholder,,prism,,
 0x000000014333FEF0,sub_000000014333FEF0,placeholder,,prism,,
 0x000000014333FF20,sub_000000014333FF20,placeholder,,prism,,
@@ -55120,7 +55140,7 @@ address,name,source,evidence,module,file,note
 0x00000001433410E0,sub_00000001433410E0,placeholder,,prism,,
 0x0000000143341230,sub_0000000143341230,placeholder,,prism,,
 0x00000001433412D0,sub_00000001433412D0,placeholder,,prism,,
-0x0000000143341710,sub_0000000143341710,placeholder,,prism,,
+0x0000000143341710,pmReplayList::Reserve,blizzard,w3r-debug-callers,prism,,"void * pmReplayList::Reserve(unsigned int, unsigned int)"
 0x0000000143341800,sub_0000000143341800,placeholder,,prism,,
 0x0000000143341880,sub_0000000143341880,placeholder,,prism,,
 0x0000000143341920,sub_0000000143341920,placeholder,,prism,,
@@ -55408,10 +55428,10 @@ address,name,source,evidence,module,file,note
 0x000000014337C930,sub_000000014337C930,placeholder,,prism,,
 0x000000014337CA50,sub_000000014337CA50,placeholder,,prism,,
 0x000000014337CC20,sub_000000014337CC20,placeholder,,prism,,
-0x000000014337CC90,sub_000000014337CC90,placeholder,,prism,,
+0x000000014337CC90,pm_dx12::ConstantBufferView::ConstantBufferView,blizzard,w3r-debug-code,prism,,__cdecl pm_dx12::ConstantBufferView::ConstantBufferView(void)
 0x000000014337CD20,sub_000000014337CD20,placeholder,,prism,,
 0x000000014337CE50,sub_000000014337CE50,placeholder,,prism,,
-0x000000014337CF10,sub_000000014337CF10,placeholder,,prism,,
+0x000000014337CF10,pm_dx12::DescriptorTable::DescriptorTable,blizzard,w3r-debug-code,prism,,__cdecl pm_dx12::DescriptorTable::DescriptorTable(void)
 0x000000014337CFC0,sub_000000014337CFC0,placeholder,,prism,,
 0x000000014337D030,sub_000000014337D030,placeholder,,prism,,
 0x000000014337D0A0,sub_000000014337D0A0,placeholder,,prism,,
@@ -55423,11 +55443,11 @@ address,name,source,evidence,module,file,note
 0x000000014337D4F0,sub_000000014337D4F0,placeholder,,prism,,
 0x000000014337D650,sub_000000014337D650,placeholder,,prism,,
 0x000000014337D730,sub_000000014337D730,placeholder,,prism,,
-0x000000014337D7A0,sub_000000014337D7A0,placeholder,,prism,,
+0x000000014337D7A0,pm_dx12::RenderTargetView::RenderTargetView,blizzard,w3r-debug-code,prism,,__cdecl pm_dx12::RenderTargetView::RenderTargetView(void)
 0x000000014337D830,sub_000000014337D830,placeholder,,prism,,
 0x000000014337D880,sub_000000014337D880,placeholder,,prism,,
 0x000000014337DB10,sub_000000014337DB10,placeholder,,prism,,
-0x000000014337DC10,sub_000000014337DC10,placeholder,,prism,,
+0x000000014337DC10,pm_dx12::Sampler::Sampler,blizzard,w3r-debug-code,prism,,__cdecl pm_dx12::Sampler::Sampler(void)
 0x000000014337DC80,sub_000000014337DC80,placeholder,,prism,,
 0x000000014337DCE0,sub_000000014337DCE0,placeholder,,prism,,
 0x000000014337DD50,sub_000000014337DD50,placeholder,,prism,,
@@ -58850,10 +58870,10 @@ address,name,source,evidence,module,file,note
 0x0000000143528FB0,sub_0000000143528FB0,placeholder,,Storm,,
 0x0000000143529010,sub_0000000143529010,placeholder,,Storm,,
 0x0000000143529100,sub_0000000143529100,placeholder,,Storm,,
-0x0000000143529190,sub_0000000143529190,placeholder,,Storm,,
-0x0000000143529850,sub_0000000143529850,placeholder,,Storm,,
-0x00000001435298E0,sub_00000001435298E0,placeholder,,Storm,,
-0x0000000143529A60,sub_0000000143529A60,placeholder,,Storm,,
+0x0000000143529190,Sha1::Pump,blizzard,w3r-debug-code,Storm,,"static void Sha1::Pump(unsigned int *const, unsigned char const *const)"
+0x0000000143529850,Sha1::Initialize,blizzard,w3r-debug-callers,Storm,,void Sha1::Initialize(void)
+0x00000001435298E0,Sha1::Append,blizzard,w3r-debug-callers,Storm,,"void Sha1::Append(void const *, unsigned __int64)"
+0x0000000143529A60,Sha1::Finalize,blizzard,w3r-debug-code,Storm,,void Sha1::Finalize(unsigned char *const)
 0x0000000143529DA0,sub_0000000143529DA0,placeholder,,Storm,,
 0x0000000143529E00,sub_0000000143529E00,placeholder,,Storm,,
 0x0000000143529E60,sub_0000000143529E60,placeholder,,Storm,,
@@ -60253,7 +60273,7 @@ address,name,source,evidence,module,file,note
 0x00000001435EC540,sub_00000001435EC540,placeholder,,tact,,
 0x00000001435EC650,sub_00000001435EC650,placeholder,,tact,,
 0x00000001435EC820,sub_00000001435EC820,placeholder,,tact,,
-0x00000001435EC9D0,sub_00000001435EC9D0,placeholder,,tact,,
+0x00000001435EC9D0,bcIsPrint,blizzard,w3r-debug-callers,tact,,bool bcIsPrint(unsigned int)
 0x00000001435ECAA0,sub_00000001435ECAA0,placeholder,,tact,,
 0x00000001435ECB10,sub_00000001435ECB10,placeholder,,tact,,
 0x00000001435ECB60,sub_00000001435ECB60,placeholder,,tact,,
@@ -62995,10 +63015,10 @@ address,name,source,evidence,module,file,note
 0x0000000143748DE0,sub_0000000143748DE0,placeholder,,,,
 0x0000000143749350,sub_0000000143749350,placeholder,,,,
 0x0000000143749410,sub_0000000143749410,placeholder,,,,
-0x0000000143749620,sub_0000000143749620,placeholder,,,,
-0x0000000143749690,sub_0000000143749690,placeholder,,,,
-0x00000001437496D0,sub_00000001437496D0,placeholder,,,,
-0x0000000143749710,sub_0000000143749710,placeholder,,,,
+0x0000000143749620,stdext::is_noncharacter,blizzard,w3r-debug-callers,,,bool stdext::is_noncharacter(char32_t)
+0x0000000143749690,stdext::is_surrogate,blizzard,w3r-debug-callers,,,bool stdext::is_surrogate(char16_t)
+0x00000001437496D0,stdext::is_trailing_surrogate,blizzard,w3r-debug-callers,,,bool stdext::is_trailing_surrogate(char16_t)
+0x0000000143749710,stdext::utf32_is_valid,blizzard,w3r-debug-callers,,,bool stdext::utf32_is_valid(char32_t)
 0x0000000143749780,sub_0000000143749780,placeholder,,,,
 0x0000000143749920,sub_0000000143749920,placeholder,,,,
 0x0000000143749AC0,sub_0000000143749AC0,placeholder,,,,
@@ -63169,14 +63189,15 @@ address,name,source,evidence,module,file,note
 0x0000000143772490,sub_0000000143772490,placeholder,,,,
 0x0000000143775C70,sub_0000000143775C70,placeholder,,,,
 0x0000000143775CD0,sub_0000000143775CD0,placeholder,,,,
-0x0000000143775D30,sub_0000000143775D30,placeholder,,,,
+0x0000000143775D30,blz::shared_timed_mutex::~shared_timed_mutex,blizzard,w3r-debug-code,,,__cdecl blz::shared_timed_mutex::~shared_timed_mutex(void)
 0x0000000143775D90,sub_0000000143775D90,placeholder,,,,
-0x0000000143775E40,sub_0000000143775E40,placeholder,,,,
-0x0000000143775EB0,sub_0000000143775EB0,placeholder,,,,
+0x0000000143775E40,blz::shared_timed_mutex::try_lock,blizzard,w3r-debug-code,,,bool blz::shared_timed_mutex::try_lock(void)
+0x0000000143775EB0,blz::shared_timed_mutex::unlock,blizzard,w3r-debug-code,,,void blz::shared_timed_mutex::unlock(void)
 0x0000000143775F00,sub_0000000143775F00,placeholder,,,,
-0x0000000143775FB0,sub_0000000143775FB0,placeholder,,,,
+0x0000000143775FB0,blz::shared_timed_mutex::try_lock_shared,blizzard,w3r-debug-code,,,bool blz::shared_timed_mutex::try_lock_shared(void)
 0x0000000143776060,sub_0000000143776060,placeholder,,,,
-0x0000000143776250,sub_0000000143776250,placeholder,,,,
+0x0000000143776220,blz::condition_variable::notify_all,blizzard,w3r-debug-callers,,,void blz::condition_variable::notify_all(void)
+0x0000000143776250,blz::internal::u8fopen,blizzard,w3r-debug-code,,,"_iobuf * blz::internal::u8fopen(char const *, char const *)"
 0x0000000143776370,sub_0000000143776370,placeholder,,,,
 0x00000001437763E0,bcStrCmp,blizzard,assert expression,,,"bcStrCmp(panel->GetName(), panelName) == 0"
 0x0000000143776460,bcStrNCmp,blizzard,assert expression,,,"bcStrNCmp(typeKey.data(), s_typeKey, typeKey.length()) == 0"
@@ -63188,13 +63209,13 @@ address,name,source,evidence,module,file,note
 0x00000001437768E0,sub_00000001437768E0,placeholder,,,,
 0x0000000143776950,sub_0000000143776950,placeholder,,,,
 0x00000001437769C0,sub_00000001437769C0,placeholder,,,,
-0x0000000143776A30,sub_0000000143776A30,placeholder,,,,
-0x0000000143776AD0,sub_0000000143776AD0,placeholder,,,,
-0x0000000143776B80,sub_0000000143776B80,placeholder,,,,
+0x0000000143776A30,bcStrCopy,blizzard,w3r-debug-callers,,,"unsigned __int64 bcStrCopy(char *, unsigned __int64, char const *)"
+0x0000000143776AD0,bcStrNCopy,blizzard,w3r-debug-callers,,,"unsigned __int64 bcStrNCopy(char *, unsigned __int64, char const *, unsigned __int64)"
+0x0000000143776B80,bcStrCat,blizzard,w3r-debug-callers,,,"unsigned __int64 bcStrCat(char *, unsigned __int64, char const *)"
 0x0000000143776C10,sub_0000000143776C10,placeholder,,,,
 0x0000000143776CB0,sub_0000000143776CB0,placeholder,,,,
 0x0000000143776D40,sub_0000000143776D40,placeholder,,,,
-0x0000000143776E00,sub_0000000143776E00,placeholder,,,,
+0x0000000143776E00,bcToHexChar,blizzard,w3r-debug-callers,,,"char bcToHexChar(unsigned int, bool)"
 0x0000000143776E70,sub_0000000143776E70,placeholder,,,,
 0x0000000143776FD0,sub_0000000143776FD0,placeholder,,,,
 0x0000000143777010,sub_0000000143777010,placeholder,,,,
@@ -63288,16 +63309,19 @@ address,name,source,evidence,module,file,note
 0x00000001437819E0,sub_00000001437819E0,placeholder,,,,
 0x0000000143781B80,sub_0000000143781B80,placeholder,,,,
 0x0000000143781C80,sub_0000000143781C80,placeholder,,,,
-0x0000000143781D40,sub_0000000143781D40,placeholder,,,,
+0x0000000143781D40,bcOutputDebugString,blizzard,w3r-debug-callers,,,void bcOutputDebugString(char const *)
+0x0000000143781E10,bcIsDebuggerPresent,blizzard,w3r-debug-callers,,,bool bcIsDebuggerPresent(void)
 0x0000000143781E40,sub_0000000143781E40,placeholder,,,,
 0x0000000143782040,sub_0000000143782040,placeholder,,,,
 0x0000000143782120,sub_0000000143782120,placeholder,,,,
 0x00000001437822F0,sub_00000001437822F0,placeholder,,,,
-0x0000000143782350,sub_0000000143782350,placeholder,,,,
+0x0000000143782350,_bcWalkStack,blizzard,w3r-debug-code,,,unsigned __int64 _bcWalkStack(_CONTEXT &)
 0x0000000143782450,sub_0000000143782450,placeholder,,,,
 0x0000000143782490,sub_0000000143782490,placeholder,,,,
 0x0000000143782570,sub_0000000143782570,placeholder,,,,
 0x0000000143782820,sub_0000000143782820,placeholder,,,,
+0x0000000143782830,bcVSPrintf,blizzard,w3r-debug-callers,,,"int bcVSPrintf(char *, unsigned __int64, char const *, char *)"
+0x0000000143782AF0,bcVSNPrintf,blizzard,w3r-debug-callers,,,"int bcVSNPrintf(char *, unsigned __int64, char const *, char *)"
 0x0000000143782DB0,sub_0000000143782DB0,placeholder,,,,
 0x0000000143783350,sub_0000000143783350,placeholder,,,,
 0x0000000143785240,sub_0000000143785240,placeholder,,,,
@@ -63339,7 +63363,7 @@ address,name,source,evidence,module,file,note
 0x00000001437909B0,sub_00000001437909B0,placeholder,,bc,,
 0x0000000143790B00,sub_0000000143790B00,placeholder,,bc,,
 0x0000000143790CF0,sub_0000000143790CF0,placeholder,,bc,,
-0x0000000143790ED0,sub_0000000143790ED0,placeholder,,bc,,
+0x0000000143790ED0,bcGetFilePath,blizzard,w3r-debug-code,bc,,"bcResult bcGetFilePath(bcFile const &, char *, unsigned __int64)"
 0x0000000143790FE0,sub_0000000143790FE0,placeholder,,bc,,
 0x0000000143791140,sub_0000000143791140,placeholder,,bc,,
 0x00000001437913F0,bcIsFileOpen,blizzard,assert expression,bc,,bcIsFileOpen(file)
@@ -63347,10 +63371,10 @@ address,name,source,evidence,module,file,note
 0x0000000143791470,bcGetFileSize,blizzard,assert expression,bc,,bcGetFileSize(file) == nextFilePos
 0x00000001437914B0,sub_00000001437914B0,placeholder,,bc,,
 0x0000000143791750,bcGetFilePos,blizzard,assert expression,bc,,(bcGetFilePos(file) & 3) == 0
-0x0000000143791790,sub_0000000143791790,placeholder,,bc,,
-0x00000001437917F0,sub_00000001437917F0,placeholder,,bc,,
+0x0000000143791790,bcSetFilePos,blizzard,w3r-debug-code,bc,,"bcResult bcSetFilePos(bcFile &, unsigned __int64)"
+0x00000001437917F0,bcReadFile,blizzard,w3r-debug-code,bc,,"bcResult bcReadFile(bcFile &, void *, unsigned int, unsigned int &)"
 0x00000001437918A0,sub_00000001437918A0,placeholder,,bc,,
-0x0000000143791970,sub_0000000143791970,placeholder,,bc,,
+0x0000000143791970,bcWriteFile,blizzard,w3r-debug-code,bc,,"bcResult bcWriteFile(bcFile &, void const *, unsigned int, unsigned int &)"
 0x00000001437919F0,sub_00000001437919F0,placeholder,,bc,,
 0x0000000143791AB0,sub_0000000143791AB0,placeholder,,bc,,
 0x0000000143791B00,sub_0000000143791B00,placeholder,,bc,,
@@ -63359,13 +63383,14 @@ address,name,source,evidence,module,file,note
 0x0000000143792A10,sub_0000000143792A10,placeholder,,bc,,
 0x0000000143792B80,sub_0000000143792B80,placeholder,,bc,,
 0x0000000143792CB0,sub_0000000143792CB0,placeholder,,bc,,
-0x0000000143792DB0,sub_0000000143792DB0,placeholder,,bc,,
-0x00000001437937C0,sub_00000001437937C0,placeholder,,bc,,
-0x0000000143793820,sub_0000000143793820,placeholder,,bc,,
+0x0000000143792DB0,bcCreateProcess,blizzard,w3r-debug-callers,bc,,"bcResult bcCreateProcess(bcProcess &, char const *, char const *const *const, char const *const *const, bcFile *, bcFile *, bcFile *, bcCrea"
+0x00000001437937C0,bcPollProcess,blizzard,w3r-debug-code,bc,,"bool bcPollProcess(bcProcess &, int &)"
+0x0000000143793820,bcWaitForProcess,blizzard,w3r-debug-code,bc,,int bcWaitForProcess(bcProcess &)
 0x0000000143793880,sub_0000000143793880,placeholder,,bc,,
-0x00000001437938C0,sub_00000001437938C0,placeholder,,bc,,
-0x0000000143793940,sub_0000000143793940,placeholder,,bc,,
-0x00000001437939D0,sub_00000001437939D0,placeholder,,bc,,
+0x00000001437938C0,bcDetachProcess,blizzard,w3r-debug-callers,bc,,void bcDetachProcess(bcProcess &)
+0x0000000143793920,bcGetPid,blizzard,w3r-debug-callers,bc,,int bcGetPid(void)
+0x0000000143793940,bcIsPidActive,blizzard,w3r-debug-code,bc,,bool bcIsPidActive(int)
+0x00000001437939D0,bcCreateShellProcess,blizzard,w3r-debug-code,bc,,"bcResult bcCreateShellProcess(bcProcess &, char const *, char const *const *const, bcFile *, bcFile *, bcFile *, bcCreateProcessFlags, char "
 0x0000000143793AF0,sub_0000000143793AF0,placeholder,,bc,,
 0x0000000143793B80,sub_0000000143793B80,placeholder,,bc,,
 0x0000000143793D80,sub_0000000143793D80,placeholder,,bc,,
@@ -63388,9 +63413,9 @@ address,name,source,evidence,module,file,note
 0x0000000143795440,sub_0000000143795440,placeholder,,bc,,
 0x00000001437954A0,sub_00000001437954A0,placeholder,,bc,,
 0x0000000143795530,sub_0000000143795530,placeholder,,bc,,
-0x0000000143795630,sub_0000000143795630,placeholder,,bc,,
-0x0000000143795720,sub_0000000143795720,placeholder,,bc,,
-0x0000000143795920,sub_0000000143795920,placeholder,,bc,,
+0x0000000143795630,bcMurmurHashData128,blizzard,w3r-debug-code,bc,,"void bcMurmurHashData128(bcHash128 &, void const *, unsigned __int64, unsigned int)"
+0x0000000143795720,bcMurmur128::Data,blizzard,w3r-debug-code,bc,,"void bcMurmur128::Data(void const *, unsigned __int64)"
+0x0000000143795920,bcMurmur128::Done,blizzard,w3r-debug-code,bc,,void bcMurmur128::Done(bcHash128 &)
 0x00000001437959B0,sub_00000001437959B0,placeholder,,bc,,
 0x0000000143795B70,sub_0000000143795B70,placeholder,,bc,,
 0x0000000143795F00,sub_0000000143795F00,placeholder,,bc,,
@@ -63419,7 +63444,7 @@ address,name,source,evidence,module,file,note
 0x0000000143797DE0,sub_0000000143797DE0,placeholder,,bc,,
 0x0000000143798610,sub_0000000143798610,placeholder,,bc,,
 0x00000001437989A0,sub_00000001437989A0,placeholder,,bc,,
-0x0000000143798BB0,sub_0000000143798BB0,placeholder,,bc,,
+0x0000000143798BB0,bcCurrentDateTime,blizzard,w3r-debug-code,bc,,bcDateTime bcCurrentDateTime(int)
 0x0000000143798C40,sub_0000000143798C40,placeholder,,bc,,
 0x0000000143798CE0,sub_0000000143798CE0,placeholder,,bc,,
 0x0000000143799680,sub_0000000143799680,placeholder,,bc,,
@@ -63429,17 +63454,17 @@ address,name,source,evidence,module,file,note
 0x0000000143799960,sub_0000000143799960,placeholder,,bc,,
 0x00000001437999C0,sub_00000001437999C0,placeholder,,bc,,
 0x0000000143799A90,sub_0000000143799A90,placeholder,,bc,,
-0x0000000143799E00,sub_0000000143799E00,placeholder,,bc,,
+0x0000000143799E00,bcMtx44_Transform,blizzard,w3r-debug-code,bc,,"bcMtx44 bcMtx44_Transform(__m128, __m128, __m128)"
 0x000000014379A210,sub_000000014379A210,placeholder,,bc,,
-0x000000014379A310,sub_000000014379A310,placeholder,,bc,,
-0x000000014379A730,sub_000000014379A730,placeholder,,bc,,
-0x000000014379AA70,sub_000000014379AA70,placeholder,,bc,,
-0x000000014379AC10,sub_000000014379AC10,placeholder,,bc,,
-0x000000014379ADB0,sub_000000014379ADB0,placeholder,,bc,,
-0x000000014379AF10,sub_000000014379AF10,placeholder,,bc,,
+0x000000014379A310,bcMtx44_LH_View,blizzard,w3r-debug-code,bc,,"bcMtx44 bcMtx44_LH_View(__m128, __m128, __m128)"
+0x000000014379A730,bcMtx44_RH_View,blizzard,w3r-debug-code,bc,,"bcMtx44 bcMtx44_RH_View(__m128, __m128, __m128)"
+0x000000014379AA70,bcMtx44_LH_Ortho,blizzard,w3r-debug-code,bc,,"bcMtx44 bcMtx44_LH_Ortho(float, float, float, float, float, float)"
+0x000000014379AC10,bcMtx44_RH_Ortho,blizzard,w3r-debug-code,bc,,"bcMtx44 bcMtx44_RH_Ortho(float, float, float, float, float, float)"
+0x000000014379ADB0,bcMtx44_LH_Persp,blizzard,w3r-debug-code,bc,,"bcMtx44 bcMtx44_LH_Persp(float, float, float, float)"
+0x000000014379AF10,bcMtx44_RH_Persp,blizzard,w3r-debug-code,bc,,"bcMtx44 bcMtx44_RH_Persp(float, float, float, float)"
 0x000000014379B070,sub_000000014379B070,placeholder,,bc,,
-0x000000014379B2B0,sub_000000014379B2B0,placeholder,,bc,,
-0x000000014379B630,sub_000000014379B630,placeholder,,bc,,
+0x000000014379B2B0,bcDeterminant44,blizzard,w3r-debug-callers,bc,,float bcDeterminant44(bcMtx44 const &)
+0x000000014379B630,bcInverse44,blizzard,w3r-debug-code,bc,,bcMtx44 bcInverse44(bcMtx44 const &)
 0x000000014379B710,sub_000000014379B710,placeholder,,bc,,
 0x000000014379B770,sub_000000014379B770,placeholder,,bc,,
 0x000000014379B7E0,sub_000000014379B7E0,placeholder,,bc,,
@@ -63455,7 +63480,7 @@ address,name,source,evidence,module,file,note
 0x000000014379BFC0,sub_000000014379BFC0,placeholder,,bc,,
 0x000000014379C020,sub_000000014379C020,placeholder,,bc,,
 0x000000014379C070,sub_000000014379C070,placeholder,,bc,,
-0x000000014379C110,sub_000000014379C110,placeholder,,bc,,
+0x000000014379C110,bcAdjoint,blizzard,w3r-debug-callers,bc,,bcMtx44 bcAdjoint(bcMtx44 const &)
 0x000000014379D8E0,sub_000000014379D8E0,placeholder,,bc,,
 0x000000014379D9E0,sub_000000014379D9E0,placeholder,,bc,,
 0x000000014379DB00,sub_000000014379DB00,placeholder,,bc,,
@@ -63464,7 +63489,7 @@ address,name,source,evidence,module,file,note
 0x000000014379EA90,sub_000000014379EA90,placeholder,,bc,,
 0x000000014379EAE0,sub_000000014379EAE0,placeholder,,bc,,
 0x000000014379EB70,sub_000000014379EB70,placeholder,,bc,,
-0x000000014379ECC0,sub_000000014379ECC0,placeholder,,bc,,
+0x000000014379ECC0,_bcObjectPoolBase::_bcObjectPoolBase,blizzard,w3r-debug-code,bc,,"__cdecl _bcObjectPoolBase::_bcObjectPoolBase(bcMemoryAllocator &, unsigned int, unsigned int, unsigned int, unsigned int)"
 0x000000014379EDE0,sub_000000014379EDE0,placeholder,,bc,,
 0x000000014379EEC0,sub_000000014379EEC0,placeholder,,bc,,
 0x000000014379EF80,sub_000000014379EF80,placeholder,,bc,,
@@ -63479,6 +63504,7 @@ address,name,source,evidence,module,file,note
 0x000000014379FE20,sub_000000014379FE20,placeholder,,bc,,
 0x00000001437A0220,sub_00000001437A0220,placeholder,,bc,,
 0x00000001437A1730,sub_00000001437A1730,placeholder,,bc,,
+0x00000001437A17E0,_bcObjectPoolListLink::_bcObjectPoolListLink,blizzard,w3r-debug-callers,bc,,__cdecl _bcObjectPoolListLink::_bcObjectPoolListLink(void)
 0x00000001437A1A50,sub_00000001437A1A50,placeholder,,bc,,
 0x00000001437A1C00,sub_00000001437A1C00,placeholder,,bc,,
 0x00000001437A1C20,sub_00000001437A1C20,placeholder,,bc,,
@@ -63497,9 +63523,9 @@ address,name,source,evidence,module,file,note
 0x00000001437A2CF0,sub_00000001437A2CF0,placeholder,,bc,,
 0x00000001437A2F10,sub_00000001437A2F10,placeholder,,bc,,
 0x00000001437A31E0,sub_00000001437A31E0,placeholder,,bc,,
-0x00000001437A3980,sub_00000001437A3980,placeholder,,bc,,
-0x00000001437A3A60,sub_00000001437A3A60,placeholder,,bc,,
-0x00000001437A3B10,sub_00000001437A3B10,placeholder,,bc,,
+0x00000001437A3980,_bcRdRand,blizzard,w3r-debug-code,bc,,bool _bcRdRand(unsigned __int64 &)
+0x00000001437A3A60,_bcRdRandIsOkay,blizzard,w3r-debug-code,bc,,bool _bcRdRandIsOkay(void)
+0x00000001437A3B10,bcCpuArchitectureToFamily,blizzard,w3r-debug-callers,bc,,bcCpuFamily bcCpuArchitectureToFamily(bcCpuArchitecture)
 0x00000001437A3BC0,sub_00000001437A3BC0,placeholder,,bc,,
 0x00000001437A3C60,sub_00000001437A3C60,placeholder,,bc,,
 0x00000001437A3D00,sub_00000001437A3D00,placeholder,,bc,,
@@ -63564,14 +63590,14 @@ address,name,source,evidence,module,file,note
 0x00000001437ADEE0,sub_00000001437ADEE0,placeholder,,bc,,
 0x00000001437AE120,sub_00000001437AE120,placeholder,,bc,,
 0x00000001437AE1C0,sub_00000001437AE1C0,placeholder,,bc,,
-0x00000001437AE260,sub_00000001437AE260,placeholder,,bc,,
+0x00000001437AE260,bcPollFileWatcher,blizzard,w3r-debug-code,bc,,"bcResult bcPollFileWatcher(bcFileWatcher &, bcDuration)"
 0x00000001437AE2F0,sub_00000001437AE2F0,placeholder,,bc,,
 0x00000001437AE4E0,sub_00000001437AE4E0,placeholder,,bc,,
 0x00000001437AE550,sub_00000001437AE550,placeholder,,bc,,
 0x00000001437AE5B0,sub_00000001437AE5B0,placeholder,,bc,,
 0x00000001437AE7A0,sub_00000001437AE7A0,placeholder,,bc,,
 0x00000001437AE820,sub_00000001437AE820,placeholder,,bc,,
-0x00000001437AE860,sub_00000001437AE860,placeholder,,bc,,
+0x00000001437AE860,_bcPollFileWatcher,blizzard,w3r-debug-callers,bc,,"bool _bcPollFileWatcher(bcFileWatcher &, bcFileEvent &, char (&)[780], bcDuration)"
 0x00000001437AEBD0,sub_00000001437AEBD0,placeholder,,bc,,
 0x00000001437AEDD0,sub_00000001437AEDD0,placeholder,,bc,,
 0x00000001437AEF70,sub_00000001437AEF70,placeholder,,bc,,
@@ -63674,9 +63700,9 @@ address,name,source,evidence,module,file,note
 0x00000001437C2030,sub_00000001437C2030,placeholder,,bc,,
 0x00000001437C2070,sub_00000001437C2070,placeholder,,bc,,
 0x00000001437C20B0,sub_00000001437C20B0,placeholder,,bc,,
-0x00000001437C2130,sub_00000001437C2130,placeholder,,bc,,
+0x00000001437C2130,bcGetPowerStatus,blizzard,w3r-debug-code,bc,,void bcGetPowerStatus(bcPowerStatus &)
 0x00000001437C22F0,sub_00000001437C22F0,placeholder,,bc,,
-0x00000001437C27F0,sub_00000001437C27F0,placeholder,,bc,,
+0x00000001437C27F0,bcOsVersion::bcOsVersion,blizzard,w3r-debug-code,bc,,__cdecl bcOsVersion::bcOsVersion(void)
 0x00000001437C29B0,sub_00000001437C29B0,placeholder,,bc,,
 0x00000001437C2B70,sub_00000001437C2B70,placeholder,,bc,,
 0x00000001437C2C00,sub_00000001437C2C00,placeholder,,bc,,
@@ -63706,7 +63732,7 @@ address,name,source,evidence,module,file,note
 0x00000001437C55B0,sub_00000001437C55B0,placeholder,,bc,,
 0x00000001437C56C0,sub_00000001437C56C0,placeholder,,bc,,
 0x00000001437C5730,sub_00000001437C5730,placeholder,,bc,,
-0x00000001437C57A0,sub_00000001437C57A0,placeholder,,bc,,
+0x00000001437C57A0,bcInternalResult,blizzard,w3r-debug-code,bc,,bcResult bcInternalResult(bcInternalCode)
 0x00000001437C5810,sub_00000001437C5810,placeholder,,bc,,
 0x00000001437C5E50,sub_00000001437C5E50,placeholder,,bc,,
 0x00000001437C62F0,sub_00000001437C62F0,placeholder,,bc,,
@@ -63879,11 +63905,12 @@ address,name,source,evidence,module,file,note
 0x00000001437D6850,sub_00000001437D6850,placeholder,,Storm,,
 0x00000001437D6890,sub_00000001437D6890,placeholder,,Storm,,
 0x00000001437D68C0,sub_00000001437D68C0,placeholder,,Storm,,
-0x00000001437D69E0,sub_00000001437D69E0,placeholder,,Storm,,
+0x00000001437D69C0,SErrClearFrame,blizzard,w3r-debug-callers,Storm,,void SErrClearFrame(void *)
+0x00000001437D69E0,SErrAddFrameText,blizzard,w3r-debug-code,Storm,,"void SErrAddFrameText(char const *, ...)"
 0x00000001437D6B40,sub_00000001437D6B40,placeholder,,Storm,,
-0x00000001437D6C40,sub_00000001437D6C40,placeholder,,Storm,,
-0x00000001437D6E60,sub_00000001437D6E60,placeholder,,Storm,,
-0x00000001437D7070,sub_00000001437D7070,placeholder,,Storm,,
+0x00000001437D6C40,SErrClearFrameEx,blizzard,w3r-debug-callers,Storm,,"void SErrClearFrameEx(int, void *)"
+0x00000001437D6E60,SErrAddFrameTextEx,blizzard,w3r-debug-code,Storm,,"void SErrAddFrameTextEx(int, char const *, ...)"
+0x00000001437D7070,SErrClearFrameLine,blizzard,w3r-debug-code,Storm,,void SErrClearFrameLine(int)
 0x00000001437D7110,sub_00000001437D7110,placeholder,,Storm,,
 0x00000001437D71E0,sub_00000001437D71E0,placeholder,,Storm,,
 0x00000001437D7310,sub_00000001437D7310,placeholder,,Storm,,
@@ -63926,13 +63953,13 @@ address,name,source,evidence,module,file,note
 0x00000001437DC790,sub_00000001437DC790,placeholder,,Storm,,
 0x00000001437DC800,sub_00000001437DC800,placeholder,,Storm,,
 0x00000001437DC9A0,sub_00000001437DC9A0,placeholder,,Storm,,
-0x00000001437DCB90,sub_00000001437DCB90,placeholder,,Storm,,
-0x00000001437DCC30,sub_00000001437DCC30,placeholder,,Storm,,
+0x00000001437DCB90,SStrCmpUTF8I,blizzard,w3r-debug-code,Storm,,"int SStrCmpUTF8I(char const *, char const *, unsigned __int64)"
+0x00000001437DCC30,SStrSortUTF8I,blizzard,w3r-debug-code,Storm,,"int SStrSortUTF8I(char const *, char const *, unsigned __int64)"
 0x00000001437DCD20,sub_00000001437DCD20,placeholder,,Storm,,
 0x00000001437DCDC0,sub_00000001437DCDC0,placeholder,,Storm,,
 0x00000001437DCE80,sub_00000001437DCE80,placeholder,,Storm,,
-0x00000001437DCF20,sub_00000001437DCF20,placeholder,,Storm,,probably SStrPrintf (paired with the Release build by calls)
-0x00000001437DD010,sub_00000001437DD010,placeholder,,Storm,,
+0x00000001437DCF20,SStrPrintf,blizzard,w3r-debug-callers,Storm,,"unsigned long SStrPrintf(char *, unsigned __int64, char const *, ...)"
+0x00000001437DD010,SStrVPrintf,blizzard,w3r-debug-callers,Storm,,"unsigned long SStrVPrintf(char *, unsigned __int64, char const *, char *)"
 0x00000001437DD0F0,sub_00000001437DD0F0,placeholder,,Storm,,
 0x00000001437DD340,sub_00000001437DD340,placeholder,,Storm,,
 0x00000001437DD680,sub_00000001437DD680,placeholder,,Storm,,
@@ -63945,7 +63972,7 @@ address,name,source,evidence,module,file,note
 0x00000001437DE180,sub_00000001437DE180,placeholder,,Storm,,
 0x00000001437DE470,sub_00000001437DE470,placeholder,,Storm,,
 0x00000001437DE650,sub_00000001437DE650,placeholder,,Storm,,
-0x00000001437DE850,sub_00000001437DE850,placeholder,,Storm,,
+0x00000001437DE850,SStrHashHT,blizzard,w3r-debug-code,Storm,,unsigned long SStrHashHT(char const *)
 0x00000001437DE940,sub_00000001437DE940,placeholder,,Storm,,
 0x00000001437DEB60,sub_00000001437DEB60,placeholder,,Storm,,
 0x00000001437DEC20,sub_00000001437DEC20,placeholder,,Storm,,
@@ -63961,7 +63988,7 @@ address,name,source,evidence,module,file,note
 0x00000001437E00F0,sub_00000001437E00F0,placeholder,,Storm,,
 0x00000001437E1190,sub_00000001437E1190,placeholder,,Storm,,
 0x00000001437E1BC0,sub_00000001437E1BC0,placeholder,,Storm,,
-0x00000001437E1C10,sub_00000001437E1C10,placeholder,,Storm,,
+0x00000001437E1C10,SErrStatic::Get,blizzard,w3r-debug-callers,Storm,,static SErrStatic & SErrStatic::Get(void)
 0x00000001437E1C90,sub_00000001437E1C90,placeholder,,Storm,,
 0x00000001437E1D00,sub_00000001437E1D00,placeholder,,Storm,,
 0x00000001437E1E00,sub_00000001437E1E00,placeholder,,Storm,,
@@ -63999,7 +64026,6 @@ address,name,source,evidence,module,file,note
 0x00000001437E84A0,sub_00000001437E84A0,placeholder,,,,
 0x00000001437E8540,sub_00000001437E8540,placeholder,,,,
 0x00000001437E89D0,sub_00000001437E89D0,placeholder,,,,
-0x00000001437E8A20,sub_00000001437E8A20,placeholder,,,,
 0x00000001437E8AC0,sub_00000001437E8AC0,placeholder,,,,
 0x00000001437E8B90,sub_00000001437E8B90,placeholder,,,,
 0x00000001437E8CD0,sub_00000001437E8CD0,placeholder,,,,
@@ -64180,13 +64206,13 @@ address,name,source,evidence,module,file,note
 0x000000014381F340,sub_000000014381F340,placeholder,,,,
 0x000000014381F630,sub_000000014381F630,placeholder,,,,
 0x000000014381F910,sub_000000014381F910,placeholder,,,,
-0x000000014381F970,sub_000000014381F970,placeholder,,,,
+0x000000014381F970,crashy::GetThreadStackInfo,blizzard,w3r-debug-code,,,"bool crashy::GetThreadStackInfo(unsigned long, unsigned __int64 &, unsigned __int64 &, unsigned __int64 &)"
 0x000000014381FB50,sub_000000014381FB50,placeholder,,,,
-0x000000014381FC30,sub_000000014381FC30,placeholder,,,,
+0x000000014381FC30,crashy::IsDebuggerPresent,blizzard,w3r-debug-callers,,,bool crashy::IsDebuggerPresent(void)
 0x000000014381FC70,sub_000000014381FC70,placeholder,,,,
 0x000000014381FF20,sub_000000014381FF20,placeholder,,,,
 0x000000014381FFA0,sub_000000014381FFA0,placeholder,,,,
-0x0000000143820010,sub_0000000143820010,placeholder,,,,
+0x0000000143820010,crashy::IsHostOnBlizzardInternalNetwork,blizzard,w3r-debug-code,,,bool crashy::IsHostOnBlizzardInternalNetwork(void)
 0x00000001438200E0,sub_00000001438200E0,placeholder,,,,
 0x0000000143820100,sub_0000000143820100,placeholder,,,,
 0x00000001438201A0,sub_00000001438201A0,placeholder,,,,
@@ -64206,16 +64232,17 @@ address,name,source,evidence,module,file,note
 0x0000000143823130,sub_0000000143823130,placeholder,,,,
 0x0000000143823160,sub_0000000143823160,placeholder,,,,
 0x00000001438231B0,sub_00000001438231B0,placeholder,,,,
+0x0000000143823200,crashy::GUID::GUID,blizzard,w3r-debug-callers,,,__cdecl crashy::GUID::GUID(void)
 0x0000000143823230,sub_0000000143823230,placeholder,,,,
-0x0000000143823300,sub_0000000143823300,placeholder,,,,
+0x0000000143823300,crashy::StackFrame::StackFrame,blizzard,w3r-debug-code,,,__cdecl crashy::StackFrame::StackFrame(void)
 0x00000001438233B0,sub_00000001438233B0,placeholder,,,,
 0x00000001438233E0,sub_00000001438233E0,placeholder,,,,
 0x0000000143823450,sub_0000000143823450,placeholder,,,,
 0x0000000143823490,sub_0000000143823490,placeholder,,,,
-0x0000000143823530,sub_0000000143823530,placeholder,,,,
+0x0000000143823530,crashy::Report::open,blizzard,w3r-debug-code,,,bool crashy::Report::open(char const *)
 0x0000000143823770,sub_0000000143823770,placeholder,,,,
-0x00000001438237F0,sub_00000001438237F0,placeholder,,,,
-0x00000001438239D0,sub_00000001438239D0,placeholder,,,,
+0x00000001438237F0,crashy::Report::add_attachment,blizzard,w3r-debug-code,,,"bool crashy::Report::add_attachment(char const *, bool)"
+0x00000001438239D0,crashy::Report::printf,blizzard,w3r-debug-code,,,"int crashy::Report::printf(char const *, ...)"
 0x0000000143823A30,sub_0000000143823A30,placeholder,,,,
 0x0000000143823C50,sub_0000000143823C50,placeholder,,,,
 0x0000000143823CE0,sub_0000000143823CE0,placeholder,,,,
@@ -64243,26 +64270,28 @@ address,name,source,evidence,module,file,note
 0x0000000143825E60,sub_0000000143825E60,placeholder,,,,
 0x0000000143825E90,sub_0000000143825E90,placeholder,,,,
 0x0000000143825EC0,sub_0000000143825EC0,placeholder,,,,
-0x0000000143826470,sub_0000000143826470,placeholder,,,,
-0x0000000143826520,sub_0000000143826520,placeholder,,,,
-0x0000000143826600,sub_0000000143826600,placeholder,,,,
-0x00000001438266F0,sub_00000001438266F0,placeholder,,,,
-0x00000001438267C0,sub_00000001438267C0,placeholder,,,,
-0x00000001438268A0,sub_00000001438268A0,placeholder,,,,
+0x0000000143826470,crashy::internal::FileExists,blizzard,w3r-debug-code,,,bool crashy::internal::FileExists(char const *)
+0x0000000143826520,crashy::internal::FileOpen,blizzard,w3r-debug-code,,,"_iobuf * crashy::internal::FileOpen(char const *, char const *)"
+0x0000000143826600,crashy::internal::FileCopy,blizzard,w3r-debug-code,,,"bool crashy::internal::FileCopy(char const *, char const *)"
+0x00000001438266F0,crashy::internal::GetTempDir,blizzard,w3r-debug-code,,,"bool crashy::internal::GetTempDir(char *, unsigned __int64)"
+0x00000001438267C0,crashy::internal::MakeDir,blizzard,w3r-debug-code,,,"bool crashy::internal::MakeDir(char const *, bool)"
+0x00000001438268A0,crashy::internal::vsnprintf,blizzard,w3r-debug-callers,,,"int crashy::internal::vsnprintf(char *, unsigned __int64, char const *, char *)"
+0x00000001438268F0,crashy::internal::snprintf,blizzard,w3r-debug-code,,,"int crashy::internal::snprintf(char *, unsigned __int64, char const *, ...)"
 0x0000000143826950,sub_0000000143826950,placeholder,,,,
+0x00000001438269F0,crashy::internal::GetPathLeaf,blizzard,w3r-debug-callers,,,wchar_t const * crashy::internal::GetPathLeaf(wchar_t const *)
 0x0000000143826A90,sub_0000000143826A90,placeholder,,,,
 0x0000000143826EC0,sub_0000000143826EC0,placeholder,,,,
 0x0000000143826F10,wmemset,library,runtime-identity,MSVC runtime,,libucrtd.lib wmemcpy_s.obj
-0x0000000143826F80,sub_0000000143826F80,placeholder,,,,
+0x0000000143826F80,crashy::internal::FileBasename,blizzard,w3r-debug-callers,,,"bool crashy::internal::FileBasename(char const *, char *, unsigned __int64)"
 0x0000000143827090,sub_0000000143827090,placeholder,,,,
-0x0000000143827190,sub_0000000143827190,placeholder,,,,
-0x0000000143827290,sub_0000000143827290,placeholder,,,,
+0x0000000143827190,crashy::internal::PathAppend,blizzard,w3r-debug-callers,,,"bool crashy::internal::PathAppend(char *, char const *, unsigned __int64)"
+0x0000000143827290,crashy::internal::strlcpy,blizzard,w3r-debug-callers,,,"unsigned __int64 crashy::internal::strlcpy(char *, char const *, unsigned __int64)"
 0x0000000143827390,sub_0000000143827390,placeholder,,,,
-0x00000001438274C0,sub_00000001438274C0,placeholder,,,,
+0x00000001438274C0,crashy::internal::MonotonicTimeNs,blizzard,w3r-debug-callers,,,unsigned __int64 crashy::internal::MonotonicTimeNs(void)
 0x0000000143827710,sub_0000000143827710,placeholder,,,,
 0x0000000143827750,sub_0000000143827750,placeholder,,,,
-0x0000000143827AC0,sub_0000000143827AC0,placeholder,,,,
-0x0000000143827E70,sub_0000000143827E70,placeholder,,,,
+0x0000000143827AC0,crashy::StackTraceFast,blizzard,w3r-debug-code,,,"int crashy::StackTraceFast(crashy::StackFrame *, unsigned int, unsigned int)"
+0x0000000143827E70,crashy::GetSymbol,blizzard,w3r-debug-code,,,"bool crashy::GetSymbol(unsigned __int64, crashy::Symbol &)"
 0x0000000143828140,sub_0000000143828140,placeholder,,,,probably ERRORMANAGER_DumpRegisters (paired with the Release build by calls)
 0x0000000143828240,sub_0000000143828240,placeholder,,,,
 0x00000001438282A0,sub_00000001438282A0,placeholder,,,,

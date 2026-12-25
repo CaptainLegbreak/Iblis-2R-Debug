@@ -30517,7 +30517,7 @@
     {
      "va": "0x00000001404E2980",
      "length": 123,
-     "name": "sub_00000001404E2980"
+     "name": "bcUtfState::bcUtfState"
     },
     {
      "va": "0x00000001404E2E10",
@@ -57553,7 +57553,7 @@
     {
      "va": "0x000000014177F350",
      "length": 79,
-     "name": "sub_000000014177F350"
+     "name": "tact::_BatchedDownloadInfo::_BatchedDownloadInfo"
     },
     {
      "va": "0x000000014177F5D0",
@@ -90454,7 +90454,7 @@
     {
      "va": "0x000000014101CC50",
      "length": 47,
-     "name": "sub_000000014101CC50"
+     "name": "pmDescriptorTableDesc::pmDescriptorTableDesc"
     },
     {
      "va": "0x000000014101CC90",
@@ -90514,7 +90514,7 @@
     {
      "va": "0x000000014101D2A0",
      "length": 41,
-     "name": "sub_000000014101D2A0"
+     "name": "pmRenderPassBaseAction::pmRenderPassBaseAction"
     },
     {
      "va": "0x000000014101D2E0",
@@ -90549,7 +90549,7 @@
     {
      "va": "0x000000014101D620",
      "length": 67,
-     "name": "sub_000000014101D620"
+     "name": "pmSlotDesc::pmSlotDesc"
     },
     {
      "va": "0x000000014101D6B0",
@@ -112875,7 +112875,7 @@
     {
      "va": "0x0000000142DE0F70",
      "length": 186,
-     "name": "sub_0000000142DE0F70"
+     "name": "tact::ClientHandler::~ClientHandler"
     },
     {
      "va": "0x0000000142DE1060",
@@ -120052,7 +120052,7 @@
     {
      "va": "0x0000000142C99D60",
      "length": 63,
-     "name": "sub_0000000142C99D60"
+     "name": "pmFrameBufferDesc::pmFrameBufferDesc"
     },
     {
      "va": "0x0000000142C99DE0",
@@ -120317,7 +120317,7 @@
     {
      "va": "0x0000000142C9FAD0",
      "length": 73,
-     "name": "sub_0000000142C9FAD0"
+     "name": "tact::_DoubleBufferPool::~_DoubleBufferPool"
     },
     {
      "va": "0x0000000142C9FB30",
@@ -161607,11 +161607,6 @@
      "va": "0x0000000141800430",
      "length": 98,
      "name": "sub_0000000141800430"
-    },
-    {
-     "va": "0x00000001418004B0",
-     "length": 47,
-     "name": "sub_00000001418004B0"
     },
     {
      "va": "0x00000001418004F0",

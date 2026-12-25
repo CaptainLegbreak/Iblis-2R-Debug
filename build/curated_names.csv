@@ -1,8 +1,16 @@
 address,name,source,evidence,module,file,note
 0x00000001403341C0,GetGlobalInitParams,blizzard,assert expression,,,GetGlobalInitParams().perftestNoStats || !bcIsStrNullOrEmpty(perftestOut)
 0x0000000140335770,D2_ReportAssert,inferred,every assert calls it,,,Source/Include/D2Assert.h
+0x0000000140335800,SStrCmpI,blizzard,w3r-debug-callers,,,"int SStrCmpI(char const *, char const *)"
+0x00000001403358A0,SStrCopySafe,blizzard,w3r-debug-callers,,,"unsigned __int64 SStrCopySafe(char *, char const *, unsigned __int64)"
+0x000000014033AB80,blz::mutex::~mutex,blizzard,w3r-debug-callers,,,__cdecl blz::mutex::~mutex(void)
+0x000000014033EAD0,blz::mutex::lock,blizzard,w3r-debug-callers,,,void blz::mutex::lock(void)
+0x000000014033FE80,blz::mutex::unlock,blizzard,w3r-debug-callers,,,void blz::mutex::unlock(void)
 0x0000000140343890,bcAtomicCompareExchangeStrong,blizzard,assert expression,,,"bcAtomicCompareExchangeStrong(m_threadCheck, one, zero, bcMemoryOrder::Relaxed) == true"
+0x00000001403477F0,blz::_shared_ptr_manager::add_shared,blizzard,w3r-debug-code,,,bool blz::_shared_ptr_manager::add_shared(void)
+0x00000001403478B0,bcFromNanoseconds,blizzard,w3r-debug-callers,,,bcDuration bcFromNanoseconds(__int64)
 0x0000000140362310,bcIsStrNullOrEmpty,blizzard,assert expression,,,!bcIsStrNullOrEmpty(filename)
+0x0000000140362420,bcSNPrintf,blizzard,w3r-debug-code,,,"int bcSNPrintf(char *, unsigned __int64, char const *, ...)"
 0x0000000140366150,D2_ReportAssertMessage,inferred,asserts with a message call it,,,Source/Include/D2Assert.h
 0x00000001403690F0,GameGetFrameCount,blizzard,assert expression,,,ptRecord->nFrame == (int)GameGetFrameCount()
 0x000000014038E480,DataTablesGetNumLevels,blizzard,assert expression,,,eLevelId > 0 && eLevelId < DataTablesGetNumLevels(ver)
@@ -14,19 +22,25 @@ address,name,source,evidence,module,file,note
 0x000000014039E720,UnitGetCenterRoom,blizzard,assert expression,,,!rooms.IsEmpty() && rooms.Front() == UnitGetCenterRoom()
 0x000000014039EF70,UnitGetEnemy,blizzard,assert expression,,,UnitGetEnemy(hUnit) == nullptr
 0x00000001403A8560,DataTablesGetMonsterCount,blizzard,assert expression,,,nIdx >= 0 && nIdx < DataTablesGetMonsterCount(ver)
+0x00000001403AAFC0,blz::condition_variable::~condition_variable,blizzard,w3r-debug-callers,,,__cdecl blz::condition_variable::~condition_variable(void)
 0x00000001403B7930,SStrLen,blizzard,assert expression,,,SStrLen((const char*)pdwName1) <= 8
+0x00000001403ED400,SStrCatSafe,blizzard,w3r-debug-callers,,,"unsigned __int64 SStrCatSafe(char *, char const *, unsigned __int64)"
 0x00000001403F6670,OnlineServices::IsFullySignedIn,blizzard,assert expression,,,OnlineServices::IsFullySignedIn()
 0x00000001404037D0,UICanShow,blizzard,assert expression,,,UICanShow(UI::Trade)
 0x000000014041B140,bcAbs,blizzard,assert expression,,,bcAbs(offset) < (0.005f * 3.28084f)
 0x000000014041D760,AutoMapAddTown,blizzard,its own message,,,AutoMapAddTown() - Why are you calling this function here???
 0x000000014041E790,MonsterClassTestFlag,blizzard,assert expression,,,"MonsterClassTestFlag(UnitGetGameVersion(unit), UnitGetClassEx(unit, ""D:\\jenkins\\workspace\\diablo"
+0x000000014041FFC0,bcToSeconds,blizzard,w3r-debug-callers,,,__int64 bcToSeconds(bcDuration)
 0x000000014042CC00,Settings::BlendedShadows,blizzard,assert expression,,,Settings::BlendedShadows().Get() == 0
 0x00000001404513C0,Settings::AutomapFadeAllOpacity,blizzard,assert expression,,,Settings::AutomapFadeAllOpacity().Get() == 0
+0x000000014046D1F0,bcGetY,blizzard,w3r-debug-callers,,,float bcGetY(__m128)
 0x0000000140485DE0,sPlayerLoad,blizzard,its own message,,,sPlayerLoad: Invalid game version setting
 0x0000000140487600,ProgressionVideoHelperWidget::OnMessage,blizzard,its own message,,,ProgressionVideoHelperWidget::OnMessage: Handling PlayVideo message for '%s'
 0x00000001404AA3B0,bcMax,blizzard,assert expression,,,"bcMax(2, m_capacity + (m_capacity >> 1)) > m_capacity"
+0x00000001404D1230,bcSPrintf,blizzard,w3r-debug-code,,,"int bcSPrintf(char *, unsigned __int64, char const *, ...)"
 0x00000001404D4850,DataTablesGetNumSkills,blizzard,assert expression,,,nSkill > 0 && nSkill < DataTablesGetNumSkills(ver)
 0x00000001404D4F60,CmdTblGetCmd,blizzard,assert expression,,,"CmdTblGetCmd(CMD_MESSAGELOG, CmdType::Primary) == 78"
+0x00000001404E2980,bcUtfState::bcUtfState,blizzard,w3r-debug-callers,,,__cdecl bcUtfState::bcUtfState(void)
 0x00000001404E9950,DataTablesGetDrlgPresets,blizzard,assert expression,,,ePreset < DataTablesGetDrlgPresets(m_Ver)
 0x00000001404F90E0,sSCmd_VideoPlay,blizzard,its own message,,,sSCmd_VideoPlay: Received server message to play video '%s'
 0x0000000140505EF0,sPlayerSave,blizzard,its own message,,,sPlayerSave: Invalid game version setting
@@ -39,8 +53,11 @@ address,name,source,evidence,module,file,note
 0x00000001405371D0,StateIsAnimated,blizzard,assert expression,,,StateIsAnimated(GetStateInfo(state))
 0x000000014054CA80,InventoryItemManager::GetItemInCursor,blizzard,assert expression,,,!InventoryItemManager::GetItemInCursor() || ImbueItemsPanel::GetImbueItem()
 0x0000000140573F50,DataTablesGetNumStates,blizzard,assert expression,,,nState >= 0 && nStat < DataTablesGetNumStates(ver)
+0x000000014057FE30,bcFromSeconds,blizzard,w3r-debug-callers,,,bcDuration bcFromSeconds(__int64)
 0x000000014057FF70,Settings::MasterVolume,blizzard,assert expression,,,Settings::MasterVolume().Get() > 0
 0x000000014059D690,ProcessBVTCore::GetItemClassFromCode,blizzard,assert expression,,,item->nClass == ProcessBVTCore::GetItemClassFromCode(MAKECODE('tsc '))
+0x00000001405DFF60,blz::_shared_ptr_manager::weak_to_shared,blizzard,w3r-debug-code,,,bool blz::_shared_ptr_manager::weak_to_shared(void)
+0x00000001405E4840,bcIsWhitespace,blizzard,w3r-debug-callers,,,bool bcIsWhitespace(unsigned int)
 0x0000000140639C30,DataTablesGetNumMissileStats,blizzard,assert expression,,,nMissile < DataTablesGetNumMissileStats(ver)
 0x00000001406460D0,DataTablesGetNumItemUICategories,blizzard,assert expression,,,static_cast<uint8>(uiCat) < DataTablesGetNumItemUICategories(UnitGetGameVersion(lfItemData.hItem))
 0x00000001406516E0,sUnitItemAddNewUnitEx,blizzard,assert expression,,,"hNewItem = sUnitItemAddNewUnitEx(ver, ptCmd, &tInfo, 0, 0, FALSE, createAsClientUnitForTrade)"
@@ -52,6 +69,7 @@ address,name,source,evidence,module,file,note
 0x00000001406A4EB0,TradeWaitingForServer,blizzard,assert expression,,,!TradeWaitingForServer() || GameShouldExitGame()
 0x00000001406A5900,ClientTradeInsertItem,blizzard,assert expression,,,"ClientTradeInsertItem(player, inventory, item, (*it).tLoc)"
 0x00000001406A7B20,TradeNet::InActiveTrade,blizzard,assert expression,,,TradeNet::InActiveTrade()
+0x00000001406EA7D0,bcDot3,blizzard,w3r-debug-callers,,,"__m128 bcDot3(__m128, __m128)"
 0x00000001406EA8B0,bcGetX,blizzard,assert expression,,,bcGetX(separation) < 100.0f * bcEpsilon
 0x00000001406EA8E0,bcGetZ,blizzard,assert expression,,,bcGetZ(lambda) == 0.0f
 0x00000001406EA990,bcLenSquared3,blizzard,assert expression,,,"dmGT(bcLenSquared3(edge), dm_vec4_epsilon * dm_vec4_epsilon)"
@@ -65,6 +83,7 @@ address,name,source,evidence,module,file,note
 0x0000000140832D00,sBBETestItem,blizzard,assert expression,,,"sBBETestItem(ver, ""skill('Bash'.lvl)"", 0, player, item)"
 0x0000000140832D70,sBBETestMonster,blizzard,assert expression,,,"sBBETestMonster(ver, ""miss('arrow'.lvl)"", 6, monster, player)"
 0x0000000140832DE0,sBBETestTreasureClass,blizzard,assert expression,,,"sBBETestTreasureClass(ver, ""miss('arrow'.lvl)"", 6, monster)"
+0x00000001408A7690,bcVecSet,blizzard,w3r-debug-callers,,,"__m128 bcVecSet(float, float, float, float)"
 0x00000001408DC050,bcIsDigit,blizzard,assert expression,,,bcIsDigit(buffer[i])
 0x000000014090B890,DungeonGetRoomFloorTiles,blizzard,its own message,,,DungeonGetRoomFloorTiles()  ptRoom:nullptr
 0x000000014090D300,DungeonTestRoomTown,blizzard,assert expression,,,!DungeonTestRoomTown(UnitGetRoom(controlUnit))
@@ -168,17 +187,28 @@ address,name,source,evidence,module,file,note
 0x0000000140F54600,FrontEndCharacter::Interface::GetCharacterIndexByName,blizzard,assert expression,,,!FrontEndCharacter::Interface::GetCharacterIndexByName(characterName).has_value()
 0x0000000140F732F0,OnlineCreateGameCallback,blizzard,its own message,,,"OnlineCreateGameCallback - Failed, leaving any platform session we may have been in"
 0x0000000140F73640,ConsoleSelectFirstCharacter,blizzard,its own message,,,"ConsoleSelectFirstCharacter - IsConsole: %d, IsFullySignedIn: %d, IsUserOnline: %d, Unhandled GameIn"
+0x0000000140FC39A0,bcMix32,blizzard,w3r-debug-callers,,,unsigned int bcMix32(unsigned int)
 0x0000000140FFCA60,D2HDGetHDRendererOn,blizzard,assert expression,,,D2HDGetHDRendererOn() == true
 0x0000000140FFEE10,PrismGetFrameCount,blizzard,assert expression,,,result->last_used_frame != PrismGetFrameCount()
 0x00000001410173A0,bcAlignUp,blizzard,assert expression,,,"bcAlignUp(m_widthTiles, (uint)s_lightBinNumthreads.x) == m_widthTiles"
+0x000000014101CC50,pmDescriptorTableDesc::pmDescriptorTableDesc,blizzard,w3r-debug-callers,,,__cdecl pmDescriptorTableDesc::pmDescriptorTableDesc(void)
+0x000000014101D2A0,pmRenderPassBaseAction::pmRenderPassBaseAction,blizzard,w3r-debug-callers,,,__cdecl pmRenderPassBaseAction::pmRenderPassBaseAction(void)
+0x000000014101D620,pmSlotDesc::pmSlotDesc,blizzard,w3r-debug-code,,,__cdecl pmSlotDesc::pmSlotDesc(void)
+0x00000001410281B0,bcTranspose44,blizzard,w3r-debug-code,,,bcMtx44 bcTranspose44(bcMtx44 const &)
 0x000000014103C9A0,PrismCutsceneIsPlaying,blizzard,assert expression,,,PrismCutsceneIsPlaying()
 0x000000014103C9B0,PrismStartCutscene,blizzard,its own message,,,PrismStartCutscene: Started playing video '%s'
 0x000000014103D0A0,PrismFinishCutscene,blizzard,its own message,,,PrismFinishCutscene: Finished playing video.
+0x00000001411238B0,bcSelect,blizzard,w3r-debug-callers,,,"__m128 bcSelect(__m128, __m128, __m128)"
 0x0000000141396D90,UpdateMirroredBladesAttachments,blizzard,its own message,,,"UpdateMirroredBladesAttachments: Mirrored instances with no base attachment id, something is wrong."
 0x00000001413AE790,bcIsStrEmpty,blizzard,assert expression,,,bcIsStrEmpty(str) || IsValid()
+0x00000001413D5870,bcNegate,blizzard,w3r-debug-callers,,,__m128 bcNegate(__m128)
+0x0000000141492D90,bcSetW,blizzard,w3r-debug-callers,,,"__m128 bcSetW(__m128, float)"
 0x00000001414DCB60,dmFixture_GetOwnerBody,blizzard,assert expression,,,dmFixture_GetOwnerBody(startFixture->m_fixtureId) == m_bodyId
+0x00000001414DD240,bcCross,blizzard,w3r-debug-callers,,,"__m128 bcCross(__m128, __m128)"
 0x00000001414E7260,bcIsFinite3,blizzard,assert expression,,,bcIsFinite3(p)
 0x00000001414E7350,bcIsZeroSafe3,blizzard,assert expression,,,bcIsZeroSafe3(d)
+0x00000001414E73F0,bcNormalize3,blizzard,w3r-debug-callers,,,__m128 bcNormalize3(__m128)
+0x000000014154B610,bcTranspose34,blizzard,w3r-debug-code,,,bcMtx34 bcTranspose34(bcMtx44 const &)
 0x000000014155D060,D2SoundGetAttenuationMode,blizzard,assert expression,,,D2SoundGetAttenuationMode() == AttenuationMode::Resurrected
 0x000000014158F0B0,UISystem::GetRenderingToHD,blizzard,assert expression,,,UISystem::GetRenderingToHD()
 0x000000014158F860,UISystem::GetPropertyStore,blizzard,assert expression,,,UISystem::GetPropertyStore().Get<VendorPanel::State>(PropertyStore::VendorUIState) == VendorPanel::S
@@ -188,7 +218,9 @@ address,name,source,evidence,module,file,note
 0x000000014162C500,FrontEndCharacter::Data::MaxOnlineCharacters,blizzard,its own message,,,FrontEndCharacter::Data::MaxOnlineCharacters() %llu
 0x00000001416A43B0,MoviePlayerWidget::OnMessage,blizzard,its own message,,,MoviePlayerWidget::OnMessage: Receiving Play message for '%s'
 0x00000001416F7130,EntitySystem::GetInstance,blizzard,assert expression,,,EntitySystem::GetInstance().IsThreadSafeForRegistry()
+0x000000014177F350,tact::_BatchedDownloadInfo::_BatchedDownloadInfo,blizzard,w3r-debug-callers,,,__cdecl tact::_BatchedDownloadInfo::_BatchedDownloadInfo(tact::_BatchedDownloadInfo const &)
 0x00000001418004F0,bcSplat,blizzard,assert expression,,,"dmLE(t / rayLength, input->maxLambda * bcSplat(1.001f))"
+0x0000000141802A90,bcGetW,blizzard,w3r-debug-callers,,,float bcGetW(__m128)
 0x00000001418031A0,bcIsFinite4,blizzard,assert expression,,,bcIsFinite4(m_quaternion)
 0x0000000141803290,bcIsFinite,blizzard,assert expression,,,bcIsFinite(key)
 0x00000001418043C0,dmEQ,blizzard,assert expression,,,"dmEQ(tempNormalA, normalA)"
@@ -208,15 +240,23 @@ address,name,source,evidence,module,file,note
 0x0000000141893E30,dmLEZ,blizzard,assert expression,,,!(mode == dm_motorPositionMode && dmLEZ(sub->m_motorFrequencyHz))
 0x00000001418F5410,bcIsNormalized4,blizzard,assert expression,,,bcIsNormalized4(f2.q)
 0x0000000141963520,CleanBackupFile,blizzard,its own message,,,CleanBackupFile: deleting %s
+0x00000001419715C0,crashy::AppOptions::AppOptions,blizzard,w3r-debug-code,,,__cdecl crashy::AppOptions::AppOptions(void)
 0x0000000141999A30,GetSaveFile,blizzard,assert expression,,,GetSaveFile(savefile->FileName().c_str()) != nullptr
 0x00000001419D0F70,SaveSystem::Get,blizzard,assert expression,,,!SaveSystem::Get().GetInstance().HasShutdown()
 0x0000000141A0F2A0,CommandParser::CommandParserHasParsers,blizzard,assert expression,,,!CommandParser::CommandParserHasParsers()
 0x0000000141A0F2E0,CPHandleIsValid,blizzard,assert expression,,,!CPHandleIsValid(m_parameterParserHandle)
+0x0000000141F86020,tact::AsyncSubsystem::AsyncSubsystem,blizzard,w3r-debug-callers,,,__cdecl tact::AsyncSubsystem::AsyncSubsystem(void)
 0x0000000142A28270,bcGetRefCount,blizzard,assert expression,,,bcGetRefCount(this) == 0
 0x0000000142B78350,Renderer::GetInstance,blizzard,assert expression,,,Renderer::GetInstance().GetRootSignature()->m_desc.slots[(uint32)slot].descriptorTable.rangeCount ==
+0x0000000142C99D60,pmFrameBufferDesc::pmFrameBufferDesc,blizzard,w3r-debug-code,,,__cdecl pmFrameBufferDesc::pmFrameBufferDesc(void)
+0x0000000142C9E3D0,bcDestroyMutex,blizzard,w3r-debug-callers,,,void bcDestroyMutex(bcMutex &)
+0x0000000142C9FAD0,tact::_DoubleBufferPool::~_DoubleBufferPool,blizzard,w3r-debug-code,,,virtual tact::_DoubleBufferPool::~_DoubleBufferPool(void)
+0x0000000142C9FEA0,bcRefCount::~bcRefCount,blizzard,w3r-debug-code,,,virtual bcRefCount::~bcRefCount(void)
+0x0000000142DE0F70,tact::ClientHandler::~ClientHandler,blizzard,w3r-debug-callers,,,virtual tact::ClientHandler::~ClientHandler(void)
 0x0000000142E02250,TBillboardingBatchesManager::GenerateDrawCalls,blizzard,its own message,,,TBillboardingBatchesManager::GenerateDrawCalls - Push sync job
 0x0000000142E03520,FrameCollector::GenerateDrawCalls,blizzard,its own message,,,FrameCollector::GenerateDrawCalls - Tick & Clear
 0x0000000142E80030,pmGetFormatTypeFlags,blizzard,assert expression,,,(pmGetFormatTypeFlags(depth->m_format) & pmFormatTypeFlags::Depth) == pmFormatTypeFlags::None
+0x0000000142F139F0,bcToString,blizzard,w3r-debug-callers,,,"unsigned __int64 bcToString(char *, unsigned __int64, unsigned int)"
 0x0000000142FBCDF0,VisualDataSystem::UpdateVisDataBoxes,blizzard,its own message,,,"VisualDataSystem::UpdateVisDataBoxes:: Trying to set more than one visual data box influence, curren"
 0x00000001430972F0,ChunkFileHeader::Validate,blizzard,assert expression,,,"ChunkFileHeader::Validate(start, endPtr)"
 0x000000014311FFA0,bcAll,blizzard,assert expression,,,"bcAll(bcLe(m_computeConstants.GridResolution, s_maxGridResolution)) && bcAll(bcGe(m_computeConstants"
@@ -226,6 +266,39 @@ address,name,source,evidence,module,file,note
 0x000000014317B0D0,PopcornConfig::GetMaxParticleSubmeshes,blizzard,assert expression,,,meshIndex < PopcornConfig::GetMaxParticleSubmeshes()
 0x000000014317B8D0,PopcornPropertyGetBool,blizzard,assert expression,,,"PopcornPropertyGetBool(renderer.m_Declaration, SID_MeshSampling()) == false"
 0x00000001431E7810,bcIsAligned,blizzard,assert expression,,,"bcIsAligned(reinterpret_cast<uintptr_t>(m_pPoseLocalSpace), alignment)"
+0x000000014327C180,pmUploadAllocator::Cleanup,blizzard,w3r-debug-code,,,void pmUploadAllocator::Cleanup(void)
+0x000000014327C680,pmUploadAllocator::Destroy,blizzard,w3r-debug-callers,,,void pmUploadAllocator::Destroy(pmUploadPage *)
+0x000000014327DCC0,pmApiObject::LogFmt,blizzard,w3r-debug-code,,,"pmResult pmApiObject::LogFmt(pmLogLevel, char const *, pmResult, char const *, ...)"
+0x00000001432806D0,pmFormatLogMessage,blizzard,w3r-debug-callers,,,"void pmFormatLogMessage(char *, unsigned __int64, pmLogLevel, char const *, pmResult, pmFormatLogFlags, char const *)"
+0x0000000143280880,pmLog,blizzard,w3r-debug-code,,,"void pmLog(pmInstance *, pmLogLevel, char const *, pmResult, pmLogFlags, char const *, ...)"
+0x0000000143280900,pmLogV,blizzard,w3r-debug-callers,,,"void pmLogV(pmInstance *, pmLogLevel, char const *, pmResult, pmLogFlags, char const *, char *)"
+0x0000000143280A10,pmDefaultLogHandler::OnEvent,blizzard,w3r-debug-code,,,"virtual void pmDefaultLogHandler::OnEvent(pmLogLevel, char const *, pmResult, pmLogFlags, char const *)"
+0x0000000143280F30,pmInstance::Log,blizzard,w3r-debug-code,,,void pmInstance::Log(pmGpuStatus const &)
+0x00000001432B3A10,pmPackedTextureDesc::Format,blizzard,w3r-debug-callers,,,pmFormat pmPackedTextureDesc::Format(void) const
+0x00000001432C7A90,bcWin32Result,blizzard,w3r-debug-callers,,,bcResult bcWin32Result(unsigned long)
+0x00000001432D8D20,pm_api::DisplayMode::DisplayMode,blizzard,w3r-debug-code,,,__cdecl pm_api::DisplayMode::DisplayMode(void)
+0x00000001432D8F10,pmDisplayMode::pmDisplayMode,blizzard,w3r-debug-callers,,,__cdecl pmDisplayMode::pmDisplayMode(void)
+0x00000001432E73B0,pmComputePipeline::pmComputePipeline,blizzard,w3r-debug-callers,,,__cdecl pmComputePipeline::pmComputePipeline(void)
+0x00000001432E73F0,pmConstantBufferView::pmConstantBufferView,blizzard,w3r-debug-callers,,,__cdecl pmConstantBufferView::pmConstantBufferView(void)
+0x00000001432E7470,pmDescriptorTable::pmDescriptorTable,blizzard,w3r-debug-callers,,,__cdecl pmDescriptorTable::pmDescriptorTable(void)
+0x00000001432E7650,pmRenderPipeline::pmRenderPipeline,blizzard,w3r-debug-callers,,,__cdecl pmRenderPipeline::pmRenderPipeline(void)
+0x00000001432E7690,pmRenderTargetView::pmRenderTargetView,blizzard,w3r-debug-callers,,,__cdecl pmRenderTargetView::pmRenderTargetView(void)
+0x00000001432E76D0,pmRootSignature::pmRootSignature,blizzard,w3r-debug-callers,,,__cdecl pmRootSignature::pmRootSignature(void)
+0x00000001432E7710,pmSampler::pmSampler,blizzard,w3r-debug-callers,,,__cdecl pmSampler::pmSampler(void)
+0x00000001432E77D0,pmTexture::pmTexture,blizzard,w3r-debug-callers,,,__cdecl pmTexture::pmTexture(void)
+0x00000001432E99D0,pmPackedTextureDesc::SampleCount,blizzard,w3r-debug-callers,,,pmSampleCount pmPackedTextureDesc::SampleCount(void) const
+0x0000000143320A40,pm_dx11::ComputePipeline::ComputePipeline,blizzard,w3r-debug-code,,,__cdecl pm_dx11::ComputePipeline::ComputePipeline(void)
+0x0000000143321130,pm_dx11::RenderPipeline::RenderPipeline,blizzard,w3r-debug-code,,,__cdecl pm_dx11::RenderPipeline::RenderPipeline(void)
+0x0000000143321300,pm_dx11::RootSignature::RootSignature,blizzard,w3r-debug-code,,,__cdecl pm_dx11::RootSignature::RootSignature(void)
+0x0000000143321610,pm_dxgi::SwapChain::SwapChain,blizzard,w3r-debug-code,,,__cdecl pm_dxgi::SwapChain::SwapChain(void)
+0x0000000143321700,pm_dx11::Texture::Texture,blizzard,w3r-debug-code,,,__cdecl pm_dx11::Texture::Texture(void)
+0x0000000143321CA0,pmPersistentName::pmPersistentName,blizzard,w3r-debug-callers,,,__cdecl pmPersistentName::pmPersistentName(void)
+0x000000014333FDD0,pm_dx11::CmdListImpl::GetFrameBufferDesc,blizzard,w3r-debug-code,,,void pm_dx11::CmdListImpl::GetFrameBufferDesc(pmFrameBufferDesc &)
+0x0000000143341710,pmReplayList::Reserve,blizzard,w3r-debug-callers,,,"void * pmReplayList::Reserve(unsigned int, unsigned int)"
+0x000000014337CC90,pm_dx12::ConstantBufferView::ConstantBufferView,blizzard,w3r-debug-code,,,__cdecl pm_dx12::ConstantBufferView::ConstantBufferView(void)
+0x000000014337CF10,pm_dx12::DescriptorTable::DescriptorTable,blizzard,w3r-debug-code,,,__cdecl pm_dx12::DescriptorTable::DescriptorTable(void)
+0x000000014337D7A0,pm_dx12::RenderTargetView::RenderTargetView,blizzard,w3r-debug-code,,,__cdecl pm_dx12::RenderTargetView::RenderTargetView(void)
+0x000000014337DC10,pm_dx12::Sampler::Sampler,blizzard,w3r-debug-code,,,__cdecl pm_dx12::Sampler::Sampler(void)
 0x00000001434B2D30,ucol_swapInverseUCA,blizzard,its own message,,,ucol_swapInverseUCA(): too few bytes (%d after header) for inverse UCA collation data
 0x00000001434EBE40,SFileGetFileCrc,blizzard,its own message,,,SFileGetFileCrc()
 0x00000001434EBF10,SFileGetFileMD5,blizzard,its own message,,,SFileGetFileMD5()
@@ -238,6 +311,11 @@ address,name,source,evidence,module,file,note
 0x000000014351A930,IOCursorUnit::Create,blizzard,its own message,,,IOCursorUnit::Create: The Cursor unit needs to be followed by another unit.
 0x000000014351AE20,IOFileUnit::Create,blizzard,its own message,,,IOFileUnit::Create: The File unit should be the last item in the IO chain.
 0x000000014351D080,IOStreamUnit::Create,blizzard,its own message,,,IOStreamUnit::Create: The Stream unit needs to be the final unit in the chain.
+0x0000000143529190,Sha1::Pump,blizzard,w3r-debug-code,,,"static void Sha1::Pump(unsigned int *const, unsigned char const *const)"
+0x0000000143529850,Sha1::Initialize,blizzard,w3r-debug-callers,,,void Sha1::Initialize(void)
+0x00000001435298E0,Sha1::Append,blizzard,w3r-debug-callers,,,"void Sha1::Append(void const *, unsigned __int64)"
+0x0000000143529A60,Sha1::Finalize,blizzard,w3r-debug-code,,,void Sha1::Finalize(unsigned char *const)
+0x00000001435EC9D0,bcIsPrint,blizzard,w3r-debug-callers,,,bool bcIsPrint(unsigned int)
 0x00000001435F0BD0,casGetAsyncOpType,blizzard,assert expression,,,casGetAsyncOpType(token) == casAsyncOpType::Read
 0x00000001435F1E80,casDynamicIsOpen,blizzard,assert expression,,,casDynamicIsOpen(container)
 0x0000000143611000,bcTryLockMutex,blizzard,assert expression,,,!bcTryLockMutex(cacheMutex)
@@ -246,13 +324,100 @@ address,name,source,evidence,module,file,note
 0x0000000143702FD0,SteamDeck::Init,blizzard,its own message,,,SteamDeck::Init: not in steam mode
 0x0000000143703070,SteamDeck::Shutdown,blizzard,its own message,,,SteamDeck::Shutdown: not in steam mode
 0x00000001437031F0,OpenOnScreenKeyboard,blizzard,its own message,,,OpenOnScreenKeyboard: Failure - Keyboard not shown
+0x0000000143749620,stdext::is_noncharacter,blizzard,w3r-debug-callers,,,bool stdext::is_noncharacter(char32_t)
+0x0000000143749690,stdext::is_surrogate,blizzard,w3r-debug-callers,,,bool stdext::is_surrogate(char16_t)
+0x00000001437496D0,stdext::is_trailing_surrogate,blizzard,w3r-debug-callers,,,bool stdext::is_trailing_surrogate(char16_t)
+0x0000000143749710,stdext::utf32_is_valid,blizzard,w3r-debug-callers,,,bool stdext::utf32_is_valid(char32_t)
+0x0000000143775D30,blz::shared_timed_mutex::~shared_timed_mutex,blizzard,w3r-debug-code,,,__cdecl blz::shared_timed_mutex::~shared_timed_mutex(void)
+0x0000000143775E40,blz::shared_timed_mutex::try_lock,blizzard,w3r-debug-code,,,bool blz::shared_timed_mutex::try_lock(void)
+0x0000000143775EB0,blz::shared_timed_mutex::unlock,blizzard,w3r-debug-code,,,void blz::shared_timed_mutex::unlock(void)
+0x0000000143775FB0,blz::shared_timed_mutex::try_lock_shared,blizzard,w3r-debug-code,,,bool blz::shared_timed_mutex::try_lock_shared(void)
+0x0000000143776220,blz::condition_variable::notify_all,blizzard,w3r-debug-callers,,,void blz::condition_variable::notify_all(void)
+0x0000000143776250,blz::internal::u8fopen,blizzard,w3r-debug-code,,,"_iobuf * blz::internal::u8fopen(char const *, char const *)"
 0x00000001437763E0,bcStrCmp,blizzard,assert expression,,,"bcStrCmp(panel->GetName(), panelName) == 0"
 0x0000000143776460,bcStrNCmp,blizzard,assert expression,,,"bcStrNCmp(typeKey.data(), s_typeKey, typeKey.length()) == 0"
 0x00000001437767A0,bcStrStr,blizzard,assert expression,,,"bcStrStr(bcGetExtension(fileRequest.filename.c_str()), "".json"") != nullptr"
+0x0000000143776A30,bcStrCopy,blizzard,w3r-debug-callers,,,"unsigned __int64 bcStrCopy(char *, unsigned __int64, char const *)"
+0x0000000143776AD0,bcStrNCopy,blizzard,w3r-debug-callers,,,"unsigned __int64 bcStrNCopy(char *, unsigned __int64, char const *, unsigned __int64)"
+0x0000000143776B80,bcStrCat,blizzard,w3r-debug-callers,,,"unsigned __int64 bcStrCat(char *, unsigned __int64, char const *)"
+0x0000000143776E00,bcToHexChar,blizzard,w3r-debug-callers,,,"char bcToHexChar(unsigned int, bool)"
+0x0000000143781D40,bcOutputDebugString,blizzard,w3r-debug-callers,,,void bcOutputDebugString(char const *)
+0x0000000143781E10,bcIsDebuggerPresent,blizzard,w3r-debug-callers,,,bool bcIsDebuggerPresent(void)
+0x0000000143782350,_bcWalkStack,blizzard,w3r-debug-code,,,unsigned __int64 _bcWalkStack(_CONTEXT &)
+0x0000000143782830,bcVSPrintf,blizzard,w3r-debug-callers,,,"int bcVSPrintf(char *, unsigned __int64, char const *, char *)"
+0x0000000143782AF0,bcVSNPrintf,blizzard,w3r-debug-callers,,,"int bcVSNPrintf(char *, unsigned __int64, char const *, char *)"
 0x000000014378ED70,bcGetExtension,blizzard,assert expression,,,"bcStrStr(bcGetExtension(fileRequest.filename.c_str()), "".json"") != nullptr"
+0x0000000143790ED0,bcGetFilePath,blizzard,w3r-debug-code,,,"bcResult bcGetFilePath(bcFile const &, char *, unsigned __int64)"
 0x00000001437913F0,bcIsFileOpen,blizzard,assert expression,,,bcIsFileOpen(file)
 0x0000000143791470,bcGetFileSize,blizzard,assert expression,,,bcGetFileSize(file) == nextFilePos
 0x0000000143791750,bcGetFilePos,blizzard,assert expression,,,(bcGetFilePos(file) & 3) == 0
+0x0000000143791790,bcSetFilePos,blizzard,w3r-debug-code,,,"bcResult bcSetFilePos(bcFile &, unsigned __int64)"
+0x00000001437917F0,bcReadFile,blizzard,w3r-debug-code,,,"bcResult bcReadFile(bcFile &, void *, unsigned int, unsigned int &)"
+0x0000000143791970,bcWriteFile,blizzard,w3r-debug-code,,,"bcResult bcWriteFile(bcFile &, void const *, unsigned int, unsigned int &)"
+0x0000000143792DB0,bcCreateProcess,blizzard,w3r-debug-callers,,,"bcResult bcCreateProcess(bcProcess &, char const *, char const *const *const, char const *const *const, bcFile *, bcFile *, bcFile *, bcCrea"
+0x00000001437937C0,bcPollProcess,blizzard,w3r-debug-code,,,"bool bcPollProcess(bcProcess &, int &)"
+0x0000000143793820,bcWaitForProcess,blizzard,w3r-debug-code,,,int bcWaitForProcess(bcProcess &)
+0x00000001437938C0,bcDetachProcess,blizzard,w3r-debug-callers,,,void bcDetachProcess(bcProcess &)
+0x0000000143793920,bcGetPid,blizzard,w3r-debug-callers,,,int bcGetPid(void)
+0x0000000143793940,bcIsPidActive,blizzard,w3r-debug-code,,,bool bcIsPidActive(int)
+0x00000001437939D0,bcCreateShellProcess,blizzard,w3r-debug-code,,,"bcResult bcCreateShellProcess(bcProcess &, char const *, char const *const *const, bcFile *, bcFile *, bcFile *, bcCreateProcessFlags, char "
+0x0000000143795630,bcMurmurHashData128,blizzard,w3r-debug-code,,,"void bcMurmurHashData128(bcHash128 &, void const *, unsigned __int64, unsigned int)"
+0x0000000143795720,bcMurmur128::Data,blizzard,w3r-debug-code,,,"void bcMurmur128::Data(void const *, unsigned __int64)"
+0x0000000143795920,bcMurmur128::Done,blizzard,w3r-debug-code,,,void bcMurmur128::Done(bcHash128 &)
+0x0000000143798BB0,bcCurrentDateTime,blizzard,w3r-debug-code,,,bcDateTime bcCurrentDateTime(int)
+0x0000000143799E00,bcMtx44_Transform,blizzard,w3r-debug-code,,,"bcMtx44 bcMtx44_Transform(__m128, __m128, __m128)"
+0x000000014379A310,bcMtx44_LH_View,blizzard,w3r-debug-code,,,"bcMtx44 bcMtx44_LH_View(__m128, __m128, __m128)"
+0x000000014379A730,bcMtx44_RH_View,blizzard,w3r-debug-code,,,"bcMtx44 bcMtx44_RH_View(__m128, __m128, __m128)"
+0x000000014379AA70,bcMtx44_LH_Ortho,blizzard,w3r-debug-code,,,"bcMtx44 bcMtx44_LH_Ortho(float, float, float, float, float, float)"
+0x000000014379AC10,bcMtx44_RH_Ortho,blizzard,w3r-debug-code,,,"bcMtx44 bcMtx44_RH_Ortho(float, float, float, float, float, float)"
+0x000000014379ADB0,bcMtx44_LH_Persp,blizzard,w3r-debug-code,,,"bcMtx44 bcMtx44_LH_Persp(float, float, float, float)"
+0x000000014379AF10,bcMtx44_RH_Persp,blizzard,w3r-debug-code,,,"bcMtx44 bcMtx44_RH_Persp(float, float, float, float)"
+0x000000014379B2B0,bcDeterminant44,blizzard,w3r-debug-callers,,,float bcDeterminant44(bcMtx44 const &)
+0x000000014379B630,bcInverse44,blizzard,w3r-debug-code,,,bcMtx44 bcInverse44(bcMtx44 const &)
+0x000000014379C110,bcAdjoint,blizzard,w3r-debug-callers,,,bcMtx44 bcAdjoint(bcMtx44 const &)
+0x000000014379ECC0,_bcObjectPoolBase::_bcObjectPoolBase,blizzard,w3r-debug-code,,,"__cdecl _bcObjectPoolBase::_bcObjectPoolBase(bcMemoryAllocator &, unsigned int, unsigned int, unsigned int, unsigned int)"
+0x00000001437A17E0,_bcObjectPoolListLink::_bcObjectPoolListLink,blizzard,w3r-debug-callers,,,__cdecl _bcObjectPoolListLink::_bcObjectPoolListLink(void)
+0x00000001437A3980,_bcRdRand,blizzard,w3r-debug-code,,,bool _bcRdRand(unsigned __int64 &)
+0x00000001437A3A60,_bcRdRandIsOkay,blizzard,w3r-debug-code,,,bool _bcRdRandIsOkay(void)
+0x00000001437A3B10,bcCpuArchitectureToFamily,blizzard,w3r-debug-callers,,,bcCpuFamily bcCpuArchitectureToFamily(bcCpuArchitecture)
+0x00000001437AE260,bcPollFileWatcher,blizzard,w3r-debug-code,,,"bcResult bcPollFileWatcher(bcFileWatcher &, bcDuration)"
+0x00000001437AE860,_bcPollFileWatcher,blizzard,w3r-debug-callers,,,"bool _bcPollFileWatcher(bcFileWatcher &, bcFileEvent &, char (&)[780], bcDuration)"
+0x00000001437C2130,bcGetPowerStatus,blizzard,w3r-debug-code,,,void bcGetPowerStatus(bcPowerStatus &)
+0x00000001437C27F0,bcOsVersion::bcOsVersion,blizzard,w3r-debug-code,,,__cdecl bcOsVersion::bcOsVersion(void)
+0x00000001437C57A0,bcInternalResult,blizzard,w3r-debug-code,,,bcResult bcInternalResult(bcInternalCode)
+0x00000001437D69C0,SErrClearFrame,blizzard,w3r-debug-callers,,,void SErrClearFrame(void *)
+0x00000001437D69E0,SErrAddFrameText,blizzard,w3r-debug-code,,,"void SErrAddFrameText(char const *, ...)"
+0x00000001437D6C40,SErrClearFrameEx,blizzard,w3r-debug-callers,,,"void SErrClearFrameEx(int, void *)"
+0x00000001437D6E60,SErrAddFrameTextEx,blizzard,w3r-debug-code,,,"void SErrAddFrameTextEx(int, char const *, ...)"
+0x00000001437D7070,SErrClearFrameLine,blizzard,w3r-debug-code,,,void SErrClearFrameLine(int)
+0x00000001437DCB90,SStrCmpUTF8I,blizzard,w3r-debug-code,,,"int SStrCmpUTF8I(char const *, char const *, unsigned __int64)"
+0x00000001437DCC30,SStrSortUTF8I,blizzard,w3r-debug-code,,,"int SStrSortUTF8I(char const *, char const *, unsigned __int64)"
+0x00000001437DCF20,SStrPrintf,blizzard,w3r-debug-callers,,,"unsigned long SStrPrintf(char *, unsigned __int64, char const *, ...)"
+0x00000001437DD010,SStrVPrintf,blizzard,w3r-debug-callers,,,"unsigned long SStrVPrintf(char *, unsigned __int64, char const *, char *)"
+0x00000001437DE850,SStrHashHT,blizzard,w3r-debug-code,,,unsigned long SStrHashHT(char const *)
+0x00000001437E1C10,SErrStatic::Get,blizzard,w3r-debug-callers,,,static SErrStatic & SErrStatic::Get(void)
+0x000000014381F970,crashy::GetThreadStackInfo,blizzard,w3r-debug-code,,,"bool crashy::GetThreadStackInfo(unsigned long, unsigned __int64 &, unsigned __int64 &, unsigned __int64 &)"
+0x000000014381FC30,crashy::IsDebuggerPresent,blizzard,w3r-debug-callers,,,bool crashy::IsDebuggerPresent(void)
+0x0000000143820010,crashy::IsHostOnBlizzardInternalNetwork,blizzard,w3r-debug-code,,,bool crashy::IsHostOnBlizzardInternalNetwork(void)
+0x0000000143823200,crashy::GUID::GUID,blizzard,w3r-debug-callers,,,__cdecl crashy::GUID::GUID(void)
+0x0000000143823300,crashy::StackFrame::StackFrame,blizzard,w3r-debug-code,,,__cdecl crashy::StackFrame::StackFrame(void)
+0x0000000143823530,crashy::Report::open,blizzard,w3r-debug-code,,,bool crashy::Report::open(char const *)
+0x00000001438237F0,crashy::Report::add_attachment,blizzard,w3r-debug-code,,,"bool crashy::Report::add_attachment(char const *, bool)"
+0x00000001438239D0,crashy::Report::printf,blizzard,w3r-debug-code,,,"int crashy::Report::printf(char const *, ...)"
+0x0000000143826470,crashy::internal::FileExists,blizzard,w3r-debug-code,,,bool crashy::internal::FileExists(char const *)
+0x0000000143826520,crashy::internal::FileOpen,blizzard,w3r-debug-code,,,"_iobuf * crashy::internal::FileOpen(char const *, char const *)"
+0x0000000143826600,crashy::internal::FileCopy,blizzard,w3r-debug-code,,,"bool crashy::internal::FileCopy(char const *, char const *)"
+0x00000001438266F0,crashy::internal::GetTempDir,blizzard,w3r-debug-code,,,"bool crashy::internal::GetTempDir(char *, unsigned __int64)"
+0x00000001438267C0,crashy::internal::MakeDir,blizzard,w3r-debug-code,,,"bool crashy::internal::MakeDir(char const *, bool)"
+0x00000001438268A0,crashy::internal::vsnprintf,blizzard,w3r-debug-callers,,,"int crashy::internal::vsnprintf(char *, unsigned __int64, char const *, char *)"
+0x00000001438268F0,crashy::internal::snprintf,blizzard,w3r-debug-code,,,"int crashy::internal::snprintf(char *, unsigned __int64, char const *, ...)"
+0x00000001438269F0,crashy::internal::GetPathLeaf,blizzard,w3r-debug-callers,,,wchar_t const * crashy::internal::GetPathLeaf(wchar_t const *)
+0x0000000143826F80,crashy::internal::FileBasename,blizzard,w3r-debug-callers,,,"bool crashy::internal::FileBasename(char const *, char *, unsigned __int64)"
+0x0000000143827190,crashy::internal::PathAppend,blizzard,w3r-debug-callers,,,"bool crashy::internal::PathAppend(char *, char const *, unsigned __int64)"
+0x0000000143827290,crashy::internal::strlcpy,blizzard,w3r-debug-callers,,,"unsigned __int64 crashy::internal::strlcpy(char *, char const *, unsigned __int64)"
+0x00000001438274C0,crashy::internal::MonotonicTimeNs,blizzard,w3r-debug-callers,,,unsigned __int64 crashy::internal::MonotonicTimeNs(void)
+0x0000000143827AC0,crashy::StackTraceFast,blizzard,w3r-debug-code,,,"int crashy::StackTraceFast(crashy::StackFrame *, unsigned int, unsigned int)"
+0x0000000143827E70,crashy::GetSymbol,blizzard,w3r-debug-code,,,"bool crashy::GetSymbol(unsigned __int64, crashy::Symbol &)"
 0x0000000143A6B550,bcStrLen,blizzard,assert expression,,,bcStrLen(szFilename) + bcStrLen(ptHeader->szFilename) < bufferSize
 0x0000000143CBA9F0,RegisterResourceCallback,blizzard,its own message,,,RegisterResourceCallback: No callback specified
 0x0000000143CCA560,ProcessNameResolutions,blizzard,its own message,,,"ProcessNameResolutions: mismatch. completedNameResolutions: %d, numberOfValidEntries: %d, Season: %d"
