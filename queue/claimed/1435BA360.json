@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001435BA360",
+ "chat": "2d-mr5v",
+ "contributor": "Mars",
+ "claimed": "2026-12-25 12:17:09Z",
+ "batch": "2d-mr5v-20261225121709",
+ "size": 130,
+ "name": "sub_00000001435BA360",
+ "file": "Source/Packages/tact/src/async_state/async_batch_make_resident_state.cpp",
+ "via": "va"
+}
