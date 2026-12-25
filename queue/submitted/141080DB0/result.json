@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141080DB0",
+ "target": "SimulationEndFrame",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141080DB0"
+ ],
+ "imports": {},
+ "source_sha256": "0731395c885d403d761945bb26b4e7810a680fbdf290d987d1f6e5e555664931",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:14:58",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
