@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AF6500",
+ "target": "MISSILE_GetSpecialParamValue",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140AF6500",
+  "0x0000000140AFDA00",
+  "0x0000000140AFDC00",
+  "0x0000000140AFE660"
+ ],
+ "imports": {},
+ "source_sha256": "4fb5f9c78f52b2f6cec3702606ea511943597577a9588a1ec49baea56fe921a5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:36:18",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:44:33"
+}

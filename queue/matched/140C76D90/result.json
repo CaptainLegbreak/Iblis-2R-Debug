@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C76D90",
+ "target": "D2GAME_PACKETS_SendPacket0x51",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C76D90",
+  "0x0000000140C816D0"
+ ],
+ "imports": {},
+ "source_sha256": "d95beb8485695afca0e5da6f83ca81d8e6c9558489638954061918121093cb15",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:39:04",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:44:33"
+}

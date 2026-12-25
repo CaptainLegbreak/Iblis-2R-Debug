@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001416F5A80",
+ "target": "D2COMP_GetWeaponClass",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001416F5A80"
+ ],
+ "imports": {},
+ "source_sha256": "2f54e68f57788ede2ea6b9bdeab593703ca6e8d35929f926261fd0634653abd8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:35:36",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:44:33"
+}

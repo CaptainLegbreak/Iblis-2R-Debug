@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404F7B60",
+ "target": "Handle_SCMD_CHATSTART",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404F7B60"
+ ],
+ "imports": {},
+ "source_sha256": "1bf18b311b3a74a09eb9669c6fd65e71dabfabbfa54c9388187e68fdc46d5377",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:40:42",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:44:33"
+}

@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014344AC50",
+ "target": "sub_000000014344AC50",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014344AC50"
+ ],
+ "imports": {},
+ "source_sha256": "3b6bf76378061370a3e94e44e3c732065f416c6dd0782a74e26a6b1b2d51ce58",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 04:38:57",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 12:26:18",
+   "compiles": 6,
+   "distance": null,
+   "last_problem": "data $LN63: 1 byte(s) differ, first at +0x27: ours b6 c0 85 c0 0f 84 8b 00 / original be c0 85 c0 0f 84 8b 00",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:44:33"
+}

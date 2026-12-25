@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "",
+  "released": "2026-12-25 12:44:33",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\144346420\\candidate.cpp(34): error C2664: 'int sub_0000000144347FA0(void *,int,void *,int,int *)': cannot convert argument 5 from 'void *' to 'int *'",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]
