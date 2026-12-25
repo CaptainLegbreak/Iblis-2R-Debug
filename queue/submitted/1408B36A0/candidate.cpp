@@ -5,31 +5,26 @@ struct Object_140384160;
 struct UNIT;
 struct Object_1408B36A0;
 struct Object_1408B36A0_1;
-struct Object_1408B36A0_2;
-struct Object_1408B36A0_3;
-struct Object_1408B36A0
+struct Object_140384160
 {
+    Object_140384160(void*);   // 0x0000000140384160
+    Object_140384160(const Object_140384160&);
     void* _unk0x00[2];
 };
-struct Object_1408B36A0_1
+struct Object_1408B36A0
 {
     void* _unk0x00[128];
 };
-struct Object_1408B36A0_2
+struct Object_1408B36A0_1
 {
     long long _unk0x00[128];
 };
-struct Object_1408B36A0_3
-{
-    void* _unk0x00[2];
-};
 
-void* from_c_str(Object_140384160*, void*);   // 0x0000000140384160
 void* sub_0000000140406D30(char*, int);   // 0x0000000140406D30
 void* sub_000000014040D210(void*, void*);   // 0x000000014040D210
 void* sub_000000014040D2A0(void*, void*);   // 0x000000014040D2A0
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
-int sub_00000001404C72F0(char&*, char const*, ...);   // 0x00000001404C72F0
+int sub_00000001404C72F0(char(&)[0x400], char const*, ...);   // 0x00000001404C72F0
 void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x0000000140912920
@@ -43,7 +38,8 @@ ACT* UnitGetDrlgAct(UNIT*);   // 0x00000001409F3FA0
 int sub_0000000140A0A6C0(void*, int*);   // 0x0000000140A0A6C0
 bool sub_0000000140A406E0(void*);   // 0x0000000140A406E0
 int sub_0000000140B1ACA0(int, int, int, int*, int*, int*);   // 0x0000000140B1ACA0
-void* StrGetStringByKey(void*);   // 0x0000000140F44630
+void* StrGetStringByKey(Object_140384160);   // 0x0000000140F44630
+// iblis: differs an object is passed by value
 void* sub_0000000143776810(void*, void*);   // 0x0000000143776810
 
 // 0x00000001408B36A0
@@ -51,7 +47,7 @@ void sub_00000001408B36A0(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
 {
     if (pArg1)
     {
-        Object_1408B36A0_2 tLocal22 = {};
+        Object_1408B36A0_1 tLocal20 = {};
         void* pLocal1 = 0;
         int nLocal3;
         void* pLocal2 = sub_0000000140913120((UNIT*)pArg2, &nLocal3);
@@ -115,20 +111,16 @@ void sub_00000001408B36A0(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
                 }
             }
         }
-        Object_1408B36A0 tLocal20;
-        void* pLocal19 = &tLocal20;
-        Object_1408B36A0_1 tLocal21;
-        sub_000000014040D2A0(&tLocal21, StrGetStringByKey(from_c_str((Object_140384160*)pLocal19, (void*)"ItemStats1h")));
-        pLocal1 = sub_0000000143776810(&tLocal21, (void*)"%d");
+        Object_1408B36A0 tLocal19;
+        sub_000000014040D2A0(&tLocal19, StrGetStringByKey(Object_140384160((void*)"ItemStats1h")));
+        pLocal1 = sub_0000000143776810(&tLocal19, (void*)"%d");
         if (nLocal5 && pLocal1)
         {
             sub_0000000140406D30((char*)pLocal1, 3);
         }
-        sub_00000001404C72F0(&tLocal22, &tLocal21, nLocal4);
-        sub_000000014040D210(pArg3, &tLocal22);
-        Object_1408B36A0_3 tLocal24;
-        void* pLocal23 = &tLocal24;
-        sub_000000014040D210(pArg3, StrGetStringByKey(from_c_str((Object_140384160*)pLocal23, (void*)"newline")));
+        sub_00000001404C72F0(*(char(*)[0x400])&tLocal20, (char const*)(&tLocal19), nLocal4);
+        sub_000000014040D210(pArg3, &tLocal20);
+        sub_000000014040D210(pArg3, StrGetStringByKey(Object_140384160((void*)"newline")));
         if (sub_0000000140A406E0(pArg2) && pLocal2)
         {
             sub_0000000140916380(pArg1, pArg2);

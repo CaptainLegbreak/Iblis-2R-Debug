@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct D2DataTablesStrc;
+struct Element_1403883C0;
 struct Object_1413AD020;
 struct Object_1413AD020_1;
 struct Object_1413AD020
@@ -14,7 +15,11 @@ struct Object_1413AD020_1
     unsigned char n02;                  // 0x02
 };
 
-void* sub_00000001403883C0(void*, void*);   // 0x00000001403883C0
+struct Vector_1403883C0
+{
+    Element_1403883C0& operator[](unsigned long long);   // 0x00000001403883C0
+    void* _unk0x00[1];
+};
 void* sub_000000014039A190(void*);   // 0x000000014039A190
 D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
 
@@ -27,5 +32,5 @@ void* sub_00000001413AD020(unsigned char nArg1, int nArg2)
         return 0;
     }
     void* pLocal2 = &pLocal1->n11B0;
-    return &((Object_1413AD020_1*)sub_00000001403883C0(pLocal2, (void*)(long long)nArg2))->n02;
+    return &((Object_1413AD020_1*)&((Vector_1403883C0*)pLocal2)->operator[]((long long)nArg2))->n02;
 }

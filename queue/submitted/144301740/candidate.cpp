@@ -6,7 +6,7 @@ struct Object_144301740
     long long _unk0x00[2];
 };
 
-bool sub_0000000144301F80(int);   // 0x0000000144301F80
+unsigned char sub_0000000144301F80(int);   // 0x0000000144301F80
 
 // 0x0000000144301740
 void sub_0000000144301740(unsigned long long nArg1, void* pArg2, unsigned long long nArg3, void* pArg4, void* pArg5, int nArg6, int nArg7, int nArg8, int nArg9)
