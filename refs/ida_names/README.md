@@ -1,6 +1,6 @@
-# Function names from two IDA databases
+# Killshot's function names
 
-`names.csv` here has the named functions of two IDA databases of this program, which the owner sent on 2026-12-24 (1,867 functions; "copy" means that another function with the
+`names.csv` here has the named functions of two IDA databases of this program, made and contributed by Killshot on 2026-12-24 (1,867 functions; "copy" means that another function with the
 same code is the target). Where the two differ the newer one was taken, except 0x140CCBEC0, which is `USEITEM` by the command table.
 
 - **checked** says what in the program proves a name. The 99 `Handle_CCMD_` handlers stand in the program's own table (0x145D32458, 102 entries from command 1) in the order

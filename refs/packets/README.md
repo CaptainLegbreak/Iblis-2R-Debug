@@ -1,6 +1,6 @@
 # The game's messages
 
-Every message between client and server in this build, read from the program: two functions turn a number into its name (0x1419FEBD0 for `SCMD_`,
+Every message between client and server in this build, read from the program. Killshot's names for the handlers led to the tables. Two functions turn a number into its name (0x1419FEBD0 for `SCMD_`,
 0x1419FF770 for `CCMD_`), and two tables hold the handlers.
 
 - `server_to_client.csv`: number, name, packet size, the client's handler and the second one, which 20 messages have. Table at 0x1499627F0, 24 bytes a

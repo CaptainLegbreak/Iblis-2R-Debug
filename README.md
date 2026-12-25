@@ -54,5 +54,6 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) to set up, then [AGENTS.md](AGENTS.md). 
 Diablo is a trademark of Blizzard Entertainment, which has nothing to do with this project.
 
 Credits: [Iblis-Codex](https://github.com/CaptainLegbreak/Iblis-Codex) and
-[D2MOO](https://github.com/ThePhrozenKeep/D2MOO) (MIT) for the classic game's code; every contributor is named in the `result.json` of
+[D2MOO](https://github.com/ThePhrozenKeep/D2MOO) (MIT) for the classic game's code; Killshot for the realm's message
+definitions, struct layouts, function names and the profiler records (`refs/`); every contributor is named in the `result.json` of
 what they matched, including the work carried over from Iblis-2R.
