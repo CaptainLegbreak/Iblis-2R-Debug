@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144FACEB0",
+ "target": "protobuf_AddDesc_telemetry_5fextensions_2eproto",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC6620",
+  "0x0000000143BC6640",
+  "0x0000000143BC6850",
+  "0x0000000143BC68A0",
+  "0x0000000143BC6940",
+  "0x0000000143BC6970",
+  "0x0000000143BC6A10",
+  "0x0000000144FACEB0",
+  "0x0000000144FB24A0",
+  "0x0000000144FB3B70",
+  "0x0000000144FB3BB0",
+  "0x0000000144FB3BF0",
+  "0x0000000144FB3C30",
+  "0x0000000144FB3C70",
+  "0x0000000144FB4BB0"
+ ],
+ "imports": {},
+ "source_sha256": "40e0408215d4f08e95b56bb50ec9930b942a4a5d7adc32bb6d54f2845a3e58d3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:34:33",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 2,
+ "history": []
+}
