@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "2026-12-25 02:14:55Z",
+  "released": "2026-12-25 02:15:22Z",
+  "reason": "bytes EQUAL: protoc's own MergeFrom from Source/Proto. submit.py refuses it only because the message's other MergeFrom overload is already verified and tools/consistency.py compares names without parameter types. The source needs no change; it can be submitted as it is once the check knows overloads.",
+  "compiles": 2,
+  "distance": 0,
+  "last_problem": "EQUAL",
+  "best": true
+ }
+]
