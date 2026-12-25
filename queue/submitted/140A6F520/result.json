@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A6F520",
+ "target": "INVENTORY_GetFirstItem",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A6F520",
+  "0x0000000140A7D9E0"
+ ],
+ "imports": {},
+ "source_sha256": "90cdf0daf2d4ed6796accf46848fd37c5d2e95ffd48e6ccb82d7dd3707fee2e4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:21:51",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": []
+}
