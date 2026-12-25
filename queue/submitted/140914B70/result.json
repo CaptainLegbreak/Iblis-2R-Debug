@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140914B70",
+ "target": "STATLIST_GetBaseStatValue",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140914B70"
+ ],
+ "imports": {},
+ "source_sha256": "7b7c49197aa16ef677bb92a1e51ada59374cc7cb9e6c3fa012d35b8b7bb97550",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:09:46",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
