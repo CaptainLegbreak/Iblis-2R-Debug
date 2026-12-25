@@ -843,7 +843,7 @@ class Flow:
                 if s.it[j].n is l: s.it[j].n = x.n.a[1]
                 else: s.subst(s.it[j].n, l, x.n.a[1])
                 s.it[k+1].a = x.a
-                del s.it[k]; s.rd.slots.pop(v, None); go = True; break
+                del s.it[k]; s.rd.slots.pop(v, None); s.rd.alone.add(v); go = True; break   # the compiler's own is no part of an object
         s.index(); s.count()
     # statements ------------------------------------------------------------
     def targeted(s): return {y.t for y in s.it if y.t is not None}

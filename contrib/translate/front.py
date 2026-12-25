@@ -505,6 +505,9 @@ class Reader:
             if k + 1 < len(I) and I[k+1].mnemonic == 'div': s.zero['rdx'] = True
             return k + 1
         if m in ('add', 'sub', 'and', 'or', 'xor', 'shl', 'sal', 'shr', 'sar', 'imul', 'bts', 'btr'):
+            if k > 1 and len(o) == 2 and o[0].type == X.X86_OP_REG and o[1].type == X.X86_OP_MEM and i.reg_name(o[1].mem.base) == 'rax' and not o[1].mem.index and I[k-2].mnemonic == 'call' and I[k-1].mnemonic == 'mov' and I[k-1].operands[0].type == X.X86_OP_REG and I[k-1].operands[0].reg == o[0].reg and I[k-1].operands[1].type == X.X86_OP_MEM and i.reg_name(I[k-1].operands[1].mem.base) == 'rsp':
+                q = next((x for x in reversed(s.items) if x.k == 'S' and x.n.op == '=' and x.n.a[0].a[0].op == 'sl' and x.n.a[0].a[0].d == I[k-1].operands[1].mem.disp), None)   # what is taken away from was itself worked out before the call: a variable's turn would come after the load
+                if q is not None: s.spill.add(q.e)
             if m == 'imul' and len(o) == 1: raise Bail('one operand imul')
             sy = {'add':'+','sub':'-','and':'&','or':'|','xor':'^','shl':'<<','sal':'<<','shr':'u>>','sar':'>>','imul':'*'}.get(m)
             if m in ('bts', 'btr') and o[1].type == X.X86_OP_IMM: x = s.val(i, o[0]); b = 1 << o[1].imm; y = const(b if m == 'bts' else ~b & ((1 << 8*x.sz) - 1), x.sz); sy = '|' if m == 'bts' else '&'
