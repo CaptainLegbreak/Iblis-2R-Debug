@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144EF53D0",
+ "target": "bgs::protocol::SDKServiceOptions::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144EF53D0",
+  "0x0000000144EF68D0",
+  "0x0000000144EF6970",
+  "0x0000000144EF6AB0",
+  "0x0000000144EF6B50",
+  "0x0000000144EF6D60",
+  "0x0000000144EF6D80",
+  "0x0000000144EF6FD0",
+  "0x0000000144EF7050",
+  "0x0000000144EF7150",
+  "0x0000000144EF71D0",
+  "0x0000000144EF7250",
+  "0x0000000144EF73F0",
+  "0x0000000144EF74D0",
+  "0x0000000144EF74F0"
+ ],
+ "imports": {},
+ "source_sha256": "ed1ff6b13cfc28a347be4799735807c77cda71ca113157d5874dd773cdc82d76",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:17:06",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

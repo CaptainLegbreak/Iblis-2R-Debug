@@ -1,0 +1,53 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144EF4BB0",
+ "target": "bgs::protocol::BGSServiceOptions::SerializeWithCachedSizesToArray",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCDAE0",
+  "0x0000000143BCE030",
+  "0x0000000143BCE0F0",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BDE230",
+  "0x0000000143BDE260",
+  "0x0000000144EF4BB0",
+  "0x0000000144EF67F0",
+  "0x0000000144EF6810",
+  "0x0000000144EF6830",
+  "0x0000000144EF6880",
+  "0x0000000144EF6920",
+  "0x0000000144EF69C0",
+  "0x0000000144EF6A10",
+  "0x0000000144EF6A60",
+  "0x0000000144EF6B00",
+  "0x0000000144EF6B70",
+  "0x0000000144EF6DD0",
+  "0x0000000144EF7470",
+  "0x0000000144EF7490",
+  "0x0000000144EF74B0",
+  "0x0000000144EF7510"
+ ],
+ "imports": {},
+ "source_sha256": "b8a95881aea964f5ecfe53a183b4146b2f840c96a8dc47b5e24e3a9d5ffe51eb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:17:13",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "google::protobuf::internal::?A0x7d1f94a3::WireFormatLite_WriteStringToArray: ours is 42 bytes, the original is 62",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141239960: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: google::protobuf::internal::?A0x7d1f94a3::WireFormatLite_WriteStringToArray: ours is 42 bytes, the original is 62"
+  }
+ ]
+}

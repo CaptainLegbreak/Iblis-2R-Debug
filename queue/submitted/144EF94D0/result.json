@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144EF94D0",
+ "target": "bgs::protocol::challenge::v1::ChallengeExternalRequest::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000144EF94D0",
+  "0x0000000144EFB250",
+  "0x0000000144EFB2A0",
+  "0x0000000144EFB2F0",
+  "0x0000000144EFB5D0"
+ ],
+ "imports": {},
+ "source_sha256": "2bb579b2bb63ee2a2980601cb8a4aea6e9c94f088f4812f58c88cbaf617d73b6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:17:00",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
