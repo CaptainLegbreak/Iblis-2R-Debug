@@ -165,6 +165,7 @@ inline bool WireFormatLite::ReadPrimitive<double, WireFormatLite::TYPE_DOUBLE>(
   *value = DecodeDouble(temp);
   return true;
 }
+#ifndef IBLIS_KEPT_ReadPrimitive_bool
 template <>
 inline bool WireFormatLite::ReadPrimitive<bool, WireFormatLite::TYPE_BOOL>(
     io::CodedInputStream* input,
@@ -174,6 +175,7 @@ inline bool WireFormatLite::ReadPrimitive<bool, WireFormatLite::TYPE_BOOL>(
   *value = temp != 0;
   return true;
 }
+#endif
 template <>
 inline bool WireFormatLite::ReadPrimitive<int, WireFormatLite::TYPE_ENUM>(
     io::CodedInputStream* input,

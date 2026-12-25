@@ -121,12 +121,16 @@ typedef internal::AtomicWord ProtobufOnceType;
 LIBPROTOBUF_EXPORT
 void GoogleOnceInitImpl(ProtobufOnceType* once, Closure* closure);   // 0x0000000143BC7110
 
+#ifndef IBLIS_KEPT_GoogleOnceInit
 inline void GoogleOnceInit(ProtobufOnceType* once, void (*init_func)()) {
   if (internal::Acquire_Load(once) != ONCE_STATE_DONE) {
     internal::FunctionClosure0 func(init_func, false);
     GoogleOnceInitImpl(once, &func);
   }
 }
+#else
+void GoogleOnceInit(ProtobufOnceType* once, void (*init_func)());
+#endif
 
 template <typename Arg>
 inline void GoogleOnceInit(ProtobufOnceType* once, void (*init_func)(Arg*),

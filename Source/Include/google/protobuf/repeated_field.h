@@ -900,12 +900,14 @@ struct ElementCopier<Element, true> {
 
 namespace internal {
 
+#ifndef IBLIS_KEPT_RepeatedPtrFieldBase
 inline RepeatedPtrFieldBase::RepeatedPtrFieldBase()
   : elements_(NULL),
     current_size_(0),
     allocated_size_(0),
     total_size_(kInitialSize) {
 }
+#endif
 
 template <typename TypeHandler>
 void RepeatedPtrFieldBase::Destroy() {

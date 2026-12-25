@@ -246,7 +246,7 @@ class LIBPROTOBUF_EXPORT CodedInputStream {
   // above cutoff or is 0.  (There's intentional wiggle room when tag is 0,
   // because that can arise in several ways, and for best performance we want
   // to avoid an extra "is tag == 0?" check here.)
-  inline std::pair<uint32, bool> ReadTagWithCutoff(uint32 cutoff)
+  std::pair<uint32, bool> ReadTagWithCutoff(uint32 cutoff)
       GOOGLE_ATTRIBUTE_ALWAYS_INLINE;
 
   // Usually returns true if calling ReadVarint32() now would produce the given
@@ -790,6 +790,7 @@ class LIBPROTOBUF_EXPORT CodedOutputStream {
 // The vast majority of varints are only one byte.  These inline
 // methods optimize for that case.
 
+#ifndef IBLIS_KEPT_CodedInputStream_ReadVarint32
 inline bool CodedInputStream::ReadVarint32(uint32* value) {
   if (GOOGLE_PREDICT_TRUE(buffer_ < buffer_end_) && *buffer_ < 0x80) {
     *value = *buffer_;
@@ -799,7 +800,9 @@ inline bool CodedInputStream::ReadVarint32(uint32* value) {
     return ReadVarint32Fallback(value);
   }
 }
+#endif
 
+#ifndef IBLIS_KEPT_CodedInputStream_ReadVarint64
 inline bool CodedInputStream::ReadVarint64(uint64* value) {
   if (GOOGLE_PREDICT_TRUE(buffer_ < buffer_end_) && *buffer_ < 0x80) {
     *value = *buffer_;
@@ -809,6 +812,7 @@ inline bool CodedInputStream::ReadVarint64(uint64* value) {
     return ReadVarint64Fallback(value);
   }
 }
+#endif
 
 // static
 inline const uint8* CodedInputStream::ReadLittleEndian32FromArray(
@@ -886,6 +890,7 @@ inline uint32 CodedInputStream::ReadTag() {
   }
 }
 
+#ifndef IBLIS_KEPT_CodedInputStream_ReadTagWithCutoff
 inline std::pair<uint32, bool> CodedInputStream::ReadTagWithCutoff(
     uint32 cutoff) {
   // In performance-sensitive code we can expect cutoff to be a compile-time
@@ -924,6 +929,7 @@ inline std::pair<uint32, bool> CodedInputStream::ReadTagWithCutoff(
   last_tag_ = ReadTagFallback();
   return make_pair(last_tag_, static_cast<uint32>(last_tag_ - 1) < cutoff);
 }
+#endif
 
 inline bool CodedInputStream::LastTagWas(uint32 expected) {
   return last_tag_ == expected;
@@ -933,6 +939,7 @@ inline bool CodedInputStream::ConsumedEntireMessage() {
   return legitimate_message_end_;
 }
 
+#ifndef IBLIS_KEPT_CodedInputStream_ExpectTag
 inline bool CodedInputStream::ExpectTag(uint32 expected) {
   if (expected < (1 << 7)) {
     if (GOOGLE_PREDICT_TRUE(buffer_ < buffer_end_) && buffer_[0] == expected) {
@@ -955,6 +962,7 @@ inline bool CodedInputStream::ExpectTag(uint32 expected) {
     return false;
   }
 }
+#endif
 
 inline const uint8* CodedInputStream::ExpectTagFromArray(
     const uint8* buffer, uint32 expected) {
@@ -977,6 +985,7 @@ inline void CodedInputStream::GetDirectBufferPointerInline(const void** data,
   *size = buffer_end_ - buffer_;
 }
 
+#ifndef IBLIS_KEPT_CodedInputStream_ExpectAtEnd
 inline bool CodedInputStream::ExpectAtEnd() {
   // If we are at a limit we know no more bytes can be read.  Otherwise, it's
   // hard to say without calling Refresh(), and we'd rather not do that.
@@ -991,6 +1000,7 @@ inline bool CodedInputStream::ExpectAtEnd() {
     return false;
   }
 }
+#endif
 
 inline int CodedInputStream::CurrentPosition() const {
   return total_bytes_read_ - (BufferSize() + buffer_size_after_limit_);
@@ -1105,10 +1115,12 @@ inline void CodedInputStream::SetRecursionLimit(int limit) {
   recursion_limit_ = limit;
 }
 
+#ifndef IBLIS_KEPT_CodedInputStream_IncrementRecursionDepth
 inline bool CodedInputStream::IncrementRecursionDepth() {
   ++recursion_depth_;
   return recursion_depth_ <= recursion_limit_;
 }
+#endif
 
 inline void CodedInputStream::DecrementRecursionDepth() {
   if (recursion_depth_ > 0) --recursion_depth_;
