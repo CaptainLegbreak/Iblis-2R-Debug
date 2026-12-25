@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143492370",
+ "target": "findAlgName",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143492370"
+ ],
+ "imports": {},
+ "source_sha256": "181785245f8fdd8f6b5b84c7b827c4c8dc76bab850f4f4e38e055ca98c7ec178",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:22:31",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:09:19"
+}

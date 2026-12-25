@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001434A2480",
+ "target": "ures_swapResource",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001434A2480"
+ ],
+ "imports": {},
+ "source_sha256": "78c4c8c547c95fdb76a5dcb20f4a7adcb0f2ba5ac5d5f2a9db01f854539daae7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:31:53",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:09:19"
+}

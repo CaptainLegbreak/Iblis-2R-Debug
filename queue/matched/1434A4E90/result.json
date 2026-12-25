@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001434A4E90",
+ "target": "UCharsTrie::getNextUChars",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x00000001434A4E90",
+  "0x00000001434A5EA0"
+ ],
+ "imports": {},
+ "source_sha256": "fb4a0d0ce26a304e38369af8ff0bc52e7e3c96ce7b48aa065b40aec8b2463ec2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:22:31",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:09:19"
+}

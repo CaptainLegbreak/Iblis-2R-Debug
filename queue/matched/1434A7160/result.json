@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001434A7160",
+ "target": "UCharsTrieBuilder::writeElementUnits",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete, icu_58::UnicodeString::compare, icu_58::UnicodeString::isBogus, icu_58::UnicodeString::append, icu_58::UnicodeString::append, icu_58::UnicodeString::doCompare, icu_58::UnicodeString::pinIndices, icu_58::UCharsTrieElement::setTo, icu_58::UCharsTrieElement::compareStringTo"
+ ],
+ "functions_verified": [
+  "0x00000001433DDAE0",
+  "0x00000001433DDC60",
+  "0x00000001433DDCB0",
+  "0x00000001433DDD60",
+  "0x00000001433DDD80",
+  "0x00000001433DE010",
+  "0x0000000143417180",
+  "0x00000001434A7160",
+  "0x00000001434A8290"
+ ],
+ "imports": {},
+ "source_sha256": "4f081eb98b4df013660325b4d8697664f978835afc6e3a7f99c1365221f92538",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:22:32",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:09:19"
+}

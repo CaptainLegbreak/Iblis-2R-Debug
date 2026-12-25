@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001439D60C0",
+ "target": "set_thread_heap",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x00000001439D60C0"
+ ],
+ "imports": {},
+ "source_sha256": "58f8601a234e1881702b36cc71068cb3fb0f016aac87e345d7d00a6433bfdf6b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:02:25",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 09:13:54Z",
+   "released": "2026-12-25 09:33:00Z",
+   "reason": "compiled TLS access body did not match the original 41-byte instruction sequence.",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001439D60C0: ours ends after 81 bytes, but the original continues (next byte 71)"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:09:19"
+}

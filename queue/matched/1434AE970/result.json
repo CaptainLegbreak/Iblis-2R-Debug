@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001434AE970",
+ "target": "RuleCharacterIterator::next",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x00000001433DDD60",
+  "0x00000001433DDD80",
+  "0x00000001433DE010",
+  "0x00000001434AE970"
+ ],
+ "imports": {},
+ "source_sha256": "53ef5e0fdbdc5772101782e585e65b6c5bfd89b0fbc70da0a2535f75ef128982",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:34:56",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:09:19"
+}

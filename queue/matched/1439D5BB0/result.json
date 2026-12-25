@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001439D5BB0",
+ "target": "rpmalloc_global_statistics",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x00000001439D5BB0"
+ ],
+ "imports": {},
+ "source_sha256": "8505687452fe453c823b8ebdbfa6720c03a2d205ee337bf0e7028ee66beba7b2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:02:25",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:09:19"
+}

@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001434BE770",
+ "target": "RBBITableBuilder::mergeRuleStatusVals",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x00000001433FEE50",
+  "0x00000001434BE770"
+ ],
+ "imports": {},
+ "source_sha256": "b022eec2a783dfda584a64ae868ba9e74a8934fb625415b2b0c3d41f791ba63e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:22:35",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:09:19"
+}
