@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140AC8E20",
+ "target": "sub_0000000140AC8E20_Vector::sub_0000000140AC8E20",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140AC8E20"
+ ],
+ "imports": {},
+ "source_sha256": "b8e88e9b0372f4a524f48d01036d8ff4eeb64e2ac2cb1aeaa734780888d77793",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:46:25",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

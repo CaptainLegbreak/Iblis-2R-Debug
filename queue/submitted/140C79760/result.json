@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C79760",
+ "target": "D2GAME_SendPacket0x28",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C79760"
+ ],
+ "imports": {},
+ "source_sha256": "3b50be4095a3ebe6a8b7fb06b54fbf9d5b7d083879d76c7af60d69a4c2db5563",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:46:37",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 2,
+ "history": []
+}

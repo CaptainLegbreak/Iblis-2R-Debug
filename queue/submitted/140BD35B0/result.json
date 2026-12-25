@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BD35B0",
+ "target": "GameSaveClient",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BD35B0",
+  "0x0000000140BE0D20",
+  "0x0000000140BE0F90",
+  "0x0000000140BE11A0"
+ ],
+ "imports": {},
+ "source_sha256": "c5e830785d3b5c8da8dc327f3678dac050f21ded9a3474d99d73b7dd7088297a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:46:35",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
