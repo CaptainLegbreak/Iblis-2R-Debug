@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
+struct Object_1442AECE0;
 struct Object_1442BA1C0;
+struct Object_1442E17C0;
 struct Object_1443D7050;
 struct Object_1443D8F60;
 struct Object_1443D9100;
@@ -143,13 +145,13 @@ struct Object_1443D4110_3
 
 extern char g_0000000149CB3788[];   // 0x0000000149CB3788
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
-void sub_00000001442AECE0(void*, int, void*, ...);   // 0x00000001442AECE0
+void sub_00000001442AECE0(Object_1442AECE0*, int, void*, ...);   // 0x00000001442AECE0
 void sub_00000001442BA1C0(Object_1442BA1C0*);   // 0x00000001442BA1C0
-int sub_00000001442E17C0(void*, int, int, int, int, int);   // 0x00000001442E17C0
+int sub_00000001442E17C0(Object_1442E17C0*, int, int, int, int, int);   // 0x00000001442E17C0
 void sub_00000001443D3130(int, int*, int*);   // 0x00000001443D3130
 void sub_00000001443D6860(Object_1443D9B20*);   // 0x00000001443D6860
 void sub_00000001443D7050(Object_1443D7050*, double);   // 0x00000001443D7050
-int sub_00000001443D8C40(int, int, int);   // 0x00000001443D8C40
+void* sub_00000001443D8C40(int, int, int);   // 0x00000001443D8C40
 void sub_00000001443D8F60(Object_1443D8F60*, void*, int);   // 0x00000001443D8F60
 void sub_00000001443D9100(Object_1443D9100*);   // 0x00000001443D9100
 void sub_00000001443D91F0(Object_1443D91F0*);   // 0x00000001443D91F0
@@ -293,14 +295,14 @@ void sub_00000001443D4110(Object_1443D4110* pArg1, Object_1443D4110_2* pArg2)
         pArg1->p1CBE0 = (void*)240000;
     }
     pArg1->n1CB7C *= 1000;
-    pArg1->n1CBB8 = (long long)sub_00000001443D8C40(*(int*)((char*)pArg1 + 117688), pArg1->n1CB7C, 1000);
+    pArg1->n1CBB8 = (long long)(int)sub_00000001443D8C40(*(int*)((char*)pArg1 + 117688), pArg1->n1CB7C, 1000);
     if (!pArg1->n1CBC0)
     {
         pArg1->n1CBC0 = (unsigned long long)(pArg1->n1CB7C / 8);
     }
     else
     {
-        pArg1->n1CBC0 = (long long)sub_00000001443D8C40(*(int*)((char*)pArg1 + 117696), pArg1->n1CB7C, 1000);
+        pArg1->n1CBC0 = (long long)(int)sub_00000001443D8C40(*(int*)((char*)pArg1 + 117696), pArg1->n1CB7C, 1000);
     }
     if (!pArg1->p1CBC8)
     {
@@ -308,7 +310,7 @@ void sub_00000001443D4110(Object_1443D4110* pArg1, Object_1443D4110_2* pArg2)
     }
     else
     {
-        pArg1->p1CBC8 = (void*)(long long)sub_00000001443D8C40(*(int*)((char*)pArg1 + 117704), pArg1->n1CB7C, 1000);
+        pArg1->p1CBC8 = (void*)(long long)(int)sub_00000001443D8C40(*(int*)((char*)pArg1 + 117704), pArg1->n1CB7C, 1000);
     }
     if ((long long)pArg1->p210F0 > (long long)pArg1->p1CBC8)
     {
@@ -372,8 +374,8 @@ void sub_00000001443D4110(Object_1443D4110* pArg1, Object_1443D4110_2* pArg2)
         int nLocal7;
         int nLocal6;
         sub_00000001443D3130(pLocal1->n768, &nLocal6, &nLocal7);
-        int nLocal8;
         int nLocal9;
+        int nLocal8;
         sub_00000001443D3130(pLocal1->n76C, &nLocal8, &nLocal9);
         pLocal1->n760 = (nLocal7 + pArg1->n1CB6C * nLocal6 - 1) / nLocal7;
         pLocal1->n764 = (nLocal9 + pArg1->n1CB70 * nLocal8 - 1) / nLocal9;
@@ -411,9 +413,9 @@ void sub_00000001443D4110(Object_1443D4110* pArg1, Object_1443D4110_2* pArg2)
     {
         int nLocal10 = pArg1->n1CB6C + 15 & 0xFFFFFFF0;
         int nLocal11 = pArg1->n1CB70 + 15 & 0xFFFFFFF0;
-        if (sub_00000001442E17C0(&pArg1->n25998, nLocal10, nLocal11, pLocal1->nBB4, pLocal1->nBB8, pArg1->n1CB80))
+        if (sub_00000001442E17C0((Object_1442E17C0*)(&pArg1->n25998), nLocal10, nLocal11, pLocal1->nBB4, pLocal1->nBB8, pArg1->n1CB80))
         {
-            sub_00000001442AECE0(&pArg1->n1A7A0, 2, g_0000000149CB3788);
+            sub_00000001442AECE0((Object_1442AECE0*)(&pArg1->n1A7A0), 2, g_0000000149CB3788);
         }
     }
 }

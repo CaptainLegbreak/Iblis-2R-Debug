@@ -1,6 +1,5 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct D2ClientStrc;
 struct Object_1409E8A10;
 struct Object_140C79900;
 #pragma pack(push, 1)
@@ -33,5 +32,5 @@ void sub_0000000140C79900(void* pArg1, unsigned char nArg2, void* pArg3)
     tLocal1.n15 = sub_0000000140AD1FE0((Object_1409E8A10*)pArg3, 6, (unsigned char*)(&tLocal1), &tLocal1.n16, 0);
     tLocal1.n11 = (unsigned short)sub_00000001409E8C20(pArg3);
     tLocal1.n13 = (unsigned short)sub_00000001409E8C70(pArg3);
-    D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, &tLocal1.n10, 206);
+    D2GAME_PACKETS_SendPacket(pArg1, (long long)(&tLocal1.n10), 206);
 }
