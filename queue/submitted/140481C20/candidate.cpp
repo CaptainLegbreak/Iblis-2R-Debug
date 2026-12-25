@@ -11,7 +11,8 @@ struct sub_0000000140481C20_Packet
 };
 #pragma pack(pop)
 
-void sub_0000000143E2B73C_Unknown(sub_0000000140481C20_Packet* pPacket, int nSize);
+void sub_0000000143E2B73C_Unknown(sub_0000000140481C20_Packet* pPacket, int nSize);   // 0x0000000140484050
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 
 // 0x0000000140481C20
 void sub_0000000140481C20(unsigned char nHeader, unsigned short nFirst, unsigned short nSecond, unsigned short nThird)
