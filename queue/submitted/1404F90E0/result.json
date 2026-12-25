@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404F90E0",
+ "target": "sSCmd_VideoPlay",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404F90E0"
+ ],
+ "imports": {},
+ "source_sha256": "6eeb59e5b44a917b58b26bc71080938fe4d265a1c7741c36f227b732a5100d51",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:48:33",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

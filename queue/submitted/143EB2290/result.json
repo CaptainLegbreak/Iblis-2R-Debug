@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143EB2290",
+ "target": "CodecDccFirstCell",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143EB2290"
+ ],
+ "imports": {},
+ "source_sha256": "3dec469a1a1928897a69c8cc1fa5079273811b6aa6c8158c086e75936ed5576e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:48:58",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
