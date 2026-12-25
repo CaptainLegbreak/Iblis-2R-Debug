@@ -6,6 +6,9 @@ Add to this file when something new explains more than one function. One lesson,
 
 - `/Od` gives every variable its own slot and keeps it there. A slot the original has and we don't is a missing local; the other way round, an extra one.
 - Slots go by how often a variable is used, not by the order of declaration, so one missing local shifts others. Count them before moving anything.
+- Before that they go by size: all 1-byte locals first, then 2, 4, 8 bytes, then larger structs, smallest first. So a struct that sits in front of a pointer has at
+  most 8 bytes, and the gap to the next larger local is a struct's size. Locals the `/GS` check guards (char arrays, structs over 8 bytes without a pointer) come after
+  all others, again smallest first; if the original has no cookie, the struct has a pointer in it.
 - A frame 0x10 smaller than the original usually means one or two missing locals, sometimes one that is stored and never read again. `const int n = 8;` is still stored.
 - `mov rax, [param]; mov [slot], rax` at the start: `Unit* ptUnit = hUnit;`. Blizzard does this right after checking a handle.
 
@@ -16,12 +19,22 @@ Add to this file when something new explains more than one function. One lesson,
 - `cmp byte ptr [x], 0` on a value: an `enum class : unsigned char` compared with one of its members. A `bool` or a plain `unsigned char` is loaded with `movzx` and tested.
 - `xor eax, eax; test eax, eax; je`: a condition that is constant in the source (`false ? ... : ...`, a check that is compiled out, a log level).
 - A jump straight to another jump is an `else` after a `return`, or the end of a `switch` case.
+- `xor eax, eax; cmp eax, 1; je` at the top of a loop is `while (true)`; `for (;;)` leaves no test at all.
+- A value stored in a slot, `cmp [slot], n; je` one after another and a `jmp` at the end: a `switch`, even with one case. An `if` has no such `jmp` (0x140A45500).
+- `return f() != nullptr;` goes through a 4-byte slot; `return f();` from a `bool` function through a byte (0x142FD8C90).
 
 ## Calls and types
 
 - `movzx eax, al` after a call: the function returns `bool` or an `unsigned char`. No `movzx` before `test eax, eax`: it returns `int`.
 - A file name and a line number passed to an ordinary function: a macro over `UnitGetClassIdEx(h, __FILE__, __LINE__)`. Put the `#line` in front.
 - A virtual call that stores the function's address in the frame first is C++17 (`// iblis: std:c++17`); one that ends in `call [rax + n]` is C++14.
+- `x = *p` loads the target's address first, then the value. The value first, then the target's address: a struct is copied (`struct Handle { void* p; }`), whatever
+  its size (0x1436FEB90).
+- Parameters stored last to first and then the rest of the four registers first to last (`rdx, rcx, r8, r9`): the function ends in `...` (0x140367BA0).
+  A literal `0` handed to `...` is stored as 8 bytes, so `mov dword ptr [rsp + 0x20], 0` means a declared parameter (0x14327CB00).
+- `mov eax, 4; imul rax, rax, 0`: element 0 of an array of 4-byte things, the size first and then the index. `p->nFlags[0]`, not `p->nFlags`.
+- `n += f()` with a 64-bit `f` and an `int n` adds in 64 bits without a slot; `n = n + f()` needs one (0x145844880).
+- `new (p) T()` calls `operator new(size_t, void*)`. A member cleared by `rep stosb` with no such call: the member's `T()` in a constructor, or `__stosb`.
 - An object built in the frame and passed by its address, though the callee takes it by value: the class has a copy constructor.
 - `new T()` clears the whole object first (`rep stosb`) and then runs the constructor; `new T` doesn't clear.
 - Two calls where you expect one (`operator new`, then a constructor through a slot): placement `new` in a small helper template of its own.
@@ -45,6 +58,8 @@ Add to this file when something new explains more than one function. One lesson,
 - `BC_VERIFY: hTile` in the brief is another macro, not an assert's text: its record has the title "Verification Failed" and the last byte 2 where an assert has 1
   (0x143EAE510 has the macro to copy). Several hundred functions use it.
 - An assert with a message calls the second reporter (`D2_ReportAssertMessage`); the brief prints the message.
+  Its record holds the message as it is written in the source, quotes included, and several copies of the reporter exist: use the one the lambda calls
+  (0x1415BA670 has a macro to copy).
 
 ## Libraries and the runtime
 
