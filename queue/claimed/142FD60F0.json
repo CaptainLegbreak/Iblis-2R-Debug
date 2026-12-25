@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000142FD60F0",
+ "chat": "2d-8osc",
+ "contributor": "8osc",
+ "claimed": "2026-12-25 05:24:58Z",
+ "batch": "2d-8osc-20261224212458",
+ "size": 382,
+ "name": "ImageBasedLighting::RenderSkybox",
+ "file": "Source/D2Render/image_based_lighting.cpp",
+ "via": "va"
+}
