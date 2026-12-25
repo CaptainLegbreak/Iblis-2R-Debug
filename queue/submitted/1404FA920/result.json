@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404FA920",
+ "target": "Handle_SCMD_UNITLINKSHAREDSTASH",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404FA920",
+  "0x0000000140505890",
+  "0x0000000140505EB0",
+  "0x0000000140505FC0",
+  "0x0000000140506000",
+  "0x0000000140506490",
+  "0x0000000140506570"
+ ],
+ "imports": {},
+ "source_sha256": "42a8b08a00e0ead8d65b28316062ef38598dd75f1d45c1a2a4ff5d6231d0f3f7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:31:23",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
