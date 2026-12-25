@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014528C350",
+ "target": "GetLocalChatToonCount",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014528C350"
+ ],
+ "imports": {},
+ "source_sha256": "662d4616840dff369eb68d4c4de72958f539935bf9ac2ffd3e98a65e477fbfcf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:33:53",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
