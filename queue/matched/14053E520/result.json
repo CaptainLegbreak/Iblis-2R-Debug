@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014053E520",
+ "target": "GFX_GetBaseName",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014053E520"
+ ],
+ "imports": {},
+ "source_sha256": "19c6d9f2e1db81f96cd014ee9427debafab96a0602535d015a2a36f4d8595f98",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:42:05",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:45:33"
+}

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A6C1A0",
+ "target": "INVENTORY_PlaceItemAtInventoryPage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A6C1A0",
+  "0x0000000140A7CC20"
+ ],
+ "imports": {},
+ "source_sha256": "3596eb23bc38f404c9f5f57986cf49d7ed1ba0416ab52e4826e6b8f33195b172",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:40:35",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:45:33"
+}

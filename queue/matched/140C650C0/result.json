@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C650C0",
+ "target": "D2GAME_RepairBrokenItem",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C650C0"
+ ],
+ "imports": {},
+ "source_sha256": "f6ea1f8f335f505a725335f6ee1bb2a71062cadb7e72f0590f61fb4065925794",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:42:10",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:45:33"
+}

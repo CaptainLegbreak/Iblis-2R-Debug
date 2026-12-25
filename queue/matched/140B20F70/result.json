@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B20F70",
+ "target": "ITEMMODS_PropertyFunc05",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B20F70",
+  "0x0000000140B28980",
+  "0x0000000140B28EC0",
+  "0x0000000140B29560"
+ ],
+ "imports": {},
+ "source_sha256": "743834420e6943cde7ba72112087759809edbd4a6b1a74a8227b7f37d51b5590",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:42:40",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:45:33"
+}

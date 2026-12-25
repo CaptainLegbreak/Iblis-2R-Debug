@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "",
+  "released": "2026-12-25 12:45:33",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\140C77BE0\\candidate.cpp(21): error C2664: 'void D2GAME_PACKETS_SendPacket(void *,__int64,__int64)': cannot convert argument 2 from 'Object_140C77BE0 *' to '__int64'",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]
