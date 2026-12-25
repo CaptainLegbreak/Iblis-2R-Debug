@@ -173,8 +173,7 @@ void SUNITINACTIVE_RestoreInactiveUnits(Object_140D80B00_2* pArg1, void* pArg2)
                     {
                         int nLocal13 = (pArg1->n170 - pLocal2->n14) / nFrameDelta;
                         int nLocal14 = 1;
-                        volatile int nLocal15 = pLocal2->n28;
-                        nLocal16 = (unsigned char)(nLocal15 + ((Object_140D80B00_5*)sub_0000000140618580((Object_140618580*)(&nLocal13), (Object_140618580_1*)(&nLocal14)))->n00);
+                        nLocal16 = (unsigned char)(pLocal2->n28 + ((Object_140D80B00_5*)sub_0000000140618580((Object_140618580*)(&nLocal13), (Object_140618580_1*)(&nLocal14)))->n00);
                         if (nLocal16 > nLocal11)
                         {
                             nLocal16 = nLocal11;

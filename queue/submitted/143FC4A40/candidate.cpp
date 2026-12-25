@@ -95,9 +95,8 @@ bool sub_0000000143FC4A40(void* pArg1, Object_143FC4A40* pArg2, int nArg3, int n
             if (!sub_000000014141D640((Object_14141D640*)sub_000000014141D4C0(&tLocal12, pArg2, &((Vector_143FC6DB0*)pLocal11)->operator[]((long long)nLocal9))))
             {
                 void* pLocal13 = pArg1;
-                volatile int nLocal14 = sub_000000014041E670(&((Vector_143FC6DB0*)pLocal13)->operator[]((long long)nLocal9));
                 void* pLocal16;
-                int nLocal15 = nLocal14 - ((Object_143FC4A40_3*)sub_000000014041E630((Object_14041E630_1*)pArg2, (Object_14041E630*)(&pLocal16)))->n04 - 1;
+                int nLocal15 = sub_000000014041E670(&((Vector_143FC6DB0*)pLocal13)->operator[]((long long)nLocal9)) - ((Object_143FC4A40_3*)sub_000000014041E630((Object_14041E630_1*)pArg2, (Object_14041E630*)(&pLocal16)))->n04 - 1;
                 int nLocal17 = sub_000000014041E520(pArg2);
                 sub_00000001406BDE90((Object_1406BDE90*)pArg2, nLocal17, nLocal15);
                 nLocal8 = 1;
