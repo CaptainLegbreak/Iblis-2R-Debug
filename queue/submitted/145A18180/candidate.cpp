@@ -1,0 +1,45 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
+void* sub_0000000140362620(void*);   // 0x0000000140362620
+void sub_00000001456DE850(void*, void*, int);   // 0x00000001456DE850
+void sub_00000001456E0CB0(int, int, void*);   // 0x00000001456E0CB0
+void sub_00000001456E0CF0(int, void*, void*);   // 0x00000001456E0CF0
+void sub_00000001456E11F0(int, void*, void*);   // 0x00000001456E11F0
+void* sub_0000000145A18B20(void*);   // 0x0000000145A18B20
+void* sub_0000000145A18B40(void*);   // 0x0000000145A18B40
+bool sub_0000000145A18B60(void*);   // 0x0000000145A18B60
+bool sub_0000000145A18BB0(void*);   // 0x0000000145A18BB0
+bool sub_0000000145A18C00(void*);   // 0x0000000145A18C00
+bool sub_0000000145A18C50(void*);   // 0x0000000145A18C50
+bool sub_0000000145A18CA0(void*);   // 0x0000000145A18CA0
+bool sub_0000000145A18CF0(void*);   // 0x0000000145A18CF0
+bool sub_0000000145A18D40(void*);   // 0x0000000145A18D40
+void* sub_0000000145A18D90(void*);   // 0x0000000145A18D90
+int sub_0000000145A18DB0(void*);   // 0x0000000145A18DB0
+void* sub_0000000145A19030(void*);   // 0x0000000145A19030
+int sub_0000000145A19050(void*);   // 0x0000000145A19050
+void* sub_0000000145A19070(void*);   // 0x0000000145A19070
+void* sub_0000000145A19370(void*);   // 0x0000000145A19370
+
+// 0x0000000145A18180
+void sub_0000000145A18180(void* pArg1, void* pArg2)
+{
+    if (sub_0000000145A18CA0(pArg1))
+        sub_00000001456E11F0(1, sub_0000000145A19030(pArg1), pArg2);
+    if (sub_0000000145A18B60(pArg1))
+        sub_00000001456E11F0(2, sub_0000000145A18B20(pArg1), pArg2);
+    if (sub_0000000145A18CF0(pArg1))
+        sub_00000001456E0CB0(3, sub_0000000145A19050(pArg1), pArg2);
+    if (sub_0000000145A18C50(pArg1))
+        sub_00000001456E0CB0(4, sub_0000000145A18DB0(pArg1), pArg2);
+    if (sub_0000000145A18BB0(pArg1))
+        sub_00000001456E11F0(5, sub_0000000145A18B40(pArg1), pArg2);
+    if (sub_0000000145A18D40(pArg1))
+        sub_00000001456E0CF0(6, sub_0000000145A19070(pArg1), pArg2);
+    if (sub_0000000145A18C00(pArg1))
+        sub_00000001456E11F0(102, sub_0000000145A18D90(pArg1), pArg2);
+    int nLocal1 = (int)sub_000000014033EFC0(sub_0000000145A19370(pArg1));
+    void* pLocal2 = sub_0000000140362620(sub_0000000145A19370(pArg1));
+    sub_00000001456DE850(pArg2, pLocal2, nLocal1);
+}
