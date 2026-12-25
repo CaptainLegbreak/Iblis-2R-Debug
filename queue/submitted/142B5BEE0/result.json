@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142B5BEE0",
+ "target": "ProcessAssetVisibility",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142B5BEE0"
+ ],
+ "imports": {},
+ "source_sha256": "2887d4508f5e9aa5a033654cebc234fa74b4a047ada9dd956db36b58d21e8805",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:02:45",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
