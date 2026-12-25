@@ -1,0 +1,32 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+typedef void (*Fn_1443CFA40)(void*, void*, int);
+struct Object_1443CFA40;
+struct Object_1443CFA40_1;
+struct Object_1443CFA40_1
+{
+    short* p00;                             // 0x00
+    short* p08;                             // 0x08
+    char _unk0x10[0x48];
+};
+struct Object_1443CFA40
+{
+    char _unk0x00[0x748];
+    Object_1443CFA40_1 at748[1];            // 0x748
+    char _unk0x7A0[0x7FD8];
+    Fn_1443CFA40 p8778;                     // 0x8778
+    Fn_1443CFA40 p8780;                     // 0x8780
+};
+
+void sub_00000001443D0220(void*);   // 0x00000001443D0220
+
+// 0x00000001443CFA40
+void sub_00000001443CFA40(Object_1443CFA40* pArg1)
+{
+    for (int nLocal1 = 0; nLocal1 < 16; nLocal1 += 2)
+    {
+        pArg1->p8778(&pArg1->at748[nLocal1].p00[0], &pArg1->at748[nLocal1].p08[0], 32);
+    }
+    sub_00000001443D0220(pArg1);
+    pArg1->p8780(&pArg1->at748[24].p00[0], &pArg1->at748[24].p08[0], 8);
+}
