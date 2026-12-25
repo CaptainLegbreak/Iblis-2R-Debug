@@ -3,6 +3,10 @@
 
 struct Buffer;
 struct Object_145333280;
+struct Object_1453337E0_3;
+struct Object_1453337E0_4;
+struct Object_1453337E0_5;
+struct Object_1453337E0_6;
 struct Object_145334F40;
 struct Object_145334890;
 struct Object_145334890_1;
@@ -44,11 +48,11 @@ struct Interface_145334890
 extern Object_145333280* g_000000014B89C070;   // 0x000000014B89C070
 extern int g_000000014B89C07C;   // 0x000000014B89C07C
 void FreeBuffer(Buffer&);   // 0x0000000140335510
-void* sub_000000014033DC20(void*);   // 0x000000014033DC20
+void* c_str(void*);   // 0x000000014033DC20
 void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
 int sub_00000001417D5050(void*, ...);   // 0x00000001417D5050
 extern "C" void* memcpy(void*, const void*, unsigned long long);
-void sub_00000001453337E0(void*, void*, void*, void*);   // 0x00000001453337E0
+void sub_00000001453337E0(Object_1453337E0_3*, Object_1453337E0_4*, Object_1453337E0_5*, Object_1453337E0_6*);   // 0x00000001453337E0
 void* sub_0000000145334DE0(unsigned char, unsigned char, unsigned int, void**, unsigned int*);   // 0x0000000145334DE0
 unsigned char sub_0000000145334F40(Object_145334F40*, int, int);   // 0x0000000145334F40
 bool sub_00000001453354F0();   // 0x00000001453354F0
@@ -78,11 +82,11 @@ unsigned char sub_0000000145334890()
     }
     Object_145334890_1* pLocal9 = (Object_145334890_1*)pLocal7;
     void* pLocal10 = &pLocal9->n21;
+    unsigned char nLocal14;
     int nLocal12;
     int nLocal13;
     int nLocal11;
-    unsigned char nLocal14;
-    sub_00000001453337E0(&nLocal11, &nLocal12, &nLocal13, &nLocal14);
+    sub_00000001453337E0((Object_1453337E0_3*)(&nLocal11), (Object_1453337E0_4*)(&nLocal12), (Object_1453337E0_5*)(&nLocal13), (Object_1453337E0_6*)(&nLocal14));
     pLocal9->n01 = 2;
     pLocal9->n00 = 1;
     pLocal9->n12 = nLocal11;
@@ -96,7 +100,7 @@ unsigned char sub_0000000145334890()
     pLocal9->n0A = 0;
     pLocal9->n1F = *(unsigned short*)((char*)&nLocal4 + 0);
     unsigned long long nLocal15 = (unsigned long long)(unsigned int)pLocal9->n1F;
-    void* pLocal16 = sub_000000014033DC20(&tLocal3);
+    void* pLocal16 = c_str(&tLocal3);
     memcpy(pLocal10, pLocal16, nLocal15);
     nLocal2 = sub_0000000145334F40((Object_145334F40*)pLocal1, nLocal6, 0);
     if (pLocal1)

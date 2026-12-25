@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_1447F4470;
+struct Object_14483C3D0;
+struct Object_14483C420;
 struct Object_144A005E0;
 struct Object_144A005E0_1;
 struct Object_144A005E0_2;
@@ -86,8 +88,8 @@ void sub_000000014480B7F0(void*, void*);   // 0x000000014480B7F0
 void sub_000000014480BE70(void*);   // 0x000000014480BE70
 void* sub_000000014480D3B0(void*);   // 0x000000014480D3B0
 void sub_000000014480E410(void*, void*);   // 0x000000014480E410
-void* sub_000000014483C3D0(void*, void*, void*);   // 0x000000014483C3D0
-void* sub_000000014483C420(void*, void*, void*);   // 0x000000014483C420
+void* sub_000000014483C3D0(Object_14483C3D0*, void*, void*);   // 0x000000014483C3D0
+void* sub_000000014483C420(Object_14483C420*, void*, void*);   // 0x000000014483C420
 void sub_0000000144A01690(void*, void*, void*);   // 0x0000000144A01690
 void sub_0000000144A01920(void*, void*, void*);   // 0x0000000144A01920
 void sub_0000000144A01B30(void*, void*, void*);   // 0x0000000144A01B30
@@ -109,8 +111,8 @@ void sub_0000000144A005E0(Object_144A005E0* pArg1)
     void* pLocal6 = (void*)sub_0000000144A01690;
     Object_144A005E0_2 tLocal7;
     sub_0000000144A04310(&tLocal7, sub_0000000144A08B60(pLocal3, &pLocal6, &pLocal5, g_0000000149016CDB, g_0000000149016D45));
-    Object_144A005E0_4 tLocal9;
     Object_144A005E0_3 tLocal8;
+    Object_144A005E0_4 tLocal9;
     sub_000000014480B7F0(&tLocal8, sub_00000001447F4470((Object_1447F4470*)pLocal1, &tLocal9, &tLocal7));
     sub_000000014480E410(pLocal2, &tLocal8);
     sub_000000014480BE70(&tLocal8);
@@ -124,9 +126,9 @@ void sub_0000000144A005E0(Object_144A005E0* pArg1)
     void* pLocal15 = (void*)sub_0000000144A01920;
     Object_144A005E0_6 tLocal16;
     sub_0000000144A040F0(&tLocal16, sub_0000000144A08A00(pLocal12, &pLocal15, &pLocal14, g_0000000149016CDA, g_0000000149016CDB));
-    Object_144A005E0_8 tLocal18;
     Object_144A005E0_7 tLocal17;
-    sub_000000014480B7F0(&tLocal17, sub_000000014483C3D0(pLocal10, &tLocal18, &tLocal16));
+    Object_144A005E0_8 tLocal18;
+    sub_000000014480B7F0(&tLocal17, sub_000000014483C3D0((Object_14483C3D0*)pLocal10, &tLocal18, &tLocal16));
     sub_000000014480E410(pLocal11, &tLocal17);
     sub_000000014480BE70(&tLocal17);
     ((sub_0000000140064930_Slot*)(&tLocal18))->sub_0000000140064930_Slot::~sub_0000000140064930_Slot();
@@ -140,7 +142,7 @@ void sub_0000000144A005E0(Object_144A005E0* pArg1)
     sub_0000000144A04200(&tLocal24, sub_0000000144A08AB0(pLocal20, &pLocal23, &pLocal22, g_0000000149016CDA, g_0000000149016CDB));
     Object_144A005E0_11 tLocal25;
     Object_144A005E0_12 tLocal26;
-    sub_000000014480B7F0(&tLocal25, sub_000000014483C420(pLocal10, &tLocal26, &tLocal24));
+    sub_000000014480B7F0(&tLocal25, sub_000000014483C420((Object_14483C420*)pLocal10, &tLocal26, &tLocal24));
     sub_000000014480E410(pLocal19, &tLocal25);
     sub_000000014480BE70(&tLocal25);
     ((sub_0000000140064930_Slot*)(&tLocal26))->sub_0000000140064930_Slot::~sub_0000000140064930_Slot();
