@@ -295,6 +295,8 @@ class Reader:
             # a slot taken into a register where the instruction could read it itself: the compiler's own slot
             p = I[k-1].operands
             if p[1].type == X.X86_OP_MEM and I[k-1].reg_name(p[1].mem.base) == 'rsp' and not p[1].mem.index and p[0].type == X.X86_OP_REG and p[0].reg in [q.reg for q in o if q.type == X.X86_OP_REG] and p[1].mem.disp < s.fr: s.held.add(p[1].mem.disp)
+        if m in ('mov', 'movss', 'movsd') and o[0].type == X.X86_OP_MEM and o[1].type == X.X86_OP_REG and i.reg_name(o[0].mem.base) == 'rsp' and not o[0].mem.index and o[0].mem.disp < s.fr and o[0].mem.disp not in s.outargs and i.reg_name(o[1].reg) in ('rcx', 'ecx', 'cx', 'cl', 'rdx', 'edx', 'xmm1'):
+            s.held.add(o[0].mem.disp)   # what the source stores goes through rax; this is a value put away while rax is busy
         if m in ('mov', 'movabs'):
             if o[0].type == X.X86_OP_REG:
                 d = i.reg_name(o[0].reg); n = s.val(i, o[1]); s.setreg(d, n if n.sz == o[0].size else zx(n, o[0].size)); s.fresh[REG[d][0]] = len(s.items)

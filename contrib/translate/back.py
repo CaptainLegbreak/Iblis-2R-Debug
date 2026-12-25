@@ -143,8 +143,11 @@ class Writer:
         if o == 'c': return {8: 'long long', 4: 'int', 2: 'unsigned short', 1: 'unsigned char'}[n.sz]
         if o == 'fc': return 'float' if n.sz == 4 else 'double'
         if o == 'ld': return s.load(n)[1]
+        if o == 'assign': return s.ty(n.a[0])
+        if o == 'valcopy': return s.valtype(n)
+        if o in ('ilist', 'byval', 'empty', 'ref', 'tmp'): return 'void*'
         if o == 'call': return s.calltype(n)
-        if o in ('ao', 'lea', 'fn', 'first'): return 'void*'
+        if o in ('ao', 'lea', 'fn', 'first', 'base2'): return 'void*'
         if o in ('cmp', '!', '&&', '||', 'comma'): return 'bool'
         if o == 'b2i': return 'bool'
         if o == 'zx':
@@ -170,7 +173,7 @@ class Writer:
         if o == 'sse': return '__m128'
         raise Bail('type of ' + o)
     def ptrish(s, n):
-        if n.op in ('ao', 'lea', 'fn', 'first'): return True
+        if n.op in ('ao', 'lea', 'fn', 'first', 'base2'): return True
         if n.op == '+' and n.d in ('ptr', 'plus'): return True
         if n.op == 'ld': return n.sz == 8 and isp(s.lval(n)[1])
         if n.op == 'call': return isp(s.calltype(n))
@@ -393,6 +396,9 @@ class Writer:
         for q in s.boxin[c].values(): L += ['struct %s {};' % t for t in q if t.startswith('Empty_') and 'struct %s {};' % t not in L]
         L = [t for t in L if t.endswith('{};')] + ['struct %s' % c, '{'] + ['    %s(%s);   // 0x%016X' % (c, ', '.join(q), g + s.B) for g, q in s.boxin[c].items()] + ['    %s(const %s&);' % (c, c)] + s.pad(z) + ['};']
         s.boxes[c] = L; return c, ps
+    def valtype(s, x):
+        if x.a[0].op != 'ao' and x.d == 16 and x.a[0].sz == 16: return '__m128'
+        st = s.struct(('blk', x.d)); st.size = x.d; st.used = True; return st.name
     def ilist(s, x):
         """(type of the elements, their texts)"""
         st, de, obj = x.d; s.incl.add('initializer_list')
@@ -401,6 +407,7 @@ class Writer:
         return t, [s.ex(z, t, 1) for z in x.a]
     def boxargs(s, q, a, first=0):
         for z, x in enumerate(a):
+            if x.op == 'valcopy' and z + first < len(q['par']) and not (q['par'][z + first] == '__m128' and x.d == 16): q['par'][z + first] = s.valtype(x); q['differs2'] = 'a struct is passed by value'
             if x.op == 'ilist' and z + first < len(q['par']): q['par'][z + first] = 'std::initializer_list<%s>' % s.ilist(x)[0]; q['differs2'] = 'a list of elements is passed'
             if z + first < len(q['par']) and x.op != 'byval' and q['par'][z + first] in s.boxes: raise Bail('an object passed by value, made another way')
             if x.op == 'byval' and z + first < len(q['par']):
@@ -450,7 +457,7 @@ class Writer:
                 if r[2] is None: r = (r[0], r[1], [s.argt(x) for x in n.a[1:]], False)
                 elif r[4]: r = (r[0], r[1], [s.argt(x) if q >= 4 and (q >= len(r[2]) or x.sz < 8) else r[2][q] for q, x in enumerate(n.a[1:])] if len(n.a) - 1 >= len(r[2]) else r[2], r[3])
                 q = s.decl[f.d] = dict(name=r[0], ret=r[1], par=r[2], var=r[3], got=None, fl=False)
-                if f.d in s.info['complex']: q['differs2'] = 'structs passed by value are written the way the compiler passes them'
+                if f.d in s.info['complex']: q['differs2'] = q['differs3'] = 'structs passed by value are written the way the compiler passes them'
                 if r[0][0] == '@': q['skip'] = 1; q['mem'] = r[0][1:].split('::')
             return q
         return None
@@ -503,7 +510,7 @@ class Writer:
         for z, x in enumerate(a[:len(ps)]):   # the size the caller passes decides
             if s.passno == 3 and not q['var'] and (x.op == 'fc' or x.d == 'f') and x.op in ('ld', 'fc', '+', '-', '*', '/', 'call') and x.sz in (4, 8) and ps[z] not in ('float', 'double', '__m128') and not ps[z].endswith('&'): ps[z] = q['par'][z] = 'float' if x.sz == 4 else 'double'; q['differs2'] = 'the caller passes a ' + ps[z]
             w = tsize(ps[z]) or 0
-            if q['var'] or ps[z] in ('float', 'double') or ps[z].endswith('&') or not w or x.op == 'fc' or s.ty(x) in ('float', 'double'): continue
+            if x.op in ('valcopy', 'ilist', 'byval', 'empty') or q['var'] or ps[z] in ('float', 'double') or ps[z].endswith('&') or not w or x.op == 'fc' or s.ty(x) in ('float', 'double'): continue
             if z >= 4 and x.sz in (1, 2, 4, 8) and x.sz != w or z < 4 and w == 4 and x.sz == 8: ps[z] = q['par'][z] = ('void*' if s.ptrish(x) else 'long long') if x.sz == 8 else INT[x.sz]; q['differs2'] = 'the caller passes %d byte%s' % (x.sz, 's' * (x.sz > 1))
         if f.d == s.rd.rva and s.passno == 3 and len(ps) == len(a): ps = [(s.V[('p', z)].type() or p) if ('p', z) in s.V else p for z, p in enumerate(ps)]
         if len(ps) != len(a): raise Bail('%s takes %d arguments, the code passes %d' % (q['name'], len(ps), len(a)))
@@ -515,6 +522,7 @@ class Writer:
             t = '%s((%s*)%s)->%s(%s)' % ('&' if m[-1] == c[-1] and n.x else '', '::'.join(c), s.ex(a[0], None, 15), ('::'.join(c) + '::' if m[-1][0] == '~' or m[-1] == c[-1] else '') + m[-1], ', '.join(s.ex(x, p, 1) for x, p in zip(a[1:], ps[1:]))); return '&' + t if (q['ret'] or '').endswith('&') and n.x else t
         t = '%s(%s)' % (q['name'], ', '.join(s.ex(x, p, 1) for x, p in zip(a, ps))); return '&' + t if (q['ret'] or '').endswith('&') and n.x else t
     def argt(s, x):
+        if x.op == 'valcopy': return s.valtype(x)
         if x.op == 'ilist': return 'std::initializer_list<%s>' % s.ilist(x)[0]
         if x.op == 'byval': return s.boxed(x)[0]
         if x.op == 'empty': s.empties = True; return 'Empty'
@@ -570,6 +578,21 @@ class Writer:
         if o == 'c':
             if n.x == 'neg' and n.sz < 4 and not (want and isp(want)): t = '%d' % (n.d - (1 << 8*n.sz)); return '(%s)' % t if prec > 13 else t
             t = s.num(n, want); return '(%s)' % t if prec > 13 and (t[0] in '-(') else t
+        if o == 'assign':
+            x = s.stmt(N('=', 0, [n.a[0], n.a[1]])); x = '%s = %s' % (s.full(x[1]), x[2]) if isinstance(x, tuple) else x.rstrip(';'); return s.par(x, 1, max(prec, 2))
+        if o == 'valcopy':
+            t = s.valtype(n); v = n.a[0]
+            if t == '__m128': return s.ex(v, None, 1)
+            if v.op == 'ao' and v.a[0].op == 'sl':
+                key, q = s.var(v.a[0].d)
+                if q == 0 and s.obj.get(key[1], (0, 0))[:2] == ('st', n.d): s.ev(key, 8); s.S.setdefault(('loc', key[1]), s.struct(('blk', n.d)))
+                if q == 0 and s.S.get(('loc', key[1])) is s.struct(('blk', n.d)): return s.full(key)
+            return '*(%s*)%s' % (t, s.ex(v, 'void*', 14))
+        if o == 'base2':
+            key, d = s.var(n.a[0].a[0].d)
+            if d or key[0] != 'v' or s.obj[key[1]][0] != 'st': raise Bail('base of something else')
+            s.ev(key, 8); st = s.struct(('loc', key[1])); st.size = s.obj[key[1]][1]; st.used = True; st.based = True
+            return s.cast('&(%s_Base2&)%s' % (st.name, s.full(key)), 13, st.name + '_Base2*', want or 'void*', prec)
         if o == 'ilist': t, L = s.ilist(n); return 'std::initializer_list<%s>{ %s }' % (t, ', '.join(L))
         if o == 'empty': s.empties = True; return (want if want and want.startswith('Empty_') else 'Empty') + n.d
         if o == 'byval': c, ps = s.boxed(n); return '%s(%s)' % (c, ', '.join(s.ex(x, p, 1) for x, p in zip(n.a[1:], ps)))
@@ -880,6 +903,8 @@ class Writer:
             if x.op == 'call' and x.sz == 4 and isp(s.ty(x)): return s.par(('!' if cc == '==' else '') + '(int)(long long)' + s.ex(x, None, 14), 13, prec)
             if cc == '==': return s.par('!' + s.ex(i, None, 13), 13, prec)
             return s.ex(i, None, prec)
+        if x.sz == y.sz == 2 and x.op == 'ld' and y.op == 'ld' and cc in ('==', '!='):   # compared in memory: an enum class of 16 bits
+            s.E16 = True; return s.par('*(E16*)&%s %s *(E16*)&%s' % (s.lval(x)[0], cc, s.lval(y)[0]), 8, prec)
         if x.sz == y.sz == 1 and x.op in ('ld', 'call') and y.op in ('ld', 'call', 'c') and not (x.op == 'ld' and y.op == 'c') and cc in ('==', '!='):   # compared as bytes: an enum class
             s.E8 = True
             def e8(z):
@@ -977,7 +1002,9 @@ class Writer:
             if t == 'E8': s.E8 = True; v = '(E8)' + s.ex(r, 'unsigned char', 14)
             else: v = s.ex(r, t, 1)
             if s.opt.get('compound', True) and r.op in ('+', '-', '*', '|', '&', '^', '<<', '>>') and repr(r.a[0]) == repr(l) and l.sz >= 4 and not isp(t) and r.op != 'sgn' and not s.signdiv(r):
-                y = r.a[1]; return '%s %s= %s;' % (x, r.op, s.num(y, 'unsigned' if r.op in '&|^' else None) if y.op == 'c' else s.ex(y, t if isp(s.ty(y)) else None, 1))
+                y = r.a[1]
+                if y.op != 'c' and y.sz == 4 and tsize(s.ty(y)) == 8: return '%s %s= (int)%s%s;' % (x, r.op, '(long long)' if isp(s.ty(y)) else '', s.ex(y, None, 14))
+                return '%s %s= %s;' % (x, r.op, s.num(y, 'unsigned' if r.op in '&|^' else None) if y.op == 'c' else s.ex(y, t if isp(s.ty(y)) else None, 1))
             if l.a[0].op == 'sl' and s.var(l.a[0].d)[0][0] == 'v' and s.obj.get(s.var(l.a[0].d)[0][1], ('v',))[0] == 'v' and e is not None and l.sz == e.sz: return ('init', s.var(l.a[0].d)[0], v)
             return '%s = %s;' % (x, v)
         raise Bail('statement ' + o)
@@ -1117,7 +1144,7 @@ class Writer:
                 s.V, s.S, s.G, s.decl, s.classes, s.incl, s.E8, s.names, s.fixed = {}, {}, {}, {}, {}, set(), False, {}, {}
         raise Bail('members overlap')
     def write_(s):
-        s.boxes = {}; s.boxin = {}; s.bitset = set(); s.rename = {}; s.uses = {}; s.touched = set(); s.arrt = {}; s.inner = {}; s.usesassert = False; s.msgs = {}; s.imps = {}
+        s.boxes = {}; s.boxin = {}; s.E16 = False; s.bitset = set(); s.rename = {}; s.uses = {}; s.touched = set(); s.arrt = {}; s.inner = {}; s.usesassert = False; s.msgs = {}; s.imps = {}
         nP = max(list(s.rd.params) + [k[1] for k in map(lambda o: s.var(o)[0], [o for o in s.rd.slots if o >= s.rd.pb])] + [-1]) + 1; s.nP = nP
         for q in range(nP):
             if q in s.rd.params: e = s.ev(('p', q), s.rd.params[q][0]); e.f += s.rd.params[q][1]
@@ -1225,6 +1252,7 @@ class Writer:
         for nm, q in s.imps.items(): T.append('extern "C" __declspec(dllimport) %s __stdcall %s(%s);' % (q['ret'], nm, ', '.join(q['par'])))
         if any(e.type() == 'E8' for x in s.S.values() for e in x.m.values()) or any(e.type() == 'E8' for e in list(s.V.values()) + list(s.G.values())): s.E8 = True
         if any('E8' in t.split() for d in s.decl.values() for t in d['par']): s.E8 = True
+        if s.E16: T += ['enum class E16 : unsigned short {};']
         if s.E8: T += ['enum class E8 : unsigned char {};']
         body_ = '\n'.join(head); sts = [x for x in s.S.values() if x.used or re.search(r'\b%s\b' % x.name, body_)]
         fw = set()
@@ -1266,7 +1294,7 @@ class Writer:
         for a, q in s.members.items(): G.setdefault(tuple(q['cls']), []).append((a, q))
         for c, M in G.items():
             T += ['namespace %s {' % x for x in c[:-1]] + ['struct %s' % c[-1], '{']
-            for a, q in M: T.append('    %s%s(%s);   // 0x%016X' % ('' if q['mem'][-1][0] == '~' or q['mem'][-1] == c[-1] else (q['ret'] or {None: 'void', 0: 'void', 8: 'void*', 4: 'int', 2: 'unsigned short', 1: 'bool'}.get(q['got'], 'void*')) + ' ', q['mem'][-1], ', '.join(q['par'][1:]), a + s.B))
+            for a, q in M: T.append('    %s%s(%s);   // 0x%016X' % ('' if q['mem'][-1][0] == '~' or q['mem'][-1] == c[-1] else (q['ret'] or {None: 'void', 0: 'void', 8: 'void*', 4: 'int', 2: 'unsigned short', 1: 'bool'}.get(q['got'], 'void*')) + ' ', q['mem'][-1], ', '.join(q['par'][1:]), a + s.B) + ('\n    // iblis: differs ' + q['differs3'] if q.get('differs3') else ''))
             T += ['    void* _unk0x00[1];', '};'] + ['}'] * (len(c) - 1)
         for a, e in sorted(s.G.items()):
             n = s.gname(a)
@@ -1308,6 +1336,10 @@ class Writer:
         return L
     def stext(s, x):
         own = [k[1] for k, v in s.S.items() if k[0] == 'loc' and v is x]; guarded = bool(own) and s.rd.cookie is not None and (s.guarded is None or any(o in s.guarded for o in own)); bare = bool(own) and not guarded
+        if getattr(x, 'based', False):
+            if x.arr or any(not e.__dict__.get('soft') for e in x.m.values()) or x.size < 24: raise Bail('base of something else')
+            n = x.name; r = x.size - 24
+            return ['struct %s_Base1 { void* _bytes[2]; };' % n, 'struct %s_Base2 { void* _first; };' % n, 'struct %s : %s_Base1, %s_Base2' % (n, n, n), '{'] + (['    char _unk0x18[0x%X];' % r if guarded else '    void* _unk0x18[%d];' % (r // 8)] if r >= 8 else []) + ['};']
         L = ['struct %s' % x.name, '{']; at = 0; al = 1; pk = any(o % e.sz for o, e in x.m.items())
         ms = sorted([(o, e.type() or 'char', e.sz, s.mname(o, e), None) for o, e in x.m.items()] + [(o, t, None, 'a%02X' % o, 1) for o, t in x.arr.items()]); q = 0
         if s.ctor and s.method and s.method[0] is x: L.append('    First%d _m0;' % s.ctor); at = s.ctor

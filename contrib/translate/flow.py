@@ -105,13 +105,42 @@ class Flow:
             p.a[z] = N('byval', 8, [N('fnref', 8, d=c.a[0].d)] + A, T); p.a[z].u = True
             s.it[k].a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.count(); k -= 1
         s.index()
+    def valcopies(s):
+        """f(..., x) with x a struct passed by value: its copy is made among the arguments, after the ones to its right"""
+        s.count(); tg = {y.t for y in s.it if y.t is not None}; k = 0
+        while k < len(s.it) - 1:
+            x, y = s.it[k], s.it[k+1]; k += 1
+            if x.k != 'S' or y.n is None or y.a in tg or y.k not in 'SCR': continue
+            if x.n.op == 'copy' and x.n.a[2].op == 'c' and x.n.a[0].op == 'ao' and x.n.a[0].a[0].op == 'sl': v = x.n.a[0].a[0].d; z = x.n.a[2].d
+            elif x.n.op == '=' and x.n.a[0].sz == 16 and slot_of(x.n.a[0]) is not None: v = slot_of(x.n.a[0]); z = 16
+            else: continue
+            hit = [(p, i) for p in walk(y.n) if p.op == 'call' for i, w in enumerate(p.a) if i and w.op == 'ao' and w.a[0].op == 'sl' and w.a[0].d == v]
+            if len(hit) != 1: continue
+            p, i = hit[0]; q = min(w.q for w in walk(x.n))
+            if not any(w.op in ('ld', 'call') and w.q < q for w in walk(y.n)): continue
+            if sum(1 for it in s.it if it.n is not None for w in walk(it.n) if w.op in ('ao', 'sl') and (w.d if w.op == 'sl' else None) == v) != 2: continue
+            p.a[i] = N('valcopy', 8, [x.n.a[1]], z); p.a[i].u = True; y.a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.count(); k = max(0, k - 2)
+        s.index()
+    def bases(s):
+        """the second base of a local object (std::stringstream's ostream, 16 bytes in): the conversion is worked out before the other arguments"""
+        F = {}
+        for it in s.it:
+            if it.n is None: continue
+            for w in walk(it.n):
+                if w.op == 'first' and w.a[0].op == 'ao' and w.a[0].a[0].op == 'sl': F.setdefault(w.a[0].a[0].d, []).append(w)
+        for d, L in F.items():
+            o = d - 16; n = sum(1 for it in s.it if it.n is not None for w in walk(it.n) if w.op == 'sl' and w.d == d)
+            if o not in s.rd.lea or n != len(L): continue
+            if any(o < z < d for z in s.rd.slots) or not any(it.k == 'S' and it.n.op == 'do' and it.n.a[0].op == 'call' and len(it.n.a[0].a) > 1 and it.n.a[0].a[1].op == 'ao' and it.n.a[0].a[1].a[0].op == 'sl' and it.n.a[0].a[1].a[0].d == o for it in s.it): continue
+            for w in L: w.op = 'base2'; w.a = [N('ao', 8, [N('sl', 8, d=o)])]
+            s.rd.slots.pop(d, None); s.rd.lea.discard(d); s.rd.all.pop(d, None); s.rd.based = getattr(s.rd, 'based', set()) | {o}
     def ilists(s):
         """f(..., { a, b, c }): the elements are built in a row, then std::initializer_list(first, last) is copied for the call"""
         def at(x): return x.a[0].d if x.op == 'ao' and x.a[0].op == 'sl' else None
-        s.count(); tg = {y.t for y in s.it if y.t is not None}; k = 0
+        s.count(); tg = {y.t for y in s.it if y.t is not None}; k = 0; ins = False
         while k < len(s.it) - 1:
-            y = s.it[k]; k += 1
-            if y.k != 'S' or y.n.op != 'copy' or y.n.a[2].d != 16 or y.n.a[1].op != 'call' or len(y.n.a[1].a) != 4 or at(y.n.a[0]) is None: continue
+            y = s.it[k]; k += 1; ins = ins and y.k != 'H' or y.k == 'G'
+            if ins or y.k != 'S' or y.n.op != 'copy' or y.n.a[2].d != 16 or y.n.a[1].op != 'call' or len(y.n.a[1].a) != 4 or at(y.n.a[0]) is None: continue
             c = y.n.a[1]; o, e = at(c.a[2]), c.a[3]; e = at(e.a[0] if e.op == 'first' else e); r = at(c.a[1])
             if None in (o, e, r) or e <= o: continue
             L = []; T = {}; j = k - 2; first = None
@@ -315,6 +344,16 @@ class Flow:
                         s.subst(z.n, g, vt); c.a[1] = ob; z.a = x.a; del s.it[k:k+2]; s.rd.slots.pop(v, None); s.rd.slots.pop(w, None); go = True; break
                 if go: break
         s.index(); s.count()
+    def chains(s):
+        """a = b = v: the value is put away, stored in b, then in a"""
+        s.count(); tg = {y.t for y in s.it if y.t is not None}; k = 0
+        while k < len(s.it) - 2:
+            x, y, z = s.it[k:k+3]; k += 1
+            if any(q.k != 'S' or q.n.op != '=' for q in (x, y, z)) or y.a in tg or z.a in tg: continue
+            v = slot_of(x.n.a[0])
+            if v is None or v not in s.rd.held or v in s.addrs or len(s.loads.get(v, [])) != 2 or len(s.stores.get(v, [])) != 1 or slot_of(y.n.a[1]) != v or slot_of(z.n.a[1]) != v: continue
+            z.n.a[1] = N('assign', y.n.a[0].sz, [y.n.a[0], x.n.a[1]]); z.a = x.a; del s.it[k-1:k+1]; s.rd.slots.pop(v, None); s.count()
+        s.index()
     def folds(s, how):
         """a slot stored once and read once in the next statement is the compiler's own (how: 'all', 'args')"""
         go = True
@@ -481,10 +520,10 @@ class Flow:
     def run(s):
         if len(s.it) > 2 and s.it[-1].k == 'R' and s.it[-1].t is None and s.it[-1].n is not None and s.it[-1].n.op == 'c' and s.it[-1].n.d == 0 and s.it[-2].k == 'S' and s.it[-2].n.op == 'do' and s.it[-2].n.a[0].op == 'call' and s.it[-2].n.a[0].a[0].op == 'fn' and s.it[-2].n.a[0].a[0].d in s.rd.P.wassert and any(x.k == 'R' and x.t is not None for x in s.it):
             s.it[-2].n.d = 'zero'; s.it[-2].e = s.it[-1].e; del s.it[-1]   # assert() of a C file: `x || (_wassert(...), 0)`
-        s.index(); s.ilists(); s.byvals(); s.statics(); s.asserts(); s.ternaries(); s.reassert()
+        s.index(); s.ilists(); s.byvals(); s.valcopies(); s.bases(); s.statics(); s.asserts(); s.ternaries(); s.reassert()
         s.force = set(); s.folds('callee')
         if s.force: s.folds('force')
-        if s.rd.held: s.force = set(s.rd.held); s.folds('force')
+        if s.rd.held: s.chains(); s.force = set(s.rd.held); s.folds('force')
         if s.rd.spill: s.folds('spill'); s.ternaries()
         s.virtuals()
         if s.opt.get('fold'): s.folds(s.opt['fold']); s.ternaries()

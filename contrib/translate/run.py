@@ -74,6 +74,10 @@ def proto(t):
         else: r = parse_proto(pt, sg)
     n = fname(t)
     if r == 'complex':
+        if sg is None and not va and not ('::' in n or '~' in n or 'operator' in n): COMPLEX.add(t); return n, None, None, False, False   # a class handed back: the caller's arguments say the rest
+        if sg is not None and not va and '::' in n and '~' not in n and 'operator' not in n and '<' not in n:   # a member that hands back a class: `this`, then where it goes
+            pt_ = (e.get('proto') or ''); w_ = splitargs(pt_[pt_.index('(') + 1:pt_.rindex(')')]) if '(' in pt_ else None
+            if w_ is not None and len([z for z in w_ if z.strip() not in ('', 'void')]) == len(sg) - 2: COMPLEX.add(t); return '@' + n, 'void*', [ctype(*x) for x in sg], False, False
         if sg is None or va or '::' in n or '~' in n or 'operator' in n: raise Bail('complex prototype ' + str(e.get('proto'))[:60])
         COMPLEX.add(t); r = None
     if '<' in n or re.search(r'operator \W?\w+\W*$', n) and not re.search(r'operator (new|delete)$', n): raise Bail('special name ' + n[:30])
