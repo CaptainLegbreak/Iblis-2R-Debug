@@ -1,0 +1,172 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+#include "D2Assert.h"
+
+#define D2_ASSERT_TEXT(expr, text) \
+    ((void)((expr) || ([](...) -> bool { \
+        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
+        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+
+struct Object_1414AE730;
+struct Object_1414AE730_2;
+struct Object_1414AE930;
+struct Object_1414AE930_2;
+struct Object_1414C1DC0;
+struct Object_1414C1DC0_1;
+struct Object_1414C1E40;
+struct Object_1414C1EC0;
+struct Object_1414C27A0;
+struct Object_1414C2910;
+struct Object_1414C2910_1;
+struct Object_1414C2A50;
+struct Object_1414C2A50_1;
+struct Object_142B97C30;
+struct Object_142B97C30_1;
+struct Object_142B97C30_2;
+struct Object_142B97C30_3;
+struct Object_142B97C30_4;
+struct Object_142B97C30_5;
+struct Object_142B97C30
+{
+    int n00;                            // 0x00
+};
+struct Object_142B97C30_1
+{
+    void* _unk0x00[2];
+};
+struct alignas(8) Object_142B97C30_2
+{
+    void* _unk0x00[3];
+    unsigned char n18;                  // 0x18
+    unsigned char _unk0x19;
+    unsigned short _unk0x1A;
+    int _unk0x1C;
+    int n20;                            // 0x20
+    int n24;                            // 0x24
+    void* _unk0x28[6];
+    unsigned char n58;                  // 0x58
+    unsigned char _unk0x59;
+    unsigned short _unk0x5A;
+    int _unk0x5C;
+    void* _unk0x60[1];
+    unsigned char n68;                  // 0x68
+    unsigned char _unk0x69;
+    unsigned short _unk0x6A;
+    int _unk0x6C;
+    void* _unk0x70[1];
+    unsigned char n78;                  // 0x78
+    unsigned char _unk0x79;
+    unsigned short _unk0x7A;
+    int _unk0x7C;
+    void* _unk0x80[2];
+};
+struct alignas(8) Object_142B97C30_3
+{
+    void* _unk0x00[8];
+};
+struct Object_142B97C30_4
+{
+    void* _unk0x00[2];
+};
+struct Object_142B97C30_5
+{
+    void* _unk0x00[2];
+};
+
+struct SharedRef_140E89FC0
+{
+    ~SharedRef_140E89FC0();   // 0x00000001414C4120
+    void* _unk0x00[1];
+};
+extern char g_0000000147978956[];   // 0x0000000147978956
+extern char g_0000000149D2C4C4[];   // 0x0000000149D2C4C4
+void sub_00000001414A8F10(void*, void*);   // 0x00000001414A8F10
+void* sub_00000001414AE730(void*, Object_1414AE730_2*, Object_1414AE730*);   // 0x00000001414AE730
+void* sub_00000001414AE930(void*, Object_1414AE930_2*, Object_1414AE930*);   // 0x00000001414AE930
+void* sub_00000001414C1DC0(Object_1414C1DC0*, Object_1414C1DC0_1*);   // 0x00000001414C1DC0
+void* sub_00000001414C1E40(Object_1414C1E40*, unsigned short*);   // 0x00000001414C1E40
+void* sub_00000001414C1EC0(Object_1414C1EC0*, void*);   // 0x00000001414C1EC0
+void* sub_00000001414C1F10(void*);   // 0x00000001414C1F10
+void* sub_00000001414C27A0(Object_1414C27A0*);   // 0x00000001414C27A0
+void* sub_00000001414C27F0(void*, int);   // 0x00000001414C27F0
+void* sub_00000001414C2870(void*, int);   // 0x00000001414C2870
+void* sub_00000001414C2910(Object_1414C2910*, void*, int, int, Object_1414C2910_1*);   // 0x00000001414C2910
+void* sub_00000001414C2A50(Object_1414C2A50*, void*, int, int, Object_1414C2A50_1*, int);   // 0x00000001414C2A50
+void sub_00000001414C4210(void*);   // 0x00000001414C4210
+void sub_00000001414C4240(void*);   // 0x00000001414C4240
+void* sub_00000001414C4660(void*, void*);   // 0x00000001414C4660
+void sub_0000000141A48950(void*);   // 0x0000000141A48950
+void sub_0000000141A50430(void*, void*, void*);   // 0x0000000141A50430
+void* sub_0000000141A68170(void*, void*, int, int, int);   // 0x0000000141A68170
+void sub_0000000141A68210(void*);   // 0x0000000141A68210
+bool sub_0000000141A68260(void*);   // 0x0000000141A68260
+void sub_0000000141A68930(void*, void*, int);   // 0x0000000141A68930
+void* sub_0000000141A68FB0();   // 0x0000000141A68FB0
+bool sub_0000000141A69040(void*, void*, void*, void*);   // 0x0000000141A69040
+void sub_0000000142BD3290(void*, void*);   // 0x0000000142BD3290
+void sub_00000001431565E0(void*, void*, void*);   // 0x00000001431565E0
+
+// 0x0000000142B97C30
+void sub_0000000142B97C30()
+{
+    int nLocal2;
+    int nLocal1 = ((Object_142B97C30*)sub_00000001414C27F0(&nLocal2, 0))->n00;
+    Object_142B97C30_1 tLocal4;
+    void* pLocal3 = sub_00000001414C1F10(&tLocal4);
+    Object_142B97C30_2 tLocal5;
+    sub_0000000141A68170(&tLocal5.n18, pLocal3, nLocal1, 0, 0);
+    void* pLocal6;
+    sub_00000001414C1DC0((Object_1414C1DC0*)(&pLocal6), (Object_1414C1DC0_1*)"vvAllocateDecal_SI");
+    sub_00000001414C4660(&tLocal5.n18, &pLocal6);
+    ((SharedRef_140E89FC0*)(&pLocal6))->SharedRef_140E89FC0::~SharedRef_140E89FC0();
+    int nLocal7;
+    sub_00000001414C27F0(&nLocal7, 32);
+    tLocal5.n20 = nLocal7;
+    tLocal5.n24 = 8;
+    int nLocal9;
+    void* pLocal8 = sub_00000001414C2870(&nLocal9, 0);
+    void* pLocal10;
+    sub_00000001414C1DC0((Object_1414C1DC0*)(&pLocal10), (Object_1414C1DC0_1*)"IsInfinite");
+    int nLocal11;
+    sub_00000001414AE730(&tLocal5.n58, (Object_1414AE730_2*)(&nLocal11), (Object_1414AE730*)sub_00000001414C2910((Object_1414C2910*)(&tLocal5.n78), &pLocal10, 1, 4, (Object_1414C2910_1*)pLocal8));
+    sub_00000001414C4210(&tLocal5.n78);
+    ((SharedRef_140E89FC0*)(&pLocal10))->SharedRef_140E89FC0::~SharedRef_140E89FC0();
+    int nLocal12 = *(int*)g_0000000149D2C4C4;
+    int nLocal13 = nLocal12;
+    int nLocal15;
+    void* pLocal14 = sub_00000001414C2870(&nLocal15, 0);
+    void* pLocal16;
+    sub_00000001414C1DC0((Object_1414C1DC0*)(&pLocal16), (Object_1414C1DC0_1*)"UIDHandle");
+    Object_142B97C30_3 tLocal18;
+    int nLocal17;
+    sub_00000001414AE930(&tLocal5.n68, (Object_1414AE930_2*)(&nLocal17), (Object_1414AE930*)sub_00000001414C2A50((Object_1414C2A50*)(&tLocal18), &pLocal16, 6, 4, (Object_1414C2A50_1*)pLocal14, nLocal13));
+    sub_00000001414C4240(&tLocal18);
+    ((SharedRef_140E89FC0*)(&pLocal16))->SharedRef_140E89FC0::~SharedRef_140E89FC0();
+#line 203 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\popcorn_sim_interfaces\\sim_light_handle_node.h"
+    D2_ASSERT_TEXT(sub_0000000141A68260(&tLocal5.n18), "def.Valid()");
+    void* simMapper = sub_0000000141A68FB0();
+#line 207 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\popcorn_sim_interfaces\\sim_light_handle_node.h"
+    D2_ASSERT_TEXT(simMapper, "simMapper != nullptr");
+    void* pLocal20;
+    sub_00000001414C1E40((Object_1414C1E40*)(&pLocal20), (unsigned short*)"v");
+    void* pLocal21;
+    sub_00000001414C1DC0((Object_1414C1DC0*)(&pLocal21), (Object_1414C1DC0_1*)"vfx/Library/vvTemplates/vvTemplates.pkfx");
+    bool nLocal22 = !sub_0000000141A69040(simMapper, &pLocal21, &pLocal20, &tLocal5.n18);
+    ((SharedRef_140E89FC0*)(&pLocal21))->SharedRef_140E89FC0::~SharedRef_140E89FC0();
+    sub_0000000141A48950(&pLocal20);
+    if (nLocal22)
+    {
+        sub_0000000141A68210(&tLocal5.n18);
+        return;
+    }
+    void* pLocal23;
+    sub_0000000141A68930(&tLocal5.n18, &pLocal23, 0);
+    sub_00000001414C27A0((Object_1414C27A0*)(&tLocal5));
+    sub_0000000142BD3290(&tLocal5, (void*)sub_00000001431565E0);
+    Object_142B97C30_4 tLocal25;
+    void* pLocal24 = sub_00000001414C1EC0((Object_1414C1EC0*)(&tLocal25), &pLocal23);
+    Object_142B97C30_5 tLocal26;
+    sub_00000001414A8F10(&tLocal26, g_0000000147978956);
+    sub_0000000141A50430(&tLocal26, pLocal24, &tLocal5);
+    ((SharedRef_140E89FC0*)(&pLocal23))->SharedRef_140E89FC0::~SharedRef_140E89FC0();
+    sub_0000000141A68210(&tLocal5.n18);
+}
