@@ -20,6 +20,7 @@ DELETE_ARRAY = 0x37D56D0   # operator delete[]
 def slot_of(n): return n.a[0].d if n.op == 'ld' and n.a[0].op == 'sl' else None
 
 class Flow:
+    proto = None
     def __init__(s, rd, opt): s.rd, s.opt = rd, opt; s.it = rd.items; s.img = rd.img; s.gotos = set(); s.comma = 0; s.loads = {}; s.base = rd.P.BASE
     def index(s): s.ix = {}; [s.ix.setdefault(x.a, k) for k, x in enumerate(s.it)]
     def count(s):
@@ -129,9 +130,43 @@ class Flow:
             hit = [(p, i) for p in walk(y.n) if p.op == 'call' for i, w in enumerate(p.a) if i and w.op == 'ao' and w.a[0].op == 'sl' and w.a[0].d == v]
             if len(hit) != 1: continue
             p, i = hit[0]; q = min(w.q for w in walk(x.n))
-            if not any(w.op in ('ld', 'call') and w.q < q for w in walk(y.n)): continue
+            r = s.proto(p.a[0].d)[2] if z == 16 and s.proto and p.a[0].op == 'fn' else None   # the callee's verified prototype says it takes an __m128
+            if not any(w.op in ('ld', 'call') and w.q < q for w in walk(y.n)) and not (r and i <= len(r) and r[i-1] == '__m128'): continue
             if sum(1 for it in s.it if it.n is not None for w in walk(it.n) if w.op in ('ao', 'sl') and (w.d if w.op == 'sl' else None) == v) != 2: continue
             p.a[i] = N('valcopy', 8, [x.n.a[1]], z); p.a[i].u = True; y.a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.count(); k = max(0, k - 2)
+        s.index()
+    def aggs(s):
+        """p->f(..., Struct{ a, b, c }): the function's address is put away, then the object is filled in member by member and its address (or its 8 bytes) passed"""
+        s.count(); tg = {y.t for y in s.it if y.t is not None}; k = 0
+        while k < len(s.it) - 2:
+            x = s.it[k]; k += 1; v = slot_of(x.n.a[0]) if x.k == 'S' and x.n.op == '=' else None
+            if v is None or x.n.a[0].sz != 8 or v in s.addrs or len(s.loads.get(v, [])) != 1 or len(s.stores.get(v, [])) != 1: continue
+            l = s.loads[v][0]; j = k; c = None; W = {}
+            while j < min(k + 40, len(s.it)) and s.it[j].a not in tg and s.it[j].n is not None:
+                y = s.it[j]; c = next((z for z in walk(y.n) if z.op == 'call' and z.a[0] is l), None)
+                if c is not None: break
+                w = slot_of(y.n.a[0]) if y.k == 'S' and y.n.op == '=' else None
+                if w is None: break
+                W.setdefault(w, []).append(j); j += 1
+            if c is None or j == k: continue
+            gone = []
+            for i, a in enumerate(c.a):
+                o = a.a[0].d if i and a.op in ('ao', 'ld') and a.a[0].op == 'sl' and a.sz == 8 else None
+                if o is None or o not in W: continue
+                F = []; e = o
+                while e in W and len(W[e]) == 1:
+                    n = s.it[W[e][0]].n; z = n.a[0].sz
+                    if e % z or z > 8 or F and W[e][0] != F[-1][1] + 1: break
+                    if len(s.stores.get(e, [])) != 1 or e > o and (e in s.addrs or e in s.loads): break
+                    F.append((e, W[e][0])); q = e + z; e = q if q in W else next((q + p for p in (1, 2, 4) if q + p in W and s.it[W[q + p][0]].n.a[0].sz > p and (q + p) % s.it[W[q + p][0]].n.a[0].sz == 0 and q % s.it[W[q + p][0]].n.a[0].sz), -1) if q % 8 else -1
+                if len(F) < 2 or sum(1 for it in s.it if it.n is not None for w in walk(it.n) if w.op in ('ao', 'ld') and w.a[0].op == 'sl' and w.a[0].d == o) != 2 or a.op == 'ld' and q > o + 8: continue
+                al = max(s.it[m].n.a[0].sz for _, m in F); sz = (q - o + al - 1) // al * al
+                if a.op == 'ld' and sz != 8: continue
+                c.a[i] = N('agg', 8, [s.it[m].n.a[1] for _, m in F], (o, sz)); c.a[i].u = True; gone += [m for _, m in F]; s.rd.big[o] = sz
+                for w, _ in F: s.rd.slots.pop(w, None); s.rd.lea.discard(w)
+            if gone:
+                for m in sorted(gone, reverse=True): s.it[m+1].a = s.it[m].a; del s.it[m]
+                s.count()
         s.index()
     def bases(s):
         """the second base of a local object (std::stringstream's ostream, 16 bytes in): the conversion is worked out before the other arguments"""
@@ -600,7 +635,7 @@ class Flow:
     def run(s):
         if len(s.it) > 2 and s.it[-1].k == 'R' and s.it[-1].t is None and s.it[-1].n is not None and s.it[-1].n.op == 'c' and s.it[-1].n.d == 0 and s.it[-2].k == 'S' and s.it[-2].n.op == 'do' and s.it[-2].n.a[0].op == 'call' and s.it[-2].n.a[0].a[0].op == 'fn' and s.it[-2].n.a[0].a[0].d in s.rd.P.wassert and any(x.k == 'R' and x.t is not None for x in s.it):
             s.it[-2].n.d = 'zero'; s.it[-2].e = s.it[-1].e; del s.it[-1]   # assert() of a C file: `x || (_wassert(...), 0)`
-        s.index(); s.throws(); s.ilists(); s.byvals(); s.valcopies(); s.bases(); s.statics(); s.asserts(); s.ternaries(); s.reassert()
+        s.index(); s.throws(); s.ilists(); s.byvals(); s.valcopies(); s.aggs(); s.bases(); s.statics(); s.asserts(); s.ternaries(); s.reassert()
         s.force = set(); s.folds('callee')
         s.count()
         for x in s.it:   # `new T[n]` and `delete[] p` keep the pointer in a slot of their own
@@ -608,6 +643,11 @@ class Flow:
             if v is not None and any(z.op == 'many' for z in x.n.a[1].a[1:]) and x.n.a[1].op == 'call': s.force.add(v)
             for z in walk(x.n) if x.n is not None else ():
                 if z.op == 'call' and z.a[0].op == 'fn' and z.a[0].d == DELETE_ARRAY and len(z.a) == 2 and slot_of(z.a[1]) is not None: s.force.add(slot_of(z.a[1]))
+            for z in walk(x.n) if x.n is not None else ():   # `f(a, &g()->first)` with a call in a: the address was put away before it, which the compiler does by itself
+                if z.op != 'call': continue
+                for w in z.a[1:]:
+                    v = slot_of(w.a[0]) if w.op == 'first' else None
+                    if v is not None and v not in s.addrs and len(s.loads.get(v, [])) == len(s.stores.get(v, [])) == 1 and any(u.op == 'call' and u.q < w.a[0].q for y in z.a[1:] if y is not w for u in walk(y)): s.force.add(v)
         if s.force: s.folds('force')
         if s.rd.held: s.chains(); s.force = set(s.rd.held); s.folds('force')
         s.early()
