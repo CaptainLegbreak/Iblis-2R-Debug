@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001406295A0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 20:16:37Z",
+ "batch": "2d-cx7a-20261225121637",
+ "size": 638,
+ "name": "MISSILE_CltHitScatter",
+ "file": "Source/D2Client/Unit/Missile.cpp",
+ "via": "va"
+}
