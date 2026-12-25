@@ -18,6 +18,7 @@ class Ev:
     def type(s):
         if s.fix: return s.fix
         if s.f: return 'float' if s.sz == 4 else 'double'
+        if s.sz == 1 and s.b and not s.e and not s.s: return 'bool'
         if s.sz == 1: return 'E8' if s.e else 'char' if s.s > s.u else 'unsigned char'
         if s.sz == 2: return 'short' if s.s > s.u else 'unsigned short'
         if s.sz == 4: return 'unsigned int' if s.u > s.s else 'int'
@@ -49,7 +50,7 @@ class Writer:
         for it in s.rd.items:
             if it.n is not None: scan(it.n)
             if it.k == 'T': use.setdefault(it.d[0], set()).add(4)
-        loc = sorted(o for o in use if o < pb); top = rd.cookie if rd.cookie is not None else rd.fr
+        loc = sorted(o for o in use if o < pb); top = rd.cookie if rd.cookie is not None else rd.fr - rd.fr % 16
         # objects lie smallest first: 1, 2, 4, 8 bytes, then structs. A small slot behind bigger ones is part of a struct.
         s.obj = {}; pad = int(s.opt.get('pad', 0)); L = []; end = top - pad
         for o in loc:
@@ -64,13 +65,17 @@ class Writer:
             L.append([o, max(z, 1), 'v' if z else 'ref', z])
         mx = 0
         for q, (o, n, k, z) in enumerate(L):
-            nx = L[q+1][0] if q + 1 < len(L) else end if end > o else top; gap = max(nx - o, 1)
+            nx = L[q+1][0] if q + 1 < len(L) else end if end > o else top; al = min(8, L[q+1][3] or 8) if q + 1 < len(L) else 8 if rd.cookie is not None else 16
+            for x in rd.all:   # a temporary that is gone by now still had its place
+                if o + max(n, z, 1) <= x < nx: nx = x; al = 4 if x % 8 else 8; break
+            # the object fills the gap but for the padding: up to 16 bytes at the frame's end, since the locals' area is rounded up as a whole
+            gap = max(nx - o, 1); lo = gap - al + 1
             if k == 'st': s.obj[o] = ('st', n); mx = max(mx, 8)
             elif k == 'arr': s.obj[o] = ('arr', gap, z); mx = max(mx, 8)
             elif k == 'grow': s.obj[o] = ('st', max(gap, n)); mx = max(mx, 8)
             elif 0 in use[o]:
-                if z and z >= mx and (gap <= 8 or z == 8 and not s.opt.get('grow')): s.obj[o] = ('v', z); mx = max(mx, z)
-                elif not z and int(s.opt.get('ref', 0)) and gap in (4, 8) and mx < 8: s.obj[o] = ('v', int(s.opt['ref'])); mx = max(mx, int(s.opt['ref']))
+                if z and z >= mx and (lo <= z or z == 8 and not s.opt.get('grow')): s.obj[o] = ('v', z); mx = max(mx, z)
+                elif not z and int(s.opt.get('ref', 0)) and lo <= int(s.opt['ref']) <= gap and o % int(s.opt['ref']) == 0 and mx <= int(s.opt['ref']): s.obj[o] = ('v', int(s.opt['ref'])); mx = max(mx, int(s.opt['ref']))
                 elif not z and s.opt.get('guard') and gap >= 8: s.obj[o] = ('st', gap - gap % 8); mx = 8
                 elif not z and gap in (1, 2, 4, 8) and gap >= mx: s.obj[o] = ('v', gap); mx = max(mx, gap)
                 elif not z and gap <= 8 and mx <= 8 and gap < mx: s.obj[o] = ('v', mx)
@@ -409,7 +414,12 @@ class Writer:
             if k and k[0] == 'arr': s.ev(key, 8); return s.cast(s.full(key) if not d else '&%s[%d]' % (s.full(key), d), 15 if not d else 13, 'void *', want, prec) if want != 'void*' else s.par(s.full(key), 15, prec)
             if k and k[0] == 'st':
                 s.ev(key, 8); st = s.struct(('loc', key[1])); st.size = k[1]
-                if d: return s.cast('(char*)&%s + %d' % (s.full(key), d), 11, 'char*', want or 'void*', prec)
+                if d:
+                    e = st.m.get(d)
+                    if (st.name, d) in s.bad or any(o < d < o + max(x.sz, 1) for o, x in st.m.items()): return s.cast('(char*)&%s + %d' % (s.full(key), d), 11, 'char*', want or 'void*', prec)
+                    st.used = True
+                    if e is None: e = st.m[d] = Ev(1); e.soft = True
+                    return s.cast('&%s.%s' % (s.full(key), s.mname(d, e)), 13, (e.type() or 'char') + '*', want or 'void*', prec)
                 return s.cast('&' + s.full(key), 13, st.name + '*', want or 'void*', prec)
             e = s.ev(key, k[1] if k else 8 if key[1] not in s.rd.params else s.rd.params[key[1]][0]); 
             if want and isp(want) and SIZE.get(want[:-1].strip()) == e.sz: e.fix = e.fix or want[:-1].strip()
@@ -450,7 +460,7 @@ class Writer:
             if t == 'bool': t = 'unsigned char'
             x = '(%s)%s' % (t, s.ex(n.a[0], None, 14) if not s.ptrish(n.a[0]) else '(long long)' + s.ex(n.a[0], None, 14)); return s.cast(x, 14, t, want, prec)
         if o in ('cmp', '!', '&&', '||', 'false', 'comma'): return s.cond(n, prec)
-        if o == 'b2i': return s.cast(s.cond(n.a[0], 14 if want and want not in ('int', 'bool', 'unsigned int') else prec), 15, 'bool', want if want not in (None, 'int', 'unsigned int', 'bool') else None, prec)
+        if o == 'b2i': return s.cast(s.truth(n.a[0], 14 if want and want not in ('int', 'bool', 'unsigned int') else prec), 15, 'bool', want if want not in (None, 'int', 'unsigned int', 'bool') else None, prec)
         if o == '?':
             w = want if want else s.ty(n)
             if w == 'void*' and want is None: w = None
@@ -463,6 +473,12 @@ class Writer:
         if o in ('neg', 'not'): return s.par({'neg': '-', 'not': '~'}[o] + s.ex(n.a[0], None, 13), 13, prec)
         if o in ('+', '-', '*', '/', '%', '&', '|', '^', '<<', '>>', 'u/', 'u%', 'u>>'): return s.binary(n, want, prec)
         raise Bail('expression ' + o)
+    def truth(s, c, prec=0):
+        """a condition as a bool value: `p != 0` leaves an int behind and `p` a byte, so the comparison is written out"""
+        if c.op == 'cmp' and c.d[0] == '!=' and not c.d[1] and c.a[1].op == 'c' and c.a[1].d == 0 and not (c.a[0].op == 'ld' and c.a[0].sz < 4) and c.a[0].op not in ('b2i', 'c'):
+            i = c.a[0]
+            if not (i.op == 'zx' and i.a[0].op in ('cmp', '!', '&&', '||', 'b2i')): return s.par('%s != 0' % s.ex(i, None, 9), 8, prec)
+        return s.cond(c, prec)
     def arm(s, x, w, sz):
         if x.op == 'c' and sz == 1 and x.d < 2: return 'true' if x.d else 'false'
         if x.op == 'c' and sz < 4: return '(%s)%d' % (US[sz], x.d)
@@ -585,6 +601,7 @@ class Writer:
         x, y = n.a; cc, fl = n.d
         if fl:
             cc = cc.replace('u', '')
+            if cc in ('<', '<='): return s.par('!(%s %s %s)' % (s.ex(x, None, 10), {'<': '>=', '<=': '>'}[cc], s.ex(y, None, 10)), 13, prec)
             return s.par('%s %s %s' % (s.ex(x, None, 10), cc, s.ex(y, None, 10)), 8 if cc in ('==', '!=') else 9, prec)
         if y.op == 'c' and x.op == 'c': return 'true' if {'==': x.d == y.d, '!=': x.d != y.d}.get(cc) else 'false'
         if x.op == 'b2i' and y.op == 'c' and y.d == 0: r = x.a[0]; return s.cond(r if cc == '!=' else N('!', 1, [r]), prec)
@@ -652,8 +669,13 @@ class Writer:
         if o == '=':
             l, r = n.a; fl = r.d == 'f' or r.op in ('fc', 'i2f', 'f2f')
             if fl and l.op == 'ld': l.d = 'f'
+            if s.rd.named and r.op == 'ao' and r.a[0].op == 'sl' and r.a[0].d == s.rd.pb + 8*s.rd.named and l.a[0].op == 'sl':
+                x, t, e = s.lval(l)
+                if e is None: raise Bail('va_start')
+                e.fix = 'char*'; s.incl.add('stdarg.h'); s.ev(('p', s.rd.named - 1), s.rd.params[s.rd.named - 1][0]); return 'va_start(%s, %s);' % (x, s.full(('p', s.rd.named - 1)))
             x, t, e = s.lval(l)
             if e is not None and r.sz == 8 and s.ptrish(r): e.p += 1
+            if e is not None and l.sz == 1 and l.a[0].op == 'sl' and r.op == 'b2i': e.b += 1
             if e is not None and l.sz >= 4 and r.op == 'ld' and not isp(t):
                 w = s.ty(r)
                 if w.startswith('unsigned') and tsize(w) == l.sz: e.u += .3
@@ -769,6 +791,7 @@ class Writer:
             return 'bool' if all(r[1].a[0].op in ('?', 'cmp', 'call', 'b2i', '!', '&&', '||') for r in real if r[1].op == 'zx') else 'unsigned char'
         for r in real:
             if s.ty(r[1]) in ('float', 'double'): return s.ty(r[1])
+        if any(r[1].op == 'c' and r[1].sz == 1 for r in real): z = 1
         if z == 1: return 'bool' if all(r[1].op == 'c' and r[1].d < 2 or r[1].op in ('b2i', 'cmp', '?', 'call') for r in real) else 'unsigned char'
         if z == 8: return 'void*' if any(s.ptrish(r[1]) for r in real) or all(r[1].op == 'c' for r in real) else s.ty(real[0][1]) if real[0][1].op != 'c' else 'void*'
         t = [s.ty(r[1]) for r in real if r[1].op != 'c']; return t[0] if t and tsize(t[0]) == z else INT[z]
@@ -784,6 +807,7 @@ class Writer:
         nP = max(list(s.rd.params) + [k[1] for k in map(lambda o: s.var(o)[0], [o for o in s.rd.slots if o >= s.rd.pb])] + [-1]) + 1; s.nP = nP
         for q in range(nP):
             if q in s.rd.params: e = s.ev(('p', q), s.rd.params[q][0]); e.f += s.rd.params[q][1]
+        if s.rd.named: s.nP = nP = s.rd.named
         for p in range(4):
             s.passno = p; s.selfret = s.selftype(); body = s.block(s.tree, 1, ())
         for key, v in s.rename.items():
@@ -844,6 +868,7 @@ class Writer:
             if e is None: ps.append('void*' if q not in s.rd.params else INT[s.rd.params[q][0]]); continue
             ps.append('%s %s' % (e.type() or 'int', s.full(('p', q))))
         nm = own[0]; ns = nm.split('::')[:-1]
+        if s.rd.named: ps.append('...')
         head = ['// 0x%016X' % (s.rd.rva + s.B), '%s %s(%s)' % (s.selfret, nm, ', '.join(ps)), '{'] + out + ['}']
         T = ['// Written from the Debug code by contrib/translate.py; names without a source are placeholders.']
         if s.cpp17: T.append('// iblis: std:c++17')
@@ -901,14 +926,21 @@ class Writer:
         t = s.V[key].type() or 'int'
         if t == 'E8': s.E8 = True
         return '%s %s' % (t, w)
+    def gap(s, a, b, local):
+        """members nobody names; without a stack cookie a local has no array but one of pointers"""
+        if not local or s.rd.cookie is not None: return ['    char _unk0x%02X[0x%X];' % (a, b - a)]
+        L = []
+        while a < b:
+            if a % 8 == 0 and b - a >= 8: n = (b - a) // 8; L.append('    void* _unk0x%02X[%d];' % (a, n)); a += 8*n; continue
+            z = next(z for z in (4, 2, 1) if a % z == 0 and a + z <= b); L.append('    %s _unk0x%02X;' % (INT[z], a)); a += z
+        return L
     def stext(s, x):
         loc = {v.name for k, v in s.S.items() if k[0] == 'loc'}
         L = ['struct %s' % x.name, '{']; at = 0; al = 1; pk = any(o % e.sz for o, e in x.m.items())
         ms = sorted([(o, e.type() or 'char', e.sz, s.mname(o, e), None) for o, e in x.m.items()] + [(o, t, None, 'a%02X' % o, 1) for o, t in x.arr.items()]); q = 0
         for i, (o, t, z, n, arr) in enumerate(ms):
             if o < at: s.bad.add((x.name, o)); raise Again()
-            if o > at and at % 8 == 0 and (o - at) % 8 == 0 and x.name in loc and s.rd.cookie is None: L.append('    void* _unk0x%02X[%d];' % (at, (o - at) // 8))
-            elif o > at: L.append('    char _unk0x%02X[0x%X];' % (at, o - at))
+            if o > at: L += s.gap(at, o, x.name in loc)
             nx = ms[i+1][0] if i + 1 < len(ms) else x.size or None
             if arr:
                 es = tsize(t) or next((y.size for y in s.S.values() if y.name == t), 1); c = max(1, (nx - o) // es) if nx else 1; L.append('    %s %s[%d];' % (t, n, c)); at = o + es * c
@@ -918,11 +950,10 @@ class Writer:
         if x.size > at:
             r = x.size - at
             if at == 0 and x.size % 8 == 0: L.append('    %s _unk0x00[%d];' % ('long long' if s.rd.cookie is not None else 'void*', x.size // 8))
-            elif at == 0 and x.size % 4 == 0: L.append('    int _unk0x00[%d];' % (x.size // 4))
-            elif at % 8 == 0 and r % 8 == 0 and x.name in loc and s.rd.cookie is None: L.append('    void* _unk0x%02X[%d];' % (at, r // 8))
-            else: L.append('    char _unk0x%02X[0x%X];' % (at, r))
+            elif at == 0 and x.size % 4 == 0 and (s.rd.cookie is not None or x.name not in loc): L.append('    int _unk0x00[%d];' % (x.size // 4))
+            else: L += s.gap(at, x.size, x.name in loc)
         if len(L) == 2: L.append('    char _unk0x00[1];')
-        if x.name in loc and s.rd.cookie is None and (x.size or at) > 8 and not any('*' in l for l in L): L.insert(2, '    %s() = default; %s(int);' % (x.name, x.name))
+        if x.name in loc and s.rd.cookie is None and (x.size or at) > 8 and not any(re.match(r'    [\w ]+\*+ ', l) for l in L): L.insert(2, '    %s() = default; %s(int);' % (x.name, x.name))
         if s.opt.get('guard') and x.name in loc and x.size == 8 and not ms: L[2:] = ['    char _unk0x00[8];']
         return (['#pragma pack(push, 1)'] if pk else []) + L + ['};'] + (['#pragma pack(pop)'] if pk else [])
 _full = Writer.full
