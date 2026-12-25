@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001439D4FC0",
+ "target": "rpmalloc_initialize_config",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x00000001439D4FC0"
+ ],
+ "imports": {},
+ "source_sha256": "c595aa187ff9cf3a2155829a5a77484c33729b13f6f2223bba01842c80d663d8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:02:24",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
