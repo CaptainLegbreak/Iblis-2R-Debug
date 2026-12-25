@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140914E10",
+ "target": "StatListSetStat",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140914E10"
+ ],
+ "imports": {},
+ "source_sha256": "559e84c229b6b242c7be57fdf00374e46242ffc68559c41a9aaed8d3326e12eb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 03:57:29",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}
