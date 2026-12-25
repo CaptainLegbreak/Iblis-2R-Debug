@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001448C4C60",
+ "target": "SendInvitation",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001448C4C60"
+ ],
+ "imports": {},
+ "source_sha256": "198c8e3244cf1747171300aa52329a3adf82add658c3784b57525ba89b0cfc6d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:44:14",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
