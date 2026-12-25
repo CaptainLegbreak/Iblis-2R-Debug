@@ -1,0 +1,40 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_14300B6D0;
+struct Object_14300B6D0_1;
+struct Object_14300B6D0_2;
+struct Object_14300B6D0_2
+{
+    void* _unk0x00[4];
+};
+struct Object_14300B6D0_1
+{
+    void* _unk0x00[3];
+};
+struct Object_14300B6D0
+{
+    char _unk0x00[0x20];
+    unsigned char n20;                      // 0x20
+};
+
+void* sub_00000001430195B0(void*, void*);   // 0x00000001430195B0
+bool sub_00000001430197E0(void*, void*);   // 0x00000001430197E0
+void* sub_0000000143019BF0(void*, void*);   // 0x0000000143019BF0
+void* sub_000000014301D600(void*, void*);   // 0x000000014301D600
+void* sub_000000014301D950(void*, void*, void*);   // 0x000000014301D950
+void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+
+// 0x000000014300B6D0
+void* sub_000000014300B6D0(Object_14300B6D0* pArg1, int nArg2, void* pArg3)
+{
+    void* pLocal1 = &pArg1->n20;
+    Object_14300B6D0_1 tLocal2;
+    void* pLocal3 = sub_000000014301D950(pLocal1, &tLocal2, &nArg2);
+    void* pLocal4 = &pArg1->n20;
+    Object_14300B6D0_2 tLocal5;
+    void* pLocal6 = sub_000000014301D600(pLocal4, &tLocal5);
+    if (sub_00000001430197E0(pLocal3, pLocal6))
+        LogWrite((char const*)"AnimationEventHandler", 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\animation_event_handler.cpp", 187, (char const*)"Overriding event handler for event type %u.", nArg2);
+    void* pLocal7 = &pArg1->n20;
+    return sub_00000001430195B0(sub_0000000143019BF0(pLocal7, &nArg2), pArg3);
+}
