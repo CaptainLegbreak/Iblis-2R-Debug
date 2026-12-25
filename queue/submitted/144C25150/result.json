@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144C25150",
+ "target": "bgs::protocol::channel::v2::MemberRemovedNotification::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144C25150"
+ ],
+ "imports": {},
+ "source_sha256": "49cb8f33eb9df2e596ef1884ca51ad51a436801962b1689e56667e1e8452de52",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:05:28",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
