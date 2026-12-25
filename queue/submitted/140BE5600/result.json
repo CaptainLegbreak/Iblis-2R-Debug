@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BE5600",
+ "target": "PLRMODE_ChangeModeToCoords",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BE5600",
+  "0x0000000140BEE8E0"
+ ],
+ "imports": {},
+ "source_sha256": "5772b6bfcb5359f9653eecd9c275db452d89707239e59956d463a6fcbd7f38f9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 14:28:23",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
