@@ -1,0 +1,11 @@
+{
+ "va": "0x000000014039BD40",
+ "chat": "2d-mr5v",
+ "contributor": "Mars",
+ "claimed": "2026-12-25 12:02:41Z",
+ "batch": "2d-mr5v-20261225120241",
+ "size": 100,
+ "name": "UnitsForceSyncToServerState",
+ "file": "Source/D2Client/Unit/CUnit.cpp",
+ "via": "va"
+}
