@@ -156,7 +156,7 @@ class Program:
         a, e = s.code(rva); ps = {}; push = 0; fr = 0; va = False; order = []
         try: b = s.img.read(a, min(e - a, 6000))
         except ValueError: b = b''
-        body = False; hi = {}; I = list(MD.disasm(b, a))
+        body = False; lea = []; hi = {}; I = list(MD.disasm(b, a))
         for i in I:
             m = i.mnemonic; o = i.operands
             if not body:
@@ -173,9 +173,10 @@ class Program:
             pb = fr + 8*push + 8
             for q in o:
                 if q.type == X.X86_OP_MEM and i.reg_name(q.mem.base) == 'rsp' and q.mem.disp >= pb + 32:
-                    k = (q.mem.disp - pb) // 8; f = m in ('movss', 'movsd', 'comiss', 'comisd', 'addss', 'mulss', 'subss', 'divss', 'cvtss2sd'); hi.setdefault(k, (8 if m == 'lea' else q.size, f))
+                    k = (q.mem.disp - pb) // 8; f = m in ('movss', 'movsd', 'comiss', 'comisd', 'addss', 'mulss', 'subss', 'divss', 'cvtss2sd'); hi.setdefault(k, (8 if m == 'lea' else q.size, f)); lea.append((k, m == 'lea'))
         n = max(list(ps) + list(hi) + [-1]) + 1; L = [ps.get(k) or hi.get(k) or (8, False) for k in range(n)]
         if named(order): L = L[:named(order)]; va = True
+        elif n > 5 and [m for k, m in lea if k == n - 1] == [True] and len([1 for k in range(4, n - 1) if k in hi]) == n - 5: L = L[:-1]; va = True   # `va_start`: only the address of the first of the rest is taken
         if not ps and not hi and I:
             seen = set()
             for i in I[:40]:

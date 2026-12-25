@@ -57,6 +57,7 @@ class Writer:
         k = 0
         while k < len(T):
             s.textinit(T, k); a = target(T[k])
+            if a is not None and any(o <= a[0] < o + z for o, z in s.rd.big.items()): k += 1; continue   # filled with zeroes as a whole: a struct, set member by member
             q = s.scalars(T, k, a, only, U, target)
             if q: k = q; continue
             if a is None or a[0] % 8 or only(a[0]) or any(h in ('load',) for _, h in U.get(a[0], ())): k += 1; continue
@@ -595,6 +596,7 @@ class Writer:
                 if r[2] is None: r = (r[0], r[1], [s.argt(x) for x in n.a[1:]], False)
                 elif r[4]: r = (r[0], r[1], [s.argt(x) if q >= 4 and (q >= len(r[2]) or x.sz < 8) else r[2][q] for q, x in enumerate(n.a[1:])] if len(n.a) - 1 >= len(r[2]) else r[2], r[3])
                 q = s.decl[f.d] = dict(name=r[0], ret=r[1], par=r[2], var=r[3], got=None, fl=False)
+                if f.d in s.info['many']: q['differs2'] = 'it takes any number of arguments after these'
                 if s.info['cpplib'](f.d): q['differs2'] = "a member of the C++ library whose name can't be written here"
                 if f.d in s.info['complex']: q['differs2'] = q['differs3'] = 'structs passed by value are written the way the compiler passes them'
                 if len(n.a) == 2 and n.a[1].op == 'many': q.update(name='operator new[]', par=['unsigned long long'], ret='void*', var=False, differs2='the operator itself, for new T[n]')
@@ -1410,6 +1412,7 @@ class Writer:
             if own[1] == 'void' and any(r[2] != 'call' for r in v): own = None
             elif tsize(own[1]) == 4 and own[1] != 'float' and any(r[1].sz == 8 and r[1].op in ('ld', 'sx', 'ao', 'lea') for r in v): own = None
         if own and own[1] in ('bool', 'unsigned char', 'char') and any(r[1].op == 'c' and r[1].sz == 4 for r in v): own = None
+        if own and own[1] == 'bool' and any(r[1].op == 'c' and r[1].d > 1 for r in v): own = (own[0], 'unsigned char')
         if any(r[1].op == 'zx' and r[1].sz == 4 and r[1].a[0].op == 'call' and r[1].a[0].x == 1 for r in v) and not any(r[1].sz == 1 for r in v): return 'int'
         if own and own[1] in ('float', 'double') and any(r[1].op == 'ld' and r[1].sz == 8 and r[1].d != 'f' for r in v): own = None
         if own and own[1] in ('float', 'double') and v and all(r[2] == 'call' and not (s.callee(r[1]) and s.callee(r[1])['ret'] in ('float', 'double', None)) for r in v): own = None

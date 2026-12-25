@@ -51,7 +51,7 @@ def fname_(t):
     if e and e.get('name') and ('definition' in str(e.get('source')) or not e['name'].startswith('sub_')): return e['name']   # the verified tree's name first
     if n and n['source'] != 'placeholder': return n['name']
     return e['name'] if e and e.get('name') else 'sub_%016X' % (t + BASE)
-COMPLEX = set()
+COMPLEX = set(); MANY = set()
 _EH = {}
 def eh(rva):
     """does the function have C++ exception tables? Without a try block or an object it is a noexcept function that calls something that may throw"""
@@ -99,6 +99,7 @@ def proto(t):
     if sg is None and not (r and r[1] and False): return n, r[0] if r else None, r[1] if r and '...' not in r[1] else None, False, False
     if r and (len(r[1]) == len(sg) or r[1] and r[1][-1] == '...'):
         a = r[1]; v = bool(a) and a[-1] == '...'; return n, r[0], a[:-1] if v else a, v, False
+    if va and r and len(r[1]) == len(sg) + 1: MANY.add(t); return n, r[0], r[1][:-1], True, False
     if va: return n, r[0] if r else None, [ctype(*x) for x in sg], True, False
     return n, None, [ctype(*x) for x in sg], False, True
 CRT = {'_invalid_parameter': ('void', ['const wchar_t*', 'const wchar_t*', 'const wchar_t*', 'unsigned int', 'unsigned long long']), 'frexp': ('double', ['double', 'int*']), 'log10': ('double', ['double']), 'log2': ('double', ['double']), 'log2f': ('float', ['float']),
@@ -184,7 +185,7 @@ def thrown(rva):
         last = (x[0], x[2], x[3], img.thunk(d) if x is chain[0] and d else 0, b, bool(side) and i >= 1)
     return [last]
 Program.throws = '??_7type_info@@6B@' in json.load(open('build/config.json')).get('known_symbols', {})   # the judge can compare what a throw refers to
-INFO = dict(oddproto=oddproto, thrown=thrown, known=lambda t: '0x%016X' % (t + BASE) in RF, eh=eh, complex=COMPLEX, gtype=gtype, wide=wide, lib=libname, proto=proto, what=what, data=dname)
+INFO = dict(many=MANY, oddproto=oddproto, thrown=thrown, known=lambda t: '0x%016X' % (t + BASE) in RF, eh=eh, complex=COMPLEX, gtype=gtype, wide=wide, lib=libname, proto=proto, what=what, data=dname)
 _SIZES = {}
 def sizes(f):
     if not _SIZES: _SIZES.update(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sizes.json'))) or {'': {}})
