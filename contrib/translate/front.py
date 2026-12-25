@@ -451,6 +451,7 @@ class Reader:
         if m in ('mov', 'movss', 'movsd') and o[0].type == X.X86_OP_MEM and o[1].type == X.X86_OP_REG and i.reg_name(o[0].mem.base) == 'rsp' and not o[0].mem.index and o[0].mem.disp < s.fr and o[0].mem.disp not in s.outargs and i.reg_name(o[1].reg) in ('rcx', 'ecx', 'cx', 'cl', 'rdx', 'edx', 'xmm1'):
             s.held.add(o[0].mem.disp); s.away.add(o[0].mem.disp)   # what the source stores goes through rax; this is a value put away while rax is busy
         if m == 'mov' and o[0].type == o[1].type == X.X86_OP_REG and o[0].size == 8 and k and i.reg_name(o[0].reg) in ('rcx', 'rdx', 'r8', 'r9') and I[k-1].mnemonic == 'mov' and I[k-1].operands[0].type == X.X86_OP_REG and I[k-1].operands[0].reg == o[1].reg and I[k-1].operands[1].type == X.X86_OP_MEM and i.reg_name(I[k-1].operands[1].mem.base) == 'rsp' and not I[k-1].operands[1].mem.index: s.twice.add(I[k-1].operands[1].mem.disp)   # a variable goes to its register in one step
+        if m in ('cmp', 'imul', 'add') and i.op_str == 'rax, rcx' and k and I[k-1].mnemonic == 'mov' and I[k-1].op_str.startswith('rcx, qword ptr [rsp + 0x') and '*' not in I[k-1].op_str: s.twice.add(I[k-1].operands[1].mem.disp)   # a variable is compared in memory
         if m in ('mov', 'movabs'):
             if o[0].type == X.X86_OP_REG:
                 d = i.reg_name(o[0].reg); n = s.val(i, o[1]); s.setreg(d, n if n.sz == o[0].size else zx(n, o[0].size)); s.fresh[REG[d][0]] = len(s.items)
@@ -560,7 +561,7 @@ class Reader:
         if m == 'int3': s.flush(i.address); s.emit('B', end); return k + 1
         if m.startswith('rep'):
             if 'stosb' in i.op_str or 'stosb' in m: d, v, c = s.reg('rdi'), s.reg('al') if 'rax' in s.R else const(0, 1), s.reg('rcx'); n = N('zero', 0, [d, v, c], 'member' if k > 3 and I[k-4].mnemonic == I[k-3].mnemonic == 'mov' and I[k-4].op_str.startswith('rax, qword ptr [rsp') and I[k-3].op_str.startswith('rdi, ') and I[k-4].op_str[5:] == I[k-3].op_str[5:] and v.op == 'c' and v.d == 0 else None)
-            elif 'movsb' in i.op_str or 'movsb' in m: d, v, c = s.reg('rdi'), s.reg('rsi'), s.reg('rcx'); n = N('copy', 0, [d, v, c])
+            elif 'movsb' in i.op_str or 'movsb' in m: s.busy(I, k, i); d, v, c = s.reg('rdi'), s.reg('rsi'), s.reg('rcx'); n = N('copy', 0, [d, v, c])
             else: raise Bail(m + ' ' + i.op_str)
             if s.pend is not None and s.pend.u: s.pend = None
             s.flush(i.address); s.emit('S', end, n); return k + 1
@@ -627,6 +628,10 @@ class Reader:
                 if q.op == 'call' and q.x == 'f': q.x = q.sz = 16
             if x.sz == y.sz == 16: return put(N('sse', 16, [x, y, const(o[2].imm, 4)], '_mm_shuffle_ps'))
         raise Bail(m)
+    def busy(s, I, k, i):
+        """a copy whose place goes through rcx though the source isn't in rax: rax is in use, so the copy is made inside an expression"""
+        J = I[max(0, k - 5):k]; T = [x.op_str for x in J if x.mnemonic == 'mov']
+        if 'rdi, rcx' in T and 'rsi, rax' not in T: s.byv.add(i.address + i.size)
     def table(s, I, k):
         """jmp rax through a table of offsets from the image's base: mov eax,[rcx+rax*4+T]; add rax,rcx"""
         i = I[k]; j = k - 1; T = B = None; lo = max(0, k - 8)

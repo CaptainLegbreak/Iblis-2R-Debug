@@ -269,7 +269,7 @@ class Writer:
         if o == 'ld': return s.load(n)[1]
         if o == 'assign': return s.ty(n.a[0])
         if o == 'valcopy': return s.valtype(n)
-        if o in ('ilist', 'byval', 'empty', 'ref', 'tmp', 'agg', 'listend'): return 'void*'
+        if o in ('ilist', 'byval', 'empty', 'ref', 'tmp', 'agg', 'listend', 'temp'): return 'void*'
         if o == 'call': return s.calltype(n)
         if o in ('ao', 'lea', 'fn', 'first', 'base2', 'end'): return 'void*'
         if o in ('cmp', '!', '&&', '||', 'comma'): return 'bool'
@@ -552,9 +552,13 @@ class Writer:
         if obj: c, R = s.element(x.a, st, de); return c, ['%s(%s)' % (c, ', '.join(a)) for a in R]
         t = [s.ty(z) for z in x.a if z.op not in ('c',)] or ['int' if st == 4 else INT[st]]; t = 'void*' if any(isp(z) for z in t) else t[0] if tsize(t[0]) == st else INT[st]
         return t, [s.ex(z, t, 1) for z in x.a]
+    def tempof(s, x):
+        c = 'Made_%X' % (x.d + s.B); w = x.a[0]; t = ('float' if w.sz == 4 else 'double') if w.op == 'fc' else {1: 'char', 2: 'unsigned short', 4: 'int', 8: 'unsigned long long'}[w.sz]
+        s.boxes[c] = ['struct %s' % c, '{', '    %s(const %s&);   // 0x%016X' % (c, t, x.d + s.B)] + (['    // iblis: differs a constructor'] if s.info['known'](x.d) else []) + ['    %s nValue;' % t, '};']; s.tempt = getattr(s, 'tempt', {}); s.tempt[c] = t; return c
     def boxargs(s, q, a, first=0):
         for z, x in enumerate(a):
             if x.op == 'valcopy' and z + first < len(q['par']) and not (q['par'][z + first] == '__m128' and x.d == 16): q['par'][z + first] = s.valtype(x); q['differs2'] = 'a struct is passed by value'
+            if x.op == 'temp' and z + first < len(q['par']): q['par'][z + first] = 'const %s&' % s.tempof(x); q['differs2'] = 'an object made on the spot is handed on'
             if x.op == 'ilist' and z + first < len(q['par']): q['par'][z + first] = 'std::initializer_list<%s>' % s.ilist(x)[0]; q['differs2'] = 'a list of elements is passed'
             if z + first < len(q['par']) and x.op != 'byval' and q['par'][z + first] in s.boxes: raise Bail('an object passed by value, made another way')
             if x.op == 'byval' and z + first < len(q['par']):
@@ -671,7 +675,7 @@ class Writer:
             if s.passno == 3 and not q['var'] and (x.op == 'fc' or x.d == 'f') and x.op in ('ld', 'fc', '+', '-', '*', '/', 'call') and x.sz in (4, 8) and ps[z] not in ('float', 'double', '__m128') and not ps[z].endswith('&'): ps[z] = q['par'][z] = 'float' if x.sz == 4 else 'double'; q['differs2'] = 'the caller passes a ' + ps[z]
             w = tsize(ps[z]) or 0
             if z >= 4 and x.op == 'ld' and x.sz == 8 and x.d != 'f' and ps[z] == 'float' and not q['var']: ps[z] = q['par'][z] = 'long long'; q['differs2'] = 'the caller passes 8 bytes'
-            if x.op in ('valcopy', 'ilist', 'byval', 'empty', 'agg') or q['var'] or ps[z] in ('float', 'double') or ps[z].endswith('&') or not w or x.op == 'fc' or s.ty(x) in ('float', 'double'): continue
+            if x.op in ('valcopy', 'ilist', 'byval', 'empty', 'agg', 'temp') or q['var'] or ps[z] in ('float', 'double') or ps[z].endswith('&') or not w or x.op == 'fc' or s.ty(x) in ('float', 'double'): continue
             if z >= 4 and x.sz in (1, 2, 4, 8) and x.sz != w or z < 4 and w == 4 and x.sz == 8: ps[z] = q['par'][z] = ('void*' if s.ptrish(x) else 'long long') if x.sz == 8 else INT[x.sz]; q['differs2'] = 'the caller passes %d byte%s' % (x.sz, 's' * (x.sz > 1))
         if f.d == s.rd.rva and s.passno == 3 and len(ps) == len(a): ps = [(s.V[('p', z)].type() or p) if ('p', z) in s.V else p for z, p in enumerate(ps)]
         a = s.widen(a, ps)
@@ -692,6 +696,7 @@ class Writer:
         if x.op == 'ilist': return 'std::initializer_list<%s>' % s.ilist(x)[0]
         if x.op == 'byval': return s.boxed(x)[0]
         if x.op == 'empty': s.empties = True; return 'Empty'
+        if x.op == 'temp': return 'const %s&' % s.tempof(x)
         if x.op == 'tmp': s.temp = True; return 'Temp'
         if x.op == 'agg': return s.agg(x) if x.d[1] <= 8 else 'const %s&' % s.agg(x)
         if x.op == 'zx' and x.x == 'dr': return INT[x.a[0].sz]
@@ -747,6 +752,7 @@ class Writer:
     def ex(s, n, want=None, prec=0):
         o = n.op
         if o == 'agg': c = s.agg(n); T = next(k for k, v in s.aggt.items() if v == c); return '%s{ %s }' % (c, ', '.join(s.ex(x, p, 1) for x, p in zip(n.a, T)))
+        if o == 'temp': c = s.tempof(n); return '%s(%s)' % (c, s.ex(n.a[0], s.tempt[c], 1))
         if want and '(&)[' in want: return '*(%s)%s' % (want.replace('(&)', '(*)'), s.ex(n, 'void*', 13))
         if want and want.endswith('&'): return '*' + s.ex(n, want[:-1].strip() + '*', 13)
         if want in s.info['enums']: return s.par('(%s)%s' % (want, s.ex(n, INT[s.info['enums'][want]], 14)), 14, prec)
