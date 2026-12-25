@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014114DD80",
+ "target": "RefreshAuraOverlayInstances",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014114DD80"
+ ],
+ "imports": {},
+ "source_sha256": "01e5759295846af5265b2cca034edaedfe88d13acea8f6b99de413e789d9b3b8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 09:15:36",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
