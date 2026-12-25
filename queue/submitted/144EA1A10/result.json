@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144EA1A10",
+ "target": "bgs::protocol::channel::v1::MemberState::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BFD710",
+  "0x0000000143BFDC40",
+  "0x0000000143BFE190",
+  "0x0000000144EA1A10",
+  "0x0000000144EA9760",
+  "0x0000000144EA99E0",
+  "0x0000000144EA9D10",
+  "0x0000000144EAA440",
+  "0x0000000144EAA890",
+  "0x0000000144EAA950",
+  "0x0000000144EAB030",
+  "0x0000000144EAB230",
+  "0x0000000144EAB750",
+  "0x0000000144EABAD0"
+ ],
+ "imports": {},
+ "source_sha256": "d31eb1152bf316cff7f8e4d4b1de29c240a339844d990a1f7312939eba199376",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:27:54",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
