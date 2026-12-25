@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143C6AB80",
+ "target": "sub_0000000143C6AB80",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143C6AB80"
+ ],
+ "imports": {},
+ "source_sha256": "314ecb4a9e45fcda2010e5be345647a4bc5e60d48740d29d939b9af0e69cb43c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:07:59",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Object_140B8AA90::Object_140B8AA90+0x42: String_1400357E0::String_1400357E0 has no address marker; the original uses 0x1403bfe60. Declare it with a trailing \"// 0x00000001403bfe60\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x140B8AA90: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Object_140B8AA90::Object_140B8AA90+0x42: String_1400357E0::String_1400357E0 has no address marker; the original uses 0x1403bfe60. Declare it with a trailing \"// 0x00000001403bfe60\""
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 00:15:45Z",
+   "released": "2026-12-25 00:30:27Z",
+   "reason": "bytes match; helper Optional<String>::Optional copy ctor is 95 bytes vs 97 original (union engaged copy codegen), could not match the helper's exact 2-byte difference",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "UString_1400357E0::?$Optional_140B8AA90::?$Optional_140B8AA90: ours is 95 bytes, the original is 97"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:12:30"
+}
