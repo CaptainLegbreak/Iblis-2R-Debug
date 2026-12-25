@@ -149,7 +149,7 @@ class BGSFieldOptions : public ::google::protobuf::Message {
   inline void clear_log();
   static const int kLogFieldNumber = 1;
   inline ::bgs::protocol::LogOption log() const;
-  inline void set_log(::bgs::protocol::LogOption value);
+  void set_log(::bgs::protocol::LogOption value);
 
   // optional bool shard_key = 2;
   inline bool has_shard_key() const;
@@ -521,7 +521,7 @@ class RepeatedFieldRestriction : public ::google::protobuf::Message {
   inline bool has_bytes() const;
   inline void clear_bytes();
   static const int kBytesFieldNumber = 8;
-  inline const ::bgs::protocol::StringFieldRestriction& bytes() const;
+  const ::bgs::protocol::StringFieldRestriction& bytes() const;
   ::bgs::protocol::StringFieldRestriction* mutable_bytes();   // 0x0000000144E96AD0
   inline ::bgs::protocol::StringFieldRestriction* release_bytes();
   inline void set_allocated_bytes(::bgs::protocol::StringFieldRestriction* bytes);
@@ -1042,7 +1042,7 @@ class EntityIdRestriction : public ::google::protobuf::Message {
   inline void clear_kind();
   static const int kKindFieldNumber = 2;
   inline ::bgs::protocol::EntityIdRestriction_Kind kind() const;
-  inline void set_kind(::bgs::protocol::EntityIdRestriction_Kind value);
+  void set_kind(::bgs::protocol::EntityIdRestriction_Kind value);
 
   // @@protoc_insertion_point(class_scope:bgs.protocol.EntityIdRestriction)
  private:
@@ -1176,6 +1176,7 @@ inline ::bgs::protocol::LogOption BGSFieldOptions::log() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.BGSFieldOptions.log)
   return static_cast< ::bgs::protocol::LogOption >(log_);
 }
+#ifndef IBLIS_KEPT_BGSFieldOptions_set_log
 inline void BGSFieldOptions::set_log(::bgs::protocol::LogOption value) {
 #line 1185 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\global_extensions\\field_options.pb.h"
   assert(::bgs::protocol::LogOption_IsValid(value));
@@ -1183,6 +1184,7 @@ inline void BGSFieldOptions::set_log(::bgs::protocol::LogOption value) {
   log_ = value;
   // @@protoc_insertion_point(field_set:bgs.protocol.BGSFieldOptions.log)
 }
+#endif
 
 // optional bool shard_key = 2;
 inline bool BGSFieldOptions::has_shard_key() const {
@@ -2014,10 +2016,12 @@ inline void RepeatedFieldRestriction::clear_bytes() {
     clear_has_type();
   }
 }
+#ifndef IBLIS_KEPT_RepeatedFieldRestriction_bytes
 inline const ::bgs::protocol::StringFieldRestriction& RepeatedFieldRestriction::bytes() const {
   return has_bytes() ? *type_.bytes_
                       : ::bgs::protocol::StringFieldRestriction::default_instance();
 }
+#endif
 #ifndef IBLIS_KEPT_RepeatedFieldRestriction_bytes
 inline ::bgs::protocol::StringFieldRestriction* RepeatedFieldRestriction::mutable_bytes() {
   if (!has_bytes()) {
@@ -2433,6 +2437,7 @@ inline ::bgs::protocol::EntityIdRestriction_Kind EntityIdRestriction::kind() con
   // @@protoc_insertion_point(field_get:bgs.protocol.EntityIdRestriction.kind)
   return static_cast< ::bgs::protocol::EntityIdRestriction_Kind >(kind_);
 }
+#ifndef IBLIS_KEPT_EntityIdRestriction_set_kind
 inline void EntityIdRestriction::set_kind(::bgs::protocol::EntityIdRestriction_Kind value) {
 #line 2403 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\include\\bgs\\low\\pb\\client\\global_extensions\\field_options.pb.h"
   assert(::bgs::protocol::EntityIdRestriction_Kind_IsValid(value));
@@ -2440,6 +2445,7 @@ inline void EntityIdRestriction::set_kind(::bgs::protocol::EntityIdRestriction_K
   kind_ = value;
   // @@protoc_insertion_point(field_set:bgs.protocol.EntityIdRestriction.kind)
 }
+#endif
 
 // -------------------------------------------------------------------
 

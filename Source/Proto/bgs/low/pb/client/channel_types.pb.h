@@ -599,14 +599,14 @@ class ChannelState : public ::google::protobuf::Message {
   // accessors -------------------------------------------------------
 
   // optional uint32 max_members = 1;
-  inline bool has_max_members() const;
+  bool has_max_members() const;
   inline void clear_max_members();
   static const int kMaxMembersFieldNumber = 1;
   inline ::google::protobuf::uint32 max_members() const;
   inline void set_max_members(::google::protobuf::uint32 value);
 
   // optional uint32 min_members = 2;
-  inline bool has_min_members() const;
+  bool has_min_members() const;
   inline void clear_min_members();
   static const int kMinMembersFieldNumber = 2;
   inline ::google::protobuf::uint32 min_members() const;
@@ -637,52 +637,52 @@ class ChannelState : public ::google::protobuf::Message {
       mutable_invitation();
 
   // optional uint32 reason = 6;
-  inline bool has_reason() const;
+  bool has_reason() const;
   inline void clear_reason();
   static const int kReasonFieldNumber = 6;
   inline ::google::protobuf::uint32 reason() const;
   inline void set_reason(::google::protobuf::uint32 value);
 
   // optional .bgs.protocol.channel.v1.ChannelState.PrivacyLevel privacy_level = 7 [default = PRIVACY_LEVEL_OPEN];
-  inline bool has_privacy_level() const;
+  bool has_privacy_level() const;
   inline void clear_privacy_level();
   static const int kPrivacyLevelFieldNumber = 7;
   inline ::bgs::protocol::channel::v1::ChannelState_PrivacyLevel privacy_level() const;
   void set_privacy_level(::bgs::protocol::channel::v1::ChannelState_PrivacyLevel value);
 
   // optional string name = 8;
-  inline bool has_name() const;
+  bool has_name() const;
   inline void clear_name();
   static const int kNameFieldNumber = 8;
   inline const ::google::protobuf::string& name() const;
   inline void set_name(const ::google::protobuf::string& value);
   inline void set_name(const char* value);
   inline void set_name(const char* value, size_t size);
-  inline ::google::protobuf::string* mutable_name();
+  ::google::protobuf::string* mutable_name();
   inline ::google::protobuf::string* release_name();
   inline void set_allocated_name(::google::protobuf::string* name);
 
   // optional string channel_type = 10 [default = "default"];
-  inline bool has_channel_type() const;
+  bool has_channel_type() const;
   inline void clear_channel_type();
   static const int kChannelTypeFieldNumber = 10;
   inline const ::google::protobuf::string& channel_type() const;
   inline void set_channel_type(const ::google::protobuf::string& value);
   inline void set_channel_type(const char* value);
   inline void set_channel_type(const char* value, size_t size);
-  inline ::google::protobuf::string* mutable_channel_type();
+  ::google::protobuf::string* mutable_channel_type();
   inline ::google::protobuf::string* release_channel_type();
   inline void set_allocated_channel_type(::google::protobuf::string* channel_type);
 
   // optional fixed32 program = 11;
-  inline bool has_program() const;
+  bool has_program() const;
   inline void clear_program();
   static const int kProgramFieldNumber = 11;
   inline ::google::protobuf::uint32 program() const;
   inline void set_program(::google::protobuf::uint32 value);
 
   // optional bool subscribe_to_presence = 13 [default = true];
-  inline bool has_subscribe_to_presence() const;
+  bool has_subscribe_to_presence() const;
   inline void clear_subscribe_to_presence();
   static const int kSubscribeToPresenceFieldNumber = 13;
   inline bool subscribe_to_presence() const;
@@ -1684,9 +1684,11 @@ ChannelInfo::mutable_member() {
 // ChannelState
 
 // optional uint32 max_members = 1;
+#ifndef IBLIS_KEPT_ChannelState_has_max_members
 inline bool ChannelState::has_max_members() const {
   return (_has_bits_[0] & 0x00000001u) != 0;
 }
+#endif
 inline void ChannelState::set_has_max_members() {
   _has_bits_[0] |= 0x00000001u;
 }
@@ -1708,9 +1710,11 @@ inline void ChannelState::set_max_members(::google::protobuf::uint32 value) {
 }
 
 // optional uint32 min_members = 2;
+#ifndef IBLIS_KEPT_ChannelState_has_min_members
 inline bool ChannelState::has_min_members() const {
   return (_has_bits_[0] & 0x00000002u) != 0;
 }
+#endif
 inline void ChannelState::set_has_min_members() {
   _has_bits_[0] |= 0x00000002u;
 }
@@ -1792,9 +1796,11 @@ ChannelState::mutable_invitation() {
 }
 
 // optional uint32 reason = 6;
+#ifndef IBLIS_KEPT_ChannelState_has_reason
 inline bool ChannelState::has_reason() const {
   return (_has_bits_[0] & 0x00000010u) != 0;
 }
+#endif
 inline void ChannelState::set_has_reason() {
   _has_bits_[0] |= 0x00000010u;
 }
@@ -1816,9 +1822,11 @@ inline void ChannelState::set_reason(::google::protobuf::uint32 value) {
 }
 
 // optional .bgs.protocol.channel.v1.ChannelState.PrivacyLevel privacy_level = 7 [default = PRIVACY_LEVEL_OPEN];
+#ifndef IBLIS_KEPT_ChannelState_has_privacy_level
 inline bool ChannelState::has_privacy_level() const {
   return (_has_bits_[0] & 0x00000020u) != 0;
 }
+#endif
 inline void ChannelState::set_has_privacy_level() {
   _has_bits_[0] |= 0x00000020u;
 }
@@ -1844,9 +1852,11 @@ inline void ChannelState::set_privacy_level(::bgs::protocol::channel::v1::Channe
 #endif
 
 // optional string name = 8;
+#ifndef IBLIS_KEPT_ChannelState_has_name
 inline bool ChannelState::has_name() const {
   return (_has_bits_[0] & 0x00000040u) != 0;
 }
+#endif
 inline void ChannelState::set_has_name() {
   _has_bits_[0] |= 0x00000040u;
 }
@@ -1887,6 +1897,7 @@ inline void ChannelState::set_name(const char* value, size_t size) {
   name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.channel.v1.ChannelState.name)
 }
+#ifndef IBLIS_KEPT_ChannelState_mutable_name
 inline ::google::protobuf::string* ChannelState::mutable_name() {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -1895,6 +1906,7 @@ inline ::google::protobuf::string* ChannelState::mutable_name() {
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v1.ChannelState.name)
   return name_;
 }
+#endif
 inline ::google::protobuf::string* ChannelState::release_name() {
   clear_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -1920,9 +1932,11 @@ inline void ChannelState::set_allocated_name(::google::protobuf::string* name) {
 }
 
 // optional string channel_type = 10 [default = "default"];
+#ifndef IBLIS_KEPT_ChannelState_has_channel_type
 inline bool ChannelState::has_channel_type() const {
   return (_has_bits_[0] & 0x00000080u) != 0;
 }
+#endif
 inline void ChannelState::set_has_channel_type() {
   _has_bits_[0] |= 0x00000080u;
 }
@@ -1963,6 +1977,7 @@ inline void ChannelState::set_channel_type(const char* value, size_t size) {
   channel_type_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.channel.v1.ChannelState.channel_type)
 }
+#ifndef IBLIS_KEPT_ChannelState_mutable_channel_type
 inline ::google::protobuf::string* ChannelState::mutable_channel_type() {
   set_has_channel_type();
   if (channel_type_ == _default_channel_type_) {
@@ -1971,6 +1986,7 @@ inline ::google::protobuf::string* ChannelState::mutable_channel_type() {
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v1.ChannelState.channel_type)
   return channel_type_;
 }
+#endif
 inline ::google::protobuf::string* ChannelState::release_channel_type() {
   clear_has_channel_type();
   if (channel_type_ == _default_channel_type_) {
@@ -1996,9 +2012,11 @@ inline void ChannelState::set_allocated_channel_type(::google::protobuf::string*
 }
 
 // optional fixed32 program = 11;
+#ifndef IBLIS_KEPT_ChannelState_has_program
 inline bool ChannelState::has_program() const {
   return (_has_bits_[0] & 0x00000100u) != 0;
 }
+#endif
 inline void ChannelState::set_has_program() {
   _has_bits_[0] |= 0x00000100u;
 }
@@ -2020,9 +2038,11 @@ inline void ChannelState::set_program(::google::protobuf::uint32 value) {
 }
 
 // optional bool subscribe_to_presence = 13 [default = true];
+#ifndef IBLIS_KEPT_ChannelState_has_subscribe_to_presence
 inline bool ChannelState::has_subscribe_to_presence() const {
   return (_has_bits_[0] & 0x00000200u) != 0;
 }
+#endif
 inline void ChannelState::set_has_subscribe_to_presence() {
   _has_bits_[0] |= 0x00000200u;
 }
