@@ -2,6 +2,8 @@
 // iblis: std:c++17
 
 struct Buffer;
+struct Object_14047E950_1;
+struct Object_143CBF810;
 struct Object_143CBFE50;
 struct Object_143CC3240;
 struct Object_145272A60;
@@ -37,11 +39,11 @@ struct Object_145272A60_2
 };
 struct Object_145272A60_3
 {
-    long long _unk0x00[5];
+    unsigned char n00;                  // 0x00
 };
 struct Object_145272A60_4
 {
-    unsigned char n00;                  // 0x00
+    long long _unk0x00[5];
 };
 struct Interface_145272A60
 {
@@ -51,12 +53,11 @@ struct Interface_145272A60
     virtual void vf3(void*, void*, void*, void*);
 };
 
-void* sub_0000000140335370(void*);   // 0x0000000140335370
-void sub_00000001403353E0(void*, void const*, unsigned long long);   // 0x00000001403353E0
+void* Allocator_143E5C680(void*);   // 0x0000000140335370
+void String_143E5C680(void*, void const*, unsigned long long);   // 0x00000001403353E0
 void FreeBuffer(Buffer&);   // 0x0000000140335510
-void* sub_000000014047E950(void*, void*);   // 0x000000014047E950
-// iblis: differs the object is seen here through a placeholder type of this unit
-void* sub_0000000143CBF810(void*, void*, void*);   // 0x0000000143CBF810
+void* sub_000000014047E950(Object_14047E950_1*, void*);   // 0x000000014047E950
+void* sub_0000000143CBF810(Object_143CBF810**, Object_143CBF810*, void*);   // 0x0000000143CBF810
 void sub_0000000143CBFE50(Object_143CBFE50**);   // 0x0000000143CBFE50
 void* sub_0000000143CC3240(Object_143CC3240*);   // 0x0000000143CC3240
 void* sub_00000001451B5070(void*, int, int);   // 0x00000001451B5070
@@ -68,7 +69,7 @@ namespace LocalProtocolV1Impl {
 void ResetLobbyInfo(Object_145272A60* pArg1)
 {
     void* pLocal1;
-    sub_0000000143CBF810(&pLocal1, pArg1->p10, (void*)"LocalProtocolV1Impl::ResetLobbyInfo");
+    sub_0000000143CBF810((Object_143CBF810**)(&pLocal1), (Object_143CBF810*)pArg1->p10, (void*)"LocalProtocolV1Impl::ResetLobbyInfo");
     if (!pArg1->n120)
     {
         void* pLocal2 = &pArg1->p70;
@@ -78,16 +79,16 @@ void ResetLobbyInfo(Object_145272A60* pArg1)
         return;
     }
     void* pLocal4 = &pArg1->n100;
-    unsigned char nLocal6;
     Object_145272A60_2 tLocal5;
-    sub_00000001403353E0(&tLocal5, (void const*)"lobby_info", (unsigned long long)sub_0000000140335370(&nLocal6));
-    sub_000000014047E950(pLocal4, &tLocal5);
+    unsigned char nLocal6;
+    String_143E5C680(&tLocal5, (void const*)"lobby_info", (unsigned long long)Allocator_143E5C680(&nLocal6));
+    sub_000000014047E950((Object_14047E950_1*)pLocal4, &tLocal5);
     FreeBuffer(*(Buffer*)(&tLocal5));
-    Object_145272A60_4 tLocal8 = {};
-    Object_145272A60_3 tLocal7;
-    sub_00000001452744C0(&tLocal7, tLocal8.n00);
-    ((Interface_145272A60*)pArg1->p18)->vf3(pArg1->p128, pArg1->p08, &pArg1->nA8, &tLocal7);
-    sub_00000001451ECEF0(&tLocal7);
+    Object_145272A60_3 tLocal7 = {};
+    Object_145272A60_4 tLocal8;
+    sub_00000001452744C0(&tLocal8, tLocal7.n00);
+    ((Interface_145272A60*)pArg1->p18)->vf3(pArg1->p128, pArg1->p08, &pArg1->nA8, &tLocal8);
+    sub_00000001451ECEF0(&tLocal8);
     sub_0000000143CBFE50((Object_143CBFE50**)(&pLocal1));
 }
 }
