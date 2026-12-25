@@ -4,9 +4,9 @@
 struct Buffer;
 struct LootFilterString;
 struct Object_143C62DC0;
-struct Object_1450AB070;
-struct Object_1450AB070_1;
-struct Object_1450AB070_2;
+struct Object_1450AB750;
+struct Object_1450AB750_1;
+struct Object_1450AB750_2;
 struct sub_00000001403353E0_Arg;
 struct sub_00000001403353E0_Arg
 {
@@ -14,17 +14,17 @@ struct sub_00000001403353E0_Arg
     sub_00000001403353E0_Arg(const sub_00000001403353E0_Arg&);
     char _unk0x00[0x28];
 };
-struct Object_1450AB070_2
+struct Object_1450AB750_2
 {
     char _unk0x00[0xF8];
     unsigned char nF8;                      // 0xF8
 };
-struct Object_1450AB070_1
+struct Object_1450AB750_1
 {
     char _unk0x00[0xD8];
     unsigned char nD8;                      // 0xD8
 };
-struct Object_1450AB070
+struct Object_1450AB750
 {
     unsigned char n00;                      // 0x00
 };
@@ -33,7 +33,7 @@ struct Buffer
     char _unk0x00[0x28];
 };
 
-extern char g_00000001493887CF[];   // 0x00000001493887CF
+extern char g_000000014938877F[];   // 0x000000014938877F
 void* sub_0000000140335370(void*);   // 0x0000000140335370
 void sub_00000001403353E0(void*, void const*, unsigned long long);   // 0x00000001403353E0
 void FreeBuffer(Buffer&);   // 0x0000000140335510
@@ -44,6 +44,7 @@ void* sub_0000000143C62DC0(Object_143C62DC0*, void*);   // 0x0000000143C62DC0
 void* sub_0000000145057890();   // 0x0000000145057890
 bool sub_0000000145057AD0(int, int);   // 0x0000000145057AD0
 void sub_00000001450716B0(void*, void*, void*, int, int, void*);   // 0x00000001450716B0
+// iblis: differs its verified name or types are not declared in this unit
 void* sub_000000014509C6E0(void*, void*, sub_00000001403353E0_Arg);   // 0x000000014509C6E0
 // iblis: differs the caller makes a copy of the object: it is passed by value
 void* sub_000000014509F890(void*);   // 0x000000014509F890
@@ -51,28 +52,28 @@ void* sub_00000001450C65E0(void*, void*);   // 0x00000001450C65E0
 void* sub_00000001450C7140(void*);   // 0x00000001450C7140
 void* sub_00000001450D8330(void*);   // 0x00000001450D8330
 
-// 0x00000001450AB070
-void* sub_00000001450AB070(Object_1450AB070* pArg1, void* pArg2, int nArg3, void* pArg4)
+// 0x00000001450AB750
+void* sub_00000001450AB750(Object_1450AB750* pArg1, void* pArg2, int nArg3, void* pArg4)
 {
     sub_00000001450C7140(&pArg1->n00);
     Buffer tLocal1;
     unsigned char nLocal2;
     sub_000000014509C6E0(&tLocal1, pArg2, sub_00000001403353E0_Arg((void const*)".", (unsigned long long)sub_0000000140335370(&nLocal2)));
     int nLocal3;
-    sub_00000001450C65E0(&nLocal3, (void*)20);
+    sub_00000001450C65E0(&nLocal3, (void*)24);
     void* pLocal4 = sub_0000000145057890();
     int nLocal5 = *(int*)sub_000000014509F890(&nLocal3);
     sub_00000001450716B0(pLocal4, &tLocal1, pArg4, nArg3, nLocal5, pArg1);
-    if (sub_0000000145057AD0(20, 8))
+    if (sub_0000000145057AD0(24, 8))
     {
-        void* pLocal6 = sub_000000014059CD00(&tLocal1, (void*)"Stats.", g_00000001493887CF);
-        Object_143C62DC0* pLocal7 = (Object_143C62DC0*)(&((Object_1450AB070_1*)sub_00000001450D8330(&pArg1->n00))->nD8);
+        void* pLocal6 = sub_000000014059CD00(&tLocal1, (void*)"Stats.", g_000000014938877F);
+        Object_143C62DC0* pLocal7 = (Object_143C62DC0*)(&((Object_1450AB750_1*)sub_00000001450D8330(&pArg1->n00))->nD8);
         Buffer tLocal8;
         unsigned char nLocal9;
         sub_00000001403353E0(&tLocal8, (void const*)"name", (unsigned long long)sub_0000000140335370(&nLocal9));
         Erase(sub_0000000143C62DC0(pLocal7, &tLocal8), pLocal6);
         FreeBuffer(tLocal8);
-        sub_0000000140387B90((LootFilterString*)(&((Object_1450AB070_2*)sub_00000001450D8330(&pArg1->n00))->nF8), (void*)"Stats.Generic");
+        sub_0000000140387B90((LootFilterString*)(&((Object_1450AB750_2*)sub_00000001450D8330(&pArg1->n00))->nF8), (void*)"Stats.Generic");
     }
     FreeBuffer(tLocal1);
     return pArg1;
