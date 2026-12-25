@@ -1,5 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
+struct Object_1408A73E0;
+struct Object_1408A73E0_1;
+struct Object_1408A73E0_2;
 struct Object_14106FAB0_1;
 struct Object_1413AE770;
 struct Object_1413DF4F0;
@@ -76,7 +79,7 @@ struct Object_142B82D50_12
 };
 
 void* sub_0000000140485370(void*, void*, void*);   // 0x0000000140485370
-void* sub_00000001408A73E0(void*, void*, void*, void*);   // 0x00000001408A73E0
+void* sub_00000001408A73E0(void*, Object_1408A73E0_2*, Object_1408A73E0_1*, Object_1408A73E0*);   // 0x00000001408A73E0
 void* sub_0000000140940CE0(void*, void*, void*);   // 0x0000000140940CE0
 void* sub_0000000140947140(void*, void*, void*);   // 0x0000000140947140
 void sub_0000000140948F80(void*);   // 0x0000000140948F80
@@ -127,7 +130,7 @@ int sub_0000000142B82D50(Object_142B82D50_3* pArg1, void* pArg2, void* pArg3, vo
     void* pLocal5 = sub_0000000141235490(pLocal3, nLocal4);
     Object_142B82D50 tLocal7;
     Object_142B82D50_1 tLocal6;
-    tLocal7 = *(Object_142B82D50*)sub_00000001408A73E0(&tLocal6, pArg3, pArg4, pArg5);
+    tLocal7 = *(Object_142B82D50*)sub_00000001408A73E0(&tLocal6, (Object_1408A73E0_2*)pArg3, (Object_1408A73E0_1*)pArg4, (Object_1408A73E0*)pArg5);
     sub_000000014106FAB0((Object_14106FAB0_1*)pLocal5, &tLocal7);
     void* pLocal8 = &pArg1->n26648;
     void* pLocal9;

@@ -56,6 +56,11 @@ struct Object_1435B60A0_7
     unsigned char n14;                  // 0x14
 };
 
+struct Object_1435C4D80
+{
+    void* sub_00000001435C4D80(unsigned int);   // 0x00000001435C4D80
+    void* _unk0x00[1];
+};
 void* GetAllocator();   // 0x0000000143537290
 void* sub_00000001435463C0(void*, void*);   // 0x00000001435463C0
 void sub_00000001435464E0(void*, int);   // 0x00000001435464E0
@@ -66,7 +71,6 @@ void* sub_00000001435BD3F0(void*, void*, void*, int);   // 0x00000001435BD3F0
 void sub_00000001435C1DC0(void*, void*);   // 0x00000001435C1DC0
 void* sub_00000001435C2EA0(void*, void*);   // 0x00000001435C2EA0
 void sub_00000001435C3D90(void*);   // 0x00000001435C3D90
-void* sub_00000001435C4D80(void*, int);   // 0x00000001435C4D80
 void sub_00000001435C79A0(void*);   // 0x00000001435C79A0
 void sub_00000001435C8E60(void*);   // 0x00000001435C8E60
 
@@ -85,9 +89,9 @@ bool sub_00000001435B60A0(Object_1435B60A0* pArg1)
     unsigned int nLocal4 = 0;
     for (; nLocal4 < (unsigned int)sub_00000001435746B0(&pArg1->n70); ++nLocal4)
     {
-        *(Object_1435B60A0_3*)(&pLocal1->a08[nLocal4]) = *(Object_1435B60A0_3*)sub_00000001435C4D80(&pArg1->n70, nLocal4);
+        *(Object_1435B60A0_3*)(&pLocal1->a08[nLocal4]) = *(Object_1435B60A0_3*)((Object_1435C4D80*)(&pArg1->n70))->sub_00000001435C4D80(nLocal4);
         ((Object_1435B60A0_6*)pLocal1)[nLocal4].n00 = 1;
-        sub_00000001435463C0(&pArg1->n50, &((Object_1435B60A0_7*)sub_00000001435C4D80(&pArg1->n70, nLocal4))->n14);
+        sub_00000001435463C0(&pArg1->n50, &((Object_1435B60A0_7*)((Object_1435C4D80*)(&pArg1->n70))->sub_00000001435C4D80(nLocal4))->n14);
     }
     sub_00000001435C79A0(&pArg1->n70);
     sub_00000001435C8E60(&pArg1->n70);
