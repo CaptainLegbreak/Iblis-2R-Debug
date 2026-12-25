@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BF5540",
+ "target": "SKILLS_StartSkill",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BF5540"
+ ],
+ "imports": {},
+ "source_sha256": "29572624d6d5e9fed7015e369260101ac353d15a0cc46eded51a9c9b6178d66c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 06:55:52",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
