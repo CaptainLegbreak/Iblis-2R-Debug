@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145469810",
+ "target": "Proxy_145469810::Proxy_145469810",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145469810"
+ ],
+ "imports": {},
+ "source_sha256": "afb44a20762824ccb557755d63e7d32a8e70c8ae1c24b58ba29a772658f86299",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:53:10",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
