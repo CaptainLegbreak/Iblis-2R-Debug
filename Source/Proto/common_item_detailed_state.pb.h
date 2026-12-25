@@ -182,7 +182,7 @@ class ItemDetails : public ::google::protobuf::Message {
   inline void clear_container();
   static const int kContainerFieldNumber = 4;
   inline ::Blizzard::Telemetry::Fenway::Client::ItemDetails_Container container() const;
-  inline void set_container(::Blizzard::Telemetry::Fenway::Client::ItemDetails_Container value);
+  void set_container(::Blizzard::Telemetry::Fenway::Client::ItemDetails_Container value);
 
   // optional uint32 equipped_slot = 5;
   inline bool has_equipped_slot() const;
@@ -199,7 +199,7 @@ class ItemDetails : public ::google::protobuf::Message {
   inline void set_code(const ::google::protobuf::string& value);
   inline void set_code(const char* value);
   inline void set_code(const char* value, size_t size);
-  inline ::google::protobuf::string* mutable_code();
+  ::google::protobuf::string* mutable_code();
   inline ::google::protobuf::string* release_code();
   inline void set_allocated_code(::google::protobuf::string* code);
 
@@ -277,84 +277,84 @@ class ItemDetails : public ::google::protobuf::Message {
   inline void set_throwable(bool value);
 
   // optional bool durability = 16;
-  inline bool has_durability() const;
+  bool has_durability() const;
   inline void clear_durability();
   static const int kDurabilityFieldNumber = 16;
   inline bool durability() const;
   inline void set_durability(bool value);
 
   // optional int32 max_durability = 17;
-  inline bool has_max_durability() const;
+  bool has_max_durability() const;
   inline void clear_max_durability();
   static const int kMaxDurabilityFieldNumber = 17;
   inline ::google::protobuf::int32 max_durability() const;
   inline void set_max_durability(::google::protobuf::int32 value);
 
   // optional bool requires_strength = 18;
-  inline bool has_requires_strength() const;
+  bool has_requires_strength() const;
   inline void clear_requires_strength();
   static const int kRequiresStrengthFieldNumber = 18;
   inline bool requires_strength() const;
   inline void set_requires_strength(bool value);
 
   // optional bool requires_dexterity = 19;
-  inline bool has_requires_dexterity() const;
+  bool has_requires_dexterity() const;
   inline void clear_requires_dexterity();
   static const int kRequiresDexterityFieldNumber = 19;
   inline bool requires_dexterity() const;
   inline void set_requires_dexterity(bool value);
 
   // optional bool requires_level = 20;
-  inline bool has_requires_level() const;
+  bool has_requires_level() const;
   inline void clear_requires_level();
   static const int kRequiresLevelFieldNumber = 20;
   inline bool requires_level() const;
   inline void set_requires_level(bool value);
 
   // optional int32 min_level_requirement = 21;
-  inline bool has_min_level_requirement() const;
+  bool has_min_level_requirement() const;
   inline void clear_min_level_requirement();
   static const int kMinLevelRequirementFieldNumber = 21;
   inline ::google::protobuf::int32 min_level_requirement() const;
   inline void set_min_level_requirement(::google::protobuf::int32 value);
 
   // optional int32 strength_mod_required = 22;
-  inline bool has_strength_mod_required() const;
+  bool has_strength_mod_required() const;
   inline void clear_strength_mod_required();
   static const int kStrengthModRequiredFieldNumber = 22;
   inline ::google::protobuf::int32 strength_mod_required() const;
   inline void set_strength_mod_required(::google::protobuf::int32 value);
 
   // optional int32 dexterity_mod_required = 23;
-  inline bool has_dexterity_mod_required() const;
+  bool has_dexterity_mod_required() const;
   inline void clear_dexterity_mod_required();
   static const int kDexterityModRequiredFieldNumber = 23;
   inline ::google::protobuf::int32 dexterity_mod_required() const;
   inline void set_dexterity_mod_required(::google::protobuf::int32 value);
 
   // optional uint32 quantity = 24;
-  inline bool has_quantity() const;
+  bool has_quantity() const;
   inline void clear_quantity();
   static const int kQuantityFieldNumber = 24;
   inline ::google::protobuf::uint32 quantity() const;
   inline void set_quantity(::google::protobuf::uint32 value);
 
   // optional uint32 cost = 25;
-  inline bool has_cost() const;
+  bool has_cost() const;
   inline void clear_cost();
   static const int kCostFieldNumber = 25;
   inline ::google::protobuf::uint32 cost() const;
   inline void set_cost(::google::protobuf::uint32 value);
 
   // optional int32 base_max_damage = 26;
-  inline bool has_base_max_damage() const;
+  bool has_base_max_damage() const;
   inline void clear_base_max_damage();
   static const int kBaseMaxDamageFieldNumber = 26;
   inline ::google::protobuf::int32 base_max_damage() const;
   inline void set_base_max_damage(::google::protobuf::int32 value);
 
   // optional int32 base_min_damage = 27;
-  inline bool has_base_min_damage() const;
+  bool has_base_min_damage() const;
   inline void clear_base_min_damage();
   static const int kBaseMinDamageFieldNumber = 27;
   inline ::google::protobuf::int32 base_min_damage() const;
@@ -552,6 +552,7 @@ inline ::Blizzard::Telemetry::Fenway::Client::ItemDetails_Container ItemDetails:
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ItemDetails.container)
   return static_cast< ::Blizzard::Telemetry::Fenway::Client::ItemDetails_Container >(container_);
 }
+#ifndef IBLIS_KEPT_ItemDetails_set_container
 inline void ItemDetails::set_container(::Blizzard::Telemetry::Fenway::Client::ItemDetails_Container value) {
 #line 561 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\protobuf\\D2Proto\\common_item_detailed_state.pb.h"
   assert(::Blizzard::Telemetry::Fenway::Client::ItemDetails_Container_IsValid(value));
@@ -559,6 +560,7 @@ inline void ItemDetails::set_container(::Blizzard::Telemetry::Fenway::Client::It
   container_ = value;
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.ItemDetails.container)
 }
+#endif
 
 // optional uint32 equipped_slot = 5;
 inline bool ItemDetails::has_equipped_slot() const {
@@ -628,6 +630,7 @@ inline void ItemDetails::set_code(const char* value, size_t size) {
   code_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:Blizzard.Telemetry.Fenway.Client.ItemDetails.code)
 }
+#ifndef IBLIS_KEPT_ItemDetails_mutable_code
 inline ::google::protobuf::string* ItemDetails::mutable_code() {
   set_has_code();
   if (code_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -636,6 +639,7 @@ inline ::google::protobuf::string* ItemDetails::mutable_code() {
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.ItemDetails.code)
   return code_;
 }
+#endif
 inline ::google::protobuf::string* ItemDetails::release_code() {
   clear_has_code();
   if (code_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -889,9 +893,11 @@ inline void ItemDetails::set_throwable(bool value) {
 }
 
 // optional bool durability = 16;
+#ifndef IBLIS_KEPT_ItemDetails_has_durability
 inline bool ItemDetails::has_durability() const {
   return (_has_bits_[0] & 0x00008000u) != 0;
 }
+#endif
 inline void ItemDetails::set_has_durability() {
   _has_bits_[0] |= 0x00008000u;
 }
@@ -913,9 +919,11 @@ inline void ItemDetails::set_durability(bool value) {
 }
 
 // optional int32 max_durability = 17;
+#ifndef IBLIS_KEPT_ItemDetails_has_max_durability
 inline bool ItemDetails::has_max_durability() const {
   return (_has_bits_[0] & 0x00010000u) != 0;
 }
+#endif
 inline void ItemDetails::set_has_max_durability() {
   _has_bits_[0] |= 0x00010000u;
 }
@@ -937,9 +945,11 @@ inline void ItemDetails::set_max_durability(::google::protobuf::int32 value) {
 }
 
 // optional bool requires_strength = 18;
+#ifndef IBLIS_KEPT_ItemDetails_has_requires_strength
 inline bool ItemDetails::has_requires_strength() const {
   return (_has_bits_[0] & 0x00020000u) != 0;
 }
+#endif
 inline void ItemDetails::set_has_requires_strength() {
   _has_bits_[0] |= 0x00020000u;
 }
@@ -961,9 +971,11 @@ inline void ItemDetails::set_requires_strength(bool value) {
 }
 
 // optional bool requires_dexterity = 19;
+#ifndef IBLIS_KEPT_ItemDetails_has_requires_dexterity
 inline bool ItemDetails::has_requires_dexterity() const {
   return (_has_bits_[0] & 0x00040000u) != 0;
 }
+#endif
 inline void ItemDetails::set_has_requires_dexterity() {
   _has_bits_[0] |= 0x00040000u;
 }
@@ -985,9 +997,11 @@ inline void ItemDetails::set_requires_dexterity(bool value) {
 }
 
 // optional bool requires_level = 20;
+#ifndef IBLIS_KEPT_ItemDetails_has_requires_level
 inline bool ItemDetails::has_requires_level() const {
   return (_has_bits_[0] & 0x00080000u) != 0;
 }
+#endif
 inline void ItemDetails::set_has_requires_level() {
   _has_bits_[0] |= 0x00080000u;
 }
@@ -1009,9 +1023,11 @@ inline void ItemDetails::set_requires_level(bool value) {
 }
 
 // optional int32 min_level_requirement = 21;
+#ifndef IBLIS_KEPT_ItemDetails_has_min_level_requirement
 inline bool ItemDetails::has_min_level_requirement() const {
   return (_has_bits_[0] & 0x00100000u) != 0;
 }
+#endif
 inline void ItemDetails::set_has_min_level_requirement() {
   _has_bits_[0] |= 0x00100000u;
 }
@@ -1033,9 +1049,11 @@ inline void ItemDetails::set_min_level_requirement(::google::protobuf::int32 val
 }
 
 // optional int32 strength_mod_required = 22;
+#ifndef IBLIS_KEPT_ItemDetails_has_strength_mod_required
 inline bool ItemDetails::has_strength_mod_required() const {
   return (_has_bits_[0] & 0x00200000u) != 0;
 }
+#endif
 inline void ItemDetails::set_has_strength_mod_required() {
   _has_bits_[0] |= 0x00200000u;
 }
@@ -1057,9 +1075,11 @@ inline void ItemDetails::set_strength_mod_required(::google::protobuf::int32 val
 }
 
 // optional int32 dexterity_mod_required = 23;
+#ifndef IBLIS_KEPT_ItemDetails_has_dexterity_mod_required
 inline bool ItemDetails::has_dexterity_mod_required() const {
   return (_has_bits_[0] & 0x00400000u) != 0;
 }
+#endif
 inline void ItemDetails::set_has_dexterity_mod_required() {
   _has_bits_[0] |= 0x00400000u;
 }
@@ -1081,9 +1101,11 @@ inline void ItemDetails::set_dexterity_mod_required(::google::protobuf::int32 va
 }
 
 // optional uint32 quantity = 24;
+#ifndef IBLIS_KEPT_ItemDetails_has_quantity
 inline bool ItemDetails::has_quantity() const {
   return (_has_bits_[0] & 0x00800000u) != 0;
 }
+#endif
 inline void ItemDetails::set_has_quantity() {
   _has_bits_[0] |= 0x00800000u;
 }
@@ -1105,9 +1127,11 @@ inline void ItemDetails::set_quantity(::google::protobuf::uint32 value) {
 }
 
 // optional uint32 cost = 25;
+#ifndef IBLIS_KEPT_ItemDetails_has_cost
 inline bool ItemDetails::has_cost() const {
   return (_has_bits_[0] & 0x01000000u) != 0;
 }
+#endif
 inline void ItemDetails::set_has_cost() {
   _has_bits_[0] |= 0x01000000u;
 }
@@ -1129,9 +1153,11 @@ inline void ItemDetails::set_cost(::google::protobuf::uint32 value) {
 }
 
 // optional int32 base_max_damage = 26;
+#ifndef IBLIS_KEPT_ItemDetails_has_base_max_damage
 inline bool ItemDetails::has_base_max_damage() const {
   return (_has_bits_[0] & 0x02000000u) != 0;
 }
+#endif
 inline void ItemDetails::set_has_base_max_damage() {
   _has_bits_[0] |= 0x02000000u;
 }
@@ -1153,9 +1179,11 @@ inline void ItemDetails::set_base_max_damage(::google::protobuf::int32 value) {
 }
 
 // optional int32 base_min_damage = 27;
+#ifndef IBLIS_KEPT_ItemDetails_has_base_min_damage
 inline bool ItemDetails::has_base_min_damage() const {
   return (_has_bits_[0] & 0x04000000u) != 0;
 }
+#endif
 inline void ItemDetails::set_has_base_min_damage() {
   _has_bits_[0] |= 0x04000000u;
 }
