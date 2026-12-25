@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142DAC700",
+ "target": "sub_0000000142DAC700",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142DAC700"
+ ],
+ "imports": {},
+ "source_sha256": "94a6537b4e137157a60d93d3a3575b9f7038c698ed0b25e2aa98eb2512fb4988",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:01:02",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 11:31:55"
+}
