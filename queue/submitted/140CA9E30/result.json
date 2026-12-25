@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CA9E30",
+ "target": "MONSTERUNIQUE_ExecuteUModSuccessfulHitCallbacks",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CA9E30"
+ ],
+ "imports": {},
+ "source_sha256": "64a0a71de8778623283bb6936e2430463698be8dcd3ac969be0ca104c58b3b07",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 14:08:15",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

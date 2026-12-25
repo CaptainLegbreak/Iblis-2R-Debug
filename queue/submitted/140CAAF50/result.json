@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CAAF50",
+ "target": "MONSTERUNIQUE_ExecuteUModModeChangeCallbacks",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CAAF50"
+ ],
+ "imports": {},
+ "source_sha256": "0bcb24b3100ebe8c32b5cd6fa55170045cc098f6ab61c30a4a17b9f701c2ddae",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 14:08:02",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

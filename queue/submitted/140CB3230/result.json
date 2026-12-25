@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CB3230",
+ "target": "MONSTERUNIQUE_SetTrapDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CB3230",
+  "0x0000000140CBC8E0"
+ ],
+ "imports": {},
+ "source_sha256": "29bb0ee5ec9adeb7b884dd8e0270487aa42d61e4e64330f82b0aef2edac7f521",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 14:08:23",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
