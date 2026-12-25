@@ -8,8 +8,14 @@ struct D2InventoryStrc;
 
 D2InventoryStrc* UNITS_GetInventory(UNIT* pUnit, const char* szFile, int nLine);   // 0x00000001409F4B40
 UNIT* sub_0000000140A6F520_GetFirstItem(D2InventoryStrc* pInventory);   // 0x0000000140A6F520
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 UNIT* sub_0000000140A72430_UnitIsItem(UNIT* pItem);   // 0x0000000140A72430
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 UNIT* sub_0000000140A72320_GetNextItem(UNIT* pItem);   // 0x0000000140A72320
+// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 void sub_0000000140911060_FreeStats(UNIT* pUnit);   // 0x0000000140911060
 void sub_00000001409FF360(UNIT* pUnit);   // 0x00000001409FF360
 void sub_0000000140A3F100(UNIT* pUnit);   // 0x0000000140A3F100
@@ -19,7 +25,7 @@ int ITEMS_CheckItemTypeId(UNIT* pUnit, int nTargetType);   // 0x0000000140A411A0
 // 0x00000001407355C0
 void sub_00000001407355C0_FreeItem(void* pContext, UNIT* pItem)
 {
-    D2InventoryStrc* pInventory = UNITS_GetInventory(pItem, __FILE__, __LINE__);
+    D2InventoryStrc* pInventory = UNITS_GetInventory(pItem, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ChronicleCommon.cpp", 158);
     if (pInventory)
     {
         UNIT* pEntry = sub_0000000140A6F520_GetFirstItem(pInventory);
