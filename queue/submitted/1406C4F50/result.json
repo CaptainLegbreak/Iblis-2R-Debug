@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406C4F50",
+ "target": "SoundChannelFind",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406C4F50"
+ ],
+ "imports": {},
+ "source_sha256": "000801604047b8c4e7a30ef99aa6770f2228fad5fbcffe98948161c48f61890a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 01:15:42",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
