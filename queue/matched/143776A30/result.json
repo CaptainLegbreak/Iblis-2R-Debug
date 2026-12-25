@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143776A30",
+ "target": "bcStrCopy",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143776A30"
+ ],
+ "imports": {},
+ "source_sha256": "a1737e5bb6f82a5d6ae7127aaf06fcde5aae63dff42a9f55af977be3881f66ba",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:48:38",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:55:53"
+}

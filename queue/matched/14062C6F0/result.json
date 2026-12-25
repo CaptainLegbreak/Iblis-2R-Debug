@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014062C6F0",
+ "target": "MISSILE_CltDoFallingSpawn",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014062C6F0"
+ ],
+ "imports": {},
+ "source_sha256": "714e5a9984178ac8691c65b6ca67644f7b7f59127f45c2d1cbf612245c2d7753",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 05:43:13",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:55:53"
+}

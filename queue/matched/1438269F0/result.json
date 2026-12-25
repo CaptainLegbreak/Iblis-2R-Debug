@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001438269F0",
+ "target": "GetPathLeaf",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001438269F0"
+ ],
+ "imports": {},
+ "source_sha256": "0ca83b69c5e4fc2e2a3dc18a29f3f3d606c9e2b195b3f9553eb9334f36891f82",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:48:41",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:55:53"
+}

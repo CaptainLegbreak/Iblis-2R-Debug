@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B23800",
+ "target": "ITEMMODS_PropertyFunc12",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B23800",
+  "0x0000000140B27D80"
+ ],
+ "imports": {},
+ "source_sha256": "00e74f446f130199168037f2e3f5ed5fbc1114ce3d0c985648c29731c40b388b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:01:18",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:55:53"
+}

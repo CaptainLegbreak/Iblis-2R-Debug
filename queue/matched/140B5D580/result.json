@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B5D580",
+ "target": "DRLGMAZE_PlaceAct1CatacombsStuff",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B5D580"
+ ],
+ "imports": {},
+ "source_sha256": "651b1eba9d6d15ac65dd8225b3bde218791ee7ec9e41cb09c7d126c3cece47ee",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 05:23:01",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:55:53"
+}

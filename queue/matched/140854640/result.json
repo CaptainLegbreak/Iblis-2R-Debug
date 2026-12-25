@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140854640",
+ "target": "SKILLDESC_DrawThrowAndElemDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140854640"
+ ],
+ "imports": {},
+ "source_sha256": "ca6e5d53c198124921a9819dc86c23392edd8fe280c642e94cf2709300c13564",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:59:09",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:55:53"
+}

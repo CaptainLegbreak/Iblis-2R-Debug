@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D7A690",
+ "target": "PLAYERPETS_RelocatePet",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D7A690"
+ ],
+ "imports": {},
+ "source_sha256": "f97e39d064413180e8ba676fc2098f22206436f0ac0d602237af9e57f53d097e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 05:01:44",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:55:53"
+}

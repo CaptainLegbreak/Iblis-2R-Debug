@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C27030",
+ "target": "SUNITDMG_GetMonsterDrain",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C27030"
+ ],
+ "imports": {},
+ "source_sha256": "ed3731bd60dfea209845708f68b5344b0b0f9fc0a53242879772c0e00e6b8431",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:30:37",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 13:55:53"
+}
