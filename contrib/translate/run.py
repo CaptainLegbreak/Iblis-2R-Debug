@@ -59,7 +59,19 @@ def proto(t):
     c = libname(t)
     if c: return c, CRT[c][0], list(CRT[c][1]), False, False
     k = '0x%016X' % (t + BASE); e = RF.get(k); sg, va = P.signature(t); r = None
-    if e: r = parse_proto(e.get('proto'), sg)
+    if e:
+        pt = e.get('proto')
+        if pt and '&*' in pt and e.get('text'):   # a reference to an array: its size is in the text
+            w = splitargs(e['text'][e['text'].index('(') + 1:e['text'].rindex(')')]); q = splitargs(pt[pt.index('(') + 1:pt.rindex(')')])
+            if len(w) == len(q):
+                r = parse_proto(re.sub(r'\w+&\*', 'void*', pt), sg)
+                if r and r != 'complex':
+                    for z, x in enumerate(q):
+                        m_ = re.fullmatch(r'([\w ]+?)\s*\(&\w*\)\[(\w+)\]', w[z])
+                        if x.endswith('&*') and m_: r[1][z] = '%s(&)[%s]' % (m_[1], m_[2])
+                        elif x.endswith('&*'): r = 'complex'; break
+            else: r = 'complex'
+        else: r = parse_proto(pt, sg)
     n = fname(t)
     if r == 'complex':
         if sg is None or va or '::' in n or '~' in n or 'operator' in n: raise Bail('complex prototype ' + str(e.get('proto'))[:60])

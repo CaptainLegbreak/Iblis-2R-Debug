@@ -480,6 +480,7 @@ class Writer:
         return t
     def ex(s, n, want=None, prec=0):
         o = n.op
+        if want and '(&)[' in want: return '*(%s)%s' % (want.replace('(&)', '(*)'), s.ex(n, 'void*', 13))
         if want and want.endswith('&'): return '*' + s.ex(n, want[:-1].strip() + '*', 13)
         if want in s.info['enums']: return s.par('(%s)%s' % (want, s.ex(n, INT[s.info['enums'][want]], 14)), 14, prec)
         if o == 'c':
@@ -815,12 +816,12 @@ class Writer:
                 if e is None: raise Bail('va_start')
                 e.fix = 'char*'; s.incl.add('stdarg.h'); s.ev(('p', s.rd.named - 1), s.rd.params[s.rd.named - 1][0]); return 'va_start(%s, %s);' % (x, s.full(('p', s.rd.named - 1)))
             x, t, e = s.lval(l)
-            if e is not None and r.sz == 8 and s.ptrish(r): e.p += 1
-            if e is not None and l.sz == 1 and l.a[0].op == 'sl' and r.op == 'b2i': e.b += 1
-            if e is not None and l.sz >= 4 and r.op == 'ld' and not isp(t):
+            if s.passno < 3 and e is not None and r.sz == 8 and s.ptrish(r): e.p += 1
+            if s.passno < 3 and e is not None and l.sz == 1 and l.a[0].op == 'sl' and r.op == 'b2i': e.b += 1
+            if s.passno < 3 and e is not None and l.sz >= 4 and r.op == 'ld' and not isp(t):
                 w = s.ty(r)
                 if w.startswith('unsigned') and tsize(w) == l.sz: e.u += .3
-            if r.op == 'call' and s.calltype(r) in ('float', 'double') and e is not None: e.f += 1
+            if r.op == 'call' and s.calltype(r) in ('float', 'double') and e is not None and s.passno < 3: e.f += 1
             x, t, e = s.lval(l)
             local = l.a[0].op == 'sl' and s.var(l.a[0].d)[0][0] == 'v' and s.obj.get(s.var(l.a[0].d)[0][1], ('v',))[0] == 'v'
             if l.sz in (4, 8) and not local and n.d != 'copy' and r.op not in ('c', 'fc') and s.passno == 3:
@@ -922,13 +923,15 @@ class Writer:
                     else: put('return %s;' % s.ex(n, s.selfret, 0) if not (n.op == 'c' and s.selfret == 'bool') else 'return %s;' % ('true' if n.d else 'false'))
             elif k in ('break', 'continue'): put(k + ';')
             elif k == 'goto': put('goto L_%X;' % st[1])
-            elif k == 'label': r.append('L_%X:;' % st[1])
+            elif k == 'label':
+                if ('L', st[1]) not in s.labels: s.labels.add(('L', st[1])); r.append('L_%X:;' % st[1])
             else: raise Bail('statement ' + k)
             out += [(here, x) if not isinstance(x, tuple) or len(x) == 3 else x for x in r] if False else r
             if s.lines: r[0:0] = s.lines; s.lines = []
             for key in list(s.touched): s.uses.setdefault(key, []).append(here)
             s.touched.clear()
         return out
+    labels = set()
     def selftype(s):
         """the function's own result"""
         R = []
@@ -944,6 +947,7 @@ class Writer:
             elif tsize(own[1]) == 4 and own[1] != 'float' and any(r[1].sz == 8 and r[1].op in ('ld', 'sx', 'ao', 'lea') for r in v): own = None
         if own and own[1] in ('bool', 'unsigned char', 'char') and any(r[1].op == 'c' and r[1].sz == 4 for r in v): own = None
         if any(r[1].op == 'zx' and r[1].sz == 4 and r[1].a[0].op == 'call' and r[1].a[0].x == 1 for r in v) and not any(r[1].sz == 1 for r in v): return 'int'
+        if own and own[1] in ('float', 'double') and any(r[1].op == 'ld' and r[1].sz == 8 and r[1].d != 'f' for r in v): own = None
         if own and own[1] in ('float', 'double') and v and all(r[2] == 'call' and not (s.callee(r[1]) and s.callee(r[1])['ret'] in ('float', 'double', None)) for r in v): own = None
         if own and own[1] in ('unsigned char', 'char', 'int') and v and all(r[1].sz == 1 and r[1].op == 'b2i' or r[1].op == 'zx' and r[1].a[0].op == 'b2i' and r[1].a[0].sz == 1 or r[1].op == 'c' and r[1].d < 2 and r[1].sz == 1 for r in v) and any(r[1].op != 'c' for r in v): return 'bool'
         if own and own[1]: return own[1]
@@ -979,11 +983,11 @@ class Writer:
             if q in s.rd.params: e = s.ev(('p', q), s.rd.params[q][0]); e.f += s.rd.params[q][1]
         if s.rd.named: s.nP = nP = s.rd.named
         for p in range(4):
-            s.passno = p; s.selfret = s.selftype(); body = s.block(s.tree, 1, ())
+            s.passno = p; s.selfret = s.selftype(); s.labels = set(); body = s.block(s.tree, 1, ())
         for key, v in s.rename.items():
             if v not in s.names.values() and v not in ('this', 'new', 'delete'): s.fixed[key] = v
         if s.capture or s.ctor: s.fixed[('p', 0)] = 'this'
-        if s.fixed: body = s.block(s.tree, 1, ())
+        if s.fixed: s.labels = set(); body = s.block(s.tree, 1, ())
         return s.text(body)
     fixed = None
     def text(s, body):
@@ -1118,13 +1122,16 @@ class Writer:
             if e.arr and e.el: T.append('extern %s %s[];   // 0x%016X' % (e.el, n, a + s.B)); continue
             T.append(('extern char %s[];   // 0x%016X' if e.arr else 'extern ' + (e.type() or 'int') + ' %s;   // 0x%016X') % (n, a + s.B))
             if e.diff: T.append('// iblis: differs only its bytes are used here')
+        classes = {}
         for a, d in sorted(s.decl.items()):
             if a == s.rd.rva or d['name'] in s.msgs or d.get('skip'): continue
             if s.info['lib'](a): T.append('extern "C" %s %s(%s);' % (d['ret'], d['name'], ', '.join(d['par']))); continue
             r = (None if d.get('differs') else d['ret']) or ({None: 'void', 0: 'void', 16: '__m128', 8: 'void*', 4: 'int', 2: 'unsigned short', 1: 'bool'}[d['got']] if not d['fl'] else 'float' if d['got'] == 4 else 'double'); n = d['name']; q = n.split('::'); l = '%s %s(%s);   // 0x%016X' % (r, q[-1], ', '.join(d['par'] + (['...'] if d['var'] else [])), a + s.B)
+            if len(q) == 2 and q[0] in fw: classes.setdefault(q[0], []).append('    static ' + l + ('' if not (d.get('differs') or d.get('differs2')) else '\n    // iblis: differs ' + (d.get('differs') or d['differs2']))); continue   # a type of that name is used too
             if len(q) > 1: T += ['namespace %s { ' % ' { namespace '.join(q[:-1]), l, '}' * (len(q) - 1)]
             else: T.append(l)
             if d.get('differs') or d.get('differs2'): T.insert(len(T) - (len(q) > 1), '// iblis: differs ' + (d.get('differs') or d['differs2']))
+        for c, L in classes.items(): T += ['struct %s' % c, '{'] + L + ['};']
         T.append('')
         if len(ns): 
             T.append('namespace %s {' % ' { namespace '.join(ns)); head[1] = '%s %s(%s)' % (s.selfret, nm.split('::')[-1], ', '.join(ps)); head.append('}' * len(ns))
