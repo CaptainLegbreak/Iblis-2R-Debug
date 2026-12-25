@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140DDA160",
+ "target": "INVMODE_SendItemToClient",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DDA160"
+ ],
+ "imports": {},
+ "source_sha256": "e4d8968cb92cf952df5b29d2d10b289e1ff8af780356a2c8cd5b37f326d95a4e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 07:07:53",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

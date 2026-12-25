@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "2026-12-25 16:30:00Z",
+  "released": "2026-12-25 16:30:57Z",
+  "reason": "transplanted from a verified function of the same shape; the final match or submit refused it, see the logged problem",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "unwind info of sub_0000000143744870+0x8: __GSHandlerCheck is marked 0x143a41280 but the original uses 0x143a429c0"
+ }
+]

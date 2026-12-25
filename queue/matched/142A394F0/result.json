@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142A394F0",
+ "target": "sub_0000000142A394F0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142A394F0",
+  "0x0000000142A39BB0"
+ ],
+ "imports": {},
+ "source_sha256": "208d6e8843088012a7ba4a0819a746ef6322441d39806b0b1bf9503f28633e78",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 06:59:33",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 12:21:16",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\142A394F0\\candidate.cpp(42): error C2440: 'initializing': cannot convert from 'void' to 'void *'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

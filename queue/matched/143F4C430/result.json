@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143F4C430",
+ "target": "Draw_143F4C430",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143F4C430"
+ ],
+ "imports": {},
+ "source_sha256": "f157ffb37e087ac01b2873db1ad0fba453a2cb4dcc8b90bbfa9f59f1ba1c3f41",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:19:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014036F400",
+ "target": "sub_000000014036F400",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014036F400"
+ ],
+ "imports": {},
+ "source_sha256": "81488aa6f936ceb8535fb13afd4d09c7bedabf8c221ddef430a97208a8bba716",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 07:07:52",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 13:55:53",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "sub_000000014036F400: ours is 281 bytes, the original is 282",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

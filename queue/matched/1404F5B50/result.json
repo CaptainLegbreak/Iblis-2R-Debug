@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404F5B50",
+ "target": "Handle_SCMD_PROGRESSIVE_SKILL",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404F5B50"
+ ],
+ "imports": {},
+ "source_sha256": "0f0e200ad232a7717c8d3fc0ce05afee9119dc908d424929bd6e933db9fdafac",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:31:37",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:38:14"
+}

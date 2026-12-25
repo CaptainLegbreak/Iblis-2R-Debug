@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405FBF10",
+ "target": "TEXT_PlaceHoverRect",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405FBF10"
+ ],
+ "imports": {},
+ "source_sha256": "07b3efe0598b6d4ae5f2551dcea0222897b766c7476aa933d6816fa858d1e7de",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:12:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

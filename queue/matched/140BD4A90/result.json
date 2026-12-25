@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BD4A90",
+ "target": "PLRSAVE_ReadLegacyStats",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BD4A90"
+ ],
+ "imports": {},
+ "source_sha256": "a8ca1d8ad9ad4e8c2a9c73de1bb29f77919d5c390ea1fcaf7ac5871cf9352df7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:13:01",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

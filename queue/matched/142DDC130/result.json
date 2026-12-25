@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142DDC130",
+ "target": "sub_0000000142DDC130",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142DDC130"
+ ],
+ "imports": {},
+ "source_sha256": "9150aead9ef2fc1472e53eebff0b5236ff9496bb6723773bde0749e4bcd6ecfb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:19:09",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 04:12:09Z",
+   "released": "2026-12-25 04:16:54Z",
+   "reason": "candidate starter empty (3 bytes) vs 40/41-byte original; body not built within the four-try limit.",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000142DDC130: ours ends after 3 bytes, but the original continues (next byte 24)"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

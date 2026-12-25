@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EF8B70",
+ "target": "AITHINK_BaalThroneSetAiParamFlag",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EF8B70"
+ ],
+ "imports": {},
+ "source_sha256": "843afb4fa6c2414682453cfea4f2d6570d185d4d3138170719d2c63cdbccc64c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 08:14:37",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 12:17:47Z",
+   "released": "2026-12-25 13:57:33Z",
+   "reason": "best source 119 bytes vs 119; first diff at +0x44: target clear branch evaluates rhs first (mov eax,[arg2]; not eax; then lhs load; mov ecx,[field]; and ecx,eax; mov [rsp+4],ecx), ours evaluates lhs address first and emits and eax,ecx; tried single/double deref, dot/arrow/member ref, reference-to-pointer, by-value struct wrapper, casts, volatile, comma, array, ternary; simple single-pointer source matches clear template but lacks one pointer load; set branch and size match",
+   "compiles": 4,
+   "distance": 17,
+   "last_problem": "AITHINK_BaalThroneSetAiParamFlag: 17 byte(s) differ, first at +0x44: ours 48 8b 44 24 20 48 8b 00 / original 8b 44 24 28 f7 d0 48 8b",
+   "best": true
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 14:08:02Z",
+   "released": "2026-12-25 14:10:38Z",
+   "reason": "retry with local mask: best source 127 bytes vs 119; local mask spills to [rsp+8] and shifts nResult to [rsp+0xc]; first diff at +0x24 instead of matching; original clear branch has rhs mask in register eax then field ecx and and ecx,eax; family: result-used compound on double-indirection member emits lvalue-first complex template in this compiler; release for good",
+   "compiles": 5,
+   "distance": 17,
+   "last_problem": "AITHINK_BaalThroneSetAiParamFlag: ours is 127 bytes, the original is 119"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

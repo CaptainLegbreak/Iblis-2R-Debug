@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D8A9D0",
+ "target": "MONSTERREGION_PickMonsters",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D8A9D0"
+ ],
+ "imports": {},
+ "source_sha256": "f88cae48c5e5b0239a094485e74e2d264c4ede1bcd6a149b5672529b3710b539",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:37:08",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:38:14"
+}

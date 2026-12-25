@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E13410",
+ "target": "ACT5Q3_Callback14_PlayerJoinedGame",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E13410"
+ ],
+ "imports": {},
+ "source_sha256": "8d9984fe3594782fc90977855a65a2811706893df1f7871e812a03685868867d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 15:13:10",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

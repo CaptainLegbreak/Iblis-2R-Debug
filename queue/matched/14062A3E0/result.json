@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014062A3E0",
+ "target": "MISSILE_CltHitParamBurst",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014062A3E0"
+ ],
+ "imports": {},
+ "source_sha256": "20457e54af20d1466da395d8192fb1e7907d52caaf0048a68c9fe633d4fea4db",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:28:40",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:30:24"
+}

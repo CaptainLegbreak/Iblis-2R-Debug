@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143E943D0",
+ "target": "SpriteCacheBlockNew",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143E943D0"
+ ],
+ "imports": {},
+ "source_sha256": "16d615b754e16a4fb993da04aa5843d2e55254c62f3ca786316df044239579a1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:17:27",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

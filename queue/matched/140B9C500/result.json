@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B9C500",
+ "target": "GAME_UpdateEnvironment",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B9C500"
+ ],
+ "imports": {},
+ "source_sha256": "ef654887e0adb2f7541201f869d5e0cdcb34ec4530c70b3a60583454a7424bfb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 07:52:39",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B5EB60",
+ "target": "DRLGMAZE_PlaceAct5IceStuff",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B5EB60"
+ ],
+ "imports": {},
+ "source_sha256": "80d16dcedf0890fca5db17da0ebcbc5415cc08cda46dbf963df4685b0a01a869",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 07:16:54",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

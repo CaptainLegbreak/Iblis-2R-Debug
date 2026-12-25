@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E76D40",
+ "target": "MONSTERMODE_GetHpPercent128",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E76D40",
+  "0x0000000140E78460"
+ ],
+ "imports": {},
+ "source_sha256": "930cd571d9f81b8573def9e7baafc4af912ec988d03eb9282085e0746b8b85ef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:28:42",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:30:24"
+}

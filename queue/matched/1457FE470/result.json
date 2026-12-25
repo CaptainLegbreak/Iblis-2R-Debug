@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001457FE470",
+ "target": "sub_00000001457FE470",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001457FE470"
+ ],
+ "imports": {},
+ "source_sha256": "b89611622c2ee36a9903ebc96d7e953a52856cdbe5821edbe8c3809ac7de84a1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 07:29:30",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-8osc",
+   "contributor": "8osc",
+   "claimed": "",
+   "released": "2026-12-25 12:44:33",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 13:55:53",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\1457FE470\\candidate.cpp(35): error C2440: 'type cast': cannot convert from 'void' to 'Object_1457FE470_1 *'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 16:29:27"
+}

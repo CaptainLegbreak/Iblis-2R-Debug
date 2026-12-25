@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409D9520",
+ "target": "SKILLS_CheckIfCanLeapTo",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409D9520",
+  "0x00000001409E5BB0"
+ ],
+ "imports": {},
+ "source_sha256": "d1ee7a2ad3fa79d33e72607c3d9cc15911d19046aff417b819fbd6f4b84ab8d5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:38:59",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
