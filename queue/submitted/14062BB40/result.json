@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014062BB40",
+ "target": "MISSILE_CltDoTimedSound",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014062BB40"
+ ],
+ "imports": {},
+ "source_sha256": "aeb83c6b883520834870776b23df6934781944870d973c35ce49a9b486bf42d0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 05:58:26",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": []
+}

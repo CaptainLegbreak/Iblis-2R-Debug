@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001419F43D0",
+ "target": "BITMANIP_SumByteTable",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001419F43D0"
+ ],
+ "imports": {},
+ "source_sha256": "6b6e99a5f00548faf38fb383e41bf326408a41879f0090ffb19b2cebe22f0cca",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 05:58:19",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": []
+}

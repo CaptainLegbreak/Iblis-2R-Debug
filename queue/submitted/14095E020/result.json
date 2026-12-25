@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014095E020",
+ "target": "DataTables_GetItemsTxt",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014095E020"
+ ],
+ "imports": {},
+ "source_sha256": "69688dec2b47dae69813ee18e00deba5f773da9084f163e888dbf5f13b01396d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 05:58:10",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": []
+}
