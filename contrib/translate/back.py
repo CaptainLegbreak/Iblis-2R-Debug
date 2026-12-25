@@ -56,6 +56,8 @@ class Writer:
         k = 0
         while k < len(T):
             s.textinit(T, k); a = target(T[k])
+            q = s.scalars(T, k, a, only, U, target)
+            if q: k = q; continue
             if a is None or a[0] % 8 or only(a[0]) or any(h in ('load',) for _, h in U.get(a[0], ())): k += 1; continue
             R = [a]; j = k + 1
             while j < len(T):
@@ -72,6 +74,19 @@ class Writer:
                 if m >= 2 and (m == n and len(F) * n == len(O) or m * P >= 64): best = (P, m, F); break
             if best is None: k += 1; continue
             P, m, F = best; N_ = T[k:k + m*len(F)]; s.tab[a[0]] = (P, m, F, [x[1].a[1] for x in N_]); s.tabat[id(N_[0][1])] = a[0]; s.tabskip |= {id(x[1]) for x in N_[1:]}; k += len(N_)
+    def scalars(s, T, k, a, only, U, target):
+        """`int aChances[] = { 0, 50, 20 };`: equal elements side by side, of which only the first is used elsewhere, by its address or with an index"""
+        if a is None or id(T[k][1]) in s.tabat or only(a[0]) or any(h == 'load' for _, h in U.get(a[0], ())): return None
+        o, z, f = a; j = k + 1
+        while j < len(T):
+            b = target(T[j])
+            if b is None or b != (o + z*(j - k), z, f) or not only(b[0]) or len(U.get(b[0], ())) != 1: break
+            j += 1
+        m = j - k; V = [T[i][1].a[1] for i in range(k, j)]; tail = 0
+        if j < len(T) and isinstance(T[j], tuple) and T[j][0] == 'e' and T[j][1].op == 'zero' and T[j][1].a[2].op == 'c' and T[j][1].a[0].op == 'ao' and T[j][1].a[0].a[0].op == 'sl' and T[j][1].a[0].a[0].d == o + z*m and T[j][1].a[2].d % z == 0 and not U.get(o + z*m + z, ()): tail = T[j][1].a[2].d // z
+        if m < 3 and not (m == 2 and not tail and any(h != 'store' and h != 'lea' for _, h in U.get(o, ()))) and not (tail and m >= 1 and not (m == 1 and z == 1)): return None
+        s.tab[o] = (z, m + tail, [(0, z, f)], V); s.tabat[id(T[k][1])] = o; s.tabskip |= {id(T[i][1]) for i in range(k + 1, j + (1 if tail else 0))}
+        return j + (1 if tail else 0)
     def textinit(s, T, k):
         """`char szName[8] = "";`: a text copied in pieces from the program's constants, and the rest zeroed"""
         at = g = None; q = k; n = 0; full = False
@@ -91,6 +106,7 @@ class Writer:
     BIN = [(0, 8), (8, 4), (12, 4), (16, 8), (24, 8)]
     def tabtype(s, o):
         P, m, F, V = s.tab[o]; shape = [f[:2] for f in F]
+        if len(F) == 1: r, z, f = F[0]; t = ('float' if z == 4 else 'double') if f else 'void*' if z == 8 and any(s.ptrish(x) or x.op in ('ao', 'g') for x in V) else INT[z] if z != 8 else 'long long'; return t, [''], [t]
         if shape == s.BIN and all(V[i].op in ('g', 'str', 'ao', 's') or True for i in range(0, len(V), 5)): return 'BinField', ['szName', 'nType', 'nLength', 'nOffset', 'pLink'], ['const char*', 'int', 'int', 'long long', 'void*']
         T = []; N = []
         for q, (r, z, f) in enumerate(F):
@@ -98,6 +114,9 @@ class Writer:
         return 'Entry%d_%s' % (P, '_'.join('%d%s' % (z, 'f' if f else 'p' if isp(x) else '') for (r, z, f), x in zip(F, T))), N, T
     def table(s, o):
         P, m, F, V = s.tab[o]; n, N, T = s.tabtype(o); L = ['struct %s' % n, '{']; at = 0
+        if len(F) == 1:
+            key = ('v', o); s.ev(key, 8); s.arrt[key] = n
+            return key, '{ %s }' % ', '.join(s.ex(x, n, 2) if not (x.op == 'c' and x.d == 0 and isp(n)) else 'nullptr' for x in V)
         for (r, z, f), a, b in zip(F, N, T):
             L.append('    %s %s;' % (b, a))
         s.boxes[n] = L + ['};']; key = ('v', o); s.ev(key, 8); s.arrt[key] = n; r = []
@@ -413,7 +432,7 @@ class Writer:
             if key[1] in s.tab:
                 P, m, F, V = s.tab[key[1]]; n_, N, T_ = s.tabtype(key[1])
                 for (r, z, f), a, b_ in zip(F, N, T_):
-                    if r == d and z == sz and k == P: return '%s[%s].%s' % (s.full(key), s.idx(i), a), b_, None
+                    if r == d and z == sz and k == P: return '%s[%s]%s' % (s.full(key), s.idx(i), a and '.' + a), b_, None
                 raise Bail('table used in parts')
             if k == sz: s.arrt[key] = T; return '%s[%s]' % (s.full(key), s.idx(i)), T, None
             return '*(%s*)((char*)&%s[0] + %s)' % (T, s.full(key), s.ex(x, 'long long' if isp(s.ty(x)) else None, 12)), T, None
@@ -581,7 +600,7 @@ class Writer:
         if q['ret'] and not (q['ret'] == 'void' and x): return q['ret']
         if q['ret'] == 'void': q['differs'] = 'the result is used here'
         if n.d == 'f' and x: q['fl'] = True; q['got'] = x; return 'float' if x == 4 else 'double'
-        if x: q['got'] = max(q['got'] or 0, x)
+        if x: q['got'] = max(q['got'], x) if isinstance(q['got'], int) and isinstance(x, int) else q['got'] or x
         return {None: 'void', 0: 'void', 8: 'void*', 4: 'int', 2: 'unsigned short', 1: 'bool'}[q['got']] if not q['fl'] else 'float' if q['got'] == 4 else 'double'
     def callex(s, n):
         q = s.callee(n); f = n.a[0]; a = n.a[1:]
@@ -1606,7 +1625,7 @@ class Writer:
             if o[0] != 'arr': raise Bail('text used in parts')
             return 'char %s[%d]' % (w, s.txt[key[1]][0])
         if o[0] == 'st': return '%s %s' % (s.struct(('loc', key[1])).name, w)
-        if key[1] in s.tab: return '%s %s[]' % (s.tabtype(key[1])[0], w)
+        if key[1] in s.tab: return '%s %s[%s]' % (s.tabtype(key[1])[0], w, s.tab[key[1]][1] if len(s.tab[key[1]][2]) == 1 and len(s.tab[key[1]][3]) < s.tab[key[1]][1] else '')
         if o[0] == 'arr': t = s.arrt.get(key, 'char'); return '%s %s[%d]' % (t, w, max(1, (o[1] if s.rd.cookie is not None or tsize(t) not in (1, 2) or not 4 < o[1] <= 16 else 4) // (tsize(t) or 1)))   # without a cookie: four bytes or fewer
         t = s.V[key].type() or 'int'
         if t == 'E8': s.E8 = True
