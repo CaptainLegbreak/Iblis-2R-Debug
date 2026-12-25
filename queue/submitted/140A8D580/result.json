@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A8D580",
+ "target": "DATATBLS_GetMonSoundsTxtRecordFromSoundId",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A8D580"
+ ],
+ "imports": {},
+ "source_sha256": "7c3b292d2547b95fab97ec5825b0f9c1a2d443b68f9c883c5b623171e4845a5e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:57:23",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
