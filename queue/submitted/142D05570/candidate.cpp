@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Buffer;
+struct Object_14033A3B0;
 struct sub_000000014033A950_Object;
 struct Object_142D05570;
 struct Object_142D05570_1;
@@ -36,11 +37,9 @@ extern char g_000000014AFCBFE0[];   // 0x000000014AFCBFE0
 extern char g_000000014AFCBFE8[];   // 0x000000014AFCBFE8
 extern char g_000000014AFCC008[];   // 0x000000014AFCC008
 extern char g_000000014AFCC180[];   // 0x000000014AFCC180
-void* sub_0000000140335370(void*);   // 0x0000000140335370
-void* sub_0000000140339D20(void*, void*);   // 0x0000000140339D20
-namespace tracy { 
-float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
-}
+void* Allocator_143E5C680(void*);   // 0x0000000140335370
+void* Lock_143E5C680(void*, void*);   // 0x0000000140339D20
+void* ZoneScoped(Object_14033A3B0*, void*, unsigned char);   // 0x000000014033A3B0
 void sub_000000014033A950(sub_000000014033A950_Object*);   // 0x000000014033A950
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* sub_0000000140354F20(void*, void*, void*);   // 0x0000000140354F20
@@ -63,17 +62,17 @@ void sub_0000000142D46A10(void*, void*);   // 0x0000000142D46A10
 void sub_0000000142D46CD0(void*, void*, void*);   // 0x0000000142D46CD0
 void* sub_0000000142D46EC0(void*, void*, void*);   // 0x0000000142D46EC0
 void* sub_0000000142D49480(void*);   // 0x0000000142D49480
-void* sub_0000000142D4A180(void*, void*, unsigned char);   // 0x0000000142D4A180
+void* sub_0000000142D4A180(void*, unsigned long long, unsigned char);   // 0x0000000142D4A180
 void sub_0000000142D56AB0();   // 0x0000000142D56AB0
 bool sub_0000000143141F00();   // 0x0000000143141F00
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 
-namespace BiomeSystem {
+namespace BiomeSystem { void Unload(void* pArg1); }
 // 0x0000000142D05570
-void Unload_142D05570(void* pArg1)
+void BiomeSystem::Unload(void* pArg1)
 {
     Object_142D05570 tLocal1;
-    tracy::ZoneScoped(&tLocal1, g_00000001479CA200, 1);
+    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_00000001479CA200, 1);
     if (!pArg1 || !(char)((unsigned char*)pArg1)[0])
     {
         LogWrite("Biome", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\biome.cpp", 0x4A8, "Trying unload a biome using an empty filename.");
@@ -83,10 +82,10 @@ void Unload_142D05570(void* pArg1)
     void* pLocal2;
     sub_0000000142D36770(&pLocal2);
     void* pLocal3;
-    sub_0000000140339D20(&pLocal3, g_000000014AFCBFE0);
-    Object_142D05570_1 tLocal4;
+    Lock_143E5C680(&pLocal3, g_000000014AFCBFE0);
     unsigned char nLocal5;
-    sub_0000000140354F20(&tLocal4, pArg1, sub_0000000140335370(&nLocal5));
+    Object_142D05570_1 tLocal4;
+    sub_0000000140354F20(&tLocal4, pArg1, Allocator_143E5C680(&nLocal5));
     void* pLocal6;
     sub_0000000142D46EC0(g_000000014AFCBF98, &pLocal6, &tLocal4);
     FreeBuffer(*(Buffer*)(&tLocal4));
@@ -100,7 +99,7 @@ void Unload_142D05570(void* pArg1)
         return;
     }
     sub_0000000142D3AE20(&pLocal2, &((Object_142D05570_2*)sub_0000000142D3C510(&pLocal6))->nC0);
-    sub_0000000142D4A180(g_000000014AFCC180, (void*)(unsigned long long)((Object_142D05570_3*)sub_00000001403888E0(&((Object_142D05570_2*)sub_0000000142D3C510(&pLocal6))->nC0))->n00, 0);
+    sub_0000000142D4A180(g_000000014AFCC180, (unsigned long long)((Object_142D05570_3*)sub_00000001403888E0(&((Object_142D05570_2*)sub_0000000142D3C510(&pLocal6))->nC0))->n00, 0);
     void* pLocal8 = pLocal6;
     void* pLocal9;
     sub_0000000142D46CD0(g_000000014AFCBF98, &pLocal9, pLocal8);
@@ -125,14 +124,13 @@ void Unload_142D05570(void* pArg1)
     sub_000000014110C5C0(&pLocal2, &pLocal11);
     sub_0000000140386E50(&pLocal11);
     void* pLocal12;
-    sub_0000000140339D20(&pLocal12, g_000000014AFCBFE8);
-    unsigned char nLocal14;
+    Lock_143E5C680(&pLocal12, g_000000014AFCBFE8);
     Object_142D05570_4 tLocal13;
-    sub_0000000140354F20(&tLocal13, pArg1, sub_0000000140335370(&nLocal14));
+    unsigned char nLocal14;
+    sub_0000000140354F20(&tLocal13, pArg1, Allocator_143E5C680(&nLocal14));
     sub_0000000142D46A10(g_000000014AFCBFC0, &tLocal13);
     FreeBuffer(*(Buffer*)(&tLocal13));
     sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal12));
     sub_0000000140386E50(&pLocal2);
     sub_000000014033AAB0(&tLocal1);
-}
 }

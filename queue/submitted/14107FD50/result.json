@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014107FD50",
+ "target": "TranslationManager::Initialize",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014107FD50"
+ ],
+ "imports": {},
+ "source_sha256": "5e64f72f6391b83b2f8ea77601bb7577575d65f2ac617e235657969f4e419d4f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 13:37:57",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
