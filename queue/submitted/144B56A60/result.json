@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144B56A60",
+ "target": "bgs::protocol::account::v1::AccountLevelInfo::Swap",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404415F0",
+  "0x00000001404421C0",
+  "0x0000000140638810",
+  "0x0000000140638A30",
+  "0x0000000140867AA0",
+  "0x0000000140867AD0",
+  "0x0000000143BCCB00",
+  "0x0000000143BCCB10",
+  "0x0000000143BCCCF0",
+  "0x0000000143BCCD60",
+  "0x0000000143BCDF50",
+  "0x0000000144B56A60",
+  "0x0000000144B81870",
+  "0x0000000144B823B0",
+  "0x0000000144B85860"
+ ],
+ "imports": {},
+ "source_sha256": "6686219dc7780a3cfcc3bdf1c856e035fa81bf3ab1d679d003b9d530e0af5c6a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:53:00",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

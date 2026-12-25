@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144B53970",
+ "target": "bgs::protocol::account::v1::AccountFieldOptions::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144B53970"
+ ],
+ "imports": {},
+ "source_sha256": "622cc4aba043e30dc4254ed6ee27528ba6037200455570875e4eac9021ed54fb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:52:28",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
