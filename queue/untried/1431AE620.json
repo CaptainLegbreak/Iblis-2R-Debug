@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-25 17:02:31Z",
+  "reason": "contrib/translate: written: DIFF sub_00000001431AE620+0xda: c_str is marked 0x14033dc20 but the original uses"
+ }
+]
