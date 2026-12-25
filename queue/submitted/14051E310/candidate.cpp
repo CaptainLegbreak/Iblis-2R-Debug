@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "intrin.h"
 
+struct Element_1405319C0;
 struct Object_140530E30;
 struct Object_140531290;
 struct Object_140531290_1;
@@ -57,12 +58,16 @@ struct Object_14051E310_1
     unsigned char n1950;                // 0x1950
 };
 
+struct Array_1405319C0
+{
+    Element_1405319C0& operator[](unsigned long long);   // 0x00000001405319C0
+    void* _unk0x00[1];
+};
 void* sub_0000000140520A30(void*);   // 0x0000000140520A30
 void sub_0000000140521920(void*);   // 0x0000000140521920
 void* sub_000000014052F320(void*);   // 0x000000014052F320
 void sub_0000000140530E30(Object_140530E30*);   // 0x0000000140530E30
 void* sub_0000000140531290(Object_140531290*, Object_140531290_1*);   // 0x0000000140531290
-void* sub_00000001405319C0(void*, void*);   // 0x00000001405319C0
 void* sub_0000000140535610(void*);   // 0x0000000140535610
 
 // 0x000000014051E310
@@ -98,7 +103,7 @@ void sub_000000014051E310(Object_14051E310_1* pArg1, unsigned int nArg2)
     tLocal1.n88 = 0;
     sub_0000000140520A30(&tLocal1.n8C);
     void* pLocal2 = &pArg1->n1950;
-    sub_0000000140531290((Object_140531290*)sub_00000001405319C0(pLocal2, (void*)(unsigned long long)nArg2), (Object_140531290_1*)(&tLocal1));
+    sub_0000000140531290((Object_140531290*)&((Array_1405319C0*)pLocal2)->operator[]((unsigned long long)nArg2), (Object_140531290_1*)(&tLocal1));
     sub_0000000140530E30((Object_140530E30*)(&tLocal1));
     sub_0000000140521920(pArg1);
 }
