@@ -1,0 +1,100 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+struct Object_143388470;
+struct Object_143388470_1;
+struct Object_143388470_2;
+struct Object_143388470
+{
+    long long _unk0x00[128];
+};
+struct Object_143388470_1
+{
+    char _unk0x00[0x8];
+    Object_143388470_2* p08;            // 0x08
+    void* p10;                          // 0x10
+    char _unk0x18[0x28];
+    void* p40;                          // 0x40
+};
+struct Object_143388470_2
+{
+    char _unk0x00[0xB98];
+    unsigned char nB98;                 // 0xB98
+};
+struct Interface_143388470
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual void vf50();
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57(int, void*, int);
+};
+
+void sub_000000014041A880(void*);   // 0x000000014041A880
+int sub_00000001432C71C0(void*, void*, void*);   // 0x00000001432C71C0
+void sub_00000001433B7FA0(void*, void*, void*);   // 0x00000001433B7FA0
+
+// 0x0000000143388470
+void sub_0000000143388470(Object_143388470_1* pArg1, int nArg2, void* pArg3, void* pArg4)
+{
+    Object_143388470 tLocal2;
+    int nLocal1 = sub_00000001432C71C0(&tLocal2, pArg3, pArg4);
+    if (false)
+    {
+        sub_000000014041A880(&nArg2);
+    }
+    ((Interface_143388470*)pArg1->p10)->vf57(1, &tLocal2, nLocal1 + 1);
+    sub_00000001433B7FA0(&pArg1->p08->nB98, pArg1->p40, &tLocal2);
+}
