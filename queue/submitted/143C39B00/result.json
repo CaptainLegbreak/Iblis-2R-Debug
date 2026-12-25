@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143C39B00",
+ "target": "Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143C39B00",
+  "0x0000000143C3AE30"
+ ],
+ "imports": {},
+ "source_sha256": "879072c28230dec0a95782133459a9c52b84b593cb801a909f192f8377ab81e1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:49:18",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
