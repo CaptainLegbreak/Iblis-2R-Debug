@@ -1,0 +1,23 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_141277BD0;
+struct Object_141277BD0
+{
+    char _unk0x00[0x860];
+};
+
+void* sub_0000000141265F90(void*);   // 0x0000000141265F90
+void* sub_00000001412C01E0(void*, void*);   // 0x00000001412C01E0
+void sub_00000001412CE260(void*);   // 0x00000001412CE260
+void* sub_00000001412D1110(void*, void*);   // 0x00000001412D1110
+// iblis: differs this caller does not show the class behind the pointer
+
+// 0x0000000141277BD0
+void sub_0000000141277BD0(void* pArg1, void* pArg2)
+{
+    Object_141277BD0 tLocal1;
+    sub_00000001412C01E0(&tLocal1, sub_0000000141265F90(pArg1));
+    sub_00000001412D1110(pArg1, sub_0000000141265F90(pArg2));
+    sub_00000001412D1110(pArg2, sub_0000000141265F90(&tLocal1));
+    sub_00000001412CE260(&tLocal1);
+}
