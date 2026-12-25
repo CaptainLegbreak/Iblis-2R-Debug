@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404836C0",
+ "target": "SendPacketToServer",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404836C0"
+ ],
+ "imports": {},
+ "source_sha256": "8224e962c4652356eebff65b57b2df340c895cab958998ec2bacd3684aa21afa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:52:04",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
