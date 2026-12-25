@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408B36A0",
+ "target": "sub_00000001408B36A0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001408B36A0"
+ ],
+ "imports": {},
+ "source_sha256": "e4536ffbdfcc2026255e8dc0cad5c7abdc644c8005b6fadaaec4de9eb4ede0e5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 06:46:01",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 12:16:22",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\1408B36A0\\candidate.cpp(32): error C2528: 'abstract declarator': pointer to reference is illegal",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
