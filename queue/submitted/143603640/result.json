@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143603640",
+ "target": "sub_0000000143603640",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143603640",
+  "0x000000014360BDD0",
+  "0x000000014360D910"
+ ],
+ "imports": {},
+ "source_sha256": "7bb2b37a31c0b43486d256f0a4004b697f73693badb7a630d9b162612bb5172b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 22:32:17",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
