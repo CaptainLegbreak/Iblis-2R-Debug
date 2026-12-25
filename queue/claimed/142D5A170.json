@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000142D5A170",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 21:40:01Z",
+ "batch": "2d-cx7a-20261225134001",
+ "size": 418,
+ "name": "UpdateDecals",
+ "file": "Source/D2Render/terrain.cpp",
+ "via": "va"
+}
