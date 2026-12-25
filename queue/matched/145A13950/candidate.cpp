@@ -71,9 +71,9 @@ void Message_14148D290::SerializeWithCachedSizes(
       2, this->field2(), output);
   }
 
-  // optional Int32 field3 = 3;
+  // optional Enum field3 = 3;
   if (has_field3()) {
-    ::google::protobuf::internal::WireFormatLite::WriteInt32(
+    ::google::protobuf::internal::WireFormatLite::WriteEnum(
       3, this->field3(), output);
   }
 

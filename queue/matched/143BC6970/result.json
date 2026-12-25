@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BC6970",
+ "target": "GoogleOnceInit",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC6620",
+  "0x0000000143BC6640",
+  "0x0000000143BC6850",
+  "0x0000000143BC68A0",
+  "0x0000000143BC6940",
+  "0x0000000143BC6970",
+  "0x0000000143BC6A10"
+ ],
+ "imports": {},
+ "source_sha256": "64ff1645af28aad71dbcee15bb4958a741758756c5104779fd576b772f9e4447",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:00:57",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:10:32"
+}

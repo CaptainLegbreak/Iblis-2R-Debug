@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001455A8A30",
+ "target": "classic::protocol::v1::lobby::NewInviteRequest::mutable_field2",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001455A8A30",
+  "0x00000001455A9750"
+ ],
+ "imports": {},
+ "source_sha256": "321ef3212d7c792fef8d67262571588ca81fcff53ab2f500ae0584a5afbcf50c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:16:32",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:10:32"
+}

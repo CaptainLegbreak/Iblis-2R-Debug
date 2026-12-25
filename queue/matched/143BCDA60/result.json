@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BCDA60",
+ "target": "CodedInputStream::IncrementRecursionDepth",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCDA60"
+ ],
+ "imports": {},
+ "source_sha256": "837459f480c3458857e034f5c4a0107cf6ae21c8dc12a4bc299fed0219a73188",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:00:52",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:10:32"
+}

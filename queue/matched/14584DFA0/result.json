@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014584DFA0",
+ "target": "classic::protocol::local::Empty::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014584DFA0",
+  "0x000000014584EB70",
+  "0x000000014584EBB0"
+ ],
+ "imports": {},
+ "source_sha256": "8868747b198e07defc18667c5985287bc72e0195a8b7abd9e20f91173c756d57",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:13:18",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:10:32"
+}

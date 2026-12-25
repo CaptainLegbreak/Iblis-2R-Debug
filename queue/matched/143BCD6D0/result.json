@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BCD6D0",
+ "target": "CodedInputStream::ExpectTag",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD580",
+  "0x0000000143BCD5B0",
+  "0x0000000143BCD6D0"
+ ],
+ "imports": {},
+ "source_sha256": "1356c18386f347b847f0a84f5c2d79fbcf315ea0a11557ef51a3c3e78b072cb7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:00:53",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:10:32"
+}

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BCDDE0",
+ "target": "CodedInputStream::ReadVarint32",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD580",
+  "0x0000000143BCDDE0"
+ ],
+ "imports": {},
+ "source_sha256": "7670c9e6c05a5463d6d4826acdddba688b775eb2a5bb7ab33c86ed13da937d87",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:00:48",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:10:32"
+}

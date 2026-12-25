@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145681960",
+ "target": "classic::protocol::external::v1::diablo_clone::DiabloCloneMessageTierRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145681960",
+  "0x0000000145682F10",
+  "0x0000000145683050"
+ ],
+ "imports": {},
+ "source_sha256": "b8e6b7d2a0200eb038f5990b4c9895425839f7a5d5a90e8104901c48d03dd733",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:16:12",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:10:32"
+}

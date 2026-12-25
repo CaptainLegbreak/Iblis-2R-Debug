@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145848280",
+ "target": "classic::protocol::local::v1::player::LobbyInfo::~LobbyInfo",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD530",
+  "0x0000000145276F80",
+  "0x0000000145276F90",
+  "0x0000000145690FC0",
+  "0x0000000145848280",
+  "0x000000014584B0E0",
+  "0x000000014584B160",
+  "0x000000014584BCB0",
+  "0x000000014584BCD0",
+  "0x000000014584BDE0",
+  "0x000000014584BF20",
+  "0x000000014584BF90",
+  "0x000000014584C0C0"
+ ],
+ "imports": {},
+ "source_sha256": "dc086ad37ddae2b7e682bd5b678e2631354e376f6d22f3cf7ea3b124104f53d6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:13:47",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:10:32"
+}

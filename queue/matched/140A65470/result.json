@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A65470",
+ "target": "PathStepVisual",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A65470"
+ ],
+ "imports": {},
+ "source_sha256": "9aef2dae21750b3d264eb8d8ee5558b01348869f4fae165192cf38dc621bc149",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 20:02:15",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:10:32"
+}

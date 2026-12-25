@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143BCDB00",
+ "target": "CodedInputStream::ReadTagWithCutoff",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140352CE0",
+  "0x0000000140472AD0",
+  "0x0000000140CBA790",
+  "0x0000000143BCB760",
+  "0x0000000143BCB7C0",
+  "0x0000000143BCCC10",
+  "0x0000000143BCCC80",
+  "0x0000000143BCD580",
+  "0x0000000143BCDB00"
+ ],
+ "imports": {},
+ "source_sha256": "06278cd452d01fc9b4f939a65f282c9f99ab51215309ab6db0f0ef0ce1053a5d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 20:00:50",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:10:32"
+}

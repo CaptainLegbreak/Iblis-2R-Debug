@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014065C7B0",
+ "target": "dSceneTransitionDraw",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014065C7B0"
+ ],
+ "imports": {},
+ "source_sha256": "e25a2572907e233bba1ed77cf0d29dbd0402d5247ca4fb621dec2a5a75baaa29",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 19:56:22",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:10:32"
+}

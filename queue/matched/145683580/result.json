@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145683580",
+ "target": "classic::protocol::external::v1::spam_filter::SpamFilterMessageRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145683580",
+  "0x0000000145683E40",
+  "0x0000000145683ED0"
+ ],
+ "imports": {},
+ "source_sha256": "849ee9a042fbb5ead30f2b0cdd191a3f9e6e3e9681b81ee2b2bed46681328b62",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:15:35",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:10:32"
+}

@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001456814B0",
+ "target": "classic::protocol::external::v1::diablo_clone::DiabloCloneMessageTier::SerializeWithCachedSizes",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033EFC0",
+  "0x0000000140362620",
+  "0x0000000143CB8F60",
+  "0x0000000143CB8FE0",
+  "0x00000001456814B0",
+  "0x0000000145682DE0",
+  "0x0000000145682E30",
+  "0x0000000145683030"
+ ],
+ "imports": {},
+ "source_sha256": "09ffbd01c07caf1f83965bcf268affce843358d230222a5c734bd4de5224f7d0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 19:16:16",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:10:32"
+}
