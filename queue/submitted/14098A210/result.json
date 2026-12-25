@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014098A210",
+ "target": "D2Value140ABEA40Strc",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014098A210"
+ ],
+ "imports": {},
+ "source_sha256": "f9fcba7fbb364ea025deb9a8ad00f3f350d6231fae1463140f1fef3d624d7afc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:24:10",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

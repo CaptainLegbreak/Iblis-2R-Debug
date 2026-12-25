@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E18B50",
+ "target": "ACT5Q6_Callback14_PlayerJoinedGame",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E18B50"
+ ],
+ "imports": {},
+ "source_sha256": "4eb73bea8a99d097efd4fadb6f09b7cb1f791a6b03e96884fdb79b050b35c2b5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:24:07",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

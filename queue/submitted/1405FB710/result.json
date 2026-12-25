@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405FB710",
+ "target": "TEXT_FreeTextLines",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405FB710"
+ ],
+ "imports": {},
+ "source_sha256": "2415c3accf73fa601802f49df0cb0d122f188d1b8e85ba3af7186af1d267d475",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:23:58",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

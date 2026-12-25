@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409F9FC0",
+ "target": "UNITS_IsAnimModeGetHit",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409F9FC0"
+ ],
+ "imports": {},
+ "source_sha256": "791ee55543cdd7f00ab2a547f833e88632e901d731a926bfa948aae59996b7d7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:24:07",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

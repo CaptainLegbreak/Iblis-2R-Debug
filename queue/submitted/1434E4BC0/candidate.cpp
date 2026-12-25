@@ -1,0 +1,17 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+struct IAllocator_415AEB00;
+struct Interface_1434E4BC0
+{
+    virtual void vf0();
+    virtual void vf1(void*, int);
+};
+
+IAllocator_415AEB00* FOG_GetAllocator();   // 0x00000001436E8960
+
+// 0x00000001434E4BC0
+void sub_00000001434E4BC0(void* pArg1, void* pArg2)
+{
+    void* pLocal1 = FOG_GetAllocator();
+    ((Interface_1434E4BC0*)pLocal1)->vf1((void*)((long long)pArg2 * 120), 16);
+}
