@@ -280,6 +280,7 @@ class Writer:
         if o == 'tr': return US[n.sz] if n.sz < 4 else 'int'
         if o == 'i2f' or o == 'f2f': return 'float' if n.sz == 4 else 'double'
         if o == 'post': return s.ty(n.a[0])
+        if o == 'brkval': return 'bool' if n.sz == 1 else s.ty(n.a[0])
         if n.d == 'num': return 'long long'
         if o == 'f2i': return SG[n.sz] if n.d != 'u' else 'unsigned long long'
         if o in ('+', '-', '*', '/', '%', '&', '|', '^', '<<', '>>', 'u/', 'u%', 'u>>', 'neg', 'not'):
@@ -740,6 +741,7 @@ class Writer:
         if o == 'c':
             if n.x == 'neg' and n.sz < 4 and not (want and isp(want)): t = '%d' % (n.d - (1 << 8*n.sz)); return '(%s)' % t if prec > 13 else t
             t = s.num(n, want); return '(%s)' % t if prec > 13 and (t[0] in '-(') else t
+        if o == 'brkval': s.incl.add('intrin.h'); return '(__debugbreak(), %s)' % ('false' if n.sz == 1 and not n.a[0].d else 'true' if n.sz == 1 and n.a[0].d == 1 else s.ex(n.a[0], None, 1))
         if o == 'post': return s.cast(s.ex(n.a[0], None, 15) + n.d * 2, 15, s.ty(n.a[0]), want, prec)
         if o == 'assign':
             x = s.stmt(N('=', 0, [n.a[0], n.a[1]])); x = '%s = %s' % (s.full(x[1]), x[2]) if isinstance(x, tuple) else x.rstrip(';'); return s.cast('(%s)' % x, 15, s.ty(n.a[0]), want, prec)

@@ -421,6 +421,10 @@ class Flow:
             q += 1
         s.index(); s.count()
     def ternaries(s):
+        for k in range(len(s.it) - 4, 0, -1):   # `f() ? (__debugbreak(), false) : false`
+            c, b, x, j, y = s.it[k-1:k+4]
+            if [z.k for z in (c, b, x, j, y)] == ['C', 'B', 'S', 'J', 'S'] and x.n.op == y.n.op == '=' and slot_of(x.n.a[0]) is not None and slot_of(x.n.a[0]) == slot_of(y.n.a[0]) and c.t == y.a and x.n.a[1].op == 'c' and x.a not in s.targeted():
+                x.n.a[1] = N('brkval', x.n.a[1].sz, [x.n.a[1]]); x.a = b.a; del s.it[k]
         go = True
         while go:
             go = False; s.index(); s.count()
@@ -605,13 +609,24 @@ class Flow:
                 g = q
                 fixed = lambda z: z.n is not None and all(w.op == 'c' for w in z.n.a)   # `do { do { ... } while (0); } while (0)`
                 while g > k and not (fixed(s.it[q]) and fixed(s.it[g-1])) and s.it[g-1].k == 'C' and s.it[g-1].t in (x.a, end) or g > k and not (fixed(s.it[q]) and fixed(s.it[g-1])) and s.it[g-1].k == 'C' and s.it[g-1].t in s.ix and g <= s.ix[s.it[g-1].t] <= q: g -= 1
-                c = s.reduce([(z.a, z.n, z.t) for z in s.it[g:q+1]], end)
+                w = g   # `while (a && (t = f(), t < b))`: a value put away inside the condition
+                while w > k and (s.it[w-1].k == 'S' and s.it[w-1].n.op == '=' and slot_of(s.it[w-1].n.a[0]) is not None or s.it[w-1].k == 'C' and s.it[w-1].t in (x.a, end)): w -= 1
+                while w < g and s.it[w].k == 'S': w += 1
+                L = []; pre = []
+                for z in s.it[w:q+1]:
+                    if z.k == 'S': pre.append(z); continue
+                    L.append((pre[0].a if pre else z.a, N('comma', 0, [y.n for y in pre] + [z.n]) if pre else z.n, z.t)); pre = []
+                c = s.reduce(L, end) if w < g and any(y.k == 'C' for y in s.it[w:g]) else None
+                if c is not None: g = w
+                else: c = s.reduce([(z.a, z.n, z.t) for z in s.it[g:q+1]], end)
                 if c is None: raise Bail('do-while condition')
                 body = s.parse(k, g, end, s.it[g].a, {**lim, x.a: q}); out.append(('do', body, c)); k = q + 1; continue
             if x.k == 'J' and x.t > x.a and k + 1 < hi and x.t in s.ix and k + 1 < s.ix[x.t] < hi:
                 inc = s.it[k+1].a; bq = [q for q in range(s.ix[x.t], hi) if s.it[q].k == 'J' and s.it[q].t == inc]
                 if bq and all(z.k == 'S' for z in s.it[k+1:s.ix[x.t]]):
                     q = bq[-1]; c = s.ix[x.t]; end = s.after(q); g = s.group(c, q) if s.it[c].k == 'C' else None
+                    if not g and s.it[c].k == 'S':   # `for (; t = f(), g(t); )`: what the condition works out first
+                        old = s.comma; s.comma = 2; g = s.group(c, q); s.comma = old
                     while g and g[2] != end:
                         g2 = s.group(c, g[0]); g = g2 if g2 and g2[0] < g[0] else None
                     incs = [z.n for z in s.it[k+1:c]]
@@ -643,7 +658,7 @@ class Flow:
                 if F > endA or F <= x.a:
                     out.append(('if', c, [('break',)] if F == brk else [('continue',)] if F == cont else [('goto', F)], None)); 
                     if out[-1][2][0][0] == 'goto': s.gotos.add(F)
-                    raise Bail('conditional jump out of its block')
+                    raise Bail('conditional jump out of its block', '%X -> %X' % (x.a + s.base, x.t + s.base))
                 f = hi if F == endA else s.pos(F); l = s.it[f-1] if f - 1 > m else None
                 if l is not None and l.k == 'R' and l.n is None and l.t is not None and f - 2 > m and s.it[f-2].k in 'RJ' and hi == len(s.it) and not any(y.t == l.a for y in s.it):   # return x; and the jump past the else
                     out.append(('if', neg(c), s.parse(m+1, f-1, brk, cont, lim), s.parse(f, hi, brk, cont, lim))); k = hi; continue
@@ -658,7 +673,7 @@ class Flow:
             raise Bail('item ' + x.k)
         return out
     def switch(s, k, hi, cont, lim):
-        x = s.it[k]; v = slot_of(x.n.a[0]); d = k + 1; M = {}; default = None; base = 0; bound = None; ok = False; tg = set(); n = 0; uns = False; order = []
+        x = s.it[k]; v = slot_of(x.n.a[0]); d = k + 1; M = {}; first = False; default = None; base = 0; bound = None; ok = False; tg = set(); n = 0; uns = False; order = []
         if d >= hi: return None
         def isv(n):
             while n.op in ('zx', 'sx'): n = n.a[0]
@@ -692,6 +707,7 @@ class Flow:
                 default = y.t if default is None else default; tg.add(y.t); d += 1; ok = True; break
             if y.k == 'J' and n: 
                 default = y.t if default is None else default; tg.add(y.t); d += 1; ok = True
+                if d < hi and s.it[d].k == 'J' and s.it[d].t == y.t and s.it[d].a not in s.targeted(): first = True; d += 1   # `case 0: break;` in front: not compared with, but its jump is there
                 if d < hi and s.it[d].k == 'C' and isv(s.it[d].n.a[0]) and s.it[d].a not in M.values(): continue
                 break
             return None
@@ -712,12 +728,14 @@ class Flow:
             while q < hi and s.it[q].k not in 'RJ': q += 1
             while q + 1 < hi and s.it[q+1].k in 'RJ' and s.it[q+1].n is None and s.it[q+1].a not in tg_: q += 1
             if q < hi: L = s.after(q)
+        if first: L = default   # its break goes where no case leads
         if L > endA: raise Bail('switch end')
         e = hi if L == endA else s.pos(L); cases = []; T = [t for t in T if t != L]
         for q, t in enumerate(T):
             a = s.pos(t); b = s.pos(T[q+1]) if q + 1 < len(T) else e
             labs = sorted(c for c in M if M[c] == t); cases.append((labs, t == default, s.parse(a, b, L, cont, lim)))
         extra = sorted(c for c in M if M[c] == L)
+        if first: cases.insert(0, ([next(z for z in range(1 << 16) if z not in M)], False, [('break',)]))
         return ('switch', x.n.a[1], cases, v, extra, x.n.a[0].sz, uns), e
     def run(s):
         if len(s.it) > 2 and s.it[-1].k == 'R' and s.it[-1].t is None and s.it[-1].n is not None and s.it[-1].n.op == 'c' and s.it[-1].n.d == 0 and s.it[-2].k == 'S' and s.it[-2].n.op == 'do' and s.it[-2].n.a[0].op == 'call' and s.it[-2].n.a[0].a[0].op == 'fn' and s.it[-2].n.a[0].a[0].d in s.rd.P.wassert and any(x.k == 'R' and x.t is not None for x in s.it):

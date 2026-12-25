@@ -396,7 +396,7 @@ class Reader:
         if m in s.HELD and k and o[-1].type == X.X86_OP_REG and not (m == 'cmp' and o[0].type == X.X86_OP_MEM) and I[k-1].mnemonic in ('mov', 'movss', 'movsd'):
             # a slot taken into a register where the instruction could read it itself: the compiler's own slot
             p = I[k-1].operands
-            if p[1].type == X.X86_OP_MEM and I[k-1].reg_name(p[1].mem.base) == 'rsp' and not p[1].mem.index and p[0].type == X.X86_OP_REG and p[0].reg in [q.reg for q in o if q.type == X.X86_OP_REG] and p[1].mem.disp < s.fr: s.held.add(p[1].mem.disp)
+            if p[1].type == X.X86_OP_MEM and I[k-1].reg_name(p[1].mem.base) == 'rsp' and not p[1].mem.index and p[0].type == X.X86_OP_REG and p[0].reg in ([q.reg for q in o if q.type == X.X86_OP_REG] if not (m in ('add', 'sub') and p[0].reg == o[0].reg and o[0].reg != o[-1].reg and i.reg_name(o[0].reg) == 'ecx') else ()) and p[1].mem.disp < s.fr: s.held.add(p[1].mem.disp)
         if m == 'mov' and k and I[k-1].mnemonic == 'mov' and o[0].type == o[1].type == I[k-1].operands[0].type == X.X86_OP_REG and o[0].size == 8 and i.reg_name(o[0].reg) in ('rdx', 'r8', 'r9') and i.reg_name(o[1].reg) == 'rcx' and I[k-1].operands[0].reg == o[1].reg:
             p = I[k-1].operands   # an argument that was worked out before a call for another one
             if p[1].type == X.X86_OP_MEM and I[k-1].reg_name(p[1].mem.base) == 'rsp' and not p[1].mem.index and p[1].mem.disp < s.fr: s.held.add(p[1].mem.disp)
@@ -563,7 +563,9 @@ class Reader:
             return put(n)
         if m in ('xorps', 'xorpd') and o[1].type == X.X86_OP_REG and o[0].reg == o[1].reg: return put(N('fc', 4 if m == 'xorps' else 8, d=0.0))
         if m in ('addss','subss','mulss','divss','addsd','subsd','mulsd','divsd'):
-            x = s.val(i, o[0]); return put(N({'add':'+','sub':'-','mul':'*','div':'/'}[m[:3]], z, [x, src(1, z)], 'f'))
+            x = s.val(i, o[0])
+            if x.op == 'call' and x.x == 'f': x.x = x.sz = z; x.d = 'f'
+            return put(N({'add':'+','sub':'-','mul':'*','div':'/'}[m[:3]], z, [x, src(1, z)], 'f'))
         if m in ('cvtsi2ss', 'cvtsi2sd'): return put(N('i2f', z, [s.val(i, o[1])]))
         if m in ('cvttss2si', 'cvttsd2si'): d = i.reg_name(o[0].reg); s.setreg(d, N('f2i', o[0].size, [src(1, 4 if 'ss2' in m else 8)])); s.fresh[REG[d][0]] = len(s.items); return k + 1
         if m == 'cvtss2sd': return put(N('f2f', 8, [src(1, 4)]))
