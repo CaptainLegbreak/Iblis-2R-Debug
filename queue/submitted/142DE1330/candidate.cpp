@@ -11,7 +11,10 @@ inline void FreeMemory_1408C2D70(void* pMemory)
 }
 
 // Frees an owned block and clears the pointer to it.
-void FreeAndClear_1408C2D70(void*& pData);   // 0x0000000142DDE300
+void FreeAndClearA_1408C2D70(void*& pData);   // 0x0000000142DDE360
+void FreeAndClearB_1408C2D70(void*& pData);   // 0x0000000142DDE260
+void FreeAndClearC_1408C2D70(void*& pData);   // 0x0000000141BCD7E0
+void FreeAndClearD_1408C2D70(void*& pData);   // 0x0000000142DDE300
 
 struct Object_1408C2D70
 {
@@ -38,9 +41,9 @@ void sub_0000000142DE1330(Object_1408C2D70* pObject)
 {
     pObject->pVtbl = g_0000000147A85718;
     sub_0000000142DF3770(pObject);
-    FreeAndClear_1408C2D70(pObject->pFourth);
-    FreeAndClear_1408C2D70(pObject->pThird);
-    FreeAndClear_1408C2D70(pObject->pSecond);
+    FreeAndClearA_1408C2D70(pObject->pFourth);
+    FreeAndClearB_1408C2D70(pObject->pThird);
+    FreeAndClearC_1408C2D70(pObject->pSecond);
     sub_0000000142DDE340(reinterpret_cast<Array_1408CE0D0*>(pObject->aArray));
-    FreeAndClear_1408C2D70(pObject->pFirst);
+    FreeAndClearD_1408C2D70(pObject->pFirst);
 }

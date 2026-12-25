@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142DE1330",
+ "target": "sub_0000000142DE1330",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142DE1330"
+ ],
+ "imports": {},
+ "source_sha256": "2fe2cc660f4cbddfb3ea1d0487a9d40f4ee00e691cd247de36103cf4872e3887",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 18:05:32",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "sub_0000000142DE1330+0x2f: FreeAndClear_1408C2D70 is marked 0x142dde300 but the original uses 0x142dde360",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1408C2D70: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: sub_0000000142DE1330+0x2f: FreeAndClear_1408C2D70 is marked 0x142dde300 but the original uses 0x142dde360"
+  }
+ ]
+}
