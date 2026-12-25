@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-25 10:37:48Z",
+  "reason": "contrib/translate: written: DIFF data __real@3f800000 would sit at 0x153d96001, outside the image: the origin"
+ }
+]
