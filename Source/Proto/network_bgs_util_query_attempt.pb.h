@@ -146,7 +146,7 @@ class BGSUtilQueryAttempt : public ::google::protobuf::Message {
   inline void clear_error();
   static const int kErrorFieldNumber = 4;
   inline ::Blizzard::Telemetry::Fenway::Client::BGSUtilError error() const;
-  inline void set_error(::Blizzard::Telemetry::Fenway::Client::BGSUtilError value);
+  void set_error(::Blizzard::Telemetry::Fenway::Client::BGSUtilError value);
 
   // optional uint64 bgs_error = 5;
   inline bool has_bgs_error() const;
@@ -300,6 +300,7 @@ inline ::Blizzard::Telemetry::Fenway::Client::BGSUtilError BGSUtilQueryAttempt::
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.BGSUtilQueryAttempt.error)
   return static_cast< ::Blizzard::Telemetry::Fenway::Client::BGSUtilError >(error_);
 }
+#ifndef IBLIS_KEPT_BGSUtilQueryAttempt_set_error
 inline void BGSUtilQueryAttempt::set_error(::Blizzard::Telemetry::Fenway::Client::BGSUtilError value) {
 #line 307 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\protobuf\\D2Proto\\network_bgs_util_query_attempt.pb.h"
   assert(::Blizzard::Telemetry::Fenway::Client::BGSUtilError_IsValid(value));
@@ -307,6 +308,7 @@ inline void BGSUtilQueryAttempt::set_error(::Blizzard::Telemetry::Fenway::Client
   error_ = value;
   // @@protoc_insertion_point(field_set:Blizzard.Telemetry.Fenway.Client.BGSUtilQueryAttempt.error)
 }
+#endif
 
 // optional uint64 bgs_error = 5;
 inline bool BGSUtilQueryAttempt::has_bgs_error() const {
