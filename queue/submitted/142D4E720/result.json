@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142D4E720",
+ "target": "Vector_140BFC7A0::Add",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140335550",
+  "0x0000000142D4E720"
+ ],
+ "imports": {},
+ "source_sha256": "468789e0f7ca7db8ac57ca98d139b6e88f0a0252dbccd52f424790a03e6bc26c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 16:58:48",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Item_140BFC7A0::Item_140BFC7A0: ours is 53 bytes, the original is 184",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x140BFC7A0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Item_140BFC7A0::Item_140BFC7A0: ours is 53 bytes, the original is 184"
+  }
+ ]
+}

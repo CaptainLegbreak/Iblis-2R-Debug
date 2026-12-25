@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144BA5B70",
+ "target": "bgs::protocol::BGSMessageOptions::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144BA5B70"
+ ],
+ "imports": {},
+ "source_sha256": "f4f02bfcc188424dac635a001057ff5255d2a5001e08d1a20c0142be4c9c1c4a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 16:58:38",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::BGSMessageOptions::Clear+0x69: google::protobuf::UnknownFieldSet::Clear is marked 0x144ba5b70 but the original uses 0x143bcd5e0",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141123E20: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::BGSMessageOptions::Clear+0x69: google::protobuf::UnknownFieldSet::Clear is marked 0x144ba5b70 but the original uses 0x143bcd5e0"
+  }
+ ]
+}
