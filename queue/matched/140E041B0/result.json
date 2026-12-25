@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E041B0",
+ "target": "MONSTER_GetPlayerCountBonus",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E041B0",
+  "0x0000000140E064F0",
+  "0x0000000140E065F0"
+ ],
+ "imports": {},
+ "source_sha256": "e9818b951b6d55d62c592e1e97154e5982ef1a2fa0d713828a552dfba8114ac1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:45:50",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:47:20"
+}

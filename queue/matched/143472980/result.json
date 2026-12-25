@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143472980",
+ "target": "sub_0000000143472980",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143472980"
+ ],
+ "imports": {},
+ "source_sha256": "0e54c2c5f49f993198918109901877dd855f40789edef7b8b0a73a8f52033583",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 04:45:51",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 12:21:16",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\143472980\\candidate.cpp(47): error C2664: 'void *sub_00000001434742F0(void **,void *)': cannot convert argument 1 from 'void *' to 'void **'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 12:47:20"
+}
