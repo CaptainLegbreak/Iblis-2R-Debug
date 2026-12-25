@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140692970",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 17:24:01Z",
+ "batch": "2d-cx7a-20261225092401",
+ "size": 1670,
+ "name": "MONUNIQUE_SetMonsterHoverName",
+ "file": "Source/D2Client/Unit/MonUnique.cpp",
+ "via": "va"
+}
