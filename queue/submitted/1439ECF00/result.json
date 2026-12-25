@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001439ECF00",
+ "target": "LZ4_compress_generic",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x00000001439ECF00"
+ ],
+ "imports": {},
+ "source_sha256": "3261744877849f3f10cd0d13b8fca7199cc9bf821e3aeb29883f924c57390720",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:03:24",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
