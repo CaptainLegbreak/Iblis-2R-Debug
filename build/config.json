@@ -94,7 +94,9 @@
   "_CrtDbgReport": "0x0000000143A6E8E0",
   "__report_rangecheckfailure": "0x0000000143A41F50",
   "_purecall": "0x0000000143A45E70",
-  "strlen": "0x0000000143A6B550"
+  "strlen": "0x0000000143A6B550",
+  "??_7type_info@@6B@": "0x00000001483CE6D8",
+  "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@AEBV01@@Z": "0x00000001408859B0"
  },
  "verifiers": [
   "legbreak",

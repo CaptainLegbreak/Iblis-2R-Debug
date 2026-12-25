@@ -115,6 +115,8 @@ class Image:
             self._imports = {}
             rva, size = self.dirs[1]
             o = 0
+            oj = os.path.join(ROOT, 'build', 'import_ordinals.json')
+            by_number = json.load(open(oj))['names'] if os.path.exists(oj) else {}   # from the SDK's import libraries
             ij = os.path.join(ROOT, 'build', 'imports.json')
             if os.path.exists(ij):
                 # this image's own import directory is not the game's (build/imports.json says why): its slots and
@@ -135,7 +137,7 @@ class Image:
                     if not e:
                         break
                     nm = ('#%d' % (e & 0xFFFF)) if e >> 63 else self.cstr((e & 0x7FFFFFFF) + 2)
-                    self._imports[iat + 8 * i] = dll + '!' + nm
+                    self._imports[iat + 8 * i] = dll + '!' + by_number.get(dll + '!' + nm, nm)
                     i += 1
                 o += 20
         return self._imports
