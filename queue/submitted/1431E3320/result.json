@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001431E3320",
+ "target": "GetCmdList",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001431E3320"
+ ],
+ "imports": {},
+ "source_sha256": "75c0009b0048e0541e58364f78071d79eaccbb3926ace755edc40ba1add13fab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 21:36:07",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
