@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F35DB0",
+ "target": "ACT3Q1_StatusFilterCallback",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F35DB0"
+ ],
+ "imports": {},
+ "source_sha256": "c1db9632bd892c59fbff2466a913789cf82f3be0ceaefb373d0085d17b7f6f0f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 02:36:08",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
