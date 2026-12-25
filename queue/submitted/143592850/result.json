@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143592850",
+ "target": "AsyncSpanStream::StartDownload",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140335550",
+  "0x0000000143591870",
+  "0x0000000143592850",
+  "0x0000000143593D00",
+  "0x00000001435942D0",
+  "0x0000000143594310",
+  "0x0000000143594450"
+ ],
+ "imports": {},
+ "source_sha256": "b5d07865401eb33ea66788de9b40d8cfee717bbe6fbdaf991e0222ae4058437a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 17:52:37",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:22:36Z",
+   "compiles": 2,
+   "distance": 1,
+   "last_problem": "",
+   "best": true,
+   "reason": "written from the Debug code; every instruction is equal. What is left: an address marker, an assert's #line, or a helper's own body (run match.py)."
+  }
+ ]
+}

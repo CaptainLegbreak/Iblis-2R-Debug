@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014197C830",
+ "target": "sub_000000014197C830",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014197C830"
+ ],
+ "imports": {},
+ "source_sha256": "74cfd2d994b92b174b1d5217d1e271adc5b4adac24c885e3f10b82565dda6fd0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 17:52:48",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "data $SG2783: 8 byte(s) differ, first at +0x18: ours 00 00 00 00 00 00 00 00 / original 44 3a 5c 6a 65 6e 6b 69",
+   "best": true,
+   "reason": "carried over from Iblis-Resurrected 0x1409EFD20: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: data $SG2783: 8 byte(s) differ, first at +0x18: ours 00 00 00 00 00 00 00 00 / original 44 3a 5c 6a 65 6e 6b 69"
+  }
+ ]
+}

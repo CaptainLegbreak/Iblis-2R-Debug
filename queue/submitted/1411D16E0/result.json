@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411D16E0",
+ "target": "std::_Insertion_sort_unchecked",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014119D700",
+  "0x000000014119FC80",
+  "0x00000001411C2440",
+  "0x00000001411D16E0",
+  "0x00000001411D2CD0",
+  "0x0000000141244610",
+  "0x0000000141265FF0",
+  "0x0000000141386070",
+  "0x00000001413875F0",
+  "0x0000000141387E70",
+  "0x00000001413B6290"
+ ],
+ "imports": {},
+ "source_sha256": "f2e86011fc7f35aad62c86430c26b0c1b71950a69307cfedab6f0a312500f54e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:52:23",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Less_1405277A0::operator(): ours is 110 bytes, the original is 143",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14056F3A0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Less_1405277A0::operator(): ours is 110 bytes, the original is 143"
+  }
+ ]
+}
