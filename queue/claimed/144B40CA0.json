@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000144B40CA0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 17:09:56Z",
+ "batch": "2d-cx7a-20261225090956",
+ "size": 735,
+ "name": "sub_0000000144B40CA0",
+ "file": "Source/Packages/bgs-sdk/src/low/network/network_connection.cpp",
+ "via": "va"
+}

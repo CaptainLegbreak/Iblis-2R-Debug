@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F3B2B0",
+ "target": "ACT3Q4_Callback13_PlayerStartedGame",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F3B2B0"
+ ],
+ "imports": {},
+ "source_sha256": "bd7c6023c07574e7a476a9e89f351fc5c61a6b5161fb8c288119b22d2397f289",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:52:52",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 17:07:41"
+}

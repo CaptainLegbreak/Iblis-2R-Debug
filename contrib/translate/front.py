@@ -9,9 +9,9 @@ SSE = {'addps': '_mm_add_ps', 'subps': '_mm_sub_ps', 'mulps': '_mm_mul_ps', 'div
 
 class N:
     """expression node: op, size in bytes, children, data"""
-    __slots__ = ('op', 'sz', 'a', 'd', 'x', 'u', 'q', 'f')
+    __slots__ = ('op', 'sz', 'a', 'd', 'x', 'u', 'q', 'f', 'v')
     seq = 0
-    def __init__(s, op, sz, a=(), d=None): N.seq += 1; s.q = N.seq; s.op, s.sz, s.a, s.d, s.x, s.u, s.f = op, sz, list(a), d, None, False, False
+    def __init__(s, op, sz, a=(), d=None): N.seq += 1; s.q = N.seq; s.op, s.sz, s.a, s.d, s.x, s.u, s.f, s.v = op, sz, list(a), d, None, False, False, False
     def __repr__(s): return '%s%s%s%s' % (s.op, s.sz, '' if s.d is None else '<%s>' % (s.d,), '(%s)' % ', '.join(map(repr, s.a)) if s.a else '')
 
 REG = {}
@@ -56,6 +56,15 @@ class Item:
     __slots__ = ('k', 'a', 'e', 'n', 't', 'd')
     def __init__(s, k, a, e, n=None, t=None, d=None): s.k, s.a, s.e, s.n, s.t, s.d = k, a, e, n, t, d
     def __repr__(s): return '%X-%X %s %r%s' % (s.a, s.e, s.k, s.n, ' ->%X' % s.t if s.t else '')
+
+def volatile(I, k, i, x):
+    """a volatile variable (owner, 2026-12-25: only where the code shows it): a bool in memory widened twice, a number in memory tested in a register"""
+    def mem(j): return I[j].operands[1].type == X.X86_OP_MEM and I[j].operands[0].type == X.X86_OP_REG and I[j].reg_name(I[j].operands[1].mem.base) != 'rsp'
+    if x.sz != 4 or k < 1 or k + 1 >= len(I) or I[k+1].mnemonic not in ('je', 'jne'): return
+    if x.op == 'ld' and I[k-1].mnemonic == 'mov' and mem(k-1): x.v = True
+    if k > 1 and I[k-1].mnemonic == 'movzx' and I[k-2].mnemonic == 'movzx' and I[k-1].op_str == 'eax, al' and mem(k-2) and I[k-2].operands[1].size == 1:
+        while x.op in ('zx', 'tr') and x.a: x = x.a[0]
+        if x.op == 'ld' and x.sz == 1: x.v = True
 
 def named(order):
     """a variadic function stores its named parameters last first, like any other, and the rest first to last: how many are named"""
@@ -377,7 +386,8 @@ class Reader:
         if m in ('cmp', 'test'):
             x, y = s.val(i, o[0]), s.val(i, o[1])
             if m == 'test':
-                if repr(x) == repr(y): y = const(0, x.sz)
+                if repr(x) == repr(y):
+                    volatile(I, k, i, x); y = const(0, x.sz)
                 else: x = N('&', x.sz, [x, y]); y = const(0, x.sz)
             elif y.op == 'c' and y.sz != x.sz: y = const(sval(y), x.sz)
             if m == 'cmp' and o[0].type == X.X86_OP_MEM and o[1].type == X.X86_OP_REG: x.f = True   # the left side stays in memory: written in this order

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140DA12B0",
+ "target": "QUESTS_SetObjectSelection",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DA12B0",
+  "0x0000000140DA58F0"
+ ],
+ "imports": {},
+ "source_sha256": "57014a821fd5b01de42a2384552cdb93859c03598d293bc84c31d3953af0bd7a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:53:27",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 17:07:41"
+}

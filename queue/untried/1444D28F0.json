@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-25 17:02:31Z",
+  "reason": "contrib/translate: written: DIFF the bytes are equal, but __real@3fb999999999999a would start at 0x14622a108"
+ }
+]

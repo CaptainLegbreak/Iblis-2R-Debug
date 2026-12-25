@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A485B0",
+ "target": "ITEMS_GetRunesTxtRecordFromItem",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A485B0",
+  "0x0000000140A60C90"
+ ],
+ "imports": {},
+ "source_sha256": "5a081c5ab7e3eca53565d07939cc89d683d12f03766146969407d7293cbfd6d5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 08:59:58",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 17:07:41"
+}

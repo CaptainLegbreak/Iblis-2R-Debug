@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D9E110",
+ "target": "QUESTS_PlayerJoinedGame",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D9E110",
+  "0x0000000140DA5570",
+  "0x0000000140DA55F0"
+ ],
+ "imports": {},
+ "source_sha256": "1544157031403729581b11b64d47f92934b6f73f79a9bbff5050b34d8099c702",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 17:05:28",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 17:07:41"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001454C6330",
+ "target": "Proxy_1454C6330::Proxy_1454C6330",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001454C6330"
+ ],
+ "imports": {},
+ "source_sha256": "df517b75b1621435df7d8abf9fa04387be28d60b67f1962995d368e3b3fe10f5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:53:10",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 17:07:41"
+}

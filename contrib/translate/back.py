@@ -616,6 +616,7 @@ class Writer:
             return t if f >= 0 or prec < 13 else '(%s)' % t
         if o == 'ld' and want in ('float', 'double') and tsize(want) == n.sz and s.lval(n)[1] in ('float', 'double'): return s.par(s.lval(n)[0], 13 if s.lval(n)[0][0] == '*' else 15, prec)
         if o == 'ld' and want in ('float', 'double') and tsize(want) == n.sz and s.load(n)[1] not in ('float', 'double'): return s.par('*(%s*)&%s' % (want, s.lval(n)[0]), 13, prec)
+        if o == 'ld' and n.v: return s.par('*(volatile %s*)&%s' % ('bool' if n.sz == 1 else 'int', s.lval(n)[0]), 13, prec)
         if o == 'ld' and want == 'bool' and n.sz == 1 and s.passno == 3 and s.lval(n)[1] in ('unsigned char', 'char'): x = s.lval(n)[0]; return s.par('*(bool*)&%s' % s.par(x, 13 if x[0] == '*' else 15, 13), 13, prec)
         if o == 'ld': x, t, e = s.lval(n); s.wanted(n, want, e); x, t, e = s.load(n); return s.cast(x, 13 if x[0] == '*' else 15, t, want, prec)
         if o == 'ao':

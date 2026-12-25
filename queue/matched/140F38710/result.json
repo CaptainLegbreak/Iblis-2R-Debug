@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F38710",
+ "target": "ACT3Q3_Callback11_ScrollMessage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F38710"
+ ],
+ "imports": {},
+ "source_sha256": "6fc4fcac2e3c7e8addc41feb1e9824649adde08261c0c5d0aeb7d7cb1b89377e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 17:05:16",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 17:07:41"
+}
