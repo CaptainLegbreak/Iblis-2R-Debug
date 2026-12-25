@@ -21,13 +21,13 @@ int UnitIsInTown(void*);   // 0x0000000140391EC0
 int sub_00000001407034E0(void*, int, int, int, unsigned char);   // 0x00000001407034E0
 int sub_000000014070A1E0(unsigned char, int, void*, void*, int, int);   // 0x000000014070A1E0
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UNITS_SetFlag(UNIT*, int, int);   // 0x00000001409F3AA0
 
 // 0x0000000140707320
 int sub_0000000140707320(UNIT* pArg1, int nArg2, int nArg3)
 {
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (!pLocal2)
         return 0;

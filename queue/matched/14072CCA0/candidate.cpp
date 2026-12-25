@@ -28,9 +28,9 @@ void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int sub_000000014089F2E0(UNIT*, int);   // 0x000000014089F2E0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 void sub_0000000140AF1D20(void*, int);   // 0x0000000140AF1D20
 void sub_0000000140AF23A0(void*, int);   // 0x0000000140AF23A0
@@ -38,7 +38,7 @@ void sub_0000000140AF23A0(void*, int);   // 0x0000000140AF23A0
 // 0x000000014072CCA0
 int sub_000000014072CCA0(UNIT* pArg1, int nArg2, int nArg3)
 {
-    unsigned char ver = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char ver = UnitGetGameVersion((UNIT const*)pArg1);
     D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ver, nArg2);
     if (!pLocal1)
         return 0;
@@ -65,6 +65,6 @@ int sub_000000014072CCA0(UNIT* pArg1, int nArg2, int nArg3)
     if (!pLocal4)
         return 0;
     sub_0000000140AF1D20(pLocal4, UnitGetType(pLocal2));
-    sub_0000000140AF23A0(pLocal4, UNITS_GetUnitId(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsPal.cpp", 176));
+    sub_0000000140AF23A0(pLocal4, UnitGetIdEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsPal.cpp", 176));
     return 1;
 }

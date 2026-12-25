@@ -14,13 +14,6 @@ struct sub_000000014035B680_Value
     sub_000000014035B680_Value();
     char _unk0x00[0x88];
 };
-struct Object_140356B90
-{
-    Object_140356B90() = default;
-    Object_140356B90(sub_000000014035B680_Value, sub_000000014035B680_Value);   // 0x0000000140355A80
-    // iblis: differs a constructor here: braces, its arguments are evaluated from the left
-    void* _unk0x00[36];
-};
 struct Object_143FE0C10_3
 {
     char _unk0x00[0x58];
@@ -61,6 +54,15 @@ struct Object_143FE0C10
     char _unk0x16C[0x4];
     Object_1408AF210* p170;                 // 0x170
     Object_1408AF210* p178;                 // 0x178
+};
+struct Object_140356B90
+{
+    void* _unk0x00[36];
+};
+struct sub_0000000140355A80_Arg : Object_140356B90
+{
+    sub_0000000140355A80_Arg(sub_000000014035B680_Value, sub_000000014035B680_Value);   // 0x0000000140355A80
+    // iblis: differs a constructor here: braces, its arguments are evaluated from the left
 };
 
 void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
@@ -106,7 +108,7 @@ void sub_0000000143FE0C10(Object_143FE0C10* pArg1)
     void* pLocal5;
     if (sub_0000000143C5CD10(&pLocal5))
     {
-        Object_140356B90 tLocal6{sub_000000014035B680((void*)"ContextMenuActions", (void*)18), sub_000000014035B680((void*)"ShowInLadder", (void*)12)};
+        sub_0000000140355A80_Arg tLocal6{sub_000000014035B680((void*)"ContextMenuActions", (void*)18), sub_000000014035B680((void*)"ShowInLadder", (void*)12)};
         sub_00000001403FA370(&tLocal6, &pLocal5);
         Object_1408AF210* pLocal7 = pArg1->p178;
         void* pLocal8 = sub_00000001406A3090(&tLocal6);

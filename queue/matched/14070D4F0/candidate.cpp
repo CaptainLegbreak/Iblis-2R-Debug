@@ -15,13 +15,13 @@ void sub_000000014072C430(void*, int, int);   // 0x000000014072C430
 void sub_000000014072E900(void*, int, int);   // 0x000000014072E900
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 
 // 0x000000014070D4F0
 void sub_000000014070D4F0(UNIT* pArg1, int nArg2)
 {
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2SkillStrc* pLocal2 = UNITS_GetUsedSkill(pArg1);
     if (pLocal2 && sub_000000014070D630(pArg1))
     {

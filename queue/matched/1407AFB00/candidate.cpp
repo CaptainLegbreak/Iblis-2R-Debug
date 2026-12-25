@@ -11,21 +11,21 @@ int sub_0000000140367E00();   // 0x0000000140367E00
 void sub_000000014036B9E0();   // 0x000000014036B9E0
 int sub_0000000140381860(int*);   // 0x0000000140381860
 void* sub_00000001403837F0(void*, void*);   // 0x00000001403837F0
-UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
+UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void sub_0000000140488F20(int, void*);   // 0x0000000140488F20
 void sub_000000014049B7B0(int, void*, int, int);   // 0x000000014049B7B0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140AE5EE0(ROOM*, int, int);   // 0x0000000140AE5EE0
 
 // 0x00000001407AFB00
 void sub_00000001407AFB00(void* pArg1)
 {
-    player = sub_000000014039CEC0(sub_0000000140367E00());
+    player = UnitGetControl(sub_0000000140367E00());
     item = (UNIT*)sub_0000000140AE5EE0(UnitGetRoom(player), 4, 306);
 #line 54 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
     D2_ASSERT(item);
-    g_0000000149E8DDF8 = UNITS_GetUnitId(item, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp", 55);
+    g_0000000149E8DDF8 = UnitGetIdEx(item, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp", 55);
     sub_0000000140488F20(0, item);
     int nLocal1 = g_0000000149E8DDF8;
     UNIT* pLocal2 = player;

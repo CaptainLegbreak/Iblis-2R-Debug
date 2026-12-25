@@ -18,7 +18,7 @@ UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
 int sub_000000014039F820(void*, void*, int);   // 0x000000014039F820
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int sub_00000001409EA270(int, int, int, int);   // 0x00000001409EA270
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
@@ -26,7 +26,7 @@ int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 
 // 0x00000001407188C0
 int sub_00000001407188C0(UNIT* pArg1, int nArg2, int nArg3)
 {
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (!pLocal2)
         return 0;

@@ -15,9 +15,9 @@ struct Object_14071F930
 };
 
 void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(void*, void*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(void*, void*, int);   // 0x00000001409F3E10
 // iblis: differs the function keeps 3 parameters
 void sub_00000001409F5610(void*, int);   // 0x00000001409F5610
 void UNITS_SetFrameCount(UNIT*, int);   // 0x00000001409F5E80
@@ -28,8 +28,8 @@ void sub_000000014071F930(Object_14071F930_1* pArg1, UNIT* pArg2)
 {
     if (UnitGetType(pArg2) == 1)
     {
-        unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg2);
-        Object_14071F930* pLocal2 = (Object_14071F930*)sub_00000001403A83B0(nLocal1, UNITS_GetUnitClassId(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsMon.cpp", 950));
+        unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg2);
+        Object_14071F930* pLocal2 = (Object_14071F930*)sub_00000001403A83B0(nLocal1, UnitGetClassEx(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsMon.cpp", 950));
         if (pLocal2)
         {
             if (pArg1->c31 == 14)

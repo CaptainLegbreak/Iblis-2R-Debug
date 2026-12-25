@@ -11,13 +11,6 @@ struct sub_000000014035B680_Value
     sub_000000014035B680_Value();
     char _unk0x00[0x88];
 };
-struct Object_140356B90
-{
-    Object_140356B90() = default;
-    Object_140356B90(sub_000000014035B680_Value, sub_000000014035B680_Value);   // 0x0000000140355A80
-    // iblis: differs a constructor here: braces, its arguments are evaluated from the left
-    void* _unk0x00[36];
-};
 struct Object_143EDD4A0_3
 {
     void* _unk0x00[2];
@@ -34,6 +27,15 @@ struct Object_143EDD4A0
 {
     char _unk0x00[0x198];
     unsigned char n198;                     // 0x198
+};
+struct Object_140356B90
+{
+    void* _unk0x00[36];
+};
+struct sub_0000000140355A80_Arg : Object_140356B90
+{
+    sub_0000000140355A80_Arg(sub_000000014035B680_Value, sub_000000014035B680_Value);   // 0x0000000140355A80
+    // iblis: differs a constructor here: braces, its arguments are evaluated from the left
 };
 
 void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
@@ -52,9 +54,9 @@ void sub_0000000143EDD4A0(Object_143EDD4A0* pArg1, void* pArg2)
 {
     if (pArg1->n198)
     {
-        Object_140356B90 tLocal1{sub_000000014035B680((void*)"OptionsPanelMessage", (void*)19), sub_000000014035B680((void*)"CancelChanges", (void*)13)};
+        sub_0000000140355A80_Arg tLocal1{sub_000000014035B680((void*)"OptionsPanelMessage", (void*)19), sub_000000014035B680((void*)"CancelChanges", (void*)13)};
         sub_0000000140390D80(&tLocal1, pArg2);
-        Object_140356B90 tLocal2{sub_000000014035B680((void*)"OptionsPanelMessage", (void*)19), sub_000000014035B680((void*)"AcceptChanges", (void*)13)};
+        sub_0000000140355A80_Arg tLocal2{sub_000000014035B680((void*)"OptionsPanelMessage", (void*)19), sub_000000014035B680((void*)"AcceptChanges", (void*)13)};
         sub_0000000140390D80(&tLocal2, pArg2);
         void* pLocal3 = sub_00000001406A3090(&tLocal1);
         void* pLocal4 = sub_00000001406A3090(&tLocal2);

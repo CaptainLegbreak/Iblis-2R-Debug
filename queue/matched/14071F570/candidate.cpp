@@ -22,8 +22,8 @@ struct Record_1400C5F30
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void sub_00000001409E9710(void*, unsigned char);   // 0x00000001409E9710
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void sub_00000001409F9A70(UNIT*, int);   // 0x00000001409F9A70
 int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
@@ -33,11 +33,11 @@ void sub_0000000140AF0560(UNIT*, int);   // 0x0000000140AF0560
 // 0x000000014071F570
 int sub_000000014071F570(UNIT* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg3);
     if (!pLocal2)
         return 0;
-    Record_1400C5F30* pLocal3 = sub_00000001403A81B0(nLocal1, UNITS_GetUnitClassId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsMon.cpp", 644));
+    Record_1400C5F30* pLocal3 = sub_00000001403A81B0(nLocal1, UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsMon.cpp", 644));
     if (!pLocal3)
         return 0;
     int nRange = sub_0000000140AE7590(nLocal1, (Object_1401B5340*)pArg1, pLocal2->an190[0], nArg3, nArg4);

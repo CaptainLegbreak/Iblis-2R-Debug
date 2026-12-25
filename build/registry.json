@@ -40845,7 +40845,7 @@
 "text": "void* sub_0000000140355A50(int* pArg1, void* pArg2);"
 },
 "0x0000000140355A80": {
-"name": "UISystem",
+"name": "sub_0000000140355A80",
 "proto": "void*(void*,sub_000000014035B680_Arg,sub_000000014035B680_Arg)",
 "source": "declarations in 147 unit(s)",
 "text": "void* sub_0000000140355A80(void*, sub_000000014035B680_Arg, sub_000000014035B680_Arg);"

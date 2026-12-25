@@ -26,7 +26,7 @@ bool sub_000000014067AF70(void*);   // 0x000000014067AF70
 void* sub_000000014067B010(void*);   // 0x000000014067B010
 int sub_0000000140680A10(Object_140680A10*);   // 0x0000000140680A10
 bool sub_000000014068AC30(void*);   // 0x000000014068AC30
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void* sub_000000014107FCD0();   // 0x000000014107FCD0
 void* sub_000000014113DD30(void*, void*, void*, unsigned char, unsigned char);   // 0x000000014113DD30
 void sub_0000000142B06BF0(int);   // 0x0000000142B06BF0
@@ -59,7 +59,7 @@ void sub_000000014065E460()
             }
             sub_0000000140679190(&tLocal4);
         }
-        LogWrite((char const*)"UnitPicking", 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugPanel.cpp", 351, (char const*)"No HD entity found for unit %d", UNITS_GetUnitId(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugPanel.cpp", 351));
+        LogWrite((char const*)"UnitPicking", 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugPanel.cpp", 351, (char const*)"No HD entity found for unit %d", UnitGetIdEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugPanel.cpp", 351));
     }
     else
         LogWrite((char const*)"UnitPicking", 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugPanel.cpp", 355, (char const*)"No unit under cursor (CTRL+SHIFT+D)");

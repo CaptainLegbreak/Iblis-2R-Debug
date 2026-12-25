@@ -36,14 +36,14 @@ void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void sub_00000001409F4060(UNIT*, int);   // 0x00000001409F4060
 void sub_00000001409F4840(void*, int);   // 0x00000001409F4840
 
 // 0x000000014070EE80
 void sub_000000014070EE80(UNIT* pArg1, int nArg2)
 {
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     Object_14070EE80* pLocal2 = (Object_14070EE80*)sub_000000014070C680(nLocal1, nArg2);
     if (!pLocal2)
         return;

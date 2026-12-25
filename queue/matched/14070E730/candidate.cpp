@@ -10,12 +10,12 @@ struct Object_14070E730
 
 void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
 void sub_000000014070D6C0(void*, int);   // 0x000000014070D6C0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x000000014070E730
 void sub_000000014070E730(UNIT* pArg1, int nArg2)
 {
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     Object_14070E730* pLocal2 = (Object_14070E730*)sub_000000014070C680(nLocal1, nArg2);
     if (!pLocal2)
         return;

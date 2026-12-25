@@ -17,8 +17,8 @@ int sub_0000000140653BA0(void*, int, int, int);   // 0x0000000140653BA0
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
 void sub_0000000140912830(UNIT*, int, int, unsigned short);   // 0x0000000140912830
 D2DataTablesStrc const* DATATBLS_GetDataTables(unsigned char);   // 0x0000000140924590
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
-int ITEMS_CheckItemFlag(UNIT*, int, int, void*);   // 0x0000000140A40170
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+int ITEMSDataTestFlagsDebug(UNIT*, int, int, void*);   // 0x0000000140A40170
 void sub_0000000140A40250(UNIT*, int, int);   // 0x0000000140A40250
 
 // 0x0000000140650BE0
@@ -27,7 +27,7 @@ void sub_0000000140650BE0(int nArg1, unsigned char nArg2, int nArg3, int nArg4, 
     UNIT* pLocal1 = (UNIT*)sub_000000014039C750(nArg1, 4);
     if (!pLocal1)
         return;
-    unsigned char nLocal2 = UNITS_GetDataSet((UNIT const*)pLocal1);
+    unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pLocal1);
     D2DataTablesStrc* pLocal3 = (D2DataTablesStrc*)DATATBLS_GetDataTables(nLocal2);
     if (nArg3 == 204)
     {
@@ -49,7 +49,7 @@ void sub_0000000140650BE0(int nArg1, unsigned char nArg2, int nArg3, int nArg4, 
     switch (nArg3)
     {
     case 70:
-        if (nArg4 > 0 && ITEMS_CheckItemFlag(pLocal1, 0x4000, 0x9FF, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"))
+        if (nArg4 > 0 && ITEMSDataTestFlagsDebug(pLocal1, 0x4000, 0x9FF, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"))
             sub_0000000140A40250(pLocal1, 0x4000, 0);
         break;
     default:

@@ -30,7 +30,7 @@ void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
 void* sub_000000014039C7B0(int, int);   // 0x000000014039C7B0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
@@ -62,6 +62,6 @@ int sub_000000014062D6A0(UNIT* pArg1, void* pArg2)
     tLocal2.n30 = UnitGetGameY(pLocal1);
     void* pLocal3 = sub_000000014061AB90(&tLocal2, 0);
     if (pLocal3)
-        sub_0000000140AF1B20(pLocal3, UNITS_GetUnitId(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1864));
+        sub_0000000140AF1B20(pLocal3, UnitGetIdEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1864));
     return 1;
 }

@@ -17,7 +17,7 @@ Item_14011C0A0* sub_00000001404AFE40(Unit_1400EE480*, int);   // 0x00000001404AF
 void sub_0000000140601B50(void*, Unit_1400EE480*, int);   // 0x0000000140601B50
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x000000014070ED50
 void sub_000000014070ED50(D2UnitStrc* pArg1, int nArg2)
@@ -25,7 +25,7 @@ void sub_000000014070ED50(D2UnitStrc* pArg1, int nArg2)
     D2StatListStrc* pLocal1 = STATLIST_GetStatListFromUnitAndState(pArg1, nArg2);
     if (!pLocal1)
         return;
-    unsigned char nLocal2 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     int nLocal3 = STATLIST_GetStatValue(nLocal2, pLocal1, 350, 0);
     D2SkillsTxt* pLocal4 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal2, nLocal3);
     if (!pLocal4)

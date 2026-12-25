@@ -2,13 +2,13 @@
 
 struct UNIT;
 
-unsigned int UNITS_GetUnitMode(const UNIT* pUnit);   // 0x00000001409F3EF0
+unsigned int UnitGetMode(const UNIT* pUnit);   // 0x00000001409F3EF0
 void sub_0000000140578400();   // 0x0000000140578400
 
 // 0x0000000140659D80
 bool sub_0000000140659D80(UNIT* pUnit)
 {
-    if (UNITS_GetUnitMode(pUnit))
+    if (UnitGetMode(pUnit))
     {
         sub_0000000140578400();
     }

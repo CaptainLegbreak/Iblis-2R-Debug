@@ -13,14 +13,14 @@ Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A8
 int StatsGetCurrentStat(void*, int, unsigned short);   // 0x0000000140912380
 // iblis: differs the function keeps parameters of other sizes
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_0000000140AF0B40(void*);   // 0x0000000140AF0B40
 
 // 0x00000001406318C0
 int sub_00000001406318C0(UNIT* pArg1)
 {
     int nLocal1 = 3;
-    unsigned char nLocal2 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     Record_1400C5F30* pLocal3 = sub_00000001403A81B0(nLocal2, sub_0000000140AF0B40(pArg1));
     if (!(pLocal3->an24[0] & gdwBitMasks[2]))
         return nLocal1;

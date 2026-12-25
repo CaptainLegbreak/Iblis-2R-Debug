@@ -12,14 +12,6 @@ struct sub_000000014035B680_Value
     sub_000000014035B680_Value();
     char _unk0x00[0x88];
 };
-struct UISystem
-{
-    UISystem() = default;
-    UISystem(sub_000000014035B680_Value, sub_000000014035B680_Value);   // 0x0000000140355A80
-    // iblis: differs a constructor here: braces, its arguments are evaluated from the left
-    void Broadcast();   // 0x000000014158E890
-    void* _unk0x00[36];
-};
 struct Object_140FC25E0_2
 {
     char _unk0x00[0x49C];
@@ -37,6 +29,11 @@ struct Object_140FC25E0
     char _unk0x09[0x27];
     Object_140FC25E0_2* p30;                // 0x30
 };
+struct UISystem
+{
+    void Broadcast();   // 0x000000014158E890
+    void* _unk0x00[36];
+};
 struct Object_140356B90
 {
     void* _unk0x00[36];
@@ -46,6 +43,11 @@ struct D2ClientGlobalsStrc
 {
     char _unk0x00[0x39];
     int n39;                                // 0x39
+};
+struct sub_0000000140355A80_Arg : UISystem
+{
+    sub_0000000140355A80_Arg(sub_000000014035B680_Value, sub_000000014035B680_Value);   // 0x0000000140355A80
+    // iblis: differs a constructor here: braces, its arguments are evaluated from the left
 };
 #pragma pack(pop)
 
@@ -75,10 +77,10 @@ void sub_0000000140FC25E0(Object_140FC25E0* pArg1)
         sub_0000000140535F90(1);
         sub_00000001416CC740();
         sub_000000014036A080(0);
-        UISystem tLocal2{sub_000000014035B680((void*)"FrontEndNavigation", (void*)18), sub_000000014035B680((void*)"ToGame", (void*)6)};
+        sub_0000000140355A80_Arg tLocal2{sub_000000014035B680((void*)"FrontEndNavigation", (void*)18), sub_000000014035B680((void*)"ToGame", (void*)6)};
         (&tLocal2)->Broadcast();
         sub_0000000140356B90((Object_140356B90*)(&tLocal2));
-        UISystem tLocal3{sub_000000014035B680((void*)"PanelManager", (void*)12), sub_000000014035B680((void*)"UnloadAll", (void*)9)};
+        sub_0000000140355A80_Arg tLocal3{sub_000000014035B680((void*)"PanelManager", (void*)12), sub_000000014035B680((void*)"UnloadAll", (void*)9)};
         (&tLocal3)->Broadcast();
         sub_0000000140356B90((Object_140356B90*)(&tLocal3));
         return;

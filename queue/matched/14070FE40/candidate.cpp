@@ -22,14 +22,14 @@ void sub_0000000140469030(void*, unsigned char, unsigned char, unsigned char);  
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
 int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2GfxLightStrc* UNITS_GetLight(UNIT const*);   // 0x00000001409F5380
 void sub_00000001409F5B10(void*, int);   // 0x00000001409F5B10
 
 // 0x000000014070FE40
 void sub_000000014070FE40(UNIT* pArg1)
 {
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     unsigned char nLocal2 = 0;
     int nLocal3 = -1;
     for (int nLocal4 = 0; nLocal4 < DataTablesGetNumStates(nLocal1); ++nLocal4)

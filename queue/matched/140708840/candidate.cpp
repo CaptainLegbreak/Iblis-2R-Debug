@@ -19,13 +19,13 @@ struct Object_140708840
     int n20;                                // 0x20
 };
 
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 
 // 0x0000000140708840
 int sub_0000000140708840(Object_140708840_1* pArg1, UNIT* pArg2)
 {
     Object_140708840* pLocal1 = pArg1->p10;
-    unsigned int nLocal2 = UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp", 789);
+    unsigned int nLocal2 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp", 789);
     if (nLocal2 > pLocal1->n1C && nLocal2 < pLocal1->n08)
     {
         pLocal1->n08 = nLocal2;

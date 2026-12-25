@@ -19,7 +19,7 @@ int sub_00000001405114F0(int);   // 0x00000001405114F0
 int sub_000000014069B050(void*, int, int, void*, void*);   // 0x000000014069B050
 void* sub_000000014069DC60(void*, int, int, int, unsigned char);   // 0x000000014069DC60
 void sub_000000014069EB80(void*, void*);   // 0x000000014069EB80
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 
 // 0x000000014069C780
 void sub_000000014069C780(void* pArg1, UNIT* pArg2, Object_14069C780* pArg3)
@@ -27,7 +27,7 @@ void sub_000000014069C780(void* pArg1, UNIT* pArg2, Object_14069C780* pArg3)
     Object_14069C780* pLocal1 = pArg3;
     if (!pArg2 || !pLocal1)
         return;
-    int nLocal2 = UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HireablesPanel.cpp", 564);
+    int nLocal2 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HireablesPanel.cpp", 564);
     int nLocal3 = sub_00000001405114F0(nLocal2);
     if (nLocal3 == pLocal1->n08)
     {

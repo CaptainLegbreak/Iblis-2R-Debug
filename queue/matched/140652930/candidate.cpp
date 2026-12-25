@@ -16,9 +16,6 @@ struct sub_000000014035B680_Value
 };
 struct UISystem
 {
-    UISystem() = default;
-    UISystem(sub_000000014035B680_Value, sub_000000014035B680_Value);   // 0x0000000140355A80
-    // iblis: differs a constructor here: braces, its arguments are evaluated from the left
     void Broadcast();   // 0x000000014158E890
     void* _unk0x00[36];
 };
@@ -26,6 +23,11 @@ struct D2ItemsTxt
 {
     char _unk0x00[0x80];
     int n80;                                // 0x80
+};
+struct sub_0000000140355A80_Arg : UISystem
+{
+    sub_0000000140355A80_Arg(sub_000000014035B680_Value, sub_000000014035B680_Value);   // 0x0000000140355A80
+    // iblis: differs a constructor here: braces, its arguments are evaluated from the left
 };
 
 void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
@@ -102,7 +104,7 @@ void sub_0000000140652930(unsigned short nArg1, unsigned short nArg2, unsigned c
                         return;
                     sub_00000001409A5220(pLocal7, 18, 11);
                 }
-                UISystem tLocal8{sub_000000014035B680((void*)"HoradricCubePanelMessage", (void*)24), sub_000000014035B680((void*)"PlayFlourish", (void*)12)};
+                sub_0000000140355A80_Arg tLocal8{sub_000000014035B680((void*)"HoradricCubePanelMessage", (void*)24), sub_000000014035B680((void*)"PlayFlourish", (void*)12)};
                 (&tLocal8)->Broadcast();
                 sub_0000000140356B90((Object_140356B90*)(&tLocal8));
             }
