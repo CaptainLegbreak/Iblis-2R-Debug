@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014090D570",
+ "target": "DUNGEON_UpdateWarpRoomSelect",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014090D570"
+ ],
+ "imports": {},
+ "source_sha256": "030d12edc7a93442678e528863d3647267580a1c967a719db8f648e3bba430f0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:38:47",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

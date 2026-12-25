@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140AF3920",
+ "target": "MISSILE_GetMinElemDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140AF3920",
+  "0x0000000140AFDC40"
+ ],
+ "imports": {},
+ "source_sha256": "429cc6cc77fc08dd95018060742749347d257c2e5aa769bbe0201adc92b50e46",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:38:58",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

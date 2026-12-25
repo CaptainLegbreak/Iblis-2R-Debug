@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A0D460",
+ "target": "DesecrateGetNextZoneStartTime",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A0D460"
+ ],
+ "imports": {},
+ "source_sha256": "976b8e71b90e1b431a985b16d42a3242fde0ff60ac7d5ba3085c0328da5f727a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:38:56",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

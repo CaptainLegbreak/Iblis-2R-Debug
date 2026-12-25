@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140856BA0",
+ "target": "SKILLDESC_DrawKickDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140856BA0"
+ ],
+ "imports": {},
+ "source_sha256": "8d93e7f8b798a6668b1cb38c124a1a61cfaef1bb7a28b2aa047904563ca61efb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:38:34",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
