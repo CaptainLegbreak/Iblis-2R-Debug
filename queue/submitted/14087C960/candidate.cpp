@@ -20,7 +20,7 @@ struct Object_14087C960_2
 };
 
 void FreeBuffer(Buffer&);   // 0x0000000140335510
-void* sub_000000014033DC20(void*);   // 0x000000014033DC20
+void* c_str(void*);   // 0x000000014033DC20
 void* sub_00000001403C2910(void*, void*);   // 0x00000001403C2910
 void* sub_0000000140868380(void*, void*);   // 0x0000000140868380
 void* sub_000000014376CC50(void*, void*, ...);   // 0x000000014376CC50
@@ -33,7 +33,7 @@ void sub_000000014087C960(Object_14087C960* pArg1)
     Object_14087C960_1 tLocal2;
     sub_0000000140868380(pLocal1, &tLocal2);
     void* pLocal3 = (void*)",";
-    void* pLocal4 = strtok((char*)sub_000000014033DC20(&tLocal2), (const char*)pLocal3);
+    void* pLocal4 = strtok((char*)c_str(&tLocal2), (const char*)pLocal3);
     while (pLocal4)
     {
         void* pLocal5 = &pArg1->n10;

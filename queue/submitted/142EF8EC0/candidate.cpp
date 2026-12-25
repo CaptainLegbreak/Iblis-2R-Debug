@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
+struct Object_142EF6120_1;
 struct Object_142EF8400;
+struct Object_142EF9DC0;
 struct Object_142EFD110;
 struct Object_142EFD7D0;
 struct Object_142EFD7D0_1;
@@ -98,35 +100,34 @@ struct Object_142EF87B0
     void sub_0000000142EF87B0(void**, int*);   // 0x0000000142EF87B0
     void* _unk0x00[1];
 };
-void* sub_0000000140339D20(void*, void*);   // 0x0000000140339D20
+void* Lock_143E5C680(void*, void*);   // 0x0000000140339D20
 void sub_000000014033A950(sub_000000014033A950_Object*);   // 0x000000014033A950
 int sub_0000000140367200(void*, void*);   // 0x0000000140367200
 sub_0000000142E707A0_Record* sub_0000000142B782F0();   // 0x0000000142B782F0
-void sub_0000000142EF6120(void*, void*, int);   // 0x0000000142EF6120
-// iblis: differs the object is seen here through a placeholder type of this unit
+void sub_0000000142EF6120(Object_142EF6120_1*, void*, int);   // 0x0000000142EF6120
 void sub_0000000142EF8400(Object_142EF8400*);   // 0x0000000142EF8400
 void sub_0000000142EF9AD0(void*, int);   // 0x0000000142EF9AD0
-void sub_0000000142EF9DC0(void*, int);   // 0x0000000142EF9DC0
-// iblis: differs the object is seen here through a placeholder type of this unit
+void sub_0000000142EF9DC0(Object_142EF9DC0*, unsigned int);   // 0x0000000142EF9DC0
 void sub_0000000142EF9F00(void*, int);   // 0x0000000142EF9F00
 void* sub_0000000142EFD110(Object_142EFD110*);   // 0x0000000142EFD110
 float sub_0000000142EFD550(void*);   // 0x0000000142EFD550
 void sub_0000000142EFD620(void*, void*);   // 0x0000000142EFD620
 void* sub_0000000142EFD7D0(Object_142EFD7D0*, Object_142EFD7D0_1*);   // 0x0000000142EFD7D0
 void sub_0000000142EFFC00(void*, void*);   // 0x0000000142EFFC00
-int sub_0000000142EFFD30(void*);   // 0x0000000142EFFD30
+void* sub_0000000142EFFD30(void*);   // 0x0000000142EFFD30
+// iblis: differs the caller takes 8 bytes
 
 // 0x0000000142EF8EC0
 void sub_0000000142EF8EC0(Object_142EF8EC0* pArg1, Object_142EF8EC0_9* pArg2)
 {
     void* pLocal1;
-    sub_0000000140339D20(&pLocal1, &pArg1->n00);
+    Lock_143E5C680(&pLocal1, &pArg1->n00);
     Object_142EF8EC0_1* pLocal2 = (Object_142EF8EC0_1*)sub_0000000142B782F0();
     unsigned int nLocal3 = pLocal2->n340;
     sub_0000000142EF9AD0(pArg1, nLocal3);
     if (pArg1->n3BD)
     {
-        sub_0000000142EF9DC0(pArg1, nLocal3);
+        sub_0000000142EF9DC0((Object_142EF9DC0*)pArg1, nLocal3);
     }
     sub_0000000142EF9F00(pArg1, nLocal3);
     if (!sub_0000000142EFFD30(&pArg1->a08[nLocal3]))
@@ -158,7 +159,7 @@ void sub_0000000142EF8EC0(Object_142EF8EC0* pArg1, Object_142EF8EC0_9* pArg2)
     void* pLocal10 = &pArg1->a50[nLocal3];
     ((Object_142EF87B0*)pLocal10)->sub_0000000142EF87B0((void**)(&pArg1->n328), (int*)(&pArg1->n300));
     sub_0000000142EF8400((Object_142EF8400*)(&pArg1->a128[nLocal3]));
-    sub_0000000142EF6120(pArg2, pArg1->p258, pArg1->n230);
+    sub_0000000142EF6120((Object_142EF6120_1*)pArg2, pArg1->p258, pArg1->n230);
     pArg2->n18 = 0;
     pArg1->n3BC = 1;
     pArg1->n3BE = 1;
