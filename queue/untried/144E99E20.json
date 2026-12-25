@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-25 04:41:41Z",
+  "reason": "body equal; the string constructor (text, length, allocator) is 0x1403840C0 and the marker reader tells overloads apart by the first parameter only, so it reads the marker of (text, allocator). The text in Source/Proto/bgs/low/pb/client/channel_types.pb.cc compiles to equal code."
+ }
+]
