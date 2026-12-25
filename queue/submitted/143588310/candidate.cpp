@@ -12,6 +12,8 @@ struct Object_143544910;
 struct Object_143587460;
 struct Object_143587460_1;
 struct Object_143587460_2;
+struct Object_143589B80;
+struct Object_143589B80_1;
 struct Object_14358A130;
 struct Object_1437ABD90;
 struct Object_143588310;
@@ -130,7 +132,7 @@ void* sub_0000000143542C70(void*, unsigned int);   // 0x0000000143542C70
 void* sub_0000000143544910(Object_143544910*);   // 0x0000000143544910
 void* sub_0000000143544970(void*);   // 0x0000000143544970
 void sub_0000000143587460(Object_143587460*, int, Object_143587460_1*, Object_143587460_2*);   // 0x0000000143587460
-void sub_0000000143589B80(void*, void*, void*, void*);   // 0x0000000143589B80
+void* sub_0000000143589B80(Object_143589B80*, Object_143589B80_1*, void*, void*);   // 0x0000000143589B80
 bool sub_000000014358A130(Object_14358A130*, void*);   // 0x000000014358A130
 void* sub_000000014358A680(void*);   // 0x000000014358A680
 void sub_000000014358B340(void*);   // 0x000000014358B340
@@ -209,7 +211,7 @@ void sub_0000000143588310(Object_143588310_8* pArg1, Object_143588310* pArg2, vo
             sub_0000000143587460((Object_143587460*)pLocal19, nLocal17, (Object_143587460_1*)(&tLocal20), (Object_143587460_2*)pArg2);
             void* pLocal21 = pLocal19;
             Object_143588310_12 tLocal22;
-            sub_0000000143589B80(&pArg1->n60, &tLocal22, &nLocal17, &pLocal21);
+            sub_0000000143589B80((Object_143589B80*)(&pArg1->n60), (Object_143589B80_1*)(&tLocal22), &nLocal17, &pLocal21);
             Object_143588310_13* pLocal23 = (Object_143588310_13*)(&tLocal22);
 #line 614 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\download\\cdn_key_resolver.cpp"
             D2_ASSERT_TEXT(pLocal23->n08, "insertResult.added");
