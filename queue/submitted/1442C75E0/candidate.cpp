@@ -1,5 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
+struct Object_1443C3850;
 struct Object_1442C75E0;
 struct Object_1442C75E0_1;
 struct Object_1442C75E0_2;
@@ -27,7 +28,7 @@ struct Object_1442C75E0
 
 short sub_00000001443C37B0(int, int, int);   // 0x00000001443C37B0
 short sub_00000001443C3800(int, int, int);   // 0x00000001443C3800
-int sub_00000001443C3850(void*, int, int);   // 0x00000001443C3850
+int sub_00000001443C3850(Object_1443C3850*, int, int);   // 0x00000001443C3850
 
 // 0x00000001442C75E0
 void sub_00000001442C75E0(Object_1442C75E0* pArg1)
@@ -37,7 +38,7 @@ void sub_00000001442C75E0(Object_1442C75E0* pArg1)
         int nLocal1 = 0;
         for (; nLocal1 < 8; ++nLocal1)
         {
-            int nLocal2 = sub_00000001443C3850(&pArg1->n10E8, nLocal1, pArg1->n370);
+            int nLocal2 = sub_00000001443C3850((Object_1443C3850*)(&pArg1->n10E8), nLocal1, pArg1->n370);
             ((unsigned short*)(&pArg1->a380[nLocal1]))[0] = (unsigned short)sub_00000001443C37B0(nLocal2, pArg1->n374, pArg1->n452C);
             ((unsigned short*)(&pArg1->a380[nLocal1]))[1] = (unsigned short)sub_00000001443C3800(nLocal2, 0, pArg1->n452C);
             ((unsigned short*)(&pArg1->a3A0[nLocal1]))[0] = (unsigned short)sub_00000001443C37B0(nLocal2, pArg1->n378, pArg1->n452C);

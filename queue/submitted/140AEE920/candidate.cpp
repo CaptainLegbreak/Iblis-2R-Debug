@@ -30,13 +30,13 @@ int ITEMSIsA(UNIT*, int);   // 0x0000000140A411A0
 int sub_0000000140A41B50(UNIT*);   // 0x0000000140A41B50
 int sub_0000000140A41C40(UNIT*);   // 0x0000000140A41C40
 bool sub_0000000140A41F50(UNIT*);   // 0x0000000140A41F50
-unsigned short sub_0000000140A48A40(void*);   // 0x0000000140A48A40
+unsigned short sub_0000000140A48A40(UNIT*);   // 0x0000000140A48A40
 int sub_0000000140A4A4B0(void*);   // 0x0000000140A4A4B0
 void* sub_0000000140A6C8B0(void*, int);   // 0x0000000140A6C8B0
 void* sub_0000000140A6CA10(Object_140A6CA10*);   // 0x0000000140A6CA10
 void INVENTORY_UpdateWeaponGUIDOnInsert(void*, void*);   // 0x0000000140A70130
 int sub_0000000140A704A0(void*, void*, unsigned char);   // 0x0000000140A704A0
-int COMPOSIT_GetWeaponClassIdFromCode(int);   // 0x0000000140AEE8C0
+int sub_0000000140AEE8C0(int);   // 0x0000000140AEE8C0
 
 // 0x0000000140AEE920
 int COMPOSIT_GetWeaponClassCode(void* pArg1, int nArg2, int nArg3, int nArg4, void* pArg5, Object_140AEE920* pArg6, unsigned char nArg7)
@@ -85,7 +85,7 @@ int COMPOSIT_GetWeaponClassCode(void* pArg1, int nArg2, int nArg3, int nArg4, vo
         Object_140AEE920_1* pLocal4 = (Object_140AEE920_1*)sub_000000014038E4C0(UnitGetGameVersion((UNIT const*)pArg1), nArg3);
         if (!nArg4 || nArg4 == 17)
         {
-            pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(pLocal4->n48);
+            pArg6->n00 = sub_0000000140AEE8C0(pLocal4->n48);
             return pLocal4->n48;
         }
         if (pLocal3)
@@ -110,53 +110,53 @@ int COMPOSIT_GetWeaponClassCode(void* pArg1, int nArg2, int nArg3, int nArg4, vo
                         INVENTORY_UpdateWeaponGUIDOnInsert(pArg5, pLocal5);
                         pLocal7 = pLocal5;
                     }
-                    int nLocal8 = sub_0000000140A48A40(pLocal7);
+                    int nLocal8 = sub_0000000140A48A40((UNIT*)pLocal7);
                     int nLocal9 = 0;
                     if (pLocal5 == pLocal7)
                     {
-                        nLocal9 = sub_0000000140A48A40(pLocal6);
+                        nLocal9 = sub_0000000140A48A40((UNIT*)pLocal6);
                     }
                     else
                     {
-                        nLocal9 = sub_0000000140A48A40(pLocal5);
+                        nLocal9 = sub_0000000140A48A40((UNIT*)pLocal5);
                     }
                     if (nLocal8 == 2 && nLocal9 == 2)
                     {
-                        pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(0x20737331);
+                        pArg6->n00 = sub_0000000140AEE8C0(0x20737331);
                         return 0x20737331;
                     }
                     else
                     {
                         if (nLocal8 == 2 && nLocal9 == 3)
                         {
-                            pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(0x20736A31);
+                            pArg6->n00 = sub_0000000140AEE8C0(0x20736A31);
                             return 0x20736A31;
                         }
                         else
                         {
                             if (nLocal8 == 3 && nLocal9 == 3)
                             {
-                                pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(0x20746A31);
+                                pArg6->n00 = sub_0000000140AEE8C0(0x20746A31);
                                 return 0x20746A31;
                             }
                             else
                             {
                                 if (nLocal8 == 3 && nLocal9 == 2)
                                 {
-                                    pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(0x20747331);
+                                    pArg6->n00 = sub_0000000140AEE8C0(0x20747331);
                                     return 0x20747331;
                                 }
                             }
                         }
                     }
-                    pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(0x20737331);
+                    pArg6->n00 = sub_0000000140AEE8C0(0x20737331);
                     return 0x20737331;
                 }
                 else
                 {
                     if (nArg3 == 6 && ITEMSIsA((UNIT*)pLocal5, 45) && ITEMSIsA((UNIT*)pLocal6, 45))
                     {
-                        pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(0x20327468);
+                        pArg6->n00 = sub_0000000140AEE8C0(0x20327468);
                         return 0x20327468;
                     }
                     else
@@ -170,20 +170,20 @@ int COMPOSIT_GetWeaponClassCode(void* pArg1, int nArg2, int nArg3, int nArg4, vo
                         {
                             nLocal2 = sub_0000000140A41B50((UNIT*)pLocal3);
                         }
-                        pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(nLocal2);
+                        pArg6->n00 = sub_0000000140AEE8C0(nLocal2);
                         return nLocal2;
                     }
                 }
             }
             else
             {
-                pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(pLocal4->n48);
+                pArg6->n00 = sub_0000000140AEE8C0(pLocal4->n48);
                 return pLocal4->n48;
             }
         }
         else
         {
-            pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(pLocal4->n48);
+            pArg6->n00 = sub_0000000140AEE8C0(pLocal4->n48);
             return pLocal4->n48;
         }
         break;
@@ -193,19 +193,19 @@ int COMPOSIT_GetWeaponClassCode(void* pArg1, int nArg2, int nArg3, int nArg4, vo
         Object_140AEE920_2* pLocal11 = (Object_140AEE920_2*)sub_00000001403A83B0(nArg7, nArg3);
         if (!pLocal11)
         {
-            pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(0x20687468);
+            pArg6->n00 = sub_0000000140AEE8C0(0x20687468);
             return 0x20687468;
         }
         if ((!nArg4 || nArg4 == 12) && !(pLocal11->a04[2] & ((int*)gdwBitMasks)[0]))
         {
-            pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(0x20687468);
+            pArg6->n00 = sub_0000000140AEE8C0(0x20687468);
             return 0x20687468;
         }
-        pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(pLocal11->n10);
+        pArg6->n00 = sub_0000000140AEE8C0(pLocal11->n10);
         return pLocal11->n10;
     }
     case 2:
-        pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(0x20687468);
+        pArg6->n00 = sub_0000000140AEE8C0(0x20687468);
         return 0x20687468;
     default:
         pArg6->n00 = 0;

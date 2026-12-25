@@ -1,7 +1,17 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
+struct Object_1442AECE0;
 struct Object_1442C2040;
+struct Object_1442C2080;
 struct Object_1442C2190;
+struct Object_1442C46F0;
+struct Object_1442C46F0_2;
+struct Object_1442C46F0_4;
+struct Object_1442C46F0_5;
+struct Object_1442C46F0_7;
+struct Object_1442C46F0_8;
+struct Object_1443C56D0_1;
+struct Object_1443C56D0_3;
 struct Object_1442C50C0;
 struct Object_1442C50C0_1;
 struct Object_1442C50C0_2;
@@ -94,12 +104,12 @@ struct Object_1442C50C0_10
 
 extern char g_0000000149CAA980[];   // 0x0000000149CAA980
 extern void* g_0000000149CB30E8[];   // 0x0000000149CB30E8
-void sub_00000001442AECE0(void*, int, void*, ...);   // 0x00000001442AECE0
+void sub_00000001442AECE0(Object_1442AECE0*, int, void*, ...);   // 0x00000001442AECE0
 int sub_00000001442C2040(Object_1442C2040*);   // 0x00000001442C2040
-int sub_00000001442C2080(void*);   // 0x00000001442C2080
+int sub_00000001442C2080(Object_1442C2080*);   // 0x00000001442C2080
 int sub_00000001442C2190(Object_1442C2190*);   // 0x00000001442C2190
-void sub_00000001442C46F0(void*, void*, int, int, int, int, int, int, int, int, int, void*, void*, void*, void*, void*, void*, int, int);   // 0x00000001442C46F0
-int sub_00000001443C56D0(void*, void*, int, int);   // 0x00000001443C56D0
+void sub_00000001442C46F0(void*, Object_1442C46F0_4*, int, int, int, int, int, int, int, int, int, void*, Object_1442C46F0_5*, Object_1442C46F0_8*, Object_1442C46F0*, Object_1442C46F0_7*, Object_1442C46F0_2*, int, int);   // 0x00000001442C46F0
+int sub_00000001443C56D0(Object_1443C56D0_1*, Object_1443C56D0_3*, int, int);   // 0x00000001443C56D0
 void sub_00000001443C5F80(void*, int, void*, int, int, void*);   // 0x00000001443C5F80
 
 // 0x00000001442C50C0
@@ -108,7 +118,7 @@ void sub_00000001442C50C0(Object_1442C50C0_2* pArg1, Object_1442C50C0* pArg2, in
     int nLocal1 = nArg4 << 3;
     int nLocal2 = nArg3 << 3;
     Object_1442C50C0_1* pLocal3 = (Object_1442C50C0_1*)((long long*)pArg2->p1A8)[0];
-    void* pLocal4 = (void*)((long long*)g_0000000149CB30E8)[pLocal3->n07];
+    void* pLocal4 = (void*)((long long*)g_0000000149CB30E8)[(unsigned int)pLocal3->n07];
     unsigned char nLocal5 = pLocal3->n00;
     int nLocal6 = sub_00000001442C2190((Object_1442C2190*)pLocal3);
     void* pLocal7 = pArg1->n4818 ? pArg1->p4828 : 0;
@@ -123,9 +133,9 @@ void sub_00000001442C50C0(Object_1442C50C0_2* pArg1, Object_1442C50C0* pArg2, in
         void* pLocal14 = &pLocal13->a40[nLocal12];
         if (!sub_00000001442C2040((Object_1442C2040*)pLocal11))
         {
-            sub_00000001442AECE0(pArg2->p260, 5, g_0000000149CAA980);
+            sub_00000001442AECE0((Object_1442AECE0*)pArg2->p260, 5, g_0000000149CAA980);
         }
-        int nLocal15 = sub_00000001442C2080(pLocal11);
+        int nLocal15 = sub_00000001442C2080((Object_1442C2080*)pLocal11);
         sub_00000001443C5F80(pArg2, nLocal8, pLocal10->p08, nArg3, nArg4, nLocal15 ? pLocal11 : 0);
         pArg2->a1E8[nLocal8] = (long long)pLocal10;
         int nLocal16;
@@ -149,9 +159,9 @@ void sub_00000001442C50C0(Object_1442C50C0_2* pArg1, Object_1442C50C0* pArg2, in
                     for (; nLocal26 < nLocal19; ++nLocal26)
                     {
                         int nLocal27 = nLocal24;
-                        int nLocal28 = sub_00000001443C56D0(pLocal17, pLocal3, nLocal8, nLocal27);
+                        int nLocal28 = sub_00000001443C56D0((Object_1443C56D0_1*)pLocal17, (Object_1443C56D0_3*)pLocal3, nLocal8, nLocal27);
                         ++nLocal24;
-                        sub_00000001442C46F0(pLocal7, pArg2, nLocal16, nLocal21, nLocal22, nLocal26 << 2, nLocal25 << 2, 4, 4, nLocal1, nLocal2, pLocal4, pLocal11, pLocal23, pLocal18, &nLocal28, pLocal14, nLocal15, nLocal8);
+                        sub_00000001442C46F0(pLocal7, (Object_1442C46F0_4*)pArg2, nLocal16, nLocal21, nLocal22, nLocal26 << 2, nLocal25 << 2, 4, 4, nLocal1, nLocal2, pLocal4, (Object_1442C46F0_5*)pLocal11, (Object_1442C46F0_8*)pLocal23, (Object_1442C46F0*)pLocal18, (Object_1442C46F0_7*)(&nLocal28), (Object_1442C46F0_2*)pLocal14, nLocal15, nLocal8);
                     }
                 }
             }
@@ -169,7 +179,7 @@ void sub_00000001442C50C0(Object_1442C50C0_2* pArg1, Object_1442C50C0* pArg2, in
                 int nLocal34 = nLocal32 << 2;
                 int nLocal35 = nLocal33 << 2;
                 void* pLocal36 = &pLocal30->a20[nLocal8];
-                sub_00000001442C46F0(pLocal7, pArg2, nLocal16, nLocal34, nLocal35, 0, 0, nLocal34, nLocal35, nLocal1, nLocal2, pLocal4, pLocal11, pLocal36, pLocal31, &nLocal29, pLocal14, nLocal15, nLocal8);
+                sub_00000001442C46F0(pLocal7, (Object_1442C46F0_4*)pArg2, nLocal16, nLocal34, nLocal35, 0, 0, nLocal34, nLocal35, nLocal1, nLocal2, pLocal4, (Object_1442C46F0_5*)pLocal11, (Object_1442C46F0_8*)pLocal36, (Object_1442C46F0*)pLocal31, (Object_1442C46F0_7*)(&nLocal29), (Object_1442C46F0_2*)pLocal14, nLocal15, nLocal8);
             }
         }
     }
