@@ -119,6 +119,14 @@ Add to this file when something new explains more than one function. One lesson,
 - `kMinRepeatedFieldAllocationSize: 4 byte(s) differ, first at +0x4` is the padding behind the constant, not the constant: include the generated headers the original file has.
 - A header's inline function that the program kept: `#define IBLIS_KEPT_<Class>_<Function>` before the include takes it out of the header; write it in the unit. A template's instance
   is one line, `template void google::protobuf::RepeatedField<int>::Add(const int& value);`.
+- **EnTT's types have their real names here.** `type_hash` and `type_name` are compiled in with the compiler's spelling, so the string 0x30 bytes into the text they load is
+  Blizzard's own type (`struct PhysicsClothComponent`), and `meta_node<Type>::resolve` holds its size. `#define IBLIS_TYPE_NAMES` before `entt/entt.hpp` and declare the type by that
+  name (0x1413FD2D0). A checked `std::vector` names its element in its messages, too.
+- **`std::vector` and the rest of the standard library** are Microsoft's own headers with `#define _HAS_EXCEPTIONS 0`: instantiate the one member, `template void Vector::_Tidy() noexcept;`,
+  for an element of the right size, alignment and constructors (0x14104F830). `template decltype(auto)` goes on the line above the address.
+- **The same shape as a solved function**: identical instructions with other constants and callees. The solved source fits with its addresses, offsets and strings exchanged; about 1,300 open
+  functions have such a relative. Compare the instructions with the numbers left out before starting a function from nothing.
+- A scalar deleting destructor that tests `flags & 4` belongs to a class with its own `operator delete`: declare that and a virtual destructor, `thunk vdtor:` (0x1403672C0).
 
 ## Names and layouts to use
 
