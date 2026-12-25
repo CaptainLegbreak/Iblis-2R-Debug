@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001450AF0A0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-25 08:34:34Z",
+ "batch": "2d-cx7a-20261225003434",
+ "size": 512,
+ "name": "sub_00000001450AF0A0",
+ "file": "Source/BlizzardLibs/lib/Base/src/Var.cpp",
+ "via": "va"
+}
