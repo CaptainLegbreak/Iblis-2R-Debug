@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014343F1C0",
+ "target": "UnicodeSet::add",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete, D$0CI::?$MaybeStackArray::?$MaybeStackArray, D$0CI::?$MaybeStackArray::~?$MaybeStackArray, D$0CI::?$MaybeStackArray::getCapacity, D$0CI::?$MaybeStackArray::getAlias, D$0CI::?$MaybeStackArray::getArrayLimit, D$0CI::?$MaybeStackArray::operator[], D$0CI::?$MaybeStackArray::operator[], D$0CI::?$MaybeStackArray::aliasInstead, D$0CI::?$MaybeStackArray::resize, D$0CI::?$MaybeStackArray::orphanOrClone, D$0CI::?$MaybeStackArray::releaseArray, D$0CI::?$MaybeStackArray::operator==, D$0CI::?$MaybeStackArray::operator!=, D$0CI::?$MaybeStackArray::?$MaybeStackArray, D$0CI::?$MaybeStackArray::operator="
+ ],
+ "functions_verified": [
+  "0x000000014343F1C0",
+  "0x00000001434422B0",
+  "0x0000000143442300"
+ ],
+ "imports": {},
+ "source_sha256": "82c8175484783ab8c768876253acab773ec343c60c2a2e667d5dfe05e854431a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:22:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

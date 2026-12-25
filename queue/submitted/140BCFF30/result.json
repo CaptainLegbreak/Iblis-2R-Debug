@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BCFF30",
+ "target": "PLRSAVE_CreateAndPlaceLegacyPlayerItem",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BCFF30"
+ ],
+ "imports": {},
+ "source_sha256": "f0161a099919ad0b70a0a34a63c455e8f9ace7297921f4b7ac74c3e9fde27839",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:22:41",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}

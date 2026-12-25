@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001434B1050",
+ "target": "utrie_fold",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001434B1050"
+ ],
+ "imports": {},
+ "source_sha256": "bbf632f8726ed5901ec759907b016d79d922e2134e92dcc57a3705b19d610437",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:31:54",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

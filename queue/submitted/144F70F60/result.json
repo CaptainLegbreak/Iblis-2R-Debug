@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144F70F60",
+ "target": "emit_x86_instruction",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144F70F60"
+ ],
+ "imports": {},
+ "source_sha256": "39d24f2dc1b83a634e3c7a4a7e04a437cba724ec44f7d1c6d83d7bceb570d923",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 12:24:51",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}

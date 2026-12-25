@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143415A10",
+ "target": "u_getIntPropertyValue_58",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143415A10"
+ ],
+ "imports": {},
+ "source_sha256": "67198115e2f1d2a43b91a2f972ff1b2979629c7f9e4698e0126d4a1dee52d723",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:31:47",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

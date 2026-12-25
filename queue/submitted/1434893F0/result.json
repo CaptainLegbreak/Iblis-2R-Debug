@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001434893F0",
+ "target": "UnicodeSetStringSpan::UnicodeSetStringSpan",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x00000001433DDCB0",
+  "0x00000001433DDD60",
+  "0x00000001433DDD80",
+  "0x00000001433DE010",
+  "0x00000001433FEE50",
+  "0x00000001434893F0"
+ ],
+ "imports": {},
+ "source_sha256": "ebd394303fa417358050e6c0a4295a6bcdb9f58325ee9aaed95fdce65d53eb3f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:31:53",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

@@ -297,7 +297,10 @@ class Flow:
                 while first > 0 and s.it[first].a not in tg and s.it[first-1].k == 'S' and s.it[first-1].n.op == '=' and slot_of(s.it[first-1].n.a[0]) in {at(w) for z in L for w in z[1].a[2:]}: first -= 1; T[slot_of(s.it[first].n.a[0])] = s.it[first].n.a[1]
                 for _, m in L:
                     for i, w in enumerate(m.a):
-                        if i > 1 and w.op == 'ld' and slot_of(w) in T and slot_of(w) not in s.addrs and len(s.loads.get(slot_of(w), [])) == 1: m.a[i] = T.pop(slot_of(w)); continue
+                        if i > 1 and w.op == 'ld' and slot_of(w) in T and slot_of(w) not in s.addrs and len(s.loads.get(slot_of(w), [])) == 1:
+                            q_ = T.pop(slot_of(w))
+                            if q_.op == 'ld' and q_.sz == 8 and q_.a[0].op == 'g': q_ = N('valcopy', 8, [N('ao', 8, [q_.a[0]])], 8); q_.u = True   # a struct of 8 bytes, by value
+                            m.a[i] = q_; continue
                         if i > 1 and at(w) in T: m.a[i] = N('ref', 8, [T.pop(at(w))])
             if T or not obj and any(z[1].a[0].sz != st for z in L): continue
             x = s.it[k]; t = at(y.n.a[0]); de = None; k1 = k; pre = t1 = None
@@ -306,6 +309,7 @@ class Flow:
                 t1 = t; t = at(x.n.a[0]); k += 1; x = s.it[k]; w = late or (s.it[first-1].n if first and s.it[first-1].k == 'S' else None); pv = slot_of(w.a[0]) if w is not None and w.op == '=' else None
                 if pv is None or pv in s.addrs or len(s.loads.get(pv, [])) != 1 or x.n is None or not any(z is s.loads[pv][0] for z in walk(x.n)) or s.it[first].a in tg: k = k1; continue
                 pre = pv, w.a[1]
+                if w.a[1].op == 'ld' and w.a[1].sz < 8 and w.a[1].a[0].op == 'sl': pre = pv, N('valcopy', 8, [N('ao', 8, [w.a[1].a[0]])], w.a[1].sz); pre[1].u = True   # an empty object, by value
             if x.n is None or x.a in tg or y.a in tg: continue
             hit = [(p, i) for p in walk(x.n) if p.op == 'call' for i, w in enumerate(p.a) if at(w) == t]
             if len(hit) != 1: continue
@@ -741,6 +745,8 @@ class Flow:
             while q + 1 < hi and s.it[q+1].k in 'RJ' and s.it[q+1].n is None and s.it[q+1].a not in tg_: q += 1
             if q < hi: L = s.after(q)
         if first: L = default   # its break goes where no case leads
+        if L in (s.rd.END, endA) and default == top != L and any(z.k == 'J' and z.t == top and z.a >= T[0] for z in s.it[d:s.pos(top)]): L = top   # most cases return; those that break go to what follows, which is also where no case goes
+        if L in (s.rd.END, endA) and len(set(cand) - {L}) == 1 and top < min(set(cand) - {L}) < L and s.rd.END == L: L = min(set(cand) - {L})   # a jump into the last case's body: there the switch has ended
         if L > endA: raise Bail('switch end')
         e = hi if L == endA else s.pos(L); cases = []; T = [t for t in T if t != L]
         for q, t in enumerate(T):

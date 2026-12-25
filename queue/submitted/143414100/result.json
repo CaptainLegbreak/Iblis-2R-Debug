@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143414100",
+ "target": "ustr_foldCase",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143414100"
+ ],
+ "imports": {},
+ "source_sha256": "2564fa4c7c89ffa6e31256ad35135bae759d7a2d9baf3af8274f7f857cb0aff5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:31:46",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

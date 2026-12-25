@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001434827C0",
+ "target": "utrie2_freeze_58",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001434827C0"
+ ],
+ "imports": {},
+ "source_sha256": "54d4bc856109a346b375073a0ef524e79977e9d32a61fabf89e2e8001dfccb59",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:23:03",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
