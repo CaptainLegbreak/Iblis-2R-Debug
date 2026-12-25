@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "2026-12-25 02:07:49Z",
+  "released": "2026-12-25 02:08:41Z",
+  "reason": "generated protobuf source: match.py --scratch was EQUAL, the final match or submit refused it; see the logged problem",
+  "compiles": 8,
+  "distance": 1096,
+  "last_problem": "data $LN27+0xd: bgs::protocol::leaderboard::v1::client::Rank::mutable_entity_id is marked 0x144e96c10 but the original uses 0x144c91960",
+  "best": true
+ }
+]
