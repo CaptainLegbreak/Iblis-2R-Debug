@@ -26,8 +26,8 @@ struct D2QuestDataStrc
 
 int DUNGEON_GetLevelIdFromRoom(ROOM*);   // 0x000000014090C630
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
-bool sub_00000001409A5C40(unsigned char, int);   // 0x00000001409A5C40
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+bool DrlgGetActNum(unsigned char, int);   // 0x00000001409A5C40
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*, int);   // 0x0000000140D9F660
@@ -44,11 +44,11 @@ void sub_0000000140F1DD20(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
     if (!pLocal2)
         return;
     int nLocal3 = DUNGEON_GetLevelIdFromRoom(pLocal2);
-    if (nLocal3 == 0 || sub_00000001409A5C40(pArg1->nDataSet, nLocal3))
+    if (nLocal3 == 0 || DrlgGetActNum(pArg1->nDataSet, nLocal3))
         return;
     D2QuestDataStrc* pLocal4 = QUESTS_GetQuestData(pArg1, 6);
     Object_140F1DD20* pLocal5 = (Object_140F1DD20*)(&pLocal4->n20);
-    int nLocal6 = UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q6.cpp", 466);
+    int nLocal6 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q6.cpp", 466);
     sub_0000000140DA07C0(&pLocal5->n00, nLocal6);
     sub_0000000140DA07C0(&pLocal5->n84, nLocal6);
     sub_0000000140DA07C0(&pLocal5->n108, nLocal6);

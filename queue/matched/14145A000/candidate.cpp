@@ -35,14 +35,14 @@ D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 int sub_0000000140367E00();   // 0x0000000140367E00
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 bool DrlgGetActNum(unsigned char, int);   // 0x00000001409A5C40
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_000000014145A250(int);   // 0x000000014145A250
 bool sub_00000001439BA750(Object_1439BA750*, void*);   // 0x00000001439BA750
 
 // 0x000000014145A000
 bool sub_000000014145A000(Object_14145A000_1* pArg1, Object_14145A000* pArg2)
 {
-    unsigned char nLocal1 = UnitGetControl(sub_0000000140367E00()) ? UNITS_GetDataSet((UNIT const*)UnitGetControl(sub_0000000140367E00())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal1 = UnitGetControl(sub_0000000140367E00()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(sub_0000000140367E00())) : GetGlobalInitParams()->n9CF;
     int nLocal2 = sub_000000014145A250(pArg2->n04);
     if (nLocal2 == 4)
         return false;

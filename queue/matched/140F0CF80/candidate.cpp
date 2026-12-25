@@ -43,7 +43,7 @@ struct D2SkillsTxt
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
-int sub_00000001409D5AE0(void*, void*, int, unsigned char);   // 0x00000001409D5AE0
+int SkillsGetLevel(void*, void*, int, unsigned char);   // 0x00000001409D5AE0
 // iblis: differs this caller does not show the class behind the pointer
 int sub_00000001409D5EB0(void*);   // 0x00000001409D5EB0
 int sub_00000001409D61F0(void*, int);   // 0x00000001409D61F0
@@ -53,7 +53,7 @@ void sub_0000000140F0F320(void*, void*);   // 0x0000000140F0F320
 // 0x0000000140F0CF80
 void sub_0000000140F0CF80(Object_140F0CF80* pArg1, void* pArg2)
 {
-    int nLocal1 = sub_00000001409D5AE0(*pArg1->p00, pArg2, pArg1->p08->n1C, 0);
+    int nLocal1 = SkillsGetLevel(*pArg1->p00, pArg2, pArg1->p08->n1C, 0);
     if (nLocal1 > 0)
     {
         Object_140F0CF80_2 tLocal2;

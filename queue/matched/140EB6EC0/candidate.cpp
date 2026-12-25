@@ -2,14 +2,14 @@
 
 struct UNIT;
 
-unsigned int UNITS_GetUnitMode(const UNIT* pUnit);   // 0x00000001409F3EF0
+unsigned int UnitGetMode(const UNIT* pUnit);   // 0x00000001409F3EF0
 
 // 0x0000000140EB6EC0
 void sub_0000000140EB6EC0(UNIT* pUnit, UNIT* pSelf, int* pCount)
 {
     if (pUnit != pSelf)
     {
-        const unsigned int nMode = UNITS_GetUnitMode(pUnit);
+        const unsigned int nMode = UnitGetMode(pUnit);
         if (nMode != 0 && nMode != 12)
         {
             ++*pCount;

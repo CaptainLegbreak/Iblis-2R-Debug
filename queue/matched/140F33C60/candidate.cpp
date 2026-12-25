@@ -28,7 +28,7 @@ struct Game
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 int sub_00000001409A2640(UNIT*, UNIT*);   // 0x00000001409A2640
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-unsigned int UNITS_GetUnitMode(UNIT const*);   // 0x00000001409F3EF0
+unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
@@ -40,7 +40,7 @@ void sub_0000000140F33C60(Object_140F33C60_1* pArg1, UNIT* pArg2)
     Object_140F33C60* pLocal1 = (Object_140F33C60*)(&pArg1->n20);
     if (pLocal1->n0C == 2)
     {
-        unsigned int nLocal2 = UNITS_GetUnitMode((UNIT const*)pArg2);
+        unsigned int nLocal2 = UnitGetMode((UNIT const*)pArg2);
         if (nLocal2 == 2)
             return;
         ROOM* pLocal3 = UnitGetRoom(pArg2);

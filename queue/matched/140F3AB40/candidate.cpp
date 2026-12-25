@@ -32,7 +32,7 @@ struct D2ItemsTxt
 D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
 void sub_00000001409A5220(void*, int, int);   // 0x00000001409A5220
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
 void SUNIT_AttachSound(UNIT*, unsigned short, UNIT*);   // 0x0000000140C9A500
 void sub_0000000140D9F9E0(void*, void*, void*, int);   // 0x0000000140D9F9E0
@@ -48,7 +48,7 @@ void sub_0000000140F3AB40(D2QuestDataStrc* pArg1, Object_140F3AB40* pArg2)
     if (sub_00000001409A5180(pLocal2, 20, 0) || sub_00000001409A5180(pLocal2, 20, 1))
         return;
     sub_0000000140D9F9E0(pLocal1->pGame, (void*)"something acquired", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q4.cpp", 569);
-    int nLocal3 = UNITS_GetUnitClassId(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q4.cpp", 571);
+    int nLocal3 = UnitGetClassEx(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q4.cpp", 571);
     unsigned char nLocal4 = pArg2->p00->n106;
     D2ItemsTxt* pLocal5 = DATATBLS_GetItemsTxtRecord(nLocal4, nLocal3);
     if (pLocal5->n80 == 0x20343367)

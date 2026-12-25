@@ -27,7 +27,7 @@ struct D2QuestDataStrc
     unsigned char n20;                      // 0x20
 };
 
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void* sub_0000000140CA3EF0(void*, void*, int, int, int, int, int, unsigned short);   // 0x0000000140CA3EF0
 void* sub_0000000140CA4250(void*, void*, int, int, int, int, int, int, unsigned short);   // 0x0000000140CA4250
@@ -57,7 +57,7 @@ void sub_0000000140F31E60(Object_140F31E60* pArg1)
             pLocal4 = (UNIT*)sub_0000000140CA3EF0(pArg1->p00, pArg1->p10, pArg1->n28, pArg1->n2C, 253, 1, -1, nLocal3);
         if (pLocal4)
         {
-            pLocal2->n0C = UNITS_GetUnitId(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q0.cpp", 161);
+            pLocal2->n0C = UnitGetIdEx(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q0.cpp", 161);
             pLocal2->n00 = 1;
         }
     }

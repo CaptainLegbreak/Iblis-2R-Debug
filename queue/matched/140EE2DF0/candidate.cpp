@@ -25,7 +25,7 @@ struct Float3
 };
 
 int sub_000000014049F0B0(unsigned char, int, int);   // 0x000000014049F0B0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* sub_0000000140CC51D0(void*, void*, int, int);   // 0x0000000140CC51D0
 bool Gather(Float3 const*, Float3*, Float3 const*, unsigned int const*);   // 0x0000000140EE29F0
 // iblis: differs the result is used here
@@ -43,11 +43,11 @@ bool sub_0000000140EE2DF0(Float3* pArg1, Float3* pArg2, Float3* pArg3, Object_14
         {
             int nLocal3;
             unsigned char nLocal4;
-            if ((nLocal3 = UNITS_GetUnitClassId((UNIT*)pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0x12F0), (nLocal4 = pArg1->n106, sub_000000014049F0B0(nLocal4, nLocal3, 9))))
+            if ((nLocal3 = UnitGetClassEx((UNIT*)pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0x12F0), (nLocal4 = pArg1->n106, sub_000000014049F0B0(nLocal4, nLocal3, 9))))
                 pLocal2->n14 = 9;
             else
             {
-                DebugTrace((char const*)"NPC: %d tried to skill1", UNITS_GetUnitClassId((UNIT*)pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0x12F7));
+                DebugTrace((char const*)"NPC: %d tried to skill1", UnitGetClassEx((UNIT*)pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0x12F7));
                 pLocal2->n14 = 1;
             }
             pLocal2->n18 = pArg4->n04;

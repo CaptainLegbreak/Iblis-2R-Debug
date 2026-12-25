@@ -41,7 +41,7 @@ struct D2GameStrc
 
 void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
 
 // 0x0000000140EE1C90
@@ -50,7 +50,7 @@ int sub_0000000140EE1C90(D2GameStrc* pArg1, UNIT* pArg2, Object_140EE1C90** pArg
     Object_140EE1C90* pLocal1 = *pArg3;
     if (pLocal1->p78 && pLocal1->n44 < pLocal1->p78->n00)
     {
-        int nLocal2 = UNITS_GetUnitClassId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0xF95);
+        int nLocal2 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0xF95);
         unsigned char nLocal3 = pArg1->nDataSet;
         Object_140EE1C90_2* pLocal4 = (Object_140EE1C90_2*)sub_00000001403A85A0(nLocal3, nLocal2);
         if (!pLocal4)

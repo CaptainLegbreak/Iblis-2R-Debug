@@ -10,13 +10,13 @@ struct Object_140EF67F0
 
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
-int STATES_CheckState(UNIT*, int);   // 0x00000001409D1C80
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x0000000140EF67F0
 int sub_0000000140EF67F0(UNIT* pArg1, int nArg2)
 {
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     Object_140EF67F0* pLocal2 = (Object_140EF67F0*)sub_000000014070C680(nLocal1, nArg2);
     if (!pLocal2 || !pLocal2->n1E)
         return 0;
@@ -30,7 +30,7 @@ int sub_0000000140EF67F0(UNIT* pArg1, int nArg2)
         pLocal2 = (Object_140EF67F0*)sub_000000014070C680(nLocal1, nLocal6);
         if (pLocal2->n1E != nLocal4)
             continue;
-        if (!STATES_CheckState(pArg1, nLocal6))
+        if (!StatsGetState(pArg1, nLocal6))
             continue;
         nLocal3 = 1;
     }

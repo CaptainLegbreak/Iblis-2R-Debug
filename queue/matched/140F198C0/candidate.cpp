@@ -32,8 +32,8 @@ struct Quest
     unsigned char n20;                      // 0x20
 };
 
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
-unsigned int UNITS_GetUnitMode(UNIT const*);   // 0x00000001409F3EF0
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
+unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 UNIT* SUNIT_IterateUnitsOfType(D2GameStrc*, int, void*, int(*)(D2GameStrc*,UNIT*,void*));   // 0x0000000140C9B880
@@ -49,9 +49,9 @@ void sub_0000000140F198C0(Quest* pArg1, unsigned char nArg2, unsigned char nArg3
     if (pLocal1->n48 == 1)
     {
         UNIT* pLocal2 = (UNIT*)SUNIT_GetServerUnit(pArg1->p08, 2, pLocal1->n34);
-        if (pLocal2 && UNITS_GetUnitClassId(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 641) == 26)
+        if (pLocal2 && UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 641) == 26)
         {
-            if (UNITS_GetUnitMode((UNIT const*)pLocal2) != 3)
+            if (UnitGetMode((UNIT const*)pLocal2) != 3)
             {
                 UNITS_ChangeAnimMode(pLocal2, 3);
                 pLocal1->n54 = 3;

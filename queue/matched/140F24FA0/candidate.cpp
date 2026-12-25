@@ -3,7 +3,7 @@
 struct D2ClientStrc;
 struct UNIT;
 
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 unsigned short sub_0000000140C9E490(void*);   // 0x0000000140C9E490
 void sub_0000000140D88AC0(void*, void*, void*);   // 0x0000000140D88AC0
@@ -33,7 +33,7 @@ bool sub_0000000140F24FA0(void* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4)
         sub_0000000140D88EC0(pArg3, pArg2, 0);
     else
         sub_0000000140D88EC0(pArg3, pArg2, 1);
-    int nLocal1 = UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PartyScreen.cpp", 292);
+    int nLocal1 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PartyScreen.cpp", 292);
     D2ClientStrc* pLocal2 = UnitGetClient(pArg3);
     sub_0000000140F247D0(pLocal2, nLocal1, 6);
     sub_0000000140D88F80(pArg2, pArg3);

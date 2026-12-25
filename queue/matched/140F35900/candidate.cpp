@@ -35,7 +35,7 @@ struct D2QuestDataStrc
 };
 
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
-D2PlayerDataStrc* UNITS_GetPlayerData(UNIT*);   // 0x00000001409F37A0
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 void* sub_0000000140C08760(void*, void*, int);   // 0x0000000140C08760
 void sub_0000000140D9FA30(void*, void*, int, void*);   // 0x0000000140D9FA30
 void QUESTS_UnitIterate(D2QuestDataStrc*, int, UNIT*, int(*)(D2GameStrc*,UNIT*,void*), bool);   // 0x0000000140DA0340
@@ -47,7 +47,7 @@ void sub_0000000140F35900(D2QuestDataStrc* pArg1, Object_140F35900* pArg2)
 {
     for (int nLocal1 = 0; nLocal1 < 3; ++nLocal1)
     {
-        if (sub_00000001409A5180(UNITS_GetPlayerData(pArg2->p18)->ap40[nLocal1], 17, 0))
+        if (sub_00000001409A5180(UnitGetPlayerInfo(pArg2->p18)->ap40[nLocal1], 17, 0))
         {
             short nLocal2;
             void* pLocal3 = &nLocal2;

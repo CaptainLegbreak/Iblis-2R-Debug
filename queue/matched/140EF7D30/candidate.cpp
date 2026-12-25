@@ -14,7 +14,7 @@ struct Object_140EF7D30
 };
 
 void* sub_000000014090B9F0(void*, void*);   // 0x000000014090B9F0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void sub_0000000140ADCE90(void*, void*, void*);   // 0x0000000140ADCE90
 int sub_0000000140D81420(void*, void*, int, int, short);   // 0x0000000140D81420
@@ -35,7 +35,7 @@ int sub_0000000140EF7D30(void* pArg1, UNIT* pArg2)
     nLocal4 = -nLocal4;
     nLocal5 = -nLocal5;
     int nLocal6 = 0;
-    short nLocal7 = (short)(UNITS_GetUnitClassId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp", 0x14FE) - 19);
+    short nLocal7 = (short)(UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp", 0x14FE) - 19);
     for (int nLocal8 = 0; nLocal6 == 0 && nLocal8 < 3; ++nLocal8)
     {
         nLocal2 += nLocal4 * tLocal1.n08;

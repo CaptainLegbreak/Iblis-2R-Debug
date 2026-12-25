@@ -17,7 +17,7 @@ struct Object_140F148A0
 };
 
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
-int UNITS_GetUnitClassId(void*, void*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(void*, void*, int);   // 0x00000001409F3E10
 // iblis: differs the function keeps 3 parameters
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
 void sub_0000000140D9F560(void*, void*, short, int);   // 0x0000000140D9F560
@@ -26,10 +26,10 @@ void sub_0000000140D9F560(void*, void*, short, int);   // 0x0000000140D9F560
 void sub_0000000140F148A0(Object_140F148A0* pArg1, Object_140F148A0_1* pArg2)
 {
     Object_140F148A0* pLocal1 = pArg1;
-    unsigned short nLocal2 = UNITS_GetUnitClassId(pArg2->p10, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q0.cpp", 49);
+    unsigned short nLocal2 = UnitGetClassEx(pArg2->p10, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q0.cpp", 49);
     if ((short)nLocal2 == 155 && !sub_00000001409A5180(sub_0000000140BC9360(pLocal1->p08, pArg2->p18), 0, 0))
     {
-        if (UNITS_GetUnitClassId(pArg2->p18, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q0.cpp", 54) == 3)
+        if (UnitGetClassEx(pArg2->p18, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q0.cpp", 54) == 3)
         {
             sub_0000000140D9F560(pLocal1, pArg2->p28, 155, 1);
             return;

@@ -29,7 +29,7 @@ struct D2PlayerDataStrc
 };
 
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
-D2PlayerDataStrc* UNITS_GetPlayerData(UNIT*);   // 0x00000001409F37A0
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 void* sub_0000000140C08760(void*, void*, int);   // 0x0000000140C08760
 void sub_0000000140D9FA30(void*, void*, int, void*);   // 0x0000000140D9FA30
 void* sub_0000000140E1D750(void*, void*);   // 0x0000000140E1D750
@@ -41,7 +41,7 @@ void sub_0000000140F39030(Object_140F39030* pArg1, Object_140F39030_2* pArg2)
     Object_140F39030_1* pLocal2 = (Object_140F39030_1*)(&pLocal1->n20);
     for (int nLocal3 = 0; nLocal3 < 3; ++nLocal3)
     {
-        if (sub_00000001409A5180(UNITS_GetPlayerData(pArg2->p18)->ap40[nLocal3], 19, 0) || sub_00000001409A5180(UNITS_GetPlayerData(pArg2->p18)->ap40[nLocal3], 19, 7) || sub_00000001409A5180(UNITS_GetPlayerData(pArg2->p18)->ap40[nLocal3], 19, 8))
+        if (sub_00000001409A5180(UnitGetPlayerInfo(pArg2->p18)->ap40[nLocal3], 19, 0) || sub_00000001409A5180(UnitGetPlayerInfo(pArg2->p18)->ap40[nLocal3], 19, 7) || sub_00000001409A5180(UnitGetPlayerInfo(pArg2->p18)->ap40[nLocal3], 19, 8))
         {
             short nLocal4;
             void* pLocal5 = &nLocal4;

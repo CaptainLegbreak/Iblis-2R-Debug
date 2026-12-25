@@ -1,5 +1,5 @@
 // Source/D2Game/Quests/a1q4.cpp
-// From Iblis-Codex's ACT1Q4_SetInvisibleObjectGUID (1.14d); D2R reads the GUID through UNITS_GetUnitId.
+// From Iblis-Codex's ACT1Q4_SetInvisibleObjectGUID (1.14d); D2R reads the GUID through UnitGetIdEx.
 
 struct D2GameStrc;
 struct UNIT;
@@ -21,7 +21,7 @@ struct D2QuestDataStrc
     D2Act1Quest4Strc tQuestDataEx;                   // +0x20
 };
 
-int UNITS_GetUnitId(UNIT* pUnit, const char*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT* pUnit, const char*, int);   // 0x00000001409F3D30
 // iblis: differs verified name or prototype; this translation unit keeps its own declaration
 
 // 0x0000000140F137A0
@@ -29,5 +29,5 @@ void ACT1Q4_SetInvisibleObjectGUID(D2GameStrc* pGame, D2QuestDataStrc* pQuestDat
 {
     D2Act1Quest4Strc* pQuestDataEx = &pQuestData->tQuestDataEx;
     pQuestDataEx->bInvisibleObjectInitialized = 1;
-    pQuestDataEx->nInvisibleObjectGUID = UNITS_GetUnitId(pUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 1183);
+    pQuestDataEx->nInvisibleObjectGUID = UnitGetIdEx(pUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 1183);
 }

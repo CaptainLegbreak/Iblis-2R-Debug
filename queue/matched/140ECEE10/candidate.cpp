@@ -19,7 +19,7 @@ struct Object_140ECEE10
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_00000001409F4750(void*);   // 0x00000001409F4750
-int sub_00000001409F67C0(UNIT*);   // 0x00000001409F67C0
+int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 int sub_0000000140C9D9E0(void*, void*, void*);   // 0x0000000140C9D9E0
 int sub_0000000140CC37F0(void*, void*);   // 0x0000000140CC37F0
 
@@ -28,7 +28,7 @@ int sub_0000000140ECEE10(void* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140ECEE10
 {
     if (pArg2 == pArg3)
         return 0;
-    if (sub_00000001409F67C0(pArg3))
+    if (UnitIsDead(pArg3))
         return 0;
     if (!sub_00000001409F4750(pArg3))
         return 0;

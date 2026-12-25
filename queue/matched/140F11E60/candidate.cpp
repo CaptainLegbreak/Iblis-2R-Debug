@@ -27,7 +27,7 @@ struct D2QuestDataStrc
     unsigned char n20;                      // 0x20
 };
 
-unsigned int UNITS_GetUnitMode(UNIT const*);   // 0x00000001409F3EF0
+unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*, int);   // 0x0000000140D9F660
 
@@ -44,6 +44,6 @@ void sub_0000000140F11E60(Object_140F11E60* pArg1)
         UNITS_ChangeAnimMode(pArg1->p08, pLocal2->n58);
         return;
     }
-    if (UNITS_GetUnitMode((UNIT const*)pArg1->p08) != 2)
+    if (UnitGetMode((UNIT const*)pArg1->p08) != 2)
         UNITS_ChangeAnimMode(pArg1->p08, 2);
 }

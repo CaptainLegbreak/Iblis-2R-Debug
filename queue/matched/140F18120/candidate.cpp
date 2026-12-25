@@ -35,7 +35,7 @@ struct D2PlayerDataStrc
 };
 
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
-D2PlayerDataStrc* UNITS_GetPlayerData(UNIT*);   // 0x00000001409F37A0
+D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
 void* sub_0000000140C08760(void*, void*, int);   // 0x0000000140C08760
 void sub_0000000140D9FA30(void*, void*, int, void*);   // 0x0000000140D9FA30
@@ -47,7 +47,7 @@ void sub_0000000140F18120(Object_140F18120* pArg1, Object_140F18120_1* pArg2)
     Object_140F18120* pLocal1 = pArg1;
     for (int nLocal2 = 0; nLocal2 < 3; ++nLocal2)
     {
-        if (sub_00000001409A5180(UNITS_GetPlayerData(pArg2->p18)->ap40[nLocal2], 3, 0))
+        if (sub_00000001409A5180(UnitGetPlayerInfo(pArg2->p18)->ap40[nLocal2], 3, 0))
         {
             short nLocal3;
             void* pLocal4 = &nLocal3;

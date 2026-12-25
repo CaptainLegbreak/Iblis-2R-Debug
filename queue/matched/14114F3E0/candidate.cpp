@@ -16,9 +16,9 @@ struct Object_14114F3E0
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern char g_000000014AA56BE8[];   // 0x000000014AA56BE8
 void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void sub_0000000141154690(void*, void*, int);   // 0x0000000141154690
 void* sub_00000001412B1F80(void*, void*);   // 0x00000001412B1F80
 void sub_00000001412C7B50(void*);   // 0x00000001412C7B50
@@ -31,8 +31,8 @@ void sub_000000014114F3E0(void* pArg1, void* pArg2, UNIT* pArg3)
         sub_00000001412C7B50(pArg2);
         return;
     }
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg3);
-    Object_14114F3E0* pLocal2 = (Object_14114F3E0*)sub_00000001403A83B0(nLocal1, UNITS_GetUnitClassId(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\unit_translation.cpp", 0x407));
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg3);
+    Object_14114F3E0* pLocal2 = (Object_14114F3E0*)sub_00000001403A83B0(nLocal1, UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\unit_translation.cpp", 0x407));
     if (!pLocal2)
     {
         sub_00000001412C7B50(pArg2);

@@ -14,7 +14,7 @@ int DUNGEON_GetLevelIdFromRoom(ROOM*);   // 0x000000014090C630
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
 void sub_00000001409A5220(void*, int, int);   // 0x00000001409A5220
 void sub_00000001409A52B0(void*, int, int);   // 0x00000001409A52B0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
 void SUNIT_AttachSound(UNIT*, unsigned short, UNIT*);   // 0x0000000140C9A500
@@ -41,7 +41,7 @@ int sub_0000000140F1C030(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
             if (pLocal4)
             {
                 void* pLocal5 = &pLocal4->n20;
-                sub_0000000140F1B4D0(pLocal5, UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q5.cpp", 488), 1);
+                sub_0000000140F1B4D0(pLocal5, UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q5.cpp", 488), 1);
             }
         }
         else

@@ -18,7 +18,7 @@ struct Object_140EE3180
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
+int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* sub_0000000140CC51D0(void*, void*, int, int);   // 0x0000000140CC51D0
 void sub_0000000140CC97A0(D2GameStrc*, UNIT*, int, int, int);   // 0x0000000140CC97A0
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
@@ -38,7 +38,7 @@ int sub_0000000140EE3180(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
         pLocal2->n18 = UnitGetGameY(pArg2) + 3;
         Fn_140EE3180 pLocal3 = (Fn_140EE3180)(void*)sub_0000000140F0FFD0;
         Fn_140EE3180_1 pLocal4 = (Fn_140EE3180_1)(void*)sub_0000000140F0FDC0;
-        if (UNITS_GetUnitClassId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0x148D) == 527)
+        if (UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0x148D) == 527)
         {
             pLocal3 = (Fn_140EE3180)(void*)sub_0000000140E0B6A0;
             pLocal4 = (Fn_140EE3180_1)(void*)ACT5Q3_OnDrehyaRescued;

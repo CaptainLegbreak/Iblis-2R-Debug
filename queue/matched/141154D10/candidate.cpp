@@ -20,7 +20,7 @@ int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 void* sub_00000001405715E0(void*);   // 0x00000001405715E0
 void sub_0000000140572060(void*);   // 0x0000000140572060
 // iblis: differs a destructor, called for a part of the object
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
+unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void* sub_0000000140BC8B20(void*, void*);   // 0x0000000140BC8B20
 void* sub_0000000140BC8B50(void*, void*);   // 0x0000000140BC8B50
@@ -33,7 +33,7 @@ void sub_0000000141154D10(UNIT* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
 {
     if (UnitGetType(pArg1) != 1 || UnitGetType(pArg2) != 1)
         return;
-    unsigned char nLocal1 = UNITS_GetDataSet((UNIT const*)pArg1);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     int nLocal2 = sub_00000001403A8E10(nLocal1, sub_00000001403A8EA0(pArg1));
     int nLocal3 = sub_00000001403A8E10(nLocal1, sub_00000001403A8EA0(pArg2));
     Object_141154D10 tLocal4;

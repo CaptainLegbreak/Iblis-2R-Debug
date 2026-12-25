@@ -28,7 +28,7 @@ struct D2QuestDataStrc
 void sub_00000001409A5220(void*, int, int);   // 0x00000001409A5220
 void sub_00000001409A5340(void*, int);   // 0x00000001409A5340
 void sub_0000000140C833A0(Object_140C833A0*, int, int);   // 0x0000000140C833A0
-D2ClientStrc* SUNIT_GetClientFromPlayer(UNIT*);   // 0x0000000140C99910
+D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*, int);   // 0x0000000140D9F660
 
 // 0x0000000140F2A5E0
@@ -42,7 +42,7 @@ void sub_0000000140F2A5E0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
         sub_00000001409A5220(pArg3, 26, 6);
         sub_00000001409A5220(pArg3, 26, 7);
         int nLocal1 = pArg1->nDifficulty;
-        D2ClientStrc* pLocal2 = SUNIT_GetClientFromPlayer(pArg2);
+        D2ClientStrc* pLocal2 = UnitGetClient(pArg2);
         sub_0000000140C833A0((Object_140C833A0*)pLocal2, 4, nLocal1);
     }
     D2QuestDataStrc* pLocal3 = QUESTS_GetQuestData(pArg1, 23);

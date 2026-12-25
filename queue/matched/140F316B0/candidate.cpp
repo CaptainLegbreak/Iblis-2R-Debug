@@ -8,13 +8,13 @@ struct Object_140F316B0
     UNIT* p08;                              // 0x08
 };
 
-unsigned int UNITS_GetUnitMode(UNIT const*);   // 0x00000001409F3EF0
+unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void sub_0000000140EA3DD0(void*);   // 0x0000000140EA3DD0
 
 // 0x0000000140F316B0
 int sub_0000000140F316B0(Object_140F316B0* pArg1)
 {
-    if (UNITS_GetUnitMode((UNIT const*)pArg1->p08) != 2)
+    if (UnitGetMode((UNIT const*)pArg1->p08) != 2)
         return 0;
     sub_0000000140EA3DD0(pArg1);
     return 1;
