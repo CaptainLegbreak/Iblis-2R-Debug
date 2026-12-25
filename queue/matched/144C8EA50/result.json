@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144C8EA50",
+ "problems": [],
+ "source_sha256": "f318d24cbf9ff1e04a9bdc1bf41e40c232c7d036b0c140c4eb5352ce86c2d715",
+ "build": "unit",
+ "contributor": "claude-cloud-l3",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411820E0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud-l3",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::leaderboard::v1::client::Score::SerializeWithCachedSizesToArray+0x9e: google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray is marked 0x1456f9cf0 but the original uses 0x1456f9950",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411820E0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::leaderboard::v1::client::Score::SerializeWithCachedSizesToArray+0x9e: google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray is marked 0x1456f9cf0 but the original uses 0"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000144C8EA50",
+  "0x0000000144C91770",
+  "0x0000000144C91810",
+  "0x0000000144C924C0",
+  "0x0000000144C92500",
+  "0x0000000144C92580"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:02",
+ "cl": "19.28.29924"
+}

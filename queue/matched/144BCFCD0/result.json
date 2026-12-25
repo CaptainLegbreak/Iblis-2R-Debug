@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144BCFCD0",
+ "target": "bgs::protocol::leaderboard::v1::client::GetRanksByEntityRangeResponse::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144BCFCD0",
+  "0x0000000144BD6580"
+ ],
+ "imports": {},
+ "source_sha256": "98ad6a28c3a4ca7e0fca9f7f2c942b3ace2b98e46faa423c15fed6d4911009ef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:37:32",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01"
+}

@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144CBE100",
+ "problems": [],
+ "source_sha256": "dd5bc43dcd0d98ed81371e8def83bb3b95b8ce97e567651362217a470c106873",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411A5330",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:27:26Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::block_list::v1::client::BlockedPlayer::SerializeWithCachedSizesToArray+0x102: google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray is marked 0x1456f9cf0 but the original uses 0x1456f9950",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411A5330: the function's own code is equal here already; what still differs is something it uses. First problem: bgs::protocol::block_list::v1::client::BlockedPlayer::SerializeWithCachedSizesToArray+0x102: google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray is marked 0x1456f9cf0 but the origina"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143DA8440",
+  "0x0000000143DA84E0",
+  "0x0000000144CBE100",
+  "0x0000000144CC26F0",
+  "0x0000000144CC27B0",
+  "0x0000000144CC2800",
+  "0x0000000144CC2850",
+  "0x0000000144CC28F0",
+  "0x0000000144CC2940",
+  "0x0000000144CC2E30"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:02",
+ "cl": "19.28.29924"
+}

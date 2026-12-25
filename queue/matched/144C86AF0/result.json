@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144C86AF0",
+ "problems": [],
+ "source_sha256": "1b043406131df6c2cd20984137e27c6eb452798a5c3c9149309d9c7a49cd23db",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x141155440",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions::recent_player: ours is 39 bytes, the original is 46",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141155440: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions::recent_player: ours is 39 bytes, the original is 46"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BE7040",
+  "0x0000000143DC0CE0",
+  "0x0000000144A126D0",
+  "0x0000000144A12D90",
+  "0x0000000144C86AF0",
+  "0x0000000144C8C100",
+  "0x0000000144C8CD90",
+  "0x0000000144C8D3A0",
+  "0x0000000144C8D590",
+  "0x0000000144C8D620",
+  "0x0000000144C8D9E0"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:02",
+ "cl": "19.28.29924"
+}

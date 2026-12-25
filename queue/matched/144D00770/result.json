@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144D00770",
+ "problems": [],
+ "source_sha256": "3f33038445faeab022ee1913db7cb66a5aeb1c222a9016c28107a1c22e35b984",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x14118DB20",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::account::v1::GetGameAccountStateRequest::Clear+0xce: bgs::protocol::account::v1::GameAccountFieldTags::Clear is marked 0x144bfbe50 but the original uses 0x144b52130",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14118DB20: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::account::v1::GetGameAccountStateRequest::Clear+0xce: bgs::protocol::account::v1::GameAccountFieldTags::Clear is marked 0x144bfbe50 but the original uses 0x144b52130"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000144D00770",
+  "0x0000000144D19880",
+  "0x0000000144D19F10",
+  "0x0000000144D1A140",
+  "0x0000000144D1A690",
+  "0x0000000144D1BE50"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:02",
+ "cl": "19.28.29924"
+}

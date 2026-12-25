@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144CBDC40",
+ "problems": [],
+ "source_sha256": "490409a2f6cb3e0a8ac73e653f996f00f050fbadef11f729ac03ddbf70b5641f",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411A53E0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::block_list::v1::client::BlockedPlayer::ByteSize+0x113: google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize has no address marker; the original uses 0x1456f9cf0. Declare it with a trailing \"// 0x00000001456f9cf0\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411A53E0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::block_list::v1::client::BlockedPlayer::ByteSize+0x113: google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize has no address marker; the original uses 0x1456f9cf0. Declare it "
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143DA8440",
+  "0x0000000143DA84E0",
+  "0x0000000144CBDC40",
+  "0x0000000144CC26F0",
+  "0x0000000144CC27B0",
+  "0x0000000144CC2800",
+  "0x0000000144CC2850",
+  "0x0000000144CC28F0",
+  "0x0000000144CC2940",
+  "0x0000000144CC2E30"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:02",
+ "cl": "19.28.29924"
+}

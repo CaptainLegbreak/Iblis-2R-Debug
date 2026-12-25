@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144D9F160",
+ "problems": [],
+ "source_sha256": "84d0d2813af89bbeb43d53fb475d12214a9fb6b9bbc6b3fb747b0dd0341ebb8c",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411CF900",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::notification::v1::VTarget::?$RepeatedPtrField::Clear+0xf: Clear is marked 0x143bcd5e0 but the original uses 0x144da2a80",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411CF900: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::notification::v1::VTarget::?$RepeatedPtrField::Clear+0xf: Clear is marked 0x143bcd5e0 but the original uses 0x144da2a80"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000144D9F160",
+  "0x0000000144DA2A80",
+  "0x0000000144DA31A0",
+  "0x0000000144DA3440",
+  "0x0000000144DA3470",
+  "0x0000000144DA3B40",
+  "0x0000000144DA4190"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:02",
+ "cl": "19.28.29924"
+}

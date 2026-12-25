@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144B57400",
+ "target": "bgs::protocol::account::v1::AccountLevelInfo::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::size, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::io::?A0x6a879f2b::ReadVarint32FromArray, google::protobuf::?A0x6a879f2b::UnknownFieldSet_field_count, google::protobuf::io::?A0x6a879f2b::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0x6a879f2b::WireFormat_ComputeUnknownFieldsSize, google::protobuf::io::?A0x6a879f2b::CodedOutputStream_WriteVarint32FallbackToArray, google::protobuf::io::?A0x6a879f2b::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0x6a879f2b::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0x6a879f2b::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0x6a879f2b::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0x6a879f2b::Inline_WriteFixed64ToArray, google::protobuf::internal::?A0x6a879f2b::Inline_WriteDoubleToArray, google::protobuf::internal::?A0x6a879f2b::Inline_WriteBoolToArray, google::protobuf::internal::?A0x6a879f2b::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0x6a879f2b::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0x6a879f2b::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0x6a879f2b::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0x6a879f2b::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0x6a879f2b::WireFormatLite_WriteFixed64ToArray, google::protobuf::internal::?A0x6a879f2b::WireFormatLite_WriteDoubleToArray"
+ ],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000143CA0610",
+  "0x0000000144B563C0",
+  "0x0000000144B57400",
+  "0x0000000144B83DC0",
+  "0x0000000144B87070",
+  "0x0000000144B87180",
+  "0x0000000144B875E0",
+  "0x0000000144B87BD0",
+  "0x0000000144B88F30",
+  "0x0000000144B89180",
+  "0x0000000144B8C420",
+  "0x0000000144B8C740"
+ ],
+ "imports": {},
+ "source_sha256": "9f0c4d4420240031d6c49f2d984478b6f97ee8b69b1889c3a95ab8d09435d71f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 16:47:51",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::account::v1::VAccountLicense::?$RepeatedPtrField::Clear+0xf: Clear is marked 0x143bcd5e0 but the original uses 0x144b7cdf0",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1410F8510: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::account::v1::VAccountLicense::?$RepeatedPtrField::Clear+0xf: Clear is marked 0x143bcd5e0 but the original uses 0x144b7cdf0"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01"
+}

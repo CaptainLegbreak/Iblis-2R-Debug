@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144B9FED0",
+ "problems": [],
+ "source_sha256": "5386d8d634c8dd2ec2b4eea8a26276fa0722f7b23a4c9d7f4abbb1c238f3d0c2",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x14111F690",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::v2::VAttribute::?$RepeatedPtrField::Clear+0xf: Clear is marked 0x143bcd5e0 but the original uses 0x1448d9de0",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14111F690: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::v2::VAttribute::?$RepeatedPtrField::Clear+0xf: Clear is marked 0x143bcd5e0 but the original uses 0x1448d9de0"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCD5E0",
+  "0x0000000143D17AD0",
+  "0x00000001448D9DE0",
+  "0x000000014491DB10",
+  "0x0000000144AA3670",
+  "0x0000000144B9FED0",
+  "0x0000000144BB6300",
+  "0x0000000144BB6530",
+  "0x0000000144BB8670"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01",
+ "cl": "19.28.29924"
+}

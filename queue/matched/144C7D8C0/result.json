@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144C7D8C0",
+ "target": "bgs::protocol::authentication::v1::GenerateWebCredentialsRequest::SerializeWithCachedSizesToArray",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000144C7D8C0",
+  "0x0000000144C83030",
+  "0x0000000144C84120",
+  "0x0000000144C851F0"
+ ],
+ "imports": {},
+ "source_sha256": "702b93f1f298b43388ce5ae6093e751163e717cb5d6f25a1f4d4f7f73c34a2e5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:38:34",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "target: bgs::protocol::account::v1::AccountId::SerializeWithCachedSizesToArray is marked 0x144b4b910 but the original uses 0x144c7d8c0",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1410F11C0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: target: bgs::protocol::account::v1::AccountId::SerializeWithCachedSizesToArray is marked 0x144b4b910 but the original uses 0x144c7d8c0"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:02"
+}

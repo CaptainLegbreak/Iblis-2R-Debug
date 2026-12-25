@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144CFDB60",
+ "problems": [],
+ "source_sha256": "77333cfec60c5b52a790cb30467b429441c9078a599b7327652d869a5f73578d",
+ "build": "unit",
+ "contributor": "claude-cloud",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x14118C330",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::account::v1::GetAccountStateRequest::entity_id+0x27: bgs::protocol::account::v1::GetAccountStateRequest::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b8990c8",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14118C330: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::account::v1::GetAccountStateRequest::entity_id+0x27: bgs::protocol::account::v1::GetAccountStateRequest::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b8990c8"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCDAE0",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000144B85A80",
+  "0x0000000144B85AB0",
+  "0x0000000144BB5960",
+  "0x0000000144CFDB60",
+  "0x0000000144D19220",
+  "0x0000000144D19B50",
+  "0x0000000144D1A0F0",
+  "0x0000000144D1A1E0",
+  "0x0000000144D1A2D0",
+  "0x0000000144D1A5F0",
+  "0x0000000144D1C010",
+  "0x0000000144D1C0F0",
+  "0x0000000144D1C2E0",
+  "0x0000000144D1D770",
+  "0x0000000144D1DA90",
+  "0x00000001456E0CB0"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:02",
+ "cl": "19.28.29924"
+}

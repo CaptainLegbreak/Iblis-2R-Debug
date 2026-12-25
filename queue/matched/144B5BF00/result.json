@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144B5BF00",
+ "problems": [],
+ "source_sha256": "3f8e08b9ed0dde9a33c84df485a91d10ed37ebe9df12af8727aeea764a8c4694",
+ "build": "unit",
+ "contributor": "claude-cloud",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1410FC030",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::account::v1::PlayScheduleRestriction::play_schedule: ours is 42 bytes, the original is 49",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1410FC030: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::account::v1::PlayScheduleRestriction::play_schedule: ours is 42 bytes, the original is 49"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCDAE0",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000144B5BF00",
+  "0x0000000144B84420",
+  "0x0000000144B85A80",
+  "0x0000000144B85AB0",
+  "0x0000000144B89DB0",
+  "0x0000000144B8CBC0",
+  "0x0000000144B8CC30",
+  "0x0000000144B92380",
+  "0x0000000144B925E0",
+  "0x0000000144B92A00",
+  "0x00000001456E0F50",
+  "0x00000001456E1FE0"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01",
+ "cl": "19.28.29924"
+}

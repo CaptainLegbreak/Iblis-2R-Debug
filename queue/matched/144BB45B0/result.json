@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144BB45B0",
+ "target": "thunk:vdtor:Object_141120C30",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144BA1870",
+  "0x0000000144BB45B0"
+ ],
+ "imports": {},
+ "source_sha256": "bf63b670e895a221cfb57fa1600c18abdf9c2ff233f5248940c4d8241669fcd6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-24 16:24:22",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Repeated_141120C30::~Repeated_141120C30+0xf: sub_00000001406B4820 has no address marker; the original uses 0x144bb1f90. Declare it with a trailing \"// 0x0000000144bb1f90\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141120C30: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Repeated_141120C30::~Repeated_141120C30+0xf: sub_00000001406B4820 has no address marker; the original uses 0x144bb1f90. Declare it with a trailing \"// 0x0000000144bb1f90\""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01"
+}

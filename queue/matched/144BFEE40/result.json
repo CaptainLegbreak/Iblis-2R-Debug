@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144BFEE40",
+ "problems": [],
+ "source_sha256": "5badbfe150f85f4761efefa204be8e4ff523e98c30540caae4c44f4c82ea9653",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x141143050",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "data $LN9+0x45: google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize has no address marker; the original uses 0x1456f9cf0. Declare it with a trailing \"// 0x00000001456f9cf0\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141143050: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: data $LN9+0x45: google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize has no address marker; the original uses 0x1456f9cf0. Declare it with a trailing \"// 0x00000001456f9cf0\""
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BF7DE0",
+  "0x0000000143D19360",
+  "0x0000000143D193B0",
+  "0x0000000143D19B10",
+  "0x0000000143D19B50",
+  "0x0000000143D7B370",
+  "0x0000000143D7CAC0",
+  "0x0000000143D850B0",
+  "0x0000000143D85470",
+  "0x0000000143D85960",
+  "0x0000000144BFEE40",
+  "0x0000000144C025E0"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01",
+ "cl": "19.28.29924"
+}

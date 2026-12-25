@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144D0C3D0",
+ "problems": [],
+ "source_sha256": "f2a9cef3ab765cf5b2aea892d9d440820f11ac81909086ecb12713a3357a063a",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x141194510",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "google::protobuf::io::CodedInputStream::ReadTagWithCutoff+0x1ef: google::protobuf::io::CodedInputStream::ReadTagFallback has no address marker; the original uses 0x1456de3b0. Declare it with a trailing \"// 0x00000001456de3b0\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141194510: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: google::protobuf::io::CodedInputStream::ReadTagWithCutoff+0x1ef: google::protobuf::io::CodedInputStream::ReadTagFallback has no address marker; the original uses 0x1456de3b0. Declare it with a trailin"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000140352CE0",
+  "0x0000000140472AD0",
+  "0x0000000140CBA790",
+  "0x0000000143BCB760",
+  "0x0000000143BCB7C0",
+  "0x0000000143BCC520",
+  "0x0000000143BCCC10",
+  "0x0000000143BCCC80",
+  "0x0000000143BCD580",
+  "0x0000000143BCD5B0",
+  "0x0000000143BCD660",
+  "0x0000000143BCD6D0",
+  "0x0000000143BCDA40",
+  "0x0000000143BCDA50",
+  "0x0000000143BCDB00",
+  "0x0000000143BCDE70",
+  "0x0000000143BD8410",
+  "0x0000000144D0C3D0",
+  "0x0000000144D1BC70",
+  "0x0000000144D1D010",
+  "0x0000000144D1D0D0"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:02",
+ "cl": "19.28.29924"
+}

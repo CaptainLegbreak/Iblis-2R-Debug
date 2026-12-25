@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144B9F570",
+ "problems": [],
+ "source_sha256": "b5fc377346dd20bf1d8b20b14af52ed2fdb94d20092b03ccacce2794177d924f",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x14111EF90",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::channel::v2::SendMessageOptions::attribute: ours is 39 bytes, the original is 46",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14111EF90: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::channel::v2::SendMessageOptions::attribute: ours is 39 bytes, the original is 46"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BE7040",
+  "0x0000000143D17AD0",
+  "0x0000000143D19AF0",
+  "0x00000001448E5250",
+  "0x0000000144B9F570",
+  "0x0000000144BB4FF0",
+  "0x0000000144BB5E90",
+  "0x0000000144BB6020",
+  "0x0000000144BB6170",
+  "0x0000000144BB6580",
+  "0x0000000144BBA670"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01",
+ "cl": "19.28.29924"
+}

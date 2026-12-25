@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144C24FD0",
+ "problems": [],
+ "source_sha256": "f6381e9d0070625ccb4afd07c694d3b8966c6b5ffc1799901b021098935e3608",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x14116C470",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::channel::v2::MemberRemovedNotification::agent_id+0x27: bgs::protocol::channel::v2::MemberRemovedNotification::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b898050",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14116C470: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::channel::v2::MemberRemovedNotification::agent_id+0x27: bgs::protocol::channel::v2::MemberRemovedNotification::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b898050"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x000000014492F600",
+  "0x0000000144A1EF60",
+  "0x0000000144A1F3B0",
+  "0x0000000144A1F830",
+  "0x0000000144C24FD0",
+  "0x0000000144C3D2F0",
+  "0x0000000144C3E8F0",
+  "0x0000000144C3F430",
+  "0x0000000144C3FC50",
+  "0x0000000144C3FF20",
+  "0x0000000144C40100",
+  "0x0000000144C40440",
+  "0x0000000144C439E0",
+  "0x0000000144C43F00"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01",
+ "cl": "19.28.29924"
+}

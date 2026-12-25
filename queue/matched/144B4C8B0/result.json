@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144B4C8B0",
+ "target": "bgs::protocol::account::v1::GameAccountHandle::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144B4C8B0",
+  "0x0000000144B81AC0"
+ ],
+ "imports": {},
+ "source_sha256": "a2b3be6ee5c2298ed74770ffa69d87c6a9a5caf3618d9f2ef2f4c51dd8095cd0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:51:13",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01"
+}

@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144D9F580",
+ "problems": [],
+ "source_sha256": "fe84c44a96ef22c9ae1596220048e48d9c6b47e7619543a013a39697c53d4e0a",
+ "build": "unit",
+ "contributor": "claude-cloud",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411CFB80",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::notification::v1::Subscription::target: ours is 39 bytes, the original is 46",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411CFB80: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::notification::v1::Subscription::target: ours is 39 bytes, the original is 46"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCDAE0",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BE7040",
+  "0x0000000144B85A80",
+  "0x0000000144B85AB0",
+  "0x0000000144D9F580",
+  "0x0000000144DA2B80",
+  "0x0000000144DA31A0",
+  "0x0000000144DA3500",
+  "0x0000000144DA37E0",
+  "0x0000000144DA3910",
+  "0x0000000144DA3B40",
+  "0x0000000144DA4620",
+  "0x0000000144DA4640",
+  "0x0000000144DA46C0",
+  "0x0000000144DA47E0",
+  "0x0000000144DA4870",
+  "0x00000001456E0F50",
+  "0x00000001456E1FE0"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:02",
+ "cl": "19.28.29924"
+}

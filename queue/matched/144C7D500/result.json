@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144C7D500",
+ "target": "bgs::protocol::authentication::v1::GenerateWebCredentialsRequest::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144A86920",
+  "0x0000000144A86DA0",
+  "0x0000000144C7D500",
+  "0x0000000144C83030",
+  "0x0000000144C83C90",
+  "0x0000000144C84120",
+  "0x0000000144C851F0"
+ ],
+ "imports": {},
+ "source_sha256": "7fa400f4cafbcb3e68e4cacfed5fc00de80c3dc26a40542625d5ff9b00c21ebb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:08:46",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:02"
+}

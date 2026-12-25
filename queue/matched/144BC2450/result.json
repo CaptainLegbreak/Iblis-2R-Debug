@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144BC2450",
+ "problems": [],
+ "source_sha256": "e0211aefe0ed3d2e84fed1ba444ee74c1ad29e4f780bea6717305407f0995235",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x14110F0D0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:27:26Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::presence::v1::FieldKey::SerializeWithCachedSizesToArray+0xff: google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray is marked 0x1456f9cf0 but the original uses 0x1456f9950",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14110F0D0: the function's own code is equal here already; what still differs is something it uses. First problem: bgs::protocol::presence::v1::FieldKey::SerializeWithCachedSizesToArray+0xff: google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray is marked 0x1456f9cf0 but the original uses 0x1456f99"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143D4C4D0",
+  "0x0000000143D4C6F0",
+  "0x0000000143D4D230",
+  "0x0000000144A608E0",
+  "0x0000000144BC2450",
+  "0x0000000144BC8050",
+  "0x0000000144BC80A0",
+  "0x0000000144BC8190",
+  "0x0000000144BC8280",
+  "0x0000000144BC8640"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01",
+ "cl": "19.28.29924"
+}

@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "carry-over",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 22:18:30Z",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "bgs::protocol::BGSMessageOptions::Clear+0x69: google::protobuf::UnknownFieldSet::Clear is marked 0x144ba5b70 but the original uses 0x143bcd5e0",
+  "best": true,
+  "reason": "carried over from Iblis-2R 0x141123E20: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::BGSMessageOptions::Clear+0x69: google::protobuf::UnknownFieldSet::Clear is marked 0x144ba5b70 but the original uses 0x143bcd5e0"
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "",
+  "released": "2026-12-25 01:53:01",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

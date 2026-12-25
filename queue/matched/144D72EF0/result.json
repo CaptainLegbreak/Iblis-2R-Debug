@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144D72EF0",
+ "problems": [],
+ "source_sha256": "ccc9f6b8dcc89ce3b7697b1fe7c8b9ce505d7c0b21d75ebd6e38a010e1f7d70f",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411B4CB0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::channel::ChannelRoleSet::role: ours is 39 bytes, the original is 46",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411B4CB0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::channel::ChannelRoleSet::role: ours is 39 bytes, the original is 46"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCDFA0",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BD40B0",
+  "0x0000000143BE7040",
+  "0x0000000143BFDE20",
+  "0x0000000143BFDFD0",
+  "0x0000000143C001B0",
+  "0x0000000144D72EF0",
+  "0x0000000144D74950",
+  "0x0000000144D74CB0",
+  "0x0000000144D750F0",
+  "0x0000000144D75460",
+  "0x0000000144D757E0",
+  "0x0000000144D75820",
+  "0x0000000144D75D50",
+  "0x0000000144D76090",
+  "0x0000000144D76140",
+  "0x0000000144D76180",
+  "0x0000000144D76B20",
+  "0x0000000144D76BE0",
+  "0x00000001456DF160"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:02",
+ "cl": "19.28.29924"
+}

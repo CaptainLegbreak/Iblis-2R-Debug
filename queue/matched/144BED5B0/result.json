@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144BED5B0",
+ "problems": [],
+ "source_sha256": "b0466a350b5adb85616eec70343fdb1c7315834716a1e5dec3b560c7dc13a54a",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x14113D960",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::session::v1::SessionQueueEndNotification::identity+0x27: bgs::protocol::session::v1::SessionQueueEndNotification::default_instance_ is marked 0x14b8971a8 but the original uses 0x14b897c88",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14113D960: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::session::v1::SessionQueueEndNotification::identity+0x27: bgs::protocol::session::v1::SessionQueueEndNotification::default_instance_ is marked 0x14b8971a8 but the original uses 0x14b897c"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCDFA0",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BD40B0",
+  "0x0000000144BED5B0",
+  "0x0000000144BF6560",
+  "0x0000000144BF6A60",
+  "0x0000000144BF6E20",
+  "0x0000000144BF7300",
+  "0x0000000144BF8E00",
+  "0x0000000144BF9080",
+  "0x0000000144BFB1E0",
+  "0x00000001456DF160"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01",
+ "cl": "19.28.29924"
+}

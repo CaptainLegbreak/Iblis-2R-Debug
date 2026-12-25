@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144CB9D50",
+ "problems": [],
+ "source_sha256": "3ec410ac305f261dd4f36009452844d5ef36208fba9d7294a329621fb019fe69",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411A0190",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::resources::v1::GetTitleIconsRequest::title_ids: ours is 41 bytes, the original is 48",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411A0190: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::resources::v1::GetTitleIconsRequest::title_ids: ours is 41 bytes, the original is 48"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCDFA0",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BD40B0",
+  "0x0000000143BFDE20",
+  "0x0000000143BFDFD0",
+  "0x0000000143C001B0",
+  "0x0000000144CB9D50",
+  "0x0000000144CBC5E0",
+  "0x0000000144CBC680",
+  "0x0000000144CBC7F0",
+  "0x0000000144CBC830",
+  "0x0000000144CBC880",
+  "0x0000000144CBC8C0",
+  "0x0000000144CBC8E0",
+  "0x00000001456DF160"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:02",
+ "cl": "19.28.29924"
+}

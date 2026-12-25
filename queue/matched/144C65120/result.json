@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144C65120",
+ "target": "bgs::protocol::friends::v2::client::GetFriendsOptions::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144C65120"
+ ],
+ "imports": {},
+ "source_sha256": "3960ea3d73568d728639cf0ceef5325eaeea0a2f1b1d8e5e30bfd6724015bb6c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:06:51",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:02"
+}

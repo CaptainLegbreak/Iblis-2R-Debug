@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144B6A7A0",
+ "problems": [],
+ "source_sha256": "1d032be6d5893eecbf37e8eb8662a49a10ed64fa1babe76a18fac2e8796b3cc5",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x141105530",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::account::v1::AuthorizedData::license: ours is 41 bytes, the original is 48",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141105530: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::account::v1::AuthorizedData::license: ours is 41 bytes, the original is 48"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCDFA0",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BD40B0",
+  "0x0000000143BFDE20",
+  "0x0000000143C001B0",
+  "0x0000000144B6A7A0",
+  "0x0000000144B86160",
+  "0x0000000144B874A0",
+  "0x0000000144B8A3E0",
+  "0x0000000144B8A420",
+  "0x0000000144B92780",
+  "0x00000001456DF160"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01",
+ "cl": "19.28.29924"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144D9F7D0",
+ "target": "bgs::protocol::notification::v1::Subscription::SharedDtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144D9F7D0"
+ ],
+ "imports": {},
+ "source_sha256": "3103b30e32abc433f8eae3b3259992887a0aa4f88cc0dea9ac31cc29514e65b2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:14:04",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:02"
+}

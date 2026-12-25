@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144CC4AA0",
+ "target": "bgs::protocol::block_list::v1::client::SubscribeResponse::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144822DA0",
+  "0x0000000144CC4AA0",
+  "0x0000000144CC9E00",
+  "0x0000000144CC9EE0",
+  "0x0000000144CC9FF0",
+  "0x0000000144CCA180",
+  "0x0000000144CCA2A0"
+ ],
+ "imports": {},
+ "source_sha256": "119d75d5235a649bf33b14038b11c575df2e0a67dc9094839674fe3168ceb8a8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:10:42",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:02"
+}

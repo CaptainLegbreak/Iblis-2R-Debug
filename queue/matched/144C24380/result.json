@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144C24380",
+ "target": "bgs::protocol::channel::v2::MemberRemovedNotification::MergeFrom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144C24380",
+  "0x0000000144C3AF60"
+ ],
+ "imports": {},
+ "source_sha256": "96d7f4a5ec5950826f58086334955c409b9bf09d578c40c24e1869e55c178433",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:37:50",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01"
+}

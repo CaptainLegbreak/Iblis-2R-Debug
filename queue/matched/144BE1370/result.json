@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144BE1370",
+ "target": "bgs::protocol::session::v1::GetSessionStateByBenefactorResponse::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144BE1370"
+ ],
+ "imports": {},
+ "source_sha256": "661ebe5d9e210f087ea65018f11884e54c063e35d788e1be6de88ddb3f178582",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:02:48",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01"
+}

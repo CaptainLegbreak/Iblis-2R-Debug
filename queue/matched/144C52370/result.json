@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144C52370",
+ "target": "Message_14117F5A0::SerializeWithCachedSizesToArray",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BE7040",
+  "0x0000000143D8A480",
+  "0x0000000143D8A600",
+  "0x0000000143D8A6A0",
+  "0x00000001449840B0",
+  "0x0000000144989DC0",
+  "0x0000000144C52370",
+  "0x0000000144C56120",
+  "0x0000000144C561A0",
+  "0x0000000144C561F0",
+  "0x0000000144C56240",
+  "0x0000000144C56290",
+  "0x0000000144C562E0",
+  "0x0000000144C56380",
+  "0x0000000144C569A0",
+  "0x0000000144C56E90",
+  "0x0000000144C56ED0"
+ ],
+ "imports": {},
+ "source_sha256": "59c328ae579b103d625a8865e38d5370e7382d3610bcfdde3ade51af70feecbe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:06:53",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "Message_14117F5A0::field_18+0x27: Message_14117F5A0::default_instance_ has no address marker; the original uses 0x14b8985f0. Declare it with a trailing \"// 0x000000014b8985f0\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14117F390: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: Message_14117F5A0::field_18+0x27: Message_14117F5A0::default_instance_ has no address marker; the original uses 0x14b8985f0. Declare it with a trailing \"// 0x000000014b8985f0\""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:02"
+}

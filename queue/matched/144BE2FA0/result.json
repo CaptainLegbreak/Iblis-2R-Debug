@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144BE2FA0",
+ "problems": [],
+ "source_sha256": "7a3e708ab8267c8a6031a34219b911f0d83bd0d4bf28ed09212aa26fbcf296d3",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411379C0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::session::v1::GetSessionStateRequest::handle+0x27: bgs::protocol::session::v1::GetSessionStateRequest::default_instance_ is marked 0x14b8971a8 but the original uses 0x14b897c20",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411379C0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::session::v1::GetSessionStateRequest::handle+0x27: bgs::protocol::session::v1::GetSessionStateRequest::default_instance_ is marked 0x14b8971a8 but the original uses 0x14b897c20"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000144BE2FA0",
+  "0x0000000144BF5F00",
+  "0x0000000144BF6330",
+  "0x0000000144BF66F0",
+  "0x0000000144BFB080"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01",
+ "cl": "19.28.29924"
+}

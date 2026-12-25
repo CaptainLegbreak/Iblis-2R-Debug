@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144B9C090",
+ "target": "bgs::protocol::channel::v2::CreateChannelOptions::SharedDtor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403357B0",
+  "0x0000000144B9C090"
+ ],
+ "imports": {},
+ "source_sha256": "6ccd3e91ffbe2b030a09f5754faaafd0f74ec90e07c03921d03480ffe89ccb98",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:58:24",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01"
+}

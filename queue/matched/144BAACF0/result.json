@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144BAACF0",
+ "problems": [],
+ "source_sha256": "3d6d03c164148434ef8536a5e553aacea56316669e3df6ea9e5acf80c139f6b9",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1411277D0",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::channel::v2::Suggestion::channel_id+0x27: bgs::protocol::channel::v2::Suggestion::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b897668",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1411277D0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::channel::v2::Suggestion::channel_id+0x27: bgs::protocol::channel::v2::Suggestion::default_instance_ is marked 0x14b89b6f0 but the original uses 0x14b897668"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x000000014492F780",
+  "0x0000000144944ED0",
+  "0x0000000144944F30",
+  "0x0000000144A1F0A0",
+  "0x0000000144A1F0F0",
+  "0x0000000144BAACF0",
+  "0x0000000144BB61B0",
+  "0x0000000144BB6490",
+  "0x0000000144BB6670",
+  "0x0000000144BBA6B0"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01",
+ "cl": "19.28.29924"
+}

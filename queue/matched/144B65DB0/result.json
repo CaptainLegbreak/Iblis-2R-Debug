@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144B65DB0",
+ "target": "bgs::protocol::account::v1::SecurityStatus::SerializeWithCachedSizesToArray",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000144B65DB0",
+  "0x0000000144B85EF0",
+  "0x0000000144B85F10",
+  "0x0000000144B86220",
+  "0x0000000144B86F80",
+  "0x0000000144B86FD0",
+  "0x0000000144B87680",
+  "0x0000000144B89A40",
+  "0x0000000144B89A90",
+  "0x0000000144B92440",
+  "0x0000000144B92460",
+  "0x0000000144B92AC0"
+ ],
+ "imports": {},
+ "source_sha256": "37cb0df60722a3732a4cb7752898c986126417aa11c357da45ec80f1b3076783",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:37:06",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "target: bgs::protocol::account::v1::GameAccountFieldOptions::SerializeWithCachedSizesToArray is marked 0x144b546e0 but the original uses 0x144b65db0",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1410F6A20: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: target: bgs::protocol::account::v1::GameAccountFieldOptions::SerializeWithCachedSizesToArray is marked 0x144b546e0 but the original uses 0x144b65db0"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01"
+}

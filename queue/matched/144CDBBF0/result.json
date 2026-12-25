@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144CDBBF0",
+ "problems": [],
+ "source_sha256": "c7ceff662145c75c702fe1481daf727e38554d4f3ce7f2be6d0e80eda99404ff",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x14119CE40",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::presence::v1::SubscribeResult::entity_id+0x27: bgs::protocol::presence::v1::SubscribeResult::default_instance_ is marked 0x14b897228 but the original uses 0x14b898f10",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14119CE40: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::presence::v1::SubscribeResult::entity_id+0x27: bgs::protocol::presence::v1::SubscribeResult::default_instance_ is marked 0x14b897228 but the original uses 0x14b898f10"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCDAE0",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000144B85A80",
+  "0x0000000144B85AB0",
+  "0x0000000144BB5960",
+  "0x0000000144CDBBF0",
+  "0x0000000144CE25C0",
+  "0x0000000144CE2A60",
+  "0x0000000144CE2CE0",
+  "0x0000000144CE3700",
+  "0x0000000144CE3DF0",
+  "0x00000001456E0CB0"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:02",
+ "cl": "19.28.29924"
+}

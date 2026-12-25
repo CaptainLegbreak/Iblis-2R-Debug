@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144B658C0",
+ "target": "bgs::protocol::account::v1::SecurityStatus::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::size, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::io::?A0xb4ee0a17::ReadVarint32FromArray, google::protobuf::?A0xb4ee0a17::UnknownFieldSet_field_count, google::protobuf::io::?A0xb4ee0a17::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0xb4ee0a17::WireFormat_ComputeUnknownFieldsSize, google::protobuf::io::?A0xb4ee0a17::CodedOutputStream_WriteVarint32FallbackToArray, google::protobuf::io::?A0xb4ee0a17::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0xb4ee0a17::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0xb4ee0a17::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0xb4ee0a17::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0xb4ee0a17::Inline_WriteFixed64ToArray, google::protobuf::internal::?A0xb4ee0a17::Inline_WriteDoubleToArray, google::protobuf::internal::?A0xb4ee0a17::Inline_WriteBoolToArray, google::protobuf::internal::?A0xb4ee0a17::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0xb4ee0a17::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0xb4ee0a17::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0xb4ee0a17::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0xb4ee0a17::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0xb4ee0a17::WireFormatLite_WriteFixed64ToArray, google::protobuf::internal::?A0xb4ee0a17::WireFormatLite_WriteDoubleToArray"
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000144B658C0",
+  "0x0000000144B86F80",
+  "0x0000000144B86FD0",
+  "0x0000000144B87680",
+  "0x0000000144B89A40",
+  "0x0000000144B89A90",
+  "0x0000000144B92AC0"
+ ],
+ "imports": {},
+ "source_sha256": "37933b5066f63ef0e81562d1af0ba274693ece7c1b58669bcf255fff506f2823",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-24 17:06:49",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::account::v1::GameAccountFieldOptions::ByteSize+0xe3: google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize has no address marker; the original uses 0x1456f9cf0. Declare it with a trailing \"// 0x00000001456f9cf0\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1410F6AF0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::account::v1::GameAccountFieldOptions::ByteSize+0xe3: google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize has no address marker; the original uses 0x1456f9cf0. Declare it wi"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01"
+}

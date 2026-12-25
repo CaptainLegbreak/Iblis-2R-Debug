@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144C67CE0",
+ "problems": [],
+ "source_sha256": "962f5c00bd5cbe4650747cf5918794d89ed076fa80be1d88c45a9d14a3bf5bdb",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x141150C20",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::friends::v2::client::SentInvitation::attributes: ours is 39 bytes, the original is 46",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141150C20: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::friends::v2::client::SentInvitation::attributes: ours is 39 bytes, the original is 46"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCDFA0",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BD40B0",
+  "0x0000000143BE7040",
+  "0x0000000143D17AD0",
+  "0x0000000143D19AF0",
+  "0x0000000143DA02C0",
+  "0x0000000143DA0660",
+  "0x00000001448E5250",
+  "0x0000000144BB4FF0",
+  "0x0000000144C67CE0",
+  "0x0000000144C715A0",
+  "0x0000000144C716B0",
+  "0x0000000144C71800",
+  "0x0000000144C71AC0",
+  "0x0000000144C71D90",
+  "0x0000000144C72060",
+  "0x0000000144C72150",
+  "0x0000000144C721F0",
+  "0x0000000144C72320",
+  "0x0000000144C740F0",
+  "0x00000001456DF160"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:02",
+ "cl": "19.28.29924"
+}

@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144BFF490",
+ "problems": [],
+ "source_sha256": "5672560ef966f82d1268344bc6817a02830ca87b7a69116adc8af17b21f30817",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x141142F90",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::v2::Variant::SerializeWithCachedSizesToArray+0xff: google::protobuf::internal::WireFormatLite::WriteBytesToArray is marked 0x143bcdfe0 but the original uses 0x144b859b0",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141142F90: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::v2::Variant::SerializeWithCachedSizesToArray+0xff: google::protobuf::internal::WireFormatLite::WriteBytesToArray is marked 0x143bcdfe0 but the original uses 0x144b859b0"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143D19360",
+  "0x0000000143D193B0",
+  "0x0000000143D19B10",
+  "0x0000000143D19B50",
+  "0x0000000143D7B370",
+  "0x0000000143D7CAC0",
+  "0x0000000143D850B0",
+  "0x0000000143D850F0",
+  "0x0000000143D85220",
+  "0x0000000143D853D0",
+  "0x0000000143D85420",
+  "0x0000000143D85470",
+  "0x0000000143D85960",
+  "0x0000000144BFF490",
+  "0x0000000144C025E0"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01",
+ "cl": "19.28.29924"
+}

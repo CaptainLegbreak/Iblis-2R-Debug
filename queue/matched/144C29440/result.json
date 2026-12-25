@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144C29440",
+ "target": "bgs::protocol::channel::v2::PrivacyLevelChangedNotification::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144C29440"
+ ],
+ "imports": {},
+ "source_sha256": "27983184acecea6958721f7f6d4f0add785deaaa42103e8fe717ca4d6bc6c741",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:05:31",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01"
+}

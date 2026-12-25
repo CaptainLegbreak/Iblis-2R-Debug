@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144B4DA80",
+ "problems": [],
+ "source_sha256": "90318c80d4d0ab7601f2f5a74e5034b80a73157e5cb22e0b1711cb14c55884d9",
+ "build": "unit",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "ported": "Iblis-2R 0x1410F2C70",
+ "ported_by": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "bgs::protocol::account::v1::AccountReference::ByteSize+0x15d: google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize has no address marker; the original uses 0x1456f9cf0. Declare it with a trailing \"// 0x00000001456f9cf0\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x1410F2C70: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: bgs::protocol::account::v1::AccountReference::ByteSize+0x15d: google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize has no address marker; the original uses 0x1456f9cf0. Declare it with a t"
+  }
+ ],
+ "functions_verified": [
+  "0x0000000143BCDFA0",
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000143BD40B0",
+  "0x0000000144B4DA80",
+  "0x0000000144B85F70",
+  "0x0000000144B86200",
+  "0x0000000144B86B70",
+  "0x0000000144B870C0",
+  "0x0000000144B87630",
+  "0x0000000144B88030",
+  "0x0000000144B881C0",
+  "0x0000000144B891D0",
+  "0x0000000144B89770",
+  "0x0000000144B8CB40",
+  "0x0000000144B8CF30",
+  "0x0000000144B92720",
+  "0x00000001456DF160"
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01",
+ "cl": "19.28.29924"
+}

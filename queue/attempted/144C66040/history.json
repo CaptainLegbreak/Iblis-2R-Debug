@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "",
+  "released": "2026-12-25 01:53:02",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Destroy+0x45: bgs::protocol::v2::VAttribute::?$GenericTypeHandler::Delete is marked 0x143bc4cc0 but the original uses 0x143d848d0",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

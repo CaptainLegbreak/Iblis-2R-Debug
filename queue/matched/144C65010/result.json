@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144C65010",
+ "target": "bgs::protocol::friends::v2::client::GetFriendsOptions::SerializeWithCachedSizes",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCE430",
+  "0x0000000143BCE470",
+  "0x0000000144C65010",
+  "0x0000000144C71880",
+  "0x0000000144C71B60",
+  "0x0000000144C74030"
+ ],
+ "imports": {},
+ "source_sha256": "13c1fcc49e53f268cf1827964f49120d01d66f01d9add47009e227b28c2fb056",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:06:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:02"
+}

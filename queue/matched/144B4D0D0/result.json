@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144B4D0D0",
+ "target": "bgs::protocol::account::v1::GameAccountHandle::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144B4D0D0"
+ ],
+ "imports": {},
+ "source_sha256": "30d6134aa52a2799db1d182e43d8ae01132aaf89e1d511439a6ec1490020707d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 00:36:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:01"
+}

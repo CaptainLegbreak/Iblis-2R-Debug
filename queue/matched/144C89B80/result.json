@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144C89B80",
+ "target": "bgs::protocol::recent_players::v1::client::RecentPlayer::SharedCtor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144C89B80"
+ ],
+ "imports": {},
+ "source_sha256": "a2e49ea8c48b6d62d7aab378baf1204e8928fcdc9f372d31bc556a52b828f61e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 01:09:20",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:53:02"
+}
