@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142FE03B0",
+ "target": "SetEffect",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142FE03B0"
+ ],
+ "imports": {},
+ "source_sha256": "e87592e2e3863a358603f424047aa402f2449364eb43a400dc41f49d2e1d8453",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 00:31:08",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
