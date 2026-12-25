@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145A52360",
+ "target": "Reader::readObject",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145A52360",
+  "0x0000000145B5AE43",
+  "0x0000000145B5AE5E",
+  "0x0000000145B5AE79",
+  "0x0000000145B5AE94",
+  "0x0000000145B5AEAF"
+ ],
+ "imports": {},
+ "source_sha256": "0c0789a9764e8a6343069f3b8298422773bed97c966c9ddeb3d4d4ca8ade57dc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:27:59",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

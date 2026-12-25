@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001434893F0",
+ "target": "UnicodeSetStringSpan::UnicodeSetStringSpan",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x00000001433DDCB0",
+  "0x00000001433DDD60",
+  "0x00000001433DDD80",
+  "0x00000001433DE010",
+  "0x00000001433FEE50",
+  "0x00000001434893F0"
+ ],
+ "imports": {},
+ "source_sha256": "fbd612ed66f89fae36f391e61df8c54b2af2218df153003d354da95076f62b93",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:27:58",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 13:13:37",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
