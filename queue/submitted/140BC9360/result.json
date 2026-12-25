@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BC9360",
+ "target": "sub_0000000140BC9360",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BC9360"
+ ],
+ "imports": {},
+ "source_sha256": "caa7e8487fad42d13e3fcf3a21c39d4f8b92b6a2affb997094287a87338a4c94",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:42:21",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 03:28:41Z",
+   "released": "2026-12-25 03:41:13Z",
+   "reason": "target is 139 bytes vs 78 in the original; wrong function shape, target body not matched.",
+   "compiles": 1,
+   "distance": 1061,
+   "last_problem": "sub_0000000140BC9360: ours is 139 bytes, the original is 78",
+   "best": true
+  }
+ ]
+}

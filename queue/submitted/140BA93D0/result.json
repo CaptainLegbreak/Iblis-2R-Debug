@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BA93D0",
+ "target": "CleanupList_PopFront",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BA4270",
+  "0x0000000140BA93D0"
+ ],
+ "imports": {},
+ "source_sha256": "a42461b6b313d00fb0ca774e63a777e41cbc9b983c5cdc20aaabab6a27f73558",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 11:42:42",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
