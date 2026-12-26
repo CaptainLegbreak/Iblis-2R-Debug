@@ -386,7 +386,7 @@ struct PrintValue
 {
     float operator()(const char* szFormat, float fValue, const ImVec4& color) const;   // 0x0000000141021B10
 };
-float sub_00000001404205A0(float f);   // 0x00000001404205A0
+float floor(float f);   // 0x00000001404205A0
 long long sub_0000000140365E20();   // 0x0000000140365E20
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 long long sub_0000000140365E30();   // 0x0000000140365E30
@@ -744,7 +744,7 @@ void sub_0000000141004B40()
                 {
                     sub_0000000142996790();
                     float fSeconds = sub_00000001404ED0E0(s_history.sub_0000000141027A50().time, s_history.sub_000000014102AC20().time).count() / 1000000000.0f;
-                    print(sub_00000001404205A0(fSeconds + 0.05f) < 10.0f ? "@ 0%.1f s]" : "@ %.1f s]", fSeconds, g_0000000145DD1628);
+                    print(floor(fSeconds + 0.05f) < 10.0f ? "@ 0%.1f s]" : "@ %.1f s]", fSeconds, g_0000000145DD1628);
                 }
             }
             print("CPU: %.1f", g_000000014AA3152C, g_0000000145DD1648);
