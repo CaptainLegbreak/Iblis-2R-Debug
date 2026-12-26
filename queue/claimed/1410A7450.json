@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001410A7450",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-26 03:31:06Z",
+ "batch": "2d-cx7a-20261225193106",
+ "size": 990,
+ "name": "LevelTranslationLayer::ProcessModelVisibility",
+ "file": "Source/D2Prism/Translation/level_translation.cpp",
+ "via": "va"
+}
