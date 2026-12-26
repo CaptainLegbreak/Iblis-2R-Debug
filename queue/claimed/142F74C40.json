@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000142F74C40",
+ "chat": "2d-mr5v",
+ "contributor": "Mars",
+ "claimed": "2026-12-26 02:54:58Z",
+ "batch": "2d-mr5v-20261226025458",
+ "size": 1277,
+ "name": "SpotLightShadows::DrawStaticShadowMaps",
+ "file": "Source/D2Render/shadow_pass.cpp",
+ "via": "va"
+}

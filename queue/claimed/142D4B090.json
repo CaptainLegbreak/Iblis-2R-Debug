@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000142D4B090",
+ "chat": "2d-mr5v",
+ "contributor": "Mars",
+ "claimed": "2026-12-26 02:54:58Z",
+ "batch": "2d-mr5v-20261226025458",
+ "size": 2133,
+ "name": "DecalManager::Tick",
+ "file": "Source/D2Render/decal_manager.cpp",
+ "via": "va"
+}
