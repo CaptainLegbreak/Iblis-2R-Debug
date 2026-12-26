@@ -1,6 +1,5 @@
-// iblis: std:c++17
-
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+// iblis: std:c++17
 
 enum class E8 : unsigned char {};
 struct Buffer;
@@ -48,7 +47,7 @@ struct Object_140FAB4C0
 };
 struct Object_140FAB4C0_1
 {
-    int _unk0x00[5];
+    void* _unk0x00[2];
 };
 struct Object_140FAB4C0_2
 {
@@ -84,7 +83,7 @@ struct Object_140FAB4C0_7
 };
 struct Object_140FAB4C0_8
 {
-    int _unk0x00[3];
+    void* _unk0x00[2];
 };
 struct Object_140FAB4C0_9
 {
@@ -92,7 +91,7 @@ struct Object_140FAB4C0_9
 };
 struct Object_140FAB4C0_12
 {
-    int _unk0x00[3];
+    void* _unk0x00[2];
 };
 struct Object_140FAB4C0_15
 {
@@ -157,7 +156,7 @@ struct sub_00000001403C03E0_Pair
 struct D2Array_140F82CE0
 {
     void*& operator[](unsigned long long);   // 0x0000000140F82CE0
-    void* _unk0x00[1];
+    void* _Elems[4];
 };
 struct Object_1415B0AE0
 {
@@ -268,7 +267,7 @@ void sub_0000000140FAB4C0(Object_140FAB4C0* pArg1)
             tLocal34.n00 = pArg1->n1098;
             tLocal34.n08 = pArg1->n10A0;
             void* aLocal37[] = { pArg1->p10C8, pArg1->p10C8, pArg1->p10D0, pArg1->p10C0 };
-            void* aLocal50[] = { pLocal21, pLocal23, pLocal27, pLocal25 };
+            D2Array_140F82CE0 tIcons = { pLocal21, pLocal23, pLocal27, pLocal25 };
             unsigned char aLocal42[] = { (unsigned char)nLocal28, (unsigned char)nLocal29, nLocal30, nLocal31 };
             Object_140FAB4C0_8 tLocal36;
             void* pLocal35 = &tLocal36;
@@ -290,14 +289,14 @@ void sub_0000000140FAB4C0(Object_140FAB4C0* pArg1)
             tLocal48 = tLocal47;
             sub_0000000140FB8DF0(tLocal48, tLocal44, tLocal39);
             int nLocal49 = 0;
-            for (; (void*)(long long)nLocal49 < sub_0000000140F87890(aLocal50); ++nLocal49)
+            for (; (void*)(long long)nLocal49 < sub_0000000140F87890(&tIcons); ++nLocal49)
             {
-                void* pLocal51 = ((Object_140FAB4C0_18*)&((D2Array_140F82CE0*)aLocal50)->operator[]((long long)nLocal49))->p00;
+                void* pLocal51 = ((Object_140FAB4C0_18*)&tIcons[(long long)nLocal49])->p00;
                 void* pLocal52 = sub_0000000140F82D40(aLocal37, (void*)(long long)nLocal49);
                 ((Object_1415B0AE0*)pLocal51)->sub_00000001415B0AE0((void**)pLocal52);
-                void* pLocal53 = ((Object_140FAB4C0_18*)&((D2Array_140F82CE0*)aLocal50)->operator[]((long long)nLocal49))->p00;
+                void* pLocal53 = ((Object_140FAB4C0_18*)&tIcons[(long long)nLocal49])->p00;
                 ((Interface_140FAB4C0*)pLocal53)->vf10(((Object_140FAB4C0_19*)&((Array_140F82DA0*)aLocal42)->sub_0000000140F82DA0((long long)nLocal49))->n00);
-                void* pLocal54 = ((Object_140FAB4C0_18*)&((D2Array_140F82CE0*)aLocal50)->operator[]((long long)nLocal49))->p00;
+                void* pLocal54 = ((Object_140FAB4C0_18*)&tIcons[(long long)nLocal49])->p00;
                 ((Interface_140FAB4C0_1*)pLocal54)->vf9(((Object_140FAB4C0_19*)&((Array_140F82DA0*)aLocal42)->sub_0000000140F82DA0((long long)nLocal49))->n00);
             }
         }
