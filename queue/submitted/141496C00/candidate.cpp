@@ -1,18 +1,18 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
 
-#define D2_CAPTURES(...) __VA_ARGS__
-// A check whose report gets members of the objects it speaks of, or values worked out from them.
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
+// A check whose report gets a message and the variables it speaks of.
+#define BC_ASSERT_WITH(expr, text, message, report, ...) \
+    ((void)((expr) || ([&](...) -> bool { \
+        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
+        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
+
+#define BC_ASSERT_VALUE_WITH(expr, text, message, report, ...) \
+    ((expr) || ([&](...) -> bool { \
         static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
         return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
-#define BC_ASSERT_SAY(expr, captures, text, message, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        __VA_ARGS__ }() && (__debugbreak(), 0)))
-
+struct D2AssertSite;
 struct Object_1411AD9E0;
 struct Object_1411ADB00;
 struct Object_142FD8D60;
@@ -27,56 +27,58 @@ struct Object_141496C00_3;
 struct Object_141496C00_4;
 struct Object_141496C00_5;
 struct Object_141496C00_6;
+struct Object_141496C00_7;
+struct Object_141496C00_8;
+struct Object_141496C00_9;
+struct Object_141496C00_10;
 struct Object_141496C00
 {
     long long _unk0x00[12];
 };
-struct alignas(8) Object_141496C00_1
+struct Object_141496C00_1
 {
-    void* _unk0x00[2];
-    unsigned char n10;                  // 0x10
-    unsigned char _unk0x11;
-    unsigned short _unk0x12;
-    int _unk0x14;
-    void* _unk0x18[2];
-    unsigned char n28;                  // 0x28
-    unsigned char _unk0x29;
-    unsigned short _unk0x2A;
-    int _unk0x2C;
-    void* _unk0x30[3];
-    unsigned char n48;                  // 0x48
-    unsigned char _unk0x49;
-    unsigned short _unk0x4A;
-    int _unk0x4C;
-    void* _unk0x50[11];
-    int nA8;                            // 0xA8
-    unsigned char nAC;                  // 0xAC
-    unsigned char _unk0xAD;
-    unsigned short _unk0xAE;
-    void* _unk0xB0[5];
+    long long _unk0x00[12];
 };
 struct Object_141496C00_2
+{
+    void* _unk0x00[2];
+};
+struct Object_141496C00_3
+{
+    void* _unk0x00[3];
+};
+struct Object_141496C00_4
+{
+    void* _unk0x00[4];
+};
+struct Object_141496C00_5
 {
     char _unk0x00[0x10];
     unsigned char n10;                  // 0x10
 };
-struct Object_141496C00_3
+struct Object_141496C00_6
 {
     char _unk0x00[0xC8];
     unsigned char nC8;                  // 0xC8
 };
-struct Object_141496C00_4
+struct Object_141496C00_7
 {
     void* _unk0x00[2];
 };
-struct Object_141496C00_5
+struct Object_141496C00_8
 {
     char _unk0x00[0x4];
     unsigned char n04;                  // 0x04
 };
-struct Object_141496C00_6
+struct Object_141496C00_9
 {
     int n00;                            // 0x00
+};
+struct Object_141496C00_10
+{
+    int n00;                            // 0x00
+    unsigned char n04;                  // 0x04
+    char _unk0x05[0x2B];
 };
 
 struct sub_00000001403C03E0_Pair
@@ -96,7 +98,7 @@ struct SharedRef_140679190
     void* _unk0x00[1];
 };
 void* c_str(void*);   // 0x000000014033DC20
-void* sub_00000001405715E0(void*);   // 0x00000001405715E0
+void* D2DebugString(void*);   // 0x00000001405715E0
 bool sub_000000014067AF70(void*);   // 0x000000014067AF70
 void* sub_000000014067B010(void*);   // 0x000000014067B010
 void* sub_00000001406806C0(void*);   // 0x00000001406806C0
@@ -110,7 +112,9 @@ unsigned char sub_00000001411ADB00(Object_1411ADB00*, unsigned int, unsigned cha
 void* sub_000000014128E060(void*, int);   // 0x000000014128E060
 void* sub_00000001413AD730(void*);   // 0x00000001413AD730
 void* sub_00000001413AF190();   // 0x00000001413AF190
-void* sub_00000001413ED410(void*, void*);   // 0x00000001413ED410
+void* Make(void*, void*);   // 0x00000001413ED410
+bool sub_00000001414991A0(D2AssertSite*, const char*, void* const&);   // 0x00000001414991A0
+// iblis: differs the variables are handed on by their address
 bool sub_000000014149B1E0(void*, void*);   // 0x000000014149B1E0
 void* sub_000000014149B230(void*);   // 0x000000014149B230
 float sub_000000014149C0E0(void*);   // 0x000000014149C0E0
@@ -133,10 +137,6 @@ void sub_0000000142FD9E70(Object_142FD9E70*, unsigned char);   // 0x0000000142FD
 bool sub_000000014300B9D0(int, void*);   // 0x000000014300B9D0
 void sub_000000014300BF80(Object_14300C1B0*, int, void*, Object_14300BF80_2*, unsigned char, unsigned char, unsigned char);   // 0x000000014300BF80
 
-struct D2AssertSite;
-bool sub_00000001414991A0(D2AssertSite*, char const*, void*const&);   // 0x00000001414991A0
-// iblis: differs what a check hands on is known by its address here
-
 // 0x0000000141496C00
 void sub_0000000141496C00(void* pArg1, int nArg2)
 {
@@ -153,83 +153,87 @@ void sub_0000000141496C00(void* pArg1, int nArg2)
         }
     }
     Object_141496C00 tLocal3;
-    sub_00000001405715E0(&tLocal3);
+    D2DebugString(&tLocal3);
     void* pLocal4 = sub_00000001406E6670(pArg1);
     if (sub_00000001411AD9E0((Object_1411AD9E0*)pLocal4, 0, &tLocal3))
     {
         Object_141496C00_1 tLocal5;
-        sub_00000001405715E0(&tLocal5.n48);
+        D2DebugString(&tLocal5);
         void* pLocal6 = sub_00000001406E6670(pArg1);
-        sub_00000001411AD9E0((Object_1411AD9E0*)pLocal6, 1, &tLocal5.n48);
+        sub_00000001411AD9E0((Object_1411AD9E0*)pLocal6, 1, &tLocal5);
         unsigned char nLocal7 = 16;
         void* pLocal8 = sub_000000014149C160();
-        ((sub_00000001403C03E0_Pair*)(&tLocal5.n48))->Make(&tLocal5);
-        sub_000000014149CE30(pLocal8, &tLocal5.n10, &tLocal5);
-        void* pLocal9 = sub_000000014149C160();
-        if (sub_000000014149B1E0(&tLocal5.n10, sub_000000014149CD60(pLocal9, &tLocal5.n28)))
+        Object_141496C00_2 tLocal9;
+        ((sub_00000001403C03E0_Pair*)(&tLocal5))->Make(&tLocal9);
+        Object_141496C00_3 tLocal10;
+        sub_000000014149CE30(pLocal8, &tLocal10, &tLocal9);
+        void* pLocal11 = sub_000000014149C160();
+        Object_141496C00_4 tLocal12;
+        if (sub_000000014149B1E0(&tLocal10, sub_000000014149CD60(pLocal11, &tLocal12)))
         {
-            nLocal7 = ((Object_141496C00_2*)sub_000000014149B230(&tLocal5.n10))->n10;
+            nLocal7 = ((Object_141496C00_5*)sub_000000014149B230(&tLocal10))->n10;
         }
         else
         {
 #line 723 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\translation_animation_events.cpp"
-            BC_ASSERT_SAY(false, (&c0 = *(char*)(&tLocal5.n48)), "false", "\"Unknown part name %s\"", void* pLocal1 = c_str((&c0)); return sub_00000001414991A0((D2AssertSite*)&site, "Unknown part name %s", *(void*const*)(&pLocal1)););
+            BC_ASSERT_WITH(false, "false", "\"Unknown part name %s\"", sub_00000001414991A0, "Unknown part name %s", c_str(&tLocal5));
         }
-        Object_141496C00_3* pLocal10 = (Object_141496C00_3*)sub_000000014128E060(pLocal1, nArg2);
-        if (!pLocal10)
+        Object_141496C00_6* pLocal13 = (Object_141496C00_6*)sub_000000014128E060(pLocal1, nArg2);
+        if (!pLocal13)
         {
-            ((Array_140572060*)(&tLocal5.n48))->Array_140572060::~Array_140572060();
+            ((Array_140572060*)(&tLocal5))->Array_140572060::~Array_140572060();
             ((Array_140572060*)(&tLocal3))->Array_140572060::~Array_140572060();
             sub_0000000141066AE0(pArg1);
             return;
         }
-        void* pLocal11 = &pLocal10->nC8;
-        Object_141496C00_4 tLocal12;
-        sub_00000001413ED410(pLocal11, &tLocal12);
-        if (!sub_000000014067AF70(&tLocal12))
+        void* pLocal14 = &pLocal13->nC8;
+        Object_141496C00_7 tLocal15;
+        Make(pLocal14, &tLocal15);
+        if (!sub_000000014067AF70(&tLocal15))
         {
-            ((SharedRef_140679190*)(&tLocal12))->SharedRef_140679190::~SharedRef_140679190();
-            ((Array_140572060*)(&tLocal5.n48))->Array_140572060::~Array_140572060();
+            ((SharedRef_140679190*)(&tLocal15))->SharedRef_140679190::~SharedRef_140679190();
+            ((Array_140572060*)(&tLocal5))->Array_140572060::~Array_140572060();
             ((Array_140572060*)(&tLocal3))->Array_140572060::~Array_140572060();
             sub_0000000141066AE0(pArg1);
             return;
         }
-        void* pLocal13 = sub_00000001406806C0(sub_000000014067B010(&tLocal12));
-        Object_141496C00_5* pLocal14 = (Object_141496C00_5*)sub_0000000140689B60(pLocal13);
-        void* pLocal15 = sub_000000014068AEE0(pLocal13);
-        for (; pLocal14 != pLocal15; pLocal14 = (Object_141496C00_5*)(&pLocal14->n04))
+        void* pLocal16 = sub_00000001406806C0(sub_000000014067B010(&tLocal15));
+        Object_141496C00_8* pLocal17 = (Object_141496C00_8*)sub_0000000140689B60(pLocal16);
+        void* pLocal18 = sub_000000014068AEE0(pLocal16);
+        for (; pLocal17 != pLocal18; pLocal17 = (Object_141496C00_8*)(&pLocal17->n04))
         {
-            Object_141496C00_6* pLocal16 = (Object_141496C00_6*)pLocal14;
-            void* pLocal17 = sub_000000014105ECA0(pLocal1, pLocal16->n00);
-            if (!pLocal17 || sub_00000001417B1D40(pLocal17) != nLocal7)
+            Object_141496C00_9* pLocal19 = (Object_141496C00_9*)pLocal17;
+            void* pLocal20 = sub_000000014105ECA0(pLocal1, pLocal19->n00);
+            if (!pLocal20 || sub_00000001417B1D40(pLocal20) != nLocal7)
             {
                 continue;
             }
-            void* pLocal18 = sub_00000001413AF190();
-            int nLocal19 = pLocal16->n00;
-            void* pLocal20 = c_str(&tLocal3);
-            void* pLocal21 = sub_0000000142DA04F0(pLocal18, pLocal20, nLocal19);
-            if (pLocal21)
+            void* pLocal21 = sub_00000001413AF190();
+            int nLocal22 = pLocal19->n00;
+            void* pLocal23 = c_str(&tLocal3);
+            void* pLocal24 = sub_0000000142DA04F0(pLocal21, pLocal23, nLocal22);
+            if (pLocal24)
             {
                 sub_00000001413AD730(sub_0000000142EC2920());
                 if (sub_000000014149C3B0(fLocal2))
                 {
-                    unsigned char nLocal22 = 0;
-                    void* pLocal23 = sub_00000001406E6670(pArg1);
-                    sub_00000001411ADB00((Object_1411ADB00*)pLocal23, 2, &nLocal22);
-                    tLocal5.nA8 = pLocal16->n00;
-                    tLocal5.nAC = nLocal22;
-                    sub_0000000142FD8D60((Object_142FD8D60*)pLocal21);
-                    sub_0000000142FD9D60((Object_142FD9D60*)pLocal21, 1);
-                    sub_0000000142FD9E70((Object_142FD9E70*)pLocal21, 1);
-                    void* pLocal24 = sub_00000001413AD730(sub_0000000142EC2920());
-                    void* pLocal25 = pArg1;
-                    sub_000000014300BF80((Object_14300C1B0*)pLocal24, nArg2, pLocal25, (Object_14300BF80_2*)(&tLocal5.nA8), 1, 1, 1);
+                    unsigned char nLocal25 = 0;
+                    void* pLocal26 = sub_00000001406E6670(pArg1);
+                    sub_00000001411ADB00((Object_1411ADB00*)pLocal26, 2, &nLocal25);
+                    Object_141496C00_10 tLocal27;
+                    tLocal27.n00 = pLocal19->n00;
+                    tLocal27.n04 = nLocal25;
+                    sub_0000000142FD8D60((Object_142FD8D60*)pLocal24);
+                    sub_0000000142FD9D60((Object_142FD9D60*)pLocal24, 1);
+                    sub_0000000142FD9E70((Object_142FD9E70*)pLocal24, 1);
+                    void* pLocal28 = sub_00000001413AD730(sub_0000000142EC2920());
+                    void* pLocal29 = pArg1;
+                    sub_000000014300BF80((Object_14300C1B0*)pLocal28, nArg2, pLocal29, (Object_14300BF80_2*)(&tLocal27), 1, 1, 1);
                 }
             }
         }
-        ((SharedRef_140679190*)(&tLocal12))->SharedRef_140679190::~SharedRef_140679190();
-        ((Array_140572060*)(&tLocal5.n48))->Array_140572060::~Array_140572060();
+        ((SharedRef_140679190*)(&tLocal15))->SharedRef_140679190::~SharedRef_140679190();
+        ((Array_140572060*)(&tLocal5))->Array_140572060::~Array_140572060();
     }
     ((Array_140572060*)(&tLocal3))->Array_140572060::~Array_140572060();
     sub_0000000141066AE0(pArg1);
