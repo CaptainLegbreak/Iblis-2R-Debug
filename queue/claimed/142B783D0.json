@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000142B783D0",
+ "chat": "2d-9zy1",
+ "contributor": "claude",
+ "claimed": "2026-12-26 16:20:02Z",
+ "batch": "2d-9zy1-20261226082002",
+ "size": 7146,
+ "name": "Renderer::Initialize",
+ "file": "Source/D2Render/renderer.cpp",
+ "via": "filter"
+}
