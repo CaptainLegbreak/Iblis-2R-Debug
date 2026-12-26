@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-25 11:17:13Z",
   "reason": "contrib/translate: not translated: runtime function isprint"
+ },
+ {
+  "chat": "2d-9zy1",
+  "contributor": "claude",
+  "time": "2026-12-26 06:51:44Z",
+  "reason": "not equal by now"
  }
 ]
