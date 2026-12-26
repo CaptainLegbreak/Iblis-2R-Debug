@@ -67,8 +67,7 @@ void Add_1416E1850::operator()(unsigned long long nIndex, const Font_1416E1850& 
         tText = p08->t08;
         tBack = p08->t18;
     }
-    int nLeft = *p10 + nX + tSize.n08;
-    int nCenter = nLeft - (-(nWidth - tSize.n10)) / 2;
+    int nCenter = *p10 + nX + tSize.n08 + (nWidth - tSize.n10) / 2;
     int nTop = *p18 + ((*p20)->p80->n24 - tSize.n0C);
     Glyph_1416E1850 tGlyph;
     tGlyph.t00 = tFont;

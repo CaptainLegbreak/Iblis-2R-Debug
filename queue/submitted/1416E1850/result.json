@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001416E1850",
+ "target": "Add_1416E1850::operator()",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001416E1850"
+ ],
+ "imports": {},
+ "source_sha256": "d94e41bf7089a3b15cdf4b248c0f7c405eed13bfa59858a8ba9c1ca608ed7734",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 16:27:59",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-j129",
+   "contributor": "claude",
+   "claimed": "2026-12-26 07:15:54Z",
+   "released": "2026-12-26 15:19:05Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2d-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-26 15:55:12Z",
+   "released": "2026-12-26 16:21:29Z",
+   "reason": "equal but for one expression at +0xF4: the original works nWidth - tSize.n10 out in ecx/edx (mov rcx,[tSize]; mov ecx,[rcx+10h]; mov edx,[nWidth]; sub edx,ecx; mov ecx,edx; mov eax,ecx; cdq), ours in eax/ecx, 2 bytes shorter. Something else is in eax while it is worked out. Tried 40 spellings of nLeft + (nWidth - n10) / 2: casts, long long, unsigned, unary minus, -(x) / 2, >> 1, chained assignment. Everything else is right.",
+   "compiles": 48,
+   "distance": 8,
+   "last_problem": "Add_1416E1850::operator(): ours is 531 bytes, the original is 533",
+   "best": true
+  }
+ ]
+}
