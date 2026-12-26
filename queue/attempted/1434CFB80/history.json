@@ -9,5 +9,15 @@
   "distance": 1036,
   "last_problem": "sub_00000001434CFB80: ours is 3270 bytes, the original is 3306",
   "best": true
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-26 14:03:55Z",
+  "released": "2026-12-26 14:10:26Z",
+  "reason": "marker eh:sc; before: 3270/3306 bytes, C++ exception local cleanup missing; after marker: same 3270/3306, first at +0x53: orig 7b 0c 00 00 / ours 57 0c 00 00; 1 compile this batch.",
+  "compiles": 1,
+  "distance": 1036,
+  "last_problem": "sub_00000001434CFB80: ours is 3270 bytes, the original is 3306"
  }
 ]
