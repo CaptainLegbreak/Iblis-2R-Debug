@@ -33,7 +33,7 @@ def solve(slots, end, cookie, most=1200, alone=(), inner=(), free=(), guess=()):
         if r is None: continue
         cost, L = r
         if (sum(x[2] + 7 & ~7 for x in L) > 64) != dense: cost += 1.5
-        if cookie and not any(x[5] for x in L): cost += .3
+        if cookie and not any(x[5] for x in L): cost += .3 if L[-1][2] > 8 or L[-1][4] > 8 else 1.5   # it guards something, and nothing that small but a text
         if best is None or cost < best[0]: best = (cost, L, dense)
     return best and (best[0], _sizes(best[1], slots, best[2], guess))
 

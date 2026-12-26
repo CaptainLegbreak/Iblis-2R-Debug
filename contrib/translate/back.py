@@ -119,6 +119,7 @@ class Writer:
             if b is None or b != (o + z*(j - k), z, f) or not only(b[0]) or len(U.get(b[0], ())) != 1: break
             j += 1
         m = j - k; V = [T[i][1].a[1] for i in range(k, j)]; tail = 0
+        if j < len(T) and target(T[j]) and target(T[j])[0] == o + z*m and only(o + z*m): return None   # the next member of a struct
         if j < len(T) and isinstance(T[j], tuple) and T[j][0] == 'e' and T[j][1].op == 'zero' and T[j][1].a[2].op == 'c' and T[j][1].a[0].op == 'ao' and T[j][1].a[0].a[0].op == 'sl' and T[j][1].a[0].a[0].d == o + z*m and T[j][1].a[2].d % z == 0 and not U.get(o + z*m + z, ()): tail = T[j][1].a[2].d // z
         if m < 3 and not (m == 2 and not tail and any(h != 'store' and h != 'lea' for _, h in U.get(o, ()))) and not (tail and m >= 1 and not (m == 1 and z == 1)): return None
         if o in s.notab: return None
@@ -283,6 +284,7 @@ class Writer:
                     R = Q
                 if s.opt.get('exact', 1): R = s.exact(rd, S, R, H)
                 s.al16 = {S[b[0]].o for a, b in zip(R, R[1:]) if s.opt.get('al16', 1) and b[2] < 64 and not S[b[0]].o % 16 and not b[2] % 16 and S[b[0]].o - S[a[0]].o - a[2] >= 8 and a[3] <= a[2]}   # eight bytes left free in front of it: it stands on a multiple of 16
+                if rd.cookie is not None and {x[5] for x in R if x[5]} == {2} and not any(S[y].step or S[y].o in s.txt or S[y].o in s.tab for x in R if x[5] for y in range(x[0], x[0] + x[1])) and any(it.n is not None and it.n.op == 'zero' and it.n.a[0].op == 'ao' and it.n.a[0].a[0].op == 'sl' and it.n.a[0].a[0].d in {S[x[0]].o for x in R if x[5]} for it in rd.items): R = [tuple(x[:5]) + ((1,) if x[5] else (0,)) for x in R]   # a struct among them: all are
                 s.groups = [(S[x[0]].o, x[5]) for x in R] if rd.cookie is not None else None
                 for i, k, z, lo, hi, g in R:
                     x = S[i]
@@ -2123,6 +2125,8 @@ class Writer:
             # declared in its namespace, defined under the whole name: tools/consistency.py reads the name of a definition as it stands
             T.append('namespace %s { %s %s(%s); %s' % (' { namespace '.join(ns), s.selfret, nm.split('::')[-1], ', '.join(re.sub(r' = [^,]*$', '', p_) for p_ in ps), '}' * len(ns))); head[1] = '%s %s(%s)' % (s.selfret, '::'.join(ns + [nm.split('::')[-1]]), ', '.join(ps))
         t = ('\n'.join(T + head) + '\n').replace('(void*!)', '(void*)')
+        for u in getattr(s, 'unions', ()): t = re.sub(r'(?m)^struct %s;$' % u, 'union %s;' % u, t)
+        t = t.replace('   // union\n', '\n')
         t = s.braced(t)
         if '__m128' in t and 'xmmintrin.h' not in t and 'intrin.h>' not in t: t = t.replace('\n\n', '\n#include <xmmintrin.h>\n\n', 1)
         return s.ctext(t) if s.opt.get('c') else t
@@ -2213,7 +2217,7 @@ class Writer:
         s.low8 = x.size % 4 == 0 and (bool(x.size % 8) or any(isinstance(o, int) and o % 8 == 4 for o in own))
         s.lowz = 1 if x.size % 2 else 2 if x.size % 4 else 4   # six bytes: no whole number in them, which would make them eight
         wide = any(o in getattr(s, 'al16', ()) for o in own)
-        if wide and not x.m and not x.arr and x.size and x.size % 16 == 0 and any(o in s.copied for o in own): return ['struct alignas(16) %s' % x.name, '{', '    void* _unk0x00[%d];' % (x.size // 8), '};']   # copied byte by byte
+        if wide and not x.m and not x.arr and x.size and x.size % 16 == 0 and (any(o in s.copied for o in own) or not any(z == 16 for o in own for z, _ in s.rd.all.get(o, ()))): return ['struct alignas(16) %s' % x.name, '{', '    void* _unk0x00[%d];' % (x.size // 8), '};']   # copied byte by byte
         if wide and not x.m and not x.arr and x.size and x.size % 16 == 0: return ['struct %s' % x.name, '{'] + ['    __m128 _unk0x%02X;' % (16 * q) for q in range(x.size // 16)] + ['};']
         half = min([frame.low(o) for o in own if isinstance(o, int)] or [8]) if x.size and own else 8; half = half if half < frame.align(x.size or 1) and not any(e.sz > half for e in x.m.values()) else 0   # an explicit alignment is the only one below its size the compiler keeps
         L = ['struct %s%s' % ('__declspec(align(16)) ' if wide else 'alignas(%d) ' % half if half else 'alignas(8) ' if x.__dict__.get('al') else '', x.name), '{'] + (['    %s() = default;' % x.name, '    %s(int, int, int);' % x.name] if x.__dict__.get('np') else []); at = 0; al = 1; pk = any(o % e.sz for o, e in x.m.items()) or bool(x.size) and any(e.sz <= 8 and x.size % e.sz for e in x.m.values())
@@ -2246,6 +2250,9 @@ class Writer:
             for q, l in enumerate(L):
                 m = re.match(r'    ([^\[\]]+[ *]\w+;)( *// 0x\w+)?$', l)
                 if m: L[q] = '    union { %s char _bytes[%d]; };%s' % (m[1], tsize(m[1].rstrip(';').rsplit(' ', 1)[0]) or 8, m[2] or ''); break
+        if guarded and s.guarded is not None and 4 < (x.size or at) <= 8 and ms and not any(re.search(r'\w\[\w+\];', l) and '_bytes[' not in l for l in L[2:]) and not (s.method and s.method[0] is x):   # so small, only an array in it makes it guarded, and not one in a union inside it
+            q_ = [re.sub(r'^    union \{ (.*;) char _bytes\[\d+\]; \};', r'    \1', l) for l in L[2:]]
+            L = ['union %s   // union' % x.name, '{', '    struct', '    {'] + ['    ' + l for l in q_] + ['    };', '    char _bytes[%d];' % (x.size or at)]; s.unions = getattr(s, 'unions', set()) | {x.name}
         if s.opt.get('guard') and own and x.size == 8 and not ms: L[2:] = ['    char _unk0x00[8];']
         if s.opt.get('blob') and own and s.rd.cookie is not None:
             Q = []
