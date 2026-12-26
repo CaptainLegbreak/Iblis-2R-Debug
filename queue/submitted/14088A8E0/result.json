@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014088A8E0",
+ "target": "IosBase::clear",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014088A8E0"
+ ],
+ "imports": {},
+ "source_sha256": "603de161556a1079409fc1bd418fe299d5c8e2d8247c8e16e7960f83e0fa90ac",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 01:44:45",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
