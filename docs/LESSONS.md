@@ -553,6 +553,9 @@ All of these were "one or two instructions off" for days, and each has one sourc
 - **`mov rax, [p]; mov rax, [rax]; movsxd rcx, i; lea rax, [rax + rcx*8]`**: `p->pList->aItems[i]`, an array that is a member of what the pointer points to. Through a plain pointer the index comes first (0x142B87080).
 - **Two copies of 16 bytes in a row, the second object on a multiple of 16**, whose addresses are then passed: classes passed by value, not locals (0x142F19E00).
 - **`std::initializer_list` built and then copied once more** before the call: C++17 with the allocator call written inside the argument list, `f(&map, std::initializer_list<E>{ ... }, Alloc(&t))` (0x14033B430).
+- **A big struct built in the call and passed by value, copied three times, the last copy after a later argument was stored** (0x14168DF20, open for days): C++17, the braces written straight in the argument list, and the `bool` parameter before it given a comparison
+  (`f(p, &t, c_str(x), p->n == 3, Options{ 17, 0, 0, "", {}, ... }, true)`), not a value worked out before. Its frame: the hidden result of the inner call was a class with a constructor and a `char` array (unguarded copies, guarded result), and
+  the options' zeroed 8-byte members were `long long`: as pointers they brought the whole struct in front of the string.
 - Temporaries of a `?:` destroyed only after a later call belong to that call's expression: write the whole chain as one (`Insert(&map, Pair(Entry("captcha", c ? A() : B())))` with classes that have constructors and destructors, 0x144A87D40).
 
 ## Small functions the translator couldn't read (2d-cx7a, 2026-12-26)
