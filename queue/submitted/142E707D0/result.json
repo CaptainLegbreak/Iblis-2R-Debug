@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142E707D0",
+ "target": "PrismContext::GetThreadLoadingFrameBundle",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142E707D0",
+  "0x0000000145B69CF0",
+  "0x0000000145B69D30"
+ ],
+ "imports": {},
+ "source_sha256": "05c9f6349492bb321f8faa8347da59436a94c1ea6b335268494eaf97f6e3e932",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 09:18:36",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2d-j129",
+   "contributor": "claude",
+   "claimed": "2026-12-26 07:15:54Z",
+   "released": "2026-12-26 15:19:05Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
