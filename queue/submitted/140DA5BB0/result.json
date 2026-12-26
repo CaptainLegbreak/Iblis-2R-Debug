@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DA5BB0",
+ "target": "ProcessSystemMessage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DA5BB0",
+  "0x0000000140DA91A0",
+  "0x0000000140DA91E0",
+  "0x0000000140DA92A0",
+  "0x0000000140DA9320",
+  "0x0000000140DA93A0",
+  "0x0000000140DA9500",
+  "0x0000000140DA9540",
+  "0x0000000140DA9580",
+  "0x0000000140DA9840",
+  "0x0000000140DA9880"
+ ],
+ "imports": {},
+ "source_sha256": "33d5640cdaf4fae39d48851b927e34cbb0eab71025cfc8f28f6e8e510f66416b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 02:09:50",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
