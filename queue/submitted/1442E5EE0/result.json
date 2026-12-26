@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001442E5EE0",
+ "target": "vp8_diamond_search_sad_c",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001442E5EE0",
+  "0x00000001442EDE20",
+  "0x00000001442EDF10",
+  "0x00000001442EDFB0"
+ ],
+ "imports": {},
+ "source_sha256": "0584ab8c05dfaa81c4cfe368d231cab3103c386a8b070f64c281b22959750505",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:26:05",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}

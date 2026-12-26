@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001442F9D50",
+ "target": "vp8_regular_quantize_b_sse4_1",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001442F9D50"
+ ],
+ "imports": {},
+ "source_sha256": "0ea7f6cd0a61b215f5b74d501a14326733bffa94ca853ca99ccebac5b931e2b4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:26:02",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}

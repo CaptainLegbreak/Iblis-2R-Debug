@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001442E91A0",
+ "target": "vp8_hex_search",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001442E91A0",
+  "0x00000001442EDE20",
+  "0x00000001442EDFB0"
+ ],
+ "imports": {},
+ "source_sha256": "51dc1e8b55940a586fdc8ad30b365806f1940bd75e00a344804367345c15d3d0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:26:03",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
