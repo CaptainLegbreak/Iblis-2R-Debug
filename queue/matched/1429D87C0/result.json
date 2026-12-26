@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001429D87C0",
  "target": "ImFontAtlasBuildWithStbTruetype",
  "problems": [],
@@ -158,5 +158,7 @@
  "contributor": "8osc",
  "chat": "2d-8osc",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 01:20:50"
 }
