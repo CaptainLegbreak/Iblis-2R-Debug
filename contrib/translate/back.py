@@ -241,15 +241,15 @@ class Writer:
                     while j < len(S) and S[j].step == x.step and S[j].o - x.o < x.step: j += 1
                     if j > q + 1 and any(y.o - x.o >= 8 for y in S[q+1:j]): S[q:j] = [frame.Slot(x.o, 0, sum(y.uses for y in S[q:j]), True, 0, x.step)]
                 q += 1
-            s.deads = s.writeonly(S)
+            s.deads = s.writeonly(S); s.eaten = {}
             if s.dead_:
                 Q = []; k = 0
                 while k < len(S):
                     x = S[k]; j = k + 1; last = k; end = x.o + max(x.z, x.big, 1)
                     if x.addr and not x.step and x.o not in s.deads and x.o not in s.tab and x.o not in s.txt or s.dead_ == 2 and x.z and x.o in s.deads and x.o not in s.tab and k + 1 < len(S) and S[k+1].o in s.deads:
-                        while j < len(S) and S[j].o - end < 8 and S[j].o not in s.tab and S[j].o not in s.txt and not S[j].step and (S[j].o in s.deads or s.dead_ == 2 and not S[j].addr):
+                        while j < len(S) and S[j].o - end < 8 and S[j].o not in rd.alone and S[j].o not in s.tab and S[j].o not in s.txt and not S[j].step and (S[j].o in s.deads or s.dead_ == 2 and not S[j].addr):
                             end = max(end, S[j].o + max(S[j].z, S[j].big, 1)); last = j if S[j].o in s.deads else last; j += 1
-                    if last > k: e = max(y.o + max(y.z, y.big, 1) for y in S[k:last+1]); Q.append(frame.Slot(x.o, 0, sum(y.uses for y in S[k:last+1]), True, (e - x.o + 7) // 8 * 8 if x.o % 8 == 0 and e % 8 and not (last + 1 < len(S) and S[last+1].o < x.o + (e - x.o + 7) // 8 * 8) else e - x.o, 0))
+                    if last > k: e = max(y.o + max(y.z, y.big, 1) for y in S[k:last+1]); s.eaten[x.o] = [y.o for y in S[k:last+1]]; Q.append(frame.Slot(x.o, 0, sum(y.uses for y in S[k:last+1]), True, (e - x.o + 7) // 8 * 8 if not (x.big and x.o + x.big >= e) and any(y.z == 8 or not y.z and not y.big for y in S[k+1:last+1]) and x.o % 8 == 0 and e % 8 and not (last + 1 < len(S) and S[last+1].o < x.o + (e - x.o + 7) // 8 * 8) else e - x.o, 0))
                     else: Q.append(x)
                     k = last + 1
                 S = Q
@@ -336,8 +336,9 @@ class Writer:
     def exact(s, rd, S, R, H):
         """the sizes the compiler's own sort confirms, for the objects of which only the address is seen"""
         Z = []; U = []; L = []; G = []; C = []; soft = set()
+        own = lambda y: s.eaten.get(y.o, (y.o,)); used = lambda T: sum(len(rd.all.get(o, ())) for y in T for o in own(y)) or 1; late = lambda T: max(rd.last.get(o, 0) for y in T for o in own(y))
         for q, (i, k, z, lo, hi, g) in enumerate(R):
-            x = S[i]; T = S[i:i+k]; Z.append(z); U.append(sum(len(rd.all.get(y.o, ())) for y in T) or 1); L.append(max(rd.last.get(y.o, 0) for y in T))
+            x = S[i]; T = S[i:i+k]; Z.append(z); U.append(used(T)); L.append(late(T))
             G.append(0 if not g else 3 if x.step in (1, 2) or g == 2 else 2 if x.step else 1)
             if x.step and not x.big and x.step <= 8 and k == 1: C.append(sorted({v for v in range(max(lo, 1), hi + 1) if v % x.step == 0} | {z})); continue
             if k == 1 and x.z in (1, 2) and not x.addr and not x.big and not x.step and z == x.z and x.o % 4 == 0 and (S[R[q+1][0]].o if q + 1 < len(R) else x.o + 4) >= x.o + 4: soft.add(q); C.append([z, 4]); continue   # a small member of a struct of four
@@ -357,7 +358,7 @@ class Writer:
                 e = frame.misplaced(z, U, L, g)
                 if not e: d = 0; R = [tuple(r[:5]) + ((0, 1, 1, 2)[h],) for r, h in zip(R, g)]; break
         if d and len(R) < 700:   # what looks like a variable of its own may be a member of the object in front of it, or an object two variables
-            B = [r[:2] + (v,) + tuple(r[3:]) for r, v in zip(R, z)]; u_ = lambda i, k: sum(len(rd.all.get(y.o, ())) for y in S[i:i+k]) or 1; l_ = lambda i, k: max(rd.last.get(y.o, 0) for y in S[i:i+k])
+            B = [r[:2] + (v,) + tuple(r[3:]) for r, v in zip(R, z)]; u_ = lambda i, k: used(S[i:i+k]); l_ = lambda i, k: late(S[i:i+k])
             for q in range(1, len(B)):
                 a, b = B[q-1], B[q]
                 if G[q] != G[q-1] or not S[a[0]].addr or S[a[0]].step or S[b[0]].step or a[2] < 8 or b[1] == 1 and S[b[0]].z and not S[b[0]].addr and b[2] == 1: continue
