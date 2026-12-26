@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143E97510",
+ "target": "sFindCel",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143E97510"
+ ],
+ "imports": {},
+ "source_sha256": "d322162d0393b12ec9785ab731be881730b3a605e2efbec229c1bea4f7870c67",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 02:11:10",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 2,
+ "history": []
+}
