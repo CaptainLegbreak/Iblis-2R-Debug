@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142D0DDD0",
+ "target": "sub_0000000142D0DDD0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142D0DDD0",
+  "0x0000000142D3C970",
+  "0x0000000142D3CC40",
+  "0x0000000142D3CD30",
+  "0x0000000142D3CDB0",
+  "0x0000000142D3D010",
+  "0x0000000142D3D8A0",
+  "0x0000000142D3E2D0",
+  "0x0000000142D3E310",
+  "0x0000000142D3E380"
+ ],
+ "imports": {},
+ "source_sha256": "46b93129cd62a7a84159263bbf1f78e1c86f6bc8afe277029c4f8e08da5a836f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 11:00:18",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 12:22:54Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "ours is 4805 bytes, the original is 4727",
+   "compiles": 2,
+   "distance": 1078,
+   "last_problem": "sub_0000000142D0DDD0: ours is 4805 bytes, the original is 4727",
+   "best": true
+  }
+ ]
+}

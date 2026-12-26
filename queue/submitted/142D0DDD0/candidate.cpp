@@ -7,11 +7,12 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-bool sub_0000000142D17050(D2AssertSite*, const char*, ...);   // 0x0000000142D17050
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
+bool sub_0000000142D17050(D2AssertSite*, const char*, const int&);   // 0x0000000142D17050
+// iblis: differs the library's own name and prototype
+#define D2_ASSERT_TEXT_MESSAGE(expr, text, message, value) \
     ((void)((expr) || ([](...) -> bool { \
         static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000142D17050(&site, message); }() && (__debugbreak(), 0))))
+        return sub_0000000142D17050(&site, message, value); }() && (__debugbreak(), 0))))
 
 bool sub_0000000140529E40(D2AssertSite*, const char*, ...);   // 0x0000000140529E40
 #define D2_ASSERT_TEXT_MESSAGE_sub_0000000140529E40(expr, text, message) \
@@ -89,6 +90,54 @@ struct Object_142D0DDD0_23;
 struct Object_142D0DDD0_23;
 struct Object_142D0DDD0_23;
 struct Object_142D0DDD0_27;
+struct TextureRef
+{
+    ~TextureRef();   // 0x00000001410668D0
+    TextureRef& operator=(TextureRef&&);   // 0x00000001412CFB90
+    void* pTexture;                     // 0x00
+};
+struct LoadAlbedo {};
+struct LoadNormals {};
+struct LoadOrm {};
+struct LoadNoise {};
+struct LoadGrass {};
+struct LoadFunction
+{
+    LoadFunction(LoadAlbedo);   // 0x0000000142D158B0
+    LoadFunction(LoadNormals);   // 0x0000000142D152A0
+    LoadFunction(LoadOrm);   // 0x0000000142D15BB0
+    LoadFunction(LoadNoise);   // 0x0000000142D159B0
+    LoadFunction(LoadGrass);   // 0x0000000142D153A0
+    ~LoadFunction();   // 0x0000000142D3A540
+    long long _unk0x00[5];
+};
+struct TextureCacheAccess
+{
+    TextureRef FindOrLoadTexture(void*);   // 0x0000000142D775A0
+    void* _unk0x00[1];
+};
+void SetLoaded(void*, void*);   // 0x0000000142D16770
+struct Function28
+{
+    long long _unk0x00[5];
+};
+struct ApplyState
+{
+    char _unk0x00[0x98];
+};
+struct Text160
+{
+    char _unk0x00[0xC0];
+};
+struct Path108
+{
+    char _unk0x00[0x108];
+    long long aLoaded[5];               // 0x108: what is called when the file is there
+};
+struct Row
+{
+    float x, y, z, w;
+};
 struct Object_142D0DDD0_27
 {
     long long _unk0x00[2];
@@ -102,19 +151,13 @@ struct Object_142D0DDD0
     char _unk0xA1[0x5F];
     unsigned char n100;                 // 0x100
     char _unk0x101[0x607];
-    unsigned char n708;                 // 0x708
-    char _unk0x709[0x7];
-    unsigned char n710;                 // 0x710
-    char _unk0x711[0x7];
-    unsigned char n718;                 // 0x718
-    char _unk0x719[0x7];
-    unsigned char n720;                 // 0x720
-    char _unk0x721[0x7];
-    unsigned char n728;                 // 0x728
-    char _unk0x729[0x7];
+    TextureRef n708;                 // 0x708
+    TextureRef n710;                 // 0x710
+    TextureRef n718;                 // 0x718
+    TextureRef n720;                 // 0x720
+    TextureRef n728;                 // 0x728
     void* p730;                         // 0x730
-    unsigned char n738;                 // 0x738
-    char _unk0x739[0x7];
+    TextureRef n738;                 // 0x738
     unsigned char n740;                 // 0x740
     char _unk0x741[0x8F];
     unsigned char n7D0;                 // 0x7D0
@@ -399,14 +442,9 @@ struct Interface_142D0DDD0_5
     virtual void vf32(void*, int, int, int, void*);
 };
 
-struct Class_1412CFB90
+struct Class_14106B4B0
 {
-    void* operator=(void*);   // 0x00000001412CFB90
-    void* _unk0x00[1];
-};
-struct Temp_1410668D0
-{
-    ~Temp_1410668D0();   // 0x00000001410668D0
+    void* operator->();   // 0x000000014106B4B0
     void* _unk0x00[1];
 };
 struct Class_14049A420
@@ -434,7 +472,6 @@ void* sub_000000014101D820(Object_14101D820*);   // 0x000000014101D820
 bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
 void* sub_0000000141024B10(void*);   // 0x0000000141024B10
 bool sub_000000014106B240(void*);   // 0x000000014106B240
-void* sub_000000014106B4B0(void*);   // 0x000000014106B4B0
 void* sub_00000001410CBBE0(Object_1410CBBE0*, void*, void*, int);   // 0x00000001410CBBE0
 void sub_000000014110AC50(void*);   // 0x000000014110AC50
 void* sub_000000014110C620(void*, void*);   // 0x000000014110C620
@@ -446,17 +483,12 @@ sub_0000000142E707A0_Record* sub_0000000142B782F0();   // 0x0000000142B782F0
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 void* sub_0000000142CC32B0(void*);   // 0x0000000142CC32B0
 void* sub_0000000142CFDDA0(void*);   // 0x0000000142CFDDA0
-void* sub_0000000142D0C4D0(void*, void*, Object_142D0C4D0_1*, void*, unsigned char);   // 0x0000000142D0C4D0
+TextureRef CreateBiomeTexture(const char*, Object_142D0C4D0_1*, const LoadFunction&, unsigned char);   // 0x0000000142D0C4D0
+// iblis: differs the library's own name and prototype
 void sub_0000000142D0C870(Object_142D0C870*, Object_142D0C870_1*);   // 0x0000000142D0C870
 bool sub_0000000142D0C8E0(Object_142D0C8E0_1*, Object_142D0C8E0_2*, Object_142D0C8E0*);   // 0x0000000142D0C8E0
 unsigned char InitializeGrassAndClutterConstants(Object_142D0CD80_2*, void*, Object_142D0CD80_13*, void*);   // 0x0000000142D0CD80
 void sub_0000000142D14140(void*, void*);   // 0x0000000142D14140
-void sub_0000000142D152A0(void*, unsigned char);   // 0x0000000142D152A0
-void sub_0000000142D153A0(void*, unsigned char);   // 0x0000000142D153A0
-void sub_0000000142D158B0(void*, unsigned char);   // 0x0000000142D158B0
-void sub_0000000142D159B0(void*, unsigned char);   // 0x0000000142D159B0
-void sub_0000000142D15BB0(void*, unsigned char);   // 0x0000000142D15BB0
-void sub_0000000142D16770(void*, void*);   // 0x0000000142D16770
 void* sub_0000000142D1E210(void*, void*);   // 0x0000000142D1E210
 void* sub_0000000142D1E240(void*, void*);   // 0x0000000142D1E240
 int sub_0000000142D202D0(void*);   // 0x0000000142D202D0
@@ -471,7 +503,6 @@ void* sub_0000000142D34950(void*, void*);   // 0x0000000142D34950
 void sub_0000000142D399F0(void*);   // 0x0000000142D399F0
 void sub_0000000142D39A20(void*);   // 0x0000000142D39A20
 void sub_0000000142D39FB0(void*);   // 0x0000000142D39FB0
-void sub_0000000142D3A540(void*);   // 0x0000000142D3A540
 void sub_0000000142D3ACD0(void*, void*);   // 0x0000000142D3ACD0
 void* sub_0000000142D41290(Object_142D41290*);   // 0x0000000142D41290
 void* sub_0000000142D45B70(void*);   // 0x0000000142D45B70
@@ -481,7 +512,6 @@ void* sub_0000000142D46450(void*);   // 0x0000000142D46450
 void* sub_0000000142D46570(void*);   // 0x0000000142D46570
 void* sub_0000000142D4A290(void*);   // 0x0000000142D4A290
 void* sub_0000000142D4A2A0(void*);   // 0x0000000142D4A2A0
-void* FindOrLoadTexture(void*, void*, void*);   // 0x0000000142D775A0
 void WatchReloaded(TextureCache*, void*, void*);   // 0x0000000142D77DE0
 void* CreateDescriptorTable(Object_142E77BF0_10*, void*, void*, Object_142E77BF0_4*, void*);   // 0x0000000142E77BF0
 unsigned char sub_0000000142FD5980(void*, void*);   // 0x0000000142FD5980
@@ -511,70 +541,35 @@ unsigned char sub_0000000142D0DDD0(Object_142D0DDD0_1* pArg1, void* pArg2, unsig
         sub_0000000140386E50(pArg2);
         return (unsigned char)nLocal10;
     }
-    Object_142D0DDD0_5 tLocal11 = {};
-    Object_142D0DDD0_6 tLocal12;
-    sub_0000000142D158B0(&tLocal12, tLocal11.n00);
-    void* pLocal14;
-    void* pLocal13 = sub_0000000142D0C4D0(&pLocal14, (void*)"ALB", (Object_142D0C4D0_1*)pArg1, &tLocal12, nArg3);
-    ((Class_1412CFB90*)(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n708))->operator=(pLocal13);
-    ((Temp_1410668D0*)(&pLocal14))->Temp_1410668D0::~Temp_1410668D0();
-    sub_0000000142D3A540(&tLocal12);
+    ((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n708 = CreateBiomeTexture("ALB", (Object_142D0C4D0_1*)pArg1, LoadAlbedo{}, nArg3);
     if (!sub_000000014106B240(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n708))
     {
         unsigned char nLocal15 = 0;
         sub_0000000140386E50(pArg2);
         return (unsigned char)nLocal15;
     }
-    Object_142D0DDD0_7 tLocal16 = {};
-    Object_142D0DDD0_8 tLocal17;
-    sub_0000000142D152A0(&tLocal17, tLocal16.n00);
-    void* pLocal19;
-    void* pLocal18 = sub_0000000142D0C4D0(&pLocal19, (void*)"NRM", (Object_142D0C4D0_1*)pArg1, &tLocal17, nArg3);
-    ((Class_1412CFB90*)(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n710))->operator=(pLocal18);
-    ((Temp_1410668D0*)(&pLocal19))->Temp_1410668D0::~Temp_1410668D0();
-    sub_0000000142D3A540(&tLocal17);
+    ((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n710 = CreateBiomeTexture("NRM", (Object_142D0C4D0_1*)pArg1, LoadNormals{}, nArg3);
     if (!sub_000000014106B240(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n710))
     {
         unsigned char nLocal20 = 0;
         sub_0000000140386E50(pArg2);
         return (unsigned char)nLocal20;
     }
-    Object_142D0DDD0_9 tLocal21 = {};
-    Object_142D0DDD0_10 tLocal22;
-    sub_0000000142D15BB0(&tLocal22, tLocal21.n00);
-    void* pLocal24;
-    void* pLocal23 = sub_0000000142D0C4D0(&pLocal24, (void*)"ORM", (Object_142D0C4D0_1*)pArg1, &tLocal22, nArg3);
-    ((Class_1412CFB90*)(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n718))->operator=(pLocal23);
-    ((Temp_1410668D0*)(&pLocal24))->Temp_1410668D0::~Temp_1410668D0();
-    sub_0000000142D3A540(&tLocal22);
+    ((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n718 = CreateBiomeTexture("ORM", (Object_142D0C4D0_1*)pArg1, LoadOrm{}, nArg3);
     if (!sub_000000014106B240(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n718))
     {
         unsigned char nLocal25 = 0;
         sub_0000000140386E50(pArg2);
         return (unsigned char)nLocal25;
     }
-    Object_142D0DDD0_11 tLocal26 = {};
-    Object_142D0DDD0_12 tLocal27;
-    sub_0000000142D159B0(&tLocal27, tLocal26.n00);
-    void* pLocal29;
-    void* pLocal28 = sub_0000000142D0C4D0(&pLocal29, (void*)"NOISE", (Object_142D0C4D0_1*)pArg1, &tLocal27, nArg3);
-    ((Class_1412CFB90*)(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n720))->operator=(pLocal28);
-    ((Temp_1410668D0*)(&pLocal29))->Temp_1410668D0::~Temp_1410668D0();
-    sub_0000000142D3A540(&tLocal27);
+    ((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n720 = CreateBiomeTexture("NOISE", (Object_142D0C4D0_1*)pArg1, LoadNoise{}, nArg3);
     if (!sub_000000014106B240(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n720))
     {
         unsigned char nLocal30 = 0;
         sub_0000000140386E50(pArg2);
         return (unsigned char)nLocal30;
     }
-    Object_142D0DDD0_13 tLocal31 = {};
-    Object_142D0DDD0_14 tLocal32;
-    sub_0000000142D153A0(&tLocal32, tLocal31.n00);
-    void* pLocal34;
-    void* pLocal33 = sub_0000000142D0C4D0(&pLocal34, (void*)"Grass", (Object_142D0C4D0_1*)pArg1, &tLocal32, nArg3);
-    ((Class_1412CFB90*)(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n728))->operator=(pLocal33);
-    ((Temp_1410668D0*)(&pLocal34))->Temp_1410668D0::~Temp_1410668D0();
-    sub_0000000142D3A540(&tLocal32);
+    ((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n728 = CreateBiomeTexture("Grass", (Object_142D0C4D0_1*)pArg1, LoadGrass{}, nArg3);
     Object_142D0DDD0_15 tLocal36 = {};
     unsigned char nLocal35 = tLocal36.n00;
     unsigned char nLocal37 = nLocal35;
@@ -590,28 +585,28 @@ unsigned char sub_0000000142D0DDD0(Object_142D0DDD0_1* pArg1, void* pArg2, unsig
     Object_142D0DDD0_17 tLocal46;
     sub_000000014101D820((Object_14101D820*)(&tLocal46));
     void* pLocal47 = ((Object_142D0DDD0_3*)sub_0000000142B782F0())->p10;
-    ((Interface_142D0DDD0*)pLocal47)->vf10(((Object_142D0DDD0_18*)sub_000000014106B4B0(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n708))->p08, &tLocal46);
+    ((Interface_142D0DDD0*)pLocal47)->vf10(((Object_142D0DDD0_18*)((Class_14106B4B0*)(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n708))->operator->())->p08, &tLocal46);
 #line 737 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\biome.cpp"
     D2_ASSERT_TEXT(tLocal46.n14 == 0x400 && tLocal46.n18 == 0x400, "textureDesc.extent.width == TerrainBiomeChunkTextureSize && textureDesc.extent.height == TerrainBiomeChunkTextureSize");
     void* pLocal48 = ((Object_142D0DDD0_3*)sub_0000000142B782F0())->p10;
-    ((Interface_142D0DDD0_1*)pLocal48)->vf10(((Object_142D0DDD0_18*)sub_000000014106B4B0(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n710))->p08, &tLocal46);
+    ((Interface_142D0DDD0_1*)pLocal48)->vf10(((Object_142D0DDD0_18*)((Class_14106B4B0*)(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n710))->operator->())->p08, &tLocal46);
 #line 740 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\biome.cpp"
     D2_ASSERT_TEXT(tLocal46.n14 == 0x400 && tLocal46.n18 == 0x400, "textureDesc.extent.width == TerrainBiomeChunkTextureSize && textureDesc.extent.height == TerrainBiomeChunkTextureSize");
     void* pLocal49 = ((Object_142D0DDD0_3*)sub_0000000142B782F0())->p10;
-    ((Interface_142D0DDD0_2*)pLocal49)->vf10(((Object_142D0DDD0_18*)sub_000000014106B4B0(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n718))->p08, &tLocal46);
+    ((Interface_142D0DDD0_2*)pLocal49)->vf10(((Object_142D0DDD0_18*)((Class_14106B4B0*)(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n718))->operator->())->p08, &tLocal46);
 #line 743 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\biome.cpp"
     D2_ASSERT_TEXT(tLocal46.n14 == 0x400 && tLocal46.n18 == 0x400, "textureDesc.extent.width == TerrainBiomeChunkTextureSize && textureDesc.extent.height == TerrainBiomeChunkTextureSize");
     void* pLocal50 = ((Object_142D0DDD0_3*)sub_0000000142B782F0())->p10;
-    ((Interface_142D0DDD0_3*)pLocal50)->vf10(((Object_142D0DDD0_18*)sub_000000014106B4B0(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n720))->p08, &tLocal46);
+    ((Interface_142D0DDD0_3*)pLocal50)->vf10(((Object_142D0DDD0_18*)((Class_14106B4B0*)(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n720))->operator->())->p08, &tLocal46);
 #line 746 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\biome.cpp"
     D2_ASSERT_TEXT(tLocal46.n14 == 512 && tLocal46.n18 == 512, "textureDesc.extent.width == TerrainBiomeNoiseTextureSize && textureDesc.extent.height == TerrainBiomeNoiseTextureSize");
-    tLocal32.n420 = (unsigned long long)sub_0000000142CC32B0(sub_000000014106B4B0(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n708));
-    tLocal32.n428 = (unsigned long long)sub_0000000142CC32B0(sub_000000014106B4B0(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n710));
-    tLocal32.n430 = (unsigned long long)sub_0000000142CC32B0(sub_000000014106B4B0(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n718));
-    tLocal32.n438 = (unsigned long long)sub_0000000142CC32B0(sub_000000014106B4B0(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n720));
+    void* aTextures[4] = { sub_0000000142CC32B0(((Class_14106B4B0*)(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n708))->operator->()),
+        sub_0000000142CC32B0(((Class_14106B4B0*)(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n710))->operator->()),
+        sub_0000000142CC32B0(((Class_14106B4B0*)(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n718))->operator->()),
+        sub_0000000142CC32B0(((Class_14106B4B0*)(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n720))->operator->()) };
     void* pLocal51 = ((Object_142D0DDD0_3*)sub_0000000142B782F0())->p10;
-    ((Interface_142D0DDD0_4*)pLocal51)->vf32(((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->p4170, 0, 0, sub_0000000142D202E0(&tLocal32.n420), &tLocal32.n420);
-    void* pLocal52 = sub_0000000142CC32B0(sub_000000014106B4B0(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n728));
+    ((Interface_142D0DDD0_4*)pLocal51)->vf32(((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->p4170, 0, 0, sub_0000000142D202E0(aTextures), aTextures);
+    void* pLocal52 = sub_0000000142CC32B0(((Class_14106B4B0*)(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n728))->operator->());
     void* pLocal53 = ((Object_142D0DDD0_3*)sub_0000000142B782F0())->p10;
     ((Interface_142D0DDD0_5*)pLocal53)->vf32(((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->p730, 0, 0, sub_0000000142D202D0(&pLocal52), &pLocal52);
     void* pLocal54 = &((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n4628;
@@ -622,7 +617,7 @@ unsigned char sub_0000000142D0DDD0(Object_142D0DDD0_1* pArg1, void* pArg2, unsig
     void* pLocal58 = &((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n3810;
     InitializeGrassAndClutterConstants((Object_142D0CD80_2*)pArg1, pLocal58, (Object_142D0CD80_13*)pLocal57, pLocal56);
 #line 771 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\biome.cpp"
-    D2_ASSERT_TEXT_MESSAGE(sub_0000000142D4A290(&pArg1->n2F0) == sub_0000000142D4A2A0(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->nA0), "desc.visDataPaths.size() == biome->visualDataDefinitionArray.size()", "Size mismatch! Both arrays should be sized to ENV_NUM_CYCLES!");
+    D2_ASSERT_TEXT_MESSAGE(sub_0000000142D4A290(&pArg1->n2F0) == sub_0000000142D4A2A0(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->nA0), "desc.visDataPaths.size() == biome->visualDataDefinitionArray.size()", "Size mismatch! Both arrays should be sized to ENV_NUM_CYCLES!", 6);
     Object_142D0DDD0_19 tLocal60 = {};
     unsigned char nLocal59 = tLocal60.n00;
     unsigned char nLocal61 = nLocal59;
@@ -647,39 +642,31 @@ unsigned char sub_0000000142D0DDD0(Object_142D0DDD0_1* pArg1, void* pArg2, unsig
 #line 799 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\biome.cpp"
     D2_ASSERT_TEXT_MESSAGE_sub_0000000140529E40(strlen((const char*)pLocal77) > 0, "bcStrLen(cubemapFilename) > 0", "Biome should always have a valid IBL cubemap filename - even if it's just the default!");
     void* pLocal78 = sub_000000014038F960();
-    void* pLocal80;
-    void* pLocal79 = FindOrLoadTexture(pLocal78, &pLocal80, pLocal77);
-    ((Class_1412CFB90*)(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n738))->operator=(pLocal79);
-    ((Temp_1410668D0*)(&pLocal80))->Temp_1410668D0::~Temp_1410668D0();
+    ((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n738 = ((TextureCacheAccess*)pLocal78)->FindOrLoadTexture(pLocal77);
 #line 801 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\biome.cpp"
     D2_ASSERT_TEXT_MESSAGE_sub_000000014082B430(sub_000000014106B240(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n738), "biome->iblSpecularCubemap", "Biome should always have a valid IBL cubemap texture!");
-    EmbeddedString155(&tLocal32.n190, &pArg1->n170);
-    sub_0000000140B45650(&tLocal32.n2F0, &tLocal32.n190);
-    Object_140F80010(&tLocal32.n50, &((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n08);
-    sub_0000000142D16770(&tLocal32.n3F8, sub_0000000142D34950(&tLocal32.n250, &tLocal32.n50));
-    sub_0000000142D39A20(&tLocal32.n250);
+    Text160 tName;
+    EmbeddedString155(&tName, &pArg1->n170);
+    Path108 tPath;
+    sub_0000000140B45650(&tPath, &tName);
+    ApplyState tApply;
+    Object_140F80010(&tApply, &((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n08);
+    ApplyState tApplyValue;
+    SetLoaded(tPath.aLoaded, sub_0000000142D34950(&tApplyValue, &tApply));
+    sub_0000000142D39A20(&tApplyValue);
     void* pLocal81 = sub_00000001419855E0();
     Object_142D0DDD0_22 tLocal82;
-    sub_0000000141985900((Streamer*)pLocal81, &tLocal82, &tLocal32.n2F0, 0);
+    sub_0000000141985900((Streamer*)pLocal81, &tLocal82, &tPath, 0);
 #line 822 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\biome.cpp"
     D2_ASSERT_TEXT_MESSAGE_sub_000000014059AF10(sub_00000001405338E0((Object_1405338E0*)((Class_14049A420*)(&tLocal82))->operator->()), "fileHandle->IsValid()", "Biome should always have a valid IBL spherical harmonics filename - even if it's just the default!");
     sub_0000000142FD5980(&tLocal82, &((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n740);
 #line 824 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\biome.cpp"
     D2_ASSERT_TEXT_MESSAGE_sub_00000001405831B0(sub_0000000142CFDDA0(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->n740) == (void*)9, "biome->iblSHCoefficients.size() == 9", "Biome should always have valid IBL spherical harmonics values!");
-    *(float*)&*(int*)((char*)&tLocal32 + 1088) = 0.0f;
-    tLocal32.f444 = 0.0f;
-    tLocal32.f448 = 1.0f;
-    tLocal32.f44C = 0.0f;
-    Object_142D0DDD0_23 tLocal83;
-    tLocal83 = *(Object_142D0DDD0_23*)(&pArg1->n102E8);
-    Object_142D0DDD0_23 tLocal84;
-    tLocal84 = *(Object_142D0DDD0_23*)(&pArg1->n102F8);
-    Object_142D0DDD0_23 tLocal85;
-    tLocal85 = *(Object_142D0DDD0_23*)(&pArg1->n10308);
+    Row aRows[] = { { 0.0f, 0.0f, 1.0f, 0.0f }, *(Row*)(&pArg1->n102E8), *(Row*)(&pArg1->n102F8), *(Row*)(&pArg1->n10308) };
     int nLocal86 = 0;
     for (; nLocal86 <= 3; ++nLocal86)
     {
-        sub_0000000142D0C870((Object_142D0C870*)((char*)&tLocal32 + 1088 + (long long)nLocal86 * 16), (Object_142D0C870_1*)(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->a4640[nLocal86]));
+        sub_0000000142D0C870((Object_142D0C870*)&aRows[nLocal86], (Object_142D0C870_1*)(&((Object_142D0DDD0*)sub_00000001403888E0(pArg2))->a4640[nLocal86]));
     }
     void* pLocal87 = sub_0000000141119E80((Object_141119E80*)sub_0000000142B78350());
     void* pLocal88 = c_str(&pArg1->n228);
@@ -689,18 +676,20 @@ unsigned char sub_0000000142D0DDD0(Object_142D0DDD0_1* pArg1, void* pArg2, unsig
     sub_000000014110AC50(&pLocal90);
     if (sub_00000001419F5090())
     {
-        sub_0000000142D34830(&tLocal32.nF0, &tLocal32.n50);
+        ApplyState tApplyCopy;
+        sub_0000000142D34830(&tApplyCopy, &tApply);
         void* pLocal91 = sub_000000014038F960();
-        sub_0000000142D14140(&tLocal32.n28, &tLocal32.nF0);
-        WatchReloaded((TextureCache*)pLocal91, pLocal77, &tLocal32.n28);
-        sub_0000000142D39FB0(&tLocal32.n28);
-        sub_0000000142D399F0(&tLocal32.nF0);
+        Function28 tWatch;
+        sub_0000000142D14140(&tWatch, &tApplyCopy);
+        WatchReloaded((TextureCache*)pLocal91, pLocal77, &tWatch);
+        sub_0000000142D39FB0(&tWatch);
+        sub_0000000142D399F0(&tApplyCopy);
     }
     unsigned char nLocal92 = 1;
     ReleaseBuffer(*(Buffer*)(&tLocal82));
-    DestroyRepeated(&tLocal32.n50);
-    ((Object_141321170_1404270D0*)(&tLocal32.n2F0))->Object_141321170_1404270D0::~Object_141321170_1404270D0();
-    FreeBuffer(*(Buffer*)(&tLocal32.n190));
+    DestroyRepeated(&tApply);
+    ((Object_141321170_1404270D0*)(&tPath))->Object_141321170_1404270D0::~Object_141321170_1404270D0();
+    FreeBuffer(*(Buffer*)(&tName));
     sub_0000000140386E50(pArg2);
     return (unsigned char)nLocal92;
 }
