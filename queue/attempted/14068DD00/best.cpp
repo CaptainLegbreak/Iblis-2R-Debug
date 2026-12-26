@@ -106,15 +106,12 @@ bool sub_000000014068DD00(Object_14068DD00* pArg1, int nArg2, unsigned char nArg
         case 39:
             sub_000000014068F480(pArg1, (Object_14068F480*)(&pArg1->n28), nLocal2 | 0x1000D);
             break;
-        case 8:
-        case 46:
-        {
+        case 8: case 46: case 87:
             pArg1->n2C = 0;
             pArg1->n30 = 0;
-            int nLocal10 = nArg2 == 46 ? 0x1000D : 0x1000C;
-            sub_000000014068F480(pArg1, (Object_14068F480*)(&pArg1->n28), nLocal10 | 0x20000);
+            sub_000000014068F480(pArg1, (Object_14068F480*)(&pArg1->n28), (nArg2 == 46 ? 0x1000D : 0x1000C) | 0x20000);
             sub_000000014068F360(pArg1, (Object_14068F360*)(&pArg1->n28));
-        }
+            break;
         }
     }
     else
