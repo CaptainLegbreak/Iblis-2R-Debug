@@ -134,6 +134,7 @@ void sub_00000001451FC1A0(void*);   // 0x00000001451FC1A0
 void* sub_00000001451FC700(void*);   // 0x00000001451FC700
 void* sub_00000001457E2E20(void*, void*);   // 0x00000001457E2E20
 void sub_00000001457EA250(void*, void*, int, int, void*);   // 0x00000001457EA250
+// iblis: differs the records it takes are written out in this unit
 void* sub_00000001457EB2C0(void*, void*, void*);   // 0x00000001457EB2C0
 void* sub_00000001457EFD60(void*);   // 0x00000001457EFD60
 void* sub_00000001457EFD90(void*);   // 0x00000001457EFD90
