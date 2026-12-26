@@ -149,7 +149,7 @@ void sub_0000000143F70760(Object_143F70760* pArg1, int nArg2)
         break;
     }
     default:
-        break;
+        __assume(false);
     }
     Object_143F70760_1 tLocal4;
     sub_000000014040DD50((Object_14040DD50*)(&tLocal4));
