@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014302EFC0",
+ "target": "UIRenderPass::Render",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014302EFC0",
+  "0x0000000143032BE0",
+  "0x0000000143032CA0"
+ ],
+ "imports": {},
+ "source_sha256": "29894ce37a3a054b1f1b78a40ac15952cbeb6daf664fdd356f72f4abc2997e01",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 07:07:04",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 2,
+ "history": []
+}
