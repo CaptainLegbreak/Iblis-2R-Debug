@@ -57,6 +57,9 @@ PLACEHOLDER = re.compile(r'^(sub|g|gp|gn|gs|gsz|gb|ga|gt|gw|gpf|gf|unk)_?(0x)?[0
 SLOT = re.compile(r'^(Slot|VFunc|Virtual)_?\d+$')     # what a vtable's unit calls a slot nobody has identified
 IDENT_NAME = re.compile(r'^[A-Za-z_~][A-Za-z0-9_:~]*$')       # a name C++ can declare (not MSVC mangled '?..@@..')
 
+# what a statement of a body begins with: `if (x)` is no declaration, and no function has such a name
+KEYWORDS = frozenset('if while for do switch case return else sizeof alignof decltype catch throw goto new delete static_assert'.split())
+
 
 def placeholder(name):
     tail = (name or '').split('::')[-1]
@@ -191,6 +194,8 @@ def prototype(text, typedefs):
     ret, name, params = m.group(1), m.group(2), m.group(3)
     if ret.rstrip().endswith('~'):        # a destructor: the word boundary left its ~ in the return type
         ret, name = ret.rstrip()[:-1], '~' + name
+    if name in KEYWORDS:
+        return None
     args = [x for x in (_param(p, typedefs) for p in _split_params(params)) if x]
     return name, '%s(%s)%s' % (_type(ret, typedefs), ','.join(args), ' const' if m.group(4) else '')
 
@@ -538,6 +543,8 @@ def check(src_path, target_va=None, reg=None, probed=None):
         va, name = x['va'], x['name']
         table = reg['data'] if x['kind'] == 'data' else reg['functions']
         e = table.get(va)
+        if e and e['name'] in KEYWORDS:        # from a registry built before prototype() knew them
+            e = None
         csv_name = nc.get(va, {}).get('name', '')
         where = '%s:%d' % (rel, x['line'])
         if x['kind'] == 'def':
