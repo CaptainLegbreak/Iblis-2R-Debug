@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001442E54B0",
+ "target": "vp8_dequant_idct_add_y_block_mmx",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001442E54B0"
+ ],
+ "imports": {},
+ "source_sha256": "a6c998846fc98728f70dae4da91655c6ba101c6a7ad5cc464ea051d5dd5d7be3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:35:38",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 00:42:18"
+}

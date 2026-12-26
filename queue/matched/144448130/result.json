@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144448130",
+ "target": "vp9_find_best_sub_pixel_tree_pruned_evenmore",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144425FD0",
+  "0x0000000144426030",
+  "0x0000000144448130",
+  "0x0000000144457330",
+  "0x0000000144457420",
+  "0x0000000144457530",
+  "0x0000000144457550",
+  "0x0000000144457590",
+  "0x0000000144457710",
+  "0x00000001444577A0",
+  "0x0000000144457860"
+ ],
+ "imports": {},
+ "source_sha256": "44cb933602c3057a3d4ffbd7e7d16b930e9d45163c41a8fc3fd91ef5134228a7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:39:32",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 00:42:18"
+}
