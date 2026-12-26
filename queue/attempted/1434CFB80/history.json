@@ -19,5 +19,16 @@
   "compiles": 1,
   "distance": 1036,
   "last_problem": "sub_00000001434CFB80: ours is 3270 bytes, the original is 3306"
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-26 14:20:37Z",
+  "released": "2026-12-26 14:57:54Z",
+  "reason": "Batch 44 near miss, kept marker eh:sc; unwind data has 7 destructor funclets (0x145B4BD50..BD62) and no catch funclets; restored 7 locals as class types with destructors and removed manual cleanup calls, giving 7 dtor funclets and all 20 cleanup nops; latest 3282 vs 3306 bytes, first diff +0x57 (our wrapper ctor call where target inlines AllocatorInstance + Class ctor), stack slots for tLocal21/temps still +8 low; 4 compiles total, released best 3282 vs 3306",
+  "compiles": 4,
+  "distance": 1008,
+  "last_problem": "sub_00000001434CFB80: ours is 3282 bytes, the original is 3306",
+  "best": true
  }
 ]

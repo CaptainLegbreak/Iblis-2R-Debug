@@ -1,5 +1,6 @@
 
 
+// iblis: eh:sc
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 enum class E8 : unsigned char {};
@@ -286,6 +287,14 @@ Allocator_1436E8960* AllocatorInstance();   // 0x00000001436E8960
 }
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 
+struct TLocal1 : Object_1434CFB80_1 { ~TLocal1() { sub_00000001434DB920((Object_1434DB920*)this); } };
+struct TLocal5 : Object_1434CFB80_4 { ~TLocal5() { FreeBuffer(*(Buffer*)this); } };
+struct TLocal7 : Object_1434CFB80_6 { ~TLocal7() { sub_00000001434DBBE0(this); } };
+struct TLocal8 : Object_1434CFB80_7 { ~TLocal8() { sub_00000001434DBBE0(this); } };
+struct TLocal21 : Object_1434CFB80_17 { ~TLocal21() { ((sub_000000014B79CF68_Static*)this)->sub_000000014B79CF68_Static::~sub_000000014B79CF68_Static(); } };
+struct TLocal25 : Object_1434CFB80_20 { ~TLocal25() { sub_00000001434DBC20(this); } };
+struct TLocal28 : Object_1434CFB80_21 { ~TLocal28() { sub_00000001434DBBE0(this); } };
+
 // 0x00000001434CFB80
 void sub_00000001434CFB80(Object_1434CFB80_2* pArg1)
 {
@@ -297,7 +306,7 @@ void sub_00000001434CFB80(Object_1434CFB80_2* pArg1)
     {
         return;
     }
-    Object_1434CFB80_1 tLocal1;
+    TLocal1 tLocal1;
     ((Class_1434DA4F0*)(&tLocal1))->Class_1434DA4F0::Class_1434DA4F0(bc::AllocatorInstance());
     if (!sub_0000000143506890(sub_00000001434E6DE0(&((Object_1434CFB80*)((Class_1434DCD40*)g_000000014B07A178)->operator->())->n128), &tLocal1))
     {
@@ -312,7 +321,7 @@ void sub_00000001434CFB80(Object_1434CFB80_2* pArg1)
     bool nLocal3 = !sub_0000000140C613B0(&pArg1->n10) && !sub_00000001434E5680(&pArg1->n50);
     Object_1434CFB80_3 tLocal4;
     sub_0000000140B47CA0(&tLocal4, sub_0000000140396840(&pArg1->n10));
-    Object_1434CFB80_4 tLocal5;
+    TLocal5 tLocal5;
     Class_1435009C0_0(&tLocal5);
     sub_00000001404B6580(&tLocal5, &tLocal4);
     if (!sub_00000001403975D0(&tLocal5) && ((Object_1434CFB80_5*)sub_0000000141610730(&tLocal5))->n00 != 47)
@@ -320,9 +329,9 @@ void sub_00000001434CFB80(Object_1434CFB80_2* pArg1)
         sub_0000000140398240((Object_140398240*)(&tLocal5), 47);
     }
     void* pLocal6 = sub_000000014033EFC0(&tLocal5);
-    Object_1434CFB80_6 tLocal7;
+    TLocal7 tLocal7;
     sub_00000001434DA720(&tLocal7);
-    Object_1434CFB80_7 tLocal8;
+    TLocal8 tLocal8;
     sub_00000001434DA720(&tLocal8);
     sub_00000001434E8CF0(&tLocal7, (void*)500);
     sub_00000001434E8CF0(&tLocal8, (void*)200);
@@ -383,7 +392,7 @@ void sub_00000001434CFB80(Object_1434CFB80_2* pArg1)
             }
         }
     }
-    Object_1434CFB80_17 tLocal21;
+    TLocal21 tLocal21;
     sub_0000000141034B10(&tLocal21);
     sub_000000014103C0A0(&tLocal21, sub_00000001434E9200(&tLocal7));
     void* pLocal22 = &tLocal7;
@@ -393,7 +402,7 @@ void sub_00000001434CFB80(Object_1434CFB80_2* pArg1)
     {
         sub_000000014103BE40(&tLocal21, &pLocal23->p00->n00);
     }
-    Object_1434CFB80_20 tLocal25;
+    TLocal25 tLocal25;
     sub_00000001434DA7E0(&tLocal25);
     sub_00000001434E90B0(&tLocal25, sub_00000001434E9200(&tLocal7));
     int nLocal26 = sub_00000001434DED90(2, 1);
@@ -404,15 +413,9 @@ void sub_00000001434CFB80(Object_1434CFB80_2* pArg1)
         {
             LogWrite("prefetch", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\ArchiveManager.cpp", 598, "Failed to poll TACT for residency information, cancelling prefetch.");
         }
-        sub_00000001434DBC20(&tLocal25);
-        ((sub_000000014B79CF68_Static*)(&tLocal21))->sub_000000014B79CF68_Static::~sub_000000014B79CF68_Static();
-        sub_00000001434DBBE0(&tLocal8);
-        sub_00000001434DBBE0(&tLocal7);
-        FreeBuffer(*(Buffer*)(&tLocal5));
-        sub_00000001434DB920((Object_1434DB920*)(&tLocal1));
         return;
     }
-    Object_1434CFB80_21 tLocal28;
+    TLocal28 tLocal28;
     sub_00000001434DA720(&tLocal28);
     sub_00000001434E8CF0(&tLocal28, (char*)sub_00000001434E9200(&tLocal7) + (long long)sub_00000001434E9200(&tLocal8));
     unsigned int nLocal29 = 0;
@@ -458,11 +461,4 @@ void sub_00000001434CFB80(Object_1434CFB80_2* pArg1)
             sub_00000001434D1C70(sub_00000001434DCF00(&((Object_1434CFB80*)((Class_1434DCD40*)g_000000014B07A178)->operator->())->n128), ((sub_00000001403C03E0_Pair*)(&tLocal5))->Make(pLocal38), Object_140384160(pLocal35->p00));
         }
     }
-    sub_00000001434DBBE0(&tLocal28);
-    sub_00000001434DBC20(&tLocal25);
-    ((sub_000000014B79CF68_Static*)(&tLocal21))->sub_000000014B79CF68_Static::~sub_000000014B79CF68_Static();
-    sub_00000001434DBBE0(&tLocal8);
-    sub_00000001434DBBE0(&tLocal7);
-    FreeBuffer(*(Buffer*)(&tLocal5));
-    sub_00000001434DB920((Object_1434DB920*)(&tLocal1));
 }
