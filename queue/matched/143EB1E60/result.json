@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000143EB1E60",
  "target": "CodecDccNextCell",
  "problems": [],
@@ -26,5 +26,7 @@
    "distance": null,
    "last_problem": ""
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 16:24:23"
 }

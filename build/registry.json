@@ -716320,9 +716320,9 @@
 },
 "0x0000000143EB1E60": {
 "name": "CodecDccNextCell",
-"proto": "int(void*,void*)",
-"source": "declarations in 3 unit(s)",
-"text": "int CodecDccNextCell(void*, void*);"
+"proto": "int(D2DccDirStrc*,D2DccIterStrc*)",
+"source": "definition in 0x0000000143EB1E60",
+"text": "int CodecDccNextCell(D2DccDirStrc* pDir, D2DccIterStrc* pIt);"
 },
 "0x0000000143EB2290": {
 "name": "CodecDccFirstCell",
