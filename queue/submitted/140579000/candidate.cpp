@@ -168,6 +168,13 @@ void* sub_0000000140355A80(Object_140355A80*, Object_140579000_14, Object_140579
 // iblis: differs a struct is passed by value
 void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
 Object_140579000_14 Str_14035B680(void*, void*);   // 0x000000014035B680
+// iblis: differs the library's own name and prototype
+struct UiMessage
+{
+    UiMessage(Object_140579000_14, Object_140579000_14);   // 0x0000000140355A80
+    ~UiMessage();   // 0x0000000140356B90
+    char _unk0x000[0x120];
+};
 // iblis: differs it hands back a struct
 void sub_0000000140368D20();   // 0x0000000140368D20
 void sub_0000000140369600();   // 0x0000000140369600
@@ -409,10 +416,8 @@ float sub_0000000140579000(Object_140579000* pArg1)
             sub_00000001404035B0(16, 0);
             if (sub_0000000140336790())
             {
-                Object_140579000_15 tLocal47;
-                sub_0000000140355A80((Object_140355A80*)(&tLocal47), Str_14035B680((void*)"NotificationMessage", (void*)19), Str_14035B680((void*)"QuestUpdate", (void*)11));
+                UiMessage tLocal47{ Str_14035B680((void*)"NotificationMessage", (void*)19), Str_14035B680((void*)"QuestUpdate", (void*)11) };
                 sub_00000001407541F0(StrGetStringByKey(Object_140384160((void*)"QuestLogNotificationController")), &tLocal47);
-                sub_0000000140356B90((Object_140356B90*)(&tLocal47));
             }
             int nLocal49;
             Object_140579000_16* pLocal48 = (Object_140579000_16*)sub_000000014065C9D0(pArg1->n01, &nLocal49);
