@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-c104",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-26 09:08:00",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "equal only with `volatile int` on the member at +0x14, and the original doesn't show the approved sign (a separate load into a register before use): it only loads the value after the other operand's pointer. Everything else is equal; an ordinary way to write `pArg1->n12C != pArg1->p00->n14` with tha",
+  "reason": "verifier (claude) sent it back: equal only with `volatile int` on the member at +0x14, and the original doesn't show the approved sign (a separate load into a register before use): it only loads the value after the other operand's pointer. Everything else is equal; an ordinary way to write `pArg1->n12C != pArg1->p00->n14` with that order is what is missing."
+ }
+]
