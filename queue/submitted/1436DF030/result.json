@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436DF030",
+ "target": "Curl_SOCKS5_gssapi_negotiate",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436DF030"
+ ],
+ "imports": {},
+ "source_sha256": "56f815435855f42de76b9084038f030fbfa5ba80b2b58765c77b5cfaeb405290",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 01:32:15",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 02:15:52Z",
+   "released": "2026-12-26 05:33:58Z",
+   "reason": "translator, late 2026-12-25: 50 instructions differ, DIFF Curl_SOCKS5_gssapi_negotiate: ours is 7021 bytes, the original is 6752",
+   "compiles": 1,
+   "distance": 1269,
+   "last_problem": "Curl_SOCKS5_gssapi_negotiate: ours is 7021 bytes, the original is 6752",
+   "best": true
+  }
+ ]
+}
