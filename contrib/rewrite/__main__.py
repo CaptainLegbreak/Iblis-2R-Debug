@@ -2,6 +2,7 @@
 
   python contrib/rewrite <VA> [<VA> ...]        starts from work/<VA>/candidate.cpp, writes work/<VA>/rewrite.cpp when it got nearer
   python contrib/rewrite --dir IN OUT [<VA> ...]  the same for a folder of <VA>.cpp
+  --other                                         from the language standard that starts further away: `n + p->x * 25` or `f(p, g()) - h()` may only come out in that one
   --frame                                         where the code is equal already: tries types, sizes and orders of the locals
 
 It finds the lines behind each difference (places in the frame aside), writes them in other ways (order of operands, compound
@@ -13,7 +14,8 @@ from search import *
 from frame import fwork
 
 if __name__ == '__main__':
-    A = [x for x in sys.argv[1:] if x != '--frame']; frame = '--frame' in sys.argv
+    A = [x for x in sys.argv[1:] if x not in ('--frame', '--other')]; frame = '--frame' in sys.argv
+    if '--other' in sys.argv: os.environ['REWRITE_OTHER'] = '1'
     if not A: sys.exit(__doc__)
     if A[0] == '--dir':
         src, out = A[1:3]; V = A[3:] or sorted(f[:-4] for f in os.listdir(src) if f.endswith('.cpp')); os.makedirs(out, exist_ok=True); jobs = [(v, os.path.join(src, v + '.cpp'), out) for v in V]

@@ -191,6 +191,23 @@ def own(body, k):
     for i, x in enumerate(P):
         q = re.match(r'(.+?[*&]*) (\w+)$', x)
         for K in KIND.get(q[1], ()) if q else (): L[k] = '%s %s(%s)' % (m[1], m[2], ', '.join(P[:i] + ['%s %s' % (K, q[2])] + P[i+1:])); yield '\n'.join(L)
+def free_operators(body):
+    """`((Class*)x)->operator==(y)`: a member keeps x in a slot of its own in C++17; a function of two operands, written as `*(Class*)x == y`, doesn't"""
+    for m in re.finditer(r'(?m)^struct (Class_\w+)\n\{\n    (bool|void\*|unsigned char) operator(==|!=|<|>|<<|\+)\(void\*\);( +// 0x\w+)\n(?:    // iblis: differs[^\n]*\n)?((?:.*\n)*?)\};\n', body):
+        K, T, op, at, rest = m.groups(); P = 'const char*' if op in ('==', '!=') else 'const void*'
+        b = body[:m.start()] + 'struct %s\n{\n%s};\n%s operator%s(const %s&, %s);%s\n// iblis: differs a function of two operands\n' % (K, rest or '    void* _unk0x00;\n', T, op, K, P, at) + body[m.end():]
+        o = '->operator%s(' % op; ok = True
+        while o in b:
+            i = b.index(o); d = 0; k = i - 1
+            if b[k] != ')': ok = False; break
+            while True:
+                d += (b[k] == ')') - (b[k] == '(')
+                if not d: break
+                k -= 1
+            obj = b[k+1:i-1]; e = i + len(o); d = 1
+            while d: d += (b[e] == '(') - (b[e] == ')'); e += 1
+            arg = re.sub(r'^\(void\*\)(?=")', '', b[i+len(o):e-1]); b = b[:k] + '(*%s %s %s)' % (obj, op, arg if arg.startswith('"') else '(%s)%s' % (P, arg)) + b[e:]
+        if ok: yield b
 def search(va, text, budget=70, say=print):
     import difflib
     t0 = time.time(); u = Unit(text, va); orig, _ = original(va); d = tempfile.mkdtemp(); body = u.body; tried = set(); VA = '// 0x%s\n' % va[2:].upper().rjust(16, '0')
@@ -199,7 +216,7 @@ def search(va, text, budget=70, say=print):
         h2 = u.head.replace('// iblis: std:c++17\n', '') if 'std:c++17' in u.head else '// iblis: std:c++17\n' + u.head; h1 = u.head; s = []
         for h in (h1, h2):
             u.head = h; r = compile_many(u, [body], d)[0][0]; s.append(LV.distance(O, num([t for _, t in r])) if r else 10**6)
-        u.head = h2 if s[1] < s[0] else h1; start = s[0]
+        u.head = h2 if (s[1] < s[0]) != bool(os.environ.get('REWRITE_OTHER')) else h1; start = s[0]
         if s[0] == 10**6: return None, None, None, 'compile'
     else: start = None
     def gen(body, rnd, cap):
@@ -218,6 +235,7 @@ def search(va, text, budget=70, say=print):
             if b not in tried and len(C) < cap: tried.add(b); C.append(b)
         def lines(ch): M = [ch.get(i, x) for i, x in enumerate(L)]; return '\n'.join(x for x in M if x is not None)
         for b in own(body, fl - 1): add(b)
+        for b in free_operators(body): add(b)
         for h in hot + [n for n in dict.fromkeys(near) if n not in hot]:
             l = L[h]; s = split(l); near_ = h not in hot
             if s:
