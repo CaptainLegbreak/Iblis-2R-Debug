@@ -19,6 +19,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 
 FORBIDDEN = ['__asm', '_emit', '#pragma optimize', '__declspec(naked)', '#pragma code_seg', '#pragma section']
+# the assembler's keyword as a word of its own: a name that has it inside, like sljit_emit_op2, is no assembler
+EMIT = re.compile(r'(?<![A-Za-z0-9_])_+emit(?![A-Za-z0-9_])')
+
+
+def forbidden(text):
+    """The forbidden constructs a source has."""
+    return [f for f in FORBIDDEN if (EMIT.search(text) if f == '_emit' else f in text)]
 
 
 class Mismatch(Exception):
@@ -448,7 +455,7 @@ def parse_unwind(b):
 
 def dry_check(src, va):
     text = open(src, errors='replace').read()
-    bad = [f for f in FORBIDDEN if f in text]
+    bad = forbidden(text)
     if bad:
         return 'forbidden construct(s): ' + ', '.join(bad)
     defs, refs = markers(src)
