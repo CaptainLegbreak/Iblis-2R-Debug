@@ -1,0 +1,45 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143EB0990",
+ "target": "CodecDecompressDirections",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143EB0990",
+  "0x0000000143EB4330",
+  "0x0000000143EB4360",
+  "0x0000000143EB4390",
+  "0x0000000143EB43C0",
+  "0x0000000143EB4470",
+  "0x0000000143EB44A0",
+  "0x0000000143EB49D0",
+  "0x0000000143EB4A20",
+  "0x0000000143EB4AA0",
+  "0x0000000143EB4AE0",
+  "0x0000000143EB4B20",
+  "0x0000000143EB4B60",
+  "0x0000000143EB4CA0",
+  "0x0000000143EB4D20",
+  "0x0000000143EB4D60"
+ ],
+ "imports": {},
+ "source_sha256": "5df4368d7154fe33254c24b8d1404e912048485ba70f68381f1fbffb7ef71add",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 10:07:47",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-j129",
+   "contributor": "claude",
+   "claimed": "2026-12-26 07:15:54Z",
+   "released": "2026-12-26 15:19:05Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
