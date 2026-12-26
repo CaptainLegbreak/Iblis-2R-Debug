@@ -492,3 +492,38 @@ What the translator writes and what the source had. Those marked * are tried by 
 - **A small struct whose copy stands on 16 with a gap before it** is passed by value (0x1452D2820). Two structs of 104 and 152 bytes that seem joined may be a named object and a result handed back.
 - `n += f() * 24ULL;` for a sum the translator writes as `(int)((long long)f() * 24 + (long long)n)` (0x14180F870).
 - `[1]` of a table read as `[x % 1]`: `call; mov eax, eax; xor eax, eax` is `(unsigned long long)(unsigned int)f() % 1` (0x143CCBD40).
+
+## Whole functions by hand with real classes: what decided the last bytes (2d-c104, 2026-12-26, morning; 22 of 25 matched this way)
+
+Start from the calls, not from the translator's text: declare the classes, write the statements Blizzard would have written, compile once. Most came out equal or
+one or two of these away.
+
+**Where a local stands.** The frame has two groups, each sorted by uses per byte. In the first: numbers, pointers, and classes with a constructor of their own. In the
+second: plain structs and arrays, and anything that holds an array or an `__m128`. So:
+- A class that stands too late (after the plain structs): give it a constructor (`X(int);` is enough), and members instead of `char a00[N]`.
+- One that stands too early: a plain struct, or `long long a00[N]`.
+- The order inside a group also gives the size: a string with three uses stands before a document with six when it is 0x30 long, not 0x38 (0x143E22B00).
+- Reading a member through a cast (`(void*)t.nSize`) moves the struct to the other group; pass it as the type it has (0x143363630).
+- A struct of 16 bytes and more is aligned to 16 in the frame. At an address ending in 8 it was declared with `alignas(void*)`, as d3dx12.h does. Write it on the first
+  member (`alignas(void*) T tFirst;`): on the `struct` line the tools no longer know the class of the markers (0x1433C1D90).
+
+**How often a returned struct is copied** (`call; lea rcx, [t]; rep movsb` ...), in C++17:
+- none: `T t = f();`
+- one: the function returns another type than the local's, a class derived from it or one read through a reference (`T t = (const T&)f();`). In C++14 `T t = f();` does it too.
+- two: `t = f();`, an assignment.
+- An argument passed by value adds one. `auto x = [..]{..}; f(x)` has one more than the lambda written in the call.
+
+**Forms**
+- `lea rax, [m]; mov rcx, rax` in front of a member's function: the member belongs to a base of the local's class (0x1433C1D90, 0x14302E670).
+- `lea rcx, [m]; mov rdx, rax` against `mov rdx, rax; lea rcx, [m]` is the same thing.
+- `lea r8, [t]` and not `mov r8, rax` after a constructor: the object is a named local, or made by an implicit conversion (`f(szPath)`, not `f(Path(szPath))`).
+- `mov [slot], rax; ...; mov rcx, [slot]; mov rdx, rcx` for an argument that is `this`: it is a member at offset 0 passed by reference.
+- `movzx eax, al` after a call and no test: `condition && f();`.
+- A call's result put away before the format's other arguments: a local declared before the call (0x142EEF790).
+- `cmp byte [x], 0; mov byte [t], 1 / 0`: a byte passed to a `bool` parameter.
+- `Name(x)();` declares a variable x. Write `Name{ x }();` (0x14350B5D0).
+- BC_VERIFY's record ends in 2, not 1, and its title is "Verification Failed". Without a message it holds the name of the first value it reports (0x140905BE0).
+
+**Markers the tools cannot tell apart**: free operators go into a namespace each. For constructors with a pointer to a basic type, an array or an initializer_list, mark
+that overload last; two of them need two classes and a template function that takes either (0x143E22B00, 0x140F05E70).
+
