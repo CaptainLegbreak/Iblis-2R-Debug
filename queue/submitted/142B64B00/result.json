@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142B64B00",
+ "target": "ShaderManager::LoadShaderCompute",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142B64B00",
+  "0x0000000142B6CB40",
+  "0x0000000142B6CDF0",
+  "0x0000000142B70950",
+  "0x0000000142B71100"
+ ],
+ "imports": {},
+ "source_sha256": "31f42b254098704ed42a87983db4eacc531f3ae26acab2fe4cf649c30bf48af7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 08:27:38",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
