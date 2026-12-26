@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142D4B090",
+ "target": "DecalManager::Tick",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142D4B090"
+ ],
+ "imports": {},
+ "source_sha256": "e9662aa15bc3265aed1e3c56efc5300ebb6a412b5a966da51c33138c3574ae49",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 02:55:15",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
