@@ -1,0 +1,11 @@
+{
+ "va": "0x000000014061D120",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-26 02:39:23Z",
+ "batch": "2d-cx7a-20261225183923",
+ "size": 756,
+ "name": "MISSILE_SpawnMissilesInRange",
+ "file": "Source/D2Client/Unit/Missile.cpp",
+ "via": "va"
+}
