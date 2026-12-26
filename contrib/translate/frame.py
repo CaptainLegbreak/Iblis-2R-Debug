@@ -226,7 +226,7 @@ def order(Z, U, L, G):
     """the places of locals of the sizes Z, used U times, for the last time at L, in the cookie's groups G (0 plain, .5 structs of which a pointer member is read or written by itself, 1 other structs, 2 other arrays, 3 texts)"""
     n = len(Z); a = sorted(range(n), key=lambda i: (Z[i], -U[i], L[i]))
     if sum(z + 7 & ~7 for z in Z) + 8 * (max(G) > 0) <= 64: return sorted(a, key=lambda i: G[i])
-    K = [(G[i], -U[i] / Z[i]) for i in range(n)]
+    K = [(G[i], -int(U[i] * 1024 / Z[i])) for i in range(n)]   # a whole number: 1 use of 136 bytes and 2 of 288 are equal
     return stdsort(a, lambda x, y: K[x] < K[y])
 
 

@@ -630,3 +630,24 @@ object's address and the arguments in slots first: C++17 with parentheses (0x144
 **`new T[n]` in a C++14 unit** makes the array constructor helper (`??_H`) in its C++14 form, 92 bytes; the program keeps a C++17 unit's, 102 bytes (0x14033B950). The judge accepts the helper from either
 standard (owner, 2026-12-26), compared in full with a copy the same compiler makes; everything else in the unit is judged as before. So write `new T[n]` and take the standard the function's own code asks for
 (0x143937E80, 0x143925960).
+
+## Equal code, wrong frame: `contrib/places.py` (2d-9zy1, 2026-12-26)
+
+`python contrib/places.py <VA>` prints every variable of your source with the compiler's name for it, where ours stands and where the original's does,
+its room, its uses and the last one. It turned eight functions that were "equal but for the frame" into equal ones, each in a few compiles. Read it from the top: the first
+`<` that isn't explained by the ones before it is the cause.
+
+- **The order**, exact (simulated on a function with 352 variables, 0 wrong): the group, then the *whole number* `uses * 1024 / size`, the largest first. Equal ones keep (size, -uses, last use), but above
+  32 variables `std::sort` mixes them: a wrong size or a missing variable anywhere moves equal ones elsewhere too. So ignore a shuffle among equals until everything else is right.
+- **A struct of ours that stands in one piece where the original's parts are scattered is several variables** (0x1408A2240: ten, `max(x, 0)`'s literal among them; 0x140FFD340: nine results of
+  8 bytes given back by value, a struct of 12 fields and a list). A list whose elements lie `0x18` apart may be hidden in two of our variables (`QueueDesc aQueues[3]`).
+- **Two of ours that lie side by side in the original with a struct's distance** are one struct, or an array.
+- A variable that comes too early in the guarded part is an array where the original has a struct around it (`struct { void* a[4]; }`, a `std::array`), and the other way round. `char[n]` stands last of all. The size tells:
+  a `RECT`-like struct declared with 4 of its 8 numbers moved 44 others (0x14109E980).
+- Not guarded: a struct with a pointer in it, one whose members have default values (also as the elements of an `initializer_list`, 0x140BB52B0), a result given back by value.
+- `alignas(16)` types stand on 16 as temporaries too; others of 64 bytes or more only as named variables.
+- Four temporaries of 0x120 bytes that the original puts behind everything of their class came out right only as arrays of 8-byte numbers (0x140FA7890); why, I don't know.
+
+Code, same day: OpenEXR, ImGuizmo, stb_image, Adobe's cube LUT sample and SHA-NI come out equal from the published source. `cond ? T{..} : T{..}` for a struct, a loop variable by value, a `#pragma intrinsic(_rotr)` for `_rotr`.
+`extern thread_local` needs `extern "C" __declspec(thread) bool __tls_guard;   // 0x000000014BD2E856`. A constructor taking a number beside one taking a class: give the number a struct of one member, the markers are told apart by the class.
+A struct member of class type whose default constructor only sets a member (`const char* sz = nullptr;`, private): `= { .., {} }` clears it, then calls the constructor the compiler makes.
