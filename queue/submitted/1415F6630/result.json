@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415F6630",
+ "target": "TooltipsPanel::Draw",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415F6630"
+ ],
+ "imports": {},
+ "source_sha256": "18583ad3248a292cd6303dbdafa1383e360d8822612c8cbe336a980d4059525e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:43:03",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 2,
+ "history": []
+}
