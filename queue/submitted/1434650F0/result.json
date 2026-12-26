@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001434650F0",
+ "target": "RuleBasedBreakIterator::checkDictionary",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x0000000143460C80",
+  "0x00000001434650F0"
+ ],
+ "imports": {},
+ "source_sha256": "7d302b25f8daed142db4affe3a63b02c55c357ef4ea40d82e06f43cbe17c8e8d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 18:08:54",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
