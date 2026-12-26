@@ -1,5 +1,8 @@
-// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
+void* operator new(unsigned long long);   // 0x00000001433D7BB0
+// iblis: differs the operator itself
+
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_143417520;
 struct Object_14342BAF0;
@@ -176,10 +179,8 @@ struct UnicodeString
     void* _unk0x00[1];
 };
 void VectorConstructorIterator(long long, long long, long long, void(*)(void*));   // 0x000000014033B950
-void* operator new(unsigned long long);   // 0x00000001433D7BB0
-// iblis: differs the operator itself
 void* sub_0000000143417520(Object_143417520*, void*, long long, int*);   // 0x0000000143417520
-void* sub_00000001434215C0(void*);   // 0x00000001434215C0
+void* Element_1434215C0(void*);   // 0x00000001434215C0
 char sub_000000014342A450(int);   // 0x000000014342A450
 char sub_000000014342BA50(int);   // 0x000000014342BA50
 void sub_000000014342BAF0(void*, Object_14342BAF0*);   // 0x000000014342BAF0
@@ -189,15 +190,24 @@ void sub_000000014343A540(sub_0000000143440100_Self*);   // 0x000000014343A540
 void* sub_000000014343A670(Object_14343A670_1*, Object_14343A670*);   // 0x000000014343A670
 void* sub_000000014347D0F0(Object_14347D0F0*, void*, int*);   // 0x000000014347D0F0
 
+struct Set_14347D0F0
+{
+    Set_14347D0F0(const Value_1433D9EE0&, void*);   // 0x000000014347D0F0
+    // iblis: differs a constructor
+    ~Set_14347D0F0();   // 0x000000014343A540
+    // iblis: differs a destructor
+    static void* operator new(unsigned long long);   // 0x00000001433D7BB0
+    // iblis: differs a member of the class
+    long long n00, n08, n10, n18, n20, n28, n30, n38, n40, n48, n50;
+};
+
 // 0x000000014342A480
 void* sub_000000014342A480(Object_14342A480* pArg1, Object_14342A480_2* pArg2)
 {
-    VectorConstructorIterator((long long)pArg1->a68, 32, 13, (void(*)(void*))sub_00000001434215C0);
+    VectorConstructorIterator((long long)pArg1->a68, 32, 13, (void(*)(void*))Element_1434215C0);
     VectorConstructorIterator((long long)pArg1->a208, 88, 10, (void(*)(void*))sub_0000000143439DC0);
     void* pLocal1 = &pArg1->n578;
-    Object_14342A480_1 tLocal2;
-    sub_000000014347D0F0((Object_14347D0F0*)pLocal1, &((Value_1433D9EE0*)(&tLocal2))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"[", -1), (int*)pArg2);
-    ((UnicodeString*)(&tLocal2))->UnicodeString::~UnicodeString();
+    sub_000000014347D0F0((Object_14347D0F0*)pLocal1, (void*)&(const Value_1433D9EE0&)Value_1433D9EE0(1, (unsigned short*)"[", -1), (int*)pArg2);
     pArg1->p5D0 = 0;
     pArg1->p5D8 = 0;
     int nLocal3 = 0;
@@ -205,24 +215,15 @@ void* sub_000000014342A480(Object_14342A480* pArg1, Object_14342A480_2* pArg2)
     {
         ((long long*)pArg1)[nLocal3] = 0;
     }
-    void* pLocal4 = operator new(88);
-    ((long long*)pArg1)[1] = pLocal4 ? (long long)sub_000000014347D0F0((Object_14347D0F0*)pLocal4, (void*)&(const Value_1433D9EE0&)Value_1433D9EE0(1, (unsigned short*)"[", -1), (int*)pArg2) : 0;
-    void* pLocal5 = operator new(88);
-    ((long long*)pArg1)[4] = pLocal5 ? (long long)sub_000000014347D0F0((Object_14347D0F0*)pLocal5, (void*)&(const Value_1433D9EE0&)Value_1433D9EE0(1, (unsigned short*)"[", -1), (int*)pArg2) : 0;
-    void* pLocal6 = operator new(88);
-    ((long long*)pArg1)[6] = pLocal6 ? (long long)sub_000000014347D0F0((Object_14347D0F0*)pLocal6, (void*)&(const Value_1433D9EE0&)Value_1433D9EE0(1, (unsigned short*)"[", -1), (int*)pArg2) : 0;
-    void* pLocal7 = operator new(88);
-    ((long long*)pArg1)[7] = pLocal7 ? (long long)sub_000000014347D0F0((Object_14347D0F0*)pLocal7, (void*)&(const Value_1433D9EE0&)Value_1433D9EE0(1, (unsigned short*)"[", -1), (int*)pArg2) : 0;
-    void* pLocal8 = operator new(88);
-    ((long long*)pArg1)[8] = pLocal8 ? (long long)sub_000000014347D0F0((Object_14347D0F0*)pLocal8, (void*)&(const Value_1433D9EE0&)Value_1433D9EE0(1, (unsigned short*)"[", -1), (int*)pArg2) : 0;
-    void* pLocal9 = operator new(88);
-    ((long long*)pArg1)[11] = pLocal9 ? (long long)sub_000000014347D0F0((Object_14347D0F0*)pLocal9, (void*)&(const Value_1433D9EE0&)Value_1433D9EE0(1, (unsigned short*)"[", -1), (int*)pArg2) : 0;
-    void* pLocal10 = operator new(88);
-    ((long long*)pArg1)[12] = pLocal10 ? (long long)sub_000000014347D0F0((Object_14347D0F0*)pLocal10, (void*)&(const Value_1433D9EE0&)Value_1433D9EE0(1, (unsigned short*)"[", -1), (int*)pArg2) : 0;
-    void* pLocal11 = operator new(88);
-    ((long long*)pArg1)[9] = pLocal11 ? (long long)sub_000000014347D0F0((Object_14347D0F0*)pLocal11, (void*)&(const Value_1433D9EE0&)Value_1433D9EE0(1, (unsigned short*)"[", -1), (int*)pArg2) : 0;
-    void* pLocal12 = operator new(88);
-    ((long long*)pArg1)[10] = pLocal12 ? (long long)sub_000000014347D0F0((Object_14347D0F0*)pLocal12, (void*)&(const Value_1433D9EE0&)Value_1433D9EE0(1, (unsigned short*)"[", -1), (int*)pArg2) : 0;
+    ((long long*)pArg1)[1] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)"[", -1), pArg2);
+    ((long long*)pArg1)[4] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)"[", -1), pArg2);
+    ((long long*)pArg1)[6] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)"[", -1), pArg2);
+    ((long long*)pArg1)[7] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)"[", -1), pArg2);
+    ((long long*)pArg1)[8] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)"[", -1), pArg2);
+    ((long long*)pArg1)[11] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)"[", -1), pArg2);
+    ((long long*)pArg1)[12] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)"[", -1), pArg2);
+    ((long long*)pArg1)[9] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)"[", -1), pArg2);
+    ((long long*)pArg1)[10] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)"[", -1), pArg2);
     if (!((long long*)pArg1)[1] || !((long long*)pArg1)[4] || !((long long*)pArg1)[6] || !((long long*)pArg1)[7] || !((long long*)pArg1)[8] || !((long long*)pArg1)[11] || !((long long*)pArg1)[12] || !((long long*)pArg1)[9] || !((long long*)pArg1)[10])
     {
     }
@@ -254,11 +255,7 @@ void* sub_000000014342A480(Object_14342A480* pArg1, Object_14342A480_2* pArg2)
                     sub_000000014342BAF0(pLocal14, (Object_14342BAF0*)((long long*)pArg1)[nLocal3]);
                 }
             }
-            Object_14342A480_5 tLocal15;
-            Object_14342A480_6 tLocal16;
-            sub_000000014343A670((Object_14343A670_1*)(&pArg1->a208[2]), (Object_14343A670*)sub_000000014347D0F0((Object_14347D0F0*)(&tLocal15), &((Value_1433D9EE0*)(&tLocal16))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"[", -1), (int*)pArg2));
-            sub_000000014343A540((sub_0000000143440100_Self*)(&tLocal15));
-            ((UnicodeString*)(&tLocal16))->UnicodeString::~UnicodeString();
+            sub_000000014343A670((Object_14343A670_1*)(&pArg1->a208[2]), (Object_14343A670*)&(const Set_14347D0F0&)Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)"[", -1), pArg2));
             void* pLocal17 = &pArg1->a208[1];
             ((void (*)(void*, int, int))pArg1->a208[1].p00->p68)(pLocal17, 48, 57);
             void* pLocal18 = &pArg1->a208[0];
