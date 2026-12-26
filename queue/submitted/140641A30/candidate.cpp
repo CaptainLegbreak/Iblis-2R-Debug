@@ -73,7 +73,7 @@ void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* InlineString16(void*);   // 0x0000000140339830
 void* c_str(void*);   // 0x000000014033DC20
 bool sub_00000001403A72B0(Object_1403A72B0*);   // 0x00000001403A72B0
-void* sub_00000001404109E0(void*, void*, ...);   // 0x00000001404109E0
+void* Format(void*, void*, ...);   // 0x00000001404109E0
 void* sub_00000001406436F0(void*, void*);   // 0x00000001406436F0
 void* sub_0000000140645240(Object_140645240*, Object_140645240_1*);   // 0x0000000140645240
 void* sub_0000000140C55030(void*, Object_140384120_1*);   // 0x0000000140C55030
@@ -94,7 +94,7 @@ void* sub_0000000140641A30(void* pArg1, void* pArg2)
         InlineString16(&tLocal4);
         void* pLocal5 = c_str(pArg2);
         void* pLocal6 = StrGetStringByKey(Object_140384160((void*)"LootFilterProfileNameDuplicate"));
-        sub_00000001404109E0(&tLocal4, pLocal6, pLocal5);
+        Format(&tLocal4, pLocal6, pLocal5);
         sub_00000001406436F0(&tLocal2, &tLocal4);
         FreeBuffer(*(Buffer*)(&tLocal4));
     }
