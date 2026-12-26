@@ -84,8 +84,11 @@ def proto(t):
         if sg is not None and not va and '::' in n and '~' not in n and 'operator' not in n and '<' not in n:   # a member that hands back a class: `this`, then where it goes
             pt_ = (e.get('proto') or ''); w_ = splitargs(pt_[pt_.index('(') + 1:pt_.rindex(')')]) if '(' in pt_ else None
             if w_ is not None and len([z for z in w_ if z.strip() not in ('', 'void')]) == len(sg) - 2: COMPLEX.add(t); return '@' + n, 'void*', [ctype(*x) for x in sg], False, False
+        if sg and not va and sg[0] == (8, False) and '::' in n and '<' not in n and '~' not in n and 'operator' not in n: COMPLEX.add(t); return '@' + n, None if n.split('::')[-1] != n.split('::')[-2] else 'void*', [ctype(*x) for x in sg], False, False
         if sg is None or va or '::' in n or '~' in n or 'operator' in n: raise Bail('complex prototype ' + str(e.get('proto'))[:60])
         COMPLEX.add(t); r = None
+    if n == 'operator new[]' and sg and len(sg) == 1: return n, 'void*', ['unsigned long long'], False, False
+    if n == 'operator delete[]' and sg and len(sg) == 1: return n, 'void', ['void*'], False, False
     if '<' in n or re.search(r'operator \W?\w+\W*$', n) and not re.search(r'operator (new|delete)$', n): raise Bail('special name ' + n[:30])
     if ('~' in n or 'operator' in n) and not re.search(r'operator (new|delete)$', n):
         if va or sg is None: raise Bail('special name ' + n[:30])
@@ -192,6 +195,11 @@ def sizes(f):
     return _SIZES.get('%09X' % (f + BASE), {})
 INFO['sizes'] = sizes; INFO['cpplib'] = lambda t: t + BASE in LIB and LIB[t + BASE].startswith('?') and bool(re.search(r'[?$<~ ]|operator', fname(t)))
 INFO['import'] = lambda a: (lambda n: n.split('!')[1] if n and '#' not in n and '?' not in n else None)(img.imports().get(a)); INFO['enums'] = ENUMS
+def _thread():
+    d = img.dirs[9][0]; lo, hi = (x - BASE for x in struct.unpack('<2Q', img.read(d, 16))) if d else (0, 0); return lambda a: lo <= a < hi
+INFO['thread'] = _thread()
+def _lambda(t): rd = Reader(P, t, psig); rd.read(); return rd.items, rd.pb
+INFO['lambda'] = _lambda
 Flow.proto = staticmethod(proto)
 def translate(rva, slots=False, **opt):
     rd = Reader(P, rva, psig); rd.read(); fl = Flow(rd, opt)

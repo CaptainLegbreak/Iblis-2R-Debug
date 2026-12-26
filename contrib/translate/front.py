@@ -19,7 +19,7 @@ for b, d, w, l in (('rax','eax','ax','al'),('rcx','ecx','cx','cl'),('rdx','edx',
     for r, s in ((b, 8), (d, 4), (w, 2), (l, 1)): REG[r] = (b, s)
 for i in range(8, 16):
     for q, s in (('', 8), ('d', 4), ('w', 2), ('b', 1)): REG['r%d%s' % (i, q)] = ('r%d' % i, s)
-REG['ah'] = ('ah', 1)
+REG['ah'] = ('ah', 1); REG4 = {b: n for n, (b, z) in REG.items() if z == 4}
 ARG = ['rcx', 'rdx', 'r8', 'r9']
 CC = {'je':'==','jne':'!=','jl':'<','jle':'<=','jg':'>','jge':'>=','jb':'u<','jbe':'u<=','ja':'u>','jae':'u>=','js':'s<','jns':'s>=','jp':'p','jnp':'np'}
 NEG = {'==':'!=','!=':'==','<':'>=','>=':'<','>':'<=','<=':'>','u<':'u>=','u>=':'u<','u>':'u<=','u<=':'u>','s<':'s>=','s>=':'s<'}
@@ -90,6 +90,29 @@ class Ins:
                 d = (int(z[3].replace(' ', ''), 16) if z[3] else 0) + shift; return '[rsp%s%s]' % (z[1] or '', ' + 0x%x' % d if d > 9 else ' + %d' % d if d else '')
             t = re.sub(r'\[rbp( \+ \w+(?:\*\d)?(?= [-+]|\]))?(( [-+] (?:0x)?[0-9a-f]+))?\]', f, t).replace('rbp', 'rsp')
         s.op_str = t
+def threads(I, P):
+    """a variable of the thread: the way through the thread's own block becomes a plain address, where the variable's first value lies in the program"""
+    import struct
+    d = P.img.dirs[9][0]
+    if not d: return
+    lo, hi, index = (x - P.BASE for x in struct.unpack('<3Q', P.img.read(d, 24))); rn = lambda i, r: REG.get(i.reg_name(r), (None, 0))[0]; k = -1
+    def number(j):   # mov eax, n; mov eax, eax
+        if not 0 <= j < len(I) - 1: return None
+        a, b = I[j:j+2]; return a.mnemonic == b.mnemonic == 'mov' and a.operands[1].type == X.X86_OP_IMM and b.operands[1].type == X.X86_OP_REG and a.operands[0].type == X.X86_OP_REG and a.operands[0].size == 4 and a.operands[0].reg == b.operands[0].reg == b.operands[1].reg
+    while k + 1 < len(I):
+        k += 1; i = I[k]
+        if 'gs:[0x58]' not in i.op_str or i.mnemonic != 'mov' or k < 1: continue
+        p = I[k-1]; q = p.operands
+        if p.mnemonic != 'mov' or q[1].type != X.X86_OP_MEM or p.reg_name(q[1].mem.base) != 'rip' or p.address + p.size + q[1].mem.disp != index: continue
+        if number(k + 1): j, n, u = k - 1, k + 1, k + 3
+        elif number(k - 3): j, n, u = k - 3, k - 3, k + 1
+        else: continue
+        if u + 1 >= len(I) or I[u].mnemonic != 'mov' or I[u].operands[1].type != X.X86_OP_MEM or I[u].operands[1].mem.scale != 8 or rn(I[u], I[u].operands[1].mem.base) != rn(i, i.operands[0].reg) or rn(I[u], I[u].operands[1].mem.index) != rn(p, q[0].reg): continue
+        if [z.mnemonic for z in I[u+2:u+6]] == ['cmp', 'jle', 'lea', 'call']: continue   # the guard of a static
+        x = Ins(I[u+1], 0); R = {rn(I[u], I[u].operands[0].reg), rn(I[n], I[n].operands[0].reg)}; M = [o for o in x.operands if o.type == X.X86_OP_MEM and {rn(x, o.mem.base), rn(x, o.mem.index)} == R and o.mem.scale == 1]
+        if len(M) != 1: continue
+        m = M[0].mem; at = lo + I[n].operands[1].imm + m.disp; x.size = x.address + x.size - I[j].address; x.address = I[j].address
+        m.base, m.index, m.disp = X.X86_REG_RIP, 0, at - x.address - x.size; x.op_str = re.sub(r'\[[^\]]*\]', '[rip + thread]', x.op_str); I[j:u+2] = [x]; k = j
 def allocas(I):
     """`_alloca(n)`: n rounded up to 16 with a check of its own, __chkstk, and the new stack top"""
     k = 0
@@ -100,6 +123,7 @@ def allocas(I):
         if I[j].mnemonic == 'mov' and I[j].op_str.startswith('rax, r'): r = I[j].op_str.split(', ')[1]; j -= 1
         if j < 5 or [i.mnemonic for i in I[j-4:j+1]] != ['add', 'cmp', 'ja', 'movabs', 'and'] or not I[j-4].op_str.startswith(r + ', '): continue
         j -= 5; src = r
+        if I[j].mnemonic == 'mov' and I[j].op_str.startswith('e%s, ' % r[1:]) and r[1] in 'abcd': r = 'e' + r[1:]   # a size of 32 bits
         if I[j].mnemonic != 'mov' or not I[j].op_str.startswith(r + ', '): continue
         if I[j].operands[1].type == X.X86_OP_REG: src = I[j].op_str.split(', ')[1]
         else: j += 1
@@ -235,6 +259,7 @@ class Reader:
         a, e = s.P.code(s.rva); t = s.P.table_start(s.img, s.rva + s.P.BASE, e - a); s.tail = e
         if t: e = t - s.P.BASE if t > s.P.BASE else t
         b = s.img.read(a, e - a); I = list(MD.disasm(b, a)); s.I = I
+        if b'\x65\x48\x8b' in b: threads(I, s.P)
         if not I or I[-1].address + I[-1].size < e - 16: raise Bail('disassembly stops early')
         push = 0; fr = 0; k = 0; s.params = {}; big = 0; s.cookie = None; order = []; s.var = None
         while k < len(I):
@@ -440,7 +465,7 @@ class Reader:
         for i in I[k:k+8]:
             if i.address in s.targets or i.mnemonic[0] == 'j' or i.mnemonic in ('ret', 'add') and 'rsp' in i.op_str or i.mnemonic == 'ret': return False
             if i.mnemonic == 'call': return i.operands[0].type == X.X86_OP_IMM
-            r, w = i.regs_access(); f = lambda L: any(i.reg_name(q) in ('rax', 'eax', 'ax', 'al') for q in L)
+            r, w = getattr(i, 'raw', i).regs_access(); f = lambda L: any(i.reg_name(q) in ('rax', 'eax', 'ax', 'al') for q in L)
             if f(r) and not (i.mnemonic == 'xor' and i.op_str == 'eax, eax'): return False
             if f(w): return True
         return False
@@ -493,6 +518,7 @@ class Reader:
             d = i.reg_name(o[0].reg)
             if not o[1].mem.base and o[1].mem.index and o[1].mem.scale > 1:   # x * 8 - 32
                 z = o[0].size; n = N('*', z, [tr(s.reg(i.reg_name(o[1].mem.index)), z), const(o[1].mem.scale, z)]); s.setreg(d, N('+', z, [n, const(o[1].mem.disp, z)]) if o[1].mem.disp else n); s.fresh[REG[d][0]] = len(s.items); return k + 1
+            if o[0].size == 4 and o[1].mem.base and o[1].mem.index: [s.reg(REG4[REG[i.reg_name(z)][0]]) for z in (o[1].mem.base, o[1].mem.index)]   # the results added are 32-bit ones
             ad = s.addr(i, o[1])
             if ad.op == 'sl': s.lea.add(ad.d); s.access(ad.d, 0, 'lea')
             if o[0].size == 4 and ad.op == 'at' and len(ad.a) == 2:
@@ -664,7 +690,7 @@ class Reader:
             t = s.img.thunk(o.imm); r = s.P.assert_of(t)
             if r:
                 if r[2]:
-                    c = s.R.get('rcx'); r = tuple(r) + (s.P.reporter(t), c.a[2:] if c is not None and c.op == 'call' else [], s.P.handed(t))
+                    c = s.R.get('rcx'); r = tuple(r) + (s.P.reporter(t), c.a[2:] if c is not None and c.op == 'call' else [], s.P.handed(t) or ('lambda', t))
                     if len(r[5]) > 1 and not r[2].startswith('"'):
                         nm = s.P.names(t, len(r[5]))
                         if nm and nm[0] == r[2]: r = r[:2] + ('\0'.join(nm),) + r[3:]   # what the check hands on besides its text
