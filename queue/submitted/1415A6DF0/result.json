@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415A6DF0",
+ "target": "EnumType_0000000140122310",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415A6DF0",
+  "0x00000001415AA5B0",
+  "0x00000001415ABB60",
+  "0x00000001415ABEB0"
+ ],
+ "imports": {},
+ "source_sha256": "6777639bd38833807f33307c3f754ca9d0a9f2db4089ae73a49bc63e893b7f4e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 00:14:53",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
