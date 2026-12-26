@@ -49,13 +49,13 @@ void sub_0000000140483840()
     int nLocal2 = ((Object_140483840*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->a34[6] * 0x470E31C1;
     Object_140483840_1* pLocal3 = (Object_140483840_1*)(unsigned long long)(unsigned int)(((Object_140483840*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->a34[7] * 0x470E31C1);
     unsigned char aLocal4[9];
-    *(int*)((char*)&aLocal4[0] + 1 * 0) = nLocal1;
-    *(int*)((char*)&aLocal4[0] + 1 * 4) = nLocal2;
+    *(int*)&aLocal4[0] = nLocal1;
+    *(int*)&aLocal4[4] = nLocal2;
     aLocal4[8] = 0;
-    unsigned char aLocal5[16];
+    int nLocal5;
     if ((char)aLocal4[0])
     {
-        *(int*)((char*)&aLocal5 + 8) = -0x33333334;
+        nLocal5 = -0x33333334;
         char aLocal6[24];
         if (MultiByteToWideChar(0xFDE9, 0, aLocal4, -1, aLocal6, sub_00000001404852A0(aLocal6)))
         {
@@ -63,23 +63,25 @@ void sub_0000000140483840()
             if (pLocal7)
             {
                 pLocal3 = (Object_140483840_1*)((char*)pLocal3 + (long long)g_0000000140000000);
-                if (ReadProcessMemory(GetCurrentProcess(), pLocal3, aLocal5, 2, 0) && ReadProcessMemory(GetCurrentProcess(), &pLocal3->n20, aLocal5, 2, 0))
+                unsigned char aLocal9[2];
+                unsigned char aLocal8[2];
+                if (ReadProcessMemory(GetCurrentProcess(), pLocal3, aLocal8, 2, 0) && ReadProcessMemory(GetCurrentProcess(), &pLocal3->n20, aLocal9, 2, 0))
                 {
-                    *(int*)((char*)&aLocal5 + 8) = aLocal5[0] | aLocal5[1] << 8 | aLocal5[0] << 16 | aLocal5[1] << 24;
+                    nLocal5 = aLocal8[0] | aLocal8[1] << 8 | aLocal9[0] << 16 | aLocal9[1] << 24;
                 }
             }
         }
     }
     else
     {
-        *(int*)((char*)&aLocal5 + 8) = 0;
+        nLocal5 = 0;
     }
-    *(int*)((char*)&aLocal5 + 8) *= -0x49BF21BF;
-    Object_140483840_2 tLocal8;
-    tLocal8.n00 = 109;
-    tLocal8.n01 = sub_0000000143701630();
-    tLocal8.n05 = (unsigned int)sub_00000001403694F0() / 2;
-    tLocal8.n09 = *(int*)((char*)&aLocal5 + 8);
-    SendPacketToServer(&tLocal8, (void*)13);
-    ClientRecordSentPacket(tLocal8.n00, 13);
+    nLocal5 *= -0x49BF21BF;
+    Object_140483840_2 tLocal10;
+    tLocal10.n00 = 109;
+    tLocal10.n01 = sub_0000000143701630();
+    tLocal10.n05 = (unsigned int)sub_00000001403694F0() / 2;
+    tLocal10.n09 = nLocal5;
+    SendPacketToServer(&tLocal10, (void*)13);
+    ClientRecordSentPacket(tLocal10.n00, 13);
 }
