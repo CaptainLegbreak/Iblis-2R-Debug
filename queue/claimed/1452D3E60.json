@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001452D3E60",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-26 05:14:31Z",
+ "batch": "2d-cx7a-20261225211431",
+ "size": 476,
+ "name": "sub_00000001452D3E60",
+ "file": "Source/BlizzardLibs/dll/client_sdk/src/ping_client_impl.cpp",
+ "via": "va"
+}
