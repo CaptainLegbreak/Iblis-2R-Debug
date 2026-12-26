@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CEB600",
+ "target": "Handle_CCMD_GRIDTOBELT",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CEB600",
+  "0x0000000140D11D00",
+  "0x0000000140D2DAB0",
+  "0x0000000140D32790"
+ ],
+ "imports": {},
+ "source_sha256": "e6cbc1fd48316f8f53717edf899987569936cf18a9c8aa8504236e1fc3c20f9e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 00:59:02",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

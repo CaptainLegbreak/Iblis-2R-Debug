@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CD8FF0",
+ "target": "Handle_CCMD_DOUBLESWAPITEMBODY",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CD8FF0",
+  "0x0000000140D578E0"
+ ],
+ "imports": {},
+ "source_sha256": "d1f3cad3f30a79f7e649e88ebef21ac49a477cd472cea2b1d2d3641174da10e5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 00:59:07",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

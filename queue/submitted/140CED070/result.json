@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CED070",
+ "target": "Handle_CCMD_GRIDTOGRID",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CED070",
+  "0x0000000140D30EB0"
+ ],
+ "imports": {},
+ "source_sha256": "35c77621de3b8aea52b10597493ecb0b1d2109e6059ebf702541e3448ea91453",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 00:59:04",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
