@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "",
+  "released": "2026-12-26 04:26:21",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "the volatile read of n70 isn't one of the owner's cases: NOTES.md doesn't say what ordinary code was tried. Two calls with a compiler's slot between them (0x30) are p()->n0C > p()->n70 with a member type or C++17; try those first",
+  "reason": "verifier (claude) sent it back: the volatile read of n70 isn't one of the owner's cases: NOTES.md doesn't say what ordinary code was tried. Two calls with a compiler's slot between them (0x30) are p()->n0C > p()->n70 with a member type or C++17; try those first"
+ }
+]
