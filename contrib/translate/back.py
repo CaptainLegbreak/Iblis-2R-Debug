@@ -233,6 +233,13 @@ class Writer:
             if rd.inner: one['inner'] = rd.inner
             fr_ = {x.d for it in rd.items if it.n is not None for x in walk(it.n) if x.op in ('objp', 'byval', 'obj', 'temp', 'tmp') and isinstance(x.d, int)}
             if fr_: one['free'] = fr_
+            q = 0
+            while q < len(S):   # members of the elements of one array, each reached with the same index
+                x = S[q]; j = q + 1
+                if x.step >= 8 and x.o not in s.tab and x.o not in s.txt:
+                    while j < len(S) and S[j].step == x.step and S[j].o - x.o < x.step: j += 1
+                    if j > q + 1 and any(y.o - x.o >= 8 for y in S[q+1:j]): S[q:j] = [frame.Slot(x.o, 0, sum(y.uses for y in S[q:j]), True, 0, x.step)]
+                q += 1
             s.deads = s.writeonly(S)
             if s.dead_:
                 Q = []; k = 0
@@ -582,11 +589,17 @@ class Writer:
         t = re.fullmatch(r'\(\((\w[\w ]*\*)\)(\w[\w>.-]*)\)\[([^\[\]]*)\](?:\.(\w+))?', r[0])
         if not t: return r
         i = t[3] if re.fullmatch(r'\w+|\d+', t[3]) else '(%s)' % t[3]; return (('((%s)%s + %s)->%s' % (t[1], t[2], i, t[4])) if t[4] else '*((%s)%s + %s)' % (t[1], t[2], i),) + r[1:]
+    def plainarr(s, key, o, k):
+        """an array of structs by itself: it stands among the guarded arrays, behind the structs"""
+        return len(o) > 2 and o[2] == k and o[1] % k == 0 and o[1] > k and key[1] not in s.tab and key[1] not in s.txt and (key[1], 2) in (s.groups or ())
     def indexed(s, b, x, sc, disp, sz, fl):
         i, k = s.scaled(x) if sc == 1 else (x, 1); k *= sc; T = 'float' if fl and sz == 4 else 'double' if fl else INT[sz]
         if b.op in ('sl',):
             key, d = s.var(b.d); o = s.obj.get(key[1]) if key[0] == 'v' else None
             if o and o[0] == 'v' and k == sz and d == 0: o = s.obj[key[1]] = ('arr', o[1], sz)
+            if o and o[0] == 'arr' and k > sz and d + sz <= k and s.plainarr(key, o, k):   # among the guarded arrays: one of structs, by itself
+                s.ev(key, 8); el = s.struct(('el', ('loc', key[1], 'arr'), k)); el.size = k; el.used = True; e = s.member(el, d, sz, fl)
+                if e: s.arrt[key] = el.name; return '%s[%s].%s' % (s.full(key), s.idx(i), s.mname(d, e)), e.type(), e
             if o and o[0] == 'arr' and (k > sz or d) and k != 1 and key[1] not in s.tab: o = s.obj[key[1]] = ('st', o[1])
             if o and o[0] == 'st': s.ev(key, 8); st = s.struct(('loc', key[1])); st.size = o[1]; return s.inside(('loc', key[1]), st, s.full(key) + '.', i, k, d, sz, T, fl) or raise_('indexed local')
             if not o or o[0] != 'arr': raise Bail('indexed local')
@@ -1294,6 +1307,12 @@ class Writer:
                 if d or k != s.tab[key[1]][0]: raise Bail('table used in parts')
                 return s.cast('&%s[%s]' % (s.full(key), s.idx(i)), 13, 'char*', want or 'void*', prec)
             if o[0] == 'arr' and d == 0 and k == (tsize(s.arrt.get(key, P.get(k, ''))) or 0): t = s.arrt.setdefault(key, P[k]); return s.cast('&%s[%s]' % (s.full(key), s.idx(i)), 13, t + '*', want or 'void*', prec)
+            if o[0] == 'arr' and s.plainarr(key, o, k) and d < k:
+                s.ev(key, 8); el = s.struct(('el', ('loc', key[1], 'arr'), k)); el.size = k; el.used = True; s.arrt[key] = el.name
+                if not d: return s.cast('&%s[%s]' % (s.full(key), s.idx(i)), 13, el.name + '*', want or 'void*', prec)
+                e = el.m.get(d)
+                if e is None and not any(z < d < z + max(y.sz, 1) for z, y in el.m.items()): e = el.m[d] = Ev(1); e.soft = True
+                if e is not None: return s.cast('&%s[%s].%s' % (s.full(key), s.idx(i), s.mname(d, e)), 13, (e.type() or 'char') + '*', want or 'void*', prec)
             if o[0] == 'arr': s.obj[key[1]] = ('st', o[1])
             st = s.struct(('loc', key[1])); st.size = s.obj[key[1]][1]; st.used = True
             if (st.name, d) in s.bad: return s.cast('(char*)&%s + %d + %s * %d' % (s.full(key), d, s.ex(i, 'long long' if isp(s.ty(i)) else None, 12), k), 11, 'char*', want or 'void*', prec)
@@ -2083,9 +2102,13 @@ class Writer:
             if o[1] == 8 and key[1] % 8 == 4: s.struct(('loc', key[1])).four = True   # two whole numbers, read as one
             return '%s %s' % (s.struct(('loc', key[1])).name, w)
         if key[1] in s.tab: return '%s %s[%s]' % (s.tabtype(key[1])[0], w, s.tab[key[1]][1] if len(s.tab[key[1]][2]) == 1 and len(s.tab[key[1]][3]) < s.tab[key[1]][1] else '')
-        if o[0] == 'arr': t = s.arrt.get(key, 'char'); return '%s %s[%d]' % (t, w, max(1, (o[1] if s.rd.cookie is not None or tsize(t) not in (1, 2) or not 4 < o[1] <= 16 else 4) // (tsize(t) or 1)))   # without a cookie: four bytes or fewer
+        if o[0] == 'arr':
+            t = s.arrt.get(key, 'char'); el = next((y.size for y in s.S.values() if y.name == t), 0)
+            if el and not tsize(t): return '%s %s[%d]' % (t, w, max(1, o[1] // el))
+            return '%s %s[%d]' % (t, w, max(1, (o[1] if s.rd.cookie is not None or tsize(t) not in (1, 2) or not 4 < o[1] <= 16 else 4) // (tsize(t) or 1)))   # without a cookie: four bytes or fewer
         t = s.V[key].type() or 'int'
         if t == 'E8': s.E8 = True
+        if o[1] == 2 and tsize(t) == 2 and (key[1] % 4 == 2 or key[1] % 4 == 0 and s.obj.get(key[1] + 2, ())[:2] == ('v', 2)): return 'alignas(2) %s %s' % (t, w)   # a variable of two bytes stands on four: this one was a temporary
         return '%s %s' % (t, w)
     def throwtext(s):
         """the classes a throw names, as its own table describes them: bases, sizes, copy constructors and the destructor"""

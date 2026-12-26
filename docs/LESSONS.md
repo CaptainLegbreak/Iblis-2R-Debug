@@ -287,3 +287,5 @@ About 1 MB came out equal in one afternoon this way, `vpx_fdct32x32_sse2` (105 K
 - A variable of 64 bytes or more stands on a multiple of 16, and so does whatever follows it. So an object that starts at `rsp+0x38` is smaller than 64 bytes, or it is a temporary made for a call: those stand on 8.
 - A struct of 8 bytes stands on 8, one of 4 bytes on 4, whatever is in it. Only an explicit alignment lowers that: `struct alignas(4) { int x, y; }` can stand at `rsp+0x2C`, `struct alignas(2) { short x, y; }` at `rsp+0x22`.
 - `f(..., { a, b })` with a `std::initializer_list`: the address behind the last element, `lea` of a slot nobody else uses, is no variable.
+- A variable of 2 bytes stands on 4. A short at `rsp+0x42` was a temporary: `f((unsigned short)x)` to a `const unsigned short&`, or a value in a call. `alignas(2)` writes the same.
+- `a[i].x`, `a[i].y` with one stride and offsets closer than the stride are one array of structs. By itself it stands behind the guarded structs, inside a struct among them.
