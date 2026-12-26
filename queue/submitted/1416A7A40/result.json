@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001416A7A40",
+ "target": "NineTileImageWidget::Draw",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001416A7A40"
+ ],
+ "imports": {},
+ "source_sha256": "6b8da69d38204b6340afcb4248113578297194da713acea643763e793bd4048f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 01:36:20",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 2,
+ "history": []
+}
