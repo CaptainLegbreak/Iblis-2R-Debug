@@ -24,6 +24,7 @@ struct Object_140FB0B50;
 struct Object_140FB2F70_1;
 struct Object_140FB3070_1;
 struct Object_14158E890_2;
+struct Object_14161B270;
 struct Widget;
 struct Object_140FA7890;
 struct Object_140FA7890_1;
@@ -107,8 +108,12 @@ struct Object_140FA7890_7
     unsigned char n102;                 // 0x102
     bool n103;                          // 0x103
     char _unk0x104[0x3C];
-    int n140;                           // 0x140
-    char _unk0x144[0xC];
+};
+struct BugReport
+{
+    int nKind;                          // 0x000
+    char _unk0x004[0xC];
+    char szGameName[0x100];             // 0x010
 };
 struct Object_140FA7890_8
 {
@@ -183,6 +188,14 @@ bool sub_000000014034CF20(void*, void*);   // 0x000000014034CF20
 void* sub_0000000140355A80(Object_140355A80*, Object_140FA7890, Object_140FA7890);   // 0x0000000140355A80
 // iblis: differs a struct is passed by value
 void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
+struct UiMessage
+{
+    UiMessage(Object_140FA7890, Object_140FA7890);   // 0x0000000140355A80
+    UiMessage();   // 0x0000000140385CB0
+    ~UiMessage();   // 0x0000000140356B90
+    void* Add(void*);   // 0x0000000140390D80
+    char _unk0x000[288];
+};
 Object_140FA7890_1 Str_14035B680(void*, void*);   // 0x000000014035B680
 // iblis: differs it hands back a struct
 bool Equals(void*, void*);   // 0x00000001403670A0
@@ -197,6 +210,7 @@ void* sub_00000001404C5B80(void*);   // 0x00000001404C5B80
 void* value(void*);   // 0x00000001405628F0
 void* sub_0000000140699530(void*);   // 0x0000000140699530
 void* sub_0000000140699710(void*);   // 0x0000000140699710
+// iblis: differs the library's own name and prototype
 void* sub_0000000140699950(void*);   // 0x0000000140699950
 void sub_00000001406A28F0(void*, void*);   // 0x00000001406A28F0
 unsigned char sub_0000000140906580(int);   // 0x0000000140906580
@@ -225,6 +239,7 @@ void* sub_0000000140FAE950(void*, void*);   // 0x0000000140FAE950
 void* sub_0000000140FAECC0(Object_140FAECC0*, void*);   // 0x0000000140FAECC0
 void* sub_0000000140FAF440(void*, void*, void*, void*);   // 0x0000000140FAF440
 int sub_0000000140FAF850(void*, const int&);   // 0x0000000140FAF850
+// iblis: differs the second one is read through a reference, here to a constant
 void* sub_0000000140FB0B50(Object_140FB0B50*);   // 0x0000000140FB0B50
 void* sub_0000000140FB2DA0(void*);   // 0x0000000140FB2DA0
 void* sub_0000000140FB2F70(Object_140FB2F70_1*);   // 0x0000000140FB2F70
@@ -242,9 +257,10 @@ void* sub_00000001415B20E0(void*);   // 0x00000001415B20E0
 bool sub_00000001415B5DE0(void*);   // 0x00000001415B5DE0
 void sub_0000000141600C40(void*, unsigned char);   // 0x0000000141600C40
 void* sub_0000000141600E50(void*);   // 0x0000000141600E50
-void sub_000000014161B270(void*, int);   // 0x000000014161B270
+void sub_000000014161B270(Object_14161B270*, int);   // 0x000000014161B270
 bool sub_00000001419FC520(int);   // 0x00000001419FC520
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the library's own name and prototype
 int sub_0000000143A6B4B0(char const*);   // 0x0000000143A6B4B0
 // iblis: differs the caller takes one byte
 void sub_0000000143C5C7F0(void*);   // 0x0000000143C5C7F0
@@ -269,10 +285,10 @@ void sub_0000000140FA7890(Object_140FA7890_3* pArg1, Object_140FA7890_2* pArg2)
             {
                 void* pLocal2 = pArg1->p168;
                 sub_0000000141600C40(pLocal2, 1);
-                Object_140FA7890_4 tLocal4 = {};
-                    unsigned char aLocal3[61];
+                char aLocal4[61] = {};
+                    char aLocal3[61];
                 __stosb((unsigned char*)aLocal3, 0, 61);
-                if (sub_0000000140FAB020((Object_140FAB020*)pArg1, (char*)(&tLocal4), (void*)61))
+                if (sub_0000000140FAB020((Object_140FAB020*)pArg1, (char*)(aLocal4), (void*)61))
                 {
                     ((Object_140FA7890_5*)GetGlobalInitParams())->n39 = 2;
                     Object_140FA7890_6* pLocal5 = (Object_140FA7890_6*)sub_0000000140F53D60();
@@ -282,7 +298,7 @@ void sub_0000000140FA7890(Object_140FA7890_3* pArg1, Object_140FA7890_2* pArg2)
                         unsigned char nLocal7 = sub_0000000140906580(nLocal6);
                         if (sub_00000001419FC520(nLocal7))
                         {
-                            sub_0000000140F810B0((Object_140F810B0*)(&tLocal8), pLocal5->p08, pLocal5->n120, &tLocal4, aLocal3, g_0000000145D99051, pLocal5->n121);
+                            sub_0000000140F810B0((Object_140F810B0*)(&tLocal8), pLocal5->p08, pLocal5->n120, aLocal4, aLocal3, g_0000000145D99051, pLocal5->n121);
                             tLocal8.n101 = 1;
                             tLocal8.n102 = sub_000000014041E750((Object_14041E750*)sub_0000000143EC2570()) ? true : false;
                             tLocal8.n103 = !(char)aLocal3[0];
@@ -297,12 +313,10 @@ void sub_0000000140FA7890(Object_140FA7890_3* pArg1, Object_140FA7890_2* pArg2)
                         }
                         else
                         {
-                                char aLocal12[288];
-                            sub_0000000140385CB0((Object_140385CB0*)aLocal12);
+                                UiMessage tMessage12;
                             void* pLocal13 = StrGetStringByKey(Object_140384160((void*)"strOk"));
                             void* pLocal14 = StrGetStringByKey(Object_140384160((void*)"DataNotDownloaded"));
-                            sub_0000000141590370(pLocal14, pLocal13, aLocal12, 0);
-                            sub_0000000140356B90((Object_140356B90*)aLocal12);
+                            sub_0000000141590370(pLocal14, pLocal13, &tMessage12, 0);
                         }
                     }
                     else
@@ -315,7 +329,7 @@ void sub_0000000140FA7890(Object_140FA7890_3* pArg1, Object_140FA7890_2* pArg2)
         }
         case 4848733274826540376:
         {
-            int nLocal16 = (1 << sub_0000000143A6B4B0((char const*)((Object_140F86460*)pArg2)->sub_0000000140F86460())) ^ sub_0000000140FAF850(g_000000014A89EFA0, 0);
+            int nLocal16 = 1 << sub_0000000143A6B4B0((char const*)((Object_140F86460*)pArg2)->sub_0000000140F86460()) ^ sub_0000000140FAF850(g_000000014A89EFA0, 0);
             sub_0000000140FAB180((Object_140FAB180*)pArg1, nLocal16, 1);
             break;
         }
@@ -336,7 +350,7 @@ void sub_0000000140FA7890(Object_140FA7890_3* pArg1, Object_140FA7890_2* pArg2)
             void* pLocal18 = sub_0000000140FAE950(pArg1, (void*)"PingFilter");
             if (pLocal18)
             {
-                sub_000000014161B270(pLocal18, ((Object_140FA7890_9*)value(g_000000014A89EF98))->n00);
+                sub_000000014161B270((Object_14161B270*)pLocal18, ((Object_140FA7890_9*)value(g_000000014A89EF98))->n00);
             }
             Object_140FA7890_10* pLocal19 = (Object_140FA7890_10*)sub_0000000140F53D60();
             if (pLocal19)
@@ -402,11 +416,11 @@ void sub_0000000140FA7890(Object_140FA7890_3* pArg1, Object_140FA7890_2* pArg2)
                 case 23:
                 {
                     sub_00000001415B20E0(&pArg1->n1018);
-                        char aLocal31[288];
-                    void* pLocal30 = sub_0000000140355A80((Object_140355A80*)aLocal31, (const Object_140FA7890&)Str_14035B680((void*)"PanelManager", (void*)12), (const Object_140FA7890&)Str_14035B680((void*)"ClosePanel", (void*)10));
-                    void* pLocal32 = sub_0000000140699950(pArg1);
-                    UISystem::Broadcast((Object_14158E890_2*)sub_0000000140390D80(pLocal30, pLocal32));
-                    sub_0000000140356B90((Object_140356B90*)aLocal31);
+                    unsigned long long aMessage1[36];
+                    void* pMessage1 = sub_0000000140355A80((Object_140355A80*)aMessage1, (const Object_140FA7890&)Str_14035B680((void*)"PanelManager", (void*)12), (const Object_140FA7890&)Str_14035B680((void*)"ClosePanel", (void*)10));
+                    void* pArgument1 = sub_0000000140699950(pArg1);
+                    UISystem::Broadcast((Object_14158E890_2*)sub_0000000140390D80(pMessage1, pArgument1));
+                    sub_0000000140356B90((Object_140356B90*)aMessage1);
                     nLocal27 = 1;
                     break;
                 }
@@ -435,22 +449,20 @@ void sub_0000000140FA7890(Object_140FA7890_3* pArg1, Object_140FA7890_2* pArg2)
                     if (pArg1->p180 && sub_000000014040F370(pArg1->p180))
                     {
                         sub_00000001415B20E0(&pArg1->n1018);
-                            char aLocal35[288];
-                        void* pLocal34 = sub_0000000140355A80((Object_140355A80*)aLocal35, (const Object_140FA7890&)Str_14035B680((void*)"PanelManager", (void*)12), (const Object_140FA7890&)Str_14035B680((void*)"OpenPanel", (void*)9));
-                        UISystem::Broadcast((Object_14158E890_2*)sub_0000000140390D80(pLocal34, (void*)"GameNameFilterPanel"));
-                        sub_0000000140356B90((Object_140356B90*)aLocal35);
+                        unsigned long long aMessage2[36];
+                        void* pMessage2 = sub_0000000140355A80((Object_140355A80*)aMessage2, (const Object_140FA7890&)Str_14035B680((void*)"PanelManager", (void*)12), (const Object_140FA7890&)Str_14035B680((void*)"OpenPanel", (void*)9));
+                        UISystem::Broadcast((Object_14158E890_2*)sub_0000000140390D80(pMessage2, (void*)"GameNameFilterPanel"));
+                        sub_0000000140356B90((Object_140356B90*)aMessage2);
                         break;
                     }
-                        Object_140FA7890_15 tLocal36;
-                    if (sub_0000000140FABDF0((Object_140FABDF0*)pArg1) && (sub_0000000140FB0B50((Object_140FB0B50*)(&tLocal8.n140)), tLocal8.n140 = 16, sub_0000000140FAB020((Object_140FAB020*)pArg1, (char*)(&tLocal36), (void*)61)))
+                    BugReport tReport;
+                    if (sub_0000000140FABDF0((Object_140FABDF0*)pArg1) && (sub_0000000140FB0B50((Object_140FB0B50*)(&tReport)), tReport.nKind = 16, sub_0000000140FAB020((Object_140FAB020*)pArg1, tReport.szGameName, (void*)61)))
                     {
-                        sub_0000000140F82580(&pArg1->n1040, &tLocal36);
+                        sub_0000000140F82580(&pArg1->n1040, tReport.szGameName);
                         sub_00000001415B20E0(&pArg1->n1018);
-                            char aLocal37[288];
-                        sub_0000000140355A80((Object_140355A80*)aLocal37, (const Object_140FA7890&)Str_14035B680((void*)"BugReportMessage", (void*)16), (const Object_140FA7890&)Str_14035B680((void*)"StartReport", (void*)11));
-                        sub_0000000140FAECC0((Object_140FAECC0*)aLocal37, &tLocal8.n140);
-                        UISystem::Broadcast((Object_14158E890_2*)aLocal37);
-                        sub_0000000140356B90((Object_140356B90*)aLocal37);
+                            UiMessage tMessage37((const Object_140FA7890&)Str_14035B680((void*)"BugReportMessage", (void*)16), (const Object_140FA7890&)Str_14035B680((void*)"StartReport", (void*)11));
+                        sub_0000000140FAECC0((Object_140FAECC0*)&tMessage37, &tReport);
+                        UISystem::Broadcast((Object_14158E890_2*)&tMessage37);
                     }
                 }
                 }
@@ -465,11 +477,11 @@ void sub_0000000140FA7890(Object_140FA7890_3* pArg1, Object_140FA7890_2* pArg2)
                     case 27:
                     {
                         sub_00000001415B20E0(&pArg1->n1018);
-                            char aLocal40[288];
-                        void* pLocal39 = sub_0000000140355A80((Object_140355A80*)aLocal40, (const Object_140FA7890&)Str_14035B680((void*)"PanelManager", (void*)12), (const Object_140FA7890&)Str_14035B680((void*)"ClosePanel", (void*)10));
-                        void* pLocal41 = sub_0000000140699950(pArg1);
-                        UISystem::Broadcast((Object_14158E890_2*)sub_0000000140390D80(pLocal39, pLocal41));
-                        sub_0000000140356B90((Object_140356B90*)aLocal40);
+                        unsigned long long aMessage3[36];
+                        void* pMessage3 = sub_0000000140355A80((Object_140355A80*)aMessage3, (const Object_140FA7890&)Str_14035B680((void*)"PanelManager", (void*)12), (const Object_140FA7890&)Str_14035B680((void*)"ClosePanel", (void*)10));
+                        void* pArgument3 = sub_0000000140699950(pArg1);
+                        UISystem::Broadcast((Object_14158E890_2*)sub_0000000140390D80(pMessage3, pArgument3));
+                        sub_0000000140356B90((Object_140356B90*)aMessage3);
                         nLocal27 = 1;
                         break;
                     }
@@ -488,7 +500,7 @@ void sub_0000000140FA7890(Object_140FA7890_3* pArg1, Object_140FA7890_2* pArg2)
                 {
                     void* pLocal43 = &pArg2->n88;
                     void* pLocal44;
-                    if (Equals(pLocal43, (void*)&(const Object_140FA7890_1&)Str_14035B680((void*)"LeftMouseButtonDown", (void*)19)) || ((pLocal44 = &pArg2->n88, Equals(pLocal44, (void*)&(const Object_140FA7890_1&)Str_14035B680((void*)"LeftMouseButtonUp", (void*)17))) && !sub_000000014158EA50()))
+                    if (Equals(pLocal43, (void*)&(const Object_140FA7890_1&)Str_14035B680((void*)"LeftMouseButtonDown", (void*)19)) || (Equals(pLocal44 = &pArg2->n88, (void*)&(const Object_140FA7890_1&)Str_14035B680((void*)"LeftMouseButtonUp", (void*)17)) && !sub_000000014158EA50()))
                     {
                         OnMessage((Widget*)pArg1, pArg2);
                         nLocal27 = 1;
@@ -511,11 +523,11 @@ void sub_0000000140FA7890(Object_140FA7890_3* pArg1, Object_140FA7890_2* pArg2)
     {
         if (sub_0000000140481490())
         {
-            char aLocal47[288];
-            void* pLocal46 = sub_0000000140355A80((Object_140355A80*)aLocal47, (const Object_140FA7890&)Str_14035B680((void*)"PanelManager", (void*)12), (const Object_140FA7890&)Str_14035B680((void*)"ClosePanel", (void*)10));
-            void* pLocal48 = sub_0000000140699950(pArg1);
-            UISystem::Broadcast((Object_14158E890_2*)sub_0000000140390D80(pLocal46, pLocal48));
-            sub_0000000140356B90((Object_140356B90*)aLocal47);
+            unsigned long long aMessage4[36];
+            void* pMessage4 = sub_0000000140355A80((Object_140355A80*)aMessage4, (const Object_140FA7890&)Str_14035B680((void*)"PanelManager", (void*)12), (const Object_140FA7890&)Str_14035B680((void*)"ClosePanel", (void*)10));
+            void* pArgument4 = sub_0000000140699950(pArg1);
+            UISystem::Broadcast((Object_14158E890_2*)sub_0000000140390D80(pMessage4, pArgument4));
+            sub_0000000140356B90((Object_140356B90*)aMessage4);
         }
         return;
     }

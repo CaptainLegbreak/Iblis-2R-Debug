@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FA7890",
+ "target": "sub_0000000140FA7890",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140FA7890"
+ ],
+ "imports": {},
+ "source_sha256": "d00c0d55a7e4ad090cdad26b74861b7d3cb7dcda67c9086d028dba6acd29b4a2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 10:44:18",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 10:03:52Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "code equal after `(1 << f()) ^ g(x, 0)` in C++17; frame open; 90 byte(s) differ",
+   "compiles": 3,
+   "distance": 90,
+   "last_problem": "sub_0000000140FA7890: 90 byte(s) differ, first at +0x4c: ours d0 18 00 00 e8 00 00 00 / original b0 19 00 00 e8 c2 b4 0e",
+   "best": true
+  }
+ ]
+}
