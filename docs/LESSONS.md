@@ -472,3 +472,23 @@ Twenty-five functions the translator could not finish came out equal when writte
 - **Two copies of a 16-byte argument**: C++17 with a plain variable of the right type gives one, a cast (`*(T*)&x`) or a converted value gives two (0x1406C59D0, 0x142D833F0).
 - **Two overloads of one free `operator<<`** can't both have a marker. Put each into a namespace of its own with `using namespace` (0x1451EB780).
 
+## More near misses finished by hand (2d-cx7a, 2026-12-26, early morning)
+
+What the translator writes and what the source had. Those marked * are tried by `contrib/rewrite` itself now (`shapes.py`).
+
+- *`mov rcx, [p]; add rcx, 0x68; call f` is a member called on `p->n68`; `lea`/`mov rax, ...; add rax, ...; mov rcx, rax` is `f(&p->n68)`. In C++17 the member form is also what puts an index away before the call (0x14345E020).
+- *`Temp{ x }` for a parameter is often wrong: eight bytes loaded, stored and passed once are a plain `void*`. Two stores more are a class copied from what a call hands back: `*(Temp*)f(p = &t)` (0x1451C4020).
+- **Arguments worked out from left to right** (`&a` in rax, then `&b` in rcx, then moved to r8 and rdx) are braces: `T{ &a, &b }` (0x1452548E0, 0x143DDD800).
+- **Constructor call, `mov [t], rax`, `mov r8, [t]`**: the object's address is kept, `f(x, p = &(const T&)T{ ... })` (0x143DDD800, 0x142F61080).
+- **`mov rax, [f()]; cmp 0; add 0x20` with the other arguments already put away** is the conversion of a class to its second base, not `p ? &p->n20 : 0` (0x142D6A7F0).
+- **`p->next = p` that loads the right side first** is `= &p->first`, the address of the member at 0 (0x143719790).
+- *`xor eax, eax; test eax, eax; jne` after a log line: `if (!(LogWrite(...), false)) return;`; `cmp eax, 1; je` is `if (true)` (0x141703020).
+- *A member loaded whole into a register before the other side of a comparison is a bit field of all its bits: `unsigned int n14 : 32;` (0x14317B3D0).
+- *`(float)n > a[i].x` and `a[i].x < (float)n` load the index in another order (0x14142C590, 0x141000DC0, 0x14142D8B0).
+- **A function that only returns its first argument** is a constructor when its early exits jump once: `return;` in `T::T()`. `goto` jumps twice in C++, once in C, and once in a C++ function that has objects with destructors (0x1457E7070, 0x1459FB7B0, 0x142A19D70).
+- **`nop` after a call** with C++ exceptions on: the call made, or used, an object with a destructor. Locks and profiler scopes as locals of a class, texts and values made in place by a constructor (`addError("...", token)`): then code
+  and unwind tables both come out (0x1434CF530, 0x1434F5640, 0x1434F0A20, 0x145A59580, 0x145A52060).
+- **A description filled in just before a virtual call whose function was loaded even earlier** is a temporary among its arguments: `device->Create(Desc{ n, x->Get()->n154 }, name)` (0x143192A00, 0x143192FB0).
+- **A small struct whose copy stands on 16 with a gap before it** is passed by value (0x1452D2820). Two structs of 104 and 152 bytes that seem joined may be a named object and a result handed back.
+- `n += f() * 24ULL;` for a sum the translator writes as `(int)((long long)f() * 24 + (long long)n)` (0x14180F870).
+- `[1]` of a table read as `[x % 1]`: `call; mov eax, eax; xor eax, eax` is `(unsigned long long)(unsigned int)f() % 1` (0x143CCBD40).

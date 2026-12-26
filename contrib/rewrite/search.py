@@ -3,6 +3,7 @@ import sys, os, re, time, shutil, itertools, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '..', '..', 'tools')]
 import common, capstone, cexpr
 from common import *
+from shapes import shapes
 try: from rapidfuzz.distance import Levenshtein as LV
 except ImportError: sys.exit('pip install rapidfuzz')
 MD = capstone.Cs(3, 8); MD.detail = True; IMG = None; FN = None
@@ -236,6 +237,7 @@ def search(va, text, budget=70, say=print):
         def lines(ch): M = [ch.get(i, x) for i, x in enumerate(L)]; return '\n'.join(x for x in M if x is not None)
         for b in own(body, fl - 1): add(b)
         for b in free_operators(body): add(b)
+        for b in itertools.islice(shapes(body, hot), 160): add(b)
         for h in hot + [n for n in dict.fromkeys(near) if n not in hot]:
             l = L[h]; s = split(l); near_ = h not in hot
             if s:
