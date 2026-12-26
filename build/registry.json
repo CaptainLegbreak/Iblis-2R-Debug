@@ -5174,9 +5174,9 @@
 },
 "0x0000000145CD1AC8": {
 "name": "g_0000000145CD1AC8",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_0000000145CD1AC8;"
+"proto": "Vec2",
+"source": "declarations in 2 unit(s)",
+"text": "extern Vec2 g_0000000145CD1AC8;"
 },
 "0x0000000145CD2710": {
 "name": "g_0000000145CD2710",
@@ -197717,8 +197717,8 @@
 "0x00000001409EDDC0": {
 "name": "sub_00000001409EDDC0",
 "proto": "void(void*,unsigned char,float)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_00000001409EDDC0(void*, unsigned char, float);"
+"source": "definition in 0x00000001409EDDC0",
+"text": "void sub_00000001409EDDC0(void* pArg1, unsigned char nArg2, float fArg3);"
 },
 "0x00000001409EDF70": {
 "name": "sub_00000001409EDF70",
@@ -413217,10 +413217,10 @@
 "text": "void* sub_00000001429A6520(Object_1429A6520_15* pArg1, Object_1429A6520_2* pArg2);"
 },
 "0x00000001429A6AB0": {
-"name": "sub_00000001429A6AB0",
-"proto": "void(void*,void*,void*,void*,void*,void*,int)",
-"source": "declarations in 2 unit(s)",
-"text": "void sub_00000001429A6AB0(void*, void*, void*, void*, void*, void*, int);"
+"name": "ImGui::FindBestWindowPosForPopupEx",
+"proto": "ImVec2(ImVec2 const&,ImVec2 const&,int*,ImRect const&,ImRect const&,ImGuiPopupPositionPolicy)",
+"source": "definition in 0x00000001429A6AB0",
+"text": "ImVec2 ImGui::FindBestWindowPosForPopupEx(const ImVec2& ref_pos, const ImVec2& size, ImGuiDir* last_dir, const ImRect& r_outer, const ImRect& r_avoid, ImGuiPopupPositionPolicy policy);"
 },
 "0x00000001429A7180": {
 "name": "sub_00000001429A7180",

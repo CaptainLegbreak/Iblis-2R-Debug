@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001429A6AB0",
  "target": "ImGui::FindBestWindowPosForPopupEx",
  "problems": [],
@@ -24,5 +24,7 @@
  "contributor": "8osc",
  "chat": "2d-8osc",
  "attempts": 2,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 02:34:27"
 }
