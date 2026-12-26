@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CE5730",
+ "target": "sub_0000000140CE5730_DoQuestService",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CE5730",
+  "0x0000000140D38EB0",
+  "0x0000000140D476E0",
+  "0x0000000140D59540",
+  "0x0000000140D69600"
+ ],
+ "imports": {},
+ "source_sha256": "c002c1082e6041dd4bd5530b66c02a85124b042beba8fb107b93925a2fabd85b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 00:36:47",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
