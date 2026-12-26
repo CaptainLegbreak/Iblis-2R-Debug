@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014194CF90",
  "target": "Object_14194CF90::sub_000000014194CF90",
  "problems": [],
@@ -18,5 +18,7 @@
  "contributor": "claude",
  "chat": "2d-9zy1",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 07:07:34"
 }

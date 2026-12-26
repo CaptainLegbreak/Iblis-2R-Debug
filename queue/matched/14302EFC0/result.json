@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014302EFC0",
  "target": "UIRenderPass::Render",
  "problems": [],
@@ -17,5 +17,7 @@
  "contributor": "Mars",
  "chat": "2d-mr5v",
  "attempts": 2,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 07:07:34"
 }
