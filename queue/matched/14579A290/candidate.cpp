@@ -58,7 +58,7 @@ void sub_000000014337E900(void*);   // 0x000000014337E900
 // 0x000000014579A290
 Return_14376D730 sub_000000014579A290(Client_1457EB410* pClient)
 {
-    Name_14337AD40 tName("S");
+    Name_14337AD40 tName((const char*)L"SELECT Caption FROM Win32_BootConfiguration");
     Match_1457EB410 tMatch = pClient->sub_00000001457EB410(tName);
     Match_1457EB410& tFound = tMatch;
     sub_000000014337E900(&tName);

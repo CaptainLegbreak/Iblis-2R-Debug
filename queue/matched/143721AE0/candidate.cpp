@@ -62,14 +62,14 @@ void* Made_143721AE0(Object_143721AE0* pArg1, int nArg2, unsigned char nArg3)
     else
     {
         void* pLocal2 = sub_0000000143723300(&pArg1->n10);
-        sub_00000001437232B0(g_00000001482693A4) == ((Interface_143721AE0*)pLocal2)->vf4(sub_0000000143725710((void**)(&pArg1->n00))) || _CrtDbgReportW(2, L"C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.19041.0\\cppwinrt\\winrt\\base.h", 0xF9F, 0, L"%ls", (void*)"i") != 1 || (__debugbreak(), 0);
+        sub_00000001437232B0(g_00000001482693A4) == ((Interface_143721AE0*)pLocal2)->vf4(sub_0000000143725710((void**)(&pArg1->n00))) || _CrtDbgReportW(2, L"C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.19041.0\\cppwinrt\\winrt\\base.h", 0xF9F, 0, L"%ls", (void*)L"impl::error_ok == m_info->GetReference(m_debug_reference.put())") != 1 || (__debugbreak(), 0);
         void* pLocal3 = &pArg1->n10;
         void* pLocal4;
         sub_0000000143720620(pLocal3, &pLocal4);
         if (sub_00000001437230B0(&pLocal4))
         {
             void* pLocal5 = sub_00000001437232C0(&pLocal4);
-            sub_00000001437232B0(g_00000001482693A4) == ((Interface_143721AE0_1*)pLocal5)->vf5(0) || _CrtDbgReportW(2, L"C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.19041.0\\cppwinrt\\winrt\\base.h", 0xFA3, 0, L"%ls", (void*)"i") != 1 || (__debugbreak(), 0);
+            sub_00000001437232B0(g_00000001482693A4) == ((Interface_143721AE0_1*)pLocal5)->vf5(0) || _CrtDbgReportW(2, L"C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.19041.0\\cppwinrt\\winrt\\base.h", 0xFA3, 0, L"%ls", (void*)L"impl::error_ok == info2->CapturePropagationContext(nullptr)") != 1 || (__debugbreak(), 0);
         }
         sub_00000001437225E0(&pLocal4);
     }

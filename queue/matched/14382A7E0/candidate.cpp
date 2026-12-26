@@ -90,7 +90,7 @@ void* sub_000000014382B0F0(void*);   // 0x000000014382B0F0
 void* sub_000000014382B130(void*);   // 0x000000014382B130
 void* sub_000000014382B170(void*);   // 0x000000014382B170
 void* sub_000000014382B290(void*, void*);   // 0x000000014382B290
-void* sub_0000000143AB2ED0(void*);   // 0x0000000143AB2ED0
+void* StringLength(void*);   // 0x0000000143AB2ED0
 
 // 0x000000014382A7E0
 void* sub_000000014382A7E0(void* pArg1, void* pArg2)
@@ -104,12 +104,12 @@ void* sub_000000014382A7E0(void* pArg1, void* pArg2)
     }
     void* pLocal3 = &tLocal2;
     Object_14382A7E0_1* pLocal4;
-    while ((pLocal4 = (Object_14382A7E0_1*)sub_000000014382B290(pLocal3, (void*)"\\"), pLocal4))
+    while ((pLocal4 = (Object_14382A7E0_1*)sub_000000014382B290(pLocal3, (void*)L"\\/"), pLocal4))
     {
         pLocal3 = &pLocal4->n02;
     }
-    void* pLocal5 = (void*)"s";
-    unsigned long long nLocal6 = (unsigned long long)(&((Object_14382A7E0_2*)sub_0000000143AB2ED0(pLocal5))->n01);
+    void* pLocal5 = (void*)L"steam_api64.dll";
+    unsigned long long nLocal6 = (unsigned long long)(&((Object_14382A7E0_2*)StringLength(pLocal5))->n01);
     if (nLocal6 > (unsigned long long)(unsigned int)sub_0000000141966340(&tLocal2) - ((long long)((char*)pLocal3 - (char*)(&tLocal2)) >> 1))
     {
         sub_000000014382A4D0((Object_14382A4D0*)pArg2, 2, 0);

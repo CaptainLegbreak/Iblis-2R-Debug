@@ -94,11 +94,11 @@ struct Interface_1457E89E0_2
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* sub_000000014037A820(void*, void*);   // 0x000000014037A820
 void* sub_000000014038C1A0(void*, Object_14038C1A0*);   // 0x000000014038C1A0
-void* sub_0000000140583050(void*, void*);   // 0x0000000140583050
-void* sub_000000014337AD30(void*);   // 0x000000014337AD30
+void* Append(void*, void*);   // 0x0000000140583050
+void* Allocator_14337AD30(void*);   // 0x000000014337AD30
 void sub_000000014337E900(void*);   // 0x000000014337E900
 void* sub_00000001433B29D0(void*);   // 0x00000001433B29D0
-void* sub_000000014376D730(void*, void*);   // 0x000000014376D730
+void* Value_14376D730(void*, void*);   // 0x000000014376D730
 void* sub_0000000144A51420(void*, void*, void*, void*);   // 0x0000000144A51420
 void* sub_0000000144B3E6B0(void*, void*);   // 0x0000000144B3E6B0
 void* sub_00000001451FB6F0(Object_1451FB6F0*, void*);   // 0x00000001451FB6F0
@@ -110,6 +110,7 @@ void sub_00000001457F0250(void*);   // 0x00000001457F0250
 void sub_00000001457F0280(void*);   // 0x00000001457F0280
 void* sub_00000001457F0CB0(short*, void*);   // 0x00000001457F0CB0
 void sub_00000001457F0CF0(void*);   // 0x00000001457F0CF0
+// iblis: differs the types it is used with here
 void sub_00000001457F0E00(void*);   // 0x00000001457F0E00
 void sub_00000001457F0E20(void*);   // 0x00000001457F0E20
 void sub_00000001457F1050(void*);   // 0x00000001457F1050
@@ -134,25 +135,25 @@ void* sub_00000001457E89E0(Object_1457E89E0* pArg1, void* pArg2, void* pArg3)
     Object_1457E89E0_2 tLocal4;
     Object_1457E89E0_1 tLocal3;
     void* pLocal2;
-    sub_00000001451FB6F0((Object_1451FB6F0*)(&pLocal2), sub_00000001433B29D0(sub_000000014376D730(&tLocal3, sub_0000000144B3E6B0(sub_00000001457EEB60(&tLocal4, (void*)"S", pArg3), (void*)" "))));
+    sub_00000001451FB6F0((Object_1451FB6F0*)(&pLocal2), sub_00000001433B29D0(Value_14376D730(&tLocal3, sub_0000000144B3E6B0(sub_00000001457EEB60(&tLocal4, (void*)L"Select ", pArg3), (void*)L" from Win32_OperatingSystem"))));
     sub_000000014337E900(&tLocal3);
     sub_000000014337E900(&tLocal4);
     void* pLocal5 = sub_00000001457F1760(&pArg1->n20);
     void* pLocal7;
-    int nLocal6 = ((Interface_1457E89E0*)pLocal5)->vf20(sub_00000001451FC700(sub_00000001451FB6F0((Object_1451FB6F0*)(&pLocal7), (void*)"W")), sub_00000001451FC700(&pLocal2), 32, 0, sub_00000001457F19D0(&pLocal1));
+    int nLocal6 = ((Interface_1457E89E0*)pLocal5)->vf20(sub_00000001451FC700(sub_00000001451FB6F0((Object_1451FB6F0*)(&pLocal7), (void*)L"WQL")), sub_00000001451FC700(&pLocal2), 32, 0, sub_00000001457F19D0(&pLocal1));
     sub_00000001451FC1A0(&pLocal7);
     Object_1457E89E0_3 tLocal8;
     sub_00000001457F0CF0(&tLocal8);
     if (nLocal6 < 0 || sub_00000001457F1290(&pLocal1))
     {
         unsigned char nLocal10;
-        void* pLocal9 = sub_000000014337AD30(&nLocal10);
+        void* pLocal9 = Allocator_14337AD30(&nLocal10);
         void* pLocal11 = (void*)(unsigned long long)(unsigned int)SysStringLen(sub_00000001451FC700(&pLocal2));
         void* pLocal12 = sub_00000001451FC700(&pLocal2);
         Object_1457E89E0_4 tLocal13;
         sub_0000000144A51420(&tLocal13, pLocal12, pLocal11, pLocal9);
         Object_1457E89E0_5 tLocal14;
-        sub_000000014038C1A0(&pArg1->n30, (Object_14038C1A0*)sub_0000000140583050(sub_000000014037A820((void*)"Failed to exec WMI query: '", sub_00000001457E2E20(&tLocal14, &tLocal13)), (void*)"'\r\n"));
+        sub_000000014038C1A0(&pArg1->n30, (Object_14038C1A0*)Append(sub_000000014037A820((void*)"Failed to exec WMI query: '", sub_00000001457E2E20(&tLocal14, &tLocal13)), (void*)"'\r\n"));
         FreeBuffer(*(Buffer*)(&tLocal14));
         sub_00000001457F0CB0((short*)pArg2, &tLocal8);
         sub_000000014337E900(&tLocal13);
@@ -169,7 +170,7 @@ void* sub_00000001457E89E0(Object_1457E89E0* pArg1, void* pArg2, void* pArg3)
     if (nLocal6 < 0 || sub_00000001457F12D0(&pLocal16))
     {
         Object_1457E89E0_6 tLocal18;
-        sub_000000014038C1A0(&pArg1->n30, (Object_14038C1A0*)sub_0000000140583050(sub_000000014037A820((void*)"Failed to get WMI Next result for: '", sub_00000001457E2E20(&tLocal18, pArg3)), (void*)"'\r\n"));
+        sub_000000014038C1A0(&pArg1->n30, (Object_14038C1A0*)Append(sub_000000014037A820((void*)"Failed to get WMI Next result for: '", sub_00000001457E2E20(&tLocal18, pArg3)), (void*)"'\r\n"));
         FreeBuffer(*(Buffer*)(&tLocal18));
         sub_00000001457F0CB0((short*)pArg2, &tLocal8);
         sub_00000001457F0E20(&pLocal16);
@@ -183,7 +184,7 @@ void* sub_00000001457E89E0(Object_1457E89E0* pArg1, void* pArg2, void* pArg3)
     if (nLocal6 < 0)
     {
         Object_1457E89E0_7 tLocal20;
-        sub_000000014038C1A0(&pArg1->n30, (Object_14038C1A0*)sub_0000000140583050(sub_000000014037A820((void*)"Failed to get WMI result value for: '", sub_00000001457E2E20(&tLocal20, pArg3)), (void*)"'\r\n"));
+        sub_000000014038C1A0(&pArg1->n30, (Object_14038C1A0*)Append(sub_000000014037A820((void*)"Failed to get WMI result value for: '", sub_00000001457E2E20(&tLocal20, pArg3)), (void*)"'\r\n"));
         FreeBuffer(*(Buffer*)(&tLocal20));
     }
     sub_00000001457F0CB0((short*)pArg2, &tLocal8);

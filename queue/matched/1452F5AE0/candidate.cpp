@@ -60,7 +60,7 @@ bool sub_00000001452F5AE0(Object_1452F5AE0* pArg1)
     }
     do
     {
-        void* pLocal3 = LoadLibraryW((void*)"n");
+        void* pLocal3 = LoadLibraryW((void*)L"ntdll.dll");
         if (!pLocal3)
         {
             break;

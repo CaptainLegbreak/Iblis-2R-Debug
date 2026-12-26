@@ -263,7 +263,7 @@ void sub_00000001432D9710(Object_1432D9710_2**, Object_1432D9710_1*);   // 0x000
 void* sub_00000001432DACE0(void*);   // 0x00000001432DACE0
 void* sub_00000001432DAE80(void*);   // 0x00000001432DAE80
 extern "C" void* memset(void*, int, unsigned long long);
-void* sub_0000000143AB2ED0(void*);   // 0x0000000143AB2ED0
+void* StringLength(void*);   // 0x0000000143AB2ED0
 extern "C" int wcscmp(const wchar_t*, const wchar_t*);
 
 // 0x00000001432D1DA0
@@ -372,11 +372,11 @@ void* sub_00000001432D1DA0(Object_1432D1DA0* pArg1, void* pArg2, unsigned char n
             Object_1432D1DA0_12 tLocal31;
             if (((int (*)(void*, void*, void*, void*, void*, int, void*, int))pArg1->pD0)(pLocal22, &tLocal24.n10, g_0000000148197500, &nLocal26, &tLocal31, 128, &nLocal28, 0) && nLocal26 == 18)
             {
-                void* pLocal32 = sub_0000000143AB2ED0(&tLocal31);
+                void* pLocal32 = StringLength(&tLocal31);
                 Object_1432D1DA0_13 tLocal33;
                 sub_00000001432D88C0(&tLocal33, &tLocal31, &pLocal32);
-                nLocal29 = (unsigned short)sub_00000001432D9320((Object_1432D9320_1*)(&tLocal33), (void*)"v");
-                nLocal30 = (unsigned short)sub_00000001432D9320((Object_1432D9320_1*)(&tLocal33), (void*)"d");
+                nLocal29 = (unsigned short)sub_00000001432D9320((Object_1432D9320_1*)(&tLocal33), (void*)L"ven_");
+                nLocal30 = (unsigned short)sub_00000001432D9320((Object_1432D9320_1*)(&tLocal33), (void*)L"dev_");
             }
             unsigned char nLocal34 = 0;
             Object_1432D1DA0_14 tLocal35;

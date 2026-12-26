@@ -50,7 +50,7 @@ void* sub_0000000143720170(void* pArg1, Object_143720170* pArg2)
     void* pLocal5 = sub_0000000143725100((Object_143725100*)(&tLocal1.n10));
     int nLocal6 = (int)(long long)sub_0000000142AB7760(&tLocal1);
     void* pLocal7;
-    nLocal4 == sub_0000000143A4480F(0xFDE9, 0, (pLocal7 = sub_0000000141126DB0(&tLocal1)), nLocal6, pLocal5, nLocal4) || _CrtDbgReportW(2, L"C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.19041.0\\cppwinrt\\winrt\\base.h", 0xBF7, 0, L"%ls", (void*)"s") != 1 || (__debugbreak(), 0);
+    nLocal4 == sub_0000000143A4480F(0xFDE9, 0, (pLocal7 = sub_0000000141126DB0(&tLocal1)), nLocal6, pLocal5, nLocal4) || _CrtDbgReportW(2, L"C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.19041.0\\cppwinrt\\winrt\\base.h", 0xBF7, 0, L"%ls", (void*)L"size == WINRT_MultiByteToWideChar(65001 , 0, view.data(), static_cast<int32_t>(view.size()), result.data(), size)") != 1 || (__debugbreak(), 0);
     sub_0000000143725F90((Object_143725F90*)(&tLocal1.n10), pArg1);
     sub_0000000143722A90((Object_143722A90*)(&tLocal1.n10));
     return pArg1;

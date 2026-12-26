@@ -127,7 +127,7 @@ void sub_000000014381EF50(unsigned int nArg1, void* pArg2, unsigned int nArg3)
         sub_0000000143AF6BF0(pArg2, (void*)(unsigned long long)nArg3, pLocal1, (void*)0xFFFFFFFFFFFFFFFFULL);
         return;
     }
-    void* pLocal2 = GetModuleHandleW((void*)"n");
+    void* pLocal2 = GetModuleHandleW((void*)L"ntdll.dll");
     if (pLocal2)
     {
         unsigned int nLocal3 = FormatMessageA(0xA00, pLocal2, nArg1, 0x400, pArg2, nArg3, 0);

@@ -87,17 +87,17 @@ struct Object_144B25EC0_15
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* InlineString16(void*);   // 0x0000000140339830
 void* c_str(void*);   // 0x000000014033DC20
-void* sub_0000000140363840(void*);   // 0x0000000140363840
-void* sub_0000000140486430(void*);   // 0x0000000140486430
-void sub_0000000140486560(void*, void*);   // 0x0000000140486560
+void* length(void*);   // 0x0000000140363840
+void* data(void*);   // 0x0000000140486430
+void resize(void*, void*);   // 0x0000000140486560
 void sub_000000014337E900(void*);   // 0x000000014337E900
 void* sub_00000001433B29D0(void*);   // 0x00000001433B29D0
-void* sub_000000014376D780(void*);   // 0x000000014376D780
+void* Url_14376D780(void*);   // 0x000000014376D780
 extern "C" int fclose(void*);
 int sub_0000000143AE77D0(void*, void*, void*);   // 0x0000000143AE77D0
-void* sub_0000000143AE8760(void*, void*, void*, void*);   // 0x0000000143AE8760
-int sub_0000000143AE93C0(void*, int, int);   // 0x0000000143AE93C0
-int sub_0000000143AEA650(void*);   // 0x0000000143AEA650
+void* fread(void*, void*, void*, void*);   // 0x0000000143AE8760
+int fseek(void*, int, int);   // 0x0000000143AE93C0
+int ftell(void*);   // 0x0000000143AEA650
 extern "C" int* _errno();
 void* sub_0000000144A2F650(void*, void*);   // 0x0000000144A2F650
 void* sub_0000000144A2F750(void*, void*);   // 0x0000000144A2F750
@@ -126,12 +126,12 @@ void* sub_0000000144B26CC0(void*, void*, void*);   // 0x0000000144B26CC0
 bool sub_0000000144B25EC0(void* pArg1, void* pArg2)
 {
     Object_144B25EC0 tLocal1;
-    sub_000000014376D780(&tLocal1);
+    Url_14376D780(&tLocal1);
     if (!sub_0000000144A512F0(pArg1, &tLocal1, 1, 0xFFFD))
     {
         Object_144B25EC0_1 tLocal2;
         InlineString16(&tLocal2);
-        void* pLocal3 = sub_0000000140363840(pArg1);
+        void* pLocal3 = length(pArg1);
         void* pLocal4 = c_str(pArg1);
         sub_0000000144AFE5A0((unsigned long long)pLocal4, (unsigned long long)pLocal3, &tLocal2);
         do
@@ -159,7 +159,7 @@ bool sub_0000000144B25EC0(void* pArg1, void* pArg2)
         return *(bool*)&nLocal15;
     }
     void* pLocal16 = 0;
-    int nLocal17 = sub_0000000143AE77D0(&pLocal16, sub_00000001433B29D0(&tLocal1), (void*)"r");
+    int nLocal17 = sub_0000000143AE77D0(&pLocal16, sub_00000001433B29D0(&tLocal1), (void*)L"rb");
     if (nLocal17)
     {
         do
@@ -188,13 +188,13 @@ bool sub_0000000144B25EC0(void* pArg1, void* pArg2)
         sub_000000014337E900(&tLocal1);
         return *(bool*)&nLocal31;
     }
-    sub_0000000143AE93C0(pLocal16, 0, 2);
-    void* pLocal32 = (void*)(long long)sub_0000000143AEA650(pLocal16);
-    sub_0000000143AE93C0(pLocal16, 0, 0);
-    sub_0000000140486560(pArg2, pLocal32);
+    fseek(pLocal16, 0, 2);
+    void* pLocal32 = (void*)(long long)ftell(pLocal16);
+    fseek(pLocal16, 0, 0);
+    resize(pArg2, pLocal32);
     void* pLocal33 = pLocal16;
-    void* pLocal34 = sub_0000000140486430(pArg2);
-    void* pLocal35 = sub_0000000143AE8760(pLocal34, (void*)1, pLocal32, pLocal33);
+    void* pLocal34 = data(pArg2);
+    void* pLocal35 = fread(pLocal34, (void*)1, pLocal32, pLocal33);
     if (pLocal35 != pLocal32)
     {
         do

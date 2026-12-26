@@ -100,6 +100,7 @@ void* sub_0000000143782820();   // 0x0000000143782820
 void sub_00000001437E84A0(void*, void*, void*);   // 0x00000001437E84A0
 int sub_00000001437E91E0(void*, void*);   // 0x00000001437E91E0
 void sub_00000001437E9760(int, void*, void*, void*, void*, int);   // 0x00000001437E9760
+// iblis: differs the types it is used with here
 void* sub_0000000143A45001(int, int);   // 0x0000000143A45001
 int sub_0000000143A451F3(void*, void*);   // 0x0000000143A451F3
 int sub_0000000143A451F9(void*, void*);   // 0x0000000143A451F9
@@ -139,7 +140,7 @@ void sub_00000001437EAE40(int nArg1, void* pArg2, void* pArg3)
     }
     else
     {
-        if (GetModuleHandleW((void*)"n"))
+        if (GetModuleHandleW((void*)L"ntdll.dll"))
         {
             __try
             {

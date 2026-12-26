@@ -46,10 +46,10 @@ struct Object_14579A5E0_7
 };
 
 void* InlineString16(void*);   // 0x0000000140339830
-void* sub_000000014337AD30(void*);   // 0x000000014337AD30
-void* sub_000000014337AD40(void*, void*, void*);   // 0x000000014337AD40
+void* Allocator_14337AD30(void*);   // 0x000000014337AD30
+void* Part_14337E900(void*, void*, void*);   // 0x000000014337AD40
 void sub_000000014337E900(void*);   // 0x000000014337E900
-void* sub_000000014376D780(void*);   // 0x000000014376D780
+void* Url_14376D780(void*);   // 0x000000014376D780
 void* sub_000000014579B320(void*, Object_14579B320_1*, Object_14579B320_1*, void*, void*);   // 0x000000014579B320
 void* sub_000000014579B480(void*);   // 0x000000014579B480
 void* sub_000000014579B4C0(void*);   // 0x000000014579B4C0
@@ -83,7 +83,7 @@ void* sub_000000014579A5E0(void* pArg1, void* pArg2)
     Object_14579A5E0 tLocal1;
     Group_14579A5E0_2 tGroup2;
 
-    sub_000000014337AD40(&tLocal1, (void*)"S", sub_000000014337AD30(&tGroup2.tLocal2));
+    Part_14337E900(&tLocal1, (void*)L"SELECT Manufacturer, Product, SerialNumber FROM Win32_BaseBoard", Allocator_14337AD30(&tGroup2.tLocal2));
     Object_14579A5E0_2 tLocal3;
     sub_00000001457EB410(pArg2, &tLocal3, &tLocal1);
     tGroup2.pLocal4 = &tLocal3;
@@ -101,11 +101,11 @@ void* sub_000000014579A5E0(void* pArg1, void* pArg2)
     Object_14579A5E0_4 tLocal8;
     void* pLocal7 = &tLocal8;
     Object_14579A5E0_5 tLocal9;
-    sub_000000014337AD40(&tLocal9, (void*)" ", sub_000000014337AD30(&tGroup2.tLocal2.n01));
+    Part_14337E900(&tLocal9, (void*)" ", Allocator_14337AD30(&tGroup2.tLocal2.n01));
     void* pLocal10 = sub_000000014579BA00(pLocal7, &tLocal9);
     Object_14579A5E0_6 tLocal12;
     void* pLocal11 = &tLocal12;
-    void* pLocal13 = sub_000000014376D780(pLocal11);
+    void* pLocal13 = Url_14376D780(pLocal11);
     void* pLocal14 = sub_000000014579D110(tGroup5.pLocal6);
     void* pLocal15 = sub_000000014579CF80(tGroup5.pLocal6);
     Object_14579A5E0_7 tLocal16;

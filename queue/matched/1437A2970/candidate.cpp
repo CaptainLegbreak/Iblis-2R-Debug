@@ -38,7 +38,7 @@ void sub_00000001437A3910(void*);   // 0x00000001437A3910
 unsigned char sub_00000001437A2970(Object_1437A2970_2* pArg1)
 {
     void* pLocal1 = (void*)1000000;
-    void* pLocal2 = LoadLibraryW((void*)"p");
+    void* pLocal2 = LoadLibraryW((void*)L"powrprof.dll");
     if (!pLocal2)
     {
         return 0;

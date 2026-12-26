@@ -198,7 +198,7 @@ void* sub_00000001434B6D10(Object_1434B6D10* pArg1, Object_1434B6D10_2* pArg2)
     {
         void* pLocal1 = pArg2->p10;
         Object_1434B6D10_3 tLocal3;
-        void* pLocal2 = sub_00000001433D9E10((Object_1433D9E10*)(&tLocal3.n160), (void*)"[");
+        void* pLocal2 = sub_00000001433D9E10((Object_1433D9E10*)(&tLocal3.n160), (void*)L"[^[\\p{Z}\\u0020-\\u007f]-[\\p{L}]-[\\p{N}]]");
         sub_000000014343A670((Object_14343A670_1*)(&pArg1->a480[3]), (Object_14343A670*)sub_000000014347D0F0((Object_14347D0F0*)(&tLocal3), pLocal2, (int*)pLocal1));
         sub_000000014343A540((sub_0000000143440100_Self*)(&tLocal3));
         sub_00000001433DA3A0(&tLocal3.n160);
@@ -210,19 +210,19 @@ void* sub_00000001434B6D10(Object_1434B6D10* pArg1, Object_1434B6D10_2* pArg2)
         ((Interface_1434B6D10_1*)pLocal8)->vf13(0x2028, 0x2029);
         void* pLocal9 = pArg2->p10;
         Object_1434B6D10_6 tLocal11;
-        void* pLocal10 = sub_00000001433D9E10((Object_1433D9E10*)(&tLocal11), (void*)"[");
+        void* pLocal10 = sub_00000001433D9E10((Object_1433D9E10*)(&tLocal11), (void*)L"[_\\p{L}\\p{N}]");
         sub_000000014343A670((Object_14343A670_1*)(&pArg1->a480[1]), (Object_14343A670*)sub_000000014347D0F0((Object_14347D0F0*)(&tLocal3.n58), pLocal10, (int*)pLocal9));
         sub_000000014343A540((sub_0000000143440100_Self*)(&tLocal3.n58));
         sub_00000001433DA3A0(&tLocal11);
         void* pLocal12 = pArg2->p10;
         Object_1434B6D10_7 tLocal14;
-        void* pLocal13 = sub_00000001433D9E10((Object_1433D9E10*)(&tLocal14), (void*)"[");
+        void* pLocal13 = sub_00000001433D9E10((Object_1433D9E10*)(&tLocal14), (void*)L"[_\\p{L}]");
         sub_000000014343A670((Object_14343A670_1*)(&pArg1->a480[2]), (Object_14343A670*)sub_000000014347D0F0((Object_14347D0F0*)(&tLocal3.nB0), pLocal13, (int*)pLocal12));
         sub_000000014343A540((sub_0000000143440100_Self*)(&tLocal3.nB0));
         sub_00000001433DA3A0(&tLocal14);
         void* pLocal15 = pArg2->p10;
         Object_1434B6D10_8 tLocal17;
-        void* pLocal16 = sub_00000001433D9E10((Object_1433D9E10*)(&tLocal17), (void*)"[");
+        void* pLocal16 = sub_00000001433D9E10((Object_1433D9E10*)(&tLocal17), (void*)L"[0-9]");
         sub_000000014343A670((Object_14343A670_1*)(&pArg1->a480[0]), (Object_14343A670*)sub_000000014347D0F0((Object_14347D0F0*)(&tLocal3.n108), pLocal16, (int*)pLocal15));
         sub_000000014343A540((sub_0000000143440100_Self*)(&tLocal3.n108));
         sub_00000001433DA3A0(&tLocal17);

@@ -30,12 +30,12 @@ void sub_000000014579C920(void* pArg1, int nArg2)
     }
     if (g_000000014AAE26E8 >= 32)
     {
-        false || _CrtDbgReportW(2, L"C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Professional\\VC\\Tools\\MSVC\\14.28.29910\\atlmfc\\include\\atltrace.h", 337, 0, L"%ls", (void*)"f") != 1 || (__debugbreak(), 0);
+        false || _CrtDbgReportW(2, L"C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Professional\\VC\\Tools\\MSVC\\14.28.29910\\atlmfc\\include\\atltrace.h", 337, 0, L"%ls", (void*)L"false && \"Too many categories defined\"") != 1 || (__debugbreak(), 0);
         return;
     }
     ((Object_14579C920*)g_000000014AAE26F0)[g_000000014AAE26E8].n00 = nArg2;
     Object_14579C920_1 tLocal1 = {};
-    sub_00000001415A5B60(&tLocal1, (void*)127, (void*)"%", pArg1);
+    sub_00000001415A5B60(&tLocal1, (void*)127, (void*)L"%hs", pArg1);
     sub_0000000143AE66D0(&((Object_14579C920*)g_000000014AAE26F0)[g_000000014AAE26E8].n04, (void*)127, &tLocal1);
     ++g_000000014AAE26E8;
 }

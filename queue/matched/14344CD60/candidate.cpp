@@ -316,11 +316,11 @@ void* sub_000000014344CD60(Object_14344CD60_2* pArg1, void* pArg2, char nArg3)
     }
     if (nArg3)
     {
-        sub_0000000143433B90(&tLocal1, (void*)"[", -1);
+        sub_0000000143433B90(&tLocal1, (void*)L"[\\P{", -1);
     }
     else
     {
-        sub_0000000143433B90(&tLocal1, (void*)"[", -1);
+        sub_0000000143433B90(&tLocal1, (void*)L"[\\p{", -1);
     }
     sub_00000001433DDA00(&tLocal1, pArg2);
     sub_0000000143442070(&tLocal1, 125);
@@ -349,7 +349,7 @@ void* sub_000000014344CD60(Object_14344CD60_2* pArg1, void* pArg2, char nArg3)
     }
     pLocal5 = 0;
     Object_14344CD60_3 tLocal10;
-    bool nLocal9 = !(char)sub_00000001433DF060(pArg2, &((Value_1433D9EE0*)(&tLocal10))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"w", -1), 0);
+    bool nLocal9 = !(char)sub_00000001433DF060(pArg2, &((Value_1433D9EE0*)(&tLocal10))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"word", -1), 0);
     ((UnicodeString*)(&tLocal10))->UnicodeString::~UnicodeString();
     if (nLocal9)
     {
@@ -374,36 +374,36 @@ void* sub_000000014344CD60(Object_14344CD60_2* pArg1, void* pArg2, char nArg3)
     Object_14344CD60_5 tLocal14;
     sub_00000001433DA1C0((Object_1433DA1C0*)(&tLocal14), pArg2);
     Object_14344CD60_6 tLocal16;
-    bool nLocal15 = !(char)sub_00000001433DF060(&tLocal14, &((Value_1433D9EE0*)(&tLocal16))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"I", -1), 0);
+    bool nLocal15 = !(char)sub_00000001433DF060(&tLocal14, &((Value_1433D9EE0*)(&tLocal16))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"InGreek", -1), 0);
     ((UnicodeString*)(&tLocal16))->UnicodeString::~UnicodeString();
     if (nLocal15)
     {
         Object_14344CD60_7 tLocal17;
-        sub_0000000140C5DE70(&tLocal14, &((Value_1433D9EE0*)(&tLocal17))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"I", -1));
+        sub_0000000140C5DE70(&tLocal14, &((Value_1433D9EE0*)(&tLocal17))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"InGreek and Coptic", -1));
         ((UnicodeString*)(&tLocal17))->UnicodeString::~UnicodeString();
     }
-    if (!(char)sub_00000001433DF060(&tLocal14, (void*)&(const Value_1433D9EE0&)Value_1433D9EE0(1, (unsigned short*)"I", -1), 0) || !(char)sub_00000001433DF060(&tLocal14, (void*)&(const Value_1433D9EE0&)Value_1433D9EE0(1, (unsigned short*)"I", -1), 0))
+    if (!(char)sub_00000001433DF060(&tLocal14, (void*)&(const Value_1433D9EE0&)Value_1433D9EE0(1, (unsigned short*)L"InCombining Marks for Symbols", -1), 0) || !(char)sub_00000001433DF060(&tLocal14, (void*)&(const Value_1433D9EE0&)Value_1433D9EE0(1, (unsigned short*)L"InCombiningMarksforSymbols", -1), 0))
     {
         Object_14344CD60_8 tLocal18;
-        sub_0000000140C5DE70(&tLocal14, &((Value_1433D9EE0*)(&tLocal18))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"I", -1));
+        sub_0000000140C5DE70(&tLocal14, &((Value_1433D9EE0*)(&tLocal18))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"InCombining Diacritical Marks for Symbols", -1));
         ((UnicodeString*)(&tLocal18))->UnicodeString::~UnicodeString();
     }
     else
     {
         Object_14344CD60_9 tLocal20;
-        bool nLocal19 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal20))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"a", -1));
+        bool nLocal19 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal20))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"all", -1));
         ((UnicodeString*)(&tLocal20))->UnicodeString::~UnicodeString();
         if (nLocal19)
         {
             Object_14344CD60_10 tLocal21;
-            sub_0000000140C5DE70(&tLocal14, &((Value_1433D9EE0*)(&tLocal21))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"j", -1));
+            sub_0000000140C5DE70(&tLocal14, &((Value_1433D9EE0*)(&tLocal21))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"javaValidCodePoint", -1));
             ((UnicodeString*)(&tLocal21))->UnicodeString::~UnicodeString();
         }
     }
-    if ((char)sub_0000000143451EB0(&tLocal14, (void*)"I", 2) && Length((Object_1433DE010*)pArg2) >= 3)
+    if ((char)sub_0000000143451EB0(&tLocal14, (void*)L"In", 2) && Length((Object_1433DE010*)pArg2) >= 3)
     {
         sub_00000001434423D0(&tLocal1, 4);
-        sub_0000000143433B90(&tLocal1, (void*)"B", -1);
+        sub_0000000143433B90(&tLocal1, (void*)L"Block=", -1);
         Object_14344CD60_11 tLocal22;
         sub_00000001433DDA00(&tLocal1, sub_00000001433DA280((Object_1433DA280*)(&tLocal22), &tLocal14, 2));
         ((UnicodeString*)(&tLocal22))->UnicodeString::~UnicodeString();
@@ -431,13 +431,13 @@ void* sub_000000014344CD60(Object_14344CD60_2* pArg1, void* pArg2, char nArg3)
         }
         pLocal5 = 0;
     }
-    if ((char)sub_0000000143451E20(pArg2, (void*)&(const Value_1433D9EE0&)Value_1433D9EE0(1, (unsigned short*)"j", -1)) || !(char)sub_00000001434420B0(pArg2, (void*)&(const Value_1433D9EE0&)Value_1433D9EE0(1, (unsigned short*)"a", -1)))
+    if ((char)sub_0000000143451E20(pArg2, (void*)&(const Value_1433D9EE0&)Value_1433D9EE0(1, (unsigned short*)L"java", -1)) || !(char)sub_00000001434420B0(pArg2, (void*)&(const Value_1433D9EE0&)Value_1433D9EE0(1, (unsigned short*)L"all", -1)))
     {
         int nLocal27 = 0;
         void* pLocal28 = operator new(88);
         pLocal5 = pLocal28 ? sub_0000000143439DC0((Object_143439D90*)pLocal28) : 0;
         Object_14344CD60_12 tLocal30;
-        bool nLocal29 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal30))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"j", -1));
+        bool nLocal29 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal30))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"javaDefined", -1));
         ((UnicodeString*)(&tLocal30))->UnicodeString::~UnicodeString();
         if (nLocal29)
         {
@@ -447,7 +447,7 @@ void* sub_000000014344CD60(Object_14344CD60_2* pArg1, void* pArg2, char nArg3)
         else
         {
             Object_14344CD60_13 tLocal32;
-            bool nLocal31 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal32))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"j", -1));
+            bool nLocal31 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal32))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"javaDigit", -1));
             ((UnicodeString*)(&tLocal32))->UnicodeString::~UnicodeString();
             if (nLocal31)
             {
@@ -456,7 +456,7 @@ void* sub_000000014344CD60(Object_14344CD60_2* pArg1, void* pArg2, char nArg3)
             else
             {
                 Object_14344CD60_14 tLocal34;
-                bool nLocal33 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal34))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"j", -1));
+                bool nLocal33 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal34))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"javaIdentifierIgnorable", -1));
                 ((UnicodeString*)(&tLocal34))->UnicodeString::~UnicodeString();
                 if (nLocal33)
                 {
@@ -465,7 +465,7 @@ void* sub_000000014344CD60(Object_14344CD60_2* pArg1, void* pArg2, char nArg3)
                 else
                 {
                     Object_14344CD60_15 tLocal36;
-                    bool nLocal35 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal36))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"j", -1));
+                    bool nLocal35 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal36))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"javaISOControl", -1));
                     ((UnicodeString*)(&tLocal36))->UnicodeString::~UnicodeString();
                     if (nLocal35)
                     {
@@ -475,7 +475,7 @@ void* sub_000000014344CD60(Object_14344CD60_2* pArg1, void* pArg2, char nArg3)
                     else
                     {
                         Object_14344CD60_16 tLocal39;
-                        bool nLocal38 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal39))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"j", -1));
+                        bool nLocal38 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal39))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"javaJavaIdentifierPart", -1));
                         ((UnicodeString*)(&tLocal39))->UnicodeString::~UnicodeString();
                         if (nLocal38)
                         {
@@ -491,7 +491,7 @@ void* sub_000000014344CD60(Object_14344CD60_2* pArg1, void* pArg2, char nArg3)
                         else
                         {
                             Object_14344CD60_17 tLocal41;
-                            bool nLocal40 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal41))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"j", -1));
+                            bool nLocal40 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal41))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"javaJavaIdentifierStart", -1));
                             ((UnicodeString*)(&tLocal41))->UnicodeString::~UnicodeString();
                             if (nLocal40)
                             {
@@ -503,7 +503,7 @@ void* sub_000000014344CD60(Object_14344CD60_2* pArg1, void* pArg2, char nArg3)
                             else
                             {
                                 Object_14344CD60_18 tLocal43;
-                                bool nLocal42 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal43))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"j", -1));
+                                bool nLocal42 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal43))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"javaLetter", -1));
                                 ((UnicodeString*)(&tLocal43))->UnicodeString::~UnicodeString();
                                 if (nLocal42)
                                 {
@@ -512,7 +512,7 @@ void* sub_000000014344CD60(Object_14344CD60_2* pArg1, void* pArg2, char nArg3)
                                 else
                                 {
                                     Object_14344CD60_19 tLocal45;
-                                    bool nLocal44 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal45))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"j", -1));
+                                    bool nLocal44 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal45))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"javaLetterOrDigit", -1));
                                     ((UnicodeString*)(&tLocal45))->UnicodeString::~UnicodeString();
                                     if (nLocal44)
                                     {
@@ -522,7 +522,7 @@ void* sub_000000014344CD60(Object_14344CD60_2* pArg1, void* pArg2, char nArg3)
                                     else
                                     {
                                         Object_14344CD60_20 tLocal47;
-                                        bool nLocal46 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal47))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"j", -1));
+                                        bool nLocal46 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal47))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"javaLowerCase", -1));
                                         ((UnicodeString*)(&tLocal47))->UnicodeString::~UnicodeString();
                                         if (nLocal46)
                                         {
@@ -531,7 +531,7 @@ void* sub_000000014344CD60(Object_14344CD60_2* pArg1, void* pArg2, char nArg3)
                                         else
                                         {
                                             Object_14344CD60_21 tLocal49;
-                                            bool nLocal48 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal49))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"j", -1));
+                                            bool nLocal48 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal49))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"javaMirrored", -1));
                                             ((UnicodeString*)(&tLocal49))->UnicodeString::~UnicodeString();
                                             if (nLocal48)
                                             {
@@ -540,7 +540,7 @@ void* sub_000000014344CD60(Object_14344CD60_2* pArg1, void* pArg2, char nArg3)
                                             else
                                             {
                                                 Object_14344CD60_22 tLocal51;
-                                                bool nLocal50 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal51))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"j", -1));
+                                                bool nLocal50 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal51))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"javaSpaceChar", -1));
                                                 ((UnicodeString*)(&tLocal51))->UnicodeString::~UnicodeString();
                                                 if (nLocal50)
                                                 {
@@ -549,7 +549,7 @@ void* sub_000000014344CD60(Object_14344CD60_2* pArg1, void* pArg2, char nArg3)
                                                 else
                                                 {
                                                     Object_14344CD60_23 tLocal53;
-                                                    bool nLocal52 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal53))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"j", -1));
+                                                    bool nLocal52 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal53))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"javaSupplementaryCodePoint", -1));
                                                     ((UnicodeString*)(&tLocal53))->UnicodeString::~UnicodeString();
                                                     if (nLocal52)
                                                     {
@@ -558,7 +558,7 @@ void* sub_000000014344CD60(Object_14344CD60_2* pArg1, void* pArg2, char nArg3)
                                                     else
                                                     {
                                                         Object_14344CD60_24 tLocal55;
-                                                        bool nLocal54 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal55))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"j", -1));
+                                                        bool nLocal54 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal55))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"javaTitleCase", -1));
                                                         ((UnicodeString*)(&tLocal55))->UnicodeString::~UnicodeString();
                                                         if (nLocal54)
                                                         {
@@ -567,7 +567,7 @@ void* sub_000000014344CD60(Object_14344CD60_2* pArg1, void* pArg2, char nArg3)
                                                         else
                                                         {
                                                             Object_14344CD60_25 tLocal57;
-                                                            bool nLocal56 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal57))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"j", -1));
+                                                            bool nLocal56 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal57))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"javaUnicodeIdentifierStart", -1));
                                                             ((UnicodeString*)(&tLocal57))->UnicodeString::~UnicodeString();
                                                             if (nLocal56)
                                                             {
@@ -577,7 +577,7 @@ void* sub_000000014344CD60(Object_14344CD60_2* pArg1, void* pArg2, char nArg3)
                                                             else
                                                             {
                                                                 Object_14344CD60_26 tLocal59;
-                                                                bool nLocal58 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal59))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"j", -1));
+                                                                bool nLocal58 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal59))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"javaUnicodeIdentifierPart", -1));
                                                                 ((UnicodeString*)(&tLocal59))->UnicodeString::~UnicodeString();
                                                                 if (nLocal58)
                                                                 {
@@ -592,7 +592,7 @@ void* sub_000000014344CD60(Object_14344CD60_2* pArg1, void* pArg2, char nArg3)
                                                                 else
                                                                 {
                                                                     Object_14344CD60_27 tLocal61;
-                                                                    bool nLocal60 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal61))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"j", -1));
+                                                                    bool nLocal60 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal61))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"javaUpperCase", -1));
                                                                     ((UnicodeString*)(&tLocal61))->UnicodeString::~UnicodeString();
                                                                     if (nLocal60)
                                                                     {
@@ -601,7 +601,7 @@ void* sub_000000014344CD60(Object_14344CD60_2* pArg1, void* pArg2, char nArg3)
                                                                     else
                                                                     {
                                                                         Object_14344CD60_28 tLocal63;
-                                                                        bool nLocal62 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal63))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"j", -1));
+                                                                        bool nLocal62 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal63))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"javaValidCodePoint", -1));
                                                                         ((UnicodeString*)(&tLocal63))->UnicodeString::~UnicodeString();
                                                                         if (nLocal62)
                                                                         {
@@ -610,7 +610,7 @@ void* sub_000000014344CD60(Object_14344CD60_2* pArg1, void* pArg2, char nArg3)
                                                                         else
                                                                         {
                                                                             Object_14344CD60_29 tLocal65;
-                                                                            bool nLocal64 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal65))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"j", -1));
+                                                                            bool nLocal64 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal65))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"javaWhitespace", -1));
                                                                             ((UnicodeString*)(&tLocal65))->UnicodeString::~UnicodeString();
                                                                             if (nLocal64)
                                                                             {
@@ -624,7 +624,7 @@ void* sub_000000014344CD60(Object_14344CD60_2* pArg1, void* pArg2, char nArg3)
                                                                             else
                                                                             {
                                                                                 Object_14344CD60_31 tLocal69;
-                                                                                bool nLocal68 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal69))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)"a", -1));
+                                                                                bool nLocal68 = !(char)sub_00000001434420B0(&tLocal14, &((Value_1433D9EE0*)(&tLocal69))->Value_1433D9EE0::Value_1433D9EE0(1, (unsigned short*)L"all", -1));
                                                                                 ((UnicodeString*)(&tLocal69))->UnicodeString::~UnicodeString();
                                                                                 if (nLocal68)
                                                                                 {

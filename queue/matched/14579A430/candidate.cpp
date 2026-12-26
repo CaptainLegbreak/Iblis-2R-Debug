@@ -31,12 +31,13 @@ struct Object_14579A430_4
 };
 
 void* InlineString16(void*);   // 0x0000000140339830
-void* sub_000000014337AD30(void*);   // 0x000000014337AD30
-void* sub_000000014337AD40(void*, void*, void*);   // 0x000000014337AD40
+void* Allocator_14337AD30(void*);   // 0x000000014337AD30
+void* Part_14337E900(void*, void*, void*);   // 0x000000014337AD40
 void sub_000000014337E900(void*);   // 0x000000014337E900
 bool sub_00000001451FF530(void*);   // 0x00000001451FF530
 void* sub_00000001452A7680(void*, void*);   // 0x00000001452A7680
 void sub_000000014579A290(void*, void*);   // 0x000000014579A290
+// iblis: differs the types it is used with here
 void* sub_000000014579B460(void*);   // 0x000000014579B460
 void* sub_000000014579B4A0(void*);   // 0x000000014579B4A0
 void sub_000000014579BEC0(void*);   // 0x000000014579BEC0
@@ -46,6 +47,7 @@ bool sub_000000014579D090(void*);   // 0x000000014579D090
 bool sub_000000014579D0D0(void*);   // 0x000000014579D0D0
 void* sub_00000001457E2E20(void*, void*);   // 0x00000001457E2E20
 void sub_00000001457EB410(void*, void*, void*);   // 0x00000001457EB410
+// iblis: differs the types it is used with here
 
 // 0x000000014579A430
 void* sub_000000014579A430(void* pArg1, void* pArg2)
@@ -61,7 +63,7 @@ void* sub_000000014579A430(void* pArg1, void* pArg2)
     Object_14579A430_3 tLocal4;
     Object_14579A430_1 tLocal2;
     Object_14579A430_2 tLocal3;
-    sub_00000001457EB410(pArg2, &tLocal2, sub_00000001452A7680(sub_000000014337AD40(&tLocal3, (void*)"S", sub_000000014337AD30(&tLocal4)), &tLocal1));
+    sub_00000001457EB410(pArg2, &tLocal2, sub_00000001452A7680(Part_14337E900(&tLocal3, (void*)L"SELECT SerialNumber FROM Win32_DiskDrive WHERE Index = ", Allocator_14337AD30(&tLocal4)), &tLocal1));
     sub_000000014337E900(&tLocal3);
     tLocal4.n04 = ((Object_14579A430_4*)sub_000000014579B4A0(&tLocal2))->n00;
     tLocal4.p08 = sub_000000014579B460(&tLocal2);

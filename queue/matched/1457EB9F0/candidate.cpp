@@ -74,7 +74,7 @@ struct Object_1457EB9F0_12
 
 extern char g_00000001494AC1E4[];   // 0x00000001494AC1E4
 void sub_000000014337E900(void*);   // 0x000000014337E900
-void* sub_000000014376D780(void*);   // 0x000000014376D780
+void* Url_14376D780(void*);   // 0x000000014376D780
 void* sub_0000000143770070(void*, int);   // 0x0000000143770070
 void* sub_0000000143770140(void*, int);   // 0x0000000143770140
 void* sub_0000000143770210(void*, void*);   // 0x0000000143770210
@@ -133,7 +133,7 @@ void* sub_00000001457EB9F0(void* pArg1, Object_1457EB9F0_1* pArg2)
     for (; nLocal8 <= nLocal4; ++nLocal8)
     {
         Object_1457EB9F0_2 tLocal9;
-        sub_000000014376D780(&tLocal9);
+        Url_14376D780(&tLocal9);
         switch ((int)nLocal7)
         {
         case 1:
@@ -196,10 +196,10 @@ void* sub_00000001457EB9F0(void* pArg1, Object_1457EB9F0_1* pArg2)
             sub_000000014337E900(&tLocal19);
             break;
         case 11:
-            sub_00000001451FC460(&tLocal9, (short)(*(unsigned short*)((char*)pArg2 + 8)) ? (void*)"T" : (void*)"F");
+            sub_00000001451FC460(&tLocal9, (short)(*(unsigned short*)((char*)pArg2 + 8)) ? (void*)L"TRUE" : (void*)L"FALSE");
             break;
         default:
-            sub_00000001451FC460(&tLocal9, (void*)"(");
+            sub_00000001451FC460(&tLocal9, (void*)L"(unknown)");
         }
         sub_00000001457F42E0(&tLocal1, &tLocal9);
         sub_000000014337E900(&tLocal9);

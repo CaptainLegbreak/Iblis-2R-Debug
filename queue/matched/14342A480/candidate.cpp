@@ -207,7 +207,7 @@ void* sub_000000014342A480(Object_14342A480* pArg1, Object_14342A480_2* pArg2)
     VectorConstructorIterator((long long)pArg1->a68, 32, 13, (void(*)(void*))Element_1434215C0);
     VectorConstructorIterator((long long)pArg1->a208, 88, 10, (void(*)(void*))sub_0000000143439DC0);
     void* pLocal1 = &pArg1->n578;
-    sub_000000014347D0F0((Object_14347D0F0*)pLocal1, (void*)&(const Value_1433D9EE0&)Value_1433D9EE0(1, (unsigned short*)"[", -1), (int*)pArg2);
+    sub_000000014347D0F0((Object_14347D0F0*)pLocal1, (void*)&(const Value_1433D9EE0&)Value_1433D9EE0(1, (unsigned short*)L"[acefnrtuUx]", -1), (int*)pArg2);
     pArg1->p5D0 = 0;
     pArg1->p5D8 = 0;
     int nLocal3 = 0;
@@ -215,15 +215,15 @@ void* sub_000000014342A480(Object_14342A480* pArg1, Object_14342A480_2* pArg2)
     {
         ((long long*)pArg1)[nLocal3] = 0;
     }
-    ((long long*)pArg1)[1] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)"[", -1), pArg2);
-    ((long long*)pArg1)[4] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)"[", -1), pArg2);
-    ((long long*)pArg1)[6] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)"[", -1), pArg2);
-    ((long long*)pArg1)[7] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)"[", -1), pArg2);
-    ((long long*)pArg1)[8] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)"[", -1), pArg2);
-    ((long long*)pArg1)[11] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)"[", -1), pArg2);
-    ((long long*)pArg1)[12] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)"[", -1), pArg2);
-    ((long long*)pArg1)[9] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)"[", -1), pArg2);
-    ((long long*)pArg1)[10] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)"[", -1), pArg2);
+    ((long long*)pArg1)[1] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)L"[\\p{alphabetic}\\p{M}\\p{Nd}\\p{Pc}\\u200c\\u200d]", -1), pArg2);
+    ((long long*)pArg1)[4] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)L"[\\p{WhiteSpace}]", -1), pArg2);
+    ((long long*)pArg1)[6] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)L"[\\p{Grapheme_Extend}]", -1), pArg2);
+    ((long long*)pArg1)[7] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)L"[[:Zl:][:Zp:][:Cc:][:Cf:]-[:Grapheme_Extend:]]", -1), pArg2);
+    ((long long*)pArg1)[8] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)L"[\\p{Hangul_Syllable_Type=L}]", -1), pArg2);
+    ((long long*)pArg1)[11] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)L"[\\p{Hangul_Syllable_Type=V}]", -1), pArg2);
+    ((long long*)pArg1)[12] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)L"[\\p{Hangul_Syllable_Type=T}]", -1), pArg2);
+    ((long long*)pArg1)[9] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)L"[\\p{Hangul_Syllable_Type=LV}]", -1), pArg2);
+    ((long long*)pArg1)[10] = (long long)new Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)L"[\\p{Hangul_Syllable_Type=LVT}]", -1), pArg2);
     if (!((long long*)pArg1)[1] || !((long long*)pArg1)[4] || !((long long*)pArg1)[6] || !((long long*)pArg1)[7] || !((long long*)pArg1)[8] || !((long long*)pArg1)[11] || !((long long*)pArg1)[12] || !((long long*)pArg1)[9] || !((long long*)pArg1)[10])
     {
     }
@@ -255,7 +255,7 @@ void* sub_000000014342A480(Object_14342A480* pArg1, Object_14342A480_2* pArg2)
                     sub_000000014342BAF0(pLocal14, (Object_14342BAF0*)((long long*)pArg1)[nLocal3]);
                 }
             }
-            sub_000000014343A670((Object_14343A670_1*)(&pArg1->a208[2]), (Object_14343A670*)&(const Set_14347D0F0&)Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)"[", -1), pArg2));
+            sub_000000014343A670((Object_14343A670_1*)(&pArg1->a208[2]), (Object_14343A670*)&(const Set_14347D0F0&)Set_14347D0F0(Value_1433D9EE0(1, (unsigned short*)L"[^\\*\\?\\+\\[\\(\\)\\{\\}\\^\\$\\|\\\\\\.]", -1), pArg2));
             void* pLocal17 = &pArg1->a208[1];
             ((void (*)(void*, int, int))pArg1->a208[1].p00->p68)(pLocal17, 48, 57);
             void* pLocal18 = &pArg1->a208[0];

@@ -22,6 +22,7 @@ struct Object_1437E7C30
 
 extern char g_000000014B09E35C[];   // 0x000000014B09E35C
 void sub_00000001437EC010(void*);   // 0x00000001437EC010
+// iblis: differs the types it is used with here
 
 // 0x00000001437E7C30
 int sub_00000001437E7C30(void* pArg1, void* pArg2, int nArg3, void* pArg4)
@@ -39,9 +40,9 @@ int sub_00000001437E7C30(void* pArg1, void* pArg2, int nArg3, void* pArg4)
     tLocal4.n18 = nArg3;
     tLocal4.p20 = pArg4;
     tLocal4.p08 = pArg2;
-    if (!GetModuleHandleW((void*)"p"))
+    if (!GetModuleHandleW((void*)L"psapi.dll"))
     {
-        LoadLibraryW((void*)"p");
+        LoadLibraryW((void*)L"psapi.dll");
     }
     pLocal3 = CreateThread(0, 0, (void*)sub_00000001437EC010, &tLocal4, 0, &nLocal2);
     if (pLocal3)

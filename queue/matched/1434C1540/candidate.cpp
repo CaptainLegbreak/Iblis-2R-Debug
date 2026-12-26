@@ -167,7 +167,7 @@ void* sub_00000001434C1540(Object_1434C1540* pArg1, void* pArg2, Object_1434C154
     pArg1->p1C8 = pArg2;
     void* pLocal1 = &pArg1->n68;
     Object_1434C1540_1 tLocal2;
-    sub_000000014347D2A0(pLocal1, sub_00000001433D9EE0((Object_1433DE4D0*)(&tLocal2), 1, (unsigned short*)"[", -1), (int*)pArg3);
+    sub_000000014347D2A0(pLocal1, sub_00000001433D9EE0((Object_1433DE4D0*)(&tLocal2), 1, (unsigned short*)L"[[:Laoo:]&[:LineBreak=SA:]]", -1), (int*)pArg3);
     sub_00000001433DA3A0(&tLocal2);
     if (sub_00000001434C6D00(pArg3->n00))
     {
@@ -175,7 +175,7 @@ void* sub_00000001434C1540(Object_1434C1540* pArg1, void* pArg2, Object_1434C154
     }
     void* pLocal3 = &pArg1->n170;
     Object_1434C1540_3 tLocal4;
-    sub_000000014347D2A0(pLocal3, sub_00000001433D9EE0((Object_1433DE4D0*)(&tLocal4), 1, (unsigned short*)"[", -1), (int*)pArg3);
+    sub_000000014347D2A0(pLocal3, sub_00000001433D9EE0((Object_1433DE4D0*)(&tLocal4), 1, (unsigned short*)L"[[:Laoo:]&[:LineBreak=SA:]&[:M:]]", -1), (int*)pArg3);
     sub_00000001433DA3A0(&tLocal4);
     void* pLocal5 = &pArg1->n170;
     sub_000000014343C920((Object_14343C920*)pLocal5, 32);

@@ -35,7 +35,7 @@ void* sub_00000001451FD340(void* pArg1, int nArg2)
     if (pLocal6)
     {
         int nLocal9 = MultiByteToWideChar(nLocal2, 0, pArg1, nArg2, pLocal6, nLocal7);
-        nLocal9 == nLocal7 || _CrtDbgReportW(2, L"C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Professional\\VC\\Tools\\MSVC\\14.28.29910\\atlmfc\\include\\atlconv.h", 0x482, 0, L"%ls", (void*)"n") != 1 || (__debugbreak(), 0);
+        nLocal9 == nLocal7 || _CrtDbgReportW(2, L"C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Professional\\VC\\Tools\\MSVC\\14.28.29910\\atlmfc\\include\\atlconv.h", 0x482, 0, L"%ls", (void*)L"nResult == nConvertedLen") != 1 || (__debugbreak(), 0);
         if (nLocal9 != nLocal7)
         {
             SysFreeString(pLocal6);

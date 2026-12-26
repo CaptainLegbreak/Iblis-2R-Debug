@@ -166,7 +166,7 @@ bool sub_000000014370B6C0(int nArg1, void* pArg2)
     tLocal12.n00 = 112;
     tLocal12.n04 = 0;
     tLocal12.p08 = pLocal1;
-    tLocal12.p10 = (void*)"o";
+    tLocal12.p10 = (void*)L"open";
     tLocal12.p18 = &tLocal3;
     tLocal12.p20 = 0;
     tLocal12.p28 = 0;
@@ -180,8 +180,8 @@ bool sub_000000014370B6C0(int nArg1, void* pArg2)
     if (sub_0000000143708C80(pArg2, (void*)"file://", (void*)7) && GetTempPathW(260, &tLocal13))
     {
         Object_14370B6C0_5 tLocal14;
-        sub_000000014370BC40(&tLocal14, (void*)"%", &tLocal13, sub_0000000143701610());
-        void* pLocal15 = sub_0000000143AE7790(&tLocal14, (void*)"w");
+        sub_000000014370BC40(&tLocal14, (void*)L"%sTempHTMLFile%x.html", &tLocal13, sub_0000000143701610());
+        void* pLocal15 = sub_0000000143AE7790(&tLocal14, (void*)L"wb");
         if (pLocal15)
         {
             fclose(pLocal15);
@@ -194,7 +194,7 @@ bool sub_000000014370B6C0(int nArg1, void* pArg2)
                 tLocal18.n00 = 112;
                 tLocal18.n04 = 0;
                 tLocal18.p08 = pLocal1;
-                tLocal18.p10 = (void*)"o";
+                tLocal18.p10 = (void*)L"open";
                 tLocal18.p18 = &tLocal17;
                 tLocal18.p20 = &tLocal3;
                 tLocal18.p28 = 0;

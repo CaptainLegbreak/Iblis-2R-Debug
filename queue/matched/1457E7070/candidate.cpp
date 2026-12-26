@@ -102,7 +102,10 @@ void* Array_14107D940(void*);   // 0x0000000140335450
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* InlineString16(void*);   // 0x0000000140339830
 void* Second_1403AACE0(void*);   // 0x000000014033A4F0
-void* sub_00000001403FEA90(void*, void*);   // 0x00000001403FEA90
+struct Text_1403FEA90
+{
+    void* operator+=(void*);   // 0x00000001403FEA90
+};
 void* sub_00000001451FB6F0(Object_1451FB6F0*, void*);   // 0x00000001451FB6F0
 void sub_00000001451FC1A0(void*);   // 0x00000001451FC1A0
 void* sub_00000001451FC700(void*);   // 0x00000001451FC700
@@ -168,7 +171,7 @@ Object_1457E7070::Object_1457E7070()
     default:
         this->n28 = 0;
         this->n29 = 0;
-        sub_00000001403FEA90(&this->n30, (void*)"Failed to initialize COM.\r\n");
+        *(Text_1403FEA90*)&this->n30 += (void*)"Failed to initialize COM.\r\n";
         return;
     }
     nLocal5 = CoInitializeSecurity(0, -1, 0, 0, 0, 3, 0, 0, 0);
@@ -184,7 +187,7 @@ Object_1457E7070::Object_1457E7070()
         sub_00000001457EA250((Object_1457EA250_5*)this, &tLocal14, nLocal5, nLocal13, &tLocal11);
         FreeBuffer(*(Buffer*)(&tLocal14));
         FreeBuffer(*(Buffer*)(&tLocal11));
-        sub_00000001403FEA90(&this->n30, (void*)"Failed to initialize COM Security.\r\n");
+        *(Text_1403FEA90*)&this->n30 += (void*)"Failed to initialize COM Security.\r\n";
         if (*(volatile bool*)&this->n29)
         {
             CoUninitialize();
@@ -208,14 +211,14 @@ Object_1457E7070::Object_1457E7070()
         void* pLocal22;
         if (nLocal5 < 0 || (pLocal22 = &this->n18, sub_00000001457F1310(pLocal22, 0)))
         {
-            sub_00000001403FEA90(&this->n30, (void*)"Failed to initialize WBEM Locator.\r\n");
+            *(Text_1403FEA90*)&this->n30 += (void*)"Failed to initialize WBEM Locator.\r\n";
         }
         else
         {
             this->n2B = 1;
             void* pLocal23 = sub_00000001457F16E0(&this->n18);
             void* pLocal24;
-            nLocal5 = ((Interface_1457E7070*)pLocal23)->vf3(sub_00000001451FC700(sub_00000001451FB6F0((Object_1451FB6F0*)(&pLocal24), (void*)"r")), 0, 0, 0, 0, 0, 0, sub_00000001457F1AB0(&this->n20));
+            nLocal5 = ((Interface_1457E7070*)pLocal23)->vf3(sub_00000001451FC700(sub_00000001451FB6F0((Object_1451FB6F0*)(&pLocal24), (void*)L"root\\cimv2")), 0, 0, 0, 0, 0, 0, sub_00000001457F1AB0(&this->n20));
             sub_00000001451FC1A0(&pLocal24);
             unsigned char nLocal26;
             Object_1457E7070_7 tLocal25;
@@ -230,7 +233,7 @@ Object_1457E7070::Object_1457E7070()
             void* pLocal30;
             if (nLocal5 < 0 || (pLocal30 = &this->n20, sub_00000001457F1360(pLocal30, 0)))
             {
-                sub_00000001403FEA90(&this->n30, (void*)"Failed to connect WBEM Locator.\r\n");
+                *(Text_1403FEA90*)&this->n30 += (void*)"Failed to connect WBEM Locator.\r\n";
                 sub_00000001457F2200((Object_1457F2200**)(&this->n18));
                 this->n2B = 0;
                 return;
@@ -251,7 +254,7 @@ Object_1457E7070::Object_1457E7070()
                 FreeBuffer(*(Buffer*)(&tLocal31));
                 if (nLocal5 < 0)
                 {
-                    sub_00000001403FEA90(&this->n30, (void*)"Failure in setting proxy blanket.\r\n");
+                    *(Text_1403FEA90*)&this->n30 += (void*)"Failure in setting proxy blanket.\r\n";
                     return;
                 }
             }

@@ -27,18 +27,18 @@ void* operator new[](unsigned long long);   // 0x00000001437D56A0
 // iblis: differs the operator itself, for new T[n]
 void operator delete[](void*);   // 0x00000001437D56D0
 // iblis: differs the operator itself, for delete[]
-void* sub_0000000143AB2ED0(void*);   // 0x0000000143AB2ED0
+void* StringLength(void*);   // 0x0000000143AB2ED0
 
 // 0x00000001415A35C0
 int sub_00000001415A35C0(void* pArg1, void* pArg2, void* pArg3, Object_1415A35C0* pArg4)
 {
     int nLocal1 = 0;
-    void* pLocal2 = (void*)"V";
-    int nLocal3 = (int)(long long)sub_0000000143AB2ED0(pLocal2);
+    void* pLocal2 = (void*)L"VendorPreferred";
+    int nLocal3 = (int)(long long)StringLength(pLocal2);
     unsigned int nLocal4;
     if (pArg3)
     {
-        nLocal1 = sub_00000001415A4100((unsigned int)(long long)sub_0000000143AB2ED0(pArg3), nLocal3, (Object_1415A4100*)(&nLocal4));
+        nLocal1 = sub_00000001415A4100((unsigned int)(long long)StringLength(pArg3), nLocal3, (Object_1415A4100*)(&nLocal4));
         if (nLocal1 >= 0)
         {
             nLocal1 = sub_00000001415A4100(nLocal4, 2, (Object_1415A4100*)(&nLocal4));

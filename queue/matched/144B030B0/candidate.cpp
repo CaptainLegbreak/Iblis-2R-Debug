@@ -51,7 +51,7 @@ void sub_0000000144B030B0(void* pArg1)
     tLocal2.n00 = 284;
     tLocal2.n04 = 0;
     __stosb((unsigned char*)(&tLocal2.n08), 0, 276);
-    void* pLocal3 = GetProcAddress(GetModuleHandleW((void*)"n"), (void*)"RtlGetVersion");
+    void* pLocal3 = GetProcAddress(GetModuleHandleW((void*)L"ntdll.dll"), (void*)"RtlGetVersion");
     if (pLocal3)
     {
         ((void (*)(void*))pLocal3)(&tLocal2);

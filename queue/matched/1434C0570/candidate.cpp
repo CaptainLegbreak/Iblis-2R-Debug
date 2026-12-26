@@ -181,6 +181,7 @@ void* sub_00000001433D9EE0(Object_1433DE4D0*, char, unsigned short*, int);   // 
 void sub_00000001433DA3A0(void*);   // 0x00000001433DA3A0
 void* sub_0000000143439DC0(Object_143439D90*);   // 0x0000000143439DC0
 void sub_000000014343A670(void*, void*);   // 0x000000014343A670
+// iblis: differs the types it is used with here
 void* sub_000000014343C920(Object_14343C920*, int);   // 0x000000014343C920
 void sub_000000014343D3A0(Object_14343D3A0*, int);   // 0x000000014343D3A0
 void* sub_000000014347D2A0(void*, void*, int*);   // 0x000000014347D2A0
@@ -201,7 +202,7 @@ void* sub_00000001434C0570(Object_1434C0570* pArg1, void* pArg2, Object_1434C057
     pArg1->p220 = pArg2;
     void* pLocal1 = &pArg1->n68;
     Object_1434C0570_1 tLocal2;
-    sub_000000014347D2A0(pLocal1, sub_00000001433D9EE0((Object_1433DE4D0*)(&tLocal2), 1, (unsigned short*)"[", -1), (int*)pArg3);
+    sub_000000014347D2A0(pLocal1, sub_00000001433D9EE0((Object_1433DE4D0*)(&tLocal2), 1, (unsigned short*)L"[[:Thai:]&[:LineBreak=SA:]]", -1), (int*)pArg3);
     sub_00000001433DA3A0(&tLocal2);
     if (sub_00000001434C6D00(pArg3->n00))
     {
@@ -209,7 +210,7 @@ void* sub_00000001434C0570(Object_1434C0570* pArg1, void* pArg2, Object_1434C057
     }
     void* pLocal3 = &pArg1->n1C8;
     Object_1434C0570_3 tLocal4;
-    sub_000000014347D2A0(pLocal3, sub_00000001433D9EE0((Object_1433DE4D0*)(&tLocal4), 1, (unsigned short*)"[", -1), (int*)pArg3);
+    sub_000000014347D2A0(pLocal3, sub_00000001433D9EE0((Object_1433DE4D0*)(&tLocal4), 1, (unsigned short*)L"[[:Thai:]&[:LineBreak=SA:]&[:M:]]", -1), (int*)pArg3);
     sub_00000001433DA3A0(&tLocal4);
     void* pLocal5 = &pArg1->n1C8;
     sub_000000014343C920((Object_14343C920*)pLocal5, 32);

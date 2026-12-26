@@ -137,7 +137,7 @@ void* sub_000000014347F580(void* pArg1, void* pArg2, void* pArg3, Object_14347F5
     int nLocal8;
     if (nLocal3)
     {
-        nLocal8 = sub_0000000143481770(pArg2, (void*)":", 2, nLocal2);
+        nLocal8 = sub_0000000143481770(pArg2, (void*)L":]", 2, nLocal2);
     }
     else
     {

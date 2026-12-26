@@ -41,7 +41,7 @@ bool sub_0000000143828970(void*, void*, void*, void*, int);   // 0x0000000143828
 // 0x0000000143828DE0
 bool sub_0000000143828DE0(void* pArg1, void* pArg2)
 {
-    if (!GetModuleHandleW((void*)"n"))
+    if (!GetModuleHandleW((void*)L"ntdll.dll"))
     {
         return false;
     }

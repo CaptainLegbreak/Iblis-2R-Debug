@@ -54,6 +54,7 @@ void bcOsVersion(void*);   // 0x00000001437C27F0
 // iblis: differs the object is seen here through a placeholder type of this unit
 }
 bool sub_00000001437C29B0(void*);   // 0x00000001437C29B0
+// iblis: differs the types it is used with here
 
 // 0x00000001437C22F0
 void* sub_00000001437C22F0(void* pArg1)
@@ -61,7 +62,7 @@ void* sub_00000001437C22F0(void* pArg1)
     Object_1437C22F0 tLocal1;
     __stosb((unsigned char*)(&tLocal1.nA0), 0, 284);
     tLocal1.nA0 = 284;
-    void* pLocal2 = GetModuleHandleW((void*)"n");
+    void* pLocal2 = GetModuleHandleW((void*)L"ntdll.dll");
     void* pLocal3 = GetProcAddress(pLocal2, (void*)"RtlGetVersion");
     if (pLocal3)
     {

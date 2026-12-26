@@ -24,7 +24,7 @@ int sub_0000000143706EF0()
 {
     int nLocal1 = 0;
     void* pLocal2 = 0;
-    pLocal2 = LoadLibraryW((void*)"p");
+    pLocal2 = LoadLibraryW((void*)L"powrprof.dll");
     if (!pLocal2)
     {
         goto L_3706FC4;

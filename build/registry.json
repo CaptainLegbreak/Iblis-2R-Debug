@@ -121661,7 +121661,7 @@
 "0x00000001403FEA90": {
 "name": "operator+=",
 "proto": "void*(void*,void*)",
-"source": "declarations in 53 unit(s)",
+"source": "declarations in 52 unit(s)",
 "text": "void* sub_00000001403FEA90(void*, void*);"
 },
 "0x00000001403FEDF0": {
@@ -579065,7 +579065,7 @@
 "0x00000001433D8D80": {
 "name": "operator=",
 "proto": "void*(void*,void*)",
-"source": "declarations in 16 unit(s)",
+"source": "declarations in 15 unit(s)",
 "text": "void* sub_00000001433D8D80(void*, void*);"
 },
 "0x00000001433D8DB0": {
@@ -768827,7 +768827,7 @@
 "0x000000014487F600": {
 "name": "operator<<",
 "proto": "void*(void*,void*)",
-"source": "declarations in 23 unit(s)",
+"source": "declarations in 22 unit(s)",
 "text": "void* sub_000000014487F600(void*, void*);"
 },
 "0x000000014487F690": {
@@ -848334,7 +848334,7 @@
 "name": "Made_1451E0E40",
 "proto": "void*(void*,void*)",
 "source": "declarations in 2 unit(s)",
-"text": "void* sub_00000001451E0E40(void*, void*);"
+"text": "void* Made_1451E0E40(void*, void*);"
 },
 "0x00000001451E0E80": {
 "name": "Made_1451E0E80",

@@ -119,13 +119,13 @@ void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* D2Value1414FAA90Strc(void*, void*);   // 0x0000000140339790
 void* sub_000000014037A820(void*, void*);   // 0x000000014037A820
 void* sub_000000014038C1A0(void*, Object_14038C1A0*);   // 0x000000014038C1A0
-bool sub_00000001403975D0(void*);   // 0x00000001403975D0
+bool empty(void*);   // 0x00000001403975D0
 bool sub_00000001403C2DA0(void*);   // 0x00000001403C2DA0
 void sub_00000001403C38B0(Object_1403C38B0_1*, void*);   // 0x00000001403C38B0
 void* sub_0000000140583010(void*, void*);   // 0x0000000140583010
-void* sub_0000000140583050(void*, void*);   // 0x0000000140583050
+void* Append(void*, void*);   // 0x0000000140583050
 void* sub_00000001405D8E20(void*, void*);   // 0x00000001405D8E20
-void* sub_000000014337AD30(void*);   // 0x000000014337AD30
+void* Allocator_14337AD30(void*);   // 0x000000014337AD30
 void* Part_14337E900(void*, void*, void*);   // 0x000000014337AD40
 void* sub_00000001433B29D0(void*);   // 0x00000001433B29D0
 void* sub_000000014376F790(void*, int);   // 0x000000014376F790
@@ -163,13 +163,13 @@ void* sub_00000001457E9360(Object_1457E9360* pArg1, void* pArg2, unsigned char n
         void* pLocal1;
         Object_1457E9360_1 tLocal2;
         unsigned char nLocal3;
-        sub_00000001451FB6F0((Object_1451FB6F0*)(&pLocal1), sub_00000001433B29D0(Part_14337E900(&tLocal2, (void*)"S", sub_000000014337AD30(&nLocal3))));
+        sub_00000001451FB6F0((Object_1451FB6F0*)(&pLocal1), sub_00000001433B29D0(Part_14337E900(&tLocal2, (void*)L"Select * from Win32_NetworkAdapter", Allocator_14337AD30(&nLocal3))));
         ((Held_14337E900*)(&tLocal2))->Held_14337E900::~Held_14337E900();
         void* pLocal4;
         sub_00000001457F0250(&pLocal4);
         void* pLocal5 = sub_00000001457F1760(&pArg1->n20);
         void* pLocal7;
-        int nLocal6 = ((Interface_1457E9360*)pLocal5)->vf20(sub_00000001451FC700(sub_00000001451FB6F0((Object_1451FB6F0*)(&pLocal7), (void*)"W")), sub_00000001451FC700(&pLocal1), 16, 0, sub_00000001457F19D0(&pLocal4));
+        int nLocal6 = ((Interface_1457E9360*)pLocal5)->vf20(sub_00000001451FC700(sub_00000001451FB6F0((Object_1451FB6F0*)(&pLocal7), (void*)L"WQL")), sub_00000001451FC700(&pLocal1), 16, 0, sub_00000001457F19D0(&pLocal4));
         sub_00000001451FC1A0(&pLocal7);
         if (nLocal6 < 0)
         {
@@ -177,14 +177,14 @@ void* sub_00000001457E9360(Object_1457E9360* pArg1, void* pArg2, unsigned char n
             Object_1457E9360_2 tLocal10;
             void* pLocal9 = sub_000000014376F790(&tLocal10, nLocal6);
             unsigned char nLocal12;
-            void* pLocal11 = sub_000000014337AD30(&nLocal12);
+            void* pLocal11 = Allocator_14337AD30(&nLocal12);
             void* pLocal13 = sub_00000001451FC700(&pLocal1);
             Object_1457E9360_3 tLocal14;
             Part_14337E900(&tLocal14, pLocal13, pLocal11);
             Object_1457E9360_4 tLocal16;
-            void* pLocal15 = sub_0000000140583050(sub_000000014037A820((void*)"error: MacAddresses: ExecQuery('", sub_00000001457E2E20(&tLocal16, &tLocal14)), (void*)"') returned ");
+            void* pLocal15 = Append(sub_000000014037A820((void*)"error: MacAddresses: ExecQuery('", sub_00000001457E2E20(&tLocal16, &tLocal14)), (void*)"') returned ");
             void* pLocal17 = sub_0000000140583010(pLocal15, pLocal9);
-            sub_000000014038C1A0(&pArg1->n30, (Object_14038C1A0*)sub_0000000140583050(pLocal17, pLocal8));
+            sub_000000014038C1A0(&pArg1->n30, (Object_14038C1A0*)Append(pLocal17, pLocal8));
             FreeBuffer(*(Buffer*)(&tLocal16));
             ((Held_14337E900*)(&tLocal14))->Held_14337E900::~Held_14337E900();
             FreeBuffer(*(Buffer*)(&tLocal10));
@@ -217,7 +217,7 @@ void* sub_00000001457E9360(Object_1457E9360* pArg1, void* pArg2, unsigned char n
                 D2Value1414FAA90Strc(&tLocal27, sub_00000001457EFD90(&tLocal26));
                 Object_1457E9360_9 tLocal28;
                 D2Value1414FAA90Strc(&tLocal28, sub_00000001457EFD60(&tLocal26));
-                if (!sub_00000001403975D0(&tLocal27) && !sub_00000001403975D0(&tLocal28))
+                if (!empty(&tLocal27) && !empty(&tLocal28))
                 {
                     void* pLocal29 = &pArg1->n88;
                     sub_00000001403C38B0((Object_1403C38B0_1*)pLocal29, &tLocal28);

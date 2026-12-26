@@ -76,17 +76,17 @@ void FlushLogs()
         Object_141963850_1 tLocal8 = sub_0000000143798610((unsigned long long)pLocal7, nLocal6);
         int nLocal9 = tLocal8.n14 + 1;
         char aLocal10[528];
-        sub_00000001419680B0((short*)aLocal10, (void*)(unsigned long long)(unsigned int)sub_0000000141966340(aLocal10), (void*)"s", tLocal8.n18 % 100, nLocal9, tLocal8.n10, tLocal8.n0C, tLocal8.n08);
+        sub_00000001419680B0((short*)aLocal10, (void*)(unsigned long long)(unsigned int)sub_0000000141966340(aLocal10), (void*)L"s%02d%02d%02d-%02d%02d", tLocal8.n18 % 100, nLocal9, tLocal8.n10, tLocal8.n0C, tLocal8.n08);
         if (CreateDirectoryW(aLocal10, 0))
         {
             Object_141963850_3 tLocal12;
-            void* pLocal11 = FindFirstFileW((void*)"d", &tLocal12);
+            void* pLocal11 = FindFirstFileW((void*)L"d2*.txt", &tLocal12);
             if (pLocal11 != (void*)-1)
             {
                 do
                 {
                     char aLocal13[528];
-                    if (sub_00000001419680B0((short*)aLocal13, (void*)(unsigned long long)(unsigned int)sub_0000000141966340(aLocal13), (void*)"%", aLocal10, &tLocal12.n2C) >= 0)
+                    if (sub_00000001419680B0((short*)aLocal13, (void*)(unsigned long long)(unsigned int)sub_0000000141966340(aLocal13), (void*)L"%ls\\%ls", aLocal10, &tLocal12.n2C) >= 0)
                     {
                         MoveFileW(&tLocal12.n2C, aLocal13);
                     }

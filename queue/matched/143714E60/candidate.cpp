@@ -27,7 +27,7 @@ int sub_0000000143714E60()
 {
     if (!g_000000014B0860F0)
     {
-        void* pLocal1 = GetModuleHandleW((void*)"K");
+        void* pLocal1 = GetModuleHandleW((void*)L"Kernel32.dll");
         if (!pLocal1)
         {
             return 0x53556E65;

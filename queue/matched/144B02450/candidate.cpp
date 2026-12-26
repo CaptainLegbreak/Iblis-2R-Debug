@@ -11,7 +11,7 @@ int sub_0000000144B02450(void* pArg1, void* pArg2)
     int nLocal1 = 0;
     void* pLocal2 = 0;
     void* pLocal3 = 0;
-    if (GetModuleHandleExW(0, (void*)"a", &pLocal2))
+    if (GetModuleHandleExW(0, (void*)L"advapi32.dll", &pLocal2))
     {
         pLocal3 = GetProcAddress(pLocal2, (void*)"SystemFunction036");
         if (pLocal3)

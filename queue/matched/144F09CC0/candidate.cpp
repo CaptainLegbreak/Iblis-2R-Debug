@@ -46,7 +46,7 @@ struct Frame_144F09CC0_1
 unsigned int sub_0000000144F09CC0(void* pArg1)
 {
     Frame_144F09CC0_1 tFrame1;
-    tFrame1.pLocal2 = GetModuleHandleW((void*)"k");
+    tFrame1.pLocal2 = GetModuleHandleW((void*)L"kernel32.dll");
     if (!tFrame1.pLocal2)
     {
         return sub_0000000144F09AB0();

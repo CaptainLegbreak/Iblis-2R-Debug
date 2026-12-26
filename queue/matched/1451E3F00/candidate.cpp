@@ -97,7 +97,10 @@ void* sub_0000000140A1BFF0(void*, int);   // 0x0000000140A1BFF0
 void sub_000000014337E900(void*);   // 0x000000014337E900
 void* sub_00000001433B29D0(void*);   // 0x00000001433B29D0
 void* sub_000000014376CC50(void*, void*, ...);   // 0x000000014376CC50
-void* sub_000000014487F600(void*, void*);   // 0x000000014487F600
+struct Stream_14487F600
+{
+    void* operator<<(void*);   // 0x000000014487F600
+};
 void sub_00000001450D4170(void*, void*);   // 0x00000001450D4170
 bool sub_00000001451276A0(unsigned int);   // 0x00000001451276A0
 bool sub_0000000145127720();   // 0x0000000145127720
@@ -145,10 +148,10 @@ void sub_00000001451E3F00(Object_1451E3F00_1* pArg1, unsigned char nArg2)
     {
         return;
     }
-    void* pLocal6 = (void*)"-";
+    void* pLocal6 = (void*)L"-install";
     if (nLocal2 > 0 && nLocal2 < 0x32D3B8)
     {
-        pLocal6 = (void*)"-";
+        pLocal6 = (void*)L"-reinstall";
     }
     if (pArg1->n21 && pArg1->n24 < 3)
     {
@@ -160,15 +163,15 @@ void sub_00000001451E3F00(Object_1451E3F00_1* pArg1, unsigned char nArg2)
         }
         ++pArg1->n24;
         sub_0000000145311F70(&tLocal1.n60);
-        void* pLocal7 = (void*)"C";
-        void* pLocal8 = ShellExecuteW(0, (void*)"r", pLocal7, pLocal6, sub_00000001433B29D0(sub_00000001451F3480(&tLocal1.nB0, &tLocal1.n60)), 0);
+        void* pLocal7 = (void*)L"ClientSdkMDNSHost-d.exe";
+        void* pLocal8 = ShellExecuteW(0, (void*)L"runas", pLocal7, pLocal6, sub_00000001433B29D0(sub_00000001451F3480(&tLocal1.nB0, &tLocal1.n60)), 0);
         sub_000000014337E900(&tLocal1.nB0);
         if (sub_0000000145127720() && sub_0000000145127B20((Object_145127B20*)g_000000014B89BC88) <= 2 && sub_00000001451276A0(2))
         {
             sub_0000000145127D70((Object_145127D70*)(&tLocal1.n3F0), g_000000014B89BC88, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\src\\dll\\client_sdk\\src\\upnp_helper.cpp", 689);
             void* pLocal9 = sub_00000001403BD1A0(&tLocal1.n458, (void*)"UPNP Flush Execute - ret: ");
             void* pLocal10 = sub_00000001451E7A90(pLocal8);
-            sub_000000014487F600(pLocal9, pLocal10);
+            ((Stream_14487F600*)pLocal9)->operator<<(pLocal10);
             sub_0000000145127F90((Object_145127F90*)(&tLocal1.n3F0));
         }
         if (pLocal8 > (void*)32)
@@ -190,7 +193,7 @@ void sub_00000001451E3F00(Object_1451E3F00_1* pArg1, unsigned char nArg2)
             {
                 sub_0000000145127D70((Object_145127D70*)(&tLocal1.n4F0), g_000000014B89BC88, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\src\\dll\\client_sdk\\src\\upnp_helper.cpp", 700);
                 void* pLocal15 = sub_00000001403BD1A0(&tLocal1.n558, (void*)"Failed to start mDNS daemon: ");
-                sub_000000014487F600(pLocal15, pLocal8);
+                ((Stream_14487F600*)pLocal15)->operator<<(pLocal8);
                 sub_0000000145127F90((Object_145127F90*)(&tLocal1.n4F0));
             }
         }

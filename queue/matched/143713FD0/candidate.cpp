@@ -56,7 +56,7 @@ int sub_0000000143713FD0(void* pArg1, void* pArg2, void* pArg3, void* pArg4, voi
     unsigned short aLocal4[260];
     if (aLocal1[0] && aLocal3[0])
     {
-        if (sub_00000001419680B0((short*)aLocal4, (void*)(unsigned int)sub_0000000141966340(aLocal4), (void*)"%", aLocal1, aLocal3) < 0)
+        if (sub_00000001419680B0((short*)aLocal4, (void*)(unsigned int)sub_0000000141966340(aLocal4), (void*)L"%ls.%ls", aLocal1, aLocal3) < 0)
         {
             return 0;
         }

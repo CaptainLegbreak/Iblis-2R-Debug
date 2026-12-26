@@ -52,13 +52,14 @@ extern int g_000000014AAC3B10;   // 0x000000014AAC3B10
 extern char g_000000014AAC3B20[];   // 0x000000014AAC3B20
 extern void* g_000000014AAC3CA0;   // 0x000000014AAC3CA0
 extern char g_000000014AAC3CB0[];   // 0x000000014AAC3CB0
-void* sub_0000000140385710(void*);   // 0x0000000140385710
+void* Member_143516DB0_58(void*);   // 0x0000000140385710
 void sub_00000001403871B0(void*);   // 0x00000001403871B0
-void* sub_0000000140486430(void*);   // 0x0000000140486430
-void sub_0000000140486560(void*, void*);   // 0x0000000140486560
+void* data(void*);   // 0x0000000140486430
+void resize(void*, void*);   // 0x0000000140486560
 void* sub_0000000140AEC9F0(void*, void*);   // 0x0000000140AEC9F0
 void* sub_0000000141018DC0(void*);   // 0x0000000141018DC0
 void* sub_0000000141430F80(int, void*, int);   // 0x0000000141430F80
+// iblis: differs the types it is used with here
 int sub_0000000141431370(Object_141431370_1*, void*, void*, void*, void*, unsigned int, unsigned int);   // 0x0000000141431370
 bool sub_0000000142EF4060(Object_142EF4060*);   // 0x0000000142EF4060
 
@@ -66,7 +67,7 @@ bool sub_0000000142EF4060(Object_142EF4060*);   // 0x0000000142EF4060
 void sub_0000000141435E80(void* pArg1, void* pArg2)
 {
     void* pLocal1 = CreateCompatibleDC(0);
-    void* pLocal2 = CreateFontW(10, 0, 0, 0, 400, 0, 0, 0, 0, 0, 0, 0, 1, (void*)"C");
+    void* pLocal2 = CreateFontW(10, 0, 0, 0, 400, 0, 0, 0, 0, 0, 0, 0, 1, (void*)L"Courier");
     void* pLocal3 = CreateCompatibleBitmap(pLocal1, 8, 16);
     SelectObject(pLocal1, pLocal2);
     SelectObject(pLocal1, pLocal3);
@@ -83,14 +84,14 @@ void sub_0000000141435E80(void* pArg1, void* pArg2)
     Object_141435E80_1 tLocal5;
     SetRect(&tLocal5, 0, 0, 8, 16);
     Object_141435E80_2 tLocal6;
-    sub_0000000140385710(&tLocal6);
+    Member_143516DB0_58(&tLocal6);
     int nLocal7 = 32;
     for (; nLocal7 <= 127; ++nLocal7)
     {
         tLocal4.n00 = *(unsigned short*)((char*)&nLocal7 + 0);
         DrawTextW(pLocal1, &tLocal4, 1, &tLocal5, 0);
-        sub_0000000140486560(&tLocal6, (void*)128);
-        tLocal4.p08 = (Object_141435E80_3*)sub_0000000140486430(&tLocal6);
+        resize(&tLocal6, (void*)128);
+        tLocal4.p08 = (Object_141435E80_3*)data(&tLocal6);
         int nLocal8 = 0;
         for (; nLocal8 < 16; ++nLocal8)
         {
@@ -109,7 +110,7 @@ void sub_0000000141435E80(void* pArg1, void* pArg2)
             }
         }
         void* pLocal10 = sub_0000000141018DC0(&tLocal6);
-        void* pLocal11 = sub_0000000140486430(&tLocal6);
+        void* pLocal11 = data(&tLocal6);
         void* pLocal12 = g_000000014AAC3CA0;
         short nLocal13 = (short)sub_0000000141431370((Object_141431370_1*)pLocal12, pArg1, pArg2, pLocal11, pLocal10, 8, 16);
 #line 94 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\D2PrismDebugFont.cpp"

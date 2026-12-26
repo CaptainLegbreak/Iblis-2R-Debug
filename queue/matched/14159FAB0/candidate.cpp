@@ -42,7 +42,7 @@ void* sub_000000014159FAB0(Object_14159FAB0* pArg1)
         Object_14159FAB0_1 tLocal2;
         void* pLocal1 = sub_000000014159FD30(&tLocal2, (void*)"C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Professional\\VC\\Tools\\MSVC\\14.28.29910\\atlmfc\\include\\atlbase.h", 0xA25);
         int nLocal3 = sub_00000001415A1020(g_000000014AAE268C);
-        sub_00000001415A1A10((Object_1415A1A10*)pLocal1, nLocal3, 0, (void*)"E");
+        sub_00000001415A1A10((Object_1415A1A10*)pLocal1, nLocal3, 0, (void*)L"ERROR : Unable to initialize critical section in CAtlComModule\n");
         false || _CrtDbgReportW(2, L"C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Professional\\VC\\Tools\\MSVC\\14.28.29910\\atlmfc\\include\\atlbase.h", 0xA26, 0, L"%ls", (void*)"0") != 1 || (__debugbreak(), 0);
         g_000000014AAE4DF0 = 1;
     }

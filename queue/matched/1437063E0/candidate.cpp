@@ -28,7 +28,7 @@ void sub_00000001437063E0(Object_1437063E0_2* pArg1, Object_1437063E0* pArg2, Ob
 {
     if (!g_000000014B085FC0)
     {
-        void* pLocal1 = LoadLibraryW((void*)"k");
+        void* pLocal1 = LoadLibraryW((void*)L"kernel32.dll");
         if (!pLocal1)
         {
             goto L_37064C2;

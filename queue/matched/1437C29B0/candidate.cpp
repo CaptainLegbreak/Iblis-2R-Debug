@@ -32,7 +32,7 @@ bool sub_00000001437C29B0(Object_1437C29B0_1* pArg1)
         }
     }
     void* pLocal4;
-    if (!RegOpenKeyExW((void*)0xFFFFFFFF80000001ULL, (void*)"S", 0, 0x20019, &pLocal4))
+    if (!RegOpenKeyExW((void*)0xFFFFFFFF80000001ULL, (void*)L"Software\\Wine", 0, 0x20019, &pLocal4))
     {
         RegCloseKey(pLocal4);
         return true;

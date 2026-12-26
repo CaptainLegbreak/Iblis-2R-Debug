@@ -34,7 +34,7 @@ struct Held_14337E900
     ~Held_14337E900();   // 0x000000014337E900
     void* _unk0x00[1];
 };
-void* sub_000000014337AD30(void*);   // 0x000000014337AD30
+void* Allocator_14337AD30(void*);   // 0x000000014337AD30
 void* Part_14337E900(void*, void*, void*);   // 0x000000014337AD40
 void* sub_00000001433B29D0(void*);   // 0x00000001433B29D0
 void sub_00000001436EB7B0(void*);   // 0x00000001436EB7B0
@@ -66,12 +66,12 @@ unsigned char sub_0000000144B0ADE0(void* pArg1, void* pArg2)
             WinHttpCrackUrl(sub_00000001433B29D0(pArg1), 0, 0x10000000, &tLocal2);
             Object_144B0ADE0_2 tLocal4;
             unsigned char nLocal5;
-            sub_0000000144A51420(&tLocal4, tLocal2.p18, (void*)(unsigned long long)tLocal2.n20, sub_000000014337AD30(&nLocal5));
+            sub_0000000144A51420(&tLocal4, tLocal2.p18, (void*)(unsigned long long)tLocal2.n20, Allocator_14337AD30(&nLocal5));
             if (sub_0000000144B0B7D0((Object_144B0B7D0*)(&tLocal4), 46, 0) == (void*)-1)
             {
                 Object_144B0ADE0_3 tLocal6;
                 unsigned char nLocal7;
-                Part_14337E900(&tLocal6, (void*)"<", sub_000000014337AD30(&nLocal7));
+                Part_14337E900(&tLocal6, (void*)L"<local>", Allocator_14337AD30(&nLocal7));
                 bool nLocal8 = !sub_0000000144B0ABE0(pArg2, &tLocal6);
                 ((Held_14337E900*)(&tLocal6))->Held_14337E900::~Held_14337E900();
                 if (nLocal8)

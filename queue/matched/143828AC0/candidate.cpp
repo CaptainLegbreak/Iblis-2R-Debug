@@ -19,7 +19,7 @@ bool sub_0000000143828970(void*, void*, void*, void*, int);   // 0x0000000143828
 bool sub_0000000143828AC0(void* pArg1, void* pArg2)
 {
     void* pLocal1 = GetCurrentProcess();
-    void* pLocal2 = LoadLibraryW((void*)"p");
+    void* pLocal2 = LoadLibraryW((void*)L"psapi.dll");
     if (!pLocal2)
     {
         return false;

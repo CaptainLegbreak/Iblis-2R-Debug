@@ -102,7 +102,7 @@ struct SecurityAttributes
 // 0x000000014361A660
 void sub_000000014361A660(Object_14361A660_6* pArg1, void* pArg2)
 {
-    void* pLocal1 = (void*)"D";
+    void* pLocal1 = (void*)L"D:(A;;GA;;;WD)(A;;GA;;;AN)S:(ML;;NW;;;ME)";
     SecurityAttributes tAttributes;
     tAttributes.nLength = 24;
     tAttributes.bInheritHandle = 0;

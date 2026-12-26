@@ -99,12 +99,14 @@ void VectorConstructorIterator(long long, long long, long long, void(*)(void*));
 void VectorDestructorIterator(long long, long long, long long, void(*)(void*));   // 0x000000014033B9D0
 void* sub_00000001433B29D0(void*);   // 0x00000001433B29D0
 void* sub_00000001451FB6F0(void*, void*);   // 0x00000001451FB6F0
+// iblis: differs the types it is used with here
 void sub_00000001451FC1A0(void*);   // 0x00000001451FC1A0
 void* sub_00000001451FC700(void*);   // 0x00000001451FC700
 void sub_000000014579BE40(void*);   // 0x000000014579BE40
 void sub_000000014579BF50(void*);   // 0x000000014579BF50
 void sub_000000014579BF70(void*);   // 0x000000014579BF70
 void sub_00000001457EC6F0(void*, void*);   // 0x00000001457EC6F0
+// iblis: differs the types it is used with here
 void* sub_00000001457ECA00(void*, void*, void*);   // 0x00000001457ECA00
 void* sub_00000001457EFD50(void*);   // 0x00000001457EFD50
 void* sub_00000001457EFD70(void*);   // 0x00000001457EFD70
@@ -152,7 +154,7 @@ void* sub_00000001457EB410(Object_1457EB410* pArg1, void* pArg2, void* pArg3)
     void* pLocal8 = sub_00000001457F1760(((Interface_1457EB410*)pArg1->p00)->vf2(&pLocal9));
     void* pLocal11;
     void* pLocal12;
-    int nLocal10 = ((Interface_1457EB410_1*)pLocal8)->vf20(sub_00000001451FC700(sub_00000001451FB6F0(&pLocal11, (void*)"W")), sub_00000001451FC700(sub_00000001451FB6F0(&pLocal12, sub_00000001433B29D0(pArg3))), 48, 0, sub_00000001457F19D0(&pLocal7));
+    int nLocal10 = ((Interface_1457EB410_1*)pLocal8)->vf20(sub_00000001451FC700(sub_00000001451FB6F0(&pLocal11, (void*)L"WQL")), sub_00000001451FC700(sub_00000001451FB6F0(&pLocal12, sub_00000001433B29D0(pArg3))), 48, 0, sub_00000001457F19D0(&pLocal7));
     sub_00000001451FC1A0(&pLocal11);
     sub_00000001451FC1A0(&pLocal12);
     sub_00000001457F0E60(&pLocal9);

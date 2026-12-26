@@ -36,7 +36,7 @@ void sub_00000001437A2CF0(Object_1437A2CF0* pArg1)
 {
     pArg1->n1C = 0;
     void* pLocal1 = 0;
-    void* pLocal2 = GetModuleHandleW((void*)"k");
+    void* pLocal2 = GetModuleHandleW((void*)L"kernel32.dll");
     pLocal1 = GetProcAddress(pLocal2, (void*)"IsWow64Process2");
     unsigned short nLocal3 = 0;
     unsigned short nLocal4 = 0;

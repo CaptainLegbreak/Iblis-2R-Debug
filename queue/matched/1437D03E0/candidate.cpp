@@ -114,16 +114,16 @@ bool sub_00000001437D03E0(void* pArg1, void* pArg2, void* pArg3, void* pArg4, vo
     bool nLocal12 = IsDebuggerPresent() || sub_00000001437CFF10();
     Object_1437D03E0_2 tLocal13;
     tLocal13.n00 = 1;
-    tLocal13.p04 = (void*)"E";
+    tLocal13.p04 = (void*)L"Exit";
     tLocal13.n0C = 5;
-    tLocal13.p10 = (void*)"I";
+    tLocal13.p10 = (void*)L"Ignore";
     Object_1437D03E0_3 tLocal14;
     tLocal14.n00 = 1;
-    tLocal14.p04 = (void*)"E";
+    tLocal14.p04 = (void*)L"Exit";
     tLocal14.n0C = 4;
-    tLocal14.p10 = (void*)"D";
+    tLocal14.p10 = (void*)L"Debug";
     tLocal14.n18 = 5;
-    tLocal14.p1C = (void*)"I";
+    tLocal14.p1C = (void*)L"Ignore";
     void* pLocal15 = nLocal12 ? (void*)(&tLocal14) : (void*)(&tLocal13);
     void* pLocal16 = (void*)(unsigned long long)(unsigned int)(nLocal12 ? sub_00000001437D1350(&tLocal14) : sub_00000001437D1340(&tLocal13));
     Object_1437D03E0_4 tLocal17;
@@ -138,12 +138,12 @@ bool sub_00000001437D03E0(void* pArg1, void* pArg2, void* pArg3, void* pArg4, vo
     tLocal17.n3C = *(int*)((char*)&pLocal16 + 0);
     tLocal17.p40 = pLocal15;
     tLocal17.n48 = 1;
-    tLocal17.p84 = (void*)"<";
+    tLocal17.p84 = (void*)L"<a>I need help!</a>";
     Object_1437D03E0_5 tLocal18 = {};
     tLocal17.p8C = sub_00000001437D13C0(&tLocal18);
     if (pArg7)
     {
-        tLocal17.p5C = (void*)"D";
+        tLocal17.p5C = (void*)L"Do not show this message again";
     }
     int nLocal19;
     int nLocal20;

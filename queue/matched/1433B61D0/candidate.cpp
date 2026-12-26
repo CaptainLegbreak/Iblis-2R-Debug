@@ -99,7 +99,7 @@ bool sub_00000001433B61D0(void* pArg1)
     void* pLocal6 = 0;
     Object_1433B61D0_1 tLocal7;
     sub_00000001433B6550(&tLocal7, sub_00000001433B65A0(&tLocal2, &pLocal4, &pLocal5, &pLocal6, &pLocal3));
-    pLocal3 = LoadLibraryW((void*)"d");
+    pLocal3 = LoadLibraryW((void*)L"d3d11.dll");
     if (!pLocal3)
     {
         unsigned char nLocal8 = nLocal1;

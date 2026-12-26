@@ -18,7 +18,7 @@ extern long long g_000000014BD248D0;   // 0x000000014BD248D0
 // 0x0000000143794EE0
 void sub_0000000143794EE0(Object_143794EE0* pArg1)
 {
-    void* pLocal1 = GetProcAddress(GetModuleHandleW((void*)"k"), (void*)"GetSystemTimePreciseAsFileTime");
+    void* pLocal1 = GetProcAddress(GetModuleHandleW((void*)L"kernel32.dll"), (void*)"GetSystemTimePreciseAsFileTime");
     if (pLocal1)
     {
         ((void (*)(void*))pLocal1)(pArg1);

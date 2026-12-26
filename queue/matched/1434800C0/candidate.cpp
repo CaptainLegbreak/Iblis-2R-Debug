@@ -35,7 +35,7 @@ void sub_00000001434800C0(Object_1434800C0* pArg1)
 {
     !g_000000014B079EF0 || (_wassert(L"uni32Singleton == 0", L"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\ICU_legacy\\5.8.1-src-revision-4\\noarch\\src\\common\\uniset_props.cpp", 263), 0);
     void* pLocal1 = operator new(88);
-    g_000000014B079EF0 = pLocal1 ? (Object_14347FEA0_2*)sub_000000014347D0F0((Object_14347D0F0*)pLocal1, Temp{ (void*)&(const Temp_1433DA3A0&)Temp_1433DA3A0(1, (void*)"[", -1) }, (int*)pArg1) : 0;
+    g_000000014B079EF0 = pLocal1 ? (Object_14347FEA0_2*)sub_000000014347D0F0((Object_14347D0F0*)pLocal1, Temp{ (void*)&(const Temp_1433DA3A0&)Temp_1433DA3A0(1, (void*)L"[:age=3.2:]", -1) }, (int*)pArg1) : 0;
     if (!g_000000014B079EF0)
     {
         pArg1->n00 = 7;

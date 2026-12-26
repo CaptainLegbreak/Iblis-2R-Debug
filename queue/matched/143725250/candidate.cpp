@@ -41,6 +41,6 @@ int sub_0000000145A5FB0C(int, void*);   // 0x0000000145A5FB0C
 Return_14371E7B0 sub_0000000143725250()
 {
     Info_143720E10 tInfo(nullptr);
-    sub_00000001437232B0(g_00000001482693A4) == sub_0000000145A5FB0C(0, sub_00000001437257B0(&tInfo)) || _CrtDbgReportW(2, L"C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.19041.0\\cppwinrt\\winrt\\base.h", 0x1415, 0, L"%ls", (void*)"e") != 1 || (__debugbreak(), 0);
+    sub_00000001437232B0(g_00000001482693A4) == sub_0000000145A5FB0C(0, sub_00000001437257B0(&tInfo)) || _CrtDbgReportW(2, L"C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.19041.0\\cppwinrt\\winrt\\base.h", 0x1415, 0, L"%ls", (void*)L"error_ok == WINRT_CoCreateFreeThreadedMarshaler(nullptr, unknown.put_void())") != 1 || (__debugbreak(), 0);
     return sub_0000000143723170(&tInfo) ? Mid_14371E7B0(tInfo.sub_0000000143720700()) : Mid_14371E7B0(Null_143720D40(nullptr));
 }

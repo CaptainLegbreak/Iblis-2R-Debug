@@ -110,7 +110,7 @@ void* sub_00000001436F28F0(void* pArg1, void* pArg2)
     void* pLocal7;
     sub_00000001436FB300(&tLocal6, sub_00000001436FB7F0(&pLocal7, &pLocal5));
     unsigned int nLocal8;
-    if (RegQueryValueExW(pLocal5, (void*)"E", 0, 0, 0, &nLocal8))
+    if (RegQueryValueExW(pLocal5, (void*)L"EDID", 0, 0, 0, &nLocal8))
     {
         sub_00000001436F9180(pArg1, 0);
         sub_00000001436FC350(&tLocal6);
@@ -121,7 +121,7 @@ void* sub_00000001436F28F0(void* pArg1, void* pArg2)
     sub_00000001404909C0(&pLocal9, (void*)(unsigned long long)nLocal8);
     void* pLocal10 = sub_0000000140491150(&pLocal9);
     void* pLocal11 = pLocal5;
-    if (RegQueryValueExW(pLocal11, (void*)"E", 0, 0, pLocal10, &nLocal8))
+    if (RegQueryValueExW(pLocal11, (void*)L"EDID", 0, 0, pLocal10, &nLocal8))
     {
         sub_00000001436F9180(pArg1, 0);
         sub_0000000140490CA0(&pLocal9);
