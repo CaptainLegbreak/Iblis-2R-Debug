@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142D7A370",
+ "target": "PopulateTextureHandleTextureAndView",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142D7A370",
+  "0x0000000142D92190"
+ ],
+ "imports": {},
+ "source_sha256": "94501fa1542d3d0cec398722d8705aa81ddba22ae8b8a7cdea5e1cbefc45483a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 06:15:19",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 06:46:52"
+}

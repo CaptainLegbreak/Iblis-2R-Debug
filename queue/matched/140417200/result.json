@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140417200",
+ "target": "sub_0000000140417200",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140417200"
+ ],
+ "imports": {},
+ "source_sha256": "098e514e4f8886ff6948d62de60075c3a36e7e97c2b170a77648a1dfc6b53135",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 22:10:18",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-26 05:29:14Z",
+   "released": "2026-12-26 06:01:37Z",
+   "reason": "8 bytes: mov eax,[rax+8] comes before mov rcx,[slot] in the original; casts, C++17 and swapped operands tried. Try a const-reference temporary or a member call written inside the expression (docs/LESSONS.md, \"the right operand worked out first\").",
+   "compiles": 18,
+   "distance": 8,
+   "last_problem": "sub_0000000140417200: 8 byte(s) differ, first at +0xd5: ours 48 8b 4c 24 50 8b 40 08 / original 8b 40 08 48 8b 4c 24 50",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 06:46:52"
+}

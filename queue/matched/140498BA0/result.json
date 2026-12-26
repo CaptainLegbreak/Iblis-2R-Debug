@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140498BA0",
+ "target": "PalShiftGetMonsterTable",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140498BA0",
+  "0x000000014049A590"
+ ],
+ "imports": {},
+ "source_sha256": "2209a7cd1af2d3c75ce5cf3a3ef16d04274c7bf718f71ff64be2318be24eadf0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 06:31:03",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 06:46:52"
+}

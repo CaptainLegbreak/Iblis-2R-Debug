@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141142B90",
+ "target": "UnitTranslationLayer::BeginCreateUnitInstance",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141142B90",
+  "0x000000014139FD40"
+ ],
+ "imports": {},
+ "source_sha256": "986125af11ec53b90e8b66976e1512f0023521c69b925329e86a8ba145f85a40",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 22:27:39",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 06:46:52"
+}
