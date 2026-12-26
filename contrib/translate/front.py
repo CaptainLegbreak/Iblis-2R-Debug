@@ -516,7 +516,7 @@ class Reader:
             else:
                 x = s.val(i, o[0]); y = s.val(i, o[1]) if len(o) > 1 else const(1, 1)
             if sy not in ('<<', 'u>>', '>>') and y.op == 'c' and y.sz != x.sz: y = const(sval(y), x.sz)
-            if m == 'add' and len(o) == 2 and o[1].type == X.X86_OP_IMM and o[1].imm < 0 and y.op == 'c': y.x = 'addneg'   # an unsigned constant is added as it is
+            if m == 'add' and len(o) == 2 and o[1].type == X.X86_OP_IMM and (o[1].imm < 0 or o[0].size == 4 and o[1].imm >= 1 << 31) and y.op == 'c': y.x = 'addneg'   # an unsigned constant is added as it is
             if sy == '+' and x is y: y = const(2, x.sz); sy = '*'   # add rax, rax: one load, doubled
             n = N(sy, x.sz, [x, y], 'twice' if sy == '*' and m == 'add' else None)
             if m == 'add' and len(o) == 2 and o[0].type == o[1].type == X.X86_OP_REG and i.reg_name(o[0].reg) == 'rcx' and i.reg_name(o[1].reg) == 'rax' and k + 1 < len(I) and I[k+1].mnemonic == 'mov' and I[k+1].op_str == 'rax, rcx': n.x = 'rcx'   # the address of an element's first member
