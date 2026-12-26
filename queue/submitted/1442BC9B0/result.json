@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001442BC9B0",
+ "target": "mt_decode_mb_rows",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001442BBBB0",
+  "0x00000001442BBCC0",
+  "0x00000001442BBD80",
+  "0x00000001442BC1A0",
+  "0x00000001442BC9B0"
+ ],
+ "imports": {},
+ "source_sha256": "add223a6448ae6f333240fee716c4b5d7e828bbb80670fdcb4f20bb3e78b996d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:44:18",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
