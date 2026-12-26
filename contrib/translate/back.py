@@ -974,6 +974,7 @@ class Writer:
                 t = '%.9g' % f; t = t if '.' in t or 'e' in t else t + '.0'; t += 'f'
             if n.sz == 4 and abs(f) > 3.4028234e38: t = '%s3.402823466e+38f' % ('-' if f < 0 else '')
             return t if f >= 0 or prec < 13 else '(%s)' % t
+        if o == 'ld' and getattr(n, 'early', False) and s.lval(n)[1] in ('float', 'double'): return s.par('(%s)(%s)' % (s.lval(n)[1], s.lval(n)[0]), 13, prec)
         if o == 'ld' and want in ('float', 'double') and tsize(want) == n.sz and s.lval(n)[1] in ('float', 'double'): return s.par(s.lval(n)[0], 13 if s.lval(n)[0][0] == '*' else 15, prec)
         if o == 'ld' and want in ('float', 'double') and tsize(want) == n.sz and s.load(n)[1] not in ('float', 'double'): return s.par('*(%s*)&%s' % (want, s.lval(n)[0]), 13, prec)
         if o == 'ld' and n.v: return s.par('*(volatile %s*)&%s' % ('bool' if n.sz == 1 else 'int', s.lval(n)[0]), 13, prec)

@@ -9,9 +9,9 @@ SSE = {'addps': '_mm_add_ps', 'subps': '_mm_sub_ps', 'mulps': '_mm_mul_ps', 'div
 
 class N:
     """expression node: op, size in bytes, children, data"""
-    __slots__ = ('op', 'sz', 'a', 'd', 'x', 'u', 'q', 'f', 'v')
+    __slots__ = ('op', 'sz', 'a', 'd', 'x', 'u', 'q', 'f', 'v', 'early')
     seq = 0
-    def __init__(s, op, sz, a=(), d=None): N.seq += 1; s.q = N.seq; s.op, s.sz, s.a, s.d, s.x, s.u, s.f, s.v = op, sz, list(a), d, None, False, False, False
+    def __init__(s, op, sz, a=(), d=None): N.seq += 1; s.q = N.seq; s.op, s.sz, s.a, s.d, s.x, s.u, s.f, s.v, s.early = op, sz, list(a), d, None, False, False, False, False
     def __repr__(s): return '%s%s%s%s' % (s.op, s.sz, '' if s.d is None else '<%s>' % (s.d,), '(%s)' % ', '.join(map(repr, s.a)) if s.a else '')
 
 REG = {}
@@ -591,7 +591,9 @@ class Reader:
             s.cmp = (x, y, False); return k + 1
         if m in ('comiss', 'comisd', 'ucomiss', 'ucomisd'):
             s.fall(0)
-            z = 4 if m.endswith('ss') else 8; x = s.val(i, o[0], True) if o[0].type == X.X86_OP_REG else s.load(i, o[0], z, True); y = s.val(i, o[1]) if o[1].type == X.X86_OP_REG else s.fload(i, o[1], z); s.cmp = (s.fval(x, z), s.fval(y, z), m); return k + 1
+            z = 4 if m.endswith('ss') else 8; x = s.val(i, o[0], True) if o[0].type == X.X86_OP_REG else s.load(i, o[0], z, True); y = s.val(i, o[1]) if o[1].type == X.X86_OP_REG else s.fload(i, o[1], z); s.cmp = (s.fval(x, z), s.fval(y, z), m)
+            if o[0].type == o[1].type == X.X86_OP_REG and s.cmp[1].op == 'ld' and s.cmp[1].a[0].op != 'sl' and k > 1 and (I[k-1].mnemonic in ('xorps', 'movss', 'movsd')) and I[k-1].operands[0].reg == o[0].reg: s.cmp[1].early = True   # `(double)(p->x) < 0`: into a register before the other one
+            return k + 1
         if m.startswith('set'):
             c = CC.get('j' + m[3:]); 
             if not c or not s.cmp: raise Bail(m)
