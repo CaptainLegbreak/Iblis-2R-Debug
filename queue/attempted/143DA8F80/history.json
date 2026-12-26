@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "",
+  "released": "2026-12-26 04:25:58",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the cast (volatile int)(f(...)) only moves bytes. The original keeps the first call's result in a slot of the compiler's own while the second is worked out: write f(a) != g(b) in C++17, or with return types int and an enum, and say in NOTES.md what was tried",
+  "reason": "verifier (claude) sent it back: the cast (volatile int)(f(...)) only moves bytes. The original keeps the first call's result in a slot of the compiler's own while the second is worked out: write f(a) != g(b) in C++17, or with return types int and an enum, and say in NOTES.md what was tried"
+ }
+]
