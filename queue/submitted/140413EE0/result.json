@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140413EE0",
+ "target": "AUTOMAP_AddUnitAutomapCell",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140413EE0"
+ ],
+ "imports": {},
+ "source_sha256": "bd85909dc31715ef11a0ab8b4ac4cdca4a9ce09fb2675b30f7cee8242f77b407",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:05:29",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 1,
+ "history": []
+}

@@ -18,7 +18,7 @@ import common, match
 from multiprocessing import Pool
 # in the order they win: of 267 solved functions the first made 238, C++17 11, folding 11, the older frame rules 7; the variants that won nothing are gone
 OLD = [{'frame': 0}, {'frame': 0, 'pad': 8}, {'frame': 0, 'fold': 'all'}, {'frame': 0, 'std17': 1}, {'frame': 0, 'ref': 4}, {'frame': 0, 'guard': 1}]
-VAR = [{}, {'rets': 0}, {'sizes': 0}, {'std17': 1}, {'rets': 0, 'std17': 1}, {'sizes': 0, 'std17': 1}, {'fold': 'all'}, {'std17': 1, 'fold': 'all'}, {'tight': 1, 'sizes': 0}, {'fold': 'args'}, {'std17': 1, 'fold': 'args'}, {'c': 1}, {'c': 1, 'fold': 'all'}] + OLD
+VAR = [{}, {'rets': 0}, {'flagged': 0}, {'sizes': 0}, {'std17': 1}, {'rets': 0, 'std17': 1}, {'sizes': 0, 'std17': 1}, {'fold': 'all'}, {'std17': 1, 'fold': 'all'}, {'tight': 1, 'sizes': 0}, {'fold': 'args'}, {'std17': 1, 'fold': 'args'}, {'c': 1}, {'c': 1, 'fold': 'all'}] + OLD
 
 
 class Late(Exception): pass

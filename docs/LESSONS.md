@@ -215,3 +215,12 @@ Add to this file when something new explains more than one function. One lesson,
   open ones, the bytes of the relocations left out, it named 73 in a minute (`std::num_get`, `std::regex`'s `_Matcher`, `vector<bool>`). One line then writes the function: `template bool std::_Vb_const_iterator<...>::_Inc() noexcept;`. A static member of
   the library takes its address from a plain declaration of its last name (`extern int _Id_cnt;   // 0x000000014B0EA218`).
   What stays open there: the function was compiled as C++14 and the linker kept a C++17 file's copy of an inline helper it calls (`std::locale::~locale`, 109 bytes and not 99; `std::string()`, 100 and not 83), which no single unit gives.
+
+## Copies on the way to a call (2d-8osc, 2026-12-25)
+
+- **One copy or two of an object passed by value.** In C++17, `p->f(T{ x }, 16)` with a plain `struct T { void* p; }` makes the object, copies it once more and
+  loads the register from the second copy. With `struct alignas(8) T { void* p; }` the second copy is gone (0x1437C6A80, 0x143F98490, 0x1452F78A0). The same holds for
+  large structs written `p->f(T(x))`: `alignas(8)` when the original has one copy fewer than ours (0x14158E890). An array member does it too, but brings a
+  stack cookie with it, so look at the cookie to tell the two apart.
+- **Everything between a saved call target and the destructor is one expression.** `mov [t],target`, then objects made, numbers put away, the call, then the destructors:
+  that is `p->f({ "text" }, g(x)->n, U(y))`, not a row of locals (0x1451D36D0, 0x145255530, 0x143FCA9F0). An extra `mov rax,[a]; mov [b],rax` in ours is the sign.
