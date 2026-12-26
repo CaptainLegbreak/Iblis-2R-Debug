@@ -10,7 +10,7 @@ struct Object_140925410_1;
 struct Object_140925410_1;
 struct Object_140925410
 {
-    int _unk0x00[195];
+    long long _unk0x00[98];
 };
 struct Object_140925410_1
 {
@@ -34,18 +34,23 @@ void* sub_0000000140958AB0(void*);   // 0x0000000140958AB0
 void sub_000000014378EE30(void*);   // 0x000000014378EE30
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
+struct Joined_tLocal2_tLocal1
+{
+    Object_140925410_2 a;
+    Object_140925410 b;
+};
+
 // 0x0000000140925410
 void* sub_0000000140925410(unsigned char nArg1, void* pArg2)
 {
     sub_0000000140388CA0(nArg1) >= sub_0000000140388CA0(1) && sub_0000000140388CA0(nArg1) <= sub_0000000140388CA0(3) || (_wassert(L"+gameVersion >= +GameVersion::First && +gameVersion <= +GameVersion::Last", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 92), 0);
     if (sub_0000000140388CA0(nArg1) < sub_0000000140388CA0(3))
     {
-        Object_140925410 tLocal1;
-        sub_0000000140783820(&tLocal1, sub_0000000140957170(pArg2));
-        sub_000000014378EE30(&tLocal1);
+    Joined_tLocal2_tLocal1 tJoined;
+        sub_0000000140783820(&tJoined.b, sub_0000000140957170(pArg2));
+        sub_000000014378EE30(&tJoined.b);
         Object_140925410_1 tLocal3;
-        Object_140925410_2 tLocal2;
-        tLocal3 = *(Object_140925410_1*)sub_00000001409436D0((Object_1409436D0*)(&tLocal2), (Object_1409436D0*)(&tLocal1));
+        tLocal3 = *(Object_140925410_1*)sub_00000001409436D0((Object_1409436D0*)(&tJoined.a), (Object_1409436D0*)(&tJoined.b));
         Object_140925410_1 tLocal4;
         tLocal4 = tLocal3;
         void* pLocal5 = sub_0000000140958AB0(g_0000000145CC5080);
