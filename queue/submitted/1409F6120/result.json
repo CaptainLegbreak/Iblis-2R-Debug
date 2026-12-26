@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409F6120",
+ "target": "CreateUnit",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409F6120"
+ ],
+ "imports": {},
+ "source_sha256": "4a515d4d668c49479dbf30dadc12199385e29e13847b266e5767969cab6f6ed1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 03:46:45",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 8,
+ "history": [
+  {
+   "chat": "2d-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-26 02:14:29Z",
+   "released": "2026-12-26 02:29:30Z",
+   "reason": "one place: the original clears 0x190..0x1C0 of the temporary before the byte at 0x18C, ours after; see NOTES.md for what was tried",
+   "compiles": 42,
+   "distance": 23,
+   "last_problem": "CreateUnit: 23 byte(s) differ, first at +0x69: ours c6 84 24 6c 02 00 00 00 / original 48 8d 84 24 70 02 00 00",
+   "best": true
+  }
+ ]
+}

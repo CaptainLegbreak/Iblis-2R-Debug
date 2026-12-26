@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B3FCE0",
+ "target": "sPresetFileLoadGuts",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B3FCE0",
+  "0x0000000140B49770",
+  "0x0000000140B4A850",
+  "0x0000000140B4ABE0"
+ ],
+ "imports": {},
+ "source_sha256": "df503964594eea7d1086a2a8c31cae221d92950914d1ebe080395707ed703bfa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 03:46:47",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 5,
+ "history": []
+}
