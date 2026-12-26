@@ -269,7 +269,10 @@ void* c_str(void*);   // 0x000000014033DC20
 int sub_000000014066A710(void*);   // 0x000000014066A710
 Object_1431D5F30_1 sub_0000000141027E40(void*, void*);   // 0x0000000141027E40
 // iblis: differs it hands back a struct
-void* sub_000000014110FCC0(void*);   // 0x000000014110FCC0
+struct Ptr_14110FCC0
+{
+    void* operator->();   // 0x000000014110FCC0
+};
 void* sub_0000000141119B50(void*);   // 0x0000000141119B50
 void* sub_0000000141119BC0(void*);   // 0x0000000141119BC0
 int sub_00000001413A2C50(int, int);   // 0x00000001413A2C50
@@ -393,7 +396,7 @@ unsigned char sub_00000001431D5F30(Object_1431D5F30_7* pArg1, void* pArg2, void*
         else
         {
 #line 180 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\popcorn_standard_mesh_policy.cpp"
-            BC_ASSERT_SAY(sub_00000001431D9500(pLocal6) == (void*)1, (&c0 = *(char*)pLocal6, &c1 = *(Object_1431D7F80*)(&pLocal1)), "modelInstances.size() == 1", "\"Non-animated StandardMesh should not have more than one model instance!\"", void* pLocal1 = c_str(&(&c1)->p00->n98); void* pLocal2 = (&c1)->p00; void* pLocal4; void* pLocal3 = c_str(sub_0000000141119B50(sub_000000014110FCC0(sub_000000014316CA30(pLocal2, &pLocal4)))); void* pLocal5 = sub_00000001431D9500((&c0)); bool nLocal6 = sub_00000001431D71E0(&site, (void*)"Non-animated StandardMesh should not have more than one model instance!", &pLocal5, &pLocal3, &pLocal1); ((sub_000000014316CA30_Value*)(&pLocal4))->sub_000000014316CA30_Value::~sub_000000014316CA30_Value(); return nLocal6;);
+            BC_ASSERT_SAY(sub_00000001431D9500(pLocal6) == (void*)1, (&c0 = *(char*)pLocal6, &c1 = *(Object_1431D7F80*)(&pLocal1)), "modelInstances.size() == 1", "\"Non-animated StandardMesh should not have more than one model instance!\"", void* pLocal1 = c_str(&(&c1)->p00->n98); void* pLocal2 = (&c1)->p00; void* pLocal4; void* pLocal3 = c_str(sub_0000000141119B50(((Ptr_14110FCC0*)(sub_000000014316CA30(pLocal2, &pLocal4)))->operator->())); void* pLocal5 = sub_00000001431D9500((&c0)); bool nLocal6 = sub_00000001431D71E0(&site, (void*)"Non-animated StandardMesh should not have more than one model instance!", &pLocal5, &pLocal3, &pLocal1); ((sub_000000014316CA30_Value*)(&pLocal4))->sub_000000014316CA30_Value::~sub_000000014316CA30_Value(); return nLocal6;);
         }
         void* pLocal13 = pArg6->p10;
         sub_0000000142F002A0((Object_142F002A0*)pLocal13, (Object_142F002A0_3*)(&tLocal10_8.n00), 288, 256, 0);
@@ -408,7 +411,7 @@ unsigned char sub_00000001431D5F30(Object_1431D5F30_7* pArg1, void* pArg2, void*
         *(Object_1431D5F30_1*)(&pLocal14->nC0) = tLocal16;
         pLocal14->f100 = 1.0f;
         void* pLocal20;
-        void* pLocal19 = sub_00000001414CBF60((Object_1414CBF60*)sub_000000014110FCC0(sub_000000014316CA30(pLocal1, &pLocal20)));
+        void* pLocal19 = sub_00000001414CBF60((Object_1414CBF60*)((Ptr_14110FCC0*)(sub_000000014316CA30(pLocal1, &pLocal20)))->operator->());
         ((sub_000000014316CA30_Value*)(&pLocal20))->sub_000000014316CA30_Value::~sub_000000014316CA30_Value();
         unsigned long long nLocal21 = 0;
         for (; (void*)nLocal21 < sub_000000014154C350(pLocal19); ++nLocal21)
@@ -465,7 +468,7 @@ unsigned char sub_00000001431D5F30(Object_1431D5F30_7* pArg1, void* pArg2, void*
                 D2_ASSERT_TEXT(material, "material");
                 Object_1431D5F30_25* pLocal38 = (Object_1431D5F30_25*)&((Vector_1405C7E30*)sub_00000001430F5F30((Object_1430F5F30*)sub_0000000142B78350()))->EmplaceBack();
                 pLocal38->nC0 = sub_000000014315BC00((Object_14315BC00*)pLocal1) ? ((Object_1431D5F30_9*)sub_0000000143179130(&tLocal4, (void*)(long long)nLocal11))->p00->n10 : sub_000000014066A710((void*)"");
-                pLocal38->pC8 = c_str(sub_0000000141119B50(sub_000000014110FCC0(sub_0000000141119BC0(pLocal12))));
+                pLocal38->pC8 = c_str(sub_0000000141119B50(((Ptr_14110FCC0*)(sub_0000000141119BC0(pLocal12)))->operator->()));
                 pLocal38->pD0 = sub_00000001414CBFB0((Object_1414CBFB0*)mesh);
                 pLocal38->pD8 = sub_0000000142E812E0(pLocal12);
                 *(Object_1431D5F30_16*)(&pLocal38->n70) = *(Object_1431D5F30_16*)(&tLocal10_8.n00);
