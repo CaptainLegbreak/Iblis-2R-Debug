@@ -251,3 +251,17 @@ Add to this file when something new explains more than one function. One lesson,
 - **`or dword ptr [slot], 1` after a call, and `and eax, 1; test; je; and [slot], -2; call` later**: an object with a destructor made in one branch of an expression, `g(c ? T(a) : T(b))` or `c || f(T(a))`. Everything up to the destructors is one
   statement. A pointer put away twice (`mov [a], rax; ... mov rax, [a]; mov [b], rax`) says both arms are objects or references, not pointers.
 - The same `or` with `mov rax, [this]; mov rax, [rax]; movsxd rax, [rax+4]` near it is the constructor of a class with a virtual base (a stream); its last argument says whether it is the whole object. Not written by the translator yet (25 open).
+
+## Library functions: use the library's own source (2d-8osc, 2026-12-25)
+
+About 1 MB came out equal in one afternoon this way, `vpx_fdct32x32_sse2` (105 KB) and PCRE's `match` (141 KB) among it. Before working on a big function by hand, look whether it is a library's.
+
+- **What is in the program, to the commit:**
+  libvpx of 26 to 29 August 2016 (commit 3a3169be5), `rtcd` headers made with `--arch=x86`, `--target=x86_64-win64-vs14`; ICU 58.1 (C++17); Dear ImGui 1.77 (C++17);
+  PCRE 8.41 with JIT, UTF and UCP; zlib 1.2.11; libcurl 7.75.0; OpenEXR 2.x (`ImfDwaCompressorSimd.h`). By their paths and texts also Botan 2.10.0, protobuf 2.6.0, RapidJSON 1.1.0, jsoncpp and FreeType.
+- **Finding the version:** the line numbers in the asserts of matched functions, compared with each tag of the library, give the release; then count for each commit how many functions compile to the
+  program's bytes. One commit off can cost half of them.
+- **The unit** is the function with only what it refers to, cut from the preprocessed file, the compiler's own headers left as includes. `#line` before a function with asserts. An assert over several
+  lines has the last line's number; one whose text holds a macro has to be written out as `_wassert`, or its text comes out expanded.
+- **What the judge wants:** a function's head on one line; for `x[4][16]` or a function pointer a second declaration through a typedef, with the marker; one name per address, so the second overload of a name gets one of its own.
+- **Off by one in the line numbers from some point on:** Blizzard's copy has a line less there. `#line` in front of the first such assert.
