@@ -1,0 +1,54 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404139F0",
+ "target": "sub_00000001404139F0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404139F0",
+  "0x000000014041BD50",
+  "0x000000014041D4E0",
+  "0x000000014041DB00"
+ ],
+ "imports": {},
+ "source_sha256": "14d3d7e004ff2e48e7bf9f48c0e35d3b713ce49043cff785951f50c21055e2e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 14:12:11",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 6,
+ "history": [
+  {
+   "chat": "2d-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-26 03:53:26Z",
+   "released": "2026-12-26 04:23:19Z",
+   "reason": "the assert's lambda (82 bytes, ours 48) and three separate vectors where the source has one struct; not worked on by hand yet",
+   "compiles": 9,
+   "distance": 1034,
+   "last_problem": "<lambda_ea7d5d85236e73ebe6d2a6b7fd20e003>::operator(): ours is 48 bytes, the original is 82",
+   "best": true
+  },
+  {
+   "chat": "2d-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-26 06:19:14Z",
+   "released": "2026-12-26 06:46:13Z",
+   "reason": "The assert's lambda (82 bytes, ours 48) reads the two scales through references to a struct { float x, y; }, and there are three separate vectors where the source has one struct. Not worked on by hand.",
+   "compiles": 12,
+   "distance": 1034,
+   "last_problem": "<lambda_ea7d5d85236e73ebe6d2a6b7fd20e003>::operator(): ours is 48 bytes, the original is 82"
+  },
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 10:03:52Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "a lambda with more in it than the source has; the function around it is equal; ours is 48 bytes, the original is 82",
+   "compiles": 2,
+   "distance": 1034,
+   "last_problem": "<lambda_ea7d5d85236e73ebe6d2a6b7fd20e003>::operator(): ours is 48 bytes, the original is 82"
+  }
+ ]
+}
