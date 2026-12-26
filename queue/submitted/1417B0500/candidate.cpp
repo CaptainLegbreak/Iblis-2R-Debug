@@ -249,10 +249,11 @@ int sub_000000014066A710(void*);   // 0x000000014066A710
 void* sub_0000000140672CD0(void*, int);   // 0x0000000140672CD0
 void* Object_140675A40(void*, void*);   // 0x0000000140675A40
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs called as a plain function here
 void* sub_00000001406806C0(void*);   // 0x00000001406806C0
 int sub_0000000140680A10(Object_140680A10*);   // 0x0000000140680A10
-void* sub_0000000140689B60(void*);   // 0x0000000140689B60
-void* sub_000000014068AEE0(void*);   // 0x000000014068AEE0
+void* begin(void*);   // 0x0000000140689B60
+void* end(void*);   // 0x000000014068AEE0
 void** sub_00000001406E8540(D2Record141374A40Strc*);   // 0x00000001406E8540
 void* sub_00000001408A73E0(void*, Object_1408A73E0_2*, Object_1408A73E0_1*, Object_1408A73E0*);   // 0x00000001408A73E0
 void* sub_0000000140947140(void*, void*, void*);   // 0x0000000140947140
@@ -263,6 +264,7 @@ void* sub_000000014106F540(void*);   // 0x000000014106F540
 void sub_000000014106FAB0(Object_14106FAB0_1*, void*);   // 0x000000014106FAB0
 __m128 sub_0000000141123AD0(Object_141123AD0_1*, Object_141123AD0*);   // 0x0000000141123AD0
 void* Object_1411999E0(void*, void*, void*);   // 0x0000000141199A50
+// iblis: differs the source it comes from calls it so
 void* sub_000000014119C960(void*, void*);   // 0x000000014119C960
 void sub_0000000141238640(Registry_1407B78F0*, unsigned int);   // 0x0000000141238640
 void* sub_000000014128D520(void*, int);   // 0x000000014128D520
@@ -335,8 +337,8 @@ void* UnitDefinition::PlaceInstance(Object_1417B0500_1* pArg1, void* pArg2, void
     int nLocal19 = sub_000000014066A710((void*)"");
     Object_1417B0500_12* pLocal20 = 0;
     void* pLocal21 = sub_00000001406806C0(sub_000000014067B010(&tLocal4));
-    Object_1417B0500_11* pLocal22 = (Object_1417B0500_11*)sub_0000000140689B60(pLocal21);
-    void* pLocal23 = sub_000000014068AEE0(pLocal21);
+    Object_1417B0500_11* pLocal22 = (Object_1417B0500_11*)begin(pLocal21);
+    void* pLocal23 = end(pLocal21);
     for (; pLocal22 != pLocal23; pLocal22 = (Object_1417B0500_11*)(&pLocal22->n04))
     {
         int nLocal24 = pLocal22->n00;
@@ -378,8 +380,8 @@ void* UnitDefinition::PlaceInstance(Object_1417B0500_1* pArg1, void* pArg2, void
     tLocal32 = *(Object_1417B0500_19*)sub_00000001408A73E0(&tLocal31, (Object_1408A73E0_2*)pArg6, (Object_1408A73E0_1*)pArg7, (Object_1408A73E0*)(&tLocal26));
     sub_000000014106FAB0((Object_14106FAB0_1*)pLocal30, &tLocal32);
     void* pLocal33 = sub_00000001406806C0(sub_000000014067B010(&tLocal4));
-    Object_1417B0500_22* pLocal34 = (Object_1417B0500_22*)sub_0000000140689B60(pLocal33);
-    void* pLocal35 = sub_000000014068AEE0(pLocal33);
+    Object_1417B0500_22* pLocal34 = (Object_1417B0500_22*)begin(pLocal33);
+    void* pLocal35 = end(pLocal33);
     for (; pLocal34 != pLocal35; pLocal34 = (Object_1417B0500_22*)(&pLocal34->n04))
     {
         Object_1417B0500_23* pLocal36 = (Object_1417B0500_23*)pLocal34;
