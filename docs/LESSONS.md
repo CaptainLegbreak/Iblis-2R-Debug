@@ -673,3 +673,19 @@ without one, each case has its own. So when only the table differs, a string or 
 - lookup3.c (Bob Jenkins, public domain) is equal as published, as `// iblis: lang:c` (0x14364F680, 0x143650800).
 - The copy and the move constructor of one class can't be marked apart yet; where a unit needs both, give the result its own class name and say so (0x142B05B50).
 - `places.py` and equal ratios: when only equal ones are shuffled, one size is wrong somewhere else. In 0x1430D1210 a guarded struct of 20 bytes was 24, and one of 24 was 16.
+
+## The very last ones (2d-8osc, 2026-12-26, late morning)
+
+- **Everything in one call, C++17**: `n * f()` with `cvtsi2sd xmm1, [n]` after the call, arguments put away in slots of their own, the object's address first, and a struct copied three times: a member call with every argument
+  written in place, `p->Create(q, Size{ (int)(n * Pow(0.5f, i + 1)), ... }, ..., c_str(&t), 2, Format(k), Data{}, true, false)`. Structs in braces, flags declared `bool` (0x1430EFFC0). As separate statements no form of
+  the product gives it.
+- `lea rax, [t]; mov [slot], rax; mov rcx, [slot]` before a constructor among the arguments: a class with a copy constructor passed by value, made in the call (0x1430EFFC0).
+- **A second copy of a returned struct before a by-value call** (result -> local -> argument) appears in C++17 only when a later argument is a call too: `Add(p, Message("a", 1), GetSetting(), &t)` has it,
+  `Add(p, Message("a", 1), 0, &t)` doesn't (0x143F092C0, 37 calls). So nest the other argument's call as well.
+- **`mov [slot], rcx` straight after `add rcx, rax`**, the count going up only after the call: `f(&a[n++], ...)` in C++14. A local pointer goes through rax first (0x14339A0A0 and its two copies).
+- **A jump table with one entry for several `case` labels** (they normally get one each) belongs to a function that has a local object with a real destructor, anywhere in it. Make the class own the destructor call that stands
+  written out (0x140579000).
+- **Two list elements made by two constructors**: a second constructor can be written as a function that hands the object back (`Define Make(int, unsigned char)`), the call is the same (0x143036D60).
+- A class with its real constructor and no array stands with the plain locals. `Sampler tSampler;` with `Sampler();   // 0x...` and its true members (20 bytes) settled the last 100 slots of 0x143041B70.
+- A list of three numbers that stands among the plain locals: its element type has a constructor of its own (0x140BB52B0). Buffers after them: a struct with a pointer and an array (0x1419D6EA0).
+- Lists of shader defines: `std::initializer_list<Define> t = { Define(12, 0), Define(17, n) };` with the real `<initializer_list>`; its constructor is the two-pointer function the brief shows (0x143041B70, 0x143036D60).
