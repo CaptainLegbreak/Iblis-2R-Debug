@@ -1692,6 +1692,7 @@ class Writer:
             if r.op == 'c' and r.x == 'neg' and l.sz == 2 and x.startswith('*(unsigned short*)'): x = '*(short*)' + x[18:]; t = 'short'
             local = l.a[0].op == 'sl' and s.var(l.a[0].d)[0][0] == 'v' and s.obj.get(s.var(l.a[0].d)[0][1], ('v',))[0] == 'v'
             if local and l.sz in (4, 8) and s.passno == 3 and r.op not in ('c', 'fc') and t in ('float', 'double') and not fl and s.ty(r) not in ('float', 'double'): T = {8: 'void*', 4: 'int'}[l.sz]; return '*(%s*)&%s = %s;' % (T, s.par(x, 13 if x[0] == '*' else 15, 13), s.ex(r, T, 1))
+            if r.op == 'c' and l.sz in (4, 8) and s.passno == 3 and t in ('float', 'double') and not fl: T = {8: 'long long', 4: 'int'}[l.sz]; return '*(%s*)&%s = %s;' % (T, s.par(x, 13 if x[0] == '*' else 15, 13), s.ex(r, T, 1))   # a whole number in a union
             mixed = local and s.var(l.a[0].d)[0][1] in s.whole_
             if (fl or mixed and s.ty(r) in ('float', 'double')) and l.sz in (4, 8) and (not local or mixed) and s.passno == 3 and t not in ('float', 'double') and r.op in ('ld', 'i2f', 'f2f', 'fc', 'call', '+', '-', '*', '/'): T = {8: 'double', 4: 'float'}[l.sz]; return '*(%s*)&%s = %s;' % (T, s.par(x, 13 if x[0] == '*' else 15, 13), s.ex(r, T, 1))
             if l.sz in (4, 8) and not local and n.d != 'copy' and r.op not in ('c', 'fc') and s.passno == 3:

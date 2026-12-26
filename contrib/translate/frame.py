@@ -124,7 +124,7 @@ def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=(), al16=Tr
                     if 0 < s.o - e_ < 8 and m <= 8:
                         a_ = next((a for a in (1, 2, 4, 8) if (e_ + a - 1) // a * a == s.o), 8)
                         if a_ > align(m):
-                            if one and s.z and not s.addr: c += .3
+                            if one and s.z and not s.addr: c += .3 * (not (s.z == 2 and a_ == 4))
                             elif (a_ // 2 + 1) <= hi and (not s.big or s.o in guess) and not s.z == 8: m = a_ if a_ <= hi else a_ // 2 + 1
                             else: c += .3
                 if not short and s.o in guess and m > max(s.big, need): c += .3
