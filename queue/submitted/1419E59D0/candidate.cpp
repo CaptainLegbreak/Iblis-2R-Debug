@@ -1,9 +1,11 @@
-// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Buffer;
+struct Object_14039A230;
 struct Object_1419E4210;
 struct Object_1419E57E0;
+struct Result_140335510;
 struct Object_1419E59D0;
 struct Object_1419E59D0_1;
 struct Object_1419E59D0_2;
@@ -11,9 +13,16 @@ struct Object_1419E59D0_3;
 struct Object_1419E59D0_4;
 struct Object_1419E59D0_5;
 struct Object_1419E59D0_6;
+struct Result_140335510
+{
+    ~Result_140335510();   // 0x0000000140335510
+    // iblis: differs a destructor
+    void* _unk0x00;
+    char _unk0x08[32];
+};
 struct Object_1419E59D0
 {
-    long long _unk0x00[5];
+    void* _unk0x00[5];
 };
 struct Object_1419E59D0_1
 {
@@ -30,7 +39,8 @@ struct Object_1419E59D0_3
 };
 struct Object_1419E59D0_4
 {
-    long long _unk0x00[5];
+    void* _unk0x00[3];
+    char _a[16];
 };
 struct Object_1419E59D0_5
 {
@@ -48,15 +58,11 @@ struct Object_1419E59D0_6
     long long _unk0x00[5];
 };
 
-struct Temp_140335510
+struct Class_14039A230
 {
-    ~Temp_140335510();   // 0x0000000140335510
-    alignas(8) char aData[40];
-};
-struct Maker_14039A230
-{
-    Temp_140335510 substr(void*, void*);   // 0x000000014039A230
-    // iblis: differs a constructor
+    Result_140335510 substr(unsigned long long, void*);   // 0x000000014039A230
+    // iblis: differs it hands back a struct
+    void* _unk0x00[1];
 };
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* InlineString16(void*);   // 0x0000000140339830
@@ -68,7 +74,7 @@ void* sub_00000001403B8000(void*);   // 0x00000001403B8000
 void sub_00000001403B8B90(void*, ...);   // 0x00000001403B8B90
 void* Erase(void*, void*);   // 0x00000001403BFE60
 bool sub_000000014066A300(void*, void*);   // 0x000000014066A300
-void* sub_0000000140691970(void*, void*);   // 0x0000000140691970
+void* At(void*, void*);   // 0x0000000140691970
 void* sub_00000001419E4210(Object_1419E4210*, void*);   // 0x00000001419E4210
 void* sub_00000001419E4A20();   // 0x00000001419E4A20
 void* sub_00000001419E57E0(void*, Object_1419E57E0*);   // 0x00000001419E57E0
@@ -90,7 +96,7 @@ void sub_00000001419E59D0(void* pArg1)
         {
             continue;
         }
-        if (((Object_1419E59D0_1*)sub_0000000140691970(pLocal4, 0))->n00 == 45)
+        if (((Object_1419E59D0_1*)At(pLocal4, 0))->n00 == 45)
         {
             if (sub_00000001419E8EB0(c_str(pLocal4), (void*)"-vv"))
             {
@@ -119,37 +125,31 @@ void sub_00000001419E59D0(void* pArg1)
     for (; pLocal6 != pLocal7; pLocal6 = (Object_1419E59D0_2*)(&pLocal6->n08))
     {
         Object_1419E59D0_3* pLocal8 = (Object_1419E59D0_3*)pLocal6;
-        if (!sub_00000001403975D0(&tLocal1) && sub_000000014066A300((void*)&(const Temp_140335510&)((Maker_14039A230*)pLocal8->p00)->substr(0, sub_000000014033EFC0(&tLocal1)), &tLocal1))
+        if (!sub_00000001403975D0(&tLocal1) && sub_000000014066A300((void*)&(const Result_140335510&)((Class_14039A230*)pLocal8->p00)->substr(0, sub_000000014033EFC0(&tLocal1)), &tLocal1))
         {
             continue;
         }
         if (nLocal2 > 0)
         {
-            void* pLocal9 = pLocal8->p00;
-            Object_1419E59D0_4 tLocal11;
-            void* pLocal10 = c_str(sub_00000001419E4210((Object_1419E4210*)pLocal9, &tLocal11));
-            void* pLocal12 = c_str(&pLocal8->p00->n00);
-            sub_00000001403B8B90((void*)"  %s : %s", pLocal12, pLocal10);
-            FreeBuffer(*(Buffer*)(&tLocal11));
+            void* pLocal13 = pLocal8->p00;
+            Object_1419E59D0_4 tLocal15;
+            void* pLocal14 = c_str(sub_00000001419E4210((Object_1419E4210*)pLocal13, &tLocal15));
+            void* pLocal16 = c_str(&pLocal8->p00->n00);
+            sub_00000001403B8B90((void*)"  %s : %s", pLocal16, pLocal14);
+            FreeBuffer(*(Buffer*)(&tLocal15));
             sub_00000001403B8B90((void*)"    Current Value: %s", c_str(&pLocal8->p00->n88));
             sub_00000001403B8B90((void*)"    Default Value: %s", c_str(&pLocal8->p00->n28));
-            if (nLocal2 > 1)
+            Object_1419E59D0_6 tLocal17;
+            if (nLocal2 > 1 && (sub_00000001403B8B90((void*)"    Modification count: %d", pLocal8->p00->n7C), sub_00000001403B8B90((void*)"    Flags: %s", c_str(sub_00000001419E57E0(&tLocal17, (Object_1419E57E0*)pLocal8->p00))), FreeBuffer(*(Buffer*)(&tLocal17)), pLocal8->p00->f80 != pLocal8->p00->f84))
             {
-                sub_00000001403B8B90((void*)"    Modification count: %d", pLocal8->p00->n7C);
-                Object_1419E59D0_6 tLocal13;
-                sub_00000001403B8B90((void*)"    Flags: %s", c_str(sub_00000001419E57E0(&tLocal13, (Object_1419E57E0*)pLocal8->p00)));
-                FreeBuffer(*(Buffer*)(&tLocal13));
-                if (pLocal8->p00->f80 != pLocal8->p00->f84)
-                {
-                    sub_00000001403B8B90((void*)"    Range: [%f, %f]", (double)pLocal8->p00->f80, (double)pLocal8->p00->f84);
-                }
+                sub_00000001403B8B90((void*)"    Range: [%f, %f]", (double)pLocal8->p00->f80, (double)pLocal8->p00->f84);
             }
         }
         else
         {
-            void* pLocal14 = c_str(&pLocal8->p00->n88);
-            void* pLocal15 = c_str(&pLocal8->p00->n00);
-            sub_00000001403B8B90((void*)"    %s : %s", pLocal15, pLocal14);
+            void* pLocal18 = c_str(&pLocal8->p00->n88);
+            void* pLocal19 = c_str(&pLocal8->p00->n00);
+            sub_00000001403B8B90((void*)"    %s : %s", pLocal19, pLocal18);
         }
     }
     FreeBuffer(*(Buffer*)(&tLocal1));

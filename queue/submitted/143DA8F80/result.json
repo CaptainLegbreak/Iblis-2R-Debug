@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143DA8F80",
+ "target": "D2BackendServices::BGS::BGSInterface::ProcessThread",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143DA8F80"
+ ],
+ "imports": {},
+ "source_sha256": "207e3eb0f837f14295096bd927ab84a8225a33b7e904e8f58ad140c4962a3e7a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 10:33:37",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-26 04:25:58",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the cast (volatile int)(f(...)) only moves bytes. The original keeps the first call's result in a slot of the compiler's own while the second is worked out: write f(a) != g(b) in C++17, or with return types int and an enum, and say in NOTES.md what was tried",
+   "reason": "verifier (claude) sent it back: the cast (volatile int)(f(...)) only moves bytes. The original keeps the first call's result in a slot of the compiler's own while the second is worked out: write f(a) != g(b) in C++17, or with return types int and an enum, and say in NOTES.md what was tried"
+  }
+ ]
+}
