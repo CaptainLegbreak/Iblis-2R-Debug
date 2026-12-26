@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143859160",
+ "target": "StdIFStream",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143859160"
+ ],
+ "imports": {},
+ "source_sha256": "7daaef7ff8d8f42a102316320ce73bc34a39c1600d7b17b7d6e17a6b3833f0db",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 23:14:22",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
