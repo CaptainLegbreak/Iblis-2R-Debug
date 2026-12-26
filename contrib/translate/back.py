@@ -208,6 +208,7 @@ class Writer:
         s.obj = {}; pad = int(s.opt.get('pad', 0)); L = []; end = top - pad; s.guarded = None
         if s.opt.get('frame', 1):
             S = [frame.Slot(o, max([z for z, _ in rd.all.get(o, ())] + [0]), max(len(rd.all.get(o, ())), 1), any(h == 'lea' for _, h in rd.all.get(o, ())), max(rd.big.get(o, 0), big.get(o, 0)), rd.step.get(o, 0)) for o in sorted(set(rd.all) | set(loc)) if o < min(pb, top)]
+            sw = getattr(rd, 'swsm', ()); S = [x._replace(z=4) if x.o in sw and 0 < x.z < 4 and not x.addr and min([y.o for y in S if y.o > x.o] + [top]) - x.o >= 4 else x for x in S]   # what a switch goes by takes four bytes, though only its byte is stored
             for o, (P, m, F, _) in s.tab.items():
                 I = [x for x in S if o <= x.o < o + P*m]; S = sorted([x for x in S if x not in I] + [frame.Slot(o, 0, sum(x.uses for x in I), True, P*m, 0)])
             for o, (n_, _) in s.txt.items():
@@ -610,6 +611,7 @@ class Writer:
             return (m, t, None) if t and tsize(t) == sz else ('*(%s*)&%s' % (T, m), T, None)
         e = s.G.get(rva)
         if e is None: e = s.G[rva] = Ev(sz); s.gtype(rva, e)
+        if sz == 16 and rva in getattr(s.rd, 'gvec', ()) and not e.fix and e.el in (None, 'char') and (e.el or not e.arr) and not e.diff: e.diff = e.el and 'v'; e.fix = '__m128'; e.arr = 0; e.el = None
         e.sizes[sz] += 1
         if e.fix and tsize(e.fix) == sz: return s.gname(rva), e.fix, e
         if e.fix: return '*(%s*)&%s' % ('float' if fl and sz == 4 else 'double' if fl else INT[sz], s.gname(rva)), 'float' if fl and sz == 4 else 'double' if fl else INT[sz], None
@@ -662,7 +664,7 @@ class Writer:
             if w.op == 'empty': ps[q] = 'Empty' if len(s.boxof) == 0 else 'Empty_%X' % (f + s.B); s.empties = True
         o = max((z for z in s.obj if z <= x.d), default=None); z = s.obj[o][1] if o == x.d else 8
         D = s.boxin.setdefault(c, {}); F = list(D); F = F[:F.index(f)] if f in F else F; k = 0 if ps and isp(ps[0]) and not ps[0].endswith('&&') else None
-        if k is not None and any(D[g] == ps for g in F): ps[k] = 'Type_%X*' % (f + s.B)   # two of its constructors take different types
+        if k is not None and (any(D[g] == ps for g in F) or ps[k] == 'void*' and any(g != f for g in D)): ps[k] = 'Type_%X*' % (f + s.B)   # two of its constructors take different types
         D[f] = ps; L = ['struct %s;' % t for q in s.boxin[c].values() for t in q if t.startswith('Empty_')]
         for q in s.boxin[c].values(): L += ['struct %s {};' % t for t in q if t.startswith('Empty_') and 'struct %s {};' % t not in L]
         L = [t for t in L if t.endswith('{};')] + ['struct %s' % c, '{'] + ['    %s(%s);   // 0x%016X' % (c, ', '.join(q), g + s.B) for g, q in s.boxin[c].items()] + ['    %s(const %s&);' % (c, c)] + s.pad(z) + ['};']
@@ -1961,7 +1963,7 @@ class Writer:
             if e.arr and e.el: T.append(ext + '%s %s[];   // 0x%016X' % (e.el, n, a + s.B)); continue
             if e.arr == 0 and '(*)' in (e.type() or ''): T.append(ext + '%s;   // 0x%016X' % (e.type().replace('(*)', '(*%s)' % n, 1), a + s.B)); continue
             T.append((ext + 'char %s[];   // 0x%016X' if e.arr else ext + (e.type() or 'int') + ' %s;   // 0x%016X') % (n, a + s.B))
-            if e.diff: T.append('// iblis: differs only its bytes are used here')
+            if e.diff: T.append('// iblis: differs ' + ('here it is one vector' if e.fix == '__m128' else 'only its bytes are used here'))
         T += ['struct Size%d { char a[%d]; };' % (z, z) for z in sorted(s.sized)] + ['struct Items_%s { %s a[1]; };' % (re.sub(r'\W', '_', z), z) for z in sorted(s.items_)]
         classes = {}
         for a, d in sorted(s.decl.items()):
@@ -1969,7 +1971,7 @@ class Writer:
             if a == s.rd.rva or d['name'] in s.msgs or d.get('skip') and (d.get('mem') or not d.get('used')): continue
             if s.info['lib'](a) == 'memchr' and 'cstring' in s.incl: continue
             if s.info['lib'](a): T.append('extern "C" %s %s(%s);' % (d['ret'], d['name'], ', '.join(d['par']))); continue
-            r = (None if d.get('differs') else d['ret']) or ({None: 'void', 0: 'void', 16: '__m128', 8: 'void*', 4: 'int', 2: 'unsigned short', 1: 'bool'}[d['got']] if not d['fl'] else 'float' if d['got'] == 4 else 'double'); n = d['name']; q = n.split('::'); l = '%s %s(%s);   // 0x%016X' % (r, q[-1], ', '.join((d['par'] or []) + (['...'] if d['var'] else [])), a + s.B)
+            r = (None if d.get('differs') else d['ret']) or ({None: 'void', 0: 'void', 16: '__m128', 8: 'void*', 4: 'int', 2: 'unsigned short', 1: 'bool'}[d['got']] if not d['fl'] else 'float' if d['got'] == 4 else 'double') + (' __vectorcall' if a in getattr(s.rd, 'vect', ()) else ''); n = d['name']; q = n.split('::'); l = '%s %s(%s);   // 0x%016X' % (r, q[-1], ', '.join((d['par'] or []) + (['...'] if d['var'] else [])), a + s.B)
             if len(q) == 2 and (q[0] in fw or q[0] in mine or re.search(r'\b%s ?\*' % q[0], body_)): classes.setdefault(q[0], []).append('    static ' + l + ('' if not (d.get('differs') or d.get('differs2')) else '\n    // iblis: differs ' + (d.get('differs') or d['differs2']))); continue   # a type of that name is used too
             if len(q) > 1: T += ['namespace %s { ' % ' { namespace '.join(q[:-1]), l, '}' * (len(q) - 1)]
             else: T.append(l)

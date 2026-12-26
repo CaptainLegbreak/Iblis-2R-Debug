@@ -587,6 +587,7 @@ class Reader:
                     volatile(I, k, i, x); y = const(0, x.sz)
                 else: x = N('&', x.sz, [x, y]); y = const(0, x.sz)
             elif y.op == 'c' and y.sz != x.sz: y = const(sval(y), x.sz)
+            if m == 'cmp' and o[0].type == X.X86_OP_MEM and o[1].type == X.X86_OP_IMM and o[0].size < 4 and i.reg_name(o[0].mem.base) == 'rsp' and not o[0].mem.index and o[0].mem.disp < s.fr: s.__dict__.setdefault('swsm', set()).add(o[0].mem.disp)
             if m == 'cmp' and o[0].type == X.X86_OP_MEM and o[1].type == X.X86_OP_REG: x.f = True   # the left side stays in memory: written in this order
             s.cmp = (x, y, False); return k + 1
         if m in ('comiss', 'comisd', 'ucomiss', 'ucomisd'):
@@ -658,7 +659,8 @@ class Reader:
         if m in ('movups', 'movaps', 'movapd', 'movupd') and X.X86_OP_MEM in (o[0].type, o[1].type):
             if o[1].type == X.X86_OP_MEM:
                 if i.reg_name(o[0].reg) == 'xmm1' and getattr(s, 'fstore', (0, 0))[0] == i.address: s.spill.add(i.address)   # the first float of a sum put away for the second call
-                n = s.load(i, o[1], 16); 
+                n = s.load(i, o[1], 16)
+                if m == 'movaps' and n.op == 'ld' and n.a[0].op == 'g': s.__dict__.setdefault('gvec', set()).add(n.a[0].d)   # a constant __m128, not the bytes of a struct
                 return put(n)
             n = s.val(i, o[1])
             if n.op == 'call' and n.x == 'f': n.x = n.sz = 16
@@ -780,5 +782,6 @@ class Reader:
                 q = 4
                 while 8*q in s.out: a.append(s.out[8*q]); q += 1
         if s.pend is not None and not s.pend.u: s.flush(s.at if s.at else i.address)
+        if f.op == 'fn' and any(z.sz == 16 and z.op in ('ld', 'call') for z in a): s.__dict__.setdefault('vect', set()).add(f.d)   # in xmm0 to xmm3 themselves: __vectorcall
         n = N('call', 8, [f] + a, vararg); s.pendend = end; s.pend = n; s.R = {'rax': n}; s.F = {'xmm0': n}; s.out = {}; s.argcall = {}; s.fresh['rax'] = s.fresh['xmm0'] = len(s.items); s.cmp = None; return k + 1
     argcall = {}
