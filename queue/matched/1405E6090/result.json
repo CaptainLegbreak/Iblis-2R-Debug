@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405E6090",
+ "target": "TargetingController::UnitTestSelect",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405E6090",
+  "0x00000001405EE770"
+ ],
+ "imports": {},
+ "source_sha256": "ec72a0b24a632d451ef554110c3e900f4f1ff0604e5737d5edadb6cee81d5a5e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 02:44:52",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 10:48:51"
+}

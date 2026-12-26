@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140483840",
+ "target": "sub_0000000140483840",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140483840"
+ ],
+ "imports": {},
+ "source_sha256": "bd9bb797077cd7ed037864f3205901eb9beddd1b57dd43b19370ae73fc2e6da1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 10:48:16",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 7,
+ "history": [
+  {
+   "chat": "2d-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-26 05:29:14Z",
+   "released": "2026-12-26 06:01:37Z",
+   "reason": "36 bytes, all frame offsets and an array index written at 4*i in the original (imul rax, rax, 4 before the store): the hash's locals are arrays of 4 bytes at rsp+0x30 and +0x34, not one at 0x68.",
+   "compiles": 8,
+   "distance": 36,
+   "last_problem": "sub_0000000140483840: 36 byte(s) differ, first at +0x39: ours 38 48 8d 0d 00 00 00 00 / original 48 48 8d 0d b7 88 8a 09",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 10:48:51"
+}

@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142B70F90",
+ "target": "sub_0000000142B70F90",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142B70F90"
+ ],
+ "imports": {},
+ "source_sha256": "adb1023829bdd14247e113164083f2b6db95b0d2fd53b369c3bdcbee8ea99c69",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 10:33:27",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-26 00:19:59Z",
+   "released": "2026-12-26 01:07:41Z",
+   "reason": "first diff +0x48: ours 00 48 8b 4c 24 60 48 8b vs original 40 08 48 63 00 48 6b c0; required index load p08 before p00 base order never emitted (tried member address, pointer-add, p08[0], and &at70[...] + 1; 18 bytes differ)",
+   "compiles": 6,
+   "distance": 18,
+   "last_problem": "sub_0000000142B70F90: 18 byte(s) differ, first at +0x48: ours 00 48 8b 4c 24 60 48 8b / original 40 08 48 63 00 48 6b c0",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 10:48:51"
+}
