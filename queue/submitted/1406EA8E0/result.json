@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406EA8E0",
+ "target": "bcGetZ",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406EA8E0"
+ ],
+ "imports": {},
+ "source_sha256": "0f0e1bc9cb27ef94190f41e54c9a43c367ab653671e33dffe520b095ea7deb0e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 18:54:20",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
