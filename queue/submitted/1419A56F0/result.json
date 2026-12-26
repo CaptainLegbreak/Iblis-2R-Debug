@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001419A56F0",
+ "target": "sub_00000001419A56F0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001419A56F0"
+ ],
+ "imports": {},
+ "source_sha256": "75f6b939cea5b60eb14cae7cd1ce8829645d44a8ec035b3545c335dfcf6172db",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 17:05:12",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 6,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 23:05:53Z",
+   "released": "2026-12-26 00:06:57Z",
+   "reason": "after 6 tries, 159-byte function matches except two stack-displacement bytes: at +0x47 ours 0x28 vs original 0x2c (lea rax,[rsp+...] before __stosb), and at +0x5f ours 0x2c vs original 0x28 (store of 3); with three scalar locals, swapping declaration order of the two temporaries should fix it",
+   "compiles": 6,
+   "distance": 2,
+   "last_problem": "sub_00000001419A56F0: 2 byte(s) differ, first at +0x47: ours 28 48 8b f8 33 c0 b9 04 / original 2c 48 8b f8 33 c0 b9 04",
+   "best": true
+  }
+ ]
+}
