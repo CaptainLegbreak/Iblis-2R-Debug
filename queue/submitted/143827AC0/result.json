@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143827AC0",
+ "target": "crashy::RtlVirtualUnwind",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143827AC0",
+  "0x0000000145B4E9F0"
+ ],
+ "imports": {},
+ "source_sha256": "d1ffa921063620c93f3bf05bc22f0a0172165c17da0f41c120a4fa30a7923153",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 05:47:35",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
