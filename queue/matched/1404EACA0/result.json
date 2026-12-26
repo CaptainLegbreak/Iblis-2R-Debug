@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404EACA0",
+ "target": "DrawUpdatePingometer",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404EACA0"
+ ],
+ "imports": {},
+ "source_sha256": "dede716ba39b1db7d566019a5429168091dd709794b08b01dd68b821a025f8ba",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 02:21:24",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 02:30:01"
+}

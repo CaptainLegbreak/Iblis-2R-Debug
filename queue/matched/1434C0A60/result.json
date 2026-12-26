@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001434C0A60",
+ "target": "ThaiBreakEngine::divideUpDictionaryRange",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x000000014033B950",
+  "0x000000014033B9D0",
+  "0x00000001434C0A60",
+  "0x00000001434C6940",
+  "0x00000001434C6A30",
+  "0x00000001434C6D00",
+  "0x00000001434C6E90",
+  "0x00000001434C6EB0",
+  "0x00000001434C6ED0"
+ ],
+ "imports": {},
+ "source_sha256": "643d5f92a94af931db8f371102cd306f7c8582f89277303ec6b1fd637df0124f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 18:08:08",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 02:30:01"
+}

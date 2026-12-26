@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B69200",
+ "target": "DRLGOUTPLACE_InitLevelLinks",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B69200",
+  "0x0000000140B6E790",
+  "0x0000000140B6E850",
+  "0x0000000140B6E910",
+  "0x0000000140B6EA50"
+ ],
+ "imports": {},
+ "source_sha256": "b8bb84356d2f1972519020293bb466429729cb541837616c6e62767a8ede99e5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 02:31:45",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 02:32:29"
+}

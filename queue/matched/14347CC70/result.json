@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014347CC70",
+ "target": "UnicodeSet_initInclusion",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x0000000143403270",
+  "0x000000014347CC40",
+  "0x000000014347CC70",
+  "0x000000014347FEA0",
+  "0x000000014347FFB0",
+  "0x000000014347FFE0",
+  "0x0000000143480020",
+  "0x0000000143481650"
+ ],
+ "imports": {},
+ "source_sha256": "40b561866631a579acc4b9245eb738717ec0c61baa7cd1bfd1629ca9e0fb6ff7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 18:08:18",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 02:30:01"
+}

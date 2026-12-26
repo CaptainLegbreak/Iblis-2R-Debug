@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143F78EC0",
+ "target": "sub_0000000143F78EC0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143F78EC0"
+ ],
+ "imports": {},
+ "source_sha256": "4df031636704dcb146b6ce3bf8f88967b5f7ba18bfc99cca272cfd6bd14dd89c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 02:33:07",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-26 02:32:15",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the cast (volatile int)(nLocal6 - 1) in the last call only moves bytes: the owner allows volatile where the original loads a variable a second time, and here it stands on a worked-out value. Give the value a variable or a type of its own (a 4-byte struct or a parameter passed by value), or write the",
+   "reason": "verifier (claude) sent it back: the cast (volatile int)(nLocal6 - 1) in the last call only moves bytes: the owner allows volatile where the original loads a variable a second time, and here it stands on a worked-out value. Give the value a variable or a type of its own (a 4-byte struct or a parameter passed by value), or write the calls nested in C++17, and say in NOTES.md what was tried"
+  }
+ ]
+}

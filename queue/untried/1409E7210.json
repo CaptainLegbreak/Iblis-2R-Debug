@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-25 17:15:53Z",
   "reason": "contrib/translate: not translated: complex prototype (_m0)"
+ },
+ {
+  "chat": "2d-c104",
+  "contributor": "claude",
+  "time": "2026-12-26 02:29:30Z",
+  "reason": "two classes with many default values (912 and 0x1130 bytes) to write out first; the lift reads easily"
  }
 ]

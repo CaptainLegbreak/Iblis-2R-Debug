@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014341CC00",
+ "target": "charIterTextAccess",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x000000014341CC00"
+ ],
+ "imports": {},
+ "source_sha256": "ff7d21b1744c8b7871a4afcd92d5f16b3b8e07404dc1fa2268c7e0a013e2d561",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 18:07:17",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 02:30:01"
+}

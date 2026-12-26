@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001410AAED0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-26 02:39:23Z",
+ "batch": "2d-cx7a-20261225183923",
+ "size": 1211,
+ "name": "LevelTranslationLayer::UpdateTerrainTiles",
+ "file": "Source/D2Prism/Translation/level_translation.cpp",
+ "via": "va"
+}

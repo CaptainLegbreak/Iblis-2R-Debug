@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140DB3170",
+ "target": "PLRTRADE_CreateCubeOutputs",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033B950",
+  "0x0000000140DB3170",
+  "0x0000000140DC3C80",
+  "0x0000000140DC3D10",
+  "0x0000000140DC3EB0",
+  "0x0000000140DC3F30",
+  "0x0000000140DC40E0",
+  "0x0000000140DC4510",
+  "0x0000000140DC47F0"
+ ],
+ "imports": {},
+ "source_sha256": "4c651ba0588e76b955c51b58ff7cf2df2464d8bc1a92a08260c0fe22568847c7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 02:01:42",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 02:30:01"
+}

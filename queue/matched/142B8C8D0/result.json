@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142B8C8D0",
+ "target": "Renderer::PrepareGraph",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142B8C8D0"
+ ],
+ "imports": {},
+ "source_sha256": "85a67c20854fbeaa2ced415b17356a9f9ea1ecdceee15a27406e707a0283e70c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 18:15:12",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 02:30:01"
+}
