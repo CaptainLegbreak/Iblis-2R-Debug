@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-8osc",
+  "contributor": "8osc",
+  "claimed": "2026-12-26 08:46:29Z",
+  "released": "2026-12-26 10:13:50Z",
+  "reason": "code equal; frame order: the rects at 128/138/160 and the vector at 148 must be unguarded types (NOTES.md)",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "data __real@7f7fffff would sit at 0x12f787dfd, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order"
+ }
+]

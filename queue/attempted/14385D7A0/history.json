@@ -19,5 +19,16 @@
   "compiles": 2,
   "distance": 24,
   "last_problem": "std::D::DU?$char_traits::?$basic_streambuf::gbump: 24 byte(s) differ, first at +0x26: ours 8b 44 24 08 48 8b 40 38 / original 63 44 24 10 48 8b 4c 24"
+ },
+ {
+  "chat": "2d-8osc",
+  "contributor": "8osc",
+  "claimed": "2026-12-26 08:46:29Z",
+  "released": "2026-12-26 10:13:50Z",
+  "reason": "bytes equal, INCONSISTENT only because build/registry.json calls 0x14088CC00 `while`; needs a fix in the registry, not in the source (NOTES.md)",
+  "compiles": 17,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "best": true
  }
 ]

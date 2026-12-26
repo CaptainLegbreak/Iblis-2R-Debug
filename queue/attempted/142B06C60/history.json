@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-8osc",
+  "contributor": "8osc",
+  "claimed": "2026-12-26 08:46:29Z",
+  "released": "2026-12-26 10:13:50Z",
+  "reason": "code equal; frame order: 8 places by the exact order rule, a size or a local is missing around 128 to 250 (NOTES.md has the objects)",
+  "compiles": 1,
+  "distance": 41,
+  "last_problem": "sub_0000000142B06C60: 41 byte(s) differ, first at +0x60: ours c8 01 00 00 e8 00 00 00 / original e0 01 00 00 e8 3d dc 60",
+  "best": true
+ }
+]
