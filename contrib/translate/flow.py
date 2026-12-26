@@ -162,7 +162,10 @@ class Flow:
                     if q == 0 or z.op != 'first' or z.a[0].op != 'ao' or z.a[0].a[0].op != 'sl' or z.a[0].a[0].d >= s.rd.pb: continue
                     b = z.a[0].a[0].d; p = c.a[q-1]; U = s.rd.all.get(b, [])
                     if q > 1 and p.op == 'ao' and p.a[0].op == 'sl' and 0 < b - p.a[0].d <= 0x4000:
-                        a = p.a[0].d; z.op = 'end'; z.a = [N('ao', 8, [N('sl', 8, d=a)])]; z.d = b - a; s.rd.big[a] = max(s.rd.big.get(a, 0), b - a)
+                        a = p.a[0].d; own = [o for o, u in s.rd.all.items() if a < o < b and (s.rd.step.get(o) or any(h == 'lea' for _, h in u))]
+                        if own: a = max(own)   # `memcpy(&nPort, abBuffer + 2, 2)`: a place in another one that stands between them
+                        z.op = 'end'; z.a = [N('ao', 8, [N('sl', 8, d=a)])]; z.d = b - a
+                        if not own: s.rd.big[a] = max(s.rd.big.get(a, 0), b - a)
                         if len(U) <= 1: s.rd.all.pop(b, None); s.rd.slots.pop(b, None); s.rd.lea.discard(b)
                         else: U.pop(next((k for k, u in enumerate(U) if u[1] == 'lea'), 0))
                     elif any(o < b and any(h == 'lea' for _, h in u) for o, u in s.rd.all.items()): s.rd.inner.add(b)

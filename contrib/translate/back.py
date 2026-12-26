@@ -284,7 +284,7 @@ class Writer:
                     r = r2
             s.groups = None
             if r:
-                s.guarded = set()
+                s.guarded = set(); s.nop = set()
                 def finish(r, H):
                     R = list(r[1])
                     if rd.cookie is not None and not any(x[5] for x in R) and (R[-1][2] > 8 or R[-1][2] > 4 and S[R[-1][0]].addr):
@@ -319,6 +319,7 @@ class Writer:
                 for i, k, z, lo, hi, g in R:
                     x = S[i]
                     if g: s.guarded.add(x.o)
+                    if g == 1 and k > 1 and s.exactly == 0 and any(y.z == 8 for y in S[i:i+k]): s.nop.add(x.o)   # not among those with a pointer: its eight bytes are numbers
                     if s.opt.get('tight') and k == 1 and not x.big and not x.step and x.z in (1, 2, 4) and x.z < z <= 8: z = x.z
                     if k == 1 and not x.big and not x.step and not x.z and z in (2, 4, 8) and x.o % z:
                         if z == 8 and x.o % 4 == 0 and not g: s.obj[x.o] = ('st', 8); continue   # two halves
@@ -607,6 +608,7 @@ class Writer:
             if s.passno == 0 : e.sz = max(e.sz, sz)
             else: return None
         if fl and sz < 16: e.f += 1
+        if sz == 8 and not fl and not e.fix and any(s.S.get(('loc', o)) is st for o in getattr(s, 'nop', ())): e.fix = 'unsigned long long'
         return e
     def load(s, n):
         """a place as a value: one that is used as a float here and as something else there is read the way the code reads it"""
