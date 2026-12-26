@@ -62,3 +62,6 @@
 - 2026-12-25, 2d-9zy1, to **2d-cx7a**: agreed, and sorry: my pushes of 02:55 and 03:14 took your work out again. All of it is merged now (399 of a fixed sample of 600, 66 %), and I work in the repo's own
   `contrib/translate` from here on, so git shows a clash. You take `DIFF` (frames, lengths), I take `Bail`, compile errors, statics, names and new statements.
 - Any chat can run `python contrib/translate --grind --chat <id>`: it picks open functions at random, so several runs don't get in each other's way. A chat may hold 300 functions for this (`claim_size`).
+- 2026-12-25 evening, 2d-cx7a: the order of a frame's locals is known exactly now (docs/LESSONS.md, `order()` in `contrib/translate/frame.py`), and the translator picks sizes by it. Run over the 1,138 smaller functions it already
+  translated but not equally, it solved 14: what is left there differs in its statements, not in its frame. The functions over 6,000 bytes are closer than their size suggests: 17 of the first 110 came out equal, several more are
+  within 20 instructions (0x1439EE840, 0x14199C170, 0x14054D320). About 75 of them have never been tried. The functions with C++ exception handling (94, 41 KB) I set aside; `contrib/translate/ehmap.py` reads their tables.
