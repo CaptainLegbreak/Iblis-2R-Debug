@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409B5A50",
+ "target": "sub_00000001409B5A50",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409B5A50"
+ ],
+ "imports": {},
+ "source_sha256": "db97551ff353158bae48093a29de5ffb518e7c8aa8ffedce2245a860a091be8d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 03:52:35",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-25 18:41:35Z",
+   "released": "2026-12-25 19:24:38Z",
+   "reason": "519 against 509: strcmp(rec.szFile[n], \"0\") works out n*0x3C before the call of operator[] and keeps it; the second use after it does not. char a[32][60] in both standards doesn't give that.",
+   "compiles": 1,
+   "distance": 1022,
+   "last_problem": "sub_00000001409B5A50: ours is 497 bytes, the original is 519",
+   "best": true
+  }
+ ]
+}

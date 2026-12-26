@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409C60B0",
+ "target": "sub_00000001409C60B0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409C2CB0",
+  "0x00000001409C4050",
+  "0x00000001409C60B0"
+ ],
+ "imports": {},
+ "source_sha256": "65714acc04802f98ea373e94298648612b722c39b59946e2dd58a3c7c41725fb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 03:52:31",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-25 18:41:35Z",
+   "released": "2026-12-25 19:24:38Z",
+   "reason": "173 against 174 bytes: 1409C2CB0(&tLocal, &pArg1->nB8, &pArg1->n00, pArg2) wants argument 2 worked out before argument 3 (rax is +0xB8, rcx the first member); tried references, base classes, casts.",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "sub_00000001409C60B0: ours is 174 bytes, the original is 173",
+   "best": true
+  }
+ ]
+}

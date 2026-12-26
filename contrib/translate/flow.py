@@ -232,7 +232,7 @@ class Flow:
         def rec(n, top):
             for q, c in enumerate(n.a):
                 rec(c, False)
-                if top or c.op != 'call' or c.a[0].op != 'fn' or c.sz != 8: continue
+                if c.op != 'call' or c.a[0].op != 'fn' or c.sz != 8 or top and s.opt.get('odd2') is None: continue
                 i = next((i for i in (1, 2) if len(c.a) > i and c.a[i].op == 'ao' and c.a[i].a[0].op == 'sl' and C[c.a[i].a[0].d] == 1), None)
                 if i is None: continue
                 v = c.a[i].a[0].d; z = next((o for o in O if o > v), v) - v

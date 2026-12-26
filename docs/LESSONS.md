@@ -281,3 +281,9 @@ About 1 MB came out equal in one afternoon this way, `vpx_fdct32x32_sse2` (105 K
 - **Off by one in the line numbers from some point on:** Blizzard's copy has a line less there. `#line` in front of the first such assert.
 - **A slot that is written and never read** is seldom a variable: it is a member of the struct below it, whose address goes to a call (Direct3D descriptions, event records). 0x1432F8BB0's 52 bytes are one `D3D11_SAMPLER_DESC`, not an
   array of numbers and a struct. `contrib/translate` tries this as `deadf` when the code is right and the layout is not.
+
+## Where large and small structs stand (measured, 2026-12-25)
+
+- A variable of 64 bytes or more stands on a multiple of 16, and so does whatever follows it. So an object that starts at `rsp+0x38` is smaller than 64 bytes, or it is a temporary made for a call: those stand on 8.
+- A struct of 8 bytes stands on 8, one of 4 bytes on 4, whatever is in it. Only an explicit alignment lowers that: `struct alignas(4) { int x, y; }` can stand at `rsp+0x2C`, `struct alignas(2) { short x, y; }` at `rsp+0x22`.
+- `f(..., { a, b })` with a `std::initializer_list`: the address behind the last element, `lea` of a slot nobody else uses, is no variable.

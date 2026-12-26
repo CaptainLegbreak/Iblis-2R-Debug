@@ -1,7 +1,8 @@
 """The locals of a frame, read back from their places.
 
 /Od puts the locals in this order (measured): while they take up to 64 bytes together, each rounded up to 8, by size, the smallest first, and among equal ones the most
-used first; from there on by uses per byte, the most first, and among equal ones the smallest first. 1, 2, 4 and 8 bytes are aligned to themselves, anything larger to 8. Locals nobody uses have no place,
+used first; from there on by uses per byte, the most first, and among equal ones the smallest first. 1, 2, 4 and 8 bytes are aligned to themselves, anything larger to 8,
+and an object of 64 bytes or more stands on a multiple of 16, as does what follows it. Locals nobody uses have no place,
 and the area as a whole is rounded up to 16 bytes. With a stack cookie there are three groups, one behind the other and each in this order: everything the
 cookie doesn't guard; guarded structs and arrays; arrays of char.
 solve() finds the objects that explain a frame best: which offsets are variables, which are members of one, and how large those are that only pass their address."""
@@ -10,6 +11,7 @@ Slot = collections.namedtuple('Slot', 'o z uses addr big step')   # offset, larg
 
 
 TIES = True
+BIG = 64   # an object this large, and what follows it, stands on a multiple of 16
 
 
 def align(n): return 8 if n > 4 else 4 if n > 2 else n
@@ -21,22 +23,22 @@ def low(o, most=8):
     return a
 
 
-def solve(slots, end, cookie, most=1200, alone=(), inner=()):
+def solve(slots, end, cookie, most=1200, alone=(), inner=(), free=(), guess=()):
     """(cost, [(first slot, slots, size, smallest and largest size possible, group)]), or None"""
     n = len(slots)
     if not n or n > most: return None
     best = None
     for dense in (False, True):
-        r = _solve(slots, end, cookie, dense, alone, inner)
+        r = _solve(slots, end, cookie, dense, alone, inner, free, guess)
         if r is None: continue
         cost, L = r
         if (sum(x[2] + 7 & ~7 for x in L) > 64) != dense: cost += 1.5
         if cookie and not any(x[5] for x in L): cost += .3
         if best is None or cost < best[0]: best = (cost, L, dense)
-    return best and (best[0], _sizes(best[1], slots, best[2]))
+    return best and (best[0], _sizes(best[1], slots, best[2], guess))
 
 
-def _solve(S, end, cookie, dense, alone=(), inner=()):
+def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=()):
     n = len(S); T = {}
     for j in range(1, n + 1):
         nx = S[j].o if j < n else end
@@ -50,15 +52,28 @@ def _solve(S, end, cookie, dense, alone=(), inner=()):
                 if one: need = room
                 else: continue
             pad = (8 if cookie else 16) if j == n else low(nx, 16 if S[j].z == 16 else 8); lo = max(need, room - pad + 1); hi = room
-            if s.big: lo = hi = max(s.big, need)
+            if j < n and nx % 16 == 0 and pad < 16 and (S[j].big or (S[j+1].o if j + 1 < n else end) - nx) >= BIG: lo = max(need, room - 15)   # room left for a large one to stand on 16
+            big_ = s.o not in free   # but a temporary made for a call only on 8
+            wide = big_ and room >= BIG and s.o % 16 == 0 and (nx % 16 == 0 or j == n)
+            if wide: lo = min(lo, max(need, room - 15))
+            elif big_ and hi >= BIG: hi = BIG - 1; lo = min(lo, hi)
+            short = 0
+            if s.big and s.o in guess:   # as large as another function's was, or larger
+                short = room - max(s.big, need) >= (16 if wide or j < n and nx % 16 == 0 and S[j].big and S[j].big % 16 == 0 else pad); lo = max(lo, s.big, need) if short else max(s.big, need); hi = max(lo, room if room < BIG or wide else BIG - 1)
+            elif s.big: lo = hi = max(s.big, need)
             elif one and not s.addr and not s.step and s.z: lo = hi = s.z
             elif one and s.z and lo <= s.z: lo = s.z
-            cost = 4 * (s.o in inner) + 3 * over + .8 * (not one and 0 < s.big < need)   # its address is worked out from that of the object it is in
-            if room - hi >= pad: cost += .6 if room - hi >= 16 or not cookie or nx % 16 else .2   # a hole: something the reader didn't see
-            if not one: cost += (.25 if s.addr or s.big else 1.6) + .02 * (j - i) + (.4 if not s.big and all(x.z == s.z and not x.addr for x in S[i:j]) and not s.addr else 0) + .12 * sum(x.addr and not x.z for x in S[i+1:j])
+            cost = .5 * short + 3 * (one and s.z > room) + 4 * (s.o in inner) + 3 * over + .8 * (not one and 0 < s.big < need)   # its address is worked out from that of the object it is in
+            if big_ and max(need, lo) >= BIG and not wide: cost += 6   # no place for an object this large
+            if room - hi >= 64: cost += 2
+            if room - hi >= (16 if wide else pad): cost += .6 if room - hi >= 16 or not cookie or nx % 16 else .2   # a hole: something the reader didn't see
+            if not one and s.z >= need: cost += .1   # read as a whole by itself: a small struct passed by value
+            elif not one: cost += (.25 if s.addr or s.big else 1.6) + .02 * (j - i) + (.4 if not s.big and all(x.z == s.z and not x.addr for x in S[i:j]) and not s.addr else 0) + .12 * sum(x.addr and not x.z for x in S[i+1:j])
             if one and s.z and s.addr and lo > s.z: cost += .5
+            if not one: cost += .3 * sum(x.z == 8 and x.o % 8 == 4 for x in S[i+1:j])   # two halves read as one: a struct of its own
             if s.big and need > s.big: cost += .5   # known to end before the others begin
-            if align(lo) > low(s.o): 
+            if not one and s.z >= need and need <= 8 and max(align(max(x.z, 1)) for x in S[i+1:j]) <= low(s.o): pass   # its members need no more
+            elif align(lo) > low(s.o): 
                 a = low(s.o)
                 if a >= 4: cost += 3
                 elif not one or a < align(max(s.z, 1)) or lo > a: cost += 6
@@ -81,6 +96,15 @@ def _solve(S, end, cookie, dense, alone=(), inner=()):
                     m = lo
                     if cookie and reset < 2 and hi > 4 and (s.addr or s.big or s.step) and not (reset == 1 and any(x.z for x in S[i:j])): reset += 1
                     else: c += 2
+                if pk is not None and pm is not None:   # the hole in front of it: only its own alignment makes one
+                    e_ = S[pm].o + pz
+                    if 0 < s.o - e_ < 8 and m <= 8:
+                        a_ = next((a for a in (1, 2, 4, 8) if (e_ + a - 1) // a * a == s.o), 8)
+                        if a_ > align(m):
+                            if one and s.z and not s.addr: c += .3
+                            elif (a_ // 2 + 1) <= hi and (not s.big or s.o in guess) and not s.z == 8: m = a_ if a_ <= hi else a_ // 2 + 1
+                            else: c += .3
+                if not short and s.o in guess and m > max(s.big, need): c += .3
                 k = u / m if dense else m
                 if w is None or c < w[0] - 1e-9 or abs(c - w[0]) < 1e-9 and (k > w[1] if dense else k < w[1]): w = (c, k, pm, reset, m, lo, hi)
             if w: T.setdefault(j, {})[i] = w
@@ -93,7 +117,7 @@ def _solve(S, end, cookie, dense, alone=(), inner=()):
     return cost, L[::-1]
 
 
-def _sizes(L, S, dense):
+def _sizes(L, S, dense, guess=()):
     """a size for each within what its neighbours allow: the likeliest"""
     out = []; nxt = None
     for q, (i, k, m, lo, hi, g) in reversed(list(enumerate(L))):
@@ -103,7 +127,7 @@ def _sizes(L, S, dense):
             if TIES and t > m and (dense and t > nxt[1] and abs(u / t - nxt[0]) < 1e-6 or not dense and u < nxt[2]): t -= 1
             if t >= m: top = min(top, t)
         s = S[i]
-        if s.big or lo == hi: z = m if lo != hi else lo
+        if s.big and s.o not in guess or lo == hi: z = m if lo != hi else lo
         elif k == 1 and s.z and m <= s.z <= top: z = s.z
         elif s.step: z = max(m, top // s.step * s.step)
         else:
