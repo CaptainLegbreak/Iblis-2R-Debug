@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145271BF0",
+ "target": "LocalProtocolV1Impl::Start",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145271BF0"
+ ],
+ "imports": {},
+ "source_sha256": "778a9ab0c858980a50f012d43628d32a3ced8a063dad22ce14658b9c67633d3b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 03:54:38",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 04:24:12"
+}

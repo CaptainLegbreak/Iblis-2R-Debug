@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142F74590",
+ "target": "SpotLightShadows::CopyDebugSurfaces",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142F74590"
+ ],
+ "imports": {},
+ "source_sha256": "5804eeaa4b402c4e4825b9c382c80590ab580a7bb754e30aba7a7b0298a615d8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:53:38",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 04:24:12"
+}
