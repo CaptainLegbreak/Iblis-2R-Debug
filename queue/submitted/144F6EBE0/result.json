@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144F6EBE0",
+ "target": "get_cpu_features",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144F6EBE0"
+ ],
+ "imports": {},
+ "source_sha256": "a5dc64695bedf830d0e3a06bf703a921a68d97a9dc7887c7af48059aae464e80",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 17:10:49",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
