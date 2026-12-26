@@ -681,7 +681,7 @@ class Reader:
     def fold(s, n, mem=False):
         x, y = n.a
         if n.op == '+' and n.sz == 8 and n.d is None and x.op in ('ld', 'call') and y.op in ('sx', '*', '<<') and n.x == 'rcx' and (y.op != 'sx'): n.d = 'first'
-        if n.op == '+' and n.sz == 8 and n.d is None and x.op == 'ld' and y.op in ('zx', 'sx', '*', '<<'): n.d = 'ptr'
+        if n.op == '+' and n.sz == 8 and n.d is None and x.op == 'ld' and y.op in ('zx', 'sx', '*', '<<'): n.d = 'arr0' if x.a[0].op != 'sl' and 0 < min((z.q for z in s.walk(x)), default=0) < min((z.q for z in s.walk(y) if z.op in ('ld', 'call', 'g')), default=0) else 'ptr'
         if n.op == '+' and n.sz == 8 and n.d is None and y.op == 'ld' and mem and x.op in ('zx', 'sx', '*', '<<'): return N('+', 8, [y, x], 'plus')
         if y.op == 'c' and x.op == 'c' and n.op in ('+', '-', '&', '|', '<<') and not (n.op == '<<' and x.d): return const({'+': x.d + y.d, '-': x.d - y.d, '&': x.d & y.d, '|': x.d | y.d, '<<': 0}[n.op], n.sz)
         return n

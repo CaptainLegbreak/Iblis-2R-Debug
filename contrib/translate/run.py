@@ -64,6 +64,8 @@ def proto(t):
     k = '0x%016X' % (t + BASE); e = RF.get(k); sg, va = P.signature(t); r = None
     if e:
         pt = (e.get('proto') or '').replace('[[noreturn]]', '').replace('[[noreturn]', '').strip() or None
+        m_ = re.match(r'[\w:]+\((.*?)\) ?: ?\w', e.get('text') or '') if pt and 'definition' in str(e.get('source')) else None
+        if m_ and '(' not in m_[1]: pt = '(%s)' % ','.join(re.sub(r'(?<=[\w*&]) ?\b[A-Za-z_]\w*$', '', z.strip()).strip() if ' ' in z.strip() else z.strip() for z in splitargs(m_[1]))   # a constructor: what follows the colon is no parameter
         if pt and '&*' in pt and e.get('text'):   # a reference to an array: its size is in the text
             w = splitargs(e['text'][e['text'].index('(') + 1:e['text'].rindex(')')]); q = splitargs(pt[pt.index('(') + 1:pt.rindex(')')])
             if len(w) == len(q):

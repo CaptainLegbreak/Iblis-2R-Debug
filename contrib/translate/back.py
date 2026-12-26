@@ -496,7 +496,7 @@ class Writer:
         if n.op in ('ao', 'lea', 'fn', 'first', 'base2', 'end', 'alloca'): return True
         if n.d == 'num': return False
         if s.huge(n): return False
-        if n.op == '+' and n.d in ('ptr', 'plus', 'first'): return True
+        if n.op == '+' and n.d in ('ptr', 'plus', 'first', 'arr0'): return True
         if n.op == 'ld': return n.sz == 8 and isp(s.lval(n)[1])
         if n.op == 'call': return isp(s.calltype(n))
         if n.op in ('+', '-') and n.sz == 8: return s.ptrish(n.a[0])
@@ -1032,6 +1032,7 @@ class Writer:
         """x (precedence p) of type f where t is wanted"""
         if t == 'void*!': return s.par('(void*)' + s.par(x, p, 14), 14, prec)
         if t is None or f == t: return s.par(x, p, prec)
+        if t == '__m128' and f in ('float', 'double', 'int', 'long long') and p >= 15: return s.par('*(__m128*)&' + x, 14, prec)   # the start of a vector, elsewhere read as one number
         if f == 'E8': return s.par('(%s)%s' % (t, s.par(x, p, 14)), 14, prec)
         if isp(t) and isp(f):
             if t in ('void*', 'const void*', 'void const*') and 'const' not in f: return s.par(x, p, prec)
@@ -1135,7 +1136,7 @@ class Writer:
             if a.op == 'g': return s.gaddr(a.d, want, prec)
             key, d = s.var(a.d); k = s.obj.get(key[1]) if key[0] == 'v' else None
             if key[0] == 'p' and key[1] in s.pst: s.ev(key, 8); return s.cast('(char*)&%s + %d' % (s.full(key), d) if d else '&' + s.full(key), 11 if d else 13, 'char*' if d else 'Param*', want or 'void*', prec)
-            if k and k[0] == 'arr': s.ev(key, 8); return s.cast(s.full(key) if not d else '&%s[%d]' % (s.full(key), d), 15 if not d else 13, 'void *', want, prec) if want != 'void*' else s.par(s.full(key), 15, prec)
+            if k and k[0] == 'arr': s.ev(key, 8); return s.cast(s.full(key) if not d else '%s + %d' % (s.full(key), d), 15 if not d else 11, 'void *', want, prec) if want != 'void*' else s.par(s.full(key) if not d else '%s + %d' % (s.full(key), d), 15 if not d else 11, prec)
             if k and k[0] == 'st':
                 s.ev(key, 8); st = s.struct(('loc', key[1])); st.size = k[1]
                 if d:
@@ -1305,6 +1306,9 @@ class Writer:
             if '((Bits%d_%d_%d*)&' % (8*n.sz, n.a[0].a[1].d, n.a[1].d.bit_length()) in q and not n.a[1].d & n.a[1].d + 1: return q
         q = s.bitread(n)
         if q: return s.par(q, 15, prec)
+        if n.op in ('+', '*', '&', '|', '^') and n.sz == 4 and len(n.a) == 2 and n.a[1].op == 'ld' and n.a[1].sz == 4 and n.a[0].op not in ('c', 'ld') and not n.a[0].f and s.opt.get('swap', 1):   # the address of what is added in the end was loaded first: it stands on the left
+            q = [min([z.q for z in walk(w) if z.op in ('ld', 'g', 'call')], default=0) for w in (n.a[1].a[0], n.a[0])]
+            if 0 < q[0] < q[1]: n.a.reverse()
         if n.op == '+' and n.d == 'plus' and n.a[1].op in ('*', '<<') and not s.ptrish(n.a[0]): n.a.reverse(); n.d = 'plusnum'   # the number in memory is added last
         q = s.signdiv(n)
         if q:
@@ -1338,7 +1342,7 @@ class Writer:
         """how far to shift: the low byte of whatever was worked out"""
         if y.op in ('tr', 'zx') and y.a[0].sz in (2, 4, 8): y = y.a[0]
         if y.op == 'ld' and y.x == 'sx': s.note(y, 's'); s.note(y, 's')
-        t = s.ty(y); return '(long long)' + s.ex(y, None, 14) if isp(t) else s.ex(y, None, 11)
+        t = s.ty(y); return '(long long)' + s.ex(y, None, 14) if isp(t) else '(char)' + s.ex(y, None, 14) if y.op == 'ld' and y.sz == 1 and y.x == 'sx' and 'unsigned' in str(t) else s.ex(y, None, 11)
     def reindexed(s):
         """the addresses that are indexed again: `p->a[i][j]`"""
         if not hasattr(s, 'indexed_'): s.indexed_ = {id(x.a[0]) for it in s.rd.items if it.n is not None for x in walk(it.n) if x.op == 'at' and len(x.a) == 2}
@@ -1405,7 +1409,12 @@ class Writer:
             return s.cast('&%s.a%02X[%s]' % (s.full(key), d, s.idx(i)), 13, st.arr[d] + '*', want or 'void*', prec)
         if b.op == 'at': raise Bail('address of a local element')
         if k == 1 and n.op == 'lea' and disp and n.a[0].op == 'at' and n.a[0].x == 'plus' and i.op in ('zx', 'sx', 'ld') and b.op == 'ld': return s.cast('(char*)((unsigned long long)%s + (unsigned long long)%s + %d)' % (s.ex(i, None, 14), s.ex(b, 'void*', 14), disp), 14, 'char*', want or 'void*', prec)   # a sum of whole numbers
-        if k == 1 and (n.d == 'ptr' or n.d == 'first' and i.op == 'c') and not disp: return s.cast('&((char*)%s)[%s]' % (s.ex(b, 'void*', 14), s.idx(i)), 13, 'char*', want or 'void*', prec)
+        if n.d == 'arr0' and not disp and s.opt.get('arr0', 1):   # an array that stands first in what the pointer leads to: the pointer is loaded first
+            w = s.struct(('arr0', s.key(b), k)); w.used = True
+            if k in (1, 2, 4, 8): el = {1: 'char', 2: 'short', 4: 'int', 8: 'void*'}[k]
+            else: st = s.struct(('el', s.key(b), k)); st.size = k; st.used = True; el = st.name
+            w.arr[0] = el; return s.cast('&((%s*)%s)->a00[%s]' % (w.name, s.ex(b, 'void*', 14), s.idx(i)), 13, el + '*', want or 'void*', prec)
+        if k == 1 and (n.d in ('ptr', 'arr0') or n.d == 'first' and i.op == 'c') and not disp: return s.cast('&((char*)%s)[%s]' % (s.ex(b, 'void*', 14), s.idx(i)), 13, 'char*', want or 'void*', prec)
         if k == 1 and (i.op == 'c' or n.op == 'lea' and disp > 0 and s.opt.get('elem', 1)) and disp and b.op in ('ld', 'call') and (s.struct(s.key(b)).name, disp) not in s.bad: st = s.struct(s.key(b)); st.used = True; st.arr.setdefault(disp, 'char'); return s.cast('&%sa%02X[%s]' % (s.base(b, st), disp, s.idx(i)), 13, st.arr[disp] + '*', want or 'void*', prec)
         if k == 1: t = '(char*)%s + %s' % (s.ex(b, 'void*', 14), s.idx(i) if not (i.op in ('sx', 'zx') and i.a[0].op not in ('ld', 'call', 'c')) else '(%s)' % s.idx(i)); t += ' + %d' % disp if disp else ''; return s.cast(t, 11, 'char*', want or 'void*', prec)
         k0 = s.key(b)
@@ -1424,7 +1433,7 @@ class Writer:
                 if e is None: e = st.m[0] = Ev(1); e.soft = True
                 return s.cast('&((%s*)%s)[%s].%s' % (st.name, s.ex(b, 'void*', 14), s.idx(i), s.mname(0, e)), 13, (e.type() or 'char') + '*', want or 'void*', prec)
             if not el: st = s.struct(('el', k0, k)); st.size = k; st.used = True; el = st.name
-            if n.d == 'ptr' or i.op == 'c' or i.op == 'sx' and i.a[0].d == 'keep' or n.op == 'lea' and s.opt.get('elem'): return s.cast('&((%s*)%s)[%s]' % (el, s.ex(b, 'void*', 14), s.idx(i)), 13, el + '*', want or 'void*', prec)
+            if n.d in ('ptr', 'arr0') or i.op == 'c' or i.op == 'sx' and i.a[0].d == 'keep' or n.op == 'lea' and s.opt.get('elem'): return s.cast('&((%s*)%s)[%s]' % (el, s.ex(b, 'void*', 14), s.idx(i)), 13, el + '*', want or 'void*', prec)
             return s.cast('(%s*)%s + %s' % (el, s.ex(b, 'void*', 14), s.idx(i) if i.op in ('sx', 'zx') and i.a[0].op in ('ld', 'call') else '(%s)' % s.idx(i)), 11, el + '*', want or 'void*', prec)
         st = s.struct(k0); st.used = True
         if (st.name, disp) in s.bad: return s.cast('(char*)%s + %d + %s * %d' % (s.ex(b, 'void*', 14), disp, s.ex(i, 'long long' if isp(s.ty(i)) else None, 12), k), 11, 'char*', want or 'void*', prec)
@@ -1687,6 +1696,19 @@ class Writer:
                 if y.op == 'call' and y.sz == 4 and (isp(s.ty(y)) or isp(s.calltype(y) or '')): return '%s %s= (int)(long long)%s;' % (x, r.op, s.ex(y, None, 14))
                 if y.op != 'c' and y.sz == 4 and tsize(s.ty(y)) == 8: return '%s %s= (int)%s%s;' % (x, r.op, '(long long)' if isp(s.ty(y)) else '', s.ex(y, None, 14))
                 return '%s %s= %s;' % (x, r.op, s.num(y, 'unsigned' if r.op in '&|^' else None) if y.op == 'c' else s.ex(y, t if isp(s.ty(y)) else None, 1))
+            if s.opt.get('compound', True) and r.op == '+' and len(r.a) == 2 and l.sz >= 4 and not isp(t) and r.a[0].op != 'c' and (r.a[1].op == 'ld' and repr(r.a[1]) == repr(l) or r.a[0].op == 'ld' and repr(r.a[0]) == repr(l) and l.a[0].op != 'sl' and r.a[1].op not in ('c', 'ld')):   # its address first, then what is added
+                if repr(r.a[1]) != repr(l): r.a.reverse()
+                q = [min([z.q for z in walk(w) if z.op in ('ld', 'g', '*', 'call')], default=0) for w in (r.a[1].a[0], r.a[0])]
+                if 0 < q[0] < q[1] and not isp(s.ty(r.a[0])): return '%s += %s;' % (x, s.ex(r.a[0], None, 1))
+            if s.opt.get('compound', True) and r.op == '+' and len(r.a) == 2 and l.sz == 4 and not isp(t) and r.a[1].op == 'c' and r.a[0].op == '+' and len(r.a[0].a) == 2:   # l += y + (l << 5) + 3
+                for A, Y in (r.a[0].a, r.a[0].a[::-1]):
+                    if A.op != '+' or len(A.a) != 2 or repr(A.a[1]) != repr(l) or A.a[0].op == 'c' or Y.op in ('c', 'ld'): continue
+                    q = [min([z.q for z in walk(w) if z.op in ('ld', 'g', '*', 'call')], default=0) for w in (Y, A)]
+                    if 0 < q[0] < q[1] and not isp(s.ty(Y)): return '%s += %s + %s + %s;' % (x, s.ex(Y, None, 11), s.ex(A.a[0], None, 12), s.num(r.a[1], None))
+            if s.opt.get('compound', True) and r.op == '+' and len(r.a) == 2 and l.sz == 4 and not isp(t) and r.a[1].op == 'c' and r.a[0].op == '+' and len(r.a[0].a) == 2 and repr(l) in (repr(r.a[0].a[1]), repr(r.a[0].a[0])) and l.a[0].op != 'sl' and not any(z.op == 'c' for z in r.a[0].a):
+                if repr(r.a[0].a[1]) != repr(l): r.a[0].a.reverse()
+                q = [min([z.q for z in walk(w) if z.op in ('ld', 'g', '*', 'call')], default=0) for w in (r.a[0].a[1].a[0], r.a[0].a[0])]
+                if 0 < q[0] < q[1] and not isp(s.ty(r.a[0].a[0])): return '%s += %s + %s;' % (x, s.ex(r.a[0].a[0], None, 11), s.num(r.a[1], None))
             if l.a[0].op == 'sl' and s.var(l.a[0].d)[0][0] == 'v' and s.obj.get(s.var(l.a[0].d)[0][1], ('v',))[0] == 'v' and e is not None and l.sz == e.sz: return ('init', s.var(l.a[0].d)[0], v)
             return '%s = %s;' % (x, v)
         raise Bail('statement ' + o)

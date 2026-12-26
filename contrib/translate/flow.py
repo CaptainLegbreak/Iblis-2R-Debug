@@ -264,7 +264,7 @@ class Flow:
         def rec(n, top):
             for q, c in enumerate(n.a):
                 rec(c, False)
-                if c.op != 'call' or c.a[0].op != 'fn' or c.sz != 8 or top and s.opt.get('odd2') is None: continue
+                if c.op != 'call' or c.a[0].op != 'fn' or c.sz != 8 or n.op == 'ilist' or top and s.opt.get('odd2') is None: continue
                 i = next((i for i in (1, 2) if len(c.a) > i and c.a[i].op == 'ao' and c.a[i].a[0].op == 'sl' and C[c.a[i].a[0].d] == 1), None)
                 if i is None: continue
                 v = c.a[i].a[0].d; z = next((o for o in O if o > v), v) - v
@@ -425,7 +425,7 @@ class Flow:
                 if len(h) == 1 and saved_(s, h[0][0], k - 1) and sum(1 for it in s.it if it.n is not None for w in walk(it.n) if w.op == 'sl' and w.d == v) == 2:
                     w = N('valcopy', 8, [N('valcast', 8, [x.n.a[1]], z)], z); w.u = True; h[0][0].a[h[0][1]] = w; y.a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.rd.alone.add(v); s.count(); k = max(0, k - 2); continue
             if len(hit) != 1: continue
-            if x.n.op == 'copy' and x.n.a[1].op in ('call', 'rcall') and x.n.a[1].sz == 8 and not (x.n.a[1].op == 'rcall' and x.n.a[1].d[2]) and s.opt.get('once', 1): continue   # by value it would be copied twice: a reference to the result
+            if x.n.op == 'copy' and x.n.a[1].op in ('call', 'rcall') and x.n.a[1].sz == 8 and not (x.n.a[1].op == 'rcall' and x.n.a[1].d[2]) and s.opt.get('once', 1) and (x.n.a[1].op == 'rcall' or (hit[0][0].a[0].d if hit[0][0].a[0].op == 'fn' else None, hit[0][1]) not in s.bv): continue   # by value it would be copied twice: a reference to the result
             p, i = hit[0]; q = min(w.q for w in walk(x.n))
             r = s.proto(p.a[0].d)[2] if z == 16 and s.proto and p.a[0].op == 'fn' else None   # the callee's verified prototype says it takes an __m128
             def early(w, m):   # w was put away in front of the copy: an argument, or what is called, of the same expression
@@ -772,7 +772,7 @@ class Flow:
             if [z[0] for z in L] != [o + i * st for i in range(len(L))] or st * len(L) != e - o or len({z[1].op for z in L}) != 1: continue
             obj = L[0][1].op == 'call'
             if obj:
-                while first > 0 and s.it[first].a not in tg and s.it[first-1].k == 'S' and s.it[first-1].n.op == '=' and slot_of(s.it[first-1].n.a[0]) in {at(w) for z in L for w in z[1].a[2:]}: first -= 1; T[slot_of(s.it[first].n.a[0])] = s.it[first].n.a[1]; TI[slot_of(s.it[first].n.a[0])] = first
+                while first > 0 and s.it[first].a not in tg and s.it[first-1].k == 'S' and s.it[first-1].n.op == '=' and slot_of(s.it[first-1].n.a[0]) in ({at(w) for z in L for w in z[1].a[2:]} | {slot_of(w) for w in L[0][1].a[2:] if w.op == 'ld'}) - {None}: first -= 1; T[slot_of(s.it[first].n.a[0])] = s.it[first].n.a[1]; TI[slot_of(s.it[first].n.a[0])] = first
                 for _, m in L:
                     O = [TI[u] for i, w in enumerate(m.a) if i > 1 for u in [slot_of(w) if w.op == 'ld' else at(w)] if u in TI and u in T]
                     if len(O) > 1 and O == sorted(O): m.v = '{'   # { a, b }: from left to right
