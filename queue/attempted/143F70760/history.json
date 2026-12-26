@@ -9,5 +9,15 @@
   "distance": 1,
   "last_problem": "data $LN29: 1 byte(s) differ, first at +0x9: ours 26 / original 28",
   "best": true
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-26 10:49:07Z",
+  "released": "2026-12-26 11:08:19Z",
+  "reason": "best 720/720 bytes, data $LN29 1 byte differs at +0x9 ours 26 vs original 28; missing jmp to next instruction at +0x20f after case 10; tried explicit goto label and removing default; 3 compiles this batch",
+  "compiles": 3,
+  "distance": 1,
+  "last_problem": "data $LN29: 1 byte(s) differ, first at +0x9: ours 26 / original 28"
  }
 ]
