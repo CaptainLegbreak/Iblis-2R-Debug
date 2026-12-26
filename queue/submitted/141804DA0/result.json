@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141804DA0",
+ "target": "dmLE",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141804DA0"
+ ],
+ "imports": {},
+ "source_sha256": "764edfd324c98b7b8fed04cae7e7db41ff1080c13e3ab7e53170ebe899364202",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 22:00:11",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
