@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143F70760",
+ "target": "sub_0000000143F70760",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143F70760"
+ ],
+ "imports": {},
+ "source_sha256": "86b116f8516d2820dc8d3c0b6c23a37f13f9b20c346dc447be402e4ef27e10bf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 12:35:03",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 11,
+ "history": [
+  {
+   "chat": "2d-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-26 05:29:14Z",
+   "released": "2026-12-26 06:01:37Z",
+   "reason": "One jmp to the next instruction too many after the last switch; default, goto and break variants tried.",
+   "compiles": 13,
+   "distance": 1,
+   "last_problem": "data $LN29: 1 byte(s) differ, first at +0x9: ours 26 / original 28",
+   "best": true
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-26 10:49:07Z",
+   "released": "2026-12-26 11:08:19Z",
+   "reason": "best 720/720 bytes, data $LN29 1 byte differs at +0x9 ours 26 vs original 28; missing jmp to next instruction at +0x20f after case 10; tried explicit goto label and removing default; 3 compiles this batch",
+   "compiles": 3,
+   "distance": 1,
+   "last_problem": "data $LN29: 1 byte(s) differ, first at +0x9: ours 26 / original 28"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 12:35:36"
+}

@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140602410",
+ "target": "sub_0000000140602410",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140602410"
+ ],
+ "imports": {},
+ "source_sha256": "32cbf35b6c198848872a083f5354b2dee67e8a9cfd0d09ad110fbc41654be26e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 12:24:07",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2d-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-26 07:08:28Z",
+   "released": "2026-12-26 09:05:59Z",
+   "reason": "not translated: no body that compiles",
+   "compiles": 10,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\140602410\\candidate.cpp(144): error C2440: '<function-style-cast>': cannot convert from 'initializer list' to 'TempA'"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 12:35:36"
+}
