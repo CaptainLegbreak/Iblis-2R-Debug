@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CD1E40",
+ "target": "Handle_CCMD_SWAPITEMSHAREDSTASH",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CD1E40",
+  "0x0000000140D18BE0"
+ ],
+ "imports": {},
+ "source_sha256": "3dce6e924082dedc002bb8ec72f0f5a63635a85b62d823dff2dd99dd37100fc7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 00:33:56",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

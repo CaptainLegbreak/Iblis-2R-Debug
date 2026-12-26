@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001442B9E10",
+ "target": "vp8_alloc_frame_buffers",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001442B9E10"
+ ],
+ "imports": {},
+ "source_sha256": "bf6572a51e5f0b64f4a05e586413853479294b144d943455a963f8eddf263044",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:26:49",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 00:31:27"
+}

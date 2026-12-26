@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CE0070",
+ "target": "Handle_CCMD_SWAPITEMBELT",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CE0070",
+  "0x0000000140D5ED70"
+ ],
+ "imports": {},
+ "source_sha256": "edab5d2c489aab519f026aafbb90d14a60d7297cb5bd21ff417daddb5147087e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 00:12:01",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 00:31:27"
+}

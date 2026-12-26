@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014084ECB0",
+ "target": "SKILLDESC_AppendScaledRange",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014084ECB0"
+ ],
+ "imports": {},
+ "source_sha256": "b8fdb574df71e9e1e472ae139634b978f4000934dfb7974e0df2bf90e495229a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 00:25:49",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 00:31:27"
+}

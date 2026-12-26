@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001442FF880",
+ "target": "vpx_vector_var_sse2",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001442FF880"
+ ],
+ "imports": {},
+ "source_sha256": "ba129a97f154567ba58f60a03be04349667e502a986eaa2d58c0161d179ab9a5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:22:14",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 00:31:27"
+}

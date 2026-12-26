@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001451B3C50",
+ "target": "Stream_1451B3C50::Stream_1451B3C50",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001451B3C50",
+  "0x00000001451B9320",
+  "0x00000001451B9364",
+  "0x00000001451B9420"
+ ],
+ "imports": {},
+ "source_sha256": "d10d6162926db85c479901b4cf6de72e257055d63214608b76bfdbe9b486c443",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 00:09:55",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 00:31:27"
+}

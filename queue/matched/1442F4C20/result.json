@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001442F4C20",
+ "target": "vp8_fast_quantize_b_ssse3",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001442F4BE0",
+  "0x00000001442F4C20"
+ ],
+ "imports": {},
+ "source_sha256": "9d9049b1ffe635dc65a8ef34b8696ea25682fb31eec48a0580d3294d459f489f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:22:09",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 00:31:27"
+}

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CDAF50",
+ "target": "Handle_CCMD_SWAPITEMINVGRID",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CDAF50",
+  "0x0000000140D6F120"
+ ],
+ "imports": {},
+ "source_sha256": "c22f0a1e4967c6f41b35a3aaf56d10ef86f18d6d7a4835d10799ef310b002422",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 00:21:09",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 00:31:27"
+}

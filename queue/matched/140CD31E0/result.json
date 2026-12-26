@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CD31E0",
+ "target": "Handle_CCMD_DROPITEMGROUND",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CD31E0",
+  "0x0000000140D1A380"
+ ],
+ "imports": {},
+ "source_sha256": "bc18f922a88cbc7ee5e0fe9373e70d69d43f454a8a29844468f097f14eff3d4e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 00:11:54",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 00:31:27"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143DA9720",
+ "target": "D2BackendServices::BGS::BGSInterface::TryAccountLogin",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143DA9720"
+ ],
+ "imports": {},
+ "source_sha256": "e855ef15b98c8f2e1ebe9c6c93d233529323bb4a921d92b0f240114ae3d66383",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 00:24:18",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 00:31:27"
+}
