@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141699A00",
+ "target": "GrowableImageWidget::Draw",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141699A00"
+ ],
+ "imports": {},
+ "source_sha256": "596a7c92ed020657c683b3f6033b7874b5e57042aca15f41d24532e0e55f229e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 19:52:25",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
