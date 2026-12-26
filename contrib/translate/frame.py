@@ -46,12 +46,13 @@ def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=()):
             s = S[i]; one = j == i + 1; room = nx - s.o
             need = max([x.o - s.o + (x.big or x.z or 1) for x in S[i:j]])
             if not one and not (s.addr or s.big or s.step or s.z): break
-            if not one and alone and any(x.o in alone for x in S[i:j]): break   # known to be an object of its own
+            if not one and alone and any(x.o in alone for x in S[i+1:j]): break   # known to be an object of its own
+            if not one and alone and s.o in alone and (not s.big or S[j-1].o + max(S[j-1].z, S[j-1].big, 1) > s.o + s.big): continue   # with what lies inside it
             over = one and s.big > room   # larger than its place: what follows belongs to it
             if need > room: 
                 if one: need = room
                 else: continue
-            pad = (8 if cookie else 16) if j == n else low(nx, 16 if S[j].z == 16 else 8); lo = max(need, room - pad + 1); hi = room
+            pad = (8 if cookie else 16) if j == n else low(nx, 16 if S[j].z == 16 or S[j].big >= 64 else 8); lo = max(need, room - pad + 1); hi = room
             if j < n and nx % 16 == 0 and pad < 16 and (S[j].big or (S[j+1].o if j + 1 < n else end) - nx) >= BIG: lo = max(need, room - 15)   # room left for a large one to stand on 16
             big_ = s.o not in free   # but a temporary made for a call only on 8
             wide = big_ and room >= BIG and s.o % 16 == 0 and (nx % 16 == 0 or j == n)
