@@ -149,6 +149,10 @@ Add to this file when something new explains more than one function. One lesson,
   guard, guarded structs, arrays, arrays of one- and two-byte elements. The order of the declarations never matters: a wrong order means a wrong size, a missing local or a missing use.
 - **A constructor given two structs made on the spot**: `Message t{ Name("a"), Name("b") };` makes them from left to right, `t(…, …)` and a plain call from right to left (0x1415F6630).
 - **An argument put away while another is chosen**: in `f(c ? a : b, x, g())` the result of `g()` and `x` each get a slot before the condition. A slot that is read only by that call is such an argument, not a variable (0x1405CF7D0).
+  This needs C++17: in C++14 the same call works out the choice first and keeps nothing (0x140A73160).
+- **`p->x = new (pool) T{}` with no test for null** is the placement `new` of `<new>` (0x140335550 in the program) in C++17; members with default values are cleared together before their constructor runs in a loop (0x1409FC160).
+- **D2Common's Drlg asserts**: `if ((expr) == 0) { 0x1409A7A00(); report; 0x1409AC000(); exit(-1); }`; the `== 0` is why a comparison stores 1 or 0 first (0x140B63600, 0x140B69200).
+- `x = a + b * c / 8` and `x = b * c / 8 + a` differ: the first works the product out in `ecx` when `a` is put away before it (0x140E71810, 0x140B662A0).
 - **`Made(6)` for a `const Made&`**: the 6 is stored in a slot and its address handed to the constructor inside the expression. What is stored between the 6 and its use belongs to the same expression.
 - **Which locals get a stack cookie**: any struct with an array member that isn't of pointers (`char a[2]` already), and any plain struct over 8 bytes without a pointer. A constructor, destructor or private
   member takes a struct without arrays out of it.
