@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142F5A520",
+ "target": "Object_142F5A520::Object_142F5A520",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142F5A520",
+  "0x0000000142F61000"
+ ],
+ "imports": {},
+ "source_sha256": "e12ccb6ad64f52ae346d646dc6810a7686a4c9cc985ae1684cc2a38a6aed45e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 09:19:37",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-j129",
+   "contributor": "claude",
+   "claimed": "2026-12-26 07:15:54Z",
+   "released": "2026-12-26 15:19:05Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
