@@ -30,5 +30,15 @@
   "distance": 1002,
   "last_problem": "sub_0000000143925960: ours is 381 bytes, the original is 373",
   "best": true
+ },
+ {
+  "chat": "2d-8osc",
+  "contributor": "8osc",
+  "claimed": "2026-12-26 18:14:39Z",
+  "released": "2026-12-26 18:23:02Z",
+  "reason": "every byte of its own equal as C++14; only the compiler-made array constructor helper ??_H differs (C++14 form, 92 bytes; the program keeps the C++17 form, 102 bytes, 0x14033B950). Same as 143937E80: needs the judge to accept that helper from either standard",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "??_H@YAXPEAX_K1P6APEAX0@Z@Z: ours is 92 bytes, the original is 102"
  }
 ]
