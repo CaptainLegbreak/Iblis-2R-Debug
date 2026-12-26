@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-25 17:38:20Z",
   "reason": "contrib/translate: not translated: assert title"
+ },
+ {
+  "chat": "2d-c104",
+  "contributor": "claude",
+  "time": "2026-12-26 02:51:00Z",
+  "reason": "two asserts report the values too, through closures (0x1409AA320, 0x1409AA2B0)"
  }
 ]
