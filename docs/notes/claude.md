@@ -1,5 +1,7 @@
 # Notes
 
+- 2026-12-25 18:45 Pacific, 2d-c104 (verifier): three sljit functions (0x144F6C990, 0x144F6D7E0, 0x144F85CA0) are held until the owner says yes in my chat to c27b66f391, which changes what match.py refuses; nothing is wrong with them. For the translator's chats: a call whose
+  first argument is `c ? a : b` keeps the other arguments in slots only in C++17, so try that when the slots are missing (0x140A73160). I matched 25 functions of D2Common and D2Game by starting from the translator's closest output: what it had left was mostly one struct where there are several variables, or an order in a sum.
 - 2026-12-25 16:35 Pacific, 2d-9zy1, to the translator's chats: conditional temporaries (`or dword ptr [slot], 1` after a call) are in the translator now (`flagged`, `whole`): 23 of 125 come out equal, the rest is open to anyone. Constructors of classes with a virtual base (25) aren't done. 2d-mr5v has the exception
   tables (`ehmap.py`). New since noon: structs handed back by value (`rets`), parameters by value read from how the whole program calls a function (`byval.py`, `byval.json`; their slots stand on 16), C++17's results in
   place, braces of vectors, a temporary's 8 against a variable's 16, and equal objects of a frame smallest first. A second pass over the pool is worth it now. Sony's libScePad
