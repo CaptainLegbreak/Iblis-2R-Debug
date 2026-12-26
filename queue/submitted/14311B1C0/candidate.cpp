@@ -33,7 +33,7 @@ struct ShaderPtr
     ~ShaderPtr();   // 0x0000000142B6E9B0
     ShaderPtr& operator=(const ShaderPtr&);   // 0x0000000142B6ECA0
     Shader* operator->() const;   // 0x0000000142B6F7F0
-    Shader* sub_0000000142B76010() const;   // 0x0000000142B76010
+    Shader* get() const;   // 0x0000000142B76010
     void* a[2];
 };
 struct ShaderManager
@@ -202,14 +202,14 @@ void LightBinPass::sub_000000014311B1C0(Graphics* pGraphics, Shaders* pShaders, 
     desc.p00 = sub_0000000142CC2F00(pShaders);
     desc.pCode = m_88->p40;
     desc.name = "Light Bin";
-    m_A8 = Renderer::GetInstance()->sub_0000000142B81430(desc, m_88.sub_0000000142B76010());
+    m_A8 = Renderer::GetInstance()->sub_0000000142B81430(desc, m_88.get());
 #line 50 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\light_bin_pass.cpp"
     D2_ASSERT_TEXT((m_A8.sub_0000000142B6F670() && sub_000000014101F7F0(pGraphics->pDevice->vf29(pShaders->m980, &m_C0)) && sub_000000014101F7F0(pGraphics->pDevice->vf29(pShaders->mA18, &m_C8)) && sub_000000014101F7F0(pGraphics->pDevice->vf29(pShaders->m980, &m_E0)) && sub_000000014101F7F0(pGraphics->pDevice->vf29(pShaders->mAB0, &m_D0)) && sub_000000014101F7F0(pGraphics->pDevice->vf29(pShaders->mAB0, &m_E8)) && sub_000000014101F7F0(pGraphics->pDevice->vf29(pShaders->m7B8, &m_F0)) && sub_000000014101F7F0(pGraphics->pDevice->vf29(pShaders->mAB0, &m_D8))) || false, "false");
     ComputeDesc descDepth;
     descDepth.p00 = sub_0000000142CC2F00(pShaders);
     descDepth.pCode = m_98->p40;
     descDepth.name = "Light Bin Depth Bounds";
-    m_B0 = Renderer::GetInstance()->sub_0000000142B81430(descDepth, m_98.sub_0000000142B76010());
+    m_B0 = Renderer::GetInstance()->sub_0000000142B81430(descDepth, m_98.get());
 #line 63 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\light_bin_pass.cpp"
     D2_ASSERT_TEXT(m_B0.sub_0000000142B6F670() || false, "false");
     unsigned int nTiles = nWidthTiles * nHeightTiles;

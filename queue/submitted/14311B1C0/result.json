@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014311B1C0",
+ "target": "LightBinPass::sub_000000014311B1C0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014311B1C0",
+  "0x000000014311D6F0",
+  "0x000000014311D730",
+  "0x000000014311D770",
+  "0x000000014311D7B0",
+  "0x000000014311D7F0",
+  "0x000000014311D830",
+  "0x000000014311D870",
+  "0x000000014311D8B0",
+  "0x000000014311D8F0",
+  "0x000000014311D930",
+  "0x000000014311D970",
+  "0x000000014311D9B0",
+  "0x000000014311D9F0",
+  "0x000000014311DA30",
+  "0x000000014311DA70",
+  "0x000000014311DAB0"
+ ],
+ "imports": {},
+ "source_sha256": "09fd755dacbf6ed8fda1f28511c5a8ca0f919730c7f3a947186e3659262314c0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 09:59:57",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "2026-12-26 15:32:49Z",
+   "released": "2026-12-26 15:33:18Z",
+   "reason": "transplanted from a verified function of the same shape; the final match or submit refused it, see the logged problem",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ]
+}
