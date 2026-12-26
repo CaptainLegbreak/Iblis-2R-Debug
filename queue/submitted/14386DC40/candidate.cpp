@@ -1,7 +1,6 @@
 // OpenEXR 2.2.1, IlmImf/ImfDwaCompressor.cpp, as published.
 #include <emmintrin.h>
 extern "C" void* memcpy(void*, const void*, unsigned __int64);
-#pragma function(memcpy)
 
 struct Source;
 namespace std
