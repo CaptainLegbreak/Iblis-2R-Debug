@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001451BA950",
+ "target": "sub_00000001451BA950",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001451BA950"
+ ],
+ "imports": {},
+ "source_sha256": "7b1e1287f7ee04a927ac44c61c15af6ad213d0a8cbeb08bb7cf750f21bc6d117",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 13:17:13",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 11:29:44Z",
+   "released": "2026-12-26 13:14:18Z",
+   "reason": "twin of 0x1451BBA70; 141 byte(s) differ",
+   "compiles": 3,
+   "distance": 141,
+   "last_problem": "sub_00000001451BA950: 141 byte(s) differ, first at +0x14: ours 18 0a 00 00 48 8b 05 00 / original 88 08 00 00 48 8b 05 a9",
+   "best": true
+  }
+ ]
+}
