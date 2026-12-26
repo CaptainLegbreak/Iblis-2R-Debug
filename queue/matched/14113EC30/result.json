@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014113EC30",
+ "target": "UnitTranslationLayer::ProcessUnitMessages",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014113EC30",
+  "0x000000014138FC70",
+  "0x000000014139E490"
+ ],
+ "imports": {},
+ "source_sha256": "90ffef6e5bec26c10e57113f5202286d540bcc88275b903863209907df69a358",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 01:36:32",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 10:07:57"
+}
