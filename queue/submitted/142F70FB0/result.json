@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142F70FB0",
+ "target": "DirectLightShadows::RenderVFX",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142F70FB0"
+ ],
+ "imports": {},
+ "source_sha256": "84f3aa92c3f492a0341d9cf2b81e71b6800fa315d8cd83f830687226f0fd5c26",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 18:42:23",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
