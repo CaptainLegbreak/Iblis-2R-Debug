@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E95DA0",
+ "target": "sub_0000000140E95DA0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E95DA0"
+ ],
+ "imports": {},
+ "source_sha256": "e56f59a06eb2ad3ecb85016377ed990c8a5e134f45ec212e190f702dfcd5e221",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 03:29:08",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2d-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-26 00:51:58Z",
+   "released": "2026-12-26 01:17:17Z",
+   "reason": "two instructions: the order in which the frame and the seconds are added; see NOTES.md",
+   "compiles": 45,
+   "distance": 26,
+   "last_problem": "sub_0000000140E95DA0_GetTimedList: ours is 459 bytes, the original is 462",
+   "best": true
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-26 09:31:50Z",
+   "released": "2026-12-26 09:48:36Z",
+   "reason": "best 462 bytes vs 462, 26 bytes differ; first diff at +0x52: original 6b 84 24 a8 00 00 00 19 (imul rax,[rsp+0xa8],25) vs ours 8b 84 24 a0 00 00 00 48 (mov rax,[rsp+0xa0]); frame plus 25*seconds add order; tried compound += (472 bytes) and reversed sum (459 bytes); 3 compiles this batch.",
+   "compiles": 3,
+   "distance": 26,
+   "last_problem": "sub_0000000140E95DA0_GetTimedList: ours is 459 bytes, the original is 462"
+  }
+ ]
+}
