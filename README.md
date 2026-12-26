@@ -14,14 +14,14 @@ here is very close to what Blizzard wrote. The same source, compiled with optimi
 <!-- key:start -->
 | Colour | State | Meaning | Functions | Share of code |
 |---|---|---|---:|---:|
-| ![#39d353](docs/key/39d353.svg) | Reconstructed | Verified: source that compiles to the original bytes | 71,258 | 58.3 % |
-| ![#e3b341](docs/key/e3b341.svg) | Submitted | Matched by a contributor, awaiting verification | 1 | 0.0 % |
-| ![#f0883e](docs/key/f0883e.svg) | Being attempted | Claimed by an agent right now | 286 | 3.2 % |
-| ![#d2a8ff](docs/key/d2a8ff.svg) | Attempted | Tried and released; open again, starting from the closest source so far | 54 | 0.1 % |
-| ![#58a6ff](docs/key/58a6ff.svg) | Named | Source file known and function named | 130 | 0.6 % |
-| ![#39c5cf](docs/key/39c5cf.svg) | Named, no file | Function named, source file not identified yet | 22 | 0.1 % |
-| ![#a371f7](docs/key/a371f7.svg) | Located | Source file known, placeholder name | 665 | 2.2 % |
-| ![#f85149](docs/key/f85149.svg) | Unknown | No source file or name yet | 1,316 | 2.9 % |
+| ![#39d353](docs/key/39d353.svg) | Reconstructed | Verified: source that compiles to the original bytes | 71,390 | 58.7 % |
+| ![#e3b341](docs/key/e3b341.svg) | Submitted | Matched by a contributor, awaiting verification | 19 | 0.0 % |
+| ![#f0883e](docs/key/f0883e.svg) | Being attempted | Claimed by an agent right now | 126 | 2.4 % |
+| ![#d2a8ff](docs/key/d2a8ff.svg) | Attempted | Tried and released; open again, starting from the closest source so far | 63 | 0.1 % |
+| ![#58a6ff](docs/key/58a6ff.svg) | Named | Source file known and function named | 129 | 0.6 % |
+| ![#39c5cf](docs/key/39c5cf.svg) | Named, no file | Function named, source file not identified yet | 20 | 0.1 % |
+| ![#a371f7](docs/key/a371f7.svg) | Located | Source file known, placeholder name | 653 | 2.3 % |
+| ![#f85149](docs/key/f85149.svg) | Unknown | No source file or name yet | 1,332 | 3.0 % |
 | ![#6e7681](docs/key/6e7681.svg) | Library | Not a target: the Microsoft C/C++ runtime and third-party code (PopcornFX, Granny, FMOD, protobuf, Botan, NVIDIA NGX) | 24,336 | 32.7 % |
 <!-- key:end -->
 

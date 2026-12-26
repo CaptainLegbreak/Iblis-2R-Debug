@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014062DD60",
+ "target": "MISSILE_CltDoPeriodicSpawn",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014062DD60"
+ ],
+ "imports": {},
+ "source_sha256": "4dc275be3ad9002cad2cbe0315426c0190ecf3eefcc2b32897db57e6c83d89c6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 18:54:15",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 03:08:31"
+}
