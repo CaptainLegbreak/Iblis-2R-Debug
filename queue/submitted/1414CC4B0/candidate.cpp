@@ -106,6 +106,9 @@ struct Object_1414CC4B0_12
 {
     void* _unk0x00[2];
 };
+struct Vector4_1414CD0E0 : Object_1414CC4B0_12
+{
+};
 struct Object_1414CC4B0_13
 {
     long long _unk0x00[2];
@@ -138,9 +141,9 @@ void* sub_00000001414CBAC0(void*);   // 0x00000001414CBAC0
 Object_1414CC4B0_4 sub_00000001414CBD10(void*);   // 0x00000001414CBD10
 // iblis: differs it hands back a struct
 bool sub_00000001414CC090(Object_1414CC090*);   // 0x00000001414CC090
-Object_1414CC4B0_12 sub_00000001414CD0E0(void*);   // 0x00000001414CD0E0
+Vector4_1414CD0E0 sub_00000001414CD0E0(void*);   // 0x00000001414CD0E0
 // iblis: differs it hands back a struct
-void sub_00000001414E4500(void*, void*, void*, unsigned char, void*, void*, void*);   // 0x00000001414E4500
+void sub_00000001414E4500(void*, void*, void*, unsigned char, Object_1414CC4B0_12, Object_1414CC4B0_12, Object_1414CC4B0_12);   // 0x00000001414E4500
 bool sub_0000000141806670(Object_141806670*);   // 0x0000000141806670
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 
@@ -206,25 +209,16 @@ void PopcornPhysics::RayTracePacket(void* pArg1, Object_1414CC4B0_1* pArg2, Obje
             if (g_000000014AAD8CE8)
             {
                 void* pLocal22 = sub_00000001414A1050(sub_000000014149D1E0());
-                Object_1414CC4B0_12 tLocal23;
-                Object_1414CC4B0_12 xTmp95;
-                xTmp95 = sub_000000014110A000(0.0f, 1.0f, 0.0f);
-                tLocal23 = xTmp95;
-                Object_1414CC4B0_12 tLocal24;
-                Object_1414CC4B0_12 xTmp97;
-                xTmp97 = sub_000000014110A000(1.0f, 0.0f, 0.0f);
-                tLocal24 = xTmp97;
-                alignas(16) Object_1414CC4B0_12 tLocal25;
-                Object_1414CC4B0_12 xTmp99;
-                xTmp99 = sub_000000014110A000(0.0f, 1.0f, 1.0f);
-                tLocal25 = xTmp99;
-                Object_1414CC4B0_12 tLocal26;
-                tLocal26 = tLocal23;
-                Object_1414CC4B0_12 tLocal27;
-                tLocal27 = tLocal24;
-                Object_1414CC4B0_12 tLocal28;
-                tLocal28 = tLocal25;
-                sub_00000001414E4500(pLocal22, &tLocal12, &tLocal19, nLocal18, &tLocal28, &tLocal27, &tLocal26);
+                Object_1414CC4B0_12 tGreen;
+                tGreen = sub_000000014110A000(0.0f, 1.0f, 0.0f);
+                Object_1414CC4B0_12 tHit = tGreen;
+                Object_1414CC4B0_12 tRed;
+                tRed = sub_000000014110A000(1.0f, 0.0f, 0.0f);
+                Object_1414CC4B0_12 tMiss = tRed;
+                Object_1414CC4B0_12 tCyan;
+                tCyan = sub_000000014110A000(0.0f, 1.0f, 1.0f);
+                Object_1414CC4B0_12 tRay = tCyan;
+                sub_00000001414E4500(pLocal22, &tLocal12, &tLocal19, nLocal18, tRay, tMiss, tHit);
             }
         }
         else
