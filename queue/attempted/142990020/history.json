@@ -19,5 +19,15 @@
   "compiles": 1,
   "distance": 6,
   "last_problem": "sub_0000000142990020: 6 byte(s) differ, first at +0x3bc: ours 68 01 00 00 48 8d 8c 24 / original 60 01 00 00 48 8d 8c 24"
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-26 14:20:37Z",
+  "released": "2026-12-26 14:39:27Z",
+  "reason": "marker std:c++17; original best: 4126/4126 bytes, 6 bytes differ at +0x3bc (struct/local slot +0x160 vs +0x168). Tried grouping the four affected locals in a struct in target order, moving declarations to function scope, and changing the out-parameter types; grouping put the four offsets right but shifted other locals, and the type/struct changes made 4129 bytes with 345 differing bytes. Restored original body with std:c++17: 6 bytes differ, first at +0x3bc: orig 60 01 00 00 / ours 68 01 00 00; 5 compiles this batch.",
+  "compiles": 6,
+  "distance": 6,
+  "last_problem": "sub_0000000142990020: 6 byte(s) differ, first at +0x3bc: ours 68 01 00 00 48 8d 8c 24 / original 60 01 00 00 48 8d 8c 24"
  }
 ]
