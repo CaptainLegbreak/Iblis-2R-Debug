@@ -33,7 +33,7 @@ struct Object_1448B3FA0_3
 };
 
 void sub_0000000143D133A0(void*);   // 0x0000000143D133A0
-void sub_00000001448B7470(void*, void*, void*);   // 0x00000001448B7470
+void sub_00000001448B7470(void*, void*, decltype(nullptr)&&);   // 0x00000001448B7470
 bool sub_00000001448B9650(void*);   // 0x00000001448B9650
 void sub_00000001448BA230(void*, int, int);   // 0x00000001448BA230
 void sub_00000001448BA350(Object_1448BA350*, int, int);   // 0x00000001448BA350
@@ -44,10 +44,8 @@ void sub_00000001448B3FA0(Object_1448B3FA0* pArg1, int nArg2, Object_1448B3FA0_3
 {
     if (sub_00000001448B9650(&pArg1->n158))
     {
-        struct { unsigned char a, b, c, d, e, f, g, h; } tPair;
-        *(long long*)&tPair = 0;
         Object_1448B3FA0_2 tLocal2;
-        sub_00000001448B7470(&tLocal2, &pArg1->n158, &tPair);
+        sub_00000001448B7470(&tLocal2, &pArg1->n158, nullptr);
         sub_00000001448BA350((Object_1448BA350*)(&tLocal2), nArg2, !pArg3->n00 ? 0xBBD : pArg3->n00);
         sub_0000000143D133A0(&tLocal2);
     }
