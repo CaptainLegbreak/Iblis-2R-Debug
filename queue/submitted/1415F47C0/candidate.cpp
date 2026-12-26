@@ -1,18 +1,18 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
 
-#define D2_CAPTURES(...) __VA_ARGS__
-// A check whose report gets members of the objects it speaks of, or values worked out from them.
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
+// A check whose report gets a message and the variables it speaks of.
+#define BC_ASSERT_WITH(expr, text, message, report, ...) \
+    ((void)((expr) || ([&](...) -> bool { \
+        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
+        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
+
+#define BC_ASSERT_VALUE_WITH(expr, text, message, report, ...) \
+    ((expr) || ([&](...) -> bool { \
         static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
         return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
-#define BC_ASSERT_SAY(expr, captures, text, message, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        __VA_ARGS__ }() && (__debugbreak(), 0)))
-
+struct D2AssertSite;
 struct Object_140335CC0;
 struct Object_140384160;
 struct Object_1415F47C0;
@@ -21,15 +21,13 @@ struct Object_1415F47C0
     void* _unk0x00[2];
 };
 
+bool sub_0000000140334FE0(D2AssertSite*, const void*, void* const&);   // 0x0000000140334FE0
+// iblis: differs the variables are handed on by their address
 void* sub_0000000140335350(void*, void*);   // 0x0000000140335350
 void sub_0000000140335CC0(Object_140335CC0*, void*, void*);   // 0x0000000140335CC0
 void* from_c_str(Object_140384160*, void*);   // 0x0000000140384160
 void* sub_0000000140396840(void*);   // 0x0000000140396840
-void* sub_00000001403E5730(void*);   // 0x00000001403E5730
-
-struct D2AssertSite;
-bool sub_0000000140334FE0(D2AssertSite*, void*const&, void*const&);   // 0x0000000140334FE0
-// iblis: differs what a check hands on is known by its address here
+void* size(void*);   // 0x00000001403E5730
 
 // 0x00000001415F47C0
 void* sub_00000001415F47C0(void* pArg1, void* pArg2, unsigned long long nArg3, void* pArg4, void* pArg5)
@@ -38,9 +36,9 @@ void* sub_00000001415F47C0(void* pArg1, void* pArg2, unsigned long long nArg3, v
     Object_1415F47C0 tLocal1;
     from_c_str((Object_140384160*)(&tLocal1), pArg2);
 #line 120 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\string.h"
-    BC_ASSERT_SAY((void*)nArg3 <= sub_00000001403E5730(&tLocal1), (&c0 = *(char*)(&nArg3), &c1 = *(char*)(&tLocal1)), "pos <= sv.size()", "pos", void* pLocal1 = sub_00000001403E5730((&c1)); return sub_0000000140334FE0((D2AssertSite*)&site, *(void*const*)(&c0), *(void*const*)(&pLocal1)););
+    BC_ASSERT_WITH((void*)nArg3 <= size(&tLocal1), "pos <= sv.size()", "pos\0sv.size()", sub_0000000140334FE0, &nArg3, size(&tLocal1));
     void* pLocal2;
-    if (pArg4 < (pLocal2 = (char*)sub_00000001403E5730(&tLocal1) - nArg3))
+    if (pArg4 < (pLocal2 = (char*)size(&tLocal1) - nArg3))
     {
         pLocal2 = pArg4;
     }
