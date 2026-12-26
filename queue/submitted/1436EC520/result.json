@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436EC520",
+ "target": "Owner_1436EC520::sub_00000001436EC520",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436EC520"
+ ],
+ "imports": {},
+ "source_sha256": "e9a577ad51fa08bd55fa52415d134af468d76012c118eda1e2a66b7755dde2af",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 04:47:23",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

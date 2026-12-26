@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "",
+  "released": "2026-12-26 04:26:21",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the cast (volatile unsigned long long)(...) stands on a worked-out address and only moves bytes; the owner allows volatile where the original loads a variable into a register on its own. Try C++17, or the address in a variable, and say in NOTES.md what was tried",
+  "reason": "verifier (claude) sent it back: the cast (volatile unsigned long long)(...) stands on a worked-out address and only moves bytes; the owner allows volatile where the original loads a variable into a register on its own. Try C++17, or the address in a variable, and say in NOTES.md what was tried"
+ }
+]

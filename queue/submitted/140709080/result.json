@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140709080",
+ "target": "SKILLS_StartClientSkill",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140709080",
+  "0x000000014070C0C0",
+  "0x000000014070C4A0"
+ ],
+ "imports": {},
+ "source_sha256": "033efab821c395a52e4f7a8a342cdb8c9f6bdd7944479b044b4610776eab897d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:33:14",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}

@@ -271,8 +271,8 @@ class Flow:
         for f, L in H.items():
             if len(L) != F[f] or len({(i, z) for _, _, i, z in L}) != 1 or s.rd.rva == f: continue
             np = [at(c.a[i]) > at(y.n.a[0]) for y, c, i, z in L]   # a class with constructors is copied out of the callee's object once, and that lies behind; a plain struct's lies in front
-            def again(y): k = s.it.index(y); return any(w.op == 'copy' and at(w.a[1]) == at(y.n.a[0]) for q in s.it[k+1:k+3] if q.n is not None for w in walk(q.n))
-            if any(np) and all(again(y) and C[at(y.n.a[0])] == 2 for y, *_ in L): np = [False] * len(np)   # copied once more for the argument
+            def again(y): k = s.it.index(y); return C[at(y.n.a[0])] == 2 and any(w.op == 'copy' and at(w.a[1]) == at(y.n.a[0]) for q in s.it[k+1:k+3] if q.n is not None for w in walk(q.n))
+            if any(np) and all(again(y) for y, *_ in L): np = [False] * len(np)   # copied once more for the argument
             if not any(np):   # a plain struct: C++14 copies it out of the callee's object and from there to a new variable, C++17 at once
                 for y, c, i, z in L:
                     if not again(y): s.rd.cpp17 = True; s.rd.alone.add(at(y.n.a[0])); s.rd.big[at(y.n.a[0])] = z   # and what is made at once is a variable, not a member
@@ -396,7 +396,7 @@ class Flow:
             r = s.proto(p.a[0].d)[2] if z == 16 and s.proto and p.a[0].op == 'fn' else None   # the callee's verified prototype says it takes an __m128
             def early(w, m):   # w was put away in front of the copy: an argument, or what is called, of the same expression
                 u = slot_of(w); return u is not None and u not in s.addrs and len(s.stores.get(u, [])) == 1 == len(s.loads.get(u, [])) and any(e.k == 'S' and e.n.op == '=' and slot_of(e.n.a[0]) == u and (m or e.n.a[1].op == 'ao') and not any(f.a in tg for f in s.it[g+1:k+1]) for g, e in enumerate(s.it[:k-1]) if g >= k - 13)
-            ev = x.n.op == 'copy' and (early(p.a[0], True) or any(early(w, False) for j, w in enumerate(p.a) if j and j != i))
+            ev = z == 16 and x.n.op == '=' and p.a[0].op == 'ld' and early(p.a[0], True) or x.n.op == 'copy' and (early(p.a[0], True) or any(early(w, False) for j, w in enumerate(p.a) if j and j != i))
             if not ev and not (x.n.op == 'copy' and 8 < z < 64 and s.opt.get('raised', 1) and x.e not in R and raised(v)) and not any(w.op in ('ld', 'call') and w.q < q for w in walk(y.n)) and not (r and i <= len(r) and r[i-1] == '__m128') and not (p.a[0].op == 'fn' and (p.a[0].d, i) in s.bv and not (x.n.op == 'copy' and x.e in R)) and x.e not in s.rd.byv and not (x.n.op == 'copy' and (at_(x.n.a[1]) in s.handed or x.n.a[1].op == 'rcall' and x.n.a[1].d[2])) and not (x.n.op == 'copy' and x.n.a[1].op == 'call' and len(x.n.a[1].a) > 1 and x.n.a[1].a[1].op == 'ao' and x.n.a[1].a[1].a[0].op == 'sl' and s.opt.get('callcopy', 1)) and not (z == 16 and any(w.op == 'valcopy' and w.d == 16 for w in p.a[1:])) and not inner: continue
             if sum(1 for it in s.it if it.n is not None for w in walk(it.n) if w.op in ('ao', 'sl') and (w.d if w.op == 'sl' else None) == v) != 2: continue
             if x.n.op == 'copy' and x.e in s.rd.byv and p.a[0].op == 'fn' and (p.a[0].d, i) not in s.bv: s.bv.add((p.a[0].d, i)); more = True

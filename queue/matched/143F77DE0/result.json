@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143F77DE0",
+ "target": "CharacterStatsPanel::Draw",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143F77DE0"
+ ],
+ "imports": {},
+ "source_sha256": "4d63aeb9add2069b5ae75e0052802868e1ca97ea04103eadf3042f867530e921",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 19:52:44",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 04:24:12"
+}

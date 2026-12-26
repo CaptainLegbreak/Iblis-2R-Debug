@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-25 17:32:40Z",
   "reason": "contrib/translate: not translated: register xmm0 without a value"
+ },
+ {
+  "chat": "2d-c104",
+  "contributor": "claude",
+  "time": "2026-12-26 04:23:19Z",
+  "reason": "a constructor with a vtable and an unsigned conversion from double"
  }
 ]

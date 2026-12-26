@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-25 17:46:37Z",
   "reason": "contrib/translate: written: DIFF sub_00000001404D1C10"
+ },
+ {
+  "chat": "2d-c104",
+  "contributor": "claude",
+  "time": "2026-12-26 04:23:19Z",
+  "reason": "the translator's start is 47 bytes short, a conditional temporary"
  }
 ]

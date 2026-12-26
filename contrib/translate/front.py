@@ -317,7 +317,7 @@ class Reader:
         n = s.R.get('rax')
         if n is None or n.u or s.pend is not None and not s.pend.u: return
         w = n.a[0] if n.op in ('zx', 'sx') else n
-        if w.op == 'ld' and n.op in ('zx', 'sx') and not w.u and w.sz == 1: s.items.append(Item('S', s.at, s.at, N('do', 0, [w] + ([N('sx', 4)] if n.op == 'sx' else []), 'load'))); n.u = True
+        if w.op == 'ld' and n.op in ('zx', 'sx') and not w.u and w.sz == 1 and w.a[0].op != 'sl': s.items.append(Item('S', s.at, s.at, N('do', 0, [w] + ([N('sx', 4)] if n.op == 'sx' else []), 'load'))); s.at += 1; n.u = True
     def setreg(s, name, n):
         if name in ('rax', 'eax', 'al'):
             if s.R.get('rax') is not n: s.unread()
@@ -587,7 +587,8 @@ class Reader:
                 if q and w and max(q) < min(w): x, y = y, x   # `p[i] + (x >> n)`: the index was there first
             n = N(sy, x.sz, [x, y], 'twice' if sy == '*' and m == 'add' else None)
             if m == 'add' and len(o) == 2 and o[0].type == o[1].type == X.X86_OP_REG and i.reg_name(o[0].reg) == 'rcx' and i.reg_name(o[1].reg) == 'rax' and k + 1 < len(I) and I[k+1].mnemonic == 'mov' and I[k+1].op_str == 'rax, rcx': n.x = 'rcx'   # the address of an element's first member
-            n = s.fold(n, len(o) == 2 and o[1].type == X.X86_OP_MEM)
+            if m == 'add' and len(o) == 2 and o[1].type == X.X86_OP_MEM and o[1].size == 8 and x.op in ('zx', 'sx') and y.op == 'ld': n.d = 'num'   # `n + (size_t)p`: a pointer would have gone into a register
+            else: n = s.fold(n, len(o) == 2 and o[1].type == X.X86_OP_MEM)
             if m == 'add' and len(o) == 2 and o[1].type == X.X86_OP_MEM and o[1].size == 8 and o[0].type == X.X86_OP_REG and n.op == '+' and n.d is None: n.d = 'num'   # an address goes into a register first: this is a sum of numbers
             if o[0].type == X.X86_OP_MEM: s.flush(i.address); ad = s.addr(i, o[0]); s.emit('S', end, N('=', o[0].size, [N('ld', o[0].size, [ad]), n]))
             else:

@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C7B3B0",
+ "target": "SCMD_SendMonsterAssign",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C7B3B0",
+  "0x0000000140C81300",
+  "0x0000000140C81340",
+  "0x0000000140C81650",
+  "0x0000000140C817D0",
+  "0x0000000140C818F0",
+  "0x0000000140C819F0"
+ ],
+ "imports": {},
+ "source_sha256": "bb6423b3b134248c49db4ee953f0c87e23d287494af73f463377c92955034385",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 21:09:06",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-25 22:12:37Z",
+   "released": "2026-12-25 22:35:53Z",
+   "reason": "2 bytes off at +0x342, line 3878: the original evaluates nSize into eax before bPiece, as if the argument were an expression without code of its own; everything else is equal. Casts, enum, references, volatile and other parameter types tried, see NOTES.md",
+   "compiles": 108,
+   "distance": 1001,
+   "last_problem": "SCMD_SendMonsterAssign: ours is 3460 bytes, the original is 3462",
+   "best": true
+  }
+ ]
+}

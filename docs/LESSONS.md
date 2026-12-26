@@ -156,6 +156,13 @@ Add to this file when something new explains more than one function. One lesson,
 - `new (GetAllocator()->Allocate(n)) T[n]()`: the allocator keeps a slot when `Allocate` is a member function in C++17, not when it is a plain function (0x14090FA60).
 - **A class cleared and then constructed** (`rep stosb`, then a call of its constructor) has default member values and `T() = default;` beside another constructor; mark it `thunk ctor:` (0x140A1CCA0).
 - `movzx edx, word [y]; ...; mov r8d, edx` before a call is a `unsigned short` given for an `int` parameter, not a cast (0x140A68B70).
+- **A struct of 8 bytes that doesn't stand on 8** (0x22, 0x2C, 0x24) is a temporary: `f(Point{ a, b })` or `p->tPos = Point{ a, b };`. A variable of the same type goes to a multiple of 8 (0x140AD7040, 0x1403684A0, 0x1407281A0).
+- **Captures of a lambda** are worked out from left to right, a plain call's arguments from right to left. So `lea`/`add` for the first argument first, then the others, before a function that copies each of them, is a lambda's
+  constructor: write the lambda, and its constructor and destructor are compared too (0x1409C60B0). A number or pointer captured from a member arrives by its value; the original's reference comes out with an `enum class` member.
+- `*p = T{};` with default member values gives the clearing of a large object member by member, constructors in between (0x140910DA0, 0x1409E7210 with the placement `new` of `<new>` in C++17).
+- **A frame with a cookie**: a struct of plain numbers stands behind those with a pointer in them. If it stands in front, the others have no pointers either: 8-byte numbers (0x140B3C0C0).
+- `f(&buffer, "...", g())` inside an assert's message with the buffer's address in a slot of its own is C++17 (0x1409EE020).
+- Not possible yet: a class's template constructor that takes a lambda has no name the tools can give an address to (0x1403FCDB0).
 - **D2Common's Drlg asserts**: `if ((expr) == 0) { 0x1409A7A00(); report; 0x1409AC000(); exit(-1); }`; the `== 0` is why a comparison stores 1 or 0 first (0x140B63600, 0x140B69200).
 - `x = a + b * c / 8` and `x = b * c / 8 + a` differ: the first works the product out in `ecx` when `a` is put away before it (0x140E71810, 0x140B662A0).
 - **`Made(6)` for a `const Made&`**: the 6 is stored in a slot and its address handed to the constructor inside the expression. What is stored between the 6 and its use belongs to the same expression.
@@ -287,3 +294,26 @@ About 1 MB came out equal in one afternoon this way, `vpx_fdct32x32_sse2` (105 K
 - A variable of 64 bytes or more stands on a multiple of 16, and so does whatever follows it. So an object that starts at `rsp+0x38` is smaller than 64 bytes, or it is a temporary made for a call: those stand on 8.
 - A struct of 8 bytes stands on 8, one of 4 bytes on 4, whatever is in it. Only an explicit alignment lowers that: `struct alignas(4) { int x, y; }` can stand at `rsp+0x2C`, `struct alignas(2) { short x, y; }` at `rsp+0x22`.
 - `f(..., { a, b })` with a `std::initializer_list`: the address behind the last element, `lea` of a slot nobody else uses, is no variable.
+- A variable of 2 bytes stands on 4. A short at `rsp+0x42` was a temporary: `f((unsigned short)x)` to a `const unsigned short&`, or a value in a call. `alignas(2)` writes the same.
+- `a[i].x`, `a[i].y` with one stride and offsets closer than the stride are one array of structs. By itself it stands behind the guarded structs, inside a struct among them.
+
+## What solved the big functions (2d-cx7a, 2026-12-25 evening, measured with small units; the translator writes most of these)
+
+- **A `switch` on a byte or a word** keeps its value in a slot of the compiler's own. Only the byte is stored (`mov byte ptr [t], al; cmp byte ptr [t], 0`), but the slot takes four bytes and is sorted as four.
+  A slot that `cmp byte/word ptr [slot], n` reads directly is always such a one: a variable is read with `movzx` first.
+- **The compiler's temporaries stand on what their type needs, variables of eight bytes and more on eight.** So 8 bytes at an odd four, set to zero and passed, are `f(p, T(), ...)` with `struct T { int a, b; }`, not a variable.
+  A two-byte temporary takes two bytes, a two-byte variable four.
+- **`__m128`** stands on 16, and so does a struct with one in it, which is always in the cookie's group of structs. Any variable of 64 bytes and more stands on 16: an object of that size at an odd eight is a result handed
+  back by value by a function of a class with a copy constructor.
+- **A plain struct handed back by value**, by the copies: C++14 `P a = f();` two, C++17 one; an assignment (`a = f()`, `p->a = f()`) two in both; `f().y` and `g(f())` one. One copy into a variable that is used further on
+  therefore means C++17.
+- **`(double)(p->x) < 0`**, with the brackets, loads `x` into a register before the other side; `(double)p->x` and `p->x` leave it in memory. The same holds for `+` and for integers: `n + (int)(p->n)`.
+- `enum class` of two bytes: `cmp word ptr [p + 2], 0`. An integer of two bytes always goes through `movzx`. A call that returns one is tested with `test ax, ax`.
+- `n + (size_t)p` is `add rax, qword ptr [p]`; with a pointer on either side it is `mov rcx, [p]; add rcx, rax; mov rax, rcx`. `p[i] + (x >> n)` loads the index first, `(x >> n) + p[i]` doesn't.
+- `if (p->b) {}` leaves `mov rax, [p]; movzx eax, byte ptr [rax + n]` and nothing else; `p->b;` leaves nothing.
+- Vectors in xmm0 to xmm3 themselves, not their addresses: the callee is `__vectorcall`. A constant loaded with `movaps` is declared `extern __m128`, not as bytes (`movups`).
+- C++17, a virtual call with a vector by value or a call among its arguments: the object and the function are put away first, then the arguments are worked out. Don't write a function pointer for it.
+  A virtual function called with a format text takes `...` (`DrawText(pos, colour, "%.2f", x)`).
+- **Two variables of one name.** `ptItemStats` in two cases of a `switch` is two variables, each declared in its own case, and each has its own slot (0x140A51AA0, 0x14084A5E0).
+- A class with several constructors: give each a parameter type of its own (`struct Type_X;`, `C(Type_X*)`). With `void*` among them the judge takes the wrong one's address.
+- An array of char in a struct puts it with the cookie's guarded ones, so padding matters: write `int _unk0x04;`, not `char _unk0x04[4];`, in a struct that isn't guarded (0x1436C1A00).

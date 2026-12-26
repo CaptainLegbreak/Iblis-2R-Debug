@@ -31,8 +31,7 @@ void sub_000000014036A7E0()
     {
     case 1:
     {
-        Object_14036A7E0* pLocal2 = (Object_14036A7E0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->();
-        if (pLocal2->n0C > *(volatile unsigned int*)&((Object_14036A7E0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n70)
+        if (((Object_14036A7E0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n0C > ((Object_14036A7E0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n70)
         {
             if (sub_000000014036B460(1))
                 sub_000000014036A600();

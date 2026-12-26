@@ -7,13 +7,24 @@
   "0x000000014036A7E0"
  ],
  "imports": {},
- "source_sha256": "6223398aa920749ccdf2411b7059a62c24445f85f71a55b512b0146f45b16d1e",
+ "source_sha256": "81527bbea38e4abea7734a8c53741aa97e7533474ecda8e194bdf8bd94fb0fc4",
  "cl": "19.28.29924",
  "build": "unit",
  "std": "c++14",
- "time": "2026-12-25 20:02:13",
+ "time": "2026-12-25 20:41:53",
  "contributor": "2d-k7m3",
  "chat": "2d-k7m3",
- "attempts": 5,
- "history": []
+ "attempts": 6,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "",
+   "released": "2026-12-26 04:26:21",
+   "compiles": 5,
+   "distance": null,
+   "last_problem": "the volatile read of n70 isn't one of the owner's cases: NOTES.md doesn't say what ordinary code was tried. Two calls with a compiler's slot between them (0x30) are p()->n0C > p()->n70 with a member type or C++17; try those first",
+   "reason": "verifier (claude) sent it back: the volatile read of n70 isn't one of the owner's cases: NOTES.md doesn't say what ordinary code was tried. Two calls with a compiler's slot between them (0x30) are p()->n0C > p()->n70 with a member type or C++17; try those first"
+  }
+ ]
 }
