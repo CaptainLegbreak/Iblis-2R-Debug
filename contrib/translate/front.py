@@ -405,6 +405,11 @@ class Reader:
             if i.mnemonic == 'call' and i.operands[0].type == X.X86_OP_IMM:
                 p_ = s.proto_of(s.img.thunk(i.operands[0].imm)); n = max(n, len(p_[0] or ())); sure &= p_[0] is not None and not p_[1]
             elif i.mnemonic == 'call': sure = False
+        if sure and n >= 4:   # a fifth argument that the callee does not use shows only here
+            z = None
+            for i in I[::-1]:
+                if i.mnemonic == 'call': z = i
+                elif z is not None and i.mnemonic in ('mov', 'movss', 'movsd') and i.op_str.split(' ptr ')[-1].startswith('[rsp + 0x20],') and len(s.proto_of(s.img.thunk(z.operands[0].imm))[0]) >= 4: sure = False; break
         k = 0x20
         while call and k in w and k not in r and k < (getattr(s, 'rbp', None) or 1 << 30) and (k < 8*n or not sure): s.outargs.add(k); k += 8
         s.nout = n
