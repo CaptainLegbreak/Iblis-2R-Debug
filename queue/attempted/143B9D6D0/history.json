@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-26 14:18:07Z",
+  "released": "2026-12-26 14:56:30Z",
+  "reason": "Batch 44 fresh 1000+ target, marker eh:sc, prototypes written for all 10 .rdata globals before the body; source is 11018 B unrolled SIMD with no Codex source and body not built; starter 3 B vs target 11018 B, first diff +0x0, offset 0x0",
+  "compiles": 2,
+  "distance": 12015,
+  "last_problem": "sub_0000000143B9D6D0: ours is 3 bytes, the original is 11018",
+  "best": true
+ }
+]
