@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001448C4770",
+ "target": "CChannelHandler::SetTypingIndicator",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001448C4770"
+ ],
+ "imports": {},
+ "source_sha256": "46b58978ae85a5fde063b1ae4f533410cedea81b1e390ee5ffa3d7f89b5e6dbd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:08:07",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 03:09:08"
+}
