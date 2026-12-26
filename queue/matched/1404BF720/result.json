@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404BF720",
+ "target": "NPCMENU_HireMercWait",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404BF720"
+ ],
+ "imports": {},
+ "source_sha256": "4d328aeacda622e8f4308fc902d98b978e0c31e7ff19fa8cb4def2063a9fec03",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 05:46:13",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 06:02:05"
+}
