@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014036D2F0",
+ "target": "sDrawGameScreen",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014036D2F0"
+ ],
+ "imports": {},
+ "source_sha256": "1eac915a37e1063b71cf426aa0aa677b666458f107286bd8b28fec574f43b9e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 07:43:07",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014053EBF0",
+ "target": "sGFXLoadCofDataFile",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014053EBF0",
+  "0x0000000140549260",
+  "0x0000000140549320",
+  "0x00000001405493E0"
+ ],
+ "imports": {},
+ "source_sha256": "6150c9be1c6a25c5f664c829477f5aa656c30d97a3e6692a8536d03afe3c8d1e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 07:42:53",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
