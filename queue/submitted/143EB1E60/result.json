@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143EB1E60",
+ "target": "CodecDccNextCell",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143EB1E60"
+ ],
+ "imports": {},
+ "source_sha256": "a8ac17cd2be1a70f5293e104a771206baf8de0cc8af8d905e4f1a3b9eb8a85fb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 08:19:48",
+ "contributor": "2d-k7m3",
+ "chat": "2d-k7m3",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "2d-j129",
+   "contributor": "claude",
+   "claimed": "2026-12-26 07:15:54Z",
+   "released": "2026-12-26 15:19:05Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
