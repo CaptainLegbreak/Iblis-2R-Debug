@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001416E1850",
  "target": "Add_1416E1850::operator()",
  "problems": [],
@@ -37,5 +37,7 @@
    "last_problem": "Add_1416E1850::operator(): ours is 531 bytes, the original is 533",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 16:28:48"
 }
