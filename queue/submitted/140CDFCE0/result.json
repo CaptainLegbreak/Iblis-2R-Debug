@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CDFCE0",
+ "target": "Handle_CCMD_REMOVEITEMBELT",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033B950",
+  "0x0000000140CDFCE0",
+  "0x0000000140D4C430"
+ ],
+ "imports": {},
+ "source_sha256": "9129543e47986c7077bc58a47d88e685a85060ee5e3cd746774e56761cb0b035",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 00:14:52",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": []
+}
