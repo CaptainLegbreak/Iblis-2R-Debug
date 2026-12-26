@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403BEA20",
+ "target": "Stream_1403BEA20::Stream_1403BEA20",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403BEA20",
+  "0x00000001403C0D10",
+  "0x00000001403C0E90"
+ ],
+ "imports": {},
+ "source_sha256": "c3b782f75d5f0e2bdd1c9ead95439e21b3dc76124b609da308b8e3ab3438e70f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 00:09:53",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 00:31:27"
+}

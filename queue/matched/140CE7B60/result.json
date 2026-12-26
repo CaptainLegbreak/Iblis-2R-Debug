@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CE7B60",
+ "target": "Handle_CCMD_PARTYPARAM",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CE7B60",
+  "0x0000000140D4FD90"
+ ],
+ "imports": {},
+ "source_sha256": "acd6ca828061d4415dc95d0ea9e2670462239287f35cb851c2cbef0c5a94f6b4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 00:12:03",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 00:31:27"
+}

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CE37A0",
+ "target": "Handle_CCMD_GET_QUEST_DIALOG",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CE37A0",
+  "0x0000000140D44160"
+ ],
+ "imports": {},
+ "source_sha256": "182c674de5f9a3019bdc2291a877bde2015231e4e7060ca0d267a0a6eafaa7b9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 15:59:25",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 00:31:27"
+}

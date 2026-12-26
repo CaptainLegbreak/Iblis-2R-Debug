@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CD3C80",
+ "target": "sub_0000000140CD3C80_StackInStash",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CD3C80",
+  "0x0000000140D0C380",
+  "0x0000000140D18300",
+  "0x0000000140D1B910"
+ ],
+ "imports": {},
+ "source_sha256": "30d167469a0df8b6ae38ebb8604d03a1b4b142988c8de59ca77a84e05cc68c0e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 00:20:57",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 00:31:27"
+}

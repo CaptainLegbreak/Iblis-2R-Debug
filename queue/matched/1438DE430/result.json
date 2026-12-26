@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001438DE430",
+ "target": "dctInverse8x8_sse2",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001438DE430"
+ ],
+ "imports": {},
+ "source_sha256": "ae9f9bffed900f2635d02b01f747012bbe5f7622e24928e6178005e1d5cd5f58",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:15:31",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 00:31:27"
+}

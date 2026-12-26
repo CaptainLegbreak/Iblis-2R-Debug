@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001442F7920",
+ "target": "vp8_loop_filter_horizontal_edge_c",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001442F7420",
+  "0x00000001442F7480",
+  "0x00000001442F76A0",
+  "0x00000001442F7750",
+  "0x00000001442F7920"
+ ],
+ "imports": {},
+ "source_sha256": "cc48d7b23d553ee5abc5d4eb4154353d7936f27d702e81d0b9117ed6d82dc053",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:22:49",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 00:31:27"
+}

@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140928A60",
+ "target": "DATATBLS_LoadSkills_SkillDescTxt",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140928A60",
+  "0x000000014094A330",
+  "0x000000014094B360"
+ ],
+ "imports": {},
+ "source_sha256": "151e948f57b0ba86383b5c45b97797945d6bc475eb77f37cd966e6a6dae65e0b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:17:16",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-25 18:41:35Z",
+   "released": "2026-12-25 19:24:38Z",
+   "reason": "28658 bytes, two too many: a sum `x * y + p->n2C-indexed value` where the original adds [rax] straight after the call (add ecx,[rax]); ours loads it to eax first: the call gives a reference, not a value.",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "DATATBLS_LoadSkills_SkillDescTxt: ours is 28660 bytes, the original is 28658",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 00:31:27"
+}
