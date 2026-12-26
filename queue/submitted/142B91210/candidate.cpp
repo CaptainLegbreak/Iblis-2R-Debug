@@ -9,6 +9,7 @@ struct Object_142CA1FE0;
 struct Object_142CA1FE0_1;
 struct Object_142CBFFE0;
 struct Object_142CC0070;
+struct Object_143022700;
 struct Object_1430C0770;
 struct RenderGraph;
 struct Object_142B91210;
@@ -31,7 +32,7 @@ struct Object_142B91210_16;
 struct Object_142B91210_17;
 struct Object_142B91210_18;
 struct Object_142B91210_6;
-struct Object_142B91210_6;
+struct Object_142B91210_20;
 struct Object_142B91210_21;
 struct Object_142B91210_22;
 struct Object_142B91210_6;
@@ -182,7 +183,7 @@ struct Object_142B91210_5
 };
 struct Object_142B91210_6
 {
-    long long _unk0x00[2];
+    void* _unk0x00[2];
 };
 struct Object_142B91210_8
 {
@@ -229,6 +230,10 @@ struct alignas(4) Object_142B91210_18
     int n04;                            // 0x04
 };
 #pragma pack(pop)
+struct Object_142B91210_20
+{
+    long long _unk0x00[2];
+};
 struct Object_142B91210_21
 {
     void* _unk0x00[5];
@@ -470,7 +475,7 @@ int sub_0000000142CC4D60(int, int);   // 0x0000000142CC4D60
 void* sub_0000000142CE9660(void*);   // 0x0000000142CE9660
 void* sub_0000000142E777C0(void*, void*, void*, void*, void*, int, void*, void*);   // 0x0000000142E777C0
 void* sub_0000000142F03E60(RenderGraph*, int, unsigned char);   // 0x0000000142F03E60
-void sub_0000000143022700(void*, unsigned char, void*, void*);   // 0x0000000143022700
+void sub_0000000143022700(Object_143022700*, unsigned char, void*, void*);   // 0x0000000143022700
 void sub_00000001430C0550(void*, void*, void*, int, unsigned char, unsigned char, void*, void*, unsigned char, void*, void*, unsigned char, unsigned char);   // 0x00000001430C0550
 // iblis: differs structs passed by value are written the way the compiler passes them
 void* sub_00000001430C0770(Object_1430C0770*, void*, void*, int, int, unsigned char, unsigned char, void*, void*, unsigned char, void*, void*, unsigned char, unsigned char);   // 0x00000001430C0770
@@ -544,8 +549,8 @@ void sub_0000000142B91210(Object_142B91210_1* pArg1)
     Object_142B91210_6 tLocal46;
     tLocal46 = *(Object_142B91210_6*)(&tLocal45);
     sub_00000001430C08D0(pLocal34, pLocal44, pLocal43, nLocal39, nLocal38, 1, 41, 8, &pArg1->n15DB0, (void*)"Main Color Copy/Mips", pLocal37, &tLocal46, 1, 0);
-    Object_142B91210_6 tLocal47;
-    tLocal47 = *(Object_142B91210_6*)(void*)"";
+    Object_142B91210_20 tLocal47;
+    *(Object_142B91210_6*)(&tLocal47) = *(Object_142B91210_6*)(void*)"";
     void* pLocal48 = &pArg1->n12A80;
     Object_142B91210_21 tLocal50;
     void* pLocal49 = &tLocal50;
@@ -560,7 +565,7 @@ void sub_0000000142B91210(Object_142B91210_1* pArg1)
     void* pLocal57 = pLocal56;
     void* pLocal58 = pArg1->p2E40->p10;
     Object_142B91210_6 tLocal59;
-    tLocal59 = tLocal47;
+    tLocal59 = *(Object_142B91210_6*)(&tLocal47);
     sub_00000001430C08D0(pLocal48, pLocal58, pLocal57, nLocal53, nLocal52, 1, 50, 3, &pArg1->n15DB0, (void*)"Revealage", pLocal51, &tLocal59, 1, 0);
     Object_142B91210_24 tLocal71 = {};
     void* pLocal60 = &pArg1->n12E28;
@@ -761,12 +766,12 @@ void sub_0000000142B91210(Object_142B91210_1* pArg1)
     Object_142B91210_71 tLocal199;
     tLocal199.n00 = pArg1->n11740;
     tLocal199.n04 = pArg1->n11744;
-    sub_0000000143022700(pLocal198, pArg1->n8EA8, (void*)(*(long long*)((char*)&tLocal199 + 0)), &pArg1->n15DB0);
+    sub_0000000143022700((Object_143022700*)pLocal198, pArg1->n8EA8, (void*)(*(long long*)((char*)&tLocal199 + 0)), &pArg1->n15DB0);
     void* pLocal200 = &pArg1->n18D88;
     Object_142B91210_72 tLocal201;
     tLocal201.n00 = pArg1->n11740;
     tLocal201.n04 = pArg1->n11744;
-    sub_0000000143022700(pLocal200, pArg1->n8EA8, (void*)(*(long long*)((char*)&tLocal201 + 0)), &pArg1->n15DB0);
+    sub_0000000143022700((Object_143022700*)pLocal200, pArg1->n8EA8, (void*)(*(long long*)((char*)&tLocal201 + 0)), &pArg1->n15DB0);
     void* pLocal202 = sub_0000000142CE9660(&pArg1->n11A00);
     Object_142B91210_73 tLocal204;
     void* pLocal203 = &tLocal204;
