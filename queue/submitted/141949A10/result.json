@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141949A10",
+ "target": "sub_0000000141949A10",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141949A10",
+  "0x000000014194CE00",
+  "0x000000014194CE40"
+ ],
+ "imports": {},
+ "source_sha256": "dad30d88fc418ea8c732a1ae8dfc1dbd8d9e694d999a6eb7c93701ebef1f5eeb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 09:16:42",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 10:03:52Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "`a[i].f18 = bcGetX(v)`: the original keeps the result in xmm0 while it works out the index, C++17 ours puts it away; ours is 2434 bytes, the original is 2415",
+   "compiles": 2,
+   "distance": 1019,
+   "last_problem": "sub_0000000141949A10: ours is 2434 bytes, the original is 2415",
+   "best": true
+  }
+ ]
+}

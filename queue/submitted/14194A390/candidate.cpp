@@ -1,5 +1,5 @@
-// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+// iblis: std:c++17
 #include "D2Assert.h"
 #include "intrin.h"
 #include <xmmintrin.h>
@@ -235,7 +235,8 @@ bool sub_000000014194A390(Object_14194A390_1* pArg1, Object_14194A390_10* pArg2,
             __m128 nLocal41 = sub_00000001414DCC20(nLocal40, nLocal4);
             __m128 nLocal42 = sub_0000000141110BB0(pLocal38->n00, nLocal41);
             tLocal43.a00[nLocal36].n00 = nLocal42;
-            *(&tLocal43.a00[nLocal36].f18) = bcGetX(sub_0000000141110BB0(nLocal40, pArg1->n110));
+            __m128 nLocal44 = sub_0000000141110BB0(nLocal40, pArg1->n110);
+            tLocal43.a00[nLocal36].f18 = bcGetX(nLocal44);
             tLocal43.a00[nLocal36].p10 = pLocal38->p18;
             tLocal43.a00[nLocal36].f1C = 0.0f;
             tLocal43.a00[nLocal36].n20 = 0;
@@ -257,7 +258,7 @@ bool sub_000000014194A390(Object_14194A390_1* pArg1, Object_14194A390_10* pArg2,
             ((Object_14194A390_11*)pArg2)[nLocal45].n00 = tLocal43.a00[nLocal45].n00;
             ((Object_14194A390_11*)pArg2)[nLocal45].p10 = tLocal43.a00[nLocal45].p10;
         }
-        pArg2->nF6 = (short)(*(unsigned short*)((char*)&nLocal36 + 0));
+        pArg2->nF6 = (short)((unsigned short)nLocal36);
     }
     __m128 nLocal46 = sub_0000000141450650((Object_141450650_1*)(&pArg1->n00), pArg2->nC0);
     __m128 nLocal47 = sub_00000001418004B0(nLocal46);

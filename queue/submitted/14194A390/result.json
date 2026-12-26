@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014194A390",
+ "target": "sub_000000014194A390",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014194A390",
+  "0x000000014194CC00",
+  "0x000000014194CC40"
+ ],
+ "imports": {},
+ "source_sha256": "4661447a7e0bf19aebc581677b24f267c42f085bf9b8665d31eb193647989cf5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 09:16:45",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 11:24:26Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "as 0x141949A10; ours is 2595 bytes, the original is 2577",
+   "compiles": 2,
+   "distance": 1018,
+   "last_problem": "sub_000000014194A390: ours is 2595 bytes, the original is 2577",
+   "best": true
+  }
+ ]
+}

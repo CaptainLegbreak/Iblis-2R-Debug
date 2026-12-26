@@ -119,8 +119,7 @@ struct Object_141949A10_12
 };
 
 __m128 bcDot3(__m128, __m128);   // 0x00000001406EA7D0
-__m128 bcGetX(__m128);   // 0x00000001406EA8B0
-// iblis: differs the whole register
+float bcGetX(__m128);   // 0x00000001406EA8B0
 // iblis: differs a struct is passed by value
 __m128 sub_0000000141110BB0(__m128, __m128);   // 0x0000000141110BB0
 // iblis: differs a struct is passed by value
@@ -233,7 +232,7 @@ bool sub_0000000141949A10(Object_141949A10_1* pArg1, Object_141949A10_11* pArg2,
             __m128 nLocal44 = sub_0000000141110BB0(pLocal40->n00, nLocal43);
             tLocal45.a00[nLocal38].n00 = nLocal44;
             __m128 nLocal46 = sub_0000000141110BB0(nLocal42, pArg1->n110);
-            _mm_store_ss(&tLocal45.a00[nLocal38].f18, bcGetX(nLocal46));
+            tLocal45.a00[nLocal38].f18 = bcGetX(nLocal46);
             tLocal45.a00[nLocal38].p10 = pLocal40->p18;
             tLocal45.a00[nLocal38].f1C = 0.0f;
             tLocal45.a00[nLocal38].n20 = 0;
@@ -255,7 +254,7 @@ bool sub_0000000141949A10(Object_141949A10_1* pArg1, Object_141949A10_11* pArg2,
             ((Object_141949A10_12*)pArg2)[nLocal47].n00 = tLocal45.a00[nLocal47].n00;
             ((Object_141949A10_12*)pArg2)[nLocal47].p10 = tLocal45.a00[nLocal47].p10;
         }
-        pArg2->nF6 = *(unsigned short*)((char*)&nLocal38 + 0);
+        pArg2->nF6 = (unsigned short)nLocal38;
     }
     return true;
 }
