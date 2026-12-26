@@ -146,6 +146,26 @@ class Writer:
                         for z, w in t.items(): c[int(z)] += w / k
         return {o: c.most_common(1)[0][0] for o, c in C.items()}
     def layout(s):
+        """the objects in the frame; where the first reading isn't exact, one more: what is written and never read belongs to the object below it, whose address went to a call"""
+        s.dead_ = int(s.opt.get('deadf', 0)); s.deads = set(); s.exactly = None; s.layout_()
+        if s.dead_: return
+        if s.exactly == 0 or not s.opt.get('dead', 1) or not s.deads: return
+        old = s.exactly; keep = {k: (dict(v) if isinstance(v, dict) else set(v) if isinstance(v, set) else v) for k, v in s.__dict__.items() if k in ('obj', 'guarded', 'al16', 'exactly', 'laid', 'names', 'pst')}
+        for d in (2, 1):
+            s.dead_ = d; s.layout_()
+            if s.exactly == 0 or old is not None and s.exactly is not None and s.exactly < old and s.exactly <= old // 2: return
+        s.__dict__.update(keep)
+    def writeonly(s, S):
+        """the slots that are written, by themselves or by a copy, and never read or handed on"""
+        W = collections.Counter(); T = collections.Counter()
+        for it in s.rd.items:
+            if it.n is None: continue
+            for x in walk(it.n):
+                if x.op == 'sl': T[x.d] += 1
+                if x.op == '=' and x.a[0].op == 'ld' and x.a[0].a[0].op == 'sl': W[x.a[0].a[0].d] += 1
+                if x.op in ('copy', 'zero') and x.a[0].op == 'ao' and x.a[0].a[0].op == 'sl': W[x.a[0].a[0].d] += 1
+        return {x.o for x in S if W[x.o] and W[x.o] == T[x.o] and not x.step}
+    def layout_(s):
         rd = s.rd; use = {}
         pb = rd.pb; big = {}; pu = {}
         def scan(n):
@@ -174,6 +194,18 @@ class Writer:
                 I = [x for x in S if o <= x.o < o + n_]; S = sorted([x for x in S if x not in I] + [frame.Slot(o, 0, sum(x.uses for x in I), True, n_, 1)])
             one = {it.n.a[0].a[0].d for it in rd.items if it.n is not None and it.n.op == '=' and it.n.a[0].sz == 16 and it.n.a[0].a[0].op == 'sl' and it.n.a[1].op == 'call'} | rd.alone; one = {'alone': one} if one else {}   # a call's __m128 goes straight into a variable, into a member by way of a temporary
             if rd.inner: one['inner'] = rd.inner
+            s.deads = s.writeonly(S)
+            if s.dead_:
+                Q = []; k = 0
+                while k < len(S):
+                    x = S[k]; j = k + 1; last = k; end = x.o + max(x.z, x.big, 1)
+                    if x.addr and not x.step and x.o not in s.deads and x.o not in s.tab and x.o not in s.txt or s.dead_ == 2 and x.z and x.o in s.deads and x.o not in s.tab and k + 1 < len(S) and S[k+1].o in s.deads:
+                        while j < len(S) and S[j].o - end < 8 and S[j].o not in s.tab and S[j].o not in s.txt and not S[j].step and (S[j].o in s.deads or s.dead_ == 2 and not S[j].addr):
+                            end = max(end, S[j].o + max(S[j].z, S[j].big, 1)); last = j if S[j].o in s.deads else last; j += 1
+                    if last > k: e = max(y.o + max(y.z, y.big, 1) for y in S[k:last+1]); Q.append(frame.Slot(x.o, 0, sum(y.uses for y in S[k:last+1]), True, (e - x.o + 7) // 8 * 8 if x.o % 8 == 0 and e % 8 and not (last + 1 < len(S) and S[last+1].o < x.o + (e - x.o + 7) // 8 * 8) else e - x.o, 0))
+                    else: Q.append(x)
+                    k = last + 1
+                S = Q
             for m, e in ((4, top), (3, top - 4)) if rd.cookie is not None and s.opt.get('rect', 1) else ():   # the cookie stands behind three or four whole numbers: a point in space, a rectangle
                 if len(S) < m or any(x.z != 4 or x.addr or x.big or x.step or x.o != e - 4*m + 4*q for q, x in enumerate(S[-m:])): continue
                 t0 = frame.solve(S, top, True, **one)
@@ -276,7 +308,10 @@ class Writer:
         o = max((x for x in s.obj if x <= off), default=None)
         if o is None: raise Bail('frame offset %X' % off)
         k = s.obj[o]; n = k[1]
-        if off - o >= max(n, 1): raise Bail('frame offset %X' % off)
+        if off - o >= max(n, 1):   # nothing starts there: a part of the object below that nothing else touches
+            end = min([x for x in s.obj if x > off] + [s.rd.cookie if s.rd.cookie else s.rd.fr])
+            if k[0] not in ('st', 'arr') or off + 1 > end: raise Bail('frame offset %X' % off)
+            z = end - o if s.opt.get('gap', 1) else min((off - o) // 8 * 8 + 8, end - o); s.obj[o] = (k[0], z) + tuple(k[2:])
         return ('v', o), off - o
     def ev(s, key, sz):
         e = s.V.get(key)
@@ -339,6 +374,7 @@ class Writer:
             return t[0]
         if o == 'as': return 'bool'
         if o == 'sse': return '__m128'
+        if o == 'sgn': return 'int' if n.sz == 4 else 'long long'   # inside a division by a power of two
         raise Bail('type of ' + o)
     def ptrish(s, n):
         if n.op in ('ao', 'lea', 'fn', 'first', 'base2', 'end', 'alloca'): return True
@@ -775,10 +811,12 @@ class Writer:
         if x.sz == 16: return '__m128'
         return 'void*' if x.sz == 8 and x.op not in ('fc',) and t not in ('double',) else {1: 'unsigned char', 2: 'unsigned short', 4: 'int'}.get(x.sz, t) if t not in ('float', 'double') else t
     def virtual(s, n, ob, k, a):
-        key = ('vt', repr(ob)); c = s.classes.setdefault(key, {'name': 'Interface_%s%s' % (s.self, '_%d' % len(s.classes) if s.classes else ''), 'f': {}})
-        ps = tuple(s.argt(x) for x in a); R = s.calltype(n); w = c['f'].get(k)
+        ps = tuple(s.argt(x) for x in a); R = s.calltype(n); odd = lambda w: w and w[1] != ps and (len(w[1]) != len(ps) or any({p, q} & {'float', 'double', '__m128'} and p != q for p, q in zip(w[1], ps)))
+        for z in range(9):   # one pointer to objects of different classes: each has an interface of its own
+            key = ('vt', repr(ob)) + ((z,) if z else ()); c = s.classes.setdefault(key, {'name': 'Interface_%s%s' % (s.self, '_%d' % len(s.classes) if s.classes else ''), 'f': {}}); w = c['f'].get(k)
+            if not odd(w): break
+        else: raise Bail('virtual with two prototypes')
         if w and w[1] != ps:   # one slot called with values of different sizes: the widest
-            if len(w[1]) != len(ps) or any({p, q} & {'float', 'double', '__m128'} and p != q for p, q in zip(w[1], ps)): raise Bail('virtual with two prototypes')
             ps = tuple(p if (tsize(p) or 0) >= (tsize(q) or 0) and not 0 < (tsize(q) or 0) < 4 or 0 < (tsize(p) or 0) < 4 else q for p, q in zip(w[1], ps))
         c['f'][k] = (R if not w or w[0] == 'void' else w[0], ps); s.ptr(ob)
         a = s.widen(a, ps)

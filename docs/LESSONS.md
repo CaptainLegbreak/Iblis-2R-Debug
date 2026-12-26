@@ -273,3 +273,5 @@ About 1 MB came out equal in one afternoon this way, `vpx_fdct32x32_sse2` (105 K
   lines has the last line's number; one whose text holds a macro has to be written out as `_wassert`, or its text comes out expanded.
 - **What the judge wants:** a function's head on one line; for `x[4][16]` or a function pointer a second declaration through a typedef, with the marker; one name per address, so the second overload of a name gets one of its own.
 - **Off by one in the line numbers from some point on:** Blizzard's copy has a line less there. `#line` in front of the first such assert.
+- **A slot that is written and never read** is seldom a variable: it is a member of the struct below it, whose address goes to a call (Direct3D descriptions, event records). 0x1432F8BB0's 52 bytes are one `D3D11_SAMPLER_DESC`, not an
+  array of numbers and a struct. `contrib/translate` tries this as `deadf` when the code is right and the layout is not.
