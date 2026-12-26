@@ -1,14 +1,13 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Assert.h"
 #include "intrin.h"
 #include <xmmintrin.h>
+
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-
-// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
-
 
 struct Object_141801750;
 struct Object_1419034A0_1;
@@ -35,7 +34,7 @@ __m128 sub_00000001414E7560(__m128);   // 0x00000001414E7560
 // iblis: differs a struct is passed by value
 __m128 sub_00000001414E7590(__m128);   // 0x00000001414E7590
 // iblis: differs a struct is passed by value
-__m128 sub_00000001414E76C0(__m128, __m128, __m128);   // 0x00000001414E76C0
+__m128 __vectorcall sub_00000001414E76C0(__m128, __m128, __m128);   // 0x00000001414E76C0
 __m128 bcSplat(__m128, __m128);   // 0x00000001418004F0
 // iblis: differs a struct is passed by value
 void* sub_0000000141801750(Object_141801750*, __m128);   // 0x0000000141801750
@@ -91,6 +90,7 @@ bool sub_0000000141904B40(Object_141904B40* pArg1, void* pArg2)
         __m128 nLocal35 = sub_00000001414DCC20(nLocal34, nLocal13);
         __m128 nLocal36 = sub_0000000141110BF0(nLocal35, nLocal31);
         __m128 nLocal37 = sub_00000001414E76C0(nLocal26, nLocal36, g_0000000145FFF490);
+        sub_0000000141801750((Object_141801750*)(&nLocal1), nLocal37);
         sub_0000000141801750((Object_141801750*)(&nLocal2), nLocal18);
     }
     __m128 nLocal38 = sub_00000001414DCC20(g_0000000145FFF540, g_0000000145FFF540);

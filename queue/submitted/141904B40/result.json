@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141904B40",
+ "target": "sub_0000000141904B40",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141904B40",
+  "0x0000000141906000"
+ ],
+ "imports": {},
+ "source_sha256": "dd580e05f75a9663f7e440bd81c13dbeeb60936ad98994d5416e982dff633fe3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 08:57:58",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 11:29:44Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "`__vectorcall` on 0x1414E76C0 fixes most; 0x50/0x60/0x70 rotate, one `*p = v` with the vector copied once more; ours is 3002 bytes, the original is 3036",
+   "compiles": 3,
+   "distance": 1014,
+   "last_problem": "sub_0000000141904B40: ours is 3002 bytes, the original is 3036",
+   "best": true
+  }
+ ]
+}
