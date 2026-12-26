@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001442C9090",
  "target": "tile_worker_hook",
  "problems": [],
@@ -51,5 +51,7 @@
  "contributor": "8osc",
  "chat": "2d-8osc",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 00:43:14"
 }
