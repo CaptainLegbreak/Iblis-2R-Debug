@@ -88,7 +88,8 @@ def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=()):
                     m = max(lo, -(-u * 1000000 // max(int(pk * 1000000), 1))) if u / lo > pk else lo; ok = m <= hi
                     if u / max(m, 1) > pk + 1e-6 and m <= hi: ok = u / m <= pk * 1.0001
                     if ok and TIES and m < pz and abs(u / m - pk) < 1e-6:   # among equal ones the smaller stands first
-                        if m + 1 <= hi: m += 1
+                        if n > 32: c += .04   # so many that the sort keeps no order among equals
+                        elif m + 1 <= hi: m += 1
                         else: c += .1
                 else:
                     m = max(lo, pk); ok = m <= hi
@@ -100,7 +101,7 @@ def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=()):
                     if cookie and reset < 2 and hi > 4 and (s.addr or s.big or s.step) and not (reset == 1 and any(x.z for x in S[i:j])): reset += 1
                     else: c += 2
                 if pk is not None and pm is not None:   # the hole in front of it: only its own alignment makes one
-                    e_ = S[pm].o + pz
+                    e_ = S[pm].o + (4 if pz in (2, 3) and S[pm].o % 4 == 0 and s.o >= S[pm].o + 4 else pz)   # a variable of two bytes takes four
                     if 0 < s.o - e_ < 8 and m <= 8:
                         a_ = next((a for a in (1, 2, 4, 8) if (e_ + a - 1) // a * a == s.o), 8)
                         if a_ > align(m):
