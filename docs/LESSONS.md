@@ -554,3 +554,44 @@ All of these were "one or two instructions off" for days, and each has one sourc
 - **Two copies of 16 bytes in a row, the second object on a multiple of 16**, whose addresses are then passed: classes passed by value, not locals (0x142F19E00).
 - **`std::initializer_list` built and then copied once more** before the call: `std::initializer_list<T>(std::initializer_list<T>{ ... })` in C++14 (0x14033B430).
 - Temporaries of a `?:` destroyed only after a later call belong to that call's expression: write the whole chain as one (`Insert(&map, Pair(Entry("captcha", c ? A() : B())))` with classes that have constructors and destructors, 0x144A87D40).
+
+## Small functions the translator couldn't read (2d-cx7a, 2026-12-26)
+
+**Code the compiler dropped still shows**
+- `mov eax, [n]` for nothing, then no `cmp` and no jump, where a test should be: the other way out is unreachable. `else if (nRead < nSize) { ... } else { __assume(0); return false; }` (0x141A0D170,
+  0x141A0D270). A `switch` whose table has no way out at the end: `default: __assume(0);` (0x1418D2170). An assert that breaks without testing the report's answer: `D2_ASSERT(false); __assume(0);`
+  (0x142B741D0).
+- `mov rcx, [p]` for nothing after a call: a comparison with a member was compiled out, `(void)(f(p) == p->n00 || n);` (0x142A393D0). It also counts as a use: **a local that stands
+  too early in the frame for its uses** has some in such an expression, `(void)(n == 0 || n == 1);` (0x14579A290).
+
+**`c ? A(...) : B()` with a flag word** (`or [flag], 1` ... `and eax, 1; je`), returned from the function: C++17, and three classes: what each side makes, the class of the `?:` with a
+constructor from each, and the function's own return class with a constructor from that one. They may all have one address. `return c ? Mid(f()) : Mid(Null(nullptr));` (0x143725250, 0x14153BC40,
+0x141519880). When both sides are the returned class already, just `return c ? a : f(a);` (0x143172DA0).
+
+**try and catch with the EHs flag clear and no unwind funclets**: no `// iblis: eh:` line at all, the unit had no /EH switch. `std::exception` is then `stdext::exception`: `#define _HAS_EXCEPTIONS 0`
+before the headers (0x143725EA0). `f(); nop; jmp` and a catch block that frees and throws again is `_Emplace_reallocate` and its kind: eh:sc, C++17 (0x145A4FB00).
+
+**Arguments worked out from the left** (the first one in rax, a later one in rcx and r8): braces, `T t{ a, b };` or `f(T{ a, b })` (0x1439C0960, 0x145253420, 0x1452A0E50). From the right, but the
+object's address and the arguments in slots first: C++17 with parentheses (0x144955EA0).
+
+**Thread-local variables**
+- `call __dyn_tls_on_demand_init` after a test of a byte: the variable is only declared here, `extern thread_local int t_n;   // 0x...`, and the byte needs its marker too:
+  `extern "C" __declspec(thread) extern bool __tls_guard;   // 0x000000014BD2E856` (0x14512D780).
+- `f(&t)` and nothing else, given to `__tlregdtor`: the variable's destructor. `static thread_local T s_t(f());` in C++17 where the address is worked out before `f` is called (0x1439E06A0).
+
+**Vectors**
+- `movups` in and out where the type is `__m128`: a plain copy, `__m128 v = *p;`. `movdqu` the same for `__m128i` (0x142B1B760, 0x1439688C0).
+- `call f; movaps [t], xmm0; lea rax, [t]; rep movsb`: `*pOut = *(Vector4*)&(const __m128&)f(...);` (0x142E1FBE0).
+
+**Arrays**
+- `new T[n]` in a C++14 unit brings its own loop of constructors, 92 bytes; the program has the C++17 one, 102 bytes. If the rest fits C++17, use that (0x141A20C10). If it doesn't, the judge refuses it
+  (0x143925960 is still open for that).
+- `new (std::nothrow) T[n]`: declare `namespace std { struct nothrow_t {}; extern const nothrow_t nothrow;   // 0x00000001483CA1F1 }` instead of including `<new>`.
+- `[p + 8 * i]` with the array's address loaded before the index: the array is a member of a struct, `p->a[i]`, not a pointer (0x1450EBA00, 0x145368D50 in C).
+- `xor ecx, ecx; imul rcx, rcx, 0x48; add rcx, [map + 8 * i]`: a deque's `map[i][n % 1]` (0x1452A5070).
+
+**Other**
+- Both loads of a difference finished before the `sub`, `mov rcx, [rcx + 0x50]; sub rax, rcx`: two volatile counters (0x143398D80).
+- `mov [slot], 1 / 0` a byte at a time for a returned `&&`: `return (a && b) ? true : false;` (0x14349A490).
+- A program's own library is quicker found than guessed: look up its error texts. ipv6-parse (0x145368D50), blast.c (0x1437EFEE0), vpx_thread.c (0x1442C0890), rpmalloc in Tracy (0x1439D5F80), OpenEXR (0x143859A30).
+- `static_cast<const I&>(*this)` that calls a conversion to a class cannot be marked yet: the judge names only conversions to built-in types (0x1437244E0 is equal but for that).
