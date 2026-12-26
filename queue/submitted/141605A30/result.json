@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141605A30",
+ "target": "TextInput::OnKeyDown",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141605A30"
+ ],
+ "imports": {},
+ "source_sha256": "d66f25b5c21da594ccd1cbc9ff7b3c82e1676ec4a314f159e4cca817e43d1d33",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 08:30:07",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "2026-12-26 14:54:18Z",
+   "released": "2026-12-26 14:54:44Z",
+   "reason": "transplanted from a verified function of the same shape; the final match or submit refused it, see the logged problem",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ]
+}

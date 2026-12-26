@@ -16,7 +16,7 @@ struct Str
 struct String
 {
     ~String();   // 0x0000000140335510
-    unsigned long long size() const;   // 0x0000000140363840
+    unsigned long long length() const;   // 0x0000000140363840
     String substr(unsigned long long pos, unsigned long long count) const;   // 0x000000014039A230
     StringView Make() const;   // 0x00000001403C03E0
     char* m_data;
@@ -155,11 +155,11 @@ void TextInput::OnKeyDown(const KeyEvent& ev)
         case 'X':
         {
             CopySelection();
-            unsigned long long nOldSize = m_text.size();
+            unsigned long long nOldSize = m_text.length();
             DeleteSelection();
-            if (nOldSize != m_text.size())
+            if (nOldSize != m_text.length())
             {
-                unsigned int nRemoved = (unsigned int)nOldSize - (unsigned int)m_text.size();
+                unsigned int nRemoved = (unsigned int)nOldSize - (unsigned int)m_text.length();
                 if (m_colorLength.has_value() && m_nColorStart >= GetCursorIndex())
                     m_nColorStart -= nRemoved;
             }
@@ -172,7 +172,7 @@ void TextInput::OnKeyDown(const KeyEvent& ev)
             break;
         case 'A':
             m_selection.nStart = 0;
-            m_selection.nEnd = (unsigned int)m_text.size();
+            m_selection.nEnd = (unsigned int)m_text.length();
             bHandled = true;
             break;
         }
@@ -239,7 +239,7 @@ void TextInput::OnKeyDown(const KeyEvent& ev)
                     const char* sColorCode = StrGetStringByKey("colorcode");
                     unsigned long long nColorCode = strlen(sColorCode);
                     unsigned long long nCursor = GetCursorIndex();
-                    if (m_text.size() != nCursor && m_text.substr(nCursor, nColorCode) == StrGetStringByKey("colorcode"))
+                    if (m_text.length() != nCursor && m_text.substr(nCursor, nColorCode) == StrGetStringByKey("colorcode"))
                     {
                         if (m_nColorStart == nCursor)
                             target.AssignMove(m_nColorStart + *m_colorLength);
@@ -261,19 +261,19 @@ void TextInput::OnKeyDown(const KeyEvent& ev)
             break;
         case 0x2E:
         case 0x08:
-            if (m_text.size() > 0)
+            if (m_text.length() > 0)
             {
                 unsigned long long nCursor = GetCursorIndex();
-                unsigned long long nOldSize = m_text.size();
+                unsigned long long nOldSize = m_text.length();
                 if (m_selection.HasSelection())
                     DeleteSelection();
-                else if (nCursor < (unsigned int)m_text.size() && ev.nKey == 0x2E)
+                else if (nCursor < (unsigned int)m_text.length() && ev.nKey == 0x2E)
                     DeleteCharacter(false);
                 else if (nCursor > 0 && ev.nKey == 0x08)
                     DeleteCharacter(true);
-                if (nOldSize != m_text.size())
+                if (nOldSize != m_text.length())
                 {
-                    unsigned int nRemoved = (unsigned int)nOldSize - (unsigned int)m_text.size();
+                    unsigned int nRemoved = (unsigned int)nOldSize - (unsigned int)m_text.length();
                     if (m_colorLength.has_value() && m_nColorStart >= nCursor)
                         m_nColorStart -= nRemoved;
                 }
