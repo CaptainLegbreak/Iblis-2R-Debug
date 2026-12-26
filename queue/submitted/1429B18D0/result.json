@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001429B18D0",
+ "target": "ImGui::RenderWindowOuterBorders",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, ??_I@YAXPEAX_K1P6AX0@Z@Z, ??__Eresize_border_def@@YAXXZ"
+ ],
+ "functions_verified": [
+  "0x00000001403D4670",
+  "0x000000014298B290",
+  "0x000000014298B320",
+  "0x000000014298BB20",
+  "0x000000014298CB20",
+  "0x000000014298CCF0",
+  "0x000000014298CED0",
+  "0x000000014299F920",
+  "0x000000014299F9C0",
+  "0x000000014299FBE0",
+  "0x00000001429A02A0",
+  "0x00000001429A04D0",
+  "0x00000001429B18D0",
+  "0x00000001429B4AE0"
+ ],
+ "imports": {},
+ "source_sha256": "b067aac8f67defa3f5e3ab875e78047ec3d256f027efce05ccfd88fa2b79d799",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:56:36",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}

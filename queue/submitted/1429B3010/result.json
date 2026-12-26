@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001429B3010",
+ "target": "BezierClosestPointCasteljauStep",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403D4670",
+  "0x000000014299FA20",
+  "0x00000001429A03A0",
+  "0x00000001429B3010"
+ ],
+ "imports": {},
+ "source_sha256": "8cf382b5a654d672f33849b77f23a98b979a2e51671ac156c57060a31c7d9c34",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:56:40",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}

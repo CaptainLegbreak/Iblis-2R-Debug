@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001429B41C0",
+ "target": "CalcWindowSizeAfterConstraint",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, ??_I@YAXPEAX_K1P6AX0@Z@Z"
+ ],
+ "functions_verified": [
+  "0x00000001403D4670",
+  "0x000000014087AE00",
+  "0x000000014298BB20",
+  "0x000000014298C860",
+  "0x000000014298CED0",
+  "0x00000001429A00F0",
+  "0x00000001429A04D0",
+  "0x00000001429B3C40",
+  "0x00000001429B41C0",
+  "0x00000001429C0D10"
+ ],
+ "imports": {},
+ "source_sha256": "e512c51289270c03598ae92f820d86ea95a14124aa0b0de7f4112c7aaf25ecd6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:56:50",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
