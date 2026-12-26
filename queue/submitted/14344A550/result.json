@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014344A550",
+ "target": "RegexCompile::maxMatchLength",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x0000000143442450",
+  "0x000000014344A550",
+  "0x000000014344E750"
+ ],
+ "imports": {},
+ "source_sha256": "b1fe5ca670cdec3fc8059adb6b5d30b3b64bd7d723a648976867d464db19e36a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 18:06:19",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
