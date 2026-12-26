@@ -296,3 +296,24 @@ About 1 MB came out equal in one afternoon this way, `vpx_fdct32x32_sse2` (105 K
 - `f(..., { a, b })` with a `std::initializer_list`: the address behind the last element, `lea` of a slot nobody else uses, is no variable.
 - A variable of 2 bytes stands on 4. A short at `rsp+0x42` was a temporary: `f((unsigned short)x)` to a `const unsigned short&`, or a value in a call. `alignas(2)` writes the same.
 - `a[i].x`, `a[i].y` with one stride and offsets closer than the stride are one array of structs. By itself it stands behind the guarded structs, inside a struct among them.
+
+## What solved the big functions (2d-cx7a, 2026-12-25 evening, measured with small units; the translator writes most of these)
+
+- **A `switch` on a byte or a word** keeps its value in a slot of the compiler's own. Only the byte is stored (`mov byte ptr [t], al; cmp byte ptr [t], 0`), but the slot takes four bytes and is sorted as four.
+  A slot that `cmp byte/word ptr [slot], n` reads directly is always such a one: a variable is read with `movzx` first.
+- **The compiler's temporaries stand on what their type needs, variables of eight bytes and more on eight.** So 8 bytes at an odd four, set to zero and passed, are `f(p, T(), ...)` with `struct T { int a, b; }`, not a variable.
+  A two-byte temporary takes two bytes, a two-byte variable four.
+- **`__m128`** stands on 16, and so does a struct with one in it, which is always in the cookie's group of structs. Any variable of 64 bytes and more stands on 16: an object of that size at an odd eight is a result handed
+  back by value by a function of a class with a copy constructor.
+- **A plain struct handed back by value**, by the copies: C++14 `P a = f();` two, C++17 one; an assignment (`a = f()`, `p->a = f()`) two in both; `f().y` and `g(f())` one. One copy into a variable that is used further on
+  therefore means C++17.
+- **`(double)(p->x) < 0`**, with the brackets, loads `x` into a register before the other side; `(double)p->x` and `p->x` leave it in memory. The same holds for `+` and for integers: `n + (int)(p->n)`.
+- `enum class` of two bytes: `cmp word ptr [p + 2], 0`. An integer of two bytes always goes through `movzx`. A call that returns one is tested with `test ax, ax`.
+- `n + (size_t)p` is `add rax, qword ptr [p]`; with a pointer on either side it is `mov rcx, [p]; add rcx, rax; mov rax, rcx`. `p[i] + (x >> n)` loads the index first, `(x >> n) + p[i]` doesn't.
+- `if (p->b) {}` leaves `mov rax, [p]; movzx eax, byte ptr [rax + n]` and nothing else; `p->b;` leaves nothing.
+- Vectors in xmm0 to xmm3 themselves, not their addresses: the callee is `__vectorcall`. A constant loaded with `movaps` is declared `extern __m128`, not as bytes (`movups`).
+- C++17, a virtual call with a vector by value or a call among its arguments: the object and the function are put away first, then the arguments are worked out. Don't write a function pointer for it.
+  A virtual function called with a format text takes `...` (`DrawText(pos, colour, "%.2f", x)`).
+- **Two variables of one name.** `ptItemStats` in two cases of a `switch` is two variables, each declared in its own case, and each has its own slot (0x140A51AA0, 0x14084A5E0).
+- A class with several constructors: give each a parameter type of its own (`struct Type_X;`, `C(Type_X*)`). With `void*` among them the judge takes the wrong one's address.
+- An array of char in a struct puts it with the cookie's guarded ones, so padding matters: write `int _unk0x04;`, not `char _unk0x04[4];`, in a struct that isn't guarded (0x1436C1A00).
