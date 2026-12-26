@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // Part of the game's build verification tests: a list of steps, each a function and how long it may take.
 #include <initializer_list>
 
@@ -15,7 +16,7 @@ struct Until_140344E70
 {
     Until_140344E70(const Until_140826720&);   // 0x0000000140344E70
     Until_140344E70(const Until_140344E70&);
-    long long _unk0x00[3];
+    long long _unk0x00[1];
 };
 struct Capture_140826C00
 {
@@ -46,7 +47,7 @@ struct Value_140826B70
 {
     Value_140826B70(const Until_140826720&, int*);   // 0x0000000140826B70
     Value_140826B70(const Value_140826B70&);
-    long long _unk0x00[3];
+    long long _unk0x00[2];
 };
 struct Object_140824390
 {

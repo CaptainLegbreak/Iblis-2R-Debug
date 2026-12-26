@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406C07F0",
+ "target": "sub_00000001406C07F0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033B9D0",
+  "0x00000001406C07F0"
+ ],
+ "imports": {},
+ "source_sha256": "bf4a03982314297f55734deb845443246f1f97ac96b67d8c31a153e7be83fbd1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 07:05:59",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 7,
+ "history": [
+  {
+   "chat": "2d-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-26 05:29:14Z",
+   "released": "2026-12-26 06:04:41Z",
+   "reason": "The source is right except for a limit of the tools: Action_1406C07F0 has two one-parameter constructors, 0x1403B2C00 (Handler by value) and 0x1403B2C60 (a callback), and tools/common.py overload_marker doesn't tell a class passed by value from the other. Everything before the first difference is equal; it needs that change in the tools.",
+   "compiles": 20,
+   "distance": 35,
+   "last_problem": "sub_00000001406C07F0+0x92: Action_1406C07F0::Action_1406C07F0 is marked 0x1403b2c60 but the original uses 0x1403b2c00",
+   "best": true
+  }
+ ]
+}
