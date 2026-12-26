@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001410A9AA0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-26 06:10:39Z",
+ "batch": "2d-cx7a-20261225221039",
+ "size": 3137,
+ "name": "LevelTranslationLayer::ActivateTranslatedPreset",
+ "file": "Source/D2Prism/Translation/level_translation.cpp",
+ "via": "va"
+}

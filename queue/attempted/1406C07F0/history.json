@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-26 05:29:14Z",
+  "released": "2026-12-26 06:04:41Z",
+  "reason": "The source is right except for a limit of the tools: Action_1406C07F0 has two one-parameter constructors, 0x1403B2C00 (Handler by value) and 0x1403B2C60 (a callback), and tools/common.py overload_marker doesn't tell a class passed by value from the other. Everything before the first difference is equal; it needs that change in the tools.",
+  "compiles": 20,
+  "distance": 35,
+  "last_problem": "sub_00000001406C07F0+0x92: Action_1406C07F0::Action_1406C07F0 is marked 0x1403b2c60 but the original uses 0x1403b2c00",
+  "best": true
+ }
+]

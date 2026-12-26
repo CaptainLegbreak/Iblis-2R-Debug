@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143131620",
+ "target": "SDReconstructionPass::Render",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143131620"
+ ],
+ "imports": {},
+ "source_sha256": "718a44b545434ccd4205d3a2b650b6220dd676159a98b30db89fdca155328751",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 22:04:15",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 06:05:51"
+}

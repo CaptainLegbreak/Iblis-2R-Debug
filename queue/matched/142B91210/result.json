@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142B91210",
+ "target": "sub_0000000142B91210",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142B91210"
+ ],
+ "imports": {},
+ "source_sha256": "a0e6dd44190a7db9417cbb60b9d869085276b5799254cbb21c082d5df05a66c0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 22:04:54",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 01:37:48Z",
+   "released": "2026-12-26 05:33:58Z",
+   "reason": "translator, late 2026-12-25: 2 instructions differ, DIFF sub_0000000142B91210: 140 byte(s) differ, first at +0x2a",
+   "compiles": 1,
+   "distance": 140,
+   "last_problem": "sub_0000000142B91210: 140 byte(s) differ, first at +0x2a: ours c8 08 00 00 48 8b f8 33 / original e8 08 00 00 48 8b f8 33",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 06:05:51"
+}

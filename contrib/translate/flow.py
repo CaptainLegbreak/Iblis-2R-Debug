@@ -287,16 +287,32 @@ class Flow:
             if i is not None: H.setdefault(c.a[0].d, []).append((y, c, i, y.n.a[2].d))
         s.handed = set()
         for f, L in H.items():
-            if len(L) != F[f] or len({(i, z) for _, _, i, z in L}) != 1 or s.rd.rva == f: continue
+            if len({(i, z) for _, _, i, z in L}) != 1 or s.rd.rva == f: continue
+            M = []; i_, z_ = L[0][2:]
+            if len(L) != F[f]:   # its other results are handed on by reference
+                mine = {id(c) for _, c, _, _ in L}
+                for y in s.it:
+                    for p in walk(y.n) if y.n is not None else ():
+                        for q, c in enumerate(p.a):
+                            if c.op == 'call' and c.a[0].op == 'fn' and c.a[0].d == f and id(c) not in mine and p.op == 'call' and q and len(c.a) > i_ and at(c.a[i_]) is not None and C[at(c.a[i_])] == 1: M.append((p, q, c))
+                if len(L) + len(M) != F[f]: continue
+            R_ = [at(c.a[i]) for _, c, i, _ in L] + [at(c.a[i_]) for _, _, c in M]; O = sorted(set(s.rd.all) | {s.rd.pb}); wide = ()
+            if z_ % 16 == 8 and z_ >= 56 and len(R_) > 1 and all(v % 16 == 0 and next((o for o in O if o > v), v) - v >= z_ + 8 for v in R_): wide = (z_ + 8,)   # a temporary would stand on 8: the callee's object is larger than what is copied out of it, a class made from it
+            if M and not wide: continue
             np = [at(c.a[i]) > at(y.n.a[0]) for y, c, i, z in L]   # a class with constructors is copied out of the callee's object once, and that lies behind; a plain struct's lies in front
             def again(y): k = s.it.index(y); return C[at(y.n.a[0])] == 2 and any(w.op == 'copy' and at(w.a[1]) == at(y.n.a[0]) for q in s.it[k+1:k+3] if q.n is not None for w in walk(q.n))
             if any(np) and all(again(y) for y, *_ in L): np = [False] * len(np)   # copied once more for the argument
+            if any(np): wide = ()
+            if M and not wide: continue
             if not any(np):   # a plain struct: C++14 copies it out of the callee's object and from there to a new variable, C++17 at once
                 for y, c, i, z in L:
                     if not again(y): s.rd.cpp17 = True; s.rd.alone.add(at(y.n.a[0])); s.rd.big[at(y.n.a[0])] = z   # and what is made at once is a variable, not a member
+            for p, q, c in M:
+                v = at(c.a[i_]); w = N('call', 8, c.a[:i_] + c.a[i_+1:], c.d); w.x = 8; w.q = c.q; w.u = True; r = N('rcall', 8, [w], (z_, i_ - 1, False) + wide); r.q = c.q; r.x = 'init'; r.u = True
+                m = N('rref', 8, [r], v); m.q = c.q; m.u = True; p.a[q] = m; s.rd.big[v] = z_ + 8 * len(wide); s.rd.alone.add(v); s.rd.free.add(v); s.rd.slots.pop(v, None); s.rd.lea.discard(v)
             for y, c, i, z in L:
-                v = at(c.a[i]); w = N('call', 8, c.a[:i] + c.a[i+1:], c.d); w.x = 8; w.q = c.q; w.u = True; r = N('rcall', 8, [w], (z, i - 1, np[0])); r.q = c.q; r.x = 'init'; r.u = True
-                y.n.a[1] = r; s.rd.big[v] = z; s.rd.alone.add(v); s.rd.back.setdefault(z, set()).update((v, at(y.n.a[0]))); s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.handed.add(at(y.n.a[0]))
+                v = at(c.a[i]); w = N('call', 8, c.a[:i] + c.a[i+1:], c.d); w.x = 8; w.q = c.q; w.u = True; r = N('rcall', 8, [w], (z, i - 1, np[0]) + wide); r.q = c.q; r.x = 'init'; r.u = True
+                y.n.a[1] = r; s.rd.big[v] = z + 8 * len(wide); s.rd.free.add(v); s.rd.alone.add(v); s.rd.back.setdefault(z, set()).update((v, at(y.n.a[0]))); s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.handed.add(at(y.n.a[0]))
         s.moved()
     def vectors(s):
         """__m128 x = f(...): C++14 puts every call's result away and copies it from there, C++17 makes it in its place. So does Struct x = { f(...), g(...) }"""
@@ -349,7 +365,7 @@ class Flow:
             y = s.it[j]; h = [w for w in walk(y.n) if w.op == 'valcopy' and at(w.a[0]) == v] if y.n is not None and y.a not in tg else []
             if len(h) != 1 or sum(1 for it in s.it if it.n is not None for w in walk(it.n) if w.op == 'sl' and w.d == v) != 2: continue
             if x.n.a[1].d[2]: s.rd.cpp17 = True
-            h[0].a[0] = x.n.a[1]; s.it[k].a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.rd.big[v] = x.n.a[2].d; s.rd.alone.add(v); k = max(0, k - 2)
+            h[0].a[0] = x.n.a[1]; s.it[k].a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.rd.big[v] = x.n.a[2].d; s.rd.alone.add(v); s.rd.free.add(v); k = max(0, k - 2)
         s.index(); s.count(); tg = {y.t for y in s.it if y.t is not None}
         for k in range(len(s.it) - 2, -1, -1):   # f(g(...)) with a reference taken: the object is a temporary's; anything else is a variable, which C++14 would copy twice
             x, y = s.it[k], s.it[k+1]

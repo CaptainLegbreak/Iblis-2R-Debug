@@ -232,7 +232,7 @@ class Writer:
                 I = [x for x in S if o <= x.o < o + n_]; S = sorted([x for x in S if x not in I] + [frame.Slot(o, 0, sum(x.uses for x in I), True, n_, 1)])
             one = {it.n.a[0].a[0].d for it in rd.items if it.n is not None and it.n.op == '=' and it.n.a[0].sz == 16 and it.n.a[0].a[0].op == 'sl' and it.n.a[1].op == 'call'} | rd.alone; one = {'alone': one} if one else {}   # a call's __m128 goes straight into a variable, into a member by way of a temporary
             if rd.inner: one['inner'] = rd.inner
-            fr_ = {x.d for it in rd.items if it.n is not None for x in walk(it.n) if x.op in ('objp', 'byval', 'obj', 'temp', 'tmp') and isinstance(x.d, int)}
+            fr_ = {x.d for it in rd.items if it.n is not None for x in walk(it.n) if x.op in ('objp', 'byval', 'obj', 'temp', 'tmp') and isinstance(x.d, int)} | rd.free
             if fr_: one['free'] = fr_
             q = 0
             while q < len(S):   # members of the elements of one array, each reached with the same index
@@ -371,8 +371,47 @@ class Writer:
                     if m <= 0: continue
                     e = frame.misplaced(z[:q] + [n, m] + z[q+1:], U[:q] + [u_(i, c), u_(i + c, k - c)] + U[q+1:], L[:q] + [l_(i, c), l_(i + c, k - c)] + L[q+1:], G[:q] + [G[q]] + G[q:])
                     if not e: s.exactly = 0; return B[:q] + [(i, c, n, n, n, g), (i + c, k - c, m, m, m, g)] + B[q+1:]
+        if d and 8 < len(R) < 700 and s.opt.get('climb', 1):
+            B = s.climb(rd, S, [r[:2] + (v,) + tuple(r[3:]) for r, v in zip(R, z)], G, used, late, H, d)
+            if B is not None: s.exactly = s.climbed; return B
         s.exactly = d
         return [(r[0], r[1], v) + tuple(r[3:]) for r, v in zip(R, z)] if not d else R
+    def climb(s, rd, S, B, G, used, late, H, d):
+        """one change after the other, objects taken apart, joined or of another size, as long as the compiler's own order comes closer; the objects when it is met"""
+        import time
+        t0 = time.time(); top = rd.cookie if rd.cookie is not None else rd.fr; end = lambda x: x.o + (x.z or min(x.big or 1, 1 << 20)); known = lambda x: x.big and x.o not in H
+        U = [used(S[b[0]:b[0]+b[1]]) for b in B]; L = [late(S[b[0]:b[0]+b[1]]) for b in B]; Z = [b[2] for b in B]; G = list(G); K = [(b[0], b[1]) for b in B]
+        far = lambda z, u, l, g: sum(abs(i - k) for k, i in enumerate(frame.order(z, u, l, g)))
+        room = lambda q, K: (S[K[q+1][0]].o if q + 1 < len(K) else top) - S[K[q][0]].o
+        def tight(i, k): e = max(max(end(x) for x in S[i:i+k]), S[i].o + (S[i].big if known(S[i]) else 0)) - S[i].o; return e if e in (1, 2) else e + 3 & ~3
+        now = far(Z, U, L, G)
+        while now and time.time() - t0 < s.opt.get('climb', 1) * 12:
+            best = None
+            def see(z, u, l, g, k):
+                nonlocal best
+                f = far(z, u, l, g)
+                if f < now and (best is None or f < best[0]): best = (f, z, u, l, g, k)
+            for q, (i, k) in enumerate(K):
+                x = S[i]
+                for c in range(1, k):
+                    if S[i+c].o % 8 or known(x) and S[i+c].o < x.o + x.big: continue
+                    n, m = tight(i, c), tight(i + c, k - c)
+                    for m_ in {m, max(m, min(Z[q] - (S[i+c].o - x.o), room(q, K) - (S[i+c].o - x.o)))}:
+                        if n <= S[i+c].o - x.o: see(Z[:q] + [n, m_] + Z[q+1:], U[:q] + [used(S[i:i+c]), used(S[i+c:i+k])] + U[q+1:], L[:q] + [late(S[i:i+c]), late(S[i+c:i+k])] + L[q+1:], G[:q] + [G[q], G[q]] + G[q+1:], K[:q] + [(i, c), (i + c, k - c)] + K[q+1:])
+                if q + 1 < len(K) and G[q] == G[q+1] and (x.addr or x.big) and not (known(x) and k == 1) and not S[K[q+1][0]].o in rd.alone and x.o not in rd.alone:
+                    n = S[K[q+1][0]].o + Z[q+1] - x.o
+                    if n >= 8: see(Z[:q] + [n] + Z[q+2:], U[:q] + [U[q] + U[q+1]] + U[q+2:], L[:q] + [max(L[q], L[q+1])] + L[q+2:], G[:q] + G[q+1:], K[:q] + [(i, k + K[q+1][1])] + K[q+2:])
+                if not (known(x) and k == 1) and (x.addr or k > 1) and not x.step:
+                    r = room(q, K); lo = tight(i, k)
+                    for v in range(max(lo, r - 15), r + 1):
+                        if v % 4 == 0 and v != Z[q]: see(Z[:q] + [v] + Z[q+1:], U, L, G, K)
+                if G[q] and time.time() - t0 > s.opt.get('climb', 1) * 12: break
+            if best is None: break
+            now, Z, U, L, G, K = best
+        s.climbed = now
+        if now and now >= d / 3: return None
+        E = [(i, k, v, v, v, (0, 1, 1, 2)[g]) for (i, k), v, g in zip(K, Z, G)]
+        return E
     def var(s, off):
         """(key, offset inside) of the object at a frame offset"""
         if s.rd.var and off >= s.rd.pb + 8*s.rd.var: return ('p', s.rd.var - 1), off - s.rd.pb - 8*(s.rd.var - 1)
@@ -819,7 +858,8 @@ class Writer:
         return None
     def rcall(s, n, st):
         """a call that hands back a struct by value"""
-        c = n.a[0]; z, i, np = n.d; f = c.a[0].d; st.np = np; st.size = z; st.used = True; q = s.decl.get(f)
+        c = n.a[0]; z, i, np = n.d[:3]; f = c.a[0].d; st.np = np; st.size = z; st.used = True; q = s.decl.get(f)
+        if len(n.d) > 3: d_ = s.struct(('wide', n.d[3])); d_.size = n.d[3]; d_.used = True; d_.base = st; st = d_
         if q is None:
             b = N('call', 8, c.a[:i+1] + [N('ao', 8, [N('sl', 8, d=0)])] + c.a[i+1:], c.d); q = s.callee(b); m = q.get('mem') or q['name'].split('::')
             if len(q['par']) < i + 1 or q['var'] or q['name'][0] == '@' and i == 0: raise Bail('a struct handed back by something else')
@@ -1042,6 +1082,7 @@ class Writer:
         if o == 'post': return s.cast(s.ex(n.a[0], None, 15) + n.d * 2, 15, s.ty(n.a[0]), want, prec)
         if o == 'assign':
             x = s.stmt(N('=', 0, [n.a[0], n.a[1]])); x = '%s = %s' % (s.full(x[1]), x[2]) if isinstance(x, tuple) else x.rstrip(';'); return s.cast('(%s)' % x, 15, s.ty(n.a[0]), want, prec)
+        if o == 'rref' and len(n.a[0].d) > 3: x = s.rcall(n.a[0], s.struct(('blk', n.a[0].d[0]))); return s.cast('&(const %s&)%s' % (s.struct(('wide', n.a[0].d[3])).name, x), 14, 'const void*', want or 'void*', prec)
         if o == 'rref': st = s.struct(('blk', n.a[0].d[0])); st.__dict__.setdefault('at', set()).update({n.d} - {None}); return s.cast('&(const %s&)%s' % (st.name, s.rcall(n.a[0], st)), 14, 'const void*', want or 'void*', prec)
         if o == 'valcopy':
             t = s.valtype(n); v = n.a[0]
@@ -1049,6 +1090,7 @@ class Writer:
             if v.op == 'valcast':
                 if s.rd.cookie is None: s.struct(('blk', n.d)).al = True
                 return '%s(%s)' % (t, s.ex(N('valcopy', 8, [v.a[0]], n.d), None, 1))
+            if v.op == 'rcall' and len(v.d) > 3 and s.cpp17: return '(const %s&)%s' % (t, s.rcall(v, s.struct(('blk', n.d))))   # cut down to its base only once
             if v.op == 'rcall': return s.rcall(v, s.struct(('blk', n.d)))
             if v.op == 'ao' and v.a[0].op == 'sl':
                 key, q = s.var(v.a[0].d)
@@ -1573,7 +1615,7 @@ class Writer:
                 if z.op == 'rcall': return s.rcall(z, st)
                 if z.op == 'ao' and z.a[0].op == 'sl':
                     key, q = s.var(z.a[0].d)
-                    if q == 0 and s.obj.get(key[1], (0, 0))[:2] == ('st', c.d): s.ev(key, 8); s.S.setdefault(('loc', key[1]), st) ; 
+                    if q == 0 and s.obj.get(key[1], (0, 0))[:2] == ('st', c.d) and (c.d <= 8 or s.guarded is None or getattr(s, 'exactly', 1) != 0 or ('loc', key[1]) in s.S or st.__dict__.setdefault('gd', key[1] in s.guarded) == (key[1] in s.guarded)): s.ev(key, 8); s.S.setdefault(('loc', key[1]), st) ; 
                     if q == 0 and s.S.get(('loc', key[1])) is st: return s.full(key)
                 return '*(%s*)%s' % (st.name, s.ex(z, 'void*', 14))
             r = side(v); l = side(d)
@@ -2072,6 +2114,7 @@ class Writer:
         def put(x):
             if x.name in done: return
             done.add(x.name)
+            if x.__dict__.get('base') is not None: put(x.base)
             for t in x.arr.values():
                 for y in sts:
                     if y.name == t: put(y)
@@ -2247,7 +2290,10 @@ class Writer:
             z = next(z for z in (4, 2, 1) if a % z == 0 and a + z <= b and (z <= s.lowz or b - a > 48)); L.append('    %s _unk0x%02X;' % (INT[z], a)); a += z
         return L
     def stext(s, x):
+        if x.__dict__.get('base') is not None: return ['struct %s : %s' % (x.name, x.base.name), '{', '    char _more[%d];' % (x.size - x.base.size), '};']
         own = [k[1] for k, v in s.S.items() if k[0] == 'loc' and v is x] + sorted(x.__dict__.get('at', ())); guarded = bool(own) and s.rd.cookie is not None and (s.guarded is None or any(o in s.guarded for o in own)); bare = (bool(own) or s.rd.cookie is None and bool(x.size) and (x.size % 8 == 0 or getattr(x, 'low', False) and x.size % 4 == 0)) and not guarded   # without a cookie nothing local holds an array
+        if not own and not guarded and not bare and s.rd.cookie is not None and s.guarded is not None and x.size > 8 and x.size % 8 == 0 and s.S.get(('blk', x.size)) is x and s.opt.get('blkbare', 1):   # a type seen only in calls: guarded where the solver found an object as large among the guarded
+            Z_ = [o for o, z in s.rd.big.items() if z == x.size]; bare = bool(Z_) and not any(o in s.guarded for o in Z_)
         if getattr(x, 'based', False):
             if x.arr or any(not e.__dict__.get('soft') for e in x.m.values()) or x.size < 24: raise Bail('base of something else')
             n = x.name; r = x.size - 24
@@ -2272,7 +2318,7 @@ class Writer:
             nx = ms[i+1][0] if i + 1 < len(ms) else x.size or None
             if arr:
                 es = tsize(t) or next((y.size for y in s.S.values() if y.name == t), 1); c = max(1, (nx - o) // es) if nx else 1; L.append('    %s %s[%d];' % (t, n, c)); at = o + es * c
-            else: L.append('    %s %s;%s// %s' % (t, n, ' ' * max(1, 34 - len(t) - len(n)), '0x%02X' % o if o < 1 << 16 else '%Xh' % o)); at = o + tsize(t)   # a number of six digits would be read as an address
+            else: L.append('    %s %s;%s// 0x%02X' % (t, n, ' ' * max(1, 34 - len(t) - len(n)), o) if o < 0x100000 else '    %s %s;' % (t, n)); at = o + tsize(t)   # a larger one looks like an address
             al = max(al, tsize(t) or 8)
         if x.size == 1 and not ms: return L + ['};']
         if x.size > at:
