@@ -10,7 +10,7 @@ instructions into expressions, flow.py the jumps into if, loops and switch, back
 the C++. What it can't read it says so ("Bail") and leaves alone. Nothing it writes counts before tools/match.py calls it equal.
 Names come from names.csv and the verified tree; the rest are placeholders (pArg1, nLocal2, Object_<VA>), so a hand-made source is still better.
 """
-import argparse, collections, json, os, random, shutil, signal, subprocess, sys, time
+import argparse, collections, json, os, random, re, shutil, signal, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT_ = os.path.dirname(os.path.dirname(HERE)); os.chdir(ROOT_); sys.path[:0] = [HERE, os.path.join(ROOT_, 'tools')]
 import run
 from run import Bail, BASE
@@ -70,6 +70,23 @@ def fast():
     json.load = _cached; common.functions = match.functions = consistency.functions = _functions
 
 
+def agree(t, problems):
+    """a source with equal bytes that names or types something otherwise than the verified tree: the tree's name, or a line that says why not"""
+    L = t.split('\n'); add = set()
+    for m in problems:
+        q = re.search(r'\.cpp:(\d+): (0x[0-9A-F]{16}) is ([\w:]+) in the verified tree', m); w = re.search(r'\.cpp:(\d+): (?:function|global) .+? is declared', m)
+        if q and re.fullmatch(r'(?!while$|if$|for$)[A-Za-z_]\w*', q[3]):
+            a = re.search(r'(\w+)(\(.*\)|\[.*\])?;\s*// ' + q[2], L[int(q[1]) - 1])
+            if not a: return None
+            L = [re.sub(r'\b%s\b' % a[1], q[3], l) for l in L]
+        elif w or q: add.add(int((w or q)[1]))
+        elif '.cpp:' in m: return None
+    for k in sorted(add, reverse=True):
+        if k < len(L) and 'iblis: differs' in L[k]: return None
+        L.insert(k, re.match(' *', L[k - 1])[0] + '// iblis: differs the types here are placeholders, and the code is the same')
+    return '\n'.join(L)
+
+
 def judge(a):
     """one compiler start for many units, then match.py's own comparison of each"""
     k, L = a; d = os.path.join(common.WORK, '_translate', str(k)); shutil.rmtree(d, ignore_errors=True); os.makedirs(d); PRE.clear(); fs = []; r = {}
@@ -78,7 +95,12 @@ def judge(a):
     for s, o in common.compile_units(fs).items():
         if o: os.replace(o, o + '.pre'); PRE[os.path.abspath(s)] = o + '.pre'
     for (v, t), f in zip(L, fs):
-        try: q = match.run(v, f, run.img, log=False); r[v] = q['status'], (q.get('problems') or [''])[0]
+        try:
+            q = match.run(v, f, run.img, log=False); r[v] = q['status'], (q.get('problems') or [''])[0]
+            u = agree(t, q['problems']) if q['status'] == 'INCONSISTENT' else None
+            if u and u != t:
+                PRE.pop(os.path.abspath(f), None); open(f, 'w').write(u); q = match.run(v, f, run.img, log=False)
+                if q['status'] == 'EQUAL': r[v] = 'EQUAL', '', u
         except SystemExit as e: r[v] = 'EXIT', str(e)
         except Exception as e: r[v] = 'ERROR', repr(e)
     shutil.rmtree(d, ignore_errors=True); return r
@@ -98,8 +120,8 @@ def solve(vas, jobs):
             done |= {(v, n) for v, t in L}
             with Pool(jobs, fast) as p:
                 for r in p.imap_unordered(judge, [(i, L[i:i + 30]) for i in range(0, len(L), 30)]):
-                    for v, (st, pr) in r.items():
-                        if st == 'EQUAL': good[v] = T[v][0][n]
+                    for v, (st, pr, *u) in r.items():
+                        if st == 'EQUAL': good[v] = u[0] if u else T[v][0][n]
                         elif v not in why or st == 'INCONSISTENT': why[v] = st + ' ' + pr
     return good, {v: w for v, w in why.items() if v not in good}, {v: r[0] for v, (r, w) in T.items() if r}
 

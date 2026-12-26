@@ -2146,8 +2146,28 @@ class Writer:
         for u in getattr(s, 'unions', ()): t = re.sub(r'(?m)^struct %s;$' % u, 'union %s;' % u, t)
         t = t.replace('   // union\n', '\n')
         t = s.braced(t)
+        if s.rd.cookie is None: t = s.unguarded(t)
         if '__m128' in t and 'xmmintrin.h' not in t and 'intrin.h>' not in t: t = t.replace('\n\n', '\n#include <xmmintrin.h>\n\n', 1)
         return s.ctext(t) if s.opt.get('c') else t
+    def unguarded(s, t):
+        """a local struct with an array in it would bring the stack cookie, which this function hasn't: its members one by one"""
+        for c, v in dict.fromkeys(re.findall(r'(?m)^ +(\w+) (tLocal\d+)(?: = \{\})?;$', t)):
+            m = re.search(r'(?m)^struct (?:alignas\(\d+\) )?%s\n\{\n((?:    .*\n)*?)\};' % c, t)
+            if not m: continue
+            b = m[1]
+            for l, ty, off, n in re.findall(r'(?m)^(    (unsigned short|short|int|unsigned int|float|long long|unsigned long long|double) a([0-9A-F]+)\[(\w+)\];.*\n)', m[1]):
+                z = tsize(ty); o = int(off, 16); e = o + z * int(n, 0); R = ['    %s n%s;' % (ty, off)]; o += z
+                while o < e:
+                    k = next(k for k in (4, 2, 1) if o % k == 0 and o + k <= e); R.append('    %s _u%02X;' % ({4: 'int', 2: 'short', 1: 'char'}[k], o)); o += k
+                b = b.replace(l, '\n'.join(R) + '\n')
+                for w in re.findall(r'(?m)^ +%s (tLocal\d+)(?: = \{\})?;$' % c, t): t = re.sub(r'\b%s\.a%s\[' % (w, off), '((%s*)&%s.n%s)[' % (ty, w, off), t)
+            if b != m[1]: t = t.replace(m[1], b, 1)
+        for i_, ty, v, L in re.findall(r'(?m)^( +)(int|unsigned int|float|short|unsigned short) (aLocal\d+)\[\] = \{ (.*) \};$', t):   # members with a value of their own: no plain struct, so not guarded
+            n = len(re.split(r',\s*(?![^(]*\))', L)); c = 'Values%s_%s' % (v[6:], s.self)
+            if n * tsize(ty) <= 4 or re.search(r'\b%s\[' % v, t.replace('%s %s[]' % (ty, v), '')): continue
+            t = t.replace('%s%s %s[] = {' % (i_, ty, v), '%s%s %s@ = {' % (i_, c, v), 1); t = re.sub(r'\b%s\b(?!@)' % v, '((%s*)&%s)' % (ty, v), t).replace(v + '@', v)
+            k = t.index('\n// 0x%016X\n' % (s.rd.rva + s.B)); t = t[:k] + '\nstruct %s\n{\n%s};\n' % (c, ''.join('    %s n%d = 0;\n' % (ty, j) for j in range(n))) + t[k:]
+        return t
     def braced(s, t):
         """`T t{ f(), g() };`: structs made for a constructor from left to right, which only braces do"""
         F = set(); K = []
@@ -2252,7 +2272,7 @@ class Writer:
             nx = ms[i+1][0] if i + 1 < len(ms) else x.size or None
             if arr:
                 es = tsize(t) or next((y.size for y in s.S.values() if y.name == t), 1); c = max(1, (nx - o) // es) if nx else 1; L.append('    %s %s[%d];' % (t, n, c)); at = o + es * c
-            else: L.append('    %s %s;%s// 0x%02X' % (t, n, ' ' * max(1, 34 - len(t) - len(n)), o)); at = o + tsize(t)
+            else: L.append('    %s %s;%s// %s' % (t, n, ' ' * max(1, 34 - len(t) - len(n)), '0x%02X' % o if o < 1 << 16 else '%Xh' % o)); at = o + tsize(t)   # a number of six digits would be read as an address
             al = max(al, tsize(t) or 8)
         if x.size == 1 and not ms: return L + ['};']
         if x.size > at:
