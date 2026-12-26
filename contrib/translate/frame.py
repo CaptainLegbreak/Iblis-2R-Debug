@@ -69,8 +69,10 @@ def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=()):
             if room - hi >= 64: cost += 2
             if room - hi >= (16 if wide else pad): cost += .6 if room - hi >= 16 or not cookie or nx % 16 else .2   # a hole: something the reader didn't see
             if not one and s.z >= need: cost += .1   # read as a whole by itself: a small struct passed by value
+            elif not one and s.big and need <= s.big: cost += .03   # members of an object whose size is known
             elif not one: cost += (.25 if s.addr or s.big else 1.6) + .02 * (j - i) + (.4 if not s.big and all(x.z == s.z and not x.addr for x in S[i:j]) and not s.addr else 0) + .12 * sum(x.addr and not x.z for x in S[i+1:j])
             if one and s.z and s.addr and lo > s.z: cost += .5
+            if not one: cost += .25 * sum(x.o % 8 == 0 and (x.addr or x.big) and not (s.big and x.o < s.o + s.big) and 4 <= x.o - w.o - (w.big or w.z or 1) and (w.big or w.z) for w, x in zip(S[i:j], S[i+1:j]))   # room left in front of what is seen by its address: more likely one that begins there
             if not one: cost += .3 * sum(x.z == 8 and x.o % 8 == 4 for x in S[i+1:j])   # two halves read as one: a struct of its own
             if s.big and need > s.big: cost += .5   # known to end before the others begin
             if not one and s.z >= need and need <= 8 and max(align(max(x.z, 1)) for x in S[i+1:j]) <= low(s.o): pass   # its members need no more

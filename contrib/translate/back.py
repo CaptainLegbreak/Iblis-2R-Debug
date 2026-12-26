@@ -371,8 +371,47 @@ class Writer:
                     if m <= 0: continue
                     e = frame.misplaced(z[:q] + [n, m] + z[q+1:], U[:q] + [u_(i, c), u_(i + c, k - c)] + U[q+1:], L[:q] + [l_(i, c), l_(i + c, k - c)] + L[q+1:], G[:q] + [G[q]] + G[q:])
                     if not e: s.exactly = 0; return B[:q] + [(i, c, n, n, n, g), (i + c, k - c, m, m, m, g)] + B[q+1:]
+        if d and 8 < len(R) < 700 and s.opt.get('climb', 1):
+            B = s.climb(rd, S, [r[:2] + (v,) + tuple(r[3:]) for r, v in zip(R, z)], G, used, late, H, d)
+            if B is not None: s.exactly = 0; return B
         s.exactly = d
         return [(r[0], r[1], v) + tuple(r[3:]) for r, v in zip(R, z)] if not d else R
+    def climb(s, rd, S, B, G, used, late, H, d):
+        """one change after the other, objects taken apart, joined or of another size, as long as the compiler's own order comes closer; the objects when it is met"""
+        import time
+        t0 = time.time(); top = rd.cookie if rd.cookie is not None else rd.fr; end = lambda x: x.o + (x.z or min(x.big or 1, 1 << 20)); known = lambda x: x.big and x.o not in H
+        U = [used(S[b[0]:b[0]+b[1]]) for b in B]; L = [late(S[b[0]:b[0]+b[1]]) for b in B]; Z = [b[2] for b in B]; G = list(G); K = [(b[0], b[1]) for b in B]
+        far = lambda z, u, l, g: sum(abs(i - k) for k, i in enumerate(frame.order(z, u, l, g)))
+        room = lambda q, K: (S[K[q+1][0]].o if q + 1 < len(K) else top) - S[K[q][0]].o
+        def tight(i, k): e = max(max(end(x) for x in S[i:i+k]), S[i].o + (S[i].big if known(S[i]) else 0)) - S[i].o; return e if e in (1, 2) else e + 3 & ~3
+        now = far(Z, U, L, G)
+        while now and time.time() - t0 < s.opt.get('climb', 1) * 12:
+            best = None
+            def see(z, u, l, g, k):
+                nonlocal best
+                f = far(z, u, l, g)
+                if f < now and (best is None or f < best[0]): best = (f, z, u, l, g, k)
+            for q, (i, k) in enumerate(K):
+                x = S[i]
+                for c in range(1, k):
+                    if S[i+c].o % 8 or known(x) and S[i+c].o < x.o + x.big: continue
+                    n, m = tight(i, c), tight(i + c, k - c)
+                    for m_ in {m, max(m, min(Z[q] - (S[i+c].o - x.o), room(q, K) - (S[i+c].o - x.o)))}:
+                        if n <= S[i+c].o - x.o: see(Z[:q] + [n, m_] + Z[q+1:], U[:q] + [used(S[i:i+c]), used(S[i+c:i+k])] + U[q+1:], L[:q] + [late(S[i:i+c]), late(S[i+c:i+k])] + L[q+1:], G[:q] + [G[q], G[q]] + G[q+1:], K[:q] + [(i, c), (i + c, k - c)] + K[q+1:])
+                if q + 1 < len(K) and G[q] == G[q+1] and (x.addr or x.big) and not (known(x) and k == 1) and not S[K[q+1][0]].o in rd.alone and x.o not in rd.alone:
+                    n = S[K[q+1][0]].o + Z[q+1] - x.o
+                    if n >= 8: see(Z[:q] + [n] + Z[q+2:], U[:q] + [U[q] + U[q+1]] + U[q+2:], L[:q] + [max(L[q], L[q+1])] + L[q+2:], G[:q] + G[q+1:], K[:q] + [(i, k + K[q+1][1])] + K[q+2:])
+                if not (known(x) and k == 1) and (x.addr or k > 1) and not x.step:
+                    r = room(q, K); lo = tight(i, k)
+                    for v in range(max(lo, r - 15), r + 1):
+                        if v % 4 == 0 and v != Z[q]: see(Z[:q] + [v] + Z[q+1:], U, L, G, K)
+                if G[q] and time.time() - t0 > s.opt.get('climb', 1) * 12: break
+            if best is None: break
+            now, Z, U, L, G, K = best
+        s.climbed = now
+        if now and now >= d / 3: return None
+        E = [(i, k, v, v, v, (0, 1, 1, 2)[g]) for (i, k), v, g in zip(K, Z, G)]
+        return E
     def var(s, off):
         """(key, offset inside) of the object at a frame offset"""
         if s.rd.var and off >= s.rd.pb + 8*s.rd.var: return ('p', s.rd.var - 1), off - s.rd.pb - 8*(s.rd.var - 1)
@@ -1573,7 +1612,7 @@ class Writer:
                 if z.op == 'rcall': return s.rcall(z, st)
                 if z.op == 'ao' and z.a[0].op == 'sl':
                     key, q = s.var(z.a[0].d)
-                    if q == 0 and s.obj.get(key[1], (0, 0))[:2] == ('st', c.d): s.ev(key, 8); s.S.setdefault(('loc', key[1]), st) ; 
+                    if q == 0 and s.obj.get(key[1], (0, 0))[:2] == ('st', c.d) and (c.d <= 8 or s.guarded is None or getattr(s, 'exactly', 1) != 0 or ('loc', key[1]) in s.S or st.__dict__.setdefault('gd', key[1] in s.guarded) == (key[1] in s.guarded)): s.ev(key, 8); s.S.setdefault(('loc', key[1]), st) ; 
                     if q == 0 and s.S.get(('loc', key[1])) is st: return s.full(key)
                 return '*(%s*)%s' % (st.name, s.ex(z, 'void*', 14))
             r = side(v); l = side(d)
