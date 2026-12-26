@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140885730",
+ "target": "Stream_140885730::Stream_140885730",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140885730",
+  "0x0000000140887960",
+  "0x0000000140887A04",
+  "0x0000000140887B40"
+ ],
+ "imports": {},
+ "source_sha256": "8a0a4a4bb93645ca5987a6984c62d538df155945cdbd9f8175609f38ee0db1f5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 23:13:25",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2d-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-26 03:53:26Z",
+   "released": "2026-12-26 04:23:19Z",
+   "reason": "constructor of a class with a virtual base, made by the compiler: 6 bytes, or dword [slot],1 against our three instructions",
+   "compiles": 9,
+   "distance": 1006,
+   "last_problem": "BaseB: ours is 222 bytes, the original is 216",
+   "best": true
+  }
+ ]
+}
