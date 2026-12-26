@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-26 16:09:21Z",
+  "released": "2026-12-26 17:36:18Z",
+  "reason": "no function: the last 18 bytes (restore of rbx, rsi, rdi, r14, ret) of an optimized or assembler routine. Not writable as C++ at /Od",
+  "compiles": 1,
+  "distance": 17,
+  "last_problem": "sub_00000001442AE846: 17 byte(s) differ, first at +0x0: ours 4c 89 4c 24 20 4c 89 44 / original 48 8b 5c 24 18 48 8b 74",
+  "best": true
  }
 ]

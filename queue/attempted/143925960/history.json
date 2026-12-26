@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-26 16:09:21Z",
+  "released": "2026-12-26 17:36:18Z",
+  "reason": "the C++14 source `p->data = new Color[n]; ... p->data[i] = Color(0, 0, 0, 255);` has equal code of its own, but its vector constructor iterator (??_H) is the 92-byte C++14 one and the image has the 102-byte C++17 one at 0x14033B950. In C++17 the assignment puts the colour away in a slot first (8 bytes more)",
+  "compiles": 1,
+  "distance": 1008,
+  "last_problem": "sub_0000000143925960: ours is 381 bytes, the original is 373",
+  "best": true
  }
 ]

@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-26 16:09:21Z",
+  "released": "2026-12-26 17:36:18Z",
+  "reason": "start-up code of a prebuilt Microsoft library object, built optimized (tail call `jmp atexit` after _Mtx_init_in_situ): not this project's /Od compiler. Belongs with the library functions",
+  "compiles": 1,
+  "distance": 1034,
+  "last_problem": "sub_0000000140303D20: ours is 3 bytes, the original is 37",
+  "best": true
  }
 ]

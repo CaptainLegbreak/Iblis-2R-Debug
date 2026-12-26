@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-26 16:09:21Z",
+  "released": "2026-12-26 17:36:18Z",
+  "reason": "only the place of one local differs: the original keeps 8 zeroed bytes at 0x24, right after a 4-byte `?:` result at 0x20; every 8-byte type tried (two ints, int[2], char[8], double, packed structs) goes to 0x28 or further. contrib/rewrite --frame finds it equal with an int[1] into which 8 bytes are written, which cannot be the real source",
+  "compiles": 1,
+  "distance": 2,
+  "last_problem": "sub_00000001448B3FA0: 2 byte(s) differ, first at +0x42: ours 28 00 00 00 00 48 8b 84 / original 24 00 00 00 00 48 8b 84",
+  "best": true
  }
 ]
