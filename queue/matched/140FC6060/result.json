@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FC6060",
+ "target": "NetworkProtocolLayer::ReceiveSystemMessage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140FC6060",
+  "0x0000000140FEB0A0",
+  "0x0000000140FEB1A0"
+ ],
+ "imports": {},
+ "source_sha256": "4465c4585f030b6d8a6e56a6b11b60229e0e387d14f6bc931cb6826e6082d5d2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 21:17:57",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 05:28:32"
+}

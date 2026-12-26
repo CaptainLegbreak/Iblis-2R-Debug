@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140677B70",
+ "target": "sub_0000000140677B70",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140677B70"
+ ],
+ "imports": {},
+ "source_sha256": "e657c11903d5b308d6a38948ffd4cea23c774777b96beaecb57d5634dc2da58b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 21:17:55",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 23:05:53Z",
+   "released": "2026-12-25 23:19:27Z",
+   "reason": "best source 126 bytes vs 121; first diff at +0x17 (target 0x7c vs ours 0x44): extra mov rax,[rsp+0x50] before first rep movsb; tried struct assignment, __movsb, memcpy, #pragma intrinsic(memcpy), and defaulted operator=; see work/b28_140677B70_try*.log",
+   "compiles": 6,
+   "distance": 1002,
+   "last_problem": "Object_140677B70::operator=: ours is 208 bytes, the original is 121",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 05:28:32"
+}

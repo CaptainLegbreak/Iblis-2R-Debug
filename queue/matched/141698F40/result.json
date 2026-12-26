@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141698F40",
+ "target": "GridImageWidget::Draw",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141698F40"
+ ],
+ "imports": {},
+ "source_sha256": "d4af283f5218353f49c1c642eb3e16966bd3b7bd7ad9c6a0fc48d3a048a816e9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:27:10",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 05:28:32"
+}
