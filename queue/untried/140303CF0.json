@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-26 06:24:23Z",
   "reason": "contrib/translate: not translated: error: KeyError('rsp')"
+ },
+ {
+  "chat": "2d-8osc",
+  "contributor": "8osc",
+  "time": "2026-12-26 18:20:51Z",
+  "reason": "not game code: optimized initializer of the prebuilt STL (_Mtx_init_in_situ, then atexit)"
  }
 ]

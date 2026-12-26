@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-26 06:55:53Z",
   "reason": "contrib/translate: not translated: indirect jump"
+ },
+ {
+  "chat": "2d-8osc",
+  "contributor": "8osc",
+  "time": "2026-12-26 18:20:51Z",
+  "reason": "not game code: `jmp rax`, the runtime's __guard_dispatch_icall (prebuilt)"
  }
 ]
