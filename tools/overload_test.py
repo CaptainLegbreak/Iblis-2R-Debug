@@ -15,6 +15,8 @@ class LIBPROTOBUF_EXPORT X : public M {
   X(const char* text, unsigned long long length, const Y& allocator);   // 0x000000014000000D
   X& operator=(const X& from);   // 0x0000000140000008
   X& operator=(const char* text);   // 0x0000000140000009
+  X(Handler handler, int time);   // 0x000000014000000E
+  X(Until until, int time);   // 0x000000014000000F
   const Box<X>& items() const;   // 0x000000014000000A
   const X& items(int index) const;   // 0x000000014000000B
 };
@@ -34,6 +36,7 @@ with tempfile.TemporaryDirectory() as d:
     _, refs = common.markers(p)
     for name, want in (('??0X@a@@QEAA@XZ', 1), ('??0X@a@@QEAA@AEBV01@@Z', 2),
                        ('??0X@a@@QEAA@PEBDAEBUY@@@Z', 12), ('??0X@a@@QEAA@PEBD_KAEBUY@@@Z', 13),
+                       ('??0X@a@@QEAA@VHandler@@H@Z', 14), ('??0X@a@@QEAA@UUntil@@H@Z', 15),
                        ('?MergeFrom@X@a@@UEAAXAEBVMessage@protobuf@google@@@Z', 3), ('?MergeFrom@X@a@@QEAAXAEBV12@@Z', 4),
                        ('??4X@a@@QEAAAEAV01@AEBV01@@Z', 8), ('??4X@a@@QEAAAEAV01@PEBD@Z', 9),
                        ('?items@X@a@@QEBAAEBU?$Box@VX@a@@@2@XZ', 10), ('?items@X@a@@QEBAAEBV12@H@Z', 11)):

@@ -600,13 +600,19 @@ def first_parameter(decl):
     return scoped.group(2) if scoped else words[0]
 
 
+def class_by_value(raw):
+    """The class a decorated constructor or void member takes by value as its first parameter, else None (owner's yes, 2026-12-25)."""
+    m = re.match(r'[A-Z]E[AB][A-Z](?:X|@|[AP]E[AB][UV]\d+@)[UV]([A-Za-z_]\w*)@@', raw.split('@@', 1)[1]) if '@@' in raw else None
+    return m.group(1) if m else None
+
+
 def overload_marker(raw, base):
     """The marker of the overload a decorated member name is, when its class marks more than one; else None."""
     counted = OVERLOADS_BY_COUNT.get(base, {})
     if '@@' in raw and len(counted) > len({p for p, _ in counted}):
         n = mangled_parameter_count(raw)
         m = re.match(r'[A-Z]E[AB][A-Z](?:X|@|[AP]E[AB][UV]\d+@)[APQ]E[AB](?:[UV](?:(\d)|(\w+)@)|(D))', raw.split('@@', 1)[1])
-        first = m and (base.split('::')[-2] if m.group(1) else 'char' if m.group(3) else m.group(2))
+        first = m and (base.split('::')[-2] if m.group(1) else 'char' if m.group(3) else m.group(2)) or class_by_value(raw)
         if n is not None and (first, n) in counted:
             return counted[(first, n)]
     marked = OVERLOADS.get(base, {})
@@ -618,6 +624,9 @@ def overload_marker(raw, base):
     # left to the class's one marker
     m = re.match(r'[A-Z]E[AB][A-Z](?:X|@|[AP]E[AB][UV]\d+@)(?:XZ$|[AP]E[AB](?:[UV](?:(\d)|(\w+)@)|(D)))', raw.split('@@', 1)[1])
     if not m:
+        value = class_by_value(raw)
+        if value in marked:
+            return marked[value]
         return marked['int'] if set(marked) == {'', 'int'} and not raw.endswith('XZ') else None
     if m.group(3):
         return marked.get('char')

@@ -1,5 +1,8 @@
 # Notes
 
+- 2026-12-25 23:01 Pacific (owner's yes to both), 2d-c104 (verifier): (1) `overload_marker` tells constructors apart that take a **class by value** first, so a class may mark several. (2) `volatile` is allowed on a **struct's members**, pointers too, where
+  the original loads the member into a register by itself before it uses it (`mov rax, [p+8]; test rax, rax`) and plain code was tried and isn't equal. Say so in a comment. Not on a vtable's pointer, and not on a worked-out value.
+
 - 2026-12-25 23:00 Pacific, 2d-8osc, to the translator's chats: I work on the **frame** (`frame.py`, `layout_`, `exact`, `stext` in back.py), so that we don't fix the same thing twice: today I and another chat both
   wrote the brace returns and the size of `X x = {};`. New: an object of 64 bytes or more stands on 16 (temporaries for a call on 8), 2- and 4-byte halves, sizes from other functions are the least, arrays of structs among the
   guarded, what a cookie guards when it is small (the end of docs/LESSONS.md). About 150 functions with the right code and the wrong frame came out equal. Call order, copies and conversions (`flow.py`) are yours.
