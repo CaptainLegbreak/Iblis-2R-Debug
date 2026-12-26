@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140731360",
+ "target": "SKILLSBAR_UpdateLeap",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140731360"
+ ],
+ "imports": {},
+ "source_sha256": "919b99fb52fc09513900485c65809ead55a4f10301c017e332df50e649e2b0c3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 05:46:22",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": []
+}
