@@ -51,7 +51,7 @@ __m128 sub_00000001414E7590(__m128);   // 0x00000001414E7590
 // iblis: differs a struct is passed by value
 __m128 sub_00000001414E75C0(__m128);   // 0x00000001414E75C0
 // iblis: differs a struct is passed by value
-__m128 sub_00000001414E76C0(__m128, __m128, __m128);   // 0x00000001414E76C0
+__m128 __vectorcall sub_00000001414E76C0(__m128, __m128, __m128);   // 0x00000001414E76C0
 Object_14188C6E0 sub_00000001418032E0(void*, Object_1418032E0*);   // 0x00000001418032E0
 // iblis: differs it hands back a struct
 __m128 sub_00000001418037B0(__m128);   // 0x00000001418037B0
@@ -90,7 +90,7 @@ void sub_000000014188C6E0(Object_14188C6E0_5* pArg1, void* pArg2, void* pArg3)
         float fLocal16 = bcGetY(nLocal14);
         float fLocal17 = bcGetZ(nLocal14);
         int nLocal18 = fLocal15 > fLocal16 && fLocal15 > fLocal17 ? 0 : (fLocal16 > fLocal17 ? 1 : 2);
-        if (1.1920929e-07f * fLocal2 > sub_00000001413D5470(nLocal14, nLocal18))
+        if (sub_00000001413D5470(nLocal14, nLocal18) < 1.1920929e-07f * fLocal2)
         {
             break;
         }
