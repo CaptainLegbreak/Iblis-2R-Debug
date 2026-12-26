@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001430D1210",
  "target": "ComputeTask::Create",
  "problems": [],
@@ -49,5 +49,7 @@
    "distance": 1184,
    "last_problem": "ComputeTask::Create: ours is 7016 bytes, the original is 6832"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 19:49:34"
 }
