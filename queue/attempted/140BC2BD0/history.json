@@ -9,5 +9,15 @@
   "distance": 1011,
   "last_problem": "sub_0000000140BC2BD0_RunWindow: ours is 390 bytes, the original is 379",
   "best": true
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-26 09:31:50Z",
+  "released": "2026-12-26 09:47:56Z",
+  "reason": "best 390 bytes vs 379; first diff at +0x0: original 88 54 24 10 (mov [rsp+0x10],dl) vs ours 48 89 4c 24 08 (mov [rsp+8],rcx); missing second bool argument home store and inner lambda capture order; 1 compile this batch.",
+  "compiles": 1,
+  "distance": 1011,
+  "last_problem": "sub_0000000140BC2BD0_RunWindow: ours is 390 bytes, the original is 379"
  }
 ]
