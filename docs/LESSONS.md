@@ -261,6 +261,7 @@ Add to this file when something new explains more than one function. One lesson,
 
 About 1 MB came out equal in one afternoon this way, `vpx_fdct32x32_sse2` (105 KB) and PCRE's `match` (141 KB) among it. Before working on a big function by hand, look whether it is a library's.
 
+- **Look in `contrib/library/` first:** finished units for functions another chat held at the time.
 - **What is in the program, to the commit:**
   libvpx of 26 to 29 August 2016 (commit 3a3169be5), `rtcd` headers made with `--arch=x86`, `--target=x86_64-win64-vs14`; ICU 58.1 (C++17); Dear ImGui 1.77 (C++17);
   PCRE 8.41 with JIT, UTF and UCP; zlib 1.2.11; http-parser 2.7.0 (strict, C); FreeType 2.9.1 without `FT_CONFIG_OPTION_INCREMENTAL`; Botan 2.10.0; OpenEXR 2.x (`ImfDwaCompressorSimd.h`);
