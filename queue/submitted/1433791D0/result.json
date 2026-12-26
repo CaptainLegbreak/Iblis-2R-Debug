@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001433791D0",
+ "target": "sub_00000001433791D0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001433791D0"
+ ],
+ "imports": {},
+ "source_sha256": "07fdf2a67dd5edc98b0fc1994037c0fd2dc4299b82a31c63aa86357eb81747f2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:08:07",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-25 12:06:25",
+   "compiles": 4,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r-debug\\work\\_verify\\1433791D0\\candidate.cpp(110): error C2664: 'void VectorConstructorIterator(__int64,__int64,__int64,void (__cdecl *)(void *))': cannot convert argument 1 from 'unsigned char *' to '__int64'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "2026-12-25 18:53:18Z",
+   "released": "2026-12-25 18:54:25Z",
+   "reason": "transplanted from a verified function of the same shape; the final match or submit refused it, see the logged problem",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  },
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "2026-12-25 19:01:20Z",
+   "released": "2026-12-25 19:02:41Z",
+   "reason": "transplanted from a verified function of the same shape; the final match or submit refused it, see the logged problem",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
+  }
+ ]
+}
