@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001452FAD10",
+ "target": "Stream_1452FAD10::Stream_1452FAD10",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014385AD50",
+  "0x000000014385ADA4",
+  "0x000000014385AE80",
+  "0x00000001452FAD10"
+ ],
+ "imports": {},
+ "source_sha256": "1bb0280f0120103df57cbd288c297b79353230bed8c62b816ccb3e0bee049334",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 00:09:55",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
