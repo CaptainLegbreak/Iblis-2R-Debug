@@ -343,3 +343,9 @@ About 1 MB came out equal in one afternoon this way, `vpx_fdct32x32_sse2` (105 K
 - **Two variables of one name.** `ptItemStats` in two cases of a `switch` is two variables, each declared in its own case, and each has its own slot (0x140A51AA0, 0x14084A5E0).
 - A class with several constructors: give each a parameter type of its own (`struct Type_X;`, `C(Type_X*)`). With `void*` among them the judge takes the wrong one's address.
 - An array of char in a struct puts it with the cookie's guarded ones, so padding matters: write `int _unk0x04;`, not `char _unk0x04[4];`, in a struct that isn't guarded (0x1436C1A00).
+- **The right operand worked out first** (`a() / b()` where b's value is put away before a's call; `cmp eax, ecx` the wrong way round): the right side makes a temporary the compiler brings forward. Three sources of it, all lost when a value is named
+  first: a call's result bound to `const T&` (`(float)A() / (float)max(B(p), C(p))`, 0x143EF5D40); a member call on a worked-out object (`&pTables->n1510` or `p->pWidget`) written inside the expression, not through a local pointer (0x1404BFFC0);
+  a member function that gives a struct back by value (`rc.y + rc.h / 2 - p->pWidget->GetSize().h / 2`, C++17, 0x143EDC6A0).
+- **The build verification tests** (0x1407731A0, 0x140773410, 0x1407736D0, 0x14078A060, 0x140788B40, 0x1407E57E0, 0x1408152C0, 0x1408157F0, 0x1408CFCA0): a braced list of `Step(lambda, 3000)`. Write each lambda's `std::function` as a class of its own with its constructor's address, a lambda with captures as a class made in place,
+  and one made by a function as a class with an empty default constructor (C++17), or there is one copy too many.
+- **Default member values and `T t = { a, b };`** store member by member without clearing the padding, and clear an array member (`char a40[8] = {}`) with `rep stosb` (0x1404BFFC0, 0x1405224A0). Such a struct doesn't bring a stack cookie either.
