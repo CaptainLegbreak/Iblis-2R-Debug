@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000142B810B0",
+ "chat": "2d-mr5v",
+ "contributor": "Mars",
+ "claimed": "2026-12-26 00:18:32Z",
+ "batch": "2d-mr5v-20261226001832",
+ "size": 455,
+ "name": "Renderer::CreateRenderPipeline",
+ "file": "Source/D2Render/renderer.cpp",
+ "via": "va"
+}
