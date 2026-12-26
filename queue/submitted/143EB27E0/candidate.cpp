@@ -1,3 +1,5 @@
+
+
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_143EB42D0;
@@ -83,14 +85,14 @@ void CODEC_DecodeCell(Object_143EB27E0_1* pArg1, void* pArg2, Object_143EB27E0* 
                 int nLocal6 = 0;
                 for (; nLocal6 < pArg1->n18; ++nLocal6, pLocal3 = (Object_143EB27E0_3*)(&pLocal3->n05), pLocal5 = (Object_143EB27E0_4*)(&((char*)pLocal5)[pArg3->n10]))
                 {
-                    sub_00000001403A6390(pLocal3, pLocal5, (void*)(long long)pArg1->n14);
+                    sub_00000001403A6390(pLocal3, pLocal5, (long long)pArg1->n14);
                 }
                 pLocal3 = (Object_143EB27E0_3*)pArg1->p08;
                 pLocal5 = (Object_143EB27E0_4*)(&tLocal4);
                 nLocal6 = 0;
                 for (; nLocal6 < pArg1->n18; ++nLocal6, pLocal3 = (Object_143EB27E0_3*)(&((char*)pLocal3)[pArg1->n10]), pLocal5 = (Object_143EB27E0_4*)(&pLocal5->n05))
                 {
-                    sub_00000001403A6390(pLocal3, pLocal5, (void*)(long long)pArg1->n14);
+                    sub_00000001403A6390(pLocal3, pLocal5, (long long)pArg1->n14);
                 }
             }
         }
@@ -115,9 +117,9 @@ void CODEC_DecodeCell(Object_143EB27E0_1* pArg1, void* pArg2, Object_143EB27E0* 
             int nLocal12 = 0;
             for (; nLocal12 < pArg1->n14; ++nLocal12)
             {
-                void* pLocal13 = pArg5->p00;
-                unsigned long long nLocal14 = (long long)BITMANIP_Read(pArg2, (void*)(unsigned long long)nLocal8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2CMP\\src\\Codec.cpp", 494);
-                ((unsigned char*)pLocal7)[nLocal12] = ((Object_143EB27E0_6*)((char*)pLocal13 + nLocal14))->n00;
+                auto xTmp18 = (char*)pArg5->p00;
+                unsigned long long nLocal13 = (long long)BITMANIP_Read(pArg2, (void*)(unsigned long long)nLocal8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2CMP\\src\\Codec.cpp", 494);
+                ((unsigned char*)pLocal7)[nLocal12] = ((Object_143EB27E0_6*)(xTmp18 + nLocal13))->n00;
             }
         }
     }

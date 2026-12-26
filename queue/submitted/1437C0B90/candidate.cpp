@@ -1,3 +1,5 @@
+
+
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_1437C0AD0;
@@ -77,7 +79,7 @@ int sub_00000001437C0B90(double fArg1, Object_1437C0B90* pArg2, int nArg3)
             if (nLocal10 < sub_00000001437C16A0(g_0000000148273140))
             {
                 nLocal10 >= 0 || (_wassert(L"index >= 0", L"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\ryu\\d2s.cpp", 742), 0);
-                pArg2->n00 = pArg2->n00 / (unsigned long long)((long long*)g_0000000148273140)[((volatile unsigned long long)(long long)nLocal10)];
+                pArg2->n00 = pArg2->n00 / (unsigned long long)((long long*)g_0000000148273140)[(long long)nLocal10];
                 unsigned char nLocal12 = (unsigned char)(pArg2->n00 % 10);
                 pArg2->n00 = pArg2->n00 / 10;
                 if (nLocal12 >= 5 && (nLocal8 < 308 || pArg2->n00 < (unsigned long long)((long long*)g_00000001482730B0)[nArg3 - 1]))
