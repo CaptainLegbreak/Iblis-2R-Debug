@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-26 01:11:54Z",
+  "reason": "contrib/translate only, no work by hand; written, not equal: COMPILE_ERROR Z:\\root\\judge\\work\\_translate\\0\\u141150590.cpp(103): error C2535: 'Object_1411999E0::Object_1411999E0(void *,void *)': member function a"
+ }
+]

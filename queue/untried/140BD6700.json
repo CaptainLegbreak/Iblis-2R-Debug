@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-26 01:11:54Z",
+  "reason": "contrib/translate only, no work by hand; 119 instructions differ besides frame offsets; written, not equal: DIFF data $LN141: 1 byte(s) differ, first at +0x6c: ours 20 16 00 00 e8 00 00 00 / original 10 16 00 00 e8 12 e2 50"
+ }
+]

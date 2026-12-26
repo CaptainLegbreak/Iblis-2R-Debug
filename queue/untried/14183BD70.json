@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-26 01:11:54Z",
+  "reason": "contrib/translate only, no work by hand; 979 instructions differ besides frame offsets; written, not equal: DIFF sub_000000014183BD70: ours is 8749 bytes, the original is 8653"
+ }
+]
