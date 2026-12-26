@@ -1,0 +1,82 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014385D7A0",
+ "target": "sub_000000014385D7A0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014385D7A0"
+ ],
+ "imports": {},
+ "source_sha256": "a65aac02d0c7f652c486f6ebb1b245952826fdd2751821471b03c149891a48cd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 16:27:16",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "std::D::DU?$char_traits::?$basic_streambuf::gbump: 24 byte(s) differ, first at +0x26: ours 8b 44 24 08 48 8b 40 38 / original 63 44 24 10 48 8b 4c 24",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x14130D5D0: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: std::D::DU?$char_traits::?$basic_streambuf::gbump: 24 byte(s) differ, first at +0x26: ours 8b 44 24 08 48 8b 40 38 / original 63 44 24 10 48 8b 4c 24"
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 02:49:19Z",
+   "released": "2026-12-25 03:05:52Z",
+   "reason": "helper std::basic_streambuf::gbump is 24 bytes different first at +0x26; basic_streambuf helper form tried; target body not matched.",
+   "compiles": 2,
+   "distance": 24,
+   "last_problem": "std::D::DU?$char_traits::?$basic_streambuf::gbump: 24 byte(s) differ, first at +0x26: ours 8b 44 24 08 48 8b 40 38 / original 63 44 24 10 48 8b 4c 24"
+  },
+  {
+   "chat": "2d-8osc",
+   "contributor": "8osc",
+   "claimed": "2026-12-26 08:46:29Z",
+   "released": "2026-12-26 10:13:50Z",
+   "reason": "bytes equal, INCONSISTENT only because build/registry.json calls 0x14088CC00 `while`; needs a fix in the registry, not in the source (NOTES.md)",
+   "compiles": 17,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-26 11:00:10Z",
+   "released": "2026-12-26 11:08:57Z",
+   "reason": "bytes equal 458/458 but INCONSISTENT: registry names 0x14088CC00 'while' (C++ keyword), cannot declare under that name; marker does not suppress a verified definition; 1 compile this batch",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
+  },
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 11:24:26Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "EQUAL, but 0x14088CC00 is named \"while\" in build/registry.json (basic_streambuf::xsgetn, its definition was read wrong): once that name is mended this can be submitted as it is",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
+  },
+  {
+   "chat": "2d-8osc",
+   "contributor": "8osc",
+   "claimed": "",
+   "released": "2026-12-26 16:22:24",
+   "compiles": 12,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
