@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000142F74590",
+ "chat": "2d-8osc",
+ "contributor": "8osc",
+ "claimed": "2026-12-26 03:53:53Z",
+ "batch": "2d-8osc-20261225195353",
+ "size": 1243,
+ "name": "SpotLightShadows::CopyDebugSurfaces",
+ "file": "Source/D2Render/shadow_pass.cpp",
+ "via": "va"
+}
