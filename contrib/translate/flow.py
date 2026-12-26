@@ -271,8 +271,9 @@ class Flow:
         for f, L in H.items():
             if len(L) != F[f] or len({(i, z) for _, _, i, z in L}) != 1 or s.rd.rva == f: continue
             np = [at(c.a[i]) > at(y.n.a[0]) for y, c, i, z in L]   # a class with constructors is copied out of the callee's object once, and that lies behind; a plain struct's lies in front
+            def again(y): k = s.it.index(y); return any(w.op == 'copy' and at(w.a[1]) == at(y.n.a[0]) for q in s.it[k+1:k+3] if q.n is not None for w in walk(q.n))
+            if any(np) and all(again(y) and C[at(y.n.a[0])] == 2 for y, *_ in L): np = [False] * len(np)   # copied once more for the argument
             if not any(np):   # a plain struct: C++14 copies it out of the callee's object and from there to a new variable, C++17 at once
-                def again(y): k = s.it.index(y); return any(w.op == 'copy' and at(w.a[1]) == at(y.n.a[0]) for q in s.it[k+1:k+3] if q.n is not None for w in walk(q.n))
                 for y, c, i, z in L:
                     if not again(y): s.rd.cpp17 = True; s.rd.alone.add(at(y.n.a[0])); s.rd.big[at(y.n.a[0])] = z   # and what is made at once is a variable, not a member
             for y, c, i, z in L:
@@ -433,7 +434,7 @@ class Flow:
                 if len(F) < 2 or sum(1 for it in s.it if it.n is not None for w in walk(it.n) if w.op in ('ao', 'ld') and w.a[0].op == 'sl' and w.a[0].d == o) != 2 or a.op == 'ld' and q > o + 8: continue
                 al = max(s.it[m].n.a[0].sz for _, m in F); sz = (q - o + al - 1) // al * al
                 if a.op == 'ld' and sz != 8: continue
-                c.a[i] = N('agg', 8, [s.it[m].n.a[1] for _, m in F], (o, sz)); c.a[i].u = True; gone += [m for _, m in F]; s.rd.big[o] = sz
+                c.a[i] = N('agg', 8, [s.it[m].n.a[1] for _, m in F], (o, sz)); c.a[i].u = True; c.a[i].x = 'ref' if a.op == 'ao' else None; gone += [m for _, m in F]; s.rd.big[o] = sz
                 for w, _ in F: s.rd.slots.pop(w, None); s.rd.lea.discard(w)
             if gone:
                 for m in sorted(gone, reverse=True): s.it[m+1].a = s.it[m].a; del s.it[m]
@@ -1051,7 +1052,7 @@ class Flow:
                 if x.k != 'S' or x.n.op != '=': continue
                 v = slot_of(x.n.a[0])
                 if v is None or v in s.addrs or v in s.nofold or len(s.loads.get(v, [])) != 1 or len(s.stores.get(v, [])) != 1: continue
-                if how == 'spill' and x.e not in s.rd.spill or how in ('force', 'only') and v not in s.force or v in s.opt.get('keep', ()) or how == 'inside' and v not in s.inside or how == 'twice' and (v not in s.rd.twice or not any(z.op == 'call' for z in walk(s.it[k+1].n or N('c', 1, d=0)))): continue
+                if how == 'spill' and x.e not in s.rd.spill or how in ('force', 'only') and v not in s.force or v in s.opt.get('keep', ()) or v in s.rd.keep or how == 'inside' and v not in s.inside or how == 'twice' and (v not in s.rd.twice or not any(z.op == 'call' for z in walk(s.it[k+1].n or N('c', 1, d=0)))): continue
                 if how == 'callee':
                     c = next((z for y in s.it[k+1:k+14] if y.n is not None for z in walk(y.n) if z.op == 'call' and (z.a[0] is s.loads[v][0] or z.a[0].op == 'ld' and (z.a[0].a[0] is s.loads[v][0] or z.a[0].a[0].op == 'at' and len(z.a[0].a[0].a) == 1 and z.a[0].a[0].a[0] is s.loads[v][0]))), None)
                     if c is None: continue
@@ -1266,6 +1267,7 @@ class Flow:
         if order != sorted(order) and base == 0 and [o for o in order if o >= 0] == order[:sum(o >= 0 for o in order)] and order == sorted(order, key=lambda o: o & ((1 << 64) - 1)): uns = True
         T = sorted(set(M.values()) | {default}); endA = s.it[hi].a if hi < len(s.it) else s.rd.END; top = T[-1]
         if d < hi and s.it[d].a != T[0]: return None
+        if n == 1 and bound is None and not far and default > endA and default != s.rd.END and not first: return None   # `if (n != 0) break;`: a switch ends where its block does
         js = [z.t for z in s.it[d:hi] if z.k == 'J' and z.t > z.a and z.t >= top and z.a < max(top, z.a)]
         cand = [z.t for z in s.it[d:hi] if (z.k == 'J' or z.k == 'R' and z.t == s.rd.END == endA) and z.t >= top and z.a >= T[0] and z.a < top]
         L = max(set(cand), key=cand.count) if cand else default if default == top else None

@@ -89,8 +89,8 @@ def proto(t):
         COMPLEX.add(t); r = None
     if n == 'operator new[]' and sg and len(sg) == 1: return n, 'void*', ['unsigned long long'], False, False
     if n == 'operator delete[]' and sg and len(sg) == 1: return n, 'void', ['void*'], False, False
-    if '<' in n or re.search(r'operator \W?\w+\W*$', n) and not re.search(r'operator (new|delete)$', n): raise Bail('special name ' + n[:30])
-    if ('~' in n or 'operator' in n) and not re.search(r'operator (new|delete)$', n):
+    if '<' in n or re.search(r'operator \W?\w+\W*$', n) and not re.search(r'operator (new|delete)(\[\])?$', n): raise Bail('special name ' + n[:30])
+    if ('~' in n or 'operator' in n) and not re.search(r'operator (new|delete)(\[\])?$', n):
         if va or sg is None: raise Bail('special name ' + n[:30])
         if '~' in n: r = ('void', ['void*'])
         if r and len(r[1]) == len(sg) - 1: r = (r[0], ['void*'] + r[1])

@@ -580,7 +580,7 @@ class Writer:
     def asplus(s, r):
         """`*(p + i)` where the code adds the pointer to the index"""
         t = re.fullmatch(r'\(\((\w[\w ]*\*)\)(\w[\w>.-]*)\)\[([^\[\]]*)\](?:\.(\w+))?', r[0])
-        if not t: return r
+        if not t or t[3].isdigit(): return r   # with a number for its index only `p[2]` works the place out
         i = t[3] if re.fullmatch(r'\w+|\d+', t[3]) else '(%s)' % t[3]; return (('((%s)%s + %s)->%s' % (t[1], t[2], i, t[4])) if t[4] else '*((%s)%s + %s)' % (t[1], t[2], i),) + r[1:]
     def indexed(s, b, x, sc, disp, sz, fl):
         i, k = s.scaled(x) if sc == 1 else (x, 1); k *= sc; T = 'float' if fl and sz == 4 else 'double' if fl else INT[sz]
@@ -616,6 +616,8 @@ class Writer:
                 if k > 1:
                     st = s.struct(('el', k0, k)); st.size = k; e = s.member(st, disp, sz, fl)
                     if e: return '((%s*)%s)[%s].%s' % (st.name, s.ex(b, 'void*', 15), s.idx(i), s.mname(disp, e)), e.type(), e
+                    e = st.m.get(disp)
+                    if e is not None and e.sz > sz and not fl and b.op == 'ao' and b.a[0].op == 'g' and s.passno: return '*(%s*)&((%s*)%s)[%s].%s' % (T, st.name, s.ex(b, 'void*', 15), s.idx(i), s.mname(disp, e)), T, None
             st = s.struct(k0); D = disp if k == sz else disp - disp % min(k, 8) if disp >= k else 0
             if (st.name, disp) in s.bad: pass
             elif k == sz or k == 1:
@@ -926,9 +928,9 @@ class Writer:
         if x.op == 'temp': return 'const %s&' % s.tempof(x)
         if x.op == 'obj': return 'const %s&' % s.objof(x)[0]
         if x.op == 'tmp': s.temp = True; return 'TempA' if x.d else 'Temp'
-        if x.op == 'agg': return s.agg(x) if x.d[1] <= 8 else 'const %s&' % s.agg(x)
+        if x.op == 'agg': return s.agg(x) if x.d[1] <= 8 and x.x != 'ref' else 'const %s&' % s.agg(x)
         if x.op == 'zx' and x.x == 'dr': return INT[x.a[0].sz]
-        if x.op == 'ld' and x.sz == 4 and x.x == 'zx8': return 'unsigned long long'
+        if x.op not in ('c', 'call') and x.sz == 4 and x.x == 'zx8': return 'unsigned long long'
         t = s.ty(x)
         if x.sz == 16: return '__m128'
         return 'void*' if x.sz == 8 and x.op not in ('fc',) and t not in ('double',) else {1: 'unsigned char', 2: 'unsigned short', 4: 'int'}.get(x.sz, t) if t not in ('float', 'double') else t
@@ -946,7 +948,7 @@ class Writer:
     def ptr(s, n): s.note(n, 'p')
     def widen(s, a, ps):
         """an unsigned int handed to a parameter of 8 bytes"""
-        return [N('zx', 8, [x]) if x.op == 'ld' and x.sz == 4 and x.x == 'zx8' and z < len(ps) and tsize(ps[z]) == 8 else x for z, x in enumerate(a)]
+        return [N('zx', 8, [x]) if x.op not in ('c', 'call') and x.sz == 4 and x.x == 'zx8' and z < len(ps) and tsize(ps[z]) == 8 else x for z, x in enumerate(a)]
     # expressions -----------------------------------------------------------
     PR = {'||': 3, '&&': 4, '|': 5, '^': 6, '&': 7, '==': 8, '<': 9, '<<': 10, '+': 11, '*': 12}
     def cast(s, x, p, f, t, prec):
@@ -1216,6 +1218,9 @@ class Writer:
         return None
     def binary(s, n, want, prec):
         if n.d == 'keep': return s.par('%s + 0' % s.ex(n.a[0], 'int', 11), 11, prec)
+        if n.op == '&' and n.a[0].op == 'u>>' and n.a[0].a[0].op == 'assign' and n.a[0].a[1].op == n.a[1].op == 'c':   # `if (x->b = y)`
+            q = s.ex(n.a[0].a[0], None, prec)
+            if '((Bits%d_%d_%d*)&' % (8*n.sz, n.a[0].a[1].d, n.a[1].d.bit_length()) in q and not n.a[1].d & n.a[1].d + 1: return q
         q = s.bitread(n)
         if q: return s.par(q, 15, prec)
         if n.op == '+' and n.d == 'plus' and n.a[1].op in ('*', '<<') and not s.ptrish(n.a[0]): n.a.reverse(); n.d = 'plusnum'   # the number in memory is added last
@@ -1229,6 +1234,7 @@ class Writer:
         if o in ('u/', 'u%', 'u>>'): s.note(x, 'u'); w = US[n.sz]; o = o[1:]
         elif o in ('/', '%', '>>'): s.note(x, 's'); w = SG[n.sz]
         p = {'+': 11, '-': 11, '*': 12, '/': 12, '%': 12, '&': 7, '|': 5, '^': 6, '<<': 10, '>>': 10}[o]
+        if o == '+' and y.op == 'c' and y.x == 'ull': s.note(x, 'u'); return s.par('%s + %dULL' % (s.ex(x, 'unsigned int', 11) if s.ty(x).startswith('unsigned') else '(unsigned int)' + s.ex(x, None, 14), y.d), 11, prec)
         if o == '+' and y.op == 'c' and y.x == 'addneg' and y.sz == 4: return s.par('%s + 0x%X' % (s.ex(x, None, 11) if not isp(s.ty(x)) else '(int)(long long)' + s.ex(x, None, 14), y.d), 11, prec) if not (want and (isp(want) or (tsize(want) or 4) < 4)) else s.par('(%s)(%s + 0x%X)' % (want, s.ex(x, None, 11), y.d), 14, prec)
         if o == '+' and y.op == 'c' and sval(y) < 0 and sval(y) != -(1 << 8*y.sz-1): o = '-'; y = const(-sval(y), y.sz)
         def side(z, q):
@@ -1310,7 +1316,8 @@ class Writer:
                 else: el = s.struct(('el', ('loc', key[1]), k, 'in', d)); el.size = k; el.used = True; st.arr[d] = el.name
             return s.cast('&%s.a%02X[%s]' % (s.full(key), d, s.idx(i)), 13, st.arr[d] + '*', want or 'void*', prec)
         if b.op == 'at': raise Bail('address of a local element')
-        if k == 1 and n.d == 'ptr' and not disp: return s.cast('&((char*)%s)[%s]' % (s.ex(b, 'void*', 14), s.idx(i)), 13, 'char*', want or 'void*', prec)
+        if k == 1 and n.op == 'lea' and disp and n.a[0].op == 'at' and n.a[0].x == 'plus' and i.op in ('zx', 'sx', 'ld') and b.op == 'ld': return s.cast('(char*)((unsigned long long)%s + (unsigned long long)%s + %d)' % (s.ex(i, None, 14), s.ex(b, 'void*', 14), disp), 14, 'char*', want or 'void*', prec)   # a sum of whole numbers
+        if k == 1 and (n.d == 'ptr' or n.d == 'first' and i.op == 'c') and not disp: return s.cast('&((char*)%s)[%s]' % (s.ex(b, 'void*', 14), s.idx(i)), 13, 'char*', want or 'void*', prec)
         if k == 1 and (i.op == 'c' or n.op == 'lea' and disp > 0 and s.opt.get('elem', 1)) and disp and b.op in ('ld', 'call') and (s.struct(s.key(b)).name, disp) not in s.bad: st = s.struct(s.key(b)); st.used = True; st.arr.setdefault(disp, 'char'); return s.cast('&%sa%02X[%s]' % (s.base(b, st), disp, s.idx(i)), 13, st.arr[disp] + '*', want or 'void*', prec)
         if k == 1: t = '(char*)%s + %s' % (s.ex(b, 'void*', 14), s.idx(i) if not (i.op in ('sx', 'zx') and i.a[0].op not in ('ld', 'call', 'c')) else '(%s)' % s.idx(i)); t += ' + %d' % disp if disp else ''; return s.cast(t, 11, 'char*', want or 'void*', prec)
         k0 = s.key(b)
@@ -1397,9 +1404,11 @@ class Writer:
         if o != 'cmp': return s.ex(n, None, prec)
         x, y = n.a; cc, fl = n.d
         if fl:
-            cc = cc.replace('u', '')
+            cc = cc.replace('u', ''); qc = lambda t: min([z.q for z in walk(t) if z.op == 'call'] or [0])
+            if 0 < qc(y) < qc(x) and cc in ('<', '<=', '>', '>='): return s.par('%s %s %s' % (s.ex(y, None, 10), {'<': '>', '<=': '>=', '>': '<', '>=': '<='}[cc], s.ex(x, None, 10)), 9, prec)   # the left side is worked out first
             if cc in ('<', '<='): return s.par('!(%s %s %s)' % (s.ex(x, None, 10), {'<': '>=', '<=': '>'}[cc], s.ex(y, None, 10)), 13, prec)
             return s.par('%s %s %s' % (s.ex(x, None, 10), cc, s.ex(y, None, 10)), 8 if cc in ('==', '!=') else 9, prec)
+        if y.op == 'c' and x.op == 'c' and x.d == 0 and y.d > 1 and x.sz == 4 and cc in ('==', '!='): return str(y.d) if cc == '!=' else s.par('!%d' % y.d, 13, prec)   # `if (0x80)`
         if y.op == 'c' and x.op == 'c': return 'true' if {'==': x.d == y.d, '!=': x.d != y.d}.get(cc) else 'false'
         if x.op == 'b2i' and x.sz == 4 and y.op == 'c' and y.d == 0: return s.par('(%s) %s false' % (s.cond(x.a[0], 0), cc), 8, prec)
         if x.op == 'b2i' and y.op == 'c' and y.d == 0: r = x.a[0]; return s.cond(r if cc == '!=' else N('!', 1, [r]), prec)
@@ -1424,9 +1433,13 @@ class Writer:
             return s.ex(i, None, prec)
         if x.sz == y.sz == 2 and x.op == 'ld' and y.op == 'ld' and cc in ('==', '!='):   # compared in memory: an enum class of 16 bits
             s.E16 = True; return s.par('*(E16*)&%s %s *(E16*)&%s' % (s.lval(x)[0], cc, s.lval(y)[0]), 8, prec)
+        if x.sz == y.sz == 2 and 'call' in (x.op, y.op) and x.op in ('ld', 'call') and y.op in ('ld', 'call') and cc in ('==', '!='):
+            s.E16 = True; f16 = lambda z: '*(E16*)&' + s.lval(z)[0] if z.op == 'ld' else '(E16)' + s.ex(z, None, 14); return s.par('%s %s %s' % (f16(x), cc, f16(y)), 8, prec)
         if x.sz == y.sz == 1 and x.op in ('ld', 'call') and y.op in ('ld', 'call') and cc in ('<', '<=', '>', '>=') and s.passno == 3:   # signed bytes compared as they are
             s.S8 = True; f8 = lambda z: '*(S8*)&' + s.lval(z)[0] if z.op == 'ld' else '(S8)' + s.ex(z, 'unsigned char', 14)
             return s.par('%s %s %s' % (f8(x), cc, f8(y)), 9, prec)
+        if x.sz == y.sz == 1 and x.op == 'call' and y.op == 'c' and cc in ('<', '<=', '>', '>=', 'u<', 'u<=', 'u>', 'u>='):   # a byte handed back, compared as it is
+            k = 'E8' if cc[0] == 'u' else 'S8'; setattr(s, k, True); return s.par('(%s)%s %s (%s)%d' % (k, s.ex(x, 'unsigned char', 14), cc.replace('u', ''), k, y.d if k == 'E8' else sval(y)), 9, prec)
         if x.sz == y.sz == 1 and x.op in ('ld', 'call') and y.op in ('ld', 'call', 'c') and not (x.op == 'ld' and y.op == 'c') and cc in ('==', '!='):   # compared as bytes: an enum class
             s.E8 = True
             def e8(z):
@@ -1464,13 +1477,27 @@ class Writer:
         if y.op == 'c' and w == 'int' and s.ty(x).startswith('unsigned int') and not l.startswith('(int)'): l = '(int)' + s.ex(x, None, 14)
         return s.par('%s %s %s' % (l, cc, r), q, prec)
     # statements ------------------------------------------------------------
+    def leftright(s, c):
+        """`X v = { a, b };`: worked out from left to right, without a call among them, so each goes straight to its register"""
+        if c.op != 'call' or c.a[0].op != 'fn' or len(c.a) < 4 or c.a[1].op != 'ao' or c.a[1].a[0].op != 'sl' or not s.opt.get('braced', 1): return None
+        if s.info['lib'](c.a[0].d) or any(z.op not in ('ld', 'c', 'fc', 'i2f', 'f2f', 'sx', 'zx', 'sl', 'g', 'at') or z.op == 'at' and len(z.a) > 1 for a in c.a[2:] for z in walk(a)): return None
+        W = [[z.q for z in walk(a) if z.op in ('ld', 'call')] for a in c.a[2:]]; Q = [min(w) for w in W if w]
+        if any(z.op in ('call', 'rcall') for a in c.a[2:] for z in walk(a)) or len(Q) < 2 or Q != sorted(Q) or len(set(Q)) < len(Q) or any(max(W[i]) > min(W[i+1]) for i in range(len(W) - 1) if W[i] and W[i+1]): return None
+        key, q = s.var(c.a[1].a[0].d); o = s.obj.get(key[1]) if key[0] == 'v' else None
+        if q or key[0] != 'v' or key[1] in s.tab: return None
+        ps = [s.argt(x) for x in c.a[2:]]; f = c.a[0].d; z = 0 if o is None else o[1] if o[0] != 'v' else 8
+        if not z: return None
+        s.obj[key[1]] = ('st', z); s.callee(c)['skip'] = 1; st = s.struct(('loc', key[1])); st.size = z; st.used = True; st.__dict__.setdefault('ct', {})[f] = ps; s.ev(key, 8)
+        return ('init', key, '{ %s }' % ', '.join(s.ex(x, p, 1) for x, p in zip(c.a[2:], ps)))
     def stmt(s, n):
         o = n.op
         if o == 'do': 
             c = n.a[0]
             if c.op == 'ctorat': return s.ex(c)[1:] + ';'
-            if n.d == 'load': s.lval(c); return 'if (%s) {}' % s.ex(c, None, 0)
+            if n.d == 'load': s.lval(c); return 'if (%s) {}' % s.ex(c, 'char' if len(n.a) > 1 else None, 0)
             if n.d == 'empty': return 'if (%s) {}' % s.cond(N('cmp', 1, [N('zx', 4, [c]), const(0, 4)], ('!=', False)), 0)
+            i = s.leftright(c) if n.d is None else None
+            if i: return i
             return s.callex(c) + ';' if n.d != 'zero' else '(%s, 0);' % s.callex(c)
         if o == 'idle': return 'if (*(int*)%s) {}' % s.par(s.ex(n.a[0], None, 14), 14, 14)   # `if (p->nValue) {}`: of the condition only the pointer is left
         if o == 'static': return s.static(n)
@@ -1494,7 +1521,7 @@ class Writer:
             if c.op != 'c': s.incl.add('intrin.h'); return '__stosb((unsigned char*)%s, 0, %s);' % (s.ex(d, 'void*', 14), s.ex(c, 'unsigned long long', 1))
             if d.op == 'ao' and d.a[0].op == 'sl':
                 key, q = s.var(d.a[0].d); 
-                if q == 0 and s.obj.get(key[1], (0,))[0] == 'st' and s.obj[key[1]][1] == c.d and key[0] == 'v': s.ev(key, 8); return ('init', key, '{}')
+                if q == 0 and s.obj.get(key[1], (0,))[0] == 'st' and s.obj[key[1]][1] == c.d and key[0] == 'v': s.ev(key, 8); s.struct(('loc', key[1])).size = c.d; return ('init', key, '{}')
             s.incl.add('intrin.h'); return '__stosb((unsigned char*)%s, 0, %d);' % (s.ex(d, 'void*', 14), c.d)
         if o == 'braces':
             for q in range(len(n.a) - 1): s.lval(N('ld', 16, [N('sl', 8, d=n.a[0].a[0].d + 16*q)]))
@@ -1539,6 +1566,7 @@ class Writer:
             if r.op == 'c' and r.x == 'neg' and l.sz == 2 and e is not None and s.passno < 3: e.s += 1   # -1 in a short is worked out as an int
             if r.op == 'c' and r.x != 'neg' and r.d >> 15 and l.sz == 2 and e is not None and s.passno < 3: e.u += 3
             x, t, e = s.lval(l)
+            if r.op == 'c' and r.d > 1 and l.sz == 1 and t == 'bool': return '*(unsigned char*)&%s = %d;' % (s.par(x, 13 if x[0] == '*' else 15, 13), r.d)
             if r.op == 'c' and r.x == 'neg' and l.sz == 2 and x.startswith('*(unsigned short*)'): x = '*(short*)' + x[18:]; t = 'short'
             local = l.a[0].op == 'sl' and s.var(l.a[0].d)[0][0] == 'v' and s.obj.get(s.var(l.a[0].d)[0][1], ('v',))[0] == 'v'
             if local and l.sz in (4, 8) and s.passno == 3 and r.op not in ('c', 'fc') and t in ('float', 'double') and not fl and s.ty(r) not in ('float', 'double'): T = {8: 'void*', 4: 'int'}[l.sz]; return '*(%s*)&%s = %s;' % (T, s.par(x, 13 if x[0] == '*' else 15, 13), s.ex(r, T, 1))
@@ -1786,6 +1814,9 @@ class Writer:
             elif tsize(own[1]) == 4 and own[1] != 'float' and any(r[1].sz == 8 and r[1].op in ('ld', 'sx', 'ao', 'lea') for r in v): own = None
         if own and own[1] in ('bool', 'unsigned char', 'char') and any(r[1].op == 'c' and r[1].sz == 4 for r in v): own = None
         if own and own[1] == 'bool' and any(r[1].op == 'c' and r[1].d > 1 for r in v): own = (own[0], 'unsigned char')
+        bare = lambda x: bare(x.a[0]) if x.op == 'zx' else x
+        if own and own[1] == 'bool' and any(w.op == 'c' and w.d > 1 or w.op == 'call' and s.callee(w) and s.callee(w)['ret'] in ('unsigned char', 'char') for r in v if bare(r[1]).op == '?' for w in bare(r[1]).a[1:]): own = (own[0], 'unsigned char')
+        if own and own[1] in ('bool', 'unsigned char') and any(r[1].sz == 8 and r[1].op in ('+', '-', '*', '&', '|') for r in v): own = None
         if any(r[1].op == 'zx' and r[1].sz == 4 and r[1].a[0].op == 'call' and r[1].a[0].x == 1 for r in v) and not any(r[1].sz == 1 for r in v): return 'int'
         if own and own[1] in ('float', 'double') and any(r[1].op == 'ld' and r[1].sz == 8 and r[1].d != 'f' for r in v): own = None
         if own and own[1] in ('float', 'double') and v and all(r[2] == 'call' and not (s.callee(r[1]) and s.callee(r[1])['ret'] in ('float', 'double', None)) for r in v): own = None
@@ -2151,7 +2182,8 @@ class Writer:
             elif at == 0 and x.size % 4 == 0 and not bare: L.append('    int _unk0x00[%d];' % (x.size // 4))
             else: L += s.gap(at, x.size, bare)
         if len(L) == 2: L.append('    char _unk0x00[1];')
-        if bare and (x.size or at) > 8 and not x.__dict__.get('np') and not any(re.match(r'    [\w ]+\*+ ', l) for l in L): L.insert(2, '    %s() = default; %s(int);' % (x.name, x.name))
+        if x.__dict__.get('ct'): L[2:2] = ['    %s() = default;' % x.name] + [l for f, q in x.ct.items() for l in ['    %s(%s);   // 0x%016X' % (x.name, ', '.join(q), f + s.B)] + (['    // iblis: differs a constructor'] if s.info['known'](f) else [])]
+        elif bare and (x.size or at) > 8 and not x.__dict__.get('np') and not any(re.match(r'    [\w ]+\*+ ', l) for l in L): L.insert(2, '    %s() = default; %s(int);' % (x.name, x.name))
         if guarded and s.guarded is not None and not any(re.search(r'\w\[\w+\];', l) and '*' not in l for l in L) and any('*' in l for l in L):   # a struct with pointers is guarded for an array in it
             for q, l in enumerate(L):
                 m = re.match(r'    ([^\[\]]+[ *]\w+;)( *// 0x\w+)?$', l)
@@ -2170,6 +2202,7 @@ class Writer:
                 if n: Q.append('    char _unk0x%s_c;' % m[2])
             L = Q
         if s.method and s.method[0] is x: L.append(s.method[1])
+        if x.size % 8 and not x.m and not x.arr and any('void* _unk' in l for l in L): pk = True
         if x.__dict__.get('four') and not pk: return ['#pragma pack(push, 4)'] + L + ['};', '#pragma pack(pop)']
         return (['#pragma pack(push, 1)'] if pk else []) + L + ['};'] + (['#pragma pack(pop)'] if pk else [])
 _full = Writer.full
