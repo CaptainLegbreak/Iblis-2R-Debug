@@ -46,6 +46,7 @@ struct Object_14113B830_2;
 struct Object_142B82D50_3;
 struct SceneDefinition;
 struct Object_1410A82F0;
+struct Object_1410A7D20_1;
 struct Object_1410A82F0_1;
 struct Object_1410A82F0_2;
 struct Object_1410A82F0_3;
@@ -183,7 +184,20 @@ struct Object_1410A82F0_11
 };
 struct Object_1410A82F0_12
 {
-    long long _unk0x00[1];
+    void* p00;                          // 0x00
+    void* p08;                          // 0x08
+    void* p10;                          // 0x10
+    void* p18;                          // 0x18
+    float f20;                          // 0x20
+    float f24;                          // 0x24
+    float f28;                          // 0x28
+    float f2C;                          // 0x2C
+    unsigned char n30;                  // 0x30
+    char _unk0x31[0x3];
+    unsigned char n34;                  // 0x34
+    char _unk0x35[0x3];
+    char a38[0xC8];                     // 0x38
+    char a100[0x1B0];                   // 0x100
 };
 #pragma pack(push, 1)
 struct Object_1410A82F0_13
@@ -328,14 +342,15 @@ void sub_0000000141066BA0(void*);   // 0x0000000141066BA0
 void* sub_0000000141068490(void*, void*);   // 0x0000000141068490
 bool sub_000000014106B300(void*);   // 0x000000014106B300
 void* sub_000000014106B400(void*);   // 0x000000014106B400
-void* sub_000000014106F540(void*);   // 0x000000014106F540
+// iblis: differs called as a plain function here
+void* GetFilename(void*);   // 0x000000014106F540
 bool sub_000000014106F770(Object_14106F770*);   // 0x000000014106F770
 void sub_000000014106FA40(Object_14106FA40*, Object_14106FA40_1*);   // 0x000000014106FA40
 void* sub_000000014107FCD0();   // 0x000000014107FCD0
 void sub_0000000141093E40(Object_141093E40*);   // 0x0000000141093E40
 void* sub_00000001410A7840(Object_1410A7840*, void*, Object_1410A7840_3*);   // 0x00000001410A7840
 void* sub_00000001410A7930(void*, Object_1410A7930*);   // 0x00000001410A7930
-void* sub_00000001410A7D20(void*, void*);   // 0x00000001410A7D20
+void* sub_00000001410A7D20(void*, Object_1410A7D20_1*);   // 0x00000001410A7D20
 float CalculateHeightOffset(Object_1410A9750_1*, Object_1410A9750_2*, void*);   // 0x00000001410A9750
 namespace LevelTranslationLayer { 
 unsigned char ActivateTranslatedPreset(Object_1410A9AA0_2*, void*, Object_1410A9AA0_1*, Object_1410A9AA0_28*, void*, Object_1410A9AA0_9*);   // 0x00000001410A9AA0
@@ -347,7 +362,7 @@ void* sub_00000001410E7850(Object_1410E7850*);   // 0x00000001410E7850
 void* sub_00000001410E81C0(Object_1410D7BA0_1*, void*, void*, void*);   // 0x00000001410E81C0
 void sub_00000001410E84A0(void*, int);   // 0x00000001410E84A0
 void* sub_00000001410E8D40(void*);   // 0x00000001410E8D40
-void* sub_00000001410EEA60(void*, int);   // 0x00000001410EEA60
+void* get(void*, int);   // 0x00000001410EEA60
 bool sub_00000001410EF050(void*, int);   // 0x00000001410EF050
 // iblis: differs the result is used here
 void sub_00000001410F3060(void*, int);   // 0x00000001410F3060
@@ -385,7 +400,7 @@ void* PlaceInstance(SceneDefinition*, void*, void*, void*, int, int, void*);   /
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 int sub_0000000142B82D50(Object_142B82D50_3*, void*, void*, void*, void*);   // 0x0000000142B82D50
 void BeginPreload(void*);   // 0x0000000142D05210
-void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+void LogWrite(void*, int, void*, int, char const*, ...);   // 0x00000001437D6450
 
 namespace LevelTranslationLayer { unsigned char ActivateTranslatedRoom(Object_1410A82F0_2* pArg1, Object_1410A82F0_1* pArg2, int nArg3); }
 // 0x00000001410A82F0
@@ -393,14 +408,10 @@ unsigned char LevelTranslationLayer::ActivateTranslatedRoom(Object_1410A82F0_2* 
 {
     Object_1410A82F0 tLocal1;
     ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145E136E8, 1);
-    void* pLocal2 = pArg2->p1C0;
-    struct { Object_1410A82F0_4 a; void* b; } g_394_384;
-    g_394_384.b = (void*)((long long*)g_00000001499FA430)[pArg2->n7C];
-    void* pLocal4 = sub_0000000140A2A2E0((Object_140A2A2E0*)pArg2);
-    LogWrite("LevelTranslationLayer", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\level_translation.cpp", 0xE19, "Activating room %s [%s] (%llu)", pLocal4, g_394_384.b, pLocal2);
+    LogWrite((void*)"LevelTranslationLayer", 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\level_translation.cpp", 0xE19, "Activating room %s [%s] (%llu)", sub_0000000140A2A2E0((Object_140A2A2E0*)pArg2), (void*)((long long*)g_00000001499FA430)[pArg2->n7C], pArg2->p1C0);
     if (!pArg2->n7C)
     {
-        LogWrite("LevelTranslationLayer", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\level_translation.cpp", 0xE1E, "Trying to add a translated room to a level but the room type is NONE");
+        LogWrite((void*)"LevelTranslationLayer", 3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\level_translation.cpp", 0xE1E, "Trying to add a translated room to a level but the room type is NONE");
         unsigned char nLocal5 = 0;
         sub_000000014033AAB0(&tLocal1);
         return (unsigned char)nLocal5;
@@ -414,10 +425,11 @@ unsigned char LevelTranslationLayer::ActivateTranslatedRoom(Object_1410A82F0_2* 
             void* pLocal8 = pArg2->p48->p08;
             char aLocal9[192];
             sub_00000001410A7930(aLocal9, (Object_1410A7930*)pLocal8);
-            Prefetch(&g_394_384.a.n10, aLocal9, nArg3);
+            Object_1410A82F0_32 tFetch;
+            Prefetch(&tFetch, aLocal9, nArg3);
             void* pLocal11 = &pArg1->n250;
-            sub_0000000141068490(sub_000000014110F580(pLocal11, (Object_14110F580_1*)(&pArg2->p1C0)), &g_394_384.a.n10);
-            ((Shared_1405830D0*)(&g_394_384.a.n10))->Shared_1405830D0::~Shared_1405830D0();
+            sub_0000000141068490(sub_000000014110F580(pLocal11, (Object_14110F580_1*)(&pArg2->p1C0)), &tFetch);
+            ((Shared_1405830D0*)(&tFetch))->Shared_1405830D0::~Shared_1405830D0();
             FreeBuffer(*(Buffer*)aLocal9);
         }
         if (!pArg2->p90)
@@ -440,12 +452,11 @@ unsigned char LevelTranslationLayer::ActivateTranslatedRoom(Object_1410A82F0_2* 
             tLocal17.f04 = 0.0f;
             tLocal17.f08 = 0.0f;
             tLocal17.f0C = 0.0f;
-            Object_1410A82F0_7 tLocal18;
-            Object_1410A82F0_7_from4 tLocal18_4;
-            tLocal18.f00 = 0.0f;
+            float fHeight;
+            fHeight = 0.0f;
             if (pArg2->n7C == 2)
             {
-                if (!LevelTranslationLayer::ActivateTranslatedPreset((Object_1410A9AA0_2*)pArg1, pLocal14->p00, (Object_1410A9AA0_1*)pArg2->p48->p08, (Object_1410A9AA0_28*)pArg2, &tLocal17, (Object_1410A9AA0_9*)(&tLocal18)))
+                if (!LevelTranslationLayer::ActivateTranslatedPreset((Object_1410A9AA0_2*)pArg1, pLocal14->p00, (Object_1410A9AA0_1*)pArg2->p48->p08, (Object_1410A9AA0_28*)pArg2, &tLocal17, (Object_1410A9AA0_9*)(&fHeight)))
                 {
                     unsigned char nLocal19 = 0;
                     sub_000000014033AAB0(&tLocal1);
@@ -456,7 +467,7 @@ unsigned char LevelTranslationLayer::ActivateTranslatedRoom(Object_1410A82F0_2* 
             {
                 if (pArg2->n7C == 1)
                 {
-                    tLocal18.f00 = CalculateHeightOffset((Object_1410A9750_1*)pArg1, (Object_1410A9750_2*)pArg2, &tLocal17);
+                    fHeight = CalculateHeightOffset((Object_1410A9750_1*)pArg1, (Object_1410A9750_2*)pArg2, &tLocal17);
                     Object_1410A82F0_8 tLocal20;
                     tLocal20.n00 = pArg2->n68;
                     tLocal20.n04 = pArg2->n6C;
@@ -480,35 +491,31 @@ unsigned char LevelTranslationLayer::ActivateTranslatedRoom(Object_1410A82F0_2* 
                     }
                 }
             }
-            Object_1410A82F0_12 tLocal35 = {};
-            char aLocal27[8];
-            __stosb((unsigned char*)aLocal27, 0, 8);
-            sub_0000000141108DD0((void**)aLocal27);
-            char aLocal28[8];
-            __stosb((unsigned char*)aLocal28, 0, 8);
-            sub_0000000141108DD0((void**)aLocal28);
-            Object_1410A82F0_13 tLocal29;
-            __stosb((unsigned char*)(&tLocal29), 0, 8);
-            tLocal29.f08 = 0.0f;
-            tLocal29.f0C = 0.0f;
-            tLocal29.f10 = 0.0f;
-            tLocal29.f14 = 0.0f;
-            __stosb((unsigned char*)(&tLocal29.n18), 0, 4);
-            tLocal29.n1C = 0;
-            char aLocal30[200];
-            sub_0000000141105530((Object_141105530*)aLocal30);
-            char aLocal31[432];
-            sub_0000000141104BF0(aLocal31);
+            Object_1410A82F0_12 tState;
+            __stosb((unsigned char*)&tState.p00, 0, 8);
+            __stosb((unsigned char*)&tState.p08, 0, 8);
+            sub_0000000141108DD0(&tState.p08);
+            __stosb((unsigned char*)&tState.p10, 0, 8);
+            sub_0000000141108DD0(&tState.p10);
+            __stosb((unsigned char*)&tState.p18, 0, 8);
+            tState.f20 = 0.0f;
+            tState.f24 = 0.0f;
+            tState.f28 = 0.0f;
+            tState.f2C = 0.0f;
+            __stosb(&tState.n30, 0, 4);
+            tState.n34 = 0;
+            sub_0000000141105530((Object_141105530*)tState.a38);
+            sub_0000000141104BF0(tState.a100);
             void* pLocal32 = &pArg1->n2B0;
             Object_1410A82F0_15 tLocal34;
-            Object_1410A82F0_17* pLocal33 = (Object_1410A82F0_17*)(&((Object_1410A82F0_14*)sub_00000001410E81C0((Object_1410D7BA0_1*)pLocal32, &tLocal34, &pArg2->p1C0, &tLocal35))->p00->n08);
-            sub_0000000141093E40((Object_141093E40*)(&tLocal35));
+            Object_1410A82F0_17* pLocal33 = (Object_1410A82F0_17*)(&((Object_1410A82F0_14*)sub_00000001410E81C0((Object_1410D7BA0_1*)pLocal32, &tLocal34, &pArg2->p1C0, &tState))->p00->n08);
+            sub_0000000141093E40((Object_141093E40*)(&tState));
             pLocal33->p00 = pArg2;
             *(Object_1410A82F0_18*)(&pLocal33->n20) = *(Object_1410A82F0_18*)(&tLocal17);
-            pLocal33->f30 = tLocal18.f00;
+            pLocal33->f30 = fHeight;
             pArg1->n1E3C = 1;
             LevelTranslationLayer::SetupDefaultCollision(pArg1, (Object_1410AA6F0_2*)pArg2, (Object_1410AA6F0_12*)pLocal33);
-            void* pLocal36 = sub_00000001410A7D20(pArg1, pArg2);
+            void* pLocal36 = sub_00000001410A7D20(pArg1, (Object_1410A7D20_1*)pArg2);
             if (pLocal36)
             {
                 BeginPreload(pLocal36);
@@ -518,9 +525,10 @@ unsigned char LevelTranslationLayer::ActivateTranslatedRoom(Object_1410A82F0_2* 
                 sub_00000001410E7850((Object_1410E7850*)(&pLocal33->n38));
                 Object_1410A82F0_19 tLocal37;
                 *(void**)&tLocal37.f00 = sub_0000000141420940(pArg2->n68, pArg2->n6C);
-                float fLocal38 = tLocal18.f00;
-                g_394_384.a.n38 = bcVecSet(*(float*)&*(int*)((char*)&tLocal37 + 0), 0.0f, *(float*)&*(int*)((char*)&tLocal37 + 4), 0.0f);
-                __m128 nLocal39 = sub_0000000141420710(g_394_384.a.n48, fLocal38);
+                float fLocal38 = fHeight;
+                __m128 nPos = bcVecSet(*(float*)&*(int*)((char*)&tLocal37 + 0), 0.0f, *(float*)&*(int*)((char*)&tLocal37 + 4), 0.0f);
+                __m128 nBase = nPos;
+                __m128 nLocal39 = sub_0000000141420710(nBase, fLocal38);
                 void* pLocal40 = sub_0000000142B78350();
                 Object_1410A82F0_20 tLocal41;
                 tLocal41.f00 = 10.0f * (float)pArg2->n70;
@@ -532,7 +540,7 @@ unsigned char LevelTranslationLayer::ActivateTranslatedRoom(Object_1410A82F0_2* 
                 int nLocal45 = sub_0000000142B82D50((Object_142B82D50_3*)pLocal40, pLocal44, &tLocal43, (void*)"", &tLocal41);
                 void* pLocal46 = sub_00000001416F7360(EntitySystem::GetInstance());
                 sub_00000001410E84A0(pLocal46, nLocal45);
-                void* pLocal47 = sub_00000001410EEA60(pLocal46, nLocal45);
+                void* pLocal47 = get(pLocal46, nLocal45);
                 sub_000000014106FA40((Object_14106FA40*)pLocal47, (Object_14106FA40_1*)sub_0000000141024840(pLocal47));
                 if (sub_00000001410EF050(pLocal46, nLocal45))
                 {
@@ -551,35 +559,37 @@ unsigned char LevelTranslationLayer::ActivateTranslatedRoom(Object_1410A82F0_2* 
                 void* pLocal54 = sub_0000000141128460(pLocal52);
                 for (; pLocal53 != pLocal54; pLocal53 = (Object_1410A82F0_26*)(&pLocal53->n20))
                 {
-                    tLocal18_4.p04 = (Object_1410A82F0_27*)pLocal53;
-                    D2_ASSERT_TEXT_MESSAGE(sub_00000001410494B0(&tLocal18_4.p04->n00, 0), "clusterDef.clusterDefinition != nullptr", "A cluster substitution was placed in the map with a nullptr definition!");
-                    if (!sub_000000014106F770((Object_14106F770*)sub_000000014106B400(&tLocal18_4.p04->n00)))
+                    Object_1410A82F0_27* pDef = (Object_1410A82F0_27*)pLocal53;
+#line 3741 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\level_translation.cpp"
+                    D2_ASSERT_TEXT_MESSAGE(sub_00000001410494B0(&pDef->n00, 0), "clusterDef.clusterDefinition != nullptr", "A cluster substitution was placed in the map with a nullptr definition!");
+                    if (!sub_000000014106F770((Object_14106F770*)sub_000000014106B400(&pDef->n00)))
                     {
-                        LogWrite("LevelTranslationLayer", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\level_translation.cpp", 0xEA1, "Blocking to finish loading cluster %s because its room is being activated!", sub_000000014106F540(sub_000000014106B400(&tLocal18_4.p04->n00)));
+                        LogWrite((void*)"LevelTranslationLayer", 3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\level_translation.cpp", 0xEA1, "Blocking to finish loading cluster %s because its room is being activated!", GetFilename(sub_000000014106B400(&pDef->n00)));
                     }
-                    void* pLocal55 = sub_0000000141420940(pArg2->n68 + tLocal18_4.p04->n10, pArg2->n6C + tLocal18_4.p04->n14);
+                    void* pLocal55 = sub_0000000141420940(pArg2->n68 + pDef->n10, pArg2->n6C + pDef->n14);
                     *(void**)&tLocal37.f00 = pLocal55;
-                    float fLocal56 = tLocal18.f00;
+                    float fLocal56 = fHeight;
                     __m128 nLocal57 = bcVecSet(*(float*)&*(int*)((char*)&tLocal37 + 0), 0.0f, *(float*)&*(int*)((char*)&tLocal37 + 4), 0.0f);
                     __m128 nLocal58 = nLocal57;
                     __m128 nLocal59 = sub_0000000141420710(nLocal58, fLocal56);
                     __m128 nLocal60 = nLocal59;
                     Object_1410A82F0_21 tLocal61 = sub_000000014046D230(&nLocal60);
-                    void* pLocal62 = sub_000000014106B400(&tLocal18_4.p04->n00);
+                    void* pLocal62 = sub_000000014106B400(&pDef->n00);
                     Object_1410A82F0_29 tLocal64;
                     void* pLocal63 = &tLocal64;
                     void* pLocal65 = sub_00000001404AAC00((Object_1404AAC00*)pLocal63);
                     int nLocal66 = pArg2->n30;
-                    PlaceInstance((SceneDefinition*)pLocal62, &g_394_384.a.n20, pLocal46, &tLocal61, nLocal66, 0, pLocal65);
+                    Object_1410A82F0_32 tPlaced;
+                    PlaceInstance((SceneDefinition*)pLocal62, &tPlaced, pLocal46, &tLocal61, nLocal66, 0, pLocal65);
                     Object_1410A82F0_30* pLocal67 = (Object_1410A82F0_30*)sub_00000001410E8D40(&((Object_1410A82F0_23*)sub_000000014110FD00((Object_14110FD00*)(&pLocal33->n38)))->n08);
-                    sub_000000014110CCF0(&pLocal67->n00, &g_394_384.a.n20);
+                    sub_000000014110CCF0(&pLocal67->n00, &tPlaced);
                     *(Object_1410A82F0_21*)(&pLocal67->n10) = tLocal61;
                     Object_1410A82F0_31 tLocal68;
-                    tLocal68.f00 = sub_0000000141420900((float)tLocal18_4.p04->n18);
+                    tLocal68.f00 = sub_0000000141420900((float)pDef->n18);
                     tLocal68.f04 = 0.0f;
-                    tLocal68.f08 = sub_0000000141420900((float)tLocal18_4.p04->n1C);
+                    tLocal68.f08 = sub_0000000141420900((float)pDef->n1C);
                     *(Object_1410A82F0_21*)(&pLocal67->n1C) = *(Object_1410A82F0_21*)(&tLocal68);
-                    sub_0000000141066BA0(&g_394_384.a.n20);
+                    sub_0000000141066BA0(&tPlaced);
                 }
                 sub_000000014033AAB0(&tLocal48);
             }
@@ -587,34 +597,35 @@ unsigned char LevelTranslationLayer::ActivateTranslatedRoom(Object_1410A82F0_2* 
             {
                 if (pArg2->n7C == 2)
                 {
-                    sub_00000001410A7840((Object_1410A7840*)pArg1, &g_394_384.a, (Object_1410A7840_3*)pArg2->p48->p08);
-                    if (sub_000000014106B300(&g_394_384.a))
+                    Object_1410A82F0_32 tInstance;
+                    sub_00000001410A7840((Object_1410A7840*)pArg1, &tInstance, (Object_1410A7840_3*)pArg2->p48->p08);
+                    if (sub_000000014106B300(&tInstance))
                     {
                         Object_1410A82F0_32 tLocal69;
                         ZoneScoped((Object_14033A3B0*)(&tLocal69), g_0000000145E13848, 1);
                         Object_1410A82F0_33 tLocal70;
-                        sub_0000000141100D90(&tLocal70, &g_394_384.a, &pArg2, pArg1, pLocal33);
+                        sub_0000000141100D90(&tLocal70, &tInstance, &pArg2, pArg1, pLocal33);
                         sub_0000000141114B90((Object_141114B90_3*)(&tLocal70), &pArg2->p90->n40);
                         sub_0000000141114B90((Object_141114B90_3*)(&tLocal70), &pArg2->p90->n20);
                         sub_000000014033AAB0(&tLocal69);
                     }
                     else
                     {
-                        LogWrite("LevelTranslationLayer", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\level_translation.cpp", 0xEEE, "Failed to find scene instance for activated preset.");
+                        LogWrite((void*)"LevelTranslationLayer", 3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\level_translation.cpp", 0xEEE, "Failed to find scene instance for activated preset.");
                     }
-                    sub_0000000141066BA0(&g_394_384.a);
+                    sub_0000000141066BA0(&tInstance);
                 }
             }
             sub_000000014113B830((Object_14113B830_2*)sub_000000014040F3F0((char*)sub_000000014107FCD0()));
         }
         else
         {
-            LogWrite("LevelTranslationLayer", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\level_translation.cpp", 0xEF6, "Trying to add a translated room to a level but it already exists");
+            LogWrite((void*)"LevelTranslationLayer", 3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\level_translation.cpp", 0xEF6, "Trying to add a translated room to a level but it already exists");
         }
     }
     else
     {
-        LogWrite("LevelTranslationLayer", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\level_translation.cpp", 0xEFB, "Trying to add a translated room to a level that's not active");
+        LogWrite((void*)"LevelTranslationLayer", 3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\level_translation.cpp", 0xEFB, "Trying to add a translated room to a level that's not active");
         unsigned char nLocal71 = 0;
         sub_000000014033AAB0(&tLocal1);
         return (unsigned char)nLocal71;
