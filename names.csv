@@ -1,111 +1,111 @@
 address,name,source,evidence,module,file,note
-0x00000001401F7BC0,sub_00000001401F7BC0,placeholder,,,,
-0x00000001401F7CCA,sub_00000001401F7CCA,placeholder,,,,
-0x00000001401F7E72,sub_00000001401F7E72,placeholder,,,,
-0x00000001401F7F41,sub_00000001401F7F41,placeholder,,,,
-0x00000001401F8071,sub_00000001401F8071,placeholder,,,,
-0x00000001401F8177,sub_00000001401F8177,placeholder,,,,
-0x00000001401F8317,sub_00000001401F8317,placeholder,,,,
-0x00000001401F83FC,sub_00000001401F83FC,placeholder,,,,
-0x00000001401F8C00,sub_00000001401F8C00,placeholder,,,,
-0x00000001401F8D79,sub_00000001401F8D79,placeholder,,,,
-0x00000001401F8EAA,sub_00000001401F8EAA,placeholder,,,,
-0x00000001401F901A,sub_00000001401F901A,placeholder,,,,
-0x00000001401F923B,sub_00000001401F923B,placeholder,,,,
-0x00000001401F93A9,sub_00000001401F93A9,placeholder,,,,
-0x00000001401F9F60,sub_00000001401F9F60,placeholder,,,,
-0x00000001401FA01B,sub_00000001401FA01B,placeholder,,,,
-0x00000001401FA0C4,sub_00000001401FA0C4,placeholder,,,,
-0x00000001401FA625,sub_00000001401FA625,placeholder,,,,
-0x00000001401FA6BE,sub_00000001401FA6BE,placeholder,,,,
-0x00000001401FA76B,sub_00000001401FA76B,placeholder,,,,
-0x00000001401FA7CD,sub_00000001401FA7CD,placeholder,,,,
-0x00000001401FA900,sub_00000001401FA900,placeholder,,,,
-0x00000001401FA903,sub_00000001401FA903,placeholder,,,,
-0x00000001401FA913,sub_00000001401FA913,placeholder,,,,
-0x00000001401FB11E,sub_00000001401FB11E,placeholder,,,,
-0x00000001401FB240,sub_00000001401FB240,placeholder,,,,
-0x00000001401FB292,sub_00000001401FB292,placeholder,,,,
-0x00000001401FB7C0,sub_00000001401FB7C0,placeholder,,,,
-0x00000001401FB9F7,sub_00000001401FB9F7,placeholder,,,,
-0x00000001401FBD11,sub_00000001401FBD11,placeholder,,,,
-0x00000001401FC010,sub_00000001401FC010,placeholder,,,,
-0x00000001401FC44D,sub_00000001401FC44D,placeholder,,,,
-0x00000001401FC56F,sub_00000001401FC56F,placeholder,,,,
-0x00000001401FCB30,sub_00000001401FCB30,placeholder,,,,
-0x00000001401FCE17,sub_00000001401FCE17,placeholder,,,,
-0x00000001401FD143,sub_00000001401FD143,placeholder,,,,
-0x00000001401FD4DD,sub_00000001401FD4DD,placeholder,,,,
-0x00000001401FD936,sub_00000001401FD936,placeholder,,,,
-0x00000001401FDE95,sub_00000001401FDE95,placeholder,,,,
-0x00000001401FE3FB,sub_00000001401FE3FB,placeholder,,,,
-0x00000001401FE543,sub_00000001401FE543,placeholder,,,,
-0x00000001401FEF90,sub_00000001401FEF90,placeholder,,,,
-0x000000014021C870,sub_000000014021C870,placeholder,,,,
-0x000000014021C931,sub_000000014021C931,placeholder,,,,
-0x000000014021D140,sub_000000014021D140,placeholder,,,,
-0x000000014021D80A,sub_000000014021D80A,placeholder,,,,
-0x000000014021EA50,sub_000000014021EA50,placeholder,,,,
-0x000000014021ECF0,sub_000000014021ECF0,placeholder,,,,
-0x000000014021EE8D,sub_000000014021EE8D,placeholder,,,,
-0x000000014021F085,sub_000000014021F085,placeholder,,,,
-0x000000014021F35C,sub_000000014021F35C,placeholder,,,,
-0x000000014021F501,sub_000000014021F501,placeholder,,,,
-0x000000014021F701,sub_000000014021F701,placeholder,,,,
-0x000000014021F9E9,sub_000000014021F9E9,placeholder,,,,
-0x000000014021FB9D,sub_000000014021FB9D,placeholder,,,,
-0x000000014021FDAC,sub_000000014021FDAC,placeholder,,,,
-0x00000001402200A9,sub_00000001402200A9,placeholder,,,,
-0x0000000140220265,sub_0000000140220265,placeholder,,,,
-0x000000014022047C,sub_000000014022047C,placeholder,,,,
-0x0000000140220E30,sub_0000000140220E30,placeholder,,,,
-0x0000000140220ED1,sub_0000000140220ED1,placeholder,,,,
-0x0000000140220F8A,sub_0000000140220F8A,placeholder,,,,
-0x0000000140221068,sub_0000000140221068,placeholder,,,,
-0x0000000140221111,sub_0000000140221111,placeholder,,,,
-0x00000001402211D2,sub_00000001402211D2,placeholder,,,,
-0x00000001402212B8,sub_00000001402212B8,placeholder,,,,
-0x000000014022135D,sub_000000014022135D,placeholder,,,,
-0x000000014022141A,sub_000000014022141A,placeholder,,,,
-0x00000001402214F8,sub_00000001402214F8,placeholder,,,,
-0x00000001402215A5,sub_00000001402215A5,placeholder,,,,
-0x000000014022166A,sub_000000014022166A,placeholder,,,,
-0x00000001402219A0,sub_00000001402219A0,placeholder,,,,
-0x0000000140221B50,sub_0000000140221B50,placeholder,,,,
-0x0000000140221D00,sub_0000000140221D00,placeholder,,,,
-0x0000000140221F70,sub_0000000140221F70,placeholder,,,,
-0x00000001402221F0,sub_00000001402221F0,placeholder,,,,
-0x0000000140222390,sub_0000000140222390,placeholder,,,,
-0x0000000140222550,sub_0000000140222550,placeholder,,,,
-0x0000000140222770,sub_0000000140222770,placeholder,,,,
-0x0000000140222990,sub_0000000140222990,placeholder,,,,
-0x0000000140222C00,sub_0000000140222C00,placeholder,,,,
-0x0000000140222E90,sub_0000000140222E90,placeholder,,,,
-0x0000000140223100,sub_0000000140223100,placeholder,,,,
-0x0000000140223A00,sub_0000000140223A00,placeholder,,,,
-0x0000000140223A81,sub_0000000140223A81,placeholder,,,,
-0x0000000140223B24,sub_0000000140223B24,placeholder,,,,
-0x0000000140223BD9,sub_0000000140223BD9,placeholder,,,,
-0x0000000140223C62,sub_0000000140223C62,placeholder,,,,
-0x0000000140223D0D,sub_0000000140223D0D,placeholder,,,,
-0x0000000140223DCA,sub_0000000140223DCA,placeholder,,,,
-0x0000000140223E4F,sub_0000000140223E4F,placeholder,,,,
-0x0000000140223EF6,sub_0000000140223EF6,placeholder,,,,
-0x0000000140223FAB,sub_0000000140223FAB,placeholder,,,,
-0x0000000140224038,sub_0000000140224038,placeholder,,,,
-0x00000001402240E7,sub_00000001402240E7,placeholder,,,,
-0x0000000140224390,sub_0000000140224390,placeholder,,,,
-0x0000000140224D60,sub_0000000140224D60,placeholder,,,,
-0x0000000140225800,sub_0000000140225800,placeholder,,,,
-0x00000001402262C0,sub_00000001402262C0,placeholder,,,,
-0x0000000140226BF0,sub_0000000140226BF0,placeholder,,,,
-0x00000001402275C0,sub_00000001402275C0,placeholder,,,,
-0x0000000140227F70,sub_0000000140227F70,placeholder,,,,
-0x0000000140228A30,sub_0000000140228A30,placeholder,,,,
-0x0000000140229590,sub_0000000140229590,placeholder,,,,
-0x000000014022A0F0,sub_000000014022A0F0,placeholder,,,,
-0x000000014022AB00,sub_000000014022AB00,placeholder,,,,
-0x000000014022B590,sub_000000014022B590,placeholder,,,,
+0x00000001401F7BC0,sub_00000001401F7BC0,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401F7CCA,sub_00000001401F7CCA,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401F7E72,sub_00000001401F7E72,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401F7F41,sub_00000001401F7F41,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401F8071,sub_00000001401F8071,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401F8177,sub_00000001401F8177,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401F8317,sub_00000001401F8317,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401F83FC,sub_00000001401F83FC,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401F8C00,sub_00000001401F8C00,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401F8D79,sub_00000001401F8D79,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401F8EAA,sub_00000001401F8EAA,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401F901A,sub_00000001401F901A,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401F923B,sub_00000001401F923B,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401F93A9,sub_00000001401F93A9,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401F9F60,sub_00000001401F9F60,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FA01B,sub_00000001401FA01B,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FA0C4,sub_00000001401FA0C4,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FA625,sub_00000001401FA625,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FA6BE,sub_00000001401FA6BE,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FA76B,sub_00000001401FA76B,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FA7CD,sub_00000001401FA7CD,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FA900,sub_00000001401FA900,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FA903,sub_00000001401FA903,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FA913,sub_00000001401FA913,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FB11E,sub_00000001401FB11E,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FB240,sub_00000001401FB240,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FB292,sub_00000001401FB292,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FB7C0,sub_00000001401FB7C0,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FB9F7,sub_00000001401FB9F7,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FBD11,sub_00000001401FBD11,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FC010,sub_00000001401FC010,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FC44D,sub_00000001401FC44D,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FC56F,sub_00000001401FC56F,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FCB30,sub_00000001401FCB30,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FCE17,sub_00000001401FCE17,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FD143,sub_00000001401FD143,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FD4DD,sub_00000001401FD4DD,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FD936,sub_00000001401FD936,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FDE95,sub_00000001401FDE95,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FE3FB,sub_00000001401FE3FB,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FE543,sub_00000001401FE543,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001401FEF90,sub_00000001401FEF90,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x000000014021C870,sub_000000014021C870,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x000000014021C931,sub_000000014021C931,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x000000014021D140,sub_000000014021D140,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x000000014021D80A,sub_000000014021D80A,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x000000014021EA50,sub_000000014021EA50,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x000000014021ECF0,sub_000000014021ECF0,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x000000014021EE8D,sub_000000014021EE8D,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x000000014021F085,sub_000000014021F085,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x000000014021F35C,sub_000000014021F35C,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x000000014021F501,sub_000000014021F501,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x000000014021F701,sub_000000014021F701,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x000000014021F9E9,sub_000000014021F9E9,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x000000014021FB9D,sub_000000014021FB9D,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x000000014021FDAC,sub_000000014021FDAC,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001402200A9,sub_00000001402200A9,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140220265,sub_0000000140220265,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x000000014022047C,sub_000000014022047C,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140220E30,sub_0000000140220E30,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140220ED1,sub_0000000140220ED1,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140220F8A,sub_0000000140220F8A,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140221068,sub_0000000140221068,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140221111,sub_0000000140221111,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001402211D2,sub_00000001402211D2,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001402212B8,sub_00000001402212B8,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x000000014022135D,sub_000000014022135D,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x000000014022141A,sub_000000014022141A,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001402214F8,sub_00000001402214F8,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001402215A5,sub_00000001402215A5,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x000000014022166A,sub_000000014022166A,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001402219A0,sub_00000001402219A0,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140221B50,sub_0000000140221B50,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140221D00,sub_0000000140221D00,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140221F70,sub_0000000140221F70,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001402221F0,sub_00000001402221F0,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140222390,sub_0000000140222390,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140222550,sub_0000000140222550,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140222770,sub_0000000140222770,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140222990,sub_0000000140222990,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140222C00,sub_0000000140222C00,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140222E90,sub_0000000140222E90,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140223100,sub_0000000140223100,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140223A00,sub_0000000140223A00,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140223A81,sub_0000000140223A81,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140223B24,sub_0000000140223B24,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140223BD9,sub_0000000140223BD9,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140223C62,sub_0000000140223C62,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140223D0D,sub_0000000140223D0D,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140223DCA,sub_0000000140223DCA,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140223E4F,sub_0000000140223E4F,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140223EF6,sub_0000000140223EF6,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140223FAB,sub_0000000140223FAB,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140224038,sub_0000000140224038,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001402240E7,sub_00000001402240E7,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140224390,sub_0000000140224390,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140224D60,sub_0000000140224D60,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140225800,sub_0000000140225800,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001402262C0,sub_00000001402262C0,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140226BF0,sub_0000000140226BF0,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x00000001402275C0,sub_00000001402275C0,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140227F70,sub_0000000140227F70,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140228A30,sub_0000000140228A30,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x0000000140229590,sub_0000000140229590,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x000000014022A0F0,sub_000000014022A0F0,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x000000014022AB00,sub_000000014022AB00,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+0x000000014022B590,sub_000000014022B590,placeholder,,,,"libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
 0x00000001402ACFC0,sub_00000001402ACFC0,placeholder,,,,
 0x00000001402B0000,sub_00000001402B0000,placeholder,,,,
 0x00000001402B0060,sub_00000001402B0060,placeholder,,,,
@@ -68782,162 +68782,161 @@ address,name,source,evidence,module,file,note
 0x0000000143B63FA0,fesetenv,library,runtime-identity,MSVC runtime,,libucrtd.lib fesetenv.obj
 0x0000000143B64030,feholdexcept,library,runtime-identity,MSVC runtime,,libucrtd.lib feholdexcept.obj
 0x0000000143B640B0,__acrt_LCMapStringW,library,runtime-identity,MSVC runtime,,libucrtd.lib lcmapstringw.obj
-0x0000000143B642F0,sub_0000000143B642F0,placeholder,,,,
-0x0000000143B64450,sub_0000000143B64450,placeholder,,,,
-0x0000000143B644C0,sub_0000000143B644C0,placeholder,,,,
-0x0000000143B64530,sub_0000000143B64530,placeholder,,,,
-0x0000000143B645A0,sub_0000000143B645A0,placeholder,,,,
-0x0000000143B64610,sub_0000000143B64610,placeholder,,,,
-0x0000000143B64680,sub_0000000143B64680,placeholder,,,,
-0x0000000143B646F0,sub_0000000143B646F0,placeholder,,,,
-0x0000000143B64760,sub_0000000143B64760,placeholder,,,,
-0x0000000143B647D0,sub_0000000143B647D0,placeholder,,,,
-0x0000000143B64840,sub_0000000143B64840,placeholder,,,,
-0x0000000143B648B0,sub_0000000143B648B0,placeholder,,,,
-0x0000000143B64920,sub_0000000143B64920,placeholder,,,,
-0x0000000143B64990,sub_0000000143B64990,placeholder,,,,
-0x0000000143B64A00,sub_0000000143B64A00,placeholder,,,,
-0x0000000143B64A70,sub_0000000143B64A70,placeholder,,,,
-0x0000000143B64AE0,sub_0000000143B64AE0,placeholder,,,,
-0x0000000143B64B50,sub_0000000143B64B50,placeholder,,,,
-0x0000000143B64C10,sub_0000000143B64C10,placeholder,,,,
-0x0000000143B64C50,sub_0000000143B64C50,placeholder,,,,
-0x0000000143B64CF0,sub_0000000143B64CF0,placeholder,,,,
-0x0000000143B64D10,sub_0000000143B64D10,placeholder,,,,
-0x0000000143B64D40,sub_0000000143B64D40,placeholder,,,,
-0x0000000143B64D90,sub_0000000143B64D90,placeholder,,,,
-0x0000000143B64DF0,sub_0000000143B64DF0,placeholder,,,,
-0x0000000143B652F0,sub_0000000143B652F0,placeholder,,,,
-0x0000000143B65350,sub_0000000143B65350,placeholder,,,,
-0x0000000143B65360,sub_0000000143B65360,placeholder,,,,
-0x0000000143B653B0,sub_0000000143B653B0,placeholder,,,,
-0x0000000143B653E0,sub_0000000143B653E0,placeholder,,,,
-0x0000000143B65480,sub_0000000143B65480,placeholder,,,,
-0x0000000143B65500,sub_0000000143B65500,placeholder,,,,
-0x0000000143B65610,sub_0000000143B65610,placeholder,,,,
-0x0000000143B656A0,sub_0000000143B656A0,placeholder,,,,
-0x0000000143B65770,sub_0000000143B65770,placeholder,,,,
-0x0000000143B657D0,sub_0000000143B657D0,placeholder,,,,
-0x0000000143B65840,sub_0000000143B65840,placeholder,,,,
-0x0000000143B65945,sub_0000000143B65945,placeholder,,,,
-0x0000000143B659B0,sub_0000000143B659B0,placeholder,,,,
-0x0000000143B65A9D,sub_0000000143B65A9D,placeholder,,,,
-0x0000000143B65B60,sub_0000000143B65B60,placeholder,,,,
-0x0000000143B65B70,sub_0000000143B65B70,placeholder,,,,
-0x0000000143B65D60,sub_0000000143B65D60,placeholder,,,,
-0x0000000143B65ED0,sub_0000000143B65ED0,placeholder,,,,
-0x0000000143B65FA0,sub_0000000143B65FA0,placeholder,,,,
-0x0000000143B66150,sub_0000000143B66150,placeholder,,,,
-0x0000000143B66270,sub_0000000143B66270,placeholder,,,,
-0x0000000143B66350,sub_0000000143B66350,placeholder,,,,
-0x0000000143B663D0,sub_0000000143B663D0,placeholder,,,,
-0x0000000143B666A0,sub_0000000143B666A0,placeholder,,,,
-0x0000000143B66924,sub_0000000143B66924,placeholder,,,,
-0x0000000143B669F0,sub_0000000143B669F0,placeholder,,,,
-0x0000000143B66CB0,sub_0000000143B66CB0,placeholder,,,,
-0x0000000143B66F80,sub_0000000143B66F80,placeholder,,,,
-0x0000000143B67020,sub_0000000143B67020,placeholder,,,,
-0x0000000143B672D0,sub_0000000143B672D0,placeholder,,,,
-0x0000000143B67320,sub_0000000143B67320,placeholder,,,,
-0x0000000143B67420,sub_0000000143B67420,placeholder,,,,
-0x0000000143B67460,sub_0000000143B67460,placeholder,,,,
-0x0000000143B675A0,sub_0000000143B675A0,placeholder,,,,
-0x0000000143B67930,sub_0000000143B67930,placeholder,,,,
-0x0000000143B67BB0,sub_0000000143B67BB0,placeholder,,,,
-0x0000000143B67D90,sub_0000000143B67D90,placeholder,,,,
-0x0000000143B68D83,sub_0000000143B68D83,placeholder,,,,
-0x0000000143B691B0,sub_0000000143B691B0,placeholder,,,,
-0x0000000143B69370,sub_0000000143B69370,placeholder,,,,
-0x0000000143B696B0,sub_0000000143B696B0,placeholder,,,,
-0x0000000143B69860,sub_0000000143B69860,placeholder,,,,
-0x0000000143B69900,sub_0000000143B69900,placeholder,,,,
-0x0000000143B69B13,sub_0000000143B69B13,placeholder,,,,
-0x0000000143B69BC0,sub_0000000143B69BC0,placeholder,,,,
-0x0000000143B69D10,sub_0000000143B69D10,placeholder,,,,
-0x0000000143B69D50,sub_0000000143B69D50,placeholder,,,,
-0x0000000143B69D70,sub_0000000143B69D70,placeholder,,,,
-0x0000000143B69E90,GetProcAddress,community,ida names,,,
+0x0000000143B642F0,sub_0000000143B642F0,placeholder,,,,"Microsoft runtime: the compiler's helper for whole numbers to double, optimized, behind the runtime's floating-point objects"
+0x0000000143B64450,sub_0000000143B64450,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B644C0,sub_0000000143B644C0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B64530,sub_0000000143B64530,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B645A0,sub_0000000143B645A0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B64610,sub_0000000143B64610,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B64680,sub_0000000143B64680,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B646F0,sub_0000000143B646F0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B64760,sub_0000000143B64760,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B647D0,sub_0000000143B647D0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B64840,sub_0000000143B64840,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B648B0,sub_0000000143B648B0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B64920,sub_0000000143B64920,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B64990,sub_0000000143B64990,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B64A00,sub_0000000143B64A00,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B64A70,sub_0000000143B64A70,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B64AE0,sub_0000000143B64AE0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B64B50,sub_0000000143B64B50,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B64C10,sub_0000000143B64C10,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B64C50,sub_0000000143B64C50,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B64CF0,sub_0000000143B64CF0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B64D10,sub_0000000143B64D10,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B64D40,sub_0000000143B64D40,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B64D90,sub_0000000143B64D90,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B64DF0,sub_0000000143B64DF0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B652F0,sub_0000000143B652F0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B65350,sub_0000000143B65350,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B65360,sub_0000000143B65360,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B653B0,sub_0000000143B653B0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B653E0,sub_0000000143B653E0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B65480,sub_0000000143B65480,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B65500,sub_0000000143B65500,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B65610,sub_0000000143B65610,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B656A0,sub_0000000143B656A0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B65770,sub_0000000143B65770,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B657D0,sub_0000000143B657D0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B65840,sub_0000000143B65840,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B65945,sub_0000000143B65945,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B659B0,sub_0000000143B659B0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B65A9D,sub_0000000143B65A9D,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B65B60,sub_0000000143B65B60,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B65B70,sub_0000000143B65B70,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B65D60,sub_0000000143B65D60,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B65ED0,sub_0000000143B65ED0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B65FA0,sub_0000000143B65FA0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B66150,sub_0000000143B66150,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B66270,sub_0000000143B66270,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B66350,sub_0000000143B66350,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B663D0,sub_0000000143B663D0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B666A0,sub_0000000143B666A0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B66924,sub_0000000143B66924,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B669F0,sub_0000000143B669F0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B66CB0,sub_0000000143B66CB0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B66F80,sub_0000000143B66F80,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B67020,sub_0000000143B67020,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B672D0,sub_0000000143B672D0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B67320,sub_0000000143B67320,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B67420,sub_0000000143B67420,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B67460,sub_0000000143B67460,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B675A0,sub_0000000143B675A0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B67930,sub_0000000143B67930,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B67BB0,sub_0000000143B67BB0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B67D90,sub_0000000143B67D90,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B68D83,sub_0000000143B68D83,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B691B0,sub_0000000143B691B0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B69370,sub_0000000143B69370,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B696B0,sub_0000000143B696B0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B69860,sub_0000000143B69860,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B69900,sub_0000000143B69900,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B69B13,sub_0000000143B69B13,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B69BC0,sub_0000000143B69BC0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B69D10,sub_0000000143B69D10,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B69D50,sub_0000000143B69D50,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B69D70,sub_0000000143B69D70,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B69E90,GetProcAddress,community,ida names,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
 0x0000000143B69EA0,sub_0000000143B69EA0,placeholder,,NVIDIA NGX,Source/api/nvsdk_ngx_lib_windows.cpp,
 0x0000000143B69FC0,sub_0000000143B69FC0,placeholder,,NVIDIA NGX,Source/api/nvsdk_ngx_lib_windows.cpp,
 0x0000000143B6A3D0,sub_0000000143B6A3D0,placeholder,,NVIDIA NGX,Source/api/nvsdk_ngx_lib_windows.cpp,
 0x0000000143B6A82E,sub_0000000143B6A82E,placeholder,,NVIDIA NGX,Source/api/nvsdk_ngx_lib_windows.cpp,
 0x0000000143B6A980,sub_0000000143B6A980,placeholder,,NVIDIA NGX,Source/api/nvsdk_ngx_lib_windows.cpp,
-0x0000000143B6AA00,sub_0000000143B6AA00,placeholder,,,,
-0x0000000143B6B050,sub_0000000143B6B050,placeholder,,,,
-0x0000000143B6B100,sub_0000000143B6B100,placeholder,,,,
-0x0000000143B6B340,sub_0000000143B6B340,placeholder,,,,
-0x0000000143B6B3C0,sub_0000000143B6B3C0,placeholder,,,,
-0x0000000143B6B540,sub_0000000143B6B540,placeholder,,,,
-0x0000000143B6B700,sub_0000000143B6B700,placeholder,,,,
-0x0000000143B6B850,sub_0000000143B6B850,placeholder,,,,
-0x0000000143B6B900,sub_0000000143B6B900,placeholder,,,,
-0x0000000143B6B995,sub_0000000143B6B995,placeholder,,,,
-0x0000000143B6B9F0,sub_0000000143B6B9F0,placeholder,,,,
-0x0000000143B6BB00,sub_0000000143B6BB00,placeholder,,,,
-0x0000000143B6BBC0,sub_0000000143B6BBC0,placeholder,,,,
-0x0000000143B6BCA0,sub_0000000143B6BCA0,placeholder,,,,
-0x0000000143B6BE20,sub_0000000143B6BE20,placeholder,,,,
-0x0000000143B6BFA3,sub_0000000143B6BFA3,placeholder,,,,
-0x0000000143B6C030,sub_0000000143B6C030,placeholder,,,,
-0x0000000143B6C210,sub_0000000143B6C210,placeholder,,,,
-0x0000000143B6C2A0,sub_0000000143B6C2A0,placeholder,,,,
-0x0000000143B6C3B0,sub_0000000143B6C3B0,placeholder,,,,
-0x0000000143B6C580,sub_0000000143B6C580,placeholder,,,,
-0x0000000143B6C718,sub_0000000143B6C718,placeholder,,,,
-0x0000000143B6C7B0,sub_0000000143B6C7B0,placeholder,,,,
-0x0000000143B6C910,sub_0000000143B6C910,placeholder,,,,
-0x0000000143B6C980,sub_0000000143B6C980,placeholder,,,,
-0x0000000143B6CAD0,sub_0000000143B6CAD0,placeholder,,,,
-0x0000000143B6CCA0,sub_0000000143B6CCA0,placeholder,,,,
-0x0000000143B6CDB0,sub_0000000143B6CDB0,placeholder,,,,
-0x0000000143B6CE10,sub_0000000143B6CE10,placeholder,,,,
-0x0000000143B6CEF0,sub_0000000143B6CEF0,placeholder,,,,
-0x0000000143B6D115,sub_0000000143B6D115,placeholder,,,,
-0x0000000143B6D1C0,sub_0000000143B6D1C0,placeholder,,,,
-0x0000000143B6D49D,sub_0000000143B6D49D,placeholder,,,,
-0x0000000143B6D5B0,sub_0000000143B6D5B0,placeholder,,,,
-0x0000000143B6D77B,sub_0000000143B6D77B,placeholder,,,,
-0x0000000143B6D820,sub_0000000143B6D820,placeholder,,,,
-0x0000000143B6DAFF,sub_0000000143B6DAFF,placeholder,,,,
-0x0000000143B6DBE0,sub_0000000143B6DBE0,placeholder,,,,
-0x0000000143B6DC70,sub_0000000143B6DC70,placeholder,,,,
-0x0000000143B6DCD0,sub_0000000143B6DCD0,placeholder,,,,
-0x0000000143B6DDB0,sub_0000000143B6DDB0,placeholder,,,,
-0x0000000143B6DE30,sub_0000000143B6DE30,placeholder,,,,
-0x0000000143B6DF90,sub_0000000143B6DF90,placeholder,,,,
-0x0000000143B6E050,sub_0000000143B6E050,placeholder,,,,
-0x0000000143B6E0E0,sub_0000000143B6E0E0,placeholder,,,,
-0x0000000143B6E22D,sub_0000000143B6E22D,placeholder,,,,
-0x0000000143B6E249,sub_0000000143B6E249,placeholder,,,,
-0x0000000143B6E350,sub_0000000143B6E350,placeholder,,,,
-0x0000000143B6E4C0,sub_0000000143B6E4C0,placeholder,,,,
-0x0000000143B6E750,sub_0000000143B6E750,placeholder,,,,
-0x0000000143B6E8C0,sub_0000000143B6E8C0,placeholder,,,,
-0x0000000143B6EA20,sub_0000000143B6EA20,placeholder,,,,
-0x0000000143B6EB10,sub_0000000143B6EB10,placeholder,,,,
-0x0000000143B6EBD8,sub_0000000143B6EBD8,placeholder,,,,
-0x0000000143B6EC30,sub_0000000143B6EC30,placeholder,,,,
-0x0000000143B6ECB0,sub_0000000143B6ECB0,placeholder,,,,
-0x0000000143B6F420,sub_0000000143B6F420,placeholder,,,,
-0x0000000143B6F480,sub_0000000143B6F480,placeholder,,,,
-0x0000000143B6F4B0,sub_0000000143B6F4B0,placeholder,,,,
-0x0000000143B6F6AF,sub_0000000143B6F6AF,placeholder,,,,
-0x0000000143B6F760,sub_0000000143B6F760,placeholder,,,,
-0x0000000143B6F7E0,sub_0000000143B6F7E0,placeholder,,,,
-0x0000000143B6F8C0,sub_0000000143B6F8C0,placeholder,,,,
-0x0000000143B6F930,sub_0000000143B6F930,placeholder,,,,
-0x0000000143B6F960,sub_0000000143B6F960,placeholder,,,,
-0x0000000143B6FB59,sub_0000000143B6FB59,placeholder,,,,
-0x0000000143B6FC00,sub_0000000143B6FC00,placeholder,,,,
-0x0000000143B6FC40,sub_0000000143B6FC40,placeholder,,,,
-0x0000000143B6FCA0,sub_0000000143B6FCA0,placeholder,,,,
-0x0000000143B6FCD0,sub_0000000143B6FCD0,placeholder,,,,
-0x0000000143B6FDB0,sub_0000000143B6FDB0,placeholder,,,,
-0x0000000143B6FE40,sub_0000000143B6FE40,placeholder,,,,
-0x0000000143B6FE50,sub_0000000143B6FE50,placeholder,,,,
-0x0000000143B703E0,sub_0000000143B703E0,placeholder,,,,
-0x0000000143B70460,sub_0000000143B70460,placeholder,,,,
-0x0000000143B70490,sub_0000000143B70490,placeholder,,,,
+0x0000000143B6AA00,sub_0000000143B6AA00,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6B050,sub_0000000143B6B050,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6B100,sub_0000000143B6B100,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6B340,sub_0000000143B6B340,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6B3C0,sub_0000000143B6B3C0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6B540,sub_0000000143B6B540,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6B700,sub_0000000143B6B700,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6B850,sub_0000000143B6B850,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6B900,sub_0000000143B6B900,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6B995,sub_0000000143B6B995,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6B9F0,sub_0000000143B6B9F0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6BB00,sub_0000000143B6BB00,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6BBC0,sub_0000000143B6BBC0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6BCA0,sub_0000000143B6BCA0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6BE20,sub_0000000143B6BE20,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6BFA3,sub_0000000143B6BFA3,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6C030,sub_0000000143B6C030,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6C210,sub_0000000143B6C210,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6C2A0,sub_0000000143B6C2A0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6C3B0,sub_0000000143B6C3B0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6C580,sub_0000000143B6C580,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6C718,sub_0000000143B6C718,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6C7B0,sub_0000000143B6C7B0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6C910,sub_0000000143B6C910,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6C980,sub_0000000143B6C980,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6CAD0,sub_0000000143B6CAD0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6CCA0,sub_0000000143B6CCA0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6CDB0,sub_0000000143B6CDB0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6CE10,sub_0000000143B6CE10,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6CEF0,sub_0000000143B6CEF0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6D115,sub_0000000143B6D115,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6D1C0,sub_0000000143B6D1C0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6D49D,sub_0000000143B6D49D,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6D5B0,sub_0000000143B6D5B0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6D77B,sub_0000000143B6D77B,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6D820,sub_0000000143B6D820,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6DAFF,sub_0000000143B6DAFF,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6DBE0,sub_0000000143B6DBE0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6DC70,sub_0000000143B6DC70,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6DCD0,sub_0000000143B6DCD0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6DDB0,sub_0000000143B6DDB0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6DE30,sub_0000000143B6DE30,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6DF90,sub_0000000143B6DF90,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6E050,sub_0000000143B6E050,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6E0E0,sub_0000000143B6E0E0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6E22D,sub_0000000143B6E22D,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6E249,sub_0000000143B6E249,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6E350,sub_0000000143B6E350,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6E4C0,sub_0000000143B6E4C0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6E750,sub_0000000143B6E750,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6E8C0,sub_0000000143B6E8C0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6EA20,sub_0000000143B6EA20,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6EB10,sub_0000000143B6EB10,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6EC30,sub_0000000143B6EC30,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6ECB0,sub_0000000143B6ECB0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6F420,sub_0000000143B6F420,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6F480,sub_0000000143B6F480,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6F4B0,sub_0000000143B6F4B0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6F6AF,sub_0000000143B6F6AF,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6F760,sub_0000000143B6F760,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6F7E0,sub_0000000143B6F7E0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6F8C0,sub_0000000143B6F8C0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6F930,sub_0000000143B6F930,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6F960,sub_0000000143B6F960,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6FB59,sub_0000000143B6FB59,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6FC00,sub_0000000143B6FC00,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6FC40,sub_0000000143B6FC40,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6FCA0,sub_0000000143B6FCA0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6FCD0,sub_0000000143B6FCD0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6FDB0,sub_0000000143B6FDB0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6FE40,sub_0000000143B6FE40,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B6FE50,sub_0000000143B6FE50,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B703E0,sub_0000000143B703E0,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B70460,sub_0000000143B70460,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+0x0000000143B70490,sub_0000000143B70490,placeholder,,,,"NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
 0x0000000143B705B0,sub_0000000143B705B0,placeholder,,,,"Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
 0x0000000143B70670,sub_0000000143B70670,placeholder,,,,"Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
 0x0000000143B706C0,sub_0000000143B706C0,placeholder,,,,"Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
@@ -79300,6 +79299,7 @@ address,name,source,evidence,module,file,note
 0x0000000144248416,sub_0000000144248416,placeholder,,Granny,Source/Contrib/granny/granny/granny_file.cpp,
 0x0000000144248454,sub_0000000144248454,placeholder,,Granny,Source/Contrib/granny/granny/granny_file.cpp,
 0x0000000144248500,sub_0000000144248500,placeholder,,Granny,Source/Contrib/granny/granny/granny_file.cpp,
+0x0000000144248614,sub_0000000144248614,placeholder,,Granny,Source/Contrib/granny/granny/granny_file.cpp,
 0x0000000144248680,sub_0000000144248680,placeholder,,Granny,Source/Contrib/granny/granny/granny_file.cpp,
 0x00000001442487F0,sub_00000001442487F0,placeholder,,Granny,Source/Contrib/granny/granny/granny_file.cpp,
 0x0000000144248850,sub_0000000144248850,placeholder,,Granny,Source/Contrib/granny/granny/granny_file.cpp,
@@ -80087,6 +80087,7 @@ address,name,source,evidence,module,file,note
 0x0000000144285090,sub_0000000144285090,placeholder,,Granny,,
 0x000000014428596A,sub_000000014428596A,placeholder,,Granny,,
 0x0000000144285BC0,sub_0000000144285BC0,placeholder,,Granny,,
+0x0000000144285FA4,sub_0000000144285FA4,placeholder,,Granny,,
 0x00000001442860C0,sub_00000001442860C0,placeholder,,Granny,,
 0x0000000144286280,sub_0000000144286280,placeholder,,Granny,,
 0x0000000144286EC0,sub_0000000144286EC0,placeholder,,Granny,,
@@ -80258,12 +80259,14 @@ address,name,source,evidence,module,file,note
 0x000000014429A590,sub_000000014429A590,placeholder,,Granny,,
 0x000000014429A5E0,sub_000000014429A5E0,placeholder,,Granny,,
 0x000000014429A880,sub_000000014429A880,placeholder,,Granny,,
+0x000000014429A8A0,sub_000000014429A8A0,placeholder,,Granny,,
 0x000000014429A8B0,sub_000000014429A8B0,placeholder,,Granny,,
 0x000000014429A8D0,sub_000000014429A8D0,placeholder,,Granny,,
 0x000000014429AA10,sub_000000014429AA10,placeholder,,Granny,,
 0x000000014429AA30,sub_000000014429AA30,placeholder,,Granny,,
 0x000000014429AAD0,sub_000000014429AAD0,placeholder,,Granny,,
 0x000000014429AB90,sub_000000014429AB90,placeholder,,Granny,,
+0x000000014429AD22,sub_000000014429AD22,placeholder,,Granny,,
 0x000000014429ADA0,sub_000000014429ADA0,placeholder,,Granny,,
 0x000000014429AE90,sub_000000014429AE90,placeholder,,Granny,,
 0x000000014429B3E0,sub_000000014429B3E0,placeholder,,Granny,,
@@ -80282,67 +80285,64 @@ address,name,source,evidence,module,file,note
 0x000000014429CBC0,sub_000000014429CBC0,placeholder,,Granny,Source/Contrib/granny/granny/winxx/winxx_granny_windows.cpp,
 0x000000014429CCD0,sub_000000014429CCD0,placeholder,,Granny,,
 0x000000014429D330,sub_000000014429D330,placeholder,,Granny,Source/Contrib/granny/granny/granny_generic_deformers.cpp,
-0x000000014429D4F0,sub_000000014429D4F0,placeholder,,,,
-0x000000014429D6B7,sub_000000014429D6B7,placeholder,,,,
-0x000000014429D730,sub_000000014429D730,placeholder,,,,
-0x000000014429D9B0,sub_000000014429D9B0,placeholder,,,,
-0x000000014429DDC0,sub_000000014429DDC0,placeholder,,,,
-0x000000014429E250,sub_000000014429E250,placeholder,,,,
-0x000000014429E780,sub_000000014429E780,placeholder,,,,
-0x000000014429F110,sub_000000014429F110,placeholder,,,,
-0x000000014429F520,sub_000000014429F520,placeholder,,,,
-0x000000014429F950,sub_000000014429F950,placeholder,,,,
-0x000000014429FAFD,sub_000000014429FAFD,placeholder,,,,
-0x000000014429FB70,sub_000000014429FB70,placeholder,,,,
-0x00000001442A0F00,sub_00000001442A0F00,placeholder,,,,
-0x00000001442A1390,sub_00000001442A1390,placeholder,,,,
-0x00000001442A1850,sub_00000001442A1850,placeholder,,,,
-0x00000001442A1FE0,sub_00000001442A1FE0,placeholder,,,,
-0x00000001442A37E0,sub_00000001442A37E0,placeholder,,,,
-0x00000001442A6D20,sub_00000001442A6D20,placeholder,,,,
-0x00000001442A6DC0,sub_00000001442A6DC0,placeholder,,,,
-0x00000001442A6F80,sub_00000001442A6F80,placeholder,,,,
-0x00000001442A6FA0,sub_00000001442A6FA0,placeholder,,,,
-0x00000001442A6FB0,sub_00000001442A6FB0,placeholder,,,,
-0x00000001442A6FD0,sub_00000001442A6FD0,placeholder,,,,
-0x00000001442A73E0,sub_00000001442A73E0,placeholder,,,,
-0x00000001442A7400,sub_00000001442A7400,placeholder,,,,
-0x00000001442A7480,sub_00000001442A7480,placeholder,,,,
-0x00000001442A74B0,sub_00000001442A74B0,placeholder,,,,
-0x00000001442A75A2,sub_00000001442A75A2,placeholder,,,,
-0x00000001442A7600,sub_00000001442A7600,placeholder,,,,
-0x00000001442A7920,sub_00000001442A7920,placeholder,,,,
-0x00000001442A7B20,sub_00000001442A7B20,placeholder,,,,
-0x00000001442A7C00,sub_00000001442A7C00,placeholder,,,,
-0x00000001442A7D90,sub_00000001442A7D90,placeholder,,,,
-0x00000001442A8147,sub_00000001442A8147,placeholder,,,,
-0x00000001442A8250,sub_00000001442A8250,placeholder,,,,
-0x00000001442A84C4,sub_00000001442A84C4,placeholder,,,,
-0x00000001442A8570,sub_00000001442A8570,placeholder,,,,
-0x00000001442A864B,sub_00000001442A864B,placeholder,,,,
-0x00000001442A8690,sub_00000001442A8690,placeholder,,,,
-0x00000001442A8780,sub_00000001442A8780,placeholder,,,,
-0x00000001442A8940,sub_00000001442A8940,placeholder,,,,
-0x00000001442A95E0,sub_00000001442A95E0,placeholder,,,,
-0x00000001442AA21D,sub_00000001442AA21D,placeholder,,,,
-0x00000001442AA540,sub_00000001442AA540,placeholder,,,,
-0x00000001442AA66C,sub_00000001442AA66C,placeholder,,,,
-0x00000001442AA6D0,sub_00000001442AA6D0,placeholder,,,,
-0x00000001442AA89D,sub_00000001442AA89D,placeholder,,,,
-0x00000001442AA930,sub_00000001442AA930,placeholder,,,,
-0x00000001442AAA70,sub_00000001442AAA70,placeholder,,,,
-0x00000001442AB242,sub_00000001442AB242,placeholder,,,,
-0x00000001442AB450,sub_00000001442AB450,placeholder,,,,
-0x00000001442AB844,sub_00000001442AB844,placeholder,,,,
-0x00000001442AB960,sub_00000001442AB960,placeholder,,,,
-0x00000001442AC6C0,sub_00000001442AC6C0,placeholder,,,,
-0x00000001442ACDE0,sub_00000001442ACDE0,placeholder,,,,
-0x00000001442ACF34,sub_00000001442ACF34,placeholder,,,,
-0x00000001442ACFA0,sub_00000001442ACFA0,placeholder,,,,
-0x00000001442AD010,sub_00000001442AD010,placeholder,,,,
-0x00000001442AD460,sub_00000001442AD460,placeholder,,,,
-0x00000001442AE6D0,sub_00000001442AE6D0,placeholder,,,,
-0x00000001442AE846,sub_00000001442AE846,placeholder,,,,
+0x000000014429D4F0,sub_000000014429D4F0,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x000000014429D6B7,sub_000000014429D6B7,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x000000014429D730,sub_000000014429D730,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x000000014429D9B0,sub_000000014429D9B0,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x000000014429DDC0,sub_000000014429DDC0,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x000000014429E250,sub_000000014429E250,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x000000014429E780,sub_000000014429E780,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x000000014429F110,sub_000000014429F110,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x000000014429F520,sub_000000014429F520,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x000000014429F950,sub_000000014429F950,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x000000014429FAFD,sub_000000014429FAFD,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x000000014429FB70,sub_000000014429FB70,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A0F00,sub_00000001442A0F00,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A1390,sub_00000001442A1390,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A1850,sub_00000001442A1850,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A1FE0,sub_00000001442A1FE0,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A37E0,sub_00000001442A37E0,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A6D20,sub_00000001442A6D20,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A6DC0,sub_00000001442A6DC0,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A6F80,sub_00000001442A6F80,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A6FB0,sub_00000001442A6FB0,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A6FD0,sub_00000001442A6FD0,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A73E0,sub_00000001442A73E0,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A7400,sub_00000001442A7400,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A7480,sub_00000001442A7480,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A74B0,sub_00000001442A74B0,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A75A2,sub_00000001442A75A2,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A7600,sub_00000001442A7600,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A7920,sub_00000001442A7920,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A7B20,sub_00000001442A7B20,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A7C00,sub_00000001442A7C00,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A7D90,sub_00000001442A7D90,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A8147,sub_00000001442A8147,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A8250,sub_00000001442A8250,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A84C4,sub_00000001442A84C4,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A8570,sub_00000001442A8570,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A864B,sub_00000001442A864B,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A8690,sub_00000001442A8690,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A8780,sub_00000001442A8780,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A8940,sub_00000001442A8940,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442A95E0,sub_00000001442A95E0,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442AA21D,sub_00000001442AA21D,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442AA540,sub_00000001442AA540,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442AA66C,sub_00000001442AA66C,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442AA6D0,sub_00000001442AA6D0,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442AA89D,sub_00000001442AA89D,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442AA930,sub_00000001442AA930,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442AAA70,sub_00000001442AAA70,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442AB242,sub_00000001442AB242,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442AB450,sub_00000001442AB450,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442AB960,sub_00000001442AB960,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442AC6C0,sub_00000001442AC6C0,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442ACDE0,sub_00000001442ACDE0,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442ACF34,sub_00000001442ACF34,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442ACFA0,sub_00000001442ACFA0,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442AD010,sub_00000001442AD010,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442AD460,sub_00000001442AD460,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+0x00000001442AE6D0,sub_00000001442AE6D0,placeholder,,,,"Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
 0x00000001442AE8C0,sub_00000001442AE8C0,placeholder,,,,
 0x00000001442AE8F0,sub_00000001442AE8F0,placeholder,,,,
 0x00000001442AE930,sub_00000001442AE930,placeholder,,,,
@@ -93789,24 +93789,24 @@ address,name,source,evidence,module,file,note
 0x000000014536BF90,sub_000000014536BF90,placeholder,,,,
 0x000000014536C120,sub_000000014536C120,placeholder,,,,
 0x000000014536C1B0,sub_000000014536C1B0,placeholder,,,,
-0x000000014536C280,sub_000000014536C280,placeholder,,,,
-0x000000014536C2D0,sub_000000014536C2D0,placeholder,,,,
-0x000000014536C380,sub_000000014536C380,placeholder,,,,
+0x000000014536C280,sub_000000014536C280,placeholder,,,,"Microsoft runtime: helpers of the run-time checks (_RTC_CheckStackVars, _RTC_AllocaHelper and what they report with), optimized, among the objects of libcmt"
+0x000000014536C2D0,sub_000000014536C2D0,placeholder,,,,"Microsoft runtime: helpers of the run-time checks (_RTC_CheckStackVars, _RTC_AllocaHelper and what they report with), optimized, among the objects of libcmt"
+0x000000014536C380,sub_000000014536C380,placeholder,,,,"Microsoft runtime: helpers of the run-time checks (_RTC_CheckStackVars, _RTC_AllocaHelper and what they report with), optimized, among the objects of libcmt"
 0x000000014536C4F0,_RTC_InitBase,library,runtime-identity,MSVC runtime,,libcmtd.lib init.obj
 0x000000014536C540,_RTC_Shutdown,library,runtime-identity,MSVC runtime,,libcmtd.lib init.obj
 0x000000014536C570,DebuggerProbe,library,runtime-identity,MSVC runtime,,libcmtd.lib error.obj
 0x000000014536C5C0,DebuggerRuntime,library,runtime-identity,MSVC runtime,,libcmtd.lib error.obj
-0x000000014536C620,sub_000000014536C620,placeholder,,,,
-0x000000014536C758,sub_000000014536C758,placeholder,,,,
+0x000000014536C620,sub_000000014536C620,placeholder,,,,"Microsoft runtime: helpers of the run-time checks (_RTC_CheckStackVars, _RTC_AllocaHelper and what they report with), optimized, among the objects of libcmt"
+0x000000014536C758,sub_000000014536C758,placeholder,,,,"Microsoft runtime: helpers of the run-time checks (_RTC_CheckStackVars, _RTC_AllocaHelper and what they report with), optimized, among the objects of libcmt"
 0x000000014536C7D0,_RTC_Failure,library,runtime-identity,MSVC runtime,,libcmtd.lib error.obj
 0x000000014536C840,_RTC_StackFailure,library,runtime-identity,MSVC runtime,,libcmtd.lib error.obj
-0x000000014536C950,sub_000000014536C950,placeholder,,,,
-0x000000014536CA30,sub_000000014536CA30,placeholder,,,,
+0x000000014536C950,sub_000000014536C950,placeholder,,,,"Microsoft runtime: helpers of the run-time checks (_RTC_CheckStackVars, _RTC_AllocaHelper and what they report with), optimized, among the objects of libcmt"
+0x000000014536CA30,sub_000000014536CA30,placeholder,,,,"Microsoft runtime: helpers of the run-time checks (_RTC_CheckStackVars, _RTC_AllocaHelper and what they report with), optimized, among the objects of libcmt"
 0x000000014536CA50,failwithmessage,library,runtime-identity,MSVC runtime,,libcmtd.lib error.obj
 0x000000014536CD50,notify_debugger,library,runtime-identity,MSVC runtime,,libcmtd.lib error.obj
 0x000000014536CD80,_RTC_UninitUse,library,runtime-identity,MSVC runtime,,libcmtd.lib error.obj
-0x000000014536CEA0,sub_000000014536CEA0,placeholder,,,,
-0x000000014536CED0,sub_000000014536CED0,placeholder,,,,
+0x000000014536CEA0,sub_000000014536CEA0,placeholder,,,,"Microsoft runtime: helpers of the run-time checks (_RTC_CheckStackVars, _RTC_AllocaHelper and what they report with), optimized, among the objects of libcmt"
+0x000000014536CED0,sub_000000014536CED0,placeholder,,,,"Microsoft runtime: helpers of the run-time checks (_RTC_CheckStackVars, _RTC_AllocaHelper and what they report with), optimized, among the objects of libcmt"
 0x000000014536CF10,_RTC_SetErrorType,library,runtime-identity,MSVC runtime,,libcmtd.lib userapi.obj
 0x000000014536CF40,GetPdbDll,library,runtime-identity,MSVC runtime,,libcmtd.lib pdblkup.obj
 0x000000014536D0E0,GetPdbDllFromInstallPath,library,runtime-identity,MSVC runtime,,libcmtd.lib pdblkup.obj

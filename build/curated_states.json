@@ -1,6 +1,1130 @@
 {
  "note": "States set by hand, each with its reason, for what tools/survey.py's detection misses. They win over the detected state, and the reason becomes the function's note in names.csv. Only protected, middleware and missing may be set. The owner's ruling, 2026-12-25 17:38 Pacific (docs/notes/claude.md).",
  "functions": {
+  "0x00000001401F7BC0": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401F7CCA": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401F7E72": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401F7F41": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401F8071": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401F8177": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401F8317": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401F83FC": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401F8C00": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401F8D79": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401F8EAA": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401F901A": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401F923B": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401F93A9": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401F9F60": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FA01B": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FA0C4": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FA625": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FA6BE": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FA76B": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FA7CD": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FA900": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FA903": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FA913": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FB11E": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FB240": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FB292": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FB7C0": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FB9F7": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FBD11": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FC010": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FC44D": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FC56F": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FCB30": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FCE17": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FD143": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FD4DD": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FD936": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FDE95": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FE3FB": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FE543": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001401FEF90": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x000000014021C870": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x000000014021C931": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x000000014021D140": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x000000014021D80A": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x000000014021EA50": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x000000014021ECF0": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x000000014021EE8D": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x000000014021F085": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x000000014021F35C": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x000000014021F501": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x000000014021F701": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x000000014021F9E9": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x000000014021FB9D": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x000000014021FDAC": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001402200A9": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140220265": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x000000014022047C": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140220E30": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140220ED1": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140220F8A": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140221068": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140221111": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001402211D2": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001402212B8": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x000000014022135D": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x000000014022141A": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001402214F8": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001402215A5": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x000000014022166A": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001402219A0": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140221B50": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140221D00": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140221F70": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001402221F0": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140222390": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140222550": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140222770": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140222990": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140222C00": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140222E90": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140223100": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140223A00": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140223A81": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140223B24": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140223BD9": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140223C62": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140223D0D": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140223DCA": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140223E4F": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140223EF6": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140223FAB": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140224038": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001402240E7": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140224390": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140224D60": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140225800": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001402262C0": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140226BF0": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x00000001402275C0": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140227F70": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140228A30": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000140229590": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x000000014022A0F0": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x000000014022AB00": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x000000014022B590": {
+   "state": "middleware",
+   "reason": "libvpx 1.6.0 (VP8/VP9 video): hand-written assembly, which no C++ compiles to; only the CPU tables of its own setup functions point at it"
+  },
+  "0x0000000143B642F0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime: the compiler's helper for whole numbers to double, optimized, behind the runtime's floating-point objects"
+  },
+  "0x0000000143B64450": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B644C0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B64530": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B645A0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B64610": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B64680": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B646F0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B64760": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B647D0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B64840": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B648B0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B64920": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B64990": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B64A00": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B64A70": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B64AE0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B64B50": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B64C10": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B64C50": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B64CA0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B64CF0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B64D10": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B64D40": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B64D70": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B64D80": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B64D90": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B64DF0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B652F0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B65320": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B65350": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B65360": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B653B0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B653E0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B65450": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B65480": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B65500": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B65590": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B65610": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B656A0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B656F0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B65770": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B657D0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B65840": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B65945": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B659B0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B65A9D": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B65B00": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B65B60": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B65B70": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B65D60": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B65ED0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B65FA0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B66150": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B66270": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B66350": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B663D0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B666A0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B66924": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B669F0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B66CB0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B66F80": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B67020": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B672D0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B67320": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B67420": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B67460": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B675A0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B67930": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B67BB0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B67D90": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B68D83": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B691B0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B69370": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B696B0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B69860": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B69900": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B69B13": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B69BC0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B69D10": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B69D50": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B69D70": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B69E90": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6AA00": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6B050": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6B100": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6B340": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6B3C0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6B540": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6B700": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6B850": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6B900": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6B995": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6B9F0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6BB00": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6BBC0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6BCA0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6BE20": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6BFA3": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6C030": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6C210": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6C2A0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6C3B0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6C580": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6C718": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6C7B0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6C910": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6C980": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6CAD0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6CCA0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6CDB0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6CE10": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6CEF0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6D115": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6D1C0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6D49D": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6D590": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6D5A0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6D5B0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6D77B": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6D820": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6DAFF": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6DBE0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6DC70": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6DCD0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6DDB0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6DE30": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6DF10": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6DF90": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6E050": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6E0E0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6E22D": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6E249": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6E2D0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6E350": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6E4C0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6E740": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6E750": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6E8C0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6EA20": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6EB10": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6EBD8": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6EC30": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6ECB0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6F400": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6F410": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6F420": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6F450": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6F460": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6F470": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6F480": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6F4B0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6F6AF": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6F760": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6F790": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6F7C0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6F7D0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6F7E0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6F8C0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6F930": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6F960": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6FB59": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6FC00": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6FC40": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6FCA0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6FCD0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6FD40": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6FDB0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6FE30": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6FE40": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B6FE50": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B703E0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B70460": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
+  "0x0000000143B70490": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX (DLSS) SDK, a prebuilt optimized library: its entry points name themselves NVSDK_NGX_D3D12_*"
+  },
   "0x0000000143B705B0": {
    "state": "middleware",
    "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
@@ -1700,6 +2824,494 @@
   "0x0000000143B928F0": {
    "state": "middleware",
    "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x000000014429D4F0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429D6B7": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429D730": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429D926": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429D9B0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429DCED": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429DDC0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429E15C": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429E250": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429E451": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429E4E0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429E6F6": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429E780": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429EB34": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429EC30": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429F00C": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429F110": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429F449": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429F520": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429F871": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429F950": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429FAFD": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429FB70": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429FD2D": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429FDA0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014429FFDD": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A0070": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A02BD": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A0360": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A063D": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A0700": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A09ED": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A0AB0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A0C4D": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A0CC0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A0E82": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A0F00": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A129A": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A1390": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A1752": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A1850": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A1E55": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A1FE0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A260D": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A27A0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A29CD": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A2A60": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A2CA2": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A2D40": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A316A": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A3280": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A36C2": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A37E0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A3E65": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A4010": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A46BD": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A4870": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A4B2D": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A4BE0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A4EB2": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A4F70": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A541A": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A5550": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A5A12": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A5B50": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A6255": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A6420": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A6B4D": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A6D20": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A6DC0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A6F80": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A6FA0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A6FB0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A6FD0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A73E0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A7400": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A7480": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A74B0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A75A2": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A7600": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A7920": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A7B20": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A7C00": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A7D90": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A8147": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A8250": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A84C4": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A8570": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A864B": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A8690": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A8780": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A8940": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442A95E0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442AA21D": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442AA540": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442AA66C": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442AA6D0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442AA89D": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442AA930": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442AAA70": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442AB242": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442AB450": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442AB844": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442AB960": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442AC6C0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442ACDE0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442ACF34": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442ACFA0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442AD010": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442AD460": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442AE6D0": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x00000001442AE846": {
+   "state": "middleware",
+   "reason": "Granny, a prebuilt optimized library: called by nothing but Granny, and behind the last of its objects that names a file"
+  },
+  "0x000000014536C280": {
+   "state": "middleware",
+   "reason": "Microsoft runtime: helpers of the run-time checks (_RTC_CheckStackVars, _RTC_AllocaHelper and what they report with), optimized, among the objects of libcmt"
+  },
+  "0x000000014536C2D0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime: helpers of the run-time checks (_RTC_CheckStackVars, _RTC_AllocaHelper and what they report with), optimized, among the objects of libcmt"
+  },
+  "0x000000014536C380": {
+   "state": "middleware",
+   "reason": "Microsoft runtime: helpers of the run-time checks (_RTC_CheckStackVars, _RTC_AllocaHelper and what they report with), optimized, among the objects of libcmt"
+  },
+  "0x000000014536C620": {
+   "state": "middleware",
+   "reason": "Microsoft runtime: helpers of the run-time checks (_RTC_CheckStackVars, _RTC_AllocaHelper and what they report with), optimized, among the objects of libcmt"
+  },
+  "0x000000014536C758": {
+   "state": "middleware",
+   "reason": "Microsoft runtime: helpers of the run-time checks (_RTC_CheckStackVars, _RTC_AllocaHelper and what they report with), optimized, among the objects of libcmt"
+  },
+  "0x000000014536C950": {
+   "state": "middleware",
+   "reason": "Microsoft runtime: helpers of the run-time checks (_RTC_CheckStackVars, _RTC_AllocaHelper and what they report with), optimized, among the objects of libcmt"
+  },
+  "0x000000014536CA30": {
+   "state": "middleware",
+   "reason": "Microsoft runtime: helpers of the run-time checks (_RTC_CheckStackVars, _RTC_AllocaHelper and what they report with), optimized, among the objects of libcmt"
+  },
+  "0x000000014536CEA0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime: helpers of the run-time checks (_RTC_CheckStackVars, _RTC_AllocaHelper and what they report with), optimized, among the objects of libcmt"
+  },
+  "0x000000014536CED0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime: helpers of the run-time checks (_RTC_CheckStackVars, _RTC_AllocaHelper and what they report with), optimized, among the objects of libcmt"
+  },
+  "0x000000014536CEF0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime: helpers of the run-time checks (_RTC_CheckStackVars, _RTC_AllocaHelper and what they report with), optimized, among the objects of libcmt"
   }
  }
 }
