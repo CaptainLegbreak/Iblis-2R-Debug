@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-25 17:50:27Z",
   "reason": "contrib/translate: not translated: register r8 without a value"
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "time": "2026-12-26 03:16:14Z",
+  "reason": "skip: conditional branch at +0x73 goes outside the 121-byte function (fragment)"
  }
 ]
