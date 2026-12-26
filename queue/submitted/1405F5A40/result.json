@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405F5A40",
+ "target": "GFXUTIL_ResolveUnitCelContext",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405F5A40"
+ ],
+ "imports": {},
+ "source_sha256": "91ff1872d0da7bb0bd65bb6a35bf6bf1d743574fc499f39b373ce942c50f12a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:17:45",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
