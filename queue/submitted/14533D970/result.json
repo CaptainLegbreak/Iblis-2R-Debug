@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014533D970",
+ "target": "uprv_checkValidMemory",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014533D970"
+ ],
+ "imports": {},
+ "source_sha256": "2a5e783420eea2dde8a4410fcbd0efae0702a220f9c5e08fa330a8878dd66cc9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 17:05:19",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
