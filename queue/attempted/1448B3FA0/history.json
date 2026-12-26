@@ -19,5 +19,15 @@
   "distance": 2,
   "last_problem": "sub_00000001448B3FA0: 2 byte(s) differ, first at +0x42: ours 28 00 00 00 00 48 8b 84 / original 24 00 00 00 00 48 8b 84",
   "best": true
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-26 17:50:21Z",
+  "released": "2026-12-26 17:54:56Z",
+  "reason": "2 bytes differ at +0x42: target zeroes 8 bytes at [rsp+0x24] (`48 c7 44 24 24 00 00 00 00`); ours places the zeroed 8-byte local at [rsp+0x28] (`48 c7 44 24 28 00 00 00 00`). Tried inner anonymous struct, int[2] with qword cast, #pragma pack(4) long long struct, aggregate {0,0} struct (two dword stores at 0x28), and void* pointer initialised to 0; all place it at 0x28. Released after 5 compiles.",
+  "compiles": 5,
+  "distance": 2,
+  "last_problem": "sub_00000001448B3FA0: 2 byte(s) differ, first at +0x42: ours 28 00 00 00 00 48 8b 84 / original 24 00 00 00 00 48 8b 84"
  }
 ]
