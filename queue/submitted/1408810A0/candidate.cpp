@@ -1,3 +1,6 @@
+// iblis: std:c++17
+
+
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Buffer;
@@ -57,11 +60,19 @@ struct Object_1403FBAB0
 {
     Object_1403FBAB0(void*);   // 0x00000001403FBAB0
     Object_1403FBAB0(const Object_1403FBAB0&);
-    int _unk0x00[69];
+    int _unk0x00[70];
 };
 struct Object_1408810A0_1
 {
     int _unk0x00[1];
+};
+struct Command276
+{
+    int _unk0x00[69];
+};
+struct Command280
+{
+    long long _unk0x00[35];
 };
 struct Object_1408810A0
 {
@@ -165,6 +176,11 @@ struct Inner_141321170
     ~Inner_141321170();   // 0x0000000140386330
     void* _unk0x00[1];
 };
+struct Class_1403FEA90
+{
+    void* operator+=(void*);   // 0x00000001403FEA90
+    void* _unk0x00[1];
+};
 extern char g_0000000145C9E91B[];   // 0x0000000145C9E91B
 extern char g_0000000145C9E91F[];   // 0x0000000145C9E91F
 extern char g_0000000145C9E92F[];   // 0x0000000145C9E92F
@@ -176,18 +192,18 @@ extern char g_000000014998B08C[];   // 0x000000014998B08C
 extern char g_0000000149E8F770[];   // 0x0000000149E8F770
 extern int g_0000000149E8F774;   // 0x0000000149E8F774
 extern char g_0000000149E8F778[];   // 0x0000000149E8F778
-extern char g_0000000149E8FA98[];   // 0x0000000149E8FA98
+extern unsigned char g_0000000149E8FA98[14];   // 0x0000000149E8FA98
 void* Allocator_143E5C680(void*);   // 0x0000000140335370
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* InlineString16(void*);   // 0x0000000140339830
-void* c_str(void*);   // 0x000000014033DC20
+void* sub_000000014033DC20_c_str(void*);   // 0x000000014033DC20
+// iblis: differs another function here has the name and the same parameters
 void sub_000000014036A8A0(Object_1403FBAB0);   // 0x000000014036A8A0
 // iblis: differs an object is passed by value
 void* Object_140383FB0(void*, void*, void*);   // 0x0000000140383FB0
 void* sub_000000014038C1A0(void*, Object_14038C1A0*);   // 0x000000014038C1A0
-void sub_00000001403965F0(void*);   // 0x00000001403965F0
+void clear(void*);   // 0x00000001403965F0
 void* sub_00000001403D4670(Object_1403D4670*, float, float);   // 0x00000001403D4670
-void* sub_00000001403FEA90(void*, void*);   // 0x00000001403FEA90
 void* Format(void*, void*, ...);   // 0x00000001404109E0
 void* sub_0000000140882A30(void*, void*, int, Object_1408810A0_8, Object_140882A30*, Object_1408810A0_8);   // 0x0000000140882A30
 // iblis: differs a struct is passed by value
@@ -232,86 +248,86 @@ void sub_00000001408810A0(Object_1408810A0* pArg1)
     if (sub_0000000142959C00_CollapsingHeader("Spawn from stats inputs", 32))
     {
         sub_000000014294E100();
-        sub_000000014294F280((void*)"Use Max HP", (Object_14294F280_5*)((char*)g_0000000149E8FA98 + 0));
-        if (((unsigned char*)g_0000000149E8FA98)[0])
+        sub_000000014294F280((void*)"Use Max HP", (Object_14294F280_5*)(&g_0000000149E8FA98[0]));
+        if (g_0000000149E8FA98[0])
         {
             sub_0000000142953CB0((void*)"Max Hit Points", &pArg1->a1FC8[0], 1, 100, 0);
         }
         sub_000000014294E100();
-        sub_000000014294F280((void*)"Use Max Mana", (Object_14294F280_5*)((char*)g_0000000149E8FA98 + 1));
-        if (((unsigned char*)g_0000000149E8FA98)[1])
+        sub_000000014294F280((void*)"Use Max Mana", (Object_14294F280_5*)(&g_0000000149E8FA98[1]));
+        if (g_0000000149E8FA98[1])
         {
             sub_0000000142953CB0((void*)"Max Mana", &pArg1->a1FC8[1], 1, 100, 0);
         }
         sub_000000014294E100();
-        sub_000000014294F280((void*)"Use Max Stamina", (Object_14294F280_5*)((char*)g_0000000149E8FA98 + 2));
-        if (((unsigned char*)g_0000000149E8FA98)[2])
+        sub_000000014294F280((void*)"Use Max Stamina", (Object_14294F280_5*)(&g_0000000149E8FA98[2]));
+        if (g_0000000149E8FA98[2])
         {
             sub_0000000142953CB0((void*)"Max Stamina", &pArg1->a1FC8[2], 1, 100, 0);
         }
         sub_000000014294E100();
-        sub_000000014294F280((void*)"Use Armor Class", (Object_14294F280_5*)((char*)g_0000000149E8FA98 + 3));
-        if (((unsigned char*)g_0000000149E8FA98)[3])
+        sub_000000014294F280((void*)"Use Armor Class", (Object_14294F280_5*)(&g_0000000149E8FA98[3]));
+        if (g_0000000149E8FA98[3])
         {
             sub_0000000142953CB0((void*)"Armor class", &pArg1->a1FC8[3], 1, 100, 0);
         }
         sub_000000014294E100();
-        sub_000000014294F280((void*)"Use Armor Class vs missile", (Object_14294F280_5*)((char*)g_0000000149E8FA98 + 4));
-        if (((unsigned char*)g_0000000149E8FA98)[4])
+        sub_000000014294F280((void*)"Use Armor Class vs missile", (Object_14294F280_5*)(&g_0000000149E8FA98[4]));
+        if (g_0000000149E8FA98[4])
         {
             sub_0000000142953CB0((void*)"Armor class vs missile", &pArg1->a1FC8[4], 1, 100, 0);
         }
         sub_000000014294E100();
-        sub_000000014294F280((void*)"Use Armor class vs HTH", (Object_14294F280_5*)((char*)g_0000000149E8FA98 + 5));
-        if (((unsigned char*)g_0000000149E8FA98)[5])
+        sub_000000014294F280((void*)"Use Armor class vs HTH", (Object_14294F280_5*)(&g_0000000149E8FA98[5]));
+        if (g_0000000149E8FA98[5])
         {
             sub_0000000142953CB0((void*)"Armor class vs HTH", &pArg1->a1FC8[5], 1, 100, 0);
         }
         sub_000000014294E100();
-        sub_000000014294F280((void*)"Use Normal dmg reduction", (Object_14294F280_5*)((char*)g_0000000149E8FA98 + 6));
-        if (((unsigned char*)g_0000000149E8FA98)[6])
+        sub_000000014294F280((void*)"Use Normal dmg reduction", (Object_14294F280_5*)(&g_0000000149E8FA98[6]));
+        if (g_0000000149E8FA98[6])
         {
             sub_0000000142953CB0((void*)"Normal dmg reduction", &pArg1->a1FC8[6], 1, 100, 0);
         }
         sub_000000014294E100();
-        sub_000000014294F280((void*)"Use Magic dmg reduction", (Object_14294F280_5*)((char*)g_0000000149E8FA98 + 7));
-        if (((unsigned char*)g_0000000149E8FA98)[7])
+        sub_000000014294F280((void*)"Use Magic dmg reduction", (Object_14294F280_5*)(&g_0000000149E8FA98[7]));
+        if (g_0000000149E8FA98[7])
         {
             sub_0000000142953CB0((void*)"Magic dmg reduction", &pArg1->a1FC8[7], 1, 100, 0);
         }
         sub_000000014294E100();
-        sub_000000014294F280((void*)"Use Damage resist", (Object_14294F280_5*)((char*)g_0000000149E8FA98 + 8));
-        if (((unsigned char*)g_0000000149E8FA98)[8])
+        sub_000000014294F280((void*)"Use Damage resist", (Object_14294F280_5*)&g_0000000149E8FA98[8]);
+        if (g_0000000149E8FA98[8])
         {
             sub_0000000142953CB0((void*)"Damage resist", &pArg1->a1FC8[8], 1, 100, 0);
         }
         sub_000000014294E100();
-        sub_000000014294F280((void*)"Use Magic resist", (Object_14294F280_5*)((char*)g_0000000149E8FA98 + 9));
-        if (((unsigned char*)g_0000000149E8FA98)[9])
+        sub_000000014294F280((void*)"Use Magic resist", (Object_14294F280_5*)&g_0000000149E8FA98[9]);
+        if (g_0000000149E8FA98[9])
         {
             sub_0000000142953CB0((void*)"Magic resist", &pArg1->a1FC8[9], 1, 100, 0);
         }
         sub_000000014294E100();
-        sub_000000014294F280((void*)"Use Fire resist", (Object_14294F280_5*)((char*)g_0000000149E8FA98 + 10));
-        if (((unsigned char*)g_0000000149E8FA98)[10])
+        sub_000000014294F280((void*)"Use Fire resist", (Object_14294F280_5*)&g_0000000149E8FA98[10]);
+        if (g_0000000149E8FA98[10])
         {
             sub_0000000142953CB0((void*)"Fire resist", &pArg1->a1FC8[10], 1, 100, 0);
         }
         sub_000000014294E100();
-        sub_000000014294F280((void*)"Use Light resist", (Object_14294F280_5*)((char*)g_0000000149E8FA98 + 11));
-        if (((unsigned char*)g_0000000149E8FA98)[11])
+        sub_000000014294F280((void*)"Use Light resist", (Object_14294F280_5*)&g_0000000149E8FA98[11]);
+        if (g_0000000149E8FA98[11])
         {
             sub_0000000142953CB0((void*)"Light resist", &pArg1->a1FC8[11], 1, 100, 0);
         }
         sub_000000014294E100();
-        sub_000000014294F280((void*)"Use Cold resist", (Object_14294F280_5*)((char*)g_0000000149E8FA98 + 12));
-        if (((unsigned char*)g_0000000149E8FA98)[12])
+        sub_000000014294F280((void*)"Use Cold resist", (Object_14294F280_5*)&g_0000000149E8FA98[12]);
+        if (g_0000000149E8FA98[12])
         {
             sub_0000000142953CB0((void*)"Cold resist", &pArg1->a1FC8[12], 1, 100, 0);
         }
         sub_000000014294E100();
-        sub_000000014294F280((void*)"Use Poison resist", (Object_14294F280_5*)((char*)g_0000000149E8FA98 + 13));
-        if (((unsigned char*)g_0000000149E8FA98)[13])
+        sub_000000014294F280((void*)"Use Poison resist", (Object_14294F280_5*)&g_0000000149E8FA98[13]);
+        if (g_0000000149E8FA98[13])
         {
             sub_0000000142953CB0((void*)"Poison resist", &pArg1->a1FC8[13], 1, 100, 0);
         }
@@ -343,7 +359,7 @@ void sub_00000001408810A0(Object_1408810A0* pArg1)
         void* pLocal7;
         if (Button((void*)"Spawn", sub_00000001403D4670((Object_1403D4670*)(&pLocal7), 100.0f, 20.0f)) && sub_0000000140883120(pArg1, *(int*)g_000000014998B08C))
         {
-            sub_00000001403965F0(&pArg1->n1FA0);
+            clear(&pArg1->n1FA0);
             Object_1408810A0_4 tLocal8;
             sub_000000014038C1A0(&pArg1->n1FA0, (Object_14038C1A0*)sub_0000000140882F50(pArg1, &tLocal8, *(int*)g_000000014998B08C));
             FreeBuffer(*(Buffer*)(&tLocal8));
@@ -364,24 +380,24 @@ void sub_00000001408810A0(Object_1408810A0* pArg1)
             Object_1408810A0_12 tLocal17;
             sub_000000014038C1A0(&pArg1->n1FA0, (Object_14038C1A0*)sub_0000000140882A30(pArg1, &tLocal17, 14, tLocal16, (Object_140882A30*)(&s_t149E8F7F0), tLocal13));
             FreeBuffer(*(Buffer*)(&tLocal17));
-            char aLocal18[284];
             unsigned char nLocal19;
-            Object_140383FB0(aLocal18, g_0000000145C9E91B, Allocator_143E5C680(&nLocal19));
-            Format(aLocal18, (void*)"nominions %d", *(unsigned char*)g_0000000149E8F778 ? 0 : 1);
-            sub_000000014036A8A0(Object_1403FBAB0(aLocal18));
-            char aLocal20[288];
+            Command280 tCommand18;
+            Object_140383FB0(&tCommand18, g_0000000145C9E91B, Allocator_143E5C680(&nLocal19));
+            Format(&tCommand18, (void*)"nominions %d", *(unsigned char*)g_0000000149E8F778 ? 0 : 1);
+            sub_000000014036A8A0(Object_1403FBAB0(&tCommand18));
+            char tCommand20[280];
             unsigned char nLocal21;
-            Object_140383FB0(aLocal20, g_0000000145C9E91F, Allocator_143E5C680(&nLocal21));
-            Format(aLocal20, (void*)"mspawnwithstats %s", c_str(&pArg1->n1FA0));
-            sub_000000014036A8A0(Object_1403FBAB0(aLocal20));
-            char aLocal22[284];
+            Object_140383FB0(tCommand20, g_0000000145C9E91F, Allocator_143E5C680(&nLocal21));
+            Format(tCommand20, (void*)"mspawnwithstats %s", sub_000000014033DC20_c_str(&pArg1->n1FA0));
+            sub_000000014036A8A0(Object_1403FBAB0(tCommand20));
+            Command276 tCommand22;
             unsigned char nLocal23;
-            Object_140383FB0(aLocal22, g_0000000145C9E92F, Allocator_143E5C680(&nLocal23));
-            Format(aLocal22, (void*)"resetnominions");
-            sub_000000014036A8A0(Object_1403FBAB0(aLocal22));
-            ((Inner_141321170*)aLocal22)->Inner_141321170::~Inner_141321170();
-            ((Inner_141321170*)aLocal20)->Inner_141321170::~Inner_141321170();
-            ((Inner_141321170*)aLocal18)->Inner_141321170::~Inner_141321170();
+            Object_140383FB0(&tCommand22, g_0000000145C9E92F, Allocator_143E5C680(&nLocal23));
+            Format(&tCommand22, (void*)"resetnominions");
+            sub_000000014036A8A0(Object_1403FBAB0(&tCommand22));
+            ((Inner_141321170*)&tCommand22)->Inner_141321170::~Inner_141321170();
+            ((Inner_141321170*)tCommand20)->Inner_141321170::~Inner_141321170();
+            ((Inner_141321170*)&tCommand18)->Inner_141321170::~Inner_141321170();
         }
     }
     sub_000000014294E100();
@@ -420,7 +436,7 @@ void sub_00000001408810A0(Object_1408810A0* pArg1)
             {
                 Object_1408810A0_13 tLocal31;
                 InlineString16(&tLocal31);
-                sub_00000001403965F0(&tLocal31);
+                clear(&tLocal31);
                 Object_1408810A0_14 tLocal32;
                 sub_000000014038C1A0(&tLocal31, (Object_14038C1A0*)sub_0000000140882F50(pArg1, &tLocal32, *(int*)g_000000014998B08C));
                 FreeBuffer(*(Buffer*)(&tLocal32));
@@ -430,25 +446,25 @@ void sub_00000001408810A0(Object_1408810A0* pArg1)
                 Object_1408810A0_16 tLocal34;
                 sub_000000014038C1A0(&tLocal31, (Object_14038C1A0*)sub_0000000140883070(pArg1, &tLocal34, Object_140885AA0(c_str((Object_1408810A0_2*)(&s_t149E8F780) + g_0000000149E8F774))));
                 FreeBuffer(*(Buffer*)(&tLocal34));
-                sub_00000001403FEA90(&tLocal31, &pArg1->n00);
+                ((Class_1403FEA90*)(&tLocal31))->operator+=(&pArg1->n00);
+                Command280 tCommand35;
                 unsigned char nLocal36;
-                char aLocal35[284];
-                Object_140383FB0(aLocal35, g_0000000145C9E93D, Allocator_143E5C680(&nLocal36));
-                Format(aLocal35, (void*)"nominions %d", *(unsigned char*)g_0000000149E8F778 ? 0 : 1);
-                sub_000000014036A8A0(Object_1403FBAB0(aLocal35));
-                char aLocal37[284];
+                Object_140383FB0(&tCommand35, g_0000000145C9E93D, Allocator_143E5C680(&nLocal36));
+                Format(&tCommand35, (void*)"nominions %d", *(unsigned char*)g_0000000149E8F778 ? 0 : 1);
+                sub_000000014036A8A0(Object_1403FBAB0(&tCommand35));
+                Command280 tCommand37;
                 unsigned char nLocal38;
-                Object_140383FB0(aLocal37, g_0000000145C9E93E, Allocator_143E5C680(&nLocal38));
-                Format(aLocal37, (void*)"mspawnwithstats %s", c_str(&tLocal31));
-                sub_000000014036A8A0(Object_1403FBAB0(aLocal37));
-                char aLocal39[284];
+                Object_140383FB0(&tCommand37, g_0000000145C9E93E, Allocator_143E5C680(&nLocal38));
+                Format(&tCommand37, (void*)"mspawnwithstats %s", sub_000000014033DC20_c_str(&tLocal31));
+                sub_000000014036A8A0(Object_1403FBAB0(&tCommand37));
                 unsigned char nLocal40;
-                Object_140383FB0(aLocal39, g_0000000145C9E93F, Allocator_143E5C680(&nLocal40));
-                Format(aLocal39, (void*)"resetnominions");
-                sub_000000014036A8A0(Object_1403FBAB0(aLocal39));
-                ((Inner_141321170*)aLocal39)->Inner_141321170::~Inner_141321170();
-                ((Inner_141321170*)aLocal37)->Inner_141321170::~Inner_141321170();
-                ((Inner_141321170*)aLocal35)->Inner_141321170::~Inner_141321170();
+                Command280 tCommand39;
+                Object_140383FB0(&tCommand39, g_0000000145C9E93F, Allocator_143E5C680(&nLocal40));
+                Format(&tCommand39, (void*)"resetnominions");
+                sub_000000014036A8A0(Object_1403FBAB0(&tCommand39));
+                ((Inner_141321170*)&tCommand39)->Inner_141321170::~Inner_141321170();
+                ((Inner_141321170*)&tCommand37)->Inner_141321170::~Inner_141321170();
+                ((Inner_141321170*)&tCommand35)->Inner_141321170::~Inner_141321170();
                 FreeBuffer(*(Buffer*)(&tLocal31));
             }
             else
@@ -467,13 +483,13 @@ void sub_00000001408810A0(Object_1408810A0* pArg1)
         if (sub_0000000142997850((void*)"Test", 0, 64))
         {
             sub_00000001429974F0(g_000000014998AFF0);
-            sub_00000001403965F0(&pArg1->n1FA0);
+            clear(&pArg1->n1FA0);
             Object_1408810A0_17 tLocal42;
             sub_000000014038C1A0(&pArg1->n1FA0, (Object_14038C1A0*)sub_0000000140882F50(pArg1, &tLocal42, *(int*)g_000000014998B08C));
             FreeBuffer(*(Buffer*)(&tLocal42));
-            char aLocal43[40];
-            sub_000000014038C1A0(&pArg1->n1FA0, (Object_14038C1A0*)sub_0000000140882FE0(pArg1, aLocal43, *(int*)g_0000000149E8F770));
-            FreeBuffer(*(Buffer*)aLocal43);
+            Object_1408810A0_18 tLocal43;
+            sub_000000014038C1A0(&pArg1->n1FA0, (Object_14038C1A0*)sub_0000000140882FE0(pArg1, &tLocal43, *(int*)g_0000000149E8F770));
+            FreeBuffer(*(Buffer*)&tLocal43);
             Object_1408810A0_18 tLocal44;
             sub_000000014038C1A0(&pArg1->n1FA0, (Object_14038C1A0*)sub_0000000140883070(pArg1, &tLocal44, Object_140885AA0(c_str((Object_1408810A0_2*)(&s_t149E8F780) + g_0000000149E8F774))));
             FreeBuffer(*(Buffer*)(&tLocal44));
@@ -488,7 +504,7 @@ void sub_00000001408810A0(Object_1408810A0* pArg1)
             Object_1408810A0_23 tLocal51;
             sub_000000014038C1A0(&pArg1->n1FA0, (Object_14038C1A0*)sub_0000000140882A30(pArg1, &tLocal51, 14, tLocal50, (Object_140882A30*)(&s_t149E8F7F0), tLocal47));
             FreeBuffer(*(Buffer*)(&tLocal51));
-            Text((void*)"Stats final string: %s", c_str(&pArg1->n1FA0));
+            Text((void*)"Stats final string: %s", sub_000000014033DC20_c_str(&pArg1->n1FA0));
             Object_1408810A0_24 tLocal52;
             InlineString16(&tLocal52);
             Object_1408810A0_25 tLocal53;
@@ -500,8 +516,8 @@ void sub_00000001408810A0(Object_1408810A0* pArg1)
             Object_1408810A0_27 tLocal55;
             sub_000000014038C1A0(&tLocal52, (Object_14038C1A0*)sub_0000000140883070(pArg1, &tLocal55, Object_140885AA0(c_str((Object_1408810A0_2*)(&s_t149E8F780) + g_0000000149E8F774))));
             FreeBuffer(*(Buffer*)(&tLocal55));
-            sub_00000001403FEA90(&tLocal52, &pArg1->n00);
-            Text((void*)"Plain-text Format %s", c_str(&tLocal52));
+            ((Class_1403FEA90*)(&tLocal52))->operator+=(&pArg1->n00);
+            Text((void*)"Plain-text Format %s", sub_000000014033DC20_c_str(&tLocal52));
             void* pLocal56;
             if (Button((void*)"Close", sub_00000001403D4670((Object_1403D4670*)(&pLocal56), 0.0f, 0.0f)))
             {
