@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CD9710",
+ "target": "Handle_CCMD_SWAPGRIDTOBODY",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CD9710",
+  "0x0000000140D43980"
+ ],
+ "imports": {},
+ "source_sha256": "993366ebbb66afa1becf5b864f0ae6f556cdad30b4ae10e7aea34bd87b2e380b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 01:03:35",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 01:18:03"
+}

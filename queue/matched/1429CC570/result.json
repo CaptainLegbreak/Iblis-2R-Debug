@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001429CC570",
+ "target": "ImDrawListSplitter::SetCurrentChannel",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001429CC570"
+ ],
+ "imports": {},
+ "source_sha256": "b54c7006359bfe99667cb779e4a33dc9aebdc6d66c87eafb2da0bb1d1bf61d07",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:56:53",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 01:18:03"
+}

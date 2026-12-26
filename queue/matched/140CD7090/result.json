@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CD7090",
+ "target": "Handle_CCMD_GRIDTOBODY",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CD7090",
+  "0x0000000140D506A0",
+  "0x0000000140D69AF0"
+ ],
+ "imports": {},
+ "source_sha256": "9984109b45fc3b75d91c4b56814a829a2f866bb627e93c56466c8c802241112f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 00:59:13",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 01:18:03"
+}

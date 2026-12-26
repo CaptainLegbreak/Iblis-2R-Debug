@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144458C00",
+ "target": "vp9_pattern_search_sad",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144424860",
+  "0x0000000144425F60",
+  "0x0000000144426030",
+  "0x00000001444572F0",
+  "0x0000000144457330",
+  "0x00000001444574A0",
+  "0x00000001444579A0",
+  "0x0000000144457A80",
+  "0x0000000144458C00"
+ ],
+ "imports": {},
+ "source_sha256": "37da26cdcb31eb7547cbb82e8c25009b86dbdba3b14cd9b3c337855aa447c3f3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 17:13:00",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 01:18:03"
+}

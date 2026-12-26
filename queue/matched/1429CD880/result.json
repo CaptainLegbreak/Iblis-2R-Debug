@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001429CD880",
+ "target": "ImDrawList::AddPolyline",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403D4670",
+  "0x00000001429CD880",
+  "0x00000001429D5F30",
+  "0x00000001429D5F80",
+  "0x00000001429D5FE0"
+ ],
+ "imports": {},
+ "source_sha256": "4fae5e9e02307aaa52d27554d3c61eaf1a152b1d32ef32114cb66e7a105ea10c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 17:12:54",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 01:18:03"
+}

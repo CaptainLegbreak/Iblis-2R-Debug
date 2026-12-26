@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BB7A50",
+ "target": "sub_0000000140BB7A50_StashFill",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BB7A50",
+  "0x0000000140BC1FA0"
+ ],
+ "imports": {},
+ "source_sha256": "abe21b27b5562d9de092ca862047d090714e722853a97250041aa90a0461cd62",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 01:15:51",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 01:18:03"
+}

@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142951590",
+ "target": "ImGui::DragFloatRange2",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, ??_I@YAXPEAX_K1P6AX0@Z@Z"
+ ],
+ "functions_verified": [
+  "0x0000000142951590",
+  "0x000000014295EC60",
+  "0x000000014295ECB0",
+  "0x000000014298C300"
+ ],
+ "imports": {},
+ "source_sha256": "249ff35d60eb9fdeabfc9765e7f7ce8b97d6a14084962f4fa6cbec12e00ba649",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:56:45",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 01:18:03"
+}

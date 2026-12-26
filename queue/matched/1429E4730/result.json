@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001429E4730",
+ "target": "stbtt__sort_edges_quicksort",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001429E4730"
+ ],
+ "imports": {},
+ "source_sha256": "16addd0262c4bd713a4b0c7f09830b5b26cc926e4c914eb888dd3404f3079d74",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:56:42",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 01:18:03"
+}

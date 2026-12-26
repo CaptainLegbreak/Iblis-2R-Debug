@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142988B20",
+ "target": "ImGui::SliderBehaviorT",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, ??_I@YAXPEAX_K1P6AX0@Z@Z"
+ ],
+ "functions_verified": [
+  "0x00000001403D4670",
+  "0x0000000140421070",
+  "0x000000014295E7B0",
+  "0x000000014295E7E0",
+  "0x000000014295EA90",
+  "0x000000014295EC60",
+  "0x000000014295ECB0",
+  "0x000000014296F290",
+  "0x000000014296F310",
+  "0x00000001429702E0",
+  "0x0000000142975400",
+  "0x00000001429754C0",
+  "0x0000000142988B20",
+  "0x000000014298B1B0",
+  "0x000000014298B290",
+  "0x000000014298B860",
+  "0x000000014298B8C0",
+  "0x000000014298C7B0"
+ ],
+ "imports": {},
+ "source_sha256": "b82f789022301a0941cde6e2d1461e26d49e3c612c8747888c1d36a291a72f1e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:59:25",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 01:18:03"
+}

@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001429E57E0",
+ "target": "stbtt_FlattenCurves",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001429E4FC0",
+  "0x00000001429E5020",
+  "0x00000001429E52B0",
+  "0x00000001429E57E0"
+ ],
+ "imports": {},
+ "source_sha256": "6c914c25cd22216e193a6663d5ba92b8cbfe0263a127454912306ccafb18e850",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:56:31",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 01:18:03"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001429CF2A0",
+ "target": "ImDrawList::AddConvexPolyFilled",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001429CF2A0"
+ ],
+ "imports": {},
+ "source_sha256": "67a9b4edcc0dff3c13963f6be9fc121655ad4c36d13b64038269d322e9fbb53a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:56:59",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 01:18:03"
+}

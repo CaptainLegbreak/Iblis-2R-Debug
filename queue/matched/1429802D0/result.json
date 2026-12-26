@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001429802D0",
+ "target": "ImGui::DragBehaviorT",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, ??_I@YAXPEAX_K1P6AX0@Z@Z"
+ ],
+ "functions_verified": [
+  "0x000000014295E7B0",
+  "0x000000014295EA90",
+  "0x000000014295ECB0",
+  "0x0000000142970230",
+  "0x00000001429802D0",
+  "0x000000014298B860"
+ ],
+ "imports": {},
+ "source_sha256": "bec908dd823c8bff9cc8185b5fe7ca8423f8a47d5966e6dac77eabeffd0a7316",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:59:02",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 01:18:03"
+}

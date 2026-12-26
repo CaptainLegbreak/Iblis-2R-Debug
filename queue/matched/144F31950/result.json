@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144F31950",
+ "target": "pcre_exec",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144F31950",
+  "0x0000000144F33A30",
+  "0x0000000144F341A0"
+ ],
+ "imports": {},
+ "source_sha256": "f3ea208edd010231dc720d89bcb939028a03f90ccc8194b4ab0e692a105444b1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 17:12:38",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 01:18:03"
+}

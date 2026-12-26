@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CEBC30",
+ "target": "Handle_CCMD_BELTTOGRIDORGROUND",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033B950",
+  "0x0000000140CEBC30",
+  "0x0000000140D11110",
+  "0x0000000140D66E30"
+ ],
+ "imports": {},
+ "source_sha256": "eccf3488671dd7be4390ef8ce3bc6eecec6dd6fb0a9b0e60a40cf022b625ad34",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 01:03:29",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 01:18:03"
+}

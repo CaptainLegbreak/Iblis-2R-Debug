@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411414C0",
+ "target": "UnitTranslationLayer::SpawnDeadUnitVFX",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001411414C0"
+ ],
+ "imports": {},
+ "source_sha256": "02399fc6b012654315200c25897789011b4e760d94a873784a8b80737438ade1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 01:01:12",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 01:18:03"
+}
