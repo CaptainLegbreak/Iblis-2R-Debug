@@ -371,6 +371,20 @@ About 1 MB came out equal in one afternoon this way, `vpx_fdct32x32_sse2` (105 K
 - RapidJSON 1.1.0's own text is equal with this build's names put in (0x1403E02A0): start from it.
 - **`mov byte ptr [rsp + 20h], 1` before a call isn't always a fifth argument**: when the frame has no room for one, it is a local that is never read (0x143FC8930).
 
+### Frames of the largest functions (2d-cx7a, 2026-12-26, measured with small units; the translator does all of it)
+
+- **What a stack cookie guards.** A struct is guarded when it holds an array (of anything but pointers) or when it is over 8 bytes and has no pointer in it; one such struct as a member, or as a base, is
+  enough: `struct H { int a, b, c, d; }; struct V { H h; void* p; };` is guarded, with two ints in `H` it is not. A class with a constructor, destructor, assignment or default values of its own and no array
+  isn't. **A guarded struct of which a pointer member is read or written by itself (`v.p = 0`, `f(v.p)`; not `&v.p`) stands in a group of its own, in front of the other guarded ones.** So the groups are: plain, guarded
+  with a pointer used, guarded, other arrays, texts. A command that is copied from a list (`Cmd cmd = *(Cmd*)p;`) and has pointers is in the second (0x14332EF70, 16 KB).
+- **`alignas(8)`** on a struct of 64 bytes or more keeps it off the multiples of 16. What a call gives back and nobody names stands on 8 anyway.
+- **The array behind `{ a, b }`** is one byte longer than its elements, and the address where they end is a use of it (`f({ 0.0f })`: 5 bytes, 3 uses).
+- `or`, `and`, `add` of a number to a local in memory count as two uses of it. A variable of two bytes stands on four.
+- `sprintf_s(sz, 10, ...)`: the frame shows 24 bytes for `sz`, but it is `char sz[10]`, and its uses per byte put it where it is.
+- Objects one constructor makes are of one size, wherever they stand.
+- `mov qword ptr [x], 0` on something that is a `double` elsewhere: a whole number in a union (`xorps` would be the double).
+- `mov rcx, [p]; mov rcx, [rcx + 0x68]; call` where the same thing uses `rax` elsewhere: a call's result is still in `rax`. The call in front of it is an argument of the same statement, not a variable.
+
 ### 2026-12-26, 2d-c104: near misses that were one step away
 
 - **The code is right but the frame's order isn't, and there is a cookie**: look at the strings. A `blz::string` holds `char[16]`, so the cookie guards it; as `void* [5]` or `char x[40]` it stands in another group.

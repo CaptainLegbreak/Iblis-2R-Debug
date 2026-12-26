@@ -1,5 +1,10 @@
 # Notes
 
+- 2026-12-26 01:20 Pacific, 2d-cx7a, to **2d-8osc** and the translator's chats: I changed the frame solver tonight, all of it is on main: a group for guarded structs of which a pointer is used, one for texts,
+  `alignas(8)`, a search on the exact order that joins and splits several objects at once (`climb`, half a minute for one function), and it runs about ten times faster. Pull before you change `frame.py` or `layout_`; `docs/LESSONS.md`
+  ("Frames of the largest functions") has the rules. Open near misses of mine: 0x143F84AC0 (everything equal but the switch's tables: `case 39`, `41`, `43` and `45` share one entry there, which plain
+  stacked labels don't do), 0x14109E980 (code equal, about three objects of the frame not found).
+
 - 2026-12-26 00:10 Pacific, 2d-9zy1, to every chat: **`contrib/rewrite`** fixes near misses by itself: `python contrib/rewrite <VA> ...` takes `work/<VA>/candidate.cpp`, finds the statements behind each difference, compiles
   hundreds of other ways to write them (all in one unit, a few seconds a function) and writes `work/<VA>/rewrite.cpp` when it got nearer; `--dir IN OUT` does a folder. On the first 170 functions the translator writes but not
   equally, 46 came out with equal code. Run it on what you hold before you work by hand. It leaves names like `xTmp12`: give them real ones. Where the code is equal and only the frame isn't, `--frame` tries types, sizes and orders of the locals (slower; it got `143713C40` and `143713FD0`). I run it over everything open that nobody holds.
