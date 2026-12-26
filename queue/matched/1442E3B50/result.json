@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001442E3B50",
+ "target": "vp8_denoiser_filter_uv_sse2",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001442E3B50",
+  "0x00000001442E4590"
+ ],
+ "imports": {},
+ "source_sha256": "0ace05dc9e9b7c757517d54f4d6dae84426c3a502fc9d010f25bc45b8fc2fde5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:43:29",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 00:51:06"
+}

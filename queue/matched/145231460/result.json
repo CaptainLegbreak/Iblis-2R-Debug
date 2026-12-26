@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145231460",
+ "target": "NetworkV1Impl::StartUDPServer",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145231460"
+ ],
+ "imports": {},
+ "source_sha256": "dee74de6bbd6fe4bb6d9fa46f02b6fce34a9528801787f995d750a4df1189d92",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 00:50:36",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 00:51:06"
+}

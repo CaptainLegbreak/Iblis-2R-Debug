@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001442FC740",
+ "target": "vp8_temporal_filter_iterate_c",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001442FC120",
+  "0x00000001442FC3D0",
+  "0x00000001442FC740"
+ ],
+ "imports": {},
+ "source_sha256": "9bb0bdaf4b58f5481f633f85f5f51af0859d3956a1d3a2e53b9bbcebcdf73b39",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:43:32",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 00:51:06"
+}
