@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014340F670",
+ "target": "ucase_toFullLower_58",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete, u_isULowercase_58, u_isUUppercase_58, u_tolower_58, u_toupper_58, u_totitle_58, u_foldCase_58"
+ ],
+ "functions_verified": [
+  "0x000000014340F670",
+  "0x00000001434108E0",
+  "0x0000000143410A80",
+  "0x0000000143410BA0",
+  "0x0000000143410C30",
+  "0x0000000143410CC0"
+ ],
+ "imports": {},
+ "source_sha256": "584e33b2af8b382a015e468a0ca7298953602f44f847a6091bab45fa2eaadbe1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 17:06:39",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
