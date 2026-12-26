@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "sub_000000014068DD00: ours is 1063 bytes, the original is 1055",
   "best": true
+ },
+ {
+  "chat": "2d-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-26 07:08:28Z",
+  "released": "2026-12-26 09:05:59Z",
+  "reason": "code is close; the switch's shared case label sits elsewhere in the original (two cases share a tail we emit twice); tried reordering the cases and a goto",
+  "compiles": 22,
+  "distance": 1004,
+  "last_problem": "sub_000000014068DD00: ours is 1063 bytes, the original is 1055"
  }
 ]

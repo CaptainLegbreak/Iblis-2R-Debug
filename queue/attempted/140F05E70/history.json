@@ -9,5 +9,16 @@
   "distance": 3145,
   "last_problem": "sub_0000000140F05E70: ours is 3 bytes, the original is 2148",
   "best": true
+ },
+ {
+  "chat": "2d-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-26 07:08:28Z",
+  "released": "2026-12-26 09:05:59Z",
+  "reason": "62 bytes short (2086 of 2148); C++14 and 17, narrow parameters and inlined locals tried",
+  "compiles": 101,
+  "distance": 1038,
+  "last_problem": "sub_0000000140F05E70: ours is 2086 bytes, the original is 2148",
+  "best": true
  }
 ]
