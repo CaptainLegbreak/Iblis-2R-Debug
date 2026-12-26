@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DC7170",
+ "target": "sub_0000000140DC7170_WriteChronicle",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DC7170",
+  "0x0000000140DD6AB0"
+ ],
+ "imports": {},
+ "source_sha256": "bc8797eabeb1d7defeb9b0a3c7f6cbf9369cf038fc23c8a528ded91b2c866083",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 01:13:24",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

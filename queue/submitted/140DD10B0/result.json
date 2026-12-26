@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DD10B0",
+ "target": "sub_0000000140DD10B0_ReadPet",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DD10B0"
+ ],
+ "imports": {},
+ "source_sha256": "18d6ecb85dd41a7fc8057f2c5e08ce20a70f2e3775804defe7a5ece8c0ff17a1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 01:13:17",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 4,
+ "history": []
+}
