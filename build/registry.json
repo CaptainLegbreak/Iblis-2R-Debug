@@ -87219,79 +87219,79 @@
 "0x000000014B8A11F0": {
 "name": "vpx_variance8x8",
 "proto": "vpx_variance8x8_t*",
-"source": "declarations in 4 unit(s)",
+"source": "declarations in 5 unit(s)",
 "text": "extern vpx_variance8x8_t *vpx_variance8x8;"
 },
 "0x000000014B8A11F8": {
-"name": "g_000000014B8A11F8",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A11F8;"
+"name": "vpx_variance8x4",
+"proto": "vpx_variance8x4_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_variance8x4_t *vpx_variance8x4;"
 },
 "0x000000014B8A1200": {
 "name": "vpx_variance8x16",
 "proto": "vpx_variance8x16_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_variance8x16_t *vpx_variance8x16;"
 },
 "0x000000014B8A1208": {
-"name": "g_000000014B8A1208",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1208;"
+"name": "vpx_variance64x64",
+"proto": "vpx_variance64x64_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_variance64x64_t *vpx_variance64x64;"
 },
 "0x000000014B8A1210": {
-"name": "g_000000014B8A1210",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1210;"
+"name": "vpx_variance64x32",
+"proto": "vpx_variance64x32_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_variance64x32_t *vpx_variance64x32;"
 },
 "0x000000014B8A1218": {
-"name": "g_000000014B8A1218",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1218;"
+"name": "vpx_variance4x8",
+"proto": "vpx_variance4x8_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_variance4x8_t *vpx_variance4x8;"
 },
 "0x000000014B8A1220": {
 "name": "vpx_variance4x4",
 "proto": "vpx_variance4x4_t*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern vpx_variance4x4_t *vpx_variance4x4;"
 },
 "0x000000014B8A1228": {
-"name": "g_000000014B8A1228",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1228;"
+"name": "vpx_variance32x64",
+"proto": "vpx_variance32x64_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_variance32x64_t *vpx_variance32x64;"
 },
 "0x000000014B8A1230": {
-"name": "g_000000014B8A1230",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1230;"
+"name": "vpx_variance32x32",
+"proto": "vpx_variance32x32_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_variance32x32_t *vpx_variance32x32;"
 },
 "0x000000014B8A1238": {
-"name": "g_000000014B8A1238",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1238;"
+"name": "vpx_variance32x16",
+"proto": "vpx_variance32x16_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_variance32x16_t *vpx_variance32x16;"
 },
 "0x000000014B8A1240": {
 "name": "vpx_variance16x8",
 "proto": "vpx_variance16x8_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_variance16x8_t *vpx_variance16x8;"
 },
 "0x000000014B8A1248": {
-"name": "g_000000014B8A1248",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1248;"
+"name": "vpx_variance16x32",
+"proto": "vpx_variance16x32_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_variance16x32_t *vpx_variance16x32;"
 },
 "0x000000014B8A1250": {
 "name": "vpx_variance16x16",
 "proto": "vpx_variance16x16_t*",
-"source": "declarations in 9 unit(s)",
+"source": "declarations in 10 unit(s)",
 "text": "extern vpx_variance16x16_t *vpx_variance16x16;"
 },
 "0x000000014B8A1258": {
@@ -87357,158 +87357,158 @@
 "0x000000014B8A12A8": {
 "name": "vpx_sub_pixel_variance8x8",
 "proto": "vpx_sub_pixel_variance8x8_t*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern vpx_sub_pixel_variance8x8_t *vpx_sub_pixel_variance8x8;"
 },
 "0x000000014B8A12B0": {
-"name": "g_000000014B8A12B0",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A12B0;"
+"name": "vpx_sub_pixel_variance8x4",
+"proto": "vpx_sub_pixel_variance8x4_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sub_pixel_variance8x4_t *vpx_sub_pixel_variance8x4;"
 },
 "0x000000014B8A12B8": {
 "name": "vpx_sub_pixel_variance8x16",
 "proto": "vpx_sub_pixel_variance8x16_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sub_pixel_variance8x16_t *vpx_sub_pixel_variance8x16;"
 },
 "0x000000014B8A12C0": {
-"name": "g_000000014B8A12C0",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A12C0;"
+"name": "vpx_sub_pixel_variance64x64",
+"proto": "vpx_sub_pixel_variance64x64_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sub_pixel_variance64x64_t *vpx_sub_pixel_variance64x64;"
 },
 "0x000000014B8A12C8": {
-"name": "g_000000014B8A12C8",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A12C8;"
+"name": "vpx_sub_pixel_variance64x32",
+"proto": "vpx_sub_pixel_variance64x32_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sub_pixel_variance64x32_t *vpx_sub_pixel_variance64x32;"
 },
 "0x000000014B8A12D0": {
-"name": "g_000000014B8A12D0",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A12D0;"
+"name": "vpx_sub_pixel_variance4x8",
+"proto": "vpx_sub_pixel_variance4x8_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sub_pixel_variance4x8_t *vpx_sub_pixel_variance4x8;"
 },
 "0x000000014B8A12D8": {
 "name": "vpx_sub_pixel_variance4x4",
 "proto": "vpx_sub_pixel_variance4x4_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sub_pixel_variance4x4_t *vpx_sub_pixel_variance4x4;"
 },
 "0x000000014B8A12E0": {
-"name": "g_000000014B8A12E0",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A12E0;"
+"name": "vpx_sub_pixel_variance32x64",
+"proto": "vpx_sub_pixel_variance32x64_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sub_pixel_variance32x64_t *vpx_sub_pixel_variance32x64;"
 },
 "0x000000014B8A12E8": {
-"name": "g_000000014B8A12E8",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A12E8;"
+"name": "vpx_sub_pixel_variance32x32",
+"proto": "vpx_sub_pixel_variance32x32_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sub_pixel_variance32x32_t *vpx_sub_pixel_variance32x32;"
 },
 "0x000000014B8A12F0": {
-"name": "g_000000014B8A12F0",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A12F0;"
+"name": "vpx_sub_pixel_variance32x16",
+"proto": "vpx_sub_pixel_variance32x16_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sub_pixel_variance32x16_t *vpx_sub_pixel_variance32x16;"
 },
 "0x000000014B8A12F8": {
 "name": "vpx_sub_pixel_variance16x8",
 "proto": "vpx_sub_pixel_variance16x8_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sub_pixel_variance16x8_t *vpx_sub_pixel_variance16x8;"
 },
 "0x000000014B8A1300": {
-"name": "g_000000014B8A1300",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1300;"
+"name": "vpx_sub_pixel_variance16x32",
+"proto": "vpx_sub_pixel_variance16x32_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sub_pixel_variance16x32_t *vpx_sub_pixel_variance16x32;"
 },
 "0x000000014B8A1308": {
 "name": "vpx_sub_pixel_variance16x16",
 "proto": "vpx_sub_pixel_variance16x16_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sub_pixel_variance16x16_t *vpx_sub_pixel_variance16x16;"
 },
 "0x000000014B8A1310": {
-"name": "g_000000014B8A1310",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1310;"
+"name": "vpx_sub_pixel_avg_variance8x8",
+"proto": "vpx_sub_pixel_avg_variance8x8_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sub_pixel_avg_variance8x8_t *vpx_sub_pixel_avg_variance8x8;"
 },
 "0x000000014B8A1318": {
-"name": "g_000000014B8A1318",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1318;"
+"name": "vpx_sub_pixel_avg_variance8x4",
+"proto": "vpx_sub_pixel_avg_variance8x4_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sub_pixel_avg_variance8x4_t *vpx_sub_pixel_avg_variance8x4;"
 },
 "0x000000014B8A1320": {
-"name": "g_000000014B8A1320",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1320;"
+"name": "vpx_sub_pixel_avg_variance8x16",
+"proto": "vpx_sub_pixel_avg_variance8x16_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sub_pixel_avg_variance8x16_t *vpx_sub_pixel_avg_variance8x16;"
 },
 "0x000000014B8A1328": {
-"name": "g_000000014B8A1328",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1328;"
+"name": "vpx_sub_pixel_avg_variance64x64",
+"proto": "vpx_sub_pixel_avg_variance64x64_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sub_pixel_avg_variance64x64_t *vpx_sub_pixel_avg_variance64x64;"
 },
 "0x000000014B8A1330": {
-"name": "g_000000014B8A1330",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1330;"
+"name": "vpx_sub_pixel_avg_variance64x32",
+"proto": "vpx_sub_pixel_avg_variance64x32_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sub_pixel_avg_variance64x32_t *vpx_sub_pixel_avg_variance64x32;"
 },
 "0x000000014B8A1338": {
-"name": "g_000000014B8A1338",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1338;"
+"name": "vpx_sub_pixel_avg_variance4x8",
+"proto": "vpx_sub_pixel_avg_variance4x8_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sub_pixel_avg_variance4x8_t *vpx_sub_pixel_avg_variance4x8;"
 },
 "0x000000014B8A1340": {
-"name": "g_000000014B8A1340",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1340;"
+"name": "vpx_sub_pixel_avg_variance4x4",
+"proto": "vpx_sub_pixel_avg_variance4x4_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sub_pixel_avg_variance4x4_t *vpx_sub_pixel_avg_variance4x4;"
 },
 "0x000000014B8A1348": {
-"name": "g_000000014B8A1348",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1348;"
+"name": "vpx_sub_pixel_avg_variance32x64",
+"proto": "vpx_sub_pixel_avg_variance32x64_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sub_pixel_avg_variance32x64_t *vpx_sub_pixel_avg_variance32x64;"
 },
 "0x000000014B8A1350": {
-"name": "g_000000014B8A1350",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1350;"
+"name": "vpx_sub_pixel_avg_variance32x32",
+"proto": "vpx_sub_pixel_avg_variance32x32_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sub_pixel_avg_variance32x32_t *vpx_sub_pixel_avg_variance32x32;"
 },
 "0x000000014B8A1358": {
-"name": "g_000000014B8A1358",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1358;"
+"name": "vpx_sub_pixel_avg_variance32x16",
+"proto": "vpx_sub_pixel_avg_variance32x16_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sub_pixel_avg_variance32x16_t *vpx_sub_pixel_avg_variance32x16;"
 },
 "0x000000014B8A1360": {
-"name": "g_000000014B8A1360",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1360;"
+"name": "vpx_sub_pixel_avg_variance16x8",
+"proto": "vpx_sub_pixel_avg_variance16x8_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sub_pixel_avg_variance16x8_t *vpx_sub_pixel_avg_variance16x8;"
 },
 "0x000000014B8A1368": {
-"name": "g_000000014B8A1368",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1368;"
+"name": "vpx_sub_pixel_avg_variance16x32",
+"proto": "vpx_sub_pixel_avg_variance16x32_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sub_pixel_avg_variance16x32_t *vpx_sub_pixel_avg_variance16x32;"
 },
 "0x000000014B8A1370": {
-"name": "g_000000014B8A1370",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1370;"
+"name": "vpx_sub_pixel_avg_variance16x16",
+"proto": "vpx_sub_pixel_avg_variance16x16_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sub_pixel_avg_variance16x16_t *vpx_sub_pixel_avg_variance16x16;"
 },
 "0x000000014B8A1378": {
 "name": "vpx_scaled_2d",
@@ -87525,296 +87525,296 @@
 "0x000000014B8A1388": {
 "name": "vpx_sad8x8x8",
 "proto": "vpx_sad8x8x8_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sad8x8x8_t *vpx_sad8x8x8;"
 },
 "0x000000014B8A1390": {
 "name": "vpx_sad8x8x4d",
 "proto": "vpx_sad8x8x4d_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sad8x8x4d_t *vpx_sad8x8x4d;"
 },
 "0x000000014B8A1398": {
 "name": "vpx_sad8x8x3",
 "proto": "vpx_sad8x8x3_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sad8x8x3_t *vpx_sad8x8x3;"
 },
 "0x000000014B8A13A0": {
-"name": "g_000000014B8A13A0",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A13A0;"
+"name": "vpx_sad8x8_avg",
+"proto": "vpx_sad8x8_avg_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad8x8_avg_t *vpx_sad8x8_avg;"
 },
 "0x000000014B8A13A8": {
 "name": "vpx_sad8x8",
 "proto": "vpx_sad8x8_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sad8x8_t *vpx_sad8x8;"
 },
 "0x000000014B8A13B0": {
-"name": "g_000000014B8A13B0",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A13B0;"
+"name": "vpx_sad8x4x4d",
+"proto": "vpx_sad8x4x4d_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad8x4x4d_t *vpx_sad8x4x4d;"
 },
 "0x000000014B8A13B8": {
-"name": "g_000000014B8A13B8",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A13B8;"
+"name": "vpx_sad8x4_avg",
+"proto": "vpx_sad8x4_avg_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad8x4_avg_t *vpx_sad8x4_avg;"
 },
 "0x000000014B8A13C0": {
-"name": "g_000000014B8A13C0",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A13C0;"
+"name": "vpx_sad8x4",
+"proto": "vpx_sad8x4_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad8x4_t *vpx_sad8x4;"
 },
 "0x000000014B8A13C8": {
 "name": "vpx_sad8x16x8",
 "proto": "vpx_sad8x16x8_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sad8x16x8_t *vpx_sad8x16x8;"
 },
 "0x000000014B8A13D0": {
 "name": "vpx_sad8x16x4d",
 "proto": "vpx_sad8x16x4d_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sad8x16x4d_t *vpx_sad8x16x4d;"
 },
 "0x000000014B8A13D8": {
 "name": "vpx_sad8x16x3",
 "proto": "vpx_sad8x16x3_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sad8x16x3_t *vpx_sad8x16x3;"
 },
 "0x000000014B8A13E0": {
-"name": "g_000000014B8A13E0",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A13E0;"
+"name": "vpx_sad8x16_avg",
+"proto": "vpx_sad8x16_avg_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad8x16_avg_t *vpx_sad8x16_avg;"
 },
 "0x000000014B8A13E8": {
 "name": "vpx_sad8x16",
 "proto": "vpx_sad8x16_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sad8x16_t *vpx_sad8x16;"
 },
 "0x000000014B8A13F0": {
-"name": "g_000000014B8A13F0",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A13F0;"
+"name": "vpx_sad64x64x4d",
+"proto": "vpx_sad64x64x4d_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad64x64x4d_t *vpx_sad64x64x4d;"
 },
 "0x000000014B8A13F8": {
-"name": "g_000000014B8A13F8",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A13F8;"
+"name": "vpx_sad64x64_avg",
+"proto": "vpx_sad64x64_avg_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad64x64_avg_t *vpx_sad64x64_avg;"
 },
 "0x000000014B8A1400": {
-"name": "g_000000014B8A1400",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1400;"
+"name": "vpx_sad64x64",
+"proto": "vpx_sad64x64_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad64x64_t *vpx_sad64x64;"
 },
 "0x000000014B8A1408": {
-"name": "g_000000014B8A1408",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1408;"
+"name": "vpx_sad64x32x4d",
+"proto": "vpx_sad64x32x4d_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad64x32x4d_t *vpx_sad64x32x4d;"
 },
 "0x000000014B8A1410": {
-"name": "g_000000014B8A1410",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1410;"
+"name": "vpx_sad64x32_avg",
+"proto": "vpx_sad64x32_avg_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad64x32_avg_t *vpx_sad64x32_avg;"
 },
 "0x000000014B8A1418": {
-"name": "g_000000014B8A1418",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1418;"
+"name": "vpx_sad64x32",
+"proto": "vpx_sad64x32_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad64x32_t *vpx_sad64x32;"
 },
 "0x000000014B8A1420": {
-"name": "g_000000014B8A1420",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1420;"
+"name": "vpx_sad4x8x4d",
+"proto": "vpx_sad4x8x4d_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad4x8x4d_t *vpx_sad4x8x4d;"
 },
 "0x000000014B8A1428": {
-"name": "g_000000014B8A1428",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1428;"
+"name": "vpx_sad4x8_avg",
+"proto": "vpx_sad4x8_avg_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad4x8_avg_t *vpx_sad4x8_avg;"
 },
 "0x000000014B8A1430": {
-"name": "g_000000014B8A1430",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1430;"
+"name": "vpx_sad4x8",
+"proto": "vpx_sad4x8_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad4x8_t *vpx_sad4x8;"
 },
 "0x000000014B8A1438": {
 "name": "vpx_sad4x4x8",
 "proto": "vpx_sad4x4x8_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sad4x4x8_t *vpx_sad4x4x8;"
 },
 "0x000000014B8A1440": {
 "name": "vpx_sad4x4x4d",
 "proto": "vpx_sad4x4x4d_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sad4x4x4d_t *vpx_sad4x4x4d;"
 },
 "0x000000014B8A1448": {
 "name": "vpx_sad4x4x3",
 "proto": "vpx_sad4x4x3_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sad4x4x3_t *vpx_sad4x4x3;"
 },
 "0x000000014B8A1450": {
-"name": "g_000000014B8A1450",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1450;"
+"name": "vpx_sad4x4_avg",
+"proto": "vpx_sad4x4_avg_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad4x4_avg_t *vpx_sad4x4_avg;"
 },
 "0x000000014B8A1458": {
 "name": "vpx_sad4x4",
 "proto": "vpx_sad4x4_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sad4x4_t *vpx_sad4x4;"
 },
 "0x000000014B8A1460": {
-"name": "g_000000014B8A1460",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1460;"
+"name": "vpx_sad32x64x4d",
+"proto": "vpx_sad32x64x4d_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad32x64x4d_t *vpx_sad32x64x4d;"
 },
 "0x000000014B8A1468": {
-"name": "g_000000014B8A1468",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1468;"
+"name": "vpx_sad32x64_avg",
+"proto": "vpx_sad32x64_avg_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad32x64_avg_t *vpx_sad32x64_avg;"
 },
 "0x000000014B8A1470": {
-"name": "g_000000014B8A1470",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1470;"
+"name": "vpx_sad32x64",
+"proto": "vpx_sad32x64_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad32x64_t *vpx_sad32x64;"
 },
 "0x000000014B8A1478": {
-"name": "g_000000014B8A1478",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1478;"
+"name": "vpx_sad32x32x4d",
+"proto": "vpx_sad32x32x4d_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad32x32x4d_t *vpx_sad32x32x4d;"
 },
 "0x000000014B8A1480": {
-"name": "g_000000014B8A1480",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1480;"
+"name": "vpx_sad32x32_avg",
+"proto": "vpx_sad32x32_avg_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad32x32_avg_t *vpx_sad32x32_avg;"
 },
 "0x000000014B8A1488": {
-"name": "g_000000014B8A1488",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1488;"
+"name": "vpx_sad32x32",
+"proto": "vpx_sad32x32_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad32x32_t *vpx_sad32x32;"
 },
 "0x000000014B8A1490": {
-"name": "g_000000014B8A1490",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1490;"
+"name": "vpx_sad32x16x4d",
+"proto": "vpx_sad32x16x4d_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad32x16x4d_t *vpx_sad32x16x4d;"
 },
 "0x000000014B8A1498": {
-"name": "g_000000014B8A1498",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1498;"
+"name": "vpx_sad32x16_avg",
+"proto": "vpx_sad32x16_avg_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad32x16_avg_t *vpx_sad32x16_avg;"
 },
 "0x000000014B8A14A0": {
-"name": "g_000000014B8A14A0",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A14A0;"
+"name": "vpx_sad32x16",
+"proto": "vpx_sad32x16_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad32x16_t *vpx_sad32x16;"
 },
 "0x000000014B8A14A8": {
 "name": "vpx_sad16x8x8",
 "proto": "vpx_sad16x8x8_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sad16x8x8_t *vpx_sad16x8x8;"
 },
 "0x000000014B8A14B0": {
 "name": "vpx_sad16x8x4d",
 "proto": "vpx_sad16x8x4d_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sad16x8x4d_t *vpx_sad16x8x4d;"
 },
 "0x000000014B8A14B8": {
 "name": "vpx_sad16x8x3",
 "proto": "vpx_sad16x8x3_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sad16x8x3_t *vpx_sad16x8x3;"
 },
 "0x000000014B8A14C0": {
-"name": "g_000000014B8A14C0",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A14C0;"
+"name": "vpx_sad16x8_avg",
+"proto": "vpx_sad16x8_avg_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad16x8_avg_t *vpx_sad16x8_avg;"
 },
 "0x000000014B8A14C8": {
 "name": "vpx_sad16x8",
 "proto": "vpx_sad16x8_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sad16x8_t *vpx_sad16x8;"
 },
 "0x000000014B8A14D0": {
-"name": "g_000000014B8A14D0",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A14D0;"
+"name": "vpx_sad16x32x4d",
+"proto": "vpx_sad16x32x4d_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad16x32x4d_t *vpx_sad16x32x4d;"
 },
 "0x000000014B8A14D8": {
-"name": "g_000000014B8A14D8",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A14D8;"
+"name": "vpx_sad16x32_avg",
+"proto": "vpx_sad16x32_avg_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad16x32_avg_t *vpx_sad16x32_avg;"
 },
 "0x000000014B8A14E0": {
-"name": "g_000000014B8A14E0",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A14E0;"
+"name": "vpx_sad16x32",
+"proto": "vpx_sad16x32_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad16x32_t *vpx_sad16x32;"
 },
 "0x000000014B8A14E8": {
 "name": "vpx_sad16x16x8",
 "proto": "vpx_sad16x16x8_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sad16x16x8_t *vpx_sad16x16x8;"
 },
 "0x000000014B8A14F0": {
 "name": "vpx_sad16x16x4d",
 "proto": "vpx_sad16x16x4d_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sad16x16x4d_t *vpx_sad16x16x4d;"
 },
 "0x000000014B8A14F8": {
 "name": "vpx_sad16x16x3",
 "proto": "vpx_sad16x16x3_t*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern vpx_sad16x16x3_t *vpx_sad16x16x3;"
 },
 "0x000000014B8A1500": {
-"name": "g_000000014B8A1500",
-"proto": "void*",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014B8A1500;"
+"name": "vpx_sad16x16_avg",
+"proto": "vpx_sad16x16_avg_t*",
+"source": "declarations in 2 unit(s)",
+"text": "extern vpx_sad16x16_avg_t *vpx_sad16x16_avg;"
 },
 "0x000000014B8A1508": {
 "name": "vpx_sad16x16",
-"proto": "int(*)(void*,int,void*,int)",
-"source": "declarations in 6 unit(s)",
-"text": "extern Fn_1444E3C40 g_000000014B8A1508;"
+"proto": "vpx_sad16x16_t*",
+"source": "declarations in 7 unit(s)",
+"text": "extern vpx_sad16x16_t *vpx_sad16x16;"
 },
 "0x000000014B8A1510": {
 "name": "g_000000014B8A1510",
@@ -88142,9 +88142,9 @@
 },
 "0x000000014B8A1710": {
 "name": "vp8_short_inv_walsh4x4",
-"proto": "void(*)(short*,short*)",
-"source": "declarations in 2 unit(s)",
-"text": "extern vp8_short_inv_walsh4x4_type vp8_short_inv_walsh4x4;"
+"proto": "vp8_short_inv_walsh4x4_t*",
+"source": "declarations in 4 unit(s)",
+"text": "extern vp8_short_inv_walsh4x4_t *vp8_short_inv_walsh4x4;"
 },
 "0x000000014B8A1718": {
 "name": "vp8_short_idct4x4llm",
@@ -88189,52 +88189,52 @@
 "text": "extern vp8_mbblock_error_t *vp8_mbblock_error;"
 },
 "0x000000014B8A1750": {
-"name": "g_000000014B8A1750",
-"proto": "void*",
-"source": "declarations in 4 unit(s)",
-"text": "extern void* g_000000014B8A1750;"
+"name": "vp8_loop_filter_simple_mbv",
+"proto": "vp8_loop_filter_simple_mbv_t*",
+"source": "declarations in 5 unit(s)",
+"text": "extern vp8_loop_filter_simple_mbv_t *vp8_loop_filter_simple_mbv;"
 },
 "0x000000014B8A1758": {
-"name": "g_000000014B8A1758",
-"proto": "void*",
-"source": "declarations in 4 unit(s)",
-"text": "extern void* g_000000014B8A1758;"
+"name": "vp8_loop_filter_simple_mbh",
+"proto": "vp8_loop_filter_simple_mbh_t*",
+"source": "declarations in 5 unit(s)",
+"text": "extern vp8_loop_filter_simple_mbh_t *vp8_loop_filter_simple_mbh;"
 },
 "0x000000014B8A1760": {
-"name": "g_000000014B8A1760",
-"proto": "void*",
-"source": "declarations in 4 unit(s)",
-"text": "extern void* g_000000014B8A1760;"
+"name": "vp8_loop_filter_simple_bv",
+"proto": "vp8_loop_filter_simple_bv_t*",
+"source": "declarations in 5 unit(s)",
+"text": "extern vp8_loop_filter_simple_bv_t *vp8_loop_filter_simple_bv;"
 },
 "0x000000014B8A1768": {
-"name": "g_000000014B8A1768",
-"proto": "void*",
-"source": "declarations in 4 unit(s)",
-"text": "extern void* g_000000014B8A1768;"
+"name": "vp8_loop_filter_simple_bh",
+"proto": "vp8_loop_filter_simple_bh_t*",
+"source": "declarations in 5 unit(s)",
+"text": "extern vp8_loop_filter_simple_bh_t *vp8_loop_filter_simple_bh;"
 },
 "0x000000014B8A1770": {
 "name": "vp8_loop_filter_mbv",
 "proto": "vp8_loop_filter_mbv_t*",
-"source": "declarations in 5 unit(s)",
+"source": "declarations in 6 unit(s)",
 "text": "extern vp8_loop_filter_mbv_t *vp8_loop_filter_mbv;"
 },
 "0x000000014B8A1778": {
 "name": "vp8_loop_filter_mbh",
 "proto": "vp8_loop_filter_mbh_t*",
-"source": "declarations in 5 unit(s)",
+"source": "declarations in 6 unit(s)",
 "text": "extern vp8_loop_filter_mbh_t *vp8_loop_filter_mbh;"
 },
 "0x000000014B8A1780": {
-"name": "g_000000014B8A1780",
-"proto": "void*",
-"source": "declarations in 4 unit(s)",
-"text": "extern void* g_000000014B8A1780;"
+"name": "vp8_loop_filter_bv",
+"proto": "vp8_loop_filter_bv_t*",
+"source": "declarations in 5 unit(s)",
+"text": "extern vp8_loop_filter_bv_t *vp8_loop_filter_bv;"
 },
 "0x000000014B8A1788": {
-"name": "g_000000014B8A1788",
-"proto": "void*",
-"source": "declarations in 4 unit(s)",
-"text": "extern void* g_000000014B8A1788;"
+"name": "vp8_loop_filter_bh",
+"proto": "vp8_loop_filter_bh_t*",
+"source": "declarations in 5 unit(s)",
+"text": "extern vp8_loop_filter_bh_t *vp8_loop_filter_bh;"
 },
 "0x000000014B8A1790": {
 "name": "vp8_full_search_sad",
@@ -88268,27 +88268,27 @@
 },
 "0x000000014B8A17B8": {
 "name": "vp8_dequantize_b",
-"proto": "void(*)(blockd*,short*)",
-"source": "declarations in 1 unit(s)",
-"text": "extern vp8_dequantize_b_type vp8_dequantize_b;"
+"proto": "vp8_dequantize_b_t*",
+"source": "declarations in 3 unit(s)",
+"text": "extern vp8_dequantize_b_t *vp8_dequantize_b;"
 },
 "0x000000014B8A17C0": {
 "name": "vp8_dequant_idct_add_y_block",
-"proto": "void(*)(short*,short*,unsigned char*,int,char*)",
-"source": "declarations in 2 unit(s)",
-"text": "extern vp8_dequant_idct_add_y_block_type vp8_dequant_idct_add_y_block;"
+"proto": "vp8_dequant_idct_add_y_block_t*",
+"source": "declarations in 4 unit(s)",
+"text": "extern vp8_dequant_idct_add_y_block_t *vp8_dequant_idct_add_y_block;"
 },
 "0x000000014B8A17C8": {
 "name": "vp8_dequant_idct_add_uv_block",
-"proto": "void(*)(short*,short*,unsigned char*,unsigned char*,int,char*)",
-"source": "declarations in 3 unit(s)",
-"text": "extern vp8_dequant_idct_add_uv_block_type vp8_dequant_idct_add_uv_block;"
+"proto": "vp8_dequant_idct_add_uv_block_t*",
+"source": "declarations in 5 unit(s)",
+"text": "extern vp8_dequant_idct_add_uv_block_t *vp8_dequant_idct_add_uv_block;"
 },
 "0x000000014B8A17D0": {
 "name": "vp8_dequant_idct_add",
-"proto": "void(*)(short*,short*,unsigned char*,int)",
-"source": "declarations in 1 unit(s)",
-"text": "extern vp8_dequant_idct_add_type vp8_dequant_idct_add;"
+"proto": "vp8_dequant_idct_add_t*",
+"source": "declarations in 3 unit(s)",
+"text": "extern vp8_dequant_idct_add_t *vp8_dequant_idct_add;"
 },
 "0x000000014B8A17D8": {
 "name": "vp8_denoiser_filter_uv",
@@ -88304,9 +88304,9 @@
 },
 "0x000000014B8A17E8": {
 "name": "vp8_dc_only_idct_add",
-"proto": "void(*)(short,unsigned char*,int,unsigned char*,int)",
-"source": "declarations in 2 unit(s)",
-"text": "extern vp8_dc_only_idct_add_type vp8_dc_only_idct_add;"
+"proto": "vp8_dc_only_idct_add_t*",
+"source": "declarations in 4 unit(s)",
+"text": "extern vp8_dc_only_idct_add_t *vp8_dc_only_idct_add;"
 },
 "0x000000014B8A17F0": {
 "name": "vp8_copy_mem8x8",
@@ -88335,7 +88335,7 @@
 "0x000000014B8A1810": {
 "name": "vp8_clear_system_state",
 "proto": "void(*)()",
-"source": "declarations in 19 unit(s)",
+"source": "declarations in 20 unit(s)",
 "text": "extern vp8_clear_system_state_type vp8_clear_system_state;"
 },
 "0x000000014B8A1818": {
@@ -408009,10 +408009,10 @@
 "text": "void* sub_0000000142991050();"
 },
 "0x0000000142991060": {
-"name": "Begin",
-"proto": "bool(void*,void*,int)",
-"source": "declarations in 53 unit(s)",
-"text": "bool sub_0000000142991060(void*, void*, int);"
+"name": "ImGui::Begin",
+"proto": "bool(char const*,bool*,int)",
+"source": "definition in 0x0000000142991060",
+"text": "bool ImGui::Begin(const char* name, bool* p_open, ImGuiWindowFlags flags);"
 },
 "0x0000000142994530": {
 "name": "sub_0000000142994530",
@@ -409640,6 +409640,12 @@
 "source": "definition in 0x00000001429A0520",
 "text": "void* sub_00000001429A0520(Object_1429A0520_2* pArg1, Object_1429A0520* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, int nArg7);"
 },
+"0x00000001429A06B0": {
+"name": "ImBezierClosestPointCasteljau",
+"proto": "ImVec2(ImVec2 const&,ImVec2 const&,ImVec2 const&,ImVec2 const&,ImVec2 const&,float)",
+"source": "definition in 0x00000001429A06B0",
+"text": "ImVec2 ImBezierClosestPointCasteljau(const ImVec2& p1, const ImVec2& p2, const ImVec2& p3, const ImVec2& p4, const ImVec2& p, float tess_tol);"
+},
 "0x00000001429A0820": {
 "name": "sub_00000001429A0820",
 "proto": "void*(Object_1429A0820_1*,Object_1429A0820_1*,Object_1429A0820_1*,void*)",
@@ -409839,10 +409845,10 @@
 "text": "void sub_00000001429A2CD0(void* pArg1);"
 },
 "0x00000001429A3050": {
-"name": "sub_00000001429A3050",
+"name": "ImGui::UpdateHoveredWindowAndCaptureFlags",
 "proto": "void()",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_00000001429A3050();"
+"source": "definition in 0x00000001429A3050",
+"text": "void ImGui::UpdateHoveredWindowAndCaptureFlags();"
 },
 "0x00000001429A3430": {
 "name": "sub_00000001429A3430",
@@ -409955,7 +409961,7 @@
 "0x00000001429A4650": {
 "name": "ClearActiveID",
 "proto": "void()",
-"source": "declarations in 15 unit(s)",
+"source": "declarations in 16 unit(s)",
 "text": "void sub_00000001429A4650();"
 },
 "0x00000001429A4670": {
@@ -410546,11 +410552,17 @@
 "source": "definition in 0x00000001429B09A0",
 "text": "int sub_00000001429B09A0();"
 },
+"0x00000001429B0AB0": {
+"name": "ImGui::UpdateWindowManualResize",
+"proto": "bool(ImGuiWindow*,ImVec2 const&,int*,int,unsigned int*,ImRect const&)",
+"source": "definition in 0x00000001429B0AB0",
+"text": "bool ImGui::UpdateWindowManualResize(ImGuiWindow* window, const ImVec2& size_auto_fit, int* border_held, int resize_grip_count, ImU32 resize_grip_col[4], const ImRect& visibility_rect);"
+},
 "0x00000001429B18D0": {
-"name": "sub_00000001429B18D0",
-"proto": "void(void*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_00000001429B18D0(void*);"
+"name": "ImGui::RenderWindowOuterBorders",
+"proto": "void(ImGuiWindow*)",
+"source": "definition in 0x00000001429B18D0",
+"text": "void ImGui::RenderWindowOuterBorders(ImGuiWindow* window);"
 },
 "0x00000001429B1E70": {
 "name": "sub_00000001429B1E70",
@@ -410563,6 +410575,12 @@
 "proto": "void(Object_1429B27D0_1*,Object_1429B27D0_4*,void*,Object_1429B27D0_5*)",
 "source": "definition in 0x00000001429B27D0",
 "text": "void sub_00000001429B27D0(Object_1429B27D0_1* pArg1, Object_1429B27D0_4* pArg2, void* pArg3, Object_1429B27D0_5* pArg4);"
+},
+"0x00000001429B3010": {
+"name": "BezierClosestPointCasteljauStep",
+"proto": "void(ImVec2 const&,ImVec2&,ImVec2&,float&,float,float,float,float,float,float,float,float,float,int)",
+"source": "definition in 0x00000001429B3010",
+"text": "void BezierClosestPointCasteljauStep(const ImVec2& p, ImVec2& p_closest, ImVec2& p_last, float& p_closest_dist2, float x1, float y1, float x2, float y2, float x3, float y3, float x4, float y4, float tess_tol, int level);"
 },
 "0x00000001429B35B0": {
 "name": "sub_00000001429B35B0",
@@ -410673,10 +410691,10 @@
 "text": "void sub_00000001429B40E0(Object_1429B40E0* pArg1, Object_1429B40E0_2* pArg2);"
 },
 "0x00000001429B41C0": {
-"name": "sub_00000001429B41C0",
-"proto": "void*(void*,void*,void*)",
-"source": "declarations in 3 unit(s)",
-"text": "void* sub_00000001429B41C0(void*, void*, void*);"
+"name": "CalcWindowSizeAfterConstraint",
+"proto": "ImVec2(ImGuiWindow*,ImVec2)",
+"source": "definition in 0x00000001429B41C0",
+"text": "ImVec2 CalcWindowSizeAfterConstraint(ImGuiWindow* window, ImVec2 new_size);"
 },
 "0x00000001429B4480": {
 "name": "sub_00000001429B4480",
@@ -542439,10 +542457,10 @@
 "text": "bool sub_000000014340F4F0(Object_14340F4F0* pArg1, unsigned int nArg2);"
 },
 "0x000000014340F670": {
-"name": "sub_000000014340F670",
-"proto": "int(void*,unsigned int,void*,void*,void*,void*,void*)",
-"source": "declarations in 3 unit(s)",
-"text": "int sub_000000014340F670(void*, unsigned int, void*, void*, void*, void*, void*);"
+"name": "ucase_toFullLower_58",
+"proto": "int(UCaseProps const*,int,UCaseContextIterator*,void*,wchar_t const**,char const*,int*)",
+"source": "definition in 0x000000014340F670",
+"text": "extern \"C\" int32_t __cdecl ucase_toFullLower_58(const UCaseProps *csp, UChar32 c, UCaseContextIterator *iter, void *context, const UChar **pString, const char *locale, int32_t *locCache);"
 },
 "0x000000014340FE70": {
 "name": "sub_000000014340FE70",
@@ -626585,7 +626603,7 @@
 "0x0000000143A72220": {
 "name": "_wassert",
 "proto": "void(wchar_t const*,wchar_t const*,unsigned int)",
-"source": "declarations in 1371 unit(s)",
+"source": "declarations in 1377 unit(s)",
 "text": "void _wassert(wchar_t const*, wchar_t const*, unsigned int);"
 },
 "0x0000000143A72270": {
@@ -697394,6 +697412,12 @@
 "source": "definition in 0x00000001442BA720",
 "text": "void sub_00000001442BA720(void* pArg1);"
 },
+"0x00000001442BA7F0": {
+"name": "vp8dx_receive_compressed_data",
+"proto": "int(VP8D_COMP*,unsigned long long,unsigned char const*,long long)",
+"source": "definition in 0x00000001442BA7F0",
+"text": "int vp8dx_receive_compressed_data(VP8D_COMP *pbi, size_t size, const uint8_t *source, int64_t time_stamp);"
+},
 "0x00000001442BAB00": {
 "name": "sub_00000001442BAB00",
 "proto": "int(Object_1442BAB00*,void*,void**,void**,void*)",
@@ -697508,11 +697532,17 @@
 "source": "definition in 0x00000001442BBE30",
 "text": "void sub_00000001442BBE30(Object_1442BBE30_1* pArg1, Object_1442BBE30_3* pArg2, Object_1442BBE30_2* pArg3, int nArg4);"
 },
+"0x00000001442BC1A0": {
+"name": "mt_decode_macroblock",
+"proto": "void(VP8D_COMP*,MACROBLOCKD*,unsigned int)",
+"source": "definition in 0x00000001442BC1A0",
+"text": "void mt_decode_macroblock(VP8D_COMP *pbi, MACROBLOCKD *xd, unsigned int mb_idx);"
+},
 "0x00000001442BC9B0": {
-"name": "sub_00000001442BC9B0",
-"proto": "void(void*,void*,int)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_00000001442BC9B0(void*, void*, int);"
+"name": "mt_decode_mb_rows",
+"proto": "void(VP8D_COMP*,MACROBLOCKD*,int)",
+"source": "definition in 0x00000001442BC9B0",
+"text": "void mt_decode_mb_rows(VP8D_COMP *pbi, MACROBLOCKD *xd, int start_mb_row);"
 },
 "0x00000001442BDF50": {
 "name": "sub_00000001442BDF50",
@@ -702074,11 +702104,23 @@
 "source": "definition in 0x00000001443A50B0",
 "text": "void sub_00000001443A50B0(void* pArg1, int nArg2, void* pArg3, int nArg4, void* pArg5);"
 },
+"0x00000001443A5160": {
+"name": "vpx_sad32x32x3_c",
+"proto": "void(unsigned char const*,int,unsigned char const*,int,unsigned int*)",
+"source": "declarations in 1 unit(s)",
+"text": "void vpx_sad32x32x3_c(const uint8_t *src_ptr, int src_stride, const uint8_t *ref_ptr, int ref_stride, uint32_t *sad_array);"
+},
 "0x00000001443A51E0": {
 "name": "sub_00000001443A51E0",
 "proto": "void(void*,int,void*,int,void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_00000001443A51E0(void*, int, void*, int, void*);"
+},
+"0x00000001443A5250": {
+"name": "vpx_sad32x32x8_c",
+"proto": "void(unsigned char const*,int,unsigned char const*,int,unsigned int*)",
+"source": "declarations in 1 unit(s)",
+"text": "void vpx_sad32x32x8_c(const uint8_t *src_ptr, int src_stride, const uint8_t *ref_ptr, int ref_stride, uint32_t *sad_array);"
 },
 "0x00000001443A52D0": {
 "name": "sub_00000001443A52D0",
@@ -702146,6 +702188,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "void sub_00000001443A5790(void*, int, void*, int, void*);"
 },
+"0x00000001443A5800": {
+"name": "vpx_sad4x8x8_c",
+"proto": "void(unsigned char const*,int,unsigned char const*,int,unsigned int*)",
+"source": "declarations in 1 unit(s)",
+"text": "void vpx_sad4x8x8_c(const uint8_t *src_ptr, int src_stride, const uint8_t *ref_ptr, int ref_stride, uint32_t *sad_array);"
+},
 "0x00000001443A5880": {
 "name": "sub_00000001443A5880",
 "proto": "int(void*,int,void*,int)",
@@ -702176,11 +702224,23 @@
 "source": "definition in 0x00000001443A5A40",
 "text": "int sub_00000001443A5A40(void* pArg1, int nArg2, void* pArg3, int nArg4, void* pArg5);"
 },
+"0x00000001443A5B00": {
+"name": "vpx_sad64x64x3_c",
+"proto": "void(unsigned char const*,int,unsigned char const*,int,unsigned int*)",
+"source": "declarations in 1 unit(s)",
+"text": "void vpx_sad64x64x3_c(const uint8_t *src_ptr, int src_stride, const uint8_t *ref_ptr, int ref_stride, uint32_t *sad_array);"
+},
 "0x00000001443A5B80": {
 "name": "sub_00000001443A5B80",
 "proto": "void(void*,int,void*,int,void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_00000001443A5B80(void*, int, void*, int, void*);"
+},
+"0x00000001443A5BF0": {
+"name": "vpx_sad64x64x8_c",
+"proto": "void(unsigned char const*,int,unsigned char const*,int,unsigned int*)",
+"source": "declarations in 1 unit(s)",
+"text": "void vpx_sad64x64x8_c(const uint8_t *src_ptr, int src_stride, const uint8_t *ref_ptr, int ref_stride, uint32_t *sad_array);"
 },
 "0x00000001443A5C70": {
 "name": "sub_00000001443A5C70",
@@ -702229,6 +702289,12 @@
 "proto": "void(void*,int,void*,int,void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_00000001443A5FD0(void*, int, void*, int, void*);"
+},
+"0x00000001443A6040": {
+"name": "vpx_sad8x4x8_c",
+"proto": "void(unsigned char const*,int,unsigned char const*,int,unsigned int*)",
+"source": "declarations in 1 unit(s)",
+"text": "void vpx_sad8x4x8_c(const uint8_t *src_ptr, int src_stride, const uint8_t *ref_ptr, int ref_stride, uint32_t *sad_array);"
 },
 "0x00000001443A60C0": {
 "name": "sub_00000001443A60C0",
@@ -706406,6 +706472,12 @@
 "source": "definition in 0x000000014446F360",
 "text": "void sub_000000014446F360();"
 },
+"0x000000014446F3B0": {
+"name": "vp9_create_compressor",
+"proto": "VP9_COMP*(VP9EncoderConfig*,BufferPool*)",
+"source": "definition in 0x000000014446F3B0",
+"text": "VP9_COMP *vp9_create_compressor(VP9EncoderConfig *oxcf, BufferPool *const pool);"
+},
 "0x0000000144470CA0": {
 "name": "vp9_remove_compressor",
 "proto": "void(VP9_COMP*)",
@@ -709153,6 +709225,12 @@
 "proto": "void(int*,char*,unsigned char*,int,int)",
 "source": "definition in 0x00000001444C8F10",
 "text": "void sub_00000001444C8F10(int* pArg1, char* pArg2, unsigned char* pArg3, int nArg4, int nArg5);"
+},
+"0x00000001444C90C0": {
+"name": "vp9_alt_ref_aq_create",
+"proto": "ALT_REF_AQ*()",
+"source": "declarations in 1 unit(s)",
+"text": "struct ALT_REF_AQ *vp9_alt_ref_aq_create();"
 },
 "0x00000001444C9100": {
 "name": "sub_00000001444C9100",
@@ -849245,7 +849323,7 @@
 "0x0000000145B4AA10": {
 "name": "__intrinsic_setjmpex",
 "proto": "int(jmp_buf,void*)",
-"source": "declarations in 7 unit(s)",
+"source": "declarations in 9 unit(s)",
 "text": "int _setjmp(jmp_buf, void*);"
 },
 "0x0000000145B5D270": {
