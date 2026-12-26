@@ -19,6 +19,21 @@ struct Object_140BB52B0_4;
 struct Object_140BB52B0_5;
 struct Object_140BB52B0_6;
 struct Object_140BB52B0_7;
+struct Range_140BC1360
+{
+    Range_140BC1360() = default;
+    Range_140BC1360(int);
+    int n00;                            // 0x00
+    int n04;                            // 0x04
+    int n08;                            // 0x08
+};
+// std::initializer_list, written out: the list's three numbers stand among the ordinary locals in the original
+struct List_140BC1450
+{
+    List_140BC1450(const Range_140BC1360*, const Range_140BC1360*);   // 0x0000000140BC1450
+    const void* p00;
+    const void* p08;
+};
 struct Extra2_140BC1360
 {
     Extra2_140BC1360();   // 0x0000000140A18E30
@@ -122,7 +137,7 @@ void* sub_0000000140A1B430(void*, void*);   // 0x0000000140A1B430
 void sub_0000000140BA3300(void*, void*);   // 0x0000000140BA3300
 void* sub_0000000140BA5230(void*);   // 0x0000000140BA5230
 void* sub_0000000140BC0420(void*, void*, void*);   // 0x0000000140BC0420
-void sub_0000000140BC1360(void*, std::initializer_list<int>, const Extra2_140BC1360&);   // 0x0000000140BC1360
+void sub_0000000140BC1360(void*, List_140BC1450, const Extra2_140BC1360&);   // 0x0000000140BC1360
 // iblis: differs a list of elements is passed
 void* sub_0000000140BC19F0(Object_140BC19F0*, Object_140BC19F0_1*);   // 0x0000000140BC19F0
 bool sub_0000000140BC4500(void*);   // 0x0000000140BC4500
@@ -225,7 +240,8 @@ int sub_0000000140BB52B0(Object_140BB52B0* pArg1, void* pArg2, void* pArg3)
                 float aLocal26[] = { 5.0f, 5.0f, 5.0f };
                 tLocal12.f18 = aLocal26[(unsigned int)pArg1->n104];
                 Object_140BB52B0_5 tLocal27;
-                sub_0000000140BC1360(&tLocal27, { 30, 50, 0 }, Extra2_140BC1360());
+                Range_140BC1360 tRange;
+                sub_0000000140BC1360(&tLocal27, List_140BC1450(&tRange, (tRange.n00 = 30, tRange.n04 = 50, tRange.n08 = 0, &tRange + 1)), Extra2_140BC1360());
                 sub_0000000140A1B430((char*)&tLocal12 + 32, &tLocal27);
                 int aLocal28[] = { 6, 6, 6 };
                 tLocal12.n6F8 = aLocal28[(unsigned int)pArg1->n104];
