@@ -660,3 +660,16 @@ without one, each case has its own. So when only the table differs, a string or 
 - `lea rcx, [rcx+N]` or `add rcx, N` for the first call where ours goes through rax: another argument was worked out before it and waits in a slot; an address with offset 0 (`&p->n00`) does that, plain `p` doesn't (0x142B783D0).
 - `mov eax,1; imul rax,rax,3; lea rcx,[g]; add rcx,rax` is `&g[3]` with `g` declared as an array of its real element type; `(char*)g + 3` is shorter.
 - Arguments worked out from the left: braces. `Lambda{ a, &b, c }`, `UiMessage tMessage{ Str(..), Str(..) }` (0x1452559F0, 0x140579000).
+
+**The last ones** (2d-9zy1, 2026-12-26)
+
+- `add rcx, rax; mov [slot], rcx` for the address of an element, with no `mov rax, rcx` between: `p[n++]` as an *argument* of a free function (`Transition(pBarriers[n++], ..)`), not an object a member is called on, and not a
+  local (0x14339A0A0 and its two copies). Only 26 functions of the program have these bytes: searching the program for the few bytes that won't come and reading the solved functions that have them was faster than guessing.
+- Storm's archive code, tact and aio are often C++14. The signs: `mov rcx, [slot]; mov r9, rcx` for arguments, `add rcx, N` in place. Taking `std:c++17` out settled 129 lines of 0x1434CFB80 at once.
+- `nop` after calls: C++ exception handling, `// iblis: eh:sc`, and the locals are classes with real constructors and destructors; a "Free" call at the end is the destructor.
+- `x = f();` copies a returned struct twice, `T x = f();` once. A const reference given back by a function is copied once either way (0x142B05B50).
+- A function given `*p` where the code has `mov rax, [p]; mov rcx, rax`: it is given a member at offset 0 (`p->skeleton`).
+- An assert's lambda of 61 bytes instead of 48: the message has a value, taken by reference.
+- lookup3.c (Bob Jenkins, public domain) is equal as published, as `// iblis: lang:c` (0x14364F680, 0x143650800).
+- The copy and the move constructor of one class can't be marked apart yet; where a unit needs both, give the result its own class name and say so (0x142B05B50).
+- `places.py` and equal ratios: when only equal ones are shuffled, one size is wrong somewhere else. In 0x1430D1210 a guarded struct of 20 bytes was 24, and one of 24 was 16.
