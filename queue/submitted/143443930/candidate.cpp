@@ -381,7 +381,12 @@ void* sub_00000001433D9210(void*, unsigned int);   // 0x00000001433D9210
 int sub_00000001433FEE10(void*);   // 0x00000001433FEE10
 void* size(void*);   // 0x00000001433FEE30
 void sub_0000000143429170(Object_143429170*, long long, int);   // 0x0000000143429170
-void* sub_0000000143439DC0(Object_143439D90*);   // 0x0000000143439DC0
+struct Made_143439DC0
+{
+    Made_143439DC0();   // 0x0000000143439DC0
+    // iblis: differs a constructor
+    char _unk0x00[88];
+};
 void* sub_000000014343A3D0(Object_14343A3D0*, Object_14343A3D0_1*);   // 0x000000014343A3D0
 void sub_000000014343A540(sub_0000000143440100_Self*);   // 0x000000014343A540
 void* sub_000000014343C870(void*, int, int);   // 0x000000014343C870
@@ -419,7 +424,10 @@ int peeki(void*);   // 0x0000000143451C30
 int sub_0000000143451C50(Object_143451C50*);   // 0x0000000143451C50
 void* sub_0000000143451CB0(Object_143451CB0*);   // 0x0000000143451CB0
 int sub_0000000143451D20(void*, int, void*);   // 0x0000000143451D20
-void* sub_0000000143451D60(void*, void*, void*);   // 0x0000000143451D60
+struct Class_143451D60
+{
+    void* Push(void*, void*);   // 0x0000000143451D60
+};
 void sub_0000000143451DA0(void*, int, void*);   // 0x0000000143451DA0
 void sub_0000000143451DE0(void*, void*, void*);   // 0x0000000143451DE0
 void* sub_000000014347D380(void*, int, int, Object_14347D380*);   // 0x000000014347D380
@@ -1326,7 +1334,7 @@ unsigned char sub_0000000143443930(Object_143443930* pArg1, int nArg2)
     {
         void* pLocal167 = sub_0000000143451C10(&pArg1->n1B0);
             Object_143443930_5 tLocal168;
-        sub_0000000143439DC0((Object_143439D90*)(&tLocal168));
+        ((Made_143439DC0*)&tLocal168)->Made_143439DC0::Made_143439DC0();
         sub_000000014347D380(&tLocal168, 0x2000, 512, (Object_14347D380*)pArg1->p08);
         sub_000000014343D4A0((Object_14343D4A0*)(&tLocal168));
         ((Interface_143443930_4*)pLocal167)->vf14(&tLocal168);
@@ -1338,7 +1346,7 @@ unsigned char sub_0000000143443930(Object_143443930* pArg1, int nArg2)
     {
         void* pLocal169 = sub_0000000143451C10(&pArg1->n1B0);
             Object_143443930_6 tLocal170;
-        sub_0000000143439DC0((Object_143439D90*)(&tLocal170));
+        ((Made_143439DC0*)&tLocal170)->Made_143439DC0::Made_143439DC0();
         sub_000000014347D380(&tLocal170, 0x2000, 0x1000, (Object_14347D380*)pArg1->p08);
         sub_000000014343C920((Object_14343C920*)(&tLocal170), 9);
         ((Interface_143443930_5*)pLocal169)->vf14(&tLocal170);
@@ -1350,7 +1358,7 @@ unsigned char sub_0000000143443930(Object_143443930* pArg1, int nArg2)
     {
         void* pLocal171 = sub_0000000143451C10(&pArg1->n1B0);
             Object_143443930_7 tLocal172;
-        sub_0000000143439DC0((Object_143439D90*)(&tLocal172));
+        ((Made_143439DC0*)&tLocal172)->Made_143439DC0::Made_143439DC0();
         sub_000000014347D380(&tLocal172, 0x2000, 0x1000, (Object_14347D380*)pArg1->p08);
         sub_000000014343C920((Object_14343C920*)(&tLocal172), 9);
         sub_000000014343D4A0((Object_14343D4A0*)(&tLocal172));
@@ -1371,7 +1379,7 @@ unsigned char sub_0000000143443930(Object_143443930* pArg1, int nArg2)
     {
         void* pLocal174 = sub_0000000143451C10(&pArg1->n1B0);
             Object_143443930_8 tLocal175;
-        sub_0000000143439DC0((Object_143439D90*)(&tLocal175));
+        ((Made_143439DC0*)&tLocal175)->Made_143439DC0::Made_143439DC0();
         sub_000000014343C870(&tLocal175, 10, 13);
         sub_000000014343C920((Object_14343C920*)(&tLocal175), 133);
         sub_000000014343C870(&tLocal175, 0x2028, 0x2029);
@@ -1401,10 +1409,7 @@ unsigned char sub_0000000143443930(Object_143443930* pArg1, int nArg2)
     case 69:
     {
         sub_0000000143449540((Object_143449500*)pArg1, 0);
-        void* pLocal179 = &pArg1->n1B0;
-        void* pLocal180 = pArg1->p08;
-        void* pLocal181 = operator new(88);
-        sub_0000000143451D60(pLocal179, pLocal181 ? sub_0000000143439DC0((Object_143439D90*)pLocal181) : 0, pLocal180);
+        ((Class_143451D60*)&pArg1->n1B0)->Push(new Made_143439DC0(), pArg1->p08);
         void* pLocal182 = &pArg1->n1D8;
         sub_0000000143451D20(pLocal182, 1, pArg1->p08);
         if (pArg1->n124 & 2)
