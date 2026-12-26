@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142B783D0",
+ "target": "Renderer::Initialize",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142B783D0",
+  "0x0000000142C86CE0",
+  "0x0000000142C86D20",
+  "0x0000000142CAF010",
+  "0x0000000142CAF300",
+  "0x0000000142CB46D0",
+  "0x0000000142CB4770",
+  "0x0000000142CB51B0"
+ ],
+ "imports": {},
+ "source_sha256": "274027a5e9796a991dc3ee774ad1b111d8896fcea2eb985127b89b0ac2bc26ac",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 11:05:52",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 02:15:52Z",
+   "released": "2026-12-26 05:33:58Z",
+   "reason": "translator, late 2026-12-25: 46 instructions differ, DIFF Renderer::Initialize: ours is 7096 bytes, the original is 7146",
+   "compiles": 1,
+   "distance": 1050,
+   "last_problem": "Renderer::Initialize: ours is 7096 bytes, the original is 7146",
+   "best": true
+  },
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 05:36:45Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "ours is 7110 bytes, the original is 7146",
+   "compiles": 3,
+   "distance": 1036,
+   "last_problem": "Renderer::Initialize: ours is 7110 bytes, the original is 7146",
+   "best": true
+  }
+ ]
+}
