@@ -536,3 +536,21 @@ that overload last; two of them need two classes and a template function that ta
 - **`mov rax, [ref]; mov rdx, rax`** for a constructor's argument in braces is a member handed on as its base (0x143D500C0).
 - **A slot read once, right after `cdq` or a call, may be a register put aside**, not a local: `a + b + (c - d) / 2` in one expression keeps the sum there because the division needs eax. The sign is a difference worked out in ecx although eax looks free (0x1416E1850).
 - **`mov eax, [g]; mov eax, eax`** before `_alloca` is a volatile constant: the plain one folds the two (0x1437D8C40).
+
+### Order of work inside one expression (2d-8osc, 2026-12-26)
+
+All of these were "one or two instructions off" for days, and each has one source shape behind it:
+
+- **The left operand's index is put away before a call on the right** (`movsxd rax, [n]; mov [t], rax`, then a virtual call that loads its table through `rcx`): the operand is an indexed element or a sum of whole numbers, written first: `a[2] = a[2] + f() * n`
+  (0x143866130; `a[2] += f() * n` is something else), `(T*)((long long)n * 8 + (long long)p->vf4())` (0x143DCE810).
+- **`mov rcx, [t]; xor rax, rcx`** (or `add rax, rcx`) after the second call, where a value kept in a local gives `xor rcx, rax; mov rax, rcx`: the right operand was worked out first, because it is itself a call with calls among its arguments. Nest them, C++17:
+  `Hash(b) ^ Hash(data(p), size(p))` (0x145315550), `Length(a.View()) + Length(b.View()) - n > p->nMax` with `View` a class that has a copy constructor (0x141603EC0).
+- **`x += f()`** loads x after the call (`call; movsxd rcx, [x]; add rcx, rax`), `x = x + f()` before it.
+- **Arguments worked out left to right** are a braced list: `Vec2 t{ a, b };`, `Message t{ A(), B() };` (0x142F16DE0, 0x143FEE120).
+- **A value copied into a slot of its own between loading a virtual function and the last arguments** (0x14580F6F0): an assignment inside the argument (`f(a = b, c)`) or a one-member class with `alignas` made there.
+- **`movaps xmm2, ..; movaps xmm1, ..; movaps xmm0, ..; call`**: the callee is `__vectorcall` (0x1414E76C0; it was the only difference in five functions).
+- **`mov eax, 18h; add rax, 8`** and an index is `offsetof(Record, tPart.aItems[i])` with nested structs, not a folded number (0x1437A2F10).
+- **`mov rax, [p]; mov rax, [rax]; movsxd rcx, i; lea rax, [rax + rcx*8]`**: `p->pList->aItems[i]`, an array that is a member of what the pointer points to. Through a plain pointer the index comes first (0x142B87080).
+- **Two copies of 16 bytes in a row, the second object on a multiple of 16**, whose addresses are then passed: classes passed by value, not locals (0x142F19E00).
+- **`std::initializer_list` built and then copied once more** before the call: `std::initializer_list<T>(std::initializer_list<T>{ ... })` in C++14 (0x14033B430).
+- Temporaries of a `?:` destroyed only after a later call belong to that call's expression: write the whole chain as one (`Insert(&map, Pair(Entry("captcha", c ? A() : B())))` with classes that have constructors and destructors, 0x144A87D40).
