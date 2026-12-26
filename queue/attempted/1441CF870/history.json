@@ -19,5 +19,16 @@
   "compiles": 1,
   "distance": 2354,
   "last_problem": "sub_00000001441CF870: ours is 3 bytes, the original is 1357"
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-26 15:27:23Z",
+  "released": "2026-12-26 17:37:14Z",
+  "reason": "1373 bytes vs 1357 target; first diff +0xd7: target `48 8b 84 24 80 00 00 00` vs ours duplicate `e9 7c 02 00 00` jmp. After making the zero loop do/while, sharing the nPrefix slot (frame now 0x78), using unsigned nBits (shr), and structuring the fallback tail, three forward gotos still emit duplicate jmps (+5 bytes each) and the pCur fallback check is 1 byte larger (+0x4cb: target `0f82 78feffff` vs ours `7305` + `e9 77feffff`). Tried while-loop/fallback structure and CBB if/else layout; released after 5 compiles.",
+  "compiles": 5,
+  "distance": 1016,
+  "last_problem": "sub_00000001441CF870: ours is 1373 bytes, the original is 1357",
+  "best": true
  }
 ]
