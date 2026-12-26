@@ -437,3 +437,18 @@ The draft had put several locals into one struct, or gave one the wrong size. `f
 - Four ints and two copies of 12 bytes behind them: one struct with two vectors in it (0x141431CC0). When everything after a big struct stands 16 too far, the struct's last member is too long.
 - `mov eax, [c]; mov [i], eax` before a loop whose test and step are both `up ? ... : ...`: `int nFirst = up ? n + 1 : n - 1; for (int i = nFirst; up ? i <= nLast : i >= nLast; up ? ++i : --i)` (0x143F22420).
 - A member address computed for every argument, the object itself among them (`mov rcx, [this]; mov [slot], rcx`): the member at offset 0, `&this->n00` (0x14578F9A0).
+
+
+### Near misses finished by hand (2d-cx7a, 2026-12-26)
+
+- **`B op A` with A worked out first** (`mov ecx, [A]; sub eax, ecx`, `mulss xmm0, xmm1` with xmm1 read back from its slot): C++17, and B is a call whose own arguments are worked out inside the expression. Write `f(p->a, g(p)) * (float)h()`
+  or `Move(p, X(p) - Left(), Y(p) - Top())` in one piece, without locals for the arguments (0x14068D440, 0x142F1E760, 0x1405E6090, 0x140FA7890).
+- **`lea` of an object made by a constructor, for a `const T&`**: an implicit conversion (`f(p, nullptr)`, `Add([&] {})`). `T(nullptr)` written out keeps the constructor's result and reads it back (0x1439B9940, 0x1431000D0).
+- **`g(..., f())` where f hands back a struct**: bound to a `const T&` the copy stands on 8, by value on 16 (0x142D763C0). A struct without a constructor is copied out of the result, one with a constructor is made in place.
+- **A result copied in only part of its length** (24 of 32 bytes) is cut to its base class: `Pair t = f();` with `struct Result : Pair { bool b; }` (0x142D763C0).
+- **Several calls that fill 16 bytes each and are then indexed** are one array in braces: `Vector a[4] = { a + b + c, a + b - c, ... };` with members that hand back the vector (0x1439C1A00, 0x142BD2AB0).
+- **Elements of 8 bytes at an odd place** (0x0A, 0x14A) are structs of small fields, not `void*`; blend states look like that (0x1439B9940, 0x1431000D0).
+- **Equal slots in another order, more than 32 locals**: one object is really two of the same type, constructed one after the other (0x1431000D0: two pipeline states of 0x100 taken for one of 0x200).
+- **A 12-byte point, a 64-byte key**: `char a[12]` stands with the guarded ones, a struct with the members written out in front (0x1414961E0). Pads as `char _unk[4]` in a struct do the same; leave the hole to the compiler (0x144A4FDA0).
+- `n += a + 35ull;` is not `n = (int)(a + (long long)n + 35)`: the `lea` has its registers the other way round (0x143E97510).
+- `*(Class*)&x << y` in C++17 works out the left side first and keeps nothing; the function form puts the right side away (0x1452F9D50).

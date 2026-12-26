@@ -16,10 +16,47 @@ SIMPLE = ['unsigned char', 'unsigned short', 'int', 'long long', 'void*', 'float
 def lay(L):
     """what each instruction says about the frame"""
     return L
+def apart(body, fl, L):
+    """what the translator took for one local is several: a joined pair, the members of a struct from some offset on; a copy handed on by address is a parameter by value; a constructor takes a struct out of the guard"""
+    J = lambda M: '\n'.join(x for x in M if x is not None)
+    for i in range(fl, len(L)):
+        m = re.match(r'(\s*)struct \{ (.*;) \} (\w+);$', L[i])
+        if m:
+            P = [re.match(r'\s*(.*?)(\w+)((?:\[\w+\])*)$', x) for x in m[2].split(';') if x.strip()]
+            if len(P) > 1 and all(P) and not any(re.search(r'(?<![\w.>])%s\b(?!\.)' % m[3], x) for j, x in enumerate(L) if j != i and j >= fl):
+                M = [x if j < fl else re.sub(r'(?<![\w.>])%s\.(\w+)' % m[3], m[3] + r'_\1', x) for j, x in enumerate(L)]; M[i] = '\n'.join('%s%s%s_%s%s;' % (m[1], q[1], m[3], q[2], q[3]) for q in P); yield J(M)
+        m = re.match(r'(\s*)(\w+) (\w+);$', L[i])
+        if not m or m[2] in SIMPLE + ['return', 'goto']: continue
+        ind, T, v = m.groups(); U = [j for j in range(fl, len(L)) if j != i and re.search(r'(?<![\w.>])%s\b' % v, L[j])]
+        if len(U) == 2 and U[0] == i + 1:   # T a; a = b; f(&a);
+            a = re.match(r'\s*%s = (.*);$' % v, L[U[0]]); b = re.search(r'(\w+)\((?:[^()]|\([^()]*\)|\((?:[^()]|\([^()]*\))*\))*?(?<![\w.>])((?:\([\w ]+\*\))?\(?&%s\)?)(?=[,)])' % v, L[U[1]])
+            if a and b:
+                k = 0; d = 0
+                for c in L[U[1]][b.start(1) + len(b[1]) + 1:b.start(2)]: d += c in '([{'; d -= c in ')]}'; k += c == ',' and not d
+                M = list(L); M[i] = M[U[0]] = None; M[U[1]] = L[U[1]][:b.start(2)] + a[1] + L[U[1]][b.end(2):]
+                for q in range(fl):
+                    h = re.match(r'(.*\b%s\()(.*)(\)(?: const)?;   // 0x\w+)$' % b[1], L[q])
+                    if h:
+                        W = h[2].split(', ')
+                        if k < len(W): W[k] = T; M[q] = h[1] + ', '.join(W) + h[3] + ('' if q + 1 < len(L) and 'iblis: differs' in L[q+1] else '\n// iblis: differs a struct is passed by value'); yield J(M)
+        sm = re.search(r'(?m)^struct %s\n\{\n((?:.*\n)*?)\};\n' % T, body)
+        if not sm: continue
+        if T + '(' not in sm[1]: yield body[:sm.start(1)] + '    %s() = default; %s(int);\n' % (T, T) + body[sm.start(1):]
+        elif '%s() = default; %s(int);' % (T, T) in sm[1]: yield re.sub(r' *%s\(\) = default; %s\(int\);\n' % (T, T), '', body, count=1)
+        F = sm[1].split('\n')[:-1]; at = [(q, int(h[2], 16), h[1]) for q, x in enumerate(F) for h in [re.search(r'(\w+)(?:\[\w+\])?; +// 0x(\w+)$', x)] if h]
+        for q, o, n in at:
+            if not o: continue
+            names = {h for w, _, h in at if w >= q}; v2 = '%s_%X' % (v, o); T2 = '%s_from%X' % (T, o)
+            if re.search(r'struct %s\b' % T2, body): continue
+            M = [x if j < fl else re.sub(r'(?<![\w.>])%s\.(\w+)' % v, lambda h: (v2 if h[1] in names else v) + '.' + h[1], x) for j, x in enumerate(L)]; M[i] = L[i] + '\n%s%s %s;' % (ind, T2, v2)
+            b = J(M); k = b.find('struct %s\n{\n' % T)
+            if k < 0: continue
+            yield b[:k] + 'struct %s\n{\n%s\n};\nstruct %s\n{\n%s\n};\n' % (T, '\n'.join(F[:q]), T2, '\n'.join(re.sub(r'// 0x(\w+)$', lambda h: '// 0x%02X' % (int(h[1], 16) - o), x) for x in F[q:])) + b[k + len(sm[0]):]
 def changes(body, fl, L):
     """L: the body's lines; fl: the function's first line"""
     D = [(i, m) for i in range(fl, len(L)) for m in [re.match(r'(\s*)((?:const |static )?[\w:]+(?: long long| long| int| char| short)*[*&]*) (\w+)((?:\[\w+\])?)( = .*|\{.*\})?;$', L[i])] if m and m[2] not in ('return', 'goto', 'delete', 'else', 'throw')]
     J = lambda M: '\n'.join(x for x in M if x is not None)
+    yield from apart(body, fl, L)
     S = {}
     for i, m in D:
         T = m[2]

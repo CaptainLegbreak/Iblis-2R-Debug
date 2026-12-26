@@ -182,7 +182,7 @@ def local(e):
                 if sh(strip(r.a[0])) == l: yield E('=', [a[0], r.a[1]], r.t + '=')
                 if r.t in '+*&|^' and sh(strip(r.a[1])) == l: yield E('=', [a[0], r.a[0]], r.t + '=')
                 T = terms(r)
-                for i, x in enumerate(T):
+                for i, x in enumerate(T):   # n = (int)((long long)n + a + b)
                     if len(T) > 2 and sh(x) == l:
                         U = T[:i] + T[i+1:]
                         for q in itertools.islice(itertools.permutations(U), 24): yield E('=', [a[0], summ(q)], '+=')
@@ -192,10 +192,22 @@ def local(e):
             if t[:-1] in '+*&|^': yield E('=', [a[0], E('bin', [a[1], a[0]], t[:-1])], '=')
             if t in ('+=', '-=') and sh(r) == '1': yield E('un', [a[0]], t[0] * 2)
             for c in ('int', 'unsigned int', 'unsigned char', 'long long'): yield E('=', [a[0], E('cast', [a[1]], c)], t)
+        if t == '=' and strip(a[1]).k == 'cast':   # n = (int)((long long)n + a + b)
+            z = strip(a[1])
+            while z.k == 'cast': z = strip(z.a[0])
+            bare = lambda x: bare(strip(x).a[0]) if strip(x).k == 'cast' else sh(strip(x))
+            T = terms(z) if z.k == 'bin' and z.t == '+' else []
+            for i, x in enumerate(T):
+                if len(T) > 1 and bare(x) == l:
+                    U = T[:i] + T[i+1:]
+                    for q in itertools.islice(itertools.permutations(U), 24): yield E('=', [a[0], summ(q)], '+=')
     if k == 'inc': yield E('un', a, t)
     if k == 'un' and t in ('++', '--'): yield E('=', [a[0], E('at', [], '1')], t[0] + '='); yield E('=', [a[0], E('bin', [a[0], E('at', [], '1')], t[0])], '=')
     if k == 'call':
         f = sh(a[0])
+        if f.startswith('Value_') and len(a) == 2: yield E('at', [], 'nullptr') if sh(a[1]) == '0' else a[1]
+        for i in range(1, len(a)):
+            if strip(a[i]).k == 'mem': b = list(a); b[i] = E('at', [], '&%s->n00' % sh(a[i], 15)); yield E('call', b, e.t)
         for c in ('unsigned char', 'bool', 'unsigned short', 'int', 'unsigned int', 'float'): yield E('cast', [e], c)
         for i in range(1, len(a)):
             z = strip(a[i])
