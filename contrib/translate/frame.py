@@ -49,6 +49,7 @@ def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=(), al16=Tr
         return a
     ADDR = pre(lambda q, x: bool(x.addr and not x.z)); ALONE = pre(lambda q, x: x.o in alone); HALF = pre(lambda q, x: x.z == 8 and x.o % 8 == 4); EIGHT = pre(lambda q, x: x.z == 8); USES = pre(lambda q, x: x.uses)
     WHOLE = pre(lambda q, x: x.big > 8 and x.addr)
+    PLAIN = pre(lambda q, x: x.z and x.z != 8)
     LATER = pre(lambda q, x: q and x.o % 8 == 0 and (x.addr or x.big) and (S[q-1].big or S[q-1].z) and x.o - S[q-1].o - (S[q-1].big or S[q-1].z) >= 4)
     for j in range(1, n + 1):
         nx = S[j].o if j < n else end; far = 0; same = S[j-1].z
@@ -116,7 +117,7 @@ def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=(), al16=Tr
                         else: c += .1
                 if not ok:
                     m = lo
-                    if cookie and reset < 2 and hi > 4 and (s.addr or s.big or s.step) and not (reset == 1 and any(x.z for x in S[i:j])): reset = .5 if ptr and not reset else int(reset + 1)
+                    if cookie and reset < 3 and hi > 4 and (s.addr or s.big or s.step) and not (reset and reset >= 1 and EIGHT[j] + PLAIN[j] > EIGHT[i] + PLAIN[i]): c += .1 * (reset == 2); reset = .5 if ptr and not reset else int(reset + 1)   # texts stand behind the other arrays
                     else: c += 2
                 if pk is not None and pm is not None:   # the hole in front of it: only its own alignment makes one
                     e_ = S[pm[0]].o + (4 if pz in (2, 3) and S[pm[0]].o % 4 == 0 and s.o >= S[pm[0]].o + 4 else pz)   # a variable of two bytes takes four

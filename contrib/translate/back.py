@@ -305,7 +305,7 @@ class Writer:
                         if z == 8 and x.o % 4 == 0 and not g: s.obj[x.o] = ('st', 8); continue   # two halves
                         z = frame.low(x.o)   # a variable stands on a multiple of its size
                     if k == 1 and not x.z and not x.big and not x.step and z == 2: z = 1   # an empty object rather than a short
-                    if g == 2 and (not x.big or x.o in H and getattr(s, 'exactly', 1) == 0) and not any(y.z for y in S[i:i+k]): s.obj[x.o] = ('arr', z, x.step or 1); continue
+                    if g in (2, 3) and (not x.big or x.o in H and getattr(s, 'exactly', 1) == 0) and not any(y.z for y in S[i:i+k]): s.obj[x.o] = ('arr', z, x.step or (4 if g == 2 and z % 4 == 0 and any(b[5] == 3 for b in R) else 1)); continue
                     if g and k == 1 and x.z == 16 and not x.addr and z == 16 and not x.big: s.obj[x.o] = ('st', 16)   # an __m128 by itself is not guarded
                     elif x.step and not x.z and g == 1 and z > x.step and any(b[5] == 1 and not S[b[0]].step for b in R[R.index((i, k, z, lo, hi, g))+1:] if (i, k, z, lo, hi, g) in R): s.obj[x.o] = ('st', z)   # an array among structs is in one
                     elif x.step and not x.z: s.obj[x.o] = ('arr', z, x.step)
@@ -347,10 +347,10 @@ class Writer:
     def exact(s, rd, S, R, H):
         """the sizes the compiler's own sort confirms, for the objects of which only the address is seen"""
         Z = []; U = []; L = []; G = []; C = []; soft = set()
-        own = lambda y: s.eaten.get(y.o, (y.o,)); used = lambda T: sum(len(rd.all.get(o, ())) for y in T for o in own(y)) or 1; late = lambda T: max(rd.last.get(o, 0) for y in T for o in own(y))
+        own = lambda y: s.eaten.get(y.o, (y.o,)); used = lambda T: sum(max(y.uses, sum(len(rd.all.get(o, ())) for o in own(y))) for y in T) or 1; late = lambda T: max(rd.last.get(o, 0) for y in T for o in own(y))
         for q, (i, k, z, lo, hi, g) in enumerate(R):
             x = S[i]; T = S[i:i+k]; Z.append(z); U.append(used(T)); L.append(late(T))
-            G.append(0 if not g else .5 if g == .5 else 3 if x.step in (1, 2) or g == 2 else 2 if x.step else 1)
+            G.append(0 if not g else .5 if g == .5 else 4 if g == 3 else 3 if x.step in (1, 2) or g == 2 else 2 if x.step else 1)
             if x.step and not x.big and x.step <= 8 and k == 1: C.append(sorted({v for v in range(max(lo, 1), hi + 1) if v % x.step == 0} | {z})); continue
             if k == 1 and x.z in (1, 2) and not x.addr and not x.big and not x.step and z == x.z and x.o % 4 == 0 and (S[R[q+1][0]].o if q + 1 < len(R) else x.o + 4) >= x.o + 4: soft.add(q); C.append([z, 4]); continue   # a small member of a struct of four
             if x.big and x.o not in H or k == 1 and x.z and not x.addr or x.step: C.append([z]); continue
@@ -370,7 +370,7 @@ class Writer:
                 g = [0 if q < a else 1 if q < b else 3 for q in range(len(G))]
                 if g == G: continue
                 e = frame.misplaced(z, U, L, g)
-                if not e: d = 0; R = [tuple(r[:5]) + ((.5 if h == .5 else (0, 1, 1, 2)[h]),) for r, h in zip(R, g)]; break
+                if not e: d = 0; R = [tuple(r[:5]) + ((.5 if h == .5 else (0, 1, 1, 2, 3)[h]),) for r, h in zip(R, g)]; break
         if d and len(R) < 700:   # what looks like a variable of its own may be a member of the object in front of it, or an object two variables
             B = [r[:2] + (v,) + tuple(r[3:]) for r, v in zip(R, z)]; u_ = lambda i, k: used(S[i:i+k]); l_ = lambda i, k: late(S[i:i+k])
             for q in range(1, len(B)):
@@ -434,7 +434,7 @@ class Writer:
         now, Z, U, L, G, K = best
         s.climbed = now
         if now and now >= d / 3: return None
-        E = [(i, k, v, v, v, (.5 if g == .5 else (0, 1, 1, 2)[g])) for (i, k), v, g in zip(K, Z, G)]
+        E = [(i, k, v, v, v, (.5 if g == .5 else (0, 1, 1, 2, 3)[g])) for (i, k), v, g in zip(K, Z, G)]
         return E
     def var(s, off):
         """(key, offset inside) of the object at a frame offset"""
