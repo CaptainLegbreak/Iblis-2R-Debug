@@ -251,7 +251,7 @@ class Program:
 
 class Reader:
     def __init__(s, P, rva, proto_of):
-        s.P, s.rva, s.proto_of = P, rva, proto_of; s.img = P.img; s.items = []; s.R = {}; s.F = {}; s.cmp = None; s.used = set(); s.out = {}; s.slots = {}; s.tick = 0; s.last = {}; s.spill = set(); s.held = set(); s.twice = set(); s.away = set(); s.cpp17 = False; s.lea = set(); s.pend = None; s.flags = set(); s.zero = {}
+        s.P, s.rva, s.proto_of = P, rva, proto_of; s.img = P.img; s.items = []; s.R = {}; s.F = {}; s.cmp = None; s.used = set(); s.out = {}; s.slots = {}; s.tick = 0; s.last = {}; s.till = 0; s.spill = set(); s.held = set(); s.twice = set(); s.away = set(); s.cpp17 = False; s.lea = set(); s.pend = None; s.flags = set(); s.zero = {}
         s.byv = set()
     def access(s, off, sz, how): s.slots.setdefault(off, []).append((sz, how)); s.tick += 1; s.last[off] = s.tick
     # frame ---------------------------------------------------------------
@@ -483,10 +483,11 @@ class Reader:
             # `p[f()] = (char)(x + 1)` and `(x + 1) / y`: a whole number read back for its low byte, or into another register on its way to eax
             p = I[k-1].operands; r = REG[I[k-1].reg_name(p[0].reg)][0]
             if p[1].type == X.X86_OP_MEM and I[k-1].reg_name(p[1].mem.base) == 'rsp' and not p[1].mem.index and p[1].mem.disp < s.fr and REG[i.reg_name(o[1].reg)][0] == r and (o[0].type == X.X86_OP_MEM and o[0].size < 4 or o[0].type == X.X86_OP_REG and i.reg_name(o[0].reg) in ('eax', 'edx', 'r8d', 'r9d')): s.held.add(p[1].mem.disp)
-        if m in ('mov', 'movss', 'movsd') and o[0].type == X.X86_OP_MEM and o[1].type == X.X86_OP_REG and i.reg_name(o[0].mem.base) == 'rsp' and not o[0].mem.index and o[0].mem.disp < s.fr and o[0].mem.disp not in s.outargs and i.reg_name(o[1].reg) in ('rcx', 'ecx', 'cx', 'cl', 'rdx', 'edx', 'xmm1'):
+        if m in ('mov', 'movss', 'movsd') and o[0].type == X.X86_OP_MEM and o[1].type == X.X86_OP_REG and i.reg_name(o[0].mem.base) == 'rsp' and not o[0].mem.index and o[0].mem.disp < s.fr and o[0].mem.disp not in s.outargs and i.reg_name(o[1].reg) in ('rcx', 'ecx', 'cx', 'cl', 'rdx', 'edx', 'r8', 'r8d', 'r9', 'r9d', 'r10', 'r10d', 'xmm1'):
             s.held.add(o[0].mem.disp); s.away.add(o[0].mem.disp)   # what the source stores goes through rax; this is a value put away while rax is busy
         if m == 'mov' and o[0].type == o[1].type == X.X86_OP_REG and o[0].size == 8 and k and i.reg_name(o[0].reg) in ('rcx', 'rdx', 'r8', 'r9') and I[k-1].mnemonic == 'mov' and I[k-1].operands[0].type == X.X86_OP_REG and I[k-1].operands[0].reg == o[1].reg and I[k-1].operands[1].type == X.X86_OP_MEM and i.reg_name(I[k-1].operands[1].mem.base) == 'rsp' and not I[k-1].operands[1].mem.index: s.twice.add(I[k-1].operands[1].mem.disp)   # a variable goes to its register in one step
         if m in ('cmp', 'imul', 'add') and i.op_str == 'rax, rcx' and k and I[k-1].mnemonic == 'mov' and I[k-1].op_str.startswith('rcx, qword ptr [rsp + 0x') and '*' not in I[k-1].op_str: s.twice.add(I[k-1].operands[1].mem.disp)   # a variable is compared in memory
+        if m == 'mov' and o[0].type == X.X86_OP_MEM and o[1].type == X.X86_OP_REG and i.reg_name(o[1].reg) in ('eax', 'rax') and i.reg_name(o[0].mem.base) == 'rsp' and not o[0].mem.index and o[0].mem.disp < s.fr and s.beside(I, k): s.twice.add(o[0].mem.disp)
         if m in ('mov', 'movabs'):
             if o[0].type == X.X86_OP_REG:
                 d = i.reg_name(o[0].reg); n = s.val(i, o[1]); s.setreg(d, n if n.sz == o[0].size else zx(n, o[0].size)); s.fresh[REG[d][0]] = len(s.items)
@@ -513,7 +514,7 @@ class Reader:
         if m in ('movzx', 'movsx', 'movsxd'):
             n = s.val(i, o[1])
             if m == 'movsxd' and o[1].type == X.X86_OP_REG and n.op == 'ld' and n.sz == 4 and k and I[k-1].mnemonic == 'mov' and i.reg_name(I[k-1].operands[0].reg) == i.reg_name(o[1].reg): n = N('+', 4, [n, const(0, 4)], 'keep')
-            d = i.reg_name(o[0].reg); w = (zx if m == 'movzx' else sx)(n, o[0].size); w.x = 'dr' if w is not n and (o[1].type == X.X86_OP_MEM or n.op == 'call') and d in ('ecx', 'edx', 'r8d', 'r9d') else w.x; s.setreg(d, w); s.direct = getattr(s, 'direct', None) or {}; s.direct[REG[d][0]] = n if m == 'movzx' and n.sz < 4 and o[1].type == X.X86_OP_MEM else None; s.fresh[REG[d][0]] = len(s.items); return k + 1
+            d = i.reg_name(o[0].reg); w = (zx if m == 'movzx' else sx)(n, o[0].size); w.x = 'dr' if w is not n and (o[1].type == X.X86_OP_MEM or n.op == 'call') and d in ('ecx', 'edx', 'r8d', 'r9d') and i.address >= s.till else w.x; s.setreg(d, w); s.direct = getattr(s, 'direct', None) or {}; s.direct[REG[d][0]] = n if m == 'movzx' and n.sz < 4 and o[1].type == X.X86_OP_MEM else None; s.fresh[REG[d][0]] = len(s.items); return k + 1
         if m == 'lea':
             d = i.reg_name(o[0].reg)
             if not o[1].mem.base and o[1].mem.index and o[1].mem.scale > 1:   # x * 8 - 32
@@ -669,6 +670,18 @@ class Reader:
                 if q.op == 'call' and q.x == 'f': q.x = q.sz = 16
             if x.sz == y.sz == 16: return put(N('sse', 16, [x, y, const(o[2].imm, 4)], '_mm_shuffle_ps'))
         raise Bail(m)
+    def beside(s, I, k):
+        """`p[i] + f(q[i])`: after the left side is put away the arguments are worked out in rcx and rdx, for rax still counts as taken; after a statement they would be in rax"""
+        calc = False
+        for x in I[k+1:k+45]:
+            if x.mnemonic == 'call':
+                if calc: s.till = x.address   # an int may come straight into its register here
+                return calc
+            if x.mnemonic[0] == 'j' or not x.operands: return False
+            o = x.operands[0]
+            if o.type == X.X86_OP_REG and x.mnemonic != 'cmp' and REG.get(x.reg_name(o.reg), ('',))[0] == 'rax': return False
+            if x.mnemonic in ('movsxd', 'sub', 'add', 'imul') and o.type == X.X86_OP_REG and REG.get(x.reg_name(o.reg), ('',))[0] in ('rcx', 'rdx'): calc = True
+        return False
     def busy(s, I, k, i):
         """a copy whose place goes through rcx though the source isn't in rax: rax is in use, so the copy is made inside an expression"""
         J = I[max(0, k - 5):k]; T = [x.op_str for x in J if x.mnemonic == 'mov']
