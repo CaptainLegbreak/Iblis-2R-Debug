@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143E96410",
+ "target": "sub_0000000143E96410",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143E96410",
+  "0x0000000143EA0670",
+  "0x0000000143EA09A0",
+  "0x0000000143EA0D40",
+  "0x0000000143EA1100",
+  "0x0000000143EA1180",
+  "0x0000000143EA17E0",
+  "0x0000000143EA18A0"
+ ],
+ "imports": {},
+ "source_sha256": "208d923347ab92cf390764772fac10a15e49efed126b005ddfa342850a3ac145",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 08:40:11",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 09:44:11Z",
+   "released": "2026-12-26 13:14:18Z",
+   "reason": "`mov ecx, [rcx]` loaded before the index, 9 bytes; 9 byte(s) differ",
+   "compiles": 3,
+   "distance": 9,
+   "last_problem": "sub_0000000143E96410: 9 byte(s) differ, first at +0x2ae: ours 48 8b 94 24 b8 00 00 00 / original 8b 09 48 8b 94 24 b8 00",
+   "best": true
+  },
+  {
+   "chat": "2d-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-26 13:55:32Z",
+   "released": "2026-12-26 14:50:21Z",
+   "reason": "one pair of instructions: dwSize = a1C[nEnd] - a1C[nStart]. The original works out the right side's base (0xb0) and nStart * 4 (0xa8) into slots before the left side, and loads nEnd's slot (0xb8) after reading the right side; ours loads it before. The same form stands alone at 0x143E968AD, while a1C[i] in the loop is plain. Written as a1C[nStart] neither place matches (C++14 and 17, volatile, reference, pointer sums tried).",
+   "compiles": 19,
+   "distance": 9,
+   "last_problem": "sub_0000000143E96410: 9 byte(s) differ, first at +0x2ae: ours 48 8b 94 24 b8 00 00 00 / original 8b 09 48 8b 94 24 b8 00"
+  }
+ ]
+}

@@ -58,13 +58,11 @@ struct Object_143E96410_1
     char _unk0x19[0x3];
     int a1C[1];
 };
-struct Offset_143E96410
-{
-    int n00;                            // 0x00
-};
 struct Object_143E96410_2
 {
-    int n00;                            // 0x00
+    // The original loads this offset into a register on its own before it computes the other one's address. Tried first: the plain member,
+    // a pointer, a reference, casts, other index types and both language standards (192 ways); volatile is a stand-in for whatever the header does.
+    volatile int n00;                   // 0x00
 };
 struct Object_143E96410_3
 {
@@ -148,9 +146,9 @@ struct Object_143E96410_17
     void* _unk0x00[3];
 };
 
-struct D2TaskHandle
+struct Future_140356950
 {
-    ~D2TaskHandle();   // 0x0000000140356950
+    ~Future_140356950();   // 0x0000000140356950
     void* _unk0x00[1];
 };
 struct Object_141321170_1404270D0
@@ -208,8 +206,8 @@ int sub_0000000143E96410(void* pArg1, Object_143E96410* pArg2, void* pArg3, int 
     {
         return 0;
     }
-    int nLocal2 = 0;
-    unsigned int nLocal3 = 0;
+    int nLocal1 = 0;
+    unsigned int nLocal2 = 0;
     if ((pArg2->n0C == 6 && pArg2->n08 & 2) || pArg2->n0C == 3)
     {
 #line 714 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2CMP\\src\\SpriteCache.cpp"
@@ -217,53 +215,53 @@ int sub_0000000143E96410(void* pArg1, Object_143E96410* pArg2, void* pArg3, int 
         {
             return 0;
         }
-        int nLocal4 = ((Object_143E96410_1*)sub_0000000143EA02B0(pArg3))->n14;
-        unsigned int nLocal5 = pArg2->n58;
-        nLocal2 = sub_0000000143EABB50(nLocal5, nLocal4);
-        nLocal3 = nLocal2 + 1;
+        int nLocal3 = ((Object_143E96410_1*)sub_0000000143EA02B0(pArg3))->n14;
+        unsigned int nLocal4 = pArg2->n58;
+        nLocal1 = sub_0000000143EABB50(nLocal4, nLocal3);
+        nLocal2 = nLocal1 + 1;
     }
     else
     {
         if (pArg2->n0C == 2)
         {
-            nLocal2 = 0;
-            nLocal3 = 1;
+            nLocal1 = 0;
+            nLocal2 = 1;
         }
         else
         {
             if (pArg2->n0C == 4)
             {
-                nLocal2 = pArg2->n58;
-                nLocal3 = nLocal2 + 1;
+                nLocal1 = pArg2->n58;
+                nLocal2 = nLocal1 + 1;
             }
             else
             {
                 if (pArg2->n0C == 1 && *(int*)&pArg5 == 1)
                 {
-                    int nLocal6 = ((Object_143E96410_1*)sub_0000000143EA02B0(pArg3))->n14;
-                    unsigned int nLocal7 = pArg2->n58;
-                    nLocal2 = sub_0000000143EABB50(nLocal7, nLocal6);
+                    int nLocal5 = ((Object_143E96410_1*)sub_0000000143EA02B0(pArg3))->n14;
+                    unsigned int nLocal6 = pArg2->n58;
+                    nLocal1 = sub_0000000143EABB50(nLocal6, nLocal5);
                 }
                 else
                 {
-                    nLocal2 = nArg4 * *(int*)&pArg5;
+                    nLocal1 = nArg4 * *(int*)&pArg5;
                 }
-                nLocal3 = nLocal2 + *(int*)&pArg5;
+                nLocal2 = nLocal1 + *(int*)&pArg5;
             }
         }
     }
-    int* pLocal7 = ((Object_143E96410_1*)sub_0000000143EA02B0(pArg3))->a1C;
-    unsigned long long nLocal8 = (unsigned long long)(unsigned int)nLocal2 << 2;
-    unsigned long long nLocal9 = (unsigned long long)nLocal3;
-    int nLocal10 = ((Object_143E96410_1*)sub_0000000143EA02B0(pArg3))->a1C[nLocal9] - ((Offset_143E96410*)((char*)pLocal7 + nLocal8))->n00;
+    char* pOffsets = (char*)((Object_143E96410_1*)sub_0000000143EA02B0(pArg3))->a1C;
+    unsigned long long nLocal7 = (unsigned long long)(unsigned int)nLocal1 << 2;
+    unsigned long long nLocal8 = nLocal2;
+    int nLocal9 = ((Object_143E96410_1*)sub_0000000143EA02B0(pArg3))->a1C[nLocal8] - ((Object_143E96410_2*)(pOffsets + nLocal7))->n00;
 #line 749 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2CMP\\src\\SpriteCache.cpp"
-    if (!BC_VERIFY_VALUE(nLocal10, "dwSize"))
+    if (!BC_VERIFY_VALUE(nLocal9, "dwSize"))
     {
-        Object_143E96410_3 tLocal11;
-        D2CMPSpriteBuildName((Object_143E94DD0*)pArg2, &tLocal11);
-        Object_143E96410_4 tLocal12;
-        D2CMPSpriteBuildPath((Object_143E95360*)pArg2, &tLocal12, (void*)(unsigned long long)(unsigned int)sub_0000000140547660(&tLocal12), &tLocal11);
-        LogWrite("sValidateSynchLoadDirectionBlock", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2CMP\\src\\SpriteCache.cpp", 758, "There are differences between the CEL Data and the Cel File: %s", &tLocal12);
+        Object_143E96410_3 tLocal10;
+        D2CMPSpriteBuildName((Object_143E94DD0*)pArg2, &tLocal10);
+        Object_143E96410_4 tLocal11;
+        D2CMPSpriteBuildPath((Object_143E95360*)pArg2, &tLocal11, (void*)(unsigned long long)(unsigned int)sub_0000000140547660(&tLocal11), &tLocal10);
+        LogWrite("sValidateSynchLoadDirectionBlock", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2CMP\\src\\SpriteCache.cpp", 758, "There are differences between the CEL Data and the Cel File: %s", &tLocal11);
         return 0;
     }
 #line 762 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2CMP\\src\\SpriteCache.cpp"
@@ -271,82 +269,82 @@ int sub_0000000143E96410(void* pArg1, Object_143E96410* pArg2, void* pArg3, int 
     {
         return 0;
     }
-    Object_143E96410_6 tLocal13;
-    D2CMPSpriteBuildName((Object_143E94DD0*)pArg2, &tLocal13);
-    sub_000000014037EC90(&((Object_143E96410_5*)sub_0000000143EA02D0(pArg1))->nC8, &tLocal13);
+    Object_143E96410_6 tLocal12;
+    D2CMPSpriteBuildName((Object_143E94DD0*)pArg2, &tLocal12);
+    sub_000000014037EC90(&((Object_143E96410_5*)sub_0000000143EA02D0(pArg1))->nC8, &tLocal12);
     ((Object_143E96410_5*)sub_0000000143EA02D0(pArg1))->n21 = *(unsigned char*)&pArg5;
-    unsigned char nLocal14 = (unsigned char)(nArg4 * *(int*)&pArg5);
-    ((Object_143E96410_5*)sub_0000000143EA02D0(pArg1))->n22 = nLocal14;
-    unsigned char nLocal15 = ((Object_143E96410_1*)sub_0000000143EA02B0(pArg3))->n18;
-    ((Object_143E96410_5*)sub_0000000143EA02D0(pArg1))->n24 = nLocal15;
-    unsigned char nLocal16 = (unsigned char)(((Object_143E96410_1*)sub_0000000143EA02B0(pArg3))->n14 + 1);
-    ((Object_143E96410_5*)sub_0000000143EA02D0(pArg1))->n23 = nLocal16;
-    auto xTmp65 = (char*)((Object_143E96410_1*)sub_0000000143EA02B0(pArg3))->a1C;
-    unsigned long long nLocal17 = (unsigned long long)(unsigned int)nLocal2 << 2;
-    int nLocal18 = ((Object_143E96410_7*)(xTmp65 + nLocal17))->n00;
-    unsigned int nLocal19 = nLocal2;
-    for (; nLocal19 <= nLocal3; ++nLocal19)
+    unsigned char nLocal13 = (unsigned char)(nArg4 * *(int*)&pArg5);
+    ((Object_143E96410_5*)sub_0000000143EA02D0(pArg1))->n22 = nLocal13;
+    unsigned char nLocal14 = ((Object_143E96410_1*)sub_0000000143EA02B0(pArg3))->n18;
+    ((Object_143E96410_5*)sub_0000000143EA02D0(pArg1))->n24 = nLocal14;
+    unsigned char nLocal15 = (unsigned char)(((Object_143E96410_1*)sub_0000000143EA02B0(pArg3))->n14 + 1);
+    ((Object_143E96410_5*)sub_0000000143EA02D0(pArg1))->n23 = nLocal15;
+    auto pOffsets2 = (char*)((Object_143E96410_1*)sub_0000000143EA02B0(pArg3))->a1C;
+    unsigned long long nLocal16 = (unsigned long long)(unsigned int)nLocal1 << 2;
+    int nLocal17 = ((Object_143E96410_7*)(pOffsets2 + nLocal16))->n00;
+    unsigned int nLocal18 = nLocal1;
+    for (; nLocal18 <= nLocal2; ++nLocal18)
     {
-        nLocal19 < 33 || (_wassert(L"i < MAX_DIROFFSETS", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2CMP\\src\\SpriteCache.cpp", 781), 0);
-        int nLocal20 = ((Object_143E96410_1*)sub_0000000143EA02B0(pArg3))->a1C[nLocal19] - nLocal18;
-        ((Object_143E96410_5*)sub_0000000143EA02D0(pArg1))->a28[nLocal19] = nLocal20;
-        ((Object_143E96410_5*)sub_0000000143EA02D0(pArg1))->a28[nLocal19] >= 0 || (_wassert(L"ptGfxNode->tGfxBlock.nOffsets[i] >= 0", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2CMP\\src\\SpriteCache.cpp", 783), 0);
+        nLocal18 < 33 || (_wassert(L"i < MAX_DIROFFSETS", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2CMP\\src\\SpriteCache.cpp", 781), 0);
+        int nLocal19 = ((Object_143E96410_1*)sub_0000000143EA02B0(pArg3))->a1C[nLocal18] - nLocal17;
+        ((Object_143E96410_5*)sub_0000000143EA02D0(pArg1))->a28[nLocal18] = nLocal19;
+        ((Object_143E96410_5*)sub_0000000143EA02D0(pArg1))->a28[nLocal18] >= 0 || (_wassert(L"ptGfxNode->tGfxBlock.nOffsets[i] >= 0", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2CMP\\src\\SpriteCache.cpp", 783), 0);
     }
-    Object_143E96410_8 tLocal22 = {};
-    unsigned char nLocal21 = tLocal22.n00;
-    void* pLocal23 = sub_0000000143E9C530(sub_0000000141A00380());
-    Object_143E96410_9 tLocal24;
-    sub_0000000143E9B2F0(&tLocal24, pLocal23, nLocal21);
-    void* pLocal25 = sub_0000000143EA5700(pArg3);
-    ((Object_143E96410_10*)sub_0000000143EA0290(&tLocal24))->p08 = pLocal25;
-    void* pLocal26 = &((Object_143E96410_5*)sub_0000000143EA02D0(pArg1))->n20;
-    ((Object_143E96410_10*)sub_0000000143EA0290(&tLocal24))->p10 = pLocal26;
-    sub_0000000143E9F8D0(&((Object_143E96410_5*)sub_0000000143EA02D0(pArg1))->nB0, &tLocal24);
+    Object_143E96410_8 tLocal21 = {};
+    unsigned char nLocal20 = tLocal21.n00;
+    void* pLocal22 = sub_0000000143E9C530(sub_0000000141A00380());
+    Object_143E96410_9 tLocal23;
+    sub_0000000143E9B2F0(&tLocal23, pLocal22, nLocal20);
+    void* pLocal24 = sub_0000000143EA5700(pArg3);
+    ((Object_143E96410_10*)sub_0000000143EA0290(&tLocal23))->p08 = pLocal24;
+    void* pLocal25 = &((Object_143E96410_5*)sub_0000000143EA02D0(pArg1))->n20;
+    ((Object_143E96410_10*)sub_0000000143EA0290(&tLocal23))->p10 = pLocal25;
+    sub_0000000143E9F8D0(&((Object_143E96410_5*)sub_0000000143EA02D0(pArg1))->nB0, &tLocal23);
 #line 791 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2CMP\\src\\SpriteCache.cpp"
     D2_ASSERT_TEXT(sub_0000000143EA01D0(&((Object_143E96410_5*)sub_0000000143EA02D0(pArg1))->nB0), "ptGfxNode->tGfxBlock.data");
-    Object_143E96410_11 tLocal27;
-    sub_0000000143E9D270((Object_143E9D270*)(&tLocal27), pArg1, &tLocal24, pArg3, &nLocal10, &nArg4, (int*)(&pArg5), &nLocal2);
-    unsigned char nLocal29;
-    Object_143E96410_12 tLocal28;
-    sub_0000000140354F20(&tLocal28, pArg6, Allocator_143E5C680(&nLocal29));
-    Object_143E96410_13 tLocal30;
-    sub_000000014142FFB0(&tLocal30);
-    if (sub_0000000143EA72B0((Object_143EA72B0*)g_000000014B7FF2B0, &tLocal28, &tLocal30))
+    Object_143E96410_11 tLocal26;
+    sub_0000000143E9D270((Object_143E9D270*)(&tLocal26), pArg1, &tLocal23, pArg3, &nLocal9, &nArg4, (int*)(&pArg5), &nLocal1);
+    unsigned char nLocal28;
+    Object_143E96410_12 tLocal27;
+    sub_0000000140354F20(&tLocal27, pArg6, Allocator_143E5C680(&nLocal28));
+    Object_143E96410_13 tLocal29;
+    sub_000000014142FFB0(&tLocal29);
+    if (sub_0000000143EA72B0((Object_143EA72B0*)g_000000014B7FF2B0, &tLocal27, &tLocal29))
     {
         if (nArg7)
         {
-            void* pLocal31 = sub_0000000141974FF0();
-            Object_143E96410_14 tLocal33;
-            void* pLocal32 = sub_0000000143E9D9C0((Object_143E9D9C0*)(&tLocal33), &tLocal27, &tLocal30);
-            void* pLocal34;
-            sub_0000000143E9C000((Object_143E9C000*)pLocal31, &pLocal34, pLocal32, 0, 1);
-            ((D2TaskHandle*)(&pLocal34))->D2TaskHandle::~D2TaskHandle();
-            sub_0000000143E9EF90(&tLocal33);
+            void* pLocal30 = sub_0000000141974FF0();
+            Object_143E96410_14 tLocal32;
+            void* pLocal31 = sub_0000000143E9D9C0((Object_143E9D9C0*)(&tLocal32), &tLocal26, &tLocal29);
+            void* pLocal33;
+            sub_0000000143E9C000((Object_143E9C000*)pLocal30, &pLocal33, pLocal31, 0, 1);
+            ((Future_140356950*)(&pLocal33))->Future_140356950::~Future_140356950();
+            sub_0000000143E9EF90(&tLocal32);
         }
         else
         {
-            sub_0000000143EA0570((Object_143EA0570*)(&tLocal27), &tLocal30);
+            sub_0000000143EA0570((Object_143EA0570*)(&tLocal26), &tLocal29);
         }
     }
     else
     {
-        Object_143E96410_15 tLocal35;
-        sub_0000000140B45650(&tLocal35, &tLocal28);
-        tLocal35.nB8 = sub_0000000140FFCA80() ? (unsigned char)100 : (unsigned char)0;
-        Object_143E96410_16 tLocal36;
-        sub_0000000143E9B6A0(&tLocal35.nC0, sub_0000000143E9D500(&tLocal36, &tLocal28, &tLocal27));
-        sub_0000000143E9EF10(&tLocal36);
-        int nLocal37 = nArg7 != 0;
-        void* pLocal38 = sub_00000001419855E0();
-        Object_143E96410_17 tLocal39;
-        sub_0000000141985900((Streamer*)pLocal38, &tLocal39, &tLocal35, nLocal37);
-        ReleaseBuffer(*(Buffer*)(&tLocal39));
-        ((Object_141321170_1404270D0*)(&tLocal35))->Object_141321170_1404270D0::~Object_141321170_1404270D0();
+        Object_143E96410_15 tLocal34;
+        sub_0000000140B45650(&tLocal34, &tLocal27);
+        tLocal34.nB8 = sub_0000000140FFCA80() ? (unsigned char)100 : (unsigned char)0;
+        Object_143E96410_16 tLocal35;
+        sub_0000000143E9B6A0(&tLocal34.nC0, sub_0000000143E9D500(&tLocal35, &tLocal27, &tLocal26));
+        sub_0000000143E9EF10(&tLocal35);
+        int nLocal36 = nArg7 != 0;
+        void* pLocal37 = sub_00000001419855E0();
+        Object_143E96410_17 tLocal38;
+        sub_0000000141985900((Streamer*)pLocal37, &tLocal38, &tLocal34, nLocal36);
+        ReleaseBuffer(*(Buffer*)(&tLocal38));
+        ((Object_141321170_1404270D0*)(&tLocal34))->Object_141321170_1404270D0::~Object_141321170_1404270D0();
     }
-    int nLocal1 = nLocal10;
-    sub_0000000141430240(&tLocal30);
-    FreeBuffer(*(Buffer*)(&tLocal28));
-    sub_0000000143E9EEC0(&tLocal27);
-    sub_0000000143E9F610(&tLocal24);
-    return nLocal1;
+    int nLocal39 = nLocal9;
+    sub_0000000141430240(&tLocal29);
+    FreeBuffer(*(Buffer*)(&tLocal27));
+    sub_0000000143E9EEC0(&tLocal26);
+    sub_0000000143E9F610(&tLocal23);
+    return nLocal39;
 }
