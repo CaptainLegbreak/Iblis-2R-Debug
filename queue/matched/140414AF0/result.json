@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140414AF0",
+ "target": "AUTOMAP_LoadAutomapLayer",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140414AF0",
+  "0x000000014041D040",
+  "0x000000014041D140",
+  "0x000000014041D390",
+  "0x000000014041D3D0",
+  "0x000000014041DB50",
+  "0x000000014041DB90",
+  "0x000000014041DC30",
+  "0x000000014041DC70"
+ ],
+ "imports": {},
+ "source_sha256": "a5293d41b24779ff04a2573959a885b977b1c4900958575d012f5929f658ec9b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 03:27:11",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 03:47:43"
+}

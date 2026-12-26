@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144E6C280",
+ "target": "sub_0000000144E6C280",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144E6C280"
+ ],
+ "imports": {},
+ "source_sha256": "8f15cdb4b5f549cf854fa49db3408ed4b6cb40fcd29c882547164fb42a948c73",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:39:32",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "google::protobuf::io::CodedInputStream::ReadTagWithCutoff+0x1ef: google::protobuf::io::CodedInputStream::ReadTagFallback has no address marker; the original uses 0x1456de3b0. Declare it with a trailing \"// 0x00000001456de3b0\"",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x141148D70: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: google::protobuf::io::CodedInputStream::ReadTagWithCutoff+0x1ef: google::protobuf::io::CodedInputStream::ReadTagFallback has no address marker; the original uses 0x1456de3b0. Declare it with a trailin"
+  },
+  {
+   "chat": "2d-9zy1",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-25 02:00:21",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 03:47:44"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001448C4020",
+ "target": "CChannelHandler::JoinChannel",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001448C4020"
+ ],
+ "imports": {},
+ "source_sha256": "8bfc2e3d2773e6d305ccc3910f24f4e7c77b700b23db85ad7911062b3c4135c1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:33:52",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 03:47:44"
+}

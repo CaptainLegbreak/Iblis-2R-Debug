@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014525F970",
+ "target": "NetworkEventsV1::OnNetworkTCPConnectionPacket",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014525F970"
+ ],
+ "imports": {},
+ "source_sha256": "b2a4c0cca73606a38ef6c16e6220a59482cbcc582379717e707b8f752911c831",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:37:07",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 03:47:44"
+}

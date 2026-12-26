@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000145199780",
+ "target": "sub_0000000145199780",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145199780"
+ ],
+ "imports": {},
+ "source_sha256": "5cd139d4151f8fac8154883d3b1774f54ea245820a71a44435e6dbc401af9437",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:36:51",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-26 01:25:12Z",
+   "released": "2026-12-26 02:39:53Z",
+   "reason": "6 tries; 171 vs 168 bytes. First real diff at +0x71: original '48 8b 4c 24 50' (mov rcx,[rsp+0x50], direct rcx chain for sub_14511DD50 arg) vs ours '48 8b 44 24 50' (rax temp + mov rcx,rax); also original ends 'mov rcx,[rsp+0x30]; cmp rcx,[rax]; jae' vs ours 'mov rax,[rax]; cmp [rsp+0x30],rax'. Tried Result* member, void*+cast deref, reference return, reversed > comparison; all kept rax staging. Candidate in work/145199780/best.cpp.",
+   "compiles": 6,
+   "distance": 1003,
+   "last_problem": "sub_0000000145199780: ours is 171 bytes, the original is 168",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 03:47:44"
+}

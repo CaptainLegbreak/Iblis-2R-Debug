@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143172120",
+ "target": "PopcornMaterialCacheEntry::LoadTexture",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143172120"
+ ],
+ "imports": {},
+ "source_sha256": "286f9cc48dc9b4d6172b2535ff211549363499f3a03414c949a27104b1e052fc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:36:51",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 03:47:44"
+}
