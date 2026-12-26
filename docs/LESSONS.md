@@ -526,4 +526,12 @@ second: plain structs and arrays, and anything that holds an array or an `__m128
 
 **Markers the tools cannot tell apart**: free operators go into a namespace each. For constructors with a pointer to a basic type, an array or an initializer_list, mark
 that overload last; two of them need two classes and a template function that takes either (0x143E22B00, 0x140F05E70).
-
+- **A number stored straight from a call and widened after the next call** (`mov [x], eax`; other call; `mov ecx, [x]; mov r8d, ecx`) is no local: the call stands in the argument list, in C++14 (0x1434DD880).
+- **`*p++` in a condition:** the pointer is raised before the value is stored only in C++17 (0x1437DE470).
+- **`a != b` with `b` worked out first** is a member operator in C++14, or a free operator. `x + g` with `g` loaded before `x` is made is a free `operator+` (0x14580ACD0).
+- **`nop` after the last call before a destructor** is `// iblis: eh:sc`. The brief names the handler (0x1434DD880).
+- **A string turned into a view in an argument** (`call; lea rdx, [view]; ... call`): `f((MakeString().Make(&tView), tView))`, since a conversion to a class has no name the tools can read (0x143FFED60, 0x1415FDF70).
+- **A small struct returned in a register** goes through a slot of its own before it is stored: `struct Id { unsigned short n00; }`, not `unsigned short` (0x14149D690).
+- **A guarded class without a pointer** (`long long a[5]`) stands behind the ones with `void*` members, and only the first kind brings the cookie. Swap the member's type when only the order of two objects, or only the cookie, differs (0x143D500C0, 0x143111790).
+- **`mov rax, [ref]; mov rdx, rax`** for a constructor's argument in braces is a member handed on as its base (0x143D500C0).
+- **`mov eax, [g]; mov eax, eax`** before `_alloca` is a volatile constant: the plain one folds the two (0x1437D8C40).
