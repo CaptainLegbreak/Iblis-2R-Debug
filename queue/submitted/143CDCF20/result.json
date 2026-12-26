@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143CDCF20",
+ "target": "sub_0000000143CDCF20",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143CDCF20"
+ ],
+ "imports": {},
+ "source_sha256": "f2241ae7ef67e1ae7e121f50e4b2175015b114431185c5c564586b6344739b8a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 03:09:37",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-26 06:52:16Z",
+   "released": "2026-12-26 08:54:07Z",
+   "reason": "best v49 170/173; first diff at +0x9a: original c8 (or rcx,rax then 48 8b c1 mov rax,rcx) vs ours c1 (or rax,rcx); final OR of call result and shifted accumulator; tried both operand orders, named local/temp, struct/bitfield/union/compound |=, casts, C/C++17 and bitfield hint shape",
+   "compiles": 73,
+   "distance": 1003,
+   "last_problem": "sub_0000000143CDCF20: ours is 169 bytes, the original is 173",
+   "best": true
+  }
+ ]
+}
