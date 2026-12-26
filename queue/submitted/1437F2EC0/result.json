@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437F2EC0",
+ "target": "deflateBound",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437F2EC0"
+ ],
+ "imports": {},
+ "source_sha256": "cf4b24549be30b978568eb374e762d44869cf20d4b896fd9e40226be088a7c9d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 17:12:04",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
