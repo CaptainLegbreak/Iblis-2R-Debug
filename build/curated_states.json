@@ -1,0 +1,1705 @@
+{
+ "note": "States set by hand, each with its reason, for what tools/survey.py's detection misses. They win over the detected state, and the reason becomes the function's note in names.csv. Only protected, middleware and missing may be set. The owner's ruling, 2026-12-25 17:38 Pacific (docs/notes/claude.md).",
+ "functions": {
+  "0x0000000143B705B0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B70670": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B706C0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B707E0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B708E0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B70A00": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B70B60": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B70BD0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B70CE0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B70D70": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B70E60": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B712A0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B71AD0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B71BE0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B71CE0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B71DE0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B71EA0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B71F60": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B72010": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B721B0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B72250": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B72420": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B72460": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B72500": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B72560": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B725E0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B72950": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B73970": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B74CC0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B74E10": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B74EC0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B74FE0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B75240": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B75290": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B752E0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B75330": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B75520": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B75920": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B75C60": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B75D80": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B75EE0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B76030": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B76180": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B76400": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B76590": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B767A0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B76CD0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B76E30": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B76EF0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B77090": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B773B0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B77860": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B77C80": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B78060": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B78180": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B782B0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B783F0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B78540": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B78570": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B785A0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B78630": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B78850": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B78910": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B79870": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B799D0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B79A60": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B79B10": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B79B90": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B79BF0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B79C70": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B79CF0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B79D40": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B79EE0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B79F50": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B79FB0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7A070": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7A0D0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7A140": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7A1B0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7A6F0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7A7A0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7B110": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7B210": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7B560": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7B650": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7B690": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7B7E0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7B850": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7B8B0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7B9B0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7BA40": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7BAC0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7BC40": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7C840": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7C880": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7C900": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7CA20": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7CB40": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7CB80": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7CCD0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7CDE0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7D1E0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7D4F0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7D590": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7D890": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7DB40": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7DBA0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7DCD0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7DDD0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7DE40": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7DEA0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7E920": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B7F950": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B80B40": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B80CB0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B81060": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B81080": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B810A0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B810C0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B810E0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B81130": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B81170": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B811B0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B812B0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B81330": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B813B0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B81430": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B81480": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B81530": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B81590": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B81610": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B81690": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B817E0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B81870": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B81980": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B819F0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B81A50": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B81D90": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B81EF0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B81FC0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B82050": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B820E0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B82170": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B823A0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B824B0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B82520": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B826B0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B82700": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B82770": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B82B40": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B82CD0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B82D90": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B82E40": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B83210": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B83790": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B837E0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B83F80": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B84700": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B847D0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B84970": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B84B50": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B84CF0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B84D70": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B84E20": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B84EB0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B84FB0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B85020": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B850C0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B87280": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B872E0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B87340": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B873C0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B87430": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B87480": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B87500": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B87570": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B875F0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B87640": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B876B0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B87710": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B877E0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B87850": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B878C0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B87930": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B879A0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B879F0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B87B20": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B87C50": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B87CA0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B87CF0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B87D40": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B87D90": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B87E90": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B88300": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B889D0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B88AB0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B88B30": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B88BB0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B88D70": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B88E20": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B88E30": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B88E40": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B88E50": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B88EC0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B88F30": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B88FA0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89010": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89080": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89100": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89170": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B891E0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89230": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89240": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89290": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B892A0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B892F0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89300": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89350": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B893A0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B893B0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B893C0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B893D0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B893E0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B893F0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89400": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89410": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B894A0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B894B0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B894C0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89550": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B895C0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89610": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89680": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B896D0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89720": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89780": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B897F0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89860": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B898D0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89930": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89940": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89950": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89A00": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89A80": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89AD0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89B10": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89B60": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89BA0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89BF0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89C30": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89C90": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89CF0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89D60": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89DA0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89DE0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89E40": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89E80": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89EC0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B89FF0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8A060": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8A120": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8A2B0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8A390": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8A530": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8A650": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8A6E0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8A730": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8A7A0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8A8B0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8A9C0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8AAC0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8ABE0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8AD20": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8AE40": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8AE60": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8AEC0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8AF40": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8AF50": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8B030": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8B8B0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8B970": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BA30": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BA80": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BAD0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BB10": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BB50": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BBA0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BBF0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BC00": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BC10": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BC20": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BC30": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BC40": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BC50": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BC60": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BC70": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BC80": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BC90": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BCA0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BCB0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BCF0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BD30": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BD80": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BDD0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BE10": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BE50": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BEA0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BF00": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BF20": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BF70": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BFB0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BFC0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8BFE0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8C110": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8C150": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8C190": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8C1D0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8C210": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8C250": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8C290": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8C2E0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8C330": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8C470": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8C490": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8C4B0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8C5E0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8C650": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8C740": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8C810": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8C940": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8C9E0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8CA10": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8CA60": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8CAB0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8CB00": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8CB60": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8CC70": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8CD10": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8CE00": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8CE60": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8CF20": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8CF80": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8CFE0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8D040": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8D090": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8D0E0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8D130": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8D1C0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8D530": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8D7F0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8DAC0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8DB70": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8DBB0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8DBF0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8DC40": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8DC60": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8DC80": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8DD40": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8DDA0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8DDF0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8DE40": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8DE90": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8DED0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8DF20": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8DF60": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8E000": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8E130": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8E180": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8E250": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8E2B0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8E310": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8E370": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8E3C0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8E400": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8E440": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8EA70": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8F1D0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8F210": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8F4E0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8F5D0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8F630": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8FB90": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8FC00": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8FC80": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8FCF0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8FD70": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8FDD0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B8FE30": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B90060": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B90120": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B901F0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B90260": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B90450": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B90560": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B905A0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B905E0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B90620": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B90660": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B906A0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B906E0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B90720": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B90760": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B90860": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B909B0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B90AD0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B90BC0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B91280": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B912B0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B91340": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B91390": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B91650": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B91690": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B91A20": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B91A70": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B91AC0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B91C50": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B91CE0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B91D40": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B91E90": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B91F10": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B92070": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B920C0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B92280": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B92420": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  },
+  "0x0000000143B928F0": {
+   "state": "middleware",
+   "reason": "Sony's libScePad, the PC library for DualShock 4 and DualSense controllers, linked in as a prebuilt library: SCE_PAD_ERROR_* codes (0x80920001 to 0x809200FF), Sony's USB vendor and product numbers, built with /RTC1"
+  }
+ }
+}

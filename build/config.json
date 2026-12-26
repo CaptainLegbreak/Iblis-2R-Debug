@@ -19,14 +19,14 @@
   "every_function": 507586,
   "total_functions": 98068,
   "code_bytes": 40899473,
-  "functions_with_source_file": 43953,
-  "source_files": 944,
+  "functions_with_source_file": 46368,
+  "source_files": 1020,
   "states": {
-   "middleware": 24000,
-   "named": 892,
-   "named_unfiled": 550,
-   "stub": 30421,
-   "unattributed": 42205
+   "middleware": 24336,
+   "named": 4200,
+   "named_unfiled": 1033,
+   "stub": 29417,
+   "unattributed": 39082
   }
  },
  "toolchain": {

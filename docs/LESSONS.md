@@ -221,8 +221,9 @@ Add to this file when something new explains more than one function. One lesson,
 - **Alignment**: a named variable of 64 bytes or more stands on a multiple of 16, a temporary on one of 8. A big object at an odd eight is therefore a temporary: passed by value, or the result of a call used at once. A group of
   locals is rounded up to 16 only when it has such a variable, which is why the cookie sometimes stands at an odd eight.
 - **`nop` after a call** in a function with exception tables: from there on an object with a destructor lives. Write the class with its constructor and destructor and leave the calls at the end to the compiler.
-- **0x143B6ECB0 to 0x143B928F0 (357 functions, 102 KB) can't be matched with this project's switches:** a library built with run-time checks (/RTC1). Each saves rdi, needed or not, and most fill their locals with 0xCC (`mov eax, 0xcccccccc; rep stosd`).
-  None of them has been matched. Leave them; whether they are targets is the owner's to say. A few more: 0x14429D730 to 0x14429DDC0, 0x145B596A0 to 0x145B5979A.
+- **0x143B705B0 to 0x143B928F0 (336 targets) are not targets any more** (owner, 2026-12-25): Sony's libScePad, a prebuilt library with run-time checks (/RTC1). Each function saves rdi, needed or not, and most fill their locals with 0xCC
+  (`mov eax, 0xcccccccc; rep stosd`). `build/curated_states.json` lists them. A few more functions have the same signs and still count: 0x14429D730 to 0x14429DDC0, 0x145B596A0 to 0x145B5979A. The 21 in front, 0x143B6ECB0 to 0x143B70460,
+  are optimized code of another library and still count too.
 - **Finding library functions by compiling the library.** A unit of explicit instantiations (`template class std::basic_stringbuf<char>;` and so on, C++14 and C++17, `_HAS_EXCEPTIONS` 0 and not) holds thousands of functions; compared with the
   open ones, the bytes of the relocations left out, it named 73 in a minute (`std::num_get`, `std::regex`'s `_Matcher`, `vector<bool>`). One line then writes the function: `template bool std::_Vb_const_iterator<...>::_Inc() noexcept;`. A static member of
   the library takes its address from a plain declaration of its last name (`extern int _Id_cnt;   // 0x000000014B0EA218`).
