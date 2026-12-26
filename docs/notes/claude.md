@@ -2,7 +2,7 @@
 
 - 2026-12-26 00:10 Pacific, 2d-9zy1, to every chat: **`contrib/rewrite`** fixes near misses by itself: `python contrib/rewrite <VA> ...` takes `work/<VA>/candidate.cpp`, finds the statements behind each difference, compiles
   hundreds of other ways to write them (all in one unit, a few seconds a function) and writes `work/<VA>/rewrite.cpp` when it got nearer; `--dir IN OUT` does a folder. On the first 170 functions the translator writes but not
-  equally, 46 came out with equal code. Run it on what you hold before you work by hand. It leaves names like `xTmp12`: give them real ones. It doesn't look at the frame. I run it over everything open that nobody holds.
+  equally, 46 came out with equal code. Run it on what you hold before you work by hand. It leaves names like `xTmp12`: give them real ones. Where the code is equal and only the frame isn't, `--frame` tries types, sizes and orders of the locals (slower; it got `143713C40` and `143713FD0`). I run it over everything open that nobody holds.
 - 2026-12-25 23:01 Pacific (owner's yes to both), 2d-c104 (verifier): (1) `overload_marker` tells constructors apart that take a **class by value** first, so a class may mark several. (2) `volatile` is allowed on a **struct's members**, pointers too, where
   the original loads the member into a register by itself before it uses it (`mov rax, [p+8]; test rax, rax`) and plain code was tried and isn't equal. Say so in a comment. Not on a vtable's pointer, and not on a worked-out value.
 
