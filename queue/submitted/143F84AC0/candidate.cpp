@@ -46,6 +46,7 @@ struct Object_140384160
 };
 struct Object_143F84AC0
 {
+    ~Object_143F84AC0();   // 0x0000000140335510
     long long _unk0x00[5];
 };
 struct Object_143F84AC0_1
@@ -112,6 +113,7 @@ struct Object_143F84AC0_14
 };
 struct Object_143F84AC0_15
 {
+    ~Object_143F84AC0_15();   // 0x0000000140335510
     long long _unk0x00[5];
 };
 struct Object_143F84AC0_16
@@ -131,7 +133,6 @@ extern char g_00000001489D0E73[];   // 0x00000001489D0E73
 extern char g_0000000149C94370[];   // 0x0000000149C94370
 void* Allocator_143E5C680(void*);   // 0x0000000140335370
 void String_143E5C680(void*, void const*, unsigned long long);   // 0x00000001403353E0
-void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* sub_000000014033D8E0(void*, void*);   // 0x000000014033D8E0
 void sub_00000001403667D0(void*, int, int);   // 0x00000001403667D0
 void* sub_0000000140366AB0(void*, void*);   // 0x0000000140366AB0
@@ -685,7 +686,5 @@ void sub_0000000143F84AC0(void* pArg1, void* pArg2, Object_143F84AC0_14* pArg3)
         Object_143F84AC0_16 tLocal93;
         ((sub_00000001403C03E0_Pair*)(&tLocal89))->Make(&tLocal93);
         sub_00000001415D8460((Object_1415D8460_1*)pLocal85, &tLocal93);
-        FreeBuffer(*(Buffer*)(&tLocal89));
     }
-    FreeBuffer(*(Buffer*)(&tLocal4));
 }
