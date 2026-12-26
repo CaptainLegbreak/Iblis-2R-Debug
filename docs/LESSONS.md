@@ -259,7 +259,10 @@ About 1 MB came out equal in one afternoon this way, `vpx_fdct32x32_sse2` (105 K
 
 - **What is in the program, to the commit:**
   libvpx of 26 to 29 August 2016 (commit 3a3169be5), `rtcd` headers made with `--arch=x86`, `--target=x86_64-win64-vs14`; ICU 58.1 (C++17); Dear ImGui 1.77 (C++17);
-  PCRE 8.41 with JIT, UTF and UCP; zlib 1.2.11; libcurl 7.75.0; OpenEXR 2.x (`ImfDwaCompressorSimd.h`). By their paths and texts also Botan 2.10.0, protobuf 2.6.0, RapidJSON 1.1.0, jsoncpp and FreeType.
+  PCRE 8.41 with JIT, UTF and UCP; zlib 1.2.11; http-parser 2.7.0 (strict, C); FreeType 2.9.1 without `FT_CONFIG_OPTION_INCREMENTAL`; Botan 2.10.0; OpenEXR 2.x (`ImfDwaCompressorSimd.h`);
+  libcurl 7.75.0 with schannel and SSPI and without FTP, TFTP, TELNET, SMTP, RTSP, DICT, GOPHER, LDAP, POP3 and IMAP. By their paths also protobuf 2.6.0, RapidJSON 1.1.0 and jsoncpp.
+- **What the compiler says about itself decides the library's code.** A library preprocessed elsewhere needs `__cplusplus` 199711 (cl's default, so ICU's `U_FINAL` is empty and its calls stay virtual) and `_INTEGRAL_MAX_BITS` 64
+  (without it curl's `curl_off_t` is 32 bits). Each was worth hundreds of functions.
 - **Finding the version:** the line numbers in the asserts of matched functions, compared with each tag of the library, give the release; then count for each commit how many functions compile to the
   program's bytes. One commit off can cost half of them.
 - **The unit** is the function with only what it refers to, cut from the preprocessed file, the compiler's own headers left as includes. `#line` before a function with asserts. An assert over several
