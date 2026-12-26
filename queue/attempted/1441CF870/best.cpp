@@ -1,9 +1,14 @@
-// iblis: eh:sc
+// iblis: lang:c
 
 struct Object_1441CECB0;
 struct Object_1441CECB0_1;
 struct Object_1441CF550;
 struct Object_1441D0510;
+
+typedef struct Object_1441CECB0 Object_1441CECB0;
+typedef struct Object_1441CECB0_1 Object_1441CECB0_1;
+typedef struct Object_1441CF550 Object_1441CF550;
+typedef struct Object_1441D0510 Object_1441D0510;
 
 struct Object_1441CECB0
 {
@@ -125,7 +130,9 @@ int sub_00000001441CF870(Object_1441CF550* pArg1, int* pArg2, unsigned int nArg3
         continue;
 
     L_BB9:
-        if (false)
+        do
+        {
+        if (0)
         {
         L_RESET1:
             pArg1->n18 = 0;
@@ -136,7 +143,7 @@ int sub_00000001441CF870(Object_1441CF550* pArg1, int* pArg2, unsigned int nArg3
         nPrefix += nValue;
         nBitsLeft = 0;
         nValue = nBitsLeft;
-        if (false)
+        if (0)
         {
         L_RESET2:
             pArg1->n18 = 0;
@@ -153,11 +160,7 @@ int sub_00000001441CF870(Object_1441CF550* pArg1, int* pArg2, unsigned int nArg3
         nWordCount = pArg1->n0C;
         nBitsLeft = 32 - pArg1->n18;
         nBits = pArg1->p00[nWordIndex] << pArg1->n18;
-        if (nWordIndex >= nWordCount)
-        {
-            if (pCur < pEnd)
-                goto L_BB9;
-        }
+        } while (nWordIndex >= nWordCount && pCur < pEnd);
     }
 
 L_D46:
