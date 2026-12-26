@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437A4F50",
+ "target": "sub_00000001437A4F50",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437A4F50"
+ ],
+ "imports": {},
+ "source_sha256": "20dc7b69ea12d6a9be4aa29c95fb9565e018ceaa702b78da89236a23cf87412a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 14:06:02",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-26 10:04:15Z",
+   "released": "2026-12-26 10:31:02Z",
+   "reason": "best starter 3/2310 bytes; first diff +0x0: orig 44 89 44 24 18 vs ours c2 00 00 (ret 0); 1 compile this batch",
+   "compiles": 1,
+   "distance": 3307,
+   "last_problem": "sub_00000001437A4F50: ours is 3 bytes, the original is 2310",
+   "best": true
+  }
+ ]
+}
