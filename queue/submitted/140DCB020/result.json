@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DCB020",
+ "target": "sub_0000000140DCB020_SavePet",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DCB020",
+  "0x0000000140DD6C70"
+ ],
+ "imports": {},
+ "source_sha256": "18a49024bd77663ea6a0c08ff2625a2c89abe829c315f18b50a5d20cf5c9cd9d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 00:30:20",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
