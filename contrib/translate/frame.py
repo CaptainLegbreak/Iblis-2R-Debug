@@ -107,7 +107,7 @@ def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=(), al16=Tr
                     m = max(lo, math.ceil(u / max(pk, 1e-9) - 1e-6)) if u / lo > pk else lo; ok = m <= hi
                     if u / max(m, 1) > pk + 1e-6 and m <= hi: ok = u / m <= pk * 1.0001
                     if ok and TIES and m < pz and abs(u / m - pk) < 1e-6:   # among equal ones the smaller stands first
-                        if n > 32: c += .04   # so many that the sort keeps no order among equals
+                        if n > 32: c += .01   # so many that the sort keeps no order among equals
                         elif m + 1 <= hi: m += 1
                         else: c += .1
                 else:

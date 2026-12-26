@@ -264,35 +264,48 @@ class Writer:
                 frame.BIG = 1 << 60; r8 = frame.solve(S, top, rd.cookie is not None, **one)
                 if r8 and r8[0] < r[0] - 1.5: r = r8
                 else: frame.BIG = 64
+            others = []
             if H and r:   # what other functions handed the same callees
                 S2 = [x._replace(big=H[x.o]) if not x.big and not any(o_ < x.o < o_ + n_ for o_, n_ in (s.opt.get('whole') or {}).items()) and not x.step and x.addr and x.o in H and H[x.o] >= x.z and not any(y.big and x.o < y.o < x.o + H[x.o] for y in S) and min([y.o for y in S if y.o > x.o] + [top]) - x.o - H[x.o] < 64 else x for x in S]
                 r2 = frame.solve(S2, top, rd.cookie is not None, guess={x.o for x, y in zip(S2, S) if x != y}, **one) if S2 != S else None
                 nx_ = {x.o: (S[q+1].o if q + 1 < len(S) else top) for q, x in enumerate(S)}
                 if r2 and any(y.big > x.big and y.o + y.big > nx_[y.o] for x, y in zip(S, S2)):   # larger than its place: a member of it follows, or the size is another type's
                     S2 = [x if y.big > x.big and y.o + y.big > nx_[y.o] else y for x, y in zip(S, S2)]; r3 = frame.solve(S2, top, rd.cookie is not None, guess={x.o for x, y in zip(S2, S) if x != y}, **one) if S2 != S else None
-                    if r3 and r3[0] < r2[0] - .2: r2 = r3
-                if r2 and r2[0] <= r[0] + 2.5: r = r2
+                    if r3 and r3[0] < r2[0] - .05: r2 = r3
+                    elif r3 and r3[1] != r2[1]: others.append((r3, H))
+                if r2 and r2[0] <= r[0] + 2.5:
+                    if r2[1] != r[1]: others.append((r, {}))
+                    r = r2
             s.groups = None
             if r:
                 s.guarded = set()
-                s.laid = r[0]; R = r[1]
-                if rd.cookie is not None and not any(x[5] for x in R) and (R[-1][2] > 8 or R[-1][2] > 4 and S[R[-1][0]].addr):
-                    R[-1] = R[-1][:5] + (1,)
-                    if R[-1][2] > 64:   # and so are the others of its kind
-                        W = {}   # (equal ones stand in the order they are used in)
-                        for n_, it in enumerate(rd.items):
-                            for w in walk(it.n) if it.n is not None else ():
-                                if w.op == 'sl': W.setdefault(w.d, n_)
-                        for i in range(len(R) - 2, -1, -1):
-                            if W.get(S[R[i][0]].o, 1e9) > W.get(S[R[i+1][0]].o, 1e9) or R[i][1:3] != R[-1][1:3] or S[R[i][0]].uses != S[R[-1][0]].uses or S[R[i][0]].z or S[R[i][0]].o in rd.alone: break
-                            R[i] = R[i][:5] + (1,)
-                if rd.cookie is not None:   # the cookie guards no plain variable: such a one belongs to the object in front of it
-                    Q = []
-                    for x in R:
-                        if x[5] and Q and Q[-1][5] == x[5] and x[1] == 1 and S[x[0]].z and not S[x[0]].addr and not S[x[0]].big and not S[x[0]].step: q = Q[-1]; z = S[x[0]].o + x[2] - S[q[0]].o; Q[-1] = (q[0], q[1] + 1, z, z, z, q[5])
-                        else: Q.append(tuple(x))
-                    R = Q
-                if s.opt.get('exact', 1): R = s.exact(rd, S, R, H)
+                def finish(r, H):
+                    R = list(r[1])
+                    if rd.cookie is not None and not any(x[5] for x in R) and (R[-1][2] > 8 or R[-1][2] > 4 and S[R[-1][0]].addr):
+                        R[-1] = R[-1][:5] + (1,)
+                        if R[-1][2] > 64:   # and so are the others of its kind
+                            W = {}   # (equal ones stand in the order they are used in)
+                            for n_, it in enumerate(rd.items):
+                                for w in walk(it.n) if it.n is not None else ():
+                                    if w.op == 'sl': W.setdefault(w.d, n_)
+                            for i in range(len(R) - 2, -1, -1):
+                                if W.get(S[R[i][0]].o, 1e9) > W.get(S[R[i+1][0]].o, 1e9) or R[i][1:3] != R[-1][1:3] or S[R[i][0]].uses != S[R[-1][0]].uses or S[R[i][0]].z or S[R[i][0]].o in rd.alone: break
+                                R[i] = R[i][:5] + (1,)
+                    if rd.cookie is not None:   # the cookie guards no plain variable: such a one belongs to the object in front of it
+                        Q = []
+                        for x in R:
+                            if x[5] and Q and Q[-1][5] == x[5] and x[1] == 1 and S[x[0]].z and not S[x[0]].addr and not S[x[0]].big and not S[x[0]].step: q = Q[-1]; z = S[x[0]].o + x[2] - S[q[0]].o; Q[-1] = (q[0], q[1] + 1, z, z, z, q[5])
+                            else: Q.append(tuple(x))
+                        R = Q
+                    s.climbed = None
+                    if s.opt.get('exact', 1): R = s.exact(rd, S, R, H)
+                    e = getattr(s, 'exactly', None); c = s.climbed; return R, r[0], e, (0 if e == 0 else min(x for x in (e, c, 1e9) if x is not None))
+                F = finish(r, H)
+                for r_, H_ in others:   # where the compiler's own order isn't met, what else looked likely
+                    if F[3] == 0: break
+                    F_ = finish(r_, H_)
+                    if F_[3] < F[3] * (.5 if F_[3] else 1): F = F_
+                R, s.laid, s.exactly, s.climbed = F
                 s.al8 = {S[a[0]].o for a, b in zip(R, R[1:]) if a[2] >= 64 and not S[a[0]].step and (S[a[0]].o % 16 or S[b[0]].o % 16) and (frame.BIG > 64 or a[1] == 1 and S[a[0]].uses == 1 and not S[a[0]].z)}
                 s.al16 = {S[b[0]].o for a, b in zip(R, R[1:]) if s.opt.get('al16', 1) and b[2] < 64 and not S[b[0]].o % 16 and not b[2] % 16 and S[b[0]].o - S[a[0]].o - a[2] >= 8 and a[3] <= a[2]}   # eight bytes left free in front of it: it stands on a multiple of 16
                 if rd.cookie is not None and {x[5] for x in R if x[5]} == {2} and not any(S[y].step or S[y].o in s.txt or S[y].o in s.tab for x in R if x[5] for y in range(x[0], x[0] + x[1])) and any(it.n is not None and it.n.op == 'zero' and it.n.a[0].op == 'ao' and it.n.a[0].a[0].op == 'sl' and it.n.a[0].a[0].d in {S[x[0]].o for x in R if x[5]} for it in rd.items): R = [tuple(x[:5]) + ((1,) if x[5] else (0,)) for x in R]   # a struct among them: all are
@@ -304,7 +317,7 @@ class Writer:
                     if k == 1 and not x.big and not x.step and not x.z and z in (2, 4, 8) and x.o % z:
                         if z == 8 and x.o % 4 == 0 and not g: s.obj[x.o] = ('st', 8); continue   # two halves
                         z = frame.low(x.o)   # a variable stands on a multiple of its size
-                    if k == 1 and not x.z and not x.big and not x.step and z == 2: z = 1   # an empty object rather than a short
+                    if k == 1 and not x.z and not x.big and not x.step and z == 2 and getattr(s, 'exactly', 1) != 0: z = 1   # an empty object rather than a short
                     if g in (2, 3) and (not x.big or x.o in H and getattr(s, 'exactly', 1) == 0) and not any(y.z for y in S[i:i+k]): s.obj[x.o] = ('arr', z, x.step or (4 if g == 2 and z % 4 == 0 and any(b[5] == 3 for b in R) else 1)); continue
                     if g and k == 1 and x.z == 16 and not x.addr and z == 16 and not x.big: s.obj[x.o] = ('st', 16)   # an __m128 by itself is not guarded
                     elif x.step and not x.z and g == 1 and z > x.step and any(b[5] == 1 and not S[b[0]].step for b in R[R.index((i, k, z, lo, hi, g))+1:] if (i, k, z, lo, hi, g) in R): s.obj[x.o] = ('st', z)   # an array among structs is in one
