@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140605FC0",
+ "target": "SOUNDINST_GetSoundOffset",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140605FC0"
+ ],
+ "imports": {},
+ "source_sha256": "23f153d9d758c13da0884dbd4024782456e134b3ef574c5936b7239868a913b9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 20:06:40",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
