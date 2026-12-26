@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001408E59C0",
  "target": "sub_00000001408E59C0",
  "problems": [],
@@ -29,5 +29,7 @@
    "last_problem": "data $LN64: 3 byte(s) differ, first at +0x1e: ours c4 00 00 00 83 bc 24 c4 / original e0 00 00 00 83 bc 24 e0",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 09:08:07"
 }
