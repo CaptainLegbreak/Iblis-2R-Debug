@@ -373,7 +373,7 @@ class Writer:
                     if not e: s.exactly = 0; return B[:q] + [(i, c, n, n, n, g), (i + c, k - c, m, m, m, g)] + B[q+1:]
         if d and 8 < len(R) < 700 and s.opt.get('climb', 1):
             B = s.climb(rd, S, [r[:2] + (v,) + tuple(r[3:]) for r, v in zip(R, z)], G, used, late, H, d)
-            if B is not None: s.exactly = 0; return B
+            if B is not None: s.exactly = s.climbed; return B
         s.exactly = d
         return [(r[0], r[1], v) + tuple(r[3:]) for r, v in zip(R, z)] if not d else R
     def climb(s, rd, S, B, G, used, late, H, d):
@@ -2298,7 +2298,7 @@ class Writer:
             nx = ms[i+1][0] if i + 1 < len(ms) else x.size or None
             if arr:
                 es = tsize(t) or next((y.size for y in s.S.values() if y.name == t), 1); c = max(1, (nx - o) // es) if nx else 1; L.append('    %s %s[%d];' % (t, n, c)); at = o + es * c
-            else: L.append('    %s %s;%s// 0x%02X' % (t, n, ' ' * max(1, 34 - len(t) - len(n)), o)); at = o + tsize(t)
+            else: L.append('    %s %s;%s// 0x%02X' % (t, n, ' ' * max(1, 34 - len(t) - len(n)), o) if o < 0x100000 else '    %s %s;' % (t, n)); at = o + tsize(t)   # a larger one looks like an address
             al = max(al, tsize(t) or 8)
         if x.size == 1 and not ms: return L + ['};']
         if x.size > at:
