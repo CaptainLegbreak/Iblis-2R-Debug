@@ -66,6 +66,8 @@ def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=(), al16=Tr
             if j < n and nx % 16 == 0 and pad < 16 and (S[j].big or (S[j+1].o if j + 1 < n else end) - nx) >= BIG: lo = max(need, room - 15)   # room left for a large one to stand on 16
             big_ = s.o not in free   # but a temporary made for a call only on 8
             wide = big_ and room >= BIG and s.o % 16 == 0 and (nx % 16 == 0 or j == n)
+            tmp = big_ and one and not wide and room >= BIG and s.addr and not s.z and not s.big and s.uses == 1   # what a call gives back and nobody names, likely
+            if tmp: big_ = False
             if wide: lo = min(lo, max(need, room - 15))
             elif big_ and hi >= BIG: hi = BIG - 1; lo = min(lo, hi)
             if one and s.addr and not s.z and not s.big and not s.step and low(s.o) < 4 and lo <= low(s.o): hi = low(s.o)   # nothing larger stands there
@@ -79,6 +81,7 @@ def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=(), al16=Tr
             elif one and s.z and lo <= s.z: lo = s.z
             cost = .5 * short + 3 * (one and s.z > room) + 4 * (s.o in inner) + 3 * over + .8 * (not one and 0 < s.big < need)   # its address is worked out from that of the object it is in
             if big_ and max(need, lo) >= BIG and not wide: cost += 6   # no place for an object this large
+            if tmp: cost += .1
             if room - hi >= 64: cost += 2
             if room - hi >= (16 if wide else pad): cost += .6 if room - hi >= 16 or not cookie or nx % 16 else .2   # a hole: something the reader didn't see
             if not one and s.z >= need: cost += .1   # read as a whole by itself: a small struct passed by value

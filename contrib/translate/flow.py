@@ -804,7 +804,8 @@ class Flow:
             if u_ and (0, 'lea') in u_:
                 u_ = list(u_); u_.remove((0, 'lea')); s.rd.all.pop(e)
                 if u_: s.rd.all[e] = u_
-                s.rd.big[o] = e - o; s.rd.alone.add(o)
+                s.rd.big[o] = e - o + (not u_); s.rd.alone.add(o)   # the array has room for that address, one byte, and it is a use of the array
+                if not u_: s.rd.all.setdefault(o, []).append((0, 'lea'))
             x.a = s.it[first].a; del s.it[first:k]; s.count(); k = first
             for v in gone:
                 if v not in s.addrs and v not in s.loads and v not in s.stores: s.rd.slots.pop(v, None); s.rd.lea.discard(v)
