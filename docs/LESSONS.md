@@ -138,10 +138,15 @@ Add to this file when something new explains more than one function. One lesson,
 - **The same shape as a solved function**: identical instructions with other constants and callees. The solved source fits with its addresses, offsets and strings exchanged; about 1,300 open
   functions have such a relative. Compare the instructions with the numbers left out before starting a function from nothing.
 - A scalar deleting destructor that tests `flags & 4` belongs to a class with its own `operator delete`: declare that and a virtual destructor, `thunk vdtor:` (0x1403672C0).
-- **The order of the locals in the frame** (measured with small units). While they take up to 64 bytes together, each rounded up to 8: by size, the smallest first; among equal ones
-  the most used first. From there on: by uses per byte, the most first; among equal ones the smallest first. A use is every load, store or address taken in the code; the compiler's own temporaries (`?:`, a kept object and its table, a value for a `const&`) count
-  as locals, variables nobody uses don't and have no place. Anything larger than 4 bytes is aligned to 8. The area as a whole is rounded up to 16 bytes from its start. With a stack cookie there are three groups, each in this order: what the
-  cookie doesn't guard, guarded structs and arrays, arrays of `char`. So the order of the declarations never matters, and a wrong order means a wrong size, a missing local or a missing use. `contrib/translate/frame.py` solves a frame by this.
+- **The order of the locals in the frame, exactly** (measured on 392 made-up frames, 391 of them right; `order()` in `contrib/translate/frame.py` is the rule as code). The locals are first put in order by size
+  (smallest first), then by uses (most first), then by where they are used for the last time (earliest first). If together they take no more than 64 bytes, each rounded up to 8, that is the order. Otherwise they go
+  through `std::sort` by uses per byte, the most first. Up to 32 locals that keeps equal ones as they were; **from 33 on it doesn't**, so one more variable, or an array of 7 bytes instead of 8, moves others
+  that have nothing to do with it (0x14374DEE0: `char a[7]`). A use is every load, store or address taken in the code; the compiler's own temporaries (`?:`, a kept object and its table, a value for a `const&`) count as
+  locals, variables nobody uses don't and have no place. Anything over 4 bytes is aligned to 8, `__m128` and what holds one to 16. With a stack cookie there are four groups, each in this order: what the cookie doesn't
+  guard, guarded structs, arrays, arrays of one- and two-byte elements. The order of the declarations never matters: a wrong order means a wrong size, a missing local or a missing use.
+- **A constructor given two structs made on the spot**: `Message t{ Name("a"), Name("b") };` makes them from left to right, `t(…, …)` and a plain call from right to left (0x1415F6630).
+- **An argument put away while another is chosen**: in `f(c ? a : b, x, g())` the result of `g()` and `x` each get a slot before the condition. A slot that is read only by that call is such an argument, not a variable (0x1405CF7D0).
+- **`Made(6)` for a `const Made&`**: the 6 is stored in a slot and its address handed to the constructor inside the expression. What is stored between the 6 and its use belongs to the same expression.
 - **Which locals get a stack cookie**: any struct with an array member that isn't of pointers (`char a[2]` already), and any plain struct over 8 bytes without a pointer. A constructor, destructor or private
   member takes a struct without arrays out of it.
 - `return p != 0;` leaves an int in the temporary (`mov dword ptr [t], 1`), `return p;` as a bool a byte. `a || b` and `!(a && b)` store 0 first, everything else 1 first.

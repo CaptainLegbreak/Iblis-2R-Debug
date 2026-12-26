@@ -227,9 +227,9 @@ class Program:
 
 class Reader:
     def __init__(s, P, rva, proto_of):
-        s.P, s.rva, s.proto_of = P, rva, proto_of; s.img = P.img; s.items = []; s.R = {}; s.F = {}; s.cmp = None; s.used = set(); s.out = {}; s.slots = {}; s.spill = set(); s.held = set(); s.twice = set(); s.away = set(); s.cpp17 = False; s.lea = set(); s.pend = None; s.flags = set(); s.zero = {}
+        s.P, s.rva, s.proto_of = P, rva, proto_of; s.img = P.img; s.items = []; s.R = {}; s.F = {}; s.cmp = None; s.used = set(); s.out = {}; s.slots = {}; s.tick = 0; s.last = {}; s.spill = set(); s.held = set(); s.twice = set(); s.away = set(); s.cpp17 = False; s.lea = set(); s.pend = None; s.flags = set(); s.zero = {}
         s.byv = set()
-    def access(s, off, sz, how): s.slots.setdefault(off, []).append((sz, how))
+    def access(s, off, sz, how): s.slots.setdefault(off, []).append((sz, how)); s.tick += 1; s.last[off] = s.tick
     # frame ---------------------------------------------------------------
     def frame(s):
         a, e = s.P.code(s.rva); t = s.P.table_start(s.img, s.rva + s.P.BASE, e - a); s.tail = e

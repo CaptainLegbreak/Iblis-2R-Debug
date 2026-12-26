@@ -49,7 +49,7 @@ def _solve(S, end, cookie, dense, alone=(), inner=()):
             if need > room: 
                 if one: need = room
                 else: continue
-            pad = (8 if cookie else 16) if j == n else low(nx); lo = max(need, room - pad + 1); hi = room
+            pad = (8 if cookie else 16) if j == n else low(nx, 16 if S[j].z == 16 else 8); lo = max(need, room - pad + 1); hi = room
             if s.big: lo = hi = max(s.big, need)
             elif one and not s.addr and not s.step and s.z: lo = hi = s.z
             elif one and s.z and lo <= s.z: lo = s.z
@@ -111,3 +111,110 @@ def _sizes(L, S, dense):
             z = c[0] if c else next((x for x in range(top, m - 1, -1) if x % 8 == 0), None) or next((x for x in range(top, m - 1, -1) if x % 4 == 0), top)
         out.append((i, k, z, lo, hi, g)); nxt = None if q and L[q-1][5] != g else (u / z if dense else z, z, u)
     return out[::-1]
+
+
+# the compiler's own order, exactly ---------------------------------------------------------
+def stdsort(a, less):
+    """std::sort of this toolset: up to 32 by insertion (equal ones keep their order), above that quicksort (they don't)"""
+    a = list(a)
+    def ins(f, l):
+        for m in range(f + 1, l):
+            v = a[m]; h = m
+            while h > f and less(v, a[h-1]): a[h] = a[h-1]; h -= 1
+            a[h] = v
+    def sw(i, j): a[i], a[j] = a[j], a[i]
+    def med3(f, m, l):
+        if less(a[m], a[f]): sw(m, f)
+        if less(a[l], a[m]):
+            sw(l, m)
+            if less(a[m], a[f]): sw(m, f)
+    def part(f, l):
+        p = f + ((l - f) >> 1); e = l - 1; c = e - f
+        if c > 40: t = (c + 1) >> 3; med3(f, f + t, f + 2*t); med3(p - t, p, p + t); med3(e - 2*t, e - t, e); med3(f + t, p, e - t)
+        else: med3(f, p, e)
+        q = p + 1
+        while f < p and not less(a[p-1], a[p]) and not less(a[p], a[p-1]): p -= 1
+        while q < l and not less(a[q], a[p]) and not less(a[p], a[q]): q += 1
+        g = q; h = p
+        while True:
+            while g < l:
+                if less(a[p], a[g]): pass
+                elif less(a[g], a[p]): break
+                else:
+                    if q != g: sw(q, g)
+                    q += 1
+                g += 1
+            while f < h:
+                if less(a[h-1], a[p]): pass
+                elif less(a[p], a[h-1]): break
+                else:
+                    p -= 1
+                    if p != h - 1: sw(p, h - 1)
+                h -= 1
+            if h == f and g == l: return p, q
+            if h == f:
+                if q != g: sw(p, q)
+                q += 1; sw(p, g); p += 1; g += 1
+            elif g == l:
+                h -= 1; p -= 1
+                if h != p: sw(h, p)
+                q -= 1; sw(p, q)
+            else: h -= 1; sw(g, h); g += 1
+    def sort(f, l, ideal):
+        while l - f > 32 and ideal > 0:
+            p, q = part(f, l); ideal = (ideal >> 1) + (ideal >> 2)
+            if p - f < l - q: sort(f, p, ideal); f = q
+            else: sort(q, l, ideal); l = p
+        ins(f, l)
+    sort(0, len(a), len(a)); return a
+
+
+def order(Z, U, L, G):
+    """the places of locals of the sizes Z, used U times, for the last time at L, in the cookie's groups G (0 plain, 1 structs, 2 other arrays, 3 texts)"""
+    n = len(Z); a = sorted(range(n), key=lambda i: (Z[i], -U[i], L[i]))
+    if sum(z + 7 & ~7 for z in Z) + 8 * (max(G) > 0) <= 64: return sorted(a, key=lambda i: G[i])
+    K = [(G[i], -U[i] / Z[i]) for i in range(n)]
+    return stdsort(a, lambda x, y: K[x] < K[y])
+
+
+def misplaced(Z, U, L, G):
+    return sum(i != k for k, i in enumerate(order(Z, U, L, G)))
+
+
+_seen = {}
+def refine(Z, U, L, G, C, soft=(), seconds=0.8):
+    k = repr((Z, U, L, G, C))
+    if k not in _seen: _seen[k] = _refine(Z, U, L, G, C, soft, seconds)
+    return list(_seen[k][0]), _seen[k][1]
+
+
+def _refine(Z, U, L, G, C, soft, seconds):
+    """other sizes (C: the possible ones of each) under which the compiler puts every local where it stands: (sizes, how far off)"""
+    import random, time
+    def far(z): return sum(abs(i - k) for k, i in enumerate(order(z, U, L, G)))
+    def pay(z): return sum((3 if i in soft else 1) for i in range(n) if z[i] != Z[i])
+    n = len(Z); z = list(Z); d = far(z); free = [i for i in range(n) if len(C[i]) > 1]
+    if not d or not free: return z, d
+    end = time.time() + seconds; rnd = random.Random(n); best = (d, 0, z)
+    while time.time() < end:
+        go = True
+        while go and d and time.time() < end:
+            go = False; w = None
+            for i in free:
+                for v in C[i]:
+                    if v == z[i]: continue
+                    y = z[:]; y[i] = v; e = far(y)
+                    if w is None or (e, pay(y)) < w[:2]: w = (e, pay(y), y)
+            if w and w[0] < d: d, _, z = w; go = True
+        if (d, pay(z)) < best[:2]: best = (d, pay(z), z)
+        if not d: break
+        z = list(best[2]); 
+        for i in rnd.sample(free, min(len(free), rnd.randint(2, 4))): z[i] = rnd.choice(C[i])
+        d = far(z)
+    d, _, z = best
+    if not d:   # no change that isn't needed
+        for i in free:
+            if z[i] != Z[i]:
+                y = z[:]; y[i] = Z[i]
+                if not far(y): z = y
+    return z, d

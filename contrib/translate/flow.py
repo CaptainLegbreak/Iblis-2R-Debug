@@ -1224,11 +1224,14 @@ class Flow:
         if s.force: s.folds('force')
         if s.rd.held: s.chains(); s.force = set(s.rd.held); s.folds('force')
         s.early(); s.count()
-        for k in range(len(s.it) - 1):   # `f(a, b ? c : d)`: a is put away while the other is chosen, which a variable of its own would be once more
-            x, y = s.it[k], s.it[k+1]; v = slot_of(x.n.a[0]) if x.k == 'S' and x.n.op == '=' else None
-            if v is None or y.n is None or v in s.addrs or len(s.loads.get(v, [])) != 1 or len(s.stores.get(v, [])) != 1: continue
-            if any(z.op == 'call' and any(w is s.loads[v][0] and any(u.op in ('?', 'b2i') for q in z.a[1:i] for u in walk(q)) for i, w in enumerate(z.a) if i) for z in walk(y.n)): s.rd.spill.add(x.e)
-        if s.rd.spill: s.folds('spill'); s.ternaries()
+        for again in range(4):   # several of them: the next one shows once the last is in its place
+            had = len(s.rd.spill)
+            for k in range(len(s.it) - 1):   # `f(a, b ? c : d)`: a is put away while the other is chosen, which a variable of its own would be once more
+                x, y = s.it[k], s.it[k+1]; v = slot_of(x.n.a[0]) if x.k == 'S' and x.n.op == '=' else None
+                if v is None or y.n is None or v in s.addrs or len(s.loads.get(v, [])) != 1 or len(s.stores.get(v, [])) != 1: continue
+                if any(z.op == 'call' and any(w is s.loads[v][0] and any(u.op in ('?', 'b2i') for q in z.a[1:i] for u in walk(q)) for i, w in enumerate(z.a) if i) for z in walk(y.n)): s.rd.spill.add(x.e)
+            if s.rd.spill: s.folds('spill'); s.ternaries()
+            if len(s.rd.spill) == had: break
         if s.rd.twice and s.opt.get('twice', 1): s.folds('twice')
         s.virtuals()
         if s.opt.get('only'): s.force = set(s.opt['only']); s.folds('only'); s.ternaries()

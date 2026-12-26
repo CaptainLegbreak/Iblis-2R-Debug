@@ -202,6 +202,8 @@ class Writer:
                         if x[5] and Q and Q[-1][5] == x[5] and x[1] == 1 and S[x[0]].z and not S[x[0]].addr and not S[x[0]].big and not S[x[0]].step: q = Q[-1]; z = S[x[0]].o + x[2] - S[q[0]].o; Q[-1] = (q[0], q[1] + 1, z, z, z, q[5])
                         else: Q.append(tuple(x))
                     R = Q
+                if s.opt.get('exact', 1): R = s.exact(rd, S, R, H)
+                s.al16 = {S[b[0]].o for a, b in zip(R, R[1:]) if s.opt.get('al16') and not S[b[0]].o % 16 and not b[2] % 16 and S[b[0]].o - S[a[0]].o - a[2] >= 8 and a[3] <= a[2]}   # eight bytes left free in front of it: it stands on a multiple of 16
                 for i, k, z, lo, hi, g in R:
                     x = S[i]
                     if g: s.guarded.add(x.o)
@@ -245,6 +247,26 @@ class Writer:
                 else: s.obj[o] = ('st', gap if gap % 8 == 0 or gap < 8 else gap // 8 * 8 if o % 8 == 0 else gap // 4 * 4); mx = max(mx, 8)
             else: s.obj[o] = ('v', z or 8); mx = max(mx, z)
         s.names = {}
+    def exact(s, rd, S, R, H):
+        """the sizes the compiler's own sort confirms, for the objects of which only the address is seen"""
+        Z = []; U = []; L = []; G = []; C = []; soft = set()
+        for q, (i, k, z, lo, hi, g) in enumerate(R):
+            x = S[i]; T = S[i:i+k]; Z.append(z); U.append(sum(len(rd.all.get(y.o, ())) for y in T) or 1); L.append(max(rd.last.get(y.o, 0) for y in T))
+            G.append(0 if not g else 3 if x.step in (1, 2) or g == 2 else 2 if x.step else 1)
+            if x.step and not x.big and x.step <= 8 and k == 1: C.append(sorted({v for v in range(max(lo, 1), hi + 1) if v % x.step == 0} | {z})); continue
+            if x.big and x.o not in H or k == 1 and x.z and not x.addr or x.step: C.append([z]); continue
+            if x.big: soft.add(q); lo, hi = (lo, hi) if q + 1 == len(R) else (max(x.z, S[R[q+1][0]].o - x.o - frame.low(S[R[q+1][0]].o, 16 if S[R[q+1][0]].z == 16 else 8) + 1), S[R[q+1][0]].o - x.o)
+            C.append(sorted({v for v in range(max(lo, 1), hi + 1) if v % 4 == 0 or v in (1, 2) or v == hi and v < 8} | {z}))
+        z, d = frame.refine(Z, U, L, G, C, soft)
+        if d and max(G) > 0:   # the groups are a guess too, but for texts: they follow each other
+            E = {(G.index(1) if 1 in G else len(G), len(G), len(G))} | {(a, b, b) for a in range(len(G) + 1) if a and G[a-1] == 0 or a < len(G) and G[a] for b in range(a, len(G) + 1) if all(R[q][1] != 1 or S[R[q][0]].step not in (1, 2) or q >= b for q in range(len(G)))}
+            for a, b, _ in sorted(E):
+                g = [0 if q < a else 1 if q < b else 3 for q in range(len(G))]
+                if g == G: continue
+                e = frame.misplaced(z, U, L, g)
+                if not e: d = 0; R = [tuple(r[:5]) + ((0, 1, 1, 2)[h],) for r, h in zip(R, g)]; break
+        s.exactly = d
+        return [(r[0], r[1], v) + tuple(r[3:]) for r, v in zip(R, z)] if not d else R
     def var(s, off):
         """(key, offset inside) of the object at a frame offset"""
         if s.rd.var and off >= s.rd.pb + 8*s.rd.var: return ('p', s.rd.var - 1), off - s.rd.pb - 8*(s.rd.var - 1)
@@ -1757,8 +1779,33 @@ class Writer:
             # declared in its namespace, defined under the whole name: tools/consistency.py reads the name of a definition as it stands
             T.append('namespace %s { %s %s(%s); %s' % (' { namespace '.join(ns), s.selfret, nm.split('::')[-1], ', '.join(re.sub(r' = [^,]*$', '', p_) for p_ in ps), '}' * len(ns))); head[1] = '%s %s(%s)' % (s.selfret, '::'.join(ns + [nm.split('::')[-1]]), ', '.join(ps))
         t = ('\n'.join(T + head) + '\n').replace('(void*!)', '(void*)')
+        t = s.braced(t)
         if '__m128' in t and 'xmmintrin.h' not in t and 'intrin.h>' not in t: t = t.replace('\n\n', '\n#include <xmmintrin.h>\n\n', 1)
         return s.ctext(t) if s.opt.get('c') else t
+    def braced(s, t):
+        """`T t{ f(), g() };`: structs made for a constructor from left to right, which only braces do"""
+        F = set(); K = []
+        def rec(x):
+            if isinstance(x, (tuple, list)):
+                for z in x: rec(z)
+            elif hasattr(x, 'op'): K.append(x)
+        rec(s.tree)
+        for y in K:
+            for w in walk(y):
+                if w.op != 'call' or w.a[0].op != 'fn' or len(w.a) < 4 or w.a[1].op != 'ao' or w.a[1].a[0].op != 'sl': continue
+                C = [z.a[0] if z.op == 'valcopy' else z for z in w.a[2:]]; C = [min(u.q for u in walk(z)) for z in C if z.op in ('call', 'rcall')]
+                if len(C) > 1 and C == sorted(C) and any(z.op == 'valcopy' for z in w.a[2:]): F.add(w.a[0].d + s.B)
+        for f in sorted(F):
+            m = re.search(r'(?m)^[\w*]+ (\w+)\(\w+\*, (.*)\);   // 0x%016X\n(?:// iblis: differs .*\n)?' % f, t)
+            if not m: continue
+            D = list(re.finditer(r'(?m)^( *)(\w+) (\w+);\n *%s\(\((?:\w+\*|void\*)\)\(&\3\), (.*)\);$' % m[1], t))
+            if not D or len(D) != len(re.findall(r'\b%s\(' % m[1], t)) - 1: continue
+            T = list(dict.fromkeys(d[2] for d in D)); b = [re.search(r'(?m)^struct %s\n\{\n([^}]*)\};\n' % c, t) for c in T]
+            if not all(b): continue
+            for d in reversed(D): t = t[:d.start()] + '%s%s %s{ %s };' % (d[1], d[2], d[3], d[4]) + t[d.end():]
+            for x in b: t = t.replace(x[0], '', 1)
+            t = t.replace(m[0], ''.join('struct %s\n{\n    %s(%s);   // 0x%016X\n    // iblis: differs a constructor\n%s};\n' % (c, c, m[2], f, x[1]) for c, x in zip(T, b)), 1)
+        return t
     def ctext(s, t):
         """the same source as C: `goto` is one jump there, a comparison an int"""
         if re.search(r'\bnamespace\b|\btemplate\b|::|\[&?\]\(|\bvirtual\b|\bnew\b|\bdelete\b|enum class|\w&[,)]|std::', re.sub(r'"(?:[^"\\]|\\.)*"|//.*', '', t)): raise Bail('not C')
@@ -1814,7 +1861,9 @@ class Writer:
             n = x.name; r = x.size - 24
             return ['struct %s_Base1 { void* _bytes[2]; };' % n, 'struct %s_Base2 { void* _first; };' % n, 'struct %s : %s_Base1, %s_Base2' % (n, n, n), '{'] + (['    char _unk0x18[0x%X];' % r if guarded else '    void* _unk0x18[%d];' % (r // 8)] if r >= 8 else []) + ['};']
         s.low8 = bool(x.size % 8 and x.size % 4 == 0)
-        L = ['struct %s%s' % ('alignas(8) ' if x.__dict__.get('al') else '', x.name), '{'] + (['    %s() = default;' % x.name, '    %s(int, int, int);' % x.name] if x.__dict__.get('np') else []); at = 0; al = 1; pk = any(o % e.sz for o, e in x.m.items()) or bool(x.size) and any(e.sz <= 8 and x.size % e.sz for e in x.m.values())
+        wide = any(o in getattr(s, 'al16', ()) for o in own)
+        if wide and not x.m and not x.arr and x.size and x.size % 16 == 0: return ['struct %s' % x.name, '{'] + ['    __m128 _unk0x%02X;' % (16 * q) for q in range(x.size // 16)] + ['};']
+        L = ['struct %s%s' % ('__declspec(align(16)) ' if wide else 'alignas(8) ' if x.__dict__.get('al') else '', x.name), '{'] + (['    %s() = default;' % x.name, '    %s(int, int, int);' % x.name] if x.__dict__.get('np') else []); at = 0; al = 1; pk = any(o % e.sz for o, e in x.m.items()) or bool(x.size) and any(e.sz <= 8 and x.size % e.sz for e in x.m.values())
         ms = sorted([(o, e.type() or 'char', e.sz, s.mname(o, e), None) for o, e in x.m.items()] + [(o, t, None, 'a%02X' % o, 1) for o, t in x.arr.items()], key=lambda z: (z[0], z[1], z[2] or 0)); q = 0
         if s.ctor and s.method and s.method[0] is x: L.append('    First%d _m0;' % s.ctor); at = s.ctor
         for i, (o, t, z, n, arr) in enumerate(ms):
