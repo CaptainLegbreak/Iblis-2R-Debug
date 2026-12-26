@@ -2,6 +2,7 @@
 
 struct Buffer;
 struct LootFilterString;
+struct Object_14039A230;
 struct Object_143671220;
 struct Object_143671220_1;
 struct Object_14578F910;
@@ -299,7 +300,7 @@ void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
 void* sub_000000014037A820(void*, void*);   // 0x000000014037A820
 void* sub_0000000140387B90(LootFilterString*, void*);   // 0x0000000140387B90
 bool sub_00000001403975D0(void*);   // 0x00000001403975D0
-void* substr(void*, void*, void*, void*);   // 0x000000014039A230
+void* substr(Object_14039A230*, void*, unsigned long long, void*);   // 0x000000014039A230
 void* String_000000014005D040(void*, void*);   // 0x00000001403B6390
 void* Erase(void*, void*);   // 0x00000001403BFE60
 int sub_0000000143665720(void*, int, ...);   // 0x0000000143665720
@@ -389,8 +390,8 @@ void sub_00000001457C4020(Object_1457C4020_51* pArg1, void* pArg2, int nArg3)
         String_000000014005D040(sub_00000001457A7C10(&tLocal9.n58, &tLocal15), pLocal13);
         FreeBuffer(*(Buffer*)(&tLocal15));
         FreeBuffer(*(Buffer*)(&tLocal14));
-        Object_1457C4020_8 tLocal17;
         unsigned char nLocal18;
+        Object_1457C4020_8 tLocal17;
         String_143E5C680(&tLocal17, (void const*)"GDP-Logging", (unsigned long long)Allocator_143E5C680(&nLocal18));
         sub_0000000140387B90((LootFilterString*)sub_00000001457A7C10(&tLocal9.n58, &tLocal17), (void*)"HttpRequestHandler::PerformOneCallback");
         FreeBuffer(*(Buffer*)(&tLocal17));
@@ -411,8 +412,8 @@ void sub_00000001457C4020(Object_1457C4020_51* pArg1, void* pArg2, int nArg3)
         sub_000000014376F6D0(&tLocal22, nArg3);
         if (nArg3 == 7)
         {
-            Object_1457C4020_11 tLocal23;
             unsigned char nLocal24;
+            Object_1457C4020_11 tLocal23;
             String_143E5C680(&tLocal23, (void const*)"Failed to connect() to host or proxy.", (unsigned long long)Allocator_143E5C680(&nLocal24));
             sub_00000001457C5830(pArg1, (Object_1457C5830*)(&tLocal9), 503, &tLocal23);
             FreeBuffer(*(Buffer*)(&tLocal23));
@@ -444,8 +445,8 @@ void sub_00000001457C4020(Object_1457C4020_51* pArg1, void* pArg2, int nArg3)
                 {
                     if (nArg3 == 9)
                     {
-                        Object_1457C4020_14 tLocal29;
                         unsigned char nLocal30;
+                        Object_1457C4020_14 tLocal29;
                         String_143E5C680(&tLocal29, (void const*)"We were denied access to the resource given in the URL.", (unsigned long long)Allocator_143E5C680(&nLocal30));
                         sub_00000001457C5830(pArg1, (Object_1457C5830*)(&tLocal9), 503, &tLocal29);
                         FreeBuffer(*(Buffer*)(&tLocal29));
@@ -482,9 +483,9 @@ void sub_00000001457C4020(Object_1457C4020_51* pArg1, void* pArg2, int nArg3)
                                     void* pLocal37 = sub_00000001457C79C0(pArg2);
                                     Object_1457C4020_17 tLocal39;
                                     void* pLocal38 = sub_000000014580D7E0((Object_14580D7E0*)pLocal37, &tLocal39);
-                                    Object_1457C4020_18 tLocal40;
                                     Object_1457C4020_19 tLocal41;
-                                    String_143E5C680(&tLocal40, !sub_0000000143776CB0((char*)"https", (char*)c_str(substr(pLocal38, &tLocal41, 0, (void*)5))) ? (void*)"Perhaps the Ingest target is NOT _supposed_ to use SSL?" : (void*)"This is an odd error that mainly occurs due to internal confusion.", (unsigned long long)pLocal35);
+                                    Object_1457C4020_18 tLocal40;
+                                    String_143E5C680(&tLocal40, !sub_0000000143776CB0((char*)"https", (char*)c_str(substr((Object_14039A230*)pLocal38, &tLocal41, 0, (void*)5))) ? (void*)"Perhaps the Ingest target is NOT _supposed_ to use SSL?" : (void*)"This is an odd error that mainly occurs due to internal confusion.", (unsigned long long)pLocal35);
                                     sub_00000001457C5830(pArg1, (Object_1457C5830*)(&tLocal9), 511, &tLocal40);
                                     FreeBuffer(*(Buffer*)(&tLocal40));
                                     FreeBuffer(*(Buffer*)(&tLocal41));
@@ -495,8 +496,8 @@ void sub_00000001457C4020(Object_1457C4020_51* pArg1, void* pArg2, int nArg3)
                                 {
                                     if (nArg3 == 47)
                                     {
-                                        Object_1457C4020_20 tLocal42;
                                         unsigned char nLocal43;
+                                        Object_1457C4020_20 tLocal42;
                                         String_143E5C680(&tLocal42, (void const*)"Too many redirects.", (unsigned long long)Allocator_143E5C680(&nLocal43));
                                         sub_00000001457C5830(pArg1, (Object_1457C5830*)(&tLocal9), 503, &tLocal42);
                                         FreeBuffer(*(Buffer*)(&tLocal42));
@@ -506,8 +507,8 @@ void sub_00000001457C4020(Object_1457C4020_51* pArg1, void* pArg2, int nArg3)
                                     {
                                         if (nArg3 == 52)
                                         {
-                                            Object_1457C4020_21 tLocal44;
                                             unsigned char nLocal45;
+                                            Object_1457C4020_21 tLocal44;
                                             String_143E5C680(&tLocal44, (void const*)"Nothing was returned from the server, and under the circumstances, getting nothing is considered an error.", (unsigned long long)Allocator_143E5C680(&nLocal45));
                                             sub_00000001457C5830(pArg1, (Object_1457C5830*)(&tLocal9), 503, &tLocal44);
                                             FreeBuffer(*(Buffer*)(&tLocal44));
@@ -521,21 +522,21 @@ void sub_00000001457C4020(Object_1457C4020_51* pArg1, void* pArg2, int nArg3)
                                                 Object_1457C4020_22 tLocal48;
                                                 void* pLocal47 = sub_000000014580D7E0((Object_14580D7E0*)pLocal46, &tLocal48);
                                                 Object_1457C4020_23 tLocal50;
-                                                bool nLocal49 = !sub_0000000143776CB0((char*)"http:", (char*)c_str(substr(pLocal47, &tLocal50, 0, (void*)5)));
+                                                bool nLocal49 = !sub_0000000143776CB0((char*)"http:", (char*)c_str(substr((Object_14039A230*)pLocal47, &tLocal50, 0, (void*)5)));
                                                 FreeBuffer(*(Buffer*)(&tLocal50));
                                                 FreeBuffer(*(Buffer*)(&tLocal48));
                                                 if (nLocal49)
                                                 {
-                                                    unsigned char nLocal52;
                                                     Object_1457C4020_24 tLocal51;
+                                                    unsigned char nLocal52;
                                                     String_143E5C680(&tLocal51, (void const*)"Failed sending network data.", (unsigned long long)Allocator_143E5C680(&nLocal52));
                                                     sub_00000001457C5830(pArg1, (Object_1457C5830*)(&tLocal9), 400, &tLocal51);
                                                     FreeBuffer(*(Buffer*)(&tLocal51));
                                                 }
                                                 else
                                                 {
-                                                    Object_1457C4020_25 tLocal53;
                                                     unsigned char nLocal54;
+                                                    Object_1457C4020_25 tLocal53;
                                                     String_143E5C680(&tLocal53, (void const*)"Perhaps the Ingest target IS _supposed_ to use SSL?", (unsigned long long)Allocator_143E5C680(&nLocal54));
                                                     sub_00000001457C5830(pArg1, (Object_1457C5830*)(&tLocal9), 401, &tLocal53);
                                                     FreeBuffer(*(Buffer*)(&tLocal53));
@@ -546,8 +547,8 @@ void sub_00000001457C4020(Object_1457C4020_51* pArg1, void* pArg2, int nArg3)
                                             {
                                                 if (nArg3 == 63)
                                                 {
-                                                    Object_1457C4020_26 tLocal55;
                                                     unsigned char nLocal56;
+                                                    Object_1457C4020_26 tLocal55;
                                                     String_143E5C680(&tLocal55, (void const*)"Maximum file size exceeded.", (unsigned long long)Allocator_143E5C680(&nLocal56));
                                                     sub_00000001457C5830(pArg1, (Object_1457C5830*)(&tLocal9), 406, &tLocal55);
                                                     FreeBuffer(*(Buffer*)(&tLocal55));
@@ -557,8 +558,8 @@ void sub_00000001457C4020(Object_1457C4020_51* pArg1, void* pArg2, int nArg3)
                                                 {
                                                     if (nArg3 == 58)
                                                     {
-                                                        unsigned char nLocal58;
                                                         Object_1457C4020_27 tLocal57;
+                                                        unsigned char nLocal58;
                                                         String_143E5C680(&tLocal57, (void const*)"Problem with the local client certificate.", (unsigned long long)Allocator_143E5C680(&nLocal58));
                                                         sub_00000001457C5830(pArg1, (Object_1457C5830*)(&tLocal9), 406, &tLocal57);
                                                         FreeBuffer(*(Buffer*)(&tLocal57));
@@ -568,8 +569,8 @@ void sub_00000001457C4020(Object_1457C4020_51* pArg1, void* pArg2, int nArg3)
                                                     {
                                                         if (nArg3 == 82)
                                                         {
-                                                            unsigned char nLocal60;
                                                             Object_1457C4020_28 tLocal59;
+                                                            unsigned char nLocal60;
                                                             String_143E5C680(&tLocal59, (void const*)"Failed to load CRL file.", (unsigned long long)Allocator_143E5C680(&nLocal60));
                                                             sub_00000001457C5830(pArg1, (Object_1457C5830*)(&tLocal9), 406, &tLocal59);
                                                             FreeBuffer(*(Buffer*)(&tLocal59));
@@ -579,8 +580,8 @@ void sub_00000001457C4020(Object_1457C4020_51* pArg1, void* pArg2, int nArg3)
                                                         {
                                                             if (nArg3 == 83)
                                                             {
-                                                                unsigned char nLocal62;
                                                                 Object_1457C4020_29 tLocal61;
+                                                                unsigned char nLocal62;
                                                                 String_143E5C680(&tLocal61, (void const*)"Issuer check failed.", (unsigned long long)Allocator_143E5C680(&nLocal62));
                                                                 sub_00000001457C5830(pArg1, (Object_1457C5830*)(&tLocal9), 406, &tLocal61);
                                                                 FreeBuffer(*(Buffer*)(&tLocal61));
@@ -612,8 +613,8 @@ void sub_00000001457C4020(Object_1457C4020_51* pArg1, void* pArg2, int nArg3)
                                                                     {
                                                                         if (nArg3 == 91)
                                                                         {
-                                                                            unsigned char nLocal68;
                                                                             Object_1457C4020_32 tLocal67;
+                                                                            unsigned char nLocal68;
                                                                             String_143E5C680(&tLocal67, (void const*)"Status returned failure when asked with CURLOPT_SSL_VERIFYSTATUS.", (unsigned long long)Allocator_143E5C680(&nLocal68));
                                                                             sub_00000001457C5830(pArg1, (Object_1457C5830*)(&tLocal9), 406, &tLocal67);
                                                                             FreeBuffer(*(Buffer*)(&tLocal67));
@@ -678,8 +679,8 @@ void sub_00000001457C4020(Object_1457C4020_51* pArg1, void* pArg2, int nArg3)
                                                                                             {
                                                                                                 if (nArg3 == 35)
                                                                                                 {
-                                                                                                    Object_1457C4020_38 tLocal79;
                                                                                                     unsigned char nLocal80;
+                                                                                                    Object_1457C4020_38 tLocal79;
                                                                                                     String_143E5C680(&tLocal79, (void const*)"A problem occurred somewhere in the SSL/TLS handshake.", (unsigned long long)Allocator_143E5C680(&nLocal80));
                                                                                                     sub_00000001457C5830(pArg1, (Object_1457C5830*)(&tLocal9), 500, &tLocal79);
                                                                                                     FreeBuffer(*(Buffer*)(&tLocal79));
@@ -689,8 +690,8 @@ void sub_00000001457C4020(Object_1457C4020_51* pArg1, void* pArg2, int nArg3)
                                                                                                 {
                                                                                                     if (nArg3 == 80)
                                                                                                     {
-                                                                                                        unsigned char nLocal82;
                                                                                                         Object_1457C4020_39 tLocal81;
+                                                                                                        unsigned char nLocal82;
                                                                                                         String_143E5C680(&tLocal81, (void const*)"Failed to shut down the SSL connection.", (unsigned long long)Allocator_143E5C680(&nLocal82));
                                                                                                         sub_00000001457C5830(pArg1, (Object_1457C5830*)(&tLocal9), 406, &tLocal81);
                                                                                                         FreeBuffer(*(Buffer*)(&tLocal81));
@@ -700,8 +701,8 @@ void sub_00000001457C4020(Object_1457C4020_51* pArg1, void* pArg2, int nArg3)
                                                                                                     {
                                                                                                         if (nArg3 == 89)
                                                                                                         {
-                                                                                                            unsigned char nLocal84;
                                                                                                             Object_1457C4020_40 tLocal83;
+                                                                                                            unsigned char nLocal84;
                                                                                                             String_143E5C680(&tLocal83, (void const*)"No connection available, the session will be queued.", (unsigned long long)Allocator_143E5C680(&nLocal84));
                                                                                                             sub_00000001457C5830(pArg1, (Object_1457C5830*)(&tLocal9), 406, &tLocal83);
                                                                                                             FreeBuffer(*(Buffer*)(&tLocal83));
@@ -711,8 +712,8 @@ void sub_00000001457C4020(Object_1457C4020_51* pArg1, void* pArg2, int nArg3)
                                                                                                         {
                                                                                                             if (nArg3 == 3)
                                                                                                             {
-                                                                                                                unsigned char nLocal86;
                                                                                                                 Object_1457C4020_41 tLocal85;
+                                                                                                                unsigned char nLocal86;
                                                                                                                 String_143E5C680(&tLocal85, (void const*)"Malformed URL.", (unsigned long long)Allocator_143E5C680(&nLocal86));
                                                                                                                 sub_00000001457C5830(pArg1, (Object_1457C5830*)(&tLocal9), 400, &tLocal85);
                                                                                                                 FreeBuffer(*(Buffer*)(&tLocal85));
@@ -822,8 +823,8 @@ void sub_00000001457C4020(Object_1457C4020_51* pArg1, void* pArg2, int nArg3)
         }
         Object_1457C4020_48 tLocal99;
         void* pLocal98 = sub_000000014376F6D0(&tLocal99, nArg3);
-        Object_1457C4020_49 tLocal100;
         unsigned char nLocal101;
+        Object_1457C4020_49 tLocal100;
         String_143E5C680(&tLocal100, (void const*)"GDP-CURL-Code", (unsigned long long)Allocator_143E5C680(&nLocal101));
         String_000000014005D040(sub_00000001457A7C10(&tLocal9.n58, &tLocal100), pLocal98);
         FreeBuffer(*(Buffer*)(&tLocal100));
