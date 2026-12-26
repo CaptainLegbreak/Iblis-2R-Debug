@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000142F77510",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-26 06:24:41Z",
+ "batch": "2d-cx7a-20261225222441",
+ "size": 629,
+ "name": "ShadowRenderPasses::CollectDirectionalDrawCalls",
+ "file": "Source/D2Render/shadow_pass.cpp",
+ "via": "va"
+}
