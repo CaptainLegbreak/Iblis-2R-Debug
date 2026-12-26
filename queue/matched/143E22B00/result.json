@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143E22B00",
+ "target": "Captcha_143E22B00::sub_0000000143E22B00",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143E22B00"
+ ],
+ "imports": {},
+ "source_sha256": "facfcee7f0086f5020ae7e01dc16f9b1fea6fabf991713498254399068bd8d07",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 14:37:21",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 11,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 10:03:52Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "rapidjson: members called inside one another; ours is 1458 bytes, the original is 1442",
+   "compiles": 3,
+   "distance": 1016,
+   "last_problem": "sub_0000000143E22B00: ours is 1458 bytes, the original is 1442",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 14:50:45"
+}

@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001457E9870",
+ "target": "Wmi_1457EA250::sub_00000001457E9870",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001457E9870"
+ ],
+ "imports": {},
+ "source_sha256": "cf28eda8033865ec068ccba3461a7905e212a63bf80a4e87a0cfd56e4b788ff4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 14:42:47",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 15,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 12:22:54Z",
+   "released": "2026-12-26 13:14:18Z",
+   "reason": "conditional temporaries with a flag word: `c ? T(\"...\") : T(p)` with class objects; ours is 2454 bytes, the original is 2520",
+   "compiles": 3,
+   "distance": 1066,
+   "last_problem": "sub_00000001457E9870: ours is 2454 bytes, the original is 2520",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 14:50:45"
+}

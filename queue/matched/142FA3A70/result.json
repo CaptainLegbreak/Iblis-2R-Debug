@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142FA3A70",
+ "target": "VisualDataSystem::Update",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142FA3A70",
+  "0x0000000142FB9630",
+  "0x0000000142FBC7C0"
+ ],
+ "imports": {},
+ "source_sha256": "45b988d35f913494a86112dab69dc5badafecf1dbfe7f4b1d7d30363e5b87aeb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 14:17:38",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 14:50:45"
+}

@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405374B0",
+ "target": "LoadHardwareCursors",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140335550",
+  "0x000000014033B950",
+  "0x000000014033B9D0",
+  "0x00000001405374B0",
+  "0x00000001405392C0",
+  "0x0000000140539340",
+  "0x0000000140539AC0"
+ ],
+ "imports": {},
+ "source_sha256": "7e19a6209b6557dd4a986882dfb633908f8234a9343f76eef6a9a1c2821a2e20",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 14:44:08",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 14:50:45"
+}

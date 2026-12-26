@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141594070",
+ "target": "sub_0000000141594070",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141594070"
+ ],
+ "imports": {},
+ "source_sha256": "7d2080481b5abd15b0d9c3cf58facf56a836e50ea0165a3212ae04666021ef19",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 14:46:20",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 17,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 10:31:27Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "last call takes a, b, a, b with a the slot worked out first; 6 byte(s) differ",
+   "compiles": 2,
+   "distance": 6,
+   "last_problem": "sub_0000000141594070: 6 byte(s) differ, first at +0x33d: ours 78 8b 44 24 44 99 b9 03 / original 74 8b 44 24 44 99 b9 03",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 14:50:45"
+}

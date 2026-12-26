@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410A4360",
+ "target": "sub_00000001410A4360",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001410A4360"
+ ],
+ "imports": {},
+ "source_sha256": "3653da0b6c5baa7c92c113cd615218b1b97019a9e7a6f8257701f15d55cf2d87",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 14:45:09",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 16,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 12:22:54Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "instructions equal; union of four floats and __m128 at 0x80 should stand low, a few 16-byte objects in another order; ours is 1516 bytes, the original is 1517",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "sub_00000001410A4360: ours is 1516 bytes, the original is 1517",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 14:50:45"
+}

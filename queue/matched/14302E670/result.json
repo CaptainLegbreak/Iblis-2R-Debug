@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014302E670",
+ "target": "UIPass::sub_000000014302E670",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142B6D9E0",
+  "0x0000000142C86D20",
+  "0x000000014302E670",
+  "0x0000000143032C20",
+  "0x0000000143032D20"
+ ],
+ "imports": {},
+ "source_sha256": "456acd3e406add56d13abbf411a5ceb2b7206c30e6c88bd7b59e32308ee49ec9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 14:35:02",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 10,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 11:29:44Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "code equal; the two input-element entries (64 bytes) stand at 0x120 below the arrays, so they are no array of that kind; 91 byte(s) differ",
+   "compiles": 2,
+   "distance": 91,
+   "last_problem": "sub_000000014302E670: 91 byte(s) differ, first at +0x19: ours a8 03 00 00 48 8b 05 00 / original 68 03 00 00 48 8b 05 84",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 14:50:45"
+}
