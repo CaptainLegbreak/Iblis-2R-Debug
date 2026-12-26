@@ -538,6 +538,10 @@ class Reader:
                     else: s.argcall[REG[d][0]] = n
                     if n.op == 'ld' and n.sz == 4 and d in ('ecx', 'edx', 'r8d', 'r9d'): q.x = 'zx8'   # worked out in eax first: the parameter is wider
                     if i.op_str == 'eax, eax': s.wideax = q
+                    if m == 'mov' and i.op_str in ('rdx, rax', 'r8, rax', 'r9, rax'):   # `lea rcx, [t+4]; mov rdx, rax`: a sum is worked out before the arguments go to their registers, a member's place after
+                        for z in ARG[:ARG.index(d)]:
+                            w = s.R.get(z)
+                            if w is not None and w.op == 'ao' and w.a[0].op == 'sl' and not w.u and w.q > n.q: s.R[z] = N('first', 8, [w])
                     if n.sz == 4 and d in ('ecx', 'edx', 'r8d', 'r9d') and n is getattr(s, 'wideax', None): q.x = 'zx8'
                     if d in ('ecx', 'edx', 'r8d', 'r9d') and n.op in ('ld', 'zx', 'sx'):
                         for z in ARG:   # what was loaded for the others in between was worked out the same way

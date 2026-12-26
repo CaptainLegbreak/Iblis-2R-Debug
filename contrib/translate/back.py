@@ -1135,7 +1135,7 @@ class Writer:
                     e = st.m.get(d)
                     over = [o for o, x in st.m.items() if o < d < o + max(x.sz, 1)]
                     if over and (st.name, d) not in s.bad and s.opt.get('over', 1): s.bad.update((st.name, o) for o in over); raise Again()   # `&t.n04` is one address, `(char*)&t + 4` one and a copy
-                    if (st.name, d) in s.bad or over: return s.cast('(char*)&%s + %d' % (s.full(key), d), 11, 'char*', want or 'void*', prec)
+                    if (st.name, d) in s.bad or over: s.__dict__.setdefault('pasts', set()).add(d); return s.cast('&((At_%d*)&%s)->b' % (d, s.full(key)), 13, 'char*', want or 'void*', prec)   # a member's place is worked out at once
                     st.used = True
                     if e is None: e = st.m[d] = Ev(1); e.soft = True
                     return s.cast('&%s.%s' % (s.full(key), s.mname(d, e)), 13, (e.type() or 'char') + '*', want or 'void*', prec)
@@ -2121,6 +2121,7 @@ class Writer:
             T.extend(s.stext(x))
         if getattr(s, 'pairs0', False): T.append('struct Pair0 { int a, b; };')
         if s.empties: T.append('struct Empty {};')
+        for n_ in sorted(getattr(s, 'pasts', ())): T.append('struct At_%d { char _[%d]; char b; };' % (n_, n_))
         for n_, k_, w_ in sorted(s.bitset): u_ = US[n_ // 8]; T.append('struct Bits%d_%d_%d { %s%s b : %d; };' % (n_, k_, w_, '%s : %d; ' % (u_, k_) if k_ else '', u_, w_))
         for L in s.boxes.values(): T += L
         if s.ctor: T += ['struct First%d { char _bytes[%d]; };   // the first member, set to 0 by the constructor' % (s.ctor, s.ctor)]
@@ -2301,7 +2302,7 @@ class Writer:
         s.low8 = x.size % 4 == 0 and (bool(x.size % 8) or any(isinstance(o, int) and o % 8 == 4 for o in own))
         s.lowz = 1 if x.size % 2 else 2 if x.size % 4 else 4   # six bytes: no whole number in them, which would make them eight
         wide = any(o in getattr(s, 'al16', ()) for o in own)
-        if wide and not x.m and not x.arr and x.size and x.size % 16 == 0 and (any(o in s.copied for o in own) or not any(z == 16 for o in own for z, _ in s.rd.all.get(o, ()))): return ['struct alignas(16) %s' % x.name, '{', '    void* _unk0x00[%d];' % (x.size // 8), '};']   # copied byte by byte
+        if wide and not x.m and not x.arr and x.size and x.size % 16 == 0 and (any(o in s.copied for o in own) or not any(z == 16 for o in own for z, _ in s.rd.all.get(o, ()))): return ['struct %s%s' % ('alignas(16) ' if x.size != 16 else '', x.name), '{', '    void* _unk0x00[%d];' % (x.size // 8), '};']   # copied byte by byte
         if wide and not x.m and not x.arr and x.size and x.size % 16 == 0: return ['struct %s' % x.name, '{'] + ['    __m128 _unk0x%02X;' % (16 * q) for q in range(x.size // 16)] + ['};']
         half = min([frame.low(o) for o in own if isinstance(o, int)] or [8]) if x.size and own else 8; half = half if half < frame.align(x.size or 1) and not any(e.sz > half for e in x.m.values()) else 0   # an explicit alignment is the only one below its size the compiler keeps
         L = ['struct %s%s' % ('__declspec(align(16)) ' if wide else 'alignas(%d) ' % half if half else 'alignas(8) ' if x.__dict__.get('al') else '', x.name), '{'] + (['    %s() = default;' % x.name, '    %s(int, int, int);' % x.name] if x.__dict__.get('np') else []); at = 0; al = 1; pk = any(o % e.sz for o, e in x.m.items()) or bool(x.size) and any(e.sz <= 8 and x.size % e.sz for e in x.m.values())

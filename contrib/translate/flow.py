@@ -425,7 +425,7 @@ class Flow:
                 if len(h) == 1 and saved_(s, h[0][0], k - 1) and sum(1 for it in s.it if it.n is not None for w in walk(it.n) if w.op == 'sl' and w.d == v) == 2:
                     w = N('valcopy', 8, [N('valcast', 8, [x.n.a[1]], z)], z); w.u = True; h[0][0].a[h[0][1]] = w; y.a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.rd.alone.add(v); s.count(); k = max(0, k - 2); continue
             if len(hit) != 1: continue
-            if x.n.op == 'copy' and x.n.a[1].op in ('call', 'rcall') and x.n.a[1].sz == 8 and s.opt.get('once', 1): continue   # by value it would be copied twice: a reference to the result
+            if x.n.op == 'copy' and x.n.a[1].op in ('call', 'rcall') and x.n.a[1].sz == 8 and not (x.n.a[1].op == 'rcall' and x.n.a[1].d[2]) and s.opt.get('once', 1): continue   # by value it would be copied twice: a reference to the result
             p, i = hit[0]; q = min(w.q for w in walk(x.n))
             r = s.proto(p.a[0].d)[2] if z == 16 and s.proto and p.a[0].op == 'fn' else None   # the callee's verified prototype says it takes an __m128
             def early(w, m):   # w was put away in front of the copy: an argument, or what is called, of the same expression

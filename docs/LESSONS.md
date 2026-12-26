@@ -294,6 +294,10 @@ Add to this file when something new explains more than one function. One lesson,
 - **`mov rax, [value]; mov rcx, [place]; mov [rcx], rax`** between two locals is `__iso_volatile_store64(place, value)`, what `std::atomic` stores with. A plain assignment loads the place first.
 - **`call __report_rangecheckfailure`** stands only where a `char` array of known size is indexed by its own name: `extern char g_szText[256]; g_szText[i] = 0;`, not through a pointer.
 - **The judge tells overloaded constructors apart by the class name in the first parameter**, so at most one of them may start with a plain type, and that one goes last.
+- **One `jmp` or two.** A forward `goto` in a C unit (`// iblis: lang:c`) is a single `jmp`; in C++ it is two. A single `jmp` in a C++ function means the way out leaves a scope with a destructor, or an SEH `__try` (`__leave`).
+- `(char*)&t + 4` as an argument is worked out before the arguments go to their registers (`lea rcx, [t + 4]; mov rdx, rcx`-like, by way of a register); `&t.member` is `lea rdx, [t + 4]` in place.
+- A 16-byte struct declared `alignas(16)` is copied with `movups`; without it, by `rep movsb`. A larger one is the other way: leave `alignas` off unless the frame needs it.
+- A class with a constructor that a call hands back, passed on by value, is copied once only.
 
 ## Library functions: use the library's own source (2d-8osc, 2026-12-25)
 
