@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-26 14:18:07Z",
+  "released": "2026-12-26 14:57:16Z",
+  "reason": "Batch 44 fresh 1000+ target, marker eh:sc, prototypes written for all 3 same-code callees and the .rdata global before the body; source is 4373 B SHA1/SHA-extension code with no Codex source and body not built; starter 3 B vs target 4373 B, first diff +0x0, offset 0x0",
+  "compiles": 2,
+  "distance": 5370,
+  "last_problem": "sub_00000001459F2D30: ours is 3 bytes, the original is 4373",
+  "best": true
+ }
+]
