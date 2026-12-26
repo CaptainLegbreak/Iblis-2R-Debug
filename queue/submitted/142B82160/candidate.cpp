@@ -18,10 +18,75 @@ bool sub_000000014040C4B0(D2AssertSite*, const char*);   // 0x000000014040C4B0
 enum class E8 : unsigned char {};
 struct Object_142B953B0;
 struct Object_142BC56D0;
-struct Object_142D77400;
 struct Object_142E74290;
 struct Object_142FDFD00_2;
-struct Object_1430EFEC0;
+
+struct Empty_142C7A8D0 {};
+struct Empty_142C29050 {};
+struct View_142C29050
+{
+    void sub_0000000142C29050(Empty_142C29050);   // 0x0000000142C29050
+    void* p00;                          // 0x00
+};
+struct Registry_142C7A8D0
+{
+    View_142C29050 sub_0000000142C7A8D0(Empty_142C7A8D0);   // 0x0000000142C7A8D0
+};
+struct System_1416F7360
+{
+    Registry_142C7A8D0* sub_00000001416F7360();   // 0x00000001416F7360
+};
+struct Item_142B3BE70
+{
+    Item_142B3BE70(const Item_142B3BE70&);   // 0x0000000142B3BE70
+    ~Item_142B3BE70();                  // 0x0000000142B3E890
+    char _unk0x00[0xB8];
+    unsigned long long nB8;             // 0xB8
+};
+struct Iterator_142B400E0
+{
+    bool operator!=(const Iterator_142B400E0&) const;   // 0x0000000142B400E0
+    Item_142B3BE70& operator*() const;   // 0x0000000142B40E90
+    void operator++();                  // 0x0000000142B41CD0
+    void* p00;                          // 0x00
+};
+struct Items_142CE4430
+{
+    Iterator_142B400E0 begin();         // 0x0000000142CE4430
+    Iterator_142B400E0 end();           // 0x0000000142CEF390
+    void* a00[5];                       // 0x00
+};
+struct Locked_142B45DE0
+{
+    ~Locked_142B45DE0();                // 0x0000000142B3EB50
+    void* a00[2];                       // 0x00
+    Items_142CE4430 t10;                // 0x10
+};
+struct Lock_142B45DE0
+{
+    Locked_142B45DE0 sub_0000000142B45DE0();   // 0x0000000142B45DE0
+};
+struct Pair_142CA89E0
+{
+    unsigned char nFirst;               // 0x00
+    int nSecond;                        // 0x04
+};
+struct Iterator_142CF0660
+{
+    Pair_142CA89E0* operator->() const;   // 0x0000000142CA89E0
+    bool operator!=(const Iterator_142CF0660&) const;   // 0x0000000142CA2EF0
+    void* p00;                          // 0x00
+};
+struct Renderer_142D77400
+{
+    void sub_0000000142D77400(int);     // 0x0000000142D77400
+};
+struct Object_1430EFEC0
+{
+    void sub_00000001430EFEC0(int);     // 0x00000001430EFEC0
+};
+Renderer_142D77400* sub_000000014038F960();   // 0x000000014038F960
+// iblis: differs the classes the calls show
 struct Object_142B82160;
 struct Object_142B82160_1;
 struct Object_142B82160_2;
@@ -50,6 +115,8 @@ struct Container_142C87AB0
 {
     Container_142C87AB0(std::initializer_list<Element_142BC56D0>, const Extra0_142C87AB0&, const Extra1_142C87AB0&);   // 0x0000000142C87AB0
     ~Container_142C87AB0();   // 0x0000000142C9CBA0
+    Iterator_142CF0660 find(const E8&);   // 0x0000000142CF0660
+    Iterator_142CF0660 end();   // 0x0000000142CEF3D0
     void* _unk0x00[1];
 };
 #pragma pack(push, 1)
@@ -112,7 +179,7 @@ struct Object_142B82160_7
 };
 struct Object_142B82160_8
 {
-    long long _unk0x00[2];
+    long long _unk0x00[8];
 };
 struct Object_142B82160_9
 {
@@ -136,33 +203,14 @@ struct Object_142B82160_12
 };
 
 extern void* g_000000014797B4C0;   // 0x000000014797B4C0
-void* sub_000000014038F960();   // 0x000000014038F960
 namespace EntitySystem { 
 void* GetInstance();   // 0x00000001416F7130
 }
-void* sub_00000001416F7360(void*);   // 0x00000001416F7360
-void sub_0000000142B3BE70(void*, void*);   // 0x0000000142B3BE70
-void sub_0000000142B3E890(void*);   // 0x0000000142B3E890
-void sub_0000000142B3EB50(void*);   // 0x0000000142B3EB50
-bool sub_0000000142B400E0(void*, void*);   // 0x0000000142B400E0
-void* sub_0000000142B40E90(void*);   // 0x0000000142B40E90
-void sub_0000000142B41CD0(void*);   // 0x0000000142B41CD0
-void* sub_0000000142B45DE0(void*, void*);   // 0x0000000142B45DE0
 void sub_0000000142B953B0(Object_142B953B0*);   // 0x0000000142B953B0
-void sub_0000000142C29050(void*, unsigned char);   // 0x0000000142C29050
-void* sub_0000000142C7A8D0(void*, void*, unsigned char);   // 0x0000000142C7A8D0
-bool sub_0000000142CA2EF0(void*, void*);   // 0x0000000142CA2EF0
-void* sub_0000000142CA89E0(void*);   // 0x0000000142CA89E0
 bool sub_0000000142CC2A60(void*);   // 0x0000000142CC2A60
 void* sub_0000000142CC6940(void*);   // 0x0000000142CC6940
-void sub_0000000142CE4430(void*, void*);   // 0x0000000142CE4430
-void sub_0000000142CEF390(void*, void*);   // 0x0000000142CEF390
-void* sub_0000000142CEF3D0(void*, void*);   // 0x0000000142CEF3D0
-void sub_0000000142CF0660(void*, void*, void*);   // 0x0000000142CF0660
-void sub_0000000142D77400(Object_142D77400*, int);   // 0x0000000142D77400
 void sub_0000000142E74290(Object_142E74290*, unsigned char, unsigned char);   // 0x0000000142E74290
 void sub_0000000142FDFD00(Object_142FDFD00_2*);   // 0x0000000142FDFD00
-void sub_00000001430EFEC0(Object_1430EFEC0*, int);   // 0x00000001430EFEC0
 
 // 0x0000000142B82160
 void sub_0000000142B82160(Object_142B82160* pArg1, E8 nArg2)
@@ -206,47 +254,28 @@ void sub_0000000142B82160(Object_142B82160* pArg1, E8 nArg2)
         unsigned char nLocal6 = (unsigned char)nArg2;
         sub_0000000142E74290((Object_142E74290*)(&pArg1->n8E34), nLocal6, nLocal5);
         sub_0000000142B953B0((Object_142B953B0*)pArg1);
-        Object_142B82160_6 tLocal9 = {};
-        Object_142B82160_7 tLocal13 = {};
-        void* pLocal7 = sub_00000001416F7360(EntitySystem::GetInstance());
-        unsigned char nLocal8 = tLocal9.n00;
-        void* pLocal11;
-        void* pLocal10 = sub_0000000142C7A8D0(pLocal7, &pLocal11, nLocal8);
-        unsigned char nLocal12 = tLocal13.n00;
-        sub_0000000142C29050(pLocal10, nLocal12);
-        void* pLocal14 = &pArg1->n26CF8;
-        struct { Object_142B82160_8 a; Object_142B82160_10 b; } g_205_215;
-        sub_0000000142B45DE0(pLocal14, &g_205_215.a);
-        Object_142B82160_9 tLocal17;
-        void* pLocal16 = &tLocal17;
-        void* pLocal18;
-        sub_0000000142CE4430(pLocal16, &pLocal18);
-        void* pLocal19;
-        sub_0000000142CEF390(pLocal16, &pLocal19);
-        for (; sub_0000000142B400E0(&pLocal18, &pLocal19); sub_0000000142B41CD0(&pLocal18))
+        Empty_142C7A8D0 tExclude = {};
+        Empty_142C29050 tSort = {};
+        ((System_1416F7360*)EntitySystem::GetInstance())->sub_00000001416F7360()->sub_0000000142C7A8D0(tExclude).sub_0000000142C29050(tSort);
         {
-            sub_0000000142B3BE70(&g_205_215.b, sub_0000000142B40E90(&pLocal18));
-            sub_0000000142FDFD00((Object_142FDFD00_2*)g_205_215.b.nB8);
-            sub_0000000142B3E890(&g_205_215.b);
+            Locked_142B45DE0 tLocked = ((Lock_142B45DE0*)&pArg1->n26CF8)->sub_0000000142B45DE0();
+            for (Item_142B3BE70 tItem : tLocked.t10)
+            {
+                sub_0000000142FDFD00((Object_142FDFD00_2*)tItem.nB8);
+            }
         }
-        sub_0000000142B3EB50(&g_205_215.a);
-        static Container_142C87AB0 s_t14AFCAB80({ Element_142BC56D0((unsigned char)0, 0), Element_142BC56D0((unsigned char)1, 2), Element_142BC56D0((unsigned char)2, 1), Element_142BC56D0((unsigned char)3, 0), Element_142BC56D0((unsigned char)4, 0) }, Extra0_142C87AB0(), Extra1_142C87AB0());
-        void* pLocal21;
-        sub_0000000142CF0660(&s_t14AFCAB80, &pLocal21, &nArg2);
-        void* pLocal22;
-        if (sub_0000000142CA2EF0(&pLocal21, sub_0000000142CEF3D0(&s_t14AFCAB80, &pLocal22)))
+        static Container_142C87AB0 s_t14AFCAB80({ Element_142BC56D0{ (unsigned char)0, 0 }, Element_142BC56D0{ (unsigned char)1, 2 }, Element_142BC56D0{ (unsigned char)2, 1 }, Element_142BC56D0{ (unsigned char)3, 0 }, Element_142BC56D0{ (unsigned char)4, 0 } }, Extra0_142C87AB0(), Extra1_142C87AB0());
+        Iterator_142CF0660 hLevel = s_t14AFCAB80.find(nArg2);
+        if (hLevel != s_t14AFCAB80.end())
         {
-            void* pLocal23 = sub_000000014038F960();
-            int nLocal24 = ((Object_142B82160_11*)sub_0000000142CA89E0(&pLocal21))->n04;
-            sub_0000000142D77400((Object_142D77400*)pLocal23, nLocal24);
+            sub_000000014038F960()->sub_0000000142D77400(hLevel->nSecond);
         }
         else
         {
 #line 3699 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\renderer.cpp"
             D2_ASSERT_TEXT_MESSAGE(false, "false", "No default texture mip drop level defined");
         }
-        void* pLocal25 = &pArg1->n23030;
-        sub_00000001430EFEC0((Object_1430EFEC0*)pLocal25, pArg1->n8E6C);
+        ((Object_1430EFEC0*)&pArg1->n23030)->sub_00000001430EFEC0(pArg1->n8E6C);
         Object_142B82160_12* pLocal26 = (Object_142B82160_12*)sub_0000000142CC6940(&pArg1->n224E0);
         if (nArg2 < (E8)3)
         {
