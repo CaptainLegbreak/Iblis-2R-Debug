@@ -12,9 +12,10 @@ What has to agree for EQUAL:
     (__imp_X) must be the same import; a lambda, static, string literal or other body the compiler makes for this
     file is compared at the address the original uses, recursively (bytes, length, its own relocations);
   * calls and pointers that go through the incremental linker's jump table are followed to the function itself;
+  * the array constructor helper of `new T[n]` may be the copy of the other language standard, compared as strictly;
   * the unwind info (.xdata) the compiler made for the function, compared byte for byte with the original's.
 """
-import argparse, collections, json, os, re, shutil, struct, sys, time
+import argparse, collections, json, os, re, shutil, struct, sys, tempfile, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 
@@ -59,6 +60,26 @@ def _runtime_symbols():
         if 'memcpy' in known:
             known.setdefault('memmove', known['memcpy'])      # memcpy.obj defines both at one address
     return known
+
+
+# `vector constructor iterator': what `new T[n]` and `T a[n]` call for a T with a constructor and no destructor
+ARRAY_HELPER = '??_H@YAXPEAX_K1P6APEAX0@Z@Z'
+_ARRAY_UNITS = {}
+
+
+def array_helper_unit(std):
+    """The object of a small unit that needs the array constructor helper, compiled in one standard (once a run)."""
+    if std not in _ARRAY_UNITS:
+        with tempfile.TemporaryDirectory(prefix='iblis-array-') as d:
+            src = os.path.join(d, 'array.cpp')
+            with open(src, 'w') as f:
+                f.write('%sstruct T { T(); int n; };\nT* Make(unsigned long long n) { return new T[n]; }\n'
+                        % ('// iblis: std:c++17\n' if std == 'c++17' else ''))
+            ok, out = compile_unit(src, src[:-4] + '.obj')
+            if not ok:
+                raise RuntimeError('the array helper unit does not compile: ' + out[-400:])
+            _ARRAY_UNITS[std] = Obj(src[:-4] + '.obj')
+    return _ARRAY_UNITS[std]
 
 
 class Comparer:
@@ -314,6 +335,32 @@ class Comparer:
         return False
 
     def function(self, sym, va):
+        if sym['name'] != ARRAY_HELPER:
+            return self.body(sym, va)
+        try:
+            self.body(sym, va)
+        except Mismatch as e:
+            self.array_helper(va, e)
+
+    def array_helper(self, va, why):
+        """The array constructor helper of `new T[n]` (owner-approved 2026-12-26). The compiler makes it in every unit that
+        needs it, one shape in C++14 and another in C++17, and the linker keeps one unit's copy for the whole program, so a
+        unit can be right in every byte and still make the other shape. When this unit's copy differs, the copy the same
+        compiler makes in the other standard is compared instead, just as strictly: every byte, relocation and unwind entry."""
+        for std in ('c++14', 'c++17'):
+            obj = array_helper_unit(std)
+            sym = next((f for f in obj.functions() if f['name'] == ARRAY_HELPER), None)
+            other = Comparer(self.img, obj, {}, {})
+            try:
+                other.body(sym, va)
+            except Mismatch:
+                continue
+            self.notes += other.notes
+            self.notes.append('  the program keeps the array constructor helper of a %s unit' % std.upper())
+            return
+        raise why
+
+    def body(self, sym, va):
         sec = self.obj.sections[sym['sec'] - 1]
         later = [s['value'] for s in self.obj.symbols.values()
                  if s['sec'] == sym['sec'] and s['type'] == 0x20 and s['value'] > sym['value']

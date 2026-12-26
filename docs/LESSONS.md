@@ -624,5 +624,6 @@ object's address and the arguments in slots first: C++17 with parentheses (0x144
 - Library text that matched as it stands: `std::deque::emplace_back` (0x145A554E0), `std::vector::_Emplace_reallocate` with eh:sc (0x145A494D0), ImGui and ImGuizmo with their unions (0x1439C9E70, 0x142990020),
   curl as `// iblis: lang:c` (0x1436CC530).
 
-**What stays open, and why**: `new T[n]` in a C++14 unit makes the array constructor helper (`??_H`) in its C++14 form, 92 bytes; the program keeps the C++17 one, 102 bytes (0x14033B950). 0x143937E80 and
-0x143925960 are equal but for that.
+**`new T[n]` in a C++14 unit** makes the array constructor helper (`??_H`) in its C++14 form, 92 bytes; the program keeps a C++17 unit's, 102 bytes (0x14033B950). The judge accepts the helper from either
+standard (owner, 2026-12-26), compared in full with a copy the same compiler makes; everything else in the unit is judged as before. So write `new T[n]` and take the standard the function's own code asks for
+(0x143937E80, 0x143925960).
