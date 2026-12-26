@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001453092C0",
+ "chat": "2d-8osc",
+ "contributor": "8osc",
+ "claimed": "2026-12-26 00:01:43Z",
+ "batch": "2d-8osc-20261225160143",
+ "size": 2340,
+ "name": "sub_00000001453092C0",
+ "file": "Source/BlizzardLibs/lib/NetworkClient/src/proxy_socket_adapter.cpp",
+ "via": "va"
+}
