@@ -19,5 +19,15 @@
   "distance": 1015,
   "last_problem": "sub_0000000140736D20: ours is 3058 bytes, the original is 3043",
   "best": true
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-26 14:06:55Z",
+  "released": "2026-12-26 14:11:09Z",
+  "reason": "marker fp:fast (source already had std:c++17); before: 3058/3043 bytes, frame open with float compares lacking parity branch; after marker: 3068/3043, first at +0x8c: orig 50 f3 0f 10 84 24 40 03 / ours 58 f3 0f 10 84 24 40 03; fp:fast made it 10 bytes larger; 1 compile this batch.",
+  "compiles": 1,
+  "distance": 1025,
+  "last_problem": "sub_0000000140736D20: ours is 3068 bytes, the original is 3043"
  }
 ]
