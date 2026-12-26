@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437A6CA0",
+ "target": "sub_00000001437A6CA0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437A6CA0"
+ ],
+ "imports": {},
+ "source_sha256": "f363b6232fc1c39844226769844e13ff984e64749c5632d6019b4361d5bc0515",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 14:06:20",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 02:15:52Z",
+   "released": "2026-12-26 05:33:58Z",
+   "reason": "translator, late 2026-12-25: 372 instructions differ, DIFF sub_00000001437A6CA0: ours is 5671 bytes, the original is 6272",
+   "compiles": 1,
+   "distance": 1601,
+   "last_problem": "sub_00000001437A6CA0: ours is 5671 bytes, the original is 6272",
+   "best": true
+  }
+ ]
+}
