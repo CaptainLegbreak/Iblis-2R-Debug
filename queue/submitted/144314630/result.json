@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144314630",
+ "target": "vpx_fdct16x16_sse2",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144314630",
+  "0x000000014433B6F0",
+  "0x000000014433B720",
+  "0x000000014433B7F0"
+ ],
+ "imports": {},
+ "source_sha256": "a1de2234bfd20a63e78d33adee976cc6a1eb650ec2342ff6a0b7418f3d238294",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 17:12:43",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}

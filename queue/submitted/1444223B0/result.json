@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001444223B0",
+ "target": "vp9_fdct8x8_quant_ssse3",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001444223B0"
+ ],
+ "imports": {},
+ "source_sha256": "d00181229b2de9c3966f16012a0b09dddafe48fca97f70d1b8f1094c0b9139a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 17:12:43",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}

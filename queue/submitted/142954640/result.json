@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142954640",
+ "target": "ImGui::ColorEdit4",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, ??_I@YAXPEAX_K1P6AX0@Z@Z"
+ ],
+ "functions_verified": [
+  "0x00000001403D4670",
+  "0x00000001403D46C0",
+  "0x00000001404510C0",
+  "0x00000001404510D0",
+  "0x0000000140451140",
+  "0x0000000142954640",
+  "0x000000014295E1D0",
+  "0x000000014295E580",
+  "0x000000014295E650",
+  "0x000000014295ECB0",
+  "0x000000014296FE20",
+  "0x000000014298BCC0",
+  "0x000000014298C140",
+  "0x000000014298C300"
+ ],
+ "imports": {},
+ "source_sha256": "6e11909d7affab4dff6de930e45d7671af39fe4d478eb9f867bf156dc757e5d1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 17:13:01",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
