@@ -23,7 +23,7 @@ def slot_of(n): return n.a[0].d if n.op == 'ld' and n.a[0].op == 'sl' else None
 
 class Flow:
     proto = None
-    def __init__(s, rd, opt): s.rd, s.opt = rd, opt; s.it = rd.items; s.bv = set(byval.table(rd.P.BASE)) if opt.get('byval', 1) else set(); s.handed = set(); s.img = rd.img; s.gotos = set(); s.comma = 0; s.loads = {}; s.base = rd.P.BASE
+    def __init__(s, rd, opt): s.rd, s.opt = rd, opt; s.it = rd.items; s.bv = set(byval.table(rd.P.BASE)) if opt.get('byval', 1) else set(); s.handed = set(); s.madein = False; s.img = rd.img; s.gotos = set(); s.comma = 0; s.loads = {}; s.base = rd.P.BASE
     def index(s): s.ix = {}; [s.ix.setdefault(x.a, k) for k, x in enumerate(s.it)]
     def count(s):
         s.loads = {}; s.stores = {}; s.addrs = set()
@@ -217,7 +217,7 @@ class Flow:
             if any(np) and not all(np): continue
             for y, c, i, z in L:
                 v = at(c.a[i]); w = N('call', 8, c.a[:i] + c.a[i+1:], c.d); w.x = 8; w.q = c.q; w.u = True; r = N('rcall', 8, [w], (z, i - 1, np[0])); r.q = c.q; r.x = 'init'; r.u = True
-                y.n.a[1] = r; s.rd.big[v] = z; s.rd.alone.add(v); s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.handed.add(at(y.n.a[0]))
+                y.n.a[1] = r; s.rd.big[v] = z; s.rd.alone.add(v); s.rd.back.setdefault(z, set()).update((v, at(y.n.a[0]))); s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.handed.add(at(y.n.a[0]))
         s.moved()
     def vectors(s):
         """__m128 x = f(...): C++14 puts every call's result away and copies it from there, C++17 makes it in its place. So does Struct x = { f(...), g(...) }"""
@@ -412,6 +412,68 @@ class Flow:
             for v in gone: s.rd.slots.pop(v, None); s.rd.lea.discard(v)
             s.count(); k = q + 3
         s.index()
+    def flagged(s):
+        """c ? T(a) : T(b): objects made in one branch of an expression. A flag says which exist (`flag |= 1` behind the constructor), and they go behind the whole statement: `if (flag & 1) { flag &= ~1; ~T(); }`"""
+        def at(w): return w.a[0].d if w.op == 'ao' and w.a[0].op == 'sl' else None
+        def cut(k):
+            old = s.it[k].a; new = s.after(k)
+            if new != old and not any(b.a == old for q, b in enumerate(s.it) if q != k):
+                for z in s.it:
+                    if z.t == old: z.t = new
+            del s.it[k]
+        def mask(x, op): return x.n.a[1].a[1].d if x.k == 'S' and x.n.op == '=' and x.n.a[0].sz == 4 and slot_of(x.n.a[0]) is not None and x.n.a[1].op == op and slot_of(x.n.a[1].a[0]) == slot_of(x.n.a[0]) and x.n.a[1].a[1].op == 'c' else None
+        C = {}
+        for F in sorted({slot_of(x.n.a[0]) for x in s.it if mask(x, '|') is not None}):
+            ok = True; make = {}; gone = {}; first = []
+            for k, x in enumerate(s.it):
+                w = [z for z in walk(x.n) if z.op == 'sl' and z.d == F] if x.n is not None else []
+                if not w: continue
+                if x.k == 'S' and x.n.op == '=' and slot_of(x.n.a[0]) == F and x.n.a[1].op == 'c' and x.n.a[1].d == 0: first.append(x); continue
+                if x.k == 'S' and slot_of(x.n.a[0]) == F and mask(x, '|') is not None and k and s.it[k-1].k == 'S' and s.it[k-1].n.op == 'do' and s.it[k-1].n.a[0].op == 'call' and s.it[k-1].n.a[0].a[0].op == 'fn': make.setdefault(mask(x, '|'), []).append((s.it[k-1], x)); continue
+                if x.k == 'C' and x.n.op == 'cmp' and x.n.d[0] == '==' and x.n.a[0].op == '&' and slot_of(x.n.a[0].a[0]) == F and x.n.a[0].a[1].op == 'c' and k + 2 < len(s.it):
+                    b = x.n.a[0].a[1].d; y, z = s.it[k+1:k+3]; c = z.n.a[0] if z.k == 'S' and z.n.op == 'do' else z.n if z.k == 'R' else None
+                    if y.k == 'S' and slot_of(y.n.a[0]) == F and mask(y, '&') == ~b & 0xFFFFFFFF and c is not None and c.op == 'call' and c.a[0].op == 'fn' and len(c.a) == 2 and at(c.a[1]) is not None: gone.setdefault(b, []).append((x, y, z, at(c.a[1]), c.a[0].d)); continue
+                if x.k == 'S' and mask(x, '&') is not None and slot_of(x.n.a[0]) == F: continue
+                ok = False
+            if not ok or not make or set(make) != set(gone) or not first or any(len(g) != 1 for g in gone.values()): continue
+            plan = []
+            for b, L in make.items():
+                T, de = gone[b][0][3:]
+                for d, m in L:
+                    c = d.n.a[0]; i = next((i for i in (1, 2) if len(c.a) > i and at(c.a[i]) == T), None); k = s.it.index(m)
+                    if i is None: ok = False; break
+                    U = [(p, q) for y in s.it[k+1:] if y.n is not None for p in walk(y.n) for q, w in enumerate(p.a) if w is c]
+                    U += [(y, None) for y in s.it[k+1:] if y.n is c]
+                    if not U: U = [(p, q) for y in s.it[k+1:] if y.n is not None and y is not gone[b][0][2] for p in walk(y.n) for q, w in enumerate(p.a) if at(w) == T]
+                    if len(U) != 1 or U[0][1] is None: ok = False; break
+                    plan.append((d, m, c, i, T, de, U[0]))
+                if not ok: break
+            if not ok: continue
+            for d, m, c, i, T, de, (p, q) in plan:
+                if i == 1: o = N('obj', 8, c.a[2:], T); o.x = (c.a[0].d, de, False); C[c.a[0].d] = de, T
+                else: o = N('obj', 8, c.a[:i] + c.a[i+1:], T); o.x = (c.a[0].d, de, 'back', i - 1)
+                o.u = True; o.q = c.q; w = N('objp', 8, [o]); w.u = True; w.q = c.q; p.a[q] = w; s.rd.alone.add(T)
+            for d, m, *_ in plan: cut(s.it.index(d)); cut(s.it.index(m))
+            for g in gone.values():
+                x, y, z = g[0][:3]; cut(s.it.index(x)); cut(s.it.index(y))
+                if z.k == 'R': z.n = None
+                else: cut(s.it.index(z))
+                s.rd.slots.pop(g[0][3], None); s.rd.lea.discard(g[0][3])
+            for x in first: cut(s.it.index(x))
+            s.rd.slots.pop(F, None); s.rd.alone.add(F); s.madein = True; s.index(); s.count()
+        for y in s.it if C else ():   # the same constructor called for an object with a name
+            for w in walk(y.n) if y.n is not None else ():
+                if w.op == 'call' and w.a[0].op == 'fn' and w.a[0].d in C and len(w.a) > 1: w.op = 'ctorat'; w.d = (w.a[0].d,) + C[w.a[0].d]; w.a = w.a[1:]
+    def whole(s):
+        """what an object made on the spot was put away in belongs to the statement that uses it: the object is gone behind it"""
+        for _ in range(20):
+            s.count(); s.force = {slot_of(x.n.a[0]) for x in s.it if x.k == 'S' and x.n.op == '=' and slot_of(x.n.a[0]) is not None and any(w.op == 'objp' for w in walk(x.n.a[1]))}
+            n = len(s.it)
+            for x in s.it:   # `c ? T(a) : T(b)` is a reference, put away once more than a pointer would be
+                if x.k == 'S' and x.n.op == '=' and slot_of(x.n.a[0]) in s.force and x.n.a[1].op == '?': x.n.a[1].op = 'lsel'
+            if s.force: s.folds('force')
+            s.ternaries()
+            if len(s.it) == n: break
     def returned(s):
         """g(f(...)) with f handing back an object that has a destructor: f fills it in, g gets what f returns, and the object goes behind the statement"""
         def at(w): return w.a[0].d if w.op == 'ao' and w.a[0].op == 'sl' else None
@@ -866,7 +928,7 @@ class Flow:
                 if how == 'args' and not any(z.op == 'call' and any(w is l for w in z.a[1:]) for z in walk(s.it[j].n)): continue
                 if x.n.a[1].op == 'call' and x.n.a[1].x is None: x.n.a[1].x = l.sz
                 x.n.a[1].f = True
-                if how == 'force' and l.sz == 8 and not s.opt.get('notmp') and not any(z.op == 'call' for z in walk(x.n.a[1])) and any(z.op == 'call' and any(w is l for w in z.a[2:]) for z in walk(s.it[j].n)): x.n.a[1] = N('tmp', 8, [x.n.a[1]])
+                if how == 'force' and l.sz == 8 and not s.opt.get('notmp') and not any(z.op in ('call', 'objp') for z in walk(x.n.a[1])) and any(z.op == 'call' and any(w is l for w in z.a[2:]) for z in walk(s.it[j].n)): x.n.a[1] = N('tmp', 8, [x.n.a[1]])
                 if how == 'force' and x.n.a[1].op in ('+', 'call'): l = next((z for z in walk(s.it[j].n) if z.op == 'first' and z.a[0] is l), l)   # put away while the others were worked out: nothing says it was first
                 if s.it[j].n is l: s.it[j].n = x.n.a[1]
                 else: s.subst(s.it[j].n, l, x.n.a[1])
@@ -1085,7 +1147,9 @@ class Flow:
         if s.opt.get('rets', 1): s.rets()
         s.valcopies(); s.nested(); s.aggs(); s.vectors(); s.bases()
         s.statics(); s.ends(); s.asserts()
+        if s.opt.get('flagged', 1): s.flagged()
         if s.opt.get('objects', 1): s.returned(); s.objects(); s.returned()
+        if s.madein: s.whole()
         s.ternaries(); s.reassert()
         if s.inside: s.folds('inside')
         s.force = set(); s.folds('callee')

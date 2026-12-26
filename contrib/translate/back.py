@@ -284,7 +284,7 @@ class Writer:
         if o == 'ld': return s.load(n)[1]
         if o == 'assign': return s.ty(n.a[0])
         if o == 'valcopy': return s.valtype(n)
-        if o in ('ilist', 'byval', 'empty', 'ref', 'tmp', 'agg', 'listend', 'rcall', 'rref', 'temp', 'obj'): return 'void*'
+        if o in ('ilist', 'byval', 'empty', 'ref', 'tmp', 'agg', 'listend', 'rcall', 'rref', 'temp', 'obj', 'objp', 'ctorat', 'lsel'): return 'void*'
         if o == 'call': return s.calltype(n)
         if o in ('ao', 'lea', 'fn', 'first', 'base2', 'end'): return 'void*'
         if o in ('cmp', '!', '&&', '||', 'comma'): return 'bool'
@@ -795,6 +795,13 @@ class Writer:
     def ex(s, n, want=None, prec=0):
         o = n.op
         if o == 'agg': c = s.agg(n); T = next(k for k, v in s.aggt.items() if v == c); return '%s{ %s }' % (c, ', '.join(s.ex(x, p, 1) for x, p in zip(n.a, T)))
+        if o == 'lsel':
+            y = next(z for z in n.a[1:] if z.op == 'objp') if any(z.op == 'objp' for z in n.a[1:]) else None; Y = s.objof(y.a[0])[0] if y is not None else 'char'
+            return s.cast('&(%s ? %s)' % (s.cond(n.a[0], 4), ' : '.join('*(const %s*)%s' % (Y, s.ex(z, None, 14)) for z in n.a[1:])), 14, 'const void*', want or 'void*', prec)
+        if o == 'ctorat':
+            z = n.d[2]; w = N('obj', 8, n.a[1:], z); w.x = n.d[:2] + (False,); c, ps = s.objof(w)
+            return s.cast('&((%s*)%s)->%s::%s(%s)' % (c, s.ex(n.a[0], None, 15), c, c, ', '.join(s.ex(x, p, 1) for x, p in zip(n.a[1:], ps))), 14, 'void*', want, prec)
+        if o == 'objp': c = s.objof(n.a[0])[0]; return s.cast('&(const %s&)%s' % (c, s.ex(n.a[0], None, 14)), 14, 'const void*', want or 'void*', prec)
         if o == 'obj' and len(n.x) == 4:
             class R: name = s.objof(n)[0]
             w = N('call', 8, list(n.a), None); w.u = True; w.q = n.q; r = N('rcall', 8, [w], (0, n.x[3], False)); return s.rcall(r, R)
@@ -1250,6 +1257,7 @@ class Writer:
         o = n.op
         if o == 'do': 
             c = n.a[0]
+            if c.op == 'ctorat': return s.ex(c)[1:] + ';'
             if n.d == 'empty': return 'if (%s) {}' % s.cond(N('cmp', 1, [N('zx', 4, [c]), const(0, 4)], ('!=', False)), 0)
             return s.callex(c) + ';' if n.d != 'zero' else '(%s, 0);' % s.callex(c)
         if o == 'static': return s.static(n)

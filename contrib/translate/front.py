@@ -381,7 +381,7 @@ class Reader:
             if i.mnemonic == 'mov' and k + 11 < len(I) and I[k+1].op_str == 'eax, eax' and 'gs:[0x58]' in I[k+3].op_str and I[k+9].mnemonic == 'call':
                 c = I[k+6]; s.flush(i.address); s.at = i.address; s.emit('G', I[k+11].address + I[k+11].size, None, None, (c.address + c.size + c.operands[0].mem.disp, I[k+7].operands[0].imm)); s.R = {}; s.F = {}; s.cmp = None; k += 12; continue
             k = s.step(I, k)
-        s.ret(s.END, None); s.unordered(); s.all = {o: list(s.slots[o]) for o in sorted(s.slots)}; s.big = {}; s.step = {}; s.alone = set()
+        s.ret(s.END, None); s.unordered(); s.all = {o: list(s.slots[o]) for o in sorted(s.slots)}; s.big = {}; s.step = {}; s.alone = set(); s.back = {}
         def scan(n):
             if n.op in ('zero', 'copy') and n.a[2].op == 'c':
                 for q in n.a[:2] if n.op == 'copy' else n.a[:1]:
