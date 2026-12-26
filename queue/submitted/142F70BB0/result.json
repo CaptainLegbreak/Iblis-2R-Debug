@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142F70BB0",
+ "target": "DirectLightShadows::Render",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142F70BB0"
+ ],
+ "imports": {},
+ "source_sha256": "d58a27de66c9144bd17a368a8b1edcf91eedc997b870e7d6f54708d5d400860d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 20:25:29",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
