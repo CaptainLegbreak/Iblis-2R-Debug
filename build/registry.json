@@ -170799,7 +170799,7 @@
 "text": "void sub_0000000140883CD0(void*, void*);"
 },
 "0x0000000140883D30": {
-"name": "sub_0000000140883D30",
+"name": "ConvertSize",
 "proto": "long long(unsigned long long)",
 "source": "declarations in 13 unit(s)",
 "text": "long long sub_0000000140883D30(unsigned long long);"
@@ -171104,6 +171104,12 @@
 "source": "declarations in 2 unit(s)",
 "text": "void facet(void*, void*);"
 },
+"0x0000000140886470": {
+"name": "std::ios_base::failure::failure",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x0000000140886550": {
 "name": "sub_0000000140886550",
 "proto": "void*(Object_140886550*,Object_140886550_2*)",
@@ -171259,6 +171265,12 @@
 "proto": "void(void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000140887050(void*);"
+},
+"0x0000000140887080": {
+"name": "~Failure",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x00000001408870D0": {
 "name": "sub_00000001408870D0",
@@ -171639,7 +171651,7 @@
 "text": "void sub_000000014088A0C0(Object_14088A0C0* pArg1, Object_14088A0C0_1* pArg2);"
 },
 "0x000000014088A250": {
-"name": "sub_000000014088A250",
+"name": "_Xlen_string",
 "proto": "void()",
 "source": "declarations in 13 unit(s)",
 "text": "void sub_000000014088A250();"
@@ -171753,10 +171765,10 @@
 "text": "void sub_000000014088A8B0(void* pArg1, int nArg2);"
 },
 "0x000000014088A8E0": {
-"name": "sub_000000014088A8E0",
-"proto": "void(void*,int,unsigned char)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_000000014088A8E0(void*, int, unsigned char);"
+"name": "IosBase::clear",
+"proto": "void(int,bool)",
+"source": "definition in 0x000000014088A8E0",
+"text": "void IosBase::clear(int _State, bool _Reraise);"
 },
 "0x000000014088A9E0": {
 "name": "sub_000000014088A9E0",
@@ -610988,6 +611000,12 @@
 "source": "definition in 0x00000001438355C0",
 "text": "int sub_00000001438355C0(Object_1438355C0* pArg1, void* pArg2);"
 },
+"0x00000001438356C0": {
+"name": "Locinfo::Getcvt",
+"proto": "_Cvtvec() const",
+"source": "definition in 0x00000001438356C0",
+"text": "_Cvtvec Locinfo::Getcvt() const;"
+},
 "0x0000000143835770": {
 "name": "sub_0000000143835770",
 "proto": "int(void*,void*,void*,void*,void*,Object_143835770_4*)",
@@ -611943,10 +611961,10 @@
 "text": "void* sub_0000000143844570(void*, void*, void*);"
 },
 "0x00000001438445D0": {
-"name": "operator+",
-"proto": "void*(void*,void*,void*)",
-"source": "declarations in 4 unit(s)",
-"text": "void* sub_00000001438445D0(void*, void*, void*);"
+"name": "Concat",
+"proto": "String(String const&,char const*)",
+"source": "definition in 0x00000001438445D0",
+"text": "String Concat(const String& _Left, const char* const _Right);"
 },
 "0x00000001438446B0": {
 "name": "sub_00000001438446B0",
