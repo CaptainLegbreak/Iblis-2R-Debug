@@ -252,7 +252,7 @@ class Writer:
                 break
             r = frame.solve(S, top, rd.cookie is not None, **one); H = s.hints(rd) if s.opt.get('sizes', 1) else {}
             if H and r:   # what other functions handed the same callees
-                S2 = [x._replace(big=H[x.o]) if not x.big and not any(o_ < x.o < o_ + n_ for o_, n_ in (s.opt.get('whole') or {}).items()) and not x.step and x.addr and x.o in H and H[x.o] >= x.z and not any(y.big and x.o < y.o < x.o + H[x.o] for y in S) and min([y.o for y in S if y.o > x.o] + [top]) - x.o - H[x.o] < 64 else x for x in S]; r2 = frame.solve(S2, top, rd.cookie is not None, **one) if S2 != S else None
+                S2 = [x._replace(big=H[x.o]) if not x.big and not any(o_ < x.o < o_ + n_ for o_, n_ in (s.opt.get('whole') or {}).items()) and not x.step and x.addr and x.o in H and H[x.o] >= x.z and not any(y.big and x.o < y.o < x.o + H[x.o] for y in S) and min([y.o for y in S if y.o > x.o] + [top]) - x.o - H[x.o] < 64 else x for x in S]; r2 = frame.solve(S2, top, rd.cookie is not None, guess={x.o for x, y in zip(S2, S) if x != y}, **one) if S2 != S else None
                 if r2 and r2[0] <= r[0] + 2.5: r = r2
             s.groups = None
             if r:
@@ -330,8 +330,9 @@ class Writer:
             x = S[i]; T = S[i:i+k]; Z.append(z); U.append(sum(len(rd.all.get(y.o, ())) for y in T) or 1); L.append(max(rd.last.get(y.o, 0) for y in T))
             G.append(0 if not g else 3 if x.step in (1, 2) or g == 2 else 2 if x.step else 1)
             if x.step and not x.big and x.step <= 8 and k == 1: C.append(sorted({v for v in range(max(lo, 1), hi + 1) if v % x.step == 0} | {z})); continue
+            if k == 1 and x.z in (1, 2) and not x.addr and not x.big and not x.step and z == x.z and x.o % 4 == 0 and (S[R[q+1][0]].o if q + 1 < len(R) else x.o + 4) >= x.o + 4: soft.add(q); C.append([z, 4]); continue   # a small member of a struct of four
             if x.big and x.o not in H or k == 1 and x.z and not x.addr or x.step: C.append([z]); continue
-            if x.big or x.o in H and lo == hi == H[x.o]: soft.add(q); lo, hi = (lo, hi) if q + 1 == len(R) else (max(x.z, S[R[q+1][0]].o - x.o - frame.low(S[R[q+1][0]].o, 16 if S[R[q+1][0]].z == 16 else 8) + 1), S[R[q+1][0]].o - x.o)
+            if x.big or x.o in H and z == H[x.o]: soft.add(q); lo, hi = (lo, hi) if q + 1 == len(R) else (max(x.z, S[R[q+1][0]].o - x.o - frame.low(S[R[q+1][0]].o, 16 if S[R[q+1][0]].z == 16 else 8) + 1), S[R[q+1][0]].o - x.o)
             if x.big and z < lo and not s.opt.get('al16'): Z[q] = z = hi   # another function's object was smaller: here it fills its place
             C.append(sorted({v for v in range(max(lo, 1), hi + 1) if v % 4 == 0 or v in (1, 2) or v == hi and v < 8} | {z}))
         z, d = frame.refine(Z, U, L, G, C, soft)
