@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000144B61790",
+ "chat": "2d-9zy1",
+ "contributor": "claude",
+ "claimed": "2026-12-26 03:39:13Z",
+ "batch": "2d-9zy1-20261225193913",
+ "size": 1084,
+ "name": "bgs::protocol::account::v1::GameSessionInfo::MergePartialFromCodedStream",
+ "file": "Source/Packages/bgs-sdk/src/low/pb/client/account_types.pb.cc",
+ "via": "va"
+}
