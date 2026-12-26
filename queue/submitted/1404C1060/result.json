@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404C1060",
+ "target": "NPCMENU_SendTradeRequest",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404C1060",
+  "0x00000001404C97D0"
+ ],
+ "imports": {},
+ "source_sha256": "17a790267cfd6ba3afa9b41f797ad85e28625673f4964fcf3c3ee88df49e8d22",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 10:07:06",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-j129",
+   "contributor": "claude",
+   "claimed": "2026-12-26 07:15:54Z",
+   "released": "2026-12-26 15:19:05Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
