@@ -44,6 +44,11 @@ above are about work, not repetition. Third-party libraries and the Microsoft ru
 | `tools/` | the matching tools |
 | `docs/` | [how the work is done](AGENTS.md), [lessons](docs/LESSONS.md), [style](docs/STYLE.md), [about this build](docs/DEBUG.md) |
 
+## Building a program from it
+
+`contrib/link.py` puts the functions of this repository, or your changed versions of them, into a copy of your own Debug program. A changed function
+may be longer than the original and may call new ones. [docs/LINKING.md](docs/LINKING.md) says how.
+
 ## Taking part
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) to set up, then [AGENTS.md](AGENTS.md). For a chat in a cloud sandbox:
