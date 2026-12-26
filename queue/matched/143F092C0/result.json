@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143F092C0",
+ "target": "sub_0000000143F092C0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143F092C0"
+ ],
+ "imports": {},
+ "source_sha256": "b78df0357e0eff383e2fc1d3696c8c489a4c01181dd01edc09940b30826f1dbe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 11:16:14",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 02:15:52Z",
+   "released": "2026-12-26 05:33:58Z",
+   "reason": "translator, late 2026-12-25: 10 instructions differ, DIFF sub_0000000143F092C0: ours is 6769 bytes, the original is 6740",
+   "compiles": 1,
+   "distance": 1029,
+   "last_problem": "sub_0000000143F092C0: ours is 6769 bytes, the original is 6740",
+   "best": true
+  },
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 05:36:45Z",
+   "released": "2026-12-26 13:14:18Z",
+   "reason": "ours is 6769 bytes, the original is 6740",
+   "compiles": 3,
+   "distance": 1029,
+   "last_problem": "sub_0000000143F092C0: ours is 6769 bytes, the original is 6740"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 19:49:34"
+}

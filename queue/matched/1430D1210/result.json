@@ -1,0 +1,55 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001430D1210",
+ "target": "ComputeTask::Create",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001430D1210",
+  "0x00000001430D9860",
+  "0x00000001430D9990",
+  "0x00000001430D9A20",
+  "0x00000001430D9E00",
+  "0x00000001430D9E80",
+  "0x00000001430DA170",
+  "0x00000001430DA1F0",
+  "0x00000001430DA3B0",
+  "0x00000001430DA4C0",
+  "0x00000001430DA7E0",
+  "0x00000001430DA860",
+  "0x00000001430DA940"
+ ],
+ "imports": {},
+ "source_sha256": "633c6c67e5546d9a48b7c5681dd5cdf4cdf170bf6b2077eda4235d2ffd8f3d9c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 11:20:37",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 02:15:52Z",
+   "released": "2026-12-26 05:33:58Z",
+   "reason": "translator, late 2026-12-25: 64 instructions differ, DIFF ComputeTask::Create: ours is 7016 bytes, the original is 6832",
+   "compiles": 1,
+   "distance": 1184,
+   "last_problem": "ComputeTask::Create: ours is 7016 bytes, the original is 6832",
+   "best": true
+  },
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 05:36:45Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "ours is 7016 bytes, the original is 6832",
+   "compiles": 3,
+   "distance": 1184,
+   "last_problem": "ComputeTask::Create: ours is 7016 bytes, the original is 6832"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 19:49:34"
+}
