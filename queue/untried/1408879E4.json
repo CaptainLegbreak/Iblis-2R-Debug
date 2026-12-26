@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-26 04:23:19Z",
   "reason": "a compiler-made thunk for a virtual base (vtordisp)"
+ },
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-26 06:55:53Z",
+  "reason": "contrib/translate: not translated: register rcx without a value"
  }
 ]
