@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140CED540",
  "target": "Handle_CCMD_REARRANGE_INVENTORY",
  "problems": [],
@@ -18,5 +18,7 @@
  "contributor": "Mars",
  "chat": "2d-mr5v",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 12:48:51"
 }
