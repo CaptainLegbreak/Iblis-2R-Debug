@@ -26,11 +26,11 @@ def listing(code, relocs):
 def original(va):
     global IMG, FN
     IMG = IMG or Image(settings()['image']); FN = FN or functions(); f = FN.get(va) or FN.get(copy_of(va)); c = IMG.read(int(va, 16) - BASE, f['size']); return [t for _, t in listing(c, ())], bytes(c)
-HEAD = re.compile(r'(?:#(?:include|pragma)[^\n]*|#define (?:[^\n]*\\\n)*[^\n]*|// iblis: (?:std|eh|lang|fp)[^\n]*)\n')
+HEAD = re.compile(r'(?:#(?:include|pragma (?!pack))[^\n]*|#define (?:[^\n]*\\\n)*[^\n]*|// iblis: (?:std|eh|lang|fp)[^\n]*)\n')
 NEWOP = re.compile(r'(?m)^(?:\[\[noreturn\]\] )?[\w ]+\*? ?operator (?:new|delete)(?:\[\])?\([^\n]*;[^\n]*\n(?:// iblis: differs[^\n]*\n)?')
 class Unit:
     def __init__(s, t, va):
-        s.va = va; t = re.sub(r'(?m)^#line .*\n', '', t); s.head = ''.join(m[0] for m in HEAD.finditer(t)); t = HEAD.sub('', t); s.head += ''.join(m[0] for m in NEWOP.finditer(t)); s.body = NEWOP.sub('', t)
+        s.va = va; t = re.sub(r'(?m)^#line .*\n', '', t); s.head = ''.join(m[0] for m in HEAD.finditer(t)); t = HEAD.sub('', t); t = re.sub(r'(?m)^struct D2AssertSite;\n', '', t); s.head += ''.join(m[0] for m in NEWOP.finditer(t)); s.body = NEWOP.sub('', t)
         s.c = 'lang:c' in s.head; s.apart = s.c or bool(re.search(r'(?m)^namespace (std|entt)\b|^template <|^extern "C\+\+"', s.body))
         s.start = s.body.index('// 0x%s\n' % va[2:].upper().rjust(16, '0'))
         s.name = re.search(r'([\w:~]+)\s*\(', s.body[s.start:].split('\n')[1])[1]

@@ -44,6 +44,12 @@ def changes(body, fl, L):
             for K in {'long long': ('void*',), 'unsigned long long': ('void*',), 'void*': ('long long',), 'int': ('float',), 'float': ('int',)}.get(m[1], ()): yield pre + d[:m.start()] + '    %s %s;' % (K, m[2]) + d[m.end():] + post
         a = re.search(r'(?m)^    char (_unk\w+)\[(\w+)\];\n\};', d)   # the end of it
         # a type of its own for one of the variables
+    V = [(i, m) for i, m in D if not m[4] and not m[2].startswith(('const', 'static')) and (not m[5] or m[5].startswith(' = '))][:28]   # two of them are members of one struct
+    for (i, m), (j, w) in itertools.permutations(V, 2):
+        a, b = min((i, m), (j, w), key=lambda z: z[0]), max((i, m), (j, w), key=lambda z: z[0]); g = 'g_%d_%d' % (i, j); M = list(L)
+        for k in range(fl, len(L)): M[k] = re.sub(r'(?<![\w>.])%s\b' % w[3], g + '.b', re.sub(r'(?<![\w>.])%s\b' % m[3], g + '.a', L[k]))
+        for q, z, f in ((i, m, 'a'), (j, w, 'b')): M[q] = '%s%s.%s%s;' % (z[1], g, f, re.sub(r'(?<![\w>.])%s\b' % w[3], g + '.b', re.sub(r'(?<![\w>.])%s\b' % m[3], g + '.a', z[5]))) if z[5] else None
+        M[a[0]] = '%sstruct { %s a; %s b; } %s;%s' % (a[1][1], m[2], w[2], g, '\n' + M[a[0]] if M[a[0]] else ''); yield J(M)
     for i in range(fl, len(L)):
         s = split(L[i])
         if not s: continue
@@ -103,20 +109,32 @@ def frame(va, text, budget=300):
     t0 = time.time(); keep = mut.listing; mut.listing = exact
     try:
         u = Unit(text, va); _, c = original(va); O = [t for _, t in exact(c, ())]; d = tempfile.mkdtemp(); body = u.body; tried = set(); first = None
-        for rnd in range(40):
-            R = compile_many(u, [body], d)[0][0]; cur = score(O, R); first = cur if first is None else first
-            if cur is None: return first, cur, body, 'other code'
-            if not cur or time.time() - t0 > budget: break
+        late = lambda: time.time() - t0 > budget
+        def gen(body, cap):
             L = body.split('\n'); fl = body[:body.index('// 0x%s\n' % va[2:].upper().rjust(16, '0'))].count('\n') + 2; C = []
             for b in changes(body, fl, L):
                 if b not in tried: tried.add(b); C.append(b)
-                if len(C) >= 6000: break
+                if len(C) >= cap: break
+            return C
+        def trial(C, cur, side=None):
             B = []
             for q in range(0, len(C), 300):
                 for b, r in zip(C[q:q+300], compile_many(u, C[q:q+300], d)[0]):
                     x = score(O, r)
-                    if x is not None and x < cur: B.append((x, len(b), b))
-                if B and (min(B)[0] <= cur * 0.7 or time.time() - t0 > budget): break
+                    if x is None or x > cur: continue
+                    if x < cur: B.append((x, len(b), b))
+                    elif side is not None: side.setdefault(tuple(z for _, z in r), (len(b), b))
+                if B and min(B)[0] <= cur * 0.7 or late(): break
+            return B
+        for rnd in range(40):
+            R = compile_many(u, [body], d)[0][0]; cur = score(O, R); first = cur if first is None else first
+            if cur is None: return first, cur, body, 'other code'
+            if not cur or late(): break
+            side = {tuple(z for _, z in R): (0, body)}; B = trial(gen(body, 6000), cur, side)
+            if not B and cur <= 40:   # two steps: first one that moves something without helping
+                for k, (_, b) in sorted(side.items(), key=lambda z: z[1][0])[1:40]:
+                    B = trial(gen(b, 1200), cur)
+                    if B or late(): break
             if not B: break
             body = min(B)[2]
         shutil.rmtree(d, ignore_errors=True); return first, cur, body, '%ds' % (time.time() - t0)

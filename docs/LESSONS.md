@@ -298,6 +298,15 @@ Add to this file when something new explains more than one function. One lesson,
 - `(char*)&t + 4` as an argument is worked out before the arguments go to their registers (`lea rcx, [t + 4]; mov rdx, rcx`-like, by way of a register); `&t.member` is `lea rdx, [t + 4]` in place.
 - A 16-byte struct declared `alignas(16)` is copied with `movups`; without it, by `rep movsb`. A larger one is the other way: leave `alignas` off unless the frame needs it.
 - A class with a constructor that a call hands back, passed on by value, is copied once only.
+- **A vector result stored straight into place** (`call f; mov rax, [p]; movups [rax], xmm0`, no `movaps` in between): C++17 made it in its place. Three sources: a constructor's member list (`X::X() : v(f()) {}`), and `return { { f() } };` of a class with a base or a destructor (0x1414DADB0,
+  0x14194CF90, 0x141895370). An assignment always goes through a temporary in C++; in C it doesn't.
+- **Structured exceptions.** `jmp` over a block nothing leads to, and a handler with one scope: `__try { ... } __except (filter) { ... }`. The filter is a function of its own at the scope's third address: `nCode = GetExceptionCode(), 1` (0x1435CE9B0), `GetExceptionCode() == 0xC0000005 ? 1 : 0` (0x143706830), or a call
+  with `GetExceptionInformation()` (0x14363CED0). A chain of `else` that all end in one place is `__leave`.
+- `&p->a[i]` with the array at the start of `*p` loads `p` first (`mov rax, [p]; movsxd rcx, i; imul; add rax, rcx`); `&((T*)p)[i]` works out the index first (0x1418B5580).
+- `x += y + (x << 5) + 3` and `x = y + (x << 5) + x + 3` are different code: look at which side is loaded first (0x1434F9730, 0x1437DE470).
+- `a[18]`'s address is `a + 18` (`lea`), `&a[18]` is an `imul` (0x1437E8540).
+- `if (b) {}` leaves one `movzx eax, byte ptr [b]` (0x145315360). `const unsigned short n = 514;` leaves a store nobody reads, and its uses are the number (0x142A37F80).
+- **A class of the C++ library with a virtual base** (`std::basic_ostream(_Uninitialized, bool)`, `fstream`): write a small class with `#pragma vtordisp(2)` and the base virtual; `new` and `delete` of it then come out as well (0x140885730, 0x143859160, 0x143859580).
 
 ## Library functions: use the library's own source (2d-8osc, 2026-12-25)
 
