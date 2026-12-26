@@ -142,13 +142,28 @@ struct Object_142E02250_23
 {
     void* _unk0x00[2];
 };
+struct Slice_142DE81A0
+{
+    void* _unk0x00[2];
+};
+struct Handle_142DE81A0
+{
+    ~Handle_142DE81A0();   // 0x0000000142DE1870
+    // iblis: differs a destructor
+    Slice_142DE81A0 t00;                // 0x00
+};
+struct Holder_142DE81A0
+{
+    Slice_142DE81A0 Get();   // 0x0000000142DE81A0
+    // iblis: differs a member that gives a class back
+};
 struct Interface_142E02250
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual bool vf4(void*, void*, unsigned char, void*, const Handle_142DE81A0&, int, void*);
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
@@ -184,7 +199,7 @@ bool sub_0000000141A7AC90(void*, void*, void*, int, void*, void*, void*, ...);  
 void sub_0000000141AF5D70(void*);   // 0x0000000141AF5D70
 void* sub_0000000141AFA870(void*);   // 0x0000000141AFA870
 bool sub_0000000141B9B580(void*, void*);   // 0x0000000141B9B580
-void* sub_0000000141B9E210(void*, void*);   // 0x0000000141B9E210
+void* Name_141B9E210(void*, void*);   // 0x0000000141B9E210
 void sub_0000000141CEA510(void*);   // 0x0000000141CEA510
 bool sub_0000000141CECBA0(void*, int);   // 0x0000000141CECBA0
 void sub_0000000141D06630(void*, void*, void*);   // 0x0000000141D06630
@@ -226,13 +241,13 @@ namespace TBillboardingBatchesManager { unsigned char GenerateDrawCalls(Object_1
 unsigned char TBillboardingBatchesManager::GenerateDrawCalls(Object_142E02250_6* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, int nArg7)
 {
     Object_142E02250 tLocal1;
-    static int s_t149A66E4C = sub_0000000142D9DE90(sub_0000000141B9E210(&tLocal1, (void*)"CBillboardingBatchesManager_Default::GenerateDrawCalls"));
+    static int s_t149A66E4C = sub_0000000142D9DE90(Name_141B9E210(&tLocal1, (void*)"CBillboardingBatchesManager_Default::GenerateDrawCalls"));
     Object_142E02250_1 tLocal2;
     ZoneScoped((Object_14033A3B0*)(&tLocal2), g_0000000149A66E30, 1);
     if (nArg7 & 2)
     {
         Object_142E02250_2 tLocal3;
-        static int s_t149A66E74 = sub_0000000142D9DE90(sub_0000000141B9E210(&tLocal3, (void*)"TBillboardingBatchesManager::GenerateDrawCalls - Insert Drs"));
+        static int s_t149A66E74 = sub_0000000142D9DE90(Name_141B9E210(&tLocal3, (void*)"TBillboardingBatchesManager::GenerateDrawCalls - Insert Drs"));
         Object_142E02250_3 tLocal4;
         ZoneScoped((Object_14033A3B0*)(&tLocal4), g_0000000149A66E58, 1);
         if (!(!pArg5 ? (sub_0000000141A7AC90(sub_0000000142DA4F30(), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\contrib\\PopcornFX\\source_tree\\Runtime\\pk_render_helpers\\include\\frame_collector\\rh_billboarding_batches_manager.inl", (void*)"PopcornFX::TBillboardingBatchesManager<class PopcornBatchTypes>::GenerateDrawCalls", 53, (void*)"views != null", (void*)"views != null", (void*)"TBillboardingBatchesManager requires a valid set of views to insert draw requests") ? (__debugbreak(), false) : false) : true))
@@ -261,7 +276,7 @@ unsigned char TBillboardingBatchesManager::GenerateDrawCalls(Object_142E02250_6*
     if (nArg7 & 128)
     {
         Object_142E02250_4 tLocal8;
-        static int s_t149A66E9C = sub_0000000142D9DE90(sub_0000000141B9E210(&tLocal8, (void*)"TBillboardingBatchesManager::GenerateDrawCalls - Clear Dcs"));
+        static int s_t149A66E9C = sub_0000000142D9DE90(Name_141B9E210(&tLocal8, (void*)"TBillboardingBatchesManager::GenerateDrawCalls - Clear Dcs"));
         Object_142E02250_5 tLocal9;
         ZoneScoped((Object_14033A3B0*)(&tLocal9), g_0000000149A66E80, 1);
         sub_0000000142DF3D80(&pArg1->n38);
@@ -272,7 +287,7 @@ unsigned char TBillboardingBatchesManager::GenerateDrawCalls(Object_142E02250_6*
     if (nArg7 & 4)
     {
         Object_142E02250_7 tLocal11;
-        static int s_t149A66EC4 = sub_0000000142D9DE90(sub_0000000141B9E210(&tLocal11, (void*)"TBillboardingBatchesManager::GenerateDrawCalls - Copy views"));
+        static int s_t149A66EC4 = sub_0000000142D9DE90(Name_141B9E210(&tLocal11, (void*)"TBillboardingBatchesManager::GenerateDrawCalls - Copy views"));
         Object_142E02250_8 tLocal12;
         ZoneScoped((Object_14033A3B0*)(&tLocal12), g_0000000149A66EA8, 1);
         sub_0000000142DE3E70(&pArg1->n28, pArg5);
@@ -281,7 +296,7 @@ unsigned char TBillboardingBatchesManager::GenerateDrawCalls(Object_142E02250_6*
     if (nArg7 & 252)
     {
         Object_142E02250_9 tLocal13;
-        static int s_t149A66EEC = sub_0000000142D9DE90(sub_0000000141B9E210(&tLocal13, (void*)"TBillboardingBatchesManager::GenerateDrawCalls - Batch steps"));
+        static int s_t149A66EEC = sub_0000000142D9DE90(Name_141B9E210(&tLocal13, (void*)"TBillboardingBatchesManager::GenerateDrawCalls - Batch steps"));
         Object_142E02250_10 tLocal14;
         ZoneScoped((Object_14033A3B0*)(&tLocal14), g_0000000149A66ED0, 1);
         if (!(!pArg4 ? (sub_0000000141A7AC00(sub_0000000142DA4F50(), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\contrib\\PopcornFX\\source_tree\\Runtime\\pk_render_helpers\\include\\frame_collector\\rh_billboarding_batches_manager.inl", (void*)"PopcornFX::TBillboardingBatchesManager<class PopcornBatchTypes>::GenerateDrawCalls", 80, (void*)"ctx != null", (void*)"ctx != null", (void*)"ctx != null") ? (__debugbreak(), false) : false) : true))
@@ -307,7 +322,7 @@ unsigned char TBillboardingBatchesManager::GenerateDrawCalls(Object_142E02250_6*
         if (nLocal19)
         {
             Object_142E02250_11 tLocal21;
-            static int s_t149A66F14 = sub_0000000142D9DE90(sub_0000000141B9E210(&tLocal21, (void*)"TBillboardingBatchesManager::GenerateDrawCalls - Pull sync job"));
+            static int s_t149A66F14 = sub_0000000142D9DE90(Name_141B9E210(&tLocal21, (void*)"TBillboardingBatchesManager::GenerateDrawCalls - Pull sync job"));
             Object_142E02250_12 tLocal22;
             ZoneScoped((Object_14033A3B0*)(&tLocal22), g_0000000149A66EF8, 1);
             void* pLocal23;
@@ -329,7 +344,7 @@ unsigned char TBillboardingBatchesManager::GenerateDrawCalls(Object_142E02250_6*
             sub_000000014033AAB0(&tLocal22);
         }
         Object_142E02250_14 tLocal26;
-        static int s_t149A66F3C = sub_0000000142D9DE90(sub_0000000141B9E210(&tLocal26, (void*)"TBillboardingBatchesManager::GenerateDrawCalls - Batches"));
+        static int s_t149A66F3C = sub_0000000142D9DE90(Name_141B9E210(&tLocal26, (void*)"TBillboardingBatchesManager::GenerateDrawCalls - Batches"));
         Object_142E02250_15 tLocal27;
         ZoneScoped((Object_14033A3B0*)(&tLocal27), g_0000000149A66F20, 1);
         unsigned char nLocal28 = pArg1->n58 == 2 ? true : false;
@@ -355,23 +370,22 @@ unsigned char TBillboardingBatchesManager::GenerateDrawCalls(Object_142E02250_6*
                     }
                 }
             } while (false);
-            Object_142E02250_21 tLocal35;
-            void* pLocal34;
-            bool nLocal36;
-            void* pLocal33;
-            if (!((Interface_142E02250*)pLocal32)->vf9() && ((Interface_142E02250*)pLocal32)->vf10(pArg4) && (pLocal33 = pLocal32->p00->p20, pLocal34 = &pArg1->n28, sub_0000000142DE81A0(pLocal34, &tLocal35), nLocal36 = !((bool (*)(void*, void*, void*, unsigned char, void*, void*, int, void*))pLocal33)(pLocal32, &pArg1->n38, &pArg1->n48, nLocal28, pArg4, &tLocal35, nArg7, &pLocal20), sub_0000000142DE1870(&tLocal35), nLocal36))
+            if (!((Interface_142E02250*)pLocal32)->vf9() && ((Interface_142E02250*)pLocal32)->vf10(pArg4))
             {
-                unsigned char nLocal37 = 0;
-                sub_000000014033AAB0(&tLocal27);
-                sub_0000000142DE1FE0(&pLocal20);
-                sub_000000014033AAB0(&tLocal14);
-                sub_000000014033AAB0(&tLocal2);
-                return (unsigned char)nLocal37;
+                if (!((Interface_142E02250*)pLocal32)->vf4(&pArg1->n38, &pArg1->n48, nLocal28, pArg4, { ((Holder_142DE81A0*)&pArg1->n28)->Get() }, nArg7, &pLocal20))
+                {
+                    unsigned char nLocal37 = 0;
+                    sub_000000014033AAB0(&tLocal27);
+                    sub_0000000142DE1FE0(&pLocal20);
+                    sub_000000014033AAB0(&tLocal14);
+                    sub_000000014033AAB0(&tLocal2);
+                    return (unsigned char)nLocal37;
+                }
             }
         }
         sub_000000014033AAB0(&tLocal27);
         Object_142E02250_22 tLocal38;
-        static int s_t149A66F64 = sub_0000000142D9DE90(sub_0000000141B9E210(&tLocal38, (void*)"TBillboardingBatchesManager::GenerateDrawCalls - Push sync job"));
+        static int s_t149A66F64 = sub_0000000142D9DE90(Name_141B9E210(&tLocal38, (void*)"TBillboardingBatchesManager::GenerateDrawCalls - Push sync job"));
         Object_142E02250_23 tLocal39;
         ZoneScoped((Object_14033A3B0*)(&tLocal39), g_0000000149A66F48, 1);
         if (sub_0000000142DE5D00(&pLocal20, 0) && nLocal19)
