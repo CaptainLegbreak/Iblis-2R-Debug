@@ -64,7 +64,7 @@ struct Object_1415446C0_14;
 struct Object_1415446C0
 {
     char _unk0x00[0x10];
-    volatile int n10;                            // 0x10
+    int n10;                            // 0x10
     int n14;                            // 0x14
     char _unk0x18[0x4];
     int n1C;                            // 0x1C
