@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143709E10",
+ "target": "OsControllerUpdate",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143709E10"
+ ],
+ "imports": {},
+ "source_sha256": "5ee95d6630317af157597101a273e736db89b1e5642a5bf0a25387a67212f629",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 06:49:43",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
