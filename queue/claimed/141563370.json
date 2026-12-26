@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000141563370",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-26 04:13:31Z",
+ "batch": "2d-cx7a-20261225201331",
+ "size": 629,
+ "name": "D2Sound::FilesystemCallbacks::OpenSoundFileSample",
+ "file": "Source/D2Sound/D2SoundUtil.cpp",
+ "via": "va"
+}

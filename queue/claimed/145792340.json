@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000145792340",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-26 04:13:31Z",
+ "batch": "2d-cx7a-20261225201331",
+ "size": 1510,
+ "name": "sub_0000000145792340",
+ "file": "Source/Packages/telemetry-sdk-cpp/src/metrics/metrics_manager.cpp",
+ "via": "va"
+}

@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001414CC4B0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-26 04:13:31Z",
+ "batch": "2d-cx7a-20261225201331",
+ "size": 1608,
+ "name": "PopcornPhysics::RayTracePacket",
+ "file": "Source/D2Physics/D2Physics.cpp",
+ "via": "va"
+}
