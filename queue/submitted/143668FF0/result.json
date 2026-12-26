@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143668FF0",
+ "target": "Curl_vsetopt",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143668FF0",
+  "0x000000014366F3A0"
+ ],
+ "imports": {},
+ "source_sha256": "ad96e2fa72565080864f6daf31c21a8d3dcaaa14a032a34aa415022707f71500",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 21:38:21",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 01:37:48Z",
+   "released": "2026-12-26 05:33:58Z",
+   "reason": "translator, late 2026-12-25: 360 instructions differ, DIFF sub_0000000143668FF0: ours is 23724 bytes, the original is 25504",
+   "compiles": 1,
+   "distance": 2780,
+   "last_problem": "sub_0000000143668FF0: ours is 23724 bytes, the original is 25504",
+   "best": true
+  }
+ ]
+}

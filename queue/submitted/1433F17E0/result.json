@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001433F17E0",
+ "target": "RegexMatcher::MatchChunkAt",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x00000001433DF1F0",
+  "0x00000001433F17E0",
+  "0x00000001433F79A0"
+ ],
+ "imports": {},
+ "source_sha256": "433aaa0fdda54a992d5d15b6d49d3492d0f1248fb88fa71f275cb6729e6d4285",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 21:38:27",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
