@@ -26,7 +26,7 @@ def saved_(s, p, k):
     v = slot_of(p.a[0]); return v is not None and len(s.stores.get(v, [])) == 1 and any(z.k == 'S' and z.n.op == '=' and slot_of(z.n.a[0]) == v for z in s.it[max(0, k-12):k])
 class Flow:
     proto = None
-    def __init__(s, rd, opt): s.rd, s.opt = rd, opt; s.it = rd.items; s.bv = set(byval.table(rd.P.BASE)) if opt.get('byval', 1) else set(); s.handed = set(); s.img = rd.img; s.gotos = set(); s.comma = 0; s.loads = {}; s.base = rd.P.BASE
+    def __init__(s, rd, opt): s.rd, s.opt = rd, opt; s.it = rd.items; s.bv = set(byval.table(rd.P.BASE)) if opt.get('byval', 1) else set(); s.handed = set(); s.dbl = set(); s.img = rd.img; s.gotos = set(); s.comma = 0; s.loads = {}; s.base = rd.P.BASE
     def index(s): s.ix = {}; [s.ix.setdefault(x.a, k) for k, x in enumerate(s.it)]
     def count(s):
         s.loads = {}; s.stores = {}; s.addrs = set()
@@ -333,6 +333,10 @@ class Flow:
             elif x.n.op == '=' and x.n.a[0].sz == 16 and slot_of(x.n.a[0]) is not None: v = slot_of(x.n.a[0]); z = 16
             else: continue
             hit = [(p, i) for p in walk(y.n) if p.op == 'call' for i, w in enumerate(p.a) if i and w.op == 'ao' and w.a[0].op == 'sl' and w.a[0].d == v]
+            if not hit and x.n.op == 'copy' and z > 8:   # S(x): copied once for the expression, and again for the call
+                h = [(p, i, w) for p in walk(y.n) if p.op == 'call' for i, w in enumerate(p.a) if i and w.op == 'valcopy' and w.d == z and w.a[0].op == 'ao' and w.a[0].a[0].op == 'sl' and w.a[0].a[0].d == v]
+                if len(h) == 1 and saved_(s, h[0][0], k - 1) and sum(1 for it in s.it if it.n is not None for w in walk(it.n) if w.op == 'sl' and w.d == v) == 2:
+                    w = N('valcopy', 8, [N('valcast', 8, [x.n.a[1]], z)], z); w.u = True; h[0][0].a[h[0][1]] = w; y.a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.rd.alone.add(v); s.count(); k = max(0, k - 2); continue
             if len(hit) != 1: continue
             p, i = hit[0]; q = min(w.q for w in walk(x.n))
             r = s.proto(p.a[0].d)[2] if z == 16 and s.proto and p.a[0].op == 'fn' else None   # the callee's verified prototype says it takes an __m128
@@ -911,7 +915,10 @@ class Flow:
                 if how == 'args' and not any(z.op == 'call' and any(w is l for w in z.a[1:]) for z in walk(s.it[j].n)): continue
                 if x.n.a[1].op == 'call' and x.n.a[1].x is None: x.n.a[1].x = l.sz
                 x.n.a[1].f = True
-                if how == 'force' and l.sz == 8 and not s.opt.get('notmp') and not any(z.op == 'call' for z in walk(x.n.a[1])) and any(z.op == 'call' and any(w is l for w in z.a[2:]) for z in walk(s.it[j].n)): x.n.a[1] = N('tmp', 8, [x.n.a[1]])
+                if how == 'force' and l.sz == 8 and not s.opt.get('notmp') and not any(z.op == 'call' for z in walk(x.n.a[1])) and any(z.op == 'call' and any(w is l for w in z.a[2:]) for z in walk(s.it[j].n)): 
+                    h = next((i, len(z.a)) for z in walk(s.it[j].n) if z.op == 'call' for i, w in enumerate(z.a) if i > 1 and w is l)
+                    x.n.a[1] = N('tmp', 8, [x.n.a[1]], 'A' if h[0] < 5 and h[0] < h[1] - 1 and v not in s.dbl else None)   # a type with an alignment of its own is not copied once more on its way to the register
+                elif how == 'force' and l.sz == 8 and s.it[j].k == 'S' and s.it[j].n.op == '=' and s.it[j].n.a[1] is l: s.dbl.add(slot_of(s.it[j].n.a[0]))
                 if how == 'force' and x.n.a[1].op in ('+', 'call'): l = next((z for z in walk(s.it[j].n) if z.op == 'first' and z.a[0] is l), l)   # put away while the others were worked out: nothing says it was first
                 if s.it[j].n is l: s.it[j].n = x.n.a[1]
                 else: s.subst(s.it[j].n, l, x.n.a[1])

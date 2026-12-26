@@ -686,6 +686,8 @@ class Writer:
                 if not nm: raise Bail('import without a name')
                 q = s.imps.get(nm)
                 if q is None: q = s.imps[nm] = dict(par=[s.argt(x) for x in a], ret=None)
+                for z, x in enumerate(a[:len(q['par'])]):   # a 0 in one call, a pointer in another
+                    if x.sz == 8 and x.op != 'c' and tsize(q['par'][z]) == 4 and q['par'][z] != 'float': q['par'][z] = s.argt(x)
                 R = s.calltype(n); q['ret'] = R if R != 'void' or q['ret'] is None else q['ret']
                 if len(q['par']) != len(a): raise Bail('import called two ways')
                 a = s.widen(a, q['par'])
@@ -740,7 +742,7 @@ class Writer:
         if x.op == 'empty': s.empties = True; return 'Empty'
         if x.op == 'temp': return 'const %s&' % s.tempof(x)
         if x.op == 'obj': return 'const %s&' % s.objof(x)[0]
-        if x.op == 'tmp': s.temp = True; return 'Temp'
+        if x.op == 'tmp': s.temp = True; return 'TempA' if x.d else 'Temp'
         if x.op == 'agg': return s.agg(x) if x.d[1] <= 8 else 'const %s&' % s.agg(x)
         if x.op == 'zx' and x.x == 'dr': return INT[x.a[0].sz]
         if x.op == 'ld' and x.sz == 4 and x.x == 'zx8': return 'unsigned long long'
@@ -815,6 +817,9 @@ class Writer:
         if o == 'valcopy':
             t = s.valtype(n); v = n.a[0]
             if t == '__m128': return s.ex(v, None, 1)
+            if v.op == 'valcast':
+                if s.rd.cookie is None: s.struct(('blk', n.d)).al = True
+                return '%s(%s)' % (t, s.ex(N('valcopy', 8, [v.a[0]], n.d), None, 1))
             if v.op == 'rcall': return s.rcall(v, s.struct(('blk', n.d)))
             if v.op == 'ao' and v.a[0].op == 'sl':
                 key, q = s.var(v.a[0].d)
@@ -829,7 +834,7 @@ class Writer:
         if o == 'listend': s.incl.add('initializer_list'); return s.cast('std::%s(list%X)' % (n.d[1], n.d[0]), 15, 'const void*', want or 'void*', prec)
         if o == 'ilist': t, L = s.ilist(n); return 'std::initializer_list<%s>{ %s }' % (t, ', '.join(L))
         if o == 'empty': s.empties = True; return (want if want and want.startswith('Empty_') else 'Empty') + n.d
-        if o == 'tmp': s.temp = True; return 'Temp{ %s }' % s.ex(n.a[0], 'void*', 0)
+        if o == 'tmp': s.temp = True; return ('TempA{ %s }' if n.d else 'Temp{ %s }') % s.ex(n.a[0], 'void*', 0)
         if o == 'byval': c, ps = s.boxed(n); return ('%s{ %s }' if n.x == '{' else '%s(%s)') % (c, ', '.join(s.ex(x, p, 1) if x.op != 'ref' else ('+' if x.a[0].op == 'ld' and tsize(p[:-2]) >= 4 else '(%s)' % p[:-2]) + s.ex(x.a[0], p[:-2], 15) for x, p in zip(n.a[1:], ps)))
         if o == 'sse': return '%s(%s)' % (n.d, ', '.join(s.ex(x, None, 1) for x in n.a))
         if o == 'fc':
@@ -1673,7 +1678,7 @@ class Writer:
         mine = {x.name for x in sts}
         for x in sorted(fw - mine - {'QsortCompare', '__m128', '__m128i', 'std', 'initializer_list'} - {z for z in s.boxes if z[0] == 'E'}): T.append('struct %s;' % x if x not in s.info['enums'] else 'enum %s : %s;' % (x, INT[s.info['enums'][x]]))
         for x in s.aggt.values(): T.append('struct %s;' % x)
-        for x in sts: T.append('struct %s;' % x.name)
+        for x in sts: T.append('struct %s%s;' % ('alignas(8) ' if x.__dict__.get('al') else '', x.name))
         done = set()
         def put(x):
             if x.name in done: return
@@ -1689,6 +1694,7 @@ class Writer:
         for t_, c_ in s.aggt.items():
             T += ['struct %s' % c_, '{'] + ['    %s %s;' % (z, 'fpn'[0 if z in ('float', 'double') else 1 if isp(z) else 2] + str(i)) for i, z in enumerate(t_)] + ['};', '']
         if s.temp: T += ['struct Temp { void* p; };   // eight bytes passed as an object']
+        if s.temp and 'TempA{' in body_: T += ['struct alignas(8) TempA { void* p; };   // the same with an alignment of its own: copied once less']
         at = len(T)
         for x in sts:
             for o, t in x.arr.items():
@@ -1797,7 +1803,7 @@ class Writer:
             n = x.name; r = x.size - 24
             return ['struct %s_Base1 { void* _bytes[2]; };' % n, 'struct %s_Base2 { void* _first; };' % n, 'struct %s : %s_Base1, %s_Base2' % (n, n, n), '{'] + (['    char _unk0x18[0x%X];' % r if guarded else '    void* _unk0x18[%d];' % (r // 8)] if r >= 8 else []) + ['};']
         s.low8 = bool(x.size % 8 and x.size % 4 == 0)
-        L = ['struct %s' % x.name, '{'] + (['    %s() = default;' % x.name, '    %s(int, int, int);' % x.name] if x.__dict__.get('np') else []); at = 0; al = 1; pk = any(o % e.sz for o, e in x.m.items()) or bool(x.size) and any(e.sz <= 8 and x.size % e.sz for e in x.m.values())
+        L = ['struct %s%s' % ('alignas(8) ' if x.__dict__.get('al') else '', x.name), '{'] + (['    %s() = default;' % x.name, '    %s(int, int, int);' % x.name] if x.__dict__.get('np') else []); at = 0; al = 1; pk = any(o % e.sz for o, e in x.m.items()) or bool(x.size) and any(e.sz <= 8 and x.size % e.sz for e in x.m.values())
         ms = sorted([(o, e.type() or 'char', e.sz, s.mname(o, e), None) for o, e in x.m.items()] + [(o, t, None, 'a%02X' % o, 1) for o, t in x.arr.items()], key=lambda z: (z[0], z[1], z[2] or 0)); q = 0
         if s.ctor and s.method and s.method[0] is x: L.append('    First%d _m0;' % s.ctor); at = s.ctor
         for i, (o, t, z, n, arr) in enumerate(ms):
