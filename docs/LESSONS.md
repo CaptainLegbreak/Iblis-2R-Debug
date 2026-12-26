@@ -452,3 +452,23 @@ The draft had put several locals into one struct, or gave one the wrong size. `f
 - **A 12-byte point, a 64-byte key**: `char a[12]` stands with the guarded ones, a struct with the members written out in front (0x1414961E0). Pads as `char _unk[4]` in a struct do the same; leave the hole to the compiler (0x144A4FDA0).
 - `n += a + 35ull;` is not `n = (int)(a + (long long)n + 35)`: the `lea` has its registers the other way round (0x143E97510).
 - `*(Class*)&x << y` in C++17 works out the left side first and keeps nothing; the function form puts the right side away (0x1452F9D50).
+
+## 2026-12-26, 2d-c104: writing a function by hand from its calls
+
+Twenty-five functions the translator could not finish came out equal when written with real classes in place of pointers and slots. What the slots say:
+
+- **Constructors, destructors, `operator=` and members** declared on a small class give the compiler's own temporaries, flags (`or [f], 1` ... `and [f], ~1`) and destructor order. Don't write those by hand.
+  A `c ? T(a) : T(b)` argument, or `c ? f() : T("")`, makes the flags (0x1457B62C0, 0x1404061A0).
+- **`T{ a, b, c }` against `T(a, b, c)`**: braces work the arguments out left to right. That is also what a lambda's captures look like: a constructor that gets the address of each captured thing in order (0x140BC2BD0, 0x145251770).
+- **A temporary for a `const T&` argument** whose address is not kept in a slot (`lea rdx, [t]` just before the call): `{ x, y }` in place of `T(x, y)` (0x14313AA70, 0x1404EBFE0, 0x141569D80).
+- **`mov [vf], rax` before the arguments, `call [vf]` after them** is a virtual call in C++17. In C++14 (tact, casc) the table's address alone is kept: `mov [t], rdx; ...; call [rax + 0x28]`. Write a class with the virtual function in its slot, never a function pointer (0x143576590).
+- **A static with a guard whose fields are stored one by one**: `static Color c = Color{ 1.0f, 0.0f, 0.0f, 1.0f };` in C++17 (0x1404EBFE0).
+- **A static map or vector from a list**: a class with a constructor for `std::initializer_list<Entry>` and default arguments for hash, comparison and allocator; nested braces for the entries (0x142E74790, 0x1452B66F0). `std::pair` from `<utility>` gives the per-length constructors of `{ key, "text" }`.
+- **`rep stosb` over an object and then its constructor**: `T()` where T has no constructor of its own but a base or a member initializer has (0x142D595E0, 0x1436F3B30).
+- **`cmp [p], 0; je; add rax, 0x20; jmp; mov [t], 0`** on a returned pointer: a conversion to the second base class, not a `? :` (0x142D833F0).
+- **An extra `jmp` to the next instruction after the last case of a `switch`**: `default: __assume(false);` (0x143F70760, tried many times before).
+- **`jmp exit` that nothing jumps to** at the start or in the middle of a `switch`: a case that is only `break;`. The table sends that case straight to the end (0x1403E92E0).
+- **A struct of four ints or an `int[4]`** in the frame counts as a buffer: it brings the stack cookie and sorts behind the pointers. If the original has no cookie, the struct has a pointer in it; if the object lies lower, it is no array.
+- **Two copies of a 16-byte argument**: C++17 with a plain variable of the right type gives one, a cast (`*(T*)&x`) or a converted value gives two (0x1406C59D0, 0x142D833F0).
+- **Two overloads of one free `operator<<`** can't both have a marker. Put each into a namespace of its own with `using namespace` (0x1451EB780).
+
