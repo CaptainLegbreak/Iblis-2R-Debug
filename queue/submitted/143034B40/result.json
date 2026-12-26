@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143034B40",
+ "target": "Mesh::Destroy",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143034B40"
+ ],
+ "imports": {},
+ "source_sha256": "8e7bde2ee54f1683dcba1d055121f678d86b0996b49713c318fdc35346eeb203",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 16:54:16",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 4,
+ "history": []
+}
