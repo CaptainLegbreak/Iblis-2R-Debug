@@ -1845,7 +1845,7 @@ class Writer:
                 s.V, s.S, s.G, s.decl, s.classes, s.incl, s.E8, s.names, s.fixed = {}, {}, {}, {}, {}, set(), False, {}, {}
         raise Bail('members overlap')
     def write_(s):
-        s.boxes = {}; s.boxin = {}; s.withs = set(); s.hands = set(); s.atex = {}; s.shapes = {}; s.thrown = {}; s.thrownby = {}; s.E16 = False; s.bitset = set(); s.rename = {}; s.uses = {}; s.touched = set(); s.arrt = {}; s.inner = {}; s.usesassert = False; s.msgs = {}; s.imps = {}
+        s.boxes = {}; s.boxin = {}; s.withs = set(); s.hands = set(); s.atex = {}; s.shapes = {}; s.thrown = {}; s.thrownby = {}; s.E16 = False; s.bitset = set(); s.rename = {}; s.again = {}; s.uses = {}; s.touched = set(); s.arrt = {}; s.inner = {}; s.usesassert = False; s.msgs = {}; s.imps = {}
         nP = max(list(s.rd.params) + [k[1] for k in map(lambda o: s.var(o)[0], [o for o in s.rd.slots if o >= s.rd.pb])] + [-1]) + 1; s.nP = nP
         for q in range(nP):
             if q in s.rd.params: e = s.ev(('p', q), s.rd.params[q][0]); e.f += s.rd.params[q][1]
@@ -1859,10 +1859,39 @@ class Writer:
             z0 = z; s.selfret = s.selftype(); s.labels = set(); s.incl = set(); body = s.block(s.tree, 1, ())
             if snap() == z: break
         for key, v in s.rename.items():
-            if v not in s.names.values() and v not in ('this', 'new', 'delete'): s.fixed[key] = v
+            if v in s.names.values() or v in ('this', 'new', 'delete'): continue
+            if v in s.fixed.values():   # another variable of the same name, in a block of its own
+                if key[0] != 'v' or not any(k[0] == 'v' and w == v for k, w in s.fixed.items()): continue
+                v = next(w for w in ('%s_%d' % (v, z) for z in range(2, 99)) if w not in s.fixed.values()); s.again[v] = v.rsplit('_', 1)[0]
+            s.fixed[key] = v
         if s.capture or s.ctor: s.fixed[('p', 0)] = 'this'
         if s.fixed: s.labels = set(); body = s.block(s.tree, 1, ())
-        return s.text(body)
+        return s.samename(s.text(body))
+    def samename(s, t):
+        """`x_2` becomes `x` again where the two are in blocks that lie apart"""
+        if not s.again: return t
+        L = t.split('\n'); B = []; st = [0]; nb = 0; par = {0: None}
+        for l in L:
+            c = l.strip()
+            if c.startswith('}'): st.pop() if len(st) > 1 else None
+            B.append(st[-1])
+            if c == '{': nb += 1; par[nb] = st[-1]; st.append(nb)
+        def up(b):
+            r = []
+            while b is not None: r.append(b); b = par[b]
+            return r
+        def home(w):   # the innermost block around every use
+            U = [up(B[i]) for i, l in enumerate(L) if re.search(r'\b%s\b' % re.escape(w), re.sub(r'"(?:\\.|[^"\\])*"', '""', l)) and not l.startswith('#')]
+            return next((b for b in U[0] if all(b in u for u in U)), 0) if U else 0
+        G = {}
+        for w, v in s.again.items(): G.setdefault(v, [v]).append(w)
+        for v, W in G.items():
+            H = [home(v)]
+            for w in W[1:]:
+                h = home(w)
+                if any(h in up(q) or q in up(h) for q in H): continue
+                H.append(h); t = re.sub(r'\b%s\b' % re.escape(w), v, t)
+        return t
     fixed = None
     def text(s, body):
         # declarations: at the first statement, or in front of the block all uses share
@@ -1882,7 +1911,7 @@ class Writer:
         for i, x in enumerate(flat):
             t = x if isinstance(x, str) else s.full(x[2]) + ' = ' + x[3]
             if t.startswith('#'): continue
-            for w in set(re.findall(r'\b[tanpf]Local\d+\b|\b%s\b' % '|'.join(map(re.escape, [v for k, v in s.fixed.items() if k[0] == 'v'] or ['@'])), re.sub(r'"(?:\\.|[^"\\])*"', '""', t))):
+            for w in set(re.findall(r'\b[tanpf]Local\d+\b|\b(?:%s)\b' % '|'.join(map(re.escape, [v for k, v in s.fixed.items() if k[0] == 'v'] or ['@'])), re.sub(r'"(?:\\.|[^"\\])*"', '""', t))):
                 if w in names: occ.setdefault(w, []).append(i)
         decl = {}; init = set()
         for w, L in occ.items():
