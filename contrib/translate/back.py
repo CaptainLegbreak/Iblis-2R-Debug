@@ -946,7 +946,10 @@ class Writer:
         if x.sz == 16: return '__m128'
         return 'void*' if x.sz == 8 and x.op not in ('fc',) and t not in ('double',) else {1: 'unsigned char', 2: 'unsigned short', 4: 'int'}.get(x.sz, t) if t not in ('float', 'double') else t
     def virtual(s, n, ob, k, a):
-        ps = tuple(s.argt(x) for x in a); R = s.calltype(n); odd = lambda w: w and w[1] != ps and (len(w[1]) != len(ps) or any({p, q} & {'float', 'double', '__m128', 'Temp', 'TempA'} and p != q for p, q in zip(w[1], ps)))
+        a = list(a); more = []
+        for q, x in enumerate(a[:-1]):   # a text with % in it, and values behind: any number of arguments
+            if x.op == 'ao' and x.a[0].op == 'g' and re.search(r'"[^"]*%[-+0-9.l]*[sdiufgxXpc]', s.ex(x, 'void*', 1)): more = [w.a[0] if w.op == 'tmp' else w for w in a[q+1:]]; a = a[:q+1]; break
+        ps = tuple(s.argt(x) for x in a) + (('...',) if more else ()); R = s.calltype(n); odd = lambda w: w and w[1] != ps and (len(w[1]) != len(ps) or any({p, q} & {'float', 'double', '__m128', 'Temp', 'TempA'} and p != q for p, q in zip(w[1], ps)))
         for z in range(9):   # one pointer to objects of different classes: each has an interface of its own
             key = ('vt', repr(ob)) + ((z,) if z else ()); c = s.classes.setdefault(key, {'name': 'Interface_%s%s' % (s.self, '_%d' % len(s.classes) if s.classes else ''), 'f': {}}); w = c['f'].get(k)
             if not odd(w): break
@@ -955,7 +958,7 @@ class Writer:
             ps = tuple(p if (tsize(p) or 0) >= (tsize(q) or 0) and not 0 < (tsize(q) or 0) < 4 or 0 < (tsize(p) or 0) < 4 else q for p, q in zip(w[1], ps))
         c['f'][k] = (R if not w or w[0] == 'void' else w[0], ps); s.ptr(ob)
         a = s.widen(a, ps)
-        return '((%s*)%s)->vf%d(%s)' % (c['name'], s.ex(ob, None, 15), k, ', '.join(s.ex(x, p, 1) for x, p in zip(a, ps)))
+        return '((%s*)%s)->vf%d(%s)' % (c['name'], s.ex(ob, None, 15), k, ', '.join([s.ex(x, p, 1) for x, p in zip(a, ps)] + [s.ex(x, s.argt(x), 1) for x in more]))
     def ptr(s, n): s.note(n, 'p')
     def widen(s, a, ps):
         """an unsigned int handed to a parameter of 8 bytes"""

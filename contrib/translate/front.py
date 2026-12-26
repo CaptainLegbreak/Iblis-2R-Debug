@@ -315,7 +315,7 @@ class Reader:
         n = s.R.get('rax')
         if n is None or n.u or s.pend is not None and not s.pend.u: return
         w = n.a[0] if n.op == 'zx' else n
-        if w.op == 'ld' and n.op == 'zx' and not w.u and w.sz == 1: s.items.append(Item('S', s.at, s.at, N('do', 0, [w], 'load'))); n.u = True
+        if w.op == 'ld' and n.op == 'zx' and not w.u and w.sz == 1: s.items.append(Item('S', s.at, s.at, N('do', 0, [w], 'load'))); s.at += 1; n.u = True
     def setreg(s, name, n):
         if name in ('rax', 'eax', 'al'):
             if s.R.get('rax') is not n: s.unread()
