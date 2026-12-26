@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408E59C0",
+ "target": "sub_00000001408E59C0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001408E59C0",
+  "0x00000001408ED040",
+  "0x00000001408ED0C0"
+ ],
+ "imports": {},
+ "source_sha256": "fcb33b38b58b5e9e575fe0b62c296b8244e231c88f3c0f6ea5b0870aa22451b9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 01:07:26",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 01:37:48Z",
+   "released": "2026-12-26 05:33:58Z",
+   "reason": "translator, late 2026-12-25: 23 instructions differ, DIFF data $LN64: 3 byte(s) differ, first at +0x1e",
+   "compiles": 1,
+   "distance": 3,
+   "last_problem": "data $LN64: 3 byte(s) differ, first at +0x1e: ours c4 00 00 00 83 bc 24 c4 / original e0 00 00 00 83 bc 24 e0",
+   "best": true
+  }
+ ]
+}
