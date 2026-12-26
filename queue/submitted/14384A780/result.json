@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014384A780",
+ "target": "Ostream::operator<<",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014384A780"
+ ],
+ "imports": {},
+ "source_sha256": "ad62e78dd417b9d6d42cce21f74be60b053e1d7f0bd4ef0de2419719fc8bff7f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 01:42:55",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
