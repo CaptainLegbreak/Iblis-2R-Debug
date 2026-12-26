@@ -1,4 +1,3 @@
-// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
 
@@ -20,6 +19,7 @@ struct Element_1403883C0;
 struct Object_1403977E0;
 struct Object_140958C00_1;
 struct Object_140959EF0;
+struct Object_14095B9F0;
 struct Object_1419D9080;
 struct Object_1419DA690;
 struct Object_1419DDE00;
@@ -241,7 +241,7 @@ void* sub_0000000140956AF0(void*);   // 0x0000000140956AF0
 void* sub_0000000140958C00(Object_140958C00_1*);   // 0x0000000140958C00
 void sub_0000000140959EF0(Object_140959EF0*, void*);   // 0x0000000140959EF0
 void sub_000000014095B030(void*, void*);   // 0x000000014095B030
-void sub_000000014095B9F0(void*, void*);   // 0x000000014095B9F0
+void sub_000000014095B9F0(Object_14095B9F0*, unsigned long long);   // 0x000000014095B9F0
 void sub_0000000140AE7C60(unsigned char, void*, void*, int, int, int, int);   // 0x0000000140AE7C60
 void sub_0000000140AE7CF0(unsigned char, void*, void*, int, int, int, int);   // 0x0000000140AE7CF0
 void* sub_00000001419D8A80(void*, int);   // 0x00000001419D8A80
@@ -748,7 +748,7 @@ void DATATBLS_LoadSkills_SkillDescTxt(unsigned char nArg1)
     }
     pLocal1->n11E8 < 255 || (_wassert(L"dataTable->nMaxSkillsForAnyClass < 0xff", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 0x4F9), 0);
     void* pLocal29 = &pLocal1->n11F0;
-    sub_000000014095B9F0(pLocal29, (void*)(long long)(nLocal17 * pLocal1->n11E8));
+    sub_000000014095B9F0((Object_14095B9F0*)pLocal29, (long long)(nLocal17 * pLocal1->n11E8));
     void* pLocal30 = sub_000000014050A820(&pLocal1->n11D0);
     void* pLocal31 = sub_0000000140691AA0(&pLocal1->n11D0);
     sub_000000014046CB00(pLocal31, (unsigned long long)pLocal30);
@@ -763,36 +763,35 @@ void DATATBLS_LoadSkills_SkillDescTxt(unsigned char nArg1)
         {
             void* pLocal36 = &pLocal1->n11F0;
             void* pLocal37 = &pLocal1->n11D0;
-            int nLocal38 = pLocal35->n2C * pLocal1->n11E8;
-            ((Object_140928A60_14*)((Object_140949BF0*)pLocal36)->sub_0000000140949BF0((long long)(nLocal38 + ((Object_140928A60_15*)((Class_140597370*)pLocal37)->operator[]((void*)(long long)pLocal35->n2C))->n00)))->n00 = *(unsigned short*)((char*)&nLocal33 + 0);
-            void* pLocal39 = &pLocal1->n11D0;
-            Object_140928A60_16* pLocal40 = (Object_140928A60_16*)((Class_140597370*)pLocal39)->operator[]((void*)(long long)pLocal35->n2C);
-            ++pLocal40->n00;
+            ((Object_140928A60_14*)((Object_140949BF0*)pLocal36)->sub_0000000140949BF0((long long)(pLocal35->n2C * pLocal1->n11E8 + ((Object_140928A60_15*)((Class_140597370*)pLocal37)->operator[]((void*)(long long)pLocal35->n2C))->n00)))->n00 = *(unsigned short*)((char*)&nLocal33 + 0);
+            void* pLocal38 = &pLocal1->n11D0;
+            Object_140928A60_16* pLocal39 = (Object_140928A60_16*)((Class_140597370*)pLocal38)->operator[]((void*)(long long)pLocal35->n2C);
+            ++pLocal39->n00;
         }
         if (pLocal35->nB4 >= 0)
         {
-            void* pLocal41 = &pLocal1->n1208;
-            unsigned short nLocal42 = *(unsigned short*)((char*)&nLocal33 + 0);
-            sub_0000000140959EF0((Object_140959EF0*)pLocal41, &nLocal42);
+            void* pLocal40 = &pLocal1->n1208;
+            unsigned short nLocal41 = *(unsigned short*)((char*)&nLocal33 + 0);
+            sub_0000000140959EF0((Object_140959EF0*)pLocal40, &nLocal41);
         }
     }
-    unsigned long long nLocal43 = 0;
-    for (; (void*)nLocal43 < sub_000000014039A190(&pLocal1->n11B0); ++nLocal43)
+    unsigned long long nLocal42 = 0;
+    for (; (void*)nLocal42 < sub_000000014039A190(&pLocal1->n11B0); ++nLocal42)
     {
-        void* pLocal44 = &pLocal1->n11B0;
-        Object_140928A60_17* pLocal45 = (Object_140928A60_17*)&((Vector_1403883C0*)pLocal44)->operator[](nLocal43);
-        if (!pLocal45->n2E4)
+        void* pLocal43 = &pLocal1->n11B0;
+        Object_140928A60_17* pLocal44 = (Object_140928A60_17*)&((Vector_1403883C0*)pLocal43)->operator[](nLocal42);
+        if (!pLocal44->n2E4)
         {
-            if ((short)pLocal45->a140[3] == -1 && pLocal45->n66 == pLocal45->n13E && (short)pLocal45->a68[0] == (short)pLocal45->a140[0] && (short)pLocal45->a68[1] == (short)pLocal45->a140[1] && (short)pLocal45->a68[2] == (short)pLocal45->a140[2])
+            if ((short)pLocal44->a140[3] == -1 && pLocal44->n66 == pLocal44->n13E && (short)pLocal44->a68[0] == (short)pLocal44->a140[0] && (short)pLocal44->a68[1] == (short)pLocal44->a140[1] && (short)pLocal44->a68[2] == (short)pLocal44->a140[2])
             {
-                pLocal45->n2E4 = 1;
+                pLocal44->n2E4 = 1;
             }
         }
         else
         {
-            if (pLocal45->n2E4 > 1)
+            if (pLocal44->n2E4 > 1)
             {
-                pLocal45->n2E4 = 0;
+                pLocal44->n2E4 = 0;
             }
         }
     }
