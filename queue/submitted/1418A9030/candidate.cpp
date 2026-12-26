@@ -382,6 +382,9 @@ void sub_00000001418A9030(Object_1418A9030* pArg1, int nArg2)
     switch (nLocal59)
     {
     case 0:
+    default:
+        // The check here leaves no code, but the case keeps its comparison.
+        __assume(true);
         break;
     case 1:
         pLocal1->n2C = nLocal32;
@@ -418,5 +421,6 @@ void sub_00000001418A9030(Object_1418A9030* pArg1, int nArg2)
         *(Object_1418A9030_9*)pLocal4 = *(Object_1418A9030_9*)(&tLocal51);
         pLocal4->n34 = ((Object_1418A9030_10*)sub_00000001404AA3B0(&pLocal34->n34, &pLocal5->n34))->n00 + 1;
         pLocal1->n34 = ((Object_1418A9030_10*)sub_00000001404AA3B0(&pLocal4->n34, &pLocal35->n34))->n00 + 1;
-     }
+        break;
+    }
 }

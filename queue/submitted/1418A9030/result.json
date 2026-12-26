@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001418A9030",
+ "target": "sub_00000001418A9030",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001418A9030",
+  "0x00000001418AE0C0",
+  "0x00000001418AE180",
+  "0x00000001418AE280",
+  "0x00000001418AE4C0",
+  "0x00000001418AE500",
+  "0x00000001418AE680",
+  "0x00000001418AE740",
+  "0x00000001418AE780",
+  "0x00000001418AE9C0",
+  "0x00000001418AEA80",
+  "0x00000001418AEB80",
+  "0x00000001418AED40",
+  "0x00000001418AF0C0",
+  "0x00000001418AF200",
+  "0x00000001418AF340"
+ ],
+ "imports": {},
+ "source_sha256": "fc997e3df9a07b44194c8030e760020c4174a57bc1383a6175caeb91386aec18",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 08:31:35",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 10:03:52Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "`switch` on a constant local: `cmp [x], 0; je` before the first case is missing; ours is 4501 bytes, the original is 4503",
+   "compiles": 2,
+   "distance": 1002,
+   "last_problem": "sub_00000001418A9030: ours is 4501 bytes, the original is 4503",
+   "best": true
+  }
+ ]
+}
