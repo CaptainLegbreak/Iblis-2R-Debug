@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014383A7E0",
+ "target": "NumPut::PutValue",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014383A7E0"
+ ],
+ "imports": {},
+ "source_sha256": "861fbc95ad00b8f58f6b75508a38c11cb072904a63e95a132c481360125b09e8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 01:40:26",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
