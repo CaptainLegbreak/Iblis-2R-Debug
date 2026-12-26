@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145357830",
+ "target": "sub_0000000145357830",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145357830"
+ ],
+ "imports": {},
+ "source_sha256": "7f5d3eb1dfc8ced9800ae3a7d53f0d08854cb0616072d7acabad36de57b815fa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 04:14:05",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-26 11:14:12Z",
+   "released": "2026-12-26 11:19:34Z",
+   "reason": "best 1016/990 bytes; first diff +0xd: orig f8 00 00 00 (sub rsp,0xf8) vs ours 08 01 00 00 (sub rsp,0x108); extra GS cookie, prototypes written and body built, 7 calls/5 open callees; 4 compiles this batch (2 compile errors, 2 diff)",
+   "compiles": 4,
+   "distance": 1026,
+   "last_problem": "sub_0000000145357830: ours is 1016 bytes, the original is 990",
+   "best": true
+  }
+ ]
+}
