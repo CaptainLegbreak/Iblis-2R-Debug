@@ -253,7 +253,7 @@ class Writer:
                     k = last + 1
                 S = Q
             for m, e in ((4, top), (3, top - 4)) if rd.cookie is not None and s.opt.get('rect', 1) else ():   # the cookie stands behind three or four whole numbers: a point in space, a rectangle
-                if len(S) < m or any(x.z != 4 or x.addr or x.big or x.step or x.o != e - 4*m + 4*q for q, x in enumerate(S[-m:])): continue
+                if len(S) < m or any(x.z != 4 or x.addr and q or x.big or x.step or x.o != e - 4*m + 4*q for q, x in enumerate(S[-m:])): continue
                 t0 = frame.solve(S, top, True, **one)
                 if t0 and not any(g for i, k, z, lo, hi, g in t0[1] if S[i].addr): S = S[:-m] + [frame.Slot(S[-m].o, 0, sum(x.uses for x in S[-m:]), True, 4*m, 0)]
                 break
@@ -293,7 +293,8 @@ class Writer:
                         z = frame.low(x.o)   # a variable stands on a multiple of its size
                     if k == 1 and not x.z and not x.big and not x.step and z == 2: z = 1   # an empty object rather than a short
                     if g == 2 and (not x.big or x.o in H and getattr(s, 'exactly', 1) == 0) and not any(y.z for y in S[i:i+k]): s.obj[x.o] = ('arr', z, x.step or 1); continue
-                    if x.step and not x.z and g == 1 and z > x.step and any(b[5] == 1 and not S[b[0]].step for b in R[R.index((i, k, z, lo, hi, g))+1:] if (i, k, z, lo, hi, g) in R): s.obj[x.o] = ('st', z)   # an array among structs is in one
+                    if g and k == 1 and x.z == 16 and not x.addr and z == 16 and not x.big: s.obj[x.o] = ('st', 16)   # an __m128 by itself is not guarded
+                    elif x.step and not x.z and g == 1 and z > x.step and any(b[5] == 1 and not S[b[0]].step for b in R[R.index((i, k, z, lo, hi, g))+1:] if (i, k, z, lo, hi, g) in R): s.obj[x.o] = ('st', z)   # an array among structs is in one
                     elif x.step and not x.z: s.obj[x.o] = ('arr', z, x.step)
                     elif g and k == 1 and z == x.z == 8 and x.addr: s.obj[x.o] = ('arr', 8, 1)   # a number kept in `char a[8]`: nothing else of 8 bytes is guarded
                     elif k == 1 and not x.big and (z == x.z or not x.z and z in (1, 2, 4, 8)) and not (g and z == 8 and not x.z) and not (g and z in (8, 16) and x.addr): s.obj[x.o] = ('v', z)
@@ -1074,7 +1075,9 @@ class Writer:
                 s.ev(key, 8); st = s.struct(('loc', key[1])); st.size = k[1]
                 if d:
                     e = st.m.get(d)
-                    if (st.name, d) in s.bad or any(o < d < o + max(x.sz, 1) for o, x in st.m.items()): return s.cast('(char*)&%s + %d' % (s.full(key), d), 11, 'char*', want or 'void*', prec)
+                    over = [o for o, x in st.m.items() if o < d < o + max(x.sz, 1)]
+                    if over and (st.name, d) not in s.bad and s.opt.get('over', 1): s.bad.update((st.name, o) for o in over); raise Again()   # `&t.n04` is one address, `(char*)&t + 4` one and a copy
+                    if (st.name, d) in s.bad or over: return s.cast('(char*)&%s + %d' % (s.full(key), d), 11, 'char*', want or 'void*', prec)
                     st.used = True
                     if e is None: e = st.m[d] = Ev(1); e.soft = True
                     return s.cast('&%s.%s' % (s.full(key), s.mname(d, e)), 13, (e.type() or 'char') + '*', want or 'void*', prec)
