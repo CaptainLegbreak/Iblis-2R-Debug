@@ -46,7 +46,7 @@ def is_function(sym):
 def compile_all(paths, jobs):
     """{source: object path or an error text}; objects are kept by the text they were made from."""
     os.makedirs(CACHE, exist_ok=True)
-    out, todo = {}, []
+    out, todo, twins = {}, [], {}
     heads = hashlib.sha256()
     for d in common.INCLUDE_DIRS:
         for r, _, fs in sorted(os.walk(d)):
@@ -56,9 +56,10 @@ def compile_all(paths, jobs):
     for p in paths:
         key = hashlib.sha256(heads.digest() + open(p, 'rb').read()).hexdigest()[:24]
         c, o = os.path.join(CACHE, key[:2], key + '.cpp'), os.path.join(CACHE, key[:2], key + '.obj')
-        out[p] = o
-        if not os.path.exists(o):
+        if o not in twins and not os.path.exists(o):
             todo.append((p, c, o))
+        twins.setdefault(o, []).append(p)           # sources with the same text are one object
+        out[p] = o
     batches = collections.defaultdict(list)
     for p, c, o in todo:
         os.makedirs(os.path.dirname(c), exist_ok=True)
@@ -75,9 +76,11 @@ def compile_all(paths, jobs):
                 print('  compiled %d of %d batches, %.0f s' % (n, len(work), time.time() - t), flush=True)
     for p, c, o in todo:
         if not os.path.exists(o):
+            open(c, 'wb').write(open(p, 'rb').read())
             ok, text = common.compile_unit(c, o)
             if not ok:
-                out[p] = [l for l in text.splitlines() if 'error' in l.lower()][:5] or [text[-300:]]
+                for q in twins[o]:
+                    out[q] = [l for l in text.splitlines() if 'error' in l.lower()][:5] or [text[-300:]]
     return out
 
 
