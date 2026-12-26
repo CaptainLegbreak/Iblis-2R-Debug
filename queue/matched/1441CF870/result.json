@@ -1,0 +1,65 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001441CF870",
+ "target": "sub_00000001441CF870",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001441CF870"
+ ],
+ "imports": {},
+ "source_sha256": "af4e81f430da6b69d50b247c360cde05dcf870d42422e4d2370e0913f5cf3556",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 10:32:22",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-26 10:04:15Z",
+   "released": "2026-12-26 10:28:15Z",
+   "reason": "best starter 3/1357 bytes; first diff +0x0: orig 44 89 4c 24 20 vs ours c2 00 00 (ret 0); 1 compile this batch",
+   "compiles": 1,
+   "distance": 2354,
+   "last_problem": "sub_00000001441CF870: ours is 3 bytes, the original is 1357",
+   "best": true
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-26 13:47:02Z",
+   "released": "2026-12-26 13:48:35Z",
+   "reason": "Claimed as the Batch 42 1000+ target (1357 B, 4 direct callees). Brief generated with prototypes for all callees; body not built; released untried due time.",
+   "compiles": 1,
+   "distance": 2354,
+   "last_problem": "sub_00000001441CF870: ours is 3 bytes, the original is 1357"
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-26 15:27:23Z",
+   "released": "2026-12-26 17:37:14Z",
+   "reason": "1373 bytes vs 1357 target; first diff +0xd7: target `48 8b 84 24 80 00 00 00` vs ours duplicate `e9 7c 02 00 00` jmp. After making the zero loop do/while, sharing the nPrefix slot (frame now 0x78), using unsigned nBits (shr), and structuring the fallback tail, three forward gotos still emit duplicate jmps (+5 bytes each) and the pCur fallback check is 1 byte larger (+0x4cb: target `0f82 78feffff` vs ours `7305` + `e9 77feffff`). Tried while-loop/fallback structure and CBB if/else layout; released after 5 compiles.",
+   "compiles": 5,
+   "distance": 1016,
+   "last_problem": "sub_00000001441CF870: ours is 1373 bytes, the original is 1357",
+   "best": true
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-26 18:07:01Z",
+   "released": "2026-12-26 18:25:16Z",
+   "reason": "2 bytes differ at +0x400; both functions are 1357 bytes. Source is C (// iblis: lang:c; brief unwind flags none), not C++: with C++ gotos every forward goto emits a duplicate jmp (1373); C emits single jumps. Final source has the fallback tail in a do/while (nWordIndex >= nWordCount && pCur < pEnd), which matches the bottom branch layout. Remaining diff is operand order in the fallback `nExtra |= nValue` sequence: target `8b 44 24 44 8b 4c 24 24 0b c8` (eax = [rsp+0x44] then ecx = [rsp+0x24]); ours `8b 44 24 24 8b 4c 24 44 0b c8` (operands swapped, [rsp+0x24] then [rsp+0x44]). Tried C++ if/else (1383), C with combined && (1358), and do/while (1357, 2 bytes). Released after 5 compiles this batch.",
+   "compiles": 10,
+   "distance": 2,
+   "last_problem": "sub_00000001441CF870: 2 byte(s) differ, first at +0x400: ours 24 8b 4c 24 44 0b c8 8b / original 44 8b 4c 24 24 0b c8 8b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 19:17:44"
+}

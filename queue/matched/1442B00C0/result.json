@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001442B00C0",
+ "target": "vp8_decode",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001442B00C0"
+ ],
+ "imports": {},
+ "source_sha256": "fa3958ee7ad9300f6cc47f4602b83abdec0c0877b01ce043245c2cd47af39e2d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 09:27:00",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-26 10:04:15Z",
+   "released": "2026-12-26 10:28:53Z",
+   "reason": "best starter 3/1774 bytes; first diff +0x0: orig 4c 89 4c 24 20 vs ours c2 00 00 (ret 0); 1 compile this batch",
+   "compiles": 1,
+   "distance": 2771,
+   "last_problem": "sub_00000001442B00C0: ours is 3 bytes, the original is 1774",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 19:17:44"
+}

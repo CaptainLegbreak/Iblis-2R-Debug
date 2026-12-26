@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FFD340",
+ "target": "sub_0000000140FFD340",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140FFD340",
+  "0x000000014101D1C0",
+  "0x0000000141020140",
+  "0x0000000141020180",
+  "0x00000001410215E0",
+  "0x0000000141022F00"
+ ],
+ "imports": {},
+ "source_sha256": "d739af9449a9132f43a4679bbae9d9d73b5be8940539a061a734d9b9eee7072d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 10:49:03",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 09:44:11Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "two constructors of one class: give each a class of its own (judge takes the wrong address)",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140FFD340+0xdb2: Object_141013710::Object_141013710 is marked 0x141013600 but the original uses 0x141013710"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 19:17:44"
+}

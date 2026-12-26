@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143B9D6D0",
+ "target": "stbi__idct_simd",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143B9D6D0"
+ ],
+ "imports": {},
+ "source_sha256": "b1296ccdbc0cbb13493999d29f15e415c06c281d24af8564a326492f12e744e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 09:49:26",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-26 14:18:07Z",
+   "released": "2026-12-26 14:56:30Z",
+   "reason": "Batch 44 fresh 1000+ target, marker eh:sc, prototypes written for all 10 .rdata globals before the body; source is 11018 B unrolled SIMD with no Codex source and body not built; starter 3 B vs target 11018 B, first diff +0x0, offset 0x0",
+   "compiles": 2,
+   "distance": 12015,
+   "last_problem": "sub_0000000143B9D6D0: ours is 3 bytes, the original is 11018",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 19:17:44"
+}

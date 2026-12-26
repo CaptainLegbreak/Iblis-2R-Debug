@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405F9360",
+ "target": "sub_00000001405F9360",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405F9360"
+ ],
+ "imports": {},
+ "source_sha256": "29278e4f4af461a362eddaa351b06bcffc8e96c35d0a8c591238702d056163ba",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 10:51:37",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 11:29:44Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "a value kept and compared with 0x100 before a call is missing; ours is 2472 bytes, the original is 2509",
+   "compiles": 2,
+   "distance": 1037,
+   "last_problem": "sub_00000001405F9360: ours is 2472 bytes, the original is 2509",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 19:17:44"
+}

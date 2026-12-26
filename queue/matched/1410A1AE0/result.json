@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410A1AE0",
+ "target": "sub_00000001410A1AE0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001410A1AE0"
+ ],
+ "imports": {},
+ "source_sha256": "e619109c433d92598d7468e2715f952851b7907564e9fde362e7c80227426040",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 10:20:56",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 02:15:52Z",
+   "released": "2026-12-26 05:33:58Z",
+   "reason": "translator, late 2026-12-25: 29 instructions differ, DIFF sub_00000001410A1AE0: ours is 7542 bytes, the original is 7569",
+   "compiles": 1,
+   "distance": 1027,
+   "last_problem": "sub_00000001410A1AE0: ours is 7542 bytes, the original is 7569",
+   "best": true
+  },
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 05:36:45Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "one `lea rcx, [obj + 0x10]` where ours has `lea rax; mov rcx, rax`: a member called on a member of a local; frame 0x10 bigger with it; ours is 7576 bytes, the original is 7569",
+   "compiles": 3,
+   "distance": 1007,
+   "last_problem": "sub_00000001410A1AE0: ours is 7576 bytes, the original is 7569",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 19:17:44"
+}

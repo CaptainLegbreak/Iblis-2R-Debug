@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408810A0",
+ "target": "sub_00000001408810A0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033B9D0",
+  "0x00000001408810A0",
+  "0x0000000145B615A0",
+  "0x0000000145B615D0"
+ ],
+ "imports": {},
+ "source_sha256": "d127712f376b3247dc368f2173081f8bd2bfc5e7c2dd45248ea53e5f0fe72ab7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 11:12:48",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 02:15:52Z",
+   "released": "2026-12-26 05:33:58Z",
+   "reason": "translator, late 2026-12-25: 102 instructions differ, DIFF sub_00000001408810A0: ours is 6190 bytes, the original is 6352",
+   "compiles": 1,
+   "distance": 1162,
+   "last_problem": "sub_00000001408810A0: ours is 6190 bytes, the original is 6352",
+   "best": true
+  },
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 05:36:45Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "ours is 6190 bytes, the original is 6352",
+   "compiles": 3,
+   "distance": 1162,
+   "last_problem": "sub_00000001408810A0: ours is 6190 bytes, the original is 6352"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 19:17:44"
+}

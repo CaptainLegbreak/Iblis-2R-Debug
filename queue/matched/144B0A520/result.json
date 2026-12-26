@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000144B0A520",
+ "target": "sub_0000000144B0A520",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144B0A520"
+ ],
+ "imports": {},
+ "source_sha256": "a7002ce5283c92ed73cb357095d50e0361307c513a7e7c32a8428d52540627d8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 10:09:40",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-26 10:04:15Z",
+   "released": "2026-12-26 10:31:47Z",
+   "reason": "best starter 3/1620 bytes; first diff +0x0: orig 48 89 54 24 10 vs ours c2 00 00 (ret 0); 1 compile this batch",
+   "compiles": 1,
+   "distance": 2617,
+   "last_problem": "sub_0000000144B0A520: ours is 3 bytes, the original is 1620",
+   "best": true
+  },
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 12:22:54Z",
+   "released": "2026-12-26 13:14:18Z",
+   "reason": "WinHTTP proxy lookup: code equal with the Windows types and the texts as `{ p, alloc }`; only four 4-byte slots (0x4c..0x58) in another order; 13 byte(s) differ",
+   "compiles": 2,
+   "distance": 13,
+   "last_problem": "sub_0000000144B0A520: 13 byte(s) differ, first at +0x19c: ours 58 83 7c 24 58 00 0f 84 / original 4c 83 7c 24 4c 00 0f 84",
+   "best": true
+  },
+  {
+   "chat": "2d-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-26 13:55:32Z",
+   "released": "2026-12-26 14:50:21Z",
+   "reason": "only the order of six 4-byte slots differs (13 bytes): the original has bResult (0x4c, 0x54) between the conditions' temporaries, ours after them. bResult is ordered as if it had three uses, the code shows two. Tried: if (BOOL b = f()), const, declared first, assigned later, const reference.",
+   "compiles": 28,
+   "distance": 13,
+   "last_problem": "sub_0000000144B0A520: 13 byte(s) differ, first at +0x19c: ours 58 83 7c 24 58 00 0f 84 / original 4c 83 7c 24 4c 00 0f 84"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 19:17:44"
+}
