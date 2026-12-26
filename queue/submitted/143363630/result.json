@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143363630",
+ "target": "sub_0000000143363630",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143363630"
+ ],
+ "imports": {},
+ "source_sha256": "aa6d39c209f56ce5d1dca0c54f08557ff017e9f17769f19cce09ddf6b42e7c5c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 14:27:26",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 7,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 10:31:27Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "frame: a struct {1, 0, 0, 1, 1} at 0x88 against the slot 0x80; 7 byte(s) differ",
+   "compiles": 3,
+   "distance": 7,
+   "last_problem": "sub_0000000143363630: 7 byte(s) differ, first at +0xc2: ours 80 00 00 00 01 00 00 00 / original 88 00 00 00 01 00 00 00",
+   "best": true
+  }
+ ]
+}
