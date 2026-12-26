@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143615230",
+ "target": "ContainerIndex_143615230::ReserveBatch",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033B9D0",
+  "0x0000000143615230",
+  "0x00000001436202A0",
+  "0x0000000143621130"
+ ],
+ "imports": {},
+ "source_sha256": "baed8e50ba2c2e5f4966350894e98fde9b4485c7d9a9194948641655fd0c5f6f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 10:06:49",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 11:24:26Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "slots 0x118 and 0x160 in another order; nLocal2 is a pointer; 5 byte(s) differ",
+   "compiles": 3,
+   "distance": 5,
+   "last_problem": "sub_0000000143615230: 5 byte(s) differ, first at +0x92: ours 58 01 00 00 e8 00 00 00 / original 68 01 00 00 e8 55 9d 00",
+   "best": true
+  }
+ ]
+}
