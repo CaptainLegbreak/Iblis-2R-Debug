@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-25 23:35:30",
+ "time": "2026-12-26 00:00:49",
  "files": {
   "tools/batch_test.py": "a55c3370a8659b4a989961c9e796ae35de681d7ab65c7dc42396c02309a9ed28",
   "tools/board.py": "66453c0f37e366a734f6c75724df9717c4f1cf99f970c624e8d296d47abf3f81",
@@ -9,7 +9,7 @@
   "tools/claim.py": "6cd94786d16f61583cb5d1818bc565d18572d54914dc80c43b050ae0e6f2c6f9",
   "tools/codex_convert.py": "3153bc0749bcc8acb0d9d76766c337ccae299ceb1f224928182c945d6dc9486b",
   "tools/codex_pairs.py": "2b582f9b7182e34a3da84a54b809ba04dde0c231bc1bb4a679f941587d543372",
-  "tools/common.py": "9a78ecdd1b85b460093ead4d8a61632c1f37a100cb4c3e364455e5166846bab7",
+  "tools/common.py": "6e3355d978020900d12895fc117c5c48ac979d5ced5eb1a0c5f0f167d389402c",
   "tools/consistency.py": "36bcd3117aa640d0f188ff509e0bf8d5e9234d61fb696e793b5a7a8859d76c1f",
   "tools/consistency_tests/folded_1414A9190.cpp": "ed26fbf73e63058596b005907f2a861f0b281f9eb0eeaee6a97533899be4db23",
   "tools/consistency_tests/folded_1415377D0.cpp": "ef775069f2742c0e6d69692df94f1e70e9d375629c701e19d7c49164397ce56a",
