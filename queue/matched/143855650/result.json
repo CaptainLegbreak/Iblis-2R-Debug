@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143855650",
+ "target": "RgbaInputFile::FromYca::FromYca",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, stdext::exception::exception, stdext::exception::exception, stdext::exception::~exception, stdext::exception::what, stdext::exception::_Doraise, ??_Gexception@stdext@@UEAAPEAXI@Z, stdext::bad_alloc::~bad_alloc, stdext::bad_alloc::bad_alloc, ??_Gbad_alloc@stdext@@UEAAPEAXI@Z, stdext::bad_array_new_length::bad_array_new_length, stdext::bad_array_new_length::~bad_array_new_length, ??_Gbad_array_new_length@stdext@@UEAAPEAXI@Z, std::_Throw_bad_array_new_length, std::_Default_allocate_traits::_Allocate, std::_Adjust_manually_vector_aligned, std::_Container_proxy::_Container_proxy, std::_Container_base12::_Container_base12, std::_Container_base12::_Orphan_all, std::_Basic_container_proxy_ptr12::_Release, type_info::~type_info, ??_Gtype_info@@UEAAPEAXI@Z, std::D::DU?$char_traits::?$basic_string::?$basic_string, std::D::DU?$char_traits::?$basic_string::?$basic_string, std::D::DU?$char_traits::?$basic_string::~?$basic_string, ??_DStringstream@Iex@@QEAAXXZ, Imath::M::?$Vec2::?$Vec2, Imf::$$CBVName::U?$pair::U?$_Tree_node::?$allocator::?$allocator, Imf::$$CBVName::U?$pair::U?$_Tree_node::?$allocator::allocate, Imf::$$CBVName::U?$pair::U?$_Tree_node::V?$allocator::?$_Default_allocator_traits::deallocate, Imf::VName::V?$_Tmap_traits::?$_Tree::?$_Tree, Imf::VName::V?$_Tmap_traits::?$_Tree::~?$_Tree, Imf::VName::V?$_Tmap_traits::?$_Tree::_Alloc_sentinel_and_proxy, Imf::VName::V?$_Tmap_traits::?$_Tree::_Getal, Imf::VName::V?$_Tmap_traits::?$_Tree::_Get_scary, Imf::$$CBVName::U?$pair::U?$_Tree_simple_types::?$_Tree_val::?$_Tree_val, Imf::$$CBVName::U?$pair::U?$_Tree_node::V?$allocator::?$_Compressed_pair::_Get_first, Imf::VName::?$map::?$map, Imf::VName::?$map::~?$map, Imf::FrameBuffer::FrameBuffer, Imf::FrameBuffer::~FrameBuffer, half::half, half::operator=, half::operator=, Imf::Rgba::operator=, Imf::RgbaInputFile::RgbaInputFile, Imf::RgbaInputFile::RgbaInputFile, Imf::RgbaInputFile::RgbaInputFile, Imf::RgbaInputFile::RgbaInputFile, Imf::RgbaInputFile::~RgbaInputFile, Imf::RgbaInputFile::setFrameBuffer, Imf::RgbaInputFile::setLayerName, Imf::RgbaInputFile::readPixels, Imf::RgbaInputFile::readPixels, Imf::RgbaInputFile::header, Imf::RgbaInputFile::frameBuffer, Imf::RgbaInputFile::displayWindow, Imf::RgbaInputFile::dataWindow, Imf::RgbaInputFile::pixelAspectRatio, Imf::RgbaInputFile::screenWindowCenter, Imf::RgbaInputFile::screenWindowWidth, Imf::RgbaInputFile::lineOrder, Imf::RgbaInputFile::compression, Imf::RgbaInputFile::channels, Imf::RgbaInputFile::fileName, Imf::RgbaInputFile::isComplete, Imf::RgbaInputFile::version, ??_GRgbaInputFile@Imf@@UEAAPEAXI@Z, Imath::divp, Imath::modp, std::D::DU?$char_traits::V?$basic_string::?$vector::operator[], IlmThread::Lock::Lock, IlmThread::Lock::~Lock, Imf::?A0x47b477a8::rgbaChannels, Imf::?A0x47b477a8::prefixFromLayerName, Imf::RgbaInputFile::FromYca::setFrameBuffer, Imf::RgbaInputFile::FromYca::readPixels, Imf::RgbaInputFile::FromYca::readPixels, Imf::RgbaInputFile::FromYca::rotateBuf1, Imf::RgbaInputFile::FromYca::rotateBuf2, Imf::RgbaInputFile::FromYca::readYCAScanLine, Imf::RgbaInputFile::FromYca::padTmpBuf, min, max, _Erase_head, std::U_Container_proxy::?$allocator::allocate, ?0U?$_Tree_node, _Delete_plain_internal, addressof, addressof, ?0AEBU?$less, ?0$$V, std::U_Container_proxy::V?$allocator::?$_Container_proxy_ptr12::?$_Container_proxy_ptr12, std::U_Container_proxy::V?$allocator::?$_Container_proxy_ptr12::~?$_Container_proxy_ptr12, _Buyheadnode, _Unfancy, addressof, _Construct_in_place, _Get_size_of_n, _Allocate, _Erase_tree, _Freenode0, _Deallocate_plain, forward, forward, _Construct_in_place, addressof, _Voidify_iter, forward, _Allocate_manually_vector_aligned, _Get_size_of_n, _Deallocate, exchange, _Freenode, _Destroy_in_place, std::U_Container_proxy::V?$allocator::?$_Default_allocator_traits::deallocate, addressof, _Voidify_iter, forward, destroy"
+ ],
+ "functions_verified": [
+  "0x000000014033B950",
+  "0x00000001431F0BC0",
+  "0x00000001431F1740",
+  "0x00000001431F1980",
+  "0x00000001431F1F90",
+  "0x00000001438544A0",
+  "0x0000000143855650",
+  "0x0000000143855A00",
+  "0x0000000143858250"
+ ],
+ "imports": {},
+ "source_sha256": "9d2fc92c9d1ee95534502466682476bc6a7e5f2f2db859db4043415f1471a674",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 01:28:13",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 01:45:34"
+}

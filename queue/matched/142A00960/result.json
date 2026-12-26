@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142A00960",
+ "target": "ShowDemoWindowLayout",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140367A90",
+  "0x0000000140367AA0",
+  "0x0000000140367B40",
+  "0x0000000140367BA0",
+  "0x00000001403D4670",
+  "0x00000001403D46C0",
+  "0x00000001414E6920",
+  "0x00000001414E69B0",
+  "0x00000001414E6CF0",
+  "0x00000001429F9680",
+  "0x00000001429F9AA0",
+  "0x0000000142A00960",
+  "0x0000000142A0DE70"
+ ],
+ "imports": {},
+ "source_sha256": "4cf749bb56698dee397381fb3e7a2d45747bc4296eb70768f5f68d9dab5d252c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 17:21:13",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 01:45:34"
+}

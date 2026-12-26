@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143507760",
+ "target": "Class_143507760::Class_143507760",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143507760",
+  "0x0000000145B4D43F"
+ ],
+ "imports": {},
+ "source_sha256": "5f659a1b9bf5c0d3118f99829592a7f8cdc48ae3a201b111c3c3f4ec31f2d157",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 01:33:38",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-26 00:19:59Z",
+   "released": "2026-12-26 01:02:48Z",
+   "reason": "first diff +0x18: ours 8d (lea rdx,[rsp+0x20] first, 118 B) vs original 8b (mov rax,[pArg2] first, 121 B); constructor with String member and nullptr reference temp got EH tables/funclets but argument order and n30 load order stayed 3 bytes short",
+   "compiles": 6,
+   "distance": 1,
+   "last_problem": "Object_143507760::Object_143507760: ours is 118 bytes, the original is 121",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 01:45:34"
+}
