@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001439C2700",
+ "target": "ViewManipulate",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033B950",
+  "0x0000000140421070",
+  "0x00000001439C2700"
+ ],
+ "imports": {},
+ "source_sha256": "eb3cda8e8dde9bb64e15302b550576bd65ae185a4d9d42ad301115e0439d5ace",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 09:43:30",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 02:15:52Z",
+   "released": "2026-12-26 05:33:58Z",
+   "reason": "translator, late 2026-12-25: 90 instructions differ, DIFF sub_00000001439C2700: ours is 6267 bytes, the original is 6296",
+   "compiles": 1,
+   "distance": 1029,
+   "last_problem": "sub_00000001439C2700: ours is 6267 bytes, the original is 6296",
+   "best": true
+  },
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 05:36:45Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "ours is 6267 bytes, the original is 6296",
+   "compiles": 3,
+   "distance": 1029,
+   "last_problem": "sub_00000001439C2700: ours is 6267 bytes, the original is 6296"
+  }
+ ]
+}
