@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141581BE0",
+ "target": "CreateDsp",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141581BE0"
+ ],
+ "imports": {},
+ "source_sha256": "1fccb3c61fb401599205639330cd860b4acccd36936091f454745ccd37cf14e4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 14:48:37",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
