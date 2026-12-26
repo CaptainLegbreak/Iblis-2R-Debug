@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014531118C",
+ "target": "thunk:vcall:Interface_14531118C",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014531118C"
+ ],
+ "imports": {},
+ "source_sha256": "fc5cf78b21c78af41bdbb79c50486a70b26debf0d8b707dfa2f796b612a74bef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 08:15:16",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-j129",
+   "contributor": "claude",
+   "claimed": "2026-12-26 07:15:54Z",
+   "released": "2026-12-26 15:19:05Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
