@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014323CFD0",
+ "target": "afm_parse_kern_pairs",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014323CB90",
+  "0x000000014323CC60",
+  "0x000000014323CF50",
+  "0x000000014323CFD0"
+ ],
+ "imports": {},
+ "source_sha256": "eab3e2b6fa64c35486faa57c10b9e4b808fa6fcd5ddc25e8aac275fbf4a3a71d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 17:52:39",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}

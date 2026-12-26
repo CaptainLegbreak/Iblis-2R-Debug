@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014321D4C0",
+ "target": "Move_CVT_Stretched",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014321CF70",
+  "0x000000014321D240",
+  "0x000000014321D4C0"
+ ],
+ "imports": {},
+ "source_sha256": "658c6cdac7ead6642e1c7afa1aa47dea8b0468d00f77731021cf4ebea0bf8fa3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 17:52:40",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}

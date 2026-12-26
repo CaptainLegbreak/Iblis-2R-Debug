@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014324DAE0",
+ "target": "cf2_doStems",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014324DAE0"
+ ],
+ "imports": {},
+ "source_sha256": "39685e7b074e4ebd9588c52f258735477a55f2d534881f4ba032b007d5cacd57",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 17:52:39",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
