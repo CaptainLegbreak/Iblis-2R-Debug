@@ -18,7 +18,7 @@ extern char g_0000000145D05019[];   // 0x0000000145D05019
 void* Allocator_143E5C680(void*);   // 0x0000000140335370
 void* c_str(void*);   // 0x000000014033DC20
 void* Object_140383FB0(void*, void*, void*);   // 0x0000000140383FB0
-void* sub_00000001404109E0(void*, void*, ...);   // 0x00000001404109E0
+void* Format(void*, void*, ...);   // 0x00000001404109E0
 int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 void* sub_0000000140A6AB50(void*);   // 0x0000000140A6AB50
@@ -40,7 +40,7 @@ int PlrMsgCheats::StashWipe(void* pArg1, void* pArg2, void* pArg3)
         unsigned char nLocal4;
         Object_140BB8100 tLocal3;
         Object_140383FB0(&tLocal3, g_0000000145D05019, Allocator_143E5C680(&nLocal4));
-        sub_00000001404109E0(&tLocal3, (void*)"%d", 4);
+        Format(&tLocal3, (void*)"%d", 4);
         ItemGrindClear(pArg1, pArg2, c_str(&tLocal3));
         ((Inner_141321170*)(&tLocal3))->Inner_141321170::~Inner_141321170();
     }

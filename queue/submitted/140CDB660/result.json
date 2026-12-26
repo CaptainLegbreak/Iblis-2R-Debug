@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CDB660",
+ "target": "sub_0000000140CDB660_Transmute",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033B950",
+  "0x0000000140CDB660",
+  "0x0000000140D71BD0"
+ ],
+ "imports": {},
+ "source_sha256": "7d92a3fe2fe3e0fe5544a7de51d45a76e1d15323f5dea110a6559c93f06d08ff",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 01:51:01",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
