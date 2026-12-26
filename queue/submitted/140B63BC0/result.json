@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B63BC0",
+ "target": "DRLGOUTDOORS_SpawnAct12Shrines",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B63BC0",
+  "0x0000000140B65EB0"
+ ],
+ "imports": {},
+ "source_sha256": "d55812641839dd08cfbf204f695ccfeaf87f0baf90973cf1c8a9f341e08ec2cb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 00:59:30",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
