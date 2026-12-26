@@ -156,6 +156,13 @@ Add to this file when something new explains more than one function. One lesson,
 - `new (GetAllocator()->Allocate(n)) T[n]()`: the allocator keeps a slot when `Allocate` is a member function in C++17, not when it is a plain function (0x14090FA60).
 - **A class cleared and then constructed** (`rep stosb`, then a call of its constructor) has default member values and `T() = default;` beside another constructor; mark it `thunk ctor:` (0x140A1CCA0).
 - `movzx edx, word [y]; ...; mov r8d, edx` before a call is a `unsigned short` given for an `int` parameter, not a cast (0x140A68B70).
+- **A struct of 8 bytes that doesn't stand on 8** (0x22, 0x2C, 0x24) is a temporary: `f(Point{ a, b })` or `p->tPos = Point{ a, b };`. A variable of the same type goes to a multiple of 8 (0x140AD7040, 0x1403684A0, 0x1407281A0).
+- **Captures of a lambda** are worked out from left to right, a plain call's arguments from right to left. So `lea`/`add` for the first argument first, then the others, before a function that copies each of them, is a lambda's
+  constructor: write the lambda, and its constructor and destructor are compared too (0x1409C60B0). A number or pointer captured from a member arrives by its value; the original's reference comes out with an `enum class` member.
+- `*p = T{};` with default member values gives the clearing of a large object member by member, constructors in between (0x140910DA0, 0x1409E7210 with the placement `new` of `<new>` in C++17).
+- **A frame with a cookie**: a struct of plain numbers stands behind those with a pointer in them. If it stands in front, the others have no pointers either: 8-byte numbers (0x140B3C0C0).
+- `f(&buffer, "...", g())` inside an assert's message with the buffer's address in a slot of its own is C++17 (0x1409EE020).
+- Not possible yet: a class's template constructor that takes a lambda has no name the tools can give an address to (0x1403FCDB0).
 - **D2Common's Drlg asserts**: `if ((expr) == 0) { 0x1409A7A00(); report; 0x1409AC000(); exit(-1); }`; the `== 0` is why a comparison stores 1 or 0 first (0x140B63600, 0x140B69200).
 - `x = a + b * c / 8` and `x = b * c / 8 + a` differ: the first works the product out in `ecx` when `a` is put away before it (0x140E71810, 0x140B662A0).
 - **`Made(6)` for a `const Made&`**: the 6 is stored in a slot and its address handed to the constructor inside the expression. What is stored between the 6 and its use belongs to the same expression.
