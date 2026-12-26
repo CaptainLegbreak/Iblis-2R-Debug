@@ -680,6 +680,7 @@ class Reader:
             if x.mnemonic[0] == 'j' or not x.operands: return False
             o = x.operands[0]
             if o.type == X.X86_OP_REG and x.mnemonic != 'cmp' and REG.get(x.reg_name(o.reg), ('',))[0] == 'rax': return False
+            if x.mnemonic in ('movzx', 'movsx') and x.operands[1].type == X.X86_OP_MEM and x.operands[1].mem.base and x.reg_name(x.operands[1].mem.base) != 'rsp' and not x.operands[1].mem.index and REG[x.reg_name(x.operands[1].mem.base)][0] == REG[x.reg_name(o.reg)][0]: calc = True   # `f() + g(p->b)`
             if x.mnemonic in ('movsxd', 'sub', 'add', 'imul') and o.type == X.X86_OP_REG and REG.get(x.reg_name(o.reg), ('',))[0] in ('rcx', 'rdx'): calc = True
         return False
     def busy(s, I, k, i):

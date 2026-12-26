@@ -547,6 +547,7 @@ class Writer:
             if o and o[0] == 'st': s.ev(key, 8); st = s.struct(('loc', key[1])); st.size = o[1]; return s.inside(('loc', key[1]), st, s.full(key) + '.', i, k, d, sz, T, fl) or raise_('indexed local')
             if not o or o[0] != 'arr': raise Bail('indexed local')
             s.ev(key, 8)
+            if sz == 8 and not fl and s.rd.cookie is not None and s.guarded is not None and getattr(s, 'exactly', 1) == 0 and key[1] not in s.guarded: T = 'void*'   # the cookie guards every array but one of pointers
             if key[1] in s.tab:
                 P, m, F, V = s.tab[key[1]]; n_, N, T_ = s.tabtype(key[1])
                 for (r, z, f), a, b_ in zip(F, N, T_):
@@ -1350,7 +1351,7 @@ class Writer:
         if (px or py) and w == 'long long' and not (y.op == 'c' or x.op == 'c'): return s.par('%s %s %s' % tuple([('(long long)' + s.ex(z, None, 14)) if p_ or s.ty(z).startswith('unsigned') else s.ex(z, None, q + 1) for z, p_ in ((x, px),)] + [cc] + [('(long long)' + s.ex(z, None, 14)) if p_ or s.ty(z).startswith('unsigned') else s.ex(z, None, q + 1) for z, p_ in ((y, py),)]), q, prec)
         if (px or py) and w != 'long long':
             if y.op == 'c': return s.par('%s %s (void*)%s' % (s.ex(x, 'void*', q), cc, s.num(y, None)), q, prec)
-            a, b = s.ty(x), s.ty(y); c_ = lambda z, t, o_: s.ex(z, None, q + 1) if isp(t) and not (z.op == '-' and len(z.a) == 2 and isp(s.ty(z.a[1]))) and (t == o_ or o_ == 'void*' or t == 'void*') and not (z.op in ('ao', 'lea', '+', '-', '?', 'first') and (s.passno < 3 or o_ != 'void*' or (y if z is x else x).op in ('ao', 'lea', '+', '-', '?', 'first'))) else '(void*)' + s.ex(z, None, 14); return s.par('%s %s %s' % (c_(x, a, b), cc, c_(y, b, a if a == b or a == 'void*' or isp(a) and b == 'void*' else 'void*')), q, prec)
+            a, b = s.ty(x), s.ty(y); c_ = lambda z, t, o_: s.ex(z, None, q + 1) if isp(t) and not (z.op == '-' and len(z.a) == 2 and isp(s.ty(z.a[1]))) and (t == o_ or o_ == 'void*' or t == 'void*') and not (z.op in ('ao', 'lea', '+', '-', '?', 'first', 'end') and (s.passno < 3 or o_ != 'void*' or (y if z is x else x).op in ('ao', 'lea', '+', '-', '?', 'first'))) else '(void*)' + s.ex(z, None, 14); return s.par('%s %s %s' % (c_(x, a, b), cc, c_(y, b, a if a == b or a == 'void*' or isp(a) and b == 'void*' else 'void*')), q, prec)
         def side(z):
             if z.op == 'c': return s.num(z, w) if not (w and w.startswith('unsigned') and z.d >> 31) else s.num(z, w)
             t = s.ty(z)

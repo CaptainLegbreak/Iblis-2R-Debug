@@ -149,6 +149,12 @@ class Flow:
             if y.k == 'S' and y.n.op == '=' and y.n.a[1].op == 'first' and y.n.a[1].a[0].op == 'ao' and y.n.a[1].a[0].a[0].op == 'sl':
                 b = y.n.a[1].a[0].a[0].d
                 if any(o < b and any(h == 'lea' for _, h in u) for o, u in s.rd.all.items()): s.rd.inner.add(b)
+            if y.k == 'C' and y.n.op == 'cmp':   # `p < a + 8192`
+                for q, z in enumerate(y.n.a):
+                    if z.op != 'ao' or z.a[0].op != 'sl' or z.a[0].d >= s.rd.pb or len(s.rd.all.get(z.a[0].d, [])) != 1: continue
+                    b = z.a[0].d; a = max((o for o in s.rd.all if o < b), default=None)
+                    if a is None or not s.rd.step.get(a) or (b - a) % s.rd.step[a] or not any(h == 'lea' for _, h in s.rd.all[a]): continue
+                    y.n.a[q] = N('end', 8, [N('ao', 8, [N('sl', 8, d=a)])], b - a); s.rd.big[a] = max(s.rd.big.get(a, 0), b - a); s.rd.all.pop(b, None); s.rd.slots.pop(b, None); s.rd.lea.discard(b)
             for c in walk(y.n) if y.n is not None else ():
                 if c.op != 'call': continue
                 for q, z in enumerate(c.a):
@@ -206,6 +212,20 @@ class Flow:
                 s.rd.alone.add(v); s.subst(y.n, l, x.n.a[1]); y.a = x.a; del s.it[k]; s.rd.slots.pop(v, None); break
             if len(s.it) == n: break
         s.index(); s.count()
+    def firstgoto(s):
+        """the first `goto L;` of a function goes by way of a jump of its own in front of L: `jmp M; jmp L` with `M: jmp L`"""
+        s.index()
+        for k in range(len(s.it) - 1):
+            x, y = s.it[k], s.it[k+1]
+            if x.k != 'J' or y.k != 'J' or x.t == y.t or x.t not in s.ix or y.a in s.targeted(): continue
+            q = s.ix[x.t]; m = s.it[q]
+            if q <= k + 1 or m.k != 'J' or m.t != y.t or s.after(q) != y.t or sum(1 for z in s.it if z.t == m.a) != 1: continue
+            x.t = y.t; del s.it[q]
+            if s.it[q-1].k == 'J' and s.it[q-1].t == y.t:
+                for z in s.it:
+                    if z.t == s.it[q-1].a: z.t = y.t
+                del s.it[q-1]
+            s.index(); return
     def odd(s):
         """g(f(..., &t)) with t of 64 bytes and more at an odd eight: a variable of that size stands on 16, so it is what f hands back by value, a class with constructors"""
         C = collections.Counter(w.d for y in s.it if y.n is not None for w in walk(y.n) if w.op == 'sl'); O = sorted(set(s.rd.all) | {s.rd.pb})
@@ -1213,7 +1233,7 @@ class Flow:
         s.nofold = set(); s.inside = set()
         if len(s.it) > 2 and s.it[-1].k == 'R' and s.it[-1].t is None and s.it[-1].n is not None and s.it[-1].n.op == 'c' and s.it[-1].n.d == 0 and s.it[-2].k == 'S' and s.it[-2].n.op == 'do' and s.it[-2].n.a[0].op == 'call' and s.it[-2].n.a[0].a[0].op == 'fn' and s.it[-2].n.a[0].a[0].d in s.rd.P.wassert and any(x.k == 'R' and x.t is not None for x in s.it):
             s.it[-2].n.d = 'zero'; s.it[-2].e = s.it[-1].e; del s.it[-1]   # assert() of a C file: `x || (_wassert(...), 0)`
-        s.guards(); s.index(); s.throws()
+        s.firstgoto(); s.guards(); s.index(); s.throws()
         s.ilists(); s.listloops(); s.byvals()
         s.ilists()   # again: elements made from objects passed by value
         s.fresh(); s.temps()
