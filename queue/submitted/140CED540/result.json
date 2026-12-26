@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CED540",
+ "target": "Handle_CCMD_REARRANGE_INVENTORY",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CED540",
+  "0x0000000140D1EE30",
+  "0x0000000140D3AC90",
+  "0x0000000140D4F980"
+ ],
+ "imports": {},
+ "source_sha256": "671301caaa68fb443beec72485c703645247006e567b58438a88b0864c8c98ca",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 12:48:00",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
