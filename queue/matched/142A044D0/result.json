@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000142A044D0",
  "target": "ShowDemoWindowColumns",
  "problems": [],
@@ -23,5 +23,7 @@
  "contributor": "8osc",
  "chat": "2d-8osc",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 01:18:34"
 }
