@@ -224,3 +224,18 @@ Add to this file when something new explains more than one function. One lesson,
   stack cookie with it, so look at the cookie to tell the two apart.
 - **Everything between a saved call target and the destructor is one expression.** `mov [t],target`, then objects made, numbers put away, the call, then the destructors:
   that is `p->f({ "text" }, g(x)->n, U(y))`, not a row of locals (0x1451D36D0, 0x145255530, 0x143FCA9F0). An extra `mov rax,[a]; mov [b],rax` in ours is the sign.
+
+## Structs by value, frames and flags (2d-9zy1, 2026-12-25, measured with small units; the translator writes all of these)
+
+- **A struct handed back by value** (over 8 bytes, or 3, 5, 6, 7): the callee fills an object of its own. A **plain** struct is copied from there once more (`T x = f();` in C++17, twice in C++14 and for `x = f();`), and the
+  callee's object lies in front of the copy. A **class with a constructor** isn't copied: `T x = f();` is `lea rcx, [x]; call`. Where `x = f()` or an argument by value needs the copy, the callee's object lies behind it.
+- **C++17 works out the right side of an assignment first.** `*g() = x` and `p->at(n) = f()` with a struct put the right side in a slot of 12 bytes or more before the left side's call, so there is one copy more than you wrote.
+- **A parameter by value stands on a multiple of 16**, also a struct of 12 or 16 bytes; a local or a temporary under 64 bytes stands on 8. Eight free bytes in front of a copied struct whose address is then handed on mean the parameter takes
+  a value. `contrib/translate/byval.json` lists the parameters nearly every caller gives a fresh copy to.
+- **`__m128 x = f();`** in C++14 is stored, loaded and stored again; in C++17 it goes straight to x. Four results that go straight into one struct's members are `T x = { f(a), f(b), f(c), f(d) };`.
+- **Order in a frame**: while the locals take up to 64 bytes together, by size, and of one size the most used first. Above that by uses per byte, and among equal ones the **smallest first**. So an object of 16 bytes with two uses comes after an
+  8-byte variable with one; when it stands in front, it has 12 bytes.
+- **`call; mov ecx, [slot]; sub ecx, [rax+4]`**: the slot isn't a variable. What stands in front of the minus was itself worked out: `a * b - f()->n`. With a variable there, `[rax+4]` is loaded first.
+- **`or dword ptr [slot], 1` after a call, and `and eax, 1; test; je; and [slot], -2; call` later**: an object with a destructor made in one branch of an expression, `g(c ? T(a) : T(b))` or `c || f(T(a))`. Everything up to the destructors is one
+  statement. A pointer put away twice (`mov [a], rax; ... mov rax, [a]; mov [b], rax`) says both arms are objects or references, not pointers.
+- The same `or` with `mov rax, [this]; mov rax, [rax]; movsxd rax, [rax+4]` near it is the constructor of a class with a virtual base (a stream); its last argument says whether it is the whole object. Not written by the translator yet (25 open).
