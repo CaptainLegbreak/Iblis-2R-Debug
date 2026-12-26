@@ -271,6 +271,7 @@ bool operator==(const string& _Left, const string& _Right);
 bool operator==(const string& _Left, const char* const _Right);
 bool operator!=(const string& _Left, const string& _Right);   // 0x0000000143932800
 bool operator!=(const string& _Left, const char* const _Right);   // 0x0000000143932800
+// iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 bool operator<(const string& _Left, const string& _Right);
 }
 
@@ -10436,7 +10437,7 @@ readLineOffsets (Imf::IStream &is,
 }
 
 // 0x0000000143962510
-void readPixelData(InputStreamMutex *streamData,
+void sub_0000000143962510(InputStreamMutex *streamData,
                ScanLineInputFile::Data *ifd,
 	       int minY,
 	       char *&buffer,
@@ -10954,7 +10955,7 @@ newLineBufferTask (TaskGroup *group,
              lineBuffer->number = number;
              lineBuffer->uncompressedData = 0;
 
-             readPixelData (streamData, ifd, lineBuffer->minY,
+             sub_0000000143962510 (streamData, ifd, lineBuffer->minY,
                             lineBuffer->buffer,
                             lineBuffer->dataSize);
          }
@@ -11472,7 +11473,7 @@ ScanLineInputFile::rawPixelData (int firstScanLine,
         int minY = lineBufferMinY
 	    (firstScanLine, _data->minY, _data->linesInBuffer);
 
-	readPixelData
+	sub_0000000143962510
 	    (_streamData, _data, minY, _data->lineBuffers[0]->buffer, pixelDataSize);
 
 	pixelData = _data->lineBuffers[0]->buffer;

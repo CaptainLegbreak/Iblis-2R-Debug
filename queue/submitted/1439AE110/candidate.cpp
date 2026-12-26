@@ -1,6 +1,8 @@
-// ImfTiledInputFile.cpp of OpenEXR 2.2.1 (BSD-3-Clause, Industrial Light & Magic), with the declarations it needs.
+// ImfDeepTiledInputFile.cpp of OpenEXR 2.2.1 (BSD-3-Clause, Industrial Light & Magic), with the declarations it needs.
 #define _HAS_EXCEPTIONS 0
 #define NOMINMAX
+// 0x000000014395EE30 instance:Xdr::size<unsigned int>
+// 0x00000001439225C0 instance:Xdr::size<float>
 #define _CRT_SECURE_NO_WARNINGS
 
 // what the units need of <exception> as it is without exceptions: the image has the C++17 units' copy of _Raise
@@ -52,7 +54,7 @@ class bad_alloc : public exception
     bad_alloc(const char* _Message) noexcept : exception(_Message, 1) {}
 
   protected:
-    virtual void _Doraise() const override;   // 0x0000000140591B10
+    virtual void _Doraise() const override;
 };
 class bad_array_new_length : public bad_alloc
 {
@@ -87,6 +89,7 @@ using stdext::bad_exception;
 #include <windows.h>
 #include <algorithm>
 #include <assert.h>
+#include <limits>
 #include <typeinfo>
 #include <iosfwd>
 
@@ -94,6 +97,7 @@ void* operator new(unsigned long long);   // 0x00000001437D54F0
 void* operator new[](unsigned long long);   // 0x00000001437D56A0
 // iblis: differs this is the library's own prototype; the other units have placeholders with plain pointers and integers
 void operator delete(void*, unsigned long long) noexcept;   // 0x00000001437D55F0
+void operator delete[](void*) noexcept;   // 0x00000001437D56D0
 
 // vcruntime's own definition (std_type_info_static.cpp): the types this unit throws refer to its vtable
 type_info::~type_info() noexcept
@@ -270,7 +274,6 @@ string operator+(const char* const _Left, const string& _Right);
 bool operator==(const string& _Left, const string& _Right);
 bool operator==(const string& _Left, const char* const _Right);
 bool operator!=(const string& _Left, const string& _Right);   // 0x0000000143932800
-bool operator!=(basic_string const<char, char_traits<char>, allocator<char>>&, basic_string const<char, char_traits<char>, allocator<char>>&);   // 0x0000000143932800
 // iblis: differs the object is seen here through a placeholder type of this unit
 bool operator<(const string& _Left, const string& _Right);
 }
@@ -567,7 +570,7 @@ class ArgExc: public BaseExc
     ArgExc() throw();
     ArgExc (const char* text) throw();   // 0x0000000143848A40
     ArgExc (const std::string &text) throw();
-    ArgExc (Iex::Stringstream &text) throw();
+    ArgExc (Iex::Stringstream &text) throw();   // 0x000000014382EE90
     ArgExc (const ArgExc &other) throw();   // 0x000000014382EEE0
     ~ArgExc() throw();   // 0x000000014382F2C0
 };
@@ -3291,6 +3294,10 @@ Box<Vec3<T> >::majorAxis() const
 
 namespace Imf
 {
+template<class T> class Array;
+
+template<class T> class Array2D;
+
 struct Channel;
 
 class  ChannelList;
@@ -3305,11 +3312,11 @@ class ScanLineInputFile;
 
 class InputFile;
 
-class TiledOutputFile;
-
 class DeepScanLineInputFile;
 
 class DeepTiledInputFile;
+
+class DeepTiledOutputFile;
 
 class TiledInputPart;
 
@@ -3335,13 +3342,15 @@ class DeepTiledInputPart;
 
 struct InputPartData;
 
-struct OutputStreamMutex;
-
 struct OutputPartData;
 
 struct InputStreamMutex;
 
 class  FrameBuffer;
+
+class  DeepFrameBuffer;
+
+struct DeepSlice;
 
 class PreviewImage;
 
@@ -3390,7 +3399,7 @@ class Header
 
     ~Header ();
 
-    Header &			operator = (const Header &other);   // 0x000000014383FA50
+    Header &			operator = (const Header &other);
 
     void			insert (const char name[],
 				        const Attribute &attribute);
@@ -3452,8 +3461,8 @@ class Header
     float &			screenWindowWidth ();
     const float &		screenWindowWidth () const;
 
-    ChannelList &		channels ();
-    const ChannelList &		channels () const;
+    ChannelList &		channels ();   // 0x0000000143840A20
+    const ChannelList &		channels () const;   // 0x0000000143840A20
 
     LineOrder &			lineOrder ();   // 0x0000000143840A80
     const LineOrder &		lineOrder () const;   // 0x0000000143840A80
@@ -3468,17 +3477,17 @@ class Header
 
     bool                        hasName() const;
 
-    void                        setType (const string& Type);   // 0x0000000143840C60
+    void                        setType (const string& Type);
 
     string&                     type();   // 0x0000000143840EB0
     const string&               type() const;   // 0x0000000143840EB0
 
-    bool                        hasType() const;   // 0x0000000143840F10
+    bool                        hasType() const;
 
     void                        setVersion (const int version);
 
-    int&                        version();
-    const int&                  version() const;
+    int&                        version();   // 0x0000000143841000
+    const int&                  version() const;   // 0x0000000143841000
 
     bool                        hasVersion() const;
 
@@ -4052,6 +4061,25 @@ struct StreamIO
     }
 };
 
+struct CharPtrIO
+{
+    static void
+    writeChars (char *&op, const char c[], int n)
+    {
+        while (n--)
+            *op++ = *c++;
+    }
+
+    static bool
+    readChars (const char *&ip, char c[], int n)
+    {
+        while (n--)
+            *c++ = *ip++;
+
+        return true;
+    }
+};
+
 }
 
 namespace Imf
@@ -4070,17 +4098,225 @@ class GenericInputFile
 
 namespace Imf
 {
-const int TILED_FLAG		= 0x00000200;
+struct DeepSlice : public Slice
+{
 
-const int NON_IMAGE_FLAG        = 0x00000800;
+    int sampleStride;
+
+    DeepSlice (PixelType type = HALF,
+               char * base = 0,
+               size_t xStride = 0,
+               size_t yStride = 0,
+               size_t sampleStride = 0,
+               int xSampling = 1,
+               int ySampling = 1,
+               double fillValue = 0.0,
+               bool xTileCoords = false,
+               bool yTileCoords = false);
+};
+
+class DeepFrameBuffer
+{
+  public:
+
+    void                        insert (const char name[],
+                                        const DeepSlice &slice);
+
+    void                        insert (const std::string &name,
+                                        const DeepSlice &slice);
+
+    DeepSlice &                 operator [] (const char name[]);
+    const DeepSlice &           operator [] (const char name[]) const;
+
+    DeepSlice &                 operator [] (const std::string &name);
+    const DeepSlice &           operator [] (const std::string &name) const;
+
+    DeepSlice *                 findSlice (const char name[]);
+    const DeepSlice *           findSlice (const char name[]) const;
+
+    DeepSlice *                 findSlice (const std::string &name);
+    const DeepSlice *           findSlice (const std::string &name) const;
+
+    typedef std::map <Name, DeepSlice> SliceMap;
+
+    class Iterator;
+    class ConstIterator;
+
+    Iterator                    begin ();
+    ConstIterator               begin () const;
+
+    Iterator                    end ();
+    ConstIterator               end () const;
+
+    Iterator                    find (const char name[]);
+    ConstIterator               find (const char name[]) const;
+
+    Iterator                    find (const std::string &name);
+    ConstIterator               find (const std::string &name) const;
+
+    void                        insertSampleCountSlice(const Slice & slice);
+    const Slice &               getSampleCountSlice() const;
+
+  private:
+
+    SliceMap                    _map;
+    Slice                       _sampleCounts;
+};
+
+class DeepFrameBuffer::Iterator
+{
+  public:
+
+    Iterator ();
+    Iterator (const DeepFrameBuffer::SliceMap::iterator &i);
+
+    Iterator &                  operator ++ ();
+    Iterator                    operator ++ (int);
+
+    const char *                name () const;
+    DeepSlice &                 slice () const;
+
+  private:
+
+    friend class DeepFrameBuffer::ConstIterator;
+
+    DeepFrameBuffer::SliceMap::iterator _i;
+};
+
+class DeepFrameBuffer::ConstIterator
+{
+  public:
+
+    ConstIterator ();
+    ConstIterator (const DeepFrameBuffer::SliceMap::const_iterator &i);
+    ConstIterator (const DeepFrameBuffer::Iterator &other);
+
+    ConstIterator &             operator ++ ();
+    ConstIterator               operator ++ (int);
+
+    const char *                name () const;
+    const DeepSlice &           slice () const;
+
+  private:
+
+    friend bool operator == (const ConstIterator &, const ConstIterator &);
+    friend bool operator != (const ConstIterator &, const ConstIterator &);
+
+    DeepFrameBuffer::SliceMap::const_iterator _i;
+};
+
+inline
+DeepFrameBuffer::Iterator::Iterator (): _i()
+{
+
+}
+
+inline
+DeepFrameBuffer::Iterator::Iterator (const DeepFrameBuffer::SliceMap::iterator &i):
+    _i (i)
+{
+
+}
+
+inline DeepFrameBuffer::Iterator &
+DeepFrameBuffer::Iterator::operator ++ ()
+{
+    ++_i;
+    return *this;
+}
+
+inline DeepFrameBuffer::Iterator
+DeepFrameBuffer::Iterator::operator ++ (int)
+{
+    Iterator tmp = *this;
+    ++_i;
+    return tmp;
+}
+
+inline const char *
+DeepFrameBuffer::Iterator::name () const
+{
+    return *_i->first;
+}
+
+inline DeepSlice &
+DeepFrameBuffer::Iterator::slice () const
+{
+    return _i->second;
+}
+
+inline
+DeepFrameBuffer::ConstIterator::ConstIterator (): _i()
+{
+
+}
+
+inline
+DeepFrameBuffer::ConstIterator::ConstIterator
+    (const DeepFrameBuffer::SliceMap::const_iterator &i): _i (i)
+{
+
+}
+
+inline
+DeepFrameBuffer::ConstIterator::ConstIterator (const DeepFrameBuffer::Iterator &other):
+    _i (other._i)
+{
+
+}
+
+inline DeepFrameBuffer::ConstIterator &
+DeepFrameBuffer::ConstIterator::operator ++ ()
+{
+    ++_i;
+    return *this;
+}
+
+inline DeepFrameBuffer::ConstIterator
+DeepFrameBuffer::ConstIterator::operator ++ (int)
+{
+    ConstIterator tmp = *this;
+    ++_i;
+    return tmp;
+}
+
+inline const char *
+DeepFrameBuffer::ConstIterator::name () const
+{
+    return *_i->first;
+}
+
+inline const DeepSlice &
+DeepFrameBuffer::ConstIterator::slice () const
+{
+    return _i->second;
+}
+
+inline bool
+operator == (const DeepFrameBuffer::ConstIterator &x,
+             const DeepFrameBuffer::ConstIterator &y)
+{
+    return x._i == y._i;
+}
+
+inline bool
+operator != (const DeepFrameBuffer::ConstIterator &x,
+             const DeepFrameBuffer::ConstIterator &y)
+{
+    return !(x == y);
+}
+
+}
+
+namespace Imf
+{
+const int TILED_FLAG		= 0x00000200;
 
 const int MULTI_PART_FILE_FLAG  = 0x00001000;
 
 inline bool  isTiled (int version)	{return !!(version & TILED_FLAG);}
 
 inline bool  isMultiPart (int version)  {return version & MULTI_PART_FILE_FLAG; }
-
-inline bool  isNonImage(int version)    {return version & NON_IMAGE_FLAG; }
 
 }
 
@@ -4997,166 +5233,171 @@ class GenericOutputFile
 
 namespace Imf
 {
-struct PreviewRgba;
-
-class TiledOutputFile : public GenericOutputFile
+class DeepTiledOutputFile : public GenericOutputFile
 {
   public:
 
-    TiledOutputFile (const char fileName[],
-		     const Header &header,
-                     int numThreads = globalThreadCount ());
+    DeepTiledOutputFile (const char fileName[],
+                         const Header &header,
+                         int numThreads = globalThreadCount ());
 
-    TiledOutputFile (Imf::OStream &os,
-		     const Header &header,
-                     int numThreads = globalThreadCount ());
+    DeepTiledOutputFile (Imf::OStream &os,
+                         const Header &header,
+                         int numThreads = globalThreadCount ());
 
-    virtual ~TiledOutputFile ();
+    virtual ~DeepTiledOutputFile ();
 
-    const char *	fileName () const;
+    const char *        fileName () const;
 
-    const Header &	header () const;
+    const Header &      header () const;
 
-    void		setFrameBuffer (const FrameBuffer &frameBuffer);
+    void                setFrameBuffer (const DeepFrameBuffer &frameBuffer);
 
-    const FrameBuffer &	frameBuffer () const;
+    const DeepFrameBuffer & frameBuffer () const;
 
-    unsigned int	tileXSize () const;
-    unsigned int	tileYSize () const;
-    LevelMode		levelMode () const;
-    LevelRoundingMode	levelRoundingMode () const;
+    unsigned int        tileXSize () const;
+    unsigned int        tileYSize () const;
+    LevelMode           levelMode () const;
+    LevelRoundingMode   levelRoundingMode () const;
 
-    int			numLevels () const;
-    int			numXLevels () const;
-    int			numYLevels () const;
-    bool		isValidLevel (int lx, int ly) const;
+    int                 numLevels () const;
+    int                 numXLevels () const;
+    int                 numYLevels () const;
+    bool                isValidLevel (int lx, int ly) const;
 
-    int			levelWidth  (int lx) const;
-    int			levelHeight (int ly) const;
+    int                 levelWidth  (int lx) const;
+    int                 levelHeight (int ly) const;
 
-    int			numXTiles (int lx = 0) const;
-    int			numYTiles (int ly = 0) const;
+    int                 numXTiles (int lx = 0) const;
+    int                 numYTiles (int ly = 0) const;
 
-    Imath::Box2i	dataWindowForLevel (int l = 0) const;
-    Imath::Box2i	dataWindowForLevel (int lx, int ly) const;
+    Imath::Box2i        dataWindowForLevel (int l = 0) const;
+    Imath::Box2i        dataWindowForLevel (int lx, int ly) const;
 
-    Imath::Box2i	dataWindowForTile (int dx, int dy,
-					   int l = 0) const;
+    Imath::Box2i        dataWindowForTile (int dx, int dy,
+                                           int l = 0) const;
 
-    Imath::Box2i	dataWindowForTile (int dx, int dy,
-					   int lx, int ly) const;
+    Imath::Box2i        dataWindowForTile (int dx, int dy,
+                                           int lx, int ly) const;
 
-    void		writeTile  (int dx, int dy, int l = 0);
-    void		writeTile  (int dx, int dy, int lx, int ly);
+    void                writeTile  (int dx, int dy, int l = 0);
+    void                writeTile  (int dx, int dy, int lx, int ly);
 
-    void		writeTiles (int dx1, int dx2, int dy1, int dy2,
+    void                writeTiles (int dx1, int dx2, int dy1, int dy2,
                                     int lx, int ly);
 
-    void		writeTiles (int dx1, int dx2, int dy1, int dy2,
+    void                writeTiles (int dx1, int dx2, int dy1, int dy2,
                                     int l = 0);
 
-    void		copyPixels (TiledInputFile &in);
-    void                copyPixels (TiledInputPart &in);
+    void                copyPixels (DeepTiledInputFile &in);
+    void                copyPixels (DeepTiledInputPart &in);
 
-    void		copyPixels (InputFile &in);
-    void                copyPixels (InputPart &in);
+    void                updatePreviewImage (const PreviewRgba newPixels[]);
 
-    void		updatePreviewImage (const PreviewRgba newPixels[]);
-
-    void		breakTile  (int dx, int dy,
-				    int lx, int ly,
-				    int offset,
-				    int length,
-				    char c);
+    void                breakTile  (int dx, int dy,
+                                    int lx, int ly,
+                                    int offset,
+                                    int length,
+                                    char c);
     struct Data;
 
   private:
 
-    TiledOutputFile (const OutputPartData* part);
+    DeepTiledOutputFile (const OutputPartData* part);
 
-    TiledOutputFile (const TiledOutputFile &);
-    TiledOutputFile & operator = (const TiledOutputFile &);
+    DeepTiledOutputFile (const DeepTiledOutputFile &);
+    DeepTiledOutputFile & operator = (const DeepTiledOutputFile &);
 
-    void		initialize (const Header &header);
+    void                initialize (const Header &header);
 
-    bool		isValidTile (int dx, int dy,
-				     int lx, int ly) const;
+    bool                isValidTile (int dx, int dy,
+                                     int lx, int ly) const;
 
-    size_t		bytesPerLineForTile (int dx, int dy,
-					     int lx, int ly) const;
+    size_t              bytesPerLineForTile (int dx, int dy,
+                                             int lx, int ly) const;
 
-    Data *		_data;
-
-    OutputStreamMutex*  _streamData;
-    bool                _deleteStream;
+    Data *              _data;
 
     friend class MultiPartOutputFile;
+
 };
 
 }
 
 namespace Imf
 {
-class TiledInputFile : public GenericInputFile
+class DeepTiledInputFile : public GenericInputFile
 {
   public:
 
-    TiledInputFile (const char fileName[],
+    DeepTiledInputFile (const char fileName[],
                     int numThreads = globalThreadCount ());
 
-    TiledInputFile (Imf::IStream &is, int numThreads = globalThreadCount ());
+    DeepTiledInputFile (Imf::IStream &is, int numThreads = globalThreadCount ());
 
-    virtual ~TiledInputFile ();
+    virtual ~DeepTiledInputFile ();
 
-    const char *	fileName () const;
+    const char *        fileName () const;
 
-    const Header &	header () const;
+    const Header &      header () const;
 
-    int			version () const;
+    int                 version () const;
 
-    void		setFrameBuffer (const FrameBuffer &frameBuffer);
+    void                setFrameBuffer (const DeepFrameBuffer &frameBuffer);
 
-    const FrameBuffer &	frameBuffer () const;
+    const DeepFrameBuffer & frameBuffer () const;
 
-    bool		isComplete () const;
+    bool                isComplete () const;
 
-    unsigned int	tileXSize () const;
-    unsigned int	tileYSize () const;
-    LevelMode		levelMode () const;
-    LevelRoundingMode	levelRoundingMode () const;
+    unsigned int        tileXSize () const;
+    unsigned int        tileYSize () const;
+    LevelMode           levelMode () const;
+    LevelRoundingMode   levelRoundingMode () const;
 
-    int			numLevels () const;
-    int			numXLevels () const;
-    int			numYLevels () const;
-    bool		isValidLevel (int lx, int ly) const;
+    int                 numLevels () const;
+    int                 numXLevels () const;
+    int                 numYLevels () const;
+    bool                isValidLevel (int lx, int ly) const;
+    size_t              totalTiles() const;
 
-    int			levelWidth  (int lx) const;
-    int			levelHeight (int ly) const;
+    int                 levelWidth  (int lx) const;
+    int                 levelHeight (int ly) const;
 
-    int			numXTiles (int lx = 0) const;
-    int			numYTiles (int ly = 0) const;
+    int                 numXTiles (int lx = 0) const;
+    int                 numYTiles (int ly = 0) const;
 
-    Imath::Box2i	dataWindowForLevel (int l = 0) const;
-    Imath::Box2i	dataWindowForLevel (int lx, int ly) const;
+    Imath::Box2i        dataWindowForLevel (int l = 0) const;
+    Imath::Box2i        dataWindowForLevel (int lx, int ly) const;
 
-    Imath::Box2i	dataWindowForTile (int dx, int dy, int l = 0) const;
+    Imath::Box2i        dataWindowForTile (int dx, int dy, int l = 0) const;
 
-    Imath::Box2i	dataWindowForTile (int dx, int dy,
+    Imath::Box2i        dataWindowForTile (int dx, int dy,
                                            int lx, int ly) const;
 
-    void		readTile  (int dx, int dy, int l = 0);
-    void		readTile  (int dx, int dy, int lx, int ly);
+    void                readTile  (int dx, int dy, int l = 0);
+    void                readTile  (int dx, int dy, int lx, int ly);
 
-    void		readTiles (int dx1, int dx2, int dy1, int dy2,
+    void                readTiles (int dx1, int dx2, int dy1, int dy2,
                                    int lx, int ly);
 
-    void		readTiles (int dx1, int dx2, int dy1, int dy2,
+    void                readTiles (int dx1, int dx2, int dy1, int dy2,
                                    int l = 0);
 
-    void		rawTileData (int &dx, int &dy,
-				     int &lx, int &ly,
-				     const char *&pixelData,
-				     int &pixelDataSize);
+    void                rawTileData (int &dx, int &dy,
+                                     int &lx, int &ly,
+                                     char *pixelData,
+                                     Int64 &dataSize) const;
+
+    void                readPixelSampleCount  (int dx, int dy, int l = 0);
+    void                readPixelSampleCount  (int dx, int dy, int lx, int ly);
+
+    void                readPixelSampleCounts (int dx1, int dx2,
+                                              int dy1, int dy2,
+                                              int lx, int ly);
+
+    void                readPixelSampleCounts (int dx1, int dx2,
+                                              int dy1, int dy2,
+                                              int l = 0);
 
     struct Data;
 
@@ -5165,28 +5406,29 @@ class TiledInputFile : public GenericInputFile
     friend class InputFile;
     friend class MultiPartInputFile;
 
-    TiledInputFile (InputPartData* part);
+    DeepTiledInputFile (InputPartData* part);
 
-    TiledInputFile (const TiledInputFile &);
-    TiledInputFile & operator = (const TiledInputFile &);
+    DeepTiledInputFile (const DeepTiledInputFile &);
+    DeepTiledInputFile & operator = (const DeepTiledInputFile &);
 
-    TiledInputFile (const Header &header, Imf::IStream *is, int version,
+    DeepTiledInputFile (const Header &header, Imf::IStream *is, int version,
                     int numThreads);
 
-    void		initialize ();
+    void                initialize ();
     void                multiPartInitialize(InputPartData* part);
     void                compatibilityInitialize(Imf::IStream& is);
 
-    bool		isValidTile (int dx, int dy,
-				     int lx, int ly) const;
+    bool                isValidTile (int dx, int dy,
+                                     int lx, int ly) const;
 
-    size_t		bytesPerLineForTile (int dx, int dy,
-					     int lx, int ly) const;
+    size_t              bytesPerLineForTile (int dx, int dy,
+                                             int lx, int ly) const;
 
-    void                tileOrder(int dx[],int dy[],int lx[],int ly[]) const;
-    Data *		_data;
+    void                getTileOrder(int dx[],int dy[],int lx[],int ly[]) const;
 
-    friend void TiledOutputFile::copyPixels(TiledInputFile &);
+    Data *              _data;
+
+    friend void DeepTiledOutputFile::copyPixels(DeepTiledInputFile &);
 };
 
 }
@@ -5486,11 +5728,11 @@ class ChannelList
     class Iterator;
     class ConstIterator;
 
-    Iterator			begin ();
-    ConstIterator		begin () const;
+    Iterator			begin ();   // 0x000000014382BA40
+    ConstIterator		begin () const;   // 0x000000014382BA40
 
-    Iterator			end ();
-    ConstIterator		end () const;
+    Iterator			end ();   // 0x000000014382BAE0
+    ConstIterator		end () const;   // 0x000000014382BAE0
 
     Iterator			find (const char name[]);
     ConstIterator		find (const char name[]) const;
@@ -5664,7 +5906,9 @@ inline bool
 operator == (const ChannelList::ConstIterator &x,
 	     const ChannelList::ConstIterator &y)
 {
-    return x._i == y._i;
+    // the image has the copy of a C++17 unit, which takes the left operand first
+    const auto &i = x._i;
+    return i == y._i;
 }
 
 inline bool
@@ -5723,27 +5967,188 @@ class Compressor
     const Header &	_header;
 };
 
+Compressor *	newCompressor (Compression c,
+			       size_t maxScanLineSize,
+			       const Header &hdr);   // 0x000000014385DD20
+
 Compressor *    newTileCompressor (Compression c,
 				   size_t tileLineSize,
 				   size_t numTileLines,
-				   const Header &hdr);   // 0x000000014385E0E0
+				   const Header &hdr);
 
 }
 
 namespace Imf
 {
+template <class T>
+class Array
+{
+  public:
+
+     Array ()				{_data = 0; _size = 0;}
+     Array (long size)			{_data = new T[size]; _size = size;}
+    ~Array ()				{delete [] _data;}
+
+    operator T * ()			{return _data;}
+    operator const T * () const		{return _data;}
+
+    void resizeErase (long size);
+    void resizeEraseUnsafe (long size);
+
+    long size() const   {return _size;}
+
+  private:
+
+    Array (const Array &);
+    Array & operator = (const Array &);
+
+    long _size;
+    T * _data;
+};
+
+template <class T>
+class Array2D
+{
+  public:
+
+     Array2D ();
+     Array2D (long sizeX, long sizeY);
+    ~Array2D ();
+
+    T *		operator [] (long x);
+    const T *	operator [] (long x) const;
+
+    void resizeErase (long sizeX, long sizeY);
+    void resizeEraseUnsafe (long sizeX, long sizeY);
+
+    long height() const  {return _sizeX;}
+    long width() const   {return _sizeY;}
+
+  private:
+
+    Array2D (const Array2D &);
+    Array2D & operator = (const Array2D &);
+
+    long        _sizeX;
+    long	_sizeY;
+    T *		_data;
+};
+
+template <class T>
+inline void
+Array<T>::resizeErase (long size)
+{
+    T *tmp = new T[size];
+    delete [] _data;
+    _size = size;
+    _data = tmp;
+}
+
+template <class T>
+inline void
+Array<T>::resizeEraseUnsafe (long size)
+{
+    delete [] _data;
+    _data = 0;
+    _size = 0;
+    _data = new T[size];
+    _size = size;
+}
+
+template <class T>
+inline
+Array2D<T>::Array2D ():
+    _sizeX(0), _sizeY (0), _data (0)
+{
+
+}
+
+template <class T>
+inline
+Array2D<T>::Array2D (long sizeX, long sizeY):
+    _sizeX (sizeX), _sizeY (sizeY), _data (new T[sizeX * sizeY])
+{
+
+}
+
+template <class T>
+inline
+Array2D<T>::~Array2D ()
+{
+    delete [] _data;
+}
+
+template <class T>
+inline T *
+Array2D<T>::operator [] (long x)
+{
+    return _data + x * _sizeY;
+}
+
+template <class T>
+inline const T *
+Array2D<T>::operator [] (long x) const
+{
+    return _data + x * _sizeY;
+}
+
+template <class T>
+inline void
+Array2D<T>::resizeErase (long sizeX, long sizeY)
+{
+    T *tmp = new T[sizeX * sizeY];
+    delete [] _data;
+    _sizeX = sizeX;
+    _sizeY = sizeY;
+    _data = tmp;
+}
+
+template <class T>
+inline void
+Array2D<T>::resizeEraseUnsafe (long sizeX, long sizeY)
+{
+    delete [] _data;
+    _data = 0;
+    _sizeX = 0;
+    _sizeY = 0;
+    _data = new T[sizeX * sizeY];
+    _sizeX = sizeX;
+    _sizeY = sizeY;
+}
+
+}
+
+namespace Imf
+{
+int	pixelTypeSize (PixelType type);
+
+int&
+sampleCount(char* base, int xStride, int yStride, int x, int y);
+
+const int&
+sampleCount(const char* base, int xStride, int yStride, int x, int y);
+
 Compressor::Format defaultFormat (Compressor *compressor);   // 0x0000000143958EE0
 // iblis: differs this is the library's own prototype; the other units have placeholders with plain pointers and integers
 
-void    copyIntoFrameBuffer (const char *&readPtr,
-			     char *writePtr,
-                             char *endPtr,
-			     size_t xStride,
-			     bool fill,
-                             double fillValue,
-			     Compressor::Format format,
-                             PixelType typeInFrameBuffer,
-                             PixelType typeInFile);
+void    copyIntoDeepFrameBuffer (const char *& readPtr,
+                                 char * base,
+                                 const char* sampleCountBase,
+                                 ptrdiff_t sampleCountXStride,
+                                 ptrdiff_t sampleCountYStride,
+                                 int y, int minX, int maxX,
+                                 int xOffsetForSampleCount,
+                                 int yOffsetForSampleCount,
+                                 int xOffsetForData,
+                                 int yOffsetForData,
+                                 ptrdiff_t xStride,
+                                 ptrdiff_t xPointerStride,
+                                 ptrdiff_t yPointerStride,
+                                 bool fill,
+                                 double fillValue,
+                                 Compressor::Format format,
+                                 PixelType typeInFrameBuffer,
+                                 PixelType typeInFile);
 
 void    skipChannel (const char *&readPtr,
 		     PixelType typeInFile,
@@ -5765,8 +6170,6 @@ Imath::Box2i dataWindowForTile (const TileDescription &tileDesc,
 				int minY, int maxY,
 				int dx, int dy,
 				int lx, int ly);
-
-size_t calculateBytesPerPixel (const Header &header);   // 0x00000001439A2930
 
 void precalculateTileInfo (const TileDescription& tileDesc,
 			   int minX, int maxX,
@@ -5806,10 +6209,6 @@ namespace Imf
 class TileOffsets
 {
   public:
-    TileOffsets &operator= (const TileOffsets &other);   // 0x00000001439772E0
-  private:
-
-  public:
 
     TileOffsets (LevelMode mode = ONE_LEVEL,
 		 int numXLevels = 0,
@@ -5818,7 +6217,7 @@ class TileOffsets
 		 const int *numYTiles = 0);   // 0x00000001439A3730
 
     void		readFrom (Imf::IStream &is,  bool &complete,bool isMultiPart,bool isDeep);
-    void                readFrom (std::vector<Int64> chunkOffsets,bool &complete);   // 0x00000001439A3CF0
+    void                readFrom (std::vector<Int64> chunkOffsets,bool &complete);
     Int64		writeTo (Imf::OStream &os) const;
 
     bool		isEmpty () const;
@@ -5853,7 +6252,7 @@ class TileOffsets
 
 namespace Imf
 {
-const std::string TILEDIMAGE    = "tiledimage";
+const std::string DEEPTILE      = "deeptile";
 
 bool isTiled(const std::string& name);
 
@@ -5905,6 +6304,87 @@ class MultiPartInputFile : public GenericInputFile
     friend class ScanLineInputFile;
     friend class DeepScanLineInputFile;
     friend class DeepTiledInputFile;
+};
+
+}
+
+namespace IlmThread
+{
+class TaskGroup;
+
+class Task;
+
+class ThreadPool
+{
+  public:
+
+    ThreadPool (unsigned numThreads = 0);
+
+    virtual ~ThreadPool ();
+
+    int		numThreads () const;
+    void	setNumThreads (int count);
+
+    void addTask (Task* task);
+
+    static ThreadPool&	globalThreadPool ();
+    static void		addGlobalTask (Task* task);
+
+    struct Data;
+
+  protected:
+
+    Data *		_data;
+};
+
+class Task
+{
+  public:
+
+    Task (TaskGroup* g);
+    virtual ~Task ();
+
+    virtual void	execute () = 0;
+    TaskGroup *		group();
+
+  protected:
+
+    TaskGroup *		_group;
+};
+
+class TaskGroup
+{
+  public:
+
+    TaskGroup();
+    ~TaskGroup();
+
+    struct Data;
+    Data* const		_data;
+};
+
+}
+
+namespace IlmThread
+{
+class Semaphore
+{
+  public:
+
+    Semaphore (unsigned int value = 0);   // 0x000000014395F6F0
+    virtual ~Semaphore();
+
+    void	wait();
+    bool	tryWait();
+    void	post();
+    int		value() const;
+
+  private:
+
+	mutable HANDLE _semaphore;
+
+    void operator = (const Semaphore& s);
+    Semaphore (const Semaphore& s);   // 0x000000014395F6F0
 };
 
 }
@@ -5997,83 +6477,21 @@ struct InputStreamMutex : public Mutex
 
 }
 
-namespace IlmThread
+namespace Imf
 {
-class TaskGroup;
-
-class Task;
-
-class ThreadPool
+struct InputPartData
 {
-  public:
+        Header                  header;
+        int                     numThreads;
+        int                     partNumber;
+        int                     version;
+        InputStreamMutex*       mutex;
+        std::vector<Int64>      chunkOffsets;
+        bool                    completed;
 
-    ThreadPool (unsigned numThreads = 0);
+        InputPartData(InputStreamMutex* mutex, const Header &header,
+                      int partNumber, int numThreads, int version);
 
-    virtual ~ThreadPool ();
-
-    int		numThreads () const;
-    void	setNumThreads (int count);
-
-    void addTask (Task* task);
-
-    static ThreadPool&	globalThreadPool ();
-    static void		addGlobalTask (Task* task);
-
-    struct Data;
-
-  protected:
-
-    Data *		_data;
-};
-
-class Task
-{
-  public:
-
-    Task (TaskGroup* g);
-    virtual ~Task ();
-
-    virtual void	execute () = 0;
-    TaskGroup *		group();
-
-  protected:
-
-    TaskGroup *		_group;
-};
-
-class TaskGroup
-{
-  public:
-
-    TaskGroup();
-    ~TaskGroup();
-
-    struct Data;
-    Data* const		_data;
-};
-
-}
-
-namespace IlmThread
-{
-class Semaphore
-{
-  public:
-
-    Semaphore (unsigned int value = 0);   // 0x000000014395F6F0
-    virtual ~Semaphore();
-
-    void	wait();
-    bool	tryWait();
-    void	post();
-    int		value() const;
-
-  private:
-
-	mutable HANDLE _semaphore;
-
-    void operator = (const Semaphore& s);
-    Semaphore (const Semaphore& s);   // 0x000000014395F6F0
 };
 
 }
@@ -6096,7 +6514,7 @@ class TypeExc;
 
 }
 
-void iex_debugTrap();
+void iex_debugTrap();   // 0x00000001438317E0
 
 #define THROW(type, text)       \
     do                          \
@@ -6115,31 +6533,6 @@ void iex_debugTrap();
         exc.assign (s);         \
     }                           \
     while (0)
-namespace Imf
-{
-struct InputPartData
-{
-        Header                  header;
-        int                     numThreads;
-        int                     partNumber;
-        int                     version;
-        InputStreamMutex*       mutex;
-        std::vector<Int64>      chunkOffsets;
-        bool                    completed;
-
-        InputPartData(InputStreamMutex* mutex, const Header &header,
-                      int partNumber, int numThreads, int version);
-
-};
-
-}
-
-template <> struct std::_Container_proxy * std::allocator<struct std::_Container_proxy>::allocate(unsigned __int64);   // 0x0000000140593560
-template <> void std::_Tree<class std::_Tmap_traits<class Imf::Name, struct Imf::Slice, struct std::less<class Imf::Name>, class std::allocator<struct std::pair<class Imf::Name const, struct Imf::Slice>>, 0>>::_Alloc_sentinel_and_proxy();   // 0x0000000143858390
-template <> class std::map<class Imf::Name, struct Imf::Slice, struct std::less<class Imf::Name>, class std::allocator<struct std::pair<class Imf::Name const, struct Imf::Slice>>> & std::map<class Imf::Name, struct Imf::Slice, struct std::less<class Imf::Name>, class std::allocator<struct std::pair<class Imf::Name const, struct Imf::Slice>>>::operator=(class std::map<class Imf::Name, struct Imf::Slice, struct std::less<class Imf::Name>, class std::allocator<struct std::pair<class Imf::Name const, struct Imf::Slice>>> const &);   // 0x0000000143935080
-template <> void std::_Container_base12::_Alloc_proxy<class std::allocator<struct std::_Container_proxy>>(class std::allocator<struct std::_Container_proxy> &&);   // 0x0000000140883C50
-template <> void std::vector<unsigned __int64, class std::allocator<unsigned __int64>>::_Buy_raw(unsigned __int64);   // 0x000000014396D700
-
 namespace Imf
 {
 using Imath::Box2i;
@@ -6169,53 +6562,36 @@ using IlmThread::ThreadPool;
 namespace {
 struct TInSliceInfo
 {
-    PixelType   typeInFrameBuffer;
-    PixelType   typeInFile;
-    char *      base;
-    size_t      xStride;
-    size_t      yStride;
-    bool        fill;
-    bool        skip;
-    double      fillValue;
-    int         xTileCoords;
-    int         yTileCoords;
+    PixelType           typeInFrameBuffer;
+    PixelType           typeInFile;
+    char*               pointerArrayBase;
+    size_t              xStride;
+    size_t              yStride;
+    ptrdiff_t           sampleStride;
+    bool                fill;
+    bool                skip;
+    double              fillValue;
+    int                 xTileCoords;
+    int                 yTileCoords;
 
     TInSliceInfo (PixelType typeInFrameBuffer = HALF,
+                  char * base = NULL,
                   PixelType typeInFile = HALF,
-                  char *base = 0,
                   size_t xStride = 0,
                   size_t yStride = 0,
+                  ptrdiff_t sampleStride = 0,
                   bool fill = false,
                   bool skip = false,
                   double fillValue = 0.0,
                   int xTileCoords = 0,
                   int yTileCoords = 0);
 };
-}
-}
-
-template <> class std::vector<struct Imf::TInSliceInfo, class std::allocator<struct Imf::TInSliceInfo>> & std::vector<struct Imf::TInSliceInfo, class std::allocator<struct Imf::TInSliceInfo>>::operator=(class std::vector<struct Imf::TInSliceInfo, class std::allocator<struct Imf::TInSliceInfo>> const &);   // 0x0000000143977200
-
-namespace Imf
-{
-namespace
-{
-
-}
-}
-
-template <> void std::vector<struct Imf::TInSliceInfo, class std::allocator<struct Imf::TInSliceInfo>>::push_back(struct Imf::TInSliceInfo &&);   // 0x0000000143978E10
-
-namespace Imf
-{
-namespace
-{
-
 
 TInSliceInfo::TInSliceInfo (PixelType tifb,
+                            char * b,
                             PixelType tifl,
-                            char *b,
                             size_t xs, size_t ys,
+                            ptrdiff_t spst,
                             bool f, bool s,
                             double fv,
                             int xtc,
@@ -6223,9 +6599,10 @@ TInSliceInfo::TInSliceInfo (PixelType tifb,
 :
     typeInFrameBuffer (tifb),
     typeInFile (tifl),
-    base (b),
+    pointerArrayBase (b),
     xStride (xs),
     yStride (ys),
+    sampleStride (spst),
     fill (f),
     skip (s),
     fillValue (fv),
@@ -6237,46 +6614,36 @@ TInSliceInfo::TInSliceInfo (PixelType tifb,
 
 struct TileBuffer
 {
-    const char *	uncompressedData;
-    char *		buffer;
-    int			dataSize;
-    Compressor *	compressor;
-    Compressor::Format	format;
-    int			dx;
-    int			dy;
-    int			lx;
-    int			ly;
-    bool		hasException;
-    string		exception;
+    Array2D<unsigned int>       sampleCount;
+    const char *                uncompressedData;
+    char *                      buffer;
+    Int64                         dataSize;
+    Int64                         uncompressedDataSize;
+    Compressor *                compressor;
+    Compressor::Format          format;
+    int                         dx;
+    int                         dy;
+    int                         lx;
+    int                         ly;
+    bool                        hasException;
+    string                      exception;
 
-     TileBuffer (Compressor * const comp);
+     TileBuffer ();
     ~TileBuffer ();
 
-    inline void		wait () {_sem.wait();}
-    inline void		post () {_sem.post();}
+    inline void         wait () {_sem.wait();}
+    inline void         post () {_sem.post();}
 
  protected:
 
     Semaphore _sem;
 };
-}
-}
 
-template <> void std::vector<struct Imf::TileBuffer *, class std::allocator<struct Imf::TileBuffer *>>::resize(unsigned __int64);   // 0x0000000143978E50
-
-template <> void std::_Construct_in_place<struct std::_Container_proxy, struct std::_Container_base12 *>(struct std::_Container_proxy &, struct std::_Container_base12 *&&);   // 0x000000014058EAC0
-
-namespace Imf
-{
-namespace
-{
-
-
-TileBuffer::TileBuffer (Compressor *comp):
+TileBuffer::TileBuffer ():
     uncompressedData (0),
     buffer (0),
     dataSize (0),
-    compressor (comp),
+    compressor (0),
     format (defaultFormat (compressor)),
     dx (-1),
     dy (-1),
@@ -6298,32 +6665,28 @@ TileBuffer::~TileBuffer ()
 
 class MultiPartInputFile;
 
-struct TiledInputFile::Data: public Mutex
+struct DeepTiledInputFile::Data: public Mutex
 {
-    Header	    header;
+    Header          header;
     TileDescription tileDesc;
-    int		    version;
-    FrameBuffer	    frameBuffer;
-    LineOrder	    lineOrder;
-    int		    minX;
-    int		    maxX;
-    int		    minY;
-    int		    maxY;
+    int             version;
+    DeepFrameBuffer frameBuffer;
+    LineOrder       lineOrder;
+    int             minX;
+    int             maxX;
+    int             minY;
+    int             maxY;
 
-    int		    numXLevels;
-    int		    numYLevels;
-    int *	    numXTiles;
-    int *	    numYTiles;
+    int             numXLevels;
+    int             numYLevels;
+    int *           numXTiles;
+    int *           numYTiles;
 
-    TileOffsets	    tileOffsets;
+    TileOffsets     tileOffsets;
 
-    bool	    fileIsComplete;
+    bool            fileIsComplete;
 
-    vector<TInSliceInfo> slices;
-
-    size_t	    bytesPerPixel;
-
-    size_t	    maxBytesPerTileLine;
+    vector<TInSliceInfo*> slices;
 
     int             partNumber;
 
@@ -6334,21 +6697,38 @@ struct TiledInputFile::Data: public Mutex
     MultiPartInputFile* multiPartFile;
 
     vector<TileBuffer*> tileBuffers;
-    size_t          tileBufferSize;
 
     bool            memoryMapped;
 
-    InputStreamMutex * _streamData;
-    bool                _deleteStream;
+    char*           sampleCountSliceBase;
 
+    ptrdiff_t       sampleCountXStride;
+    ptrdiff_t       sampleCountYStride;
+
+    int             sampleCountXTileCoords;
+
+    int             sampleCountYTileCoords;
+
+    Array<char>     sampleCountTableBuffer;
+
+    Compressor*     sampleCountTableComp;
+
+    Int64           maxSampleCountTableSize;
+
+    int             combinedSampleSize;
+
+    InputStreamMutex *  _streamData;
+    bool                _deleteStream;
      Data (int numThreads);
     ~Data ();
 
     inline TileBuffer * getTileBuffer (int number);
 
+    int&                getSampleCount(int x, int y);
+
 };
 
-TiledInputFile::Data::Data (int numThreads):
+DeepTiledInputFile::Data::Data (int numThreads):
     numXTiles (0),
     numYTiles (0),
     partNumber (-1),
@@ -6362,7 +6742,7 @@ TiledInputFile::Data::Data (int numThreads):
     tileBuffers.resize (max (1, 2 * numThreads));
 }
 
-TiledInputFile::Data::~Data ()
+DeepTiledInputFile::Data::~Data ()
 {
     delete [] numXTiles;
     delete [] numYTiles;
@@ -6372,22 +6752,35 @@ TiledInputFile::Data::~Data ()
 
     if (multiPartBackwardSupport)
         delete multiPartFile;
+
+    for (size_t i = 0; i < slices.size(); i++)
+        delete slices[i];
 }
 
 TileBuffer*
-TiledInputFile::Data::getTileBuffer (int number)
+DeepTiledInputFile::Data::getTileBuffer (int number)
 {
     return tileBuffers[number % tileBuffers.size()];
+}
+
+int&
+DeepTiledInputFile::Data::getSampleCount(int x, int y)
+{
+    return sampleCount(sampleCountSliceBase,
+                       sampleCountXStride,
+                       sampleCountYStride,
+                       x, y);
 }
 
 namespace {
 void
 readTileData (InputStreamMutex *streamData,
-              TiledInputFile::Data *ifd,
-	      int dx, int dy,
-	      int lx, int ly,
+              DeepTiledInputFile::Data *ifd,
+              int dx, int dy,
+              int lx, int ly,
               char *&buffer,
-              int &dataSize)
+              Int64 &dataSize,
+              Int64 &unpackedDataSize)
 {
 
     Int64 tileOffset = ifd->tileOffsets (dx, dy, lx, ly);
@@ -6395,13 +6788,13 @@ readTileData (InputStreamMutex *streamData,
     if (tileOffset == 0)
     {
         THROW (Iex::InputExc, "Tile (" << dx << ", " << dy << ", " <<
-			      lx << ", " << ly << ") is missing.");
+                              lx << ", " << ly << ") is missing.");
     }
 
-    if (!isMultiPart(ifd->version))
+    if ( !isMultiPart(ifd->version) )
     {
         if (streamData->currentPosition != tileOffset)
-            streamData->is->seekg (tileOffset);
+            streamData->is->seekg(tileOffset);
     }
     else
     {
@@ -6423,11 +6816,18 @@ readTileData (InputStreamMutex *streamData,
         }
     }
 
-    Imf::Xdr::read <Imf::StreamIO> (*streamData->is, tileXCoord);
-    Imf::Xdr::read <Imf::StreamIO> (*streamData->is, tileYCoord);
-    Imf::Xdr::read <Imf::StreamIO> (*streamData->is, levelX);
-    Imf::Xdr::read <Imf::StreamIO> (*streamData->is, levelY);
-    Imf::Xdr::read <Imf::StreamIO> (*streamData->is, dataSize);
+    Xdr::read <StreamIO> (*streamData->is, tileXCoord);
+    Xdr::read <StreamIO> (*streamData->is, tileYCoord);
+    Xdr::read <StreamIO> (*streamData->is, levelX);
+    Xdr::read <StreamIO> (*streamData->is, levelY);
+
+    Int64 tableSize;
+    Xdr::read <StreamIO> (*streamData->is, tableSize);
+
+    Xdr::read <StreamIO> (*streamData->is, dataSize);
+    Xdr::read <StreamIO> (*streamData->is, unpackedDataSize);
+
+    Xdr::skip <StreamIO> (*streamData->is, tableSize);
 
     if (tileXCoord != dx)
         throw Iex::InputExc ("Unexpected tile x coordinate.");
@@ -6441,48 +6841,20 @@ readTileData (InputStreamMutex *streamData,
     if (levelY != ly)
         throw Iex::InputExc ("Unexpected tile y level number coordinate.");
 
-    if (dataSize > (int) ifd->tileBufferSize)
-        throw Iex::InputExc ("Unexpected tile block length.");
-
     if (streamData->is->isMemoryMapped ())
         buffer = streamData->is->readMemoryMapped (dataSize);
     else
-        streamData->is->read (buffer, dataSize);
-
-    streamData->currentPosition = tileOffset + 5 * Xdr::size<int>() + dataSize;
-}
-
-void
-readNextTileData (InputStreamMutex *streamData,
-                  TiledInputFile::Data *ifd,
-		  int &dx, int &dy,
-		  int &lx, int &ly,
-                  char * & buffer,
-		  int &dataSize)
-{
-
-    if(isMultiPart(ifd->version))
     {
-        int part;
-        Xdr::read <StreamIO> (*streamData->is, part);
-        if(part!=ifd->partNumber)
-        {
-           throw Iex::InputExc("Unexpected part number in readNextTileData");
-        }
+
+        if (buffer != 0) delete[] buffer;
+        buffer = new char[dataSize];
+        streamData->is->read (buffer, dataSize);
     }
 
-    Xdr::read <StreamIO> (*streamData->is, dx);
-    Xdr::read <StreamIO> (*streamData->is, dy);
-    Xdr::read <StreamIO> (*streamData->is, lx);
-    Xdr::read <StreamIO> (*streamData->is, ly);
-    Xdr::read <StreamIO> (*streamData->is, dataSize);
-
-    if (dataSize > (int) ifd->tileBufferSize)
-        throw Iex::InputExc ("Unexpected tile block length.");
-
-    streamData->is->read (buffer, dataSize);
-
-    streamData->currentPosition += 5 * Xdr::size<int>() + dataSize;
+    streamData->currentPosition = tileOffset + 4 * Xdr::size<int>() +
+                                  3 * Xdr::size<Int64>()            +
+                                  tableSize                         +
+                                  dataSize;
 }
 
 class TileBufferTask : public Task
@@ -6490,22 +6862,22 @@ class TileBufferTask : public Task
   public:
 
     TileBufferTask (TaskGroup *group,
-                    TiledInputFile::Data *ifd,
-		    TileBuffer *tileBuffer);
+                    DeepTiledInputFile::Data *ifd,
+                    TileBuffer *tileBuffer);
 
     virtual ~TileBufferTask ();
 
-    virtual void		execute ();
+    virtual void                execute ();
 
   private:
 
-    TiledInputFile::Data *	_ifd;
-    TileBuffer *		_tileBuffer;
+    DeepTiledInputFile::Data *      _ifd;
+    TileBuffer *                _tileBuffer;
 };
 
 TileBufferTask::TileBufferTask
     (TaskGroup *group,
-     TiledInputFile::Data *ifd,
+     DeepTiledInputFile::Data *ifd,
      TileBuffer *tileBuffer)
 :
     Task (group),
@@ -6527,7 +6899,7 @@ TileBufferTask::execute ()
     try
     {
 
-        Box2i tileRange =  Imf::dataWindowForTile (
+        Box2i tileRange = Imf::dataWindowForTile (
                 _ifd->tileDesc,
                 _ifd->minX, _ifd->maxX,
                 _ifd->minY, _ifd->maxY,
@@ -6536,20 +6908,51 @@ TileBufferTask::execute ()
                 _tileBuffer->lx,
                 _tileBuffer->ly);
 
-        int numPixelsPerScanLine = tileRange.max.x - tileRange.min.x + 1;
+        Array<unsigned int> numPixelsPerScanLine;
+        numPixelsPerScanLine.resizeErase(tileRange.max.y - tileRange.min.y + 1);
 
-        int numPixelsInTile = numPixelsPerScanLine *
-                            (tileRange.max.y - tileRange.min.y + 1);
+        int sizeOfTile = 0;
+        int maxBytesPerTileLine = 0;
 
-        int sizeOfTile = _ifd->bytesPerPixel * numPixelsInTile;
+        for (int y = tileRange.min.y; y <= tileRange.max.y; y++)
+        {
+            numPixelsPerScanLine[y - tileRange.min.y] = 0;
 
-        if (_tileBuffer->compressor && _tileBuffer->dataSize < sizeOfTile)
+            int bytesPerLine = 0;
+
+            for (int x = tileRange.min.x; x <= tileRange.max.x; x++)
+            {
+                int xOffset = _ifd->sampleCountXTileCoords * tileRange.min.x;
+                int yOffset = _ifd->sampleCountYTileCoords * tileRange.min.y;
+
+                int count = _ifd->getSampleCount(x - xOffset, y - yOffset);
+                for (unsigned int c = 0; c < _ifd->slices.size(); ++c)
+                {
+                    sizeOfTile += count * pixelTypeSize(_ifd->slices[c]->typeInFile);
+                    bytesPerLine += count * pixelTypeSize(_ifd->slices[c]->typeInFile);
+                }
+                numPixelsPerScanLine[y - tileRange.min.y] += count;
+            }
+
+            if (bytesPerLine > maxBytesPerTileLine)
+                maxBytesPerTileLine = bytesPerLine;
+        }
+
+        if (_tileBuffer->compressor != 0)
+            delete _tileBuffer->compressor;
+        _tileBuffer->compressor = newTileCompressor
+                                  (_ifd->header.compression(),
+                                   maxBytesPerTileLine,
+                                   _ifd->tileDesc.ySize,
+                                   _ifd->header);
+
+        if (_tileBuffer->compressor && _tileBuffer->dataSize < Int64(sizeOfTile))
         {
             _tileBuffer->format = _tileBuffer->compressor->format();
 
             _tileBuffer->dataSize = _tileBuffer->compressor->uncompressTile
-		(_tileBuffer->buffer, _tileBuffer->dataSize,
-		 tileRange, _tileBuffer->uncompressedData);
+                (_tileBuffer->buffer, _tileBuffer->dataSize,
+                 tileRange, _tileBuffer->uncompressedData);
         }
         else
         {
@@ -6565,34 +6968,40 @@ TileBufferTask::execute ()
 
             for (unsigned int i = 0; i < _ifd->slices.size(); ++i)
             {
-                const TInSliceInfo &slice = _ifd->slices[i];
+                TInSliceInfo &slice = *_ifd->slices[i];
 
-                int xOffset = slice.xTileCoords * tileRange.min.x;
-                int yOffset = slice.yTileCoords * tileRange.min.y;
+                int xOffsetForData = (slice.xTileCoords == 0) ? 0 : tileRange.min.x;
+                int yOffsetForData = (slice.yTileCoords == 0) ? 0 : tileRange.min.y;
+                int xOffsetForSampleCount =
+                        (_ifd->sampleCountXTileCoords == 0) ? 0 : tileRange.min.x;
+                int yOffsetForSampleCount =
+                        (_ifd->sampleCountYTileCoords == 0) ? 0 : tileRange.min.y;
 
                 if (slice.skip)
                 {
 
                     skipChannel (readPtr, slice.typeInFile,
-                                 numPixelsPerScanLine);
+                                 numPixelsPerScanLine[y - tileRange.min.y]);
                 }
                 else
                 {
 
-                    char *writePtr = slice.base +
-                                     (y - yOffset) * slice.yStride +
-                                     (tileRange.min.x - xOffset) *
-                                     slice.xStride;
-
-                    char *endPtr = writePtr +
-                                   (numPixelsPerScanLine - 1) * slice.xStride;
-
-                    copyIntoFrameBuffer (readPtr, writePtr, endPtr,
-                                         slice.xStride,
-                                         slice.fill, slice.fillValue,
-                                         _tileBuffer->format,
-                                         slice.typeInFrameBuffer,
-                                         slice.typeInFile);
+                    copyIntoDeepFrameBuffer (readPtr, slice.pointerArrayBase,
+                                             _ifd->sampleCountSliceBase,
+                                             _ifd->sampleCountXStride,
+                                             _ifd->sampleCountYStride,
+                                             y,
+                                             tileRange.min.x,
+                                             tileRange.max.x,
+                                             xOffsetForSampleCount, yOffsetForSampleCount,
+                                             xOffsetForData, yOffsetForData,
+                                             slice.sampleStride,
+                                             slice.xStride,
+                                             slice.yStride,
+                                             slice.fill,
+                                             slice.fillValue, _tileBuffer->format,
+                                             slice.typeInFrameBuffer,
+                                             slice.typeInFile);
                 }
             }
         }
@@ -6618,8 +7027,7 @@ TileBufferTask::execute ()
 TileBufferTask *
 newTileBufferTask
     (TaskGroup *group,
-     InputStreamMutex *streamData,
-     TiledInputFile::Data *ifd,
+     DeepTiledInputFile::Data *ifd,
      int number,
      int dx, int dy,
      int lx, int ly)
@@ -6629,24 +7037,25 @@ newTileBufferTask
 
     try
     {
-	tileBuffer->wait();
+        tileBuffer->wait();
 
-	tileBuffer->dx = dx;
-	tileBuffer->dy = dy;
-	tileBuffer->lx = lx;
-	tileBuffer->ly = ly;
+        tileBuffer->dx = dx;
+        tileBuffer->dy = dy;
+        tileBuffer->lx = lx;
+        tileBuffer->ly = ly;
 
-	tileBuffer->uncompressedData = 0;
+        tileBuffer->uncompressedData = 0;
 
-	readTileData (streamData, ifd, dx, dy, lx, ly,
-		      tileBuffer->buffer,
-		      tileBuffer->dataSize);
+        readTileData (ifd->_streamData, ifd, dx, dy, lx, ly,
+                      tileBuffer->buffer,
+                      tileBuffer->dataSize,
+                      tileBuffer->uncompressedDataSize);
     }
     catch (...)
     {
 
-	tileBuffer->post();
-	throw;
+        tileBuffer->post();
+        throw;
     }
 
     return new TileBufferTask (group, ifd, tileBuffer);
@@ -6654,157 +7063,137 @@ newTileBufferTask
 
 }
 
-TiledInputFile::TiledInputFile (const char fileName[], int numThreads):
+DeepTiledInputFile::DeepTiledInputFile (const char fileName[], int numThreads):
     _data (new Data (numThreads))
 {
-    _data->_streamData=NULL;
     _data->_deleteStream=true;
 
     IStream* is = 0;
     try
     {
         is = new StdIFStream (fileName);
-	readMagicNumberAndVersionField(*is, _data->version);
+        readMagicNumberAndVersionField(*is, _data->version);
 
-	if (isMultiPart(_data->version))
-	{
-	    compatibilityInitialize(*is);
-	    return;
-	}
-
-	_data->_streamData = new InputStreamMutex();
-	_data->_streamData->is = is;
-	_data->header.readFrom (*_data->_streamData->is, _data->version);
-	initialize();
-
-        _data->tileOffsets.readFrom (*(_data->_streamData->is), _data->fileIsComplete,false,false);
-	_data->_streamData->currentPosition = _data->_streamData->is->tellg();
+        if (isMultiPart(_data->version))
+        {
+            compatibilityInitialize(*is);
+        }
+        else
+        {
+            _data->_streamData = new InputStreamMutex();
+            _data->_streamData->is = is;
+            _data->header.readFrom (*_data->_streamData->is, _data->version);
+            initialize();
+            _data->tileOffsets.readFrom (*(_data->_streamData->is), _data->fileIsComplete,false,true);
+            _data->_streamData->currentPosition = _data->_streamData->is->tellg();
+        }
     }
     catch (Iex::BaseExc &e)
     {
-        if (_data->_streamData != 0)
-        {
-            if (_data->_streamData->is != 0)
-            {
-                delete _data->_streamData->is;
-                _data->_streamData->is = is = 0;
-            }
+        if (is)          delete is;
+        if (_data && !_data->multiPartBackwardSupport && _data->_streamData) delete _data->_streamData;
+        if (_data)       delete _data;
 
-            delete _data->_streamData;
-        }
-
-        if (is != 0)
-            delete is;
-
-	REPLACE_EXC (e, "Cannot open image file "
-			"\"" << fileName << "\". " << e);
-	throw;
+        REPLACE_EXC (e, "Cannot open image file "
+                        "\"" << fileName << "\". " << e);
+        throw;
     }
     catch (...)
     {
-        if ( _data->_streamData != 0)
-        {
-            if ( _data->_streamData->is != 0)
-            {
-                delete _data->_streamData->is;
-                _data->_streamData->is = is = 0;
-            }
+        if (is)          delete is;
+        if (_data && !_data->multiPartBackwardSupport && _data->_streamData) delete _data->_streamData;
+        if (_data)       delete _data;
 
-            delete _data->_streamData;
-        }
-
-        if (is != 0)
-            delete is;
         throw;
     }
 }
 
-TiledInputFile::TiledInputFile (Imf::IStream &is, int numThreads):
+DeepTiledInputFile::DeepTiledInputFile (Imf::IStream &is, int numThreads):
     _data (new Data (numThreads))
 {
+    _data->_streamData=0;
     _data->_deleteStream=false;
-
-    bool streamDataCreated = false;
 
     try
     {
-	readMagicNumberAndVersionField(is, _data->version);
+        readMagicNumberAndVersionField(is, _data->version);
 
-	if (isMultiPart(_data->version))
+        if (isMultiPart(_data->version))
         {
-	    compatibilityInitialize(is);
-            return;
+            compatibilityInitialize(is);
         }
+        else
+        {
+            _data->_streamData = new InputStreamMutex();
+            _data->_streamData->is = &is;
+            _data->header.readFrom (*_data->_streamData->is, _data->version);
+            initialize();
 
-	streamDataCreated = true;
-	_data->_streamData = new InputStreamMutex();
-	_data->_streamData->is = &is;
-	_data->header.readFrom (*_data->_streamData->is, _data->version);
-	initialize();
-
-        _data->tileOffsets.readFrom (*(_data->_streamData->is), _data->fileIsComplete,false,false);
-	_data->memoryMapped = _data->_streamData->is->isMemoryMapped();
-	_data->_streamData->currentPosition = _data->_streamData->is->tellg();
+            _data->tileOffsets.readFrom (*(_data->_streamData->is), _data->fileIsComplete, false,true);
+            _data->memoryMapped = _data->_streamData->is->isMemoryMapped();
+            _data->_streamData->currentPosition = _data->_streamData->is->tellg();
+        }
     }
     catch (Iex::BaseExc &e)
     {
-        if (streamDataCreated) delete _data->_streamData;
-	delete _data;
+        if (_data && !_data->multiPartBackwardSupport && _data->_streamData) delete _data->_streamData;
+        if (_data)       delete _data;
 
-	REPLACE_EXC (e, "Cannot open image file "
-			"\"" << is.fileName() << "\". " << e);
-	throw;
+        REPLACE_EXC (e, "Cannot open image file "
+                        "\"" << is.fileName() << "\". " << e);
+        throw;
     }
     catch (...)
     {
-        if (streamDataCreated) delete _data->_streamData;
-	delete _data;
+        if (_data && !_data->multiPartBackwardSupport && _data->_streamData) delete _data->_streamData;
+        if (_data)       delete _data;
+
         throw;
     }
 }
 
-TiledInputFile::TiledInputFile (const Header &header,
-                                Imf::IStream *is,
-                                int version,
-                                int numThreads) :
+DeepTiledInputFile::DeepTiledInputFile (const Header &header,
+                                        Imf::IStream *is,
+                                        int version,
+                                        int numThreads) :
     _data (new Data (numThreads))
-{
-    _data->_deleteStream=false;
-    _data->_streamData = new InputStreamMutex();
 
+{
     _data->_streamData->is = is;
+    _data->_deleteStream=false;
+
     _data->header = header;
     _data->version = version;
     initialize();
-    _data->tileOffsets.readFrom (*(_data->_streamData->is),_data->fileIsComplete,false,false);
+    _data->tileOffsets.readFrom (*(_data->_streamData->is), _data->fileIsComplete,false,true);
     _data->memoryMapped = is->isMemoryMapped();
     _data->_streamData->currentPosition = _data->_streamData->is->tellg();
 }
 
-TiledInputFile::TiledInputFile (InputPartData* part)
+DeepTiledInputFile::DeepTiledInputFile (InputPartData* part) :
+    _data (new Data (part->numThreads))
 {
-    _data = new Data (part->numThreads);
     _data->_deleteStream=false;
     multiPartInitialize(part);
 }
 
 void
-TiledInputFile::compatibilityInitialize(Imf::IStream& is)
+DeepTiledInputFile::compatibilityInitialize(Imf::IStream& is)
 {
     is.seekg(0);
 
-    _data->multiPartBackwardSupport = true;
     _data->multiPartFile = new MultiPartInputFile(is, _data->numThreads);
+    _data->multiPartBackwardSupport = true;
     InputPartData* part = _data->multiPartFile->getPart(0);
 
     multiPartInitialize(part);
 }
 
-// 0x0000000143973080
-void TiledInputFile::multiPartInitialize(InputPartData* part)
+void
+DeepTiledInputFile::multiPartInitialize(InputPartData* part)
 {
-    if (part->header.type() != TILEDIMAGE)
-        throw Iex::ArgExc("Can't build a TiledInputFile from a type-mismatched part.");
+    if (isTiled(part->header.type()) == false)
+        THROW (Iex::ArgExc, "Can't build a DeepTiledInputFile from a part of type " << part->header.type());
 
     _data->_streamData = part->mutex;
     _data->header = part->header;
@@ -6812,35 +7201,20 @@ void TiledInputFile::multiPartInitialize(InputPartData* part)
     _data->partNumber = part->partNumber;
     _data->memoryMapped = _data->_streamData->is->isMemoryMapped();
     initialize();
-    _data->tileOffsets.readFrom(part->chunkOffsets,_data->fileIsComplete);
+    _data->tileOffsets.readFrom(part->chunkOffsets , _data->fileIsComplete);
     _data->_streamData->currentPosition = _data->_streamData->is->tellg();
 }
 
-void
-TiledInputFile::initialize ()
+// 0x00000001439AE110
+void DeepTiledInputFile::initialize()
 {
-
-    if(!isMultiPart(_data->version) &&
-       !isNonImage(_data->version) &&
-       isTiled(_data->version) &&
-       _data->header.hasType() )
-    {
-        _data->header.setType(TILEDIMAGE);
-    }
-
     if (_data->partNumber == -1)
-    {
-        if (!isTiled (_data->version))
-            throw Iex::ArgExc ("Expected a tiled file but the file is not tiled.");
-
-    }
-    else
-    {
-        if(_data->header.hasType() && _data->header.type()!=TILEDIMAGE)
-        {
-            throw Iex::ArgExc ("TiledInputFile used for non-tiledimage part.");
-        }
-    }
+        if (_data->header.type() != DEEPTILE)
+            throw Iex::ArgExc ("Expected a deep tiled file but the file is not deep tiled.");
+   if(_data->header.version()!=1)
+   {
+       THROW(Iex::ArgExc, "Version " << _data->header.version() << " not supported for deeptiled images in this version of the library");
+   }
 
     _data->header.sanityCheck (true);
 
@@ -6854,41 +7228,58 @@ TiledInputFile::initialize ()
     _data->maxY = dataWindow.max.y;
 
     precalculateTileInfo (_data->tileDesc,
-			  _data->minX, _data->maxX,
-			  _data->minY, _data->maxY,
-			  _data->numXTiles, _data->numYTiles,
-			  _data->numXLevels, _data->numYLevels);
-
-    _data->bytesPerPixel = calculateBytesPerPixel (_data->header);
-
-    _data->maxBytesPerTileLine = _data->bytesPerPixel * _data->tileDesc.xSize;
-
-    _data->tileBufferSize = _data->maxBytesPerTileLine * _data->tileDesc.ySize;
-
-    for (size_t i = 0; i < _data->tileBuffers.size(); i++)
-    {
-        _data->tileBuffers[i] = new TileBuffer (newTileCompressor
-						  (_data->header.compression(),
-						   _data->maxBytesPerTileLine,
-						   _data->tileDesc.ySize,
-						   _data->header));
-
-        if (!_data->_streamData->is->isMemoryMapped ())
-            _data->tileBuffers[i]->buffer = new char [_data->tileBufferSize];
-    }
+                          _data->minX, _data->maxX,
+                          _data->minY, _data->maxY,
+                          _data->numXTiles, _data->numYTiles,
+                          _data->numXLevels, _data->numYLevels);
 
     _data->tileOffsets = TileOffsets (_data->tileDesc.mode,
-				      _data->numXLevels,
-				      _data->numYLevels,
-				      _data->numXTiles,
-				      _data->numYTiles);
+                                      _data->numXLevels,
+                                      _data->numYLevels,
+                                      _data->numXTiles,
+                                      _data->numYTiles);
+
+    for (size_t i = 0; i < _data->tileBuffers.size(); i++)
+        _data->tileBuffers[i] = new TileBuffer ();
+
+    _data->maxSampleCountTableSize = _data->tileDesc.ySize *
+                                     _data->tileDesc.xSize *
+                                     sizeof(int);
+
+    _data->sampleCountTableBuffer.resizeErase(_data->maxSampleCountTableSize);
+
+    _data->sampleCountTableComp = newCompressor(_data->header.compression(),
+                                                _data->maxSampleCountTableSize,
+                                                _data->header);
+
+    const ChannelList & c=_data->header.channels();
+    _data->combinedSampleSize=0;
+    for(ChannelList::ConstIterator i=c.begin();i!=c.end();i++)
+    {
+        switch( i.channel().type )
+        {
+            case Imf::HALF  :
+                _data->combinedSampleSize+=Xdr::size<half>();
+                break;
+            case Imf::FLOAT :
+                _data->combinedSampleSize+=Xdr::size<float>();
+                break;
+            case Imf::UINT  :
+                _data->combinedSampleSize+=Xdr::size<unsigned int>();
+                break;
+            default :
+                THROW(Iex::ArgExc, "Bad type for channel " << i.name() << " initializing deepscanline reader");
+        }
+    }
+
 }
 
-TiledInputFile::~TiledInputFile ()
+DeepTiledInputFile::~DeepTiledInputFile ()
 {
     if (!_data->memoryMapped)
         for (size_t i = 0; i < _data->tileBuffers.size(); i++)
-            delete [] _data->tileBuffers[i]->buffer;
+            if (_data->tileBuffers[i]->buffer != 0)
+                delete [] _data->tileBuffers[i]->buffer;
 
     if (_data->_deleteStream)
         delete _data->_streamData->is;
@@ -6900,31 +7291,31 @@ TiledInputFile::~TiledInputFile ()
 }
 
 const char *
-TiledInputFile::fileName () const
+DeepTiledInputFile::fileName () const
 {
     return _data->_streamData->is->fileName();
 }
 
 const Header &
-TiledInputFile::header () const
+DeepTiledInputFile::header () const
 {
     return _data->header;
 }
 
 int
-TiledInputFile::version () const
+DeepTiledInputFile::version () const
 {
     return _data->version;
 }
 
 void
-TiledInputFile::setFrameBuffer (const FrameBuffer &frameBuffer)
+DeepTiledInputFile::setFrameBuffer (const DeepFrameBuffer &frameBuffer)
 {
     Lock lock (*_data->_streamData);
 
     const ChannelList &channels = _data->header.channels();
 
-    for (FrameBuffer::ConstIterator j = frameBuffer.begin();
+    for (DeepFrameBuffer::ConstIterator j = frameBuffer.begin();
          j != frameBuffer.end();
          ++j)
     {
@@ -6936,30 +7327,45 @@ TiledInputFile::setFrameBuffer (const FrameBuffer &frameBuffer)
         if (i.channel().xSampling != j.slice().xSampling ||
             i.channel().ySampling != j.slice().ySampling)
             THROW (Iex::ArgExc, "X and/or y subsampling factors "
-				"of \"" << i.name() << "\" channel "
-				"of input file \"" << fileName() << "\" are "
-				"not compatible with the frame buffer's "
-				"subsampling factors.");
+                                "of \"" << i.name() << "\" channel "
+                                "of input file \"" << fileName() << "\" are "
+                                "not compatible with the frame buffer's "
+                                "subsampling factors.");
     }
 
-    vector<TInSliceInfo> slices;
+    const Slice& sampleCountSlice = frameBuffer.getSampleCountSlice();
+    if (sampleCountSlice.base == 0)
+    {
+        throw Iex::ArgExc ("Invalid base pointer, please set a proper sample count slice.");
+    }
+    else
+    {
+        _data->sampleCountSliceBase = sampleCountSlice.base;
+        _data->sampleCountXStride = sampleCountSlice.xStride;
+        _data->sampleCountYStride = sampleCountSlice.yStride;
+        _data->sampleCountXTileCoords = sampleCountSlice.xTileCoords;
+        _data->sampleCountYTileCoords = sampleCountSlice.yTileCoords;
+    }
+
+    vector<TInSliceInfo*> slices;
     ChannelList::ConstIterator i = channels.begin();
 
-    for (FrameBuffer::ConstIterator j = frameBuffer.begin();
+    for (DeepFrameBuffer::ConstIterator j = frameBuffer.begin();
          j != frameBuffer.end();
          ++j)
     {
         while (i != channels.end() && strcmp (i.name(), j.name()) < 0)
         {
 
-            slices.push_back (TInSliceInfo (i.channel().type,
-					    i.channel().type,
-					    0,
-					    0,
-					    0,
-					    false,
-					    true,
-					    0.0));
+            slices.push_back (new TInSliceInfo (i.channel().type,
+                                                NULL,
+                                                i.channel().type,
+                                                0,
+                                                0,
+                                                0,
+                                                false,
+                                                true,
+                                                0.0));
             ++i;
         }
 
@@ -6971,16 +7377,17 @@ TiledInputFile::setFrameBuffer (const FrameBuffer &frameBuffer)
             fill = true;
         }
 
-        slices.push_back (TInSliceInfo (j.slice().type,
-                                        fill? j.slice().type: i.channel().type,
-                                        j.slice().base,
-                                        j.slice().xStride,
-                                        j.slice().yStride,
-                                        fill,
-                                        false,
-                                        j.slice().fillValue,
-                                        (j.slice().xTileCoords)? 1: 0,
-                                        (j.slice().yTileCoords)? 1: 0));
+        slices.push_back (new TInSliceInfo (j.slice().type,
+                                            j.slice().base,
+                                            fill? j.slice().type: i.channel().type,
+                                            j.slice().xStride,
+                                            j.slice().yStride,
+                                            j.slice().sampleStride,
+                                            fill,
+                                            false,
+                                            j.slice().fillValue,
+                                            (j.slice().xTileCoords)? 1: 0,
+                                            (j.slice().yTileCoords)? 1: 0));
 
         if (i != channels.end() && !fill)
             ++i;
@@ -6989,36 +7396,40 @@ TiledInputFile::setFrameBuffer (const FrameBuffer &frameBuffer)
     while (i != channels.end())
     {
 
-	slices.push_back (TInSliceInfo (i.channel().type,
-					i.channel().type,
-					0,
-					0,
-					0,
-					false,
-					true,
-					0.0));
-	++i;
+        slices.push_back (new TInSliceInfo (i.channel().type,
+                                            NULL,
+                                            i.channel().type,
+                                            0,
+                                            0,
+                                            0,
+                                            false,
+                                            true,
+                                            0.0));
+        ++i;
     }
 
     _data->frameBuffer = frameBuffer;
+
+    for (size_t i = 0; i < _data->slices.size(); i++)
+        delete _data->slices[i];
     _data->slices = slices;
 }
 
-const FrameBuffer &
-TiledInputFile::frameBuffer () const
+const DeepFrameBuffer &
+DeepTiledInputFile::frameBuffer () const
 {
     Lock lock (*_data->_streamData);
     return _data->frameBuffer;
 }
 
 bool
-TiledInputFile::isComplete () const
+DeepTiledInputFile::isComplete () const
 {
     return _data->fileIsComplete;
 }
 
 void
-TiledInputFile::readTiles (int dx1, int dx2, int dy1, int dy2, int lx, int ly)
+DeepTiledInputFile::readTiles (int dx1, int dx2, int dy1, int dy2, int lx, int ly)
 {
 
     try
@@ -7027,7 +7438,7 @@ TiledInputFile::readTiles (int dx1, int dx2, int dy1, int dy2, int lx, int ly)
 
         if (_data->slices.size() == 0)
             throw Iex::ArgExc ("No frame buffer specified "
-			       "as pixel data destination.");
+                               "as pixel data destination.");
 
         if (!isValidLevel (lx, ly))
             THROW (Iex::ArgExc,
@@ -7042,8 +7453,8 @@ TiledInputFile::readTiles (int dx1, int dx2, int dy1, int dy2, int lx, int ly)
             std::swap (dy1, dy2);
 
         int dyStart = dy1;
-	int dyStop  = dy2 + 1;
-	int dY      = 1;
+        int dyStop  = dy2 + 1;
+        int dY      = 1;
 
         if (_data->lineOrder == DECREASING_Y)
         {
@@ -7062,11 +7473,10 @@ TiledInputFile::readTiles (int dx1, int dx2, int dy1, int dy2, int lx, int ly)
                 {
                     if (!isValidTile (dx, dy, lx, ly))
                         THROW (Iex::ArgExc,
-			       "Tile (" << dx << ", " << dy << ", " <<
-			       lx << "," << ly << ") is not a valid tile.");
+                               "Tile (" << dx << ", " << dy << ", " <<
+                               lx << "," << ly << ") is not a valid tile.");
 
                     ThreadPool::addGlobalTask (newTileBufferTask (&taskGroup,
-                                                                  _data->_streamData,
                                                                   _data,
                                                                   tileNumber++,
                                                                   dx, dy,
@@ -7076,20 +7486,20 @@ TiledInputFile::readTiles (int dx1, int dx2, int dy1, int dy2, int lx, int ly)
 
         }
 
-	const string *exception = 0;
+        const string *exception = 0;
 
         for (size_t i = 0; i < _data->tileBuffers.size(); ++i)
-	{
+        {
             TileBuffer *tileBuffer = _data->tileBuffers[i];
 
-	    if (tileBuffer->hasException && !exception)
-		exception = &tileBuffer->exception;
+            if (tileBuffer->hasException && !exception)
+                exception = &tileBuffer->exception;
 
-	    tileBuffer->hasException = false;
-	}
+            tileBuffer->hasException = false;
+        }
 
-	if (exception)
-	    throw Iex::IoExc (*exception);
+        if (exception)
+            throw Iex::IoExc (*exception);
     }
     catch (Iex::BaseExc &e)
     {
@@ -7100,148 +7510,198 @@ TiledInputFile::readTiles (int dx1, int dx2, int dy1, int dy2, int lx, int ly)
 }
 
 void
-TiledInputFile::readTiles (int dx1, int dx2, int dy1, int dy2, int l)
+DeepTiledInputFile::readTiles (int dx1, int dx2, int dy1, int dy2, int l)
 {
     readTiles (dx1, dx2, dy1, dy2, l, l);
 }
 
 void
-TiledInputFile::readTile (int dx, int dy, int lx, int ly)
+DeepTiledInputFile::readTile (int dx, int dy, int lx, int ly)
 {
     readTiles (dx, dx, dy, dy, lx, ly);
 }
 
 void
-TiledInputFile::readTile (int dx, int dy, int l)
+DeepTiledInputFile::readTile (int dx, int dy, int l)
 {
     readTile (dx, dy, l, l);
 }
 
 void
-TiledInputFile::rawTileData (int &dx, int &dy,
-			     int &lx, int &ly,
-                             const char *&pixelData,
-			     int &pixelDataSize)
+DeepTiledInputFile::rawTileData (int &dx, int &dy,
+                             int &lx, int &ly,
+                             char * pixelData,
+                             Int64 &pixelDataSize) const
 {
-    try
-    {
-        Lock lock (*_data->_streamData);
+     if (!isValidTile (dx, dy, lx, ly))
+               throw Iex::ArgExc ("Tried to read a tile outside "
+                                   "the image file's data window.");
 
-        if (!isValidTile (dx, dy, lx, ly))
-            throw Iex::ArgExc ("Tried to read a tile outside "
-			       "the image file's data window.");
+     Int64 tileOffset = _data->tileOffsets (dx, dy, lx, ly);
 
-        TileBuffer *tileBuffer = _data->getTileBuffer (0);
+     if(tileOffset == 0)
+     {
+        THROW (Iex::InputExc, "Tile (" << dx << ", " << dy << ", " <<
+        lx << ", " << ly << ") is missing.");
+     }
 
-        int old_dx=dx;
-        int old_dy=dy;
-        int old_lx=lx;
-        int old_ly=ly;
-        if(isMultiPart(version()))
-        {
-            _data->_streamData->is->seekg(_data->tileOffsets(dx,dy,lx,ly));
-        }
-        readNextTileData (_data->_streamData, _data, dx, dy, lx, ly,
-			  tileBuffer->buffer,
-                          pixelDataSize);
-        if(isMultiPart(version()))
-        {
-            if (old_dx!=dx || old_dy !=dy || old_lx!=lx || old_ly!=ly)
-            {
-                throw Iex::ArgExc ("rawTileData read the wrong tile");
-            }
-        }
-        pixelData = tileBuffer->buffer;
-    }
-    catch (Iex::BaseExc &e)
-    {
-        REPLACE_EXC (e, "Error reading pixel data from image "
-			"file \"" << fileName() << "\". " << e);
-        throw;
-    }
+     Lock lock(*_data->_streamData);
+
+     if (_data->_streamData->is->tellg() != tileOffset)
+                                          _data->_streamData->is->seekg (tileOffset);
+
+     int tileXCoord, tileYCoord, levelX, levelY;
+
+     if (isMultiPart(_data->version))
+     {
+         int partNumber;
+         Xdr::read <StreamIO> (*_data->_streamData->is, partNumber);
+         if (partNumber != _data->partNumber)
+         {
+             THROW (Iex::ArgExc, "Unexpected part number " << partNumber
+             << ", should be " << _data->partNumber << ".");
+         }
+     }
+
+     Xdr::read <StreamIO> (*_data->_streamData->is, tileXCoord);
+     Xdr::read <StreamIO> (*_data->_streamData->is, tileYCoord);
+     Xdr::read <StreamIO> (*_data->_streamData->is, levelX);
+     Xdr::read <StreamIO> (*_data->_streamData->is, levelY);
+
+     Int64 sampleCountTableSize;
+     Int64 packedDataSize;
+     Xdr::read <StreamIO> (*_data->_streamData->is, sampleCountTableSize);
+
+     Xdr::read <StreamIO> (*_data->_streamData->is, packedDataSize);
+
+     if (tileXCoord != dx)
+         throw Iex::InputExc ("Unexpected tile x coordinate.");
+
+     if (tileYCoord != dy)
+         throw Iex::InputExc ("Unexpected tile y coordinate.");
+
+     if (levelX != lx)
+         throw Iex::InputExc ("Unexpected tile x level number coordinate.");
+
+     if (levelY != ly)
+         throw Iex::InputExc ("Unexpected tile y level number coordinate.");
+
+     Int64 totalSizeRequired=40+sampleCountTableSize+packedDataSize;
+
+     bool big_enough = totalSizeRequired<=pixelDataSize;
+
+     pixelDataSize = totalSizeRequired;
+
+     if(!big_enough || pixelData==NULL)
+     {
+
+         if(!isMultiPart(_data->version))
+         {
+             _data->_streamData->is->seekg(_data->_streamData->currentPosition);
+         }
+
+         return;
+     }
+
+     *(int *) (pixelData+0) = dx;
+     *(int *) (pixelData+4) = dy;
+     *(int *) (pixelData+8) = levelX;
+     *(int *) (pixelData+12) = levelY;
+     *(Int64 *) (pixelData+16) =sampleCountTableSize;
+     *(Int64 *) (pixelData+24) = packedDataSize;
+
+     Xdr::read<StreamIO> (*_data->_streamData->is, *(Int64 *) (pixelData+32));
+
+     _data->_streamData->is->read(pixelData+40, sampleCountTableSize+packedDataSize);
+
+     if(!isMultiPart(_data->version))
+     {
+         _data->_streamData->currentPosition+=sampleCountTableSize+packedDataSize+40;
+     }
+
 }
 
 unsigned int
-TiledInputFile::tileXSize () const
+DeepTiledInputFile::tileXSize () const
 {
     return _data->tileDesc.xSize;
 }
 
 unsigned int
-TiledInputFile::tileYSize () const
+DeepTiledInputFile::tileYSize () const
 {
     return _data->tileDesc.ySize;
 }
 
 LevelMode
-TiledInputFile::levelMode () const
+DeepTiledInputFile::levelMode () const
 {
     return _data->tileDesc.mode;
 }
 
 LevelRoundingMode
-TiledInputFile::levelRoundingMode () const
+DeepTiledInputFile::levelRoundingMode () const
 {
     return _data->tileDesc.roundingMode;
 }
 
 int
-TiledInputFile::numLevels () const
+DeepTiledInputFile::numLevels () const
 {
     if (levelMode() == RIPMAP_LEVELS)
-	THROW (Iex::LogicExc, "Error calling numLevels() on image "
-			      "file \"" << fileName() << "\" "
-			      "(numLevels() is not defined for files "
-			      "with RIPMAP level mode).");
+        THROW (Iex::LogicExc, "Error calling numLevels() on image "
+                              "file \"" << fileName() << "\" "
+                              "(numLevels() is not defined for files "
+                              "with RIPMAP level mode).");
 
     return _data->numXLevels;
 }
 
 int
-TiledInputFile::numXLevels () const
+DeepTiledInputFile::numXLevels () const
 {
     return _data->numXLevels;
 }
 
 int
-TiledInputFile::numYLevels () const
+DeepTiledInputFile::numYLevels () const
 {
     return _data->numYLevels;
 }
 
 bool
-TiledInputFile::isValidLevel (int lx, int ly) const
+DeepTiledInputFile::isValidLevel (int lx, int ly) const
 {
     if (lx < 0 || ly < 0)
-	return false;
+        return false;
 
     if (levelMode() == MIPMAP_LEVELS && lx != ly)
-	return false;
+        return false;
 
     if (lx >= numXLevels() || ly >= numYLevels())
-	return false;
+        return false;
 
     return true;
 }
 
 int
-TiledInputFile::levelWidth (int lx) const
+DeepTiledInputFile::levelWidth (int lx) const
 {
     try
     {
         return levelSize (_data->minX, _data->maxX, lx,
-			  _data->tileDesc.roundingMode);
+                          _data->tileDesc.roundingMode);
     }
     catch (Iex::BaseExc &e)
     {
-	REPLACE_EXC (e, "Error calling levelWidth() on image "
-			"file \"" << fileName() << "\". " << e);
-	throw;
+        REPLACE_EXC (e, "Error calling levelWidth() on image "
+                        "file \"" << fileName() << "\". " << e);
+        throw;
     }
 }
 
 int
-TiledInputFile::levelHeight (int ly) const
+DeepTiledInputFile::levelHeight (int ly) const
 {
     try
     {
@@ -7250,20 +7710,20 @@ TiledInputFile::levelHeight (int ly) const
     }
     catch (Iex::BaseExc &e)
     {
-	REPLACE_EXC (e, "Error calling levelHeight() on image "
-			"file \"" << fileName() << "\". " << e);
-	throw;
+        REPLACE_EXC (e, "Error calling levelHeight() on image "
+                        "file \"" << fileName() << "\". " << e);
+        throw;
     }
 }
 
 int
-TiledInputFile::numXTiles (int lx) const
+DeepTiledInputFile::numXTiles (int lx) const
 {
     if (lx < 0 || lx >= _data->numXLevels)
     {
         THROW (Iex::ArgExc, "Error calling numXTiles() on image "
-			    "file \"" << _data->_streamData->is->fileName() << "\" "
-			    "(Argument is not in valid range).");
+                            "file \"" << _data->_streamData->is->fileName() << "\" "
+                            "(Argument is not in valid range).");
 
     }
 
@@ -7271,56 +7731,56 @@ TiledInputFile::numXTiles (int lx) const
 }
 
 int
-TiledInputFile::numYTiles (int ly) const
+DeepTiledInputFile::numYTiles (int ly) const
 {
     if (ly < 0 || ly >= _data->numYLevels)
     {
         THROW (Iex::ArgExc, "Error calling numYTiles() on image "
-			    "file \"" << _data->_streamData->is->fileName() << "\" "
-			    "(Argument is not in valid range).");
+                            "file \"" << _data->_streamData->is->fileName() << "\" "
+                            "(Argument is not in valid range).");
     }
 
     return _data->numYTiles[ly];
 }
 
 Box2i
-TiledInputFile::dataWindowForLevel (int l) const
+DeepTiledInputFile::dataWindowForLevel (int l) const
 {
     return dataWindowForLevel (l, l);
 }
 
 Box2i
-TiledInputFile::dataWindowForLevel (int lx, int ly) const
+DeepTiledInputFile::dataWindowForLevel (int lx, int ly) const
 {
     try
     {
-	return Imf::dataWindowForLevel (
-	        _data->tileDesc,
-	        _data->minX, _data->maxX,
-	        _data->minY, _data->maxY,
-	        lx, ly);
+        return Imf::dataWindowForLevel (
+                _data->tileDesc,
+                _data->minX, _data->maxX,
+                _data->minY, _data->maxY,
+                lx, ly);
     }
     catch (Iex::BaseExc &e)
     {
-	REPLACE_EXC (e, "Error calling dataWindowForLevel() on image "
-			"file \"" << fileName() << "\". " << e);
-	throw;
+        REPLACE_EXC (e, "Error calling dataWindowForLevel() on image "
+                        "file \"" << fileName() << "\". " << e);
+        throw;
     }
 }
 
 Box2i
-TiledInputFile::dataWindowForTile (int dx, int dy, int l) const
+DeepTiledInputFile::dataWindowForTile (int dx, int dy, int l) const
 {
     return dataWindowForTile (dx, dy, l, l);
 }
 
 Box2i
-TiledInputFile::dataWindowForTile (int dx, int dy, int lx, int ly) const
+DeepTiledInputFile::dataWindowForTile (int dx, int dy, int lx, int ly) const
 {
     try
     {
-	if (!isValidTile (dx, dy, lx, ly))
-	    throw Iex::ArgExc ("Arguments not in valid range.");
+        if (!isValidTile (dx, dy, lx, ly))
+            throw Iex::ArgExc ("Arguments not in valid range.");
 
         return Imf::dataWindowForTile (
                 _data->tileDesc,
@@ -7330,14 +7790,14 @@ TiledInputFile::dataWindowForTile (int dx, int dy, int lx, int ly) const
     }
     catch (Iex::BaseExc &e)
     {
-	REPLACE_EXC (e, "Error calling dataWindowForTile() on image "
-			"file \"" << fileName() << "\". " << e);
-	throw;
+        REPLACE_EXC (e, "Error calling dataWindowForTile() on image "
+                        "file \"" << fileName() << "\". " << e);
+        throw;
     }
 }
 
 bool
-TiledInputFile::isValidTile (int dx, int dy, int lx, int ly) const
+DeepTiledInputFile::isValidTile (int dx, int dy, int lx, int ly) const
 {
     return ((lx < _data->numXLevels && lx >= 0) &&
             (ly < _data->numYLevels && ly >= 0) &&
@@ -7345,9 +7805,240 @@ TiledInputFile::isValidTile (int dx, int dy, int lx, int ly) const
             (dy < _data->numYTiles[ly] && dy >= 0));
 }
 
-void TiledInputFile::tileOrder(int dx[], int dy[], int lx[], int ly[]) const
+void
+DeepTiledInputFile::readPixelSampleCounts (int dx1, int dx2,
+                                           int dy1, int dy2,
+                                           int lx,  int ly)
 {
-   return _data->tileOffsets.getTileOrder(dx,dy,lx,ly);
+    Int64 savedFilePos = 0;
+
+    try
+    {
+        Lock lock (*_data->_streamData);
+
+        savedFilePos = _data->_streamData->is->tellg();
+
+        if (!isValidLevel (lx, ly))
+        {
+            THROW (Iex::ArgExc,
+                   "Level coordinate "
+                   "(" << lx << ", " << ly << ") "
+                   "is invalid.");
+        }
+
+        if (dx1 > dx2)
+            std::swap (dx1, dx2);
+
+        if (dy1 > dy2)
+            std::swap (dy1, dy2);
+
+        int dyStart = dy1;
+        int dyStop  = dy2 + 1;
+        int dY      = 1;
+
+        if (_data->lineOrder == DECREASING_Y)
+        {
+            dyStart = dy2;
+            dyStop  = dy1 - 1;
+            dY      = -1;
+        }
+
+        for (int dy = dyStart; dy != dyStop; dy += dY)
+        {
+            for (int dx = dx1; dx <= dx2; dx++)
+            {
+
+                if (!isValidTile (dx, dy, lx, ly))
+                {
+                    THROW (Iex::ArgExc,
+                           "Tile (" << dx << ", " << dy << ", " <<
+                           lx << "," << ly << ") is not a valid tile.");
+                }
+
+                Box2i tileRange = Imf::dataWindowForTile (
+                        _data->tileDesc,
+                        _data->minX, _data->maxX,
+                        _data->minY, _data->maxY,
+                        dx, dy, lx, ly);
+
+                int xOffset = _data->sampleCountXTileCoords * tileRange.min.x;
+                int yOffset = _data->sampleCountYTileCoords * tileRange.min.y;
+
+                _data->_streamData->is->seekg(_data->tileOffsets(dx, dy, lx, ly));
+
+                if (isMultiPart(_data->version))
+                {
+                    int partNumber;
+                    Xdr::read <StreamIO> (*_data->_streamData->is, partNumber);
+
+                    if (partNumber != _data->partNumber)
+                        throw Iex::InputExc ("Unexpected part number.");
+                }
+
+                int xInFile, yInFile, lxInFile, lyInFile;
+                Xdr::read <StreamIO> (*_data->_streamData->is, xInFile);
+                Xdr::read <StreamIO> (*_data->_streamData->is, yInFile);
+                Xdr::read <StreamIO> (*_data->_streamData->is, lxInFile);
+                Xdr::read <StreamIO> (*_data->_streamData->is, lyInFile);
+
+                if (xInFile != dx)
+                    throw Iex::InputExc ("Unexpected tile x coordinate.");
+
+                if (yInFile != dy)
+                    throw Iex::InputExc ("Unexpected tile y coordinate.");
+
+                if (lxInFile != lx)
+                    throw Iex::InputExc ("Unexpected tile x level number coordinate.");
+
+                if (lyInFile != ly)
+                    throw Iex::InputExc ("Unexpected tile y level number coordinate.");
+
+                Int64 tableSize, dataSize, unpackedDataSize;
+                Xdr::read <StreamIO> (*_data->_streamData->is, tableSize);
+                Xdr::read <StreamIO> (*_data->_streamData->is, dataSize);
+                Xdr::read <StreamIO> (*_data->_streamData->is, unpackedDataSize);
+
+                if(tableSize>_data->maxSampleCountTableSize)
+                {
+                    THROW (Iex::ArgExc, "Bad sampleCountTableDataSize read from tile "<< dx << ',' << dy << ',' << lx << ',' << ly << ": expected " << _data->maxSampleCountTableSize << " or less, got "<< tableSize);
+                }
+
+                Int64 compressorMaxDataSize = Int64(std::numeric_limits<int>::max());
+                if (dataSize         > compressorMaxDataSize ||
+                    unpackedDataSize > compressorMaxDataSize ||
+                    tableSize        > compressorMaxDataSize)
+                {
+                    THROW (Iex::ArgExc, "This version of the library does not"
+                          << "support the allocation of data with size  > "
+                          << compressorMaxDataSize
+                          << " file table size    :" << tableSize
+                          << " file unpacked size :" << unpackedDataSize
+                          << " file packed size   :" << dataSize << ".\n");
+                }
+
+                _data->_streamData->is->read(_data->sampleCountTableBuffer, tableSize);
+
+                const char* readPtr;
+
+                if (tableSize < _data->maxSampleCountTableSize)
+                {
+                    if(!_data->sampleCountTableComp)
+                    {
+                        THROW(Iex::ArgExc,"Deep scanline data corrupt at tile " << dx << ',' << dy << ',' << lx << ',' <<  ly << " (sampleCountTableDataSize error)");
+                    }
+                    _data->sampleCountTableComp->uncompress(_data->sampleCountTableBuffer,
+                                                            tableSize,
+                                                            tileRange.min.y,
+                                                            readPtr);
+                }
+                else
+                    readPtr = _data->sampleCountTableBuffer;
+
+                size_t cumulative_total_samples =0;
+                int lastAccumulatedCount;
+                for (int j = tileRange.min.y; j <= tileRange.max.y; j++)
+                {
+                    lastAccumulatedCount = 0;
+                    for (int i = tileRange.min.x; i <= tileRange.max.x; i++)
+                    {
+                        int accumulatedCount;
+                        Xdr::read <CharPtrIO> (readPtr, accumulatedCount);
+
+                        if (accumulatedCount < lastAccumulatedCount)
+                        {
+                            THROW(Iex::ArgExc,"Deep tile sampleCount data corrupt at tile "
+                                  << dx << ',' << dy << ',' << lx << ',' <<  ly << " (negative sample count detected)");
+                        }
+
+                        int count = accumulatedCount - lastAccumulatedCount;
+                        lastAccumulatedCount = accumulatedCount;
+
+                        _data->getSampleCount(i - xOffset, j - yOffset) =count;
+                    }
+                    cumulative_total_samples += lastAccumulatedCount;
+                }
+
+                if(cumulative_total_samples * _data->combinedSampleSize > unpackedDataSize)
+                {
+                    THROW(Iex::ArgExc,"Deep scanline sampleCount data corrupt at tile "
+                                                << dx << ',' << dy << ',' << lx << ',' <<  ly
+                                                << ": pixel data only contains " << unpackedDataSize
+                                                << " bytes of data but table references at least "
+                                                << cumulative_total_samples*_data->combinedSampleSize << " bytes of sample data" );
+                }
+
+            }
+        }
+
+        _data->_streamData->is->seekg(savedFilePos);
+    }
+    catch (Iex::BaseExc &e)
+    {
+        REPLACE_EXC (e, "Error reading sample count data from image "
+                        "file \"" << fileName() << "\". " << e);
+
+         _data->_streamData->is->seekg(savedFilePos);
+
+        throw;
+    }
+}
+
+void
+DeepTiledInputFile::readPixelSampleCount (int dx, int dy, int l)
+{
+    readPixelSampleCount (dx, dy, l, l);
+}
+
+void
+DeepTiledInputFile::readPixelSampleCount (int dx, int dy, int lx, int ly)
+{
+    readPixelSampleCounts (dx, dx, dy, dy, lx, ly);
+}
+
+void
+DeepTiledInputFile::readPixelSampleCounts (int dx1, int dx2,
+                                           int dy1, int dy2,
+                                           int l)
+{
+    readPixelSampleCounts (dx1, dx2, dy1, dy2, l, l);
+}
+
+size_t
+DeepTiledInputFile::totalTiles() const
+{
+
+    int numAllTiles = 0;
+
+    switch (levelMode ())
+    {
+        case ONE_LEVEL:
+        case MIPMAP_LEVELS:
+
+            for (int i_l = 0; i_l < numLevels (); ++i_l)
+                numAllTiles += numXTiles (i_l) * numYTiles (i_l);
+
+            break;
+
+        case RIPMAP_LEVELS:
+
+            for (int i_ly = 0; i_ly < numYLevels (); ++i_ly)
+                for (int i_lx = 0; i_lx < numXLevels (); ++i_lx)
+                    numAllTiles += numXTiles (i_lx) * numYTiles (i_ly);
+
+                break;
+
+        default:
+
+            throw Iex::ArgExc ("Unknown LevelMode format.");
+    }
+    return numAllTiles;
+}
+
+void
+DeepTiledInputFile::getTileOrder(int dx[],int dy[],int lx[],int ly[]) const
+{
+  return _data->tileOffsets.getTileOrder(dx,dy,lx,ly);
+
 }
 
 }

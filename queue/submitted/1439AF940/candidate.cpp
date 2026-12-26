@@ -277,6 +277,7 @@ bool operator==(const string& _Left, const string& _Right);
 bool operator==(const string& _Left, const char* const _Right);
 bool operator!=(const string& _Left, const string& _Right);   // 0x0000000143932800
 bool operator!=(const string& _Left, const char* const _Right);   // 0x0000000143932800
+// iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 bool operator<(const string& _Left, const string& _Right);
 }
 
@@ -6773,8 +6774,8 @@ DeepTiledInputFile::Data::getSampleCount(int x, int y)
 }
 
 namespace {
-// 0x00000001439AF380
-void readTileData(InputStreamMutex *streamData,
+void
+readTileData (InputStreamMutex *streamData,
               DeepTiledInputFile::Data *ifd,
               int dx, int dy,
               int lx, int ly,
@@ -6855,6 +6856,37 @@ void readTileData(InputStreamMutex *streamData,
                                   3 * Xdr::size<Int64>()            +
                                   tableSize                         +
                                   dataSize;
+}
+
+// 0x00000001439AF940
+void sub_00000001439AF940(InputStreamMutex *streamData,
+                  DeepTiledInputFile::Data *ifd,
+                  int &dx, int &dy,
+                  int &lx, int &ly,
+                  char * & buffer,
+                  Int64 &dataSize,
+                  Int64 &unpackedDataSize)
+{
+
+    Xdr::read <StreamIO> (*streamData->is, dx);
+    Xdr::read <StreamIO> (*streamData->is, dy);
+    Xdr::read <StreamIO> (*streamData->is, lx);
+    Xdr::read <StreamIO> (*streamData->is, ly);
+
+    Int64 tableSize;
+    Xdr::read <StreamIO> (*streamData->is, tableSize);
+
+    Xdr::read <StreamIO> (*streamData->is, dataSize);
+    Xdr::read <StreamIO> (*streamData->is, unpackedDataSize);
+
+    Xdr::skip <StreamIO> (*streamData->is, tableSize);
+
+    streamData->is->read (buffer, dataSize);
+
+    streamData->currentPosition += 4 * Xdr::size<int>()   +
+                                   3 * Xdr::size<Int64>() +
+                                   tableSize              +
+                                   dataSize;
 }
 
 class TileBufferTask : public Task

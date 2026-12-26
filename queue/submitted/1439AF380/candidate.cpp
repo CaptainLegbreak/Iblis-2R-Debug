@@ -1,8 +1,10 @@
 // ImfDeepTiledInputFile.cpp of OpenEXR 2.2.1 (BSD-3-Clause, Industrial Light & Magic), with the declarations it needs.
 #define _HAS_EXCEPTIONS 0
 #define NOMINMAX
+// 0x0000000143926A00 instance:Xdr::size<int>
 // 0x000000014395EE30 instance:Xdr::size<unsigned int>
 // 0x00000001439225C0 instance:Xdr::size<float>
+// 0x00000001439B2E70 instance:Xdr::size<unsigned __int64>
 #define _CRT_SECURE_NO_WARNINGS
 
 // what the units need of <exception> as it is without exceptions: the image has the C++17 units' copy of _Raise
@@ -178,7 +180,7 @@ template <> class basic_string<char, char_traits<char>, allocator<char>>
         _ProxyAl& _Alproxy = al;
         _ProxyPtr _Proxy(_Alproxy, _Mypair._Myval2);
         _Tidy_init();   // 0x0000000140889ED0
-        assign(_Ptr);
+        assign(_Ptr);   // 0x000000014088A520
         _Proxy._Release();
     }
     basic_string(const basic_string& _Right)
@@ -208,7 +210,7 @@ template <> class basic_string<char, char_traits<char>, allocator<char>>
     }
     ~basic_string()
     {
-        _Tidy_deallocate();
+        _Tidy_deallocate();   // 0x0000000140889DE0
         _ProxyAl al(_Getal());
         _ProxyAl& _Alproxy = al;
         void* p = _Mypair._Myval2._Myproxy;
@@ -274,8 +276,8 @@ string operator+(const char* const _Left, const string& _Right);
 bool operator==(const string& _Left, const string& _Right);
 bool operator==(const string& _Left, const char* const _Right);
 bool operator!=(const string& _Left, const string& _Right);   // 0x0000000143932800
-bool operator!=(basic_string const<char, char_traits<char>, allocator<char>>&, basic_string const<char, char_traits<char>, allocator<char>>&);   // 0x0000000143932800
-// iblis: differs the object is seen here through a placeholder type of this unit
+bool operator!=(const string& _Left, const char* const _Right);   // 0x0000000143932800
+// iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 bool operator<(const string& _Left, const string& _Right);
 }
 
@@ -582,20 +584,20 @@ class LogicExc: public BaseExc
     LogicExc() throw();
     LogicExc (const char* text) throw();
     LogicExc (const std::string &text) throw();
-    LogicExc (Iex::Stringstream &text) throw();
-    LogicExc (const LogicExc &other) throw();
-    ~LogicExc() throw();
+    LogicExc (Iex::Stringstream &text) throw();   // 0x0000000143934C50
+    LogicExc (const LogicExc &other) throw();   // 0x0000000143934CA0
+    ~LogicExc() throw();   // 0x0000000143934F90
 };
 
 class InputExc: public BaseExc
 {
   public:
     InputExc() throw();
-    InputExc (const char* text) throw();
+    InputExc (const char* text) throw();   // 0x0000000143859070
     InputExc (const std::string &text) throw();
-    InputExc (Iex::Stringstream &text) throw();
-    InputExc (const InputExc &other) throw();
-    ~InputExc() throw();
+    InputExc (Iex::Stringstream &text) throw();   // 0x0000000143848B00
+    InputExc (const InputExc &other) throw();   // 0x0000000143848B50
+    ~InputExc() throw();   // 0x0000000143849650
 };
 
 class IoExc: public BaseExc
@@ -603,10 +605,10 @@ class IoExc: public BaseExc
   public:
     IoExc() throw();
     IoExc (const char* text) throw();
-    IoExc (const std::string &text) throw();
+    IoExc (const std::basic_string<char> &text) throw();   // 0x0000000143934C00
     IoExc (Iex::Stringstream &text) throw();
-    IoExc (const IoExc &other) throw();
-    ~IoExc() throw();
+    IoExc (const IoExc &other) throw();   // 0x0000000143934BB0
+    ~IoExc() throw();   // 0x0000000143934F60
 };
 
 class MathExc: public BaseExc
@@ -3377,7 +3379,7 @@ class Header
 	    const Imath::V2f &screenWindowCenter = Imath::V2f (0, 0),
 	    float screenWindowWidth = 1,
 	    LineOrder lineOrder = INCREASING_Y,
-	    Compression = ZIP_COMPRESSION);
+	    Compression = ZIP_COMPRESSION);   // 0x000000014383F660
 
     Header (int width,
 	    int height,
@@ -3398,9 +3400,9 @@ class Header
 
     Header (const Header &other);
 
-    ~Header ();
+    ~Header ();   // 0x000000014383F980
 
-    Header &			operator = (const Header &other);
+    Header &			operator = (const Header &other);   // 0x000000014383FA50
 
     void			insert (const char name[],
 				        const Attribute &attribute);
@@ -3528,7 +3530,7 @@ class Header
 					 bool isTiled = false) const;
 
     void			readFrom (Imf::IStream &is,
-        			          int &version);
+        			          int &version);   // 0x0000000143842A80
 
   private:
 
@@ -3789,7 +3791,7 @@ struct Slice
            int ySampling = 1,
            double fillValue = 0.0,
            bool xTileCoords = false,
-           bool yTileCoords = false);
+           bool yTileCoords = false);   // 0x000000014392B740
 };
 
 class FrameBuffer
@@ -4007,7 +4009,7 @@ class IStream
 
     virtual void	clear ();
 
-    const char *	fileName () const;
+    const char *	fileName () const;   // 0x0000000143858EC0
 
   protected:
 
@@ -4056,10 +4058,7 @@ struct StreamIO
     }
 
     static bool
-    readChars (IStream &is, char c[], int n)
-    {
-        return is.read (c, n);
-    }
+    readChars (IStream &is, char c[], int n);   // 0x00000001431F6C30
 };
 
 struct CharPtrIO
@@ -4092,7 +4091,7 @@ class GenericInputFile
 
     protected:
         GenericInputFile() {}
-        void readMagicNumberAndVersionField(Imf::IStream& is, int& version);
+        void readMagicNumberAndVersionField(Imf::IStream& is, int& version);   // 0x0000000143960110
 };
 
 }
@@ -4143,11 +4142,11 @@ class DeepFrameBuffer
     class Iterator;
     class ConstIterator;
 
-    Iterator                    begin ();
-    ConstIterator               begin () const;
+    Iterator                    begin ();   // 0x00000001439B5310
+    ConstIterator               begin () const;   // 0x00000001439B5310
 
-    Iterator                    end ();
-    ConstIterator               end () const;
+    Iterator                    end ();   // 0x00000001439B53B0
+    ConstIterator               end () const;   // 0x00000001439B53B0
 
     Iterator                    find (const char name[]);
     ConstIterator               find (const char name[]) const;
@@ -4156,7 +4155,7 @@ class DeepFrameBuffer
     ConstIterator               find (const std::string &name) const;
 
     void                        insertSampleCountSlice(const Slice & slice);
-    const Slice &               getSampleCountSlice() const;
+    const Slice &               getSampleCountSlice() const;   // 0x00000001439B5650
 
   private:
 
@@ -5736,7 +5735,7 @@ class ChannelList
     ConstIterator		end () const;   // 0x000000014382BAE0
 
     Iterator			find (const char name[]);
-    ConstIterator		find (const char name[]) const;
+    ConstIterator		find (const char name[]) const;   // 0x000000014382BBD0
 
     Iterator			find (const std::string &name);
     ConstIterator		find (const std::string &name) const;
@@ -5907,9 +5906,7 @@ inline bool
 operator == (const ChannelList::ConstIterator &x,
 	     const ChannelList::ConstIterator &y)
 {
-    // the image has the copy of a C++17 unit, which takes the left operand first
-    const auto &i = x._i;
-    return i == y._i;
+    return x._i == y._i;
 }
 
 inline bool
@@ -5975,7 +5972,7 @@ Compressor *	newCompressor (Compression c,
 Compressor *    newTileCompressor (Compression c,
 				   size_t tileLineSize,
 				   size_t numTileLines,
-				   const Header &hdr);
+				   const Header &hdr);   // 0x000000014385E0E0
 
 }
 
@@ -6121,13 +6118,16 @@ Array2D<T>::resizeEraseUnsafe (long sizeX, long sizeY)
 
 namespace Imf
 {
-int	pixelTypeSize (PixelType type);
+int	pixelTypeSize (PixelType type);   // 0x0000000143958660
+// iblis: differs this is the library's own prototype; the other units have placeholders with plain pointers and integers
 
 int&
-sampleCount(char* base, int xStride, int yStride, int x, int y);
+sampleCount(char* base, int xStride, int yStride, int x, int y);   // 0x00000001439589B0
+// iblis: differs this is the library's own prototype; the other units have placeholders with plain pointers and integers
 
 const int&
-sampleCount(const char* base, int xStride, int yStride, int x, int y);
+sampleCount(const char* base, int xStride, int yStride, int x, int y);   // 0x00000001439589B0
+// iblis: differs this is the library's own prototype; the other units have placeholders with plain pointers and integers
 
 Compressor::Format defaultFormat (Compressor *compressor);   // 0x0000000143958EE0
 // iblis: differs this is the library's own prototype; the other units have placeholders with plain pointers and integers
@@ -6153,24 +6153,24 @@ void    copyIntoDeepFrameBuffer (const char *& readPtr,
 
 void    skipChannel (const char *&readPtr,
 		     PixelType typeInFile,
-		     size_t xSize);
+		     size_t xSize);   // 0x000000014395C290
 
 }
 
 namespace Imf
 {
-int levelSize (int min, int max, int l, LevelRoundingMode rmode);
+int levelSize (int min, int max, int l, LevelRoundingMode rmode);   // 0x00000001439A25B0
 
 Imath::Box2i dataWindowForLevel (const TileDescription &tileDesc,
 				 int minX, int maxX,
 				 int minY, int maxY,
-				 int lx, int ly);
+				 int lx, int ly);   // 0x00000001439A26B0
 
 Imath::Box2i dataWindowForTile (const TileDescription &tileDesc,
 				int minX, int maxX,
 				int minY, int maxY,
 				int dx, int dy,
-				int lx, int ly);
+				int lx, int ly);   // 0x00000001439A2770
 
 void precalculateTileInfo (const TileDescription& tileDesc,
 			   int minX, int maxX,
@@ -6186,7 +6186,7 @@ class StdIFStream: public Imf::IStream
 {
   public:
 
-    StdIFStream (const char fileName[]);
+    StdIFStream (const char fileName[]);   // 0x0000000143859160
 
     StdIFStream (std::ifstream &is, const char fileName[]);
 
@@ -6217,15 +6217,15 @@ class TileOffsets
 		 const int *numXTiles = 0,
 		 const int *numYTiles = 0);   // 0x00000001439A3730
 
-    void		readFrom (Imf::IStream &is,  bool &complete,bool isMultiPart,bool isDeep);
-    void                readFrom (std::vector<Int64> chunkOffsets,bool &complete);
+    void		readFrom (Imf::IStream &is,  bool &complete,bool isMultiPart,bool isDeep);   // 0x00000001439A3B20
+    void                readFrom (std::vector<Int64> chunkOffsets,bool &complete);   // 0x00000001439A3CF0
     Int64		writeTo (Imf::OStream &os) const;
 
     bool		isEmpty () const;
 
-    void getTileOrder(int dx_table[], int dy_table[], int lx_table[], int ly_table[]) const;
+    void getTileOrder(int dx_table[], int dy_table[], int lx_table[], int ly_table[]) const;   // 0x00000001439A4350
 
-    Int64 &		operator () (int dx, int dy, int lx, int ly);
+    Int64 &		operator () (int dx, int dy, int lx, int ly);   // 0x00000001439A4940
     Int64 &		operator () (int dx, int dy, int l);
     const Int64 &	operator () (int dx, int dy, int lx, int ly) const;
     const Int64 &	operator () (int dx, int dy, int l) const;
@@ -6255,7 +6255,7 @@ namespace Imf
 {
 const std::string DEEPTILE      = "deeptile";
 
-bool isTiled(const std::string& name);
+bool isTiled(const std::basic_string<char>& name);   // 0x0000000143927FB0
 
 }
 
@@ -6270,7 +6270,7 @@ class MultiPartInputFile : public GenericInputFile
 
     MultiPartInputFile(IStream& is,
                        int numThreads = globalThreadCount(),
-                       bool reconstructChunkOffsetTable = true);
+                       bool reconstructChunkOffsetTable = true);   // 0x0000000143979070
 
     virtual ~MultiPartInputFile();
 
@@ -6290,7 +6290,7 @@ class MultiPartInputFile : public GenericInputFile
     MultiPartInputFile(const MultiPartInputFile &);
 
     template<class T> T*    getInputPart(int partNumber);
-    InputPartData*          getPart(int);
+    InputPartData*          getPart(int);   // 0x0000000143979360
 
     void                    initialize();
 
@@ -6329,7 +6329,7 @@ class ThreadPool
     void addTask (Task* task);
 
     static ThreadPool&	globalThreadPool ();
-    static void		addGlobalTask (Task* task);
+    static void		addGlobalTask (Task* task);   // 0x00000001439286A0
 
     struct Data;
 
@@ -6342,7 +6342,7 @@ class Task
 {
   public:
 
-    Task (TaskGroup* g);
+    Task (TaskGroup* g);   // 0x00000001439286D0
     virtual ~Task ();
 
     virtual void	execute () = 0;
@@ -6357,8 +6357,8 @@ class TaskGroup
 {
   public:
 
-    TaskGroup();
-    ~TaskGroup();
+    TaskGroup();   // 0x0000000143928750
+    ~TaskGroup();   // 0x00000001439287B0
 
     struct Data;
     Data* const		_data;
@@ -6373,11 +6373,11 @@ class Semaphore
   public:
 
     Semaphore (unsigned int value = 0);   // 0x000000014395F6F0
-    virtual ~Semaphore();
+    virtual ~Semaphore();   // 0x000000014395F830
 
-    void	wait();
+    void	wait();   // 0x000000014395F8B0
     bool	tryWait();
-    void	post();
+    void	post();   // 0x000000014395F9F0
     int		value() const;
 
   private:
@@ -6398,13 +6398,13 @@ class Mutex
 {
   public:
 
-    Mutex ();
-    virtual ~Mutex ();
+    Mutex ();   // 0x0000000143858C90
+    virtual ~Mutex ();   // 0x0000000143858CD0
 
   private:
 
-    void	lock () const;
-    void	unlock () const;
+    void	lock () const;   // 0x0000000143858D10
+    void	unlock () const;   // 0x0000000143858D40
 
 	mutable CRITICAL_SECTION _mutex;
 
@@ -6774,8 +6774,8 @@ DeepTiledInputFile::Data::getSampleCount(int x, int y)
 }
 
 namespace {
-void
-readTileData (InputStreamMutex *streamData,
+// 0x00000001439AF380
+void sub_00000001439AF380(InputStreamMutex *streamData,
               DeepTiledInputFile::Data *ifd,
               int dx, int dy,
               int lx, int ly,
@@ -6982,7 +6982,7 @@ TileBufferTask::execute ()
                 {
 
                     skipChannel (readPtr, slice.typeInFile,
-                                 numPixelsPerScanLine[y - tileRange.min.y]);
+                                 numPixelsPerScanLine[y - tileRange.min.y]);   // 0x000000014395C290
                 }
                 else
                 {
@@ -7047,7 +7047,7 @@ newTileBufferTask
 
         tileBuffer->uncompressedData = 0;
 
-        readTileData (ifd->_streamData, ifd, dx, dy, lx, ly,
+        sub_00000001439AF380 (ifd->_streamData, ifd, dx, dy, lx, ly,
                       tileBuffer->buffer,
                       tileBuffer->dataSize,
                       tileBuffer->uncompressedDataSize);
@@ -7206,8 +7206,8 @@ DeepTiledInputFile::multiPartInitialize(InputPartData* part)
     _data->_streamData->currentPosition = _data->_streamData->is->tellg();
 }
 
-// 0x00000001439AE110
-void DeepTiledInputFile::initialize()
+void
+DeepTiledInputFile::initialize ()
 {
     if (_data->partNumber == -1)
         if (_data->header.type() != DEEPTILE)
