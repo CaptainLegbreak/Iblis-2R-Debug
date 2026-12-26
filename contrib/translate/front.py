@@ -9,9 +9,9 @@ SSE = {'addps': '_mm_add_ps', 'subps': '_mm_sub_ps', 'mulps': '_mm_mul_ps', 'div
 
 class N:
     """expression node: op, size in bytes, children, data"""
-    __slots__ = ('op', 'sz', 'a', 'd', 'x', 'u', 'q', 'f', 'v')
+    __slots__ = ('op', 'sz', 'a', 'd', 'x', 'u', 'q', 'f', 'v', 'early')
     seq = 0
-    def __init__(s, op, sz, a=(), d=None): N.seq += 1; s.q = N.seq; s.op, s.sz, s.a, s.d, s.x, s.u, s.f, s.v = op, sz, list(a), d, None, False, False, False
+    def __init__(s, op, sz, a=(), d=None): N.seq += 1; s.q = N.seq; s.op, s.sz, s.a, s.d, s.x, s.u, s.f, s.v, s.early = op, sz, list(a), d, None, False, False, False, False
     def __repr__(s): return '%s%s%s%s' % (s.op, s.sz, '' if s.d is None else '<%s>' % (s.d,), '(%s)' % ', '.join(map(repr, s.a)) if s.a else '')
 
 REG = {}
@@ -362,6 +362,10 @@ class Reader:
         if ad.op == 'sl':
             if ad.d < s.fr and ad.d % 8 == 0 and ad.d in s.outargs:
                 if n.op == 'ld' and n.sz == 8 and any(d > ad.d and z.op == 'ld' and z.sz == 8 and z.q > n.q for d, z in s.out.items()): n = N('first', 8, [n])   # worked out before the argument after it
+                src = REG[i.reg_name(i.operands[1].reg)][0] if i.operands[1].type == X.X86_OP_REG and i.reg_name(i.operands[1].reg) in REG else None
+                for r_ in ('rdx', 'r8', 'r9'):   # an argument for a register that is there before those for the stack: not a variable alone but `&p->first`
+                    w = s.R.get(r_)
+                    if r_ != src and w is not None and w.op == 'ld' and w.sz == 8 and not w.u and w.a[0].op == 'sl': s.R[r_] = N('first', 8, [w])
                 s.out[ad.d] = n; return
             s.access(ad.d, op.size, 'store')
             if i.mnemonic == 'movss' and op.size == 4: s.fstore = e, ad.d
@@ -470,9 +474,14 @@ class Reader:
             if f(r) and not (i.mnemonic == 'xor' and i.op_str == 'eax, eax'): return False
             if f(w): return True
         return False
+    def wasted(s, x):
+        """the next instruction fills rax anew: what was loaded there was for nothing"""
+        return x.mnemonic in ('mov', 'lea', 'movzx', 'movsxd', 'movsx') and re.match(r'[re]ax, (?:\w+ ptr )?(?:\[rsp|\[rip|0x|\d)', x.op_str) is not None and '+ rax' not in x.op_str or x.mnemonic == 'xor' and x.op_str == 'eax, eax'
     def step(s, I, k):
         if s.fresh is None: s.fresh = {}
         i = I[k]; m = i.mnemonic; o = i.operands; end = i.address + i.size
+        if m == 'mov' and k + 1 < len(I) and i.op_str.startswith('rax, qword ptr [rsp + 0x') and '*' not in i.op_str and ' + r' not in i.op_str and s.wasted(I[k+1]):
+            s.flush(i.address); s.access(o[1].mem.disp, 8, 'load'); s.emit('S', end, N('idle', 0, [N('ld', 8, [N('sl', 8, d=o[1].mem.disp)])])); return k + 1
         if m in s.HELD and k and o[-1].type == X.X86_OP_REG and not (m == 'cmp' and o[0].type == X.X86_OP_MEM) and I[k-1].mnemonic in ('mov', 'movss', 'movsd'):
             # a slot taken into a register where the instruction could read it itself: the compiler's own slot
             p = I[k-1].operands
@@ -546,6 +555,9 @@ class Reader:
             if sy not in ('<<', 'u>>', '>>') and y.op == 'c' and y.sz != x.sz: y = const(sval(y), x.sz)
             if m == 'add' and len(o) == 2 and o[1].type == X.X86_OP_IMM and (o[1].imm < 0 or o[0].size == 4 and o[1].imm >= 1 << 31) and y.op == 'c': y.x = 'addneg'   # an unsigned constant is added as it is
             if sy == '+' and x is y: y = const(2, x.sz); sy = '*'   # add rax, rax: one load, doubled
+            if sy in ('+', '*', '&', '|', '^') and len(o) == 2 and o[1].type == X.X86_OP_MEM and o[1].mem.index and y.op == 'ld' and y.a[0].op == 'at' and (x.a[0] if x.op == 'tr' else x).op in ('<<', '>>', 'u>>') and (x.a[0] if x.op == 'tr' else x).a[1].op != 'c':
+                q = [z.q for z in s.walk(y.a[0].a[-1]) if z.op == 'ld']; w = [z.q for z in s.walk(x) if z.op == 'ld']
+                if q and w and max(q) < min(w): x, y = y, x   # `p[i] + (x >> n)`: the index was there first
             n = N(sy, x.sz, [x, y], 'twice' if sy == '*' and m == 'add' else None)
             if m == 'add' and len(o) == 2 and o[0].type == o[1].type == X.X86_OP_REG and i.reg_name(o[0].reg) == 'rcx' and i.reg_name(o[1].reg) == 'rax' and k + 1 < len(I) and I[k+1].mnemonic == 'mov' and I[k+1].op_str == 'rax, rcx': n.x = 'rcx'   # the address of an element's first member
             n = s.fold(n, len(o) == 2 and o[1].type == X.X86_OP_MEM)
@@ -579,7 +591,9 @@ class Reader:
             s.cmp = (x, y, False); return k + 1
         if m in ('comiss', 'comisd', 'ucomiss', 'ucomisd'):
             s.fall(0)
-            z = 4 if m.endswith('ss') else 8; x = s.val(i, o[0], True) if o[0].type == X.X86_OP_REG else s.load(i, o[0], z, True); y = s.val(i, o[1]) if o[1].type == X.X86_OP_REG else s.fload(i, o[1], z); s.cmp = (s.fval(x, z), s.fval(y, z), m); return k + 1
+            z = 4 if m.endswith('ss') else 8; x = s.val(i, o[0], True) if o[0].type == X.X86_OP_REG else s.load(i, o[0], z, True); y = s.val(i, o[1]) if o[1].type == X.X86_OP_REG else s.fload(i, o[1], z); s.cmp = (s.fval(x, z), s.fval(y, z), m)
+            if o[0].type == o[1].type == X.X86_OP_REG and s.cmp[1].op == 'ld' and s.cmp[1].a[0].op != 'sl' and k > 1 and (I[k-1].mnemonic in ('xorps', 'movss', 'movsd')) and I[k-1].operands[0].reg == o[0].reg: s.cmp[1].early = True   # `(double)(p->x) < 0`: into a register before the other one
+            return k + 1
         if m.startswith('set'):
             c = CC.get('j' + m[3:]); 
             if not c or not s.cmp: raise Bail(m)
