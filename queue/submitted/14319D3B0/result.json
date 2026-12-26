@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014319D3B0",
+ "target": "PopcornLightPolicy::DoEmitDrawCall",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014101A6E0",
+  "0x000000014319D3B0"
+ ],
+ "imports": {},
+ "source_sha256": "5d77f93d67f2c7f29028f5d4908883468f02b2d1e48c96603098c5abfe9256c3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 22:14:20",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
