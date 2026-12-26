@@ -419,3 +419,14 @@ About 1 MB came out equal in one afternoon this way, `vpx_fdct32x32_sse2` (105 K
 - **A 16-byte copy that stands on 16 behind a hole of 8** and is only passed by address is a struct argument by value: `g(..., t)`, not `T tCopy = t; g(..., &tCopy)` (0x142D7D740).
 - **A pointer argument loaded into a register before the others and kept there** (`mov rax, [pTables]; mov rcx, [p]; add rcx, 60h; mov [rsp+20h], rax; ...; mov r8, rcx`) is the address of the object's first member, `&pTables->tFirst`, not `pTables` (0x141838300). `/Od` works addresses out first and loads plain variables last.
 - **`x = y` and `x.operator=(y)` are not the same in C++17**: the operator form works the right side out first and takes the left side's address straight into rcx; the call form puts that address in a slot of its own (0x142D08D20, five of them). A draft with one slot too many in front of a class's assignment wants the operator.
+
+### Code equal, frame wrong: what the last twenty had (2d-8osc, 2026-12-26)
+
+The draft had put several locals into one struct, or gave one the wrong size. `frame.order()` with the original's offsets, uses and sizes says at once whether a guess is right, before anything is compiled.
+
+- **Look for members of one struct that are used in different branches, or of which only addresses are taken**: each is a local of its own (`DATA_BLOB` in, out and entropy, 0x144A505D0; the D3D12 descriptions of 0x143356920; libwebm's `Track::Info` with its settings, 0x141A1EC00).
+- **Two floats that stand on 8** with a hole of 4 in front are one struct of two (0x143074D10).
+- **An array of one struct** (`Desc aDesc[1]`, `Vertex aVertices[36]`) stands behind the guarded structs, with the other arrays (0x14142AEC0, 0x143356920).
+- **A scope guard of 2 bytes** drafted as one byte moves everything behind it (0x14145D420).
+- An event that is filled in and then sent by value: default member values and `Event t = {};` (0x14159ACA0), and the copy in between is a temporary, not a variable (0x143FD8AA0).
+- Known sizes: a name made by 0x140384160 has 16 bytes, one made by 0x142A11230 has 8.
