@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437EB870",
+ "target": "sub_00000001437EB870",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437EB870"
+ ],
+ "imports": {},
+ "source_sha256": "7a15646156f4454d4207d51f4b7c055cade185689d70886df57b5e39d5f859ce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 04:24:49",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-26 12:09:24Z",
+   "released": "2026-12-26 12:21:21Z",
+   "reason": "frame differs: first diff +0x15 original 81 ec 88 00 00 00 (sub rsp,0x88) vs ours 83 ec 48 (sub rsp,0x48), ours 557/771 bytes. Original copies arg1 log pointer into 7 fresh stack slots [rsp+0x40..0x70] for the 7 varargs calls; ours calls through the arg home slot, so frame is 0x40 smaller. Tried 8-param then 4-param (LogFn/void* log, ctx, state, unsigned char flag), casts per call, and unsigned flag; 6 compiles. Prototypes written for sub_1437E84A0(void*,void*,void*) and sub_1437EB730(void*,void*,Object_1437EB730*).",
+   "compiles": 6,
+   "distance": 1130,
+   "last_problem": "sub_00000001437EB870: ours is 557 bytes, the original is 771",
+   "best": true
+  }
+ ]
+}
