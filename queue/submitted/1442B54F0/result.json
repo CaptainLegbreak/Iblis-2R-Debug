@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001442B54F0",
+ "target": "x86_simd_caps",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001442B54F0"
+ ],
+ "imports": {},
+ "source_sha256": "47d3534789d7b37e841747c95a9cbe07aec7c59430e21271dbcfd5f9e248655f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 09:08:18",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-j129",
+   "contributor": "claude",
+   "claimed": "2026-12-26 07:15:54Z",
+   "released": "2026-12-26 15:19:05Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
