@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001417B0500",
+ "target": "UnitDefinition::PlaceInstance",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001417B0500",
+  "0x00000001417B8540",
+  "0x00000001417BA820",
+  "0x00000001417BA880"
+ ],
+ "imports": {},
+ "source_sha256": "678ce78f01bc966e9a97964050590c6deffdf825b9d3e7d623e5371c1cd1a755",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 08:41:03",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-j129",
+   "contributor": "claude",
+   "claimed": "2026-12-26 07:15:54Z",
+   "released": "2026-12-26 15:19:05Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "2026-12-26 15:19:45Z",
+   "released": "2026-12-26 15:20:38Z",
+   "reason": "transplanted from a verified function of the same shape; the final match or submit refused it, see the logged problem",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 17:39:12"
+}

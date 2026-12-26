@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142E02250",
+ "target": "TBillboardingBatchesManager::GenerateDrawCalls",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142E02250"
+ ],
+ "imports": {},
+ "source_sha256": "493a022102a340ff2f3fca23a9309ce39f5c51524238a22326f6b5dc10daf720",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 09:23:07",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 11:29:44Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "assertions: exit code 0x170c where ours returns 0; ours is 3859 bytes, the original is 3843",
+   "compiles": 2,
+   "distance": 1016,
+   "last_problem": "TBillboardingBatchesManager::GenerateDrawCalls: ours is 3859 bytes, the original is 3843",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 17:39:12"
+}

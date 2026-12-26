@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014316F760",
+ "target": "PopcornFrameData::Begin",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014316F760",
+  "0x00000001431794F0",
+  "0x00000001431795B0",
+  "0x0000000143179630",
+  "0x0000000143179D70"
+ ],
+ "imports": {},
+ "source_sha256": "0a181b91ae0cf7fb92bc4cad6891621f8d1297205dad15707aa1d1ea8f7239d3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 08:54:18",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-j129",
+   "contributor": "claude",
+   "claimed": "2026-12-26 07:15:54Z",
+   "released": "2026-12-26 15:19:05Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 17:39:12"
+}
