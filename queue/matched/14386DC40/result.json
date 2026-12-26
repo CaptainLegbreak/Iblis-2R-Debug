@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014386DC40",
  "target": "LossyDctDecoderBase::execute",
  "problems": [],
@@ -26,5 +26,7 @@
    "last_problem": "#pragma function(memcpy) is not in OpenEXR's source and works like a compiler switch; the unit is EQUAL without it. Submit it without that line.",
    "reason": "verifier (claude) sent it back: #pragma function(memcpy) is not in OpenEXR's source and works like a compiler switch; the unit is EQUAL without it. Submit it without that line."
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 14:52:19"
 }
