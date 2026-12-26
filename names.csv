@@ -8685,7 +8685,7 @@ address,name,source,evidence,module,file,note
 0x00000001408877D0,sub_00000001408877D0,placeholder,,D2Client,,
 0x00000001408878E0,sub_00000001408878E0,placeholder,,D2Client,,
 0x00000001408879A0,sub_00000001408879A0,placeholder,,D2Client,,
-0x00000001408879E4,sub_00000001408879E4,placeholder,,D2Client,,
+0x00000001408879E4,sub_00000001408879E4,placeholder,,D2Client,,"Microsoft runtime, prebuilt (libcpmtd.lib, special_math.obj): the vtordisp thunk in front of std::basic_iostream<char>'s deleting destructor at 0x140887A80 (owner, 2026-12-26)"
 0x0000000140887A80,??_G?$basic_iostream@DU?$char_traits@D@std@@@std@@UEAAPEAXI@Z,library,runtime-identity,D2Client,,libcpmtd.lib special_math.obj
 0x0000000140887AE0,??_G?$basic_istream@DU?$char_traits@D@std@@@std@@UEAAPEAXI@Z,library,runtime-identity,D2Client,,libcpmtd.lib special_math.obj
 0x0000000140887B40,??_G?$basic_ostream@DU?$char_traits@D@std@@@std@@UEAAPEAXI@Z,library,runtime-identity,D2Client,,libcpmtd.lib special_math.obj
@@ -99695,7 +99695,7 @@ address,name,source,evidence,module,file,note
 0x0000000145A5F0F0,sub_0000000145A5F0F0,placeholder,,,,
 0x0000000145A5F200,__uncaught_exception,library,runtime-identity,MSVC runtime,,libvcruntimed.lib uncaught_exception.obj
 0x0000000145A5F270,log2,library,runtime-identity,MSVC runtime,,libucrtd.lib log2.obj
-0x0000000145B4A9D0,sub_0000000145B4A9D0,placeholder,,,,
+0x0000000145B4A9D0,sub_0000000145B4A9D0,placeholder,,,,"Microsoft runtime, prebuilt assembly: `jmp rax`, control flow guard's _guard_dispatch_icall_nop; no C++ source compiles to it (owner, 2026-12-26)"
 0x0000000145B4AA10,__intrinsic_setjmpex,library,runtime-identity,MSVC runtime,,libvcruntimed.lib setjmpex.obj
 0x0000000145B4AB00,__longjmp_internal,library,runtime-identity,MSVC runtime,,libvcruntimed.lib longjmp.obj
 0x0000000145B58AB0,sub_0000000145B58AB0,placeholder,,,,"exception handling fragment of a library function (its parent is Microsoft runtime or libScePad) (owner, 2026-12-25)"

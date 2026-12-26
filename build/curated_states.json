@@ -441,6 +441,10 @@
    "state": "middleware",
    "reason": "Microsoft runtime, prebuilt: start-up code built optimized (it ends in `jmp atexit`, which /Od never writes); _Mtx_init_in_situ of a mutex at 0x14B0EDB80, beside the runtime's other one (owner, 2026-12-26)"
   },
+  "0x00000001408879E4": {
+   "state": "middleware",
+   "reason": "Microsoft runtime, prebuilt (libcpmtd.lib, special_math.obj): the vtordisp thunk in front of std::basic_iostream<char>'s deleting destructor at 0x140887A80 (owner, 2026-12-26)"
+  },
   "0x0000000143ADB0C0": {
    "state": "middleware",
    "reason": "Microsoft runtime, prebuilt (run-time checks, math and string functions): beside runtime functions found by identity; the same code as 0x000000014536E460 (owner, 2026-12-25)"
@@ -3288,6 +3292,10 @@
   "0x0000000145376F80": {
    "state": "middleware",
    "reason": "Microsoft runtime, prebuilt (run-time checks, math and string functions): beside runtime functions found by identity (owner, 2026-12-25)"
+  },
+  "0x0000000145B4A9D0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime, prebuilt assembly: `jmp rax`, control flow guard's _guard_dispatch_icall_nop; no C++ source compiles to it (owner, 2026-12-26)"
   },
   "0x0000000145B58AB0": {
    "state": "middleware",
