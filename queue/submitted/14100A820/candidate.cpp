@@ -290,7 +290,10 @@ void sub_000000014100A4D0(void*, int, int);   // 0x000000014100A4D0
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 void* sub_000000014101D4E0(Object_14101D4E0*);   // 0x000000014101D4E0
 void sub_000000014101DBA0(void*);   // 0x000000014101DBA0
-void* sub_000000014101EE10(void*, void*);   // 0x000000014101EE10
+struct Class_14101EE10
+{
+    void* operator=(void*);   // 0x000000014101EE10
+};
 void* sub_000000014101F830(void*);   // 0x000000014101F830
 void* sub_0000000141024630(void*);   // 0x0000000141024630
 long long sub_0000000141024820(char*);   // 0x0000000141024820
@@ -357,12 +360,12 @@ void sub_000000014100A820()
     tLocal1_0.n04 = 1;
     tLocal1_0.n05 = 1;
     tLocal1_0.n06 = 1;
-    sub_000000014101EE10(&tLocal1_0.n20, (void*)"SD Sampler Linear");
+    ((Class_14101EE10*)(&tLocal1_0.n20))->operator=((void*)"SD Sampler Linear");
     ((Interface_14100A820*)g_000000014AFC50B8)->vf94(&tLocal1_B8.n00, &tLocal1_0, &g_000000014A96B738);
     tLocal1_0.n00 = 0;
     tLocal1_0.n01 = 0;
     tLocal1_0.n02 = 0;
-    sub_000000014101EE10(&tLocal1_0.n20, (void*)"SD Sampler Nearest");
+    ((Class_14101EE10*)(&tLocal1_0.n20))->operator=((void*)"SD Sampler Nearest");
     ((Interface_14100A820*)g_000000014AFC50B8)->vf94(&tLocal1_C0.n00, &tLocal1_0, &g_000000014A96B740);
     g_000000014A96B728 = sub_0000000141007B20(g_000000014A96B738);
     g_000000014A96B730 = sub_0000000141007B20(g_000000014A96B740);
