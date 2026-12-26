@@ -20,5 +20,15 @@
   "distance": 13,
   "last_problem": "sub_0000000144B0A520: 13 byte(s) differ, first at +0x19c: ours 58 83 7c 24 58 00 0f 84 / original 4c 83 7c 24 4c 00 0f 84",
   "best": true
+ },
+ {
+  "chat": "2d-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-26 13:55:32Z",
+  "released": "2026-12-26 14:50:21Z",
+  "reason": "only the order of six 4-byte slots differs (13 bytes): the original has bResult (0x4c, 0x54) between the conditions' temporaries, ours after them. bResult is ordered as if it had three uses, the code shows two. Tried: if (BOOL b = f()), const, declared first, assigned later, const reference.",
+  "compiles": 28,
+  "distance": 13,
+  "last_problem": "sub_0000000144B0A520: 13 byte(s) differ, first at +0x19c: ours 58 83 7c 24 58 00 0f 84 / original 4c 83 7c 24 4c 00 0f 84"
  }
 ]
