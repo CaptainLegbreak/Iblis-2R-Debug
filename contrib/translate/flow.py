@@ -226,6 +226,20 @@ class Flow:
                     if z.t == s.it[q-1].a: z.t = y.t
                 del s.it[q-1]
             s.index(); return
+    def zeros(s):
+        """f(p, T(), ...) with T of two whole numbers: a temporary stands where it fits, on four; a variable of eight bytes would stand on eight"""
+        at = lambda x: x.a[0].d if x.op in ('ao', 'ld') and x.a[0].op == 'sl' else None
+        C = collections.Counter(w.d for y in s.it if y.n is not None for w in walk(y.n) if w.op == 'sl'); L = []
+        for k, y in enumerate(s.it[:-1]):
+            if y.k != 'S' or y.n.op != 'zero' or at(y.n.a[0]) is None or y.n.a[2].d != 8 or y.n.a[1].d or C[at(y.n.a[0])] != 2: continue
+            j = k + 1
+            while j < k + 5 and j + 1 < len(s.it) and s.it[j].k == 'S' and s.it[j].n.op == '=' and at(s.it[j].n.a[0]) is not None and s.it[j].a not in s.rd.targets: j += 1   # values put away for the same call
+            if s.it[j].n is None or s.it[j].a in s.rd.targets: continue
+            v = at(y.n.a[0]); h = [(c, i) for c in walk(s.it[j].n) if c.op == 'call' for i, w in enumerate(c.a) if i and w.op == 'ld' and w.sz == 8 and at(w) == v]
+            if len(h) == 1: L.append((k, v) + h[0])
+        if not any(v % 8 == 4 for _, v, _, _ in L): return
+        for k, v, c, i in reversed(L): c.a[i] = N('pair0', 8); c.a[i].u = True; s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.it[k+1].a = s.it[k].a; del s.it[k]
+        s.count(); s.index()
     def odd(s):
         """g(f(..., &t)) with t of 64 bytes and more at an odd eight: a variable of that size stands on 16, so it is what f hands back by value, a class with constructors"""
         C = collections.Counter(w.d for y in s.it if y.n is not None for w in walk(y.n) if w.op == 'sl'); O = sorted(set(s.rd.all) | {s.rd.pb})
@@ -257,7 +271,10 @@ class Flow:
         for f, L in H.items():
             if len(L) != F[f] or len({(i, z) for _, _, i, z in L}) != 1 or s.rd.rva == f: continue
             np = [at(c.a[i]) > at(y.n.a[0]) for y, c, i, z in L]   # a class with constructors is copied out of the callee's object once, and that lies behind; a plain struct's lies in front
-            if any(np) and not all(np): continue
+            if not any(np):   # a plain struct: C++14 copies it out of the callee's object and from there to a new variable, C++17 at once
+                def again(y): k = s.it.index(y); return any(w.op == 'copy' and at(w.a[1]) == at(y.n.a[0]) for q in s.it[k+1:k+3] if q.n is not None for w in walk(q.n))
+                for y, c, i, z in L:
+                    if not again(y): s.rd.cpp17 = True; s.rd.alone.add(at(y.n.a[0])); s.rd.big[at(y.n.a[0])] = z   # and what is made at once is a variable, not a member
             for y, c, i, z in L:
                 v = at(c.a[i]); w = N('call', 8, c.a[:i] + c.a[i+1:], c.d); w.x = 8; w.q = c.q; w.u = True; r = N('rcall', 8, [w], (z, i - 1, np[0])); r.q = c.q; r.x = 'init'; r.u = True
                 y.n.a[1] = r; s.rd.big[v] = z; s.rd.alone.add(v); s.rd.back.setdefault(z, set()).update((v, at(y.n.a[0]))); s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.handed.add(at(y.n.a[0]))
@@ -1284,10 +1301,11 @@ class Flow:
         if len(s.it) > 2 and s.it[-1].k == 'R' and s.it[-1].t is None and s.it[-1].n is not None and s.it[-1].n.op == 'c' and s.it[-1].n.d == 0 and s.it[-2].k == 'S' and s.it[-2].n.op == 'do' and s.it[-2].n.a[0].op == 'call' and s.it[-2].n.a[0].a[0].op == 'fn' and s.it[-2].n.a[0].a[0].d in s.rd.P.wassert and any(x.k == 'R' and x.t is not None for x in s.it):
             s.it[-2].n.d = 'zero'; s.it[-2].e = s.it[-1].e; del s.it[-1]   # assert() of a C file: `x || (_wassert(...), 0)`
         s.firstgoto(); s.guards(); s.index(); s.throws()
-        s.ilists(); s.listloops(); s.byvals()
+        s.zeros(); s.ilists(); s.listloops(); s.byvals()
         s.ilists()   # again: elements made from objects passed by value
         s.fresh(); s.temps()
         if s.opt.get('rets', 1): s.rets()
+        s.zeros()
         if s.opt.get('odd', 1): s.odd()
         s.valcopies(); s.byvals(); s.nested(); s.aggs(); s.vectors(); s.bases()
         s.statics(); s.ends(); s.asserts()

@@ -75,7 +75,7 @@ def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=()):
             if not one and s.z >= need and need <= 8 and max(align(max(x.z, 1)) for x in S[i+1:j]) <= low(s.o): pass   # its members need no more
             elif align(lo) > low(s.o): 
                 a = low(s.o)
-                if a >= 4: cost += 3
+                if a >= 4: cost += .05 if one and s.big == 8 and s.z in (0, 8) and s.addr else 3   # two whole numbers: they stand on four
                 elif not one or a < align(max(s.z, 1)) or lo > a: cost += 6
             u = sum(x.uses for x in S[i:j]); w = None
             for (pc, pk, pm, ph, pz) in ([(0, None, None, 0, 0)] if i == 0 else [(v[0], v[1], k, v[3], v[4]) for k, v in T.get(i, {}).items()]):

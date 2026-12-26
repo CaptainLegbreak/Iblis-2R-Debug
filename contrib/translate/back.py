@@ -404,7 +404,7 @@ class Writer:
         if o == 'ld': return s.load(n)[1]
         if o == 'assign': return s.ty(n.a[0])
         if o == 'valcopy': return s.valtype(n)
-        if o in ('text', 'ilist', 'byval', 'empty', 'ref', 'tmp', 'agg', 'listend', 'rcall', 'rref', 'temp', 'obj', 'objp', 'ctorat', 'lsel'): return 'void*'
+        if o in ('text', 'ilist', 'byval', 'empty', 'pair0', 'ref', 'tmp', 'agg', 'listend', 'rcall', 'rref', 'temp', 'obj', 'objp', 'ctorat', 'lsel'): return 'void*'
         if o == 'seq': return s.ty(n.a[1])
         if o == 'call': return s.calltype(n)
         if o in ('ao', 'lea', 'fn', 'first', 'base2', 'end'): return 'void*'
@@ -888,12 +888,13 @@ class Writer:
             if x.op == 'zx' and x.x == 'dr' and ps[z] in ('int', 'unsigned int'): ps[z] = q['par'][z] = INT[x.a[0].sz]; q['differs2'] = 'the caller passes %d byte%s' % (x.a[0].sz, 's' * (x.a[0].sz > 1))
         if len(ps) < len(a) and not q['var'] and (len(ps) >= 4 or a[len(ps)].op == 'c'): q['par'] = list(q['par']) + [s.argt(x) for x in a[len(ps):]]; ps = list(q['par']); q['differs2'] = 'the caller passes %d arguments' % len(a)
         for z, x in enumerate(a[:len(ps)]):   # the size the caller passes decides
+            if x.op == 'pair0' and ps[z] != 'Pair0': ps[z] = 'Pair0'; s.pairs0 = True; q['differs2'] = 'two whole numbers passed as an object'; q['par'][z:z+1] = [ps[z]] if z < len(q['par']) else []
             if x.op == 'tmp' and ps[z] not in ('Temp', 'TempA'): ps[z] = s.argt(x); q['differs2'] = 'eight bytes passed as an object'; q['par'][z:z+1] = [ps[z]] if z < len(q['par']) else []
             if x.op == 'c' and x.sz == 1 and x.d > 1 and ps[z] == 'bool': ps[z] = q['par'][z] = 'unsigned char'; q['differs2'] = 'a number is passed, not true or false'
             if s.passno == 3 and not q['var'] and (x.op == 'fc' or x.d == 'f') and x.op in ('ld', 'fc', '+', '-', '*', '/', 'call') and x.sz in (4, 8) and ps[z] not in ('float', 'double', '__m128') and not ps[z].endswith('&'): ps[z] = q['par'][z] = 'float' if x.sz == 4 else 'double'; q['differs2'] = 'the caller passes a ' + ps[z]
             w = tsize(ps[z]) or 0
             if z >= 4 and x.op == 'ld' and x.sz == 8 and x.d != 'f' and ps[z] == 'float' and not q['var']: ps[z] = q['par'][z] = 'long long'; q['differs2'] = 'the caller passes 8 bytes'
-            if x.op in ('valcopy', 'ilist', 'byval', 'empty', 'agg', 'temp', 'obj') or q['var'] or ps[z] in ('float', 'double') or ps[z].endswith('&') or not w or x.op == 'fc' or s.ty(x) in ('float', 'double'): continue
+            if x.op in ('valcopy', 'ilist', 'byval', 'empty', 'pair0', 'agg', 'temp', 'obj') or q['var'] or ps[z] in ('float', 'double') or ps[z].endswith('&') or not w or x.op == 'fc' or s.ty(x) in ('float', 'double'): continue
             if z >= 4 and x.sz in (1, 2, 4, 8) and x.sz != w or z < 4 and w == 4 and x.sz == 8: ps[z] = q['par'][z] = ('void*' if s.ptrish(x) else 'long long') if x.sz == 8 else INT[x.sz]; q['differs2'] = 'the caller passes %d byte%s' % (x.sz, 's' * (x.sz > 1))
         if f.d == s.rd.rva and s.passno == 3 and len(ps) == len(a): ps = [(s.V[('p', z)].type() or p) if ('p', z) in s.V else p for z, p in enumerate(ps)]
         a = s.widen(a, ps)
@@ -921,6 +922,7 @@ class Writer:
         if x.op == 'ilist': return 'std::initializer_list<%s>' % s.ilist(x)[0]
         if x.op == 'byval': return s.boxed(x)[0]
         if x.op == 'empty': s.empties = True; return 'Empty'
+        if x.op == 'pair0': s.pairs0 = True; return 'Pair0'
         if x.op == 'temp': return 'const %s&' % s.tempof(x)
         if x.op == 'obj': return 'const %s&' % s.objof(x)[0]
         if x.op == 'tmp': s.temp = True; return 'TempA' if x.d else 'Temp'
@@ -1028,6 +1030,7 @@ class Writer:
             return s.cast('&(%s_Base2&)%s' % (st.name, s.full(key)), 13, st.name + '_Base2*', want or 'void*', prec)
         if o == 'listend': s.incl.add('initializer_list'); return s.cast('std::%s(list%X)' % (n.d[1], n.d[0]), 15, 'const void*', want or 'void*', prec)
         if o == 'ilist': t, L = s.ilist(n); return 'std::initializer_list<%s>{ %s }' % (t, ', '.join(L))
+        if o == 'pair0': s.pairs0 = True; return 'Pair0()'
         if o == 'empty': s.empties = True; return (want if want and want.startswith('Empty_') else 'Empty') + n.d
         if o == 'tmp': s.temp = True; return ('TempA{ %s }' if n.d else 'Temp{ %s }') % s.ex(n.a[0], 'void*', 0)
         if o == 'byval': c, ps = s.boxed(n); return ('%s{ %s }' if n.x == '{' else '%s(%s)') % (c, ', '.join(s.ex(x, p, 1) if x.op != 'ref' else ('+' if x.a[0].op == 'ld' and tsize(p[:-2]) >= 4 else '(%s)' % p[:-2]) + s.ex(x.a[0], p[:-2], 15) for x, p in zip(n.a[1:], ps)))
@@ -1406,6 +1409,8 @@ class Writer:
                 s.note(x, 'e'); e = s.lval(x); s.E8 = True
                 if e[1] != 'E8': return s.par('*(E8*)&%s %s E8()' % (e[0], cc), 8, prec)
                 return s.par('%s %s E8()' % (e[0], cc), 8, prec)
+            if x.op == 'ld' and x.sz == 2: s.E16 = True; return s.par('*(E16*)&%s %s E16()' % (s.lval(x)[0], cc), 8, prec)
+            if x.op == 'call' and x.sz == 2: s.E16 = True; return s.par('(E16)%s %s E16()' % (s.ex(x, None, 14), cc), 8, prec)
             if x.op == 'call' and x.sz == 1:
                 s.E8 = True; s.incmp = True; t = s.ex(x, None, 14); s.incmp = False; return s.par('(E8)%s %s E8()' % (t, cc), 8, prec)
             i = x
@@ -1966,6 +1971,7 @@ class Writer:
                 for y in sts:
                     if y.name == t: put(y)
             T.extend(s.stext(x))
+        if getattr(s, 'pairs0', False): T.append('struct Pair0 { int a, b; };')
         if s.empties: T.append('struct Empty {};')
         for n_, k_, w_ in sorted(s.bitset): u_ = US[n_ // 8]; T.append('struct Bits%d_%d_%d { %s%s b : %d; };' % (n_, k_, w_, '%s : %d; ' % (u_, k_) if k_ else '', u_, w_))
         for L in s.boxes.values(): T += L
@@ -2073,7 +2079,9 @@ class Writer:
         if key[1] in s.txt:
             if o[0] != 'arr': raise Bail('text used in parts')
             t = s.txtt.get(key[1], 'char'); return '%s %s[%d]' % (t, w, s.txt[key[1]][0] // tsize(t))
-        if o[0] == 'st': return '%s %s' % (s.struct(('loc', key[1])).name, w)
+        if o[0] == 'st':
+            if o[1] == 8 and key[1] % 8 == 4: s.struct(('loc', key[1])).four = True   # two whole numbers, read as one
+            return '%s %s' % (s.struct(('loc', key[1])).name, w)
         if key[1] in s.tab: return '%s %s[%s]' % (s.tabtype(key[1])[0], w, s.tab[key[1]][1] if len(s.tab[key[1]][2]) == 1 and len(s.tab[key[1]][3]) < s.tab[key[1]][1] else '')
         if o[0] == 'arr': t = s.arrt.get(key, 'char'); return '%s %s[%d]' % (t, w, max(1, (o[1] if s.rd.cookie is not None or tsize(t) not in (1, 2) or not 4 < o[1] <= 16 else 4) // (tsize(t) or 1)))   # without a cookie: four bytes or fewer
         t = s.V[key].type() or 'int'
@@ -2162,6 +2170,7 @@ class Writer:
                 if n: Q.append('    char _unk0x%s_c;' % m[2])
             L = Q
         if s.method and s.method[0] is x: L.append(s.method[1])
+        if x.__dict__.get('four') and not pk: return ['#pragma pack(push, 4)'] + L + ['};', '#pragma pack(pop)']
         return (['#pragma pack(push, 1)'] if pk else []) + L + ['};'] + (['#pragma pack(pop)'] if pk else [])
 _full = Writer.full
 def full(s, key):

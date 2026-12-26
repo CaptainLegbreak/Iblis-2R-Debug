@@ -704,13 +704,15 @@ class Reader:
         raise Bail(m)
     def beside(s, I, k):
         """`p[i] + f(q[i])`: after the left side is put away the arguments are worked out in rcx and rdx, for rax still counts as taken; after a statement they would be in rax"""
-        calc = False
+        calc = ptr = False
         for x in I[k+1:k+45]:
             if x.mnemonic == 'call':
                 if calc: s.till = x.address   # an int may come straight into its register here
                 return calc
             if x.mnemonic[0] == 'j' or not x.operands: return False
             o = x.operands[0]
+            if o.type == X.X86_OP_REG and x.mnemonic in ('mov', 'movzx', 'movsx', 'movsxd') and REG.get(x.reg_name(o.reg), ('',))[0] == 'rax' and x.operands[1].type == X.X86_OP_MEM and x.operands[1].mem.base and x.reg_name(x.operands[1].mem.base) == 'rcx' and not x.operands[1].mem.index and ptr: return True   # the pointer went through rcx: rax was taken
+            ptr = x.mnemonic == 'mov' and x.op_str.startswith('rcx, qword ptr [rsp + 0x') and '*' not in x.op_str
             if o.type == X.X86_OP_REG and x.mnemonic != 'cmp' and REG.get(x.reg_name(o.reg), ('',))[0] == 'rax': return False
             if x.mnemonic in ('movzx', 'movsx') and x.operands[1].type == X.X86_OP_MEM and x.operands[1].mem.base and x.reg_name(x.operands[1].mem.base) not in ('rsp', 'rip') and not x.operands[1].mem.index and REG[x.reg_name(x.operands[1].mem.base)][0] == REG[x.reg_name(o.reg)][0]: calc = True   # `f() + g(p->b)`
             if x.mnemonic in ('movsxd', 'sub', 'add', 'imul') and o.type == X.X86_OP_REG and REG.get(x.reg_name(o.reg), ('',))[0] in ('rcx', 'rdx'): calc = True
