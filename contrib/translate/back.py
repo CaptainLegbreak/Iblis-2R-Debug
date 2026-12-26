@@ -289,7 +289,7 @@ class Writer:
             G.append(0 if not g else 3 if x.step in (1, 2) or g == 2 else 2 if x.step else 1)
             if x.step and not x.big and x.step <= 8 and k == 1: C.append(sorted({v for v in range(max(lo, 1), hi + 1) if v % x.step == 0} | {z})); continue
             if x.big and x.o not in H or k == 1 and x.z and not x.addr or x.step: C.append([z]); continue
-            if x.big: soft.add(q); lo, hi = (lo, hi) if q + 1 == len(R) else (max(x.z, S[R[q+1][0]].o - x.o - frame.low(S[R[q+1][0]].o, 16 if S[R[q+1][0]].z == 16 else 8) + 1), S[R[q+1][0]].o - x.o)
+            if x.big or x.o in H and lo == hi == H[x.o]: soft.add(q); lo, hi = (lo, hi) if q + 1 == len(R) else (max(x.z, S[R[q+1][0]].o - x.o - frame.low(S[R[q+1][0]].o, 16 if S[R[q+1][0]].z == 16 else 8) + 1), S[R[q+1][0]].o - x.o)
             if x.big and z < lo and not s.opt.get('al16'): Z[q] = z = hi   # another function's object was smaller: here it fills its place
             C.append(sorted({v for v in range(max(lo, 1), hi + 1) if v % 4 == 0 or v in (1, 2) or v == hi and v < 8} | {z}))
         z, d = frame.refine(Z, U, L, G, C, soft)

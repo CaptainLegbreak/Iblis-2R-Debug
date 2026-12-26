@@ -748,6 +748,11 @@ class Flow:
                 q_.a[[w is s.loads[pre[0]][0] for w in q_.a].index(True)] = pre[1]; first -= not late; s.rd.big[t1] = s.rd.big[t] = s.rd.big[r] = 16; s.rd.alone |= {t1, t, r}
             p, i = hit[0]; gone = {w.a[0].d for z in range(first, k) for w in walk(s.it[z].n) if w.op in ('ld', 'ao') and w.a[0].op == 'sl'}
             p.a[i] = N('ilist', 8, [z[1] if obj else z[1].a[1] for z in L], (st, de, obj)); p.a[i].u = True
+            u_ = s.rd.all.get(e)   # where the elements end is no variable: the address there only goes to the list's constructor
+            if u_ and (0, 'lea') in u_:
+                u_ = list(u_); u_.remove((0, 'lea')); s.rd.all.pop(e)
+                if u_: s.rd.all[e] = u_
+                s.rd.big[o] = e - o; s.rd.alone.add(o)
             x.a = s.it[first].a; del s.it[first:k]; s.count(); k = first
             for v in gone:
                 if v not in s.addrs and v not in s.loads and v not in s.stores: s.rd.slots.pop(v, None); s.rd.lea.discard(v)
