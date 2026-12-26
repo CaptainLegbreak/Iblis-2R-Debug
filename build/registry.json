@@ -22956,6 +22956,18 @@
 "source": "declarations in 1 unit(s)",
 "text": "extern char g_000000014827632F[];"
 },
+"0x0000000148276CB0": {
+"name": "g_0000000148276CB0",
+"proto": "int",
+"source": "declarations in 1 unit(s)",
+"text": "extern const int g_0000000148276CB0;"
+},
+"0x0000000148276CB4": {
+"name": "g_0000000148276CB4",
+"proto": "unsigned int",
+"source": "declarations in 1 unit(s)",
+"text": "extern const volatile unsigned int g_0000000148276CB4;"
+},
 "0x0000000148276D60": {
 "name": "g_0000000148276D60",
 "proto": "unsigned int[]",
@@ -644476,9 +644488,9 @@
 },
 "0x00000001437D8C40": {
 "name": "sub_00000001437D8C40",
-"proto": "void(void*,void*,int)",
-"source": "declarations in 4 unit(s)",
-"text": "void sub_00000001437D8C40(void*, void*, int);"
+"proto": "EXCEPTION_POINTERS*(ExceptionReport*,void*,unsigned int)",
+"source": "definition in 0x00000001437D8C40",
+"text": "EXCEPTION_POINTERS* sub_00000001437D8C40(ExceptionReport* pReport, void*, unsigned int nSkip);"
 },
 "0x00000001437D8E20": {
 "name": "sub_00000001437D8E20",
