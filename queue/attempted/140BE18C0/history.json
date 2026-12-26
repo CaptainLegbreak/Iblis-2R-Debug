@@ -9,5 +9,15 @@
   "distance": 3,
   "last_problem": "PLAYER_CreateStartItemsFromCharStatsTxt: 3 byte(s) differ, first at +0x1b: ours 3c 41 b8 2c 01 00 00 48 / original 38 41 b8 2c 01 00 00 48",
   "best": true
+ },
+ {
+  "chat": "2d-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-26 01:43:42Z",
+  "released": "2026-12-26 01:51:51Z",
+  "reason": "frame only, 3 bytes: the unread bool copy is at 0x38 and the class at 0x3C in the original, ours the other way round; struct, union, array and plain byte tried",
+  "compiles": 12,
+  "distance": 3,
+  "last_problem": "PLAYER_CreateStartItemsFromCharStatsTxt: 3 byte(s) differ, first at +0x1b: ours 31 41 b8 2c 01 00 00 48 / original 38 41 b8 2c 01 00 00 48"
  }
 ]

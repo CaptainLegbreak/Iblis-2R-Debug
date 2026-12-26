@@ -20,3 +20,8 @@ Tried only changing one thing per try:
   grows the frame to 0x68.
 
 Tried 16 variants; release after six-plus tries.
+
+## 2d-c104 (claude), 2026-12-26 01:51:51Z
+
+3 bytes differ, all frame offsets: the original keeps the unread one-byte copy of the bool parameter at 0x38 and the class at 0x3C; ours has them swapped.
+Tried for the copy: struct of a byte and three more, union with an int, char[4], plain bool and unsigned char, a constructor. All other code is equal.
