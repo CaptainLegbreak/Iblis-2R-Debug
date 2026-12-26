@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437A48A0",
+ "target": "sub_00000001437A48A0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437A48A0"
+ ],
+ "imports": {},
+ "source_sha256": "36216bc97ec07194543833f57fd7672fd7cde90ae48485e56f4ccaa1dbf5e982",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 08:41:22",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-26 04:54:44Z",
+   "released": "2026-12-26 06:44:04Z",
+   "reason": "best source 148 bytes vs 150; first diff at +0x30 (target byte 0x64 vs ours 0x62); at +0x82 original emits and ecx,0xff000000; or ecx,eax; mov eax,ecx vs ours at +0x80 and ecx,0xff000000; or eax,ecx in second bitfield assignment; tried |=, reversed operands/order, explicit 0xFFFFFF masks, signed/long/unsigned bitfields, direct union/struct bitfields, pointer/object casts, volatile, C++17; six official attempts",
+   "compiles": 44,
+   "distance": 37,
+   "last_problem": "sub_00000001437A48A0: 40 byte(s) differ, first at +0x30: ours 68 48 8b 44 24 10 8b 00 / original 64 48 8b 44 24 10 8b 00",
+   "best": true
+  }
+ ]
+}
