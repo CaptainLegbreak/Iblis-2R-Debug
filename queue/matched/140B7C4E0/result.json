@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B7C4E0",
+ "target": "PATH_IDAStar_VisitNodes",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B7C4E0"
+ ],
+ "imports": {},
+ "source_sha256": "73c3a24110210845c56561c3ff0b1113d020f97ec14512242f7e58c47c055cd6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 02:20:09",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 02:30:01"
+}

@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B662A0",
+ "target": "DRLGOUTPLACE_PlaceAct1245OutdoorBorders",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B662A0"
+ ],
+ "imports": {},
+ "source_sha256": "7dbd83d2411da8ae72c6f3bbc1a5a4d3463630adc1c70184dd612354f6203637",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 02:21:21",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 02:30:01"
+}

@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D89960",
+ "target": "MonsterRegion_InitActRegions",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D89960",
+  "0x0000000140D8B500",
+  "0x0000000140D8B5B0"
+ ],
+ "imports": {},
+ "source_sha256": "b6cc4a368f60faf13e74c9b9f95fbc0813d8e667dd301550ad753c033e68403c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 02:16:37",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 02:30:01"
+}

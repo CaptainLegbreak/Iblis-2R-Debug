@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C77070",
+ "target": "ClientSend_SCMD_STATCHANGE_CONTROL",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C77070"
+ ],
+ "imports": {},
+ "source_sha256": "be654f4522aec2f269eba3350d5fd1366156c6ac8db63e79e1e7b5e8f302d745",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 02:13:38",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 02:30:01"
+}
