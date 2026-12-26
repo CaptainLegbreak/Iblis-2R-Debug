@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143113080",
+ "target": "FXAAPass_143113080_Render",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143113080"
+ ],
+ "imports": {},
+ "source_sha256": "14ef01fa930a37ed8e9daf666f760993349ade6302bf5d63e1b5ab1fcefcac87",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 04:52:24",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
