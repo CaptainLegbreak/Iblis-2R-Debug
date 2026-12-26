@@ -23,13 +23,13 @@ def low(o, most=8):
     return a
 
 
-def solve(slots, end, cookie, most=1200, alone=(), inner=(), free=(), guess=()):
+def solve(slots, end, cookie, most=1200, alone=(), inner=(), free=(), guess=(), al16=True):
     """(cost, [(first slot, slots, size, smallest and largest size possible, group)]), or None"""
     n = len(slots)
     if not n or n > most: return None
     best = None
     for dense in (False, True):
-        r = _solve(slots, end, cookie, dense, alone, inner, free, guess)
+        r = _solve(slots, end, cookie, dense, alone, inner, free, guess, al16)
         if r is None: continue
         cost, L = r
         if (sum(x[2] + 7 & ~7 for x in L) > 64) != dense: cost += 1.5
@@ -38,7 +38,7 @@ def solve(slots, end, cookie, most=1200, alone=(), inner=(), free=(), guess=()):
     return best and (best[0], _sizes(best[1], slots, best[2], guess))
 
 
-def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=()):
+def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=(), al16=True):
     n = len(S); T = {}
     for j in range(1, n + 1):
         nx = S[j].o if j < n else end
@@ -58,9 +58,12 @@ def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=()):
             wide = big_ and room >= BIG and s.o % 16 == 0 and (nx % 16 == 0 or j == n)
             if wide: lo = min(lo, max(need, room - 15))
             elif big_ and hi >= BIG: hi = BIG - 1; lo = min(lo, hi)
+            if one and s.addr and not s.z and not s.big and not s.step and low(s.o) < 4 and lo <= low(s.o): hi = low(s.o)   # nothing larger stands there
             short = 0
-            if s.big and s.o in guess:   # as large as another function's was, or larger
-                short = room - max(s.big, need) >= (16 if wide or j < n and nx % 16 == 0 and S[j].big and S[j].big % 16 == 0 else pad); lo = max(lo, s.big, need) if short else max(s.big, need); hi = max(lo, room if room < BIG or wide else BIG - 1)
+            if s.big and s.o in guess and align(s.big) > low(s.o) and low(s.o) < 4: lo = max(need, 1) if one and not s.z else need; hi = max(lo, min(hi, low(s.o)))   # an object that size can't stand there
+            elif s.big and s.o in guess:   # as large as another function's was, or larger
+                short = room - max(s.big, need) >= (16 if wide or al16 and j < n and nx % 16 == 0 and S[j].big and S[j].big % 16 == 0 else pad); lo = max(lo, s.big, need) if short else max(s.big, need); hi = max(lo, room if room < BIG or wide else BIG - 1)
+                if one and low(s.o) < 4 and lo <= low(s.o): hi = low(s.o)
             elif s.big: lo = hi = max(s.big, need)
             elif one and not s.addr and not s.step and s.z: lo = hi = s.z
             elif one and s.z and lo <= s.z: lo = s.z
@@ -78,7 +81,7 @@ def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=()):
             if not one and s.z >= need and need <= 8 and max(align(max(x.z, 1)) for x in S[i+1:j]) <= low(s.o): pass   # its members need no more
             elif align(lo) > low(s.o): 
                 a = low(s.o)
-                if a >= 4: cost += .05 if one and s.big == 8 and s.z in (0, 8) and s.addr else 3   # two whole numbers: they stand on four
+                if a >= 4: cost += .05 if one and s.big == 8 and s.z in (0, 8) and s.addr else .5 if one and s.addr and not s.z and lo <= 8 else 3   # two whole numbers: they stand on four
                 elif not one or a < align(max(s.z, 1)) or lo > a: cost += 6
             u = sum(x.uses for x in S[i:j]); w = None
             for (pc, pk, pm, ph, pz) in ([(0, None, None, 0, 0)] if i == 0 else [(v[0], v[1], k, v[3], v[4]) for k, v in T.get(i, {}).items()]):

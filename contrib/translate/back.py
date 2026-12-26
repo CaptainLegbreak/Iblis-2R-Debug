@@ -232,6 +232,7 @@ class Writer:
                 I = [x for x in S if o <= x.o < o + n_]; S = sorted([x for x in S if x not in I] + [frame.Slot(o, 0, sum(x.uses for x in I), True, n_, 1)])
             one = {it.n.a[0].a[0].d for it in rd.items if it.n is not None and it.n.op == '=' and it.n.a[0].sz == 16 and it.n.a[0].a[0].op == 'sl' and it.n.a[1].op == 'call'} | rd.alone; one = {'alone': one} if one else {}   # a call's __m128 goes straight into a variable, into a member by way of a temporary
             if rd.inner: one['inner'] = rd.inner
+            if not s.opt.get('al16', 1): one['al16'] = False
             fr_ = {x.d for it in rd.items if it.n is not None for x in walk(it.n) if x.op in ('objp', 'byval', 'obj', 'temp', 'tmp') and isinstance(x.d, int)} | rd.free
             if fr_: one['free'] = fr_
             q = 0
@@ -636,6 +637,10 @@ class Writer:
         t = re.fullmatch(r'\(\((\w[\w ]*\*)\)(\w[\w>.-]*)\)\[([^\[\]]*)\](?:\.(\w+))?', r[0])
         if not t or t[3].isdigit(): return r   # with a number for its index only `p[2]` works the place out
         i = t[3] if re.fullmatch(r'\w+|\d+', t[3]) else '(%s)' % t[3]; return (('((%s)%s + %s)->%s' % (t[1], t[2], i, t[4])) if t[4] else '*((%s)%s + %s)' % (t[1], t[2], i),) + r[1:]
+    def outside(s, z):
+        """objects of this size stand in front of what the cookie guards"""
+        L = [g for (o, g), (p, _) in zip(s.groups or (), (s.groups or [])[1:] + [(s.rd.cookie or 0, 0)]) if s.rd.big.get(o) == z or not s.rd.big.get(o) and z <= p - o < z + 8]
+        return bool(L) and not any(L)
     def plainarr(s, key, o, k):
         """an array of structs by itself: it stands among the guarded arrays, behind the structs"""
         return len(o) > 2 and o[2] == k and o[1] % k == 0 and o[1] > k and key[1] not in s.tab and key[1] not in s.txt and (key[1], 2) in (s.groups or ())
@@ -743,7 +748,7 @@ class Writer:
         L = ['struct %s' % c, '{']
         for P, f in K.items(): L += ['    %s(%s);   // 0x%016X' % (c, ', '.join(P), f + s.B)] + (['    // iblis: differs a constructor'] if s.info['known'](f) else [])
         if de is not None: L.append('    ~%s();   // 0x%016X' % (c, de + s.B))
-        s.boxes[c] = sorted(set(T)) + L + (s.pad(st) if s.rd.cookie is None or st % 8 or st <= 8 else ['    void* _unk0x00;', '    char _unk0x08[%d];' % (st - 8)]) + ['};']; return c, R
+        s.boxes[c] = sorted(set(T)) + L + (s.pad(st) if s.rd.cookie is None or s.outside(st) or st % 8 or st <= 8 else ['    void* _unk0x00;', '    char _unk0x08[%d];' % (st - 8)]) + ['};']; return c, R
     def reft(s, x): t = s.ty(x); return t if tsize(t) == x.sz else INT[x.sz]
     def boxed(s, x):
         """the class of an object passed by value: its constructor, a copy constructor nobody calls, and the size of its slot"""
@@ -773,7 +778,7 @@ class Writer:
         """an object with constructor and destructor made among the arguments: (its class, the types its constructor takes)"""
         if len(x.x) == 4:   # what a function hands back
             f, de, _, i = x.x; o = max((z for z in s.obj if z <= x.d), default=None); z = s.obj[o][1] if o == x.d else 8; c = 'Result_%X' % (de + s.B); s.objs_ = getattr(s, 'objs_', {}); z = s.objs_.setdefault(c, (de, z))[1]
-            s.boxes[c] = ['struct %s' % c, '{', '    ~%s();   // 0x%016X' % (c, de + s.B)] + (['    // iblis: differs a destructor'] if s.info['known'](de) else []) + (s.pad(z) if s.rd.cookie is None or z % 8 or z <= 8 else ['    void* _unk0x00;', '    char _unk0x08[%d];' % (z - 8)]) + ['};']
+            s.boxes[c] = ['struct %s' % c, '{', '    ~%s();   // 0x%016X' % (c, de + s.B)] + (['    // iblis: differs a destructor'] if s.info['known'](de) else []) + (s.pad(z) if s.rd.cookie is None or s.outside(z) or z % 8 or z <= 8 else ['    void* _unk0x00;', '    char _unk0x08[%d];' % (z - 8)]) + ['};']
             return c, None
         f, de, br = x.x; c = 'Value_%X' % (f + s.B); r = s.info['proto'](f); ps = [s.argt(w) for w in x.a] if r[2] is None or len(r[2]) != len(x.a) + 1 else list(r[2][1:])
         for q, w in enumerate(x.a):
@@ -786,7 +791,7 @@ class Writer:
         dc = ps; h = next((q for q, w in enumerate(x.a[:-1]) if w.op == 'ao' and w.a[0].op == 'g' and re.search(r'"[^"]*%[-+0-9.l]*[sdiufgxXpc]', s.ex(w, 'void*', 1))), None)
         if h is not None: dc = ps[:h+1] + ['...']   # a format and its values
         differs = lambda g, t: ['    // iblis: differs ' + t] if s.info['known'](g) else []
-        s.boxes[c] = ['struct %s' % c, '{', '    %s(%s);   // 0x%016X' % (c, ', '.join(dc), f + s.B)] + differs(f, 'a constructor') + ['    ~%s();   // 0x%016X' % (c, de + s.B)] + differs(de, 'a destructor') + (s.pad(z) if s.rd.cookie is None or z % 8 or z <= 8 else ['    void* _unk0x00;', '    char _unk0x08[%d];' % (z - 8)]) + ['};']
+        s.boxes[c] = ['struct %s' % c, '{', '    %s(%s);   // 0x%016X' % (c, ', '.join(dc), f + s.B)] + differs(f, 'a constructor') + ['    ~%s();   // 0x%016X' % (c, de + s.B)] + differs(de, 'a destructor') + (s.pad(z) if s.rd.cookie is None or s.outside(z) or z % 8 or z <= 8 else ['    void* _unk0x00;', '    char _unk0x08[%d];' % (z - 8)]) + ['};']
         return c, ps
     def tempof(s, x):
         c = 'Made_%X' % (x.d + s.B); w = x.a[0]; t = ('float' if w.sz == 4 else 'double') if w.op == 'fc' else {1: 'char', 2: 'unsigned short', 4: 'int', 8: 'unsigned long long'}[w.sz]
