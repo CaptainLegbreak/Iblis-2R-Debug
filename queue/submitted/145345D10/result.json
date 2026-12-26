@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000145345D10",
+ "target": "T_CString_int64ToString_58",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000145345D10"
+ ],
+ "imports": {},
+ "source_sha256": "8758ed11cdf9d3e5269d594177903af0c7c68d9119b57a99bacf70aa5cecf428",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 17:05:52",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
