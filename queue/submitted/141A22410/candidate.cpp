@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // 0x0000000141A22410 body
 
 #include <assert.h>
@@ -35,14 +36,16 @@ struct Entry_141A22410
     long long m_offset;                     // 0x10
     long long m_size;                       // 0x18
 
-    Entry_141A22410()
-    {
-        m_start = 0;
-        m_pos = 0;
-        m_offset = 0;
-        m_size = 0;
-    }
+    Entry_141A22410();
 };
+
+Entry_141A22410::Entry_141A22410()
+{
+    m_start = 0;
+    m_pos = 0;
+    m_offset = 0;
+    m_size = 0;
+}
 
 struct VoidElement_141A22410
 {
