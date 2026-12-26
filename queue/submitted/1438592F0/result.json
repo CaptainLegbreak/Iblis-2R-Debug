@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001438592F0",
+ "target": "StdIFStream::~StdIFStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, std::locale::id::id, ??__E?id@?$codecvt@DDU_Mbstatet@@@std@@2V0locale@2@A@@YAXXZ"
+ ],
+ "functions_verified": [
+  "0x00000001438592F0",
+  "0x000000014385AFB0"
+ ],
+ "imports": {},
+ "source_sha256": "944cc9b82a3e1fc6877430148290802d2f6364330d20ec8f5336df034d479d66",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 17:38:52",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
