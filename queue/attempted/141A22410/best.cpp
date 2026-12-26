@@ -14,6 +14,10 @@ bool sub_0000000141A22A60(Object_141A15FD0* pArg1, long long nArg2, long long nA
 void _wassert(wchar_t const* szExpression, wchar_t const* szFile, unsigned int nLine);   // 0x0000000143A72220
 void* operator new[](unsigned long long nSize, const std::nothrow_t& tNothrow) noexcept;   // 0x00000001437D5890
 // iblis: differs registry abstracts the std::nothrow_t reference as void*
+namespace std
+{
+    extern const nothrow_t nothrow;   // 0x00000001483CA1F1
+}
 
 struct IMkvReader_141A22410
 {
@@ -108,6 +112,8 @@ int sub_0000000141A22410(SeekHead_141A22410* pThis)
 
     Entry_141A22410* pEntries = pThis->m_pEntries;
     VoidElement_141A22410* pVoidElements = pThis->m_pVoidElements;
+    Entry_141A22410* pEntryTmp;
+    VoidElement_141A22410* pVoidTmp;
     Entry_141A22410* pEntry;
     VoidElement_141A22410* pVoid;
 
@@ -127,14 +133,18 @@ int sub_0000000141A22410(SeekHead_141A22410* pThis)
         {
             if (sub_0000000141A22A60((Object_141A15FD0*)pReader, pos, size, (Object_141A22A60*)pEntries))
             {
-                pEntry = pEntries++;
+                pEntryTmp = pEntries;
+                pEntries = pEntries + 1;
+                pEntry = pEntryTmp;
                 pEntry->m_offset = start;
                 pEntry->m_size = pos + size - start;
             }
         }
         else if (id == 0xec && void_element_count > 0)
         {
-            pVoid = pVoidElements++;
+            pVoidTmp = pVoidElements;
+            pVoidElements = pVoidElements + 1;
+            pVoid = pVoidTmp;
             pVoid->m_start = start;
             pVoid->m_size = pos + size - start;
         }

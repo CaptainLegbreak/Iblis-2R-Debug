@@ -9,5 +9,16 @@
   "distance": 1040,
   "last_problem": "sub_0000000141A22410: ours is 1284 bytes, the original is 1324",
   "best": true
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-26 12:47:25Z",
+  "released": "2026-12-26 13:01:57Z",
+  "reason": "Released after 5 compiles in Batch 41. Initial named-temp two-statement edit: frame still 0xd8 vs original 0xe8 (16 bytes smaller), ours 1290/1324 bytes, first diff +0x8. Adding a second local copy for each old pointer produced frame 0xe8 and target bytes matching exactly (1324/1324, 256 instructions, Entry ctor 62 B equal), but compiler-generated array helper ??_H@YAXPEAX_K1P6APEAX0@Z@Z was 92 vs original 102 bytes (missing spill of ctor function pointer before call). Last compile replaced Entry array-new with trivial allocation plus explicit marked VectorConstructorIterator call: frame 0xf8 vs original 0xe8 (16 bytes larger), ours 1343/1324 bytes, first diff +0x8: original e8 00 00 00 48 8b 84 24 f0 00 00 00, ours f8 00 00 00 48 8b 84 24 00 01 00 00. No submit; 0x1437EB870 already matched by another lane and was not touched.",
+  "compiles": 9,
+  "distance": 1010,
+  "last_problem": "sub_0000000141A22410: ours is 1343 bytes, the original is 1324",
+  "best": true
  }
 ]
