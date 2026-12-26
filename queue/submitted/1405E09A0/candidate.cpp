@@ -17,6 +17,8 @@ struct Object_1404AAC00;
 struct Object_1404AAC70;
 struct Object_1404AAC70_1;
 struct Object_14055F7C0;
+struct Object_1405E0170;
+struct Object_1405E0170_2;
 struct Object_1406A5210;
 struct Object_1408F7190_1;
 struct Object_1409F4B40;
@@ -65,6 +67,7 @@ struct Object_1405E09A0_37;
 struct Object_1405E09A0_38;
 struct Object_1405E09A0_39;
 struct Object_1405E09A0_40;
+struct At_11 { char _[11]; char b; };
 struct Object_140384160
 {
     Object_140384160(void*);   // 0x0000000140384160
@@ -364,7 +367,7 @@ void* sub_000000014055F7C0(Object_14055F7C0*);   // 0x000000014055F7C0
 int sub_000000014057B090(unsigned short*, int);   // 0x000000014057B090
 void sub_00000001405E0010(void*, unsigned char*, void*);   // 0x00000001405E0010
 int sub_00000001405E0080(char*, char*);   // 0x00000001405E0080
-int sub_00000001405E0170(void*, void*, void*);   // 0x00000001405E0170
+int sub_00000001405E0170(Object_1405E0170*, Object_1405E0170_2*, void*);   // 0x00000001405E0170
 void sub_00000001405E0460();   // 0x00000001405E0460
 void sub_00000001405E08E0(void*);   // 0x00000001405E08E0
 bool sub_00000001405E0950(void*);   // 0x00000001405E0950
@@ -431,7 +434,7 @@ void sub_0000000143E937C0();   // 0x0000000143E937C0
 void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
     Object_1405E09A0 tLocal1;
-    memset((char*)&tLocal1 + 11, 0, 256);
+    memset(&((At_11*)&tLocal1)->b, 0, 256);
     tLocal1.n02 = 0;
     char aLocal2[272];
     sub_00000001405E44D0((Registry_1409A3300*)aLocal2, &((char*)pArg2)[nArg4]);
@@ -997,7 +1000,7 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
     }
     if (!sub_0000000143776D40((char*)aLocal2, (char*)"/macro", 6))
     {
-        unsigned long long nLocal36 = (unsigned long long)(&aLocal2[6]);
+        unsigned long long nLocal36 = (unsigned long long)(aLocal2 + 6);
         for (; sub_00000001405E4840(((Object_1405E09A0_5*)nLocal36)->n00); ++nLocal36)
         {
         }
@@ -1020,7 +1023,7 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
     if (!nLocal39 || sub_00000001405E0950(pArg1))
     {
         void* pLocal40 = aLocal2;
-        if (sub_00000001405E0170(&pLocal40, &tLocal1.n01, &tLocal1.n10B) && !tLocal1.n01)
+        if (sub_00000001405E0170((Object_1405E0170*)(&pLocal40), (Object_1405E0170_2*)(&tLocal1.n01), &tLocal1.n10B) && !tLocal1.n01)
         {
             if (pLocal40 != aLocal2)
             {
@@ -1029,8 +1032,8 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
             tLocal1.n00 = (unsigned char)sub_0000000140381860(Made_1403837F0(21));
         }
     }
-    unsigned char nLocal42;
     Object_1405E09A0_7 tLocal41;
+    unsigned char nLocal42;
     String_143E5C680(&tLocal41, aLocal2, (unsigned long long)Allocator_143E5C680(&nLocal42));
     void* pLocal43 = sub_00000001408F6DE0();
     if (sub_00000001408F7190((Object_1408F7190_1*)pLocal43, &tLocal41, 0))
@@ -1073,8 +1076,8 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
         Object_1405E09A0_12 tLocal61;
         void* pLocal60 = &tLocal61;
         void* pLocal62 = sub_00000001404AAC70((Object_1404AAC70*)pLocal60, (Object_1404AAC70_1*)g_0000000149E81030);
-        unsigned char nLocal64;
         Object_1405E09A0_13 tLocal63;
+        unsigned char nLocal64;
         String_143E5C680(&tLocal63, aLocal46, (unsigned long long)Allocator_143E5C680(&nLocal64));
         sub_00000001415BA7C0((Object_14055F7C0*)pLocal47, &tLocal63, 3, 0, (int*)pLocal62, pLocal59, pLocal56, pLocal53, pLocal50, 0);
         FreeBuffer(*(Buffer*)(&tLocal63));
@@ -1088,7 +1091,7 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
         char aLocal66[24];
         sub_00000001405E0010(aLocal2, (unsigned char*)aLocal66, (void*)17);
         char aLocal67[528];
-        if (SStrCmpI(aLocal66, &((Object_1405E09A0_4*)GetGlobalInitParams())->n65E))
+        if (SStrCmpI((char*)&aLocal66 + 1, &((Object_1405E09A0_4*)GetGlobalInitParams())->n65E))
         {
             sub_00000001405E4500(aLocal67, (void*)"<BattleNet>: ");
             char aLocal68[36];
@@ -1209,8 +1212,8 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
         Object_1405E09A0_30 tLocal131;
         void* pLocal130 = &tLocal131;
         void* pLocal132 = sub_00000001404AAC70((Object_1404AAC70*)pLocal130, (Object_1404AAC70_1*)g_0000000149E81030);
-        unsigned char nLocal134;
         Object_1405E09A0_31 tLocal133;
+        unsigned char nLocal134;
         String_143E5C680(&tLocal133, aLocal115, (unsigned long long)Allocator_143E5C680(&nLocal134));
         sub_00000001415BA7C0((Object_14055F7C0*)pLocal117, &tLocal133, 3, 0, (int*)pLocal132, pLocal129, pLocal126, pLocal123, pLocal120, 0);
         FreeBuffer(*(Buffer*)(&tLocal133));
@@ -1249,8 +1252,8 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
         Object_1405E09A0_36 tLocal152;
         void* pLocal151 = &tLocal152;
         void* pLocal153 = sub_00000001404AAC70((Object_1404AAC70*)pLocal151, (Object_1404AAC70_1*)g_0000000149E81030);
-        unsigned char nLocal155;
         Object_1405E09A0_37 tLocal154;
+        unsigned char nLocal155;
         String_143E5C680(&tLocal154, aLocal136, (unsigned long long)Allocator_143E5C680(&nLocal155));
         sub_00000001415BA7C0((Object_14055F7C0*)pLocal138, &tLocal154, 3, 0, (int*)pLocal153, pLocal150, pLocal147, pLocal144, pLocal141, 0);
         FreeBuffer(*(Buffer*)(&tLocal154));
@@ -1267,7 +1270,7 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
     unsigned long long nLocal156 = strlen((const char*)pArg1);
     if (nLocal156 > 0)
     {
-        memcpy((char*)&tLocal1 + 11, aLocal2, 255);
+        memcpy(&((At_11*)&tLocal1)->b, aLocal2, 255);
         tLocal1.a0B[255] = 0;
         if (tLocal1.n01 == 1)
         {

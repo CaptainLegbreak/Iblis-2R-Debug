@@ -31,28 +31,46 @@ struct Object_142D069F0_10;
 struct Object_142D069F0_11;
 struct Object_142D069F0_12;
 struct Object_142D069F0_13;
-struct Object_142D069F0_13;
+struct Object_142D069F0_14;
 struct Object_142D069F0_15;
 struct Object_142D069F0_16;
 struct Object_142D069F0_17;
+#pragma pack(push, 1)
 struct Object_142D069F0
+{
+    int _unk0x00, _unk0x04;
+    unsigned char n08;                  // 0x08
+    unsigned char _unk0x09;
+    unsigned short _unk0x0A;
+    int _unk0x0C;
+    void* p10;                          // 0x10
+    unsigned char n18;                  // 0x18
+    unsigned char _unk0x19;
+    unsigned short _unk0x1A;
+    int _unk0x1C;
+    unsigned char n20;                  // 0x20
+    unsigned char _unk0x21;
+    unsigned short _unk0x22;
+};
+#pragma pack(pop)
+struct Object_142D069F0_1
 {
     unsigned char n00;                  // 0x00
     char _unk0x01[0xBF];
     unsigned char nC0;                  // 0xC0
 };
-struct Object_142D069F0_3
+struct Object_142D069F0_4
 {
     long long _unk0x00[8];
 };
-struct Object_142D069F0_1
+struct Object_142D069F0_2
 {
     char _unk0x00[0x8];
     unsigned char n08;                  // 0x08
     char _unk0x09[0xF7];
     unsigned char n100;                 // 0x100
     char _unk0x101[0x6CF];
-    Object_142D069F0_3 a7D0[10];
+    Object_142D069F0_4 a7D0[10];
     unsigned char nA50;                 // 0xA50
     char _unk0xA51[0x7];
     unsigned char nA58;                 // 0xA58
@@ -74,12 +92,12 @@ struct Object_142D069F0_1
     char _unk0x4631[0xF];
     __m128 a4640[1];
 };
-struct Object_142D069F0_2
+struct Object_142D069F0_3
 {
     char _unk0x00[0x740];
     unsigned char n740;                 // 0x740
 };
-struct Object_142D069F0_4
+struct Object_142D069F0_5
 {
     unsigned char n00;                  // 0x00
     char _unk0x01[0x437];
@@ -161,7 +179,7 @@ struct Object_142D069F0_4
     char _unk0x191D[0x7];
     unsigned char n1924;                // 0x1924
 };
-struct Object_142D069F0_5
+struct Object_142D069F0_6
 {
     unsigned char n00;                  // 0x00
     char _unk0x01[0x3];
@@ -184,11 +202,11 @@ struct Object_142D069F0_5
     char _unk0x29[0x7];
     unsigned char n30;                  // 0x30
 };
-struct Object_142D069F0_6
+struct Object_142D069F0_7
 {
     void* _unk0x00[2];
 };
-struct Object_142D069F0_7
+struct Object_142D069F0_8
 {
     unsigned char n00;                  // 0x00
     char _unk0x01[0xB7];
@@ -204,10 +222,6 @@ struct Object_142D069F0_7
     char _unk0xC9[0x3];
     unsigned char nCC;                  // 0xCC
 };
-struct Object_142D069F0_8
-{
-    long long _unk0x00[2];
-};
 struct Object_142D069F0_9
 {
     long long _unk0x00[2];
@@ -218,26 +232,29 @@ struct Object_142D069F0_10
 };
 struct Object_142D069F0_11
 {
+    long long _unk0x00[2];
+};
+struct Object_142D069F0_12
+{
     char _unk0x00[0x30];
     unsigned char n30;                  // 0x30
 };
-struct Object_142D069F0_12
+struct Object_142D069F0_13
 {
     char _unk0x00[0x10];
     unsigned char n10;                  // 0x10
 };
-struct Object_142D069F0_13
+struct Object_142D069F0_14
 {
-    void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
-    unsigned char _unk0x09;
-    unsigned short _unk0x0A;
-    int _unk0x0C;
+    void* _unk0x00[2];
 };
 struct Object_142D069F0_15
 {
+    Object_142D069F0_15() = default; Object_142D069F0_15(int);
     float f00;                          // 0x00
     float f04;                          // 0x04
+    float f08;                          // 0x08
+    float f0C;                          // 0x0C
 };
 struct Object_142D069F0_16
 {
@@ -367,93 +384,92 @@ void sub_0000000142D069F0()
     unsigned char nLocal1 = 0;
     sub_0000000142997410((void*)"BiomeSystem::DebugInterface");
     nLocal1 = (unsigned char)(nLocal1 | sub_000000014294F280((void*)"Show Tiling", (Object_14294F280_5*)(&g_000000014AFCBF90)));
-    void* pLocal2;
-    Lock_143E5C680(&pLocal2, g_000000014AFCBFE0);
-    void* pLocal3;
-    Lock_143E5C680(&pLocal3, g_000000014AFCBFE8);
-    void* pLocal4 = g_000000014AFCBF98;
+    Object_142D069F0 tLocal2;
+    Lock_143E5C680(&tLocal2.n08, g_000000014AFCBFE0);
+    Lock_143E5C680(&tLocal2, g_000000014AFCBFE8);
+    void* pLocal3 = g_000000014AFCBF98;
+    void* pLocal4;
+    sub_0000000142D45B90(pLocal3, &pLocal4);
     void* pLocal5;
-    sub_0000000142D45B90(pLocal4, &pLocal5);
-    void* pLocal6;
-    sub_0000000142D46500(pLocal4, &pLocal6);
-    for (; sub_0000000142D3BDA0(&pLocal5, &pLocal6); sub_0000000142D3C750(&pLocal5))
+    sub_0000000142D46500(pLocal3, &pLocal5);
+    for (; sub_0000000142D3BDA0(&pLocal4, &pLocal5); sub_0000000142D3C750(&pLocal4))
     {
-        Object_142D069F0* pLocal7 = (Object_142D069F0*)sub_0000000142D3C5E0(&pLocal5);
-        void* pLocal8;
-        Object_142C86DF0(&pLocal8, &pLocal7->nC0);
-        Object_142D069F0_2* pLocal9 = (Object_142D069F0_2*)sub_0000000142D3C010((Object_142D3C010*)g_000000014AFCBFC0, &pLocal7->n00);
-        void* pLocal10 = c_str(&((Object_142D069F0_1*)sub_00000001403888E0(&pLocal8))->n08);
-        sub_0000000142997410(pLocal10);
-        if (sub_00000001429596E0(pLocal10, 32))
+        Object_142D069F0_1* pLocal6 = (Object_142D069F0_1*)sub_0000000142D3C5E0(&pLocal4);
+        void* pLocal7;
+        Object_142C86DF0(&pLocal7, &pLocal6->nC0);
+        Object_142D069F0_3* pLocal8 = (Object_142D069F0_3*)sub_0000000142D3C010((Object_142D3C010*)g_000000014AFCBFC0, &pLocal6->n00);
+        void* pLocal9 = c_str(&((Object_142D069F0_2*)sub_00000001403888E0(&pLocal7))->n08);
+        sub_0000000142997410(pLocal9);
+        if (sub_00000001429596E0(pLocal9, 32))
         {
             if (sub_00000001429596E0((void*)"Layers", 32))
             {
-                int nLocal11 = 0;
-                for (; nLocal11 < ((Object_142D069F0_1*)sub_00000001403888E0(&pLocal8))->nA60; ++nLocal11)
+                int nLocal10 = 0;
+                for (; nLocal10 < ((Object_142D069F0_2*)sub_00000001403888E0(&pLocal7))->nA60; ++nLocal10)
                 {
-                    if (sub_0000000142D4A320(&pLocal9->n740) <= (void*)(long long)nLocal11)
+                    if (sub_0000000142D4A320(&pLocal8->n740) <= (void*)(long long)nLocal10)
                     {
                         break;
                     }
-                    void* pLocal12 = &pLocal9->n740;
-                    Object_142D069F0_4* pLocal13 = (Object_142D069F0_4*)&((Vector_142D3C2C0*)pLocal12)->operator[]((long long)nLocal11);
-                    Object_142D069F0_5* pLocal14 = (Object_142D069F0_5*)(&((Object_142D069F0_1*)sub_00000001403888E0(&pLocal8))->a7D0[nLocal11]);
-                    sub_0000000142997410(c_str(&pLocal13->n00));
-                    if (pLocal14->n20)
+                    void* pLocal11 = &pLocal8->n740;
+                    Object_142D069F0_5* pLocal12 = (Object_142D069F0_5*)&((Vector_142D3C2C0*)pLocal11)->operator[]((long long)nLocal10);
+                    Object_142D069F0_6* pLocal13 = (Object_142D069F0_6*)(&((Object_142D069F0_2*)sub_00000001403888E0(&pLocal7))->a7D0[nLocal10]);
+                    sub_0000000142997410(c_str(&pLocal12->n00));
+                    if (pLocal13->n20)
                     {
-                        Object_142D069F0_6 tLocal15;
-                        sub_0000000142995D60(0, sub_00000001403D46C0((Object_1403D46C0*)(&tLocal15), 1.0f, 0.0f, 0.0f, 1.0f));
+                        Object_142D069F0_7 tLocal14;
+                        sub_0000000142995D60(0, sub_00000001403D46C0((Object_1403D46C0*)(&tLocal14), 1.0f, 0.0f, 0.0f, 1.0f));
                     }
-                    unsigned char nLocal16 = sub_0000000142959540(c_str(&pLocal13->n00));
-                    if (pLocal14->n20)
+                    unsigned char nLocal15 = sub_0000000142959540(c_str(&pLocal12->n00));
+                    if (pLocal13->n20)
                     {
                         sub_0000000142995E00(1);
                     }
                     if (sub_0000000142999650(0))
                     {
                         BeginTooltip();
-                        Text((void*)"Right click to %s.", pLocal14->n20 ? (void*)"enable" : (void*)"disable");
+                        Text((void*)"Right click to %s.", pLocal13->n20 ? (void*)"enable" : (void*)"disable");
                         sub_00000001429976F0();
                     }
                     if (sub_00000001429998C0(1))
                     {
-                        pLocal14->n20 = !pLocal14->n20;
+                        pLocal13->n20 = !pLocal13->n20;
                         nLocal1 = 1;
                     }
-                    if (nLocal16)
+                    if (nLocal15)
                     {
-                        nLocal1 = (unsigned char)(nLocal1 | sub_0000000142952520((void*)"Blend Height Threshold", &pLocal14->n00, 0.00999999978f, 1.0f, (void*)"%.3f", 1.0f));
-                        nLocal1 = (unsigned char)(nLocal1 | sub_0000000142952520((void*)"Noise Tiling Rate", &pLocal14->n04, 0.00999999978f, 2.0f, (void*)"%.3f", 1.0f));
-                        nLocal1 = (unsigned char)(nLocal1 | sub_0000000142952520((void*)"Noise Tiling Offset", &pLocal14->n08, -1.0f, 1.0f, (void*)"%.3f", 1.0f));
-                        nLocal1 = (unsigned char)(nLocal1 | sub_0000000142952520((void*)"Blend Height Bias", &pLocal14->n0C, -1.0f, 1.0f, (void*)"%.3f", 1.0f));
-                        nLocal1 = (unsigned char)(nLocal1 | sub_0000000142952520((void*)"Parallax Scale", &pLocal14->n10, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
-                        nLocal1 = (unsigned char)(nLocal1 | sub_00000001439BB260((void*)"Invert Noise", (int*)(&pLocal14->n14)));
-                        nLocal1 = (unsigned char)(nLocal1 | sub_0000000142952520((void*)"Normal Intensity", &pLocal14->n18, 0.0f, 10.0f, (void*)"%.3f", 1.0f));
-                        nLocal1 = (unsigned char)(nLocal1 | sub_00000001439BB260((void*)"Override Albedo", (int*)(&pLocal14->n24)));
+                        nLocal1 = (unsigned char)(nLocal1 | sub_0000000142952520((void*)"Blend Height Threshold", &pLocal13->n00, 0.00999999978f, 1.0f, (void*)"%.3f", 1.0f));
+                        nLocal1 = (unsigned char)(nLocal1 | sub_0000000142952520((void*)"Noise Tiling Rate", &pLocal13->n04, 0.00999999978f, 2.0f, (void*)"%.3f", 1.0f));
+                        nLocal1 = (unsigned char)(nLocal1 | sub_0000000142952520((void*)"Noise Tiling Offset", &pLocal13->n08, -1.0f, 1.0f, (void*)"%.3f", 1.0f));
+                        nLocal1 = (unsigned char)(nLocal1 | sub_0000000142952520((void*)"Blend Height Bias", &pLocal13->n0C, -1.0f, 1.0f, (void*)"%.3f", 1.0f));
+                        nLocal1 = (unsigned char)(nLocal1 | sub_0000000142952520((void*)"Parallax Scale", &pLocal13->n10, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
+                        nLocal1 = (unsigned char)(nLocal1 | sub_00000001439BB260((void*)"Invert Noise", (int*)(&pLocal13->n14)));
+                        nLocal1 = (unsigned char)(nLocal1 | sub_0000000142952520((void*)"Normal Intensity", &pLocal13->n18, 0.0f, 10.0f, (void*)"%.3f", 1.0f));
+                        nLocal1 = (unsigned char)(nLocal1 | sub_00000001439BB260((void*)"Override Albedo", (int*)(&pLocal13->n24)));
                         sub_0000000142996790(0.0f, -1.0f);
                         sub_0000000142995E90(12, 1.0f);
-                        nLocal1 = (unsigned char)(nLocal1 | sub_00000001439BB4E0((void*)"##OverrideAlbedo", (Object_1439BB4E0*)(&pLocal14->n30), 0x10000A0));
+                        nLocal1 = (unsigned char)(nLocal1 | sub_00000001439BB4E0((void*)"##OverrideAlbedo", (Object_1439BB4E0*)(&pLocal13->n30), 0x10000A0));
                         sub_0000000142996030(1);
-                        nLocal1 = (unsigned char)(nLocal1 | sub_00000001439BB260((void*)"Show Noise Tiling", (int*)(&pLocal14->n28)));
-                        nLocal1 = (unsigned char)(nLocal1 | sub_0000000142952520((void*)"Fog Density", &pLocal13->n1924, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
+                        nLocal1 = (unsigned char)(nLocal1 | sub_00000001439BB260((void*)"Show Noise Tiling", (int*)(&pLocal13->n28)));
+                        nLocal1 = (unsigned char)(nLocal1 | sub_0000000142952520((void*)"Fog Density", &pLocal12->n1924, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
                         if (sub_0000000142959540((void*)"Clutter"))
                         {
-                            unsigned char nLocal17 = 0;
+                            unsigned char nLocal16 = 0;
                             if (sub_00000001429596E0((void*)"Models", 32))
                             {
-                                nLocal17 = (unsigned char)(nLocal17 | sub_0000000142952520((void*)"Total Density Max", &pLocal13->n458, 0.0f, 1.0f, (void*)"%.3f", 1.0f));
-                                int nLocal18 = 0;
-                                for (; nLocal18 < sub_0000000140382210(sub_0000000142D4A300(&pLocal13->n460)); ++nLocal18)
+                                nLocal16 = (unsigned char)(nLocal16 | sub_0000000142952520((void*)"Total Density Max", &pLocal12->n458, 0.0f, 1.0f, (void*)"%.3f", 1.0f));
+                                int nLocal17 = 0;
+                                for (; nLocal17 < sub_0000000140382210(sub_0000000142D4A300(&pLocal12->n460)); ++nLocal17)
                                 {
-                                    void* pLocal19 = &pLocal13->n460;
-                                    Object_142D069F0_7* pLocal20 = (Object_142D069F0_7*)sub_0000000142D3C1E0(pLocal19, (void*)(long long)nLocal18);
-                                    sub_0000000142997410(c_str(&pLocal20->n00));
-                                    if (sub_00000001429596E0(c_str(&pLocal20->n00), 32))
+                                    void* pLocal18 = &pLocal12->n460;
+                                    Object_142D069F0_8* pLocal19 = (Object_142D069F0_8*)sub_0000000142D3C1E0(pLocal18, (void*)(long long)nLocal17);
+                                    sub_0000000142997410(c_str(&pLocal19->n00));
+                                    if (sub_00000001429596E0(c_str(&pLocal19->n00), 32))
                                     {
-                                        nLocal17 = (unsigned char)(nLocal17 | sub_0000000142952520((void*)"Density", &pLocal20->nB8, 0.0f, 1.0f, (void*)"%.3f", 1.0f));
-                                        nLocal17 = (unsigned char)(nLocal17 | ImGui::DragFloatRange2("Scale", (float*)(&pLocal20->nBC), (float*)(&pLocal20->nC0), 0.00999999978f, 0.100000001f, 2.0f, "%.3f", 0, 1.0f));
-                                        nLocal17 = (unsigned char)(nLocal17 | ImGui::DragFloatRange2("Sink", (float*)(&pLocal20->nC4), (float*)(&pLocal20->nC8), 0.100000001f, -2.0f, 2.0f, "%.3f", 0, 1.0f));
-                                        nLocal17 = (unsigned char)(nLocal17 | sub_0000000142952520((void*)"Rotation Max", &pLocal20->nCC, 0.0f, 180.0f, (void*)"%.3f", 1.0f));
+                                        nLocal16 = (unsigned char)(nLocal16 | sub_0000000142952520((void*)"Density", &pLocal19->nB8, 0.0f, 1.0f, (void*)"%.3f", 1.0f));
+                                        nLocal16 = (unsigned char)(nLocal16 | ImGui::DragFloatRange2("Scale", (float*)(&pLocal19->nBC), (float*)(&pLocal19->nC0), 0.00999999978f, 0.100000001f, 2.0f, "%.3f", 0, 1.0f));
+                                        nLocal16 = (unsigned char)(nLocal16 | ImGui::DragFloatRange2("Sink", (float*)(&pLocal19->nC4), (float*)(&pLocal19->nC8), 0.100000001f, -2.0f, 2.0f, "%.3f", 0, 1.0f));
+                                        nLocal16 = (unsigned char)(nLocal16 | sub_0000000142952520((void*)"Rotation Max", &pLocal19->nCC, 0.0f, 180.0f, (void*)"%.3f", 1.0f));
                                         sub_0000000142959A60();
                                     }
                                     sub_00000001429975D0();
@@ -462,44 +478,44 @@ void sub_0000000142D069F0()
                             }
                             if (sub_00000001429596E0((void*)"Grass", 32))
                             {
-                                nLocal17 = (unsigned char)(nLocal17 | sub_0000000142952520((void*)"Density", &pLocal13->n1858, 0.0f, 1.0f, (void*)"%.3f", 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | sub_00000001429525F0((void*)"Density Variation", &pLocal13->n185C, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | ImGui::DragFloatRange2("Height", (float*)(&pLocal13->n1868), (float*)(&pLocal13->n186C), 0.00999999978f, 0.100000001f, 3.0f, "%.3f", 0, 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | sub_00000001429525F0((void*)"Height Variation", &pLocal13->n1870, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | ImGui::DragFloatRange2("Width", (float*)(&pLocal13->n187C), (float*)(&pLocal13->n1880), 0.00999999978f, 0.100000001f, 80.0f, "%.3f", 0, 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | sub_0000000142952520((void*)"Shoots Density", &pLocal13->n1884, 0.0f, 0.600000024f, (void*)"%.3f", 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | ImGui::DragFloatRange2("Shoots Scale", (float*)(&pLocal13->n1888), (float*)(&pLocal13->n188C), 0.00999999978f, 0.100000001f, 2.0f, "%.3f", 0, 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | sub_0000000142954600((void*)"Color", &pLocal13->n1890, 0x1000000));
-                                nLocal17 = (unsigned char)(nLocal17 | sub_00000001429525F0((void*)"Color Offset Max", &pLocal13->n189C, 0.0f, 1.0f, (void*)"%.3f", 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | sub_00000001429525F0((void*)"Color Variation", &pLocal13->n18A8, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | ImGui::DragFloatRange2("Terrain Height Blend", (float*)(&pLocal13->n18B4), (float*)(&pLocal13->n18B8), 0.00999999978f, -1.0f, 1.0f, "%.3f", 0, 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | ImGui::DragFloatRange2("Roughness", (float*)(&pLocal13->n18BC), (float*)(&pLocal13->n18C0), 0.00999999978f, 0.0f, 1.0f, "%.3f", 0, 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | ImGui::DragFloatRange2("Occlusion", (float*)(&pLocal13->n18C4), (float*)(&pLocal13->n18C8), 0.00999999978f, 0.0f, 1.0f, "%.3f", 0, 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | sub_0000000142952580((void*)"Bend", &pLocal13->n18CC, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | sub_00000001429525F0((void*)"Bend Variation", &pLocal13->n18D4, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | sub_0000000142952520((void*)"Bend Height Power", &pLocal13->n18E0, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | sub_0000000142952520((void*)"Bend Height Min", &pLocal13->n18E4, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | sub_0000000142952520((void*)"Stiffness", &pLocal13->n18E8, 0.0f, 1.0f, (void*)"%.3f", 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | sub_00000001429525F0((void*)"Twist Variation", &pLocal13->n18EC, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | sub_0000000142952520((void*)"Wrap Lighting", &pLocal13->n18F8, 0.0f, 1.0f, (void*)"%.3f", 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | sub_0000000142952520((void*)"Thickness", &pLocal13->n18FC, 0.0f, 1.0f, (void*)"%.3f", 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | ImGui::DragFloatRange2("Self Shadow Height Range", (float*)(&pLocal13->n1900), (float*)(&pLocal13->n1904), 0.00999999978f, -1.0f, 1.0f, "%.3f", 0, 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | sub_0000000142952520((void*)"Tilt", &pLocal13->n1908, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | sub_0000000142952520((void*)"Normal Jitter", &pLocal13->n190C, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | ImGui::DragFloatRange2("Procedural Normal Map Width Range", (float*)(&pLocal13->n1910), (float*)(&pLocal13->n1914), 0.00999999978f, -1.0f, 1.0f, "%.3f", 0, 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | sub_00000001429513A0((void*)"Wind Detail", &pLocal13->n1918, 0.00999999978f, 0.0f, 3.0f, (void*)"%.3f", 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | sub_00000001429513A0((void*)"Wind Noise", &pLocal13->n191C, 0.00999999978f, 0.0f, 10.0f, (void*)"%.3f", 1.0f));
-                                nLocal17 = (unsigned char)(nLocal17 | sub_00000001429513A0((void*)"Grass Alpha Threshold", &pLocal13->n438, 0.00999999978f, 0.0f, 1.0f, (void*)"%.3f", 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | sub_0000000142952520((void*)"Density", &pLocal12->n1858, 0.0f, 1.0f, (void*)"%.3f", 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | sub_00000001429525F0((void*)"Density Variation", &pLocal12->n185C, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | ImGui::DragFloatRange2("Height", (float*)(&pLocal12->n1868), (float*)(&pLocal12->n186C), 0.00999999978f, 0.100000001f, 3.0f, "%.3f", 0, 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | sub_00000001429525F0((void*)"Height Variation", &pLocal12->n1870, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | ImGui::DragFloatRange2("Width", (float*)(&pLocal12->n187C), (float*)(&pLocal12->n1880), 0.00999999978f, 0.100000001f, 80.0f, "%.3f", 0, 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | sub_0000000142952520((void*)"Shoots Density", &pLocal12->n1884, 0.0f, 0.600000024f, (void*)"%.3f", 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | ImGui::DragFloatRange2("Shoots Scale", (float*)(&pLocal12->n1888), (float*)(&pLocal12->n188C), 0.00999999978f, 0.100000001f, 2.0f, "%.3f", 0, 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | sub_0000000142954600((void*)"Color", &pLocal12->n1890, 0x1000000));
+                                nLocal16 = (unsigned char)(nLocal16 | sub_00000001429525F0((void*)"Color Offset Max", &pLocal12->n189C, 0.0f, 1.0f, (void*)"%.3f", 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | sub_00000001429525F0((void*)"Color Variation", &pLocal12->n18A8, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | ImGui::DragFloatRange2("Terrain Height Blend", (float*)(&pLocal12->n18B4), (float*)(&pLocal12->n18B8), 0.00999999978f, -1.0f, 1.0f, "%.3f", 0, 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | ImGui::DragFloatRange2("Roughness", (float*)(&pLocal12->n18BC), (float*)(&pLocal12->n18C0), 0.00999999978f, 0.0f, 1.0f, "%.3f", 0, 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | ImGui::DragFloatRange2("Occlusion", (float*)(&pLocal12->n18C4), (float*)(&pLocal12->n18C8), 0.00999999978f, 0.0f, 1.0f, "%.3f", 0, 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | sub_0000000142952580((void*)"Bend", &pLocal12->n18CC, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | sub_00000001429525F0((void*)"Bend Variation", &pLocal12->n18D4, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | sub_0000000142952520((void*)"Bend Height Power", &pLocal12->n18E0, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | sub_0000000142952520((void*)"Bend Height Min", &pLocal12->n18E4, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | sub_0000000142952520((void*)"Stiffness", &pLocal12->n18E8, 0.0f, 1.0f, (void*)"%.3f", 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | sub_00000001429525F0((void*)"Twist Variation", &pLocal12->n18EC, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | sub_0000000142952520((void*)"Wrap Lighting", &pLocal12->n18F8, 0.0f, 1.0f, (void*)"%.3f", 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | sub_0000000142952520((void*)"Thickness", &pLocal12->n18FC, 0.0f, 1.0f, (void*)"%.3f", 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | ImGui::DragFloatRange2("Self Shadow Height Range", (float*)(&pLocal12->n1900), (float*)(&pLocal12->n1904), 0.00999999978f, -1.0f, 1.0f, "%.3f", 0, 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | sub_0000000142952520((void*)"Tilt", &pLocal12->n1908, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | sub_0000000142952520((void*)"Normal Jitter", &pLocal12->n190C, 0.0f, 2.0f, (void*)"%.3f", 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | ImGui::DragFloatRange2("Procedural Normal Map Width Range", (float*)(&pLocal12->n1910), (float*)(&pLocal12->n1914), 0.00999999978f, -1.0f, 1.0f, "%.3f", 0, 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | sub_00000001429513A0((void*)"Wind Detail", &pLocal12->n1918, 0.00999999978f, 0.0f, 3.0f, (void*)"%.3f", 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | sub_00000001429513A0((void*)"Wind Noise", &pLocal12->n191C, 0.00999999978f, 0.0f, 10.0f, (void*)"%.3f", 1.0f));
+                                nLocal16 = (unsigned char)(nLocal16 | sub_00000001429513A0((void*)"Grass Alpha Threshold", &pLocal12->n438, 0.00999999978f, 0.0f, 1.0f, (void*)"%.3f", 1.0f));
                                 sub_0000000142959A60();
                             }
-                            if (nLocal17)
+                            if (nLocal16)
                             {
-                                void* pLocal21 = &((Object_142D069F0_1*)sub_00000001403888E0(&pLocal8))->n4178;
-                                void* pLocal22 = &((Object_142D069F0_1*)sub_00000001403888E0(&pLocal8))->nA70;
-                                void* pLocal23 = &((Object_142D069F0_1*)sub_00000001403888E0(&pLocal8))->n3810;
-                                InitializeGrassAndClutterConstants((Object_142D0CD80_2*)pLocal9, pLocal23, (Object_142D0CD80_13*)pLocal22, pLocal21);
+                                void* pLocal20 = &((Object_142D069F0_2*)sub_00000001403888E0(&pLocal7))->n4178;
+                                void* pLocal21 = &((Object_142D069F0_2*)sub_00000001403888E0(&pLocal7))->nA70;
+                                void* pLocal22 = &((Object_142D069F0_2*)sub_00000001403888E0(&pLocal7))->n3810;
+                                InitializeGrassAndClutterConstants((Object_142D0CD80_2*)pLocal8, pLocal22, (Object_142D0CD80_13*)pLocal21, pLocal20);
                             }
-                            nLocal1 = (unsigned char)(nLocal1 | nLocal17);
+                            nLocal1 = (unsigned char)(nLocal1 | nLocal16);
                             sub_0000000142959A60();
                         }
                         sub_0000000142959A60();
@@ -510,47 +526,46 @@ void sub_0000000142D069F0()
             }
             if (sub_00000001429596E0((void*)"Tile Masks", 0))
             {
-                int nLocal24 = sub_0000000142D4A340(&((Object_142D069F0_1*)sub_00000001403888E0(&pLocal8))->n100) - 1;
-                void* pLocal25 = &((Object_142D069F0_1*)sub_00000001403888E0(&pLocal8))->n4628;
-                nLocal1 |= sub_0000000142951850((void*)"Path (Primary) Layer Index", pLocal25, 0.100000001f, 0, nLocal24, (void*)"%d");
-                int nLocal26 = sub_0000000142D4A340(&((Object_142D069F0_1*)sub_00000001403888E0(&pLocal8))->n100) - 1;
-                void* pLocal27 = &((Object_142D069F0_1*)sub_00000001403888E0(&pLocal8))->n462C;
-                nLocal1 |= sub_0000000142951850((void*)"Path (Secondary) Layer Index", pLocal27, 0.100000001f, 0, nLocal26, (void*)"%d");
-                int nLocal28 = sub_0000000142D4A340(&((Object_142D069F0_1*)sub_00000001403888E0(&pLocal8))->n100) - 1;
-                void* pLocal29 = &((Object_142D069F0_1*)sub_00000001403888E0(&pLocal8))->n4630;
-                nLocal1 |= sub_0000000142951850((void*)"Wall Layer Index", pLocal29, 0.100000001f, 0, nLocal28, (void*)"%d");
+                int nLocal23 = sub_0000000142D4A340(&((Object_142D069F0_2*)sub_00000001403888E0(&pLocal7))->n100) - 1;
+                void* pLocal24 = &((Object_142D069F0_2*)sub_00000001403888E0(&pLocal7))->n4628;
+                nLocal1 |= sub_0000000142951850((void*)"Path (Primary) Layer Index", pLocal24, 0.100000001f, 0, nLocal23, (void*)"%d");
+                int nLocal25 = sub_0000000142D4A340(&((Object_142D069F0_2*)sub_00000001403888E0(&pLocal7))->n100) - 1;
+                void* pLocal26 = &((Object_142D069F0_2*)sub_00000001403888E0(&pLocal7))->n462C;
+                nLocal1 |= sub_0000000142951850((void*)"Path (Secondary) Layer Index", pLocal26, 0.100000001f, 0, nLocal25, (void*)"%d");
+                int nLocal27 = sub_0000000142D4A340(&((Object_142D069F0_2*)sub_00000001403888E0(&pLocal7))->n100) - 1;
+                void* pLocal28 = &((Object_142D069F0_2*)sub_00000001403888E0(&pLocal7))->n4630;
+                nLocal1 |= sub_0000000142951850((void*)"Wall Layer Index", pLocal28, 0.100000001f, 0, nLocal27, (void*)"%d");
                 sub_0000000142959A60();
             }
             if (sub_00000001429596E0((void*)"Model Blend Setting Presets", 0))
             {
-                unsigned char nLocal30 = 1;
-                Object_142D069F0_8 tLocal31;
-                sub_0000000142D148E0((Object_142D148E0*)(&tLocal31), (void*)"Low", &nLocal30);
-                unsigned char nLocal32 = 2;
-                Object_142D069F0_9 tLocal33;
-                sub_0000000142D149A0(&tLocal33, (void*)"Medium", &nLocal32);
-                unsigned char nLocal34 = 3;
-                Object_142D069F0_10 tLocal35;
-                sub_0000000142D14940(&tLocal35, (void*)"High", &nLocal34);
-                Object_142D069F0_11* pLocal36 = (Object_142D069F0_11*)(&tLocal31);
-                Object_142D069F0_12* pLocal37 = (Object_142D069F0_12*)pLocal36;
-                void* pLocal38 = &pLocal36->n30;
-                for (; pLocal37 != pLocal38; pLocal37 = (Object_142D069F0_12*)(&pLocal37->n10))
+                unsigned char nLocal29 = 1;
+                Object_142D069F0_9 tLocal30;
+                sub_0000000142D148E0((Object_142D148E0*)(&tLocal30), (void*)"Low", &nLocal29);
+                unsigned char nLocal31 = 2;
+                Object_142D069F0_10 tLocal32;
+                sub_0000000142D149A0(&tLocal32, (void*)"Medium", &nLocal31);
+                unsigned char nLocal33 = 3;
+                Object_142D069F0_11 tLocal34;
+                sub_0000000142D14940(&tLocal34, (void*)"High", &nLocal33);
+                Object_142D069F0_12* pLocal35 = (Object_142D069F0_12*)(&tLocal30);
+                Object_142D069F0_13* pLocal36 = (Object_142D069F0_13*)pLocal35;
+                void* pLocal37 = &pLocal35->n30;
+                for (; pLocal36 != pLocal37; pLocal36 = (Object_142D069F0_13*)(&pLocal36->n10))
                 {
-                    Object_142D069F0_13 tLocal39;
-                    tLocal39 = *(Object_142D069F0_13*)pLocal37;
-                    if (sub_00000001429596E0(tLocal39.p00, 32))
+                    *(Object_142D069F0_14*)(&tLocal2.p10) = *(Object_142D069F0_14*)pLocal36;
+                    if (sub_00000001429596E0(tLocal2.p10, 32))
                     {
-                        __m128 nLocal40 = ((Object_142D069F0_1*)sub_00000001403888E0(&pLocal8))->a4640[(unsigned int)tLocal39.n08];
-                        Object_142D069F0_15 tLocal41;
-                        tLocal41.f00 = bcGetX(nLocal40);
-                        tLocal41.f04 = bcGetY(nLocal40);
-                        float fLocal42 = bcGetZ(nLocal40) / 12.0f;
-                        float fLocal43 = bcGetW(nLocal40);
-                        ImGui::DragFloatRange2("Height", (float*)(&tLocal41), &tLocal41.f04, 0.00999999978f, 0.0f, 20.0f, "%.3f", 0, 1.0f);
-                        sub_0000000142952520((void*)"Noise (Variation)", &fLocal42, 0.0f, 1.0f, (void*)"%.3f", 1.0f);
-                        sub_0000000142952520((void*)"Noise (Scale)", &fLocal43, 0.0f, 1.0f, (void*)"%.3f", 1.0f);
-                        sub_0000000142D0C870((Object_142D0C870*)(&tLocal41), (Object_142D0C870_1*)(&((Object_142D069F0_1*)sub_00000001403888E0(&pLocal8))->a4640[(unsigned int)tLocal39.n08]));
+                        __m128 nLocal38 = ((Object_142D069F0_2*)sub_00000001403888E0(&pLocal7))->a4640[(unsigned int)tLocal2.n18];
+                        Object_142D069F0_15 tLocal39;
+                        tLocal39.f00 = bcGetX(nLocal38);
+                        tLocal39.f04 = bcGetY(nLocal38);
+                        tLocal39.f08 = bcGetZ(nLocal38) / 12.0f;
+                        tLocal39.f0C = bcGetW(nLocal38);
+                        ImGui::DragFloatRange2("Height", (float*)(&tLocal39), &tLocal39.f04, 0.00999999978f, 0.0f, 20.0f, "%.3f", 0, 1.0f);
+                        sub_0000000142952520((void*)"Noise (Variation)", &tLocal39.f08, 0.0f, 1.0f, (void*)"%.3f", 1.0f);
+                        sub_0000000142952520((void*)"Noise (Scale)", &tLocal39.f0C, 0.0f, 1.0f, (void*)"%.3f", 1.0f);
+                        sub_0000000142D0C870((Object_142D0C870*)(&tLocal39), (Object_142D0C870_1*)(&((Object_142D069F0_2*)sub_00000001403888E0(&pLocal7))->a4640[(unsigned int)tLocal2.n18]));
                         sub_0000000142959A60();
                     }
                 }
@@ -558,15 +573,15 @@ void sub_0000000142D069F0()
             }
             if (sub_00000001429596E0((void*)"Path Smoothing", 0))
             {
-                nLocal1 = (unsigned char)(nLocal1 | sub_00000001429513A0((void*)"Path Smoothing Weight", &((Object_142D069F0_1*)sub_00000001403888E0(&pLocal8))->nA64, 0.00999999978f, 0.0f, 10.0f, (void*)"%.3f", 1.0f));
-                nLocal1 = (unsigned char)(nLocal1 | sub_0000000142951410((void*)"Path Edge Threshold", &((Object_142D069F0_1*)sub_00000001403888E0(&pLocal8))->nA50, 0.00999999978f, 0.0f, 1.0f, (void*)"%.3f", 1.0f));
-                nLocal1 = (unsigned char)(nLocal1 | sub_0000000142952790((void*)"Path Edge Index", &((Object_142D069F0_1*)sub_00000001403888E0(&pLocal8))->nA58, 0, 10, (void*)"%d"));
+                nLocal1 = (unsigned char)(nLocal1 | sub_00000001429513A0((void*)"Path Smoothing Weight", &((Object_142D069F0_2*)sub_00000001403888E0(&pLocal7))->nA64, 0.00999999978f, 0.0f, 10.0f, (void*)"%.3f", 1.0f));
+                nLocal1 = (unsigned char)(nLocal1 | sub_0000000142951410((void*)"Path Edge Threshold", &((Object_142D069F0_2*)sub_00000001403888E0(&pLocal7))->nA50, 0.00999999978f, 0.0f, 1.0f, (void*)"%.3f", 1.0f));
+                nLocal1 = (unsigned char)(nLocal1 | sub_0000000142952790((void*)"Path Edge Index", &((Object_142D069F0_2*)sub_00000001403888E0(&pLocal7))->nA58, 0, 10, (void*)"%d"));
                 sub_0000000142959A60();
             }
             sub_0000000142959A60();
         }
         sub_00000001429975D0();
-        sub_0000000140386E50(&pLocal8);
+        sub_0000000140386E50(&pLocal7);
     }
     if (sub_0000000142959540((void*)"Grass Bending"))
     {
@@ -620,18 +635,17 @@ void sub_0000000142D069F0()
         nLocal1 = (unsigned char)(nLocal1 | sub_00000001439BB760((void*)"Tile Translation Params", (Object_1439BB760*)g_000000014AFCC030, -1.0f, 1.0f, (void*)"%.3f", 1.0f));
         if (sub_0000000142950570((void*)"Grass Debug Visualization Mode", ((long long*)g_0000000149A60F50)[g_000000014AFCC040], 0))
         {
-            unsigned int nLocal44 = 0;
-            for (; nLocal44 < (unsigned int)sub_0000000142D32BF0(g_0000000149A60F50); ++nLocal44)
+            unsigned int nLocal40 = 0;
+            for (; nLocal40 < (unsigned int)sub_0000000142D32BF0(g_0000000149A60F50); ++nLocal40)
             {
-                unsigned char nLocal45 = g_000000014AFCC040 == nLocal44 ? true : false;
-                void* pLocal47;
-                void* pLocal46 = sub_00000001403D4670((Object_1403D4670*)(&pLocal47), 0.0f, 0.0f);
-                void* pLocal48 = (void*)((long long*)g_0000000149A60F50)[nLocal44];
-                if (ImGui::Selectable((char const*)pLocal48, *(bool*)&nLocal45, 0, *(ImVec2 const*)pLocal46))
+                unsigned char nLocal41 = g_000000014AFCC040 == nLocal40 ? true : false;
+                void* pLocal42 = sub_00000001403D4670((Object_1403D4670*)(&tLocal2.n20), 0.0f, 0.0f);
+                void* pLocal43 = (void*)((long long*)g_0000000149A60F50)[nLocal40];
+                if (ImGui::Selectable((char const*)pLocal43, *(bool*)&nLocal41, 0, *(ImVec2 const*)pLocal42))
                 {
-                    g_000000014AFCC040 = nLocal44;
+                    g_000000014AFCC040 = nLocal40;
                 }
-                if (nLocal45)
+                if (nLocal41)
                 {
                     sub_0000000142999430();
                 }
@@ -655,6 +669,6 @@ void sub_0000000142D069F0()
         sub_0000000142D56C40();
         sub_0000000143141F00();
     }
-    sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal3));
-    sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal2));
+    sub_000000014033A950((sub_000000014033A950_Object*)(&tLocal2));
+    sub_000000014033A950((sub_000000014033A950_Object*)(&tLocal2.n08));
 }
