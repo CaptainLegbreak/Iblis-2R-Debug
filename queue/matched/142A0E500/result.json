@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142A0E500",
+ "target": "sub_0000000142A0E500",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142A0E500"
+ ],
+ "imports": {},
+ "source_sha256": "bd63a6605f468b9d04f5065729671fa6eeaa5f67f62af1479f9f7b184fe9f09c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 03:30:51",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-26 10:04:15Z",
+   "released": "2026-12-26 10:29:43Z",
+   "reason": "best starter 3/1531 bytes; first diff +0x0: orig 48 89 54 24 10 vs ours c2 00 00 (ret 0); 1 compile this batch",
+   "compiles": 1,
+   "distance": 2528,
+   "last_problem": "sub_0000000142A0E500: ours is 3 bytes, the original is 1531",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 11:50:51"
+}

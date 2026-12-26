@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410A7450",
+ "target": "LevelTranslationLayer::ProcessModelVisibility",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001410A7450"
+ ],
+ "imports": {},
+ "source_sha256": "564d835f601dbd40dcc65c1bcf285ee99a116ac9b550d1c04d7d2118853ced4a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 03:48:25",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 11:50:51"
+}
