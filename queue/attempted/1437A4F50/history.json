@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-26 10:04:15Z",
+  "released": "2026-12-26 10:31:02Z",
+  "reason": "best starter 3/2310 bytes; first diff +0x0: orig 44 89 44 24 18 vs ours c2 00 00 (ret 0); 1 compile this batch",
+  "compiles": 1,
+  "distance": 3307,
+  "last_problem": "sub_00000001437A4F50: ours is 3 bytes, the original is 2310",
+  "best": true
+ }
+]
