@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-25 23:33:54Z",
   "reason": "16 KB, no time for it in this session"
+ },
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-26 05:33:58Z",
+  "reason": "translator, late 2026-12-25: x KeyError('ebp')"
  }
 ]

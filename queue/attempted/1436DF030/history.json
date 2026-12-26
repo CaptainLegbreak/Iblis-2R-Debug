@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-26 02:15:52Z",
+  "released": "2026-12-26 05:33:58Z",
+  "reason": "translator, late 2026-12-25: 50 instructions differ, DIFF Curl_SOCKS5_gssapi_negotiate: ours is 7021 bytes, the original is 6752",
+  "compiles": 1,
+  "distance": 1269,
+  "last_problem": "Curl_SOCKS5_gssapi_negotiate: ours is 7021 bytes, the original is 6752",
+  "best": true
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-26 02:15:52Z",
+  "released": "2026-12-26 05:33:58Z",
+  "reason": "translator, late 2026-12-25: 207 instructions differ, DIFF sub_00000001404CE460: ours is 6976 bytes, the original is 7024",
+  "compiles": 1,
+  "distance": 1048,
+  "last_problem": "sub_00000001404CE460: ours is 6976 bytes, the original is 7024",
+  "best": true
+ }
+]

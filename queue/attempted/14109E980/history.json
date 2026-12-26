@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-26 01:37:48Z",
+  "released": "2026-12-26 05:33:58Z",
+  "reason": "translator, late 2026-12-25: 18 instructions differ, DIFF LevelTranslationLayer::RenderTick: ours is 12526 bytes, the original is 12468; C++17, one copy per result; the locals at 0xd90 and 0xf60 stand alone and are joined with their neighbours by the frame solver",
+  "compiles": 1,
+  "distance": 1058,
+  "last_problem": "LevelTranslationLayer::RenderTick: ours is 12526 bytes, the original is 12468",
+  "best": true
+ }
+]

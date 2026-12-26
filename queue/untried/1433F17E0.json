@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-26 05:33:58Z",
+  "reason": "translator, late 2026-12-25: COMPILE_ERROR Z:\\root\\judge\\work\\1433F17E0\\candidate.cpp(409): error C2556: 'int size(void *)': overloaded function differs only by return type from 'void"
+ }
+]

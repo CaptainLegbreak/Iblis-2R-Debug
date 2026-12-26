@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-26 05:33:58Z",
+  "reason": "translator, late 2026-12-25: COMPILE_ERROR Z:\\root\\judge\\work\\1414A1B90\\candidate.cpp(789): error C2664: 'void sub_00000001414C1C50(void *,std::initializer_list<Element_140384120>,cons"
+ }
+]

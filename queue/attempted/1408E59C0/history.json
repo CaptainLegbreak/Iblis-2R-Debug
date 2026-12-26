@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-26 01:37:48Z",
+  "released": "2026-12-26 05:33:58Z",
+  "reason": "translator, late 2026-12-25: 23 instructions differ, DIFF data $LN64: 3 byte(s) differ, first at +0x1e",
+  "compiles": 1,
+  "distance": 3,
+  "last_problem": "data $LN64: 3 byte(s) differ, first at +0x1e: ours c4 00 00 00 83 bc 24 c4 / original e0 00 00 00 83 bc 24 e0",
+  "best": true
+ }
+]
