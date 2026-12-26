@@ -270,8 +270,8 @@ string operator+(const char* const _Left, const string& _Right);
 bool operator==(const string& _Left, const string& _Right);
 bool operator==(const string& _Left, const char* const _Right);
 bool operator!=(const string& _Left, const string& _Right);   // 0x0000000143932800
-bool operator!=(basic_string const<char, char_traits<char>, allocator<char>>&, basic_string const<char, char_traits<char>, allocator<char>>&);   // 0x0000000143932800
-// iblis: differs the object is seen here through a placeholder type of this unit
+bool operator!=(const string& _Left, const char* const _Right);   // 0x0000000143932800
+// iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 bool operator<(const string& _Left, const string& _Right);
 }
 
@@ -542,7 +542,7 @@ class BaseExc: public std::string, public std::exception
 
     virtual const char * what () const throw ();
 
-    BaseExc &            assign (Iex::Stringstream &s);
+    BaseExc & sub_00000001438316D0 (Iex::Stringstream &s);   // 0x00000001438316D0
     BaseExc &            operator = (Iex::Stringstream &s);
 
     BaseExc &            append (Iex::Stringstream &s);
@@ -630,7 +630,7 @@ class TypeExc: public BaseExc
 inline BaseExc &
 BaseExc::operator = (Iex::Stringstream &s)
 {
-    return assign (s);
+    return sub_00000001438316D0 (s);
 }
 
 inline BaseExc &
@@ -5600,7 +5600,7 @@ void iex_debugTrap();   // 0x00000001438317E0
     {                           \
         Iex::Stringstream s;    \
         s << text;              \
-        exc.assign (s);         \
+        exc.sub_00000001438316D0 (s);         \
     }                           \
     while (0)
 namespace Imf
@@ -10499,18 +10499,18 @@ readPixelData (InputStreamMutex *streamData,
         ifd->nextLineBufferMinY = minY - ifd->linesInBuffer;
 }
 
-class LineBufferTask_143962A50 : public Task
+class ScanLineBufferTask : public Task
 {
   public:
 
-    LineBufferTask_143962A50 (TaskGroup *group,
+    ScanLineBufferTask (TaskGroup *group,
                     ScanLineInputFile::Data *ifd,
 		    LineBuffer *lineBuffer,
                     int scanLineMin,
 		    int scanLineMax,
                     OptimizationMode optimizationMode);
 
-    virtual ~LineBufferTask_143962A50 ();
+    virtual ~ScanLineBufferTask ();
 
     virtual void		execute ();
 
@@ -10523,7 +10523,7 @@ class LineBufferTask_143962A50 : public Task
     OptimizationMode            _optimizationMode;
 };
 
-LineBufferTask_143962A50::LineBufferTask_143962A50
+ScanLineBufferTask::ScanLineBufferTask
     (TaskGroup *group,
      ScanLineInputFile::Data *ifd,
      LineBuffer *lineBuffer,
@@ -10540,14 +10540,14 @@ LineBufferTask_143962A50::LineBufferTask_143962A50
 
 }
 
-LineBufferTask_143962A50::~LineBufferTask_143962A50 ()
+ScanLineBufferTask::~ScanLineBufferTask ()
 {
 
     _lineBuffer->post ();
 }
 
 // 0x0000000143962A50
-void LineBufferTask_143962A50::execute()
+void ScanLineBufferTask::execute()
 {
     try
     {
@@ -10999,7 +10999,7 @@ newLineBufferTask (TaskGroup *group,
      }
      else
      {
-         retTask = new LineBufferTask_143962A50 (group, ifd, lineBuffer,
+         retTask = new ScanLineBufferTask (group, ifd, lineBuffer,
                                        scanLineMin, scanLineMax,
                                        optimizationMode);
      }
