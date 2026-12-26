@@ -14,9 +14,9 @@ here is very close to what Blizzard wrote. The same source, compiled with optimi
 <!-- key:start -->
 | Colour | State | Meaning | Functions | Share of code |
 |---|---|---|---:|---:|
-| ![#39d353](docs/key/39d353.svg) | Reconstructed | Verified: source that compiles to the original bytes | 70,800 | 55.6 % |
+| ![#39d353](docs/key/39d353.svg) | Reconstructed | Verified: source that compiles to the original bytes | 70,806 | 55.7 % |
 | ![#e3b341](docs/key/e3b341.svg) | Submitted | Matched by a contributor, awaiting verification | 0 | 0.0 % |
-| ![#f0883e](docs/key/f0883e.svg) | Being attempted | Claimed by an agent right now | 267 | 2.5 % |
+| ![#f0883e](docs/key/f0883e.svg) | Being attempted | Claimed by an agent right now | 261 | 2.5 % |
 | ![#d2a8ff](docs/key/d2a8ff.svg) | Attempted | Tried and released; open again, starting from the closest source so far | 66 | 0.1 % |
 | ![#58a6ff](docs/key/58a6ff.svg) | Named | Source file known and function named | 158 | 0.8 % |
 | ![#39c5cf](docs/key/39c5cf.svg) | Named, no file | Function named, source file not identified yet | 36 | 0.1 % |
