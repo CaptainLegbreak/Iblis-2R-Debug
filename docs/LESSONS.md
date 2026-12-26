@@ -689,3 +689,10 @@ without one, each case has its own. So when only the table differs, a string or 
 - A class with its real constructor and no array stands with the plain locals. `Sampler tSampler;` with `Sampler();   // 0x...` and its true members (20 bytes) settled the last 100 slots of 0x143041B70.
 - A list of three numbers that stands among the plain locals: its element type has a constructor of its own (0x140BB52B0). Buffers after them: a struct with a pointer and an array (0x1419D6EA0).
 - Lists of shader defines: `std::initializer_list<Define> t = { Define(12, 0), Define(17, n) };` with the real `<initializer_list>`; its constructor is the two-pointer function the brief shows (0x143041B70, 0x143036D60).
+
+### 2026-12-26, 2d-cx7a
+
+- **A text of one letter in a draft is most likely a wide text** (`"k"` for `L"kernel32.dll"`); the judge passes both, so check it by hand.
+- **`or [flags], 1`, later `and [flags], ~1` and a destructor**: temporaries with destructors on one side of a `?:`. Write the whole choice as one expression and keep its result inside it, `q = *(p = c ? a : f(Pair(T(x), 0)))` (0x142DA2610).
+- Two constructors of one class with numbers in front: give the first parameter two pointer types (`(Name_A*)12`), the code is the same and the markers are told apart (0x143036D60).
+- casc's hash is Bob Jenkins's lookup3.c as published, in C (0x14364F680, 0x143650800).
