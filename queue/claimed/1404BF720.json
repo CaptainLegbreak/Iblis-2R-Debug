@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001404BF720",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-26 00:56:32Z",
+ "batch": "2d-cx7a-20261225165632",
+ "size": 824,
+ "name": "NPCMENU_HireMercWait",
+ "file": "Source/D2Client/UI/npcmenu.cpp",
+ "via": "va"
+}
