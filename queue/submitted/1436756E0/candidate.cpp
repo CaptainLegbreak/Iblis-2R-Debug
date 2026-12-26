@@ -1,3 +1,5 @@
+
+
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Curl_easy;
@@ -802,7 +804,7 @@ int sub_00000001436756E0(Object_1436756E0_6* pArg1, void* pArg2, Object_1436756E
                     int nLocal26 = sub_00000001436A5A30((Object_143694BA0*)pArg3, &pLocal23);
                     if (!nLocal26)
                     {
-                        nLocal24 = (pLocal23) == false ? 0 : 1;
+                        nLocal24 = (pLocal23) != 0 == 0 ? 0 : 1;
                     }
                     else
                     {
