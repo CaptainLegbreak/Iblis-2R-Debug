@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142B7A8A0",
+ "target": "Renderer::UpdateSystems",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142B7A8A0"
+ ],
+ "imports": {},
+ "source_sha256": "fb97983d08596259c5ada5610faff74202c69ead8f9fbff2acc2f092654a36c0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:11:08",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 3,
+ "history": []
+}
