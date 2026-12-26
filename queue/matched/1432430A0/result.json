@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001432430A0",
+ "target": "ps_tocoordarray",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143242B60",
+  "0x0000000143242BD0",
+  "0x00000001432430A0"
+ ],
+ "imports": {},
+ "source_sha256": "b84e95000b31886ab342899693f266e8cc7cf1ddd24cd18fe793ff12259a71c1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 17:52:40",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 01:55:58"
+}

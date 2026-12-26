@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-25 17:47:30",
+ "time": "2026-12-26 01:56:05",
  "files": {
   "tools/batch_test.py": "a55c3370a8659b4a989961c9e796ae35de681d7ab65c7dc42396c02309a9ed28",
   "tools/board.py": "66453c0f37e366a734f6c75724df9717c4f1cf99f970c624e8d296d47abf3f81",
@@ -14,6 +14,7 @@
   "tools/consistency_tests/folded_1414A9190.cpp": "ed26fbf73e63058596b005907f2a861f0b281f9eb0eeaee6a97533899be4db23",
   "tools/consistency_tests/folded_1415377D0.cpp": "ef775069f2742c0e6d69692df94f1e70e9d375629c701e19d7c49164397ce56a",
   "tools/diff.py": "4d1ef449cf5fb9e0e37ae7fd88904158fb276bf79c770f39f776e87ca4026e96",
+  "tools/forbidden_test.py": "86a2c24b58d84b39309be2cf0b731930c2ed2c7d6739197edea0eb5869503759",
   "tools/grid.py": "bcc546c1f7ea4801046d40fd3e321088972a3f19af0a3a6594852ebac5869ed7",
   "tools/grind.py": "c32c564ce87ad7b304beeb401ed9394877d4853503c19a5ded8f6c28a0d1e3ea",
   "tools/headers.py": "ef439a1247d1ac7a206a0f3c9441a72f382829e220380dd88faa9d8fb3d62ecc",
@@ -22,7 +23,7 @@
   "tools/library_identity.py": "b70979b5b6d7efe18439730249073d36e9b7d7cbe45442c8f83bcd9a3c760296",
   "tools/marker_tests/multiline.cpp": "d682997b5b466383c452e53d4b123417b1d0e701cd0aa79e8813453481b1077f",
   "tools/markers_test.py": "e7f90c5704bddd25719b950d31017da23e39668577d5c418ce631359d7f0302f",
-  "tools/match.py": "b0f255b1883a49623966cd166b591255f7b135f8196e984242331a189d2a48a2",
+  "tools/match.py": "8cc7a6d776d960b05943287d8cbb929be74a11419b02b5e176056f9dec8a1a0a",
   "tools/match_tests/oneaddress_14006EFD0.cpp": "0f3f9928fefc4794789a96d926051d975dc3b973e3669f4fd50f6241639d7519",
   "tools/match_tests/oneaddress_140079D20.cpp": "13c2253d581ac32eae64ec96f974b497d7a22b0be3bbd76449ba55140cb46f11",
   "tools/match_tests/oneaddress_14075BF80.cpp": "76209686d3e7c184198add075e760ee8fd3aaf14bbef1d11d7df0b301d9b000a",
