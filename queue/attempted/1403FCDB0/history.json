@@ -9,5 +9,16 @@
   "distance": 1002,
   "last_problem": "sub_00000001403FCDB0: ours is 418 bytes, the original is 423",
   "best": true
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-26 09:31:50Z",
+  "released": "2026-12-26 09:47:17Z",
+  "reason": "best 421 bytes vs 423; first diff at +0x36: original 98 00 00 00 (lea [rsp+0x98]) vs ours c8 00 00 00 (lea [rsp+0xc8]); lambda constructor must take capture addresses and the closure temp must stand before the Function temp; tried plain/static_cast captures, capture order, local and reference aliases, C++14 default; 6 compiles this batch (21 total).",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_00000001403FCDB0: ours is 421 bytes, the original is 423",
+  "best": true
  }
 ]

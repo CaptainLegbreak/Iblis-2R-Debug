@@ -67,7 +67,7 @@ void sub_00000001403FCDB0(Object_1403FCDB0* pArg1)
     bool bLocal1 = false;
     if (pArg1->n00)
     {
-        sub_0000000141979FB0(0, [pOwner = static_cast<Object_1403FCDB0_4*&&>(pArg1->p08), bFirst = static_cast<bool&&>(pArg1->n00), bLocal1, tCallback = pArg1->t10]() {});
+        sub_0000000141979FB0(0, [pOwner = pArg1->p08, bFirst = pArg1->n00, tCallback = pArg1->t10, bLocal1]() {});
         return;
     }
     Object_1403FCDB0_2 tLocal3;
