@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "",
+  "released": "2026-12-26 07:07:23",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "verifier: the volatile locals aren't needed. Written as one expression, int nLocal22 = sub_1415F7C30(pArg1) + size(pLocal18).n08 + size(pLocal8).n08, every instruction is equal without them; what is left is the frame (36 bytes of slots, first at +0x56), which was laid out around the two volatile var",
+  "reason": "verifier (claude) sent it back: verifier: the volatile locals aren't needed. Written as one expression, int nLocal22 = sub_1415F7C30(pArg1) + size(pLocal18).n08 + size(pLocal8).n08, every instruction is equal without them; what is left is the frame (36 bytes of slots, first at +0x56), which was laid out around the two volatile variables. mov ecx,[t]; add ecx,[rax+8] is the compiler's own temporary."
+ }
+]
