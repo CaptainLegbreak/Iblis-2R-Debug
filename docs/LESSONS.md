@@ -534,4 +534,5 @@ that overload last; two of them need two classes and a template function that ta
 - **A small struct returned in a register** goes through a slot of its own before it is stored: `struct Id { unsigned short n00; }`, not `unsigned short` (0x14149D690).
 - **A guarded class without a pointer** (`long long a[5]`) stands behind the ones with `void*` members, and only the first kind brings the cookie. Swap the member's type when only the order of two objects, or only the cookie, differs (0x143D500C0, 0x143111790).
 - **`mov rax, [ref]; mov rdx, rax`** for a constructor's argument in braces is a member handed on as its base (0x143D500C0).
+- **A slot read once, right after `cdq` or a call, may be a register put aside**, not a local: `a + b + (c - d) / 2` in one expression keeps the sum there because the division needs eax. The sign is a difference worked out in ecx although eax looks free (0x1416E1850).
 - **`mov eax, [g]; mov eax, eax`** before `_alloca` is a volatile constant: the plain one folds the two (0x1437D8C40).
