@@ -1,18 +1,17 @@
 {
- "status": "EQUAL",
- "va": "0x0000000143EAFBF0",
- "target": "sub_0000000143EAFBF0",
+ "status": "MATCHED",
+ "va": "0x00000001441D2270",
+ "target": "sub_00000001441D2270",
  "problems": [],
  "functions_verified": [
-  "0x0000000143EAFBF0",
-  "0x0000000143EB0590"
+  "0x00000001441D2270"
  ],
  "imports": {},
- "source_sha256": "fc7284607f4aaf8e928a687e8fd1c7be8e97e1e7a39dcbfb90492cfc7e61f09d",
+ "source_sha256": "ab0afdbad3919a2b3d89031fdb38580cb11c62773744ac5b750e63bc0fd8e19d",
  "cl": "19.28.29924",
  "build": "unit",
- "std": "c++17",
- "time": "2026-12-26 08:28:25",
+ "std": "c++14",
+ "time": "2026-12-26 08:28:29",
  "contributor": "8osc",
  "chat": "2d-8osc",
  "attempts": 1,
@@ -27,5 +26,7 @@
    "distance": null,
    "last_problem": ""
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 16:29:17"
 }
