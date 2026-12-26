@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142959ED0",
+ "target": "ImGui::Selectable",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, ??_I@YAXPEAX_K1P6AX0@Z@Z"
+ ],
+ "functions_verified": [
+  "0x00000001403D4670",
+  "0x0000000142959ED0",
+  "0x000000014295ECB0",
+  "0x000000014298B290",
+  "0x000000014298C300"
+ ],
+ "imports": {},
+ "source_sha256": "486d85f5234312fedf4ce5d4cc9c438327c724dc006d9891f9199416d9ec1778",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 17:49:05",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 2,
+ "history": []
+}

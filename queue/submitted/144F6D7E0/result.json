@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144F6D7E0",
+ "target": "sljit_emit_op_flags",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144F6D7E0",
+  "0x0000000144F6E650",
+  "0x0000000144F6EC50"
+ ],
+ "imports": {},
+ "source_sha256": "f3179c01ae005afb9e0087bf03a828cd0e69b266b6b1eb5f8d80fac30c96abab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 17:49:13",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
