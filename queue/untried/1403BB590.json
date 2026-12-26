@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-25 17:36:16Z",
   "reason": "contrib/translate: not translated: register rax without a value"
+ },
+ {
+  "chat": "2d-c104",
+  "contributor": "claude",
+  "time": "2026-12-26 04:23:19Z",
+  "reason": "plain code with a 16-byte struct copied for the call"
  }
 ]
