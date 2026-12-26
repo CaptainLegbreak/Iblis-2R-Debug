@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142F5B160",
+ "target": "ModelAsset::Load",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142F5B160",
+  "0x0000000142F60370",
+  "0x0000000142F612E0",
+  "0x0000000142F618B0",
+  "0x0000000142F61A20",
+  "0x0000000142F61D90",
+  "0x0000000142F61E70"
+ ],
+ "imports": {},
+ "source_sha256": "bf8729a76b2596c88363cb261ba3caa74f0b005fd29086157dac2a6dcd40fe0d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 01:14:13",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
