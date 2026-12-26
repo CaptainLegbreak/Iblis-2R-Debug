@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-25 17:20:44Z",
   "reason": "contrib/translate: not translated: conditional jump out of its block"
+ },
+ {
+  "chat": "2d-c104",
+  "contributor": "claude",
+  "time": "2026-12-26 06:46:13Z",
+  "reason": "an outline; it compares a string view with \"impact\", \"hit\", \"attack\" and \"death\" through 0x1406C8D70, two views by value"
  }
 ]

@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-25 13:10:03Z",
   "reason": "contrib/translate: not translated: movq"
+ },
+ {
+  "chat": "2d-c104",
+  "contributor": "claude",
+  "time": "2026-12-26 06:46:13Z",
+  "reason": "the translator's start doesn't compile; a text call with \"%.1f\" values made from a temporary"
  }
 ]
