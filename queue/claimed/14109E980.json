@@ -1,0 +1,11 @@
+{
+ "va": "0x000000014109E980",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-26 01:37:48Z",
+ "batch": "2d-cx7a-20261225173748",
+ "size": 12468,
+ "name": "LevelTranslationLayer::RenderTick",
+ "file": "Source/D2Prism/Translation/level_translation.cpp",
+ "via": "va"
+}
