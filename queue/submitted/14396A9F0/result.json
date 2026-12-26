@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014396A9F0",
+ "target": "writeToRGBSSETemplate",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143968500",
+  "0x00000001439688C0",
+  "0x000000014396A9F0"
+ ],
+ "imports": {},
+ "source_sha256": "0f30478e1bf16df2e905c7df0028864c58728b3533ab1b470fb6d183a12b6bed",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 01:28:30",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}
