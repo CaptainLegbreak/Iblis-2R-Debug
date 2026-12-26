@@ -30,5 +30,15 @@
   "distance": 1008,
   "last_problem": "sub_00000001434CFB80: ours is 3282 bytes, the original is 3306",
   "best": true
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-26 15:11:07Z",
+  "released": "2026-12-26 15:24:11Z",
+  "reason": "Batch 45 retry, marker eh:sc, kept 7 destructor locals and wrote AllocatorInstance + Class_1434DA4F0 calls directly at the allocation site; removed duplicate cleanup call. Second compile used TLocal1 : Class_1434DA4F0 (0xd0) with inherited ctor. Result 3285 and 3286 vs 3306 bytes; first diff +0x53 original 7b 0c 00 00 e8 f7 5f d0 fc / ours 67 0c 00 00 e8 00 00 00 00; missing nops at +0x6c,+0x179,+0x1f7 etc and temp slots 8 low. 2 compiles this batch.",
+  "compiles": 6,
+  "distance": 1008,
+  "last_problem": "sub_00000001434CFB80: ours is 3286 bytes, the original is 3306"
  }
 ]
