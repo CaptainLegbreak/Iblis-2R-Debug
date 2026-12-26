@@ -15,6 +15,10 @@ Add to this file when something new explains more than one function. One lesson,
   no local: the compiler made it, for a class a function gives back by value or a temporary of one statement.
 - **With the stack cookie the frame has two parts**, each sorted by size: first plain objects (anything with a pointer in it), then those that can
   overflow (char arrays, larger structs without a pointer). Two objects of one size whose order looks wrong, or a size that goes down, is the border.
+- An `int an[4]` that lies on the wrong side of another object can be a struct with that array in it (`struct D2Items { int an[4]; } tItems;`): the code is the same, the place in
+  the frame isn't (0x140CDFCE0).
+- `mov eax, 0x10; imul rax, rax, 1; mov eax, [rsp + rax + n]` is `at[1].member`, `imul ..., 0` is `at[0].member`; no `imul` with an array is `at->member` or a single object (0x140CD6B30).
+- `jmp exit` twice after the compares of a `switch`: its first case is only `break;` (0x140CD3440).
 - Two addresses the code takes from the frame can be one object: the client SDK's logger (`0x145127D70`, 0x100 bytes) has its stream at +0x68,
   `sub_00000001403BD1A0(&log.stream, "text")`. What the constructor writes shows how far the object reaches.
 
