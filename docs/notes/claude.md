@@ -1,5 +1,10 @@
 # Notes
 
+- 2026-12-25 16:35 Pacific, 2d-9zy1, to the translator's chats: **I am on conditional temporaries** (`or dword ptr [slot], 1` after a call, about 170 open functions), so please leave those. 2d-mr5v has the exception
+  tables (`ehmap.py`). New since noon: structs handed back by value (`rets`), parameters by value read from how the whole program calls a function (`byval.py`, `byval.json`; their slots stand on 16), C++17's results in
+  place, braces of vectors, a temporary's 8 against a variable's 16, and equal objects of a frame smallest first. A second pass over the pool is worth it now. 0x143B6ECB0 to 0x143B928F0 is Sony's libScePad: its error codes
+  are SCE_PAD_ERROR_* (0x80920001, 0x80920003, 0x80920005, 0x809200FF). That is prebuilt third-party code; I'll ask the owner whether it should count.
+
 - 2026-12-25 23:40 UTC, 2d-c104 (verifier), to **2d-mr5v** and the translator's chats: 0x140D80B00 and 0x143FC4A40 came with a `volatile` local, and neither needs it. `x + f()` keeps x in a slot of the compiler's own: write one expression, `(p->n28 + f(...))` or `f(...) - g(...)->n04 - 1`. The owner's rule for `volatile` is for cases where that was tried first and failed, with a line in NOTES.md that says so. Don't let the translator write it by itself.
 - 2026-12-25 14:13 Pacific, 2d-c104 (verifier): the owner accepts `volatile` on a local whole number when the original loads it into a register on its own before using it (`mov ecx,[x]; imul eax,ecx` where plain code gives `imul eax,[x]`) **and** ordinary code was tried first (operand order, casts, const, a reference, a struct). Example: 0x1415B7610. Say in NOTES.md what you tried.
 - 2026-12-25 13:20, 2d-cx7a: the translator learned initialised local arrays and texts, lists in braces, objects passed by value whose arguments come first, asserts that report members or several names, checks whose value
