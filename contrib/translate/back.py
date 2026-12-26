@@ -42,7 +42,25 @@ class Writer:
         s.tab = {}; s.tabat = {}; s.tabskip = set(); s.txt = {}
         s.txtt = {}   # the type of a plain array with its values, char for a text
         if opt.get('table', 1): s.tables(tree)
+        s.hand = opt.get('hand', 1) and s.handback(tree)
         s.layout()
+    def handback(s, tree):
+        """`return { a, b };` of a class: built where the caller wants it, a before b, and its address handed back. A call would work out b first"""
+        L = []; me = lambda x: x.op == 'ld' and x.sz == 8 and x.a[0].op == 'sl' and x.a[0].d == s.rd.pb; braces = False
+        def rec(T):
+            for i, st in enumerate(T):
+                if st[0] == 'ret' and st[1] is not None:
+                    c = T[i-1][1].a[0] if i and T[i-1][0] == 'e' and T[i-1][1].op == 'do' else None
+                    if not me(st[1]) or c is None or c.op != 'call' or c.a[0].op != 'fn' or c.d or len(c.a) < 3 or not me(c.a[1]): return False
+                    L.append((T, i, c))
+                for x in st[1:]:
+                    if isinstance(x, list) and x and isinstance(x[0], tuple) and not all(rec(y) for y in ([x] if isinstance(x[0][0], str) else [c[2] for c in x])): return False
+            return True
+        if not rec(tree) or not L or sum(1 for x in s.rd.items if x.n is not None for w in walk(x.n) if w.op == 'sl' and w.d == s.rd.pb) != 2 * len(L): return False
+        ltr = lambda c: (lambda q: len(q) > 1 and q == sorted(q))([min(z.q for z in walk(w)) for w in c.a[2:] if w.op not in ('c', 'fc', 'ao')])
+        if not any(ltr(c) for T, i, c in L): return False
+        for T, i, c in sorted(L, key=lambda x: -x[1]): T[i-1:i+1] = [('hand', c, ltr(c))]
+        s.handf = {c.a[0].d for T, i, c in L}; return True
     # local arrays of structs with an initializer -----------------------------
     def tables(s, T):
         """consecutive stores that fill equal elements, of which only the start is used elsewhere: `Field aFields[] = { {...}, ... };`"""
@@ -528,7 +546,7 @@ class Writer:
             if w: s.bad.update((st.name, o) for o in w); raise Again()
             q = st.arr.setdefault(disp, T); return (base + 'a%02X[%s]' % (disp, s.idx(i)), T, None) if q == T else None
         if k < sz: return None
-        I = s.inner.setdefault(k0, {}).setdefault(k, {}); lo = next((o for o in sorted(I) if o <= disp < o + k), None)
+        I = s.inner.setdefault(k0, {}).setdefault(k, dict.fromkeys(s.los.get((k0, k), ()), 1)); lo = next((o for o in sorted(I) if o <= disp < o + k), None)
         if lo is None: lo = disp - disp % min(k & -k, 8); lo = disp if any(o < lo + k and lo < o + k for o in I) else lo; I[lo] = 1
         el = s.struct(('el', k0, k, 'in', lo)); el.size = k; e = s.member(el, disp - lo, sz, fl) if disp - lo < k else None
         if not e: return None
@@ -578,7 +596,7 @@ class Writer:
                 st.used = True; q = st.arr.setdefault(disp, T)
                 if q == T: return s.base(b, st) + 'a%02X[%s]' % (disp, s.idx(i)), T, None
             else:
-                st.used = True; I = s.inner.setdefault(k0, {}).setdefault(k, {}); lo = next((o for o in sorted(I) if o <= disp < o + k), None)
+                st.used = True; I = s.inner.setdefault(k0, {}).setdefault(k, dict.fromkeys(s.los.get((k0, k), ()), 1)); lo = next((o for o in sorted(I) if o <= disp < o + k), None)
                 if lo is None: lo = disp - disp % min(k & -k, 8); lo = disp if any(o < lo + k and lo < o + k for o in I) else lo; I[lo] = 1
                 el = s.struct(('el', k0, k, 'in', lo)); el.size = k
                 if disp - lo < k:
@@ -757,6 +775,7 @@ class Writer:
         if x == 16: 
             if q is not None: q['got'] = 16; q['fl'] = False
             return '__m128' if q is None or not q['ret'] else q['ret']
+        if n.a[0].op == 'intr': return {1: 'char', 2: 'short', 4: 'long', 8: 'long long'}[n.sz]
         if q is None: return ('float' if x == 4 else 'double') if n.d == 'f' else {None: 'void', 8: 'void*', 4: 'int', 2: 'unsigned short', 1: 'bool'}[x]
         if q['ret'] and x in (4, 8) and tsize(q['ret']) == 4 and q['ret'] not in ('float',) and n.d != 'f' and (x == 8 or n.a[0].d in s.wide8):
             if n.a[0].d not in s.wide8: s.wide8.add(n.a[0].d); raise Again()   # taken whole in one place: the others cut it
@@ -781,6 +800,8 @@ class Writer:
     named_ = None
     def callex(s, n):
         q = s.callee(n); f = n.a[0]; a = n.a[1:]
+        if f.op == 'intr':
+            t = {1: 'char', 2: 'short', 4: 'long', 8: 'long long'}[n.sz]; s.incl.add('intrin.h'); return '%s((%s volatile*)%s, %s)' % (f.d, t, s.ex(a[0], None, 14), ', '.join('(%s)%s' % (t, s.ex(x, None, 14)) if x.op != 'c' else s.ex(x, t, 1) for x in a[1:]))
         if q is None:
             if f.op == 'imp':
                 nm = s.info['import'](f.d)
@@ -1218,7 +1239,7 @@ class Writer:
         lc = b if b.op == 'sl' else b.a[0] if b.op == 'ao' and b.a[0].op == 'sl' else None
         if lc is not None:
             key, d = s.var(lc.d); d += disp; o = s.obj.get(key[1]) if key[0] == 'v' else None; P = {1: 'char', 2: 'short', 4: 'int', 8: 'void*'}
-            if o is None or o[0] == 'v': raise Bail('address of a local element')
+            if o is None or o[0] == 'v': raise Bail('address of a local element', '%s %s %s %s' % (key, d, k, o))
             s.ev(key, 8)
             if key[1] in s.tab:
                 if d or k != s.tab[key[1]][0]: raise Bail('table used in parts')
@@ -1226,7 +1247,14 @@ class Writer:
             if o[0] == 'arr' and d == 0 and k == (tsize(s.arrt.get(key, P.get(k, ''))) or 0): t = s.arrt.setdefault(key, P[k]); return s.cast('&%s[%s]' % (s.full(key), s.idx(i)), 13, t + '*', want or 'void*', prec)
             if o[0] == 'arr': s.obj[key[1]] = ('st', o[1])
             st = s.struct(('loc', key[1])); st.size = s.obj[key[1]][1]; st.used = True
-            if (st.name, d) in s.bad: raise Bail('address of a local element')
+            if (st.name, d) in s.bad: return s.cast('(char*)&%s + %d + %s * %d' % (s.full(key), d, s.ex(i, 'long long' if isp(s.ty(i)) else None, 12), k), 11, 'char*', want or 'void*', prec)
+            kl = ('loc', key[1]); I = s.inner.setdefault(kl, {}).setdefault(k, dict.fromkeys(s.los.get((kl, k), ()), 1)); lo = next((o for o in sorted(I) if o <= d < o + k), None)
+            if lo is not None and lo != d and k not in P:   # the address of a member of an element
+                el = s.struct(('el', kl, k, 'in', lo)); el.size = k; el.used = True; e = el.m.get(d - lo)
+                if not any(o < d - lo < o + max(z.sz, 1) for o, z in el.m.items()) and (st.name, lo) not in s.bad:
+                    if e is None: e = el.m[d - lo] = Ev(1); e.soft = True
+                    st.arr[lo] = el.name; return s.cast('&%s.a%02X[%s].%s' % (s.full(key), lo, s.idx(i), s.mname(d - lo, e)), 13, (e.type() or 'char') + '*', want or 'void*', prec)
+            elif lo is None and k not in P and not any(o < d + k and d < o + k for o in I): I[d] = 1
             if d not in st.arr:
                 if any(z <= d < z + e.sz for z, e in st.m.items()): s.bad.update((st.name, z) for z, e in st.m.items() if z <= d < z + e.sz); raise Again()
                 if k in P: st.arr[d] = P[k]
@@ -1256,7 +1284,7 @@ class Writer:
             return s.cast('(%s*)%s + %s' % (el, s.ex(b, 'void*', 14), s.idx(i) if i.op in ('sx', 'zx') and i.a[0].op in ('ld', 'call') else '(%s)' % s.idx(i)), 11, el + '*', want or 'void*', prec)
         st = s.struct(k0); st.used = True
         if (st.name, disp) in s.bad: return s.cast('(char*)%s + %d + %s * %d' % (s.ex(b, 'void*', 14), disp, s.ex(i, 'long long' if isp(s.ty(i)) else None, 12), k), 11, 'char*', want or 'void*', prec)
-        I = s.inner.setdefault(k0, {}).setdefault(k, {}); lo = next((o for o in sorted(I) if o <= disp < o + k), None)
+        I = s.inner.setdefault(k0, {}).setdefault(k, dict.fromkeys(s.los.get((k0, k), ()), 1)); lo = next((o for o in sorted(I) if o <= disp < o + k), None)
         if lo is not None and lo != disp:   # the address of a member of an element
             el = s.struct(('el', k0, k, 'in', lo)); el.size = k; el.used = True; e = el.m.get(disp - lo)
             if not any(o < disp - lo < o + max(z.sz, 1) for o, z in el.m.items()) and (st.name, lo) not in s.bad:
@@ -1647,6 +1675,15 @@ class Writer:
                     for l in st[4]: put('case %d:' % l)
                     put('    break;')
                 put('}')
+            elif k == 'hand':
+                c = st[1]; f = c.a[0].d; C = 'Result_%s' % s.self; s.callee(c)['skip'] = 1; ps = [('unsigned int' if t == 'int' and s.ty(x) == 'unsigned int' else t) for x in c.a[2:] for t in [s.argt(x)]]
+                if len(s.handf) > 1:
+                    if isp(ps[0]) and not ps[0].endswith('&'): ps[0] = 'Type_%X*' % (f + s.B)
+                D = s.boxin.setdefault(C, {}); D[f] = ps
+                if len(D) > 1 and sum(q[0][:5] != 'Type_' for q in D.values()) > 1: raise Bail('two constructors of what is handed back')
+                D = dict(sorted(D.items(), key=lambda x: x[1][0][:5] != 'Type_'))   # the one that takes no pointer last: the judge ties its marker to the name
+                s.boxes[C] = ['struct %s;' % t[:-1] for q in D.values() for t in q[:1] if t.startswith('Type_')] + ['struct %s' % C, '{'] + [l for g, q in D.items() for l in ['    %s(%s);   // 0x%016X' % (C, ', '.join(q), g + s.B)] + (['    // iblis: differs a constructor'] if s.info['known'](g) else [])] + ['    %s(const %s&);' % (C, C), '    void* _unk0x00[2];', '};']
+                put('return %s%s;' % (C, ('{ %s }' if st[2] else '(%s)') % ', '.join(s.ex(x, p_, 1) for x, p_ in zip(c.a[2:], ps))))
             elif k == 'ret':
                 n = st[1]
                 if id(st) in s.dtend: put(s.callex(n) + ';')
@@ -1672,6 +1709,7 @@ class Writer:
     labels = set(); dtend = frozenset()
     def selftype(s):
         """the function's own result"""
+        if s.hand: return 'Result_%s' % s.self
         R = []
         for it in s.rd.items:   # a call to itself shows how large it is
             if it.n is not None:
@@ -1724,8 +1762,8 @@ class Writer:
         t = [s.ty(r[1]) for r in real if r[1].op != 'c']; return t[0] if t and tsize(t[0]) == z else INT[z]
     touched = set(); wide8 = frozenset()
     def write(s):
-        s.wide8 = set(); s.lams = {}; s.lamkeep = []; s.kinds = set()
-        for q in range(12):
+        s.wide8 = set(); s.los = {}; s.lams = {}; s.lamkeep = []; s.kinds = set()
+        for q in range(60):
             try: return s.write_()
             except Again:
                 s.V, s.S, s.G, s.decl, s.classes, s.incl, s.E8, s.names, s.fixed = {}, {}, {}, {}, {}, set(), False, {}, {}
@@ -1798,7 +1836,7 @@ class Writer:
                 else: out.append('%s%s = %s;' % (pad, w, x[3] if x[3] != '{}' else s.struct(('loc', key[1])).name + '()'))
             else: out.append(x)
         own = s.info['self']; ps = []
-        for q in range(s.nP):
+        for q in range(1 if s.hand else 0, s.nP):
             e = s.V.get(('p', q)); 
             if e is None: ps.append('void*' if q not in s.rd.params else INT[s.rd.params[q][0]]); continue
             if q in s.pst: st = s.struct(('loc', 'p%d' % q)); st.size = 8; ps.append('%s %s' % (st.name, s.full(('p', q)))); continue
@@ -2032,6 +2070,10 @@ class Writer:
         if s.ctor and s.method and s.method[0] is x: L.append('    First%d _m0;' % s.ctor); at = s.ctor
         for i, (o, t, z, n, arr) in enumerate(ms):
             if o < at and arr is None and x.m[o].__dict__.get('soft') and o in x.arr or i and ms[i-1][0] == o and o in x.arr and x.m.get(o) is not None and x.m[o].__dict__.get('soft'): s.arrays.add((x.name, o)); raise Again()
+            if o < at and arr is not None and i and ms[i-1][4] is not None:   # two arrays whose elements overlap: one array, met at two members of its element first
+                K = {v.name: k for k, v in s.S.items() if k[0] == 'el' and len(k) == 5}; a_, b_ = K.get(ms[i-1][1]), K.get(t)
+                if a_ and b_ and a_[1:3] == b_[1:3] and o - ms[i-1][0] < a_[2] and s.los.get((a_[1], a_[2])) != {ms[i-1][0]} | {z_ for z_ in s.los.get((a_[1], a_[2]), ()) if abs(z_ - o) >= a_[2]}:
+                    s.los[a_[1], a_[2]] = {ms[i-1][0]} | {z_ for z_ in s.los.get((a_[1], a_[2]), ()) if abs(z_ - o) >= a_[2]}; raise Again()
             if o < at: s.bad.update((x.name, y[0]) for y in ms if o <= y[0] < at and y[4] is None); s.bad.add((x.name, o)); raise Again()
             if o > at: L += s.gap(at, o, bare)
             nx = ms[i+1][0] if i + 1 < len(ms) else x.size or None

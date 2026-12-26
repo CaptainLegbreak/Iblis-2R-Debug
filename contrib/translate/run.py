@@ -209,7 +209,12 @@ def translate(rva, slots=False, **opt):
         import tables
         rd = Reader(P, rva, psig); rd.read(); t = tables.text(rd, dict(INFO, self=selfinfo(rva))); return (t, []) if slots else t
     h = img.handler(rva)
-    w = Writer(rd, tree, dict(INFO, self=selfinfo(rva)), opt); t = w.write(); return (t, rd.foldable) if slots else t
+    w = Writer(rd, tree, dict(INFO, self=selfinfo(rva)), opt)
+    try: t = w.write()
+    except Bail as e:
+        if str(e)[:10] in ('table decl', 'table used') and opt.get('table', 1): return translate(rva, slots, **dict(opt, table=0))   # filled in one place, used in another: no list of values
+        raise
+    return (t, rd.foldable) if slots else t
 
 
 def big(rva):

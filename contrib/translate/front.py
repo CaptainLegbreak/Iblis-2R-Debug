@@ -596,6 +596,13 @@ class Reader:
             if not s.cmp: raise Bail('jump without a comparison')
             if s.pend is not None and s.pend.u: s.pend = None
             s.flush(i.address); s.emit('C', end, s.compare(CC[m]), o[0].imm); return k + 1
+        if m in ('lock xadd', 'lock cmpxchg') and o[0].type == X.X86_OP_MEM and o[1].type == X.X86_OP_REG and (m == 'lock xadd' or 'cmpxchg16' not in m):   # what the compiler makes of _InterlockedExchangeAdd and _InterlockedCompareExchange
+            z = o[1].size; r = REG[i.reg_name(o[1].reg)][0]; ad = s.addr(i, o[0]); ad = N('ao', 8, [ad]) if ad.op in ('sl', 'g') else N('lea', 8, [ad]) if ad.op == 'at' else ad; low = {1: 'al', 2: 'ax', 4: 'eax', 8: 'rax'}[z]
+            A = [ad, s.reg(i.reg_name(o[1].reg))] + ([s.reg(low)] if m == 'lock cmpxchg' else []); nm = ('_InterlockedExchangeAdd' if m == 'lock xadd' else '_InterlockedCompareExchange') + {1: '8', 2: '16', 4: '', 8: '64'}[z]
+            if m == 'lock xadd' and r != 'rax': raise Bail(m)
+            for w in A: s.use(w)
+            if s.pend is not None and s.pend.u: s.pend = None
+            n = N('call', z, [N('intr', 8, d=nm)] + A, None); n.x = z; s.pendend = end; s.pend = n; s.R = {'rax': n}; s.fresh['rax'] = len(s.items); return k + 1
         if m == 'call': return s.call(I, k)
         if m == 'alloca': s.setreg(i.reg_name(o[0].reg), N('alloca', 8, [s.reg(i.src)])); s.fresh[REG[i.reg_name(o[0].reg)][0]] = len(s.items); return k + 1
         if m == 'mul' and [z.mnemonic for z in I[k+1:k+3]] == ['mov', 'cmovo'] and s.R.get('rax') is not None and s.R['rax'].op == 'c':
