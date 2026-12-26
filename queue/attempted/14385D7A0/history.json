@@ -30,5 +30,15 @@
   "distance": 0,
   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
   "best": true
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-26 11:00:10Z",
+  "released": "2026-12-26 11:08:57Z",
+  "reason": "bytes equal 458/458 but INCONSISTENT: registry names 0x14088CC00 'while' (C++ keyword), cannot declare under that name; marker does not suppress a verified definition; 1 compile this batch",
+  "compiles": 3,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
  }
 ]
