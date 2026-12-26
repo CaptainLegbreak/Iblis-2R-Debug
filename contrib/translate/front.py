@@ -381,7 +381,7 @@ class Reader:
             if i.mnemonic == 'movss' and op.size == 4: s.fstore = e, ad.d
             if fl and i.operands[1].type == X.X86_OP_REG and i.reg_name(i.operands[1].reg) != 'xmm0' and any(s.F.get('xmm%d' % q) is not None and not s.F['xmm%d' % q].u for q in range(int(i.reg_name(i.operands[1].reg)[3:]))): s.spill.add(e)   # worked out while others were waiting: an argument
             if i.operands[1].type == X.X86_OP_REG and i.reg_name(i.operands[1].reg) in ('rdi', 'rsi'): s.spill.add(e)   # a register put away while a struct is copied: no variable
-        if not (ad.op == 'sl' and ad.d in s.held and s.pend is not None and s.R.get('rax') is s.pend and i.operands[1].type == X.X86_OP_REG and i.reg_name(i.operands[1].reg) in ('rcx', 'ecx', 'rdx', 'edx') or ad.op == 'sl' and op.size == 16 and s.pend is not None and s.F.get('xmm0') is s.pend and i.operands[1].type == X.X86_OP_REG and i.reg_name(i.operands[1].reg) != 'xmm0'): s.flush(i.address)   # put away while rax still has the call's result
+        if not (ad.op == 'sl' and ad.d in s.held and s.pend is not None and s.R.get('rax') is s.pend and i.operands[1].type == X.X86_OP_REG and i.reg_name(i.operands[1].reg) in ('rcx', 'ecx', 'rdx', 'edx', 'r8', 'r8d', 'r9', 'r9d') or ad.op == 'sl' and op.size == 16 and s.pend is not None and s.F.get('xmm0') is s.pend and i.operands[1].type == X.X86_OP_REG and i.reg_name(i.operands[1].reg) != 'xmm0'): s.flush(i.address)   # put away while rax still has the call's result
         if n.op == 'ao' and n.a[0].op == 'sl' and ad.op == 'at' and len(ad.a) == 2 and n.q < min(z.q for z in s.walk(ad.a[1])): n = N('first', 8, [n])   # worked out before the place: `(char*)&t + 64`
         w = N('=', op.size, [N('ld', op.size, [ad], 'f' if fl else None), n])
         if n.op == 'ld' and ad.op != 'sl' and ad.op != 'g' and n.q < (min(z.q for z in s.walk(ad.a[-1])) if ad.op == 'at' and ad.a[0].op == 'sl' else (ad.a[0] if ad.op == 'at' else ad).q): w.d = 'copy'
@@ -525,6 +525,10 @@ class Reader:
             z = next((x for x in I[k+1:k+16] if x.mnemonic == 'call' or x.mnemonic[0] == 'j'), None)   # `g(x)` puts g away first when it is a variable
             if z is not None and z.mnemonic == 'call' and z.op_str == i.op_str[:-5]: s.keep.add(I[k-1].operands[1].mem.disp)
         if m == 'mov' and i.op_str == 'rax, rcx' and 1 < k + 2 < len(I) and I[k-1].op_str.startswith('rcx, qword ptr [rsp + 0x') and (lambda w: len(w) == 2 and w[0].op_str.startswith('rcx, qword ptr [rsp + 0x') and w[1].mnemonic in ('div', 'idiv') and w[1].op_str == 'rcx')([x for x in I[k+1:k+4] if x.mnemonic != 'cqo'][:2]): s.held.add(I[k-1].operands[1].mem.disp)   # `f() % g()`
+        if m == 'cmp' and k > 2 and I[k-3].mnemonic == 'call' and I[k-2].mnemonic == I[k-1].mnemonic == 'mov' and re.fullmatch(r'[re]ax, \w+ ptr \[rax(?: \+ (?:0x)?[0-9a-f]+)?\]', I[k-2].op_str) and re.fullmatch(r'rcx, qword ptr \[rsp \+ 0x[0-9a-f]+\]', I[k-1].op_str) and re.fullmatch(r'\w+ ptr \[rcx(?: \+ (?:0x)?[0-9a-f]+)?\], [re]ax', i.op_str): s.held.add(I[k-1].operands[1].mem.disp)   # `f()->n == g()->n`
+        if m in ('xor', 'add', 'sub', 'and', 'or', 'imul') and i.op_str == 'rcx, rax' and k > 2:   # `*p ^= f() + n`: both sides were put away
+            a, b, c = (re.fullmatch(q, z.op_str) for q, z in ((r'qword ptr (\[rsp \+ 0x[0-9a-f]+\]), rax', I[k-3]), (r'rax, qword ptr (\[rsp \+ 0x[0-9a-f]+\])', I[k-2]), (r'rcx, qword ptr (\[rsp \+ 0x[0-9a-f]+\])', I[k-1])))
+            if a and b and c and a[1] == c[1] and I[k-3].mnemonic == I[k-2].mnemonic == I[k-1].mnemonic == 'mov': s.held.add(I[k-2].operands[1].mem.disp); s.cpp17 = True
         if m in ('mov', 'movabs'):
             if o[0].type == X.X86_OP_REG:
                 d = i.reg_name(o[0].reg); n = s.val(i, o[1]); s.setreg(d, n if n.sz == o[0].size else zx(n, o[0].size)); s.fresh[REG[d][0]] = len(s.items)
@@ -651,6 +655,7 @@ class Reader:
             for w in A: s.use(w)
             if s.pend is not None and s.pend.u: s.pend = None
             n = N('call', z, [N('intr', 8, d=nm)] + A, None); n.x = z; s.pendend = end; s.pend = n; s.R = {'rax': n}; s.fresh['rax'] = len(s.items); return k + 1
+        if m == 'pause': s.flush(i.address); s.emit('S', end, N('do', 0, [N('call', 4, [N('intr', 8, d='_mm_pause')])])); return k + 1
         if m == 'call': s.unread(); return s.call(I, k)
         if m == 'alloca': s.setreg(i.reg_name(o[0].reg), N('alloca', 8, [s.reg(i.src)])); s.fresh[REG[i.reg_name(o[0].reg)][0]] = len(s.items); return k + 1
         if m == 'mul' and [z.mnemonic for z in I[k+1:k+3]] == ['mov', 'cmovo'] and s.R.get('rax') is not None and s.R['rax'].op == 'c':
@@ -700,6 +705,17 @@ class Reader:
             if n.sz != 16: raise Bail('part of a vector')
             if i.reg_name(o[1].reg) != 'xmm0': s.byv.add(i.address + i.size)   # xmm0 is in use: the copy is made inside an expression
             s.store(i, o[0], n); return k + 1
+        if m in ('movss', 'movsd') and o[0].type == o[1].type == X.X86_OP_REG:   # _mm_set_ss and _mm_move_ss
+            x, y = s.F.get(i.reg_name(o[0].reg)), s.F.get(i.reg_name(o[1].reg))
+            if x is not None and y is not None:
+                if x.op == 'fc' and x.d == 0.0 and y.sz == z and y.op != 'call': return put(N('sse', 16, [y], '_mm_set_ss' if z == 4 else '_mm_set_sd'))
+                if x.sz == y.sz == 16 and z == 4: return put(N('sse', 16, [x, y], '_mm_move_ss'))
+        if m in ('addss', 'subss', 'mulss', 'divss', 'minss', 'maxss') and (s.F.get(i.reg_name(o[0].reg)) or const(0, 4)).sz == 16 and s.F[i.reg_name(o[0].reg)].op != 'call':
+            x = s.F[i.reg_name(o[0].reg)]; y = s.val(i, o[1]) if o[1].type == X.X86_OP_REG else s.load(i, o[1], 16)
+            if y.sz == 16: return put(N('sse', 16, [x, y], '_mm_%s_ss' % m[:3]))
+        if m in ('sqrtss', 'rsqrtss', 'rcpss'):
+            y = s.val(i, o[1]) if o[1].type == X.X86_OP_REG else s.load(i, o[1], 16)
+            if y.sz == 16: return put(N('sse', 16, [y], {'sqrtss': '_mm_sqrt_ss', 'rsqrtss': '_mm_rsqrt_ss', 'rcpss': '_mm_rcp_ss'}[m]))
         if m in ('movss', 'movsd', 'movaps', 'movapd'):
             n = src(1, z)
             if n.op == 'call' and n.x == 'f': n.x = n.sz = z; n.d = 'f'
@@ -721,6 +737,20 @@ class Reader:
             for q in (x, y):
                 if q.op == 'call' and q.x == 'f': q.x = q.sz = 16
             if x.sz == y.sz == 16: return put(N('sse', 16, [x, y], SSE[m]))
+        if m in ('sqrtps', 'rsqrtps', 'rcpps'):
+            y = s.val(i, o[1]) if o[1].type == X.X86_OP_REG else s.load(i, o[1], 16)
+            if y.op == 'call' and y.x == 'f': y.x = y.sz = 16
+            if y.sz == 16: return put(N('sse', 16, [y], {'sqrtps': '_mm_sqrt_ps', 'rsqrtps': '_mm_rsqrt_ps', 'rcpps': '_mm_rcp_ps'}[m]))
+        if m[:3] == 'cmp' and m[-2:] == 'ps' and len(o) == 2:
+            x = s.val(i, o[0]); y = s.val(i, o[1]) if o[1].type == X.X86_OP_REG else s.load(i, o[1], 16)
+            for q in (x, y):
+                if q.op == 'call' and q.x == 'f': q.x = q.sz = 16
+            if x.sz == y.sz == 16: return put(N('sse', 16, [x, y], '_mm_cmp%s_ps' % m[3:-2]))
+        if m == 'movmskps' and o[1].type == X.X86_OP_REG:
+            y = s.val(i, o[1])
+            if y.op == 'call' and y.x == 'f': y.x = y.sz = 16
+            if y.sz == 16: s.setreg(i.reg_name(o[0].reg), N('sse', 4, [y], '_mm_movemask_ps')); s.fresh[REG[i.reg_name(o[0].reg)][0]] = len(s.items); return k + 1
+        if m == 'shufps' and o[1].type == X.X86_OP_REG and o[0].reg == o[1].reg and o[2].imm == 0 and s.val(i, o[0]).sz == 4 and s.val(i, o[0]).op != 'call': return put(N('sse', 16, [s.val(i, o[0])], '_mm_set1_ps'))
         if m == 'shufps':
             x = s.val(i, o[0]); y = s.val(i, o[1]) if o[1].type == X.X86_OP_REG else s.load(i, o[1], 16)
             for q in (x, y):

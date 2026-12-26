@@ -139,7 +139,8 @@ class Flow:
                 for m in range(k, j):
                     n = s.it[m].n
                     if n.op == 'zero' and n.a[0].op == 'ao' and n.a[0].a[0].op == 'sl' and n.a[0].a[0].d == e and n.a[2].d == 1: A[q] = N('empty', 1, d='{}'); s.rd.slots.pop(e, None); s.it[m+1].a = s.it[m].a; del s.it[m]; j -= 1; break
-            p.a[z] = N('byval', 8, [N('fnref', 8, d=c.a[0].d)] + A, T); p.a[z].u = True; p.a[z].x = '{' if c.x == '{' else None
+            W = [[r.q for r in walk(w) if r.op in ('ld', 'call')] for w in A if w.op not in ('empty', 'ref')]; W = [min(w) for w in W if w]; asc = len(W) > 2 and W == sorted(W) and len(set(W)) == len(W) and not any(r.op == 'call' for w in A for r in walk(w))
+            p.a[z] = N('byval', 8, [N('fnref', 8, d=c.a[0].d)] + A, T); p.a[z].u = True; p.a[z].x = '{' if c.x == '{' or asc else None
             s.it[k].a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.count(); k -= 1
         s.index()
     def ends(s):
@@ -173,8 +174,10 @@ class Flow:
             if [z.k for z in (x, c, j, d)] != ['S', 'C', 'J', 'S'] or x.n.op != '=' or d.n.op != 'do' or d.n.a[0].op != 'call' or d.n.a[0].a[0].op != 'fn' or d.n.a[0].a[0].d != RANGE_CHECK: continue
             v = slot_of(x.n.a[0]); l = c.n.a[0] if c.n.op == 'cmp' else None
             if v is None or l is None or slot_of(l) != v or c.n.a[1].op != 'c' or c.t != d.a or j.t != y.a: continue
-            w = [z for z in walk(y.n) if z.op == 'at' and len(z.a) == 2 and z.a[0].op == 'sl' and slot_of(z.a[1]) == v and z.d[0] == 1] if y.n is not None else []
+            w = [z for z in walk(y.n) if z.op == 'at' and len(z.a) == 2 and (z.a[0].op == 'sl' or z.a[0].op == 'ao' and z.a[0].a[0].op == 'g') and slot_of(z.a[1]) == v and z.d[0] == 1] if y.n is not None else []
             if len(w) != 1: raise Bail('range check of something else')
+            if w[0].a[0].op == 'ao':   # an array of the file's or another's, whose size is known here
+                w[0].a[1] = x.n.a[1]; s.rd.gsize = getattr(s.rd, 'gsize', {}); s.rd.gsize[w[0].a[0].a[0].d + w[0].d[1]] = c.n.a[1].d; y.a = x.a; k -= 1; del s.it[k:k+4]; s.rd.slots.pop(v, None); continue
             w[0].a[1] = x.n.a[1]; o = w[0].a[0].d + w[0].d[1]; s.rd.big[o] = max(s.rd.big.get(o, 0), c.n.a[1].d)
             A.append((o, c.n.a[1].d)); y.a = x.a; k -= 1; del s.it[k:k+4]; s.rd.slots.pop(v, None)
         for y in s.it if A else ():   # `a[n - 3]` starts three before the array
@@ -199,6 +202,21 @@ class Flow:
         tg = {y.t for y in s.it if y.t is not None}
         while k >= 0 and s.it[k].k == 'S' and s.it[k].a not in tg: k -= 1
         return k >= 0 and s.it[k].k == 'C'
+    def sse(s):
+        """the result of an intrinsic goes to a slot of the compiler's own first"""
+        while True:
+            s.index(); s.count(); tg = {y.t for y in s.it if y.t is not None}; n = len(s.it)
+            for k in range(len(s.it) - 1):
+                x = s.it[k]; v = slot_of(x.n.a[0]) if x.k == 'S' and x.n.op == '=' and x.n.a[1].op == 'sse' and not x.n.a[1].v else None
+                if v is None or v in s.addrs or len(s.loads.get(v, [])) != 1 or len(s.stores.get(v, [])) != 1: continue
+                l = s.loads[v][0]; j = k + 1
+                while j < len(s.it) and s.it[j].a not in tg and not (s.it[j].n is not None and any(z is l for z in walk(s.it[j].n))) and s.it[j].k == 'S': j += 1
+                if j >= len(s.it) or s.it[j].a in tg or s.it[j].n is None or not any(z is l for z in walk(s.it[j].n)): continue
+                w = x.n.a[1]; w.v = True
+                if s.it[j].n is l: s.it[j].n = w
+                else: s.subst(s.it[j].n, l, w)
+                s.it[k+1].a = x.a; del s.it[k]; s.rd.slots.pop(v, None); s.rd.alone.add(v); break
+            if len(s.it) == n: break
     def inner(s):
         """the parts of a condition worked out behind `&&` or `||`: values of 16 bytes that are only handed on"""
         while True:
@@ -1136,7 +1154,9 @@ class Flow:
                     while g and g[2] != end:
                         g2 = s.group(c, g[0]); g = g2 if g2 and g2[0] < g[0] else None
                     incs = [z.n for z in s.it[k+1:c]]
-                    body = s.parse(g[0]+1 if g else c, q, end, inc, lim); out.append(('for', neg(g[1]) if g else None, incs, body)); k = q + 1; continue
+                    body = s.parse(g[0]+1 if g else c, q, end, inc, lim)
+                    if s.it[q].a in s.gotos: body.append(('label', s.it[q].a))
+                    out.append(('for', neg(g[1]) if g else None, incs, body)); k = q + 1; continue
             if x.k == 'S':
                 r = s.switch(k, hi, cont, lim) if x.n.op == '=' and slot_of(x.n.a[0]) is not None else None
                 if r: out.append(r[0]); k = r[1]; continue
@@ -1302,7 +1322,7 @@ class Flow:
         s.nofold = set(); s.inside = set()
         if len(s.it) > 2 and s.it[-1].k == 'R' and s.it[-1].t is None and s.it[-1].n is not None and s.it[-1].n.op == 'c' and s.it[-1].n.d == 0 and s.it[-2].k == 'S' and s.it[-2].n.op == 'do' and s.it[-2].n.a[0].op == 'call' and s.it[-2].n.a[0].a[0].op == 'fn' and s.it[-2].n.a[0].a[0].d in s.rd.P.wassert and any(x.k == 'R' and x.t is not None for x in s.it):
             s.it[-2].n.d = 'zero'; s.it[-2].e = s.it[-1].e; del s.it[-1]   # assert() of a C file: `x || (_wassert(...), 0)`
-        s.firstgoto(); s.guards(); s.index(); s.throws()
+        s.sse(); s.firstgoto(); s.guards(); s.index(); s.throws()
         s.zeros(); s.ilists(); s.listloops(); s.byvals()
         s.ilists()   # again: elements made from objects passed by value
         s.fresh(); s.temps()

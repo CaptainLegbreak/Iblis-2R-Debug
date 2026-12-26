@@ -269,6 +269,32 @@ Add to this file when something new explains more than one function. One lesson,
   statement. A pointer put away twice (`mov [a], rax; ... mov rax, [a]; mov [b], rax`) says both arms are objects or references, not pointers.
 - The same `or` with `mov rax, [this]; mov rax, [rax]; movsxd rax, [rax+4]` near it is the constructor of a class with a virtual base (a stream); its last argument says whether it is the whole object. Not written by the translator yet (25 open).
 
+## Small differences and the source behind them (2d-9zy1, 2026-12-25 night, measured; the translator writes all of these)
+
+- **`X v = { a, b };` works its arguments out from left to right**, `X v(a, b)` and `f(&v, a, b)` from right to left. `cvtsi2ss xmm0, [a]; cvtsi2ss xmm1, [b]; movaps xmm2, xmm1; movaps xmm1, xmm0` before a constructor means
+  braces. The same holds for list elements and for `return { a, b };` of a class (a constructor on the hidden pointer, then `mov rax, [p]`).
+- **`mov ecx, [slot]; cmp ecx, [rax+8]` after a call**: the slot is the compiler's: `f(a) < g(b)->n`. A variable is compared in memory (`mov rax, [rax+8]; cmp [slot], rax`). `mov rcx, [slot]; mov rax, rcx; mov rcx, [slot2]; div rcx`
+  is `f() % g()`, and `mov rcx, [slot]; mov r8d, ecx` a 64-bit value worked out before the call and cut for its argument.
+- **`mov eax, eax`** between an unsigned sum and `mov edx, eax`: the parameter has 8 bytes (`size_t`), not 4.
+- **`lea rax, [rcx+rax+28h]; mov [g], eax`** is `g += p->n + sizeof(T)`: 64-bit because of `sizeof`. With an `int` constant it is `lea eax`.
+- **`mov eax, 8; imul rax, rax, 0`** is `p[0]`. `*p` and `*(p + 0)` don't work the index out.
+- **`cmp x, 0; je next; jmp out`** is a one-case `switch`, or `if (x != 0) break;` when `out` lies behind the loop. A `goto` to a label further on writes its jump twice; `break`, `else` and `return` write it once, and so does a `goto` back.
+- **An `if` with nothing in it leaves its last operand's load**: `if (p[0] == '0' && p[1] != 'x' && p[1]) {}` ends in `movsx eax, [p+1]` and no compare. For an int only the address is worked out, for a pointer nothing is left.
+- **`mov rax, [p]` in front of `mov rdi, [p]; xor eax, eax; rep stosb`** (or a struct copy): the class has a base without members. `if (*(int*)p) {}` writes the same.
+- **`cmp ax, [slot]`** without `movzx` compares an `enum class` of 16 bits, `cmp al, 3; jae` one of 8.
+- **`mov rax, [a]; mov [b], rax; ... call [b]`**: a function pointer that is a variable is put away before its arguments are worked out. When it comes straight from `p->f` it is put away once.
+- **`and eax, 3; test eax, eax` right after a bit field was written**: `if (x->b = ...)`. The value is the field's, already shifted.
+- **A `static thread_local`** of the file's own is read straight from the thread's block. An `extern` one adds a check whether it has been set up.
+- **`dynamic_cast<D*>(p)`** needs only the two class names, which stand in the type descriptors it hands to `__RTDynamicCast`.
+- **A result of `_mm_...` goes to a slot of its own first.** `movaps [t], xmm0; movaps xmm0, [t]; ret` is `return _mm_sqrt_ps(x);`; a variable would be one more store. `movss xmm1, xmm0` after `xorps xmm1, xmm1` is `_mm_set_ss(f)`,
+  `addss` between two whole vectors `_mm_add_ss`.
+- **`mov rdx, [this]; mov rdx, [rdx]; mov [t], rdx` with the object left in rcx** (a virtual call in C++14): one of the arguments is an object cut down to its base class, `f((D3D12_CPU_DESCRIPTOR_HANDLE)x)` with x a CD3DX12 handle.
+  What stands in a slot in front of the call is that copy, no variable (0x143374920).
+- **`x ^= f() + ...` in C++17 puts both sides away** (`mov [a], rax; mov rax, [p]; mov rax, [rax]; mov [b], rax; mov rax, [a]; mov rcx, [b]; xor rcx, rax`), in C++14 neither.
+- **`mov rax, [value]; mov rcx, [place]; mov [rcx], rax`** between two locals is `__iso_volatile_store64(place, value)`, what `std::atomic` stores with. A plain assignment loads the place first.
+- **`call __report_rangecheckfailure`** stands only where a `char` array of known size is indexed by its own name: `extern char g_szText[256]; g_szText[i] = 0;`, not through a pointer.
+- **The judge tells overloaded constructors apart by the class name in the first parameter**, so at most one of them may start with a plain type, and that one goes last.
+
 ## Library functions: use the library's own source (2d-8osc, 2026-12-25)
 
 About 1 MB came out equal in one afternoon this way, `vpx_fdct32x32_sse2` (105 KB) and PCRE's `match` (141 KB) among it. Before working on a big function by hand, look whether it is a library's.

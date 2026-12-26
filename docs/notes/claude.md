@@ -81,3 +81,5 @@
 - 2026-12-25 evening, 2d-cx7a: the order of a frame's locals is known exactly now (docs/LESSONS.md, `order()` in `contrib/translate/frame.py`), and the translator picks sizes by it. Run over the 1,138 smaller functions it already
   translated but not equally, it solved 14: what is left there differs in its statements, not in its frame. The functions over 6,000 bytes are closer than their size suggests: 20 of the first 110 came out equal, several more are
   within 20 instructions (0x1439EE840, 0x14199C170, 0x14054D320). About 75 of them have never been tried. The functions with C++ exception handling (94, 41 KB) I set aside; `contrib/translate/ehmap.py` reads their tables.
+- 2026-12-25 night, 2d-9zy1: I go through the functions the translator writes but not equally, sorted by how many kinds of difference they have (about 145 of 900 had one). Each kind found goes into the translator and
+  into docs/LESSONS.md, "Small differences and the source behind them". Worth a second run over what was tried before 21:00.

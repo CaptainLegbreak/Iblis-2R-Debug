@@ -88,6 +88,7 @@ def proto(t):
         if sg is None or va or '::' in n or '~' in n or 'operator' in n: raise Bail('complex prototype ' + str(e.get('proto'))[:60])
         COMPLEX.add(t); r = None
     if n == 'operator new[]' and sg and len(sg) == 1: return n, 'void*', ['unsigned long long'], False, False
+    if n == 'operator new[]' and sg and len(sg) == 2: return n, 'void*', ['unsigned long long', 'void*'], False, False
     if n == 'operator delete[]' and sg and len(sg) == 1: return n, 'void', ['void*'], False, False
     if '<' in n or re.search(r'operator \W?\w+\W*$', n) and not re.search(r'operator (new|delete)(\[\])?$', n): raise Bail('special name ' + n[:30])
     if ('~' in n or 'operator' in n) and not re.search(r'operator (new|delete)(\[\])?$', n):
@@ -151,6 +152,7 @@ def oddproto(rva):
 def selfinfo(rva):
     k = '0x%016X' % (rva + BASE); e = RF.get(k); n = NM.get(rva + BASE); nm = e['name'] if e and e.get('name') and not e['name'].startswith('sub_') else n['name'] if n and n['source'] != 'placeholder' else (e or {}).get('name') or 'sub_%016X' % (rva + BASE)
     if e and str(e.get('source')) == 'declarations in 0 unit(s)' and ('~' in nm or nm.startswith('operator')) and '::' not in nm: nm = 'sub_%016X' % (rva + BASE); e = None   # nobody says what it belongs to
+    if re.fullmatch(r'~[A-Za-z_]+(_[0-9A-F]+)+(_\d+)?', nm) and str((e or {}).get('source')).startswith('declarations'): nm = 'sub_%016X' % (rva + BASE)   # a class made up for a call: nobody knows its name
     if '<' in nm or '~' in nm or 'operator' in nm or '`' in nm: raise Bail('special name')
     if '::' not in nm and NAMESAKES.get(nm, k) != k: nm = 'sub_%016X_%s' % (rva + BASE, nm)   # another function has the name already
     r = parse_proto((e or {}).get('proto')) if e else None
