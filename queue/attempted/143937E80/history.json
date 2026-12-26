@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-mr5v",
+  "contributor": "Mars",
+  "claimed": "2026-12-26 14:24:35Z",
+  "released": "2026-12-26 14:26:31Z",
+  "reason": "own 2281 bytes EQUAL (OpenEXR 2.2.1 InputFile::setFrameBuffer as published); only the compiler-made ??_H for new half[n] differs: the unit must be C++14 and makes the 92-byte ??_H, the program's 0x14033B950 is the 102-byte C++17 one. Tried c++17, eh:sc, explicit iterator call, declaring/defining __vec_ctor: see NOTES. Needs a tool rule: accept ??_H from either standard",
+  "compiles": 1,
+  "distance": 1010,
+  "last_problem": "??_H@YAXPEAX_K1P6APEAX0@Z@Z: ours is 92 bytes, the original is 102",
+  "best": true
+ }
+]
