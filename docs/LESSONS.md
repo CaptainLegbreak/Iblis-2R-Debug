@@ -353,3 +353,11 @@ About 1 MB came out equal in one afternoon this way, `vpx_fdct32x32_sse2` (105 K
 - **The build verification tests** (0x1407731A0, 0x140773410, 0x1407736D0, 0x14078A060, 0x140788B40, 0x1407E57E0, 0x1408152C0, 0x1408157F0, 0x1408CFCA0): a braced list of `Step(lambda, 3000)`. Write each lambda's `std::function` as a class of its own with its constructor's address, a lambda with captures as a class made in place,
   and one made by a function as a class with an empty default constructor (C++17), or there is one copy too many.
 - **Default member values and `T t = { a, b };`** store member by member without clearing the padding, and clear an array member (`char a40[8] = {}`) with `rep stosb` (0x1404BFFC0, 0x1405224A0). Such a struct doesn't bring a stack cookie either.
+- **`movzx ecx, x; mov r9d, ecx`** for an argument: the parameter is an `int`, not an `unsigned short` or `unsigned char` (0x1404F4F10, 0x14049CF60, 0x14073F310).
+- **`v[i]` in C++17 puts the object away before it works out `i`**, a call `v.at(i)` doesn't. When the original has `lea`/`add` of a member, a slot, then the index, write a class with `operator[]` and subscript the member itself: `pState->tList[i]`,
+  also for a member at offset 0 (0x143FBFC40, 0x1406A6490, 0x1406A6850); `&pArray[f()]` likewise (0x140498BA0).
+- **A class given back by value and passed on by value has one copy** when it has a default constructor and the unit is C++17 (`Apply(&tSave, Make(...))`, 0x1404D1C10, 0x1404D1D80). In 0x143F0AD20 the call's other arguments had to stand in the call, too.
+- **A `const T&` bound to a temporary**, `const List& r = List(c ? A() : B());`: the pointer is stored before the conditional temporaries are destroyed (0x143F892D0).
+- **`case 0: return;`** gives a compare and a jump of its own where `case 0: break;` gives none (0x14046A3A0). **`if (false) { if (f()) ... }`** keeps `f()`, `if (false && f())` drops it (RapidJSON's flags, 0x1403C9C20, 0x1403CBE60).
+- RapidJSON 1.1.0's own text is equal with this build's names put in (0x1403E02A0): start from it.
+- **`mov byte ptr [rsp + 20h], 1` before a call isn't always a fifth argument**: when the frame has no room for one, it is a local that is never read (0x143FC8930).
