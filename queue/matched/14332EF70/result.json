@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014332EF70",
+ "target": "sub_000000014332EF70",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143324250",
+  "0x0000000143324350",
+  "0x0000000143324430",
+  "0x0000000143324BC0",
+  "0x0000000143324DF0",
+  "0x0000000143325190",
+  "0x0000000143325210",
+  "0x0000000143325710",
+  "0x0000000143325DF0",
+  "0x0000000143326DF0",
+  "0x0000000143327730",
+  "0x0000000143327D10",
+  "0x0000000143327D90",
+  "0x0000000143327F90",
+  "0x000000014332EF70"
+ ],
+ "imports": {},
+ "source_sha256": "7cc469b50b9c147d53d369f7996d0f6e4dbb4e149fa1cd408cb9753a707e8f17",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 00:10:56",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 01:37:48Z",
+   "released": "2026-12-26 05:33:58Z",
+   "reason": "translator, late 2026-12-25: 22 instructions differ, DIFF data $LN38: 30 byte(s) differ, first at +0x4",
+   "compiles": 1,
+   "distance": 30,
+   "last_problem": "data $LN38: 30 byte(s) differ, first at +0x4: ours 10 02 01 00 48 8d 8c 24 / original 00 02 01 00 48 8d 8c 24",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 09:06:28"
+}

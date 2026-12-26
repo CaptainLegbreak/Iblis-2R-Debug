@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143141370",
+ "target": "ClutterSystem::RenderModels",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143141370"
+ ],
+ "imports": {},
+ "source_sha256": "7e5dc90ab7dcc1568e991134e376cbd209167b1e49c59f154d0bf3efdcec9c61",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 08:17:43",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 09:06:28"
+}

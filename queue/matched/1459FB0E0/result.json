@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001459FB0E0",
+ "target": "fast_mp_invmod",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001459FB0E0"
+ ],
+ "imports": {},
+ "source_sha256": "b98cb522c658d6abf99d1be47e5384150d5f10e09db4a495743a6ecd35a8f493",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 01:00:18",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 09:06:28"
+}
