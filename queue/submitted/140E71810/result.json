@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E71810",
+ "target": "SKILLITEM_HandleItemEffectSkill",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E71810",
+  "0x0000000140E75D40"
+ ],
+ "imports": {},
+ "source_sha256": "23f3d580e569d8ede44a8d0dbe050b594a5dc681ac345e3ff3fd0d6b6180c612",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 02:13:35",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

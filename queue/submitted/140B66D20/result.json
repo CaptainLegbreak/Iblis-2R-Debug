@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B66D20",
+ "target": "DRLGOUTPLACE_SetBlankBorderGridCells",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B66D20"
+ ],
+ "imports": {},
+ "source_sha256": "ca11df4cdd80212cce3205d3d1471894088c3ca0d6cc1ff93d0714b204cfa54f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 02:13:44",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

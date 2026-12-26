@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E35B20",
+ "target": "SKILLS_SrvSt29_Sacrifice",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E35B20",
+  "0x0000000140E3DCC0"
+ ],
+ "imports": {},
+ "source_sha256": "ed3277583be093d15677a0cda1aec205d41d10664a16d8ea56cd24ab9c2a94c6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 02:13:50",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

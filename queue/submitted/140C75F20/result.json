@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C75F20",
+ "target": "D2GAME_PACKETS_SendPacket0x67Ex",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C75F20",
+  "0x0000000140C81040",
+  "0x0000000140C81CB0"
+ ],
+ "imports": {},
+ "source_sha256": "1c1c54d461881fcdee7632029327320c4a3442d4f32d619e1e47cf89565c051f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 02:13:26",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}

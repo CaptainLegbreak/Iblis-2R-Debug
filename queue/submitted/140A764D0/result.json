@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A764D0",
+ "target": "INVENTORY_SetBowHandComponents",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A764D0",
+  "0x0000000140A7BBA0",
+  "0x0000000140A7C6E0",
+  "0x0000000140A7D220",
+  "0x0000000140A7EC00"
+ ],
+ "imports": {},
+ "source_sha256": "3967c786572ac37eead50708b1108ef8363517db54d2cdb928b5e16e11d1fdf5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 02:13:24",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": []
+}
