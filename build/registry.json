@@ -57162,6 +57162,54 @@
 "source": "declarations in 1 unit(s)",
 "text": "extern unsigned long long g_0000000149D2C5D0;"
 },
+"0x0000000149D2C5F0": {
+"name": "g_0000000149D2C5F0",
+"proto": "int",
+"source": "declarations in 1 unit(s)",
+"text": "extern int g_0000000149D2C5F0;"
+},
+"0x0000000149D2C618": {
+"name": "g_0000000149D2C618",
+"proto": "int",
+"source": "declarations in 1 unit(s)",
+"text": "extern int g_0000000149D2C618;"
+},
+"0x0000000149D2C61C": {
+"name": "g_0000000149D2C61C",
+"proto": "unsigned char",
+"source": "declarations in 1 unit(s)",
+"text": "extern unsigned char g_0000000149D2C61C;"
+},
+"0x0000000149D2C61D": {
+"name": "g_0000000149D2C61D",
+"proto": "unsigned char",
+"source": "declarations in 1 unit(s)",
+"text": "extern unsigned char g_0000000149D2C61D;"
+},
+"0x0000000149D2C61E": {
+"name": "g_0000000149D2C61E",
+"proto": "unsigned char",
+"source": "declarations in 1 unit(s)",
+"text": "extern unsigned char g_0000000149D2C61E;"
+},
+"0x0000000149D2C61F": {
+"name": "g_0000000149D2C61F",
+"proto": "unsigned char",
+"source": "declarations in 1 unit(s)",
+"text": "extern unsigned char g_0000000149D2C61F;"
+},
+"0x0000000149D2C638": {
+"name": "g_0000000149D2C638",
+"proto": "unsigned char",
+"source": "declarations in 1 unit(s)",
+"text": "extern unsigned char g_0000000149D2C638;"
+},
+"0x0000000149D2C639": {
+"name": "g_0000000149D2C639",
+"proto": "unsigned char",
+"source": "declarations in 1 unit(s)",
+"text": "extern unsigned char g_0000000149D2C639;"
+},
 "0x0000000149D2C6C0": {
 "name": "g_0000000149D2C6C0",
 "proto": "char[]",
@@ -59895,14 +59943,14 @@
 "0x0000000149DCCEF8": {
 "name": "g_0000000149DCCEF8",
 "proto": "bool[]",
-"source": "declarations in 4 unit(s)",
+"source": "declarations in 5 unit(s)",
 "text": "extern bool g_0000000149DCCEF8[];"
 },
 "0x0000000149DCCF28": {
 "name": "g_0000000149DCCF28",
 "proto": "bool[]",
-"source": "declarations in 2 unit(s)",
-"text": "extern bool g_0000000149DCCF28[41];"
+"source": "declarations in 3 unit(s)",
+"text": "extern bool g_0000000149DCCF28[];"
 },
 "0x0000000149DCCF54": {
 "name": "g_0000000149DCCF54",
@@ -93941,7 +93989,7 @@
 "0x0000000140335370": {
 "name": "Allocator_143E5C680",
 "proto": "void*(void*)",
-"source": "declarations in 1681 unit(s)",
+"source": "declarations in 1682 unit(s)",
 "text": "void* sub_0000000140335370(void*);"
 },
 "0x0000000140335380": {
@@ -95765,7 +95813,7 @@
 "0x0000000140340B00": {
 "name": "sub_0000000140340B00",
 "proto": "int(void*,void*,...)",
-"source": "declarations in 9 unit(s)",
+"source": "declarations in 10 unit(s)",
 "text": "int sub_0000000140340B00(void*, void*, ...);"
 },
 "0x0000000140340B70": {
@@ -96947,7 +96995,7 @@
 "0x0000000140347B40": {
 "name": "sub_0000000140347B40",
 "proto": "void*(void*)",
-"source": "declarations in 33 unit(s)",
+"source": "declarations in 34 unit(s)",
 "text": "void* sub_0000000140347B40(void*);"
 },
 "0x0000000140347B60": {
@@ -101285,7 +101333,7 @@
 "0x0000000140369570": {
 "name": "sub_0000000140369570",
 "proto": "int()",
-"source": "declarations in 17 unit(s)",
+"source": "declarations in 18 unit(s)",
 "text": "int sub_0000000140369570();"
 },
 "0x0000000140369580": {
@@ -101909,7 +101957,7 @@
 "0x000000014036DC80": {
 "name": "sub_000000014036DC80",
 "proto": "void()",
-"source": "declarations in 1 unit(s)",
+"source": "definition in 0x000000014036DC80",
 "text": "void sub_000000014036DC80();"
 },
 "0x000000014036E5A0": {
@@ -103935,7 +103983,7 @@
 "text": null
 },
 "0x00000001403858C0": {
-"name": "sub_00000001403858C0",
+"name": "Static_1403858C0",
 "proto": "void*(void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void* sub_00000001403858C0(void*);"
@@ -104319,7 +104367,7 @@
 "text": null
 },
 "0x0000000140387490": {
-"name": "sub_0000000140387490",
+"name": "~Static_1403858C0",
 "proto": "void(void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000140387490(void*);"
@@ -106343,7 +106391,7 @@
 "0x000000014039A1F0": {
 "name": "sub_000000014039A1F0",
 "proto": "void*(void*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "void* sub_000000014039A1F0(void*);"
 },
 "0x000000014039A210": {
@@ -115343,7 +115391,7 @@
 "0x0000000140404390": {
 "name": "sub_0000000140404390",
 "proto": "bool()",
-"source": "declarations in 28 unit(s)",
+"source": "declarations in 29 unit(s)",
 "text": "bool sub_0000000140404390();"
 },
 "0x00000001404043B0": {
@@ -115727,7 +115775,7 @@
 "0x000000014040D2A0": {
 "name": "sub_000000014040D2A0",
 "proto": "void*(void*,void*)",
-"source": "declarations in 43 unit(s)",
+"source": "declarations in 44 unit(s)",
 "text": "void* sub_000000014040D2A0(void*, void*);"
 },
 "0x000000014040D2D0": {
@@ -126725,13 +126773,13 @@
 "0x00000001404BA630": {
 "name": "sub_00000001404BA630",
 "proto": "void*()",
-"source": "declarations in 14 unit(s)",
+"source": "declarations in 15 unit(s)",
 "text": "void* sub_00000001404BA630();"
 },
 "0x00000001404BA640": {
 "name": "sub_00000001404BA640",
 "proto": "void*()",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "void* sub_00000001404BA640();"
 },
 "0x00000001404BA650": {
@@ -142072,9 +142120,9 @@
 },
 "0x00000001405784B0": {
 "name": "sub_00000001405784B0",
-"proto": "void(int,void*)",
-"source": "declarations in 5 unit(s)",
-"text": "void sub_00000001405784B0(int, void*);"
+"proto": "void(int,Object_1405784B0*)",
+"source": "definition in 0x00000001405784B0",
+"text": "void sub_00000001405784B0(int nArg1, Object_1405784B0* pArg2);"
 },
 "0x0000000140578E70": {
 "name": "sub_0000000140578E70",
@@ -142141,6 +142189,18 @@
 "proto": "void(Registry_1409A3300*,void*)",
 "source": "definition in 0x000000014057A770",
 "text": "void sub_000000014057A770(Registry_1409A3300* pArg1, void* pArg2);"
+},
+"0x000000014057A7A0": {
+"name": "sub_000000014057A7A0",
+"proto": "void(void*,void*,void*,void*,void*,void*,void*,void*,void*,void*,void*,void*)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_000000014057A7A0(void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*);"
+},
+"0x000000014057A8B0": {
+"name": "sub_000000014057A8B0",
+"proto": "void(void*)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_000000014057A8B0(void*);"
 },
 "0x000000014057AEB0": {
 "name": "sub_000000014057AEB0",
@@ -154811,7 +154871,7 @@
 "0x000000014067B010": {
 "name": "sub_000000014067B010",
 "proto": "void*(void*)",
-"source": "declarations in 120 unit(s)",
+"source": "declarations in 121 unit(s)",
 "text": "void* sub_000000014067B010(void*);"
 },
 "0x000000014067B030": {
@@ -178571,8 +178631,8 @@
 "0x00000001408B2870": {
 "name": "sub_00000001408B2870",
 "proto": "void(unsigned char,void*,void*,void*)",
-"source": "declarations in 2 unit(s)",
-"text": "void sub_00000001408B2870(unsigned char, void*, void*, void*);"
+"source": "definition in 0x00000001408B2870",
+"text": "void sub_00000001408B2870(unsigned char nArg1, void* pArg2, void* pArg3, void* pArg4);"
 },
 "0x00000001408B3210": {
 "name": "sub_00000001408B3210",
@@ -184229,7 +184289,7 @@
 "0x0000000140912A20": {
 "name": "sub_0000000140912A20",
 "proto": "int(void*,int,unsigned short)",
-"source": "declarations in 4 unit(s)",
+"source": "declarations in 5 unit(s)",
 "text": "int sub_0000000140912A20(void*, int, unsigned short);"
 },
 "0x0000000140912AB0": {
@@ -287573,7 +287633,7 @@
 "0x000000014103E300": {
 "name": "sub_000000014103E300",
 "proto": "void()",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "void sub_000000014103E300();"
 },
 "0x000000014103E320": {
@@ -289745,7 +289805,7 @@
 "0x0000000141066BE0": {
 "name": "sub_0000000141066BE0",
 "proto": "void(void*)",
-"source": "declarations in 26 unit(s)",
+"source": "declarations in 27 unit(s)",
 "text": "void sub_0000000141066BE0(void*);"
 },
 "0x0000000141066C20": {
@@ -290237,7 +290297,7 @@
 "0x000000014106B440": {
 "name": "sub_000000014106B440",
 "proto": "void*(void*)",
-"source": "declarations in 22 unit(s)",
+"source": "declarations in 23 unit(s)",
 "text": "void* sub_000000014106B440(void*);"
 },
 "0x000000014106B460": {
@@ -290297,7 +290357,7 @@
 "0x000000014106B7E0": {
 "name": "sub_000000014106B7E0",
 "proto": "void*(void*,void*,void*)",
-"source": "declarations in 19 unit(s)",
+"source": "declarations in 20 unit(s)",
 "text": "void* sub_000000014106B7E0(void*, void*, void*);"
 },
 "0x000000014106BFE0": {
@@ -290423,7 +290483,7 @@
 "0x000000014106F540": {
 "name": "sub_000000014106F540",
 "proto": "void*(void*)",
-"source": "declarations in 37 unit(s)",
+"source": "declarations in 38 unit(s)",
 "text": "void* sub_000000014106F540(void*);"
 },
 "0x000000014106F570": {
@@ -326519,7 +326579,7 @@
 "0x0000000141384520": {
 "name": "sub_0000000141384520",
 "proto": "void*(void*)",
-"source": "declarations in 37 unit(s)",
+"source": "declarations in 38 unit(s)",
 "text": "void* sub_0000000141384520(void*);"
 },
 "0x0000000141384540": {
@@ -327845,7 +327905,7 @@
 "0x00000001413ADA80": {
 "name": "sub_00000001413ADA80",
 "proto": "void*(void*,void*)",
-"source": "declarations in 17 unit(s)",
+"source": "declarations in 18 unit(s)",
 "text": "void* sub_00000001413ADA80(void*, void*);"
 },
 "0x00000001413ADAC0": {
@@ -334085,7 +334145,7 @@
 "0x0000000141420550": {
 "name": "sub_0000000141420550",
 "proto": "float(void*)",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "float sub_0000000141420550(void*);"
 },
 "0x0000000141420570": {
@@ -336010,9 +336070,9 @@
 },
 "0x0000000141445900": {
 "name": "sub_0000000141445900",
-"proto": "void(void*,void*,void*,void*,void*,void*,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000141445900(void*, void*, void*, void*, void*, void*, void*);"
+"proto": "void(void*,Object_141445900_2*,void*,void*,void*,void*,void*)",
+"source": "definition in 0x0000000141445900",
+"text": "void sub_0000000141445900(void* pArg1, Object_141445900_2* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7);"
 },
 "0x0000000141445ED0": {
 "name": "sub_0000000141445ED0",
@@ -336725,13 +336785,13 @@
 "0x00000001414507C0": {
 "name": "sub_00000001414507C0",
 "proto": "void*(void*,void*,void*)",
-"source": "declarations in 7 unit(s)",
+"source": "declarations in 8 unit(s)",
 "text": "void* sub_00000001414507C0(void*, void*, void*);"
 },
 "0x00000001414508C0": {
 "name": "sub_00000001414508C0",
 "proto": "void*(void*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "void* sub_00000001414508C0(void*);"
 },
 "0x00000001414508E0": {
@@ -336809,7 +336869,7 @@
 "0x0000000141450BD0": {
 "name": "sub_0000000141450BD0",
 "proto": "void*(void*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "void* sub_0000000141450BD0(void*);"
 },
 "0x0000000141450C00": {
@@ -336865,6 +336925,12 @@
 "proto": "void(void*,void*,void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000141450EB0(void*, void*, void*);"
+},
+"0x0000000141450F80": {
+"name": "sub_0000000141450F80",
+"proto": "void*(void*)",
+"source": "declarations in 1 unit(s)",
+"text": "void* sub_0000000141450F80(void*);"
 },
 "0x0000000141450FE0": {
 "name": "sub_0000000141450FE0",
@@ -338357,7 +338423,7 @@
 "0x0000000141476780": {
 "name": "sub_0000000141476780",
 "proto": "void(void*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "void sub_0000000141476780(void*);"
 },
 "0x0000000141476B50": {
@@ -338375,7 +338441,7 @@
 "0x0000000141476D10": {
 "name": "sub_0000000141476D10",
 "proto": "void(void*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "void sub_0000000141476D10(void*);"
 },
 "0x0000000141476F10": {
@@ -485324,6 +485390,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "void* sub_0000000142EB95C0(void*);"
 },
+"0x0000000142EB9BB0": {
+"name": "sub_0000000142EB9BB0",
+"proto": "void(void*,Object_142EB9BB0_4*,void*)",
+"source": "definition in 0x0000000142EB9BB0",
+"text": "void sub_0000000142EB9BB0(void* pArg1, Object_142EB9BB0_4* pArg2, void* pArg3);"
+},
 "0x0000000142EBA460": {
 "name": "sub_0000000142EBA460",
 "proto": "void(void*,Object_142EBA460_2*,void*)",
@@ -485423,7 +485495,7 @@
 "0x0000000142EBF820": {
 "name": "sub_0000000142EBF820",
 "proto": "void(void*,void*)",
-"source": "declarations in 7 unit(s)",
+"source": "declarations in 8 unit(s)",
 "text": "void sub_0000000142EBF820(void*, void*);"
 },
 "0x0000000142EBFA50": {
@@ -506885,14 +506957,14 @@
 "0x0000000143073EF0": {
 "name": "sub_0000000143073EF0",
 "proto": "bool(void*,void*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "bool sub_0000000143073EF0(void*, void*);"
 },
 "0x0000000143074650": {
 "name": "sub_0000000143074650",
-"proto": "bool(void*,void*,void*)",
-"source": "declarations in 5 unit(s)",
-"text": "bool sub_0000000143074650(void*, void*, void*);"
+"proto": "bool(void*,Object_143074650_3*,Object_143074650_4*)",
+"source": "definition in 0x0000000143074650",
+"text": "bool sub_0000000143074650(void* pArg1, Object_143074650_3* pArg2, Object_143074650_4* pArg3);"
 },
 "0x0000000143074D10": {
 "name": "sub_0000000143074D10",
@@ -507143,7 +507215,7 @@
 "0x0000000143080ED0": {
 "name": "sub_0000000143080ED0",
 "proto": "void(void*,void*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "void sub_0000000143080ED0(void*, void*);"
 },
 "0x0000000143081D10": {
@@ -507399,7 +507471,7 @@
 "text": "void* sub_000000014308B320(Object_14308B320* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7);"
 },
 "0x000000014308B590": {
-"name": "sub_000000014308B590",
+"name": "Object_14308B590",
 "proto": "void*(void*,void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void* sub_000000014308B590(void*, void*);"
@@ -616511,7 +616583,7 @@
 "0x0000000143776810": {
 "name": "sub_0000000143776810",
 "proto": "void*(void*,void*)",
-"source": "declarations in 6 unit(s)",
+"source": "declarations in 7 unit(s)",
 "text": "void* sub_0000000143776810(void*, void*);"
 },
 "0x0000000143776840": {
@@ -622073,7 +622145,7 @@
 "0x00000001437D6450": {
 "name": "LogWrite",
 "proto": "void(char const*,int,char const*,int,char const*,...)",
-"source": "declarations in 1359 unit(s)",
+"source": "declarations in 1360 unit(s)",
 "text": "void LogWrite(char const*, int, char const*, int, char const*, ...);"
 },
 "0x00000001437D6530": {
@@ -833710,9 +833782,9 @@
 },
 "0x0000000145357D50": {
 "name": "sub_0000000145357D50",
-"proto": "bool(void*,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_0000000145357D50(void*, void*);"
+"proto": "bool(Object_145357D50*,Object_145357D50_1*)",
+"source": "definition in 0x0000000145357D50",
+"text": "bool sub_0000000145357D50(Object_145357D50* pArg1, Object_145357D50_1* pArg2);"
 },
 "0x00000001453580D0": {
 "name": "sub_00000001453580D0",
@@ -834227,7 +834299,7 @@
 "0x000000014535C4A0": {
 "name": "sub_000000014535C4A0",
 "proto": "void*(void*)",
-"source": "declarations in 6 unit(s)",
+"source": "declarations in 7 unit(s)",
 "text": "void* sub_000000014535C4A0(void*);"
 },
 "0x000000014535C630": {
@@ -834863,7 +834935,7 @@
 "0x00000001453627C0": {
 "name": "sub_00000001453627C0",
 "proto": "void*()",
-"source": "declarations in 7 unit(s)",
+"source": "declarations in 8 unit(s)",
 "text": "void* sub_00000001453627C0();"
 },
 "0x0000000145362860": {
