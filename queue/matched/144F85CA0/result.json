@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000144F85CA0",
  "target": "compile_char1_matchingpath",
  "problems": [],
@@ -32,5 +32,7 @@
  "contributor": "8osc",
  "chat": "2d-8osc",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 02:38:00"
 }
