@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-25 10:50:11Z",
   "reason": "contrib/translate: not translated: sign trick"
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "time": "2026-12-26 15:30:39Z",
+  "reason": "Batch 45 screen skip: 1820 B ImaAdpcmCompress is a large arithmetic codec block with two table globals; released untried per screen"
  }
 ]
