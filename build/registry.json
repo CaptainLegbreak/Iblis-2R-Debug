@@ -149165,7 +149165,7 @@
 "0x0000000140590550": {
 "name": "sub_0000000140590550",
 "proto": "void*(void*,void*)",
-"source": "declarations in 4 unit(s)",
+"source": "declarations in 5 unit(s)",
 "text": "void* sub_0000000140590550(void*, void*);"
 },
 "0x00000001405905B0": {
@@ -183861,10 +183861,10 @@
 "text": "void sub_0000000140889640(void*, void*, void*);"
 },
 "0x0000000140889720": {
-"name": "if",
-"proto": "_TRY_BEGIN(this>good&&this>flags&ios_base :: unitbuf)",
-"source": "definition in 0x0000000140889720",
-"text": "_TRY_BEGIN if (this->good() && this->flags() & ios_base::unitbuf);"
+"name": "sub_0000000140889720",
+"proto": "int(void*)",
+"source": "declarations in 1 unit(s)",
+"text": "int sub_0000000140889720(void*);"
 },
 "0x0000000140889820": {
 "name": "sub_0000000140889820",
@@ -184055,7 +184055,7 @@
 "0x000000014088A9E0": {
 "name": "CopyChars",
 "proto": "void*(void*,void*,void*)",
-"source": "declarations in 8 unit(s)",
+"source": "declarations in 9 unit(s)",
 "text": "void* sub_000000014088A9E0(void*, void*, void*);"
 },
 "0x000000014088AA20": {
@@ -184165,6 +184165,12 @@
 "proto": "auto _Rdbuf()",
 "source": "definition in 0x000000014088B120",
 "text": "const auto _Rdbuf = _Myios::rdbuf();;"
+},
+"0x000000014088B1F0": {
+"name": "std::D::DU?$char_traits::?$basic_streambuf::gbump",
+"proto": null,
+"source": "declarations in 1 unit(s)",
+"text": null
 },
 "0x000000014088B250": {
 "name": "sub_000000014088B250",
@@ -184389,10 +184395,10 @@
 "text": "bool sub_000000014088CBC0(Object_14088CBC0* pArg1, unsigned char nArg2);"
 },
 "0x000000014088CC00": {
-"name": "while",
-"proto": "streamsize _Start_count _Count(<)",
-"source": "definition in 0x000000014088CC00",
-"text": "const streamsize _Start_count = _Count; while (0 < _Count);"
+"name": "sub_000000014088CC00",
+"proto": null,
+"source": "declarations in 1 unit(s)",
+"text": null
 },
 "0x000000014088CEF0": {
 "name": "sub_000000014088CEF0",
@@ -651962,12 +651968,6 @@
 "source": "declarations in 1 unit(s)",
 "text": null
 },
-"0x000000014385B160": {
-"name": "if",
-"proto": "(_Pcvt)",
-"source": "definition in 0x000000014385B160",
-"text": "if (!_Pcvt || !_Wrotesome);"
-},
 "0x000000014385B370": {
 "name": "_Clamp_suffix_size",
 "proto": "_Count _Mypair _Myval2(_Off,_Count)",
@@ -652001,7 +652001,7 @@
 "0x000000014385B8A0": {
 "name": "std::D::DU?$char_traits::?$basic_filebuf::_Reset_back",
 "proto": null,
-"source": "declarations in 0 unit(s)",
+"source": "declarations in 1 unit(s)",
 "text": null
 },
 "0x000000014385BA20": {
@@ -652057,12 +652057,6 @@
 "proto": "void(void*,void*,void*,void*,void*,void*,void*,void*)",
 "source": "definition in 0x000000014385BF80",
 "text": "void sub_000000014385BF80(void* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7, void* pArg8);"
-},
-"0x000000014385C370": {
-"name": "if",
-"proto": "(_Mysb :: gptr&&_Mysb :: eback<_Mysb :: gptr)",
-"source": "definition in 0x000000014385C370",
-"text": "if (_Mysb::gptr() && _Mysb::eback() < _Mysb::gptr();"
 },
 "0x000000014385C550": {
 "name": "sub_000000014385C550",
@@ -652147,6 +652141,12 @@
 "proto": "ios_base :: iostate _State ios_base :: goodbit sentry(*)",
 "source": "definition in 0x000000014385D690",
 "text": "ios_base::iostate _State = ios_base::goodbit; const sentry _Ok(*this);;"
+},
+"0x000000014385D7A0": {
+"name": "sub_000000014385D7A0",
+"proto": "void*(Object_14385D7A0*,void*,void*)",
+"source": "definition in 0x000000014385D7A0",
+"text": "void* sub_000000014385D7A0(Object_14385D7A0* pArg1, void* pArg2, void* pArg3);"
 },
 "0x000000014385D9E0": {
 "name": "FileBuffer_14130D4A0::WriteCharacters",
@@ -656365,12 +656365,6 @@
 "proto": "void(void*,void*,void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000143933490(void*, void*, void*);"
-},
-"0x00000001439335B0": {
-"name": "if",
-"proto": "using basic_ostream<char,std :: char_traits<char>>basic_ostream<char,std :: char_traits<char>>typename basic_ostream<char,std :: char_traits<char>>:: iostate _State basic_ostream<char,std :: char_traits<char>>:: goodbit unsigned long long _Pad(_Ostr width<)",
-"source": "definition in 0x00000001439335B0",
-"text": "using _Ostr_t = basic_ostream<char, std::char_traits<char>>; typename _Ostr_t::iostate _State = _Ostr_t::goodbit; unsigned __int64 _Pad; if (_Ostr.width() <= 0 || static_cast<unsigned __int64>(_Ostr.width()) <= _Size);"
 },
 "0x0000000143933990": {
 "name": "sub_0000000143933990",
@@ -667637,7 +667631,7 @@
 "0x0000000143AE8760": {
 "name": "fread",
 "proto": "void*(void*,void*,void*,void*)",
-"source": "declarations in 15 unit(s)",
+"source": "declarations in 16 unit(s)",
 "text": "void* sub_0000000143AE8760(void*, void*, void*, void*);"
 },
 "0x0000000143AE9320": {
