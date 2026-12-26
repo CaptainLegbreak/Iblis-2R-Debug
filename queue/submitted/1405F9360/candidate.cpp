@@ -233,14 +233,14 @@ void sub_00000001405F9360(Object_1405F9360* pArg1)
             return;
         }
     }
-    Object_1405F9360_3 tLocal7;
-    memcpy(&tLocal7, &pArg1->n47, 256);
-    Object_1405F9360_4 tLocal8;
-    if (!sub_00000001405FC3E0(&tLocal8, &pArg1->n47, pArg1->n02))
+    char szSource[256];
+    memcpy(szSource, &pArg1->n47, 256);
+    char szText[256];
+    if (!sub_00000001405FC3E0(szText, &pArg1->n47, pArg1->n02))
     {
         return;
     }
-    tLocal8.a00[255] = 0;
+    szText[255] = 0;
     if (pArg1->n01 == 4)
     {
         void* pLocal9 = sub_00000001415BA5F0();
@@ -260,9 +260,9 @@ void sub_00000001405F9360(Object_1405F9360* pArg1)
         void* pLocal22 = &tLocal23;
         void* pLocal24 = sub_00000001404AAC70((Object_1404AAC70*)pLocal22, (Object_1404AAC70_1*)g_0000000149E81560);
         int nLocal25 = pArg1->n08;
-        Object_1405F9360_10 tLocal26;
         unsigned char nLocal27;
-        String_143E5C680(&tLocal26, &tLocal8, (unsigned long long)Allocator_143E5C680(&nLocal27));
+        Object_1405F9360_10 tLocal26;
+        String_143E5C680(&tLocal26, szText, (unsigned long long)Allocator_143E5C680(&nLocal27));
         sub_00000001415BA7C0((Object_14055F7C0*)pLocal9, &tLocal26, nLocal25, 0, (int*)pLocal24, pLocal21, pLocal18, pLocal15, pLocal12, 0);
         FreeBuffer(*(Buffer*)(&tLocal26));
         return;
@@ -275,9 +275,9 @@ void sub_00000001405F9360(Object_1405F9360* pArg1)
         sub_0000000140387B90((LootFilterString*)(&tLocal28.n08), pArg1->a0A);
         Object_1405F9360_12 tLocal30;
         unsigned char nLocal31;
-        void* pLocal29 = String_143E5C680(&tLocal30, &tLocal8, (unsigned long long)Allocator_143E5C680(&nLocal31));
-        unsigned char nLocal33;
+        void* pLocal29 = String_143E5C680(&tLocal30, szText, (unsigned long long)Allocator_143E5C680(&nLocal31));
         Object_1405F9360_13 tLocal32;
+        unsigned char nLocal33;
         String_143E5C680(&tLocal32, g_0000000145C4421B, (unsigned long long)Allocator_143E5C680(&nLocal33));
         sub_0000000143C63B60(&tLocal28, &tLocal32, pLocal29, 0);
         FreeBuffer(*(Buffer*)(&tLocal32));
@@ -308,7 +308,7 @@ void sub_00000001405F9360(Object_1405F9360* pArg1)
         }
         Object_1405F9360_15 tLocal37;
         unsigned char nLocal38;
-        sub_0000000143C63B60(&tLocal34, &tLocal34.n08, String_143E5C680(&tLocal37, &tLocal8, (unsigned long long)Allocator_143E5C680(&nLocal38)), 0);
+        sub_0000000143C63B60(&tLocal34, &tLocal34.n08, String_143E5C680(&tLocal37, szText, (unsigned long long)Allocator_143E5C680(&nLocal38)), 0);
         FreeBuffer(*(Buffer*)(&tLocal37));
         sub_0000000140356AD0(&tLocal34);
         return;
@@ -334,9 +334,9 @@ void sub_00000001405F9360(Object_1405F9360* pArg1)
             void* pLocal52 = &tLocal53;
             void* pLocal54 = sub_00000001404AAC70((Object_1404AAC70*)pLocal52, (Object_1404AAC70_1*)g_0000000149E81560);
             int nLocal55 = pArg1->n08;
-            unsigned char nLocal57;
             Object_1405F9360_21 tLocal56;
-            String_143E5C680(&tLocal56, &tLocal8, (unsigned long long)Allocator_143E5C680(&nLocal57));
+            unsigned char nLocal57;
+            String_143E5C680(&tLocal56, szText, (unsigned long long)Allocator_143E5C680(&nLocal57));
             sub_00000001415BA7C0((Object_14055F7C0*)pLocal39, &tLocal56, nLocal55, 0, (int*)pLocal54, pLocal51, pLocal48, pLocal45, pLocal42, 0);
             FreeBuffer(*(Buffer*)(&tLocal56));
         }
@@ -351,7 +351,7 @@ void sub_00000001405F9360(Object_1405F9360* pArg1)
                     sub_00000001404853B0((Registry_1409A3300*)(&tLocal3.nA8), pArg1->a0A);
                     Object_1405F9360_22 tLocal61;
                     unsigned char nLocal62;
-                    void* pLocal60 = String_143E5C680(&tLocal61, &tLocal8, (unsigned long long)Allocator_143E5C680(&nLocal62));
+                    void* pLocal60 = String_143E5C680(&tLocal61, szText, (unsigned long long)Allocator_143E5C680(&nLocal62));
                     unsigned char nLocal65;
                     Object_1405F9360_23 tLocal64;
                     void* pLocal63 = String_143E5C680(&tLocal64, &tLocal3.nA8, (unsigned long long)Allocator_143E5C680(&nLocal65));
@@ -367,7 +367,7 @@ void sub_00000001405F9360(Object_1405F9360* pArg1)
                         return;
                     }
                     unsigned char nLocal67;
-                    void* pLocal66 = String_143E5C680(&tLocal3, &tLocal8, (unsigned long long)Allocator_143E5C680(&nLocal67));
+                    void* pLocal66 = String_143E5C680(&tLocal3, szText, (unsigned long long)Allocator_143E5C680(&nLocal67));
                     unsigned char nLocal69;
                     Object_1405F9360_24 tLocal68;
                     String_143E5C680(&tLocal68, g_0000000145C4421F, (unsigned long long)Allocator_143E5C680(&nLocal69));
