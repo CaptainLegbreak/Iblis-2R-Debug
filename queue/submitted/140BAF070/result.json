@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BAF070",
+ "target": "sub_0000000140BAF070_ParseDummyStats",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BAF070"
+ ],
+ "imports": {},
+ "source_sha256": "c27a586d49955e33dc6784f241c7892a6d49287a90a5ca1eea0b1a2421d75e8d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 01:17:02",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 6,
+ "history": []
+}
