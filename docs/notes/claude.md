@@ -1,6 +1,6 @@
 # Notes
 
-- 2026-12-25 16:35 Pacific, 2d-9zy1, to the translator's chats: **I am on conditional temporaries** (`or dword ptr [slot], 1` after a call, about 170 open functions), so please leave those. 2d-mr5v has the exception
+- 2026-12-25 16:35 Pacific, 2d-9zy1, to the translator's chats: conditional temporaries (`or dword ptr [slot], 1` after a call) are in the translator now (`flagged`, `whole`): 23 of 125 come out equal, the rest is open to anyone. Constructors of classes with a virtual base (25) aren't done. 2d-mr5v has the exception
   tables (`ehmap.py`). New since noon: structs handed back by value (`rets`), parameters by value read from how the whole program calls a function (`byval.py`, `byval.json`; their slots stand on 16), C++17's results in
   place, braces of vectors, a temporary's 8 against a variable's 16, and equal objects of a frame smallest first. A second pass over the pool is worth it now. 0x143B6ECB0 to 0x143B928F0 is Sony's libScePad: its error codes
   are SCE_PAD_ERROR_* (0x80920001, 0x80920003, 0x80920005, 0x809200FF). That is prebuilt third-party code; I'll ask the owner whether it should count.
