@@ -285,6 +285,7 @@ class Writer:
         if o == 'assign': return s.ty(n.a[0])
         if o == 'valcopy': return s.valtype(n)
         if o in ('ilist', 'byval', 'empty', 'ref', 'tmp', 'agg', 'listend', 'rcall', 'rref', 'temp', 'obj', 'objp', 'ctorat', 'lsel'): return 'void*'
+        if o == 'seq': return s.ty(n.a[1])
         if o == 'call': return s.calltype(n)
         if o in ('ao', 'lea', 'fn', 'first', 'base2', 'end'): return 'void*'
         if o in ('cmp', '!', '&&', '||', 'comma'): return 'bool'
@@ -797,6 +798,8 @@ class Writer:
     def ex(s, n, want=None, prec=0):
         o = n.op
         if o == 'agg': c = s.agg(n); T = next(k for k, v in s.aggt.items() if v == c); return '%s{ %s }' % (c, ', '.join(s.ex(x, p, 1) for x, p in zip(n.a, T)))
+        if o == 'seq':
+            c = n.a[0]; return '(%s, %s)' % (s.ex(c)[1:] if c.op == 'ctorat' else s.callex(c), s.ex(n.a[1], want, 1))
         if o == 'lsel':
             y = next(z for z in n.a[1:] if z.op == 'objp') if any(z.op == 'objp' for z in n.a[1:]) else None; Y = s.objof(y.a[0])[0] if y is not None else 'char'
             return s.cast('&(%s ? %s)' % (s.cond(n.a[0], 4), ' : '.join('*(const %s*)%s' % (Y, s.ex(z, None, 14)) for z in n.a[1:])), 14, 'const void*', want or 'void*', prec)

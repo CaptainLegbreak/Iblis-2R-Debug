@@ -469,6 +469,11 @@ class Flow:
                 else: o = N('obj', 8, c.a[:i] + c.a[i+1:], T); o.x = (c.a[0].d, de, 'back', i - 1)
                 o.u = True; o.q = c.q; w = N('objp', 8, [o]); w.u = True; w.q = c.q; p.a[q] = w; s.rd.alone.add(T)
             for d, m, *_ in plan: cut(s.it.index(d)); cut(s.it.index(m))
+            end = min(s.it.index(g[0][0]) for g in gone.values()); tg = {z.t for z in s.it if z.t is not None}; k = end - 1
+            while k > 0 and s.it[k].k == 'S' and s.it[k].a not in tg and s.it[k-1].k == 'S' and not any(w.op == 'objp' for w in walk(s.it[k].n)):   # one statement up to where the objects go: `r = (f(T(a)), &x)`
+                x, y = s.it[k-1], s.it[k]
+                if x.n.op != 'do' or x.n.a[0].op not in ('call', 'ctorat') or y.n.op != '=' or slot_of(y.n.a[0]) is None: break
+                y.n.a[1] = N('seq', y.n.a[0].sz, [x.n.a[0], y.n.a[1]]); y.n.a[1].u = True; y.a = x.a; del s.it[k-1]; k -= 1
             for g in gone.values():
                 x, y, z = g[0][:3]; cut(s.it.index(x)); cut(s.it.index(y))
                 if z.k == 'R': z.n = None
