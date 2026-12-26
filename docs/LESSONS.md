@@ -370,3 +370,18 @@ About 1 MB came out equal in one afternoon this way, `vpx_fdct32x32_sse2` (105 K
 - **`case 0: return;`** gives a compare and a jump of its own where `case 0: break;` gives none (0x14046A3A0). **`if (false) { if (f()) ... }`** keeps `f()`, `if (false && f())` drops it (RapidJSON's flags, 0x1403C9C20, 0x1403CBE60).
 - RapidJSON 1.1.0's own text is equal with this build's names put in (0x1403E02A0): start from it.
 - **`mov byte ptr [rsp + 20h], 1` before a call isn't always a fifth argument**: when the frame has no room for one, it is a local that is never read (0x143FC8930).
+
+### 2026-12-26, 2d-c104: near misses that were one step away
+
+- **The code is right but the frame's order isn't, and there is a cookie**: look at the strings. A `blz::string` holds `char[16]`, so the cookie guards it; as `void* [5]` or `char x[40]` it stands in another group.
+  `struct { char* p; size_t n, cap; char a[16]; }` put 0x1404E9A30 and 0x142EEEF60 right at once.
+- **A struct whose members are never used together** (`tLocal3.n00`, `.n04`, `.n08`, its address never taken as a whole) is separate variables. Taken apart they get their places (0x140692970, 0x1408B86F0).
+- **Neighbouring stores into buffers right after a struct's first members** can be one struct with member initialisers and `T t = {};` (0x143ED5480).
+- **Arguments of a constructor worked out from the left** (`add rax, 8` for the second, then the third, then the fifth into `[rsp+0x20]`): a closure or a value with braces, `T{ a, b, c }` (0x1403FCDB0, 0x142D90820).
+- `mov rax, [f8]; mov rdx, [f8]` with `this` in a slot too: a member function in C++17 that takes a string by value (0x14087A290).
+- `mov rcx, [slot2]; mov rax, [slot1]; add rcx, rax` after a call: `n += f()` with a 64-bit `n` in C++17 (0x140DB70E0).
+- `mov dword ptr [rsp+0x40], eax` for a pair of two shorts: the pair itself passed by value, not an integer (0x140DB70E0).
+- `cmp [n], 0; je; cmp [n], 1; je; jmp`, with `n` used again below: `if (n != 0 && n != 1) return;`, not a `switch` (0x1413A2040).
+- `mov rax, [rax + rcx]` where ours has `[rcx + rax]`: the element is a small class, `v[0].p`, not a bare pointer (0x1435368F0).
+- `mov r9b, 7` where ours has `mov r9d, 7`: the callee isn't variadic; its last parameter was a pointer (0x142B64B00).
+- `lea eax, [rcx + rax - 0x30]`: `n += n * 9 + c - 48;` as one sum (0x1437D3190).
