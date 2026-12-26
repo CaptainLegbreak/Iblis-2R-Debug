@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404B17B0",
+ "target": "UNITSND_PlayPlayerSpeech",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404B17B0"
+ ],
+ "imports": {},
+ "source_sha256": "ef8141ff90444fcbacb8174a1f5b701d1abd89cf1e0a53ba448c6a30e13d8730",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 22:15:45",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": []
+}
