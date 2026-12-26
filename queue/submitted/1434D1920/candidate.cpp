@@ -52,11 +52,12 @@ struct Object_1434D1920_5
 
 extern unsigned char g_00000001482071F6;   // 0x00000001482071F6
 bool sub_000000014033AD30(int*);   // 0x000000014033AD30
-void* sub_0000000140383E30(void*);   // 0x0000000140383E30
+void* Extra3_1419A3A30(void*);   // 0x0000000140383E30
 void* sub_0000000140396840(void*);   // 0x0000000140396840
-void* sub_000000014039A0F0(void*);   // 0x000000014039A0F0
-void* sub_0000000140486430(void*);   // 0x0000000140486430
+void* size(void*);   // 0x000000014039A0F0
+void* data(void*);   // 0x0000000140486430
 void* sub_00000001434D8970(void*, void*, void*);   // 0x00000001434D8970
+// iblis: differs its result is used as a pointer here
 bool sub_00000001434D8A90(void*, void*, int);   // 0x00000001434D8A90
 // iblis: differs the result is used here
 bool sub_00000001434DC690(void*, void*);   // 0x00000001434DC690
@@ -66,6 +67,7 @@ void* sub_00000001434E59A0(void*);   // 0x00000001434E59A0
 // iblis: differs an object is passed by value
 int sub_0000000143507D10(Object_143507D10*);   // 0x0000000143507D10
 int sub_0000000143790B00(void*, void*);   // 0x0000000143790B00
+// iblis: differs its second argument is passed as void* here
 
 struct Class_1434D1920_0
 {
@@ -124,14 +126,14 @@ unsigned char sub_00000001434D1920(void* pArg1, void* pArg2, void* pArg3, void* 
     }
     Class_1434D1920_2 tLocal13(sub_0000000140396840(pArg2), g_00000001482071F6);
     unsigned char nLocal15;
-    Class_1434D1920_1 tLocal14((unsigned long long)nLocal7, sub_0000000140383E30(&nLocal15));
-    void* pLocal16 = sub_00000001434D8970((Object_1434D1920_3*)&tLocal13, sub_0000000140486430((Object_1434D1920_4*)&tLocal14), sub_000000014039A0F0((Object_1434D1920_4*)&tLocal14));
-    if (pLocal16 != sub_000000014039A0F0((Object_1434D1920_4*)&tLocal14))
+    Class_1434D1920_1 tLocal14((unsigned long long)nLocal7, Extra3_1419A3A30(&nLocal15));
+    void* pLocal16 = sub_00000001434D8970((Object_1434D1920_3*)&tLocal13, data((Object_1434D1920_4*)&tLocal14), size((Object_1434D1920_4*)&tLocal14));
+    if (pLocal16 != size((Object_1434D1920_4*)&tLocal14))
     {
         return 1;
     }
     Object_1434D1920_5 tLocal18;
-    sub_00000001434E4CA0(&tLocal18, sub_0000000140486430((Object_1434D1920_4*)&tLocal14), sub_000000014039A0F0((Object_1434D1920_4*)&tLocal14));
+    sub_00000001434E4CA0(&tLocal18, data((Object_1434D1920_4*)&tLocal14), size((Object_1434D1920_4*)&tLocal14));
     if (sub_00000001434DC690(&tLocal18, pArg4))
     {
         return 1;
