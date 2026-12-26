@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000143141370",
+ "chat": "2d-mr5v",
+ "contributor": "Mars",
+ "claimed": "2026-12-26 08:17:30Z",
+ "batch": "2d-mr5v-20261226081730",
+ "size": 1710,
+ "name": "ClutterSystem::RenderModels",
+ "file": "Source/D2Render/clutter.cpp",
+ "via": "va"
+}
