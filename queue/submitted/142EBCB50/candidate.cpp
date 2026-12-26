@@ -38,9 +38,10 @@ struct Object_142EBCB50_31;
 struct Object_142EBCB50_15;
 struct Object_142EBCB50
 {
-    char _unk0x00[0x20];
-    __m128 n20;                         // 0x20
-    __m128 n30;                         // 0x30
+    __m128 r0;                          // 0x00
+    __m128 r1;                          // 0x10
+    __m128 r2;                          // 0x20
+    __m128 r3;                          // 0x30
 };
 struct Object_142EBCB50_1
 {
@@ -61,7 +62,7 @@ struct Object_142EBCB50_3
     float f08;                          // 0x08
     char _unk0x0C[0x4];
 };
-struct Object_142EBCB50_6
+struct __declspec(align(16)) Object_142EBCB50_6
 {
     Object_142EBCB50_6() = default; Object_142EBCB50_6(int);
     float f00;                          // 0x00
@@ -69,7 +70,7 @@ struct Object_142EBCB50_6
     float f08;                          // 0x08
     float f0C;                          // 0x0C
 };
-struct Object_142EBCB50_7
+struct __declspec(align(16)) Object_142EBCB50_7
 {
     Object_142EBCB50_7() = default; Object_142EBCB50_7(int);
     float f00;                          // 0x00
@@ -77,7 +78,7 @@ struct Object_142EBCB50_7
     float f08;                          // 0x08
     float f0C;                          // 0x0C
 };
-struct Object_142EBCB50_8
+struct __declspec(align(16)) Object_142EBCB50_8
 {
     Object_142EBCB50_8() = default; Object_142EBCB50_8(int);
     float f00;                          // 0x00
@@ -172,7 +173,7 @@ void sub_0000000142EBCB50(void* pArg1, Object_142EBCB50_1* pArg2, void* pArg3, i
     tLocal1 = *(Object_142EBCB50*)(&pArg2->n40);
     if (!pArg2->n8C)
     {
-        __m128 nLocal2 = tLocal1.n20;
+        __m128 nLocal2 = tLocal1.r2;
         Object_142EBCB50_3 tLocal3 = sub_0000000142CE08E0(&nLocal2);
         if (tLocal3.f08 == 0.0f)
         {
@@ -183,7 +184,7 @@ void sub_0000000142EBCB50(void* pArg1, Object_142EBCB50_1* pArg2, void* pArg3, i
             }
             else
             {
-                __m128 nLocal5 = tLocal1.n30;
+                __m128 nLocal5 = tLocal1.r3;
                 Object_142EBCB50_3 tLocal6 = sub_0000000142CE08E0(&nLocal5);
                 fLocal4 = tLocal6.f08;
             }
@@ -192,13 +193,13 @@ void sub_0000000142EBCB50(void* pArg1, Object_142EBCB50_1* pArg2, void* pArg3, i
             tLocal7.f04 = 0.0f;
             tLocal7.f08 = pArg2->f94 / (fLocal4 - pArg2->f94);
             tLocal7.f0C = -1.0f;
-            tLocal1.n20 = *(__m128*)((char*)&tLocal1 + 0);
+            tLocal1.r2 = *(__m128*)((char*)&tLocal7 + 0);
             Object_142EBCB50_7 tLocal8;
             tLocal8.f00 = 0.0f;
             tLocal8.f04 = 0.0f;
             tLocal8.f08 = fLocal4 * pArg2->f94 / (fLocal4 - pArg2->f94);
             tLocal8.f0C = 0.0f;
-            tLocal1.n30 = *(__m128*)((char*)&tLocal1 + 0);
+            tLocal1.r3 = *(__m128*)((char*)&tLocal8 + 0);
         }
     }
     else
@@ -208,17 +209,17 @@ void sub_0000000142EBCB50(void* pArg1, Object_142EBCB50_1* pArg2, void* pArg3, i
         tLocal9.f04 = 0.0f;
         tLocal9.f08 = 1.0f / (pArg2->f90 - pArg2->f94);
         tLocal9.f0C = 0.0f;
-        tLocal1.n20 = *(__m128*)((char*)&tLocal1 + 0);
-        __m128 nLocal10 = tLocal1.n30;
+        tLocal1.r2 = *(__m128*)((char*)&tLocal9 + 0);
+        __m128 nLocal10 = tLocal1.r3;
         Object_142EBCB50_3 tLocal11 = sub_0000000142CE08E0(&nLocal10);
         Object_142EBCB50_10 tLocal12;
         tLocal12.f00 = tLocal11.f00;
-        __m128 nLocal13 = tLocal1.n30;
+        __m128 nLocal13 = tLocal1.r3;
         Object_142EBCB50_3 tLocal14 = sub_0000000142CE08E0(&nLocal13);
         tLocal12.f04 = tLocal14.f04;
         tLocal12.f08 = pArg2->f90 / (pArg2->f90 - pArg2->f94);
         tLocal12.f0C = 1.0f;
-        tLocal1.n30 = *(__m128*)((char*)&tLocal12 + 0);
+        tLocal1.r3 = *(__m128*)((char*)&tLocal12 + 0);
     }
     Object_142EBCB50 tLocal15 = bcInverse44(&tLocal1);
     Object_142EBCB50 tLocal16 = bcInverse44(&pArg2->n00);
