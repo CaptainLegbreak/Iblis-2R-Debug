@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001434C19A0",
+ "target": "LaoBreakEngine::divideUpDictionaryRange",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete"
+ ],
+ "functions_verified": [
+  "0x000000014033B950",
+  "0x000000014033B9D0",
+  "0x00000001434C19A0",
+  "0x00000001434C6940",
+  "0x00000001434C6A30",
+  "0x00000001434C6D00",
+  "0x00000001434C6E90",
+  "0x00000001434C6EB0",
+  "0x00000001434C6ED0"
+ ],
+ "imports": {},
+ "source_sha256": "d7051c6cbef516237f8ebdbc499c5ddafc32abc8771ca4cc8879d41967e3c3a2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 18:08:09",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
