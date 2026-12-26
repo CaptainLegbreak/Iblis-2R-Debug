@@ -151,6 +151,11 @@ Add to this file when something new explains more than one function. One lesson,
 - **An argument put away while another is chosen**: in `f(c ? a : b, x, g())` the result of `g()` and `x` each get a slot before the condition. A slot that is read only by that call is such an argument, not a variable (0x1405CF7D0).
   This needs C++17: in C++14 the same call works out the choice first and keeps nothing (0x140A73160).
 - **`p->x = new (pool) T{}` with no test for null** is the placement `new` of `<new>` (0x140335550 in the program) in C++17; members with default values are cleared together before their constructor runs in a loop (0x1409FC160).
+- **A jump table for five cases or fewer**: `default: return;` counts as a case of its own, `default: break;` doesn't (0x140A364D0).
+- **A list in braces as an argument** is a real `std::initializer_list` parameter: the array, its copy of 16 bytes and the allocator come out as they are (0x140AD5840).
+- `new (GetAllocator()->Allocate(n)) T[n]()`: the allocator keeps a slot when `Allocate` is a member function in C++17, not when it is a plain function (0x14090FA60).
+- **A class cleared and then constructed** (`rep stosb`, then a call of its constructor) has default member values and `T() = default;` beside another constructor; mark it `thunk ctor:` (0x140A1CCA0).
+- `movzx edx, word [y]; ...; mov r8d, edx` before a call is a `unsigned short` given for an `int` parameter, not a cast (0x140A68B70).
 - **D2Common's Drlg asserts**: `if ((expr) == 0) { 0x1409A7A00(); report; 0x1409AC000(); exit(-1); }`; the `== 0` is why a comparison stores 1 or 0 first (0x140B63600, 0x140B69200).
 - `x = a + b * c / 8` and `x = b * c / 8 + a` differ: the first works the product out in `ecx` when `a` is put away before it (0x140E71810, 0x140B662A0).
 - **`Made(6)` for a `const Made&`**: the 6 is stored in a slot and its address handed to the constructor inside the expression. What is stored between the 6 and its use belongs to the same expression.
