@@ -1,0 +1,11 @@
+{
+ "va": "0x000000014513DFF0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-26 04:36:38Z",
+ "batch": "2d-cx7a-20261225203638",
+ "size": 1451,
+ "name": "sub_000000014513DFF0",
+ "file": "Source/BlizzardLibs/lib/NetworkClient/src/CurlManager.cpp",
+ "via": "va"
+}

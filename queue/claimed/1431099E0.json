@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001431099E0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-26 04:36:38Z",
+ "batch": "2d-cx7a-20261225203638",
+ "size": 3607,
+ "name": "DebugGeometryRenderPass::Render",
+ "file": "Source/D2Render/debug_geometry_pass.cpp",
+ "via": "va"
+}
