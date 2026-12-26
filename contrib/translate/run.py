@@ -105,7 +105,7 @@ def proto(t):
     if va and r and len(r[1]) == len(sg) + 1: MANY.add(t); return n, r[0], r[1][:-1], True, False
     if va: return n, r[0] if r else None, [ctype(*x) for x in sg], True, False
     return n, None, [ctype(*x) for x in sg], False, True
-CRT = {'_invalid_parameter': ('void', ['const wchar_t*', 'const wchar_t*', 'const wchar_t*', 'unsigned int', 'unsigned long long']), 'frexp': ('double', ['double', 'int*']), 'log10': ('double', ['double']), 'log2': ('double', ['double']), 'log2f': ('float', ['float']),
+CRT = {'__RTDynamicCast': ('void*', ['void*', 'int', 'void*', 'void*', 'int']), '_invalid_parameter': ('void', ['const wchar_t*', 'const wchar_t*', 'const wchar_t*', 'unsigned int', 'unsigned long long']), 'frexp': ('double', ['double', 'int*']), 'log10': ('double', ['double']), 'log2': ('double', ['double']), 'log2f': ('float', ['float']),
  'wcscat': ('wchar_t*', ['wchar_t*', 'const wchar_t*']), 'wcscpy': ('wchar_t*', ['wchar_t*', 'const wchar_t*']), 'wcschr': ('wchar_t*', ['const wchar_t*', 'wchar_t']), 'wcsstr': ('wchar_t*', ['const wchar_t*', 'const wchar_t*']), 'ferror': ('int', ['void*']), 'fgetc': ('int', ['void*']),
  'ungetc': ('int', ['int', 'void*']), 'isalnum': ('int', ['int']), 'strspn': ('unsigned long long', ['const char*', 'const char*']), '_wcsicmp': ('int', ['const wchar_t*', 'const wchar_t*']), 'modf': ('double', ['double', 'double*']), 'modff': ('float', ['float', 'float*']),
  '_Mtx_init_in_situ': ('void', ['void*', 'int']), '_Mtx_unlock': ('int', ['void*']), '_Mtx_lock': ('int', ['void*']), '_beginthreadex': ('unsigned long long', ['void*', 'unsigned int', 'void*', 'void*', 'unsigned int', 'unsigned int*']), '_beginthread': ('unsigned long long', ['void*', 'unsigned int', 'void*']),

@@ -661,6 +661,7 @@ class Writer:
             if w.op in ('valcopy', 'agg', 'byval', 'ilist', 'tmp'): ps[q] = s.argt(w)
             if w.op == 'empty': ps[q] = 'Empty' if len(s.boxof) == 0 else 'Empty_%X' % (f + s.B); s.empties = True
         o = max((z for z in s.obj if z <= x.d), default=None); z = s.obj[o][1] if o == x.d else 8
+        z = s.boxsz[c] = min(z, s.boxsz.get(c, z))   # the last one of a frame may have room behind it
         D = s.boxin.setdefault(c, {}); F = list(D); F = F[:F.index(f)] if f in F else F; k = 0 if ps and isp(ps[0]) and not ps[0].endswith('&&') else None
         if k is not None and any(D[g] == ps for g in F): ps[k] = 'Type_%X*' % (f + s.B)   # two of its constructors take different types
         D[f] = ps; L = ['struct %s;' % t for q in s.boxin[c].values() for t in q if t.startswith('Empty_')]
@@ -784,7 +785,11 @@ class Writer:
         if False: q['differs'] = 'the caller takes 8 bytes'; q['got'] = 8; return 'void*'
         if q['ret'] and n.x == 1 and s.incmp and tsize(q['ret']) != 1 and q['ret'] not in s.info['enums']: q['differs'] = 'the caller compares one byte'; q['got'] = 1; return 'bool'
         if q['ret'] and x == 4 and n.f and n.d != 'f' and tsize(q['ret']) == 8 and q['ret'] not in ('double',): q['differs'] = 'the caller keeps 4 bytes'; q['got'] = 4; return 'int'
-        if q['ret'] and x == 4 and n.d != 'f' and q['ret'] in ('bool', 'unsigned char', 'char', 'signed char'): q['differs'] = 'the caller takes 4 bytes'; q['got'] = 4; return 'int'
+        if q['ret'] and x == 4 and n.d != 'f' and q['ret'] in ('bool', 'unsigned char', 'char', 'signed char', 'unsigned short', 'short'): q['differs'] = 'the caller takes 4 bytes'; q['got'] = 4; return 'int'
+        if q['ret'] in ('int', 'unsigned int') and n.a[0].op == 'fn' and x in (1, 4) and n.d != 'f':   # taken whole in one place, one byte of it in another
+            if n.a[0].d in s.wide4: return q['ret'] if x == 4 else 'unsigned char'
+            q.setdefault('taken', set()).add(x)
+            if len(q['taken']) > 1: s.wide4.add(n.a[0].d); raise Again()
         if q['ret'] and x == 1 and (q['ret'] in ('int', 'unsigned int') or tsize(q['ret']) == 8 and q['got'] != 8 and q['ret'] != 'double'): q['differs'] = 'the caller takes one byte'; q['got'] = 1; return 'bool'
         if q['ret'] and n.d == 'f' and x and q['ret'] not in ('float', 'double', '__m128'): q['differs'] = 'the result is taken as a %s' % ('float' if x == 4 else 'double'); q['fl'] = True; q['got'] = x; return 'float' if x == 4 else 'double'
         if q['ret'] and q['ret'].endswith('&'): return q['ret'][:-1].strip() + '*'
@@ -794,6 +799,13 @@ class Writer:
         if n.d == 'f' and x: q['fl'] = True; q['got'] = x; return 'float' if x == 4 else 'double'
         if x: q['got'] = max(q['got'], x) if isinstance(q['got'], int) and isinstance(x, int) else q['got'] or x
         return {None: 'void', 0: 'void', 8: 'void*', 4: 'int', 2: 'unsigned short', 1: 'bool'}[q['got']] if not q['fl'] else 'float' if q['got'] == 4 else 'double'
+    def rtti(s, rva):
+        """the class a type descriptor stands for, by the name it holds"""
+        t = s.rd.img.read(rva + 16, 200).split(b'\0')[0].decode('latin1'); m = re.fullmatch(r'\.\?A([VU])((?:\w+@)+)@', t); w = re.fullmatch(r'\.\?A([VU])\?\$(\w+)@([HMND])@((?:\w+@)*)@', t); kd = 'class' if t[3:4] == 'V' else 'struct'
+        if m: L = m[2][:-1].split('@')[::-1]; name = '::'.join(L); d = '%s %s { public: virtual void vf0(); };' % (kd, L[-1]); L = L[:-1]
+        elif w: L = w[4][:-1].split('@')[::-1] if w[4] else []; name = '::'.join(L + [w[2]]) + '<%s>' % {'H': 'int', 'M': 'float', 'N': 'double', 'D': 'char'}[w[3]]; d = 'template<class T> %s %s { public: virtual void vf0(); };' % (kd, w[2])
+        else: raise Bail('class behind a type descriptor')
+        s.boxes['RTTI ' + name] = ['namespace %s { ' % ' { namespace '.join(L) + d + ' }' * len(L) if L else d]; return name
     def seen(s, o):
         """how often a slot is named in the code"""
         if s.named_ is None: s.named_ = collections.Counter(w.d for it in s.rd.items if it.n is not None for w in walk(it.n) if w.op == 'sl')
@@ -830,6 +842,9 @@ class Writer:
             if z not in INT: s.sized.add(z)
             q['used'] = 1; return 'new %s[%s]' % (t, s.ex(a[0].a[0], 'unsigned long long', 1))
         if f.d == DELETE_ARRAY and len(a) == 1 and a[0].f: q.update(name='operator delete[]', par=['void*'], ret='void', var=False, used=1, differs2='the operator itself, for delete[]'); return 'delete[] ' + s.ex(a[0], 'char*', 14)
+        if q['name'] == '__RTDynamicCast' and len(a) == 5 and all(x.op == 'ao' and x.a[0].op == 'g' for x in a[2:4]) and a[4].op == 'c':
+            q['skip'] = 1; S_, D_ = (s.rtti(x.a[0].d) for x in a[2:4]); x = s.ex(a[0], None, 14)
+            return '&dynamic_cast<%s&>(*(%s*)%s)' % (D_, S_, x) if a[4].d else 'dynamic_cast<%s*>((%s*)%s)' % (D_, S_, x)
         s.calltype(n); s.boxargs(q, a); L_ = next((z for z, x in enumerate(a) if x.op == 'ilist'), None)
         if L_ is not None and not q['var'] and len(q['par']) == len(a):   # map({ ... }, n, hash(), equal(), allocator()): what the declaration fills in
             a = list(a)
@@ -863,10 +878,13 @@ class Writer:
             m = q['mem']; other = [g for g, z in s.members.items() if g != f.d and z['mem'] == m and len(z['par']) == len(q['par'])]
             if other: o_ = m[-2] if len(m) > 1 else m[-1].strip('~') if m[-1][0] == '~' else 'Class'; c = o_ + '_%X' % (f.d + s.B); m = q['mem'] = m[:-2] + [c, ('~' if m[-1][0] == '~' else '') + (c if m[-1].strip('~') == o_ else m[-1].strip('~'))]
             c = m[:-1] or [m[-1][1:] if m[-1][0] == '~' else 'Class_%X' % (f.d + s.B)]; q['cls'] = c; s.members[f.d] = q
-            t = '%s((%s*)%s)->%s(%s)' % ('&' if m[-1] == c[-1] and n.x else '', '::'.join(c), s.ex(a[0], None, 15), ('::'.join(c) + '::' if m[-1][0] == '~' or m[-1] == c[-1] else '') + m[-1], ', '.join(s.ex(x, p, 1) for x, p in zip(a[1:], ps[1:]))); return '&' + t if (q['ret'] or '').endswith('&') and n.x else t
+            t = '%s((%s*)%s)->%s(%s)' % ('&' if m[-1] == c[-1] and n.x else '', '::'.join(c), s.ex(a[0], None, 15), ('::'.join(c) + '::' if m[-1][0] == '~' or m[-1] == c[-1] else '') + m[-1], ', '.join(s.ex(x, p, 1) for x, p in zip(a[1:], ps[1:])))
+            if len(c) > 1: t = re.sub(r'\*\((?:const )?%s(?: const)?\*\)' % re.escape(c[-1]), '*(%s const*)' % '::'.join(c), t)   # a message that takes another of its class
+            return '&' + t if (q['ret'] or '').endswith('&') and n.x else t
         if f.d == s.rd.rva and any(x.op == 'valcopy' for x in a): q['selfval'] = [s.valtype(x) if x.op == 'valcopy' else p for x, p in zip(a, ps)]
         t = '%s(%s)' % (q['name'], ', '.join(s.ex(x, p, 1) for x, p in zip(a, ps)))
         if f.d in s.wide8 and n.x == 4: return '(int)(long long)' + t
+        if f.d in s.wide4 and n.x == 1: return '(unsigned char)' + t
         return '&' + t if (q['ret'] or '').endswith('&') and n.x else t
     def agg(s, x):
         """the struct of a braced argument, by the types of its members"""
@@ -887,7 +905,7 @@ class Writer:
         if x.sz == 16: return '__m128'
         return 'void*' if x.sz == 8 and x.op not in ('fc',) and t not in ('double',) else {1: 'unsigned char', 2: 'unsigned short', 4: 'int'}.get(x.sz, t) if t not in ('float', 'double') else t
     def virtual(s, n, ob, k, a):
-        ps = tuple(s.argt(x) for x in a); R = s.calltype(n); odd = lambda w: w and w[1] != ps and (len(w[1]) != len(ps) or any({p, q} & {'float', 'double', '__m128'} and p != q for p, q in zip(w[1], ps)))
+        ps = tuple(s.argt(x) for x in a); R = s.calltype(n); odd = lambda w: w and w[1] != ps and (len(w[1]) != len(ps) or any({p, q} & {'float', 'double', '__m128', 'Temp', 'TempA'} and p != q for p, q in zip(w[1], ps)))
         for z in range(9):   # one pointer to objects of different classes: each has an interface of its own
             key = ('vt', repr(ob)) + ((z,) if z else ()); c = s.classes.setdefault(key, {'name': 'Interface_%s%s' % (s.self, '_%d' % len(s.classes) if s.classes else ''), 'f': {}}); w = c['f'].get(k)
             if not odd(w): break
@@ -1420,6 +1438,7 @@ class Writer:
         if o == 'do': 
             c = n.a[0]
             if c.op == 'ctorat': return s.ex(c)[1:] + ';'
+            if n.d == 'load': s.lval(c); return 'if (%s) {}' % s.ex(c, None, 0)
             if n.d == 'empty': return 'if (%s) {}' % s.cond(N('cmp', 1, [N('zx', 4, [c]), const(0, 4)], ('!=', False)), 0)
             return s.callex(c) + ';' if n.d != 'zero' else '(%s, 0);' % s.callex(c)
         if o == 'idle': return 'if (*(int*)%s) {}' % s.par(s.ex(n.a[0], None, 14), 14, 14)   # `if (p->nValue) {}`: of the condition only the pointer is left
@@ -1766,7 +1785,7 @@ class Writer:
         t = [s.ty(r[1]) for r in real if r[1].op != 'c']; return t[0] if t and tsize(t[0]) == z else INT[z]
     touched = set(); wide8 = frozenset()
     def write(s):
-        s.wide8 = set(); s.los = {}; s.lams = {}; s.lamkeep = []; s.kinds = set()
+        s.wide8 = set(); s.wide4 = set(); s.boxsz = {}; s.los = {}; s.lams = {}; s.lamkeep = []; s.kinds = set()
         for q in range(60):
             try: return s.write_()
             except Again:
@@ -1956,7 +1975,7 @@ class Writer:
             for a, q in M: T.append('    %s%s(%s);   // 0x%016X' % ('' if q['mem'][-1][0] == '~' or q['mem'][-1] == c[-1] else s.mret(q) + ' ', q['mem'][-1], ', '.join(q['par'][1:]), a + s.B) + ('\n    // iblis: differs ' + q['differs3'] if q.get('differs3') else ''))
             T += ['    void* _unk0x00[1];', '};'] + ['}'] * (len(c) - 1)
         for a, e in sorted(s.G.items()):
-            n = s.gname(a); ext = 'extern __declspec(thread) ' if s.info['thread'](a) else 'extern '
+            n = s.gname(a); ext = 'static thread_local ' if s.info['thread'](a) else 'extern '
             if e.arr and e.el and '(*)' in e.el: T.append(ext + '%s;   // 0x%016X' % (e.el.replace('(*)', '(*%s[])' % n, 1), a + s.B)); continue
             if e.arr and e.el: T.append(ext + '%s %s[];   // 0x%016X' % (e.el, n, a + s.B)); continue
             if e.arr == 0 and '(*)' in (e.type() or ''): T.append(ext + '%s;   // 0x%016X' % (e.type().replace('(*)', '(*%s)' % n, 1), a + s.B)); continue
@@ -1981,6 +2000,8 @@ class Writer:
             else: T += ['struct %s' % c, '{'] + L + ['};']
         T.append('')
         if kin: head[1] = '%s %s::%s(%s)' % (s.selfret, ns[0], nm.split('::')[-1], ', '.join(ps))
+        elif len(ns) and tuple(ns) in G and 'struct %s' % ns[-1] in T:   # another member of its class is called
+            k_ = T.index('struct %s' % ns[-1]) + 2; T.insert(k_, '    static %s %s(%s);' % (s.selfret, nm.split('::')[-1], ', '.join(re.sub(r' ?[a-z]Arg\d+$', '', p) for p in ps))); head[1] = '%s %s(%s)' % (s.selfret, '::'.join(ns + [nm.split('::')[-1]]), ', '.join(ps))
         elif len(ns):
             # declared in its namespace, defined under the whole name: tools/consistency.py reads the name of a definition as it stands
             T.append('namespace %s { %s %s(%s); %s' % (' { namespace '.join(ns), s.selfret, nm.split('::')[-1], ', '.join(re.sub(r' = [^,]*$', '', p_) for p_ in ps), '}' * len(ns))); head[1] = '%s %s(%s)' % (s.selfret, '::'.join(ns + [nm.split('::')[-1]]), ', '.join(ps))

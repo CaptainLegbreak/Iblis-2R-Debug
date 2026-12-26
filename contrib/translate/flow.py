@@ -1325,8 +1325,9 @@ class Flow:
         if s.opt.get('only'): s.force = set(s.opt['only']); s.folds('only'); s.ternaries()
         s.count(); s.rd.foldable = sorted(v for v in s.stores if v not in s.addrs and len(s.stores[v]) == len(s.loads.get(v, [])) == 1 and v < s.rd.pb)
         if s.opt.get('fold'): s.folds(s.opt['fold']); s.ternaries()
+        s.byvals()   # once more: what stood between is in its place now
         s.sides()
-        s.count(); s.valued = any(x.k == 'R' and x.n is not None and x.t == s.rd.END and x.n.op != 'call' for x in s.it)
+        s.count(); s.valued = any(x.k == 'R' and x.n is not None and x.t in (s.rd.END, None) and x.n.op != 'call' for x in s.it)
         n = len(s.it)
         try: r = s.parse(0, n, None, None)
         except Bail as e:

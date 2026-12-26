@@ -310,8 +310,16 @@ class Reader:
         if n.sz > sz: return tr(n, sz)
         if n.sz < sz: return zx(n, sz)
         return n
+    def unread(s):
+        """`if (x) {}`: x is loaded and nothing takes it"""
+        n = s.R.get('rax')
+        if n is None or n.u or s.pend is not None and not s.pend.u: return
+        w = n.a[0] if n.op == 'zx' else n
+        if w.op == 'ld' and n.op == 'zx' and not w.u and w.sz == 1: s.items.append(Item('S', s.at, s.at, N('do', 0, [w], 'load'))); n.u = True
     def setreg(s, name, n):
-        if name in ('rax', 'eax', 'al'): s.fall(0)
+        if name in ('rax', 'eax', 'al'):
+            if s.R.get('rax') is not n: s.unread()
+            s.fall(0)
         if name.startswith('xmm'): s.F[name] = n; return
         b, sz = REG[name]; s.wide = getattr(s, 'wide', None) or {}; s.wide[b] = sz == 8 and n.sz == 8 and n.op in ('ld', 'sx', 'call')
         if n.sz != sz: n = tr(n, sz) if n.sz > sz else zx(n, sz)
@@ -617,7 +625,7 @@ class Reader:
             for w in A: s.use(w)
             if s.pend is not None and s.pend.u: s.pend = None
             n = N('call', z, [N('intr', 8, d=nm)] + A, None); n.x = z; s.pendend = end; s.pend = n; s.R = {'rax': n}; s.fresh['rax'] = len(s.items); return k + 1
-        if m == 'call': return s.call(I, k)
+        if m == 'call': s.unread(); return s.call(I, k)
         if m == 'alloca': s.setreg(i.reg_name(o[0].reg), N('alloca', 8, [s.reg(i.src)])); s.fresh[REG[i.reg_name(o[0].reg)][0]] = len(s.items); return k + 1
         if m == 'mul' and [z.mnemonic for z in I[k+1:k+3]] == ['mov', 'cmovo'] and s.R.get('rax') is not None and s.R['rax'].op == 'c':
             n = s.val(i, o[0]); s.setreg('rax', N('many', 8, [n], s.R['rax'].d)); return k + 3   # new T[n]: the size, or all ones when it doesn't fit
@@ -702,7 +710,7 @@ class Reader:
             if x.mnemonic[0] == 'j' or not x.operands: return False
             o = x.operands[0]
             if o.type == X.X86_OP_REG and x.mnemonic != 'cmp' and REG.get(x.reg_name(o.reg), ('',))[0] == 'rax': return False
-            if x.mnemonic in ('movzx', 'movsx') and x.operands[1].type == X.X86_OP_MEM and x.operands[1].mem.base and x.reg_name(x.operands[1].mem.base) != 'rsp' and not x.operands[1].mem.index and REG[x.reg_name(x.operands[1].mem.base)][0] == REG[x.reg_name(o.reg)][0]: calc = True   # `f() + g(p->b)`
+            if x.mnemonic in ('movzx', 'movsx') and x.operands[1].type == X.X86_OP_MEM and x.operands[1].mem.base and x.reg_name(x.operands[1].mem.base) not in ('rsp', 'rip') and not x.operands[1].mem.index and REG[x.reg_name(x.operands[1].mem.base)][0] == REG[x.reg_name(o.reg)][0]: calc = True   # `f() + g(p->b)`
             if x.mnemonic in ('movsxd', 'sub', 'add', 'imul') and o.type == X.X86_OP_REG and REG.get(x.reg_name(o.reg), ('',))[0] in ('rcx', 'rdx'): calc = True
         return False
     def busy(s, I, k, i):
