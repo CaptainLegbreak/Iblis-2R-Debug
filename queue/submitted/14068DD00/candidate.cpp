@@ -2,7 +2,6 @@
 
 struct Object_1403C11C0;
 struct Object_14068F360;
-struct Object_14068F480;
 struct Object_140690B50_1;
 struct Object_14068DD00;
 struct Object_14068DD00_1;
@@ -25,21 +24,17 @@ struct Object_14068DD00_2
     char n00;                           // 0x00
 };
 
-struct Static_1403857A0
-{
-    ~Static_1403857A0();   // 0x00000001403871D0
-    Static_1403857A0();   // 0x00000001403857A0
-    // iblis: differs a constructor
-    void* _unk0x00[1];
-};
 void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
 int sub_0000000140382210(void*);   // 0x0000000140382210
+void* Static_1403857A0(void*);   // 0x00000001403857A0
+void sub_00000001403871D0(void*);   // 0x00000001403871D0
 void sub_0000000140399170(void*, void*);   // 0x0000000140399170
 void sub_00000001403C11C0(Object_1403C11C0*);   // 0x00000001403C11C0
 void* sub_000000014050A820(void*);   // 0x000000014050A820
 void sub_000000014059C6E0(void*, void*);   // 0x000000014059C6E0
 int sub_000000014068F360(void*, Object_14068F360*);   // 0x000000014068F360
-void sub_000000014068F480(void*, Object_14068F480*, int);   // 0x000000014068F480
+void sub_000000014068F480(void*, void*, int);   // 0x000000014068F480
+// iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 void sub_0000000140690B10(void*, void*, void*, int);   // 0x0000000140690B10
 void sub_0000000140690B50(Object_140690B50_1*);   // 0x0000000140690B50
 void* sub_0000000140691AA0(void*);   // 0x0000000140691AA0
@@ -47,8 +42,14 @@ void* sub_00000001437122E0();   // 0x00000001437122E0
 void sub_0000000143712510(void*);   // 0x0000000143712510
 extern "C" unsigned long long strlen(const char*);
 
+struct Own1_14068DD00
+{
+    ~Own1_14068DD00();   // 0x00000001403871D0
+    Object_14068DD00_1 v;
+};
+
 // 0x000000014068DD00
-bool sub_000000014068DD00(Object_14068DD00* pArg1, int nArg2, unsigned char nArg3, unsigned char nArg4)
+unsigned char sub_000000014068DD00(Object_14068DD00* pArg1, int nArg2, unsigned char nArg3, unsigned char nArg4)
 {
     unsigned char nLocal1 = 1;
     int nLocal2 = nArg4 ? 0x20000 : 0;
@@ -72,46 +73,49 @@ bool sub_000000014068DD00(Object_14068DD00* pArg1, int nArg2, unsigned char nArg
             void* pLocal3 = sub_00000001437122E0();
             if (pLocal3)
             {
-                    Object_14068DD00_1 tLocal4;
-                ((Static_1403857A0*)(&tLocal4))->Static_1403857A0::Static_1403857A0();
+                    Own1_14068DD00 tLocal4;
+                Static_1403857A0(&tLocal4.v);
                 void* pLocal5 = (void*)strlen((const char*)pLocal3);
-                sub_0000000140399170(&tLocal4, pLocal5);
+                sub_0000000140399170(&tLocal4.v, pLocal5);
                 unsigned long long nLocal6 = 0;
                 for (; (void*)nLocal6 < pLocal5; ++nLocal6)
                 {
                     int nLocal7 = ((Object_14068DD00_2*)((char*)pLocal3 + nLocal6))->n00;
-                    sub_000000014059C6E0(&tLocal4, &nLocal7);
+                    sub_000000014059C6E0(&tLocal4.v, &nLocal7);
                 }
-                int nLocal8 = sub_0000000140382210(sub_000000014050A820(&tLocal4));
-                void* pLocal9 = sub_0000000140691AA0(&tLocal4);
+                int nLocal8 = sub_0000000140382210(sub_000000014050A820(&tLocal4.v));
+                void* pLocal9 = sub_0000000140691AA0(&tLocal4.v);
                 sub_0000000140690B10(pArg1, &pArg1->n28, pLocal9, nLocal8);
                 sub_0000000143712510(pLocal3);
-                ((Static_1403857A0*)(&tLocal4))->Static_1403857A0::~Static_1403857A0();
             }
             break;
         }
         case 90:
             if (nArg4)
             {
-                sub_000000014068F480(pArg1, (Object_14068F480*)(&pArg1->n28), 0x1000B);
+                sub_000000014068F480(pArg1, &pArg1->n28, 0x1000B);
             }
             else
             {
-                sub_000000014068F480(pArg1, (Object_14068F480*)(&pArg1->n28), 0x1000A);
+                sub_000000014068F480(pArg1, &pArg1->n28, 0x1000A);
             }
             break;
         case 37:
-            sub_000000014068F480(pArg1, (Object_14068F480*)(&pArg1->n28), nLocal2 | 0x1000C);
+            sub_000000014068F480(pArg1, &pArg1->n28, nLocal2 | 0x1000C);
             break;
         case 39:
-            sub_000000014068F480(pArg1, (Object_14068F480*)(&pArg1->n28), nLocal2 | 0x1000D);
+            sub_000000014068F480(pArg1, &pArg1->n28, nLocal2 | 0x1000D);
             break;
-        case 8: case 46: case 87:
+        case 8:
+        case 46:
+        case 87:
+        {
             pArg1->n2C = 0;
             pArg1->n30 = 0;
-            sub_000000014068F480(pArg1, (Object_14068F480*)(&pArg1->n28), (nArg2 == 46 ? 0x1000D : 0x1000C) | 0x20000);
+            int nLocal10 = nArg2 == 46 ? 0x1000D : 0x1000C;
+            sub_000000014068F480(pArg1, &pArg1->n28, nLocal10 | 0x20000);
             sub_000000014068F360(pArg1, (Object_14068F360*)(&pArg1->n28));
-            break;
+        }
         }
     }
     else
@@ -125,7 +129,7 @@ bool sub_000000014068DD00(Object_14068DD00* pArg1, int nArg2, unsigned char nArg
             if (nArg2 < 65 || nArg2 > 90)
             {
                 int nLocal11 = nArg2 | 0x10000 | nLocal2;
-                sub_000000014068F480(pArg1, (Object_14068F480*)(&pArg1->n28), nLocal11);
+                sub_000000014068F480(pArg1, &pArg1->n28, nLocal11);
             }
             else
             {
@@ -133,5 +137,5 @@ bool sub_000000014068DD00(Object_14068DD00* pArg1, int nArg2, unsigned char nArg
             }
         }
     }
-    return *(bool*)&nLocal1;
+    return (unsigned char)nLocal1;
 }
