@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141563370",
+ "target": "D2Sound::FilesystemCallbacks::OpenSoundFileSample",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141563370",
+  "0x0000000141564A80",
+  "0x0000000141564FD0",
+  "0x0000000141565460"
+ ],
+ "imports": {},
+ "source_sha256": "697eb8d53517c08a464ae10d1bd81220b4a4f45667e4a7bc4b85dcab1603ba8d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 09:03:39",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-j129",
+   "contributor": "claude",
+   "claimed": "2026-12-26 07:15:54Z",
+   "released": "2026-12-26 15:19:05Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
