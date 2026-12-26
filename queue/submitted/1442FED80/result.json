@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001442FED80",
+ "target": "vpx_int_pro_col_sse2",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001442FED80"
+ ],
+ "imports": {},
+ "source_sha256": "c0c0eb15bc8ba036904b541921e2c6ce8717bda730cd1d9f9cd176149380fea0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:22:15",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}

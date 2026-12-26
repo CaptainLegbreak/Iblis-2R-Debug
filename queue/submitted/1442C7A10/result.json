@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001442C7A10",
+ "target": "resize_context_buffers",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001442C7940",
+  "0x00000001442C7A10"
+ ],
+ "imports": {},
+ "source_sha256": "571c717d489eecf1a09c504b56d2b5503fa1b9a25458f09987419dc2ae8eb7be",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:26:39",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}

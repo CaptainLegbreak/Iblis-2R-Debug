@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014437D790",
+ "target": "load_tran_low",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014437D790"
+ ],
+ "imports": {},
+ "source_sha256": "55480242fc47c414e0b1ef82ff85ed43d8a6c6121d5d8250c425e412708b07bf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:22:56",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
