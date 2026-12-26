@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142A044D0",
+ "target": "ShowDemoWindowColumns",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140367A90",
+  "0x0000000140367AA0",
+  "0x0000000140367B40",
+  "0x0000000140367BA0",
+  "0x00000001403D4670",
+  "0x00000001405D94D0",
+  "0x00000001405D9C30",
+  "0x00000001429F9AA0",
+  "0x0000000142A044D0"
+ ],
+ "imports": {},
+ "source_sha256": "c88cbee6ac7dcb2ac0ba4dc2e54f2e73520732b7c190d4ab6f21bb754cff1e41",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 17:17:21",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}

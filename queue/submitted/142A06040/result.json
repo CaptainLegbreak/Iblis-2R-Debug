@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142A06040",
+ "target": "NodeFont",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403D4670",
+  "0x00000001429F9AA0",
+  "0x0000000142A06040"
+ ],
+ "imports": {},
+ "source_sha256": "ec21ab14de8f6fe76c628fc4fca6267dad0bd812e8e982be5e2d40a0aaf712bb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 17:17:16",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
