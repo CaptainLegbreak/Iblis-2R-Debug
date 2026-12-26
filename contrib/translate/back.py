@@ -17,6 +17,7 @@ def slotted(a):
     a = a.a[0] if a.op == 'at' and len(a.a) == 1 else a
     return a if a.op == 'ld' and a.sz == 8 and a.a[0].op == 'sl' else None
 class Again(Exception): pass
+SPENT = {}
 class Ev:
     """what is known about one variable, member or global"""
     def __init__(s, sz): s.sz = sz; s.s = s.u = s.p = s.f = s.b = s.e = 0; s.st = None; s.fix = None; s.arr = 0; s.el = None; s.ix = 0; s.diff = None; s.nof = False; s.nb = False; s.sizes = collections.Counter()
@@ -163,7 +164,7 @@ class Writer:
     # storage ---------------------------------------------------------------
     def hints(s, rd):
         """how large the objects are whose address goes to a function: the size most verified sources used there"""
-        C = {}
+        C = {}; s.sure = {}
         for it in rd.items:
             for n in walk(it.n) if it.n is not None else ():
                 if n.op != 'call' or n.a[0].op != 'fn': continue
@@ -174,6 +175,8 @@ class Writer:
                     while x.op in ('first', 'tmp') and x.a: x = x.a[0]
                     m = re.fullmatch(r'([\w ]+?)\s*\(&\)\[(\w+)\]', P[q]) if q < len(P) else None   # `char(&)[10]` says it all
                     if m and x.op == 'ao' and x.a[0].op == 'sl' and tsize(m[1]): C.setdefault(x.a[0].d, collections.Counter())[int(m[2], 0) * tsize(m[1])] += 100
+                    y = n.a[q+2] if q + 2 < len(n.a) else None   # sprintf_s(buffer, 10, ...)
+                    if x.op == 'ao' and x.a[0].op == 'sl' and y is not None and y.op == 'c' and 4 < y.d <= 4096 and re.search(r'(?i)printf|str[a-z]*cpy|str[a-z]*cat|format|copy', s.info['proto'](n.a[0].d)[0] or ''): s.sure[x.a[0].d] = y.d
                     if x.op == 'ao' and x.a[0].op == 'sl' and str(q) in T:
                         t = T[str(q)]; k = sum(t.values()); c = C.setdefault(x.a[0].d, collections.Counter())
                         for z, w in t.items(): c[int(z)] += w / k
@@ -259,7 +262,10 @@ class Writer:
                 t0 = frame.solve(S, top, True, **one)
                 if t0 and not any(g for i, k, z, lo, hi, g in t0[1] if S[i].addr): S = S[:-m] + [frame.Slot(S[-m].o, 0, sum(x.uses for x in S[-m:]), True, 4*m, 0)]
                 break
-            frame.BIG = 64; r = frame.solve(S, top, rd.cookie is not None, **one); H = s.hints(rd) if s.opt.get('sizes', 1) else {}
+            H = s.hints(rd) if s.opt.get('sizes', 1) else {}
+            H = {k: v for k, v in H.items() if k not in s.sure} if H else H
+            S = [x._replace(big=s.sure[x.o]) if x.o in getattr(s, 'sure', ()) and x.addr and not x.big and not x.z and x.z <= s.sure[x.o] and 0 <= min([y.o for y in S if y.o > x.o] + [top]) - x.o - s.sure[x.o] < 16 else x for x in S]
+            frame.BIG = 64; r = frame.solve(S, top, rd.cookie is not None, **one)
             if r and r[0] > 2 and s.opt.get('al8', 1) and any(x.big >= 64 and x.o % 16 and x.o not in (fr_ or ()) for x in S):   # structs declared alignas(8) don't stand on 16
                 frame.BIG = 1 << 60; r8 = frame.solve(S, top, rd.cookie is not None, **one)
                 if r8 and r8[0] < r[0] - 1.5: r = r8
@@ -318,7 +324,7 @@ class Writer:
                         if z == 8 and x.o % 4 == 0 and not g: s.obj[x.o] = ('st', 8); continue   # two halves
                         z = frame.low(x.o)   # a variable stands on a multiple of its size
                     if k == 1 and not x.z and not x.big and not x.step and z == 2 and getattr(s, 'exactly', 1) != 0: z = 1   # an empty object rather than a short
-                    if g in (2, 3) and (not x.big or x.o in H and getattr(s, 'exactly', 1) == 0) and not any(y.z for y in S[i:i+k]): s.obj[x.o] = ('arr', z, x.step or (4 if g == 2 and z % 4 == 0 and any(b[5] == 3 for b in R) else 1)); continue
+                    if g in (2, 3) and (not x.big or x.o in getattr(s, 'sure', ()) or x.o in H and getattr(s, 'exactly', 1) == 0) and not any(y.z for y in S[i:i+k]): s.obj[x.o] = ('arr', z, x.step or (4 if g == 2 and z % 4 == 0 and any(b[5] == 3 for b in R) else 1)); continue
                     if g and k == 1 and x.z == 16 and not x.addr and z == 16 and not x.big: s.obj[x.o] = ('st', 16)   # an __m128 by itself is not guarded
                     elif x.step and not x.z and g == 1 and z > x.step and any(b[5] == 1 and not S[b[0]].step for b in R[R.index((i, k, z, lo, hi, g))+1:] if (i, k, z, lo, hi, g) in R): s.obj[x.o] = ('st', z)   # an array among structs is in one
                     elif x.step and not x.z: s.obj[x.o] = ('arr', z, x.step)
@@ -370,6 +376,15 @@ class Writer:
             if x.big or x.o in H and z == H[x.o]: soft.add(q); lo, hi = (lo, hi) if q + 1 == len(R) else (max(x.z, S[R[q+1][0]].o - x.o - frame.low(S[R[q+1][0]].o, 16 if S[R[q+1][0]].z == 16 else 8) + 1), S[R[q+1][0]].o - x.o)
             if x.big and z < lo and not s.opt.get('al16'): Z[q] = z = hi   # another function's object was smaller: here it fills its place
             C.append(sorted({v for v in range(max(lo, 1), hi + 1) if v % 4 == 0 or v in (1, 2) or v == hi and v < 8} | {z}))
+        one_ = collections.defaultdict(set)   # objects made by one constructor to be passed by value are of one size
+        for it in rd.items:
+            for n in walk(it.n) if it.n is not None else ():
+                if n.op == 'byval' and isinstance(n.d, int) and n.a and n.a[0].op in ('fn', 'fnref'): one_[n.a[0].d].add(n.d)
+        for g_ in one_.values():
+            Q = [q for q, r in enumerate(R) if S[r[0]].o in g_ and r[1] == 1]
+            if len(Q) < 2: continue
+            top_ = min(max(C[q]) for q in Q)
+            for q in Q: C[q] = [v for v in C[q] if v <= top_] or C[q]; Z[q] = min(Z[q], max(C[q]))
         z, d = frame.refine(Z, U, L, G, C, soft)
         if d and .5 in G:   # or all of them in one group
             G_ = [1 if g == .5 else g for g in G]; z_, d_ = frame.refine(Z, U, L, G_, C, soft)
@@ -411,7 +426,7 @@ class Writer:
         far = lambda z, u, l, g: sum(abs(i - k) for k, i in enumerate(frame.order(z, u, l, g)))
         room = lambda q, K: (S[K[q+1][0]].o if q + 1 < len(K) else top) - S[K[q][0]].o
         def tight(i, k): e = max(max(end(x) for x in S[i:i+k]), S[i].o + (S[i].big if known(S[i]) else 0)) - S[i].o; return e if e in (1, 2) else e + 3 & ~3
-        first = now = far(Z, U, L, G); limit = s.opt.get('climb', 1) * 12; best = (now, Z, U, L, G, K); beam = [best]; met = {(tuple(Z), tuple(K))}; stale = 0
+        first = now = far(Z, U, L, G); spent = SPENT.setdefault(rd.rva, [0]); limit = min(s.opt.get('climb', 1) * 12, max(s.opt.get('climb', 1) * 30 - spent[0], .5)); best = (now, Z, U, L, G, K); beam = [best]; met = {(tuple(Z), tuple(K))}; stale = 0
         while now and beam and stale < 4 and time.time() - t0 < limit and not (now > first / 2 and time.time() - t0 > limit / 2):   # the best few of each round: the nearest step may lead nowhere
             new = {}
             for f0, Z, U, L, G, K in beam:
@@ -445,6 +460,7 @@ class Writer:
             beam = sorted(new.values(), key=lambda v: v[0])[:5]; met.update((tuple(v[1]), tuple(v[5])) for v in beam); stale += 1
             if beam and beam[0][0] < now: best = beam[0]; now = best[0]; stale = 0
         now, Z, U, L, G, K = best
+        spent[0] += time.time() - t0   # half a minute for one function, whatever is tried
         s.climbed = now
         if now and now >= d / 3: return None
         E = [(i, k, v, v, v, (.5 if g == .5 else (0, 1, 1, 2, 3)[g])) for (i, k), v, g in zip(K, Z, G)]
