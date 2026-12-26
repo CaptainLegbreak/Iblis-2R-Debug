@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001442FEA20",
+ "target": "vpx_hadamard_8x8_sse2",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001442FEA20",
+  "0x00000001442FFAF0"
+ ],
+ "imports": {},
+ "source_sha256": "bcf7543b1af9a92b7ffa92ec5a03de17dc80133449ae39856cc347bd65488058",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:22:10",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
