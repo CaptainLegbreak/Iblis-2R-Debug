@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F316F0",
+ "target": "OBJECTS_OperateFunction45_SewerLever",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F316F0",
+  "0x0000000140F43860"
+ ],
+ "imports": {},
+ "source_sha256": "8191bb1f4b15e48d11a858035aa80933418c15ff372b77d853af56e8533ff7a3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 16:20:26",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-j129",
+   "contributor": "claude",
+   "claimed": "2026-12-26 07:15:54Z",
+   "released": "2026-12-26 15:19:05Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}

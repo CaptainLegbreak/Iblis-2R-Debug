@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144029630",
+ "target": "Panel_144029630::SetState",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033B9D0",
+  "0x0000000144029630",
+  "0x0000000145B7A0B0"
+ ],
+ "imports": {},
+ "source_sha256": "7671d9521d029a982318ebbba840d12dbf470eae5ca4957e2d70ed574a451e0c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 16:20:07",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-j129",
+   "contributor": "claude",
+   "claimed": "2026-12-26 07:15:54Z",
+   "released": "2026-12-26 15:19:05Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}

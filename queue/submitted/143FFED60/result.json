@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143FFED60",
+ "target": "Panel_143FFED60::UpdateUserCode",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143FFED60"
+ ],
+ "imports": {},
+ "source_sha256": "cb77af36029f8fa7d0a83ef91b7522bd0dbed372e21e9d918143929f4cfbd5cb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 16:20:29",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-j129",
+   "contributor": "claude",
+   "claimed": "2026-12-26 07:15:54Z",
+   "released": "2026-12-26 15:19:05Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
