@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001435D8690",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-26 06:45:26Z",
+ "batch": "2d-cx7a-20261225224526",
+ "size": 919,
+ "name": "sub_00000001435D8690",
+ "file": "Source/Packages/tact/src/async_state/file_streamer.cpp",
+ "via": "va"
+}
