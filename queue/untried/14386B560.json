@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-25 13:08:42Z",
   "reason": "contrib/translate: not translated: movdqu"
+ },
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "time": "2026-12-26 15:30:01Z",
+  "reason": "Batch 45 screen skip: 1468 B body uses SIMD (movdqa/movdqu/punpck/movntdq, 22 movdqa loads) and no source counterpart; released untried per screen"
  }
 ]
