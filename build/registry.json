@@ -139241,7 +139241,7 @@
 "0x000000014058ECD0": {
 "name": "_Delete_plain",
 "proto": "void(void*,void*)",
-"source": "declarations in 192 unit(s)",
+"source": "declarations in 195 unit(s)",
 "text": "void _Delete_plain(void* al, void* p);"
 },
 "0x000000014058ED00": {
@@ -170921,7 +170921,7 @@
 "0x0000000140885160": {
 "name": "_Move",
 "proto": "void*(void*)",
-"source": "declarations in 187 unit(s)",
+"source": "declarations in 190 unit(s)",
 "text": "void* _Move(void* al);"
 },
 "0x0000000140885170": {
@@ -172019,7 +172019,7 @@
 "0x000000014088C5C0": {
 "name": "_Select",
 "proto": "_Al&(_Al*,_Al const&)",
-"source": "declarations in 188 unit(s)",
+"source": "declarations in 191 unit(s)",
 "text": "_Al& _Select(_Al* result, const _Al& al);"
 },
 "0x000000014088C600": {
@@ -606593,7 +606593,7 @@
 "0x00000001437D54F0": {
 "name": "operator new",
 "proto": "void*(unsigned long long)",
-"source": "declarations in 849 unit(s)",
+"source": "declarations in 852 unit(s)",
 "text": "void* operator new(unsigned long long);"
 },
 "0x00000001437D5520": {
@@ -606617,7 +606617,7 @@
 "0x00000001437D55F0": {
 "name": "operator delete",
 "proto": "void(void*,unsigned long long)",
-"source": "declarations in 987 unit(s)",
+"source": "declarations in 990 unit(s)",
 "text": "void __cdecl operator delete(void* pMemory, size_t nSize) noexcept;"
 },
 "0x00000001437D5640": {
@@ -613955,7 +613955,7 @@
 "0x000000014385AAB0": {
 "name": "operator<<",
 "proto": "Iex :: Ostream&(Iex :: Ostream&,long long)",
-"source": "declarations in 103 unit(s)",
+"source": "declarations in 106 unit(s)",
 "text": "Iex::Ostream& operator<<(Iex::Ostream& s, long long value);"
 },
 "0x000000014385ACE0": {
@@ -617927,7 +617927,7 @@
 "0x0000000143932740": {
 "name": "operator<<",
 "proto": "void*(void*,void*)",
-"source": "declarations in 108 unit(s)",
+"source": "declarations in 111 unit(s)",
 "text": "void* sub_0000000143932740(void*, void*);"
 },
 "0x00000001439327A0": {
@@ -617939,7 +617939,7 @@
 "0x0000000143932800": {
 "name": "operator!=",
 "proto": "bool(basic_string const<char,char_traits<char>,allocator<char>>&,basic_string const<char,char_traits<char>,allocator<char>>&)",
-"source": "declarations in 28 unit(s)",
+"source": "declarations in 30 unit(s)",
 "text": "bool operator!=(const string& _Left, const string& _Right);"
 },
 "0x0000000143932890": {
@@ -619725,10 +619725,10 @@
 "text": "bool ScanLineInputFile::isOptimizationEnabled() const;"
 },
 "0x0000000143961340": {
-"name": "readPixels",
-"proto": "void(void*,int,int)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000143961340(void*, int, int);"
+"name": "ScanLineInputFile::readPixels",
+"proto": "void(int,int)",
+"source": "definition in 0x0000000143961340",
+"text": "void ScanLineInputFile::readPixels(int scanLine1, int scanLine2);"
 },
 "0x00000001439616F0": {
 "name": "ScanLineInputFile::rawPixelData",
@@ -619813,6 +619813,18 @@
 "proto": "void()",
 "source": "definition in 0x0000000143962A50",
 "text": "void ScanLineBufferTask::execute();"
+},
+"0x0000000143963030": {
+"name": "LineBufferTaskIIF::execute",
+"proto": "void()",
+"source": "definition in 0x0000000143963030",
+"text": "void LineBufferTaskIIF::execute();"
+},
+"0x00000001439638E0": {
+"name": "newLineBufferTask",
+"proto": "Task*(TaskGroup*,InputStreamMutex*,ScanLineInputFile :: Data*,int,int,int,OptimizationMode)",
+"source": "definition in 0x00000001439638E0",
+"text": "Task * newLineBufferTask(TaskGroup *group, InputStreamMutex *streamData, ScanLineInputFile::Data *ifd, int number, int scanLineMin, int scanLineMax, OptimizationMode optimizationMode);"
 },
 "0x0000000143963B30": {
 "name": "detectOptimizationMode",
