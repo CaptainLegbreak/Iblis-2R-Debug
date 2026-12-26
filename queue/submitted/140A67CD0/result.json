@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A67CD0",
+ "target": "sub_0000000140A67CD0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A67CD0"
+ ],
+ "imports": {},
+ "source_sha256": "cd24b4c7b17b54b6b71cad6fc183d31045c74ed53feab32ea5df8e95b8a6eff3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 04:46:47",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2d-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-26 02:38:57Z",
+   "released": "2026-12-26 02:51:00Z",
+   "reason": "only two instructions: the divisor is loaded into xmm0 and moved to xmm1 (movss xmm0,[rax]; movaps xmm1,xmm0), ours loads xmm1 directly, twice; casts, unary plus, an operator, a reference that isn't const tried",
+   "compiles": 12,
+   "distance": 1006,
+   "last_problem": "sub_0000000140A67CD0: ours is 634 bytes, the original is 640",
+   "best": true
+  },
+  {
+   "chat": "2d-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-26 03:45:05Z",
+   "released": "2026-12-26 03:52:52Z",
+   "reason": "as before: nothing new tried but the translator's newest output, which is further away",
+   "compiles": 15,
+   "distance": 1006,
+   "last_problem": "sub_0000000140A67CD0: ours is 658 bytes, the original is 640"
+  }
+ ]
+}
