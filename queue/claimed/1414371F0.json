@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001414371F0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-26 06:28:26Z",
+ "batch": "2d-cx7a-20261225222826",
+ "size": 2276,
+ "name": "PointOfInterest::UpdatePointsOfInterest",
+ "file": "Source/D2Prism/HDOnly/PointOfInterest.cpp",
+ "via": "va"
+}
