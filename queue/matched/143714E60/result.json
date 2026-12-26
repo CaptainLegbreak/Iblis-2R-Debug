@@ -1,17 +1,17 @@
 {
- "status": "EQUAL",
- "va": "0x00000001403B8CA0",
- "target": "ConsoleUpdateAndDraw",
+ "status": "MATCHED",
+ "va": "0x0000000143714E60",
+ "target": "sub_0000000143714E60",
  "problems": [],
  "functions_verified": [
-  "0x00000001403B8CA0"
+  "0x0000000143714E60"
  ],
  "imports": {},
- "source_sha256": "d9dd46057cbcb6295853392f06d9a15c220268c45c17bb941484f8fa841cacf3",
+ "source_sha256": "07fb153c46cb3d9d99a24cfae2ccf6058fdc94b1a69b14b983db53973c450e1b",
  "cl": "19.28.29924",
  "build": "unit",
  "std": "c++17",
- "time": "2026-12-26 08:29:58",
+ "time": "2026-12-26 08:30:29",
  "contributor": "8osc",
  "chat": "2d-8osc",
  "attempts": 1,
@@ -26,5 +26,7 @@
    "distance": null,
    "last_problem": ""
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 16:31:03"
 }
