@@ -6,72 +6,72 @@ struct Buffer;
 struct Object_140347C40;
 struct Object_143CC3240;
 struct Object_1451CC930;
-struct Object_1451C3640;
-struct Object_1451C3640_1;
-struct Object_1451C3640_2;
-struct Object_1451C3640_3;
-struct Object_1451C3640_4;
-struct Object_1451C3640_5;
-struct Object_1451C3640_6;
-struct Object_1451C3640_7;
-struct Object_1451C3640_8;
-struct Object_1451C3640_9;
-struct Object_1451C3640_10;
-struct Object_1451C3640_11;
-struct alignas(8) Object_1451C3640
+struct Object_1451C30C0;
+struct Object_1451C30C0_1;
+struct Object_1451C30C0_2;
+struct Object_1451C30C0_3;
+struct Object_1451C30C0_4;
+struct Object_1451C30C0_5;
+struct Object_1451C30C0_6;
+struct Object_1451C30C0_7;
+struct Object_1451C30C0_8;
+struct Object_1451C30C0_9;
+struct Object_1451C30C0_10;
+struct Object_1451C30C0_11;
+struct alignas(8) Object_1451C30C0
 {
     void* _unk0x00[5];
 };
-struct alignas(8) Object_1451C3640_1
+struct alignas(8) Object_1451C30C0_1
 {
     void* _unk0x00[12];
 };
-struct Object_1451C3640_2
+struct Object_1451C30C0_2
 {
     char _unk0x00[0x10];
-    Object_1451C3640_4* p10;            // 0x10
+    Object_1451C30C0_4* p10;            // 0x10
     char _unk0x18[0xC];
     int n24;                            // 0x24
 };
-struct Object_1451C3640_3
+struct Object_1451C30C0_3
 {
     char _unk0x00[0x28];
     void* p28;                          // 0x28
     void* p30;                          // 0x30
 };
-struct Object_1451C3640_4
+struct Object_1451C30C0_4
 {
-    Object_1451C3640_3* p00;            // 0x00
+    Object_1451C30C0_3* p00;            // 0x00
 };
-struct alignas(8) Object_1451C3640_5
-{
-    void* _unk0x00[5];
-};
-struct alignas(8) Object_1451C3640_6
+struct alignas(8) Object_1451C30C0_5
 {
     void* _unk0x00[5];
 };
-struct alignas(8) Object_1451C3640_7
+struct alignas(8) Object_1451C30C0_6
 {
     void* _unk0x00[5];
 };
-struct alignas(8) Object_1451C3640_8
+struct alignas(8) Object_1451C30C0_7
+{
+    void* _unk0x00[5];
+};
+struct alignas(8) Object_1451C30C0_8
 {
     long long _unk0x00[5];
 };
-struct alignas(8) Object_1451C3640_9
+struct alignas(8) Object_1451C30C0_9
 {
     void* _unk0x00[5];
 };
-struct alignas(8) Object_1451C3640_10
+struct alignas(8) Object_1451C30C0_10
 {
     void* _unk0x00[3];
 };
-struct Object_1451C3640_11
+struct Object_1451C30C0_11
 {
     unsigned short n00;                 // 0x00
 };
-struct Interface_1451C3640
+struct Interface_1451C30C0
 {
     virtual void vf0();
     virtual void vf1();
@@ -89,9 +89,7 @@ struct Interface_1451C3640
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18(void*, void*);
+    virtual void vf16(void*, void*);
 };
 
 struct Object_1403880B0
@@ -103,7 +101,7 @@ void* Allocator_143E5C680(void*);   // 0x0000000140335370
 void String_143E5C680(void*, void const*, unsigned long long);   // 0x00000001403353E0
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
-void* sub_0000000140345050(void*);   // 0x0000000140345050
+void* Static_140345050(void*);   // 0x0000000140345050
 void sub_0000000140345710(void*);   // 0x0000000140345710
 void* sub_0000000140347B60(void*);   // 0x0000000140347B60
 void* sub_0000000140347C40(Object_140347C40*);   // 0x0000000140347C40
@@ -150,23 +148,23 @@ struct Virt2_2
     virtual void* vf6(void*, void*, void*, void*);
 };
 
-struct Frame_1451C3640_1
+struct Frame_1451C30C0_1
 {
     void* pLocal1;
     char _unk1[8];
-    Object_1451C3640_1 tLocal3;
-    Object_1451C3640_9 tLocal15;
-    Object_1451C3640 tLocal2;
-    Object_1451C3640_5 tLocal6;
-    Object_1451C3640_7 tLocal12;
-    Object_1451C3640_6 tLocal8;
-    Object_1451C3640_8 tLocal14;
+    Object_1451C30C0_1 tLocal3;
+    Object_1451C30C0_9 tLocal15;
+    Object_1451C30C0 tLocal2;
+    Object_1451C30C0_5 tLocal6;
+    Object_1451C30C0_7 tLocal12;
+    Object_1451C30C0_6 tLocal8;
+    Object_1451C30C0_8 tLocal14;
 };
 
-// 0x00000001451C3640
-void* sub_00000001451C3640(Object_1451C3640_2* pArg1, unsigned int nArg2, unsigned int nArg3, void* pArg4, void* pArg5, void* pArg6, unsigned char nArg7)
+// 0x00000001451C30C0
+void* sub_00000001451C30C0(Object_1451C30C0_2* pArg1, unsigned int nArg2, unsigned int nArg3, void* pArg4, void* pArg5, void* pArg6, unsigned char nArg7)
 {
-    Frame_1451C3640_1 tFrame1;
+    Frame_1451C30C0_1 tFrame1;
     sub_0000000145691AE0(pArg6, &tFrame1.tLocal2);
     sub_00000001453C7880(&tFrame1.tLocal3);
     sub_00000001451CC9B0(&tFrame1.tLocal3, nArg2);
@@ -196,11 +194,11 @@ void* sub_00000001451C3640(Object_1451C3640_2* pArg1, unsigned int nArg2, unsign
         Trap();
     }
     sub_0000000145691A60(&tFrame1.tLocal3, &tFrame1.tLocal15);
-    Object_1451C3640_10 tLocal16;
-    sub_0000000140345050(&tLocal16);
+    Object_1451C30C0_10 tLocal16;
+    Static_140345050(&tLocal16);
     sub_00000001403E5490(&tLocal16, (void*)2);
     unsigned short nLocal17 = htons((unsigned short)sub_000000014033EFC0(&tFrame1.tLocal15));
-    ((Object_1451C3640_11*)((Object_1403880B0*)(&tLocal16))->sub_00000001403880B0(0))->n00 = nLocal17;
+    ((Object_1451C30C0_11*)((Object_1403880B0*)(&tLocal16))->sub_00000001403880B0(0))->n00 = nLocal17;
     void* pLocal18 = sub_0000000140397710(&tFrame1.tLocal15);
     void* pLocal19 = sub_0000000140396240(&tFrame1.tLocal15);
     void* pLocal20 = sub_0000000140347C40((Object_140347C40*)(&tLocal16));
@@ -209,7 +207,7 @@ void* sub_00000001451C3640(Object_1451C3640_2* pArg1, unsigned int nArg2, unsign
     void* pLocal22 = sub_0000000140396240(&tFrame1.tLocal2);
     void* pLocal23 = sub_0000000140347C40((Object_140347C40*)(&tLocal16));
     sub_000000014331C470(&tLocal16, pLocal23, pLocal22, pLocal21);
-    ((Interface_1451C3640*)pArg1)->vf18(sub_0000000140347B60(&tLocal16), sub_0000000140348280(&tLocal16));
+    ((Interface_1451C30C0*)pArg1)->vf16(sub_0000000140347B60(&tLocal16), sub_0000000140348280(&tLocal16));
     tFrame1.pLocal1 = sub_0000000140348280(&tLocal16);
     sub_0000000140345710(&tLocal16);
     FreeBuffer(*(Buffer*)(&tFrame1.tLocal15));

@@ -76,7 +76,7 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void sub_000000014114F3E0(void*, void*, UNIT*);   // 0x000000014114F3E0
 void sub_00000001411545C0(Object_141199830, void*, float);   // 0x00000001411545C0
 // iblis: differs an object is passed by value
-void* sub_0000000141199830(void*, void*, void*);   // 0x0000000141199830
+void* Object_1411999E0(void*, void*, void*);   // 0x0000000141199830
 bool sub_00000001412D3CD0(void*, void*);   // 0x00000001412D3CD0
 void* sub_00000001413845C0(void*);   // 0x00000001413845C0
 void* sub_00000001413E3740(void*, void*);   // 0x00000001413E3740
@@ -124,7 +124,7 @@ void sub_0000000141391160(Object_141391160_3* pArg1, int nArg2, Object_141391160
                 void* pLocal13 = pArg1->p00;
                 Object_141391160_9 tLocal15;
                 void* pLocal14 = &tLocal15;
-                void* pLocal16 = sub_0000000141199830(pLocal14, &((Object_141391160_8*)sub_00000001413845C0(&tLocal3))->n08, 0);
+                void* pLocal16 = Object_1411999E0(pLocal14, &((Object_141391160_8*)sub_00000001413845C0(&tLocal3))->n08, 0);
                 sub_000000014114F3E0(pLocal13, pLocal16, (UNIT*)pLocal1);
             }
         }

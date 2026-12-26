@@ -134,7 +134,6 @@ struct Class_1410686D0
 void* c_str(void*);   // 0x000000014033DC20
 void FreeBuffer(Buffer&);   // 0x0000000140366EE0
 void* sub_0000000140675A40(void*, void*);   // 0x0000000140675A40
-void* sub_0000000140675AB0(void*, void*);   // 0x0000000140675AB0
 bool sub_000000014067AF70(void*);   // 0x000000014067AF70
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void* Temp_140679190(void*, void*);   // 0x00000001410630C0
@@ -186,7 +185,7 @@ void* sub_0000000141144E60(void* pArg1, void* pArg2, Object_141144E60_3* pArg3, 
 #line 2339 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\unit_translation.cpp"
         BC_ASSERT_HAND(pArg4->p60 == pLocal1, (&c0 = *(const Reported*)pArg4, &c1 = *(const char*)(&pLocal1)), "mirroredWeaponComponent.baseAttachmentUID == unitUID", "\"Instance exists, but attachment ID differs. This shouldn't happen.\"", sub_000000014119E9B0, "Instance exists, but attachment ID differs. This shouldn't happen.", &c0.n60, &c1);
         void* pLocal3 = pArg4;
-        sub_0000000140675AB0(pArg2, sub_00000001413818A0(pLocal3, (void*)(unsigned long long)(unsigned int)(*(int*)&nArg5)));
+        ((Object_140675AB0*)pArg2)->Object_140675AB0::Object_140675AB0(sub_00000001413818A0(pLocal3, (void*)(unsigned long long)(unsigned int)(*(int*)&nArg5)));
         return pArg2;
     }
     Object_141144E60_2 tLocal4;

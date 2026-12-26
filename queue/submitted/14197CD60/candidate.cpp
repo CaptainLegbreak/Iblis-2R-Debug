@@ -15,7 +15,7 @@ struct Object_14197CD60_1
 };
 
 extern char g_0000000149A3F820[];   // 0x0000000149A3F820
-void* sub_0000000140335390(void*, void*);   // 0x0000000140335390
+void* Name_143507760(void*, void*);   // 0x0000000140335390
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void sub_0000000140336510(void*, void*);   // 0x0000000140336510
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
@@ -42,7 +42,7 @@ void* sub_000000014197CD60(void* pArg1, void* pArg2, unsigned char nArg3)
         sub_0000000140398240((Object_140398240*)(&tLocal1), ((unsigned char*)g_0000000149A3F820)[nLocal3 >> 4 & 15]);
         sub_0000000140398240((Object_140398240*)(&tLocal1), ((unsigned char*)g_0000000149A3F820)[nLocal3 & 15]);
     }
-    sub_0000000140335390(pArg1, &tLocal1);
+    Name_143507760(pArg1, &tLocal1);
     FreeBuffer(*(Buffer*)(&tLocal1));
     return pArg1;
 }
