@@ -272,7 +272,7 @@ class Flow:
             if len(L) != F[f] or len({(i, z) for _, _, i, z in L}) != 1 or s.rd.rva == f: continue
             np = [at(c.a[i]) > at(y.n.a[0]) for y, c, i, z in L]   # a class with constructors is copied out of the callee's object once, and that lies behind; a plain struct's lies in front
             if not any(np):   # a plain struct: C++14 copies it out of the callee's object and from there to a new variable, C++17 at once
-                def again(y): k = s.it.index(y); return any(w.op == 'copy' and at(w.a[1]) == at(y.n.a[0]) for q in s.it[k+1:k+3] if q.n is not None for w in walk(q.n))
+                def again(y): k = s.it.index(y); return C[at(y.n.a[0])] == 2 and any(w.op == 'copy' and at(w.a[1]) == at(y.n.a[0]) for q in s.it[k+1:k+3] if q.n is not None for w in walk(q.n))
                 for y, c, i, z in L:
                     if not again(y): s.rd.cpp17 = True; s.rd.alone.add(at(y.n.a[0])); s.rd.big[at(y.n.a[0])] = z   # and what is made at once is a variable, not a member
             for y, c, i, z in L:
