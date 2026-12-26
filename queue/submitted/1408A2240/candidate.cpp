@@ -1,6 +1,5 @@
-// iblis: std:c++17
-
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+// iblis: std:c++17
 
 struct D2SkillsTxt;
 struct Object_14060CC40;
@@ -36,7 +35,7 @@ struct Object_1408A2240
     unsigned int n00;                   // 0x00
     unsigned int n04;                   // 0x04
 };
-struct alignas(8) Object_1408A2240_1
+struct Object_1408A2240_1
 {
     Object_1408A2240_1() = default; Object_1408A2240_1(int);
     int n00;                            // 0x00
@@ -67,6 +66,16 @@ struct Object_1408A2240_3
 {
     int n00;                            // 0x00
     int n04;                            // 0x04
+};
+struct Point
+{
+    unsigned int nX;
+    unsigned int nY;
+};
+struct Float2
+{
+    float x;
+    float y;
 };
 struct Object_1408A2240_4
 {
@@ -117,7 +126,6 @@ struct Object_1408A2240_10
     unsigned char _unk0x19;
     unsigned short _unk0x1A;
     int _unk0x1C;
-    int _more;
 };
 struct Object_1408A2240_11
 {
@@ -159,17 +167,19 @@ struct Object_1408A2240_16
     float f04;                          // 0x04
     float f08;                          // 0x08
 };
-struct Object_1408A2240_18
+struct alignas(16) Object_1408A2240_18
 {
     long long _unk0x00[8];
 };
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-void* sub_00000001404AA3B0(int*, int*);   // 0x00000001404AA3B0
+const int& std_max(const int&, const int&);   // 0x00000001404AA3B0
+// iblis: differs the library's own name and prototype
 void* sub_000000014060CC40(Object_14060CC40*, float);   // 0x000000014060CC40
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
 int sub_0000000140707C10(UNIT*);   // 0x0000000140707C10
-void* Duration_1408241A0(void*, void*, void*);   // 0x00000001408241A0
+void* Duration_1408241A0(void*, const int&, void*);   // 0x00000001408241A0
+// iblis: differs the library's own name and prototype
 void sub_00000001408A43C0(Object_1408A43C0*, void*, void*, void*, int);   // 0x00000001408A43C0
 void sub_00000001408A4640(void*, void*, void*, void*, int);   // 0x00000001408A4640
 void* sub_00000001408A52C0(void*, void*);   // 0x00000001408A52C0
@@ -186,7 +196,7 @@ int PATH_GetDirectionBetweenPoints(int, int, int, int);   // 0x0000000140A65140
 int sub_0000000140AE7590(unsigned char, void*, unsigned int, int, int);   // 0x0000000140AE7590
 bool sub_0000000140B07AB0(int, int, int);   // 0x0000000140B07AB0
 unsigned char sub_0000000140B07B30(int, int, int, int*, int*);   // 0x0000000140B07B30
-Object_1408A2240_8 sub_0000000141420670(void*, void*, unsigned char);   // 0x0000000141420670
+Object_1408A2240_8 sub_0000000141420670(Float2, void*, unsigned char);   // 0x0000000141420670
 // iblis: differs it hands back a struct
 bool sub_00000001419E3D30(void*);   // 0x00000001419E3D30
 void* sub_00000001419E47F0(void*);   // 0x00000001419E47F0
@@ -211,67 +221,70 @@ void sub_00000001408A2240_Start(void* pArg1, int nArg2, int nArg3)
         }
         Object_1408A2240 tLocal5 = {};
         UNITS_GetCoords((Object_1409F7650*)pArg1, (Object_1409F7650_1*)(&tLocal5));
-        Object_1408A2240_1 tLocal6;
-        tLocal6.n04 = PATH_GetDirectionBetweenPoints(tLocal5.n00, tLocal5.n04, nLocal3, nLocal4);
+        int nDirection = PATH_GetDirectionBetweenPoints(tLocal5.n00, tLocal5.n04, nLocal3, nLocal4);
         int nLocal7 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->a190[4], nArg2, nArg3);
         int nLocal8 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->a190[5], nArg2, nArg3);
-        Object_1408A2240_3 tLocal9;
-        tLocal9.n04 = 0;
-        nLocal7 = ((Object_1408A2240_4*)sub_00000001404AA3B0(&nLocal7, &tLocal9.n04))->n00;
-        tLocal6.n00 = 0;
-        nLocal8 = ((Object_1408A2240_4*)sub_00000001404AA3B0(&nLocal8, (int*)(&tLocal6)))->n00;
+        nLocal7 = std_max(nLocal7, 0);
+        nLocal8 = std_max(nLocal8, 0);
         int nLocal10 = 0;
         int nLocal11 = 0;
-        if (!sub_0000000140B07B30(tLocal6.n04, nLocal7, nLocal8, &nLocal10, &nLocal11))
+        if (!sub_0000000140B07B30(nDirection, nLocal7, nLocal8, &nLocal10, &nLocal11))
         {
             return;
         }
         int nLocal12 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->a190[6], nArg2, nArg3);
         int nLocal13 = sub_0000000140707C10((UNIT*)pArg1) + nLocal12;
-        tLocal6.n08 = nLocal12 + sub_00000001409F6B20((UNIT*)pArg1);
-        int nLocal14 = tLocal6.n08 + UNITS_GetMeleeRange(pArg1) + 1;
+        int nReach = nLocal12 + sub_00000001409F6B20((UNIT*)pArg1);
+        int nLocal14 = nReach + UNITS_GetMeleeRange(pArg1) + 1;
         Object_1408A2240_5 tLocal15 = {};
         sub_00000001409FC080(*(unsigned char*)((char*)&nLocal10 + 0), (Object_1409FC080_1*)(&tLocal15));
         sub_000000014060CC40((Object_14060CC40*)(&tLocal15), (float)nLocal13);
-        tLocal6.n10 = (unsigned int)(long long)((float)tLocal5.n00 + tLocal15.f00);
-        tLocal6.n14 = (unsigned int)(long long)((float)tLocal5.n04 + tLocal15.f04);
+        Point tFrom;
+        tFrom.nX = (unsigned int)(long long)((float)tLocal5.n00 + tLocal15.f00);
+        tFrom.nY = (unsigned int)(long long)((float)tLocal5.n04 + tLocal15.f04);
         Object_1408A2240_6 tLocal16 = {};
         sub_00000001409FC080(*(unsigned char*)((char*)&nLocal11 + 0), (Object_1409FC080_1*)(&tLocal16));
         sub_000000014060CC40((Object_14060CC40*)(&tLocal16), (float)nLocal13);
-        tLocal6.n18 = (unsigned int)(long long)((float)tLocal5.n00 + tLocal16.f00);
-        tLocal6.n1C = (unsigned int)(long long)((float)tLocal5.n04 + tLocal16.f04);
+        Point tTo;
+        tTo.nX = (unsigned int)(long long)((float)tLocal5.n00 + tLocal16.f00);
+        tTo.nY = (unsigned int)(long long)((float)tLocal5.n04 + tLocal16.f04);
         Object_1408A2240_7 tLocal17 = {};
-        tLocal6.f20 = (float)tLocal5.n00;
-        tLocal6.f24 = (float)tLocal5.n04;
-        *(Object_1408A2240_8*)(&tLocal17) = sub_0000000141420670((void*)(*(long long*)((char*)&tLocal6 + 32)), 0, 0);
-        tLocal6.f28 = (float)tLocal6.n10;
-        tLocal6.f2C = (float)tLocal6.n14;
-        *(Object_1408A2240_8*)(&tLocal17.n0C) = sub_0000000141420670((void*)(*(long long*)((char*)&tLocal6 + 40)), 0, 0);
+        Float2 tPlane1;
+        tPlane1.x = (float)tLocal5.n00;
+        tPlane1.y = (float)tLocal5.n04;
+        *(Object_1408A2240_8*)(&tLocal17) = sub_0000000141420670(tPlane1, 0, 0);
+        Float2 tPlane2;
+        tPlane2.x = (float)tFrom.nX;
+        tPlane2.y = (float)tFrom.nY;
+        *(Object_1408A2240_8*)(&tLocal17.n0C) = sub_0000000141420670(tPlane2, 0, 0);
         *(Object_1408A2240_8*)(&tLocal17.n18) = *(Object_1408A2240_8*)(void*)"";
         Object_1408A2240_9 tLocal18 = {};
-        tLocal6.f30 = (float)tLocal5.n00;
-        tLocal6.f34 = (float)tLocal5.n04;
-        *(Object_1408A2240_8*)(&tLocal18) = sub_0000000141420670((void*)(*(long long*)((char*)&tLocal6 + 48)), 0, 0);
-        tLocal6.f38 = (float)tLocal6.n18;
-        tLocal6.f3C = (float)tLocal6.n1C;
-        *(Object_1408A2240_8*)(&tLocal18.n0C) = sub_0000000141420670((void*)(*(long long*)((char*)&tLocal6 + 56)), 0, 0);
+        Float2 tPlane3;
+        tPlane3.x = (float)tLocal5.n00;
+        tPlane3.y = (float)tLocal5.n04;
+        *(Object_1408A2240_8*)(&tLocal18) = sub_0000000141420670(tPlane3, 0, 0);
+        Float2 tPlane4;
+        tPlane4.x = (float)tTo.nX;
+        tPlane4.y = (float)tTo.nY;
+        *(Object_1408A2240_8*)(&tLocal18.n0C) = sub_0000000141420670(tPlane4, 0, 0);
         *(Object_1408A2240_8*)(&tLocal18.n18) = *(Object_1408A2240_8*)(void*)"";
         sub_00000001408A61C0((Object_1408A61C0*)(&tLocal17), (Object_1408A61C0_1*)"");
         sub_00000001408A61C0((Object_1408A61C0*)(&tLocal17.n0C), (Object_1408A61C0_1*)"");
         sub_00000001408A61C0((Object_1408A61C0*)(&tLocal18), (Object_1408A61C0_1*)"");
         sub_00000001408A61C0((Object_1408A61C0*)(&tLocal18.n0C), (Object_1408A61C0_1*)"");
         void* pLocal19 = sub_0000000142B78350();
-        int nLocal21;
+        long long nLocal21;
         void* pLocal20 = &nLocal21;
-        tLocal6.n0C = 1;
         void* pLocal23;
-        void* pLocal22 = sub_00000001408A52C0(pLocal20, Duration_1408241A0(&pLocal23, &tLocal6.n0C, 0));
+        void* pLocal22 = sub_00000001408A52C0(pLocal20, Duration_1408241A0(&pLocal23, 1, 0));
         sub_00000001408A43C0((Object_1408A43C0*)pLocal19, (void*)"", &tLocal17, pLocal22, 0);
         void* pLocal24 = sub_0000000142B78350();
-        Object_1408A2240_10 tLocal26;
-        void* pLocal25 = &tLocal26;
-        int nLocal27 = 1;
-        void* pLocal28 = sub_00000001408A52C0(pLocal25, Duration_1408241A0(&tLocal26.n08, &nLocal27, 0));
+        long long nFrames;
+        long long nDuration;
+        long long nTileFrames;
+        long long nTileDuration;
+        void* pLocal25 = &nFrames;
+        void* pLocal28 = sub_00000001408A52C0(pLocal25, Duration_1408241A0(&nDuration, 1, 0));
         sub_00000001408A43C0((Object_1408A43C0*)pLocal24, (void*)"", &tLocal18, pLocal28, 0);
         int nLocal29 = -nLocal13;
         for (; nLocal29 < nLocal13; ++nLocal29)
@@ -315,15 +328,15 @@ void sub_00000001408A2240_Start(void* pArg1, int nArg2, int nArg3)
                 tLocal38.f08 = -1.0f;
                 *(Object_1408A2240_8*)(&tLocal35.n24) = *(Object_1408A2240_8*)(&tLocal38);
                 *(Object_1408A2240_8*)(&tLocal35.n30) = *(Object_1408A2240_8*)(void*)"";
-                tLocal6.f40 = (float)(unsigned int)(*(int*)((char*)&tLocal31 + 0));
-                tLocal6.f44 = (float)(unsigned int)(*(int*)((char*)&tLocal31 + 4));
-                Object_1408A2240_8 tLocal39 = sub_0000000141420670((void*)(*(long long*)((char*)&tLocal6 + 64)), 0, 0);
+                Float2 tPlane5;
+                tPlane5.x = (float)(unsigned int)(*(int*)((char*)&tLocal31 + 0));
+                tPlane5.y = (float)(unsigned int)(*(int*)((char*)&tLocal31 + 4));
+                Object_1408A2240_8 tLocal39 = sub_0000000141420670(tPlane5, 0, 0);
                 sub_00000001408A61C0((Object_1408A61C0*)(&tLocal39), (Object_1408A61C0_1*)"");
                 Object_1408A2240_18 tLocal40 = sub_00000001408A75A0(&tLocal39, (void*)"");
                 void* pLocal41 = sub_0000000142B78350();
-                void* pLocal42 = &tLocal26.n10;
-                tLocal9.n00 = 1;
-                void* pLocal43 = sub_00000001408A52C0(pLocal42, Duration_1408241A0(&tLocal26.n18, &tLocal9, 0));
+                void* pLocal42 = &nTileFrames;
+                void* pLocal43 = sub_00000001408A52C0(pLocal42, Duration_1408241A0(&nTileDuration, 1, 0));
                 sub_00000001408A4640(pLocal41, &tLocal40, &tLocal35, pLocal43, 1);
             }
         }
