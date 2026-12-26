@@ -383,9 +383,9 @@ address,name,source,evidence,module,file,note
 0x00000001403032C0,sub_00000001403032C0,placeholder,,,,
 0x00000001403034B0,sub_00000001403034B0,placeholder,,,,
 0x00000001403035F0,sub_00000001403035F0,placeholder,,,,
-0x0000000140303CBC,sub_0000000140303CBC,placeholder,,,,
-0x0000000140303CF0,sub_0000000140303CF0,placeholder,,,,
-0x0000000140303D20,sub_0000000140303D20,placeholder,,,,
+0x0000000140303CBC,sub_0000000140303CBC,placeholder,,,,"Microsoft runtime, prebuilt: start-up code built optimized (it ends in `jmp atexit`, which /Od never writes); sets up ATL's CAtlBaseModule at 0x14B0EB680 (its constructor 0x143A4406C is runtime code) (owner, 2026-12-26)"
+0x0000000140303CF0,sub_0000000140303CF0,placeholder,,,,"Microsoft runtime, prebuilt: start-up code built optimized (it ends in `jmp atexit`, which /Od never writes); _Mtx_init_in_situ of a mutex at 0x14B0ED270 that only runtime functions use (0x143B64DF0, 0x143B65B70) (owner, 2026-12-26)"
+0x0000000140303D20,sub_0000000140303D20,placeholder,,,,"Microsoft runtime, prebuilt: start-up code built optimized (it ends in `jmp atexit`, which /Od never writes); _Mtx_init_in_situ of a mutex at 0x14B0EDB80, beside the runtime's other one (owner, 2026-12-26)"
 0x00000001403052D0,sub_00000001403052D0,placeholder,,,,
 0x0000000140305470,sub_0000000140305470,placeholder,,,,
 0x0000000140305630,sub_0000000140305630,placeholder,,,,
@@ -80344,7 +80344,7 @@ address,name,source,evidence,module,file,note
 0x00000001442AD010,sub_00000001442AD010,placeholder,,,,"Granny, linked in as a prebuilt optimized library: called only from Granny and the runtime, no /Od frame (owner, 2026-12-25)"
 0x00000001442AD460,sub_00000001442AD460,placeholder,,,,"Granny, linked in as a prebuilt optimized library: called only from Granny and the runtime, no /Od frame (owner, 2026-12-25)"
 0x00000001442AE6D0,sub_00000001442AE6D0,placeholder,,,,"Granny, linked in as a prebuilt optimized library: called only from Granny and the runtime, no /Od frame (owner, 2026-12-25)"
-0x00000001442AE846,sub_00000001442AE846,placeholder,,,,
+0x00000001442AE846,sub_00000001442AE846,placeholder,,,,"Granny, linked in as a prebuilt optimized library: not a function of its own but the last 18 bytes of 0x00000001442AE6D0, which stops at a jump target the decoder took for a start (owner, 2026-12-26)"
 0x00000001442AE8C0,sub_00000001442AE8C0,placeholder,,,,
 0x00000001442AE8F0,sub_00000001442AE8F0,placeholder,,,,
 0x00000001442AE930,sub_00000001442AE930,placeholder,,,,
