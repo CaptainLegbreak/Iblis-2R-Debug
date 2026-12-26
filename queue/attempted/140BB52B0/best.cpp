@@ -1,238 +1,271 @@
-// A test command: makes a level a terror zone, or an ordinary one again when it is one already. The numbers that follow the level replace those of the zone's own settings.
-struct UNIT;
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
-#include <string.h>
 #include <initializer_list>
-enum class GameVersion : unsigned char;
-struct D2ZoneGroupStrc;
-struct D2ZoneConfigStrc
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    int n10;                                // 0x10
-};
-struct D2CheatIdStrc
-{
-    char ab00[0xA0];                        // 0x00
 
-    D2CheatIdStrc(const char* szName);   // 0x0000000140366B60
-};
-struct D2ZoneResultStrc
+enum class E8 : unsigned char {};
+struct D2GameStrc;
+struct Item_14088DDD0;
+struct Object_140A0D9D0_1;
+struct Object_140BC19F0;
+struct Object_140BC19F0_1;
+struct Object_140C8F930;
+struct Object_140C8FED0;
+struct Object_140C903A0;
+struct Object_140BB52B0;
+struct Object_140BB52B0_1;
+struct Object_140BB52B0_2;
+struct Object_140BB52B0_3;
+struct Object_140BB52B0_4;
+struct Object_140BB52B0_5;
+struct Object_140BB52B0_6;
+struct Object_140BB52B0_7;
+struct Extra2_140BC1360
 {
-    int n00;                                // 0x00
-    void* p08;                              // 0x08
-
-    ~D2ZoneResultStrc();   // 0x0000000140386F30
+    Extra2_140BC1360();   // 0x0000000140A18E30
 };
-struct D2OptionalZone
+struct Object_140BB52B0
 {
-    char ab00[8];                           // 0x00
-
-    bool has_value() const;   // 0x0000000140BC4500
-    void operator=(D2ZoneResultStrc&& tZone);   // 0x0000000140BA3300
-    D2ZoneResultStrc& value();   // 0x0000000140BC4C00
-};
-struct D2LevelAllocator
-{
-    char n00;                               // 0x00
-
-    D2LevelAllocator();   // 0x0000000140A18E30
-};
-struct D2ZoneLevelStrc { int n; };
-struct D2LevelVector
-{
-    void* ap00[8];                          // 0x00
-
-    D2LevelVector(std::initializer_list<D2ZoneLevelStrc> tList, const D2LevelAllocator& tAllocator = D2LevelAllocator());   // 0x0000000140BC1360
-    ~D2LevelVector();   // 0x0000000140386C60
-};
-struct D2ZoneLevels
-{
-    void* ap00[8];                          // 0x00
-
-    D2ZoneLevels();   // 0x0000000140A194A0
-    D2ZoneLevels& operator=(const D2LevelVector& tLevels);   // 0x0000000140A1B430
-};
-struct D2ZoneModStrc
-{
-    int n00;                                // 0x00
-    int an04[2];                            // 0x04
-    int n0C;                                // 0x0C
-};
-struct D2ZoneMods
-{
-    char ab00[0x60];                        // 0x00
-
-    D2ZoneModStrc& emplace_back();   // 0x0000000140A16A80
-};
-struct D2ZoneTierStrc
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    D2ZoneMods tMods;                       // 0x28
-    int n88;                                // 0x88
-    int n8C;                                // 0x8C
-};
-struct D2ZoneTiers
-{
-    void* ap00[0xD3];                       // 0x00
-
-    D2ZoneTiers();   // 0x0000000140A19250
-    D2ZoneTierStrc& emplace_back();   // 0x0000000140A16B70
-};
-struct D2ZoneStrc
-{
-    int n00 = 1;                            // 0x00
-    int n04 = 1;                            // 0x04
-    int n08 = 0;                            // 0x08
-    int n0C = 1;                            // 0x0C
-    int n10 = 0;                            // 0x10
-    float f14 = 0.0f;                       // 0x14
-    float f18 = 0.0f;                       // 0x18
-    D2ZoneLevels tLevels;                   // 0x20
-    D2ZoneTiers tTiers;                     // 0x60
-    int n6F8 = 0;                           // 0x6F8
-
-    ~D2ZoneStrc();   // 0x0000000140387680
-};
-struct D2GameStrc
-{
-    char _unk0x000[0x104];
-    unsigned char nDifficulty;              // 0x104
+    char _unk0x00[0x104];
+    unsigned char n104;                 // 0x104
     char _unk0x105[0x1];
-    GameVersion gameVersion;                // 0x106
+    E8 n106;                            // 0x106
     char _unk0x107[0x1A4D1];
-    D2OptionalZone tZone;                   // 0x1A5D8
+    unsigned char n1A5D8;               // 0x1A5D8
 };
-void sub_0000000140BC19F0(D2ZoneStrc*, D2ZoneConfigStrc*);   // 0x0000000140BC19F0
-template <int N> void sub_0000000140BC0420(char (&szTo)[N], const char* szFrom, unsigned long long nChars);   // 0x0000000140BC0420
+struct Object_140BB52B0_1
+{
+    int n00;                            // 0x00
+    int n04;                            // 0x04
+    int n08;                            // 0x08
+    int n0C;                            // 0x0C
+    int n10;                            // 0x10
+    float f14;                          // 0x14
+    float f18;                          // 0x18
+    char _unk0x1C[0x4];
+    unsigned char n20;                  // 0x20
+    char _unk0x21[0x3F];
+    unsigned char n60;                  // 0x60
+    char _unk0x61[0x697];
+    int n6F8;                           // 0x6F8
+    char _unk0x6FC[0x4];
+};
+struct Object_140BB52B0_2
+{
+    long long _unk0x00[1];
+};
+struct Object_140BB52B0_3
+{
+    int n00;                            // 0x00
+    int n04;                            // 0x04
+    int n08;                            // 0x08
+    int n0C;                            // 0x0C
+    int n10;                            // 0x10
+};
+struct Object_140BB52B0_4
+{
+    int n00;                            // 0x00
+};
+struct Object_140BB52B0_5
+{
+    long long _unk0x00[8];
+};
+struct Object_140BB52B0_6
+{
+    int n00;                            // 0x00
+    int n04;                            // 0x04
+    int n08;                            // 0x08
+    int n0C;                            // 0x0C
+    int n10;                            // 0x10
+    char _unk0x14[0x4];
+    int n18;                            // 0x18
+    int n1C;                            // 0x1C
+    int n20;                            // 0x20
+    char _unk0x24[0x4];
+    unsigned char n28;                  // 0x28
+    char _unk0x29[0x5F];
+    int n88;                            // 0x88
+    int n8C;                            // 0x8C
+};
+struct Object_140BB52B0_7
+{
+    int n00;                            // 0x00
+    char _unk0x04[0x8];
+    int n0C;                            // 0x0C
+};
 
-int sub_0000000143A6B4B0(const char*);   // 0x0000000143A6B4B0
+struct Static_140366B60
+{
+    Static_140366B60(void*);   // 0x0000000140366B60
+    void* _unk0x00[1];
+};
+struct Vector_14088DDD0
+{
+    Item_14088DDD0& EmplaceBack();   // 0x0000000140A16B70
+    void* _unk0x00[1];
+};
+struct RawArray_140078550
+{
+    ~RawArray_140078550();   // 0x0000000140386C60
+    void* _unk0x00[1];
+};
+void sub_0000000140386F30(void*);   // 0x0000000140386F30
+void sub_0000000140387680(void*);   // 0x0000000140387680
 int DataTablesGetNumLevels(unsigned char);   // 0x000000014038E480
-bool GameLevelIsDesecrated(D2GameStrc*, int);   // 0x0000000140C8F820
-D2ZoneGroupStrc* sub_0000000140A0DEF0(unsigned char, int);   // 0x0000000140A0DEF0
-D2ZoneConfigStrc* sub_0000000140A0D9D0(D2ZoneGroupStrc*, unsigned char, int);   // 0x0000000140A0D9D0
-D2ZoneResultStrc sub_0000000140A0D740(unsigned char, int, void*);   // 0x0000000140A0D740
-void* sub_0000000140BA5230(D2GameStrc*);   // 0x0000000140BA5230
 int sub_0000000140A0D700(unsigned char, int);   // 0x0000000140A0D700
-void sub_0000000140C903A0(D2GameStrc*);   // 0x0000000140C903A0
-bool sub_0000000140C8F930(D2GameStrc*, unsigned char, const D2CheatIdStrc&, int, int, const D2ZoneStrc&);   // 0x0000000140C8F930
-bool sub_0000000140C8FED0(D2GameStrc*, int);   // 0x0000000140C8FED0
-void sub_0000000140CCBC20(D2GameStrc*);   // 0x0000000140CCBC20
+void* sub_0000000140A0D740(void*, unsigned char, int, void*);   // 0x0000000140A0D740
+void* sub_0000000140A0D9D0(Object_140A0D9D0_1*, unsigned char, int);   // 0x0000000140A0D9D0
+void* sub_0000000140A0DEF0(unsigned char, int);   // 0x0000000140A0DEF0
+void* sub_0000000140A16A80(void*);   // 0x0000000140A16A80
+void* D2DesecratedModsStrc(void*);   // 0x0000000140A19250
+void* Array_140A194A0(void*);   // 0x0000000140A194A0
+void* sub_0000000140A1B430(void*, void*);   // 0x0000000140A1B430
+void sub_0000000140BA3300(void*, void*);   // 0x0000000140BA3300
+void* sub_0000000140BA5230(void*);   // 0x0000000140BA5230
+void* sub_0000000140BC0420(void*, void*, void*);   // 0x0000000140BC0420
+void sub_0000000140BC1360(void*, std::initializer_list<int>, const Extra2_140BC1360&);   // 0x0000000140BC1360
+// iblis: differs a list of elements is passed
+void* sub_0000000140BC19F0(Object_140BC19F0*, Object_140BC19F0_1*);   // 0x0000000140BC19F0
+bool sub_0000000140BC4500(void*);   // 0x0000000140BC4500
+void* sub_0000000140BC4C00(void*);   // 0x0000000140BC4C00
+bool sub_0000000140C8F820(D2GameStrc*, int);   // 0x0000000140C8F820
+bool sub_0000000140C8F930(Object_140C8F930*, E8, void*, int, int, void*);   // 0x0000000140C8F930
+bool sub_0000000140C8FED0(Object_140C8FED0*, int);   // 0x0000000140C8FED0
+void sub_0000000140C903A0(Object_140C903A0*);   // 0x0000000140C903A0
+void sub_0000000140CCBC20(void*);   // 0x0000000140CCBC20
+int sub_0000000143A6B4B0(char const*);   // 0x0000000143A6B4B0
+extern "C" unsigned long long strlen(const char*);
+extern "C" char* strtok(char*, const char*);
 
 // 0x0000000140BB52B0
-int sub_0000000140BB52B0_ToggleTerrorZone(D2GameStrc* ptGame, UNIT* hPlayer, const char* szArgs)
+int sub_0000000140BB52B0(Object_140BB52B0* pArg1, void* pArg2, void* pArg3)
 {
-    static D2CheatIdStrc tCheat("DebugCheat");
-    unsigned long long nLength = strlen(szArgs);
-    if (nLength >= 78)
-        nLength = 78;
-    char szCopy[80];
-    sub_0000000140BC0420(szCopy, szArgs, nLength + 1);
-    szCopy[nLength + 1] = 0;
-    char* szWord = strtok(szCopy, " =,");
-    if (!szWord)
-        return 0;
-    int nLevel = szWord ? sub_0000000143A6B4B0(szWord) : 0;
-    szWord = strtok(nullptr, " =,");
-    int nArg08 = szWord ? sub_0000000143A6B4B0(szWord) : -1;
-    szWord = strtok(nullptr, " =,");
-    int nArg10 = szWord ? sub_0000000143A6B4B0(szWord) : -1;
-    szWord = strtok(nullptr, " =,");
-    int nArg0C = szWord ? sub_0000000143A6B4B0(szWord) : -1;
-    szWord = strtok(nullptr, " =,");
-    int nArg00 = szWord ? sub_0000000143A6B4B0(szWord) : -1;
-    szWord = strtok(nullptr, " =,");
-    int nArg04 = szWord ? sub_0000000143A6B4B0(szWord) : -1;
-    szWord = strtok(nullptr, " =,");
-    int nSeconds = szWord ? sub_0000000143A6B4B0(szWord) : 0;
-    if ((GameVersion)ptGame->gameVersion == (GameVersion)1 && nLevel >= 109)
-        return 0;
-    if (nLevel < DataTablesGetNumLevels((unsigned char)ptGame->gameVersion) && nLevel > 0)
+    static Static_140366B60 s_t149E9F210((void*)"DebugCheat");
+    unsigned long long nLocal1 = strlen((const char*)pArg3);
+    if (nLocal1 >= 78)
     {
-        bool bDone = false;
-        if (!GameLevelIsDesecrated(ptGame, nLevel))
+        nLocal1 = 78;
+    }
+    unsigned char aLocal2[80];
+    sub_0000000140BC0420(aLocal2, pArg3, (void*)(nLocal1 + 1));
+    aLocal2[(nLocal1 + 1)] = 0;
+    void* pLocal3 = strtok((char*)aLocal2, " =,");
+    if (!pLocal3)
+    {
+        return 0;
+    }
+    int nLocal4 = pLocal3 ? sub_0000000143A6B4B0((char const*)pLocal3) : 0;
+    pLocal3 = strtok(0, " =,");
+    int nLocal5 = pLocal3 ? sub_0000000143A6B4B0((char const*)pLocal3) : -1;
+    pLocal3 = strtok(0, " =,");
+    int nLocal6 = pLocal3 ? sub_0000000143A6B4B0((char const*)pLocal3) : -1;
+    pLocal3 = strtok(0, " =,");
+    int nLocal7 = pLocal3 ? sub_0000000143A6B4B0((char const*)pLocal3) : -1;
+    pLocal3 = strtok(0, " =,");
+    int nLocal8 = pLocal3 ? sub_0000000143A6B4B0((char const*)pLocal3) : -1;
+    pLocal3 = strtok(0, " =,");
+    int nLocal9 = pLocal3 ? sub_0000000143A6B4B0((char const*)pLocal3) : -1;
+    pLocal3 = strtok(0, " =,");
+    int nLocal10 = pLocal3 ? sub_0000000143A6B4B0((char const*)pLocal3) : 0;
+    if (pArg1->n106 == (E8)1 && nLocal4 >= 109)
+    {
+        return 0;
+    }
+    if (nLocal4 < DataTablesGetNumLevels((unsigned char)pArg1->n106) && nLocal4 > 0)
+    {
+        unsigned char nLocal11 = 0;
+        if (!sub_0000000140C8F820((D2GameStrc*)pArg1, nLocal4))
         {
-            D2ZoneStrc tZone{};
-            D2ZoneGroupStrc* ptGroup = sub_0000000140A0DEF0((unsigned char)ptGame->gameVersion, nLevel);
-            if (ptGroup)
+            Object_140BB52B0_1 tLocal12;
+            tLocal12.n00 = 1;
+            tLocal12.n04 = 1;
+            tLocal12.n08 = 0;
+            tLocal12.n0C = 1;
+            tLocal12.n10 = 0;
+            tLocal12.f14 = 0.0f;
+            tLocal12.f18 = 0.0f;
+            Array_140A194A0(&tLocal12.n20);
+            D2DesecratedModsStrc(&tLocal12.n60);
+            tLocal12.n6F8 = 0;
+            void* pLocal13 = sub_0000000140A0DEF0((unsigned char)pArg1->n106, nLocal4);
+            if (pLocal13)
             {
-                D2ZoneConfigStrc* ptConfig = sub_0000000140A0D9D0(ptGroup, (unsigned char)ptGame->gameVersion, ptGame->nDifficulty);
-                if (!ptGame->tZone.has_value())
-                    ptGame->tZone = sub_0000000140A0D740((unsigned char)ptGame->gameVersion, ptGame->nDifficulty, sub_0000000140BA5230(ptGame));
-                D2ZoneStrc* ptZone = &tZone;
-                sub_0000000140BC19F0(ptZone, ptConfig);
-                tZone.n08 = nArg08 < 0 ? ptConfig->n08 : nArg08;
-                tZone.n10 = nArg10 < 0 ? ptConfig->n10 : nArg10;
-                tZone.n0C = nArg0C < 0 ? ptConfig->n0C : nArg0C;
-                tZone.n00 = nArg00 < 0 ? ptConfig->n00 : nArg00;
-                tZone.n04 = nArg04 < 0 ? ptConfig->n04 : nArg04;
-                tZone.n6F8 = ptGame->tZone.value().n00;
+                Object_140BB52B0_3* pLocal14 = (Object_140BB52B0_3*)sub_0000000140A0D9D0((Object_140A0D9D0_1*)pLocal13, (unsigned char)pArg1->n106, pArg1->n104);
+                if (!sub_0000000140BC4500(&pArg1->n1A5D8))
+                {
+                    void* pLocal15 = sub_0000000140BA5230(pArg1);
+                    int nLocal16 = pArg1->n104;
+                    unsigned char nLocal17 = (unsigned char)pArg1->n106;
+                    Object_140BB52B0_2 tLocal18;
+                    sub_0000000140BA3300(&pArg1->n1A5D8, sub_0000000140A0D740(&tLocal18, nLocal17, nLocal16, pLocal15));
+                    sub_0000000140386F30(&tLocal18);
+                }
+                void* pLocal19 = &tLocal12;
+                sub_0000000140BC19F0((Object_140BC19F0*)pLocal19, (Object_140BC19F0_1*)pLocal14);
+                tLocal12.n08 = nLocal5 < 0 ? pLocal14->n08 : nLocal5;
+                tLocal12.n10 = nLocal6 < 0 ? pLocal14->n10 : nLocal6;
+                tLocal12.n0C = nLocal7 < 0 ? pLocal14->n0C : nLocal7;
+                tLocal12.n00 = nLocal8 < 0 ? pLocal14->n00 : nLocal8;
+                tLocal12.n04 = nLocal9 < 0 ? pLocal14->n04 : nLocal9;
+                tLocal12.n6F8 = ((Object_140BB52B0_4*)sub_0000000140BC4C00(&pArg1->n1A5D8))->n00;
             }
             else
             {
-                const int anA[3] = { 2, 2, 2 };
-                tZone.n08 = nArg08 < 0 ? anA[ptGame->nDifficulty] : nArg08;
-                const int anB[3] = { 25, 25, 25 };
-                tZone.n10 = nArg10 < 0 ? anB[ptGame->nDifficulty] : nArg10;
-                const int anC[3] = { 1, 1, 1 };
-                tZone.n0C = nArg0C < 0 ? anC[ptGame->nDifficulty] : nArg0C;
-                const int anD[3] = { 3, 40, 70 };
-                tZone.n00 = nArg00 < 0 ? anD[ptGame->nDifficulty] : nArg00;
-                const int anE[3] = { 45, 71, 96 };
-                tZone.n04 = nArg04 < 0 ? anE[ptGame->nDifficulty] : nArg04;
-                const float afL[3] = { 25.0f, 25.0f, 25.0f };
-                tZone.f14 = afL[ptGame->nDifficulty];
-                const float afF[3] = { 5.0f, 5.0f, 5.0f };
-                tZone.f18 = afF[ptGame->nDifficulty];
-                D2LevelVector tLevels({ D2ZoneLevelStrc{30}, D2ZoneLevelStrc{50}, D2ZoneLevelStrc{0} });
-                tZone.tLevels = tLevels;
-                const int anH[3] = { 6, 6, 6 };
-                tZone.n6F8 = anH[ptGame->nDifficulty];
-                int nTiers = sub_0000000140A0D700((unsigned char)ptGame->gameVersion, ptGame->nDifficulty);
-                for (int i = 1; i <= nTiers; i++)
+                int aLocal20[] = { 2, 2, 2 };
+                tLocal12.n08 = nLocal5 < 0 ? aLocal20[(unsigned int)pArg1->n104] : nLocal5;
+                int aLocal21[] = { 25, 25, 25 };
+                tLocal12.n10 = nLocal6 < 0 ? aLocal21[(unsigned int)pArg1->n104] : nLocal6;
+                int aLocal22[] = { 1, 1, 1 };
+                tLocal12.n0C = nLocal7 < 0 ? aLocal22[(unsigned int)pArg1->n104] : nLocal7;
+                int aLocal23[] = { 3, 40, 70 };
+                tLocal12.n00 = nLocal8 < 0 ? aLocal23[(unsigned int)pArg1->n104] : nLocal8;
+                int aLocal24[] = { 45, 71, 96 };
+                tLocal12.n04 = nLocal9 < 0 ? aLocal24[(unsigned int)pArg1->n104] : nLocal9;
+                float aLocal25[] = { 25.0f, 25.0f, 25.0f };
+                tLocal12.f14 = aLocal25[(unsigned int)pArg1->n104];
+                float aLocal26[] = { 5.0f, 5.0f, 5.0f };
+                tLocal12.f18 = aLocal26[(unsigned int)pArg1->n104];
+                Object_140BB52B0_5 tLocal27;
+                sub_0000000140BC1360(&tLocal27, { 30, 50, 0 }, Extra2_140BC1360());
+                sub_0000000140A1B430((char*)&tLocal12 + 32, &tLocal27);
+                int aLocal28[] = { 6, 6, 6 };
+                tLocal12.n6F8 = aLocal28[(unsigned int)pArg1->n104];
+                int nLocal29 = sub_0000000140A0D700((unsigned char)pArg1->n106, pArg1->n104);
+                int nLocal30 = 1;
+                for (; nLocal30 <= nLocal29; ++nLocal30)
                 {
-                    D2ZoneTierStrc& tTier = tZone.tTiers.emplace_back();
-                    const int anI[3] = { 100, 100, 100 };
-                    tTier.n00 = anI[ptGame->nDifficulty] * i;
-                    const int anJ[3] = { 10, 10, 10 };
-                    tTier.n04 = anJ[ptGame->nDifficulty] * i;
-                    const int anK[3] = { 3, 3, 3 };
-                    tTier.n08 = anK[ptGame->nDifficulty] * i;
-                    const int anL[3] = { 50, 50, 50 };
-                    tTier.n0C = anL[ptGame->nDifficulty] * i;
-                    const int anM[3] = { 5, 5, 5 };
-                    tTier.n10 = anM[ptGame->nDifficulty] * i;
-                    tTier.n88 = ptGame->nDifficulty + 1;
-                    tTier.n8C = ptGame->nDifficulty + 1;
-                    tTier.n18 = 0;
-                    tTier.n1C = i;
-                    tTier.n20 = i;
-                    D2ZoneModStrc& tMod = tTier.tMods.emplace_back();
-                    tMod.n00 = 1;
-                    tMod.n0C = 1;
+                    Object_140BB52B0_6* pLocal31 = (Object_140BB52B0_6*)&((Vector_14088DDD0*)((char*)&tLocal12 + 96))->EmplaceBack();
+                    int aLocal32[] = { 100, 100, 100 };
+                    pLocal31->n00 = aLocal32[(unsigned int)pArg1->n104] * nLocal30;
+                    int aLocal33[] = { 10, 10, 10 };
+                    pLocal31->n04 = aLocal33[(unsigned int)pArg1->n104] * nLocal30;
+                    int aLocal34[] = { 3, 3, 3 };
+                    pLocal31->n08 = aLocal34[(unsigned int)pArg1->n104] * nLocal30;
+                    int aLocal35[] = { 50, 50, 50 };
+                    pLocal31->n0C = aLocal35[(unsigned int)pArg1->n104] * nLocal30;
+                    int aLocal36[] = { 5, 5, 5 };
+                    pLocal31->n10 = aLocal36[(unsigned int)pArg1->n104] * nLocal30;
+                    pLocal31->n88 = pArg1->n104 + 1;
+                    pLocal31->n8C = pArg1->n104 + 1;
+                    pLocal31->n18 = 0;
+                    pLocal31->n1C = nLocal30;
+                    pLocal31->n20 = nLocal30;
+                    Object_140BB52B0_7* pLocal37 = (Object_140BB52B0_7*)sub_0000000140A16A80(&pLocal31->n28);
+                    pLocal37->n00 = 1;
+                    pLocal37->n0C = 1;
                 }
+                ((RawArray_140078550*)(&tLocal27))->RawArray_140078550::~RawArray_140078550();
             }
-            sub_0000000140C903A0(ptGame);
-            bDone = sub_0000000140C8F930(ptGame, 2, tCheat, nLevel, nSeconds, tZone);
+            sub_0000000140C903A0((Object_140C903A0*)pArg1);
+            nLocal11 = (unsigned char)sub_0000000140C8F930((Object_140C8F930*)pArg1, (E8)2, &s_t149E9F210, nLocal4, nLocal10, &tLocal12);
+            sub_0000000140387680(&tLocal12);
         }
         else
         {
-            bDone = sub_0000000140C8FED0(ptGame, nLevel);
-            sub_0000000140C903A0(ptGame);
+            nLocal11 = (unsigned char)sub_0000000140C8FED0((Object_140C8FED0*)pArg1, nLocal4);
+            sub_0000000140C903A0((Object_140C903A0*)pArg1);
         }
-        sub_0000000140CCBC20(ptGame);
-        return bDone;
+        sub_0000000140CCBC20(pArg1);
+        return nLocal11;
     }
     return 0;
 }

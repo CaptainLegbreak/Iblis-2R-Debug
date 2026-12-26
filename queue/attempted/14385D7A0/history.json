@@ -40,5 +40,15 @@
   "compiles": 3,
   "distance": 0,
   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
+ },
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-26 11:24:26Z",
+  "released": "2026-12-26 13:14:17Z",
+  "reason": "EQUAL, but 0x14088CC00 is named \"while\" in build/registry.json (basic_streambuf::xsgetn, its definition was read wrong): once that name is mended this can be submitted as it is",
+  "compiles": 2,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
  }
 ]

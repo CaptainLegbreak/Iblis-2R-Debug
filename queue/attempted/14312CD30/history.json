@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-26 10:31:27Z",
+  "released": "2026-12-26 13:14:17Z",
+  "reason": "code equal, frame open; 392 byte(s) differ",
+  "compiles": 3,
+  "distance": 392,
+  "last_problem": "sub_000000014312CD30: 392 byte(s) differ, first at +0xf: ours f8 06 00 00 48 8b 05 00 / original b8 06 00 00 48 8b 05 ce",
+  "best": true
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-26 10:31:27Z",
+  "released": "2026-12-26 13:14:17Z",
+  "reason": "last call takes a, b, a, b with a the slot worked out first; 6 byte(s) differ",
+  "compiles": 2,
+  "distance": 6,
+  "last_problem": "sub_0000000141594070: 6 byte(s) differ, first at +0x33d: ours 78 8b 44 24 44 99 b9 03 / original 74 8b 44 24 44 99 b9 03",
+  "best": true
+ }
+]

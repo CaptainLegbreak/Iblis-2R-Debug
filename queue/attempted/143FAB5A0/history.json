@@ -8,5 +8,16 @@
   "compiles": 9,
   "distance": null,
   "last_problem": "sub_0000000143FAB5A0+0x1de: Value_1403353E0::~Value_1403353E0 is marked 0x140335510 but the original uses 0x18cf6bf19. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); l"
+ },
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-26 11:29:44Z",
+  "released": "2026-12-26 13:14:18Z",
+  "reason": "ours is 541 bytes, the original is 589",
+  "compiles": 3,
+  "distance": 1048,
+  "last_problem": "sub_0000000143FAB5A0: ours is 541 bytes, the original is 589",
+  "best": true
  }
 ]

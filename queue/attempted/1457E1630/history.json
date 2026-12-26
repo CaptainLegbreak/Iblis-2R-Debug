@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-26 11:29:44Z",
+  "released": "2026-12-26 13:14:18Z",
+  "reason": "code equal; the error code (0x38) and the one-byte allocator (0x3c) change places; 4 byte(s) differ",
+  "compiles": 2,
+  "distance": 4,
+  "last_problem": "sub_00000001457E1630: 4 byte(s) differ, first at +0x1b3: ours 44 2b 00 00 00 eb 08 c7 / original 40 2b 00 00 00 eb 08 c7",
+  "best": true
+ }
+]

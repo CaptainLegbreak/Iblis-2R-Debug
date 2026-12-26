@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-26 10:03:52Z",
+  "released": "2026-12-26 13:14:17Z",
+  "reason": "`a[i].f18 = bcGetX(v)`: the original keeps the result in xmm0 while it works out the index, C++17 ours puts it away; ours is 2434 bytes, the original is 2415",
+  "compiles": 2,
+  "distance": 1019,
+  "last_problem": "sub_0000000141949A10: ours is 2434 bytes, the original is 2415",
+  "best": true
+ }
+]

@@ -56,45 +56,50 @@ struct Object_143036D60_5;
 struct Object_143036D60_6;
 struct Object_143036D60_7;
 struct Object_143036D60_8;
-struct Object_143036D60_8;
-struct Object_143036D60_8;
+struct Object_143036D60_9;
+struct Object_143036D60_10;
 struct Object_143036D60_11;
-struct Object_143036D60_8;
-struct Object_143036D60_8;
-struct Object_143036D60_14;
-struct Object_143036D60_8;
-struct Object_143036D60_8;
-struct Object_143036D60_17;
-struct Object_143036D60_8;
-struct Object_143036D60_8;
-struct Object_143036D60_20;
-struct Object_143036D60_8;
-struct Object_143036D60_8;
-struct Object_143036D60_23;
-struct Object_143036D60_8;
-struct Object_143036D60_8;
-struct Object_143036D60_26;
-struct Object_143036D60_8;
-struct Object_143036D60_8;
-struct Object_143036D60_29;
-struct Object_143036D60_8;
-struct Object_143036D60_8;
-struct Object_143036D60_8;
+struct Object_143036D60_12;
+struct Object_143036D60_12;
+struct Object_143036D60_12;
+struct Object_143036D60_15;
+struct Object_143036D60_12;
+struct Object_143036D60_12;
+struct Object_143036D60_18;
+struct Object_143036D60_12;
+struct Object_143036D60_12;
+struct Object_143036D60_21;
+struct Object_143036D60_12;
+struct Object_143036D60_12;
+struct Object_143036D60_24;
+struct Object_143036D60_12;
+struct Object_143036D60_12;
+struct Object_143036D60_27;
+struct Object_143036D60_12;
+struct Object_143036D60_12;
+struct Object_143036D60_30;
+struct Object_143036D60_12;
+struct Object_143036D60_12;
 struct Object_143036D60_33;
-struct Object_143036D60_8;
-struct Object_143036D60_8;
-struct Object_143036D60_8;
+struct Object_143036D60_12;
+struct Object_143036D60_12;
+struct Object_143036D60_12;
 struct Object_143036D60_37;
-struct Object_143036D60_38;
-struct Object_143036D60_39;
-struct Object_143036D60_40;
+struct Object_143036D60_12;
+struct Object_143036D60_12;
+struct Object_143036D60_12;
 struct Object_143036D60_41;
 struct Object_143036D60_42;
-struct Object_143036D60_8;
-struct Object_143036D60_8;
-struct Object_143036D60_8;
+struct Object_143036D60_43;
+struct Object_143036D60_44;
+struct Object_143036D60_45;
 struct Object_143036D60_46;
 struct Object_143036D60_47;
+struct Object_143036D60_12;
+struct Object_143036D60_12;
+struct Object_143036D60_12;
+struct Object_143036D60_51;
+struct Object_143036D60_52;
 struct Object_142B6DD10
 {
     Object_142B6DD10(void*);   // 0x0000000142B6DD10
@@ -102,6 +107,11 @@ struct Object_142B6DD10
     void* _unk0x00[2];
 };
 struct Object_143036D60
+{
+    void* p00;                          // 0x00
+    void* p08;                          // 0x08
+};
+struct Object_143036D60_1
 {
     void* _unk0x00[4];
     unsigned char n20;                  // 0x20
@@ -171,37 +181,27 @@ struct Object_143036D60
     void* p160;                         // 0x160
     void* p168;                         // 0x168
 };
-struct Object_143036D60_1
-{
-    long long _unk0x00[2];
-};
 struct Object_143036D60_2
 {
-    void* p00;                          // 0x00
+    long long _unk0x00[2];
 };
 struct Object_143036D60_3
 {
-    char _unk0x00[0x28];
-    unsigned char n28;                  // 0x28
-    char _unk0x29[0x1F];
-    unsigned char n48;                  // 0x48
-    char _unk0x49[0x1F];
-    unsigned char n68;                  // 0x68
-    char _unk0x69[0x17];
-    unsigned char n80;                  // 0x80
-    char _unk0x81[0x1F];
+    void* p00;                          // 0x00
 };
 struct Object_143036D60_4
 {
-    void* _unk0x00[2];
+    char _unk0x00[0x18];
+    unsigned char n18;                  // 0x18
+    char _unk0x19[0x17];
 };
 struct Object_143036D60_5
 {
-    long long _unk0x00[2];
+    void* _unk0x00[2];
 };
 struct Object_143036D60_6
 {
-    long long _unk0x00[2];
+    int _unk0x00[7];
 };
 struct Object_143036D60_7
 {
@@ -209,33 +209,55 @@ struct Object_143036D60_7
 };
 struct Object_143036D60_8
 {
+    char _unk0x00[0x18];
+    unsigned char n18;                  // 0x18
+    char _unk0x19[0x17];
+    unsigned char n30;                  // 0x30
+    char _unk0x31[0x17];
+    unsigned char n48;                  // 0x48
+    char _unk0x49[0x17];
+    unsigned char n60;                  // 0x60
+    char _unk0x61[0x17];
+    unsigned char n78;                  // 0x78
+    char _unk0x79[0x17];
+};
+struct Object_143036D60_9
+{
     long long _unk0x00[2];
+};
+struct Object_143036D60_10
+{
+    int _unk0x00[7];
 };
 struct Object_143036D60_11
 {
+    long long _unk0x00[2];
+};
+struct Object_143036D60_12
+{
+    long long _unk0x00[2];
+};
+struct Object_143036D60_15
+{
     void* _unk0x00[2];
 };
-struct Object_143036D60_14
+struct Object_143036D60_18
 {
     long long _unk0x00[2];
 };
-struct Object_143036D60_17
+struct Object_143036D60_21
 {
     long long _unk0x00[2];
 };
-struct Object_143036D60_20
+struct Object_143036D60_24
 {
     long long _unk0x00[2];
 };
-struct Object_143036D60_23
+struct Object_143036D60_27
 {
     long long _unk0x00[2];
 };
-struct Object_143036D60_26
-{
-    long long _unk0x00[2];
-};
-struct Object_143036D60_29
+struct Object_143036D60_30
 {
     long long _unk0x00[2];
 };
@@ -245,11 +267,15 @@ struct Object_143036D60_33
 };
 struct Object_143036D60_37
 {
-    long long _unk0x00[2];
+    int _unk0x00[3];
 };
-struct Object_143036D60_38
+struct Object_143036D60_41
 {
-    Object_143036D60_38() = default; Object_143036D60_38(int);
+    int _unk0x00[3];
+};
+struct Object_143036D60_42
+{
+    Object_143036D60_42() = default; Object_143036D60_42(int);
     unsigned char _unk0x00;
     unsigned char n01;                  // 0x01
     unsigned char n02;                  // 0x02
@@ -266,7 +292,7 @@ struct Object_143036D60_38
     unsigned char n31;                  // 0x31
     unsigned short _unk0x32;
 };
-struct Object_143036D60_40
+struct Object_143036D60_44
 {
     char _unk0x00[0x2];
     unsigned char n02;                  // 0x02
@@ -275,26 +301,48 @@ struct Object_143036D60_40
     unsigned char n05;                  // 0x05
     char _unk0x06[0x2];
 };
-struct Object_143036D60_39
+struct Object_143036D60_43
 {
-    Object_143036D60_40 a00[9];
+    Object_143036D60_44 a00[10];
+    unsigned char n50;                  // 0x50
+    char _unk0x51[0x8F];
+    unsigned char nE0;                  // 0xE0
+    char _unk0xE1[0x4F];
+    unsigned char n130;                 // 0x130
+    char _unk0x131[0x4F];
+    unsigned char n180;                 // 0x180
+    char _unk0x181[0x17];
+    unsigned char n198;                 // 0x198
+    char _unk0x199[0x17];
+    unsigned char n1B0;                 // 0x1B0
+    char _unk0x1B1[0x17];
+    unsigned char n1C8;                 // 0x1C8
+    char _unk0x1C9[0x17];
+    unsigned char n1E0;                 // 0x1E0
+    char _unk0x1E1[0x17];
+    unsigned char n1F8;                 // 0x1F8
+    char _unk0x1F9[0x27];
 };
-struct Object_143036D60_41
+struct Object_143036D60_45
+{
+    long long _unk0x00[5];
+};
+struct Object_143036D60_46
 {
     char _unk0x00[0x1];
     unsigned char n01;                  // 0x01
     char _unk0x02[0x12];
 };
-struct Object_143036D60_42
+struct Object_143036D60_47
 {
     void* p00;                          // 0x00
     unsigned char n08;                  // 0x08
 };
-struct Object_143036D60_46
+struct Object_143036D60_51
 {
     long long _unk0x00[2];
 };
-struct Object_143036D60_47
+struct Object_143036D60_52
 {
     unsigned char n00;                  // 0x00
     unsigned char n01;                  // 0x01
@@ -337,10 +385,10 @@ void sub_00000001408D5890(void*);   // 0x00000001408D5890
 void sub_000000014103BE40(void*, void*);   // 0x000000014103BE40
 void* sub_0000000142B63A00();   // 0x0000000142B63A00
 namespace ShaderManager { 
-void* LoadShader(void*, void*, void*, Object_143036D60_8, void*, Object_143036D60_8, void*, void*);   // 0x0000000142B63F90
+void* LoadShader(void*, void*, void*, Object_143036D60_12, void*, Object_143036D60_12, void*, void*);   // 0x0000000142B63F90
 // iblis: differs a struct is passed by value
 }
-Object_143036D60_8 sub_0000000142B6D9E0();   // 0x0000000142B6D9E0
+Object_143036D60_12 sub_0000000142B6D9E0();   // 0x0000000142B6D9E0
 // iblis: differs it hands back a struct
 void sub_0000000142C86D20(void*, void*, void*);   // 0x0000000142C86D20
 void* sub_0000000142C94E70(Object_142C94E70*, int, int);   // 0x0000000142C94E70
@@ -389,7 +437,7 @@ int sub_00000001437763E0(unsigned char*, unsigned char*);   // 0x00000001437763E
 char const* bcStrStr(void*, void*);   // 0x00000001437767A0
 
 // 0x0000000143036D60
-void* sub_0000000143036D60(Object_143036D60_2* pArg1, void* pArg2, void* pArg3, void* pArg4, int nArg5)
+void* sub_0000000143036D60(Object_143036D60_3* pArg1, void* pArg2, void* pArg3, void* pArg4, int nArg5)
 {
     unsigned char nLocal1 = (unsigned char)sub_0000000143033420((Object_143033420*)pArg3);
     unsigned char nLocal2 = (unsigned char)sub_0000000143036B10((Object_143036B10*)pArg3);
@@ -410,334 +458,336 @@ void* sub_0000000143036D60(Object_143036D60_2* pArg1, void* pArg2, void* pArg3, 
     int nLocal11 = nLocal8 + nLocal9 * 2;
     char aLocal12[144];
     sub_0000000143057AC0(aLocal12);
-    void* pLocal13 = (void*)"AlbedoTexture";
-    sub_000000014103BE40(aLocal12, &pLocal13);
-    void* pLocal14 = (void*)"NormalTexture";
+    Object_143036D60 tLocal13;
+    tLocal13.p00 = (void*)"AlbedoTexture";
+    sub_000000014103BE40(aLocal12, &tLocal13);
+    tLocal13.p08 = (void*)"NormalTexture";
+    sub_000000014103BE40(aLocal12, &tLocal13.p08);
+    void* pLocal14 = (void*)"ORMTexture";
     sub_000000014103BE40(aLocal12, &pLocal14);
-    void* pLocal15 = (void*)"ORMTexture";
-    sub_000000014103BE40(aLocal12, &pLocal15);
-    Object_143036D60 tLocal17;
+    Object_143036D60_1 tLocal16;
     if (nLocal4 || nLocal3)
     {
-        void* pLocal16 = (void*)"MaskTexture";
-        sub_000000014103BE40(aLocal12, &pLocal16);
+        void* pLocal15 = (void*)"MaskTexture";
+        sub_000000014103BE40(aLocal12, &pLocal15);
     }
     else
     {
-        tLocal17.p50 = 0;
-        sub_0000000142D47EA0(aLocal12, &tLocal17.p50);
+        tLocal16.p50 = 0;
+        sub_0000000142D47EA0(aLocal12, &tLocal16.p50);
     }
     if (nLocal10 || nLocal9)
     {
-        tLocal17.p58 = (void*)"ThresholdTexture";
-        sub_000000014103BE40(aLocal12, &tLocal17.p58);
+        tLocal16.p58 = (void*)"ThresholdTexture";
+        sub_000000014103BE40(aLocal12, &tLocal16.p58);
     }
     else
     {
-        tLocal17.p60 = 0;
-        sub_0000000142D47EA0(aLocal12, &tLocal17.p60);
+        tLocal16.p60 = 0;
+        sub_0000000142D47EA0(aLocal12, &tLocal16.p60);
     }
     if (nLocal5)
     {
-        tLocal17.p68 = (void*)"ThicknessTexture";
-        sub_000000014103BE40(aLocal12, &tLocal17.p68);
+        tLocal16.p68 = (void*)"ThicknessTexture";
+        sub_000000014103BE40(aLocal12, &tLocal16.p68);
     }
     else
     {
-        tLocal17.p70 = 0;
-        sub_0000000142D47EA0(aLocal12, &tLocal17.p70);
+        tLocal16.p70 = 0;
+        sub_0000000142D47EA0(aLocal12, &tLocal16.p70);
     }
-    tLocal17.p78 = 0;
-    sub_0000000142D47EA0(aLocal12, &tLocal17.p78);
+    tLocal16.p78 = 0;
+    sub_0000000142D47EA0(aLocal12, &tLocal16.p78);
     if (nLocal10)
     {
-        tLocal17.p80 = (void*)"AlbedoTexture2";
-        sub_000000014103BE40(aLocal12, &tLocal17.p80);
-        tLocal17.p88 = (void*)"NormalTexture2";
-        sub_000000014103BE40(aLocal12, &tLocal17.p88);
-        tLocal17.p90 = (void*)"ORMTexture2";
-        sub_000000014103BE40(aLocal12, &tLocal17.p90);
+        tLocal16.p80 = (void*)"AlbedoTexture2";
+        sub_000000014103BE40(aLocal12, &tLocal16.p80);
+        tLocal16.p88 = (void*)"NormalTexture2";
+        sub_000000014103BE40(aLocal12, &tLocal16.p88);
+        tLocal16.p90 = (void*)"ORMTexture2";
+        sub_000000014103BE40(aLocal12, &tLocal16.p90);
     }
     else
     {
-        tLocal17.p98 = 0;
-        sub_0000000142D47EA0(aLocal12, &tLocal17.p98);
-        tLocal17.pA0 = 0;
-        sub_0000000142D47EA0(aLocal12, &tLocal17.pA0);
-        tLocal17.pA8 = 0;
-        sub_0000000142D47EA0(aLocal12, &tLocal17.pA8);
+        tLocal16.p98 = 0;
+        sub_0000000142D47EA0(aLocal12, &tLocal16.p98);
+        tLocal16.pA0 = 0;
+        sub_0000000142D47EA0(aLocal12, &tLocal16.pA0);
+        tLocal16.pA8 = 0;
+        sub_0000000142D47EA0(aLocal12, &tLocal16.pA8);
     }
-    char aLocal18[144];
-    sub_0000000143057B20(aLocal18);
-    Object_143036D60_1 tLocal19;
-    sub_0000000143055820(&tLocal19, aLocal12);
-    if (!sub_0000000143033530((Object_143033530*)pArg1, (Object_143068CA0*)(&tLocal19), aLocal18))
+    Object_143036D60_43 tLocal17;
+    sub_0000000143057B20(&tLocal17.n50);
+    Object_143036D60_2 tLocal18;
+    sub_0000000143055820(&tLocal18, aLocal12);
+    if (!sub_0000000143033530((Object_143033530*)pArg1, (Object_143068CA0*)(&tLocal18), &tLocal17.n50))
     {
-        tLocal17.pB0 = 0;
-        ((Array_1407D2E40*)aLocal18)->Array_1407D2E40::~Array_1407D2E40();
+        tLocal16.pB0 = 0;
+        ((Array_1407D2E40*)(&tLocal17.n50))->Array_1407D2E40::~Array_1407D2E40();
         sub_000000014305A310(aLocal12);
-        return tLocal17.pB0;
+        return tLocal16.pB0;
     }
     if (nLocal5)
     {
-        int nLocal20 = 6;
-        tLocal17.pB8 = sub_0000000143155B30(&tLocal17.nC0);
-        ((Class_1412CFB90*)sub_000000014305CA10(aLocal18, (void*)6))->operator=(tLocal17.pB8);
-        ((Temp_1410668D0*)(&tLocal17.nC0))->Temp_1410668D0::~Temp_1410668D0();
+        int nLocal19 = 6;
+        tLocal16.pB8 = sub_0000000143155B30(&tLocal16.nC0);
+        ((Class_1412CFB90*)sub_000000014305CA10(&tLocal17.n50, (void*)6))->operator=(tLocal16.pB8);
+        ((Temp_1410668D0*)(&tLocal16.nC0))->Temp_1410668D0::~Temp_1410668D0();
     }
     if (nLocal7)
     {
-        void* pLocal21 = sub_0000000143061950();
-        unsigned int nLocal22 = sub_000000014305CC50(0);
-        for (; nLocal22 < (unsigned int)sub_000000014305CC50(4); ++nLocal22)
+        void* pLocal20 = sub_0000000143061950();
+        unsigned int nLocal21 = sub_000000014305CC50(0);
+        for (; nLocal21 < (unsigned int)sub_000000014305CC50(4); ++nLocal21)
         {
-            tLocal17.pD0 = sub_000000014038F960();
-            tLocal17.pC8 = c_str(&((Vector_140867FC0*)pLocal21)->operator[]((unsigned long long)nLocal22));
-            sub_0000000142D9C7B0(aLocal18, FindOrLoadTexture(tLocal17.pD0, &tLocal17.nD8, tLocal17.pC8));
-            ((Temp_1410668D0*)(&tLocal17.nD8))->Temp_1410668D0::~Temp_1410668D0();
+            tLocal16.pD0 = sub_000000014038F960();
+            tLocal16.pC8 = c_str(&((Vector_140867FC0*)pLocal20)->operator[]((unsigned long long)nLocal21));
+            sub_0000000142D9C7B0(&tLocal17.n50, FindOrLoadTexture(tLocal16.pD0, &tLocal16.nD8, tLocal16.pC8));
+            ((Temp_1410668D0*)(&tLocal16.nD8))->Temp_1410668D0::~Temp_1410668D0();
         }
         if (nArg5 == 512)
         {
             if (bcStrStr(pArg1->p00, (void*)"Body"))
             {
-                tLocal17.pE8 = sub_000000014038F960();
-                tLocal17.pE0 = c_str(&((Vector_140867FC0*)pLocal21)->operator[]((unsigned long long)(unsigned int)sub_000000014305CC50(4)));
-                sub_0000000142D9C7B0(aLocal18, FindOrLoadTexture(tLocal17.pE8, &tLocal17.nF0, tLocal17.pE0));
-                ((Temp_1410668D0*)(&tLocal17.nF0))->Temp_1410668D0::~Temp_1410668D0();
+                tLocal16.pE8 = sub_000000014038F960();
+                tLocal16.pE0 = c_str(&((Vector_140867FC0*)pLocal20)->operator[]((unsigned long long)(unsigned int)sub_000000014305CC50(4)));
+                sub_0000000142D9C7B0(&tLocal17.n50, FindOrLoadTexture(tLocal16.pE8, &tLocal16.nF0, tLocal16.pE0));
+                ((Temp_1410668D0*)(&tLocal16.nF0))->Temp_1410668D0::~Temp_1410668D0();
             }
             else
             {
-                tLocal17.p100 = sub_000000014038F960();
-                tLocal17.pF8 = c_str(&((Vector_140867FC0*)pLocal21)->operator[]((unsigned long long)(unsigned int)sub_000000014305CC50(5)));
-                sub_0000000142D9C7B0(aLocal18, FindOrLoadTexture(tLocal17.p100, &tLocal17.n108, tLocal17.pF8));
-                ((Temp_1410668D0*)(&tLocal17.n108))->Temp_1410668D0::~Temp_1410668D0();
+                tLocal16.p100 = sub_000000014038F960();
+                tLocal16.pF8 = c_str(&((Vector_140867FC0*)pLocal20)->operator[]((unsigned long long)(unsigned int)sub_000000014305CC50(5)));
+                sub_0000000142D9C7B0(&tLocal17.n50, FindOrLoadTexture(tLocal16.p100, &tLocal16.n108, tLocal16.pF8));
+                ((Temp_1410668D0*)(&tLocal16.n108))->Temp_1410668D0::~Temp_1410668D0();
             }
         }
         else
         {
-            tLocal17.p110 = sub_000000014038F960();
-            sub_0000000142D9C7B0(aLocal18, FindOrLoadTexture(tLocal17.p110, &tLocal17.n118, (void*)"data/hd/global/textures/white4x4_alb.texture"));
-            ((Temp_1410668D0*)(&tLocal17.n118))->Temp_1410668D0::~Temp_1410668D0();
+            tLocal16.p110 = sub_000000014038F960();
+            sub_0000000142D9C7B0(&tLocal17.n50, FindOrLoadTexture(tLocal16.p110, &tLocal16.n118, (void*)"data/hd/global/textures/white4x4_alb.texture"));
+            ((Temp_1410668D0*)(&tLocal16.n118))->Temp_1410668D0::~Temp_1410668D0();
         }
     }
-    int nLocal23 = sub_00000001430332A0((Object_1430332A0*)pArg3);
-    void* pLocal24 = g_000000014B0284D0;
-    if (nLocal23 == 4)
+    int nLocal22 = sub_00000001430332A0((Object_1430332A0*)pArg3);
+    void* pLocal23 = g_000000014B0284D0;
+    if (nLocal22 == 4)
     {
-        pLocal24 = g_000000014B0284F0;
+        pLocal23 = g_000000014B0284F0;
     }
     else
     {
-        if (nLocal23 == 8)
+        if (nLocal22 == 8)
         {
-            pLocal24 = g_000000014B0284F8;
+            pLocal23 = g_000000014B0284F8;
         }
         else
         {
             if (nLocal2)
             {
-                pLocal24 = g_000000014B0284E0;
+                pLocal23 = g_000000014B0284E0;
             }
         }
     }
-    unsigned char nLocal25 = nLocal2;
-    Object_143036D60_3 tLocal26;
-    sub_0000000143058D00((Object_143058D00*)(&tLocal26.n68), 12, nLocal2);
-    sub_0000000142C94E70((Object_142C94E70*)(&tLocal26.n80), 17, nLocal23);
-    Object_143036D60_4 tLocal27;
-    sub_0000000142C86D20(&tLocal27, &tLocal26.n68, (char*)(&tLocal26.n68) + 48);
-    void* pLocal28 = &tLocal27;
-    sub_0000000142C94E70((Object_142C94E70*)(&tLocal26.n28), 30, nLocal11);
-    sub_0000000142C86D20(&tLocal17.n20, &tLocal26.n28, (char*)(&tLocal26.n28) + 24);
-    char aLocal29[400];
-    sub_0000000142C94E70((Object_142C94E70*)(&aLocal29[80]), 18, nLocal4 ? 1 : (nLocal3 ? 2 : 0));
-    sub_0000000142C94E70((Object_142C94E70*)(&aLocal29[104]), 30, 0);
-    sub_0000000142C94E70((Object_142C94E70*)(&aLocal29[128]), 31, nLocal10 != 0);
-    sub_0000000142C94E70((Object_142C94E70*)(&aLocal29[152]), 32, 0);
-    sub_0000000143058D00((Object_143058D00*)(&aLocal29[176]), 33, nLocal5);
-    sub_0000000142C94E70((Object_142C94E70*)(&aLocal29[200]), 15, nLocal7 != 0);
-    Object_143036D60_5 tLocal30;
-    sub_0000000142C86D20(&tLocal30, aLocal29, (char*)aLocal29 + 144);
-    sub_0000000142C94E70((Object_142C94E70*)(&aLocal29[240]), 18, nLocal4 ? 1 : (nLocal3 ? 2 : 0));
-    sub_0000000142C94E70((Object_142C94E70*)(&aLocal29[264]), 30, nLocal11);
-    sub_0000000142C94E70((Object_142C94E70*)(&aLocal29[288]), 31, nLocal10 != 0);
-    sub_0000000142C94E70((Object_142C94E70*)(&aLocal29[312]), 32, 1);
-    sub_0000000143058D00((Object_143058D00*)(&aLocal29[336]), 33, nLocal5);
-    sub_0000000142C94E70((Object_142C94E70*)(&aLocal29[360]), 15, nLocal7 != 0);
-    Object_143036D60_6 tLocal31;
-    sub_0000000142C86D20(&tLocal31, aLocal29, (char*)aLocal29 + 144);
-    sub_0000000142C94E70((Object_142C94E70*)(&tLocal26.n48), 30, nLocal11);
-    Object_143036D60_7 tLocal32;
-    sub_0000000142C86D20(&tLocal32, &tLocal26.n48, (char*)(&tLocal26.n48) + 24);
-    tLocal17.p120 = sub_0000000142B63A00();
-    Object_143036D60_8 tLocal33;
-    tLocal33 = *(Object_143036D60_8*)(&tLocal17.n20);
-    Object_143036D60_8 tLocal34;
-    tLocal34 = *(Object_143036D60_8*)(&tLocal27);
-    Object_143036D60_11 tLocal35;
-    ShaderManager::LoadShader(tLocal17.p120, &tLocal35, (void*)"models_shadows_v", tLocal34, (void*)"models_shadows_p", tLocal33, 0, 0);
-    tLocal17.p128 = sub_0000000142B63A00();
-    Object_143036D60_8 tLocal36;
-    tLocal36 = *(Object_143036D60_8*)(&tLocal17.n20);
-    Object_143036D60_8 tLocal37;
-    tLocal37 = *(Object_143036D60_8*)(&tLocal27);
-    Object_143036D60_14 tLocal38;
-    ShaderManager::LoadShader(tLocal17.p128, &tLocal38, (void*)"models_shadows_v", tLocal37, (void*)"models_velocity_p", tLocal36, 0, 0);
-    tLocal17.p130 = sub_0000000142B63A00();
-    Object_143036D60_8 tLocal39;
-    tLocal39 = *(Object_143036D60_8*)(&tLocal17.n20);
-    Object_143036D60_8 tLocal40;
-    tLocal40 = *(Object_143036D60_8*)(&tLocal27);
-    Object_143036D60_17 tLocal41;
-    ShaderManager::LoadShader(tLocal17.p130, &tLocal41, (void*)"models_shadows_v", tLocal40, (void*)"models_shadows_dither_p", tLocal39, 0, 0);
-    tLocal17.p138 = sub_0000000142B63A00();
-    Object_143036D60_8 tLocal42;
-    tLocal42 = *(Object_143036D60_8*)(&tLocal17.n20);
-    Object_143036D60_8 tLocal43;
-    tLocal43 = *(Object_143036D60_8*)(&tLocal27);
-    Object_143036D60_20 tLocal44;
-    ShaderManager::LoadShader(tLocal17.p138, &tLocal44, (void*)"models_shadows_v", tLocal43, (void*)"models_shadows_point_p", tLocal42, 0, 0);
-    tLocal17.p140 = sub_0000000142B63A00();
-    Object_143036D60_8 tLocal45;
-    tLocal45 = *(Object_143036D60_8*)(&tLocal30);
-    Object_143036D60_8 tLocal46;
-    tLocal46 = *(Object_143036D60_8*)pLocal28;
-    Object_143036D60_23 tLocal47;
-    ShaderManager::LoadShader(tLocal17.p140, &tLocal47, (void*)"models_v", tLocal46, (void*)"models_p", tLocal45, 0, 0);
-    tLocal17.p148 = sub_0000000142B63A00();
-    Object_143036D60_8 tLocal48;
-    tLocal48 = *(Object_143036D60_8*)(&tLocal31);
-    Object_143036D60_8 tLocal49;
-    tLocal49 = *(Object_143036D60_8*)pLocal28;
-    Object_143036D60_26 tLocal50;
-    ShaderManager::LoadShader(tLocal17.p148, &tLocal50, (void*)"models_v", tLocal49, (void*)"models_p", tLocal48, 0, 0);
-    tLocal17.p150 = sub_0000000142B63A00();
-    Object_143036D60_8 tLocal51;
-    tLocal51 = *(Object_143036D60_8*)(&tLocal32);
-    Object_143036D60_8 tLocal52;
-    tLocal52 = *(Object_143036D60_8*)(&tLocal27);
-    Object_143036D60_29 tLocal53;
-    ShaderManager::LoadShader(tLocal17.p150, &tLocal53, (void*)"models_shadows_v", tLocal52, (void*)"ghost_depth_dither_p", tLocal51, 0, 0);
-    tLocal17.p158 = sub_0000000142B63A00();
-    Object_143036D60_8 tLocal54;
-    tLocal54 = sub_0000000142B6D9E0();
-    Object_143036D60_8 tLocal55;
-    tLocal55 = *(Object_143036D60_8*)(&tLocal27);
-    Object_143036D60_8 tLocal56;
-    tLocal56 = tLocal55;
-    Object_143036D60_33 tLocal57;
-    ShaderManager::LoadShader(tLocal17.p158, &tLocal57, (void*)"models_grass_force_v", tLocal56, (void*)"models_grass_force_p", tLocal54, 0, 0);
-    tLocal17.p160 = sub_0000000142B63A00();
-    Object_143036D60_8 tLocal58;
-    tLocal58 = sub_0000000142B6D9E0();
-    Object_143036D60_8 tLocal59;
-    tLocal59 = *(Object_143036D60_8*)pLocal28;
-    Object_143036D60_8 tLocal60;
-    tLocal60 = tLocal59;
-    Object_143036D60_37 tLocal61;
-    ShaderManager::LoadShader(tLocal17.p160, &tLocal61, (void*)"models_v", tLocal60, (void*)"models_outline_p", tLocal58, 0, 0);
-    Object_143036D60_38 tLocal62;
-    sub_0000000142C99D20((Object_142C99D20*)(&tLocal62.n30));
-    tLocal62.n30 = 1;
-    tLocal62.n31 = 0;
-    sub_0000000142C99D20((Object_142C99D20*)(&tLocal62));
-    tLocal62.n01 = 0;
-    tLocal62.n02 = 2;
-    sub_0000000142C99D20((Object_142C99D20*)(&tLocal62.n04));
-    tLocal62.n05 = 0;
-    tLocal62.n06 = 6;
-    int nLocal63;
-    sub_0000000142C99D20((Object_142C99D20*)(&nLocal63));
-    sub_0000000142E77270((Object_142E77270*)(&nLocal63));
-    char aLocal64[68];
-    sub_0000000142C99C00((Object_142C99C00*)aLocal64);
-    sub_0000000142E771A0((Object_142E771A0*)aLocal64);
-    sub_0000000142C99C00((Object_142C99C00*)aLocal29);
-    sub_0000000142E772A0((Object_142E772A0*)aLocal29);
+    unsigned char nLocal24 = nLocal2;
+    Object_143036D60_4 tLocal25;
+    sub_0000000143058D00((Object_143058D00*)(&tLocal25), 12, nLocal2);
+    sub_0000000142C94E70((Object_142C94E70*)(&tLocal25.n18), 17, nLocal22);
+    Object_143036D60_5 tLocal26;
+    sub_0000000142C86D20(&tLocal26, &tLocal25, (char*)(&tLocal25) + 48);
+    void* pLocal27 = &tLocal26;
+    Object_143036D60_6 tLocal28;
+    sub_0000000142C94E70((Object_142C94E70*)(&tLocal28), 30, nLocal11);
+    sub_0000000142C86D20(&tLocal16.n20, &tLocal28, (char*)(&tLocal28) + 24);
+    sub_0000000142C94E70((Object_142C94E70*)(&tLocal17.n180), 18, nLocal4 ? 1 : (nLocal3 ? 2 : 0));
+    sub_0000000142C94E70((Object_142C94E70*)(&tLocal17.n198), 30, 0);
+    sub_0000000142C94E70((Object_142C94E70*)(&tLocal17.n1B0), 31, nLocal10 != 0);
+    sub_0000000142C94E70((Object_142C94E70*)(&tLocal17.n1C8), 32, 0);
+    sub_0000000143058D00((Object_143058D00*)(&tLocal17.n1E0), 33, nLocal5);
+    sub_0000000142C94E70((Object_142C94E70*)(&tLocal17.n1F8), 15, nLocal7 != 0);
+    Object_143036D60_7 tLocal29;
+    sub_0000000142C86D20(&tLocal29, &tLocal17.n180, (char*)(&tLocal17.n180) + 144);
+    Object_143036D60_8 tLocal30;
+    sub_0000000142C94E70((Object_142C94E70*)(&tLocal30), 18, nLocal4 ? 1 : (nLocal3 ? 2 : 0));
+    sub_0000000142C94E70((Object_142C94E70*)(&tLocal30.n18), 30, nLocal11);
+    sub_0000000142C94E70((Object_142C94E70*)(&tLocal30.n30), 31, nLocal10 != 0);
+    sub_0000000142C94E70((Object_142C94E70*)(&tLocal30.n48), 32, 1);
+    sub_0000000143058D00((Object_143058D00*)(&tLocal30.n60), 33, nLocal5);
+    sub_0000000142C94E70((Object_142C94E70*)(&tLocal30.n78), 15, nLocal7 != 0);
+    Object_143036D60_9 tLocal31;
+    sub_0000000142C86D20(&tLocal31, &tLocal30, (char*)(&tLocal30) + 144);
+    Object_143036D60_10 tLocal32;
+    sub_0000000142C94E70((Object_142C94E70*)(&tLocal32), 30, nLocal11);
+    Object_143036D60_11 tLocal33;
+    sub_0000000142C86D20(&tLocal33, &tLocal32, (char*)(&tLocal32) + 24);
+    tLocal16.p120 = sub_0000000142B63A00();
+    Object_143036D60_12 tLocal34;
+    tLocal34 = *(Object_143036D60_12*)(&tLocal16.n20);
+    Object_143036D60_12 tLocal35;
+    tLocal35 = *(Object_143036D60_12*)(&tLocal26);
+    Object_143036D60_15 tLocal36;
+    ShaderManager::LoadShader(tLocal16.p120, &tLocal36, (void*)"models_shadows_v", tLocal35, (void*)"models_shadows_p", tLocal34, 0, 0);
+    tLocal16.p128 = sub_0000000142B63A00();
+    Object_143036D60_12 tLocal37;
+    tLocal37 = *(Object_143036D60_12*)(&tLocal16.n20);
+    Object_143036D60_12 tLocal38;
+    tLocal38 = *(Object_143036D60_12*)(&tLocal26);
+    Object_143036D60_18 tLocal39;
+    ShaderManager::LoadShader(tLocal16.p128, &tLocal39, (void*)"models_shadows_v", tLocal38, (void*)"models_velocity_p", tLocal37, 0, 0);
+    tLocal16.p130 = sub_0000000142B63A00();
+    Object_143036D60_12 tLocal40;
+    tLocal40 = *(Object_143036D60_12*)(&tLocal16.n20);
+    Object_143036D60_12 tLocal41;
+    tLocal41 = *(Object_143036D60_12*)(&tLocal26);
+    Object_143036D60_21 tLocal42;
+    ShaderManager::LoadShader(tLocal16.p130, &tLocal42, (void*)"models_shadows_v", tLocal41, (void*)"models_shadows_dither_p", tLocal40, 0, 0);
+    tLocal16.p138 = sub_0000000142B63A00();
+    Object_143036D60_12 tLocal43;
+    tLocal43 = *(Object_143036D60_12*)(&tLocal16.n20);
+    Object_143036D60_12 tLocal44;
+    tLocal44 = *(Object_143036D60_12*)(&tLocal26);
+    Object_143036D60_24 tLocal45;
+    ShaderManager::LoadShader(tLocal16.p138, &tLocal45, (void*)"models_shadows_v", tLocal44, (void*)"models_shadows_point_p", tLocal43, 0, 0);
+    tLocal16.p140 = sub_0000000142B63A00();
+    Object_143036D60_12 tLocal46;
+    tLocal46 = *(Object_143036D60_12*)(&tLocal29);
+    Object_143036D60_12 tLocal47;
+    tLocal47 = *(Object_143036D60_12*)pLocal27;
+    Object_143036D60_27 tLocal48;
+    ShaderManager::LoadShader(tLocal16.p140, &tLocal48, (void*)"models_v", tLocal47, (void*)"models_p", tLocal46, 0, 0);
+    tLocal16.p148 = sub_0000000142B63A00();
+    Object_143036D60_12 tLocal49;
+    tLocal49 = *(Object_143036D60_12*)(&tLocal31);
+    Object_143036D60_12 tLocal50;
+    tLocal50 = *(Object_143036D60_12*)pLocal27;
+    Object_143036D60_30 tLocal51;
+    ShaderManager::LoadShader(tLocal16.p148, &tLocal51, (void*)"models_v", tLocal50, (void*)"models_p", tLocal49, 0, 0);
+    tLocal16.p150 = sub_0000000142B63A00();
+    Object_143036D60_12 tLocal52;
+    tLocal52 = *(Object_143036D60_12*)(&tLocal33);
+    Object_143036D60_12 tLocal53;
+    tLocal53 = *(Object_143036D60_12*)(&tLocal26);
+    Object_143036D60_33 tLocal54;
+    ShaderManager::LoadShader(tLocal16.p150, &tLocal54, (void*)"models_shadows_v", tLocal53, (void*)"ghost_depth_dither_p", tLocal52, 0, 0);
+    tLocal16.p158 = sub_0000000142B63A00();
+    Object_143036D60_12 tLocal55;
+    tLocal55 = sub_0000000142B6D9E0();
+    Object_143036D60_12 tLocal56;
+    tLocal56 = *(Object_143036D60_12*)(&tLocal26);
+    Object_143036D60_12 tLocal57;
+    tLocal57 = tLocal56;
+    Object_143036D60_37 tLocal58;
+    ShaderManager::LoadShader(tLocal16.p158, &tLocal58, (void*)"models_grass_force_v", tLocal57, (void*)"models_grass_force_p", tLocal55, 0, 0);
+    tLocal16.p160 = sub_0000000142B63A00();
+    Object_143036D60_12 tLocal59;
+    tLocal59 = sub_0000000142B6D9E0();
+    Object_143036D60_12 tLocal60;
+    tLocal60 = *(Object_143036D60_12*)pLocal27;
+    Object_143036D60_12 tLocal61;
+    tLocal61 = tLocal60;
+    Object_143036D60_41 tLocal62;
+    ShaderManager::LoadShader(tLocal16.p160, &tLocal62, (void*)"models_v", tLocal61, (void*)"models_outline_p", tLocal59, 0, 0);
+    Object_143036D60_42 tLocal63;
+    sub_0000000142C99D20((Object_142C99D20*)(&tLocal63.n30));
+    tLocal63.n30 = 1;
+    tLocal63.n31 = 0;
+    sub_0000000142C99D20((Object_142C99D20*)(&tLocal63));
+    tLocal63.n01 = 0;
+    tLocal63.n02 = 2;
+    sub_0000000142C99D20((Object_142C99D20*)(&tLocal63.n04));
+    tLocal63.n05 = 0;
+    tLocal63.n06 = 6;
+    int nLocal64;
+    sub_0000000142C99D20((Object_142C99D20*)(&nLocal64));
+    sub_0000000142E77270((Object_142E77270*)(&nLocal64));
+    sub_0000000142C99C00((Object_142C99C00*)(&tLocal17.nE0));
+    sub_0000000142E771A0((Object_142E771A0*)(&tLocal17.nE0));
+    sub_0000000142C99C00((Object_142C99C00*)(&tLocal17.n130));
+    sub_0000000142E772A0((Object_142E772A0*)(&tLocal17.n130));
     int nLocal65;
     sub_0000000142C99D20((Object_142C99D20*)(&nLocal65));
     sub_0000000142E77300((Object_142E77300*)(&nLocal65));
-    sub_0000000142C99D20((Object_142C99D20*)(&tLocal62.n08));
-    tLocal62.n08 = 0;
-    tLocal62.n09 = 0;
-    Object_143036D60_39 tLocal66;
-    sub_0000000142C99C00((Object_142C99C00*)(&tLocal66));
-    tLocal66.a00[0].n02 = 1;
-    tLocal66.a00[0].n03 = 1;
-    tLocal66.a00[0].n04 = 1;
-    tLocal66.a00[0].n05 = 0;
-    sub_0000000142C99F50((Object_142C99F50*)(&tLocal17.n30));
-    sub_0000000143036BE0((Object_143036BE0*)(&tLocal17.n30), nArg5, nLocal6);
-    sub_0000000143058E50(&tLocal26);
-    tLocal17.p168 = sub_0000000143061310((Object_143061310*)(&tLocal26), 8);
-    sub_0000000143061310((Object_143061310*)tLocal17.p168, nLocal25 ? 4 : 0);
-    Object_143036D60_41 tLocal67;
+    sub_0000000142C99D20((Object_142C99D20*)(&tLocal63.n08));
+    tLocal63.n08 = 0;
+    tLocal63.n09 = 0;
+    sub_0000000142C99C00((Object_142C99C00*)(&tLocal17));
+    tLocal17.a00[0].n02 = 1;
+    tLocal17.a00[0].n03 = 1;
+    tLocal17.a00[0].n04 = 1;
+    tLocal17.a00[0].n05 = 0;
+    sub_0000000142C99F50((Object_142C99F50*)(&tLocal16.n30));
+    sub_0000000143036BE0((Object_143036BE0*)(&tLocal16.n30), nArg5, nLocal6);
+    Object_143036D60_45 tLocal66;
+    sub_0000000143058E50(&tLocal66);
+    tLocal16.p168 = sub_0000000143061310((Object_143061310*)(&tLocal66), 8);
+    sub_0000000143061310((Object_143061310*)tLocal16.p168, nLocal24 ? 4 : 0);
+    Object_143036D60_46 tLocal67;
     sub_0000000142C99DE0((Object_142C99DE0*)(&tLocal67));
     tLocal67.n01 = nLocal6 ? (unsigned char)0 : (unsigned char)2;
-    sub_0000000143055DD0(&tLocal17, &tLocal26, &pLocal24, aLocal18, &tLocal67);
-    void* pLocal68 = sub_000000014304D0B0((Object_14304D0B0*)(&tLocal17), (void*)4, Object_142B6DD10(&tLocal38));
-    sub_0000000143062020((Object_143062020*)pLocal68, (Object_143062020_1*)(&tLocal17.n30));
-    sub_0000000142C99F50((Object_142C99F50*)(&tLocal17.n40));
-    sub_0000000142E77330((Object_142E77330*)(&tLocal17.n40));
-    void* pLocal69 = sub_000000014304D0B0((Object_14304D0B0*)(&tLocal17), (void*)1, Object_142B6DD10(&tLocal47));
-    void* pLocal70 = sub_0000000143061040((Object_143061040*)pLocal69, (Object_143061040_1*)(&tLocal62));
-    sub_0000000143062020((Object_143062020*)pLocal70, (Object_143062020_1*)(&tLocal17.n40));
-    void* pLocal71 = sub_000000014304D0B0((Object_14304D0B0*)(&tLocal17), (void*)0x800000000ULL, Object_142B6DD10(&tLocal61));
-    sub_0000000143061040((Object_143061040*)pLocal71, (Object_143061040_1*)(&tLocal62.n04));
-    void* pLocal72 = sub_000000014304D0B0((Object_14304D0B0*)(&tLocal17), (void*)8388608, Object_142B6DD10(&tLocal35));
+    sub_0000000143055DD0(&tLocal16, &tLocal66, &pLocal23, &tLocal17.n50, &tLocal67);
+    void* pLocal68 = sub_000000014304D0B0((Object_14304D0B0*)(&tLocal16), (void*)4, Object_142B6DD10(&tLocal39));
+    sub_0000000143062020((Object_143062020*)pLocal68, (Object_143062020_1*)(&tLocal16.n30));
+    sub_0000000142C99F50((Object_142C99F50*)(&tLocal16.n40));
+    sub_0000000142E77330((Object_142E77330*)(&tLocal16.n40));
+    void* pLocal69 = sub_000000014304D0B0((Object_14304D0B0*)(&tLocal16), (void*)1, Object_142B6DD10(&tLocal48));
+    void* pLocal70 = sub_0000000143061040((Object_143061040*)pLocal69, (Object_143061040_1*)(&tLocal63));
+    sub_0000000143062020((Object_143062020*)pLocal70, (Object_143062020_1*)(&tLocal16.n40));
+    void* pLocal71 = sub_000000014304D0B0((Object_14304D0B0*)(&tLocal16), (void*)0x800000000ULL, Object_142B6DD10(&tLocal62));
+    sub_0000000143061040((Object_143061040*)pLocal71, (Object_143061040_1*)(&tLocal63.n04));
+    void* pLocal72 = sub_000000014304D0B0((Object_14304D0B0*)(&tLocal16), (void*)8388608, Object_142B6DD10(&tLocal36));
     sub_0000000143061350((Object_143061350*)pLocal72, 256);
-    void* pLocal73 = sub_000000014304D0B0((Object_14304D0B0*)(&tLocal17), (void*)16777216, Object_142B6DD10(&tLocal50));
-    void* pLocal74 = sub_000000014305FEE0((Object_14305FEE0*)pLocal73, (Object_14305FEE0_1*)aLocal64);
-    void* pLocal75 = sub_0000000143061040((Object_143061040*)pLocal74, (Object_143061040_1*)(&nLocal63));
+    void* pLocal73 = sub_000000014304D0B0((Object_14304D0B0*)(&tLocal16), (void*)16777216, Object_142B6DD10(&tLocal51));
+    void* pLocal74 = sub_000000014305FEE0((Object_14305FEE0*)pLocal73, (Object_14305FEE0_1*)(&tLocal17.nE0));
+    void* pLocal75 = sub_0000000143061040((Object_143061040*)pLocal74, (Object_143061040_1*)(&nLocal64));
     sub_0000000143061350((Object_143061350*)pLocal75, 256);
-    void* pLocal76 = sub_000000014304D0B0((Object_14304D0B0*)(&tLocal17), (void*)536870912, Object_142B6DD10(&tLocal53));
-    void* pLocal77 = sub_000000014305FEE0((Object_14305FEE0*)pLocal76, (Object_14305FEE0_1*)aLocal29);
+    void* pLocal76 = sub_000000014304D0B0((Object_14304D0B0*)(&tLocal16), (void*)536870912, Object_142B6DD10(&tLocal54));
+    void* pLocal77 = sub_000000014305FEE0((Object_14305FEE0*)pLocal76, (Object_14305FEE0_1*)(&tLocal17.n130));
     void* pLocal78 = sub_0000000143061040((Object_143061040*)pLocal77, (Object_143061040_1*)(&nLocal65));
     sub_0000000143061350((Object_143061350*)pLocal78, 256);
     std::initializer_list<long long>&& listD8 = { 0x2000, 0x10000 };
-    Object_143036D60_42* pLocal79 = (Object_143036D60_42*)std::begin(listD8);
+    Object_143036D60_47* pLocal79 = (Object_143036D60_47*)std::begin(listD8);
     void* pLocal80 = (void*)std::end(listD8);
-    for (; pLocal79 != pLocal80; pLocal79 = (Object_143036D60_42*)(&pLocal79->n08))
+    for (; pLocal79 != pLocal80; pLocal79 = (Object_143036D60_47*)(&pLocal79->n08))
     {
         void* pLocal81 = pLocal79->p00;
-        sub_000000014304D0B0((Object_14304D0B0*)(&tLocal17), pLocal81, Object_142B6DD10(&tLocal35));
+        sub_000000014304D0B0((Object_14304D0B0*)(&tLocal16), pLocal81, Object_142B6DD10(&tLocal36));
     }
-    sub_000000014304D0B0((Object_14304D0B0*)(&tLocal17), (void*)16384, Object_142B6DD10(&tLocal41));
-    sub_000000014304D0B0((Object_14304D0B0*)(&tLocal17), (void*)32768, Object_142B6DD10(&tLocal44));
+    sub_000000014304D0B0((Object_14304D0B0*)(&tLocal16), (void*)16384, Object_142B6DD10(&tLocal42));
+    sub_000000014304D0B0((Object_14304D0B0*)(&tLocal16), (void*)32768, Object_142B6DD10(&tLocal45));
     void* pLocal82 = sub_0000000142B63A00();
-    Object_143036D60_8 tLocal83;
+    Object_143036D60_12 tLocal83;
     tLocal83 = sub_0000000142B6D9E0();
-    Object_143036D60_8 tLocal84;
-    tLocal84 = *(Object_143036D60_8*)(&tLocal27);
-    Object_143036D60_8 tLocal85;
+    Object_143036D60_12 tLocal84;
+    tLocal84 = *(Object_143036D60_12*)(&tLocal26);
+    Object_143036D60_12 tLocal85;
     tLocal85 = tLocal84;
-    Object_143036D60_46 tLocal86;
+    Object_143036D60_51 tLocal86;
     ShaderManager::LoadShader(pLocal82, &tLocal86, (void*)"models_shadows_v", tLocal85, (void*)"models_hash_p", tLocal83, 0, 0);
-    Object_143036D60_47 tLocal87;
+    Object_143036D60_52 tLocal87;
     sub_0000000142C99D20((Object_142C99D20*)(&tLocal87));
     tLocal87.n00 = 1;
     tLocal87.n01 = 0;
     tLocal87.n02 = 2;
-    void* pLocal88 = sub_000000014304D0B0((Object_14304D0B0*)(&tLocal17), (void*)0x80000000ULL, Object_142B6DD10(&tLocal86));
+    void* pLocal88 = sub_000000014304D0B0((Object_14304D0B0*)(&tLocal16), (void*)0x80000000ULL, Object_142B6DD10(&tLocal86));
     sub_0000000143061040((Object_143061040*)pLocal88, (Object_143061040_1*)(&tLocal87));
     ((SharedRef_1407E4300*)(&tLocal86))->SharedRef_1407E4300::~SharedRef_1407E4300();
-    void* pLocal89 = sub_000000014304D0B0((Object_14304D0B0*)(&tLocal17), (void*)67108864, Object_142B6DD10(&tLocal57));
-    void* pLocal90 = sub_0000000143061040((Object_143061040*)pLocal89, (Object_143061040_1*)(&tLocal62.n08));
-    sub_000000014305FEE0((Object_14305FEE0*)pLocal90, (Object_14305FEE0_1*)(&tLocal66));
+    void* pLocal89 = sub_000000014304D0B0((Object_14304D0B0*)(&tLocal16), (void*)67108864, Object_142B6DD10(&tLocal58));
+    void* pLocal90 = sub_0000000143061040((Object_143061040*)pLocal89, (Object_143061040_1*)(&tLocal63.n08));
+    sub_000000014305FEE0((Object_14305FEE0*)pLocal90, (Object_14305FEE0_1*)(&tLocal17));
     void* pLocal91 = sub_000000014315E020();
-    Create_14315E0B0((Object_14315E0B0_2*)pLocal91, pArg4, aLocal18, (Object_14315E0B0_3*)(&tLocal26));
+    Create_14315E0B0((Object_14315E0B0_2*)pLocal91, pArg4, &tLocal17.n50, (Object_14315E0B0_3*)(&tLocal66));
     void* pLocal92 = pLocal91;
-    sub_000000014305A7D0(&tLocal26);
-    ((SharedRef_1407E4300*)(&tLocal61))->SharedRef_1407E4300::~SharedRef_1407E4300();
-    ((SharedRef_1407E4300*)(&tLocal57))->SharedRef_1407E4300::~SharedRef_1407E4300();
-    ((SharedRef_1407E4300*)(&tLocal53))->SharedRef_1407E4300::~SharedRef_1407E4300();
-    ((SharedRef_1407E4300*)(&tLocal50))->SharedRef_1407E4300::~SharedRef_1407E4300();
-    ((SharedRef_1407E4300*)(&tLocal47))->SharedRef_1407E4300::~SharedRef_1407E4300();
-    ((SharedRef_1407E4300*)(&tLocal44))->SharedRef_1407E4300::~SharedRef_1407E4300();
-    ((SharedRef_1407E4300*)(&tLocal41))->SharedRef_1407E4300::~SharedRef_1407E4300();
-    ((SharedRef_1407E4300*)(&tLocal38))->SharedRef_1407E4300::~SharedRef_1407E4300();
-    ((SharedRef_1407E4300*)(&tLocal35))->SharedRef_1407E4300::~SharedRef_1407E4300();
-    ((Array_1407D2E40*)aLocal18)->Array_1407D2E40::~Array_1407D2E40();
+    sub_000000014305A7D0(&tLocal66);
+    ((SharedRef_1407E4300*)(&tLocal62))->SharedRef_1407E4300::~SharedRef_1407E4300();
+    ((SharedRef_1407E4300*)(&tLocal58))->SharedRef_1407E4300::~SharedRef_1407E4300();
+    ((SharedRef_1407E4300*)(&tLocal54))->SharedRef_1407E4300::~SharedRef_1407E4300();
+    ((SharedRef_1407E4300*)(&tLocal51))->SharedRef_1407E4300::~SharedRef_1407E4300();
+    ((SharedRef_1407E4300*)(&tLocal48))->SharedRef_1407E4300::~SharedRef_1407E4300();
+    ((SharedRef_1407E4300*)(&tLocal45))->SharedRef_1407E4300::~SharedRef_1407E4300();
+    ((SharedRef_1407E4300*)(&tLocal42))->SharedRef_1407E4300::~SharedRef_1407E4300();
+    ((SharedRef_1407E4300*)(&tLocal39))->SharedRef_1407E4300::~SharedRef_1407E4300();
+    ((SharedRef_1407E4300*)(&tLocal36))->SharedRef_1407E4300::~SharedRef_1407E4300();
+    ((Array_1407D2E40*)(&tLocal17.n50))->Array_1407D2E40::~Array_1407D2E40();
     sub_000000014305A310(aLocal12);
     return pLocal92;
 }

@@ -9,5 +9,16 @@
   "distance": 2617,
   "last_problem": "sub_0000000144B0A520: ours is 3 bytes, the original is 1620",
   "best": true
+ },
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-26 12:22:54Z",
+  "released": "2026-12-26 13:14:18Z",
+  "reason": "WinHTTP proxy lookup: code equal with the Windows types and the texts as `{ p, alloc }`; only four 4-byte slots (0x4c..0x58) in another order; 13 byte(s) differ",
+  "compiles": 2,
+  "distance": 13,
+  "last_problem": "sub_0000000144B0A520: 13 byte(s) differ, first at +0x19c: ours 58 83 7c 24 58 00 0f 84 / original 4c 83 7c 24 4c 00 0f 84",
+  "best": true
  }
 ]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-26 12:22:54Z",
+  "released": "2026-12-26 13:14:17Z",
+  "reason": "ours is 4805 bytes, the original is 4727",
+  "compiles": 2,
+  "distance": 1078,
+  "last_problem": "sub_0000000142D0DDD0: ours is 4805 bytes, the original is 4727",
+  "best": true
+ }
+]

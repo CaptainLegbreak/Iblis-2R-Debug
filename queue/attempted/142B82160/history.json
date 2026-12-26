@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-26 12:22:54Z",
+  "released": "2026-12-26 13:14:17Z",
+  "reason": "code equal; objects at 0x110 (240 bytes) and 0x150 change places; 77 byte(s) differ",
+  "compiles": 2,
+  "distance": 56,
+  "last_problem": "sub_0000000142B82160: 77 byte(s) differ, first at +0x259: ours 00 02 00 00 48 8b 8c 24 / original 10 01 00 00 48 8b 8c 24",
+  "best": true
+ }
+]

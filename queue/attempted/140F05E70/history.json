@@ -20,5 +20,16 @@
   "distance": 1038,
   "last_problem": "sub_0000000140F05E70: ours is 2086 bytes, the original is 2148",
   "best": true
+ },
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-26 12:22:54Z",
+  "released": "2026-12-26 13:14:17Z",
+  "reason": "conditional temporaries with a flag word (`or [flag], 1`): `a ? f(T(x)) : f(U(y))` with class objects made in the branches; not written that way yet; ours is 2118 bytes, the original is 2148",
+  "compiles": 3,
+  "distance": 1030,
+  "last_problem": "sub_0000000140F05E70: ours is 2118 bytes, the original is 2148",
+  "best": true
  }
 ]

@@ -19,5 +19,15 @@
   "compiles": 12,
   "distance": 1034,
   "last_problem": "<lambda_ea7d5d85236e73ebe6d2a6b7fd20e003>::operator(): ours is 48 bytes, the original is 82"
+ },
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-26 10:03:52Z",
+  "released": "2026-12-26 13:14:17Z",
+  "reason": "a lambda with more in it than the source has; the function around it is equal; ours is 48 bytes, the original is 82",
+  "compiles": 2,
+  "distance": 1034,
+  "last_problem": "<lambda_ea7d5d85236e73ebe6d2a6b7fd20e003>::operator(): ours is 48 bytes, the original is 82"
  }
 ]

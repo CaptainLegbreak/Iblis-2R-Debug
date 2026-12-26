@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-26 09:44:11Z",
+  "released": "2026-12-26 13:14:17Z",
+  "reason": "two constructors of one class: give each a class of its own (judge takes the wrong address)",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140FFD340+0xdb2: Object_141013710::Object_141013710 is marked 0x141013600 but the original uses 0x141013710"
+ }
+]

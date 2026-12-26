@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-26 09:44:11Z",
+  "released": "2026-12-26 13:14:18Z",
+  "reason": "`mov ecx, [rcx]` loaded before the index, 9 bytes; 9 byte(s) differ",
+  "compiles": 3,
+  "distance": 9,
+  "last_problem": "sub_0000000143E96410: 9 byte(s) differ, first at +0x2ae: ours 48 8b 94 24 b8 00 00 00 / original 8b 09 48 8b 94 24 b8 00",
+  "best": true
+ }
+]

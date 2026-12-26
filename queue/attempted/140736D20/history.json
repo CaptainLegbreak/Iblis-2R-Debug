@@ -8,5 +8,16 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "data __real@7f7fffff would sit at 0x12f787dfd, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order"
+ },
+ {
+  "chat": "2d-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-26 11:07:02Z",
+  "released": "2026-12-26 13:14:17Z",
+  "reason": "code nearly equal, frame open (float limits in a constant table); ours is 3058 bytes, the original is 3043",
+  "compiles": 3,
+  "distance": 1015,
+  "last_problem": "sub_0000000140736D20: ours is 3058 bytes, the original is 3043",
+  "best": true
  }
 ]
