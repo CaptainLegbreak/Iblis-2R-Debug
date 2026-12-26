@@ -21,7 +21,7 @@ def low(o, most=8):
     return a
 
 
-def solve(slots, end, cookie, most=260, alone=(), inner=()):
+def solve(slots, end, cookie, most=1200, alone=(), inner=()):
     """(cost, [(first slot, slots, size, smallest and largest size possible, group)]), or None"""
     n = len(slots)
     if not n or n > most: return None

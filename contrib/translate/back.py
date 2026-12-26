@@ -104,7 +104,7 @@ class Writer:
                 n += z; q += 1
             elif n and x.op == 'zero' and x.a[2].op == 'c' and x.a[1].op == 'c' and x.a[1].d == 0 and x.a[0].op == 'ao' and x.a[0].a[0].op == 'sl' and x.a[0].a[0].d == at + n: n += x.a[2].d; full = True; q += 1
             else: break
-        if not n or not full and q - k < 2: return
+        if not n or not full and q - k < 2 and (n < 4 or s.info['what'](g + s.B)[0] != 'str'): return
         Z = T[q-1][1].a[2].d if full else 0; b = s.rd.img.read(g, n - Z)
         if b[-1:] != b'\0' or 0 in b[:-1] or not all(32 <= y < 127 or y in (9, 10, 13) for y in b[:-1]): return
         s.txt[at] = (n, '"%s"' % ''.join(ESC.get(ch, ch) for ch in b[:-1].decode('ascii'))); s.tabat[id(T[k][1])] = at; s.tabskip |= {id(T[y][1]) for y in range(k + 1, q)}
@@ -210,7 +210,7 @@ class Writer:
                     if s.opt.get('tight') and k == 1 and not x.big and not x.step and x.z in (1, 2, 4) and x.z < z <= 8: z = x.z
                     if k == 1 and not x.big and not x.step and not x.z and z in (2, 4, 8) and x.o % z: z = frame.low(x.o)   # a variable stands on a multiple of its size
                     if k == 1 and not x.z and not x.big and not x.step and z == 2: z = 1   # an empty object rather than a short
-                    if g == 2 and not x.big and not any(y.z for y in S[i:i+k]): s.obj[x.o] = ('arr', z, x.step or 1); continue
+                    if g == 2 and (not x.big or x.o in H and getattr(s, 'exactly', 1) == 0) and not any(y.z for y in S[i:i+k]): s.obj[x.o] = ('arr', z, x.step or 1); continue
                     if x.step and not x.z: s.obj[x.o] = ('arr', z, x.step)
                     elif g and k == 1 and z == x.z == 8 and x.addr: s.obj[x.o] = ('arr', 8, 1)   # a number kept in `char a[8]`: nothing else of 8 bytes is guarded
                     elif k == 1 and not x.big and (z == x.z or not x.z and z in (1, 2, 4, 8)) and not (g and z == 8 and not x.z) and not (g and z in (8, 16) and x.addr): s.obj[x.o] = ('v', z)
@@ -256,11 +256,13 @@ class Writer:
             if x.step and not x.big and x.step <= 8 and k == 1: C.append(sorted({v for v in range(max(lo, 1), hi + 1) if v % x.step == 0} | {z})); continue
             if x.big and x.o not in H or k == 1 and x.z and not x.addr or x.step: C.append([z]); continue
             if x.big: soft.add(q); lo, hi = (lo, hi) if q + 1 == len(R) else (max(x.z, S[R[q+1][0]].o - x.o - frame.low(S[R[q+1][0]].o, 16 if S[R[q+1][0]].z == 16 else 8) + 1), S[R[q+1][0]].o - x.o)
+            if x.big and z < lo and not s.opt.get('al16'): Z[q] = z = hi   # another function's object was smaller: here it fills its place
             C.append(sorted({v for v in range(max(lo, 1), hi + 1) if v % 4 == 0 or v in (1, 2) or v == hi and v < 8} | {z}))
         z, d = frame.refine(Z, U, L, G, C, soft)
         if d and max(G) > 0:   # the groups are a guess too, but for texts: they follow each other
             E = {(G.index(1) if 1 in G else len(G), len(G), len(G))} | {(a, b, b) for a in range(len(G) + 1) if a and G[a-1] == 0 or a < len(G) and G[a] for b in range(a, len(G) + 1) if all(R[q][1] != 1 or S[R[q][0]].step not in (1, 2) or q >= b for q in range(len(G)))}
-            for a, b, _ in sorted(E):
+            for a, b, _ in sorted(E, reverse=True):   # the fewest guarded: nothing up to 8 bytes is, but a text of 5
+                if any(z[q] <= (8 if q < b else 4) for q in range(a, len(G))): continue
                 g = [0 if q < a else 1 if q < b else 3 for q in range(len(G))]
                 if g == G: continue
                 e = frame.misplaced(z, U, L, g)
@@ -511,7 +513,7 @@ class Writer:
         # an array inside a struct, or an array of structs
         if disp >= 0 and k >= sz:
             k0 = s.key(b)
-            if disp + sz <= k and (k not in (1, 2, 4) or disp and b.op == 'ld' and max(L(b)) > min(L(x) or [1 << 60])) or k == 1: 
+            if disp + sz <= k and (k not in (1, 2, 4) or b.op == 'ld' and max(L(b)) > min(L(x) or [1 << 60])) or k == 1: 
                 if k > 1:
                     st = s.struct(('el', k0, k)); st.size = k; e = s.member(st, disp, sz, fl)
                     if e: return '((%s*)%s)[%s].%s' % (st.name, s.ex(b, 'void*', 15), s.idx(i), s.mname(disp, e)), e.type(), e
@@ -954,6 +956,7 @@ class Writer:
             if n.sz == 1:   # kept in one byte: both arms have the same type of one byte, or an int comes out
                 t_ = [re.match(r'\((unsigned char|char|signed char)\)', z) for z in arms]; T = next((m[1] for m in t_ if m), None) or next((s.ty(z) for z in n.a[1:] if z.op in ('ld', 'call') and s.ty(z) in ('unsigned char', 'char', 'signed char')), None)
                 if T: arms = ['(%s)%d' % (T, z.d) if z.op == 'c' and z.sz == 1 else y for z, y in zip(n.a[1:], arms)]
+            if n.sz == 4 and all(z.op in ('zx', 'sx') and z.a[0].sz < 4 for z in n.a[1:]) and not any(z.startswith('(int)') for z in arms): arms[0] = '(int)' + s.par(arms[0], 14, 14) if not re.search(r' [-+*/<>=&|?] ', arms[0]) else '(int)(%s)' % arms[0]   # two bytes chosen between as ints
             x = '%s ? %s : %s' % (s.cond(n.a[0], 3), arms[0], arms[1])
             if w == 'void*!' and want and isp(want) and want not in ('void*', 'const void*', 'void const*'): return s.par('(%s)(%s)' % (want, x), 14, prec)
             return s.par(x, 2, prec)
@@ -1146,7 +1149,7 @@ class Writer:
             st = s.struct(('el', k0, k)); st.size = k; st.used = True; return s.cast('&((%s*)%s)[%s] %s %d' % (st.name, s.ex(b, 'void*', 14), s.idx(i), '+' if disp > 0 else '-', abs(disp // k)), 11, st.name + '*', want or 'void*', prec)
         if disp == 0:
             el = {2: 'short', 4: 'int', 8: 'void*'}.get(k)
-            if n.d == 'first' and k > 1:
+            if n.d == 'first' and k > 1 and i.op != 'call':   #  is written as a sum
                 st = s.struct(('el', k0, k)); st.size = k; st.used = True; e = st.m.get(0)
                 if e is None: e = st.m[0] = Ev(1); e.soft = True
                 return s.cast('&((%s*)%s)[%s].%s' % (st.name, s.ex(b, 'void*', 14), s.idx(i), s.mname(0, e)), 13, (e.type() or 'char') + '*', want or 'void*', prec)

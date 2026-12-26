@@ -338,6 +338,7 @@ class Flow:
                 if len(h) == 1 and saved_(s, h[0][0], k - 1) and sum(1 for it in s.it if it.n is not None for w in walk(it.n) if w.op == 'sl' and w.d == v) == 2:
                     w = N('valcopy', 8, [N('valcast', 8, [x.n.a[1]], z)], z); w.u = True; h[0][0].a[h[0][1]] = w; y.a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.rd.alone.add(v); s.count(); k = max(0, k - 2); continue
             if len(hit) != 1: continue
+            if x.n.op == 'copy' and x.n.a[1].op in ('call', 'rcall') and x.n.a[1].sz == 8 and s.opt.get('once', 1): continue   # by value it would be copied twice: a reference to the result
             p, i = hit[0]; q = min(w.q for w in walk(x.n))
             r = s.proto(p.a[0].d)[2] if z == 16 and s.proto and p.a[0].op == 'fn' else None   # the callee's verified prototype says it takes an __m128
             def early(w, m):   # w was put away in front of the copy: an argument, or what is called, of the same expression
@@ -858,7 +859,7 @@ class Flow:
                 if z == 4 and x.op == y.op == 'c' and x.d == 1 and y.d == 0: r = N('b2i', s.loads[v][0].sz, [c])
                 elif z == 4 and x.op == y.op == 'c' and x.d == 0 and y.d == 1 and c.op in ('&&', '||'): r = N('b2i', s.loads[v][0].sz, [neg(c)])   # a || b, or !(a && b)
                 elif z == 4 and s.loads[v][0].sz == 1 and x.op == y.op == 'c' and x.d < 2 and y.d < 2: r = N('?', 1, [c, x, y])
-                elif z == 4 and s.loads[v][0].sz == 1 and all(w.op in ('b2i', 'c', '?') for w in (x, y)): r = N('?', 1, [c, tr(x, 1) if x.op == 'c' else x, tr(y, 1) if y.op == 'c' else y])
+                elif z == 4 and s.loads[v][0].sz == 1 and all(w.op in ('b2i', 'c', '?') for w in (x, y)) and not x.op == y.op == 'c': r = N('?', 1, [c, tr(x, 1) if x.op == 'c' else x, tr(y, 1) if y.op == 'c' else y])
                 elif z == 4 and s.loads[v][0].sz in (1, 2): r = tr(N('?', z, [c, x, y]), s.loads[v][0].sz)
                 elif s.loads[v][0].sz != z: continue
                 else: r = N('?', z, [c, x, y])
