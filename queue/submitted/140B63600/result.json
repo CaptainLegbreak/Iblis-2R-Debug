@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B63600",
+ "target": "DRLGOUTDOORS_SpawnAct12Waypoint",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B63600",
+  "0x0000000140B65CF0",
+  "0x0000000140B65DB0",
+  "0x0000000140B65EF0",
+  "0x0000000140B66070"
+ ],
+ "imports": {},
+ "source_sha256": "077fed7e66b4222d14f2772a05cd5ebdbfe40fad9488ce8fa651b2978f204daf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 02:28:34",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": []
+}
