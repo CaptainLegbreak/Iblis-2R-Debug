@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142F18360",
+ "target": "Renderer::DebugInterface",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142F18360"
+ ],
+ "imports": {},
+ "source_sha256": "e635f6fd8d9d45da7cdddcd5c6b0fd07ff8a59724ab0e12dd9e89777d859ee50",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 03:44:20",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
