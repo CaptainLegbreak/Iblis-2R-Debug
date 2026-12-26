@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140DA5BB0",
  "target": "ProcessSystemMessage",
  "problems": [],
@@ -25,5 +25,7 @@
  "contributor": "8osc",
  "chat": "2d-8osc",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 10:10:13"
 }
