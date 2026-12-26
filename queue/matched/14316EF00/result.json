@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014316EF00",
+ "target": "PopcornFrameData::PopcornFrameData",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014316EF00",
+  "0x0000000143179C20"
+ ],
+ "imports": {},
+ "source_sha256": "b516e79987224e6d3e47876d4b87b9ef52402f196cccb8e635b85ed5932900ed",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 13:29:00",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 13:53:01"
+}

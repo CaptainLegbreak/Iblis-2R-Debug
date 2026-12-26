@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142B06C60",
+ "target": "sub_0000000142B06C60",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142B06C60"
+ ],
+ "imports": {},
+ "source_sha256": "d32666e85c2cf10638d6cd3ee4c6e7148be2e4c9f7d9244e94aedbb9bf427e84",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 05:05:49",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2d-8osc",
+   "contributor": "8osc",
+   "claimed": "2026-12-26 08:46:29Z",
+   "released": "2026-12-26 10:13:50Z",
+   "reason": "code equal; frame order: 8 places by the exact order rule, a size or a local is missing around 128 to 250 (NOTES.md has the objects)",
+   "compiles": 1,
+   "distance": 41,
+   "last_problem": "sub_0000000142B06C60: 41 byte(s) differ, first at +0x60: ours c8 01 00 00 e8 00 00 00 / original e0 01 00 00 e8 3d dc 60",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 13:53:01"
+}

@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014312CD30",
+ "target": "sub_000000014312CD30",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142C86C30",
+  "0x000000014312BB00",
+  "0x000000014312CD30",
+  "0x000000014312FA10",
+  "0x000000014312FBB0",
+  "0x000000014312FCA0",
+  "0x000000014312FDF0"
+ ],
+ "imports": {},
+ "source_sha256": "614ba165c8273cdc6a74f49d2fa90aecaeb698a28199ba4c642d3fe6b0976ed3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 13:17:13",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 10:31:27Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "code equal, frame open; 392 byte(s) differ",
+   "compiles": 3,
+   "distance": 392,
+   "last_problem": "sub_000000014312CD30: 392 byte(s) differ, first at +0xf: ours f8 06 00 00 48 8b 05 00 / original b8 06 00 00 48 8b 05 ce",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 13:53:01"
+}

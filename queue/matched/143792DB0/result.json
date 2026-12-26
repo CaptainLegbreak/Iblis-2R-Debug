@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000143792DB0",
+ "target": "bcCreateProcess",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143792DB0",
+  "0x0000000143794820",
+  "0x0000000143794900",
+  "0x0000000143794940",
+  "0x0000000143794980",
+  "0x0000000143794B20"
+ ],
+ "imports": {},
+ "source_sha256": "31fca69b3f79750b1f75e5e7a200220bfcda6aad9b8c517a299fd7f88138b670",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 13:39:25",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 13:53:01"
+}

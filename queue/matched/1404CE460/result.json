@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404CE460",
+ "target": "sub_00000001404CE460",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404CE460",
+  "0x00000001404D10B0",
+  "0x00000001404D10F0",
+  "0x00000001404D1130",
+  "0x00000001404D1170",
+  "0x00000001404D11F0"
+ ],
+ "imports": {},
+ "source_sha256": "42f17a7e9eae26bee9f6f975b31ec1792ccce4254127ff442e682d6f8d9a6a66",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 13:27:54",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 02:15:52Z",
+   "released": "2026-12-26 05:33:58Z",
+   "reason": "translator, late 2026-12-25: 207 instructions differ, DIFF sub_00000001404CE460: ours is 6976 bytes, the original is 7024",
+   "compiles": 1,
+   "distance": 1048,
+   "last_problem": "sub_00000001404CE460: ours is 6976 bytes, the original is 7024",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 13:53:01"
+}
