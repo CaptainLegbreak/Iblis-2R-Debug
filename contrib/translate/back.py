@@ -41,9 +41,13 @@ class Writer:
         s.rd, s.tree, s.info, s.opt = rd, tree, info, opt; s.B = rd.P.BASE; s.V = {}; s.S = {}; s.whole_ = set(); s.G = {}; s.aggt = {}; s.decl = {}; s.classes = {}; s.incl = set(); s.sized = set(); s.items_ = set(); s.structs = []; s.self = '%09X' % (rd.rva + s.B); s.rets = []; s.E8 = False; s.locals = {}; s.blobs = set(); s.members = {}; s.boxes = {}; s.boxof = {}; s.boxin = {}; s.empties = False; s.temp = False; s.failtext = s.verify = False; s.ctor = None; s.first = rd.items is not None and any(it.n is not None and it.n.op == 'zero' and it.n.d == 'member' for it in rd.items) and all(it.n is not None and it.n.op == 'ld' and it.n.a[0].op == 'sl' and it.n.a[0].d == rd.pb for it in rd.items if it.k == 'R' and (it.n is not None or it.t is None)); s.argsite = None; s.capture = False; s.values = set(); s.lines = []; s.statics = {}; s.sclass = {}; s.incmp = False; s.cpp17 = opt.get('std17') or rd.cpp17; s.assertmsg = {}
         s.tab = {}; s.tabat = {}; s.tabskip = set(); s.txt = {}
         s.txtt = {}   # the type of a plain array with its values, char for a text
-        if opt.get('table', 1): s.tables(tree)
+        s.notab = set(); s.hint_ = None
         s.hand = opt.get('hand', 1) and s.handback(tree)
-        s.layout()
+        for _ in range(3):
+            if opt.get('table', 1): s.tables(tree)
+            s.layout(); bad = s.instruct(); s.notab |= bad
+            if not bad: break
+            s.tab = {}; s.tabat = {}; s.tabskip = set(); s.txt = {}
     def handback(s, tree):
         """`return { a, b };` of a class: built where the caller wants it, a before b, and its address handed back. A call would work out b first"""
         L = []; me = lambda x: x.op == 'ld' and x.sz == 8 and x.a[0].op == 'sl' and x.a[0].d == s.rd.pb; braces = False
@@ -61,6 +65,14 @@ class Writer:
         if not any(ltr(c) for T, i, c in L): return False
         for T, i, c in sorted(L, key=lambda x: -x[1]): T[i-1:i+1] = [('hand', c, ltr(c))]
         s.handf = {c.a[0].d for T, i, c in L}; return True
+    def instruct(s):
+        """tables that stand among the guarded structs, where no array of its own does: they are members of one"""
+        L = getattr(s, 'groups', None) or []
+        return {o for q, (o, g) in enumerate(L) if g == 1 and (o in s.tab or o in s.txt and tsize(s.txtt.get(o, 'char')) > 2) and any(h == 1 and p not in s.tab and p not in s.txt for p, h in L[q+1:])}
+    def handed(s, o):
+        """how large the object there is to the functions that get its address"""
+        if s.hint_ is None: s.hint_ = s.hints(s.rd) if s.opt.get('sizes', 1) else {}
+        return s.hint_.get(o, 0)
     # local arrays of structs with an initializer -----------------------------
     def tables(s, T):
         """consecutive stores that fill equal elements, of which only the start is used elsewhere: `Field aFields[] = { {...}, ... };`"""
@@ -84,7 +96,7 @@ class Writer:
                 b = target(T[j])
                 if b is None or b[0] < R[-1][0] + R[-1][1] or b[0] - R[-1][0] - R[-1][1] >= 8 or not only(b[0]) or len(U.get(b[0], ())) != 1: break
                 R.append(b); j += 1
-            if len(R) > 2 and all(b[0] == a[0] + i * a[1] and b[1:] == a[1:] for i, b in enumerate(R)) and all(x[1].a[1].op in ('c', 'fc') for x in T[k:k + len(R)]) and (len(R) * a[1] >= 8 or s.rd.cookie is not None) and not any(z == a[1] for z, _ in U.get(a[0] + len(R) * a[1], ())):   # `unsigned char aBytes[8] = { 137, 80, ... };`
+            if len(R) > 2 and a[0] not in s.notab and all(b[0] == a[0] + i * a[1] and b[1:] == a[1:] for i, b in enumerate(R)) and all(x[1].a[1].op in ('c', 'fc') for x in T[k:k + len(R)]) and (len(R) * a[1] >= 8 or s.rd.cookie is not None) and not any(z == a[1] for z, _ in U.get(a[0] + len(R) * a[1], ())):   # `unsigned char aBytes[8] = { 137, 80, ... };`
                 t = {1: 'unsigned char', 2: 'unsigned short', 4: 'float' if a[2] else 'int', 8: 'double' if a[2] else 'long long'}[a[1]]
                 s.txt[a[0]] = (len(R) * a[1], '{ %s }' % ', '.join(s.ex(x[1].a[1], t, 1) for x in T[k:k + len(R)])); s.txtt[a[0]] = t; s.tabat[id(T[k][1])] = a[0]; s.tabskip |= {id(x[1]) for x in T[k + 1:k + len(R)]}; k += len(R); continue
             O = [(o - a[0], z, f) for o, z, f in R]; best = None
@@ -96,6 +108,7 @@ class Writer:
                 while m < n and O[m*len(F):(m+1)*len(F)] == [(o + m*P, z, f) for o, z, f in F]: m += 1
                 if m >= 2 and (m == n and len(F) * n == len(O) or m * P >= 64): best = (P, m, F); break
             if best is None: k += 1; continue
+            if a[0] in s.notab or s.handed(a[0]) > best[0] * best[1] + 7: k += 1; continue   # a larger struct, of which these are the first members
             P, m, F = best; N_ = T[k:k + m*len(F)]; s.tab[a[0]] = (P, m, F, [x[1].a[1] for x in N_]); s.tabat[id(N_[0][1])] = a[0]; s.tabskip |= {id(x[1]) for x in N_[1:]}; k += len(N_)
     def scalars(s, T, k, a, only, U, target):
         """`int aChances[] = { 0, 50, 20 };`: equal elements side by side, of which only the first is used elsewhere, by its address or with an index"""
@@ -108,6 +121,7 @@ class Writer:
         m = j - k; V = [T[i][1].a[1] for i in range(k, j)]; tail = 0
         if j < len(T) and isinstance(T[j], tuple) and T[j][0] == 'e' and T[j][1].op == 'zero' and T[j][1].a[2].op == 'c' and T[j][1].a[0].op == 'ao' and T[j][1].a[0].a[0].op == 'sl' and T[j][1].a[0].a[0].d == o + z*m and T[j][1].a[2].d % z == 0 and not U.get(o + z*m + z, ()): tail = T[j][1].a[2].d // z
         if m < 3 and not (m == 2 and not tail and any(h != 'store' and h != 'lea' for _, h in U.get(o, ()))) and not (tail and m >= 1 and not (m == 1 and z == 1)): return None
+        if o in s.notab: return None
         s.tab[o] = (z, m + tail, [(0, z, f)], V); s.tabat[id(T[k][1])] = o; s.tabskip |= {id(T[i][1]) for i in range(k + 1, j + (1 if tail else 0))}
         return j + (1 if tail else 0)
     def textinit(s, T, k):
@@ -186,12 +200,14 @@ class Writer:
     def layout_(s):
         rd = s.rd; use = {}
         pb = rd.pb; big = {}; pu = {}
+        s.copied = set()
         def scan(n):
             for x in walk(n):
                 if x.op in ('byval', 'obj'): use.setdefault(x.d, set()).add(0)
                 if x.op in ('zero', 'copy') and x.a[2].op == 'c':
+                    s.copied |= {q.a[0].d for q in x.a[:2] if x.op == 'copy' and q.op == 'ao' and q.a[0].op == 'sl'}
                     for q in x.a[:2] if x.op == 'copy' else x.a[:1]:
-                        if q.op == 'ao' and q.a[0].op == 'sl': big[q.a[0].d] = max(big.get(q.a[0].d, 0), x.a[2].d)
+                        if q.op == 'ao' and q.a[0].op == 'sl':big[q.a[0].d] = max(big.get(q.a[0].d, 0), x.a[2].d)
                 if x.op == 'ld' and x.a[0].op == 'sl': use.setdefault(x.a[0].d, set()).add(x.sz)
                 if x.op in ('ld', 'ao', 'at') and x.a[0].op == 'sl' and x.a[0].d >= pb: pu.setdefault((x.a[0].d - pb) // 8, set()).add(((x.a[0].d - pb) % 8, x.sz if x.op == 'ld' else 0))
                 if x.op == 'ao' and x.a[0].op == 'sl': use.setdefault(x.a[0].d, set()).add(0)
@@ -215,6 +231,8 @@ class Writer:
                 I = [x for x in S if o <= x.o < o + n_]; S = sorted([x for x in S if x not in I] + [frame.Slot(o, 0, sum(x.uses for x in I), True, n_, 1)])
             one = {it.n.a[0].a[0].d for it in rd.items if it.n is not None and it.n.op == '=' and it.n.a[0].sz == 16 and it.n.a[0].a[0].op == 'sl' and it.n.a[1].op == 'call'} | rd.alone; one = {'alone': one} if one else {}   # a call's __m128 goes straight into a variable, into a member by way of a temporary
             if rd.inner: one['inner'] = rd.inner
+            fr_ = {x.d for it in rd.items if it.n is not None for x in walk(it.n) if x.op in ('objp', 'byval', 'obj', 'temp', 'tmp') and isinstance(x.d, int)}
+            if fr_: one['free'] = fr_
             s.deads = s.writeonly(S)
             if s.dead_:
                 Q = []; k = 0
@@ -236,6 +254,7 @@ class Writer:
             if H and r:   # what other functions handed the same callees
                 S2 = [x._replace(big=H[x.o]) if not x.big and not any(o_ < x.o < o_ + n_ for o_, n_ in (s.opt.get('whole') or {}).items()) and not x.step and x.addr and x.o in H and H[x.o] >= x.z and not any(y.big and x.o < y.o < x.o + H[x.o] for y in S) and min([y.o for y in S if y.o > x.o] + [top]) - x.o - H[x.o] < 64 else x for x in S]; r2 = frame.solve(S2, top, rd.cookie is not None, **one) if S2 != S else None
                 if r2 and r2[0] <= r[0] + 2.5: r = r2
+            s.groups = None
             if r:
                 s.guarded = set()
                 s.laid = r[0]; R = r[1]
@@ -256,15 +275,19 @@ class Writer:
                         else: Q.append(tuple(x))
                     R = Q
                 if s.opt.get('exact', 1): R = s.exact(rd, S, R, H)
-                s.al16 = {S[b[0]].o for a, b in zip(R, R[1:]) if s.opt.get('al16') and not S[b[0]].o % 16 and not b[2] % 16 and S[b[0]].o - S[a[0]].o - a[2] >= 8 and a[3] <= a[2]}   # eight bytes left free in front of it: it stands on a multiple of 16
+                s.al16 = {S[b[0]].o for a, b in zip(R, R[1:]) if s.opt.get('al16', 1) and b[2] < 64 and not S[b[0]].o % 16 and not b[2] % 16 and S[b[0]].o - S[a[0]].o - a[2] >= 8 and a[3] <= a[2]}   # eight bytes left free in front of it: it stands on a multiple of 16
+                s.groups = [(S[x[0]].o, x[5]) for x in R] if rd.cookie is not None else None
                 for i, k, z, lo, hi, g in R:
                     x = S[i]
                     if g: s.guarded.add(x.o)
                     if s.opt.get('tight') and k == 1 and not x.big and not x.step and x.z in (1, 2, 4) and x.z < z <= 8: z = x.z
-                    if k == 1 and not x.big and not x.step and not x.z and z in (2, 4, 8) and x.o % z: z = frame.low(x.o)   # a variable stands on a multiple of its size
+                    if k == 1 and not x.big and not x.step and not x.z and z in (2, 4, 8) and x.o % z:
+                        if z == 8 and x.o % 4 == 0 and not g: s.obj[x.o] = ('st', 8); continue   # two halves
+                        z = frame.low(x.o)   # a variable stands on a multiple of its size
                     if k == 1 and not x.z and not x.big and not x.step and z == 2: z = 1   # an empty object rather than a short
                     if g == 2 and (not x.big or x.o in H and getattr(s, 'exactly', 1) == 0) and not any(y.z for y in S[i:i+k]): s.obj[x.o] = ('arr', z, x.step or 1); continue
-                    if x.step and not x.z: s.obj[x.o] = ('arr', z, x.step)
+                    if x.step and not x.z and g == 1 and z > x.step and any(b[5] == 1 and not S[b[0]].step for b in R[R.index((i, k, z, lo, hi, g))+1:] if (i, k, z, lo, hi, g) in R): s.obj[x.o] = ('st', z)   # an array among structs is in one
+                    elif x.step and not x.z: s.obj[x.o] = ('arr', z, x.step)
                     elif g and k == 1 and z == x.z == 8 and x.addr: s.obj[x.o] = ('arr', 8, 1)   # a number kept in `char a[8]`: nothing else of 8 bytes is guarded
                     elif k == 1 and not x.big and (z == x.z or not x.z and z in (1, 2, 4, 8)) and not (g and z == 8 and not x.z) and not (g and z in (8, 16) and x.addr): s.obj[x.o] = ('v', z)
                     else: s.obj[x.o] = ('st', z)
@@ -2059,8 +2082,8 @@ class Writer:
         L = []
         while a < b:
             if s.low8 and a % 4 == 0 and b - a >= 8: n = (b - a) // 4; L.append('    int _unk0x%02X[%d];' % (a, n) if n > 48 else '    int %s;' % ', '.join('_unk0x%02X' % (a + 4*q) for q in range(n))); a += 4*n; continue
-            if a % 8 == 0 and b - a >= 8: n = (b - a) // 8; L.append('    void* _unk0x%02X[%d];' % (a, n)); a += 8*n; continue
-            z = next(z for z in (4, 2, 1) if a % z == 0 and a + z <= b); L.append('    %s _unk0x%02X;' % (INT[z], a)); a += z
+            if a % 8 == 0 and b - a >= 8 and (s.lowz > 2 or b - a > 48): n = (b - a) // 8; L.append('    void* _unk0x%02X[%d];' % (a, n)); a += 8*n; continue
+            z = next(z for z in (4, 2, 1) if a % z == 0 and a + z <= b and (z <= s.lowz or b - a > 48)); L.append('    %s _unk0x%02X;' % (INT[z], a)); a += z
         return L
     def stext(s, x):
         own = [k[1] for k, v in s.S.items() if k[0] == 'loc' and v is x] + sorted(x.__dict__.get('at', ())); guarded = bool(own) and s.rd.cookie is not None and (s.guarded is None or any(o in s.guarded for o in own)); bare = (bool(own) or s.rd.cookie is None and bool(x.size) and (x.size % 8 == 0 or getattr(x, 'low', False) and x.size % 4 == 0)) and not guarded   # without a cookie nothing local holds an array
@@ -2068,10 +2091,13 @@ class Writer:
             if x.arr or any(not e.__dict__.get('soft') for e in x.m.values()) or x.size < 24: raise Bail('base of something else')
             n = x.name; r = x.size - 24
             return ['struct %s_Base1 { void* _bytes[2]; };' % n, 'struct %s_Base2 { void* _first; };' % n, 'struct %s : %s_Base1, %s_Base2' % (n, n, n), '{'] + (['    char _unk0x18[0x%X];' % r if guarded else '    void* _unk0x18[%d];' % (r // 8)] if r >= 8 else []) + ['};']
-        s.low8 = bool(x.size % 8 and x.size % 4 == 0)
+        s.low8 = x.size % 4 == 0 and (bool(x.size % 8) or any(isinstance(o, int) and o % 8 == 4 for o in own))
+        s.lowz = 1 if x.size % 2 else 2 if x.size % 4 else 4   # six bytes: no whole number in them, which would make them eight
         wide = any(o in getattr(s, 'al16', ()) for o in own)
+        if wide and not x.m and not x.arr and x.size and x.size % 16 == 0 and any(o in s.copied for o in own): return ['struct alignas(16) %s' % x.name, '{', '    void* _unk0x00[%d];' % (x.size // 8), '};']   # copied byte by byte
         if wide and not x.m and not x.arr and x.size and x.size % 16 == 0: return ['struct %s' % x.name, '{'] + ['    __m128 _unk0x%02X;' % (16 * q) for q in range(x.size // 16)] + ['};']
-        L = ['struct %s%s' % ('__declspec(align(16)) ' if wide else 'alignas(8) ' if x.__dict__.get('al') else '', x.name), '{'] + (['    %s() = default;' % x.name, '    %s(int, int, int);' % x.name] if x.__dict__.get('np') else []); at = 0; al = 1; pk = any(o % e.sz for o, e in x.m.items()) or bool(x.size) and any(e.sz <= 8 and x.size % e.sz for e in x.m.values())
+        half = min([frame.low(o) for o in own if isinstance(o, int)] or [8]) if x.size and own else 8; half = half if half < frame.align(x.size or 1) and not any(e.sz > half for e in x.m.values()) else 0   # an explicit alignment is the only one below its size the compiler keeps
+        L = ['struct %s%s' % ('__declspec(align(16)) ' if wide else 'alignas(%d) ' % half if half else 'alignas(8) ' if x.__dict__.get('al') else '', x.name), '{'] + (['    %s() = default;' % x.name, '    %s(int, int, int);' % x.name] if x.__dict__.get('np') else []); at = 0; al = 1; pk = any(o % e.sz for o, e in x.m.items()) or bool(x.size) and any(e.sz <= 8 and x.size % e.sz for e in x.m.values())
         ms = sorted([(o, e.type() or 'char', e.sz, s.mname(o, e), None) for o, e in x.m.items()] + [(o, t, None, 'a%02X' % o, 1) for o, t in x.arr.items()], key=lambda z: (z[0], z[1], z[2] or 0)); q = 0
         if s.ctor and s.method and s.method[0] is x: L.append('    First%d _m0;' % s.ctor); at = s.ctor
         for i, (o, t, z, n, arr) in enumerate(ms):
@@ -2091,7 +2117,7 @@ class Writer:
         if x.size > at:
             r = x.size - at
             if at == 0 and getattr(x, 'low', False): L.append('    char _unk0x00[%d];' % x.size)
-            elif at == 0 and x.size % 8 == 0: L.append('    %s _unk0x00[%d];' % ('long long' if not bare else 'void*', x.size // 8))
+            elif at == 0 and x.size % 8 == 0 and not (s.low8 and bare): L.append('    %s _unk0x00[%d];' % ('long long' if not bare else 'void*', x.size // 8))
             elif at == 0 and x.size % 4 == 0 and not bare: L.append('    int _unk0x00[%d];' % (x.size // 4))
             else: L += s.gap(at, x.size, bare)
         if len(L) == 2: L.append('    char _unk0x00[1];')
