@@ -185,6 +185,7 @@ class Writer:
         s.pst = {q for q, u in pu.items() if rd.params.get(q) == (8, False) and not rd.var and (0, 8) not in u and all(0 < z < 8 for o, z in u) and any(o for o, z in u)}
         loc = sorted(o for o in use if o < pb); top = rd.cookie if rd.cookie is not None else rd.fr - rd.fr % 16
         # objects lie smallest first: 1, 2, 4, 8 bytes, then structs. A small slot behind bigger ones is part of a struct.
+        for o_, n_ in (s.opt.get('whole') or {}).items(): rd.big[o_] = n_; rd.alone -= {q for q in rd.alone if o_ < q < o_ + n_}   # known from outside: one object of n bytes stands there
         s.obj = {}; pad = int(s.opt.get('pad', 0)); L = []; end = top - pad; s.guarded = None
         if s.opt.get('frame', 1):
             S = [frame.Slot(o, max([z for z, _ in rd.all.get(o, ())] + [0]), max(len(rd.all.get(o, ())), 1), any(h == 'lea' for _, h in rd.all.get(o, ())), max(rd.big.get(o, 0), big.get(o, 0)), rd.step.get(o, 0)) for o in sorted(set(rd.all) | set(loc)) if o < min(pb, top)]
@@ -213,7 +214,7 @@ class Writer:
                 break
             r = frame.solve(S, top, rd.cookie is not None, **one); H = s.hints(rd) if s.opt.get('sizes', 1) else {}
             if H and r:   # what other functions handed the same callees
-                S2 = [x._replace(big=H[x.o]) if not x.big and not x.step and x.addr and x.o in H and H[x.o] >= x.z and not any(y.big and x.o < y.o < x.o + H[x.o] for y in S) and min([y.o for y in S if y.o > x.o] + [top]) - x.o - H[x.o] < 64 else x for x in S]; r2 = frame.solve(S2, top, rd.cookie is not None, **one) if S2 != S else None
+                S2 = [x._replace(big=H[x.o]) if not x.big and not any(o_ < x.o < o_ + n_ for o_, n_ in (s.opt.get('whole') or {}).items()) and not x.step and x.addr and x.o in H and H[x.o] >= x.z and not any(y.big and x.o < y.o < x.o + H[x.o] for y in S) and min([y.o for y in S if y.o > x.o] + [top]) - x.o - H[x.o] < 64 else x for x in S]; r2 = frame.solve(S2, top, rd.cookie is not None, **one) if S2 != S else None
                 if r2 and r2[0] <= r[0] + 2.5: r = r2
             if r:
                 s.guarded = set()
@@ -291,14 +292,30 @@ class Writer:
             if x.big and z < lo and not s.opt.get('al16'): Z[q] = z = hi   # another function's object was smaller: here it fills its place
             C.append(sorted({v for v in range(max(lo, 1), hi + 1) if v % 4 == 0 or v in (1, 2) or v == hi and v < 8} | {z}))
         z, d = frame.refine(Z, U, L, G, C, soft)
-        if d and max(G) > 0:   # the groups are a guess too, but for texts: they follow each other
+        q0 = next((q for q, r in enumerate(R) if r[2] > 16 and any(y.z == 16 for y in S[r[0]:r[0]+r[1]])), len(R)) if rd.cookie is not None else len(R)   # a struct around an __m128 is guarded, whatever else is in it
+        if q0 < len(R) and not G[q0]: d = d or 1
+        if d and (max(G) > 0 or q0 < len(R)):   # the groups are a guess too, but for texts: they follow each other
             E = {(G.index(1) if 1 in G else len(G), len(G), len(G))} | {(a, b, b) for a in range(len(G) + 1) if a and G[a-1] == 0 or a < len(G) and G[a] for b in range(a, len(G) + 1) if all(R[q][1] != 1 or S[R[q][0]].step not in (1, 2) or q >= b for q in range(len(G)))}
             for a, b, _ in sorted(E, reverse=True):   # the fewest guarded: nothing up to 8 bytes is, but a text of 5
-                if any(z[q] <= (8 if q < b else 4) for q in range(a, len(G))): continue
+                if a > q0 or any(z[q] <= (8 if q < b else 4) for q in range(a, len(G))): continue
                 g = [0 if q < a else 1 if q < b else 3 for q in range(len(G))]
                 if g == G: continue
                 e = frame.misplaced(z, U, L, g)
                 if not e: d = 0; R = [tuple(r[:5]) + ((0, 1, 1, 2)[h],) for r, h in zip(R, g)]; break
+        if d and len(R) < 700:   # what looks like a variable of its own may be a member of the object in front of it, or an object two variables
+            B = [r[:2] + (v,) + tuple(r[3:]) for r, v in zip(R, z)]; u_ = lambda i, k: sum(len(rd.all.get(y.o, ())) for y in S[i:i+k]) or 1; l_ = lambda i, k: max(rd.last.get(y.o, 0) for y in S[i:i+k])
+            for q in range(1, len(B)):
+                a, b = B[q-1], B[q]
+                if G[q] != G[q-1] or not S[a[0]].addr or S[a[0]].step or S[b[0]].step or a[2] < 8 or b[1] == 1 and S[b[0]].z and not S[b[0]].addr and b[2] == 1: continue
+                n = S[b[0]].o + b[2] - S[a[0]].o
+                e = frame.misplaced(z[:q-1] + [n] + z[q+1:], U[:q-1] + [U[q-1] + U[q]] + U[q+1:], L[:q-1] + [max(L[q-1], L[q])] + L[q+1:], G[:q] + G[q+1:])
+                if not e: s.exactly = 0; return B[:q-1] + [(a[0], a[1] + b[1], n, n, n, a[5])] + B[q+1:]
+            for q, (i, k, z_, lo, hi, g) in enumerate(B):
+                for c in range(1, k):
+                    n = S[i+c].o - S[i].o; m = S[i].o + z_ - S[i+c].o
+                    if m <= 0: continue
+                    e = frame.misplaced(z[:q] + [n, m] + z[q+1:], U[:q] + [u_(i, c), u_(i + c, k - c)] + U[q+1:], L[:q] + [l_(i, c), l_(i + c, k - c)] + L[q+1:], G[:q] + [G[q]] + G[q:])
+                    if not e: s.exactly = 0; return B[:q] + [(i, c, n, n, n, g), (i + c, k - c, m, m, m, g)] + B[q+1:]
         s.exactly = d
         return [(r[0], r[1], v) + tuple(r[3:]) for r, v in zip(R, z)] if not d else R
     def var(s, off):
@@ -530,6 +547,7 @@ class Writer:
             if o and o[0] == 'st': s.ev(key, 8); st = s.struct(('loc', key[1])); st.size = o[1]; return s.inside(('loc', key[1]), st, s.full(key) + '.', i, k, d, sz, T, fl) or raise_('indexed local')
             if not o or o[0] != 'arr': raise Bail('indexed local')
             s.ev(key, 8)
+            if sz == 8 and not fl and s.rd.cookie is not None and s.guarded is not None and getattr(s, 'exactly', 1) == 0 and key[1] not in s.guarded: T = 'void*'   # the cookie guards every array but one of pointers
             if key[1] in s.tab:
                 P, m, F, V = s.tab[key[1]]; n_, N, T_ = s.tabtype(key[1])
                 for (r, z, f), a, b_ in zip(F, N, T_):
@@ -924,7 +942,7 @@ class Writer:
         if o == 'post': return s.cast(s.ex(n.a[0], None, 15) + n.d * 2, 15, s.ty(n.a[0]), want, prec)
         if o == 'assign':
             x = s.stmt(N('=', 0, [n.a[0], n.a[1]])); x = '%s = %s' % (s.full(x[1]), x[2]) if isinstance(x, tuple) else x.rstrip(';'); return s.cast('(%s)' % x, 15, s.ty(n.a[0]), want, prec)
-        if o == 'rref': st = s.struct(('blk', n.a[0].d[0])); return s.cast('&(const %s&)%s' % (st.name, s.rcall(n.a[0], st)), 14, 'const void*', want or 'void*', prec)
+        if o == 'rref': st = s.struct(('blk', n.a[0].d[0])); st.__dict__.setdefault('at', set()).update({n.d} - {None}); return s.cast('&(const %s&)%s' % (st.name, s.rcall(n.a[0], st)), 14, 'const void*', want or 'void*', prec)
         if o == 'valcopy':
             t = s.valtype(n); v = n.a[0]
             if t == '__m128': return s.ex(v, None, 1)
@@ -1352,7 +1370,7 @@ class Writer:
         if (px or py) and w == 'long long' and not (y.op == 'c' or x.op == 'c'): return s.par('%s %s %s' % tuple([('(long long)' + s.ex(z, None, 14)) if p_ or s.ty(z).startswith('unsigned') else s.ex(z, None, q + 1) for z, p_ in ((x, px),)] + [cc] + [('(long long)' + s.ex(z, None, 14)) if p_ or s.ty(z).startswith('unsigned') else s.ex(z, None, q + 1) for z, p_ in ((y, py),)]), q, prec)
         if (px or py) and w != 'long long':
             if y.op == 'c': return s.par('%s %s (void*)%s' % (s.ex(x, 'void*', q), cc, s.num(y, None)), q, prec)
-            a, b = s.ty(x), s.ty(y); c_ = lambda z, t, o_: s.ex(z, None, q + 1) if isp(t) and not (z.op == '-' and len(z.a) == 2 and isp(s.ty(z.a[1]))) and (t == o_ or o_ == 'void*' or t == 'void*') and not (z.op in ('ao', 'lea', '+', '-', '?', 'first') and (s.passno < 3 or o_ != 'void*' or (y if z is x else x).op in ('ao', 'lea', '+', '-', '?', 'first'))) else '(void*)' + s.ex(z, None, 14); return s.par('%s %s %s' % (c_(x, a, b), cc, c_(y, b, a if a == b or a == 'void*' or isp(a) and b == 'void*' else 'void*')), q, prec)
+            a, b = s.ty(x), s.ty(y); c_ = lambda z, t, o_: s.ex(z, None, q + 1) if isp(t) and not (z.op == '-' and len(z.a) == 2 and isp(s.ty(z.a[1]))) and (t == o_ or o_ == 'void*' or t == 'void*') and not (z.op in ('ao', 'lea', '+', '-', '?', 'first', 'end') and (s.passno < 3 or o_ != 'void*' or (y if z is x else x).op in ('ao', 'lea', '+', '-', '?', 'first'))) else '(void*)' + s.ex(z, None, 14); return s.par('%s %s %s' % (c_(x, a, b), cc, c_(y, b, a if a == b or a == 'void*' or isp(a) and b == 'void*' else 'void*')), q, prec)
         def side(z):
             if z.op == 'c': return s.num(z, w) if not (w and w.startswith('unsigned') and z.d >> 31) else s.num(z, w)
             t = s.ty(z)
@@ -2001,7 +2019,7 @@ class Writer:
             z = next(z for z in (4, 2, 1) if a % z == 0 and a + z <= b); L.append('    %s _unk0x%02X;' % (INT[z], a)); a += z
         return L
     def stext(s, x):
-        own = [k[1] for k, v in s.S.items() if k[0] == 'loc' and v is x]; guarded = bool(own) and s.rd.cookie is not None and (s.guarded is None or any(o in s.guarded for o in own)); bare = (bool(own) or s.rd.cookie is None and bool(x.size) and (x.size % 8 == 0 or getattr(x, 'low', False) and x.size % 4 == 0)) and not guarded   # without a cookie nothing local holds an array
+        own = [k[1] for k, v in s.S.items() if k[0] == 'loc' and v is x] + sorted(x.__dict__.get('at', ())); guarded = bool(own) and s.rd.cookie is not None and (s.guarded is None or any(o in s.guarded for o in own)); bare = (bool(own) or s.rd.cookie is None and bool(x.size) and (x.size % 8 == 0 or getattr(x, 'low', False) and x.size % 4 == 0)) and not guarded   # without a cookie nothing local holds an array
         if getattr(x, 'based', False):
             if x.arr or any(not e.__dict__.get('soft') for e in x.m.values()) or x.size < 24: raise Bail('base of something else')
             n = x.name; r = x.size - 24

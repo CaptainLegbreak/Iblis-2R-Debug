@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-25 11:47:08Z",
   "reason": "contrib/translate: not translated: register rax without a value"
+ },
+ {
+  "chat": "2d-c104",
+  "contributor": "claude",
+  "time": "2026-12-26 03:07:53Z",
+  "reason": "its doubles and the string it builds need classes; the lift reads well"
  }
 ]

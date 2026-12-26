@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A36170",
+ "target": "COLLISION_ResetMaskWithPattern",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A36170",
+  "0x0000000140A3DEA0"
+ ],
+ "imports": {},
+ "source_sha256": "1b4b3032b6f4cd304a714284ecbcbca19e68e2edabe5ad827a85e8a5bf2dd98c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 02:48:53",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 03:08:31"
+}

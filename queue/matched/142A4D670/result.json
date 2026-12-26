@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000142A4D670",
+ "target": "StreamingComponents::ProcessStreamingComponents",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142A4D670"
+ ],
+ "imports": {},
+ "source_sha256": "748c43beed6689b3baa78fe610eb243fff82f36ef90dad3ccefbdff2acbb0d30",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 02:45:26",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 03:08:31"
+}

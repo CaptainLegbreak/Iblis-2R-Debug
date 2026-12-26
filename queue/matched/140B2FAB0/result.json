@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B2FAB0",
+ "target": "SerializeToStream",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B2FAB0",
+  "0x0000000140B34FE0"
+ ],
+ "imports": {},
+ "source_sha256": "92623a4e3aed43e090bf0ec39e498ecccd2b76852cd1aed8ca352bab3bd4edf3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 02:57:50",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 03:08:31"
+}

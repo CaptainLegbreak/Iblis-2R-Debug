@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F3D690",
+ "target": "ACT3Q6_UnitIterate_UpdateQuestStateAfterMonsterKill",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F3D690"
+ ],
+ "imports": {},
+ "source_sha256": "7278ef2afe0beb477c7955dfa6bcba9390f814d2ba9d26c76cc50076d9afe6ec",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 02:44:25",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 15:36:55Z",
+   "released": "2026-12-25 16:59:51Z",
+   "reason": "best source 189/189 bytes, 6 bytes differ, first at +0x35 (ours 0x28 vs original 0x30): only pRoom/pQuestData pointer slots are swapped (target pQuestFlags 0x20, pQuestData 0x28, pRoom 0x30; ours pRoom 0x28, pQuestData 0x30); tried nested-if branch shape (matches all branches), pQuestData declared before pRoom, and scope/declaration variants; compiler keeps pRoom in the lower slot",
+   "compiles": 1,
+   "distance": 6,
+   "last_problem": "ACT3Q6_UnitIterate_UpdateQuestStateAfterMonsterKill: 6 byte(s) differ, first at +0x35: ours 28 48 83 7c 24 28 00 74 / original 30 48 83 7c 24 30 00 74",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 03:08:31"
+}
