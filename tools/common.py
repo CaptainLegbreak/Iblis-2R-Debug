@@ -399,10 +399,10 @@ OPERATOR_CODES = {
     '_5': '|=', '_6': '^=', '_U': 'new[]', '_V': 'delete[]',
 }
 # a conversion operator is '??B' whatever it converts to; the type is its return type: '??BCFoo@@QEBA_NXZ' is
-# CFoo::operator bool. Only the one-word built-in types are read; any other conversion stays without a name
-# (owner, 2026-12-25)
+# CFoo::operator bool. The one-word built-in types are read (owner, 2026-12-25), and a class of the global namespace
+# by value, '??BCFoo@@QEBA?AUCBar@@XZ' is CFoo::operator CBar (owner, 2026-12-26); any other conversion stays without a name
 CONVERSION_CODES = {'_N': 'bool', 'D': 'char', 'F': 'short', 'H': 'int', 'M': 'float', 'N': 'double'}
-CONVERSION = re.compile(r'^\?\?B((?:\w+@)+)@[AIQEMU]{1,2}[AB]A(_N|[DFHMN])XZ$')
+CONVERSION = re.compile(r'^\?\?B((?:\w+@)+)@[AIQEMU]{1,2}[AB]A(?:(_N|[DFHMN])|\?A[UV]([A-Za-z_]\w*)@@)XZ$')
 
 
 def undecorate_base(name):
@@ -426,7 +426,7 @@ def undecorate_base(name):
             if not m:
                 return name
             parts = [x for x in m.group(1).split('@') if x]
-            member = 'operator ' + CONVERSION_CODES[m.group(2)]
+            member = 'operator ' + (m.group(3) or CONVERSION_CODES[m.group(2)])
         elif code in OPERATOR_CODES:
             member = 'operator' + (' ' if OPERATOR_CODES[code][0].isalpha() else '') + OPERATOR_CODES[code]
         else:
@@ -446,6 +446,7 @@ IDENT = re.compile(r'([A-Za-z_~][\w:~<>]*)\s*(?:\(|\[|;|=|$)')
 
 OPERATOR_DECL = re.compile(r'((?:[A-Za-z_][\w]*::)*)operator\s*(new\s*\[\s*\]|delete\s*\[\s*\]|new|delete|'
                            r'(?:bool|char|short|int|float|double)\b|'
+                           r'[A-Za-z_]\w*(?=\s*\(\s*\))|'     # a conversion to a class: it takes nothing
                            r'\(\s*\)|\[\s*\]|->\*|->|<<=|>>=|<=|>=|==|!=|&&|\|\||\+\+|--|<<|>>|[-+*/%^&|~!=<>,]=?)\s*\(')
 
 

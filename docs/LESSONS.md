@@ -594,7 +594,7 @@ object's address and the arguments in slots first: C++17 with parentheses (0x144
 - Both loads of a difference finished before the `sub`, `mov rcx, [rcx + 0x50]; sub rax, rcx`: two volatile counters (0x143398D80).
 - `mov [slot], 1 / 0` a byte at a time for a returned `&&`: `return (a && b) ? true : false;` (0x14349A490).
 - A program's own library is quicker found than guessed: look up its error texts. ipv6-parse (0x145368D50), blast.c (0x1437EFEE0), vpx_thread.c (0x1442C0890), rpmalloc in Tracy (0x1439D5F80), OpenEXR (0x143859A30).
-- `static_cast<const I&>(*this)` that calls a conversion to a class cannot be marked yet: the judge names only conversions to built-in types (0x1437244E0 is equal but for that).
+- A conversion to a class takes a marker like `operator bool` does, when that class is a plain one of the global namespace: `operator Interface() const;   // 0x...`. winrt's calls need it: `(*(Abi**)&static_cast<const I&>(static_cast<const D&>(*this)))->f(x)` (0x1437244E0).
 
 ## The last frames (2d-8osc, 2026-12-26, evening): functions that were equal but for their slots
 
