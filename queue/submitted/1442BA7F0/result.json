@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001442BA7F0",
+ "target": "vp8dx_receive_compressed_data",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001442BA7F0",
+  "0x00000001442BB360",
+  "0x00000001442BB5C0"
+ ],
+ "imports": {},
+ "source_sha256": "b5280ff09f2bb0d25e197244ddd619aa01c0c7456c86129b856bcfc2c8abfb17",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:43:28",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
