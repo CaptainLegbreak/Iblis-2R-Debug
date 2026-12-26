@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000142E02250",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-26 11:29:44Z",
+ "batch": "2d-cx7a-20261226032944",
+ "size": 3843,
+ "name": "TBillboardingBatchesManager::GenerateDrawCalls",
+ "file": "Source/D2Render/popcorn_manager.cpp",
+ "via": "va"
+}
