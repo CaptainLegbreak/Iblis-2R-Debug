@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000143668FF0",
  "target": "Curl_vsetopt",
  "problems": [],
@@ -28,5 +28,7 @@
    "last_problem": "sub_0000000143668FF0: ours is 23724 bytes, the original is 25504",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 06:03:31"
 }
