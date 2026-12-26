@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143959D70",
+ "target": "copyIntoDeepFrameBuffer",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143959D70"
+ ],
+ "imports": {},
+ "source_sha256": "754fa91eac338477b2e5968897f6c88d83911b63e8c0ff2ca2efc92f9bc48b4d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 19:29:41",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}
