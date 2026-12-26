@@ -151,7 +151,7 @@ int sub_00000001441CF870(Object_1441CF550* pArg1, int* pArg2, unsigned int nArg3
         }
         if (!sub_00000001441CECB0((Object_1441CECB0_1*)pArg1, (Object_1441CECB0*)&nExtra, nArg4 - nBitsLeft))
             return 0;
-        nExtra |= nValue;
+        nExtra = nValue | nExtra;
         nValue = (nPrefix << nArg4) | nExtra;
         *pCur = (nValue >> 1) ^ -(nValue & 1);
         ++pCur;
@@ -163,7 +163,7 @@ int sub_00000001441CF870(Object_1441CF550* pArg1, int* pArg2, unsigned int nArg3
         } while (nWordIndex >= nWordCount && pCur < pEnd);
     }
 
-L_D46:
+
     if (nBitsLeft == 0 && nWordIndex < nWordCount)
     {
         int nWord = pArg1->p00[nWordIndex];
