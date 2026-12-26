@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142A03A80",
+ "target": "ShowDemoWindowPopups",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140367A90",
+  "0x0000000140367AA0",
+  "0x0000000140367B40",
+  "0x0000000140367BA0",
+  "0x00000001403D4670",
+  "0x00000001429F9680",
+  "0x0000000142A03A80"
+ ],
+ "imports": {},
+ "source_sha256": "bcc79810d55bc2e9d460da53257148fc018fd8c3b222b6ae88c6002dcc838e74",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 17:18:21",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
