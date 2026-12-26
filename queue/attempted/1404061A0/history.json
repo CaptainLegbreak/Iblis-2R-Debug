@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-26 05:29:14Z",
+  "released": "2026-12-26 06:01:37Z",
+  "reason": "The original marks a temporary with a flag (or [slot], 1): a conditional temporary with a destructor; ours copies three 0x88 byte objects too many (string id passed by value: give it an empty default constructor, C++17, as in 0x1404BF720).",
+  "compiles": 6,
+  "distance": 1066,
+  "last_problem": "common_flush_all: ours is 712 bytes, the original is 646",
+  "best": true
+ }
+]

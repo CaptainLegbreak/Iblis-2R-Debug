@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-26 05:29:14Z",
+  "released": "2026-12-26 06:01:37Z",
+  "reason": "An object is copied from a call's result into a temporary (0x28 bytes): ours has one copy more. Not worked on by hand beyond the translator's start; try a class with an empty default constructor in C++17.",
+  "compiles": 8,
+  "distance": 1028,
+  "last_problem": "sub_0000000140422860: ours is 600 bytes, the original is 572",
+  "best": true
+ }
+]
