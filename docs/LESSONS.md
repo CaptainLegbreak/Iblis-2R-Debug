@@ -430,3 +430,10 @@ The draft had put several locals into one struct, or gave one the wrong size. `f
 - **A scope guard of 2 bytes** drafted as one byte moves everything behind it (0x14145D420).
 - An event that is filled in and then sent by value: default member values and `Event t = {};` (0x14159ACA0), and the copy in between is a temporary, not a variable (0x143FD8AA0).
 - Known sizes: a name made by 0x140384160 has 16 bytes, one made by 0x142A11230 has 8.
+- **A value handed back through a hidden pointer among the guarded objects, its copies among the unguarded** (or the other way round): two types. The function hands back `A`, the variable is a `B`, `b = *(B*)&(const A&)f()` (0x1411445B0).
+- **A struct argument that stands on 16 where a local would stand on 8**: it is passed by value. Pass the object, not its address, and drop the copy (0x1411445B0, 0x143EF57C0).
+- `or rcx, rax; mov rax, rcx; mov [p], eax`: compound assignment, `p->n |= wide;` (0x1435DCA00).
+- `lea rax, [end]; mov [slot], rax; call end; mov rcx, [slot]; mov r9, rcx; lea r8, [begin]`: a pair of iterators over a small array, `(char*)&t + 8`, not a second object (0x1452FD1E0).
+- Four ints and two copies of 12 bytes behind them: one struct with two vectors in it (0x141431CC0). When everything after a big struct stands 16 too far, the struct's last member is too long.
+- `mov eax, [c]; mov [i], eax` before a loop whose test and step are both `up ? ... : ...`: `int nFirst = up ? n + 1 : n - 1; for (int i = nFirst; up ? i <= nLast : i >= nLast; up ? ++i : --i)` (0x143F22420).
+- A member address computed for every argument, the object itself among them (`mov rcx, [this]; mov [slot], rcx`): the member at offset 0, `&this->n00` (0x14578F9A0).
