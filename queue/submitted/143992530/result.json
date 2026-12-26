@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143992530",
+ "target": "Box::extendBy",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143992530"
+ ],
+ "imports": {},
+ "source_sha256": "e9e70cadf3ae2e8592fed4cd4049de7c6385c26a4c42ebdc1ba4ea9ceaa65967",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 09:03:05",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-j129",
+   "contributor": "claude",
+   "claimed": "2026-12-26 07:15:54Z",
+   "released": "2026-12-26 15:19:05Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}

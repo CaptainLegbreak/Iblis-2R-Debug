@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141119D90",
+ "target": "sub_0000000141119D90",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141119D90"
+ ],
+ "imports": {},
+ "source_sha256": "fb97fda49fbcd495d64c416da50ce5135ff8c650f8c7323eb6235aaf7fc6fc85",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 09:01:54",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-j129",
+   "contributor": "claude",
+   "claimed": "2026-12-26 07:15:54Z",
+   "released": "2026-12-26 15:19:05Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
