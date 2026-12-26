@@ -206,6 +206,21 @@ class Flow:
                 s.rd.alone.add(v); s.subst(y.n, l, x.n.a[1]); y.a = x.a; del s.it[k]; s.rd.slots.pop(v, None); break
             if len(s.it) == n: break
         s.index(); s.count()
+    def odd(s):
+        """g(f(..., &t)) with t of 64 bytes and more at an odd eight: a variable of that size stands on 16, so it is what f hands back by value, a class with constructors"""
+        C = collections.Counter(w.d for y in s.it if y.n is not None for w in walk(y.n) if w.op == 'sl'); O = sorted(set(s.rd.all) | {s.rd.pb})
+        def rec(n, top):
+            for q, c in enumerate(n.a):
+                rec(c, False)
+                if top or c.op != 'call' or c.a[0].op != 'fn' or c.sz != 8: continue
+                i = next((i for i in (1, 2) if len(c.a) > i and c.a[i].op == 'ao' and c.a[i].a[0].op == 'sl' and C[c.a[i].a[0].d] == 1), None)
+                if i is None: continue
+                v = c.a[i].a[0].d; z = next((o for o in O if o > v), v) - v
+                if v % 16 != 8 or z < 64 or v >= s.rd.pb or v in s.rd.big: continue
+                w = N('call', 8, c.a[:i] + c.a[i+1:], c.d); w.x = 8; w.q = c.q; w.u = True; r = N('rcall', 8, [w], (z, i - 1, True)); r.q = c.q; r.x = 'init'; r.u = True
+                m = N('rref', 8, [r], v); m.q = c.q; m.u = True; n.a[q] = m; s.rd.big[v] = z; s.rd.alone.add(v); s.rd.slots.pop(v, None); s.rd.lea.discard(v)
+        for y in s.it:
+            if y.n is not None: rec(y.n, y.k == 'S' and y.n.op == 'do' or y.n.op == '=')
     def rets(s):
         """T x = f(...) with f handing back a plain struct: the callee fills an object of its own, which is copied to where the value belongs"""
         def at(x): return x.a[0].d if x.op == 'ao' and x.a[0].op == 'sl' else None
@@ -1203,6 +1218,7 @@ class Flow:
         s.ilists()   # again: elements made from objects passed by value
         s.fresh(); s.temps()
         if s.opt.get('rets', 1): s.rets()
+        if s.opt.get('odd', 1): s.odd()
         s.valcopies(); s.byvals(); s.nested(); s.aggs(); s.vectors(); s.bases()
         s.statics(); s.ends(); s.asserts()
         if s.opt.get('flagged', 1): s.flagged()
