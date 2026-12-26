@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142985CB0",
+ "target": "ImGui::SliderBehaviorT",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, ??_I@YAXPEAX_K1P6AX0@Z@Z"
+ ],
+ "functions_verified": [
+  "0x00000001403D4670",
+  "0x0000000140421070",
+  "0x000000014295E7B0",
+  "0x000000014295EA90",
+  "0x000000014295EC60",
+  "0x000000014295ECB0",
+  "0x000000014296F290",
+  "0x000000014296F310",
+  "0x0000000142985CB0",
+  "0x000000014298B1B0",
+  "0x000000014298B290",
+  "0x000000014298B860",
+  "0x000000014298B8C0",
+  "0x000000014298C7B0"
+ ],
+ "imports": {},
+ "source_sha256": "0f3dd3e0087742d33e54b23cc8471d5a03277c3f9cf7ca3f07f2fd4ebfc3768d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 17:00:05",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
