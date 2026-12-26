@@ -343,7 +343,7 @@ class Writer:
         if o == 'ld': return s.load(n)[1]
         if o == 'assign': return s.ty(n.a[0])
         if o == 'valcopy': return s.valtype(n)
-        if o in ('ilist', 'byval', 'empty', 'ref', 'tmp', 'agg', 'listend', 'rcall', 'rref', 'temp', 'obj', 'objp', 'ctorat', 'lsel'): return 'void*'
+        if o in ('text', 'ilist', 'byval', 'empty', 'ref', 'tmp', 'agg', 'listend', 'rcall', 'rref', 'temp', 'obj', 'objp', 'ctorat', 'lsel'): return 'void*'
         if o == 'seq': return s.ty(n.a[1])
         if o == 'call': return s.calltype(n)
         if o in ('ao', 'lea', 'fn', 'first', 'base2', 'end'): return 'void*'
@@ -590,7 +590,7 @@ class Writer:
     def pad(s, z): return ['    %s _unk0x00[%d];' % (('void*', z // 8) if z % 8 == 0 else ('int', z // 4) if z % 4 == 0 else ('short', z // 2) if z % 2 == 0 else ('char', z))]
     def element(s, M, st, de):
         """the class of the elements of a table: every constructor used on them"""
-        c = 'Element_%X' % (M[0].a[0].d + s.B); K = {}; R = []; T = []; many = len({y.a[0].d for y in M}) > 1
+        c = 'Element_%X' % (M[0].a[0].d + s.B); K = {}; R = []; T = []; apart = c in s.kinds; many = len({y.a[0].d for y in M}) > 1
         for m in M:
             P = []; A = []
             for x in m.a[2:]:
@@ -601,12 +601,16 @@ class Writer:
                 elif x.op == 'ao' and x.a[0].op == 'g': t = 'const char*'
                 P.append(t); A.append(e)
             f = m.a[0].d; s.callee(m)['skip'] = 1
-            if K.setdefault(tuple(P), f) != f:
-                k = next((k for k, t in enumerate(P) if isp(t) and not t.endswith('&&')), None)
-                if k is None: raise Bail('two constructors with the same arguments')
+            if apart or K.setdefault(tuple(P), f) != f:
+                if not apart: s.kinds.add(c); return s.element(M, st, de)
+                k = 0 if P and isp(P[0]) and not P[0].endswith('&&') else None
+                if P and P[0].endswith('&&') and P[0][:-2] in SIZE:   # the judge goes by the first one's type
+                    h = 'Key_%X' % (f + s.B); T.append('struct %s { %s n; };' % (h, P[0][:-2])); P[0] = 'const %s&' % h; A[0] = '%s{ %s }' % (h, A[0]); K[tuple(P)] = f
+                elif k is None and K.setdefault(tuple(P), f) != f: raise Bail('two constructors with the same arguments')
+                if k is None: R.append(('%s{ %s }' if m.v == '{' else '%s(%s)') % (c, ', '.join(A))); continue
                 h = 'Kind_%X' % (f + s.B); T.append('struct %s;' % h); P[k] = h + '*'; A[k] = '(%s*)%s' % (h, s.par(A[k], 0, 1) if re.search(r'[ ?]', A[k]) else A[k])   # what they take isn't the same type
                 K[tuple(P)] = f
-            R.append(A)
+            R.append(('%s{ %s }' if m.v == '{' else '%s(%s)') % (c, ', '.join(A)))
         L = ['struct %s' % c, '{']
         for P, f in K.items(): L += ['    %s(%s);   // 0x%016X' % (c, ', '.join(P), f + s.B)] + (['    // iblis: differs a constructor'] if s.info['known'](f) else [])
         if de is not None: L.append('    ~%s();   // 0x%016X' % (c, de + s.B))
@@ -620,7 +624,7 @@ class Writer:
             if w.op in ('valcopy', 'agg', 'byval', 'ilist', 'tmp'): ps[q] = s.argt(w)
             if w.op == 'empty': ps[q] = 'Empty' if len(s.boxof) == 0 else 'Empty_%X' % (f + s.B); s.empties = True
         o = max((z for z in s.obj if z <= x.d), default=None); z = s.obj[o][1] if o == x.d else 8
-        D = s.boxin.setdefault(c, {}); F = list(D); F = F[:F.index(f)] if f in F else F; k = next((k for k, t in enumerate(ps) if isp(t) and not t.endswith('&&')), None)
+        D = s.boxin.setdefault(c, {}); F = list(D); F = F[:F.index(f)] if f in F else F; k = 0 if ps and isp(ps[0]) and not ps[0].endswith('&&') else None
         if k is not None and any(D[g] == ps for g in F): ps[k] = 'Type_%X*' % (f + s.B)   # two of its constructors take different types
         D[f] = ps; L = ['struct %s;' % t for q in s.boxin[c].values() for t in q if t.startswith('Empty_')]
         for q in s.boxin[c].values(): L += ['struct %s {};' % t for t in q if t.startswith('Empty_') and 'struct %s {};' % t not in L]
@@ -632,7 +636,7 @@ class Writer:
     def ilist(s, x):
         """(type of the elements, their texts)"""
         st, de, obj = x.d; s.incl.add('initializer_list')
-        if obj: c, R = s.element(x.a, st, de); return c, ['%s(%s)' % (c, ', '.join(a)) for a in R]
+        if obj: c, R = s.element(x.a, st, de); return c, R
         t = [s.ty(z) for z in x.a if z.op not in ('c',)] or ['int' if st == 4 else INT[st]]; t = 'void*' if any(isp(z) for z in t) else t[0] if tsize(t[0]) == st else INT[st]
         return t, [s.ex(z, t, 1) for z in x.a]
     def objof(s, x):
@@ -669,10 +673,10 @@ class Writer:
     def static(s, n):
         o, dt, k = n.d[:3]; w = n.a[0]; nm = 's_t%X' % (o + s.B)
         if k == 'array':
-            c, ps = s.element(n.a, n.d[3], None); s.statics[o] = (nm, None)
-            return 'static %s %s[] = { %s };' % (c, nm, ', '.join('%s(%s)' % (c, ', '.join(a)) for a in ps))
+            c, ps = s.element(n.a, n.d[3], dt); s.statics[o] = (nm, None)
+            return 'static %s %s[] = { %s };' % (c, nm, ', '.join(ps))
         if k == 'list':
-            c, ps = s.element(n.a[:-1], n.d[3], n.d[4]); w = n.a[-1]; q = s.callee(w); q['skip'] = 1; m = 'Container_%X' % (w.a[0].d + s.B); P = ['std::initializer_list<%s>' % c]; A = ['{ %s }' % ', '.join('%s(%s)' % (c, ', '.join(a)) for a in ps)]
+            c, ps = s.element(n.a[:-1], n.d[3], n.d[4]); w = n.a[-1]; q = s.callee(w); q['skip'] = 1; m = 'Container_%X' % (w.a[0].d + s.B); P = ['std::initializer_list<%s>' % c]; A = ['{ %s }' % ', '.join(ps)]
             L = []
             for i, x in enumerate(w.a[3:]):
                 e = 'Extra%d_%X' % (i, w.a[0].d + s.B); y = x.a[1] if x.op == 'call' and len(x.a) == 2 else x
@@ -752,6 +756,11 @@ class Writer:
         if n.d == 'f' and x: q['fl'] = True; q['got'] = x; return 'float' if x == 4 else 'double'
         if x: q['got'] = max(q['got'], x) if isinstance(q['got'], int) and isinstance(x, int) else q['got'] or x
         return {None: 'void', 0: 'void', 8: 'void*', 4: 'int', 2: 'unsigned short', 1: 'bool'}[q['got']] if not q['fl'] else 'float' if q['got'] == 4 else 'double'
+    def seen(s, o):
+        """how often a slot is named in the code"""
+        if s.named_ is None: s.named_ = collections.Counter(w.d for it in s.rd.items if it.n is not None for w in walk(it.n) if w.op == 'sl')
+        return s.named_[o]
+    named_ = None
     def callex(s, n):
         q = s.callee(n); f = n.a[0]; a = n.a[1:]
         if q is None:
@@ -781,7 +790,16 @@ class Writer:
             if z not in INT: s.sized.add(z)
             q['used'] = 1; return 'new %s[%s]' % (t, s.ex(a[0].a[0], 'unsigned long long', 1))
         if f.d == DELETE_ARRAY and len(a) == 1 and a[0].f: q.update(name='operator delete[]', par=['void*'], ret='void', var=False, used=1, differs2='the operator itself, for delete[]'); return 'delete[] ' + s.ex(a[0], 'char*', 14)
-        s.calltype(n); s.boxargs(q, a); ps = list(q['par'])
+        s.calltype(n); s.boxargs(q, a); L_ = next((z for z, x in enumerate(a) if x.op == 'ilist'), None)
+        if L_ is not None and not q['var'] and len(q['par']) == len(a):   # map({ ... }, n, hash(), equal(), allocator()): what the declaration fills in
+            a = list(a)
+            for z in range(L_ + 1, len(a)):
+                x = a[z]; y = x.a[1] if x.op == 'call' and len(x.a) == 2 and x.a[0].op == 'fn' else x
+                if y.op != 'ao' or y.a[0].op != 'sl' or s.seen(y.a[0].d) != 1: continue
+                e = 'Extra%d_%X' % (z, f.d + s.B); s.boxes[e] = ['struct %s {};' % e]; g = None
+                if x.op == 'call': s.callee(x)['skip'] = 1; g = x.a[0].d; s.boxes[e] = ['struct %s' % e, '{', '    %s();   // 0x%016X' % (e, g + s.B)] + (['    // iblis: differs a constructor'] if s.info['known'](g) else []) + ['};']
+                q['par'][z] = 'const %s&' % e; a[z] = N('text', 8, d=e + '()'); s.cpp17 = True
+        ps = list(q['par'])
         if q['var']: ps += [s.argt(x) for x in a[len(ps):]]
         for z, x in enumerate(a[:len(q['par'])]):
             if z >= 4 and x.sz == 4 and tsize(ps[z]) in (1, 2): ps[z] = q['par'][z] = 'int'; q['differs2'] = 'the caller passes 4 bytes'
@@ -878,6 +896,7 @@ class Writer:
         return t
     def ex(s, n, want=None, prec=0):
         o = n.op
+        if o == 'text': return n.d
         if o == 'agg': c = s.agg(n); T = next(k for k, v in s.aggt.items() if v == c); return '%s{ %s }' % (c, ', '.join(s.ex(x, p, 1) for x, p in zip(n.a, T)))
         if o == 'seq':
             c = n.a[0]; return '(%s, %s)' % (s.ex(c)[1:] if c.op == 'ctorat' else s.callex(c), s.ex(n.a[1], want, 1))
@@ -1687,7 +1706,7 @@ class Writer:
         t = [s.ty(r[1]) for r in real if r[1].op != 'c']; return t[0] if t and tsize(t[0]) == z else INT[z]
     touched = set(); wide8 = frozenset()
     def write(s):
-        s.wide8 = set(); s.lams = {}; s.lamkeep = []
+        s.wide8 = set(); s.lams = {}; s.lamkeep = []; s.kinds = set()
         for q in range(12):
             try: return s.write_()
             except Again:
@@ -1890,14 +1909,16 @@ class Writer:
             if a == s.rd.rva or d['name'] in s.msgs or d.get('skip') and (d.get('mem') or not d.get('used')): continue
             if s.info['lib'](a) == 'memchr' and 'cstring' in s.incl: continue
             if s.info['lib'](a): T.append('extern "C" %s %s(%s);' % (d['ret'], d['name'], ', '.join(d['par']))); continue
-            r = (None if d.get('differs') else d['ret']) or ({None: 'void', 0: 'void', 16: '__m128', 8: 'void*', 4: 'int', 2: 'unsigned short', 1: 'bool'}[d['got']] if not d['fl'] else 'float' if d['got'] == 4 else 'double'); n = d['name']; q = n.split('::'); l = '%s %s(%s);   // 0x%016X' % (r, q[-1], ', '.join(d['par'] + (['...'] if d['var'] else [])), a + s.B)
+            r = (None if d.get('differs') else d['ret']) or ({None: 'void', 0: 'void', 16: '__m128', 8: 'void*', 4: 'int', 2: 'unsigned short', 1: 'bool'}[d['got']] if not d['fl'] else 'float' if d['got'] == 4 else 'double'); n = d['name']; q = n.split('::'); l = '%s %s(%s);   // 0x%016X' % (r, q[-1], ', '.join((d['par'] or []) + (['...'] if d['var'] else [])), a + s.B)
             if len(q) == 2 and (q[0] in fw or q[0] in mine or re.search(r'\b%s ?\*' % q[0], body_)): classes.setdefault(q[0], []).append('    static ' + l + ('' if not (d.get('differs') or d.get('differs2')) else '\n    // iblis: differs ' + (d.get('differs') or d['differs2']))); continue   # a type of that name is used too
             if len(q) > 1: T += ['namespace %s { ' % ' { namespace '.join(q[:-1]), l, '}' * (len(q) - 1)]
             else: T.append(l)
             if d.get('differs') or d.get('differs2'): T.insert(len(T) - (len(q) > 1), '// iblis: differs ' + (d.get('differs') or d['differs2']))
         kin = len(ns) == 1 and (ns[0] in classes or ns[0] in fw or ns[0] in mine)   # its class is known as a type too: a static member
         if kin: classes.setdefault(ns[0], []).append('    static %s %s(%s);' % (s.selfret, nm.split('::')[-1], ', '.join(re.sub(r' ?[a-z]Arg\d+$', '', p) for p in ps)))
-        for c, L in classes.items(): T += ['struct %s' % c, '{'] + L + ['};']
+        for c, L in classes.items():
+            if (c,) in G and 'struct %s' % c in T: k = T.index('struct %s' % c) + 2; T[k:k] = [l.replace('    static ', '    static ', 1) for l in L]   # its members are declared above
+            else: T += ['struct %s' % c, '{'] + L + ['};']
         T.append('')
         if kin: head[1] = '%s %s::%s(%s)' % (s.selfret, ns[0], nm.split('::')[-1], ', '.join(ps))
         elif len(ns):

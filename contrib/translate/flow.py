@@ -1,7 +1,7 @@
 """Structure: items -> statements. /Od code keeps the source's order, so every shape can be read off the jumps."""
 import struct
 import collections, byval
-from front import tr, N, NEG, Item, Bail, const, REG
+from front import tr, N, NEG, Item, Bail, const, REG, MD
 
 def neg(c):
     if c.op == 'cmp':
@@ -668,7 +668,7 @@ class Flow:
             if ins or y.k != 'S' or y.n.op != 'copy' or y.n.a[2].d != 16 or y.n.a[1].op != 'call' or len(y.n.a[1].a) != 4 or at(y.n.a[0]) is None: continue
             c = y.n.a[1]; o, e = at(c.a[2]), c.a[3]; e = at(e.a[0] if e.op == 'first' else e); r = at(c.a[1])
             if None in (o, e, r) or e <= o: continue
-            L = []; T = {}; j = k - 2; first = None; late = None
+            L = []; T = {}; TI = {}; j = k - 2; first = None; late = None
             if k > 1 and s.it[k].k == 'S' and s.it[k].n.op == 'copy' and s.it[k-2].k == 'S' and s.it[k-2].n.op == '=' and s.it[k-2].n.a[1].op == 'call' and slot_of(s.it[k-2].n.a[0]) is not None and not o <= slot_of(s.it[k-2].n.a[0]) < e and k + 1 < len(s.it) and s.it[k+1].n is not None and any(slot_of(z) == slot_of(s.it[k-2].n.a[0]) for z in walk(s.it[k+1].n) if z.op == 'ld') and s.it[k-1].a not in tg:
                 late = s.it[k-2].n; j = k - 3   # the other argument was worked out after the elements
             while j >= 0 and first is None:   # backwards to the element at the start
@@ -677,7 +677,7 @@ class Flow:
                 m = n.a[0] if n.op == 'do' and n.a[0].op == 'call' and n.a[0].a[0].op == 'fn' and len(n.a[0].a) > 1 else None
                 if m is not None and at(m.a[1]) is not None and o <= at(m.a[1]) < e: L.append((at(m.a[1]), m)); first = j if at(m.a[1]) == o else None
                 elif n.op == '=' and slot_of(n.a[0]) is not None and o <= slot_of(n.a[0]) < e: L.append((slot_of(n.a[0]), n)); first = j if slot_of(n.a[0]) == o else None
-                elif n.op == '=' and slot_of(n.a[0]) is not None: T[slot_of(n.a[0])] = n.a[1]
+                elif n.op == '=' and slot_of(n.a[0]) is not None: T[slot_of(n.a[0])] = n.a[1]; TI[slot_of(n.a[0])] = j
                 else: break
                 j -= 1
             if first is None: continue
@@ -685,8 +685,10 @@ class Flow:
             if [z[0] for z in L] != [o + i * st for i in range(len(L))] or st * len(L) != e - o or len({z[1].op for z in L}) != 1: continue
             obj = L[0][1].op == 'call'
             if obj:
-                while first > 0 and s.it[first].a not in tg and s.it[first-1].k == 'S' and s.it[first-1].n.op == '=' and slot_of(s.it[first-1].n.a[0]) in {at(w) for z in L for w in z[1].a[2:]}: first -= 1; T[slot_of(s.it[first].n.a[0])] = s.it[first].n.a[1]
+                while first > 0 and s.it[first].a not in tg and s.it[first-1].k == 'S' and s.it[first-1].n.op == '=' and slot_of(s.it[first-1].n.a[0]) in {at(w) for z in L for w in z[1].a[2:]}: first -= 1; T[slot_of(s.it[first].n.a[0])] = s.it[first].n.a[1]; TI[slot_of(s.it[first].n.a[0])] = first
                 for _, m in L:
+                    O = [TI[u] for i, w in enumerate(m.a) if i > 1 for u in [slot_of(w) if w.op == 'ld' else at(w)] if u in TI and u in T]
+                    if len(O) > 1 and O == sorted(O): m.v = '{'   # { a, b }: from left to right
                     for i, w in enumerate(m.a):
                         if i > 1 and w.op == 'ld' and slot_of(w) in T and slot_of(w) not in s.addrs and len(s.loads.get(slot_of(w), [])) == 1:
                             q_ = T.pop(slot_of(w))
@@ -720,9 +722,10 @@ class Flow:
         def made(n): return n.a[0] if n.op == 'do' and n.a[0].op == 'call' and n.a[0].a[0].op == 'fn' and len(n.a[0].a) > 1 and n.a[0].a[1].op == 'ao' else None
         def at(x, op): return x.a[0].d if x.op == 'ao' and x.a[0].op == op else None
         M = [made(y.n) for y in B]
-        if all(m is not None and at(m.a[1], 'g') is not None for m in M) and dt is None:
+        vec = s.vecdtor if dt is not None else None
+        if all(m is not None and at(m.a[1], 'g') is not None for m in M) and (dt is None or vec is not None and vec[1] == len(M)):
             o = [m.a[1].a[0].d for m in M]; st = o[1] - o[0]
-            if st > 0 and all(b - a == st for a, b in zip(o, o[1:])): return N('static', 0, M, (o[0], None, 'array', st))
+            if st > 0 and all(b - a == st for a, b in zip(o, o[1:])): return N('static', 0, M, (o[0], vec and vec[0], 'array', st))
             return None
         k = len(B) - 1; de = None
         if M[k] is not None and at(M[k].a[1], 'sl') is not None and len(M[k].a) == 5 and M[k].a[2].op == M[k].a[3].op == 'c': de = M[k]; k -= 1
@@ -752,7 +755,14 @@ class Flow:
             while r < len(s.it) and s.it[r].k != 'H': r += 1
             if r == len(s.it) or s.it[r].e != end: raise Bail('static with another shape')
             B = s.it[q+1:r]; dt = None
-            if B and B[-1].k == 'S' and B[-1].n.op == 'atexit': dt = B.pop().n.d
+            s.vecdtor = None
+            if any(y.k == 'C' for y in B) and not getattr(s, 'early_', False): s.early_ = True; s.ternaries(); s.index(); q = 0; continue   # `static int x = a ? b : c;`
+            if B and B[-1].k == 'S' and B[-1].n.op == 'atexit':
+                w = B.pop().n; dt = w.d; z0, z1 = s.rd.P.code(w.a[0].d); de = nc = None
+                for z in MD.disasm(s.rd.P.img.read(z0, z1 - z0), z0):   # an array's: the destructor and how many
+                    if z.mnemonic == 'lea' and z.op_str.startswith('r9, [rip'): de = s.rd.P.img.thunk(z.address + z.size + z.operands[1].mem.disp)
+                    elif z.mnemonic == 'mov' and z.op_str.startswith('r8d, '): nc = z.operands[1].imm
+                if de is not None and nc: s.vecdtor = de, nc
             s.count(); z = 0
             while len(B) > 1 and z < len(B) - 1:
                 y = B[z]; v = slot_of(y.n.a[0]) if y.k == 'S' and y.n.op == '=' else None
@@ -1000,9 +1010,17 @@ class Flow:
         endA = s.it[hi].a if hi < len(s.it) else s.rd.END
         while k < hi:
             x = s.it[k]
-            if x.a in s.gotos: out.append(('label', x.a))
+            if x.a in s.gotos or x.a in s.noloop: out.append(('label', x.a))
             # loops
-            back = [q for q in range(k, hi) if s.it[q].t == x.a and s.it[q].k in 'JC' and q < lim.get(x.a, 1 << 30)]
+            back = [q for q in range(k, hi) if s.it[q].t == x.a and s.it[q].k in 'JC' and q < lim.get(x.a, 1 << 30)] if x.a not in s.noloop else []
+            if back and s.it[back[-1]].k == 'J' and x.a not in s.goodloop:   # a jump back that makes no loop: `again: ...; if (c) { ...; goto again; }`
+                was = set(s.gotos); s.goodloop.add(x.a)
+                try: r = s.parse(k, back[-1] + 1, brk, cont, lim)
+                except Bail as e:
+                    s.gotos = was; s.goodloop.discard(x.a)
+                    if 'conditional jump out of its block' not in str(e): raise
+                    s.noloop.add(x.a); continue
+                s.gotos = was
             if back:
                 q = back[-1]; y = s.it[q]; end = s.after(q)
                 if y.k == 'J':
@@ -1016,6 +1034,7 @@ class Flow:
                         g = g2
                     if g: body = s.parse(g[0]+1, q, end, x.a, {**lim, x.a: q}); out.append(('while', neg(g[1]), body))
                     else: body = s.parse(k, q, end, x.a, {**lim, x.a: q}); out.append(('while', None, body))
+                    if y.a in s.gotos and y.a != x.a: body.append(('label', y.a))   # `goto next;` with the label at the end of the body
                     k = q + 1; continue
                 g = q
                 fixed = lambda z: z.n is not None and all(w.op == 'c' for w in z.n.a)   # `do { do { ... } while (0); } while (0)`
@@ -1158,10 +1177,12 @@ class Flow:
                     if few or q in (0, bound): M[q + base] = default
                 d += 1; ok = True; n += 1; uns = y.d[3]; break
             if y.k == 'R' and y.n is None and n and y.t == s.rd.END:
-                default = y.t if default is None else default; tg.add(y.t); d += 1; ok = True; break
+                default = y.t if default is None else default; tg.add(y.t); d += 1; ok = True
+                while d < hi and s.it[d].k == 'R' and s.it[d].n is None and s.it[d].t == y.t and s.it[d].a not in s.targeted(): first += 1; d += 1
+                break
             if y.k == 'J' and n: 
                 default = y.t if default is None else default; tg.add(y.t); d += 1; ok = True
-                if d < hi and s.it[d].k == 'J' and s.it[d].t == y.t and s.it[d].a not in s.targeted(): first = True; d += 1   # `case 0: break;` in front: not compared with, but its jump is there
+                while d < hi and s.it[d].k == 'J' and s.it[d].t == y.t and s.it[d].a not in s.targeted(): first += 1; d += 1   # `case 0: break;` in front: not compared with, but its jump is there
                 if d < hi and s.it[d].k == 'C' and isv(s.it[d].n.a[0]) and s.it[d].a not in M.values(): continue
                 break
             return None
@@ -1185,16 +1206,22 @@ class Flow:
         if first: L = default   # its break goes where no case leads
         if L in (s.rd.END, endA) and default == top != L and any(z.k == 'J' and z.t == top and z.a >= T[0] for z in s.it[d:s.pos(top)]): L = top   # most cases return; those that break go to what follows, which is also where no case goes
         if L in (s.rd.END, endA) and len(set(cand) - {L}) == 1 and top < min(set(cand) - {L}) < L and s.rd.END == L: L = min(set(cand) - {L})   # a jump into the last case's body: there the switch has ended
-        if L > endA: raise Bail('switch end')
+        if L > endA:   # the jumps that leave a block around it are no `break`
+            cand = [t for t in cand if t <= endA]
+            if endA in cand: L = endA
+            elif default == top: L = default
+            elif cand: L = max(set(cand), key=cand.count)
+            else: L = endA
         e = hi if L == endA else s.pos(L); cases = []; T = [t for t in T if t != L]
         for q, t in enumerate(T):
             a = s.pos(t); b = s.pos(T[q+1]) if q + 1 < len(T) else e
             labs = sorted(c for c in M if M[c] == t); cases.append((labs, t == default, s.parse(a, b, L, cont, lim)))
         extra = sorted(c for c in M if M[c] == L)
-        if first: cases.insert(0, ([next(z for z in range(1 << 16) if z not in M)], False, [('break',)]))
+        for z in [z for z in range(1 << 16) if z not in M][:int(first)][::-1]: cases.insert(0, ([z], False, [('break',)]))
         return ('switch', x.n.a[1], cases, v, extra, x.n.a[0].sz, uns), e
     nofold = frozenset()
     def run(s):
+        s.noloop = set(); s.goodloop = set()
         s.nofold = set(); s.inside = set()
         if len(s.it) > 2 and s.it[-1].k == 'R' and s.it[-1].t is None and s.it[-1].n is not None and s.it[-1].n.op == 'c' and s.it[-1].n.d == 0 and s.it[-2].k == 'S' and s.it[-2].n.op == 'do' and s.it[-2].n.a[0].op == 'call' and s.it[-2].n.a[0].a[0].op == 'fn' and s.it[-2].n.a[0].a[0].d in s.rd.P.wassert and any(x.k == 'R' and x.t is not None for x in s.it):
             s.it[-2].n.d = 'zero'; s.it[-2].e = s.it[-1].e; del s.it[-1]   # assert() of a C file: `x || (_wassert(...), 0)`

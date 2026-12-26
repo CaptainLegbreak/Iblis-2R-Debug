@@ -221,6 +221,7 @@ class Program:
                 if m == 'mov' and o[0].type == X.X86_OP_MEM and i.reg_name(o[0].mem.base) == 'rsp' and o[1].type == X.X86_OP_REG and not fr and o[0].mem.disp in (8, 16, 24, 32):
                     k = o[0].mem.disp // 8 - 1; r = REG.get(i.reg_name(o[1].reg))
                     if r and r[0] == ARG[k]: ps[k] = (r[1], False); order.append(k); continue
+                    if r and r[0] in ('rbx', 'rbp', 'rsi', 'rdi', 'r12', 'r13', 'r14', 'r15'): s.sig[rva] = (None, False); return s.sig[rva]   # optimized code (Granny's): what it stores there says nothing about its parameters
                 if m in ('movss', 'movsd') and o[0].type == X.X86_OP_MEM and i.reg_name(o[0].mem.base) == 'rsp' and not fr and o[0].mem.disp in (8, 16, 24, 32):
                     ps[o[0].mem.disp // 8 - 1] = (4 if m == 'movss' else 8, True); continue
                 if m == 'sub' and i.op_str.startswith('rsp, 0x') or m == 'sub' and i.op_str.startswith('rsp, '): fr = o[1].imm if o[1].type == X.X86_OP_IMM else fr or big; body = True; continue
@@ -351,7 +352,7 @@ class Reader:
     def emit(s, k, end, n=None, t=None, d=None): s.fall(0); s.items.append(Item(k, s.at, end, n, t, d)); s.at = end
     def flush(s, before):
         """a call whose result nobody took is a statement"""
-        if s.pend is not None and not s.pend.u: p = s.pend; s.pend = None; s.emit('S', before, N('do', 0, [p]))
+        if s.pend is not None and not s.pend.u: p = s.pend; s.pend = None; s.emit('S', max(s.at or 0, s.pendend), N('do', 0, [p]))
         s.pend = None
     def walk(s, n):
         yield n
@@ -451,7 +452,7 @@ class Reader:
         r = s.R.get('rax'); f = s.F.get('xmm0')
         if s.pend is not None and not s.pend.u and (r is s.pend or r is None) and not (f is not None and not f.u and f is not s.pend and f.q > s.pend.q): n = s.pend; s.pend = None; s.items.append(Item('R', s.at, end, n, t, 'call')); s.at = end; return
         if s.pend is not None and not s.pend.u:
-            k = len(s.items); p = s.pend; s.pend = None; s.items.append(Item('S', s.at, s.at, N('do', 0, [p])))
+            k = len(s.items); p = s.pend; s.pend = None; e_ = max(s.at or 0, s.pendend); s.items.append(Item('S', s.at, e_, N('do', 0, [p]))); s.at = e_
             for z in ('rax', 'xmm0'):
                 if s.fresh.get(z) == k: s.fresh[z] = k + 1
             if r is p and f is not None and f is not p and f.q > p.q: r = None
@@ -744,5 +745,5 @@ class Reader:
                 q = 4
                 while 8*q in s.out: a.append(s.out[8*q]); q += 1
         if s.pend is not None and not s.pend.u: s.flush(s.at if s.at else i.address)
-        n = N('call', 8, [f] + a, vararg); s.pend = n; s.R = {'rax': n}; s.F = {'xmm0': n}; s.out = {}; s.argcall = {}; s.fresh['rax'] = s.fresh['xmm0'] = len(s.items); s.cmp = None; return k + 1
+        n = N('call', 8, [f] + a, vararg); s.pendend = end; s.pend = n; s.R = {'rax': n}; s.F = {'xmm0': n}; s.out = {}; s.argcall = {}; s.fresh['rax'] = s.fresh['xmm0'] = len(s.items); s.cmp = None; return k + 1
     argcall = {}
