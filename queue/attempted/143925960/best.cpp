@@ -50,7 +50,8 @@ void* sub_0000000143925960(Object_143925960* pArg1, int nArg2, int nArg3, Color_
     {
         for (unsigned int i = 0; i < (unsigned int)(pArg1->n00 * pArg1->n04); ++i)
         {
-            pArg1->p08[i] = (const Color_143926010&)Color_143926010(0, 0, 0, 255);
+            Color_143926010 tColor(0, 0, 0, 255);
+            pArg1->p08[i] = tColor;
         }
     }
     return pArg1;
