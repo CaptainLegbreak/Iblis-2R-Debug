@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-k7m3",
+  "contributor": "2d-k7m3",
+  "claimed": "2026-12-26 06:52:16Z",
+  "released": "2026-12-26 08:53:21Z",
+  "reason": "best 163/163; first diff +0x15: original 41 10 (mov [rcx+0x10],rax, RHS p loaded first) vs ours 48 10 (mov [rax+0x10],rcx, base p first); same swap in p10/p18/a90 stores and inner loop; tried pointer/struct/member/ref/void*/C/C++17/volatile and struct-copy, all lvalue-first",
+  "compiles": 52,
+  "distance": 32,
+  "last_problem": "sub_0000000143719790: 32 byte(s) differ, first at +0x15: ours 48 10 48 8b 44 24 20 48 / original 41 10 48 8b 44 24 20 48",
+  "best": true
+ }
+]
