@@ -552,7 +552,7 @@ All of these were "one or two instructions off" for days, and each has one sourc
 - **`mov eax, 18h; add rax, 8`** and an index is `offsetof(Record, tPart.aItems[i])` with nested structs, not a folded number (0x1437A2F10).
 - **`mov rax, [p]; mov rax, [rax]; movsxd rcx, i; lea rax, [rax + rcx*8]`**: `p->pList->aItems[i]`, an array that is a member of what the pointer points to. Through a plain pointer the index comes first (0x142B87080).
 - **Two copies of 16 bytes in a row, the second object on a multiple of 16**, whose addresses are then passed: classes passed by value, not locals (0x142F19E00).
-- **`std::initializer_list` built and then copied once more** before the call: `std::initializer_list<T>(std::initializer_list<T>{ ... })` in C++14 (0x14033B430).
+- **`std::initializer_list` built and then copied once more** before the call: C++17 with the allocator call written inside the argument list, `f(&map, std::initializer_list<E>{ ... }, Alloc(&t))` (0x14033B430).
 - Temporaries of a `?:` destroyed only after a later call belong to that call's expression: write the whole chain as one (`Insert(&map, Pair(Entry("captcha", c ? A() : B())))` with classes that have constructors and destructors, 0x144A87D40).
 
 ## Small functions the translator couldn't read (2d-cx7a, 2026-12-26)
@@ -595,3 +595,34 @@ object's address and the arguments in slots first: C++17 with parentheses (0x144
 - `mov [slot], 1 / 0` a byte at a time for a returned `&&`: `return (a && b) ? true : false;` (0x14349A490).
 - A program's own library is quicker found than guessed: look up its error texts. ipv6-parse (0x145368D50), blast.c (0x1437EFEE0), vpx_thread.c (0x1442C0890), rpmalloc in Tracy (0x1439D5F80), OpenEXR (0x143859A30).
 - `static_cast<const I&>(*this)` that calls a conversion to a class cannot be marked yet: the judge names only conversions to built-in types (0x1437244E0 is equal but for that).
+
+## The last frames (2d-8osc, 2026-12-26, evening): functions that were equal but for their slots
+
+**Reading a frame that is almost right**
+- **A hole of 4 bytes between ints** is alignment, not a hidden variable: two of the ints behind it are one object of 8 bytes (`Point tPos = { 0, 0 };`), which stands on a multiple of 8
+  (0x1404C1060, 205 slots off because of it). A hole of 8 bytes before a slot on a multiple of 16 is a class passed by value: pass the object itself, no copy of your own (0x142F18CE0).
+- **A result that stands among the values with three uses, but has two in the code**: the third is an empty `if`, which leaves no code and still counts.
+  `if (bResult) { ... } else if (!bResult) { }` (a log line this build drops) (0x144B0A520). `(void)n`, `n == 0;` and `__noop(n)` don't count.
+- **Several neighbours that are cleared one after the other** (`rep stosb` with 8, 8, 8, 4 and constructors called in between) and whose first address is passed on are one object: write one struct (0x1410A82F0).
+- **Eight zeroed bytes on a multiple of 4 only**, `mov qword ptr [rsp+24h], 0`, then `lea r8`: a temporary made from `nullptr`: the parameter is `decltype(nullptr)&&` (`std::exchange(x, nullptr)`) (0x1448B3FA0).
+- **The translator's merged structs**: `Object_..._Local`, `tLocal.n28` used as an object of its own, `*(long long*)((char*)&aList + 8)`. Take them apart into the variables they are; it settled six functions here
+  (0x14158E180, 0x1410A82F0, 0x142F18CE0, 0x14386C880, 0x142EBCB50, 0x143132CE0). The other way round, members of one object it cut up: 0x144A89F30.
+- Copies after `__m128 v = { a, a, a, a };`: one `__m128` for each constant, not a struct of floats (0x14386C880). A matrix is `{ __m128 r0, r1, r2, r3; }` when a row is read with `movaps` at its own address,
+  and `r[4]` when the index is multiplied out (0x142EBCB50).
+
+**Shapes in the code**
+- `call; jmp past; <clear a struct, copy it>`: `__try { f(&t); } __except (GetExceptionCode() == ...) { t = T(); }`; the brief says `__GSHandlerCheck_SEH` (0x1437E9760).
+- **An assert's lambda that is 10 bytes short**, where the original puts a captured address in a slot before a call: `// iblis: std:c++17` is missing (0x141622970).
+- The addresses of two members taken in the order they are written, for a constructor: braces, `T{ &a, p, &b }` (0x1453314B0).
+- `default: x = f(); goto again;` with a label before the `switch`, and `break` in the other cases, where a `for (;;)` gives one jump too many (0x144B28F60, rapidxml's own text).
+- **A conversion operator to a class** can't be named by a marker. Write it as a member function and hold its result: `Held{ Convert() }`, where `Held` has the class as its only member and the destructor (0x1437244E0).
+  The same braces give `lea` of a returned class for a `const T&` (0x143FFE960, 0x142E02250).
+- `{ x }` for a class with one member and `alignas(N)`, passed by value: one copy in a slot of its own and no spare one (0x14156B800, 0x145A52ED0).
+- `movaps [p], xmm0` straight after a call, with no slot between: a member initializer in a real constructor, C++17 (0x142F5A520).
+- An address taken through a cast, `*(unsigned short*)((char*)&n + 0)`, makes results in xmm registers go through a slot; a plain cast doesn't (0x141949A10, 0x14194A390).
+- `_InterlockedCompareExchangePointer((void* volatile*)&p->p00, f(), nullptr)`: the member's address, not the object's pointer (0x14371F3D0).
+- Library text that matched as it stands: `std::deque::emplace_back` (0x145A554E0), `std::vector::_Emplace_reallocate` with eh:sc (0x145A494D0), ImGui and ImGuizmo with their unions (0x1439C9E70, 0x142990020),
+  curl as `// iblis: lang:c` (0x1436CC530).
+
+**What stays open, and why**: `new T[n]` in a C++14 unit makes the array constructor helper (`??_H`) in its C++14 form, 92 bytes; the program keeps the C++17 one, 102 bytes (0x14033B950). 0x143937E80 and
+0x143925960 are equal but for that.
