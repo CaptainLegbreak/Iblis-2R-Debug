@@ -41,7 +41,9 @@ def both(va, src):
             a, b = l.split('|', 1); a, b = a.strip('* \n'), b.strip()
             if a and a != 'ORIGINAL': A.append(a)
             if b and b != 'OURS': B.append(b)
-    return A, B
+    # a switch's tables stand behind the last instruction and read as nonsense
+    cut = lambda L: L[:next((i + 1 for i, x in enumerate(L) if x == 'ret' and i and re.match(r'(add rsp|pop)', L[i-1])), len(L))]
+    return cut(A), cut(B)
 
 
 def main():

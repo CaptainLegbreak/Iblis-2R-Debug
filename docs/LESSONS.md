@@ -651,3 +651,12 @@ its room, its uses and the last one. It turned eight functions that were "equal 
 Code, same day: OpenEXR, ImGuizmo, stb_image, Adobe's cube LUT sample and SHA-NI come out equal from the published source. `cond ? T{..} : T{..}` for a struct, a loop variable by value, a `#pragma intrinsic(_rotr)` for `_rotr`.
 `extern thread_local` needs `extern "C" __declspec(thread) bool __tls_guard;   // 0x000000014BD2E856`. A constructor taking a number beside one taking a class: give the number a struct of one member, the markers are told apart by the class.
 A struct member of class type whose default constructor only sets a member (`const char* sz = nullptr;`, private): `= { .., {} }` clears it, then calls the constructor the compiler makes.
+
+**A switch's table where several cases share one entry** (0x143F84AC0, 0x1408E0F20): in a function that has a local with a destructor of its own (or `__try`) the compiler gives `case 39: case 41: case 43:` one entry;
+without one, each case has its own. So when only the table differs, a string or a list that you free with a call at the end is a class with a destructor.
+`places.py` leaves the tables out: "0 variables stand elsewhere" and a wrong size means the table.
+
+- An object that stands behind all others of its group although it is used once is a member of the one before it (0x142D0DDD0: the callback at the end of a load description).
+- `lea rcx, [rcx+N]` or `add rcx, N` for the first call where ours goes through rax: another argument was worked out before it and waits in a slot; an address with offset 0 (`&p->n00`) does that, plain `p` doesn't (0x142B783D0).
+- `mov eax,1; imul rax,rax,3; lea rcx,[g]; add rcx,rax` is `&g[3]` with `g` declared as an array of its real element type; `(char*)g + 3` is shorter.
+- Arguments worked out from the left: braces. `Lambda{ a, &b, c }`, `UiMessage tMessage{ Str(..), Str(..) }` (0x1452559F0, 0x140579000).
