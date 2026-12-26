@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142B87D00",
+ "target": "sub_0000000142B87D00",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142B87D00",
+  "0x0000000142CB6CD0"
+ ],
+ "imports": {},
+ "source_sha256": "01186ac2760eda1e90efcb03d1fe7b5c65f72991af971237a8a105f9a5a293a4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 21:25:35",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-26 04:26:21",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the cast (volatile unsigned long long)(...) stands on a worked-out address and only moves bytes; the owner allows volatile where the original loads a variable into a register on its own. Try C++17, or the address in a variable, and say in NOTES.md what was tried",
+   "reason": "verifier (claude) sent it back: the cast (volatile unsigned long long)(...) stands on a worked-out address and only moves bytes; the owner allows volatile where the original loads a variable into a register on its own. Try C++17, or the address in a variable, and say in NOTES.md what was tried"
+  }
+ ]
+}
