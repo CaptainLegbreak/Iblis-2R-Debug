@@ -783,8 +783,10 @@ class Writer:
         if s.objs_.setdefault(c, (de, z)) != (de, z):
             if s.objs_[c][0] != de: raise Bail('two destructors')
             z = min(z, s.objs_[c][1]); s.objs_[c] = (de, z)
+        dc = ps; h = next((q for q, w in enumerate(x.a[:-1]) if w.op == 'ao' and w.a[0].op == 'g' and re.search(r'"[^"]*%[-+0-9.l]*[sdiufgxXpc]', s.ex(w, 'void*', 1))), None)
+        if h is not None: dc = ps[:h+1] + ['...']   # a format and its values
         differs = lambda g, t: ['    // iblis: differs ' + t] if s.info['known'](g) else []
-        s.boxes[c] = ['struct %s' % c, '{', '    %s(%s);   // 0x%016X' % (c, ', '.join(ps), f + s.B)] + differs(f, 'a constructor') + ['    ~%s();   // 0x%016X' % (c, de + s.B)] + differs(de, 'a destructor') + (s.pad(z) if s.rd.cookie is None or z % 8 or z <= 8 else ['    void* _unk0x00;', '    char _unk0x08[%d];' % (z - 8)]) + ['};']
+        s.boxes[c] = ['struct %s' % c, '{', '    %s(%s);   // 0x%016X' % (c, ', '.join(dc), f + s.B)] + differs(f, 'a constructor') + ['    ~%s();   // 0x%016X' % (c, de + s.B)] + differs(de, 'a destructor') + (s.pad(z) if s.rd.cookie is None or z % 8 or z <= 8 else ['    void* _unk0x00;', '    char _unk0x08[%d];' % (z - 8)]) + ['};']
         return c, ps
     def tempof(s, x):
         c = 'Made_%X' % (x.d + s.B); w = x.a[0]; t = ('float' if w.sz == 4 else 'double') if w.op == 'fc' else {1: 'char', 2: 'unsigned short', 4: 'int', 8: 'unsigned long long'}[w.sz]

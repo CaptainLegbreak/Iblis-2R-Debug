@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143137C00",
+ "target": "TerrainHeightPass::Render",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143137C00"
+ ],
+ "imports": {},
+ "source_sha256": "d2095bebfaf3acf5e3d37d5c6c92e6356c769761693ca5eefc30781866b9707f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-25 22:27:38",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": []
+}

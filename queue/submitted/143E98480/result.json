@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143E98480",
+ "target": "D2CMPSpriteLoadConvertedEntry",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143E98480"
+ ],
+ "imports": {},
+ "source_sha256": "30eff3efc2469644b06af85ef1532784290ed821b8fd23524434f7a39a3da820",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 06:30:01",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

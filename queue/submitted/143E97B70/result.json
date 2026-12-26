@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143E97B70",
+ "target": "D2CMPSpriteInitFrames",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143E97B70",
+  "0x0000000143E9D360",
+  "0x0000000143E9D3D0",
+  "0x0000000143E9D570",
+  "0x0000000143E9D780",
+  "0x0000000143E9D7B0",
+  "0x0000000143E9D820",
+  "0x0000000143EA0830",
+  "0x0000000143EA0950",
+  "0x0000000143EA0E00",
+  "0x0000000143EA11C0",
+  "0x0000000143EA1290",
+  "0x0000000143EA13F0"
+ ],
+ "imports": {},
+ "source_sha256": "1b2a9cd376f5ad5ed39ce8575088da0b0505fe07311d6a52e037b6211895b9df",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 06:30:01",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": []
+}

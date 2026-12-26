@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000142D08D20",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-26 06:36:34Z",
+ "batch": "2d-cx7a-20261225223634",
+ "size": 4529,
+ "name": "BiomeSystem::OnUpdateBiome",
+ "file": "Source/D2Render/biome.cpp",
+ "via": "va"
+}
