@@ -1,5 +1,6 @@
-// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "intrin.h"
+
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_14317B3D0;
 struct Object_14317B3D0_1;
@@ -30,7 +31,7 @@ struct Object_14317B3D0_3
     char _unk0x01[0xF];
     unsigned char n10;                  // 0x10
     char _unk0x11[0x3];
-    volatile int n14;                   // 0x14
+    unsigned int n14 : 32;                            // 0x14
 };
 
 extern unsigned char g_000000014B078D1D;   // 0x000000014B078D1D

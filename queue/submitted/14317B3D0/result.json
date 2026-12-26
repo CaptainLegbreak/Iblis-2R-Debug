@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014317B3D0",
+ "target": "sub_000000014317B3D0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014317B3D0"
+ ],
+ "imports": {},
+ "source_sha256": "b6ed7c14bfe13e4aabc5294605c52447400f945e22ead9360954d6c5f08c2342",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 04:22:05",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2d-c104",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-26 09:08:00",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "equal only with `volatile int` on the member at +0x14, and the original doesn't show the approved sign (a separate load into a register before use): it only loads the value after the other operand's pointer. Everything else is equal; an ordinary way to write `pArg1->n12C != pArg1->p00->n14` with tha",
+   "reason": "verifier (claude) sent it back: equal only with `volatile int` on the member at +0x14, and the original doesn't show the approved sign (a separate load into a register before use): it only loads the value after the other operand's pointer. Everything else is equal; an ordinary way to write `pArg1->n12C != pArg1->p00->n14` with that order is what is missing."
+  }
+ ]
+}
