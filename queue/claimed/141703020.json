@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000141703020",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-26 09:13:25Z",
+ "batch": "2d-cx7a-20261226011325",
+ "size": 1924,
+ "name": "EntityContainerDefinition::DeserializeEntities",
+ "file": "Source/D2Entity/entity_container.cpp",
+ "via": "va"
+}
