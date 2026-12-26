@@ -73,16 +73,13 @@ struct Object_140736D20_2
     int n04;                            // 0x04
     int n08;                            // 0x08
     int n0C;                            // 0x0C
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
 };
 struct Object_140736D20_3
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
+    int n00 = 0;                        // 0x00
+    int n04 = 0;                        // 0x04
+    int n08 = 0;                        // 0x08
+    int n0C = 0;                        // 0x0C
 };
 struct Object_140736D20_4
 {
@@ -98,7 +95,7 @@ struct Object_140736D20_5
 };
 struct Object_140736D20_6
 {
-    int _unk0x00[3];
+    int _unk0x00[4];
 };
 struct Object_140736D20_7
 {
@@ -141,7 +138,7 @@ struct Object_140736D20_14
 struct Object_140736D20_15
 {
     Object_140736D20_15() = default; Object_140736D20_15(int);
-    int _unk0x00, _unk0x04, _unk0x08;
+    int _unk0x00, _unk0x04, _unk0x08, _unk0x0C;
 };
 struct Object_140736D20_16
 {
@@ -151,6 +148,31 @@ struct Object_140736D20_17
 {
     char _unk0x00[0x20];
     unsigned char n20;                  // 0x20
+};
+struct RectF
+{
+    RectF();
+    RectF(float, float, float, float);   // 0x000000014073ABC0
+    // iblis: differs a constructor
+    float x = 0.0f;
+    float y = 0.0f;
+    float w = 0.0f;
+    float h = 0.0f;
+};
+struct alignas(16) RectValue
+{
+    int aSides[4];                      // 0x00
+};
+struct Float2
+{
+    float x;                            // 0x00
+    float y;                            // 0x04
+};
+struct Candidate
+{
+    void* pEntry;                       // 0x00
+    float fDistanceAhead;               // 0x08
+    float fDistance;                    // 0x0C
 };
 struct Object_140736D20_19
 {
@@ -235,7 +257,6 @@ float sub_0000000140396180(Object_140396180*);   // 0x0000000140396180
 float sub_00000001403961C0(float);   // 0x00000001403961C0
 void* sub_000000014040E800(Object_14040E800_1*, Object_14040E800_2*);   // 0x000000014040E800
 float bcAbs(float);   // 0x000000014041B140
-void* sub_000000014041BE00(void*);   // 0x000000014041BE00
 float sub_0000000140508DE0(Object_140508DE0*, Object_140508DE0_1*);   // 0x0000000140508DE0
 void* sub_0000000140533650(Object_140533650*);   // 0x0000000140533650
 void* sub_0000000140534B10(Object_140534B10*);   // 0x0000000140534B10
@@ -248,7 +269,6 @@ void* sub_0000000140738940(void*, void*, void*);   // 0x0000000140738940
 // iblis: differs structs passed by value are written the way the compiler passes them
 void sub_0000000140739770(void*, void*);   // 0x0000000140739770
 void sub_000000014073A9B0(void*, void*, unsigned char);   // 0x000000014073A9B0
-void Object_140737910_6(void*, float, float, float, float);   // 0x000000014073ABC0
 void sub_000000014073AD20(void*, void*);   // 0x000000014073AD20
 void sub_000000014073AE20(void*);   // 0x000000014073AE20
 void sub_000000014073AEA0(void*);   // 0x000000014073AEA0
@@ -280,8 +300,8 @@ D2UIManagerStrc* sub_000000014158F8B0();   // 0x000000014158F8B0
 // 0x0000000140736D20
 void* sub_0000000140736D20(void* pArg1, void* pArg2, void* pArg3, void* pArg4, double fArg5)
 {
-    char aLocal1[24];
-    sub_000000014073AE20(aLocal1);
+    char aResult[20];                   // a rectangle and whether there is one
+    sub_000000014073AE20(aResult);
     void* pLocal2 = 0;
     void* pLocal3 = sub_000000014073B6D0((Object_14073B6D0*)sub_000000014158F810());
     Object_140736D20 tLocal4;
@@ -290,21 +310,22 @@ void* sub_0000000140736D20(void* pArg1, void* pArg2, void* pArg3, void* pArg4, d
     Object_140736D20_1 tLocal6;
     tLocal6.f00 = -*(float*)((char*)&fArg5 + 4);
     tLocal6.f04 = *(float*)&*(int*)&fArg5;
-    float fLocal7 = -3.402823466e+38f;
-    float fLocal8 = -3.402823466e+38f;
-    float fLocal9 = 3.402823466e+38f;
-    float fLocal10 = 3.402823466e+38f;
-    Object_140736D20_2 tLocal11;
-    __stosb((unsigned char*)(&tLocal11), 0, 16);
-    sub_000000014041BE00(&tLocal11);
+    Float2 tMin;
+    tMin.x = -3.402823466e+38f;
+    tMin.y = -3.402823466e+38f;
+    Float2 tMax;
+    tMax.x = 3.402823466e+38f;
+    tMax.y = 3.402823466e+38f;
+    Object_140736D20_3 tLocal11 = Object_140736D20_3();
     void* pLocal12 = sub_0000000140533650((Object_140533650*)sub_000000014158F8B0());
     if (pLocal12)
     {
-        Object_140736D20_5 tLocal13;
         Object_140736D20_6 tLocal14;
-        *(Object_140736D20_3*)(&tLocal11) = *(Object_140736D20_3*)((Interface_140736D20*)pLocal12)->vf16(&tLocal14, ((Object_140736D20_4*)sub_00000001406B7CA0((Object_1406B7CA0_1*)pLocal12, (Object_1406B7CA0*)(&tLocal13)))->p00);
+        long long nActor;
+        long long nCenter;
+        tLocal11 = *(Object_140736D20_3*)((Interface_140736D20*)pLocal12)->vf16(&tLocal14, ((Object_140736D20_4*)sub_00000001406B7CA0((Object_1406B7CA0_1*)pLocal12, (Object_1406B7CA0*)(&nActor)))->p00);
         Object_140736D20_7 tLocal15 = { (float)tLocal11.n00, (float)tLocal11.n04, (float)tLocal11.n08, (float)tLocal11.n0C };
-        *(void**)&tLocal4.f00 = ((Object_140736D20_8*)sub_000000014073B640((Object_14073B640_1*)(&tLocal15), (Object_14073B640*)(&tLocal13.n08)))->p00;
+        *(void**)&tLocal4.f00 = ((Object_140736D20_8*)sub_000000014073B640((Object_14073B640_1*)(&tLocal15), (Object_14073B640*)(&nCenter)))->p00;
         void* pLocal16 = *(void**)&tLocal4.f00;
         void* pLocal18;
         void* pLocal17 = ((Object_140736D20_9*)sub_000000014073BBE0(&tLocal15, &pLocal18))->p00;
@@ -313,39 +334,38 @@ void* sub_0000000140736D20(void* pArg1, void* pArg2, void* pArg3, void* pArg4, d
         void* pLocal22;
         void* pLocal21 = ((Object_140736D20_10*)sub_000000014073BB90(&tLocal15, &pLocal22))->p00;
         float fLocal23 = sub_00000001407388E0(pLocal21, (void*)(*(long long*)((char*)&tLocal6 + 0)), pLocal20);
-        Object_140736D20_11 tLocal24;
-        tLocal24.f04 = ((Object_140736D20_12*)sub_0000000140547790(&fLocal23, &fLocal19))->f00;
+        float fMinX = ((Object_140736D20_12*)sub_0000000140547790(&fLocal23, &fLocal19))->f00;
         void* pLocal25 = *(void**)&tLocal4.f00;
         void* pLocal27;
         void* pLocal26 = ((Object_140736D20_13*)sub_000000014073B5F0(&tLocal15, &pLocal27))->p00;
         float fLocal28 = sub_00000001407388E0(pLocal26, (void*)(*(long long*)((char*)&tLocal6 + 0)), pLocal25);
         void* pLocal29 = *(void**)&tLocal4.f00;
-        Object_140736D20_15 tLocal31;
+        long long tLocal31;
         void* pLocal30 = ((Object_140736D20_14*)sub_000000014073B5A0(&tLocal15, (Object_14073B5A0*)(&tLocal31)))->p00;
         float fLocal32 = sub_00000001407388E0(pLocal30, (void*)(*(long long*)((char*)&tLocal6 + 0)), pLocal29);
-        tLocal24.f00 = ((Object_140736D20_12*)sub_0000000140547790(&fLocal32, &fLocal28))->f00;
-        fLocal5 = sub_00000001403961C0(((Object_140736D20_12*)sub_0000000140547790(&tLocal24.f04, (float*)(&tLocal24)))->f00);
+        float fMinY = ((Object_140736D20_12*)sub_0000000140547790(&fLocal32, &fLocal28))->f00;
+        fLocal5 = sub_00000001403961C0(((Object_140736D20_12*)sub_0000000140547790(&fMinX, &fMinY))->f00);
     }
     if (0.0f > *(float*)&*(int*)&fArg5)
     {
-        fLocal9 = *(float*)&*(int*)((char*)&tLocal4 + 0) - sub_000000014073B9C0((Object_14073B9C0*)pLocal3);
+        tMax.x = *(float*)&*(int*)((char*)&tLocal4 + 0) - sub_000000014073B9C0((Object_14073B9C0*)pLocal3);
     }
     else
     {
         if (*(float*)&*(int*)&fArg5 > 0.0f)
         {
-            fLocal7 = *(float*)&*(int*)((char*)&tLocal4 + 0) + sub_000000014073B9C0((Object_14073B9C0*)pLocal3);
+            tMin.x = *(float*)&*(int*)((char*)&tLocal4 + 0) + sub_000000014073B9C0((Object_14073B9C0*)pLocal3);
         }
     }
     if (0.0f > *(float*)((char*)&fArg5 + 4))
     {
-        fLocal10 = *(float*)&*(int*)((char*)&tLocal4 + 4) - sub_000000014073B9C0((Object_14073B9C0*)pLocal3);
+        tMax.y = *(float*)&*(int*)((char*)&tLocal4 + 4) - sub_000000014073B9C0((Object_14073B9C0*)pLocal3);
     }
     else
     {
         if (*(float*)((char*)&fArg5 + 4) > 0.0f)
         {
-            fLocal8 = *(float*)&*(int*)((char*)&tLocal4 + 4) + sub_000000014073B9C0((Object_14073B9C0*)pLocal3);
+            tMin.y = *(float*)&*(int*)((char*)&tLocal4 + 4) + sub_000000014073B9C0((Object_14073B9C0*)pLocal3);
         }
     }
     float fLocal33 = sub_000000014073BA40((Object_14073BA40*)pLocal3);
@@ -360,31 +380,30 @@ void* sub_0000000140736D20(void* pArg1, void* pArg2, void* pArg3, void* pArg4, d
     for (; pLocal39 != pLocal40; pLocal39 = (Object_140736D20_17*)(&pLocal39->n20))
     {
         Object_140736D20_20* pLocal41 = (Object_140736D20_20*)pLocal39;
-        Object_140736D20_3 tLocal42;
-        tLocal42 = *(Object_140736D20_3*)pLocal41;
-        Object_140736D20_19 tLocal43;
-        Object_140737910_6(&tLocal43.n10, (float)tLocal42.n00, (float)tLocal42.n04, (float)tLocal42.n08, (float)tLocal42.n0C);
+        Object_140736D20_3 tLocal42 = *(Object_140736D20_3*)pLocal41;
+        RectF tBounds = { (float)tLocal42.n00, (float)tLocal42.n04, (float)tLocal42.n08, (float)tLocal42.n0C };
         if (!pLocal12 || pLocal41->p10 != pLocal12 || sub_000000014073AFC0(&tLocal42, &tLocal11))
         {
             Object_140736D20_21 tLocal44;
-            sub_000000014073B640((Object_14073B640_1*)(&tLocal43.n10), (Object_14073B640*)(&tLocal44));
-            if (tLocal44.f00 >= fLocal7 && fLocal9 >= tLocal44.f00 && tLocal44.f04 >= fLocal8 && fLocal10 >= tLocal44.f04)
+            sub_000000014073B640((Object_14073B640_1*)(&tBounds), (Object_14073B640*)(&tLocal44));
+            if (tLocal44.f00 >= tMin.x && tMax.x >= tLocal44.f00 && tLocal44.f04 >= tMin.y && tMax.y >= tLocal44.f04)
             {
-                Object_140736D20_3 tLocal45;
-                tLocal45 = *(Object_140736D20_3*)(&tLocal43.n10);
-                tLocal11.p10 = sub_0000000140738940(*(void**)&tLocal4.f00, *(void**)&fArg5, &tLocal45);
-                tLocal11.p18 = sub_000000014073BC30(tLocal11.p10, (void*)(*(long long*)((char*)&tLocal6 + 0)), *(void**)&tLocal4.f00);
-                void* pLocal46 = sub_0000000140388C40((Object_140388C40_1*)(&tLocal11.p18), (Object_140388C40_2*)(&tLocal4));
+                RectValue tTarget;
+                tTarget = *(RectValue*)&tBounds;
+                void* tPoint = sub_0000000140738940(*(void**)&tLocal4.f00, *(void**)&fArg5, &tTarget);
+                void* tOffset = sub_000000014073BC30(tPoint, (void*)(*(long long*)((char*)&tLocal6 + 0)), *(void**)&tLocal4.f00);
+                void* pLocal46 = sub_0000000140388C40((Object_140388C40_1*)(&tOffset), (Object_140388C40_2*)(&tLocal4));
                 float fLocal47 = sub_0000000140396180((Object_140396180*)(&pLocal46));
                 if (fLocal36 >= fLocal47)
                 {
-                    tLocal43.p00 = pLocal41;
-                    void* pLocal48 = sub_000000014040E800((Object_14040E800_1*)(&tLocal11.p10), (Object_14040E800_2*)(&tLocal4));
-                    void* pLocal49 = sub_0000000140388C40((Object_140388C40_1*)(&pLocal48), (Object_140388C40_2*)(&tLocal11.p18));
+                    Candidate tCandidate;
+                    tCandidate.pEntry = pLocal41;
+                    void* pLocal48 = sub_000000014040E800((Object_14040E800_1*)(&tPoint), (Object_14040E800_2*)(&tLocal4));
+                    void* pLocal49 = sub_0000000140388C40((Object_140388C40_1*)(&pLocal48), (Object_140388C40_2*)(&tOffset));
                     void* pLocal50 = sub_0000000140388C40((Object_140388C40_1*)(&pLocal49), (Object_140388C40_2*)(&tLocal4));
-                    tLocal43.f08 = sub_0000000140396180((Object_140396180*)(&pLocal50));
-                    tLocal43.f0C = fLocal47;
-                    sub_000000014073C380(&tLocal37, &tLocal43);
+                    tCandidate.fDistanceAhead = sub_0000000140396180((Object_140396180*)(&pLocal50));
+                    tCandidate.fDistance = fLocal47;
+                    sub_000000014073C380(&tLocal37, &tCandidate);
                 }
             }
         }
@@ -409,9 +428,9 @@ void* sub_0000000140736D20(void* pArg1, void* pArg2, void* pArg3, void* pArg4, d
         fLocal5 = ((Object_140736D20_25*)sub_00000001405EDAB0(&fLocal5, &fLocal35))->f00;
         float fLocal58 = sub_000000014073B9F0((Object_14073B9F0*)pLocal3) * sub_000000014073B9F0((Object_14073B9F0*)pLocal3);
         float fLocal59 = 3.402823466e+38f;
-        tLocal11.p20 = &tLocal37;
-        Object_140736D20_26* pLocal60 = (Object_140736D20_26*)sub_000000014073C200(tLocal11.p20);
-        void* pLocal61 = sub_000000014073C340(tLocal11.p20);
+        void* pRange = &tLocal37;
+        Object_140736D20_26* pLocal60 = (Object_140736D20_26*)sub_000000014073C200(pRange);
+        void* pLocal61 = sub_000000014073C340(pRange);
         for (; pLocal60 != pLocal61; pLocal60 = (Object_140736D20_26*)(&pLocal60->n10))
         {
             Object_140736D20_27* pLocal62 = (Object_140736D20_27*)pLocal60;
@@ -455,13 +474,12 @@ void* sub_0000000140736D20(void* pArg1, void* pArg2, void* pArg3, void* pArg4, d
     }
     if (pLocal2)
     {
-        Object_140736D20_3 tLocal78;
-        tLocal78 = *(Object_140736D20_3*)pLocal2;
-        Object_140736D20_30 tLocal79 = { (float)tLocal78.n00, (float)tLocal78.n04, (float)tLocal78.n08, (float)tLocal78.n0C };
-        sub_0000000140739770(aLocal1, &tLocal79);
+        Object_140736D20_3 tLocal78 = *(Object_140736D20_3*)pLocal2;
+        Object_140736D20_30 tFound = { (float)tLocal78.n00, (float)tLocal78.n04, (float)tLocal78.n08, (float)tLocal78.n0C };
+        sub_0000000140739770(aResult, &tFound);
     }
-    sub_000000014073AD20(pArg2, aLocal1);
+    sub_000000014073AD20(pArg2, aResult);
     sub_000000014073AF10(&tLocal37);
-    sub_000000014073AED0(aLocal1);
+    sub_000000014073AED0(aResult);
     return pArg2;
 }
