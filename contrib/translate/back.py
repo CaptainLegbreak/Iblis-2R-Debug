@@ -232,7 +232,7 @@ class Writer:
                 I = [x for x in S if o <= x.o < o + n_]; S = sorted([x for x in S if x not in I] + [frame.Slot(o, 0, sum(x.uses for x in I), True, n_, 1)])
             one = {it.n.a[0].a[0].d for it in rd.items if it.n is not None and it.n.op == '=' and it.n.a[0].sz == 16 and it.n.a[0].a[0].op == 'sl' and it.n.a[1].op == 'call'} | rd.alone; one = {'alone': one} if one else {}   # a call's __m128 goes straight into a variable, into a member by way of a temporary
             if rd.inner: one['inner'] = rd.inner
-            fr_ = {x.d for it in rd.items if it.n is not None for x in walk(it.n) if x.op in ('objp', 'byval', 'obj', 'temp', 'tmp') and isinstance(x.d, int)}
+            fr_ = {x.d for it in rd.items if it.n is not None for x in walk(it.n) if x.op in ('objp', 'byval', 'obj', 'temp', 'tmp') and isinstance(x.d, int)} | rd.free
             if fr_: one['free'] = fr_
             q = 0
             while q < len(S):   # members of the elements of one array, each reached with the same index
@@ -858,7 +858,8 @@ class Writer:
         return None
     def rcall(s, n, st):
         """a call that hands back a struct by value"""
-        c = n.a[0]; z, i, np = n.d; f = c.a[0].d; st.np = np; st.size = z; st.used = True; q = s.decl.get(f)
+        c = n.a[0]; z, i, np = n.d[:3]; f = c.a[0].d; st.np = np; st.size = z; st.used = True; q = s.decl.get(f)
+        if len(n.d) > 3: d_ = s.struct(('wide', n.d[3])); d_.size = n.d[3]; d_.used = True; d_.base = st; st = d_
         if q is None:
             b = N('call', 8, c.a[:i+1] + [N('ao', 8, [N('sl', 8, d=0)])] + c.a[i+1:], c.d); q = s.callee(b); m = q.get('mem') or q['name'].split('::')
             if len(q['par']) < i + 1 or q['var'] or q['name'][0] == '@' and i == 0: raise Bail('a struct handed back by something else')
@@ -1081,6 +1082,7 @@ class Writer:
         if o == 'post': return s.cast(s.ex(n.a[0], None, 15) + n.d * 2, 15, s.ty(n.a[0]), want, prec)
         if o == 'assign':
             x = s.stmt(N('=', 0, [n.a[0], n.a[1]])); x = '%s = %s' % (s.full(x[1]), x[2]) if isinstance(x, tuple) else x.rstrip(';'); return s.cast('(%s)' % x, 15, s.ty(n.a[0]), want, prec)
+        if o == 'rref' and len(n.a[0].d) > 3: x = s.rcall(n.a[0], s.struct(('blk', n.a[0].d[0]))); return s.cast('&(const %s&)%s' % (s.struct(('wide', n.a[0].d[3])).name, x), 14, 'const void*', want or 'void*', prec)
         if o == 'rref': st = s.struct(('blk', n.a[0].d[0])); st.__dict__.setdefault('at', set()).update({n.d} - {None}); return s.cast('&(const %s&)%s' % (st.name, s.rcall(n.a[0], st)), 14, 'const void*', want or 'void*', prec)
         if o == 'valcopy':
             t = s.valtype(n); v = n.a[0]
@@ -1088,6 +1090,7 @@ class Writer:
             if v.op == 'valcast':
                 if s.rd.cookie is None: s.struct(('blk', n.d)).al = True
                 return '%s(%s)' % (t, s.ex(N('valcopy', 8, [v.a[0]], n.d), None, 1))
+            if v.op == 'rcall' and len(v.d) > 3 and s.cpp17: return '(const %s&)%s' % (t, s.rcall(v, s.struct(('blk', n.d))))   # cut down to its base only once
             if v.op == 'rcall': return s.rcall(v, s.struct(('blk', n.d)))
             if v.op == 'ao' and v.a[0].op == 'sl':
                 key, q = s.var(v.a[0].d)
@@ -2111,6 +2114,7 @@ class Writer:
         def put(x):
             if x.name in done: return
             done.add(x.name)
+            if x.__dict__.get('base') is not None: put(x.base)
             for t in x.arr.values():
                 for y in sts:
                     if y.name == t: put(y)
@@ -2266,7 +2270,10 @@ class Writer:
             z = next(z for z in (4, 2, 1) if a % z == 0 and a + z <= b and (z <= s.lowz or b - a > 48)); L.append('    %s _unk0x%02X;' % (INT[z], a)); a += z
         return L
     def stext(s, x):
+        if x.__dict__.get('base') is not None: return ['struct %s : %s' % (x.name, x.base.name), '{', '    char _more[%d];' % (x.size - x.base.size), '};']
         own = [k[1] for k, v in s.S.items() if k[0] == 'loc' and v is x] + sorted(x.__dict__.get('at', ())); guarded = bool(own) and s.rd.cookie is not None and (s.guarded is None or any(o in s.guarded for o in own)); bare = (bool(own) or s.rd.cookie is None and bool(x.size) and (x.size % 8 == 0 or getattr(x, 'low', False) and x.size % 4 == 0)) and not guarded   # without a cookie nothing local holds an array
+        if not own and not guarded and not bare and s.rd.cookie is not None and s.guarded is not None and x.size > 8 and x.size % 8 == 0 and s.S.get(('blk', x.size)) is x and s.opt.get('blkbare', 1):   # a type seen only in calls: guarded where the solver found an object as large among the guarded
+            Z_ = [o for o, z in s.rd.big.items() if z == x.size]; bare = bool(Z_) and not any(o in s.guarded for o in Z_)
         if getattr(x, 'based', False):
             if x.arr or any(not e.__dict__.get('soft') for e in x.m.values()) or x.size < 24: raise Bail('base of something else')
             n = x.name; r = x.size - 24
