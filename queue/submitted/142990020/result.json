@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142990020",
+ "target": "sub_0000000142990020",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142990020"
+ ],
+ "imports": {},
+ "source_sha256": "68556872cdc9525fe00d273971e0b0a90efec88ef566dd7a0119938c0ea7b529",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 09:38:23",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 10:31:27Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "two pairs of 8-byte slots change places; 6 byte(s) differ",
+   "compiles": 2,
+   "distance": 6,
+   "last_problem": "sub_0000000142990020: 6 byte(s) differ, first at +0x3bc: ours 68 01 00 00 48 8d 8c 24 / original 60 01 00 00 48 8d 8c 24",
+   "best": true
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-26 13:59:49Z",
+   "released": "2026-12-26 14:09:47Z",
+   "reason": "marker std:c++17; before: two pairs of 8-byte slots change places, 6 bytes differ; after marker: same 6 bytes differ, first at +0x3bc: orig 60 01 00 00 / ours 68 01 00 00, lengths 4126/4126; marker did not change the shape; 1 compile this batch.",
+   "compiles": 1,
+   "distance": 6,
+   "last_problem": "sub_0000000142990020: 6 byte(s) differ, first at +0x3bc: ours 68 01 00 00 48 8d 8c 24 / original 60 01 00 00 48 8d 8c 24"
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-26 14:20:37Z",
+   "released": "2026-12-26 14:39:27Z",
+   "reason": "marker std:c++17; original best: 4126/4126 bytes, 6 bytes differ at +0x3bc (struct/local slot +0x160 vs +0x168). Tried grouping the four affected locals in a struct in target order, moving declarations to function scope, and changing the out-parameter types; grouping put the four offsets right but shifted other locals, and the type/struct changes made 4129 bytes with 345 differing bytes. Restored original body with std:c++17: 6 bytes differ, first at +0x3bc: orig 60 01 00 00 / ours 68 01 00 00; 5 compiles this batch.",
+   "compiles": 6,
+   "distance": 6,
+   "last_problem": "sub_0000000142990020: 6 byte(s) differ, first at +0x3bc: ours 68 01 00 00 48 8d 8c 24 / original 60 01 00 00 48 8d 8c 24"
+  }
+ ]
+}

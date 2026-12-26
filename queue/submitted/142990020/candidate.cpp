@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct ImGuiContext;
@@ -277,6 +278,17 @@ void sub_00000001429CCD20(void*, void*, void*, int, float, int);   // 0x00000001
 void sub_00000001429CD5D0(void*, void*, int, void*, void*);   // 0x00000001429CD5D0
 int sub_0000000142A0F8C0(unsigned char*, long long, void*, ...);   // 0x0000000142A0F8C0
 
+struct Stack_142990020
+{
+    Object_142990020_7& operator[](int);   // 0x000000014298B6D0
+    // iblis: differs the library's own operator
+};
+struct Rect_142990020
+{
+    Rect_142990020() = default; Rect_142990020(int);
+    float pMin, pMinY, pMax, pMaxY;
+};
+
 // 0x0000000142990020
 void sub_0000000142990020(void* pArg1)
 {
@@ -285,25 +297,8 @@ void sub_0000000142990020(void* pArg1)
         sub_0000000142994530();
         return;
     }
-    Object_142990020 tLocal1;
-    *(long long*)((char*)&tLocal1 + 0) = (long long)"OuterRect";
-    tLocal1.p08 = (void*)"OuterRectClipped";
-    tLocal1.p10 = (void*)"InnerRect";
-    tLocal1.p18 = (void*)"InnerClipRect";
-    tLocal1.p20 = (void*)"WorkRect";
-    tLocal1.p28 = (void*)"Content";
-    tLocal1.p30 = (void*)"ContentRegionRect";
-    tLocal1.p40 = (void*)"OuterRect";
-    tLocal1.p48 = (void*)"WorkRect";
-    tLocal1.p50 = (void*)"HostClipRect";
-    tLocal1.p58 = (void*)"InnerClipRect";
-    tLocal1.p60 = (void*)"BackgroundClipRect";
-    tLocal1.p68 = (void*)"ColumnsRect";
-    tLocal1.p70 = (void*)"ColumnsClipRect";
-    tLocal1.p78 = (void*)"ColumnsContentHeadersUsed";
-    tLocal1.p80 = (void*)"ColumnsContentHeadersIdeal";
-    tLocal1.p88 = (void*)"ColumnsContentRowsFrozen";
-    tLocal1.p90 = (void*)"ColumnsContentRowsUnfrozen";
+    const char* aRects[7] = { "OuterRect", "OuterRectClipped", "InnerRect", "InnerClipRect", "WorkRect", "Content", "ContentRegionRect" };
+    const char* aTable[11] = { "OuterRect", "WorkRect", "HostClipRect", "InnerClipRect", "BackgroundClipRect", "ColumnsRect", "ColumnsClipRect", "ColumnsContentHeadersUsed", "ColumnsContentHeadersIdeal", "ColumnsContentRowsFrozen", "ColumnsContentRowsUnfrozen" };
     Object_142990020_2* pLocal2 = (Object_142990020_2*)GImGui_00000001434F0E50;
     Object_142990020_1* pLocal3 = (Object_142990020_1*)sub_000000014298EB80();
     Text((void*)"Dear ImGui %s", sub_0000000142991050());
@@ -325,7 +320,7 @@ void sub_0000000142990020(void* pArg1)
         sub_000000014294F280((void*)"Show windows rectangles", (Object_14294F280_5*)g_000000014AFB86D6);
         sub_0000000142996790(0.0f, -1.0f);
         sub_00000001429964D0(sub_00000001429961D0() * 12.0f);
-        *(unsigned char*)g_000000014AFB86D6 = (unsigned char)(*(unsigned char*)g_000000014AFB86D6 | sub_0000000142951080((void*)"##show_windows_rect_type", g_0000000149A4C8AC, &tLocal1, 7, 7));
+        *(unsigned char*)g_000000014AFB86D6 = (unsigned char)(*(unsigned char*)g_000000014AFB86D6 | sub_0000000142951080((void*)"##show_windows_rect_type", g_0000000149A4C8AC, aRects, 7, 7));
         if (*(unsigned char*)g_000000014AFB86D6 && pLocal2->p1BF8)
         {
             BulletText((void*)"'%s':", pLocal2->p1BF8->p00);
@@ -335,10 +330,7 @@ void sub_0000000142990020(void* pArg1)
             {
                 Object_142990020_4 tLocal6;
                 sub_00000001429C3050(&tLocal6, (Object_1429C3050_1*)pLocal2->p1BF8, nLocal5);
-                void* pLocal7 = (void*)tLocal1.a00[nLocal5];
-                double fLocal8 = (double)sub_000000014298C370((Object_14298C370*)(&tLocal6));
-                double fLocal9 = (double)sub_000000014298C6D0((Object_14298C6D0*)(&tLocal6));
-                Text((void*)"(%6.1f,%6.1f) (%6.1f,%6.1f) Size (%6.1f,%6.1f) %s", (double)tLocal6.f00, (double)tLocal6.f04, (double)tLocal6.f08, (double)tLocal6.f0C, fLocal9, fLocal8, pLocal7);
+                Text((void*)"(%6.1f,%6.1f) (%6.1f,%6.1f) Size (%6.1f,%6.1f) %s", (double)tLocal6.f00, (double)tLocal6.f04, (double)tLocal6.f08, (double)tLocal6.f0C, ((double)sub_000000014298C6D0((Object_14298C6D0*)(&tLocal6))), ((double)sub_000000014298C370((Object_14298C370*)(&tLocal6))), ((void*)aRects[nLocal5]));
             }
             sub_00000001429969A0(0.0f);
         }
@@ -364,35 +356,7 @@ void sub_0000000142990020(void* pArg1)
         {
             void* pLocal13 = &pLocal2->n1BD8;
             Object_142990020_8* pLocal14 = (Object_142990020_8*)((Object_142990020_7*)sub_000000014298B6D0((Object_14298B6D0*)pLocal13, nLocal12))->p08;
-            void* pLocal15;
-            if (pLocal14 && pLocal14->n0C & 0x10000000)
-            {
-                pLocal15 = (void*)" ChildMenu";
-            }
-            else
-            {
-                pLocal15 = g_00000001478AD67E;
-            }
-            void* pLocal16;
-            if (pLocal14 && pLocal14->n0C & 0x1000000)
-            {
-                pLocal16 = (void*)" ChildWindow";
-            }
-            else
-            {
-                pLocal16 = g_00000001478AD67F;
-            }
-            void* pLocal17;
-            if (pLocal14)
-            {
-                pLocal17 = pLocal14->p00;
-            }
-            else
-            {
-                pLocal17 = (void*)"NULL";
-            }
-            void* pLocal18 = &pLocal2->n1BD8;
-            BulletText((void*)"PopupID: %08x, Window: '%s'%s%s", ((Object_142990020_7*)sub_000000014298B6D0((Object_14298B6D0*)pLocal18, nLocal12))->n00, pLocal17, pLocal16, pLocal15);
+            BulletText((void*)"PopupID: %08x, Window: '%s'%s%s", (*(Stack_142990020*)&pLocal2->n1BD8)[nLocal12].n00, (pLocal14 ? pLocal14->p00 : (void*)"NULL"), (pLocal14 && pLocal14->n0C & 0x1000000 ? (void*)" ChildWindow" : g_00000001478AD67F), (pLocal14 && pLocal14->n0C & 0x10000000 ? (void*)" ChildMenu" : g_00000001478AD67E));
         }
         sub_0000000142959A60();
     }
@@ -451,9 +415,7 @@ void sub_0000000142990020(void* pArg1)
         {
             void* pLocal25 = pLocal2->p3020 ? (void*)pLocal2->p3020 : (void*)g_00000001478AD72E;
             void* pLocal27;
-            void* pLocal26 = sub_00000001403D4670((Object_1403D4670*)(&pLocal27), -1.17549435e-38f, 0.0f);
-            void* pLocal28 = (void*)(long long)pLocal2->n3018;
-            sub_0000000142953970((void*)"##Ini", pLocal25, pLocal28, pLocal26, 0x4000, 0, 0);
+            sub_0000000142953970((void*)"##Ini", pLocal25, ((void*)(long long)pLocal2->n3018), sub_00000001403D4670((Object_1403D4670*)(&pLocal27), -1.17549435e-38f, 0.0f), 0x4000, 0, 0);
             sub_0000000142959A60();
         }
         sub_0000000142959A60();
@@ -496,20 +458,19 @@ void sub_0000000142990020(void* pArg1)
             void* pLocal33 = sub_00000001429C2FC0(pLocal32);
             if (*(unsigned char*)g_000000014AFB86D6)
             {
-                void* pLocal34;
-                sub_00000001429C3050(&pLocal34, (Object_1429C3050_1*)pLocal32, *(int*)g_0000000149A4C8AC);
-                void* pLocal35;
-                sub_00000001429CCB70((Object_1429CCB70*)pLocal33, &pLocal34, &pLocal35, -0x7FFF01, 0.0f, 15, 1.0f);
+                Rect_142990020 tRect;
+                sub_00000001429C3050(&tRect, (Object_1429C3050_1*)pLocal32, *(int*)g_0000000149A4C8AC);
+                sub_00000001429CCB70((Object_1429CCB70*)pLocal33, &tRect.pMin, &tRect.pMax, -0x7FFF01, 0.0f, 15, 1.0f);
             }
             if (*(unsigned char*)g_000000014AFB86D7 && !(pLocal32->n0C & 0x1000000))
             {
-                Object_142990020_18 tLocal36;
-                sub_0000000142A0F8C0((unsigned char*)(&tLocal36), 32, (void*)"%d", pLocal32->n8E);
+                char szBuffer[32];
+                sub_0000000142A0F8C0((unsigned char*)szBuffer, 32, (void*)"%d", pLocal32->n8E);
                 float fLocal37 = sub_00000001429961D0();
-                void* pLocal39;
                 void* pLocal38;
+                void* pLocal39;
                 sub_00000001429CCD20(pLocal33, &pLocal32->n10, sub_000000014299F9C0(&pLocal38, &pLocal32->n10, sub_00000001403D4670((Object_1403D4670*)(&pLocal39), fLocal37, fLocal37)), -0x9B9B38, 0.0f, 15);
-                sub_00000001429CD5D0(pLocal33, &pLocal32->n10, -1, &tLocal36, 0);
+                sub_00000001429CD5D0(pLocal33, &pLocal32->n10, -1, szBuffer, 0);
             }
         }
     }
