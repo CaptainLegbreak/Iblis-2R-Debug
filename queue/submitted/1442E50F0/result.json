@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001442E50F0",
+ "target": "vp8_dequant_idct_add_uv_block_mmx",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001442E50F0"
+ ],
+ "imports": {},
+ "source_sha256": "3abc842e8435cbd23333fa1cbe1086c9edc45e10b43a743955d04a1d17efd7f5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 16:35:38",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": []
+}
