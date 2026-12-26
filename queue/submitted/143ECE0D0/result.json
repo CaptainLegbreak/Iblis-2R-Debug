@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143ECE0D0",
+ "target": "sub_0000000143ECE0D0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143ECE0D0",
+  "0x0000000143ECF9A0",
+  "0x0000000143ED02E0"
+ ],
+ "imports": {},
+ "source_sha256": "91baf2d966ab7bb4926e9a9219cd6a721fa0c54e08374d39d960df42dcd36759",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 12:45:36",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 9,
+ "history": [
+  {
+   "chat": "2d-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-26 07:08:28Z",
+   "released": "2026-12-26 07:48:43Z",
+   "reason": "C++17, one instruction: original `lea r8,[object]` where ours has `mov r8, rax` for find()'s argument Value_14162A850; tried const T&, T&&, braces, by value, base class",
+   "compiles": 55,
+   "distance": 1005,
+   "last_problem": "sub_0000000143ECE0D0: ours is 1086 bytes, the original is 1091",
+   "best": true
+  }
+ ]
+}
