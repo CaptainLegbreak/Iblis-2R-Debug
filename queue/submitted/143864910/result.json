@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143864910",
+ "target": "DwaCompressor::uncompress",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143864910"
+ ],
+ "imports": {},
+ "source_sha256": "ce5e975ef1384886cf259a1481fa61c4ed5903ac8edfc5ccf5c90ca9f06a9215",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 09:40:44",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 02:15:52Z",
+   "released": "2026-12-26 05:33:58Z",
+   "reason": "translator, late 2026-12-25: 42 instructions differ, DIFF sub_0000000143864910: ours is 6197 bytes, the original is 6169",
+   "compiles": 1,
+   "distance": 1028,
+   "last_problem": "sub_0000000143864910: ours is 6197 bytes, the original is 6169",
+   "best": true
+  },
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 05:36:45Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "ours is 6197 bytes, the original is 6169",
+   "compiles": 3,
+   "distance": 1028,
+   "last_problem": "sub_0000000143864910: ours is 6197 bytes, the original is 6169"
+  }
+ ]
+}
