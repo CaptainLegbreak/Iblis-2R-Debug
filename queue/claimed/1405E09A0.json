@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001405E09A0",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-26 05:36:45Z",
+ "batch": "2d-cx7a-20261225213645",
+ "size": 10926,
+ "name": "CHAT_HandleChatCommand",
+ "file": "Source/D2Client/UI/chat.cpp",
+ "via": "va"
+}
