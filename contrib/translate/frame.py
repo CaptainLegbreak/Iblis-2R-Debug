@@ -26,13 +26,13 @@ def low(o, most=8):
 def some(c, n, k): return c * min(k, n) + c / 4 * max(k - n, 0)   # the more of them, the less each says
 
 
-def solve(slots, end, cookie, most=1200, alone=(), inner=(), free=(), guess=(), al16=True):
+def solve(slots, end, cookie, most=1200, alone=(), inner=(), free=(), guess=(), al16=True, plain=()):
     """(cost, [(first slot, slots, size, smallest and largest size possible, group)]), or None"""
     n = len(slots)
     if not n or n > most: return None
     best = None
     for dense in (False, True):
-        r = _solve(slots, end, cookie, dense, alone, inner, free, guess, al16)
+        r = _solve(slots, end, cookie, dense, alone, inner, free, guess, al16, plain)
         if r is None: continue
         cost, L = r
         if (sum(x[2] + 7 & ~7 for x in L) > 64) != dense: cost += 1.5
@@ -41,7 +41,7 @@ def solve(slots, end, cookie, most=1200, alone=(), inner=(), free=(), guess=(), 
     return best and (best[0], _sizes(best[1], slots, best[2], guess))
 
 
-def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=(), al16=True):
+def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=(), al16=True, plain=()):
     n = len(S); T = {}; at = [x.o for x in S]
     def pre(f):   # how many up to each
         a = [0]
@@ -119,6 +119,7 @@ def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=(), al16=Tr
                     m = lo
                     if cookie and reset < 3 and hi > 4 and (s.addr or s.big or s.step) and not (reset and reset >= 1 and EIGHT[j] + PLAIN[j] > EIGHT[i] + PLAIN[i]): c += .1 * (reset == 2); reset = .5 if ptr and not reset else int(reset + 1)   # texts stand behind the other arrays
                     else: c += 2
+                if reset and one and s.o in plain: c += 3   # an argument's copy: the cookie guards none
                 if pk is not None and pm is not None:   # the hole in front of it: only its own alignment makes one
                     e_ = S[pm[0]].o + (4 if pz in (2, 3) and S[pm[0]].o % 4 == 0 and s.o >= S[pm[0]].o + 4 else pz)   # a variable of two bytes takes four
                     if 0 < s.o - e_ < 8 and m <= 8:

@@ -42,6 +42,7 @@ class Writer:
         s.rd, s.tree, s.info, s.opt = rd, tree, info, opt; s.B = rd.P.BASE; s.V = {}; s.S = {}; s.whole_ = set(); s.G = {}; s.aggt = {}; s.decl = {}; s.classes = {}; s.incl = set(); s.sized = set(); s.items_ = set(); s.structs = []; s.self = '%09X' % (rd.rva + s.B); s.rets = []; s.E8 = False; s.locals = {}; s.blobs = set(); s.members = {}; s.boxes = {}; s.boxof = {}; s.boxin = {}; s.empties = False; s.temp = False; s.failtext = s.verify = False; s.ctor = None; s.first = rd.items is not None and any(it.n is not None and it.n.op == 'zero' and it.n.d == 'member' for it in rd.items) and all(it.n is not None and it.n.op == 'ld' and it.n.a[0].op == 'sl' and it.n.a[0].d == rd.pb for it in rd.items if it.k == 'R' and (it.n is not None or it.t is None)); s.argsite = None; s.capture = False; s.values = set(); s.lines = []; s.statics = {}; s.sclass = {}; s.incmp = False; s.cpp17 = opt.get('std17') or rd.cpp17; s.assertmsg = {}
         s.tab = {}; s.tabat = {}; s.tabskip = set(); s.txt = {}
         s.txtt = {}   # the type of a plain array with its values, char for a text
+        s.ptrarr = set()
         s.notab = set(); s.hint_ = None
         s.hand = opt.get('hand', 1) and s.handback(tree)
         for _ in range(3):
@@ -238,6 +239,7 @@ class Writer:
             if not s.opt.get('al16', 1): one['al16'] = False
             fr_ = {x.d for it in rd.items if it.n is not None for x in walk(it.n) if x.op in ('objp', 'byval', 'obj', 'temp', 'tmp') and isinstance(x.d, int)} | rd.free
             if fr_: one['free'] = fr_
+            if rd.plain and rd.cookie is not None and s.opt.get('plain', 1): one['plain'] = rd.plain
             q = 0
             while q < len(S):   # members of the elements of one array, each reached with the same index
                 x = S[q]; j = q + 1
@@ -327,6 +329,7 @@ class Writer:
                     if k == 1 and not x.z and not x.big and not x.step and z == 2 and getattr(s, 'exactly', 1) != 0: z = 1   # an empty object rather than a short
                     if g in (2, 3) and (not x.big or x.o in getattr(s, 'sure', ()) or x.o in H and getattr(s, 'exactly', 1) == 0) and not any(y.z for y in S[i:i+k]): s.obj[x.o] = ('arr', z, x.step or (4 if g == 2 and z % 4 == 0 and any(b[5] == 3 for b in R) else 1)); continue
                     if g and k == 1 and x.z == 16 and not x.addr and z == 16 and not x.big: s.obj[x.o] = ('st', 16)   # an __m128 by itself is not guarded
+                    elif x.step == 8 and not x.z and not g and rd.cookie is not None and z > 8 and any(b[5] for b in R): s.obj[x.o] = ('st', z); s.ptrarr.add(x.o)   # an array of pointers by itself stands behind everything guarded, in a struct in front
                     elif x.step and not x.z and g == 1 and z > x.step and any(b[5] == 1 and not S[b[0]].step for b in R[R.index((i, k, z, lo, hi, g))+1:] if (i, k, z, lo, hi, g) in R): s.obj[x.o] = ('st', z)   # an array among structs is in one
                     elif x.step and not x.z: s.obj[x.o] = ('arr', z, x.step)
                     elif g and k == 1 and z == x.z == 8 and x.addr: s.obj[x.o] = ('arr', 8, 1)   # a number kept in `char a[8]`: nothing else of 8 bytes is guarded
@@ -394,6 +397,7 @@ class Writer:
         if q0 < len(R) and not G[q0]: d = d or 1
         if d and (max(G) > 0 or q0 < len(R)):   # the groups are a guess too, but for texts: they follow each other
             E = {(G.index(1) if 1 in G else len(G), len(G), len(G))} | {(a, b, b) for a in range(len(G) + 1) if a and G[a-1] == 0 or a < len(G) and G[a] for b in range(a, len(G) + 1) if all(R[q][1] != 1 or S[R[q][0]].step not in (1, 2) or q >= b for q in range(len(G)))}
+            P0 = max([q + 1 for q, r in enumerate(R) if any(y.o in rd.plain for y in S[r[0]:r[0]+r[1]])] or [0]) if s.opt.get('plain', 1) else 0; E = {x for x in E if x[0] >= P0} | {(P0, b, b) for b in range(P0, len(G) + 1) if P0 and all(R[q][1] != 1 or S[R[q][0]].step not in (1, 2) or q >= b for q in range(len(G)))}
             for a, b, _ in sorted(E, reverse=True):   # the fewest guarded: nothing up to 8 bytes is, but a text of 5
                 if a > q0 or any(z[q] <= (8 if q < b else 4) for q in range(a, len(G))): continue
                 g = [0 if q < a else 1 if q < b else 3 for q in range(len(G))]
@@ -675,6 +679,7 @@ class Writer:
         return s.indexed(x, y, 1, 0, sz, fl)
     def inside(s, k0, st, base, i, k, disp, sz, T, fl):
         """an element of an array that is a member"""
+        if sz == 8 and not fl and k0[0] == 'loc' and k0[1] in s.ptrarr: T = 'void*'
         st.used = True
         if k == sz:
             w = [o for o, e in st.m.items() if o < disp + sz and disp < o + e.sz]

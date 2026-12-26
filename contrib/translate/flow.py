@@ -315,6 +315,7 @@ class Flow:
                 m = N('rref', 8, [r], v); m.q = c.q; m.u = True; p.a[q] = m; s.rd.big[v] = z_ + 8 * len(wide); s.rd.alone.add(v); s.rd.free.add(v); s.rd.slots.pop(v, None); s.rd.lea.discard(v)
             for y, c, i, z in L:
                 v = at(c.a[i]); w = N('call', 8, c.a[:i] + c.a[i+1:], c.d); w.x = 8; w.q = c.q; w.u = True; r = N('rcall', 8, [w], (z, i - 1, np[0]) + wide); r.q = c.q; r.x = 'init'; r.u = True
+                if not wide: s.rd.plain.add(v)   # what a call hands back by value
                 y.n.a[1] = r; s.rd.big[v] = z + 8 * len(wide); s.rd.free.add(v); s.rd.alone.add(v); s.rd.back.setdefault(z, set()).update((v, at(y.n.a[0]))); s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.handed.add(at(y.n.a[0]))
         s.moved()
     def vectors(s):
@@ -441,7 +442,7 @@ class Flow:
                 s.rd.alone.add(v)
                 if p.a[0].op == 'fn' and (p.a[0].d, i) not in s.bv: s.bv.add((p.a[0].d, i)); more = True   # the other calls of it do the same
             if x.n.op == 'copy' and (x.n.a[1].op == 'rcall' or at_(x.n.a[1]) in s.handed): s.rd.big[v] = z; s.rd.alone.add(v)
-            p.a[i] = N('valcopy', 8, [x.n.a[1]], z); p.a[i].u = True; y.a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.count(); k = max(0, k - 2)
+            s.rd.plain.add(v); p.a[i] = N('valcopy', 8, [x.n.a[1]], z); p.a[i].u = True; y.a = x.a; del s.it[k-1]; s.rd.slots.pop(v, None); s.rd.lea.discard(v); s.count(); k = max(0, k - 2)
         s.index()
         if more: s.valcopies()
     def aggs(s):

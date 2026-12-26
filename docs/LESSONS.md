@@ -399,3 +399,21 @@ About 1 MB came out equal in one afternoon this way, `vpx_fdct32x32_sse2` (105 K
 - `mov rax, [rax + rcx]` where ours has `[rcx + rax]`: the element is a small class, `v[0].p`, not a bare pointer (0x1435368F0).
 - `mov r9b, 7` where ours has `mov r9d, 7`: the callee isn't variadic; its last parameter was a pointer (0x142B64B00).
 - `lea eax, [rcx + rax - 0x30]`: `n += n * 9 + c - 48;` as one sum (0x1437D3190).
+
+## Jumps (measured, 2026-12-26)
+
+- In C++ a forward `goto` makes two jumps to the same place, in C one. A backward `goto` makes one. So does a forward one into a scope that has an object with a destructor.
+- So one jump to an odd place in C++ is no `goto` but structure: an `else` whose block holds the next `case` labels (`if (enough) { ... } else { ...; case 1: ...; case 2: ...; } case 3:`), a `break` out of a loop without a tail, or a class whose
+  destructor the draft calls by hand (0x142A2F770). Doubled jumps where the original has one in a whole function: a C library (`// iblis: lang:c`, 0x1459FB0E0).
+- `f(p)` with a `const T&` parameter and a constructor `T(P*)`: the converted object's address is taken again (`lea r9, [slot]`) for the call. Written out, `f(T(p))`, the constructor's own result is kept and used (0x142E3F640). A virtual function's address is
+  put away before the conversion.
+- **A float operation with the right side worked out first** (`cvtsi2ss xmm0, b; cvtsi2ss xmm1, a; addss xmm1, xmm0; movaps xmm0, xmm1`) stands inside a call's argument list: write the whole nest as one expression (`p->Assign(Set(F((float)a + (float)b), GetY(q), F(...), 0.0f))`, or
+  `Clamp((float)a / (float)b, 0.0f, 1.0f)` with `const float&` parameters), not through locals. As a local's start value it comes out left side first (0x1410A9AA0, 0x143EFF950).
+- **A `jmp` to the very next instruction at the end of a block** is the end of a `__try` whose `__except` block is empty (0x1437EAE40: the walk over the loader's module list). Loops inside leave to that jump, the `if` around it past it.
+- **`mov rax, [p]; mov rcx, [p]; mov ecx, [rcx+n]; mov [rsp+28], ecx; mov [rsp+20], rax`**: the argument in rax is the object's first member, an array (`p->szName`), not the pointer itself (0x1437EAE40).
+- **A pointer in a guarded struct brings it forward.** A struct with an array in it stands in front of the other guarded ones once a pointer member of it is read or written. A member stored with one 8-byte `mov` can as well be a pair of floats
+  copied from a `float2` (`tBuffer.vTexel = tTexel;`): with that type the struct goes back among the others (0x1430F88A0).
+- A temporary the callee takes by reference, with its constructor and destructor called around it, belongs in the call as an object (`f(p, &t, g())` with `f(..., const Callback&)`): declared above the call it stands with the variables, in front of the temporaries of inner blocks (0x145213660).
+- **`lea rax, [t]; mov [p], rax; ...; mov rcx, [p]; call ctor; mov [q], rax`** for an argument is an object handed over by value whose class has a copy constructor or destructor: declare one (`Hash(const Hash&);`) and write `f(..., Hash(&x))`. A struct a call gives back,
+  bound to a `const T&` parameter of the same call, is worked out before it (0x1410A9AA0: `PlaceInstance(p, ToFloat3(v), n, 0, Hash(&pArg3->n90))`).
+- **A 16-byte copy that stands on 16 behind a hole of 8** and is only passed by address is a struct argument by value: `g(..., t)`, not `T tCopy = t; g(..., &tCopy)` (0x142D7D740).
