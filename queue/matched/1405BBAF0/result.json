@@ -1,0 +1,21 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405BBAF0",
+ "target": "TestRegistry::TestRegistry",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405BBAF0"
+ ],
+ "imports": {},
+ "source_sha256": "14c321319c5506cfadfba527d0e57991148a72f3e1400857c6b84925b62d376a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 16:00:51",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-26 16:22:24"
+}
