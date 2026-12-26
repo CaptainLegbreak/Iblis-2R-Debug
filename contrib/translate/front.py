@@ -470,9 +470,14 @@ class Reader:
             if f(r) and not (i.mnemonic == 'xor' and i.op_str == 'eax, eax'): return False
             if f(w): return True
         return False
+    def wasted(s, x):
+        """the next instruction fills rax anew: what was loaded there was for nothing"""
+        return x.mnemonic in ('mov', 'lea', 'movzx', 'movsxd', 'movsx') and re.match(r'[re]ax, (?:\w+ ptr )?(?:\[rsp|\[rip|0x|\d)', x.op_str) is not None and '+ rax' not in x.op_str or x.mnemonic == 'xor' and x.op_str == 'eax, eax'
     def step(s, I, k):
         if s.fresh is None: s.fresh = {}
         i = I[k]; m = i.mnemonic; o = i.operands; end = i.address + i.size
+        if m == 'mov' and k + 1 < len(I) and i.op_str.startswith('rax, qword ptr [rsp + 0x') and '*' not in i.op_str and ' + r' not in i.op_str and s.wasted(I[k+1]):
+            s.flush(i.address); s.access(o[1].mem.disp, 8, 'load'); s.emit('S', end, N('idle', 0, [N('ld', 8, [N('sl', 8, d=o[1].mem.disp)])])); return k + 1
         if m in s.HELD and k and o[-1].type == X.X86_OP_REG and not (m == 'cmp' and o[0].type == X.X86_OP_MEM) and I[k-1].mnemonic in ('mov', 'movss', 'movsd'):
             # a slot taken into a register where the instruction could read it itself: the compiler's own slot
             p = I[k-1].operands

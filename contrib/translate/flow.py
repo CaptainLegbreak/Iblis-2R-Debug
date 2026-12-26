@@ -924,6 +924,24 @@ class Flow:
         a = c.a[1].a[0] if c.a[1].op == 'first' else c.a[1]; v = slot_of(a); y = s.it[k-1]
         if v is None or y.k != 'S' or y.n.op != '=' or slot_of(y.n.a[0]) != v or len(s.loads.get(v, [])) != 1: return
         if repr(y.n.a[1]) in repr(vt): s.force.add(v); c.a[1] = a
+    def beforecall(s):
+        """`p->f(*q++, 1)`: what happens between the function's address being put away and the call belongs to the arguments"""
+        s.index(); s.count(); tg = {y.t for y in s.it if y.t is not None}; k = 0; any_ = False
+        while k < len(s.it) - 2:
+            x = s.it[k]; k += 1; v = slot_of(x.n.a[0]) if x.k == 'S' and x.n.op == '=' else None
+            if v is None or v in s.addrs or len(s.loads.get(v, [])) != 1 or len(s.stores.get(v, [])) != 1: continue
+            f = x.n.a[1]
+            if not (f.op == 'ld' and f.a[0].op in ('ld', 'at') and any(z.op == 'ld' for z in walk(f.a[0]))): continue
+            j = k
+            while j < len(s.it) and j < k + 6 and s.it[j].k == 'S' and s.it[j].n.op == '=' and s.it[j].a not in tg and slot_of(s.it[j].n.a[0]) is not None: j += 1
+            if j == k or j >= len(s.it) or s.it[j].n is None or s.it[j].a in tg: continue
+            c = next((z for z in walk(s.it[j].n) if z.op == 'call' and z.a[0] is s.loads[v][0]), None)
+            if c is None: continue
+            W = {slot_of(y.n.a[0]) for y in s.it[k:j]}; i = next((i for i, a in enumerate(c.a) if i > 1 and a.op == 'ld' and slot_of(a) in W and len(s.loads.get(slot_of(a), [])) == 1 and len(s.stores.get(slot_of(a), [])) == 1), None)
+            if i is None or not any(slot_of(y.n.a[0]) in s.stores and len(s.stores[slot_of(y.n.a[0])]) > 1 for y in s.it[k:j]): continue
+            i = next((q for q, a in enumerate(c.a) if q > 1 and a.op == 'c'), i)   # beside a number: the value itself would be copied once more
+            c.a[i] = N('comma', c.a[i].sz, [y.n for y in s.it[k:j]] + [c.a[i]]); c.a[i].u = True; e = s.it[k].a; del s.it[k:j]; s.it[k].a = e; s.index(); s.count(); any_ = True
+        return any_
     def virtuals(s):
         """object->f(expression): the compiler keeps the object and its table while it works out the arguments"""
         go = True
@@ -1297,6 +1315,7 @@ class Flow:
             if s.rd.spill: s.folds('spill'); s.ternaries()
             if len(s.rd.spill) == had: break
         if s.rd.twice and s.opt.get('twice', 1): s.folds('twice')
+        if s.opt.get('beforecall', 1) and s.beforecall(): s.folds('callee')
         s.virtuals()
         if s.opt.get('only'): s.force = set(s.opt['only']); s.folds('only'); s.ternaries()
         s.count(); s.rd.foldable = sorted(v for v in s.stores if v not in s.addrs and len(s.stores[v]) == len(s.loads.get(v, [])) == 1 and v < s.rd.pb)
