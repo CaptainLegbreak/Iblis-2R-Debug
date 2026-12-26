@@ -6,12 +6,12 @@ and an object of 64 bytes or more stands on a multiple of 16, as does what follo
 and the area as a whole is rounded up to 16 bytes. With a stack cookie there are three groups, one behind the other and each in this order: everything the
 cookie doesn't guard; guarded structs and arrays; arrays of char.
 solve() finds the objects that explain a frame best: which offsets are variables, which are members of one, and how large those are that only pass their address."""
-import collections
+import bisect, collections, math
 Slot = collections.namedtuple('Slot', 'o z uses addr big step')   # offset, largest direct access, how often, address taken, size when known, stride when indexed
 
 
 TIES = True
-BIG = 64   # an object this large, and what follows it, stands on a multiple of 16
+BIG = 64   # an object this large, and what follows it, stands on a multiple of 16 (not one declared alignas(8))
 
 
 def align(n): return 8 if n > 4 else 4 if n > 2 else n
@@ -21,6 +21,9 @@ def low(o, most=8):
     a = 1
     while a < most and o % (2 * a) == 0: a *= 2
     return a
+
+
+def some(c, n, k): return c * min(k, n) + c / 4 * max(k - n, 0)   # the more of them, the less each says
 
 
 def solve(slots, end, cookie, most=1200, alone=(), inner=(), free=(), guess=(), al16=True):
@@ -39,14 +42,21 @@ def solve(slots, end, cookie, most=1200, alone=(), inner=(), free=(), guess=(), 
 
 
 def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=(), al16=True):
-    n = len(S); T = {}
+    n = len(S); T = {}; at = [x.o for x in S]
+    def pre(f):   # how many up to each
+        a = [0]
+        for q, x in enumerate(S): a.append(a[-1] + int(f(q, x)))
+        return a
+    ADDR = pre(lambda q, x: bool(x.addr and not x.z)); ALONE = pre(lambda q, x: x.o in alone); HALF = pre(lambda q, x: x.z == 8 and x.o % 8 == 4); EIGHT = pre(lambda q, x: x.z == 8); USES = pre(lambda q, x: x.uses)
+    WHOLE = pre(lambda q, x: x.big > 8 and x.addr)
+    LATER = pre(lambda q, x: q and x.o % 8 == 0 and (x.addr or x.big) and (S[q-1].big or S[q-1].z) and x.o - S[q-1].o - (S[q-1].big or S[q-1].z) >= 4)
     for j in range(1, n + 1):
-        nx = S[j].o if j < n else end
+        nx = S[j].o if j < n else end; far = 0; same = S[j-1].z
         for i in range(j - 1, -1, -1):
             s = S[i]; one = j == i + 1; room = nx - s.o
-            need = max([x.o - s.o + (x.big or x.z or 1) for x in S[i:j]])
+            far = max(far, s.o + (s.big or s.z or 1)); need = far - s.o; same = same if s.z == same and not s.addr else None
             if not one and not (s.addr or s.big or s.step or s.z): break
-            if not one and alone and any(x.o in alone for x in S[i+1:j]): break   # known to be an object of its own
+            if not one and alone and ALONE[j] > ALONE[i+1]: break   # known to be an object of its own
             if not one and alone and s.o in alone and (not s.big or S[j-1].o + max(S[j-1].z, S[j-1].big, 1) > s.o + s.big): continue   # with what lies inside it
             over = one and s.big > room   # larger than its place: what follows belongs to it
             if need > room: 
@@ -73,22 +83,24 @@ def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=(), al16=Tr
             if room - hi >= (16 if wide else pad): cost += .6 if room - hi >= 16 or not cookie or nx % 16 else .2   # a hole: something the reader didn't see
             if not one and s.z >= need: cost += .1   # read as a whole by itself: a small struct passed by value
             elif not one and s.big and need <= s.big: cost += .03   # members of an object whose size is known
-            elif not one: cost += (.25 if s.addr or s.big else 1.6) + .02 * (j - i) + (.4 if not s.big and all(x.z == s.z and not x.addr for x in S[i:j]) and not s.addr else 0) + .12 * sum(x.addr and not x.z for x in S[i+1:j])
+            elif not one: cost += (.25 if s.addr or s.big else 1.6) + .01 * (j - i + min(j - i, 12)) + (.4 if not s.big and same is not None else 0) + some(.12, 8, ADDR[j] - ADDR[i+1])
             if one and s.z and s.addr and lo > s.z: cost += .5
-            if not one: cost += .25 * sum(x.o % 8 == 0 and (x.addr or x.big) and not (s.big and x.o < s.o + s.big) and 4 <= x.o - w.o - (w.big or w.z or 1) and (w.big or w.z) for w, x in zip(S[i:j], S[i+1:j]))   # room left in front of what is seen by its address: more likely one that begins there
-            if not one: cost += .3 * sum(x.z == 8 and x.o % 8 == 4 for x in S[i+1:j])   # two halves read as one: a struct of its own
+            if not one: cost += some(.25, 4, LATER[j] - LATER[min(j, max(i + 1, bisect.bisect_left(at, s.o + s.big))) if s.big else i + 1])   # room left in front of what is seen by its address: more likely one that begins there
+            if not one: cost += .05 * (WHOLE[j] - WHOLE[i+1])   # objects whose size is known, one behind the other
+            if not one: cost += .3 * (HALF[j] - HALF[i+1])   # two halves read as one: a struct of its own
             if s.big and need > s.big: cost += .5   # known to end before the others begin
             if not one and s.z >= need and need <= 8 and max(align(max(x.z, 1)) for x in S[i+1:j]) <= low(s.o): pass   # its members need no more
             elif align(lo) > low(s.o): 
                 a = low(s.o)
                 if a >= 4: cost += .05 if one and s.big == 8 and s.z in (0, 8) and s.addr else .5 if one and s.addr and not s.z and lo <= 8 else 3   # two whole numbers: they stand on four
                 elif not one or a < align(max(s.z, 1)) or lo > a: cost += 6
-            u = sum(x.uses for x in S[i:j]); w = None
+            u = USES[j] - USES[i]; W_ = {}
+            ptr = not one and cookie and EIGHT[j] > EIGHT[i]   # a guarded struct of which a pointer is read or written stands in front of the other guarded ones
             for (pc, pk, pm, ph, pz) in ([(0, None, None, 0, 0)] if i == 0 else [(v[0], v[1], k, v[3], v[4]) for k, v in T.get(i, {}).items()]):
-                c, reset = pc + cost, ph
-                if pk is None: m = lo; ok = True
+                c, reset = pc + cost, (1 if ph == .5 and not ptr else ph)
+                if pk is None or reset != ph: m = lo; ok = True
                 elif dense:
-                    m = max(lo, -(-u * 1000000 // max(int(pk * 1000000), 1))) if u / lo > pk else lo; ok = m <= hi
+                    m = max(lo, math.ceil(u / max(pk, 1e-9) - 1e-6)) if u / lo > pk else lo; ok = m <= hi
                     if u / max(m, 1) > pk + 1e-6 and m <= hi: ok = u / m <= pk * 1.0001
                     if ok and TIES and m < pz and abs(u / m - pk) < 1e-6:   # among equal ones the smaller stands first
                         if n > 32: c += .04   # so many that the sort keeps no order among equals
@@ -96,15 +108,15 @@ def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=(), al16=Tr
                         else: c += .1
                 else:
                     m = max(lo, pk); ok = m <= hi
-                    if ok and TIES and m == pk and u > sum(x.uses for x in S[pm:i]):   # of one size: the most used first
+                    if ok and TIES and m == pk and u > USES[i] - USES[pm[0]]:   # of one size: the most used first
                         if m + 1 <= hi: m += 1
                         else: c += .1
                 if not ok:
                     m = lo
-                    if cookie and reset < 2 and hi > 4 and (s.addr or s.big or s.step) and not (reset == 1 and any(x.z for x in S[i:j])): reset += 1
+                    if cookie and reset < 2 and hi > 4 and (s.addr or s.big or s.step) and not (reset == 1 and any(x.z for x in S[i:j])): reset = .5 if ptr and not reset else int(reset + 1)
                     else: c += 2
                 if pk is not None and pm is not None:   # the hole in front of it: only its own alignment makes one
-                    e_ = S[pm].o + (4 if pz in (2, 3) and S[pm].o % 4 == 0 and s.o >= S[pm].o + 4 else pz)   # a variable of two bytes takes four
+                    e_ = S[pm[0]].o + (4 if pz in (2, 3) and S[pm[0]].o % 4 == 0 and s.o >= S[pm[0]].o + 4 else pz)   # a variable of two bytes takes four
                     if 0 < s.o - e_ < 8 and m <= 8:
                         a_ = next((a for a in (1, 2, 4, 8) if (e_ + a - 1) // a * a == s.o), 8)
                         if a_ > align(m):
@@ -113,13 +125,17 @@ def _solve(S, end, cookie, dense, alone=(), inner=(), free=(), guess=(), al16=Tr
                             else: c += .3
                 if not short and s.o in guess and m > max(s.big, need): c += .3
                 k = u / m if dense else m
-                if w is None or c < w[0] - 1e-9 or abs(c - w[0]) < 1e-9 and (k > w[1] if dense else k < w[1]): w = (c, k, pm, reset, m, lo, hi)
-            if w: T.setdefault(j, {})[i] = w
+                w = W_.get(reset)
+                if w is None or c < w[0] - 1e-9 or abs(c - w[0]) < 1e-9 and (k > w[1] if dense else k < w[1]): W_[reset] = (c, k, pm, reset, m, lo, hi)
+            if W_:
+                b_ = min(w[0] for w in W_.values())
+                for g_, w in W_.items():
+                    if w[0] < b_ + 3 and not any(h_ < g_ and v[0] <= w[0] and (v[1] >= w[1] if dense else v[1] <= w[1]) for h_, v in W_.items()): T.setdefault(j, {})[i, g_] = w   # in each group of its own: the cheapest so far may have none left for what comes
     if n not in T: return None
     i = min(T[n], key=lambda k: T[n][k][0]); cost = T[n][i][0]; L = []; j = n
     while True:
-        w = T[j][i]; L.append((i, j - i, w[4], w[5], w[6], w[3])); j = i
-        if i == 0: break
+        w = T[j][i]; L.append((i[0], j - i[0], w[4], w[5], w[6], w[3])); j = i[0]
+        if j == 0: break
         i = w[2]
     return cost, L[::-1]
 
@@ -201,7 +217,7 @@ def stdsort(a, less):
 
 
 def order(Z, U, L, G):
-    """the places of locals of the sizes Z, used U times, for the last time at L, in the cookie's groups G (0 plain, 1 structs, 2 other arrays, 3 texts)"""
+    """the places of locals of the sizes Z, used U times, for the last time at L, in the cookie's groups G (0 plain, .5 structs of which a pointer member is read or written by itself, 1 other structs, 2 other arrays, 3 texts)"""
     n = len(Z); a = sorted(range(n), key=lambda i: (Z[i], -U[i], L[i]))
     if sum(z + 7 & ~7 for z in Z) + 8 * (max(G) > 0) <= 64: return sorted(a, key=lambda i: G[i])
     K = [(G[i], -U[i] / Z[i]) for i in range(n)]

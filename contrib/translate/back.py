@@ -22,7 +22,7 @@ class Ev:
     def __init__(s, sz): s.sz = sz; s.s = s.u = s.p = s.f = s.b = s.e = 0; s.st = None; s.fix = None; s.arr = 0; s.el = None; s.ix = 0; s.diff = None; s.nof = False; s.nb = False; s.sizes = collections.Counter()
     def type(s):
         if s.fix: return s.fix
-        if s.f and not s.nof: return 'float' if s.sz == 4 else 'double'
+        if s.f and not s.nof and not (s.sz == 8 and s.st is not None): return 'float' if s.sz == 4 else 'double'
         if s.sz == 1 and s.b and not s.nb and not s.e and not s.s: return 'bool'
         if s.sz == 1: return 'E8' if s.e else 'char' if s.s > s.u else 'unsigned char'
         if s.sz == 2: return 'short' if s.s > s.u else 'unsigned short'
@@ -183,7 +183,7 @@ class Writer:
         s.dead_ = int(s.opt.get('deadf', 0)); s.deads = set(); s.exactly = None; s.layout_()
         if s.dead_: return
         if s.exactly == 0 or not s.opt.get('dead', 1) or not s.deads: return
-        old = s.exactly; keep = {k: (dict(v) if isinstance(v, dict) else set(v) if isinstance(v, set) else v) for k, v in s.__dict__.items() if k in ('obj', 'guarded', 'al16', 'exactly', 'laid', 'names', 'pst')}
+        old = s.exactly; keep = {k: (dict(v) if isinstance(v, dict) else set(v) if isinstance(v, set) else v) for k, v in s.__dict__.items() if k in ('obj', 'guarded', 'al16', 'al8', 'exactly', 'laid', 'names', 'pst')}
         for d in (2, 1):
             s.dead_ = d; s.layout_()
             if s.exactly == 0 or old is not None and s.exactly is not None and s.exactly < old and s.exactly <= old // 2: return
@@ -259,7 +259,11 @@ class Writer:
                 t0 = frame.solve(S, top, True, **one)
                 if t0 and not any(g for i, k, z, lo, hi, g in t0[1] if S[i].addr): S = S[:-m] + [frame.Slot(S[-m].o, 0, sum(x.uses for x in S[-m:]), True, 4*m, 0)]
                 break
-            r = frame.solve(S, top, rd.cookie is not None, **one); H = s.hints(rd) if s.opt.get('sizes', 1) else {}
+            frame.BIG = 64; r = frame.solve(S, top, rd.cookie is not None, **one); H = s.hints(rd) if s.opt.get('sizes', 1) else {}
+            if r and r[0] > 2 and s.opt.get('al8', 1) and any(x.big >= 64 and x.o % 16 and x.o not in (fr_ or ()) for x in S):   # structs declared alignas(8) don't stand on 16
+                frame.BIG = 1 << 60; r8 = frame.solve(S, top, rd.cookie is not None, **one)
+                if r8 and r8[0] < r[0] - 1.5: r = r8
+                else: frame.BIG = 64
             if H and r:   # what other functions handed the same callees
                 S2 = [x._replace(big=H[x.o]) if not x.big and not any(o_ < x.o < o_ + n_ for o_, n_ in (s.opt.get('whole') or {}).items()) and not x.step and x.addr and x.o in H and H[x.o] >= x.z and not any(y.big and x.o < y.o < x.o + H[x.o] for y in S) and min([y.o for y in S if y.o > x.o] + [top]) - x.o - H[x.o] < 64 else x for x in S]; r2 = frame.solve(S2, top, rd.cookie is not None, guess={x.o for x, y in zip(S2, S) if x != y}, **one) if S2 != S else None
                 if r2 and r2[0] <= r[0] + 2.5: r = r2
@@ -284,6 +288,7 @@ class Writer:
                         else: Q.append(tuple(x))
                     R = Q
                 if s.opt.get('exact', 1): R = s.exact(rd, S, R, H)
+                s.al8 = {S[a[0]].o for a, b in zip(R, R[1:]) if a[2] >= 64 and not S[a[0]].step and (S[a[0]].o % 16 or S[b[0]].o % 16)} if frame.BIG > 64 else set()
                 s.al16 = {S[b[0]].o for a, b in zip(R, R[1:]) if s.opt.get('al16', 1) and b[2] < 64 and not S[b[0]].o % 16 and not b[2] % 16 and S[b[0]].o - S[a[0]].o - a[2] >= 8 and a[3] <= a[2]}   # eight bytes left free in front of it: it stands on a multiple of 16
                 if rd.cookie is not None and {x[5] for x in R if x[5]} == {2} and not any(S[y].step or S[y].o in s.txt or S[y].o in s.tab for x in R if x[5] for y in range(x[0], x[0] + x[1])) and any(it.n is not None and it.n.op == 'zero' and it.n.a[0].op == 'ao' and it.n.a[0].a[0].op == 'sl' and it.n.a[0].a[0].d in {S[x[0]].o for x in R if x[5]} for it in rd.items): R = [tuple(x[:5]) + ((1,) if x[5] else (0,)) for x in R]   # a struct among them: all are
                 s.groups = [(S[x[0]].o, x[5]) for x in R] if rd.cookie is not None else None
@@ -340,7 +345,7 @@ class Writer:
         own = lambda y: s.eaten.get(y.o, (y.o,)); used = lambda T: sum(len(rd.all.get(o, ())) for y in T for o in own(y)) or 1; late = lambda T: max(rd.last.get(o, 0) for y in T for o in own(y))
         for q, (i, k, z, lo, hi, g) in enumerate(R):
             x = S[i]; T = S[i:i+k]; Z.append(z); U.append(used(T)); L.append(late(T))
-            G.append(0 if not g else 3 if x.step in (1, 2) or g == 2 else 2 if x.step else 1)
+            G.append(0 if not g else .5 if g == .5 else 3 if x.step in (1, 2) or g == 2 else 2 if x.step else 1)
             if x.step and not x.big and x.step <= 8 and k == 1: C.append(sorted({v for v in range(max(lo, 1), hi + 1) if v % x.step == 0} | {z})); continue
             if k == 1 and x.z in (1, 2) and not x.addr and not x.big and not x.step and z == x.z and x.o % 4 == 0 and (S[R[q+1][0]].o if q + 1 < len(R) else x.o + 4) >= x.o + 4: soft.add(q); C.append([z, 4]); continue   # a small member of a struct of four
             if x.big and x.o not in H or k == 1 and x.z and not x.addr or x.step: C.append([z]); continue
@@ -348,6 +353,9 @@ class Writer:
             if x.big and z < lo and not s.opt.get('al16'): Z[q] = z = hi   # another function's object was smaller: here it fills its place
             C.append(sorted({v for v in range(max(lo, 1), hi + 1) if v % 4 == 0 or v in (1, 2) or v == hi and v < 8} | {z}))
         z, d = frame.refine(Z, U, L, G, C, soft)
+        if d and .5 in G:   # or all of them in one group
+            G_ = [1 if g == .5 else g for g in G]; z_, d_ = frame.refine(Z, U, L, G_, C, soft)
+            if d_ < d: z, d, G = z_, d_, G_; R = [tuple(r[:5]) + (1 if r[5] == .5 else r[5],) for r in R]
         q0 = next((q for q, r in enumerate(R) if r[2] > 16 and any(y.z == 16 for y in S[r[0]:r[0]+r[1]])), len(R)) if rd.cookie is not None else len(R)   # a struct around an __m128 is guarded, whatever else is in it
         if q0 < len(R) and not G[q0]: d = d or 1
         if d and (max(G) > 0 or q0 < len(R)):   # the groups are a guess too, but for texts: they follow each other
@@ -357,7 +365,7 @@ class Writer:
                 g = [0 if q < a else 1 if q < b else 3 for q in range(len(G))]
                 if g == G: continue
                 e = frame.misplaced(z, U, L, g)
-                if not e: d = 0; R = [tuple(r[:5]) + ((0, 1, 1, 2)[h],) for r, h in zip(R, g)]; break
+                if not e: d = 0; R = [tuple(r[:5]) + ((.5 if h == .5 else (0, 1, 1, 2)[h]),) for r, h in zip(R, g)]; break
         if d and len(R) < 700:   # what looks like a variable of its own may be a member of the object in front of it, or an object two variables
             B = [r[:2] + (v,) + tuple(r[3:]) for r, v in zip(R, z)]; u_ = lambda i, k: used(S[i:i+k]); l_ = lambda i, k: late(S[i:i+k])
             for q in range(1, len(B)):
@@ -385,33 +393,43 @@ class Writer:
         far = lambda z, u, l, g: sum(abs(i - k) for k, i in enumerate(frame.order(z, u, l, g)))
         room = lambda q, K: (S[K[q+1][0]].o if q + 1 < len(K) else top) - S[K[q][0]].o
         def tight(i, k): e = max(max(end(x) for x in S[i:i+k]), S[i].o + (S[i].big if known(S[i]) else 0)) - S[i].o; return e if e in (1, 2) else e + 3 & ~3
-        now = far(Z, U, L, G)
-        while now and time.time() - t0 < s.opt.get('climb', 1) * 12:
-            best = None
-            def see(z, u, l, g, k):
-                nonlocal best
-                f = far(z, u, l, g)
-                if f < now and (best is None or f < best[0]): best = (f, z, u, l, g, k)
-            for q, (i, k) in enumerate(K):
-                x = S[i]
-                for c in range(1, k):
-                    if S[i+c].o % 8 or known(x) and S[i+c].o < x.o + x.big: continue
-                    n, m = tight(i, c), tight(i + c, k - c)
-                    for m_ in {m, max(m, min(Z[q] - (S[i+c].o - x.o), room(q, K) - (S[i+c].o - x.o)))}:
-                        if n <= S[i+c].o - x.o: see(Z[:q] + [n, m_] + Z[q+1:], U[:q] + [used(S[i:i+c]), used(S[i+c:i+k])] + U[q+1:], L[:q] + [late(S[i:i+c]), late(S[i+c:i+k])] + L[q+1:], G[:q] + [G[q], G[q]] + G[q+1:], K[:q] + [(i, c), (i + c, k - c)] + K[q+1:])
-                if q + 1 < len(K) and G[q] == G[q+1] and (x.addr or x.big) and not (known(x) and k == 1) and not S[K[q+1][0]].o in rd.alone and x.o not in rd.alone:
-                    n = S[K[q+1][0]].o + Z[q+1] - x.o
-                    if n >= 8: see(Z[:q] + [n] + Z[q+2:], U[:q] + [U[q] + U[q+1]] + U[q+2:], L[:q] + [max(L[q], L[q+1])] + L[q+2:], G[:q] + G[q+1:], K[:q] + [(i, k + K[q+1][1])] + K[q+2:])
-                if not (known(x) and k == 1) and (x.addr or k > 1) and not x.step:
-                    r = room(q, K); lo = tight(i, k)
-                    for v in range(max(lo, r - 15), r + 1):
-                        if v % 4 == 0 and v != Z[q]: see(Z[:q] + [v] + Z[q+1:], U, L, G, K)
-                if G[q] and time.time() - t0 > s.opt.get('climb', 1) * 12: break
-            if best is None: break
-            now, Z, U, L, G, K = best
+        first = now = far(Z, U, L, G); limit = s.opt.get('climb', 1) * 12; best = (now, Z, U, L, G, K); beam = [best]; met = {(tuple(Z), tuple(K))}; stale = 0
+        while now and beam and stale < 4 and time.time() - t0 < limit and not (now > first / 2 and time.time() - t0 > limit / 2):   # the best few of each round: the nearest step may lead nowhere
+            new = {}
+            for f0, Z, U, L, G, K in beam:
+                def see(z, u, l, g, k):
+                    c = (tuple(z), tuple(k))
+                    if c in met or c in new: return
+                    f = far(z, u, l, g)
+                    if f <= f0 * 1.15: new[c] = (f, z, u, l, g, k)
+                for q, (i, k) in enumerate(K):
+                    x = S[i]
+                    for c in range(1, k):
+                        if S[i+c].o % 8 or known(x) and S[i+c].o < x.o + x.big: continue
+                        n, m = tight(i, c), tight(i + c, k - c)
+                        for m_ in {m, max(m, min(Z[q] - (S[i+c].o - x.o), room(q, K) - (S[i+c].o - x.o)))}:
+                            if n <= S[i+c].o - x.o: see(Z[:q] + [n, m_] + Z[q+1:], U[:q] + [used(S[i:i+c]), used(S[i+c:i+k])] + U[q+1:], L[:q] + [late(S[i:i+c]), late(S[i+c:i+k])] + L[q+1:], G[:q] + [G[q], G[q]] + G[q+1:], K[:q] + [(i, c), (i + c, k - c)] + K[q+1:])
+                    for m in range(2, k // 2 + 1) if k <= 256 and not known(x) else ():   # several alike in a row
+                        if k % m: continue
+                        c = k // m; w = S[i+c].o - x.o
+                        if w < 8 or any(S[i+h].o - S[i+h-c].o != w or S[i+h].z != S[i+h-c].z for h in range(c, k)): continue
+                        P = [i + h * c for h in range(m)]; z_ = Z[q] - w * (m - 1); z_ = z_ if tight(P[-1], c) <= z_ <= w else w
+                        if tight(i, c) <= w and tight(P[-1], c) <= room(q, K) - w * (m - 1): see(Z[:q] + [w] * (m - 1) + [z_] + Z[q+1:], U[:q] + [used(S[y:y+c]) for y in P] + U[q+1:], L[:q] + [late(S[y:y+c]) for y in P] + L[q+1:], G[:q] + [G[q]] * m + G[q+1:], K[:q] + [(y, c) for y in P] + K[q+1:])
+                    for m in range(1, 4):   # up to four in a row
+                        if not (q + m < len(K) and G[q] == G[q+m] and (x.addr or x.big) and not (known(x) and k == 1) and not S[K[q+m][0]].o in rd.alone and x.o not in rd.alone): break
+                        n = S[K[q+m][0]].o + Z[q+m] - x.o
+                        if n >= 8: see(Z[:q] + [n] + Z[q+m+1:], U[:q] + [sum(U[q:q+m+1])] + U[q+m+1:], L[:q] + [max(L[q:q+m+1])] + L[q+m+1:], G[:q] + G[q+m:], K[:q] + [(i, sum(c[1] for c in K[q:q+m+1]))] + K[q+m+1:])
+                    if not (known(x) and k == 1) and (x.addr or k > 1) and not x.step:
+                        r = room(q, K); lo = tight(i, k)
+                        for v in range(max(lo, r - 15), r + 1):
+                            if v % 4 == 0 and v != Z[q]: see(Z[:q] + [v] + Z[q+1:], U, L, G, K)
+                    if G[q] and time.time() - t0 > limit: break
+            beam = sorted(new.values(), key=lambda v: v[0])[:5]; met.update((tuple(v[1]), tuple(v[5])) for v in beam); stale += 1
+            if beam and beam[0][0] < now: best = beam[0]; now = best[0]; stale = 0
+        now, Z, U, L, G, K = best
         s.climbed = now
         if now and now >= d / 3: return None
-        E = [(i, k, v, v, v, (0, 1, 1, 2)[g]) for (i, k), v, g in zip(K, Z, G)]
+        E = [(i, k, v, v, v, (.5 if g == .5 else (0, 1, 1, 2)[g])) for (i, k), v, g in zip(K, Z, G)]
         return E
     def var(s, off):
         """(key, offset inside) of the object at a frame offset"""
@@ -1139,6 +1157,7 @@ class Writer:
             if k and k[0] == 'arr': s.ev(key, 8); return s.cast(s.full(key) if not d else '%s + %d' % (s.full(key), d), 15 if not d else 11, 'void *', want, prec) if want != 'void*' else s.par(s.full(key) if not d else '%s + %d' % (s.full(key), d), 15 if not d else 11, prec)
             if k and k[0] == 'st':
                 s.ev(key, 8); st = s.struct(('loc', key[1])); st.size = k[1]
+                if d and d in st.arr and s.passno and (st.name, d) not in s.bad: st.used = True; return s.cast('%s.a%02X' % (s.full(key), d), 15, st.arr[d] + '*', want or 'void*', prec)
                 if d:
                     e = st.m.get(d)
                     over = [o for o, x in st.m.items() if o < d < o + max(x.sz, 1)]
@@ -2334,6 +2353,7 @@ class Writer:
         if wide and not x.m and not x.arr and x.size and x.size % 16 == 0 and (any(o in s.copied for o in own) or not any(z == 16 for o in own for z, _ in s.rd.all.get(o, ()))): return ['struct %s%s' % ('alignas(16) ' if x.size != 16 else '', x.name), '{', '    void* _unk0x00[%d];' % (x.size // 8), '};']   # copied byte by byte
         if wide and not x.m and not x.arr and x.size and x.size % 16 == 0: return ['struct %s' % x.name, '{'] + ['    __m128 _unk0x%02X;' % (16 * q) for q in range(x.size // 16)] + ['};']
         half = min([frame.low(o) for o in own if isinstance(o, int)] or [8]) if x.size and own else 8; half = half if half < frame.align(x.size or 1) and not any(e.sz > half for e in x.m.values()) else 0   # an explicit alignment is the only one below its size the compiler keeps
+        if not half and any(o in getattr(s, 'al8', ()) for o in own): half = 8
         L = ['struct %s%s' % ('__declspec(align(16)) ' if wide else 'alignas(%d) ' % half if half else 'alignas(8) ' if x.__dict__.get('al') else '', x.name), '{'] + (['    %s() = default;' % x.name, '    %s(int, int, int);' % x.name] if x.__dict__.get('np') else []); at = 0; al = 1; pk = any(o % e.sz for o, e in x.m.items()) or bool(x.size) and any(e.sz <= 8 and x.size % e.sz for e in x.m.values())
         ms = sorted([(o, e.type() or 'char', e.sz, s.mname(o, e), None) for o, e in x.m.items()] + [(o, t, None, 'a%02X' % o, 1) for o, t in x.arr.items()], key=lambda z: (z[0], z[1], z[2] or 0)); q = 0
         if s.ctor and s.method and s.method[0] is x: L.append('    First%d _m0;' % s.ctor); at = s.ctor
