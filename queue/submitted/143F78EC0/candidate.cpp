@@ -1,4 +1,3 @@
-// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct UNIT;
@@ -71,6 +70,6 @@ void sub_0000000143F78EC0(void* pArg1, void* pArg2)
                 }
             }
         }
-        sub_0000000140481BD0(58, ((Object_143F78EC0_1*)sub_0000000143F7E250(aLocal4, (long long)pLocal2->n00))->n00, (unsigned short)((volatile int)(nLocal6 - 1)));
+        sub_0000000140481BD0(58, ((Object_143F78EC0_1*)sub_0000000143F7E250(aLocal4, (long long)pLocal2->n00))->n00, (unsigned short)(nLocal6 - 1));
     }
 }
