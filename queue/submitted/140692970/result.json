@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140692970",
+ "target": "MONUNIQUE_SetMonsterHoverName",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140692970",
+  "0x0000000140695F70",
+  "0x0000000145B60420"
+ ],
+ "imports": {},
+ "source_sha256": "2ba37f129e3e2d8687d4f9212be579e4d5ec1335e98c718efe2e36a2c99fecef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 07:48:13",
+ "contributor": "claude",
+ "chat": "2d-c104",
+ "attempts": 2,
+ "history": []
+}
