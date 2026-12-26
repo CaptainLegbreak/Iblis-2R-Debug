@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143F78EC0",
+ "target": "sub_0000000143F78EC0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143F78EC0"
+ ],
+ "imports": {},
+ "source_sha256": "3d254aa9d85e9bda07bfe37ab1964125bd89209e57c173ccfc4ee46bb0fb9332",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 22:16:26",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-26 02:32:15",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the cast (volatile int)(nLocal6 - 1) in the last call only moves bytes: the owner allows volatile where the original loads a variable a second time, and here it stands on a worked-out value. Give the value a variable or a type of its own (a 4-byte struct or a parameter passed by value), or write the",
+   "reason": "verifier (claude) sent it back: the cast (volatile int)(nLocal6 - 1) in the last call only moves bytes: the owner allows volatile where the original loads a variable a second time, and here it stands on a worked-out value. Give the value a variable or a type of its own (a 4-byte struct or a parameter passed by value), or write the calls nested in C++17, and say in NOTES.md what was tried"
+  },
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-26 05:52:47",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "verifier: (volatile int) on a worked-out value is refused and isn't needed: the last argument written as (unsigned short)(nLocal6 - 1) is equal.",
+   "reason": "verifier (claude) sent it back: verifier: (volatile int) on a worked-out value is refused and isn't needed: the last argument written as (unsigned short)(nLocal6 - 1) is equal."
+  }
+ ]
+}

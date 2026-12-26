@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001452A0200",
+ "chat": "2d-cx7a",
+ "contributor": "claude",
+ "claimed": "2026-12-26 06:17:24Z",
+ "batch": "2d-cx7a-20261225221724",
+ "size": 2417,
+ "name": "sub_00000001452A0200",
+ "file": "Source/BlizzardLibs/dll/client_sdk/src/app_agent_impl.cpp",
+ "via": "va"
+}
