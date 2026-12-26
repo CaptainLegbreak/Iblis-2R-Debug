@@ -1,4 +1,6 @@
 // iblis: std:c++17
+
+
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_1403BE340;
@@ -63,11 +65,7 @@ void sub_000000014068D440(Object_14068D440* pArg1, unsigned char nArg2)
                 pArg1->n00 = 2;
             }
         }
-        float fLocal2 = pArg1->f0C;
-        float fLocal3 = pArg1->f08;
-        float fLocal4 = sub_000000014068CC60((sub_000000014068CC60_Object*)pArg1);
-        int nLocal5 = pArg1->n00;
-        void* pLocal6 = (void*)(unsigned long long)(sub_000000014068D3C0(nLocal5, fLocal4, fLocal3, fLocal2) * (float)(long long)sub_000000014068DBC0(pArg1->p18));
+        void* pLocal6 = (void*)(unsigned long long)(sub_000000014068D3C0(pArg1->n00, sub_000000014068CC60((sub_000000014068CC60_Object*)pArg1), pArg1->f08, pArg1->f0C) * (float)(long long)sub_000000014068DBC0(pArg1->p18));
         void* pLocal7 = bcFromNanoseconds(pLocal6);
         pArg1->p10 = pLocal7;
     }

@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014068D440",
+ "target": "sub_000000014068D440",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014068D440"
+ ],
+ "imports": {},
+ "source_sha256": "900b8eb775fd5dff83e86819adff53ece5ee4ad1c364bcad0ecc7fbb2010c386",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 02:07:47",
+ "contributor": "claude",
+ "chat": "2d-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2d-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-26 05:29:14Z",
+   "released": "2026-12-26 06:01:37Z",
+   "reason": "Only the product: the original works out (float)sub_14068DBC0(p18) first, then sub_14068D3C0(...), and has mulss xmm0, xmm1. Both orders and both standards tried; the right operand needs a temporary that brings it forward (docs/LESSONS.md).",
+   "compiles": 14,
+   "distance": 1003,
+   "last_problem": "sub_000000014068D440: ours is 662 bytes, the original is 659",
+   "best": true
+  }
+ ]
+}
