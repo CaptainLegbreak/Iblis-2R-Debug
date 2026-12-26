@@ -54,8 +54,6 @@ struct half
     half();   // 0x00000001431F1980
     unsigned short _h;
 };
-// the compiler's `vector constructor iterator'
-void __cdecl __vec_ctor(void*, unsigned __int64, unsigned __int64, void* (__cdecl*)(void*));   // 0x000000014033B950
 struct Slice
 {
     Slice(PixelType type, char* base, unsigned __int64 xStride, unsigned __int64 yStride, int xSampling, int ySampling, double fillValue, bool xTileCoords, bool yTileCoords);   // 0x000000014392B740
@@ -145,6 +143,8 @@ struct InputFile
     void* vftable;
     InputFileData* _data;
 };
+
+// `new half[n]` makes the compiler's own array constructor helper: see NOTES.md
 
 // 0x0000000143937E80
 void InputFile::setFrameBuffer(const FrameBuffer& frameBuffer)

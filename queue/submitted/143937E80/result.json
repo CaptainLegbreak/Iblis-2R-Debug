@@ -1,0 +1,53 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143937E80",
+ "target": "InputFile::setFrameBuffer",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033B950",
+  "0x0000000143857FE0",
+  "0x0000000143937E80"
+ ],
+ "imports": {},
+ "source_sha256": "2381d61602351c46b07270361a803a6c4dcb5d70c697a1011a437ef0d2840bf2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 10:31:10",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "2026-12-26 14:24:35Z",
+   "released": "2026-12-26 14:26:31Z",
+   "reason": "own 2281 bytes EQUAL (OpenEXR 2.2.1 InputFile::setFrameBuffer as published); only the compiler-made ??_H for new half[n] differs: the unit must be C++14 and makes the 92-byte ??_H, the program's 0x14033B950 is the 102-byte C++17 one. Tried c++17, eh:sc, explicit iterator call, declaring/defining __vec_ctor: see NOTES. Needs a tool rule: accept ??_H from either standard",
+   "compiles": 1,
+   "distance": 1010,
+   "last_problem": "??_H@YAXPEAX_K1P6APEAX0@Z@Z: ours is 92 bytes, the original is 102",
+   "best": true
+  },
+  {
+   "chat": "2d-8osc",
+   "contributor": "8osc",
+   "claimed": "2026-12-26 16:17:50Z",
+   "released": "2026-12-26 18:13:34Z",
+   "reason": "own code equal as C++14 with new half[n]; only the compiler-made array constructor helper ??_H differs: ours is the C++14 form (92 bytes), the program keeps the C++17 form (102 bytes, 0x14033B950). Needs the judge to accept that helper from either standard",
+   "compiles": 1,
+   "distance": 1029,
+   "last_problem": "InputFile::setFrameBuffer: ours is 2252 bytes, the original is 2281"
+  },
+  {
+   "chat": "2d-8osc",
+   "contributor": "8osc",
+   "claimed": "2026-12-26 18:14:12Z",
+   "released": "2026-12-26 18:14:23Z",
+   "reason": "own code equal as C++14 with new half[n]; only the compiler-made array constructor helper ??_H differs: ours is the C++14 form (92 bytes), the program keeps the C++17 form (102 bytes, 0x14033B950). Needs the judge to accept that helper from either standard",
+   "compiles": 2,
+   "distance": 1010,
+   "last_problem": "??_H@YAXPEAX_K1P6APEAX0@Z@Z: ours is 92 bytes, the original is 102"
+  }
+ ]
+}

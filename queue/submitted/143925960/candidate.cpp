@@ -1,4 +1,3 @@
-// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_143925FB0;
@@ -50,8 +49,7 @@ void* sub_0000000143925960(Object_143925960* pArg1, int nArg2, int nArg3, Color_
     {
         for (unsigned int i = 0; i < (unsigned int)(pArg1->n00 * pArg1->n04); ++i)
         {
-            Color_143926010 tColor(0, 0, 0, 255);
-            pArg1->p08[i] = tColor;
+            pArg1->p08[i] = Color_143926010(0, 0, 0, 255);
         }
     }
     return pArg1;

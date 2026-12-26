@@ -1,0 +1,63 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143925960",
+ "target": "sub_0000000143925960",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033B950",
+  "0x0000000143925960"
+ ],
+ "imports": {},
+ "source_sha256": "75bd50e464be0a66c52adaea0cb638efe7712d787d03ff84911e1ef83188be06",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 10:31:15",
+ "contributor": "8osc",
+ "chat": "2d-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-j129",
+   "contributor": "claude",
+   "claimed": "2026-12-26 07:15:54Z",
+   "released": "2026-12-26 15:19:05Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 16:09:21Z",
+   "released": "2026-12-26 17:36:18Z",
+   "reason": "the C++14 source `p->data = new Color[n]; ... p->data[i] = Color(0, 0, 0, 255);` has equal code of its own, but its vector constructor iterator (??_H) is the 92-byte C++14 one and the image has the 102-byte C++17 one at 0x14033B950. In C++17 the assignment puts the colour away in a slot first (8 bytes more)",
+   "compiles": 1,
+   "distance": 1008,
+   "last_problem": "sub_0000000143925960: ours is 381 bytes, the original is 373",
+   "best": true
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-26 17:56:56Z",
+   "released": "2026-12-26 18:03:51Z",
+   "reason": "Main function 381 vs 373 bytes (8 bytes larger). First diff +0x159: target copies the constructed colour value with `mov eax,[rax]` then stores it directly to `p08[i]` (`89 04 8a`); ours spills the returned colour to `[rsp+0x38]` and reloads it before the store. Tried: direct `Color_143926010(0,0,0,255)` expression (381), a local `Color_143926010 tColor(0,0,0,255)` (375; target loads via returned rax, ours from stack), a free-function call returning the colour pointer (391 with default ctor call), and a scalar int cast around the free call (381). Under C++17 the temporary assignment materialises an extra 8-byte slot; C++14 main body matched but its `??_H` helper is 92 vs 102 bytes. Released after 5 compiles.",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "sub_0000000143925960: ours is 381 bytes, the original is 373",
+   "best": true
+  },
+  {
+   "chat": "2d-8osc",
+   "contributor": "8osc",
+   "claimed": "2026-12-26 18:14:39Z",
+   "released": "2026-12-26 18:23:02Z",
+   "reason": "every byte of its own equal as C++14; only the compiler-made array constructor helper ??_H differs (C++14 form, 92 bytes; the program keeps the C++17 form, 102 bytes, 0x14033B950). Same as 143937E80: needs the judge to accept that helper from either standard",
+   "compiles": 2,
+   "distance": 1002,
+   "last_problem": "??_H@YAXPEAX_K1P6APEAX0@Z@Z: ours is 92 bytes, the original is 102"
+  }
+ ]
+}
