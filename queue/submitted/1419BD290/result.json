@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001419BD290",
+ "target": "_Matcher::_Do_class",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001419BD290"
+ ],
+ "imports": {},
+ "source_sha256": "5a99312d1855f89000b537ce8aaf21b90fdaed59e32165af5746088960dba9d3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 09:16:02",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 10,
+ "history": [
+  {
+   "chat": "2d-j129",
+   "contributor": "claude",
+   "claimed": "2026-12-26 07:15:54Z",
+   "released": "2026-12-26 15:19:05Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
