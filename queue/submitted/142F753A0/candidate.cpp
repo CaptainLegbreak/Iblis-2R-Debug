@@ -1,21 +1,21 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Assert.h"
 #include "intrin.h"
 #include <xmmintrin.h>
+
+// A check whose report gets a message and the variables it speaks of.
 #define BC_ASSERT_WITH(expr, text, message, report, ...) \
     ((void)((expr) || ([&](...) -> bool { \
         static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
         return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
+
 #define BC_ASSERT_VALUE_WITH(expr, text, message, report, ...) \
     ((expr) || ([&](...) -> bool { \
         static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
         return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
-// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
-
-// A check whose report gets a message and the variables it speaks of.
-
-
+struct D2AssertSite;
 struct D2Record141374A40Strc;
 struct Element_142F9ECE0;
 struct Element_142F9ED40;
@@ -84,17 +84,7 @@ struct Object_142F753A0_1
 };
 struct Object_142F753A0_2
 {
-    char _unk0x00[0x50];
-    unsigned char n50;                  // 0x50
-    char _unk0x51[0x3F];
-    unsigned char n90;                  // 0x90
-    char _unk0x91[0x3F];
-    unsigned char nD0;                  // 0xD0
-    char _unk0xD1[0xB];
-    int nDC;                            // 0xDC
-    float fE0;                          // 0xE0
-    float fE4;                          // 0xE4
-    char _unk0xE8[0x8];
+    __m128 aCorners[5];
 };
 struct Object_142F753A0_3
 {
@@ -140,6 +130,22 @@ struct Object_142F753A0_7
 struct Object_142F753A0_8
 {
     int _unk0x00[3];
+};
+struct DebugLine
+{
+    Object_142F753A0_8 tFrom;           // 0x00
+    Object_142F753A0_8 tTo;             // 0x0C
+    float aColor[3];                    // 0x18
+};
+struct DebugFrustum
+{
+    char n00[0x40];                     // 0x00
+    char n40[0x40];                     // 0x40
+    Object_142F753A0_8 tColor;          // 0x80
+    int n8C;                            // 0x8C
+    float f90;                          // 0x90
+    float f94;                          // 0x94
+    char _unk0x98[0x8];
 };
 struct alignas(4) Object_142F753A0_10
 {
@@ -269,7 +275,7 @@ struct Array_142F9ED40
     void* _unk0x00[1];
 };
 extern __m128 g_0000000147B632C0;   // 0x0000000147B632C0
-Object_142F753A0_8 sub_000000014046D230(void*);   // 0x000000014046D230
+Object_142F753A0_8 sub_000000014046D230(__m128);   // 0x000000014046D230
 // iblis: differs it hands back a struct
 float sub_0000000140535100(float);   // 0x0000000140535100
 void** sub_00000001406E8540(D2Record141374A40Strc*);   // 0x00000001406E8540
@@ -285,7 +291,7 @@ __m128 sub_0000000141123480(__m128, __m128);   // 0x0000000141123480
 // iblis: differs a struct is passed by value
 __m128 sub_0000000141123AD0(Object_141123AD0_1*, __m128);   // 0x0000000141123AD0
 // iblis: differs a struct is passed by value
-int sub_00000001413A2C50(int, int);   // 0x00000001413A2C50
+int CombineStages(int, int);   // 0x00000001413A2C50
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 bool sub_0000000142CC4C80(Object_142CC4C80*);   // 0x0000000142CC4C80
 void Reserve(void*, void*);   // 0x0000000142CF9700
@@ -341,16 +347,8 @@ void sub_0000000142F753A0(Object_142F753A0_7* pArg1, void* pArg2, Object_142F753
         ((Object_142F753A0_1*)&((Array_142F9ECE0*)(&tLocal5))->operator[](3))->n00 = nLocal8;
         __m128 nLocal9 = bcVecSet(fLocal3, -fLocal3, pArg3->f1C, 0.0f);
         ((Object_142F753A0_1*)&((Array_142F9ECE0*)(&tLocal5))->operator[](4))->n00 = nLocal9;
-        Object_142F753A0_3 tLocal10;
-        tLocal10.f00 = 3.402823466e+38f;
-        tLocal10.f04 = 3.402823466e+38f;
-        tLocal10.f08 = 3.402823466e+38f;
-        tLocal10.f0C = 3.402823466e+38f;
-        Object_142F753A0_4 tLocal11;
-        tLocal11.f00 = -3.402823466e+38f;
-        tLocal11.f04 = -3.402823466e+38f;
-        tLocal11.f08 = -3.402823466e+38f;
-        tLocal11.f0C = -3.402823466e+38f;
+        __m128 vMin = { 3.402823466e+38f, 3.402823466e+38f, 3.402823466e+38f, 3.402823466e+38f };
+        __m128 vMax = { -3.402823466e+38f, -3.402823466e+38f, -3.402823466e+38f, -3.402823466e+38f };
         void* pLocal12 = &tLocal5;
         Object_142F753A0_5* pLocal13 = (Object_142F753A0_5*)sub_0000000142FA0970(pLocal12);
         void* pLocal14 = sub_0000000142FA1A70(pLocal12);
@@ -361,12 +359,12 @@ void sub_0000000142F753A0(Object_142F753A0_7* pArg1, void* pArg2, Object_142F753
             void* pLocal17 = sub_00000001406E8540((D2Record141374A40Strc*)pArg2);
             __m128 nLocal18 = sub_0000000141123AD0((Object_141123AD0_1*)pLocal17, nLocal16);
             pLocal15->n00 = nLocal18;
-            __m128 nLocal19 = sub_0000000141123480(*(__m128*)((char*)&tLocal5 + 0), pLocal15->n00);
-            *(__m128*)((char*)&tLocal10 + 0) = nLocal19;
-            __m128 nLocal20 = sub_0000000141123440(*(__m128*)((char*)&tLocal5 + 0), pLocal15->n00);
-            *(__m128*)((char*)&tLocal11 + 0) = nLocal20;
+            __m128 nLocal19 = sub_0000000141123480(vMin, pLocal15->n00);
+            vMin = nLocal19;
+            __m128 nLocal20 = sub_0000000141123440(vMax, pLocal15->n00);
+            vMax = nLocal20;
         }
-        unsigned char nLocal21 = (unsigned char)sub_0000000142FF17C0((Object_142FF17C0_2*)pArg4, *(__m128*)((char*)&tLocal5 + 0), *(__m128*)((char*)&tLocal5 + 0));
+        unsigned char nLocal21 = (unsigned char)sub_0000000142FF17C0((Object_142FF17C0_2*)pArg4, vMin, vMax);
         unsigned char nLocal22 = pArg1->n4D0 < 4 ? true : false;
         void* pLocal23 = (void*)(long long)(pArg1->n4D0 + 1);
         void* pLocal24 = (void*)4;
@@ -376,16 +374,9 @@ void sub_0000000142F753A0(Object_142F753A0_7* pArg1, void* pArg2, Object_142F753
         {
             if (pArg1->n00)
             {
-                __m128 nLocal25 = *(__m128*)((char*)&tLocal5 + 0);
-                Object_142F753A0_8 tLocal26 = sub_000000014046D230(&nLocal25);
-                __m128 nLocal27 = *(__m128*)((char*)&tLocal5 + 0);
-                Object_142F753A0_10 tLocal28;
-                *(Object_142F753A0_8*)(&tLocal28) = sub_000000014046D230(&nLocal27);
-                tLocal28.f0C = 1.0f;
-                tLocal28.f10 = 0.0f;
-                tLocal28.f14 = 0.0f;
+                DebugLine tLine = { sub_000000014046D230(vMin), sub_000000014046D230(vMax), { 1.0f, 0.0f, 0.0f } };
                 void* pLocal29 = sub_0000000142B78350();
-                sub_00000001410CA130((Object_1410CA130*)pLocal29, (void*)"", &tLocal26, 0);
+                sub_00000001410CA130((Object_1410CA130*)pLocal29, (void*)"", &tLine, 0);
             }
             Object_142F753A0_11 tLocal30 = bcMtx44_RH_Persp(fLocal2, 1.0f, 1.0f, pArg3->f1C);
             void* pLocal31 = &pArg1->nCB0;
@@ -417,7 +408,7 @@ void sub_0000000142F753A0(Object_142F753A0_7* pArg1, void* pArg2, Object_142F753
                 Object_142F753A0_16* pLocal44 = (Object_142F753A0_16*)pLocal43;
                 void* pLocal45 = &pLocal44->n118;
                 Reserve(pLocal45, (void*)2048);
-                pLocal44->nC8 = sub_00000001413A2C50(pArg3->n44, 4);
+                pLocal44->nC8 = CombineStages(pArg3->n44, 4);
                 __m128 nLocal46 = ((Object_142F753A0_17*)sub_00000001406E8540((D2Record141374A40Strc*)pArg2))->n10;
                 __m128 nLocal47 = ((Object_142F753A0_17*)sub_00000001406E8540((D2Record141374A40Strc*)pArg2))->n20;
                 __m128 nLocal48 = ((Object_142F753A0_17*)sub_00000001406E8540((D2Record141374A40Strc*)pArg2))->n30;
@@ -430,26 +421,27 @@ void sub_0000000142F753A0(Object_142F753A0_7* pArg1, void* pArg2, Object_142F753
                 Object_142F753A0_18 tLocal52;
                 tLocal53 = *(Object_142F753A0_11*)sub_0000000141027E40(&tLocal52, &pLocal44->n40, (Object_141027E40_1*)(&pLocal44->n00));
                 *(Object_142F753A0_11*)(&pLocal44->n80) = tLocal53;
-                Object_142F753A0_20 tLocal54;
                 Object_142F753A0_11 tLocal55;
+                Object_142F753A0_20 tLocal54;
                 tLocal55 = *(Object_142F753A0_11*)sub_0000000141027E40(&tLocal54, &tLocal30, (Object_141027E40_1*)(&pLocal44->n00));
                 void* pLocal56 = &pLocal44->nD0;
                 sub_0000000142FF1720((Object_142FF1720*)pLocal56, (Object_142FF1720*)(&tLocal55));
                 if (pArg1->n00)
                 {
-                    sub_0000000141108F50((Object_141108F50*)(&tLocal5.n50));
-                    *(Object_142F753A0_11*)(&tLocal5.n50) = *(Object_142F753A0_11*)pLocal44;
-                    *(Object_142F753A0_11*)(&tLocal5.n90) = *(Object_142F753A0_11*)(&pLocal44->n40);
+                    DebugFrustum tFrustum;
+                    sub_0000000141108F50((Object_141108F50*)(&tFrustum));
+                    *(Object_142F753A0_11*)(&tFrustum.n00) = *(Object_142F753A0_11*)pLocal44;
+                    *(Object_142F753A0_11*)(&tFrustum.n40) = *(Object_142F753A0_11*)(&pLocal44->n40);
                     Object_142F753A0_22 tLocal57;
                     tLocal57.f00 = 0.0f;
                     tLocal57.f04 = 1.0f;
                     tLocal57.f08 = 0.0f;
-                    *(Object_142F753A0_8*)(&tLocal5.nD0) = *(Object_142F753A0_8*)(&tLocal57);
-                    tLocal5.nDC = 0;
-                    tLocal5.fE0 = 1.0f;
-                    tLocal5.fE4 = pArg3->f1C;
+                    *(Object_142F753A0_8*)(&tFrustum.tColor) = *(Object_142F753A0_8*)(&tLocal57);
+                    tFrustum.n8C = 0;
+                    tFrustum.f90 = 1.0f;
+                    tFrustum.f94 = pArg3->f1C;
                     void* pLocal58 = sub_0000000142B78350();
-                    sub_00000001410CA2A0(pLocal58, (void*)"", &tLocal5.n50, 0);
+                    sub_00000001410CA2A0(pLocal58, (void*)"", &tFrustum.n00, 0);
                 }
                 int nLocal59 = 0;
                 if (nLocal35)
@@ -477,8 +469,8 @@ void sub_0000000142F753A0(Object_142F753A0_7* pArg1, void* pArg2, Object_142F753
                 pLocal67->n00 = sub_0000000142E8AEA0(pArg3);
                 void* pLocal70 = &pArg1->nC98;
                 void* pLocal71 = &pArg1->nC98;
-                void* pLocal74;
                 void* pLocal73;
+                void* pLocal74;
                 void* pLocal72 = ((Object_142F753A0_28*)sub_0000000142F90650(&pLocal74, ((Object_142F753A0_29*)sub_0000000142FA1B60(pLocal71, &pLocal73))->p00, 1))->p00;
                 void* pLocal75 = pLocal72;
                 void* pLocal76 = &pArg1->nC98;

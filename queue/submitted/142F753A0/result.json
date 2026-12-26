@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142F753A0",
+ "target": "sub_0000000142F753A0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142F753A0",
+  "0x0000000142F9C600",
+  "0x0000000142F9F680"
+ ],
+ "imports": {},
+ "source_sha256": "2a3a6b2f58bbb7e8da2d05ecb8a080318eaca2c1349f22f32321c4df5079f80d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 11:01:07",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-26 12:22:54Z",
+   "released": "2026-12-26 13:14:17Z",
+   "reason": "vectors read with movaps from locals at 0x80 and 0x90 that ours copies as structs (movups); ours is 3732 bytes, the original is 3703",
+   "compiles": 3,
+   "distance": 1029,
+   "last_problem": "sub_0000000142F753A0: ours is 3732 bytes, the original is 3703",
+   "best": true
+  }
+ ]
+}
