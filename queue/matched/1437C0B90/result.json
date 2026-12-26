@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001437C0B90",
+ "target": "sub_00000001437C0B90",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437C0B90"
+ ],
+ "imports": {},
+ "source_sha256": "614112d172c2b384d6f2a856e96f20bbd39ee1a8234ad8d8c810365d6de5ca61",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-25 23:44:27",
+ "contributor": "claude",
+ "chat": "2d-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2d-mr5v",
+   "contributor": "Mars",
+   "claimed": "",
+   "released": "2026-12-26 04:25:58",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the cast (volatile unsigned long long)(long long)nLocal10 only moves bytes: the owner allows volatile where the original loads a variable into a register on its own, not on a worked-out value. The slot at 0x50 is the compiler's own; try C++17, the array as a pointer to a table of a struct, or a loca",
+   "reason": "verifier (claude) sent it back: the cast (volatile unsigned long long)(long long)nLocal10 only moves bytes: the owner allows volatile where the original loads a variable into a register on its own, not on a worked-out value. The slot at 0x50 is the compiler's own; try C++17, the array as a pointer to a table of a struct, or a local reference first, and say in NOTES.md what was tried"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 07:49:09"
+}
