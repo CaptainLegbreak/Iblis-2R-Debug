@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141761CB0",
+ "target": "sub_0000000141761CB0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141761CB0"
+ ],
+ "imports": {},
+ "source_sha256": "55c787413ff91a2253c177a3934199d5b953a2a14029d19ce158a926f9ca39be",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 00:24:17",
+ "contributor": "Mars",
+ "chat": "2d-mr5v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "carry-over",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 22:18:30Z",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "?0UValue_140881500: ours is 102 bytes, the original is 106",
+   "best": true,
+   "reason": "carried over from Iblis-2R 0x140881500: the function's own code is equal here already; what still differs is something it uses (a helper body defined in the unit, an address or a class name). First problem: ?0UValue_140881500: ours is 102 bytes, the original is 106"
+  },
+  {
+   "chat": "2d-k7m3",
+   "contributor": "2d-k7m3",
+   "claimed": "2026-12-25 02:49:19Z",
+   "released": "2026-12-25 03:05:52Z",
+   "reason": "helper ?0UValue_140881500 is 104 bytes vs 106 in the original (2 bytes short); entt getter helper form tried; target body equal.",
+   "compiles": 2,
+   "distance": 1002,
+   "last_problem": "?0UValue_140881500: ours is 104 bytes, the original is 106"
+  }
+ ]
+}
