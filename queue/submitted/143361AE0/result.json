@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143361AE0",
+ "target": "pm_dx12::Device::GetGpuVirtualAddress",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143361AE0"
+ ],
+ "imports": {},
+ "source_sha256": "0b232351d0c4057701e70ff4c408b579817ab53504f76132195b4f98ac1fc6f2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:36",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143391340",
+ "target": "pmD3DX12Residency::Internal::Fence::Destroy",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143391340"
+ ],
+ "imports": {},
+ "source_sha256": "20c6217e689dcf4a9f5d6669220d1e1be8553c5fb5a7954bf2196c3201cf7131",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:40",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143341880",
+ "target": "pmReplayAllocator::Reset",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143341880"
+ ],
+ "imports": {},
+ "source_sha256": "94016e74bfaa5c0aa8dc246063431a4c3d809a3d1ec70cd99c2681a69f5c4e43",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:32",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

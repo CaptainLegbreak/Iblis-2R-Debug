@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001433C6530",
+ "target": "pmTextureResourceHelper::GetSubresourceInfo",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001433C6530"
+ ],
+ "imports": {},
+ "source_sha256": "a22769dffb5005815c634debcc76b9ccb7771e49831e9c4f6d751da200bbf258",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:46",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

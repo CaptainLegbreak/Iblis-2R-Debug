@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001434EAF10",
+ "target": "SFileCloseArchive",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001434EAF10",
+  "0x00000001434FC2F0"
+ ],
+ "imports": {},
+ "source_sha256": "21762c2b5ca4f376acc02d8c21572aab70a2a88b6f68099c7bbd264e7259ee50",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:49",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

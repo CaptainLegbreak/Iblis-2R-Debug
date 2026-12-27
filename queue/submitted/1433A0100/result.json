@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001433A0100",
+ "target": "pmD3DX12Residency::Internal::LRUCache::Insert",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001433A0100"
+ ],
+ "imports": {},
+ "source_sha256": "ce23c6961ce3a57305ec862bf7bb4a608b7cb69dec1605a9436bbbbd108305a0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:42",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001433549E0",
+ "target": "pm_dx12::BundleDescriptorStorage::Reserve",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001433549E0"
+ ],
+ "imports": {},
+ "source_sha256": "5d2ed4a99a38eb2ba964d43afc1acb7587ce45823d0f2f305e288908e3a2070d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:34",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

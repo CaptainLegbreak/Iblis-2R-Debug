@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001434E9670",
+ "target": "SFileStream::close",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001434E9670"
+ ],
+ "imports": {},
+ "source_sha256": "b4613607a62cecaa344e64bb67b4426b98e885af0120269f8b68c01a1759ab3b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:48",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

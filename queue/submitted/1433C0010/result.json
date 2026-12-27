@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001433C0010",
+ "target": "pm_dx12::GetPrismMeshShaderTier",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001433C0010"
+ ],
+ "imports": {},
+ "source_sha256": "9f41addac027b8a528221dcde7f6766dec52eb30b7aa1459152d8ef89b5bc1e6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:44",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

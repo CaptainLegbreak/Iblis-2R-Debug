@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014332C790",
+ "target": "pm_dx11::CopyDescriptor",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014332C790"
+ ],
+ "imports": {},
+ "source_sha256": "d540b97ea64c2108bb71c6880b2f577f57a78ddf0a88042b7c565bab71c9c9e1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:31",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

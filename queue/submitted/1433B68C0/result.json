@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001433B68C0",
+ "target": "pm_dx11::Extension::ReleaseDeviceAndContext",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001433B68C0"
+ ],
+ "imports": {},
+ "source_sha256": "8bfac4f7ef6917bba956751ec7658c7c021e87a79221c722c680184579bb8b8e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:43",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432F7F20",
+ "target": "pm_dx11::Device::CreateTimestampQueryPool",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432F7F20"
+ ],
+ "imports": {},
+ "source_sha256": "ed66d5bff87b228c0cbaa99e032d88896a3558302a4a39eac350e7fbdb965df5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:29",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

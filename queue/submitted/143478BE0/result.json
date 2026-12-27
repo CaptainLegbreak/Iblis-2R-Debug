@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143478BE0",
+ "target": "tact::Disk32::IsZero",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143478BE0"
+ ],
+ "imports": {},
+ "source_sha256": "3a2604e21096d09f5c0623a5c4b4747891f11d194ad1db818b80fb186e10c729",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:47",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

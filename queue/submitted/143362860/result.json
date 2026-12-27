@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143362860",
+ "target": "pm_dx12::Device::GetFenceValue",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143362860"
+ ],
+ "imports": {},
+ "source_sha256": "408a6358f07eafa08528c6061c3f7474110a14300bcaa12b15a9663ed0a6536a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:37",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

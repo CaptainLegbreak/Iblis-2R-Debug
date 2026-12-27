@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001433911B0",
+ "target": "pmD3DX12Residency::Internal::ResidencyManagerInternal::DequeueAsyncWork",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001433911B0"
+ ],
+ "imports": {},
+ "source_sha256": "06df0c95615c7b56e4f972407b2ed2a86b0ef437fd7dee0cb86db85f975a73df",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:40",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

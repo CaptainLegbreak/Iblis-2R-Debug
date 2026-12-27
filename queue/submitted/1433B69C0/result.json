@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001433B69C0",
+ "target": "pm_dx11::Extension::BeginAFRUpdate",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001433B69C0"
+ ],
+ "imports": {},
+ "source_sha256": "8b5f6c42392f861bb6319ab0cd7bdbd30637f1f308f871ca84dedc05c33d5d26",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:43",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

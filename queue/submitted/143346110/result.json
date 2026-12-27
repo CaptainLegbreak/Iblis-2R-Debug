@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143346110",
+ "target": "pm_dx11::CmdListImpl::SetIndexBuffer",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143346110"
+ ],
+ "imports": {},
+ "source_sha256": "1b95946355b67d0df1957f2e864d021efea22129d74cb98aa3e7e126d3aa7d16",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:33",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

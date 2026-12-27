@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001433C7D80",
+ "target": "_pmToString",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001433C7D80"
+ ],
+ "imports": {},
+ "source_sha256": "156246762859bd7272e4d303423ceacd31485e21c284977d47e2605d6f37745e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:46",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

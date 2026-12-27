@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001433C5A50",
+ "target": "pm_dx12::BundleCmdList::GeneratePatch",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001433C5A50"
+ ],
+ "imports": {},
+ "source_sha256": "a14b4bd67f4905a57880f8924c84c1405ef656971f75e5ae97f85fbfde241902",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:45",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

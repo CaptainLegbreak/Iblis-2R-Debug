@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014332D530",
+ "target": "pm_dx11::CmdListImpl::DrawIndexed",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014332D530"
+ ],
+ "imports": {},
+ "source_sha256": "52d7e1b50a5f7cbfeffe7d48e57866a3837b199d7fb093b1658bee6e0b0a8a7e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:32",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

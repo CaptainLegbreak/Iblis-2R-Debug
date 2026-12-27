@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001433C83C0",
+ "target": "pmGetRowPitch",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001433C83C0"
+ ],
+ "imports": {},
+ "source_sha256": "8f3994e44828f7dec6e33227b0745ed7b3942611d4b44752d0dcd133fb010a1d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:46",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

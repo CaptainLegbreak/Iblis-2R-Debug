@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001433CB490",
+ "target": "pmToSampleCount",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001433CB490"
+ ],
+ "imports": {},
+ "source_sha256": "6bf09dfd845e3f73b40d6c2fedaf9417111b6ff4eefb617011d65c155dfca640",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:47",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

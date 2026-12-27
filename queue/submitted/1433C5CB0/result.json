@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001433C5CB0",
+ "target": "pm_dx12::BundleCmdList::CloseBundle",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001433C5CB0"
+ ],
+ "imports": {},
+ "source_sha256": "b90951d39996ecd8bb5dd3201eccf28c514d1466d9fc6c0ae1e0c279dacb9ebf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:45",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

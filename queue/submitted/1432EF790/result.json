@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432EF790",
+ "target": "pm_dx11::Device::CreateQueryPool",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432EF790"
+ ],
+ "imports": {},
+ "source_sha256": "0a346b75682d518e4ff47bc7cad8a771ee818e3c1f178176ae165359e6a5055e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:26",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

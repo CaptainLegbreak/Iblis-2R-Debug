@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143348090",
+ "target": "pm_dx11::CmdListImpl::SetStencilRef",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143348090"
+ ],
+ "imports": {},
+ "source_sha256": "72d2595c4be1077a2fb1a22ba6135b4d96ea7928c8015ef33f71bcb36abdda36",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:33",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

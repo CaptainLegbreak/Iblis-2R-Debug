@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001434EC6A0",
+ "target": "SFileLoadFile",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001434EC6A0"
+ ],
+ "imports": {},
+ "source_sha256": "676bb6aa178ebd5385415acc5f7f02767f89304e0baf04920cc4715546d9650a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:49",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

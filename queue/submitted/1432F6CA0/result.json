@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432F6CA0",
+ "target": "pm_dx11::Device::FinalizeFence",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432F6CA0",
+  "0x00000001433262B0",
+  "0x00000001433270E0",
+  "0x00000001433275B0",
+  "0x0000000143328580"
+ ],
+ "imports": {},
+ "source_sha256": "403ee7d4c1a9c34a39c094147b11c9b2382cec02897c012b01f5755253a479b8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:28",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

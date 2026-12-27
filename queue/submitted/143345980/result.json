@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143345980",
+ "target": "pm_dx11::CmdListImpl::SetDepthBounds",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143345980"
+ ],
+ "imports": {},
+ "source_sha256": "ff96004135c216e9264931a5bb8c07df5e2b9d547efaad734e615a57b8aebfbb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:36:33",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}
