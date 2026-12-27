@@ -170,10 +170,15 @@ int sub_00000001413AE200(Object_1413AE200*);   // 0x00000001413AE200
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 
 extern Object_1413906D0_1 g_0000000145E206C8;   // 0x0000000145E206C8
+// iblis: differs the types here are placeholders, and the code is the same
 extern Object_1413906D0_1 g_0000000145E20718;   // 0x0000000145E20718
+// iblis: differs the types here are placeholders, and the code is the same
 extern Object_1413906D0_1 g_0000000145E20768;   // 0x0000000145E20768
+// iblis: differs the types here are placeholders, and the code is the same
 extern Object_1413906D0_1 g_0000000145E207A0;   // 0x0000000145E207A0
+// iblis: differs the types here are placeholders, and the code is the same
 extern Object_1413906D0_1 g_0000000145E20828;   // 0x0000000145E20828
+// iblis: differs the types here are placeholders, and the code is the same
 extern char g_000000014826EF50[];   // 0x000000014826EF50
 // iblis: differs the types here are placeholders, and the code is the same
 

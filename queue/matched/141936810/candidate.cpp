@@ -385,6 +385,7 @@ __m128 sub_000000014193F980(void*, void*);   // 0x000000014193F980
 
 extern char g_0000000146001E70[];   // 0x0000000146001E70
 extern Object_141936810_12 g_000000014826EF10;   // 0x000000014826EF10
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000141936810
 void sub_0000000141936810(Object_141936810_1* pArg1, Object_141936810* pArg2)

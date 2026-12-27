@@ -67,6 +67,7 @@ extern "C" float sinf(float);
 extern "C" float cosf(float);
 
 extern Object_1414455F0 g_0000000145EC6CE8;   // 0x0000000145EC6CE8
+// iblis: differs the types here are placeholders, and the code is the same
 extern Object_1414455F0 g_0000000145EC6D60;   // 0x0000000145EC6D60
 extern char g_000000014826EF50[];   // 0x000000014826EF50
 // iblis: differs the types here are placeholders, and the code is the same

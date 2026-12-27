@@ -15,6 +15,7 @@ void sub_00000001442CFF10(int*, unsigned char*, int, int, int, int, int, short*)
 void sub_00000001442D0790(unsigned char*, int*, int, int, int, int, short*);   // 0x00000001442D0790
 
 extern Object_1442CFDF0 g_0000000148A2C490[];   // 0x0000000148A2C490
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001442CFDF0
 void sub_00000001442CFDF0(void* pArg1, int nArg2, int nArg3, int nArg4, void* pArg5, int nArg6)

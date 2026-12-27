@@ -217,6 +217,7 @@ void* sub_0000000141876D60(Object_141876D60*, float);   // 0x0000000141876D60
 float sub_00000001418A1D40(float, float);   // 0x00000001418A1D40
 
 extern Object_141921EB0_4 g_000000014826EF10;   // 0x000000014826EF10
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000141921EB0
 void sub_0000000141921EB0(Object_141921EB0_1* pArg1, Object_141921EB0_2* pArg2, Object_141921EB0_3* pArg3, Object_141921EB0* pArg4, Object_141921EB0_5* pArg5)

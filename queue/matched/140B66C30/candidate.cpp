@@ -25,6 +25,7 @@ void sub_00000001409AC000();   // 0x00000001409AC000
 extern "C" void exit(int);
 
 extern Object_140B66C30_1 g_0000000145CFB170[];   // 0x0000000145CFB170
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140B66C30
 int sub_0000000140B66C30(int nArg1, int nArg2, int nArg3)

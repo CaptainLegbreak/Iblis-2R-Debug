@@ -97,6 +97,7 @@ void* sub_00000001404ED230(void*, void*, void*);   // 0x00000001404ED230
 __m128 sub_0000000141123A60(float);   // 0x0000000141123A60
 
 extern Object_1419216C0_4 g_000000014826EF10;   // 0x000000014826EF10
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001419216C0
 void sub_00000001419216C0(Object_1419216C0_2* pArg1, Object_1419216C0* pArg2)

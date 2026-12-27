@@ -259,6 +259,7 @@ bool sub_000000014193C7C0(Object_14193C7C0_1*, Object_14193C7C0*, __m128);   // 
 // iblis: differs a struct is passed by value
 
 extern Object_1418B2730_6 g_000000014826EF10;   // 0x000000014826EF10
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001418B2730
 void sub_00000001418B2730(Object_1418B2730_1* pArg1)

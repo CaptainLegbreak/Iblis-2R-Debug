@@ -518,6 +518,7 @@ void sub_0000000142F03F30(Object_142F03F30_1*, void*);   // 0x0000000142F03F30
 
 namespace Renderer { void PrepareGraph(Object_142B8C8D0_1* pArg1); }
 extern char g_00000001479BD710[];   // 0x00000001479BD710
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000142B8C8D0
 void Renderer::PrepareGraph(Object_142B8C8D0_1* pArg1)

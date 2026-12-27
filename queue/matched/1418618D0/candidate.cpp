@@ -105,6 +105,7 @@ int sub_0000000141833380(void*, void*);   // 0x0000000141833380
 // iblis: differs the types here are placeholders, and the code is the same
 
 extern Object_1418618D0_3 g_000000014826EF10;   // 0x000000014826EF10
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001418618D0
 void sub_00000001418618D0(Object_1418618D0_1* pArg1, Object_1418618D0_4* pArg2, Object_1418618D0* pArg3)

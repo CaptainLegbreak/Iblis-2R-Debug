@@ -32,6 +32,7 @@ void sub_0000000141538EC0(void*);   // 0x0000000141538EC0
 void sub_000000014153D540(void*, void*);   // 0x000000014153D540
 
 extern Object_141510130_2 g_0000000145F5FBA8;   // 0x0000000145F5FBA8
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000141510130
 void sub_0000000141510130(Object_141510130* pArg1, int nArg2)

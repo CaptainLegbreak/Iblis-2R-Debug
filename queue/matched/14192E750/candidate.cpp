@@ -59,6 +59,7 @@ struct Object_14192E750_3
 extern __m128 g_00000001460019C0;   // 0x00000001460019C0
 
 extern Object_14192E750_3 g_000000014826EF10;   // 0x000000014826EF10
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014192E750
 void sub_000000014192E750(Object_14192E750_2* pArg1, Object_14192E750_1* pArg2)

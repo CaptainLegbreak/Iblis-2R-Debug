@@ -204,6 +204,7 @@ extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 namespace OutlineRenderPass { void RenderBlurredBuffer(Object_1430F88A0_2* pArg1, Object_1430F88A0_1* pArg2); }
 extern Object_1430F88A0_6 g_0000000147D242F0;   // 0x0000000147D242F0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001430F88A0
 void OutlineRenderPass::RenderBlurredBuffer(Object_1430F88A0_2* pArg1, Object_1430F88A0_1* pArg2)

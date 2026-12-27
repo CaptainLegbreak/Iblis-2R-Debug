@@ -33,6 +33,7 @@ void sub_00000001417BE3D0(void*, void*);   // 0x00000001417BE3D0
 extern Object_1417B70A0 g_0000000145FE0AB0;   // 0x0000000145FE0AB0
 // iblis: differs the types here are placeholders, and the code is the same
 extern Object_1417B70A0 g_0000000145FE0AC0;   // 0x0000000145FE0AC0
+// iblis: differs the types here are placeholders, and the code is the same
 extern Object_1417B70A0_2 g_0000000145FE0B00;   // 0x0000000145FE0B00
 
 // 0x00000001417B70A0

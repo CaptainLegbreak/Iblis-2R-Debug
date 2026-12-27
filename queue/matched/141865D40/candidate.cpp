@@ -163,6 +163,7 @@ __m128 sub_0000000141877D80(Object_141877D80*);   // 0x0000000141877D80
 extern "C" float sqrtf(float);
 
 extern Object_141865D40_1 g_000000014826EF10;   // 0x000000014826EF10
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000141865D40
 void sub_0000000141865D40(Object_141865D40* pArg1, Object_141865D40_3* pArg2)

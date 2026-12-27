@@ -63,6 +63,7 @@ extern "C" float atanf(float);
 extern "C" float tanf(float);
 
 extern Object_141452B80 g_0000000145ECC118;   // 0x0000000145ECC118
+// iblis: differs the types here are placeholders, and the code is the same
 extern char g_0000000145ECC138[];   // 0x0000000145ECC138
 
 // 0x0000000141452B80

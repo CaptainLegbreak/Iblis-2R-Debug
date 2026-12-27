@@ -188,6 +188,7 @@ void sub_000000014193A050(void*, void*);   // 0x000000014193A050
 bool sub_000000014193C7C0(Object_14193C7C0_1*, Object_14193C7C0*, Object_14193C7C0_10*);   // 0x000000014193C7C0
 
 extern Object_1418B4440_6 g_000000014826EF10;   // 0x000000014826EF10
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001418B4440
 void sub_00000001418B4440(Object_1418B4440_1* pArg1)

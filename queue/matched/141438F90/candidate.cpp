@@ -22,7 +22,9 @@ void sub_000000014143A900(void*, void*, void*, int);   // 0x000000014143A900
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 
 extern Object_141438F90 g_0000000145EC52D8;   // 0x0000000145EC52D8
+// iblis: differs the types here are placeholders, and the code is the same
 extern Object_141438F90 g_0000000145EC52F8;   // 0x0000000145EC52F8
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000141438F90
 void sub_0000000141438F90(float fArg1, float fArg2, void* pArg3, void* pArg4)
